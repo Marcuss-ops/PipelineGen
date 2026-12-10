@@ -140,6 +140,21 @@ type RunInput struct {
 	// StockFinalizeStep writes to media_assets via the single-TX spine.
 	// Defaults to false — existing sync-mode callers are unaffected.
 	Persist bool
+
+	// AllowPartialSources turns an incomplete staging fan-out into a PARTIAL
+	// run instead of a FAILED job: the clips of the sources that staged
+	// successfully are still extracted and published, and the per-source
+	// failures stay visible in the job result (Counts + SourceErrors).
+	// Defaults to false — a multi-source request stays all-or-nothing unless
+	// the operator explicitly opts into best effort (ticket 01).
+	AllowPartialSources bool
+
+	// SkipUnavailableSources drops direct URLs that the provider reports as
+	// unavailable in this region (geo-block) before planning, so one
+	// restricted interview cannot fail the whole run. The excluded URLs are
+	// recorded on ExcludedSources and surfaced in the job result (ticket 03).
+	SkipUnavailableSources bool
+	ExcludedSources        map[string]string
 }
 
 // ChunkMetadataInput holds user-provided metadata for chunks.

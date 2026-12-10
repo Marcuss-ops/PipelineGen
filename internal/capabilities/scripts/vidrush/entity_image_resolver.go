@@ -2,7 +2,6 @@ package vidrush
 
 import (
 	"context"
-	"net/url"
 	"strings"
 	"time"
 
@@ -10,7 +9,6 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters/imagegate"
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	scriptmetrics "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports/metrics"
-	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -529,25 +527,4 @@ func markUnverified(cand *scriptpkg.SegmentAssetCandidate, reason string) {
 	cand.SemanticStatus = entitycatalog.CandidateSemanticUnknown
 	cand.SemanticScore = 0
 	cand.QualityReason = "unverified: " + strings.TrimPrefix(strings.TrimSpace(reason), "unverified: ")
-}
-
-func isTrustedEncyclopediaImageCandidate(cand scriptpkg.SegmentAssetCandidate, canonicalName string) bool {
-	if personImageSourceIdentityFailure(canonicalName, cand.SourceURL, cand.SourcePageURL) != "" ||
-		(!personQueryContainsCanonicalName(cand.SourceURL, canonicalName) && !personQueryContainsCanonicalName(cand.SourcePageURL, canonicalName)) {
-		return false
-	}
-	for _, prov := range []string{cand.RetrievalProvider, cand.Provider} {
-		switch strings.ToLower(strings.TrimSpace(prov)) {
-		case string(asset.ProviderWikipedia), string(asset.ProviderWikimediaCommons):
-			return true
-		}
-	}
-	parsed, err := url.Parse(strings.TrimSpace(cand.SourceURL))
-	if err != nil {
-		return false
-	}
-	host := strings.ToLower(parsed.Hostname())
-	return host == "wikipedia.org" || strings.HasSuffix(host, ".wikipedia.org") ||
-		host == "wikimedia.org" || strings.HasSuffix(host, ".wikimedia.org") ||
-		host == "wikidata.org" || strings.HasSuffix(host, ".wikidata.org")
 }

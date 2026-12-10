@@ -44,6 +44,13 @@ func TestClassifyRunFailure_MeasuredMessages(t *testing.T) {
 			want:    job.FailureConfiguration,
 		},
 		{
+			name:    "lost remote forwarding is retryable, not a contract verdict",
+			stage:   "PUBLISHING_DOCUMENTS",
+			code:    "PUBLISHING_DOCUMENTS_FAILED",
+			message: `generate job handler: durable run failed: run=run_dab9fce5 status=FAILED stage=PUBLISHING_DOCUMENTS run attempt 1/3 code=PUBLISHING_DOCUMENTS_FAILED message=remote final job: poll remote job job_7470ab38b28afb3a: HTTP 404: {"error":"job_not_found","message":"job_id does not match any known creator forwarding","ok":false} (class=unknown stage=PUBLISHING_DOCUMENTS)`,
+			want:    job.FailureRemoteNotFound,
+		},
+		{
 			name:    "non-overlapping writer window is a contract verdict",
 			stage:   "PUBLISHING_DOCUMENTS",
 			code:    "PUBLISHING_DOCUMENTS_FAILED",

@@ -2,6 +2,7 @@ package stock
 
 import (
 	"fmt"
+	"time"
 
 	stockpipeline "github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline"
 	stockapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/stock"
@@ -89,6 +90,7 @@ func RuntimeConfig(cfg *config.Config) *stockpipeline.RuntimeConfig {
 		WorkDir: cfg.Storage.TempPath(), ClipDurationSec: v.ClipDuration,
 		ChunkDurationSec: v.ChunkDuration, MaxResults: v.MaxClipsPerSource,
 		PolicyVersion: "v1", MaxConcurrentDownloads: cfg.Concurrency.MaxConcurrentStockDownloads,
-		MaxConcurrentCuts: cfg.Concurrency.MaxConcurrentStockCuts, SkipMetadataUpload: true,
+		MaxConcurrentCuts: cfg.Concurrency.MaxConcurrentStockCuts, SkipMetadataUpload: false,
+		SourceStagingTimeout: time.Duration(cfg.Jobs.YoutubeSectionDownloadTimeoutSeconds) * time.Second,
 	}
 }

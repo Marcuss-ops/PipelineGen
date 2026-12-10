@@ -2,6 +2,7 @@ package veloxsocial
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -279,7 +280,8 @@ func TestResolveDestinationIDNamesTheMissingScope(t *testing.T) {
 	if !strings.Contains(err.Error(), catalogScope) {
 		t.Fatalf("error = %v, want the required scope named", err)
 	}
-	if !IsHTTPStatus(err, http.StatusForbidden) {
+	var httpErr *HTTPError
+	if !errors.As(err, &httpErr) || httpErr.StatusCode != http.StatusForbidden {
 		t.Fatalf("error = %v, want an HTTP 403 classification", err)
 	}
 }

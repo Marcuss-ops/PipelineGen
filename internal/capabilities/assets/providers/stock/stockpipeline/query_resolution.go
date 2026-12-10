@@ -281,7 +281,10 @@ func (s *Service) enrichDirectURLDurations(ctx context.Context, input *RunInput)
 		if url == "" {
 			continue
 		}
-		if input.SourceDurations[url] > 0 && strings.TrimSpace(input.SourceTitles[url]) != "" {
+		// With skip_unavailable_sources every direct URL is probed, even when
+		// the caller already supplied duration + title: the probe is the only
+		// pre-download chance to detect a geo-restricted source (ticket 03).
+		if !input.SkipUnavailableSources && input.SourceDurations[url] > 0 && strings.TrimSpace(input.SourceTitles[url]) != "" {
 			continue
 		}
 		if InferSourceProvider(url) != SourceProviderYouTube {
@@ -347,6 +350,7 @@ func (s *Service) enrichDirectURLDurations(ctx context.Context, input *RunInput)
 	close(jobs)
 	wg.Wait()
 
+	excluded := make(map[string]string)
 	for index, url := range targets {
 		if ctx.Err() != nil {
 			// The run is being cancelled: stop applying results, the planner
@@ -355,6 +359,14 @@ func (s *Service) enrichDirectURLDurations(ctx context.Context, input *RunInput)
 		}
 		result := results[index]
 		if result.err != nil {
+			if input.SkipUnavailableSources && core.IsRegionUnavailableError(result.err) {
+				excluded[url] = result.err.Error()
+				if s.log != nil {
+					s.log.Warn("stock: direct URL unavailable in this region — excluded by skip_unavailable_sources",
+						zap.String("source_url", url), zap.Error(result.err))
+				}
+				continue
+			}
 			if s.log != nil {
 				s.log.Warn("stock: direct URL duration probe failed — planner fallback applies",
 					zap.String("source_url", url), zap.Error(result.err))
@@ -386,6 +398,15 @@ func (s *Service) enrichDirectURLDurations(ctx context.Context, input *RunInput)
 		if s.log != nil {
 			s.log.Info("stock: enriched direct URL duration from provider metadata",
 				zap.String("source_url", url), zap.Float64("duration_sec", result.duration))
+		}
+	}
+	if len(excluded) > 0 {
+		input.DirectURLs = core.DropDirectURLs(input.DirectURLs, excluded)
+		input.ExcludedSources = excluded
+		if s.log != nil {
+			s.log.Warn("stock: skip_unavailable_sources excluded sources before planning",
+				zap.Int("excluded", len(excluded)),
+				zap.Int("remaining", len(input.DirectURLs)))
 		}
 	}
 }

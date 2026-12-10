@@ -20,6 +20,15 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 )
 
+// shortRunFingerprint trims a run fingerprint to the 12 hex chars used by
+// artifact filenames elsewhere (readable, still collision-resistant).
+func shortRunFingerprint(fp string) string {
+	if len(fp) > 12 {
+		return fp[:12]
+	}
+	return fp
+}
+
 // timestampGroupBuffer groups published chunks by their Drive leaf name.
 type timestampGroupBuffer struct {
 	leafName   string
@@ -90,10 +99,16 @@ func writeTimestampGroups(
 				core.ErrStockPublishArtifactFailed, group.leafName, metaIdemErr)
 		}
 		metaArtifactID := core.TimestampArtifactID(runner.RunFingerprint(), group.firstIndex, "metadata")
+		// The run-level metadata.json is the folder manifest. This per-group
+		// sidecar used to be a second file with the SAME name in the same
+		// folder (observed live: two metadata.json in one run, ticket 06).
+		// Stamp it with the run fingerprint so the two are distinguishable and
+		// a sibling run cannot collide with it either.
+		metaFilename := fmt.Sprintf("metadata_group__%s.json", shortRunFingerprint(runner.RunFingerprint()))
 		metaVA := finalization.VerifiedArtifact{
 			ArtifactID:         metaArtifactID,
 			Kind:               finalization.KindMetadata,
-			Filename:           "metadata.json",
+			Filename:           metaFilename,
 			MIMEType:           "application/json",
 			LocalPath:          metaPath,
 			SizeBytes:          metaSize,

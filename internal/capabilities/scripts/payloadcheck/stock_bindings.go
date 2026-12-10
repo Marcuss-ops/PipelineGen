@@ -7,36 +7,6 @@ import (
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
-// StockBindingErrors proves that an explicit stock binding can be resolved
-// against the payload's own segments.
-//
-// GenerationEnvelopeV2.Validate can only check the shape of stock_bindings.
-// The runtime resolves a binding by its IDENTITY (segment_id, then scene_id)
-// and, when the payload also declared an index, requires that index to agree
-// with the segment position. A payload that names the right segment and keeps
-// the index of a different one used to bind the middle of the script and leave
-// the epilogue without stock; the run then died at the final job with
-// "clip-only scene has no certified rendered clip" (2026-12-06, ticket 02).
-//
-// Only segment_id can be proven here: scene_id names a scene the generator
-// creates at runtime. An identity the payload declares but the segments do
-// not contain is a definite defect and is refused.
-func StockBindingErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
-	if env == nil {
-		return nil
-	}
-	var out []string
-	for i := range env.Items {
-		item := &env.Items[i]
-		ref := strings.TrimSpace(item.ID)
-		if ref == "" {
-			ref = fmt.Sprintf("items[%d]", i)
-		}
-		out = append(out, stockBindingErrors(item, ref)...)
-	}
-	return out
-}
-
 func stockBindingErrors(item *scriptpkg.GenerationItemV2, ref string) []string {
 	bindings := item.Output.StockBindings
 	if len(bindings) == 0 {

@@ -35,6 +35,74 @@ func (h *StockHandler) RegisterRoutes(r *gin.RouterGroup) {
 	h.log.Info("registering stock-pipeline routes")
 	r.POST("/run", h.Run)
 	r.POST("/search-and-run", h.SearchAndRun)
+	r.POST("/preflight", h.Preflight)
+}
+
+// preflightRequest is the JSON body for POST /api/stock-pipeline/preflight.
+type preflightRequest struct {
+	DirectURLs []string `json:"direct_urls"`
+}
+
+// Preflight probes direct source URLs BEFORE a job is queued and reports the
+// region-restricted ones (ticket 03). It returns 200 with the report even when
+// some sources are unavailable: the endpoint's job is to describe the sources,
+// not to reject the request. Malformed/insecure URLs still fail validation.
+func (h *StockHandler) Preflight(c *gin.Context) {
+	var req preflightRequest
+	decoder := json.NewDecoder(c.Request.Body)
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&req); err != nil {
+		c.JSON(http.StatusBadRequest, runResponse{
+			Status:    StatusError,
+			Error:     "invalid JSON payload: " + err.Error(),
+			ErrorCode: ErrCodeInvalidPayload,
+		})
+		return
+	}
+	if len(req.DirectURLs) == 0 {
+		c.JSON(http.StatusBadRequest, runResponse{
+			Status:    StatusError,
+			Error:     "direct_urls is required",
+			ErrorCode: ErrCodeInvalidPayload,
+		})
+		return
+	}
+	for _, u := range req.DirectURLs {
+		if !isValidURL(primitives.NewURL(u)) {
+			c.JSON(http.StatusBadRequest, runResponse{
+				Status:    StatusError,
+				Error:     "invalid or insecure direct_url: " + redactURL(u),
+				ErrorCode: ErrCodeInvalidURL,
+			})
+			return
+		}
+	}
+
+	sources := h.useCase.PreflightSources(c.Request.Context(), req.DirectURLs)
+	unavailable := make([]string, 0)
+	for _, source := range sources {
+		if !source.Available {
+			unavailable = append(unavailable, source.URL)
+		}
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"status":                "ok",
+		"sources":               sources,
+		"unavailable":           unavailable,
+		"unavailable_in_region": filterRegionUnavailable(sources),
+	})
+}
+
+// filterRegionUnavailable keeps the response shape useful for clients that
+// only care about country restrictions.
+func filterRegionUnavailable(sources []stockpipeline.SourcePreflightResult) []string {
+	out := make([]string, 0)
+	for _, source := range sources {
+		if source.UnavailableInRegion {
+			out = append(out, source.URL)
+		}
+	}
+	return out
 }
 
 // SearchAndRun handles POST /api/stock-pipeline/search-and-run.
@@ -331,6 +399,8 @@ func (h *StockHandler) Run(c *gin.Context) {
 		Metadata:                       req.Metadata,
 		Async:                          req.Async,
 		Persist:                        req.Persist,
+		AllowPartialSources:            req.AllowPartialSources,
+		SkipUnavailableSources:         req.SkipUnavailableSources,
 	}
 
 	jobID, err := h.useCase.Submit(c.Request.Context(), cmd, req.Async)

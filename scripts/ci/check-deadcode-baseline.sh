@@ -1,36 +1,36 @@
 #!/usr/bin/env bash
-# Fail-closed dead-code ratchet.
+# Fail-closed dead-code ratchet with a PER-SYMBOL baseline.
 #
-# The guard is the measured production unreachable count. It may only go DOWN:
-# after a successful sweep, lower MAX and update the frozen baseline in the
-# same change. Never raise it to make a red tree green.
+# The guard used to freeze one integer. That could not say WHICH functions were
+# new, and two opposite changes (one deletion, one addition) kept the total and
+# passed. The authority is now scripts/ci/deadcode-baseline.txt: one
+# `path<TAB>symbol` line per accepted entry. The count is a derived diagnostic
+# and a maximum, never the only gate.
 #
+# Rules:
+# - A new entry fails the guard and is printed by name.
+# - A entry that disappeared also fails: update the baseline in the SAME commit,
+#   otherwise the file drifts from the code.
+# - DEADCODE_BASELINE_WRITE=1 regenerates the file (only after a deliberate
+#   sweep). MAX may only go DOWN; never raise it to make a red tree green.
+#
+# History of the ratchet (each re-baseline is downward):
 # 2026-11-26 (P2-08): test-support packages are test oracles, not production
-# code. They are inventoried by the ticket and excluded from the production
-# guard; counting them made test helpers look like dead production functions.
-# The re-baseline is downward: 229 -> 219.
-#
-# 2026-11-27 (audit residue): sweep of the orphaned verbatimcheck package
-# (8 unreachable functions, zero importers) and two definition-only helpers.
-# The re-baseline is downward: 219 -> 214.
-#
-# 2026-12-05 (audit wave): the 230 reported in docs/tickets/audit-2026-12-05/03
-# included untracked work (`cmd/benchstage`, new observability files); the guard
-# counts TRACKED code only, and at the audit commit that number was 212. The
-# wave's sweeps (comment-only metadata registry accessors, the unused
-# meta-commentary helper) bring it to 211. Downward: 214 -> 211.
-#
-# An intermediate reading of 204 was a MEASUREMENT ARTEFACT, not a sweep: the
-# public_aliases merge produced an untracked file, and the seven test-only
-# helpers it declares were therefore invisible to the counter. They are test
-# oracles referenced from _test.go, so deleting them would break the suite; once
-# the merged file is tracked they count. Raise this only with a measured number
-# and a ticket that owns it.
+#   code; excluded from the guard. 229 -> 219.
+# 2026-11-27 (audit residue): orphaned verbatimcheck package (8 unreachable
+#   functions, zero importers) and two definition-only helpers. 219 -> 214.
+# 2026-12-05 (audit wave): tracked-only measurement was 212 at the commit that
+#   set 211; the wave's sweeps bring it to 211. 214 -> 211.
+# 2026-12-10 (waste-audit/16): the 15 documented offenders are removed and the
+#   backfill of migration 311 is wired into migrateAll, so 226 -> 211 again,
+#   now with a symbolic baseline instead of an integer.
 set -euo pipefail
 
 MAX=211
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
+
+BASELINE="$ROOT/scripts/ci/deadcode-baseline.txt"
 
 BIN="${DEADCODE_BIN:-}"
 if [[ -z "$BIN" ]]; then
@@ -47,7 +47,8 @@ fi
 
 OUT="$(mktemp)"
 ERR="$(mktemp)"
-trap 'rm -f "$OUT" "$ERR"' EXIT
+CURRENT="$(mktemp)"
+trap 'rm -f "$OUT" "$ERR" "$CURRENT"' EXIT
 
 # Production roots only. The excluded packages are explicitly test support:
 # PostgreSQL/SQLite test databases, shared test doubles and the mutation probe.
@@ -69,21 +70,52 @@ fi
 # does not set the baseline until it is staged. This keeps a shared worktree
 # from turning the guard red on code the sweep does not own.
 TOTAL="$(grep -c 'unreachable func' "$OUT" || true)"
-COUNT="$(awk 'NR==FNR { tracked[$0]=1; next }
+awk 'NR==FNR { tracked[$0]=1; next }
 	/unreachable func/ { p=$0; sub(/:.*/, "", p); if (p in tracked) print }' \
-	<(git ls-files -- '*.go') "$OUT" | wc -l)"
+	<(git ls-files -- '*.go') "$OUT" |
+	sed -E 's|^([^:]+):[0-9]+:[0-9]+: unreachable func: (.+)$|\1\t\2|' |
+	LC_ALL=C sort -u >"$CURRENT"
+COUNT="$(wc -l <"$CURRENT")"
 COUNT="$((COUNT + 0))"
 EXCLUDED=$((TOTAL - COUNT))
 if (( EXCLUDED > 0 )); then
 	echo "dead-code guard: $EXCLUDED untracked entries not counted (pending work)" >&2
 fi
-echo "dead-code guard: $COUNT unreachable production functions (max $MAX)"
 
-if (( COUNT > MAX )); then
-	echo "❌ dead-code regression: $COUNT > $MAX" >&2
-	echo "The first 20 new offenders:" >&2
-	grep 'unreachable func' "$OUT" | head -20 >&2
+if [[ "${DEADCODE_BASELINE_WRITE:-}" == "1" ]]; then
+	cp "$CURRENT" "$BASELINE"
+	echo "wrote scripts/ci/deadcode-baseline.txt ($COUNT entries)"
+	exit 0
+fi
+
+if [[ ! -f "$BASELINE" ]]; then
+	echo "dead-code guard: missing scripts/ci/deadcode-baseline.txt" >&2
+	echo "regenerate it after a deliberate sweep with: DEADCODE_BASELINE_WRITE=1 $0" >&2
+	exit 2
+fi
+
+# comm works on sorted input; the baseline is stored sorted with LC_ALL=C.
+NEW="$(comm -13 "$BASELINE" "$CURRENT")"
+GONE="$(comm -23 "$BASELINE" "$CURRENT")"
+
+if [[ -n "$NEW" ]]; then
+	echo "❌ dead-code regression: new unreachable production function(s)" >&2
+	printf '%s\n' "$NEW" | sed -n '1,20p' >&2
+	echo "The first 20 are shown. Remove the wrapper, wire the caller, or own the entry in the baseline." >&2
 	exit 1
 fi
 
+if [[ -n "$GONE" ]]; then
+	echo "❌ dead-code baseline is stale: measured entries that the baseline still lists" >&2
+	printf '%s\n' "$GONE" | sed -n '1,20p' >&2
+	echo "Update scripts/ci/deadcode-baseline.txt in the same change (DEADCODE_BASELINE_WRITE=1 after a deliberate sweep)." >&2
+	exit 1
+fi
+
+if (( COUNT > MAX )); then
+	echo "❌ dead-code regression: $COUNT > $MAX" >&2
+	exit 1
+fi
+
+echo "dead-code guard: $COUNT unreachable production functions, all in the frozen baseline (max $MAX)"
 echo "✅ dead-code guard passed"

@@ -21,7 +21,7 @@ func TestStockSegmentsUseFrameExactWindowsAndRepeatTheBoundRange(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	segments, nextFrame, err := finalJobAppendBaseSegments(base, 0, 20_000_000, nil, 0, 24, 1)
+	segments, nextFrame, err := finalJobAppendBaseSegmentsWithPhysical(base, 0, 20_000_000, nil, 0, 24, 1, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -56,7 +56,7 @@ func TestNonFrameAlignedStockWindowRepeatsInFrameExactChunks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	segments, nextFrame, err := finalJobAppendBaseSegments(base, 0, FinalJobFrameStartUS(1300, 24, 1), nil, 0, 24, 1)
+	segments, nextFrame, err := finalJobAppendBaseSegmentsWithPhysical(base, 0, FinalJobFrameStartUS(1300, 24, 1), nil, 0, 24, 1, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -98,7 +98,7 @@ func TestReportedGratteriDurationMismatchesAreReconciledBeforeHandoff(t *testing
 				t.Fatal(err)
 			}
 			endUS := FinalJobFrameStartUS(tc.timelineFrames, 24, 1)
-			segments, nextFrame, err := finalJobAppendBaseSegments(base, 0, endUS, nil, 0, 24, 1)
+			segments, nextFrame, err := finalJobAppendBaseSegmentsWithPhysical(base, 0, endUS, nil, 0, 24, 1, nil)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -136,7 +136,7 @@ func TestStockPlanShorterThanWindowIsTrimmedToFrameCount(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	segments, nextFrame, err := finalJobAppendBaseSegments(base, 0, 9_166_667, nil, 0, 24, 1)
+	segments, nextFrame, err := finalJobAppendBaseSegmentsWithPhysical(base, 0, 9_166_667, nil, 0, 24, 1, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -161,7 +161,7 @@ func TestStockWindowRecoversFrameFromFlooredMicrosecondDuration(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	segments, nextFrame, err := finalJobAppendBaseSegments(base, 0, FinalJobFrameStartUS(220, 24, 1), nil, 0, 24, 1)
+	segments, nextFrame, err := finalJobAppendBaseSegmentsWithPhysical(base, 0, FinalJobFrameStartUS(220, 24, 1), nil, 0, 24, 1, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -193,7 +193,7 @@ func TestStockPlanKeepsSubMillisecondSavedDuration(t *testing.T) {
 	if got, want := base[0].SourceDurationUS, int64(7_457_900); got != want {
 		t.Fatalf("source_duration_us = %d, want precise saved extent %d", got, want)
 	}
-	segments, _, err := finalJobAppendBaseSegments(base, 0, 5_000_000, nil, 0, 24, 1)
+	segments, _, err := finalJobAppendBaseSegmentsWithPhysical(base, 0, 5_000_000, nil, 0, 24, 1, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

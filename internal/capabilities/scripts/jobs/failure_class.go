@@ -82,6 +82,15 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 			return job.FailureDeterministic
 		}
 	case "PUBLISHING_DOCUMENTS_FAILED":
+		// r8 (2026-12-09): the Master answered HTTP 404 `job_not_found`
+		// ("job_id does not match any known creator forwarding") while the run
+		// was polling a job it had already accepted. The render was complete;
+		// only the remote identity was lost. Classifying it as `unknown` did
+		// not stop attempt 1/3 from becoming FAILED, and the operator paid a
+		// second full render. This is retryable with the SAME idempotency key.
+		if has("job_not_found", "does not match any known creator forwarding") {
+			return job.FailureRemoteNotFound
+		}
 		if has("cannot fit", "non-overlapping", "does not fit") {
 			// Writer window validation: the plan cannot be laid out. Detected
 			// after the render, but still deterministic.

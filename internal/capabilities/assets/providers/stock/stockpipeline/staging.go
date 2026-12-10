@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"time"
 )
 
 func (s *StockStager) downloadSource(ctx context.Context, cacheKey string, ref assetsports.SourceRef, req *SourceDownloadRequest) (*assetsports.StagedAsset, error) {
@@ -431,6 +432,7 @@ func (s *Service) StageSource(ctx context.Context, url string) (*StagedSource, e
 			PolicyVersion: "v1",
 		}),
 		CallerRef: "stock.StageSource",
+		Timeout:   s.sourceStagingTimeout(),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("stage source: prepare via acquisition.SourceStager: %w", err)
@@ -488,6 +490,7 @@ func (s *Service) stageSection(ctx context.Context, ref assetsports.SourceRef) (
 			PolicyVersion:   "v1",
 		}),
 		CallerRef: "stock.stageSection",
+		Timeout:   s.sourceStagingTimeout(),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("stage section: prepare via acquisition.SourceStager (%q section=%q): %w", ref.URL, ref.DownloadSection, err)
@@ -514,6 +517,32 @@ func (s *Service) stageSection(ctx context.Context, ref assetsports.SourceRef) (
 		SourceWindow: prepared.SourceWindow,
 	}, nil
 }
+
+// sourceStagingTimeout returns the operator-configured bound for ONE
+// acquisition Prepare call. Zero means "unset" and deliberately leaves the
+// acquisition stager's canonical default (10m) in place, so test/CLI services
+// keep their historical behaviour.
+func (s *Service) sourceStagingTimeout() time.Duration {
+	if s == nil || s.runtime == nil {
+		return 0
+	}
+	return s.runtime.SourceStagingTimeout
+}
+
+// warmBudget bounds one detached pre-claim warming pass. It tracks the
+// staging timeout (plus enough slack for the bounded worker waves) instead of
+// the old hardcoded 10 minutes, which cut off the same slow sources the
+// warmer exists to absorb.
+func (s *Service) warmBudget() time.Duration {
+	if timeout := s.sourceStagingTimeout(); timeout > 0 {
+		return timeout + 5*time.Minute
+	}
+	return 10 * time.Minute
+}
+
+// SourceWarmBudget exposes the detached pre-claim warming budget to the use
+// case without widening the SourceCacheWarmer port for every fake.
+func (s *Service) SourceWarmBudget() time.Duration { return s.warmBudget() }
 
 // statLocal delegates to s.localFS.Stat when the port is wired;
 // returns an error when the port is nil (PR-REFACTOR-P0-IO-BINDER).

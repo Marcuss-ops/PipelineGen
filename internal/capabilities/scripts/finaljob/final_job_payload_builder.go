@@ -3,14 +3,12 @@ package finaljob
 import (
 	"context"
 	"fmt"
-	"sort"
 	"strings"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	overlaystatus "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/overlaystatus"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
-	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
@@ -113,124 +111,6 @@ func cloneFinalJobAssetMap(asset map[string]any) map[string]any {
 		cloned[key] = value
 	}
 	return cloned
-}
-
-type finalJobPostClip struct {
-	asset      map[string]any
-	segmentID  string
-	sourceID   string
-	durationMS int64
-}
-
-// resolvePostSegmentClips resolves the requested timeline codas before the
-// scene is shortened. A coda keeps the canonical duration: the scene gives up
-// its last N milliseconds and the post clip occupies them, so final audio and
-// the global overlay clock never move.
-func (b *finalJobSceneBuilder) resolvePostSegmentClips(segmentID string) ([]finalJobPostClip, int64, error) {
-	var clips []finalJobPostClip
-	var totalMS int64
-	for _, post := range b.req.MediaPlan.PostSegments {
-		if strings.TrimSpace(post.SegmentID) != strings.TrimSpace(segmentID) {
-			continue
-		}
-		if len(post.Clips) == 0 {
-			return nil, 0, fmt.Errorf("final_job post_segments for scene %q has no clips", segmentID)
-		}
-		ordered := append([]mediadomain.VisualClip(nil), post.Clips...)
-		sort.SliceStable(ordered, func(i, j int) bool {
-			left, right := ordered[i].Position, ordered[j].Position
-			switch {
-			case left == nil && right == nil:
-				return false
-			case left == nil:
-				return false
-			case right == nil:
-				return true
-			default:
-				return *left < *right
-			}
-		})
-		for _, clip := range ordered {
-			assetID := strings.TrimSpace(clip.AssetID)
-			if assetID == "" {
-				return nil, 0, fmt.Errorf("final_job post_segments for scene %q contains a clip without asset_id", segmentID)
-			}
-			asset, err := resolveFinalJobFixedMediaAsset(b.ctx, b.resolver, b.result, segmentID, assetID, b.renderLanguage, clip.DurationMs)
-			if err != nil {
-				return nil, 0, fmt.Errorf("resolve post_segment clip %q for scene %q: %w", assetID, segmentID, err)
-			}
-			sourceMS := finalJobInt64(asset["duration_ms"])
-			if sourceMS <= 0 {
-				return nil, 0, fmt.Errorf("post_segment clip %q for scene %q has no certified duration", assetID, segmentID)
-			}
-			durationMS := clip.DurationMs
-			if durationMS <= 0 {
-				durationMS = sourceMS
-			}
-			if durationMS > sourceMS {
-				return nil, 0, fmt.Errorf("post_segment clip %q requests %dms but the source is %dms", assetID, durationMS, sourceMS)
-			}
-			startMS := clip.StartMs
-			if startMS < 0 || startMS+durationMS > sourceMS {
-				return nil, 0, fmt.Errorf("post_segment clip %q window [%d,%d] exceeds source duration %dms", assetID, startMS, startMS+durationMS, sourceMS)
-			}
-			// The cut window belongs to the placement, not to the asset. Writing
-			// duration_ms here used to shrink the shared map for every other use
-			// of the same SHA (last writer wins in the runtime ref map), which
-			// broke `source window ... exceeds saved file duration` (r4ab).
-			asset = cloneFinalJobAssetMap(asset)
-			asset["source_in_ms"] = startMS
-			asset["source_out_ms"] = startMS + durationMS
-			clips = append(clips, finalJobPostClip{asset: asset, segmentID: segmentID, sourceID: assetID, durationMS: durationMS})
-			totalMS += durationMS
-		}
-	}
-	return clips, totalMS, nil
-}
-
-func (b *finalJobSceneBuilder) appendPostSegmentClips(clips []finalJobPostClip) error {
-	for _, clip := range clips {
-		// Unrendered editorial clips already selected from Drive follow the same
-		// Master-owned source path as stock. Sending their certified Drive
-		// identity avoids downloading and fragmenting them in the Producer, and
-		// lets the Master certify the original source bytes before assembly.
-		_, hasLocalizedRender := CertifiedLocalizedRenderForClip(b.result, clip.segmentID, clip.sourceID, b.renderLanguage)
-		if stockResolver, ok := b.resolver.(FinalJobStockAssetResolver); ok && !hasLocalizedRender &&
-			!strings.HasPrefix(strings.ToLower(strings.TrimSpace(clip.sourceID)), "cliprender_") &&
-			len(clip.sourceID) >= 20 && len(clip.sourceID) < 64 {
-			runtimeAsset, err := stockResolver.ResolveFinalJobStockAsset(b.ctx, clip.sourceID)
-			if err != nil {
-				return fmt.Errorf("resolve post_segment Drive source %q: %w", clip.sourceID, err)
-			}
-			asset, err := runtimeAsset.Map()
-			if err != nil {
-				return fmt.Errorf("map post_segment Drive source %q: %w", clip.sourceID, err)
-			}
-			assetDurationMS := finalJobInt64(asset["duration_ms"])
-			startMS := finalJobInt64(clip.asset["source_in_ms"])
-			if startMS < 0 || startMS+clip.durationMS > assetDurationMS {
-				return fmt.Errorf("post_segment Drive source %q window [%d,%d] exceeds certified duration %dms", clip.sourceID, startMS, startMS+clip.durationMS, assetDurationMS)
-			}
-			asset["start_ms"] = startMS
-			sceneID := fmt.Sprintf("scene-%04d", b.clipOrdinal)
-			b.stockBoundWindowsMS[sceneID] = clip.durationMS
-			b.remoteScenes = append(b.remoteScenes, CompositeVideoScene(sceneID, b.clipOrdinal, "stock", asset, clip.durationMS, ""))
-			if err := appendFinalJobRuntimeAssetTyped(&b.runtimeAssets, b.seenRuntimeAssets, "stock", asset); err != nil {
-				return err
-			}
-			b.plannedDurationMS += clip.durationMS
-			b.clipOrdinal++
-			continue
-		}
-		b.remoteScenes = append(b.remoteScenes, CompositeVideoScene(
-			fmt.Sprintf("scene-%04d", b.clipOrdinal), b.clipOrdinal, "clip", clip.asset, clip.durationMS, ""))
-		if err := appendFinalJobRuntimeAssetTyped(&b.runtimeAssets, b.seenRuntimeAssets, "clip", clip.asset); err != nil {
-			return err
-		}
-		b.plannedDurationMS += clip.durationMS
-		b.clipOrdinal++
-	}
-	return nil
 }
 
 func (b *finalJobSceneBuilder) appendSegment(segment capabilityaudio.TimelineSegment) error {

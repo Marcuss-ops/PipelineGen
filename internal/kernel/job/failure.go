@@ -42,6 +42,12 @@ const (
 	// FailureProvider is a remote provider/render failure that may succeed on a
 	// later attempt.
 	FailureProvider FailureClass = "provider"
+	// FailureRemoteNotFound is a lost remote identity: the Master no longer
+	// knows the job id it had accepted (404 job_not_found after a restart or a
+	// lease expiry). The local render and artifact are intact, so a new attempt
+	// can reconcile the forwarding or resubmit with the SAME idempotency key.
+	// It is never a contract verdict on the payload.
+	FailureRemoteNotFound FailureClass = "remote_not_found"
 	// FailureDeadline is a cancellation or deadline (including a parent
 	// context that died), which may succeed when the contention is gone.
 	FailureDeadline FailureClass = "deadline"

@@ -40,6 +40,27 @@ type SourceCacheWarmer interface {
 	WarmSourceCache(ctx context.Context, urls []string) SourceWarmReport
 }
 
+// SourcePreflightProber is the OPTIONAL narrow surface for the pre-submit
+// source availability check (ticket 03). *Service satisfies it; test doubles
+// that only implement ServiceRunner degrade to "no preflight".
+type SourcePreflightProber interface {
+	PreflightSources(ctx context.Context, urls []string) []SourcePreflightResult
+}
+
+// PreflightSources forwards to the wired service when it supports probing.
+// A runner without the capability returns nil (the endpoint reports an empty
+// source list rather than inventing availability).
+func (u *StockUseCase) PreflightSources(ctx context.Context, urls []string) []SourcePreflightResult {
+	if u == nil {
+		return nil
+	}
+	prober, ok := u.service.(SourcePreflightProber)
+	if !ok || prober == nil {
+		return nil
+	}
+	return prober.PreflightSources(ctx, urls)
+}
+
 // StockUseCase centralises stock-pipeline submission. It owns the
 // decision of routing to the jobs service (async, the canonical path
 // from S1b/S1a) versus running synchronously (test fixtures and partial
@@ -145,6 +166,10 @@ func (u *StockUseCase) Submit(ctx context.Context, cmd *StockCommand, async bool
 	return "", nil
 }
 
+// preClaimSourceWarmBudget is the fallback budget for one detached warming
+// pass when the runner does not expose a configured staging timeout.
+const preClaimSourceWarmBudget = 10 * time.Minute
+
 // warmDirectSourcesBeforeClaim launches a best-effort warming pass for the
 // job's direct source URLs, detached from the caller's request context (a
 // returned HTTP response must not cancel it) and bounded by
@@ -160,7 +185,13 @@ func (u *StockUseCase) warmDirectSourcesBeforeClaim(ctx context.Context, jobID s
 		return
 	}
 
-	warmCtx, cancel := background.DetachWithTimeout(ctx, "stock-preclaim-source-warm", preClaimSourceWarmBudget)
+	budget := preClaimSourceWarmBudget
+	if budgeter, ok := u.service.(interface{ SourceWarmBudget() time.Duration }); ok {
+		if configured := budgeter.SourceWarmBudget(); configured > 0 {
+			budget = configured
+		}
+	}
+	warmCtx, cancel := background.DetachWithTimeout(ctx, "stock-preclaim-source-warm", budget)
 	concurrent.SafeGo("stock-preclaim-source-warm", func() {
 		defer cancel()
 		report := warmer.WarmSourceCache(warmCtx, directURLs)

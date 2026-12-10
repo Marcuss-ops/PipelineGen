@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/core"
+	stocknaming "github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/naming"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/publish"
 	"go.uber.org/zap"
 
@@ -236,7 +237,7 @@ func prepareClipPublication(clip *asset.Asset, plan core.ClipPlan, clipIdx int, 
 	segmentCount := segmentCounts[leafName] + 1
 	segmentCounts[leafName] = segmentCount
 
-	segmentFilename := fmt.Sprintf("clip_%03d.mp4", segmentCount)
+	segmentFilename := stocknaming.ClipSegmentFilename(segmentCount, plan.SourceVideoID, plan.SourceID)
 	clipVA := finalization.VerifiedArtifact{
 		ArtifactID:         plan.OutputLogicalID,
 		Kind:               finalization.KindVideo,

@@ -86,13 +86,14 @@ if [[ -x "$NVM_NODE_DIR/node" && ":$PATH:" != *":$NVM_NODE_DIR:"* ]]; then
 fi
 
 # yt-dlp resolves its ffmpeg subprocess from PATH (it does not consume the
-# application's FFMPEG_PATH setting). Honor that same configured binary here
-# so section downloads and the local cutter do not silently use different
-# ffmpeg builds. In this deployment /usr/bin/ffmpeg is the stable distro build;
-# /usr/local/bin/ffmpeg 7.0.2 segfaulted on YouTube HLS section cuts.
-if [[ -n "${FFMPEG_PATH:-}" && "$FFMPEG_PATH" == */* ]]; then
-  FFMPEG_BIN_DIR="${FFMPEG_PATH%/*}"
-  if [[ -x "$FFMPEG_PATH" && "$PATH" != "$FFMPEG_BIN_DIR:"* ]]; then
+# application's FFMPEG_PATH setting). YTDLP_FFMPEG_PATH names the build for
+# THIS consumer: /usr/bin/ffmpeg is the stable distro build, while
+# /usr/local/bin/ffmpeg 7.0.2 (the Go/Rust cutter build) segfaults on YouTube
+# HLS section cuts. The split is deliberate (ticket 05).
+YTDLP_FFMPEG="${YTDLP_FFMPEG_PATH:-${FFMPEG_PATH:-}}"
+if [[ -n "$YTDLP_FFMPEG" && "$YTDLP_FFMPEG" == */* ]]; then
+  FFMPEG_BIN_DIR="${YTDLP_FFMPEG%/*}"
+  if [[ -x "$YTDLP_FFMPEG" && "$PATH" != "$FFMPEG_BIN_DIR:"* ]]; then
     export PATH="$FFMPEG_BIN_DIR:$PATH"
   fi
 fi

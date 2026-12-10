@@ -81,7 +81,7 @@ func TestSoundEffectFingerprintChanges(t *testing.T) {
 	plain.Normalize()
 	withSFX := &RenderRequest{SourceAssetID: "clip:source"}
 	withSFX.Normalize()
-	withSFX.Audio.SoundEffects = []SoundEffectSpec{{AssetID: IndexedSoundEffectPool()[0], AtMS: 200, DurationMS: 300}}
+	withSFX.Audio.SoundEffects = []SoundEffectSpec{{AssetID: indexedSoundEffectPool[0], AtMS: 200, DurationMS: 300}}
 
 	a, err := plain.Fingerprint()
 	if err != nil {

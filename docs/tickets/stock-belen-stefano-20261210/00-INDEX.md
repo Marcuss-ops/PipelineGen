@@ -60,12 +60,12 @@ Comandi usati: `GET /api/drive/files?folder_id=…`,
 
 | # | Priorità | Problema | Stato |
 |---|---|---|---|
-| [01](01-una-sorgente-lenta-uccide-il-run.md) | P1 | Una sorgente lenta fa fallire l'intero run e butta 7/8 download | APERTO |
-| [02](02-download-integrale-e-doppio-nonostante-sections-only.md) | P1 | `sections_only` scarica l'intero sorgente, due volte in parallelo | APERTO |
-| [03](03-sorgente-geo-bloccata-senza-preflight.md) | P2 | Sorgente geo-bloccata: nessun preflight, il run muore al download | APERTO |
-| [04](04-guardia-versione-ytdlp-inutilizzabile.md) | P2 | Guardia versione `yt-dlp`: blocca la CLI, non copre il servizio | APERTO |
-| [05](05-ffmpeg-configurato-che-segfaulta.md) | P2 | `FFMPEG_PATH` del servizio punta al build che segfaulta | CHIUSO |
-| [06](06-collisioni-nomi-clip-e-metadata-non-pubblicato.md) | P2 | Nomi `clip_NNN.mp4` duplicati tra run e metadata non pubblicato | APERTO |
+| [01](01-una-sorgente-lenta-uccide-il-run.md) | P1 | Una sorgente lenta fa fallire l'intero run e butta 7/8 download | **FIXED** (codice+test) |
+| [02](02-download-integrale-e-doppio-nonostante-sections-only.md) | P1 | `sections_only` scarica l'intero sorgente, due volte in parallelo | **FIXED** (codice+test+live) |
+| [03](03-sorgente-geo-bloccata-senza-preflight.md) | P2 | Sorgente geo-bloccata: nessun preflight, il run muore al download | **FIXED** (endpoint+skip+test+live) |
+| [04](04-guardia-versione-ytdlp-inutilizzabile.md) | P2 | Guardia versione `yt-dlp`: blocca la CLI, non copre il servizio | **FIXED** (wrapper+nightly+live) |
+| [05](05-ffmpeg-configurato-che-segfaulta.md) | P2 | `FFMPEG_PATH` del servizio punta al build che segfaulta | **FIXED** (split+live) |
+| [06](06-collisioni-nomi-clip-e-metadata-non-pubblicato.md) | P2 | Nomi `clip_NNN.mp4` duplicati tra run e metadata non pubblicato | **FIXED** (nomi+metadata+live) |
 
 ## 4. Cosa non è un problema
 
@@ -77,3 +77,25 @@ Comandi usati: `GET /api/drive/files?folder_id=…`,
 - `persist: true` in modalità async non è il flag dei media_assets (quello vale
   solo in sync): le righe di catalogo sono state scritte comunque dal commit
   canonico. Verificato: 15/15 clip presenti e indicizzate.
+
+## 5. Chiusura dei ticket (2026-12-10)
+
+Tutti e sei i ticket hanno una sezione "Chiusura" con codice, test e prova
+live. Verifiche eseguite:
+
+- `go test ./internal/capabilities/assets/providers/stock/stockpipeline/ingest/...`
+- `go test ./internal/capabilities/assets/providers/stock/stockpipeline/naming/...`
+- `go test ./internal/capabilities/assets/stock/...`
+- `go test ./internal/platform/downloader/ -run 'TestDownloadWithSourceWindow'`
+- `go test ./internal/capabilities/assets/providers/stock/stockpipeline/...`
+  (tutti i package, inclusi `core`, `extract`, `plan` e `ingest`)
+- `go test ./internal/capabilities/jobs/... ./internal/platform/sqlite/...`
+- job live `job_1796891417009399122_4b8ed884` → `SUCCEEDED`, cartella
+  scratch `1yLU0QimugtOzGPzIqqqVlmBkry6Qtg5q`.
+
+Nota sul ciclo di import: i test di `stockpipeline`, `core` ed `extract`
+importano `internal/capabilities/assets`, che rientra nel package via
+`sqlite → stocksourcecache`. Le porte della cache sorgenti sono state estratte
+nel package leaf `stockpipeline/sourcecacheport` (alias nel package radice),
+quindi il ciclo è scomparso e i test girano nei package reali, non più in
+modalità file-isolata.

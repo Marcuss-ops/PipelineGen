@@ -18,7 +18,7 @@ func TestFinalJobClipTailSingleFrameOverrunStaysOnePlacement(t *testing.T) {
 		SourceInUS: 0, SourceDurationUS: 5_000_000,
 		SourceLocked: false, AssetID: "clip", SHA256: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
 	}}
-	segments, nextFrame, err := finalJobAppendBaseSegments(base, 0, endUS, nil, 0, fpsNum, fpsDen)
+	segments, nextFrame, err := finalJobAppendBaseSegmentsWithPhysical(base, 0, endUS, nil, 0, fpsNum, fpsDen, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

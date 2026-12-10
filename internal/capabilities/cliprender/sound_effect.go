@@ -35,14 +35,6 @@ var indexedSoundEffectPool = []string{
 	"1P1CbjRkOjPXxZR9reAwijtP-W9wXY5kC", // whoosh jump swish
 }
 
-// IndexedSoundEffectPool returns a copy of the random-pick pool. Exported for
-// tests and documentation tooling; callers cannot mutate the package pool.
-func IndexedSoundEffectPool() []string {
-	out := make([]string, len(indexedSoundEffectPool))
-	copy(out, indexedSoundEffectPool)
-	return out
-}
-
 // resolveSoundEffectRandom picks a pool entry deterministically from the
 // request identity: the same source, cue index and cue parameters always
 // select the same asset, so the request fingerprint (and therefore the cache

@@ -80,13 +80,13 @@ func TestUsableSubtitleSourceInWindowRejectsCuesOutsideTheRenderedWindow(t *test
 	if !UsableSubtitleSource(source, cues) {
 		t.Fatal("the track itself is a valid source: the defect is the window")
 	}
-	if UsableSubtitleSourceInWindow(source, cues, 0, 6917) {
+	if UsableSubtitleSource(source, cues) && UsableCuesWithinWindow(cues, 0, 6917) {
 		t.Fatal("a 6.9 s window with no cue inside it cannot be captioned")
 	}
-	if !UsableSubtitleSourceInWindow(source, cues, 18000, 24000) {
+	if !(UsableSubtitleSource(source, cues) && UsableCuesWithinWindow(cues, 18000, 24000)) {
 		t.Fatal("the same cues are usable for the window that contains them")
 	}
-	if !UsableSubtitleSourceInWindow(source, cues, 0, 0) {
+	if !(UsableSubtitleSource(source, cues) && UsableCuesWithinWindow(cues, 0, 0)) {
 		t.Fatal("an unknown window must not fail the check")
 	}
 }

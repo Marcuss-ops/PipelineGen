@@ -27,7 +27,7 @@ func TestCanonicalVideoProfileRevisionIsPinned(t *testing.T) {
 // certified. Every source-facing gate asks this registry, so a typo or a
 // driver-specific hash cannot enter one gate and miss another.
 func TestCertifiedVideoIdentitiesAreClosedAndPaired(t *testing.T) {
-	identities := CertifiedVideoBitstreamIdentities()
+	identities := certifiedVideoIdentities[:]
 	if len(identities) != 2 {
 		t.Fatalf("certified identities = %d, want the canonical and NVENC lanes", len(identities))
 	}

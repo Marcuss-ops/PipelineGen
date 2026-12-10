@@ -5,8 +5,8 @@ import "testing"
 func TestQuarantinedMotionsAreNotAutomaticallySelectable(t *testing.T) {
 	registry := Canonical()
 	for _, motion := range []string{"image_border_draw_in", "image_corner_bloom", "image_neon_trace"} {
-		if VulkanSupported(motion) {
-			t.Fatalf("%s is quarantined but reported supported", motion)
+		if reason, unsupported := VulkanUnsupported(motion); !unsupported {
+			t.Fatalf("%s is quarantined but reported supported (reason=%q)", motion, reason)
 		}
 		if registry.AutomaticallySelectable(motion) {
 			t.Fatalf("%s is automatically selectable despite the Vulkan quarantine", motion)

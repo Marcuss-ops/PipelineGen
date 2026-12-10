@@ -327,3 +327,51 @@ func youtubeVideoIDContractChecks() error {
 	}
 	return nil
 }
+
+// TestDownloadWithSourceWindow_SingleBlockColdDoesNotFetchFullSource pins the
+// stock staging contract behind ticket 02: a single contiguous 60s window with
+// a COLD mirror must take the network section path (one window-sized fetch)
+// and must not populate the full-source mirror.
+func TestDownloadWithSourceWindow_SingleBlockColdDoesNotFetchFullSource(t *testing.T) {
+	mirrorRoot := filepath.Join(t.TempDir(), "mirror")
+	t.Setenv(EnvYTDLPMirrorRoot, mirrorRoot)
+	t.Setenv(EnvYTDLPMirrorSections, "")
+	workDir := t.TempDir()
+	d := newMirrorTestDownloader(t, workDir)
+	countFile := filepath.Join(workDir, "count")
+	t.Setenv("FAKE_YTDLP_COUNT", countFile)
+	outputTemplate := filepath.Join(workDir, "stage.partial.%(ext)s")
+
+	window, err := d.DownloadWithSourceWindow(context.Background(), &DownloadRequest{
+		URL:                 "https://www.youtube.com/watch?v=singleBlock1",
+		OutputPath:          outputTemplate,
+		DownloadSections:    []string{"*00:17:07.000-00:18:07.000"},
+		ReturnSourceWindows: true,
+		VideoBlockCount:     1,
+		MergeFormat:         "mp4",
+	})
+	if err != nil {
+		t.Fatalf("DownloadWithSourceWindow: %v", err)
+	}
+	if window != nil {
+		t.Fatalf("cold single-block request returned a mirror SourceWindow; want the section path")
+	}
+	path, err := ResolveDownloadedSegmentPath(outputTemplate)
+	if err != nil {
+		t.Fatal(err)
+	}
+	info, err := os.Stat(path)
+	if err != nil || info.Size() == 0 {
+		t.Fatalf("section output missing/empty: %v", err)
+	}
+	if got := downloadCount(t, countFile); got != 1 {
+		t.Fatalf("network fetches = %d, want exactly 1 (the requested window)", got)
+	}
+	entries, err := os.ReadDir(mirrorRoot)
+	if err != nil && !os.IsNotExist(err) {
+		t.Fatal(err)
+	}
+	if len(entries) != 0 {
+		t.Fatalf("mirror root gained %d entries; a cold single-block request must not fetch the full source", len(entries))
+	}
+}

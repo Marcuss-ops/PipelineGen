@@ -63,29 +63,6 @@ func TestPersonImageSourceIdentityAllowsGenericFilenameForVisualVerification(t *
 	}
 }
 
-func TestTrustedEncyclopediaIdentityRequiresCanonicalSourceEvidence(t *testing.T) {
-	wrong := scriptpkg.SegmentAssetCandidate{
-		Provider: "internet_images", RetrievalProvider: "wikimedia_commons",
-		SourceURL:     "https://upload.wikimedia.org/wikipedia/commons/2/27/Hillary_Clinton_official_Secretary_of_State_portrait_crop.jpg",
-		SourcePageURL: "https://commons.wikimedia.org/wiki/File:Hillary_Clinton_official_Secretary_of_State_portrait_crop.jpg",
-	}
-	if isTrustedEncyclopediaImageCandidate(wrong, "Ilary Blasi") {
-		t.Fatal("trusted Wikimedia provenance bypassed the canonical identity mismatch")
-	}
-	matching := scriptpkg.SegmentAssetCandidate{
-		Provider: "internet_images", RetrievalProvider: "wikimedia_commons",
-		SourceURL:     "https://upload.wikimedia.org/wikipedia/commons/portrait.jpg",
-		SourcePageURL: "https://en.wikipedia.org/wiki/Ilary_Blasi",
-	}
-	if !isTrustedEncyclopediaImageCandidate(matching, "Ilary Blasi") {
-		t.Fatal("matching encyclopedia identity should remain eligible for the trusted-source path")
-	}
-	matching.SourcePageURL = ""
-	if isTrustedEncyclopediaImageCandidate(matching, "Ilary Blasi") {
-		t.Fatal("generic Wikimedia filename without a matching source page bypassed visual verification")
-	}
-}
-
 func TestEntityImageCatalogAcceptsCachedGenericFilenameWithVisualVerdict(t *testing.T) {
 	repo := newIntegrationEntityImageCatalog()
 	identity, err := entitycatalog.CanonicalizePersonName("Angela Taccia")

@@ -40,14 +40,6 @@ var certifiedVideoIdentities = [...]VideoBitstreamIdentity{
 	},
 }
 
-// CertifiedVideoBitstreamIdentities returns a copy of the closed identity set.
-// The copy keeps a caller from mutating the authority.
-func CertifiedVideoBitstreamIdentities() []VideoBitstreamIdentity {
-	out := make([]VideoBitstreamIdentity, len(certifiedVideoIdentities))
-	copy(out, certifiedVideoIdentities[:])
-	return out
-}
-
 // CertifiedVideoIdentityFor resolves an avcC hash to its certified lane.
 // Surrounding whitespace and hex case are ignored because the hash crosses
 // ffprobe JSON, SQL and certificates; anything not in the set is rejected.

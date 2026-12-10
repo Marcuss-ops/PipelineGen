@@ -118,6 +118,8 @@ func (s *Service) HandleJob(ctx context.Context, queuedJob *appjobs.Job, tools *
 		FolderName:                     payload.FolderName,
 		DriveFolderID:                  payload.DriveFolderID,
 		FolderID:                       payload.FolderID,
+		AllowPartialSources:            payload.AllowPartialSources,
+		SkipUnavailableSources:         payload.SkipUnavailableSources,
 		FinalizationLease:              extractLease(queuedJob),
 	}
 	// Runtime-level opt-out: the production wiring suppresses the Drive

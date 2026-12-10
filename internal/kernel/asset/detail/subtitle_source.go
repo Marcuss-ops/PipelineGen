@@ -131,14 +131,3 @@ func CuesWithinWindow(cues []TimedCue, startMS, endMS int64) []TimedCue {
 func UsableCuesWithinWindow(cues []TimedCue, startMS, endMS int64) bool {
 	return len(CuesWithinWindow(cues, startMS, endMS)) > 0
 }
-
-// UsableSubtitleSourceInWindow is UsableSubtitleSource plus the window rule. It
-// is the predicate the preflight and the render lane must share when the media
-// window is known: the same track and cues that are usable for a 50 s clip are
-// not usable for the 6 s window that a narration beat renders.
-func UsableSubtitleSourceInWindow(track *TextTrack, cues []TimedCue, startMS, endMS int64) bool {
-	if !UsableSubtitleSource(track, cues) {
-		return false
-	}
-	return UsableCuesWithinWindow(cues, startMS, endMS)
-}

@@ -224,10 +224,30 @@ check_chronon_render_binary() {
 
 # Category 6: Tools
 check_ffmpeg() {
-    command -v ffmpeg >/dev/null 2>&1 && ffmpeg -version >/dev/null 2>&1
+    local bin="${FFMPEG_PATH:-ffmpeg}"
+    command -v "$bin" >/dev/null 2>&1 || return 1
+    "$bin" -version >/dev/null 2>&1 || return 1
+    # Ticket 05: the cut-muxing consumer is yt-dlp, not the Go/Rust cutter.
+    # Refuse the 7.0.2-static build ONLY for that consumer; it is the canonical
+    # cutter build but segfaults (SIGSEGV, exit -11) on HLS section cuts.
+    local ytdlp_ffmpeg="${YTDLP_FFMPEG_PATH:-}"
+    if [[ -n "$ytdlp_ffmpeg" ]] && "$ytdlp_ffmpeg" -version 2>/dev/null | head -n1 | grep -q '7\.0\.2-static'; then
+        echo "  yt-dlp's ffmpeg (YTDLP_FFMPEG_PATH=$ytdlp_ffmpeg) is the 7.0.2-static build that segfaults on section cuts; use /usr/bin/ffmpeg" >&2
+        return 1
+    fi
 }
 check_ytdlp() {
-    command -v yt-dlp >/dev/null 2>&1 && yt-dlp --version >/dev/null 2>&1
+    # Ticket 04: validate the CONFIGURED binary (the wrapper in production),
+    # not whichever bare yt-dlp PATH happens to expose.
+    local bin="${YTDLP_PATH:-yt-dlp}"
+    local min="${PIPELINEGEN_YTDLP_MIN_VERSION:-2026.12.08}"
+    command -v "$bin" >/dev/null 2>&1 || return 1
+    local ver
+    ver="$("$bin" --version 2>/dev/null)" || return 1
+    [[ -n "$ver" ]] || return 1
+    local oldest
+    oldest="$(printf '%s\n%s\n' "$min" "$ver" | sort -V | head -n1)"
+    [[ "$oldest" == "$min" ]]
 }
 
 # ── Run matrix ─────────────────────────────────────────────────────────────

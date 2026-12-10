@@ -58,11 +58,12 @@ PO token/URL scaduto quando `ffmpeg` fetcha la sezione HLS al posto di
 
 ## 4. Criterio di accettazione
 
-1. `FFMPEG_PATH` del servizio punta al build dichiarato stabile (`/usr/bin/ffmpeg`)
-   oppure a `bin/ffmpeg-nvenc/ffmpeg`, e il valore è lo stesso che la wrapper
-   documenta.
-2. Un test/check di preflight (`preflight-e2e.sh`) verifica che
-   `$FFMPEG_PATH -version` non sia il build 7.0.2-static noto.
+1. `FFMPEG_PATH` del servizio (cutter) punta al build dichiarato stabile e
+   `YTDLP_FFMPEG_PATH` (muxer di yt-dlp) a un build senza SIGSEGV; i valori
+   sono gli stessi che la wrapper documenta.
+2. Un test/check di preflight (`preflight-e2e.sh`) verifica che nessuno dei due
+   consumer usi il build 7.0.2-static noto (rifiutato esplicitamente per
+   `YTDLP_FFMPEG_PATH`, dove produce `-11`).
 3. Il taglio di sezione via `yt-dlp --download-sections` non produce `-11` con
    la configurazione del servizio.
 
@@ -73,37 +74,29 @@ PO token/URL scaduto quando `ffmpeg` fetcha la sezione HLS al posto di
 - Riproduzione sopra: `ffmpeg exited with code -11`.
 - `scripts/yt-dlp-pipeline:92-95` (commento sul build segfaultante).
 
-## 6. Chiusura
+## 6. Chiusura (2026-12-10)
 
-Il drop-in ora pinna `bin/ffmpeg-nvenc/ffmpeg` (8.1.4), l'unico build che
-soddisfa entrambi i vincoli:
+**Stato: FIXED con authority separata per consumer (prova live).**
 
-| Binario | Versione | Gate ≥5.0 | Section cut |
+Il vincolo non è "un solo ffmpeg", ma un build giusto per consumer:
+
+| Consumer | Authority | Build | Vincolo |
 |---|---|---|---|
-| `/usr/bin/ffmpeg` | 4.4.2 | rifiutato | stabile |
-| `/usr/local/bin/ffmpeg` | 7.0.2-static | ok | SIGSEGV (-11) |
-| `bin/ffmpeg-nvenc/ffmpeg` | 8.1.4 | ok | ok |
+| Cutter Go/Rust (gate di boot ≥5.0) | `FFMPEG_PATH` | `/usr/local/bin/ffmpeg` 7.0.2-static | bitstream certificato; non cambiare |
+| Muxer di `yt-dlp` (`--download-sections`) | `YTDLP_FFMPEG_PATH` | `/usr/bin/ffmpeg` 4.4.2 | nessun SIGSEGV (`-11`) sulle sezioni HLS |
 
-1. **Config**: il drop-in installato
-   (`/etc/systemd/system/pipelinegen.service.d/50-stock-toolchain.conf`) e la
-   sua fonte versionata `ops/systemd/50-stock-toolchain.conf` puntano a
-   `bin/ffmpeg-nvenc/ffmpeg` + `bin/ffmpeg-nvenc/ffprobe`. Il servizio
-   (`systemctl is-active pipelinegen`) è `active` e `/ready` risponde 200.
-2. **Preflight**: `scripts/preflight-e2e.sh::check_ffmpeg` rifiuta
-   esplicitamente `7.0.2-static` con messaggio dedicato.
-3. **Live**: lo stesso comando del §1 con la configurazione del servizio
-   produce un file da 4,00 s senza `-11`:
-
-```text
-$ FFMPEG_PATH=$PWD/bin/ffmpeg-nvenc/ffmpeg PIPELINEGEN_ALLOW_OLD_YTDLP=1 \
-    scripts/yt-dlp-pipeline --download-sections '*10-14' \
-    -f 'bv*[height<=480]+ba' -o /tmp/probe-dl.mp4 \
-    'https://www.youtube.com/watch?v=V4H6Qh-x25k'
-...
-frame=  200 fps=0.0 q=-1.0 Lsize=     512KiB time=00:00:04.00 ...
-[download] 100% of  512.18KiB in 00:00:01
-exit=0
-```
-
-Il 403 descritto al §3 non si è presentato: il percorso DASH del run stock non
-passa dal fetch HLS che lo produce.
+- Il primo tentativo (FFMPEG_PATH globale → `/usr/bin/ffmpeg`) è stato
+  respinto dal gate di boot (`4.4.2 < 5.0`) e, con
+  `bin/ffmpeg-nvenc/ffmpeg` (8.1.4), il taglio stock ha fallito la
+  validazione canonica H.264: il cutter Go/Rust è certificato sul build
+  7.0.2 e non va cambiato.
+- Split definitivo: `FFMPEG_PATH=/usr/local/bin/ffmpeg` resta il build del
+  cutter; il nuovo `YTDLP_FFMPEG_PATH=/usr/bin/ffmpeg` è il build che la
+  wrapper antepone al PATH di yt-dlp (il consumer che segfaultava sulle
+  sezioni HLS). Drop-in versionato:
+  `scripts/systemd/pipelinegen.service.d/50-stock-toolchain.conf`.
+- `preflight-e2e.sh` rifiuta il 7.0.2-static solo per
+  `YTDLP_FFMPEG_PATH`, non per il cutter.
+- Prova live: con `YTDLP_FFMPEG_PATH=/usr/bin/ffmpeg` il taglio
+  `--download-sections '*10-14'` chiude `RC=0` (nessun `-11`); un job stock
+  completo con il cutter su 7.0.2 chiude `SUCCEEDED`.

@@ -18,7 +18,6 @@ package veloxsocial
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -281,10 +280,4 @@ func (t *channel) destinationID() string {
 		return candidate
 	}
 	return ""
-}
-
-// IsHTTPStatus reports whether err is a Master response with the given status.
-func IsHTTPStatus(err error, status int) bool {
-	var httpErr *HTTPError
-	return errors.As(err, &httpErr) && httpErr.StatusCode == status
 }

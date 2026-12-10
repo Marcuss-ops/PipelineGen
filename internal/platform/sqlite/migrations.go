@@ -1,12 +1,16 @@
 package sqlite
 
 import (
+	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
 
 	"go.uber.org/zap"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/stocksourcecache"
 )
 
 // schemaMigrationsTable is the DDL for the migration tracking table.
@@ -168,6 +172,21 @@ func migrateAll(db queryable, log *zap.Logger, targetDir, targetDB string) error
 		appliedCount++
 		if isBaselineMigrationFile(m) {
 			state.baselineAppliedNow = true
+		}
+	}
+
+	// Migration 311 adds content_sha256, but the epoch-dependent backfill lives
+	// in Go: an old table has file_hash, a 269-era one has legacy_file_md5 and a
+	// 282-era one already has content_sha256. The SQL file cannot name one of
+	// them without failing on the others, and the ledger skips 311 on every DB
+	// that already applied it. Run the idempotent repair on every cache-plane
+	// migration so the rows are actually recovered, not just the column added.
+	if targetDB == "cache" {
+		// A caller that migrates only up to a pre-311 version (the 278 fixtures)
+		// legitimately has the table without content_sha256 yet: the column is
+		// what 311 adds. That state is not a failed backfill; anything else is.
+		if err := stocksourcecache.RepairStockSourceCacheSchema(context.Background(), db); err != nil && !errors.Is(err, stocksourcecache.ErrSchemaStale) {
+			return fmt.Errorf("storage: repair stock_source_cache after migrations: %w", err)
 		}
 	}
 

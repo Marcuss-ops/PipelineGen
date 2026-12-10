@@ -103,6 +103,14 @@ func (StockStageSourcesStep) Run(ctx context.Context, runner core.StepRunner) (e
 	if state.SourceErrors == nil {
 		state.SourceErrors = make(map[string]string)
 	}
+	// skip_unavailable_sources removed these URLs before planning (ticket 03).
+	// Keep them in the result's source_errors map so the operator sees WHICH
+	// sources were excluded and why, even though they never reached staging.
+	if in := runner.RunInput(); in != nil {
+		for sourceID, reason := range in.ExcludedSources {
+			state.SourceErrors[sourceID] = "excluded (skip_unavailable_sources): " + reason
+		}
+	}
 
 	// Phase 1 (July 2026): REMOVED defer Cleanup from this step.
 	// The staged source MUST survive for the entire orchestrator run
@@ -151,6 +159,23 @@ func (StockStageSourcesStep) Run(ctx context.Context, runner core.StepRunner) (e
 	// graceful degradation, allowing a 10-video request with one usable
 	// video to publish successfully while silently dropping the other nine.
 	if len(staged) < len(uniqueSources) {
+		// Best-effort mode (ticket 01): keep the sources that staged and drop
+		// the plans of the failed ones, so a single slow/restricted source
+		// cannot discard the clips already paid for by its siblings. The
+		// dropped clips stay visible in the run result through Counts and
+		// SourceErrors; default behaviour is still all-or-nothing.
+		if runner.RunInput() != nil && runner.RunInput().AllowPartialSources {
+			dropped := len(state.Plan)
+			state.Plan = dropPlansForFailedSources(state.Plan, stageFailures)
+			if runner.Log() != nil {
+				runner.Log().Warn("orchestrator: stock.stage_sources: PARTIAL run — publishing staged sources only",
+					zap.Int("staged_sources", len(staged)),
+					zap.Int("requested_sources", len(uniqueSources)),
+					zap.Int("dropped_clips", dropped-len(state.Plan)),
+					zap.String("failed_sources", formatSourceErrors(state.SourceErrors)))
+			}
+			return nil
+		}
 		return fmt.Errorf("%w: staged=%d requested=%d failed_sources=%s", core.ErrStockStageSourcesIncomplete, len(staged), len(uniqueSources), formatSourceErrors(state.SourceErrors))
 	}
 
@@ -346,6 +371,25 @@ func formatSourceErrors(sourceErrors map[string]string) string {
 		parts = append(parts, key+": "+sourceErrors[key])
 	}
 	return strings.Join(parts, "; ")
+}
+
+// dropPlansForFailedSources removes the clip plans that reference a source the
+// staging fan-out could not materialise. It is the partition behind
+// allow_partial_sources: the surviving plans are byte-identical to the
+// all-sources-success case, in the same order, so downstream cut/publish keep
+// their deterministic ordering.
+func dropPlansForFailedSources(plans []core.ClipPlan, failures map[string]string) []core.ClipPlan {
+	if len(failures) == 0 || len(plans) == 0 {
+		return plans
+	}
+	kept := make([]core.ClipPlan, 0, len(plans))
+	for _, plan := range plans {
+		if _, failed := failures[plan.SourceID]; failed {
+			continue
+		}
+		kept = append(kept, plan)
+	}
+	return kept
 }
 
 func countUniquePlanSources(plans []core.ClipPlan) int {

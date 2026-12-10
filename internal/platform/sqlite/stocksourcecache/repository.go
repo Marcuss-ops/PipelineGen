@@ -7,7 +7,7 @@
 // download section + merge format + force keyframes).
 //
 // godlike/06 SSOT: this file is the SOLE concrete implementation of
-// the stockpipeline.SourceCacheReader + SourceCacheWriter ports.
+// the sourcecacheport.Reader + Writer ports.
 // Composition root (wire_stock_pipeline.go) injects the repository
 // into the StockStager via WithSourceCache.
 //
@@ -21,7 +21,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/sourcecacheport"
 )
 
 // Repository is the SQLite-backed source cache store.
@@ -31,19 +31,17 @@ type Repository struct {
 }
 
 // Compile-time structural conformance pins: *Repository satisfies
-// both stockpipeline.SourceCacheReader and SourceCacheWriter. Drift
-// in either interface or the adapter is caught at compile time so a
-// future refactor cannot silently break the typed-port contract.
+// both sourcecacheport.Reader and Writer. Drift in either interface or the
+// adapter is caught at compile time so a future refactor cannot silently
+// break the typed-port contract.
 //
-// Inverse-direction rationale (godelike/06 SSO): repository.go
-// lives in infrastructure and imports stockpipeline only because
-// the typed ports are declared in the application package. The pin
-// has no cycle risk because stockpipeline reaches the Repository
-// only via the structural interface fields (Reader/Writer) — there
-// is no concrete reference back to the SQLite adapter.
+// The ports are declared in a leaf package on purpose: importing the
+// stockpipeline root package here would close a test-only import cycle
+// (stockpipeline tests → capabilities/assets → … → sqlite → this package →
+// stockpipeline).
 var (
-	_ stockpipeline.SourceCacheReader = (*Repository)(nil)
-	_ stockpipeline.SourceCacheWriter = (*Repository)(nil)
+	_ sourcecacheport.Reader = (*Repository)(nil)
+	_ sourcecacheport.Writer = (*Repository)(nil)
 )
 
 // NewRepository constructs the cache repository. db must be non-nil.
@@ -103,13 +101,13 @@ func (r *Repository) CheckSchema(ctx context.Context) error {
 
 // GetByCacheKey returns the active cache entry for the given key.
 // Returns (nil, nil) when no active entry exists (cache miss).
-func (r *Repository) GetByCacheKey(ctx context.Context, cacheKey string) (*stockpipeline.SourceCacheEntry, error) {
+func (r *Repository) GetByCacheKey(ctx context.Context, cacheKey string) (*sourcecacheport.Entry, error) {
 	const q = `SELECT cache_key, provider, external_id, source_url, local_path,
 	           file_size, content_sha256, download_section, merge_format, force_keyframes
 	           FROM stock_source_cache
 	           WHERE cache_key = ? AND state = 'active'`
 
-	var e stockpipeline.SourceCacheEntry
+	var e sourcecacheport.Entry
 	var forceKeyframes int
 	err := r.db.QueryRowContext(ctx, q, cacheKey).Scan(
 		&e.CacheKey, &e.Provider, &e.ExternalID, &e.SourceURL,
@@ -129,7 +127,7 @@ func (r *Repository) GetByCacheKey(ctx context.Context, cacheKey string) (*stock
 // Upsert inserts or replaces a cache entry. When an entry with the
 // same cache_key exists, it is updated with the new values and state
 // is reset to 'active'.
-func (r *Repository) Upsert(ctx context.Context, entry *stockpipeline.SourceCacheEntry) error {
+func (r *Repository) Upsert(ctx context.Context, entry *sourcecacheport.Entry) error {
 	const q = `INSERT INTO stock_source_cache
 	           (cache_key, provider, external_id, source_url, local_path,
 	            file_size, content_sha256, download_section, merge_format,

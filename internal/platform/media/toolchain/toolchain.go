@@ -198,11 +198,3 @@ func Current() Info {
 	defer currentMu.RUnlock()
 	return current
 }
-
-// SetCurrentForTest installs a deterministic snapshot for health tests. It is
-// exported only because transport tests live in another package.
-func SetCurrentForTest(info Info) {
-	currentMu.Lock()
-	current = info
-	currentMu.Unlock()
-}

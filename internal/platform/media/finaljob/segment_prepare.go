@@ -571,26 +571,6 @@ func (p *SegmentPreparer) finishFragment(
 	return prepared
 }
 
-// finalJobSourceShortfall is how many tail frames a window asks for that the
-// source cannot supply. It is zero for a window fully inside the source, which
-// is the normal case; only a boundary window is padded, and only by its deficit.
-// Without a census the source length is unknown, so the historical full-length
-// tail is kept rather than cutting the plan's frame cap.
-func finalJobSourceShortfall(census finalJobSourceCensus, ok bool, request segment.VideoSegmentRequest) int64 {
-	if !ok {
-		return request.FrameCount
-	}
-	startFrame := (request.SourceInUS*finalJobSegmentFPS + 500_000) / 1_000_000
-	available := census.frames - startFrame
-	if available < 0 {
-		available = 0
-	}
-	if available >= request.FrameCount {
-		return 0
-	}
-	return request.FrameCount - available
-}
-
 var _ segment.VideoSegmentPreparer = (*SegmentPreparer)(nil)
 
 // --- per-source census: one probe per content identity ---

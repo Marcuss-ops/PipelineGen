@@ -23,6 +23,7 @@ package stockpipeline
 
 import (
 	"context"
+	"time"
 
 	"go.uber.org/zap"
 
@@ -67,6 +68,13 @@ type RuntimeConfig struct {
 	// is what CLI and test callers get.
 	MaxConcurrentDownloads int
 	MaxConcurrentCuts      int
+	// SourceStagingTimeout bounds ONE acquisition Prepare call for a stock
+	// source (whole-video stage or single-section stage). Zero keeps the
+	// acquisition stager's canonical 10-minute default. The composition root
+	// supplies jobs.youtube_section_download_timeout_seconds, which is the
+	// same operator knob the YouTube section lane uses; a 54-minute interview
+	// needs far more than the old hardcoded 10 minutes (ticket 01).
+	SourceStagingTimeout time.Duration
 }
 
 // StorageDeps groups the canonical media write surface.

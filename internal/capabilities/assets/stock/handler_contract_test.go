@@ -78,8 +78,8 @@ func TestStockHandler_RoutesRegistered(t *testing.T) {
 	_, router := newStockHandler(nil, "job-1")
 
 	routes := router.Routes()
-	if len(routes) != 2 {
-		t.Fatalf("expected 2 routes, got %d: %+v", len(routes), routes)
+	if len(routes) != 3 {
+		t.Fatalf("expected 3 routes, got %d: %+v", len(routes), routes)
 	}
 	registered := map[string]bool{}
 	for _, route := range routes {
@@ -88,8 +88,8 @@ func TestStockHandler_RoutesRegistered(t *testing.T) {
 		}
 		registered[route.Path] = true
 	}
-	if !registered["/run"] || !registered["/search-and-run"] {
-		t.Errorf("expected POST /run and POST /search-and-run, got %+v", registered)
+	if !registered["/run"] || !registered["/search-and-run"] || !registered["/preflight"] {
+		t.Errorf("expected POST /run, /search-and-run and /preflight, got %+v", registered)
 	}
 }
 

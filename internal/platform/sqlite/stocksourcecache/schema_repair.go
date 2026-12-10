@@ -16,7 +16,16 @@ import (
 // two, so the epoch is resolved from PRAGMA table_info here.
 //
 // It is idempotent: running it twice leaves valid hashes untouched.
-func RepairStockSourceCacheSchema(ctx context.Context, db *sql.DB) error {
+//
+// schemaDB is the subset of *sql.DB / *sql.Tx the repair needs. The migration
+// runner passes its own queryable handle so the backfill runs in production,
+// not only in the test that used to call this function by hand.
+type schemaDB interface {
+	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
+	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
+}
+
+func RepairStockSourceCacheSchema(ctx context.Context, db schemaDB) error {
 	if db == nil {
 		return fmt.Errorf("stocksourcecache.RepairStockSourceCacheSchema: nil db")
 	}
@@ -63,7 +72,7 @@ func RepairStockSourceCacheSchema(ctx context.Context, db *sql.DB) error {
 	return nil
 }
 
-func stockSourceColumns(ctx context.Context, db *sql.DB) (map[string]bool, error) {
+func stockSourceColumns(ctx context.Context, db schemaDB) (map[string]bool, error) {
 	rows, err := db.QueryContext(ctx, `PRAGMA table_info(stock_source_cache)`)
 	if err != nil {
 		if strings.Contains(err.Error(), "no such table") {

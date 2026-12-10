@@ -65,7 +65,13 @@ AUTH_BIN="${VELOX_AUTH_BIN:-$ROOT/scripts/with-velox-auth}"
 [[ "$MIN_FREE_PERCENT" =~ ^[0-9]+$ ]] && (( MIN_FREE_PERCENT <= 100 )) || { echo "VELOX_MIN_FREE_PERCENT non valido: $MIN_FREE_PERCENT" >&2; exit 2; }
 [[ "$REQUIRED_STAGING_BYTES" =~ ^[0-9]+$ ]] || { echo "VELOX_REQUIRED_STAGING_BYTES non valido: $REQUIRED_STAGING_BYTES" >&2; exit 2; }
 [[ "$WAIT_DRIVE_PUBLISHED" == "0" || "$WAIT_DRIVE_PUBLISHED" == "1" ]] || { echo "VELOX_WAIT_DRIVE_PUBLISHED deve essere 0 o 1" >&2; exit 2; }
-[[ "$AWAIT_DELIVERY" == "0" || "$AWAIT_DELIVERY" == "1" ]] || { echo "VELOX_AWAIT_DELIVERY deve essere 0 o 1" >&2; exit 2; }
+[[ "$AWAIT_DELIVERY" == "0" || "$AWAIT_DELIVERY" == "1" ]] || {
+  echo "VELOX_AWAIT_DELIVERY deve essere 0 o 1" >&2; exit 2;
+}
+# The polling loop runs inside the auth wrapper's child shell; without the
+# export the success branch referenced an unset variable under `set -u` and
+# killed the summary after a job that had already delivered (r9b/r10).
+export AWAIT_DELIVERY
 
 # drift_is_documentation_only reports whether the running revision is an
 # ancestor of the checkout and the only paths between the two are docs, job

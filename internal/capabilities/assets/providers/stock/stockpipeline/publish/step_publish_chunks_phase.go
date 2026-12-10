@@ -279,10 +279,14 @@ func publishChunkPhase(
 					core.ErrStockPublishArtifactFailed, i, clipMetaIdemErr)
 			}
 			clipMetaArtifactID := core.ChunkArtifactID(fp, i) + ":metadata"
+			// Per-chunk metadata must not collide with the run-level
+			// metadata.json nor with a sibling chunk's sidecar: the Drive
+			// display name is what the folder shows (ticket 06).
+			clipMetaFilename := fmt.Sprintf("metadata_clip_%03d.json", i)
 			clipMetaVA := finalization.VerifiedArtifact{
 				ArtifactID:         clipMetaArtifactID,
 				Kind:               finalization.KindMetadata,
-				Filename:           "metadata.json",
+				Filename:           clipMetaFilename,
 				MIMEType:           "application/json",
 				LocalPath:          clipMetaPath,
 				SizeBytes:          clipMetaSize,

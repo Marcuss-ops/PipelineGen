@@ -522,10 +522,6 @@ func finalJobComposePlanSegments(base []FinalJobBaseSegment, overlays []FinalJob
 	return segments, nil
 }
 
-func finalJobAppendBaseSegments(base []FinalJobBaseSegment, startUS, endUS int64, segments []FinalJobPlanSegment, nextFrame, fpsNum, fpsDen int64) ([]FinalJobPlanSegment, int64, error) {
-	return finalJobAppendBaseSegmentsWithPhysical(base, startUS, endUS, segments, nextFrame, fpsNum, fpsDen, nil)
-}
-
 func finalJobAppendBaseSegmentsWithPhysical(base []FinalJobBaseSegment, startUS, endUS int64, segments []FinalJobPlanSegment, nextFrame, fpsNum, fpsDen int64, physical map[string]finalJobPhysicalExtent) ([]FinalJobPlanSegment, int64, error) {
 	if endUS <= startUS {
 		return segments, nextFrame, nil

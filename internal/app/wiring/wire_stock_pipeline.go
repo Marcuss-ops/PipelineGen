@@ -319,6 +319,13 @@ func ytdlpStockFetch(ytdlp *downloader.YTDLPDownloader) infacq.FetchFn {
 			dlReq.DownloadSections = []string{req.Source.DownloadSection}
 			dlReq.ForceKeyframes = req.Source.ForceKeyframes
 			dlReq.ReturnSourceWindows = true
+			// A stock Prepare carries exactly ONE contiguous window per source
+			// (stock.extract_clips cuts the individual clips locally). Declaring
+			// it as a single-block request keeps a COLD mirror from fetching
+			// the whole 54-minute interview just to cut 60 seconds out of it:
+			// the network path downloads the window, while a WARM mirror entry
+			// is still reused with zero network (ticket 02).
+			dlReq.VideoBlockCount = 1
 		}
 		if req.Source.MergeFormat != "" {
 			dlReq.MergeFormat = req.Source.MergeFormat

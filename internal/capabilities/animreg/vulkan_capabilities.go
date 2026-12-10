@@ -52,12 +52,6 @@ func VulkanUnsupported(id string) (reason string, unsupported bool) {
 	return reason, unsupported
 }
 
-// VulkanSupported reports whether the motion may reach a Vulkan render.
-func VulkanSupported(id string) bool {
-	_, unsupported := VulkanUnsupported(id)
-	return !unsupported
-}
-
 // FilterVulkanSupported removes quarantined motions from a pool and returns
 // the reason for each exclusion. Order is preserved; duplicates are kept (the
 // caller owns pool semantics).

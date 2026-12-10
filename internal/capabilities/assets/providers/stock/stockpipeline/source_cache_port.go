@@ -22,48 +22,31 @@ import (
 	"fmt"
 	"io"
 	"strings"
-	"time"
 
 	"go.uber.org/zap"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/acquisition"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/ingest"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/sourcecacheport"
 	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 )
 
 // SourceCacheReader abstracts the read side of the source download cache.
 // Concrete: stocksourcecache.Repository.
-type SourceCacheReader interface {
-	// GetByCacheKey returns the active cache entry for the given key.
-	// Returns (nil, nil) on cache miss.
-	GetByCacheKey(ctx context.Context, cacheKey string) (*SourceCacheEntry, error)
-}
+//
+// The port is declared in the leaf sourcecacheport package (and aliased here)
+// so the SQLite adapter does not need to import this package, which would
+// create a test-only import cycle through capabilities/assets → sqlite.
+type SourceCacheReader = sourcecacheport.Reader
 
 // SourceCacheWriter abstracts the write side of the source download cache.
 // Concrete: stocksourcecache.Repository.
-type SourceCacheWriter interface {
-	// Upsert inserts or replaces a cache entry.
-	Upsert(ctx context.Context, entry *SourceCacheEntry) error
-	// Invalidate marks a cache entry as invalid (e.g., file missing).
-	Invalidate(ctx context.Context, cacheKey string) error
-}
+type SourceCacheWriter = sourcecacheport.Writer
 
 // SourceCacheEntry is the application-layer DTO for a cached source
-// download. It mirrors stocksourcecache.CacheEntry but lives in the
-// application package so the stockpipeline package does not import
-// infrastructure.
-type SourceCacheEntry struct {
-	CacheKey        string
-	Provider        string
-	ExternalID      string
-	SourceURL       string
-	LocalPath       string
-	FileSize        int64
-	ContentSHA256   string
-	DownloadSection string
-	MergeFormat     string
-	ForceKeyframes  bool
-}
+// download. It mirrors the stocksourcecache row but has no infrastructure
+// dependency.
+type SourceCacheEntry = sourcecacheport.Entry
 
 // validateCacheHit checks that a cached file still exists on disk and
 // has a non-zero size. Returns nil on valid hit, error on invalid.
@@ -194,12 +177,6 @@ func copyFileToPath(srcPath, dstPath string, fs LocalFSPort) error {
 // independent from the in-run staging/extract parallelism
 // (RuntimeConfig.MaxConcurrentJobs).
 const maxSourceWarmWorkers = 3
-
-// preClaimSourceWarmBudget bounds one warming pass. It matches the canonical
-// acquisition per-call download default (10 minutes) so a slow source is not
-// cut off mid-download by the warmer; the pass runs detached from the HTTP
-// request that triggered it, so this never extends a response's lifetime.
-const preClaimSourceWarmBudget = 10 * time.Minute
 
 // warmPolicyVersion stamps the warming SourceRef so the acquisition stager
 // resolves a deterministic stage id + cleanup token. What makes the later
@@ -362,6 +339,7 @@ func (s *Service) warmOneSource(ctx context.Context, stager acquisition.SourceSt
 		Source:         ref,
 		IdempotencyKey: "stock.warm." + acquisition.DeriveIdempotencyKey(ref),
 		CallerRef:      "stock.warmSourceCache",
+		Timeout:        s.sourceStagingTimeout(),
 	})
 	if err != nil {
 		if s.log != nil {

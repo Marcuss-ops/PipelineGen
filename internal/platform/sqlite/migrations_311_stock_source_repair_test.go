@@ -26,11 +26,6 @@ func runStockSourceRepair(t *testing.T, dbPath string) {
 	if err := RunMigrationsOnDB(dbPath, nil, dir, "cache"); err != nil {
 		t.Fatalf("run repair migration: %v", err)
 	}
-	db := openMigrationTestDB(t, dbPath)
-	defer func() { _ = db.Close() }()
-	if err := stocksourcecache.RepairStockSourceCacheSchema(t.Context(), db); err != nil {
-		t.Fatalf("backfill repair: %v", err)
-	}
 }
 
 func stockSourceColumns(t *testing.T, db *sql.DB) map[string]bool {

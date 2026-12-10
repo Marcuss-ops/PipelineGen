@@ -65,14 +65,6 @@ func Acquire(path string) (*Lock, error) {
 	return &Lock{file: file, path: path}, nil
 }
 
-// Path is the file this lock is held on.
-func (l *Lock) Path() string {
-	if l == nil {
-		return ""
-	}
-	return l.path
-}
-
 // Close releases the lock. It is safe to call on a nil Lock.
 func (l *Lock) Close() error {
 	if l == nil || l.file == nil {
