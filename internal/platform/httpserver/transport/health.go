@@ -81,7 +81,12 @@ type HealthHandler struct {
 	// the 2026-11-22 drift (3 admitted vs 2 executed) is visible without
 	// reading systemd units or the worker config.
 	gpuAdmission func() GPUAdmissionStatus
-	tempRoot     string
+	// rendererEpoch publishes the renderer identity that participates in the
+	// clip.render fingerprint (kernel/renderinfo). A renderer upgrade changes
+	// it, which is exactly what invalidates cached artifacts; exposing it on
+	// /health makes that epoch visible without grepping the startup log.
+	rendererEpoch func() string
+	tempRoot      string
 }
 
 // NewHealthHandler constructs the handler. Both deps are required;
@@ -128,6 +133,12 @@ func (h *HealthHandler) SetRenderCacheStatus(fn func() rendercacheinfo.Status) {
 // ready payload unchanged for fixtures that construct the handler directly.
 func (h *HealthHandler) SetGPUAdmission(fn func() GPUAdmissionStatus) {
 	h.gpuAdmission = fn
+}
+
+// SetRendererEpoch installs the renderer epoch accessor (kernel/renderinfo).
+// nil omits the field, keeping the payload shape stable for direct fixtures.
+func (h *HealthHandler) SetRendererEpoch(fn func() string) {
+	h.rendererEpoch = fn
 }
 
 // SetFinalJobHandoff installs the process-local final-job wiring accessor. nil
@@ -186,6 +197,7 @@ func (h *HealthHandler) Health(c *gin.Context) {
 		if status := h.renderCacheStatus(); status != nil {
 			unwired["render_cache"] = status
 		}
+		h.addRendererEpoch(unwired)
 		c.JSON(http.StatusServiceUnavailable, unwired)
 		return
 	}
@@ -247,7 +259,20 @@ func (h *HealthHandler) healthPayload(resp systemhealth.HealthResponse) gin.H {
 	if status := h.renderCacheStatus(); status != nil {
 		payload["render_cache"] = status
 	}
+	h.addRendererEpoch(payload)
 	return payload
+}
+
+// addRendererEpoch attaches the renderer identity on every /health shape. The
+// field is omitted when the accessor is unwired, so direct handler fixtures
+// keep their historical document.
+func (h *HealthHandler) addRendererEpoch(payload gin.H) {
+	if h.rendererEpoch == nil {
+		return
+	}
+	if epoch := strings.TrimSpace(h.rendererEpoch()); epoch != "" {
+		payload["renderer_epoch"] = epoch
+	}
 }
 
 func (h *HealthHandler) addTempInfo(payload gin.H) {

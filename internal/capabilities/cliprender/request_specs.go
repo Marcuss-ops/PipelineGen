@@ -279,6 +279,14 @@ type ExecutionSpec struct {
 	// a payload replay — never a silent downgrade and never a GPU render that
 	// can only fail.
 	RequireZeroCopy bool `json:"require_zero_copy,omitempty"`
+	// Force bypasses the deterministic render cache and the destination-
+	// independent reuse for THIS submission: a new child job is enqueued and a
+	// fresh artifact is rendered even when an identical certified one exists.
+	// It is a cache-bypass control, not render identity: it is deliberately
+	// absent from the fingerprint (two submissions of the same pixels remain
+	// one identity), and the job result records force_render=true so the
+	// bypass is auditable instead of invisible.
+	Force bool `json:"force,omitempty"`
 }
 
 // OverlayRefSpec carries the artifact lineage of the overlay the final video

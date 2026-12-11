@@ -231,6 +231,18 @@ func chrononAttemptMetadata(sc *ChrononSidecar, opts ChrononMetricsPublishOption
 	if sc.FastPathReusedFrames != nil {
 		meta["fast_path_reused_frames"] = *sc.FastPathReusedFrames
 	}
+	// Native rounded-mask coverage (ticket 10). The job document answers
+	// "was the mask applied on device?" without reading the logs; a nonzero
+	// fallback/failure counter is the alarm condition.
+	if sc.MaskNativeAppliedFrames != nil {
+		meta["mask_native_applied_frames"] = *sc.MaskNativeAppliedFrames
+	}
+	if sc.MaskCPUFallbackFrames != nil {
+		meta["mask_cpu_fallback_frames"] = *sc.MaskCPUFallbackFrames
+	}
+	if sc.MaskNativeFailedFrames != nil {
+		meta["mask_native_failed_frames"] = *sc.MaskNativeFailedFrames
+	}
 	if len(meta) == 0 {
 		return "{}"
 	}

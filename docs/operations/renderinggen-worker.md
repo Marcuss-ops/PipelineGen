@@ -76,3 +76,58 @@ journalctl -u renderinggen-worker.service | grep -i 'chronon report telemetry'
 # per-render backend init must NOT reappear in the metrics
 #   chronon_job_backend_init_ms ~ 0  (ipc)   vs   490-570 ms (cli)
 ```
+
+## Native rounded-mask observability (ticket 10, 2026-12-10)
+
+A `clip.render` with `output.source_frame.clip_radius_px` masks the decoded
+surface **on the device** (`mask_rounded_rect_surface`: analytic coverage +
+`matte`, no readback). That path is visible without touching the daemons:
+
+- one log line per process, always on:
+  `[mask-native] applied on device: WxH mask=N radius=… feather=… (first frame=F)`;
+- three counters in the frame-timing sidecar `summary` and in the job metadata:
+  `mask_native_applied_frames`, `mask_native_failed_frames`,
+  `mask_cpu_fallback_frames`.
+
+A non-zero `mask_native_failed_frames` (or any `mask_cpu_fallback_frames` on the
+native lane) is the alarm: the mask fell back to the CPU contract. Under
+`require_gpu_native` the same condition fails the job instead.
+
+> `CHRONON3D_NATIVE_SURFACE_PROMOTION_DIAG=1` is a **diagnostic** switch, not a
+> logging switch: it enables the per-frame success line AND a per-frame
+> promotion readback (~33 MB/frame, ~6.4 GB of PCIe traffic on an 8 s clip).
+> Use it only on a scratch render, never on a production job. The always-on
+> one-shot line above does not read anything back.
+
+## Renderer epoch and forced re-render (ticket 11, 2026-12-10)
+
+The deterministic render cache is keyed by the request fingerprint, which now
+folds in the **renderer epoch**:
+
+```
+epoch = lowering + "+abi:" + backend_abi + "+sha256:" + CHRONON3D_BUILD_SHA256
+```
+
+- The deployment exports `CHRONON3D_BUILD_SHA256` (sha256 of the installed
+  `chronon3d_cli`). Every renderer upgrade then changes the fingerprint, so the
+  same payload renders again instead of returning the pre-fix artifact.
+- When the variable is absent the epoch is the lowering version alone: the
+  historical digest stays valid and no cache entry is invalidated. Set it at
+  deploy time; an empty value is a deliberate "unversioned" state.
+- The running epoch is published on `/health` as `renderer_epoch` (and
+  `renderer.binary_sha256` is the PipelineGen binary, not Chronon — do not
+  confuse the two).
+
+To force one submission regardless of the cache:
+
+```json
+{ "execution": { "force": true } }
+```
+
+The request skips both reuse paths (handler cache, worker cache, and the
+destination-independent `tryRenderReuse`), gets a correlation scoped as
+`cliprender:<fp>:force:<nonce>`, and the job result declares
+`force_render: true` / `render_reused: false`. The nonce comes from
+`X-Request-ID` (or `Idempotency-Key`) when supplied, so a retried forced POST
+still converges on one child; without either header it is random and the
+submission is explicitly non-idempotent.

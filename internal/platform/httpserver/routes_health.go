@@ -10,6 +10,7 @@ import (
 	systemhealth "github.com/Marcuss-ops/PipelineGen/internal/capabilities/system/health"
 	"go.uber.org/zap"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/renderinfo"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/buildinfo"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver/transport"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/toolchain"
@@ -61,6 +62,10 @@ func (r *Router) registerHealthRoutes(engine *gin.Engine, log *zap.Logger) *tran
 	// the script render runtime, so the health surface reflects the SAME cache
 	// instance the enqueuer uses instead of a re-derived guess.
 	healthHandler.SetRenderCacheStatus(rendercacheinfo.Current)
+	// Renderer epoch: the identity folded into the clip.render fingerprint. A
+	// renderer upgrade changes it and invalidates cached artifacts; /health is
+	// where an operator confirms which epoch the running process addresses.
+	healthHandler.SetRendererEpoch(renderinfo.Epoch)
 	healthHandler.SetGPUAdmission(gpuAdmissionSnapshot)
 	// Final-job wiring is composition-time state; publishing it on /ready lets
 	// a canary reject a process that cannot dispatch final_job=true requests.

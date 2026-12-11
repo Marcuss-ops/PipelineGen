@@ -91,6 +91,10 @@ func registerClipRender(registry *module.Registry, log *zap.Logger, cfg *config.
 		DestinationFolderResolverWired: deliveryMode != config.ClipRenderDeliveryObjectStore,
 		Logger:                         log,
 		ModuleOpts:                     nil,
+		// The deployment records the installed Chronon digest here; the
+		// capability folds it into the render fingerprint, so a renderer
+		// upgrade is a new identity instead of a stale cache hit (ticket 11).
+		RendererBuildSHA256: strings.TrimSpace(os.Getenv("CHRONON3D_BUILD_SHA256")),
 	})
 	if err != nil {
 		return fmt.Errorf("registerClipRender: cliprender.Build: %w", err)

@@ -1,12 +1,15 @@
 package cliprender
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
@@ -214,9 +217,16 @@ func (h *Handler) Render(c *gin.Context) {
 		return
 	}
 
+	// force is a cache-bypass control (ticket 11): it is NOT part of the
+	// fingerprint, so the pixels keep one identity, but this submission skips
+	// both cache read paths and gets a correlation scoped out of the cached
+	// child. The scope is derived from the caller's request id when present, so
+	// a retried forced submission still addresses one child.
+	forceRender := req.Execution != nil && req.Execution.Force
+
 	// Deterministic cache fast path: identical semantics → same bytes
 	// without touching the GPU. Served synchronously in milliseconds.
-	if h.renderCache != nil {
+	if h.renderCache != nil && !forceRender {
 		rec, cacheErr := h.renderCache.Get(c.Request.Context(), fp)
 		logCacheLookupFailure(h.log, "handler", fp, cacheErr)
 		if cacheErr == nil && rec != nil && !cacheInputMatches(c.Request.Context(), h.inputRevisions, &req, rec) {
@@ -252,9 +262,14 @@ func (h *Handler) Render(c *gin.Context) {
 		}
 	}
 
+	correlationID := "cliprender:" + fp
+	if forceRender {
+		correlationID += ":force:" + forceRequestNonce(c)
+	}
+
 	enqueued, err := h.jobsSvc.Enqueue(c.Request.Context(), &job.EnqueueRequest{
 		Type:          TypeClipRender,
-		CorrelationID: "cliprender:" + fp,
+		CorrelationID: correlationID,
 		Payload:       &req,
 		Scheduling:    &job.SchedulingDescriptor{JobType: TypeClipRender, ResourceClass: SchedulingResourceClass, ExecutionLane: ExecutionLaneSubmit},
 	})
@@ -268,6 +283,8 @@ func (h *Handler) Render(c *gin.Context) {
 
 	h.log.Info("clip.render enqueued",
 		zap.String("job_id", enqueued.ID),
+		zap.Bool("force_render", forceRender),
+		zap.String("correlation_id", correlationID),
 		zap.String("source_asset_id", req.SourceAssetID),
 		zap.String("background_mode", req.Background.Mode),
 		zap.Bool("watermark", req.Watermark.Enabled),
@@ -279,4 +296,25 @@ func (h *Handler) Render(c *gin.Context) {
 		JobID:  enqueued.ID,
 		Status: enqueuedStatus(enqueued),
 	})
+}
+
+// forceRequestNonce scopes a forced submission out of the cached child. It
+// prefers the caller's request id (X-Request-ID, then Idempotency-Key) so a
+// retried forced POST still converges on one job; without either header a
+// random nonce makes the submit explicitly non-idempotent, which is the only
+// honest reading of "render it again" with no retry identity.
+func forceRequestNonce(c *gin.Context) string {
+	if c == nil {
+		return "anonymous"
+	}
+	for _, header := range []string{"X-Request-ID", "Idempotency-Key"} {
+		if value := strings.TrimSpace(c.GetHeader(header)); value != "" {
+			return value
+		}
+	}
+	var buf [16]byte
+	if _, err := rand.Read(buf[:]); err == nil {
+		return hex.EncodeToString(buf[:])
+	}
+	return fmt.Sprintf("ts-%d", time.Now().UnixNano())
 }

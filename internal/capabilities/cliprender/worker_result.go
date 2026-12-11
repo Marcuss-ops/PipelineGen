@@ -31,6 +31,13 @@ func renderedResult(j *job.Job, req *RenderRequest, prepared *Prepared, plan Cli
 	applyRenderedOutcome(result, outcome)
 	applyRenderedOverlay(result, req, plan)
 	applyRenderedPublication(result, published)
+	// A forced render bypassed both cache read paths, so the result declares
+	// it: an operator reading the job can tell a fresh render from a cached
+	// one without diffing artifacts (ticket 11 acceptance 2).
+	if req != nil && req.Execution != nil && req.Execution.Force {
+		result["force_render"] = true
+		result["render_reused"] = false
+	}
 	return result
 }
 

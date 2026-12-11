@@ -100,6 +100,9 @@ func TestChrononMetricsAdapterProjectPublishesOneRowPerMeasuredPhase(t *testing.
 		"realtime_factor":            0.0042,
 		"graph_reused_frames":        float64(12),
 		"fast_path_reused_frames":    float64(0),
+		"mask_native_applied_frames": float64(193),
+		"mask_cpu_fallback_frames":   float64(0),
+		"mask_native_failed_frames":  float64(0),
 	})
 }
 

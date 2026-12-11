@@ -63,6 +63,12 @@ type ChrononSidecar struct {
 	RealtimeFactor       *float64
 	GraphReusedFrames    *uint64
 	FastPathReusedFrames *uint64
+
+	// Native rounded-mask coverage, emitted in the summary since ticket 10.
+	// nil means the sidecar predates the counters (not "mask not applied").
+	MaskNativeAppliedFrames *uint64
+	MaskCPUFallbackFrames   *uint64
+	MaskNativeFailedFrames  *uint64
 }
 
 // chrononSidecarDoc is the wire shape of the frame-timing document. Pointer
@@ -100,6 +106,9 @@ type chrononSidecarDoc struct {
 		RealtimeFactor       *float64 `json:"realtime_factor"`
 		GraphReusedFrames    *uint64  `json:"graph_reused_frames"`
 		FastPathReusedFrames *uint64  `json:"fast_path_reused_frames"`
+		MaskNativeApplied    *uint64  `json:"mask_native_applied_frames"`
+		MaskCPUFallback      *uint64  `json:"mask_cpu_fallback_frames"`
+		MaskNativeFailed     *uint64  `json:"mask_native_failed_frames"`
 	} `json:"summary"`
 }
 
@@ -136,6 +145,9 @@ func ParseChrononSidecar(data []byte) (*ChrononSidecar, error) {
 		RealtimeFactor:          doc.Summary.RealtimeFactor,
 		GraphReusedFrames:       doc.Summary.GraphReusedFrames,
 		FastPathReusedFrames:    doc.Summary.FastPathReusedFrames,
+		MaskNativeAppliedFrames: doc.Summary.MaskNativeApplied,
+		MaskCPUFallbackFrames:   doc.Summary.MaskCPUFallback,
+		MaskNativeFailedFrames:  doc.Summary.MaskNativeFailed,
 	}
 	if doc.Job.GPU.EffectiveBackend != nil {
 		out.Backend = *doc.Job.GPU.EffectiveBackend

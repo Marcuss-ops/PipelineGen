@@ -38,6 +38,9 @@ const chrononSidecarFixture = `{
     "end_to_end_fps": 29.97,
     "graph_reused_frames": 12,
     "fast_path_reused_frames": 0,
+    "mask_native_applied_frames": 193,
+    "mask_cpu_fallback_frames": 0,
+    "mask_native_failed_frames": 0,
     "realtime_factor": 0.0042,
     "render_loop_fps": 30.1
   }
@@ -100,6 +103,9 @@ func TestParseChrononSidecarProjectsSummary(t *testing.T) {
 	}
 	requireUint64(t, "graph reused frames", sc.GraphReusedFrames, 12)
 	requireUint64(t, "fast path reused frames", sc.FastPathReusedFrames, 0)
+	requireUint64(t, "mask native applied frames", sc.MaskNativeAppliedFrames, 193)
+	requireUint64(t, "mask cpu fallback frames", sc.MaskCPUFallbackFrames, 0)
+	requireUint64(t, "mask native failed frames", sc.MaskNativeFailedFrames, 0)
 }
 
 // TestParseChrononSidecarToleratesOlderShapes pins the schema-evolution

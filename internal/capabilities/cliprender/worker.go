@@ -237,6 +237,10 @@ func (w *Worker) Handle(ctx context.Context, j *job.Job, tools *job.JobExecution
 		return nil, err
 	}
 	req := inputs.request
+	// force bypasses BOTH cache read paths for this submission (ticket 11).
+	// The flag travels in the request, so a resume document written by the
+	// submit half carries it into the settle half unchanged.
+	forceRender := req.Execution != nil && req.Execution.Force
 
 	w.log.Info("clip.render.job.start",
 		zap.String("subsystem", "clip_render_worker"),
@@ -249,6 +253,7 @@ func (w *Worker) Handle(ctx context.Context, j *job.Job, tools *job.JobExecution
 		zap.Int("overlay_segments_requested", len(req.Overlays)),
 		zap.Bool("require_gpu", req.Execution.RequireGPU),
 		zap.Bool("require_zero_copy", req.Execution.RequireZeroCopy),
+		zap.Bool("force_render", forceRender),
 	)
 
 	// Deterministic cache FIRST: a hit returns the previously certified and
@@ -259,7 +264,7 @@ func (w *Worker) Handle(ctx context.Context, j *job.Job, tools *job.JobExecution
 	// publishes and delivers. Resolving before this probe made every duplicate
 	// of an already-certified clip pay one Drive round-trip (measured: 882 ms
 	// average, 1.13 s in the 1.8 s cache-hit path) for a folder it never used.
-	if phase != RenderPhaseSettle {
+	if phase != RenderPhaseSettle && !forceRender {
 		if result, hit := w.tryCachedCompletion(ctx, j, &req, jobStart, progress); hit {
 			return result, nil
 		}
@@ -273,7 +278,7 @@ func (w *Worker) Handle(ctx context.Context, j *job.Job, tools *job.JobExecution
 	// Destination-independent reuse: another folder already certified this
 	// render, so this job only delivers it. Placed after the folder resolution
 	// and before preparation, which is the expensive part it removes.
-	if phase != RenderPhaseSettle {
+	if phase != RenderPhaseSettle && !forceRender {
 		result, reused, reuseErr := w.tryRenderReuse(ctx, j, &req, publishFolderID, jobStart, progress)
 		if reuseErr != nil {
 			return nil, reuseErr

@@ -64,13 +64,18 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
-// RendererLoweringVersion is part of the render identity on purpose. The
-// fingerprint hashes the REQUEST, so a change in the lowering — grid geometry,
-// effect mapping, paint order — would otherwise keep addressing artifacts
-// produced by the previous code: same payload, different pixels, stale bytes.
-// Bump this string in the same change that alters what a request renders; the
-// golden in TestFingerprint_PinsTheLoweringVersion fails until it is updated.
-const RendererLoweringVersion = "cliprender-lowering-2026-11-27"
+// RendererLoweringVersion (renderer_identity.go) is part of the render
+// identity on purpose. The fingerprint hashes the REQUEST, so a change in the
+// lowering — grid geometry, effect mapping, paint order — would otherwise keep
+// addressing artifacts produced by the previous code: same payload, different
+// pixels, stale bytes. Bump it in the same change that alters what a request
+// renders; the golden in TestFingerprint_PinsTheLoweringVersion fails until it
+// is updated.
+//
+// The value hashed below is RendererEpoch(), NOT the raw constant: when the
+// deployment exports the installed Chronon build digest the epoch also pins the
+// backend ABI and the binary, so upgrading the renderer invalidates the old
+// cache entry instead of serving the pre-fix artifact (ticket 11)."
 
 // Fingerprint returns the canonical SHA-256 hex digest of the normalized
 // request, destination included. It is the DELIVERY-AWARE cache key: a hit
@@ -173,7 +178,7 @@ func (r *RenderRequest) fingerprintCanonical(includeDestination bool) (string, e
 		SubfolderName string         `json:"subfolder_name,omitempty"`
 	}
 	canonical := fp{
-		RendererVersion: RendererLoweringVersion,
+		RendererVersion: RendererEpoch(),
 		SourceAssetID:   cp.SourceAssetID,
 		SourceRevision:  normalizeSHA256(cp.SourceRevision),
 		Background:      background,
