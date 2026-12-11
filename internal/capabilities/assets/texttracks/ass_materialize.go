@@ -2,7 +2,6 @@ package texttracks
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -86,11 +85,11 @@ func computeSubtitleHashes(in SubtitleMaterializerInput) (string, string, string
 	}
 	textHash := digest.SHA256Bytes([]byte(fullTextBuilder.String()))
 
-	cuesJSON, err := json.Marshal(in.TimedCues)
-	if err != nil {
-		return "", "", "", fmt.Errorf("ass_materializer: marshal cues: %w", err)
-	}
-	cuesHashBytes := digest.SHA256Bytes(cuesJSON)
+	// ONE identity owner: the durable row, the RAM LRU and the on-disk cache
+	// must agree on what "the same cues" means. The framing is unchanged, so
+	// rows already written remain comparable.
+	identity := ComputeSubtitleArtifactIdentity(in.LanguageCode, in.SubtitleStyleID, in.TimedCues, DefaultSubtitleCanvas(), nil)
+	cuesHashBytes := identity.CuesHash
 	cuesHash := cuesHashBytes[:8]
 	return textHash, cuesHashBytes, cuesHash, nil
 }

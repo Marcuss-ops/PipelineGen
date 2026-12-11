@@ -7,10 +7,12 @@ import (
 	"html"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
 )
 
@@ -67,79 +69,18 @@ func NewSubtitleArtifactMaterializer(repo detail.SubtitleArtifactRepository, roo
 	}
 }
 
-type FontPreset struct {
-	FontName string
-	FontSize int
-	Bold     int
-	Outline  float64
-	Shadow   int
-	MarginV  int
-}
+// FontPreset is the burned-subtitle projection. Its single owner is
+// kernel/script/subtitle_presets.go: this package no longer keeps a second
+// table that could disagree with the generation-time style (ticket
+// cliprender-styles-20261211/02).
+type FontPreset = scriptpkg.ASSFontPreset
 
-var defaultFontPresets = map[string]FontPreset{
-	"montserrat": {FontName: "Montserrat", FontSize: 58, Bold: 1, Outline: 4.0, Shadow: 3, MarginV: 36},
-	"oswald":     {FontName: "Oswald", FontSize: 58, Bold: 1, Outline: 4.0, Shadow: 3, MarginV: 36},
-	"poppins":    {FontName: "Poppins", FontSize: 58, Bold: 1, Outline: 4.0, Shadow: 6, MarginV: 36},
-	"impact":     {FontName: "Impact", FontSize: 62, Bold: 0, Outline: 4.0, Shadow: 3, MarginV: 36},
-	"anton":      {FontName: "Anton", FontSize: 60, Bold: 0, Outline: 4.0, Shadow: 3, MarginV: 36},
-	"bebas":      {FontName: "Bebas Neue", FontSize: 64, Bold: 0, Outline: 4.0, Shadow: 3, MarginV: 36},
-	"roboto":     {FontName: "Roboto", FontSize: 56, Bold: 1, Outline: 3.5, Shadow: 3, MarginV: 36},
-	// "Young" family — short-form subtitle typography aimed at the
-	// younger-audience clip line (the Matt Damon clip jobs select it). It is
-	// deliberately distinct from the plain font presets above: rounder
-	// typefaces, a heavier keyline and a rounder drop so the captions stay
-	// legible over the busy, fast-cut source frames. Variant ids are matched by
-	// substring, most specific first (see ResolveFontPreset).
-	// MarginV 96 keeps two 54px lines inside the lower 1080p safe area
-	// (bottom edge at 984px) instead of clipping the frame at the old 40px.
-	"young":        {FontName: "Poppins", FontSize: 54, Bold: 1, Outline: 4.0, Shadow: 5, MarginV: 96},
-	"young-pop":    {FontName: "Poppins", FontSize: 58, Bold: 1, Outline: 5.0, Shadow: 7, MarginV: 108},
-	"young-clean":  {FontName: "Montserrat", FontSize: 52, Bold: 1, Outline: 3.0, Shadow: 2, MarginV: 96},
-	"young-center": {FontName: "Poppins", FontSize: 54, Bold: 1, Outline: 4.0, Shadow: 5, MarginV: 96},
-}
-
-// ResolveFontPreset maps a style ID or preset name to standard typography parameters.
+// ResolveFontPreset maps a style ID or preset alias to burned typography.
+// Resolution is EXACT at kernel level; the long-form lane keeps the
+// documented Montserrat default for historical free-form IDs, while the
+// clip.render boundary rejects an unknown style_id before it gets here.
 func ResolveFontPreset(styleID string) FontPreset {
-	norm := strings.ToLower(strings.TrimSpace(styleID))
-	// The "Young" family is checked before the plain font presets and
-	// most-specific-first, so `subs-young-pop` can never silently fall back to
-	// the base `subs-young` typography. `subs-young-center` intentionally maps
-	// to the base preset: its centring is a separate axis handled by the
-	// alignment rule in CompileASSContent (style id contains "center").
-	if strings.Contains(norm, "young-pop") {
-		return defaultFontPresets["young-pop"]
-	}
-	if strings.Contains(norm, "young-clean") {
-		return defaultFontPresets["young-clean"]
-	}
-	if strings.Contains(norm, "young-center") {
-		return defaultFontPresets["young-center"]
-	}
-	if strings.Contains(norm, "young") {
-		return defaultFontPresets["young"]
-	}
-	if strings.Contains(norm, "impact") {
-		return defaultFontPresets["impact"]
-	}
-	if strings.Contains(norm, "anton") {
-		return defaultFontPresets["anton"]
-	}
-	if strings.Contains(norm, "bebas") {
-		return defaultFontPresets["bebas"]
-	}
-	if strings.Contains(norm, "roboto") {
-		return defaultFontPresets["roboto"]
-	}
-	if strings.Contains(norm, "oswald") {
-		return defaultFontPresets["oswald"]
-	}
-	// Poppins carries a stronger shadow (Shadow: 6) than the montserrat
-	// default (Shadow: 3): subtitle style IDs that ask for Poppins get the
-	// bolder drop, and clip benchmarks select it explicitly.
-	if strings.Contains(norm, "poppins") {
-		return defaultFontPresets["poppins"]
-	}
-	return defaultFontPresets["montserrat"]
+	return scriptpkg.ASSFontPresetFor(styleID)
 }
 
 // CompileASSContent is the canonical, deterministic ASS content generator
@@ -148,7 +89,22 @@ func ResolveFontPreset(styleID string) FontPreset {
 // absolute paths. Fail-closed: empty cues are a typed error, never an
 // empty/placeholder ASS (speech recognition is never regenerated just to
 // build subtitles).
+//
+// It is the PRESET-ONLY adapter: callers that carry a resolved
+// VideoVisualStyleSpec use CompileASSContentWithStyle so the sidecar and the
+// burned plan describe the same typography (color, size, outline, shadow).
 func CompileASSContent(cues []detail.TimedCue, styleID string) (string, error) {
+	return CompileASSContentWithStyle(cues, styleID, nil)
+}
+
+// CompileASSContentWithStyle compiles the ASS document from the canonical
+// cues AND the resolved visual style. The explicit style wins over the preset
+// for every property ASS can represent natively (font, size, fill color,
+// outline color/width, shadow, alignment); properties ASS cannot represent
+// (rounded plate, blur, renderer animations) stay burn-only and are
+// documented in docs/operations/subtitles.md instead of being silently
+// dropped.
+func CompileASSContentWithStyle(cues []detail.TimedCue, styleID string, style *scriptpkg.VideoVisualStyleSpec) (string, error) {
 	if len(cues) == 0 {
 		return "", fmt.Errorf("ass_materializer: timed_cues is empty")
 	}
@@ -157,7 +113,7 @@ func CompileASSContent(cues []detail.TimedCue, styleID string) (string, error) {
 	}
 	var sb strings.Builder
 	writeASSHeaderBlock(&sb)
-	writeASSStyleBlock(&sb, styleID)
+	writeASSStyleBlockWithStyle(&sb, styleID, style)
 	sb.WriteString("[Events]\n")
 	sb.WriteString("Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
 
@@ -210,18 +166,101 @@ func writeASSHeaderBlock(sb *strings.Builder) {
 // repaired subtitle keeps the requested black-outline styling instead of
 // silently losing it.
 func writeASSStyleBlock(sb *strings.Builder, styleID string) {
+	writeASSStyleBlockWithStyle(sb, styleID, nil)
+}
+
+// writeASSStyleBlockWithStyle is the single style-block writer. The preset is
+// the base; the resolved style overrides what ASS can express. An explicit
+// stroke declaration owns OutlineColour/Outline (ASS has one outline), and an
+// explicit shadow without stroke keeps the preset outline but adopts the
+// shadow offset.
+func writeASSStyleBlockWithStyle(sb *strings.Builder, styleID string, style *scriptpkg.VideoVisualStyleSpec) {
 	if styleID == "" {
 		styleID = "vidrush-default"
 	}
 	preset := ResolveFontPreset(styleID)
+
+	fontName := preset.FontName
+	fontSize := preset.FontSize
+	bold := preset.Bold
+	outline := preset.Outline
+	shadow := preset.Shadow
+	marginV := preset.MarginV
+	primary := "&H00FFFFFF"
+	outlineColor := "&H00000000"
+	position := ""
+
+	if style != nil {
+		if family := strings.TrimSpace(style.Font); family != "" {
+			fontName = family
+		}
+		size := style.FontSizePX
+		if size <= 0 {
+			size = style.Size
+		}
+		if size > 0 {
+			fontSize = int(size + 0.5)
+		}
+		if style.Color != "" {
+			if converted, ok := assColor(style.Color); ok {
+				primary = converted
+			}
+		}
+		if style.Stroke != nil {
+			if converted, ok := assColor(style.Stroke.Color); ok {
+				outlineColor = converted
+			}
+			if style.Stroke.Width > 0 {
+				outline = style.Stroke.Width
+			}
+		} else if style.Shadow != nil {
+			if converted, ok := assColor(style.Shadow.Color); ok {
+				outlineColor = converted
+			}
+		}
+		if style.Shadow != nil {
+			if offset := int(style.Shadow.OffsetY + 0.5); offset > 0 {
+				shadow = offset
+			}
+		}
+		if style.Position != "" {
+			position = style.Position
+		}
+	}
+
 	sb.WriteString("[V4+ Styles]\n")
 	sb.WriteString("Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n")
 	alignment := 2 // bottom-center: the existing default for short-form clips.
-	if strings.Contains(strings.ToLower(strings.TrimSpace(styleID)), "center") {
-		alignment = 5 // true screen center, requested by the centered-subtitles preset.
+	// Centring is an alignment axis, not a typography change. It is selected by
+	// the resolved style position, or by the historical style-id spelling
+	// (…-center), so old payloads keep their centred captions.
+	if strings.Contains(strings.ToLower(strings.TrimSpace(position)), "middle") {
+		alignment = 5
+	} else if strings.Contains(strings.ToLower(strings.TrimSpace(styleID)), "center") {
+		alignment = 5
 	}
-	fmt.Fprintf(sb, "Style: %s,%s,%d,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,%d,0,0,0,100,100,0,0,1,%.1f,%d,%d,10,10,%d,1\n\n",
-		styleID, preset.FontName, preset.FontSize, preset.Bold, preset.Outline, preset.Shadow, alignment, preset.MarginV)
+	fmt.Fprintf(sb, "Style: %s,%s,%d,%s,&H000000FF,%s,&H00000000,%d,0,0,0,100,100,0,0,1,%.1f,%d,%d,10,10,%d,1\n\n",
+		styleID, fontName, fontSize, primary, outlineColor, bold, outline, shadow, alignment, marginV)
+}
+
+// assColor converts a #RRGGBB color into ASS's &HAABBGGRR spelling. Invalid
+// input reports ok=false so the caller keeps the preset color instead of
+// emitting an unparseable style line.
+func assColor(hex string) (string, bool) {
+	trimmed := strings.TrimSpace(hex)
+	if len(trimmed) == 7 && trimmed[0] == '#' {
+		trimmed = trimmed[1:]
+	}
+	if len(trimmed) != 6 {
+		return "", false
+	}
+	r, err1 := strconv.ParseUint(trimmed[0:2], 16, 8)
+	g, err2 := strconv.ParseUint(trimmed[2:4], 16, 8)
+	b, err3 := strconv.ParseUint(trimmed[4:6], 16, 8)
+	if err1 != nil || err2 != nil || err3 != nil {
+		return "", false
+	}
+	return fmt.Sprintf("&H00%02X%02X%02X", b, g, r), true
 }
 
 func wrapASSText(text string, maxRunes int) string {

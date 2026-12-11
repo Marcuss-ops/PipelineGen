@@ -449,27 +449,9 @@ type VideoSubtitlesSpec struct {
 	Style   *VideoVisualStyleSpec `json:"style,omitempty"`
 }
 
-// normalizeSubtitlePreset resolves a named preset through the preset table.
-// The table is the single preset registry consulted by Normalize; adding a
-// preset means adding one entry here (or in SubtitlePresets), never another
-// hardcoded branch.
-var canonicalSubtitlePresets = map[string]VideoVisualStyleSpec{
-	"impact":          {Font: "Impact", FontSizePX: 58},
-	"anton":           {Font: "Anton", FontSizePX: 56},
-	"bebas":           {Font: "Bebas Neue", FontSizePX: 60},
-	"bebas_neue":      {Font: "Bebas Neue", FontSizePX: 60},
-	"bebas neue":      {Font: "Bebas Neue", FontSizePX: 60},
-	"roboto":          {Font: "Roboto", FontSizePX: 52},
-	"roboto_bold":     {Font: "Roboto", FontSizePX: 52},
-	"montserrat":      {Font: "Montserrat", FontSizePX: 54},
-	"montserrat_bold": {Font: "Montserrat", FontSizePX: 54},
-	// "Young" family — generate-time projection of the ASS typography in
-	// assets/texttracks/ass_materializer.go::ResolveFontPreset (same ids by
-	// substring); sizes must agree with the burnt ASS preset.
-	"subs-young":       {Font: "Poppins", FontSizePX: 54},
-	"subs-young-pop":   {Font: "Poppins", FontSizePX: 58},
-	"subs-young-clean": {Font: "Montserrat", FontSizePX: 52}, "subs-young-center": {Font: "Poppins", FontSizePX: 54, Position: "middle_center"},
-}
+// The canonical preset table is OWNED by subtitle_presets.go: one registry,
+// two projections (generation-time text layer and burned ASS). Normalize
+// consults the derived map below; adding a preset is one entry there.
 
 // IsValidSubtitlePreset reports whether id names a CANONICAL subtitle preset
 // (the table above). Request-local presets are deliberately out of scope: they

@@ -4,6 +4,13 @@ package script
 // preserving every field the caller explicitly supplied. The old replacement
 // behaviour silently discarded inline stroke/shadow/position overrides when a
 // payload also selected a preset.
+// MergeSubtitleStyle is the exported form of the preset merge used by style
+// catalogs: base is the preset, override carries the caller's explicit fields.
+// Every explicitly supplied field wins; absent fields stay at the preset.
+func MergeSubtitleStyle(base VideoVisualStyleSpec, override *VideoVisualStyleSpec) VideoVisualStyleSpec {
+	return mergeSubtitlePreset(override, base)
+}
+
 func mergeSubtitlePreset(inline *VideoVisualStyleSpec, preset VideoVisualStyleSpec) VideoVisualStyleSpec {
 	out := preset
 	if inline == nil {
@@ -47,6 +54,10 @@ func mergeSubtitlePreset(inline *VideoVisualStyleSpec, preset VideoVisualStyleSp
 	if inline.TransitionIn != nil {
 		transition := *inline.TransitionIn
 		out.TransitionIn = &transition
+	}
+	if inline.Background != nil {
+		background := *inline.Background
+		out.Background = &background
 	}
 	return out
 }

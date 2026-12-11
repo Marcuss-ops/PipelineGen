@@ -152,6 +152,20 @@ func IsBurnableSubtitleFont(font string) bool {
 	return false
 }
 
+// ValidateSubtitleFontResolvable is the submit gate for an explicitly chosen
+// font family. Empty means "the preset decides" and is valid; an unknown
+// family is rejected BEFORE the render instead of failing when the renderer
+// tries to resolve a font file it does not ship.
+func ValidateSubtitleFontResolvable(font string) error {
+	if strings.TrimSpace(font) == "" {
+		return nil
+	}
+	if !IsBurnableSubtitleFont(font) {
+		return fmt.Errorf("subtitle font %q is not a shipped, burnable family (see BurnableSubtitleFontFamilies)", strings.TrimSpace(font))
+	}
+	return nil
+}
+
 // normalizeSubtitleFontFamily folds the separators payloads use for one face
 // (`inter_bold`, `inter-bold`, `Inter Bold`) onto the renderer's lookup key.
 func normalizeSubtitleFontFamily(font string) string {

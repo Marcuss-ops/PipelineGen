@@ -189,6 +189,85 @@ func assTimestampMs(t *testing.T, raw string) int64 {
 	return ((h*60+m)*60+s)*1000 + cs*10
 }
 
+// TestSubtitleCompiler_FindCurrentHitsOnlyWhenTheCueRevisionMatches proves the
+// registry row is reused when its CuesHash names the normalized clip cues, and
+// that validation + hashing happen on the same read.
+func TestSubtitleCompiler_FindCurrentHitsOnlyWhenTheCueRevisionMatches(t *testing.T) {
+	in := subtitleTestInput(t, cliprender.SubtitlesModeBurn)
+	canonical := mapClipRenderCues(mapTimedCues(texttracks.NormalizeShortFormCues(mapClipRenderCues(trimClipRenderCues(in.Cues, in.ClipDurationMS)), texttracks.DefaultShortFormPolicy())))
+	identity := texttracks.ComputeSubtitleArtifactIdentity(in.Language, in.StyleID, canonical, texttracks.DefaultSubtitleCanvas(), nil)
+	content, err := texttracks.CompileASSContentWithStyle(canonical, in.StyleID, nil)
+	if err != nil {
+		t.Fatalf("CompileASSContentWithStyle: %v", err)
+	}
+	path := filepath.Join(t.TempDir(), "current.ass")
+	if err := texttracks.WriteASSArtifact(path, []byte(content)); err != nil {
+		t.Fatalf("WriteASSArtifact: %v", err)
+	}
+	_, sha, err := texttracks.ReadValidateAndHashASS(path, in.ClipDurationMS)
+	if err != nil {
+		t.Fatalf("ReadValidateAndHashASS: %v", err)
+	}
+	compiler := &ClipRenderSubtitleCompiler{}
+	compiler.SetArtifactRepository(&subtitleArtifactRepoStub{current: &detail.SubtitleArtifact{
+		AssetID: "asset-123", LanguageCode: "en", Format: detail.SubtitleFormatASS,
+		Status: detail.SubtitleStatusReady, StyleVersion: in.StyleID,
+		CuesHash: identity.CuesHash, ContentSHA256: sha,
+		LocalPath: path, DriveFileID: "drive-ass", DriveURL: "https://drive.example/ass",
+	}})
+
+	out, err := compiler.Compile(context.Background(), in)
+	if err != nil {
+		t.Fatalf("Compile: %v", err)
+	}
+	if out.LocalPath != path || out.SHA256 != sha {
+		t.Fatalf("expected the current artifact hit, got %+v", out)
+	}
+}
+
+// TestSubtitleCompiler_FindCurrentMissesWhenTranscriptCuesChanged is the stale
+// subtitle regression: the file is valid and its own hash matches, but its
+// CuesHash describes a previous transcript revision, so it must not be reused.
+func TestSubtitleCompiler_FindCurrentMissesWhenTranscriptCuesChanged(t *testing.T) {
+	in := subtitleTestInput(t, cliprender.SubtitlesModeBurn)
+	oldCues := []detail.TimedCue{{StartMs: 0, EndMs: 3000, Text: "previous transcript"}}
+	oldContent, err := texttracks.CompileASSContentWithStyle(oldCues, in.StyleID, nil)
+	if err != nil {
+		t.Fatalf("compile old artifact: %v", err)
+	}
+	path := filepath.Join(t.TempDir(), "current.ass")
+	if err := texttracks.WriteASSArtifact(path, []byte(oldContent)); err != nil {
+		t.Fatalf("WriteASSArtifact: %v", err)
+	}
+	_, oldSHA, err := texttracks.ReadValidateAndHashASS(path, in.ClipDurationMS)
+	if err != nil {
+		t.Fatalf("ReadValidateAndHashASS: %v", err)
+	}
+	oldIdentity := texttracks.ComputeSubtitleArtifactIdentity(in.Language, in.StyleID, oldCues, texttracks.DefaultSubtitleCanvas(), nil)
+	compiler := &ClipRenderSubtitleCompiler{}
+	compiler.SetArtifactRepository(&subtitleArtifactRepoStub{current: &detail.SubtitleArtifact{
+		AssetID: "asset-123", LanguageCode: "en", Format: detail.SubtitleFormatASS,
+		Status: detail.SubtitleStatusReady, StyleVersion: in.StyleID,
+		CuesHash: oldIdentity.CuesHash, ContentSHA256: oldSHA,
+		LocalPath: path, DriveFileID: "drive-ass", DriveURL: "https://drive.example/ass",
+	}})
+
+	out, err := compiler.Compile(context.Background(), in)
+	if err != nil {
+		t.Fatalf("a stale transcript must be a cache miss, not a failure: %v", err)
+	}
+	if out.LocalPath == path {
+		t.Fatal("stale ASS from a previous cue revision was reused")
+	}
+	current, err := os.ReadFile(out.LocalPath)
+	if err != nil {
+		t.Fatalf("read regenerated ASS: %v", err)
+	}
+	if !strings.Contains(string(current), "hello") || strings.Contains(string(current), "previous transcript") {
+		t.Fatalf("regenerated ASS does not carry the current cues:\n%s", current)
+	}
+}
+
 func TestSubtitleCompiler_Deterministic(t *testing.T) {
 	compiler := &ClipRenderSubtitleCompiler{}
 	first, err := compiler.Compile(context.Background(), subtitleTestInput(t, cliprender.SubtitlesModeBurn))

@@ -57,31 +57,10 @@ func (c *ClipRenderSubtitleCompiler) Compile(ctx context.Context, in cliprender.
 	if len(in.Cues) == 0 {
 		return nil, fmt.Errorf("%w: zero cues for asset %q — speech recognition is never regenerated for subtitles", cliprender.ErrSubtitleCompileUnavailable, in.AssetID)
 	}
-	if c != nil && c.artifacts != nil {
-		current, err := c.artifacts.FindCurrent(ctx, in.AssetID, in.Language, detail.SubtitleFormatASS)
-		if err != nil {
-			return nil, fmt.Errorf("%w: lookup current ASS artifact: %v", cliprender.ErrSubtitleCompileUnavailable, err)
-		}
-		if current != nil && current.Status == detail.SubtitleStatusReady &&
-			current.StyleVersion == in.StyleID && current.LocalPath != "" &&
-			current.DriveFileID != "" {
-			// A current row is only a cache candidate. If its local bytes have
-			// disappeared, its ASS is stale/invalid, or its hash no longer
-			// matches, fall through to deterministic regeneration from the
-			// canonical cues below. A different style is also a normal cache
-			// miss: one asset has one current row, so a new requested style must
-			// never turn into a request failure.
-			if _, statErr := os.Stat(current.LocalPath); statErr == nil {
-				if validateErr := texttracks.ValidateASSFile(current.LocalPath, in.ClipDurationMS); validateErr == nil {
-					sha, _, hashErr := digest.SHA256File(current.LocalPath)
-					if hashErr == nil && sha == current.ContentSHA256 {
-						cliprender.RecordSubtitleCacheFacts(current.LocalPath, cliprender.SubtitleCacheFacts{ContentCacheHit: true, ArtifactCacheHit: true, Measured: true})
-						return &cliprender.SubtitleArtifact{LocalPath: current.LocalPath, SHA256: sha, Mode: in.Mode, StyleID: current.StyleVersion, DriveFileID: current.DriveFileID, DriveLink: current.DriveURL}, nil
-					}
-				}
-			}
-		}
-	}
+	// Normalize and identify BEFORE reading the durable registry. The registry
+	// lookup used to run first, so a row carrying an ASS compiled from an
+	// earlier transcript could be served while its CuesHash was never
+	// compared (stale subtitles with a "valid" file hash).
 	cues := trimClipRenderCues(in.Cues, in.ClipDurationMS)
 	if len(cues) == 0 {
 		return nil, fmt.Errorf("%w: no cues remain inside clip duration for asset %q", cliprender.ErrSubtitleCompileUnavailable, in.AssetID)
@@ -95,14 +74,44 @@ func (c *ClipRenderSubtitleCompiler) Compile(ctx context.Context, in cliprender.
 		return nil, fmt.Errorf("%w: no cues remain inside clip duration for asset %q", cliprender.ErrSubtitleCompileUnavailable, in.AssetID)
 	}
 	canonicalCues := mapClipRenderCues(cues)
-	key := digest.SHA256String(fmt.Sprintf("%s\x00%s\x00%v", in.Language, in.StyleID, canonicalCues))
+	identity := texttracks.ComputeSubtitleArtifactIdentity(in.Language, in.StyleID, canonicalCues, texttracks.DefaultSubtitleCanvas(), in.Style)
+
+	// The DB current-row fast path is only trustworthy when the request has no
+	// explicit visual style: the row is keyed by StyleVersion (the preset id),
+	// and a catalog override can change color/outline/plate while keeping the
+	// id. A styled request takes the deterministic compile path below, whose
+	// cache key includes the style digest.
+	if c != nil && c.artifacts != nil && in.Style == nil {
+		current, err := c.artifacts.FindCurrent(ctx, in.AssetID, in.Language, detail.SubtitleFormatASS)
+		if err != nil {
+			return nil, fmt.Errorf("%w: lookup current ASS artifact: %v", cliprender.ErrSubtitleCompileUnavailable, err)
+		}
+		// A current row is only a cache candidate when it describes THESE cues.
+		// The historical row was reused on style + file hash alone, which is
+		// exactly how an ASS compiled before a transcript correction survived.
+		// An empty CuesHash is a legacy row: one safe miss, then it is rebuilt
+		// with a comparable identity by the materializer.
+		if current != nil && current.Status == detail.SubtitleStatusReady &&
+			current.StyleVersion == in.StyleID && current.CuesHash != "" &&
+			current.CuesHash == identity.CuesHash &&
+			current.LocalPath != "" && current.DriveFileID != "" {
+			// One read: validate and hash the same buffer (no TOCTOU between
+			// ValidateASSFile and SHA256File, no second disk read).
+			if _, sha, readErr := texttracks.ReadValidateAndHashASS(current.LocalPath, in.ClipDurationMS); readErr == nil && sha == current.ContentSHA256 {
+				cliprender.RecordSubtitleCacheFacts(current.LocalPath, cliprender.SubtitleCacheFacts{ContentCacheHit: true, ArtifactCacheHit: true, Measured: true})
+				return &cliprender.SubtitleArtifact{LocalPath: current.LocalPath, SHA256: sha, Mode: in.Mode, StyleID: current.StyleVersion, DriveFileID: current.DriveFileID, DriveLink: current.DriveURL}, nil
+			}
+		}
+	}
+	// One identity for the RAM LRU, the on-disk cache and the durable row.
+	key := identity.ArtifactKey
 	var content string
 	contentCacheHit := false
 	if cached, ok := assContentCache.Get(key); ok {
 		content = cached.(string)
 		contentCacheHit = true
 	} else {
-		generated, err := texttracks.CompileASSContent(canonicalCues, in.StyleID)
+		generated, err := texttracks.CompileASSContentWithStyle(canonicalCues, in.StyleID, in.Style)
 		if err != nil {
 			return nil, fmt.Errorf("%w: compile ASS content: %v", cliprender.ErrSubtitleCompileUnavailable, err)
 		}
@@ -123,17 +132,15 @@ func (c *ClipRenderSubtitleCompiler) Compile(ctx context.Context, in cliprender.
 	localPath := filepath.Join(in.OutputDir, "subtitles.ass")
 	sha := digest.SHA256String(content)
 	artifactCacheHit := false
-	if existing, err := os.ReadFile(localPath); err == nil && string(existing) == content {
-		if err := texttracks.ValidateASSFile(localPath, in.ClipDurationMS); err == nil {
-			cliprender.RecordSubtitleCacheFacts(localPath, cliprender.SubtitleCacheFacts{ContentCacheHit: contentCacheHit, ArtifactCacheHit: true, Measured: true})
-			return &cliprender.SubtitleArtifact{LocalPath: localPath, SHA256: sha, Mode: in.Mode, StyleID: in.StyleID}, nil
-		}
-		// Equal bytes that do not validate can only be a legacy/partial
-		// artifact from an older writer. Fall through and replace it with the
-		// already-validated content instead of failing the whole clip.
+	// One read validates and hashes the existing file. Equal bytes that do not
+	// validate can only be a legacy/partial artifact from an older writer:
+	// fall through and replace them with the already-validated content.
+	if existing, existingSHA, err := texttracks.ReadValidateAndHashASS(localPath, in.ClipDurationMS); err == nil && string(existing) == content {
+		cliprender.RecordSubtitleCacheFacts(localPath, cliprender.SubtitleCacheFacts{ContentCacheHit: contentCacheHit, ArtifactCacheHit: true, Measured: true})
+		return &cliprender.SubtitleArtifact{LocalPath: localPath, SHA256: existingSHA, Mode: in.Mode, StyleID: in.StyleID}, nil
 	}
 	cacheDir := filepath.Join(filepath.Dir(filepath.Dir(in.OutputDir)), "subtitle-cache")
-	cachePath := filepath.Join(cacheDir, sha+".ass")
+	cachePath := filepath.Join(cacheDir, identity.ArtifactKey+".ass")
 	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
 		return nil, fmt.Errorf("create subtitle cache dir %q: %w", cacheDir, err)
 	}
@@ -152,18 +159,21 @@ func (c *ClipRenderSubtitleCompiler) Compile(ctx context.Context, in cliprender.
 		return nil, fmt.Errorf("write ASS artifact %q: %w", localPath, err)
 	}
 	repaired := false
-	if err := texttracks.ValidateASSFile(localPath, in.ClipDurationMS); err != nil {
+	if _, writtenSHA, err := texttracks.ReadValidateAndHashASS(localPath, in.ClipDurationMS); err != nil {
 		repaired, err = texttracks.RepairASSFile(localPath, in.StyleID, in.ClipDurationMS)
 		if err != nil {
 			return nil, fmt.Errorf("%w: invalid ASS for asset %q at %s: %v", cliprender.ErrSubtitleCompileUnavailable, in.AssetID, localPath, err)
 		}
-	}
-	if repaired {
-		// The repair preserves the dialogue/style but can change the bytes;
-		// the artifact hash must describe what is on disk.
-		if repairedSHA, _, hashErr := digest.SHA256File(localPath); hashErr == nil {
-			sha = repairedSHA
+		if !repaired {
+			return nil, fmt.Errorf("%w: invalid ASS for asset %q at %s: %v", cliprender.ErrSubtitleCompileUnavailable, in.AssetID, localPath, err)
 		}
+		_, writtenSHA, err = texttracks.ReadValidateAndHashASS(localPath, in.ClipDurationMS)
+		if err != nil {
+			return nil, fmt.Errorf("%w: invalid ASS after repair for asset %q at %s: %v", cliprender.ErrSubtitleCompileUnavailable, in.AssetID, localPath, err)
+		}
+		sha = writtenSHA
+	} else {
+		sha = writtenSHA
 	}
 	cliprender.RecordSubtitleCacheFacts(localPath, cliprender.SubtitleCacheFacts{ContentCacheHit: contentCacheHit, ArtifactCacheHit: artifactCacheHit, Repaired: repaired, Measured: true})
 	return &cliprender.SubtitleArtifact{LocalPath: localPath, SHA256: sha, Mode: in.Mode, StyleID: in.StyleID}, nil
