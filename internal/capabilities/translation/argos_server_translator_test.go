@@ -226,6 +226,10 @@ class H(BaseHTTPRequestHandler):
         with _lock:
             _inflight += 1
             current = _inflight
+        # Record the arrival BEFORE sending the response. The test reads the
+        # telemetry as soon as Translate returns; recording in a finally made
+        # the read race the write and produced a false peak=0 under load.
+        _record("translate %d" % current)
         try:
             # Concurrency barrier instead of a fixed sleep: hold the request
             # open until EXPECTED peers are in flight (or a bounded timeout),
@@ -245,10 +249,8 @@ class H(BaseHTTPRequestHandler):
                 "via": "direct",
             })
         finally:
-            _record("translate %d" % current)
             with _lock:
                 _inflight -= 1
-
 
 srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
 srv.daemon_threads = True
