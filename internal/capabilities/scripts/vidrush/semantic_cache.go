@@ -27,7 +27,7 @@ import (
 
 // semanticCacheVersion invalidates every entry when the extraction or phrase
 // contract changes. Bump it alongside a model or request-shape change.
-const semanticCacheVersion = "semantic-cache/v1"
+const semanticCacheVersion = "semantic-cache/v2"
 
 // maxSemanticCachePayload skips a persistent write for an unexpectedly large
 // artifact. The cache is an optimization; a huge payload is not worth a BLOB
@@ -192,7 +192,7 @@ type cachedNERBackend struct {
 func (b *cachedNERBackend) Extract(ctx context.Context, language string, sourceText string, entityCount int) ([]contract.VisualEntity, error) {
 	key := b.cache.key("ner", language, strconv.Itoa(entityCount), sourceText)
 	b.cache.mu.Lock()
-	if entry, ok := b.cache.ner[key]; ok && time.Since(entry.storedAt) < b.cache.ttl {
+	if entry, ok := b.cache.ner[key]; ok && len(entry.entities) > 0 && time.Since(entry.storedAt) < b.cache.ttl {
 		out := append([]contract.VisualEntity(nil), entry.entities...)
 		b.cache.stats.NERHits++
 		b.cache.mu.Unlock()
@@ -219,7 +219,7 @@ func (b *cachedNERBackend) Extract(ctx context.Context, language string, sourceT
 		// A concurrent caller may have filled the entry while this caller
 		// waited for the group: re-check before paying for the backend.
 		b.cache.mu.Lock()
-		if entry, ok := b.cache.ner[key]; ok && time.Since(entry.storedAt) < b.cache.ttl {
+		if entry, ok := b.cache.ner[key]; ok && len(entry.entities) > 0 && time.Since(entry.storedAt) < b.cache.ttl {
 			out := append([]contract.VisualEntity(nil), entry.entities...)
 			b.cache.mu.Unlock()
 			return out, nil
@@ -229,6 +229,13 @@ func (b *cachedNERBackend) Extract(ctx context.Context, language string, sourceT
 		entities, err := b.inner.Extract(ctx, language, sourceText, entityCount)
 		if err != nil {
 			return nil, err
+		}
+		// Empty extraction is not a reusable answer. A backend may return an
+		// empty projection when whole-script analysis loses its entity bundle;
+		// caching that result would suppress the per-scene fallback for every
+		// retry and later job with the same narration.
+		if len(entities) == 0 {
+			return []contract.VisualEntity{}, nil
 		}
 		storedAt := time.Now()
 		b.cache.mu.Lock()
@@ -340,6 +347,9 @@ func (c *SemanticCache) loadNER(ctx context.Context, key string) ([]contract.Vis
 		c.mu.Unlock()
 		return nil, false
 	}
+	if len(entities) == 0 {
+		return nil, false
+	}
 	c.mu.Lock()
 	c.evictNERLocked()
 	c.ner[key] = nerCacheEntry{
@@ -352,6 +362,9 @@ func (c *SemanticCache) loadNER(ctx context.Context, key string) ([]contract.Vis
 }
 
 func (c *SemanticCache) saveNER(ctx context.Context, key string, entities []contract.VisualEntity, storedAt time.Time) {
+	if len(entities) == 0 {
+		return
+	}
 	c.mu.Lock()
 	store := c.store
 	c.mu.Unlock()
