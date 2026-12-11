@@ -19,7 +19,8 @@ web-admin/node_modules/
 # so git's last-match-wins semantics apply.
 !tests/operational/REPORTS/*.log
 *.tmp
-tmp/
+tmp/*
+!tmp/.gitkeep
 logs/
 **/__pycache__/
 
