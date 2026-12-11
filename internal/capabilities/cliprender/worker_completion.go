@@ -322,7 +322,8 @@ func (w *Worker) cacheCompletedRender(ctx context.Context, req *RenderRequest, p
 			rec.Sidecars = []CachedSidecarArtifact{{
 				Kind: "subtitle_ass", Format: "ass", Language: preparedLanguage(prepared),
 				StyleID: subtitles.StyleID, SHA256: strings.ToLower(subtitles.SHA256),
-				SizeBytes: info.Size(), LocalPath: subtitles.LocalPath,
+				SizeBytes:             info.Size(),
+				CachedSidecarLocation: CachedSidecarLocation{LocalPath: subtitles.LocalPath},
 			}}
 		}
 	}

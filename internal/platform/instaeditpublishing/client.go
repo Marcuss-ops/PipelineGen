@@ -16,7 +16,6 @@ package instaeditpublishing
 import (
 	"bytes"
 	"context"
-	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -33,6 +32,7 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/ports"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"github.com/Marcuss-ops/PipelineGen/pkg/textutil"
 )
 
@@ -581,8 +581,7 @@ func compositeIdempotencyKey(destinationID, contentSHA256 string, accountID int6
 		return "", fmt.Errorf("composite idempotency key has invalid content SHA-256: %w", err)
 	}
 	canonical := fmt.Sprintf("v2|%s|%s|%d|%s", destinationID, contentSHA256, accountID, publishIntentID)
-	digest := sha256.Sum256([]byte(canonical))
-	return hex.EncodeToString(digest[:]), nil
+	return digest.SHA256String(canonical), nil
 }
 
 func canonicalDestinationID(channel *channelTarget) string {

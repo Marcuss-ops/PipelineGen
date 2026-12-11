@@ -66,9 +66,11 @@ type RenderCacheRecord struct {
 	Sidecars []CachedSidecarArtifact
 }
 
-// CachedSidecarArtifact is the durable locator and content identity for one
-// render sidecar. LocalPath is accepted only when it points at the publisher's
-// durable staging area; a per-job workspace path is never cacheable.
+// CachedSidecarArtifact is the durable content identity for one render
+// sidecar plus the location facts a warm cache needs to hand the worker the
+// same certified bytes. SHA256 stays the identity; where those bytes live is
+// the separate CachedSidecarLocation value, so no consumer can read a path as
+// a second source of truth (media identity gate, one owner per fact).
 type CachedSidecarArtifact struct {
 	Kind        string `json:"kind"`
 	Format      string `json:"format"`
@@ -78,7 +80,17 @@ type CachedSidecarArtifact struct {
 	SizeBytes   int64  `json:"size_bytes"`
 	StorageKey  string `json:"storage_key,omitempty"`
 	ArtifactURL string `json:"artifact_url,omitempty"`
-	LocalPath   string `json:"local_path,omitempty"`
+	// Embedded without a tag on purpose: encoding/json flattens it, so the
+	// persisted sidecars_json column keeps its existing `local_path` key while
+	// the location fact lives in its own value instead of beside the identity.
+	CachedSidecarLocation
+}
+
+// CachedSidecarLocation is the provider-location portion of a cached sidecar.
+// LocalPath is accepted only when it points at the publisher's durable staging
+// area; a per-job workspace path is never cacheable.
+type CachedSidecarLocation struct {
+	LocalPath string `json:"local_path,omitempty"`
 }
 
 // RenderCache is the port for the deterministic render cache.

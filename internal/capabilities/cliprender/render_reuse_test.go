@@ -180,7 +180,7 @@ func TestTryRenderReuse_SidecarRepublishesCertifiedASS(t *testing.T) {
 		ContentType: "video/mp4", SHA256: strings.Repeat("a", 64), SizeBytes: 2048,
 		DurationSec: 3, Width: 1920, Height: 1080, FPSNum: 24, FPSDen: 1,
 		Backend:  BackendChrononVulkan,
-		Sidecars: []CachedSidecarArtifact{{Kind: "subtitle_ass", Format: "ass", Language: "it", StyleID: "montserrat", SHA256: assSHA, SizeBytes: assSize, LocalPath: assPath}},
+		Sidecars: []CachedSidecarArtifact{{Kind: "subtitle_ass", Format: "ass", Language: "it", StyleID: "montserrat", SHA256: assSHA, SizeBytes: assSize, CachedSidecarLocation: CachedSidecarLocation{LocalPath: assPath}}},
 	}); err != nil {
 		t.Fatal(err)
 	}
