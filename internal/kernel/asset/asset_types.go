@@ -203,31 +203,30 @@ func getStringSlice(m map[string]any, key string) []string {
 }
 
 // GetMetadataInt retrieves an int from the Metadata map.
+//
+// It delegates to the canonical MetadataInt parser so an int32, a numeric
+// string or a json.Number is never read differently by two accessors on the
+// same asset (ticket asset-semantic-hardening/01). Use the package-level
+// MetadataInt64 when an exact int64 (for example a file size) is required.
 func (m *Asset) GetMetadataInt(key string) int {
-	if m.Metadata == nil {
+	if m == nil {
 		return 0
 	}
-	v, ok := m.Metadata[key]
-	if !ok {
-		return 0
-	}
-	switch val := v.(type) {
-	case int:
-		return val
-	case int64:
-		return int(val)
-	case float64:
-		return int(val)
-	case json.Number:
-		i, _ := val.Int64()
-		return int(i)
-	default:
-		return 0
-	}
+	return MetadataInt(m.Metadata, key)
 }
 
 // SetMetadataInt sets an int value in the Metadata map.
 func (m *Asset) SetMetadataInt(key string, value int) {
+	if m.Metadata == nil {
+		m.Metadata = make(map[string]any)
+	}
+	m.Metadata[key] = value
+}
+
+// SetMetadataInt64 sets an int64 value in the Metadata map. File sizes and
+// other physical facts use this setter so a fresh row stores a number, not a
+// string that only some readers understand.
+func (m *Asset) SetMetadataInt64(key string, value int64) {
 	if m.Metadata == nil {
 		m.Metadata = make(map[string]any)
 	}

@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"net/http"
 	"strings"
 	"sync"
 	"time"
@@ -34,7 +35,22 @@ const (
 	// finalJobPrewarmFailureLimit disables the speculative path for a run
 	// after repeated rejection. PREPARE remains the source of truth.
 	finalJobPrewarmFailureLimit = 3
+	// finalJobPrewarmMaxInFlight is the shared burst ceiling. The old batcher
+	// launched one goroutine per full batch, so a render burst could put a
+	// dozen requests on the Master at once and earn HTTP 429 (ticket
+	// asset-semantic-hardening/05). Two is enough to keep the cache warm
+	// without competing with the assembly path.
+	finalJobPrewarmMaxInFlight = 2
+	// A 429 is not a permanent failure: honour Retry-After when present, but
+	// never sleep longer than this inside the speculative path.
+	finalJobPrewarmRetryAfterFallback = time.Second
+	finalJobPrewarmRetryAfterMax      = 30 * time.Second
 )
+
+// finalJobPrewarmInflight is process-wide on purpose: several runs on one
+// Producer must share the Master's rate budget, not each get their own two
+// slots.
+var finalJobPrewarmInflight = make(chan struct{}, finalJobPrewarmMaxInFlight)
 
 // finalJobPrewarmRefresher re-reads the current identity of the sources in one
 // rejected batch. It is keyed by the SHA-256 that was rejected, so the batcher
@@ -184,7 +200,7 @@ func (b *finalJobPrewarmBatcher) flush(parent context.Context) {
 		ctx, cancel := context.WithTimeout(context.WithoutCancel(parent), finalJobPrewarmRequestTimeout)
 		defer cancel()
 		started := time.Now()
-		receipt, err := b.client.PrewarmAssets(ctx, remotejob.AssetPrewarmRequest{
+		receipt, err := b.prewarmWithRetry(ctx, remotejob.AssetPrewarmRequest{
 			RequestID: requestID, WorkerID: b.workerID, Assets: items,
 		})
 		acceptedRequestID := requestID
@@ -197,12 +213,20 @@ func (b *finalJobPrewarmBatcher) flush(parent context.Context) {
 				// items whose SHA-256 or size actually changed; replaying an
 				// unchanged identity would reproduce the same conflict.
 				acceptedRequestID = requestID + "-refresh"
-				receipt, err = b.client.PrewarmAssets(ctx, remotejob.AssetPrewarmRequest{
+				receipt, err = b.prewarmWithRetry(ctx, remotejob.AssetPrewarmRequest{
 					RequestID: acceptedRequestID, WorkerID: b.workerID, Assets: fresh,
 				})
 			}
 		}
 		if err != nil {
+			if prewarmTooManyRequests(err) {
+				// A rate-limit burst is not evidence that prewarm is broken.
+				// Leave the feature enabled and let the next batch try again;
+				// disabling it would lose the cache warm for the whole run.
+				log.Printf("asset prewarm rate-limited (best effort) run_id=%s request=%s assets=%d err=%v",
+					b.runID, requestID, len(items), err)
+				return
+			}
 			log.Printf("asset prewarm request failed (best effort) run_id=%s request=%s assets=%d refreshed=%d err=%v",
 				b.runID, requestID, len(items), refreshed, err)
 			b.mu.Lock()
@@ -219,6 +243,53 @@ func (b *finalJobPrewarmBatcher) flush(parent context.Context) {
 		b.failures = 0
 		b.mu.Unlock()
 	}()
+}
+
+// prewarmWithRetry sends one batch inside the shared in-flight ceiling. A 429
+// is retried once after its Retry-After hint (bounded); any other error is
+// returned unchanged so the caller can apply its existing policy.
+func (b *finalJobPrewarmBatcher) prewarmWithRetry(ctx context.Context, request remotejob.AssetPrewarmRequest) (remotejob.AssetPrewarmReceipt, error) {
+	receipt, err := b.prewarmOnce(ctx, request)
+	if !prewarmTooManyRequests(err) {
+		return receipt, err
+	}
+	delay := prewarmRetryAfter(err)
+	log.Printf("asset prewarm throttled by Master run_id=%s request=%s retry_after=%s",
+		b.runID, request.RequestID, delay)
+	timer := time.NewTimer(delay)
+	defer timer.Stop()
+	select {
+	case <-ctx.Done():
+		return receipt, ctx.Err()
+	case <-timer.C:
+	}
+	return b.prewarmOnce(ctx, request)
+}
+
+func (b *finalJobPrewarmBatcher) prewarmOnce(ctx context.Context, request remotejob.AssetPrewarmRequest) (remotejob.AssetPrewarmReceipt, error) {
+	select {
+	case finalJobPrewarmInflight <- struct{}{}:
+		defer func() { <-finalJobPrewarmInflight }()
+	case <-ctx.Done():
+		return remotejob.AssetPrewarmReceipt{}, ctx.Err()
+	}
+	return b.client.PrewarmAssets(ctx, request)
+}
+
+func prewarmTooManyRequests(err error) bool {
+	var statusErr *remotejob.HTTPStatusError
+	return errors.As(err, &statusErr) && statusErr.StatusCode == http.StatusTooManyRequests
+}
+
+func prewarmRetryAfter(err error) time.Duration {
+	var statusErr *remotejob.HTTPStatusError
+	if !errors.As(err, &statusErr) || statusErr.RetryAfter <= 0 {
+		return finalJobPrewarmRetryAfterFallback
+	}
+	if statusErr.RetryAfter > finalJobPrewarmRetryAfterMax {
+		return finalJobPrewarmRetryAfterMax
+	}
+	return statusErr.RetryAfter
 }
 
 // recordOfferedLocked records one accepted identity for handoff metrics. The

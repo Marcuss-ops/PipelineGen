@@ -13,6 +13,7 @@ import (
 	"net/url"
 	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -232,6 +233,10 @@ var ErrJobNotCancellable = errors.New("remote job is not cancellable")
 type HTTPStatusError struct {
 	StatusCode int
 	Body       string
+	// RetryAfter is the server's Retry-After hint, already parsed. It is zero
+	// when the header is absent or malformed; callers must apply their own
+	// bounded fallback rather than treating zero as "retry immediately".
+	RetryAfter time.Duration
 }
 
 func (e *HTTPStatusError) Error() string {
@@ -716,7 +721,7 @@ func (c *Client) requestOnce(ctx context.Context, method, path string, encoded [
 		if resp.StatusCode >= http.StatusInternalServerError {
 			return fmt.Errorf("%w: HTTP %d: %s", ErrRemoteTransient, resp.StatusCode, body)
 		}
-		return &HTTPStatusError{StatusCode: resp.StatusCode, Body: body}
+		return &HTTPStatusError{StatusCode: resp.StatusCode, Body: body, RetryAfter: parseRetryAfter(resp.Header.Get("Retry-After"))}
 	}
 	if out != nil && len(data) > 0 {
 		if err := json.Unmarshal(data, out); err != nil {
@@ -724,6 +729,28 @@ func (c *Client) requestOnce(ctx context.Context, method, path string, encoded [
 		}
 	}
 	return nil
+}
+
+// parseRetryAfter accepts both wire forms of Retry-After: delta-seconds and an
+// HTTP date. A malformed or negative value is "no hint" (zero), never an
+// instruction to wait forever.
+func parseRetryAfter(raw string) time.Duration {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return 0
+	}
+	if seconds, err := strconv.Atoi(raw); err == nil {
+		if seconds <= 0 {
+			return 0
+		}
+		return time.Duration(seconds) * time.Second
+	}
+	if when, err := http.ParseTime(raw); err == nil {
+		if delay := time.Until(when); delay > 0 {
+			return delay
+		}
+	}
+	return 0
 }
 
 func retryableRemoteRequest(method, path string, err error) bool {

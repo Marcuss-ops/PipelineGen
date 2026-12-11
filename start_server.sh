@@ -59,11 +59,7 @@ fi
 export VELOX_LEXICON_ROOT
 export VELOX_MEDIA_EXECUTION_SLOTS
 export PIPELINE_MUSCLES_CACHE_DIR
-# Use the locally installed multilingual GLiNER NER model for semantic
-# extraction. Keep explicit paths so the worker does not silently fall back
-# when the service is launched with a different working directory.
-export BRAINRUST_NER_MODEL="${BRAINRUST_NER_MODEL:-gliner25}"
-export BRAINRUST_NER_LOCATION_THRESHOLD="${BRAINRUST_NER_LOCATION_THRESHOLD:-0.90}"
-export GLINER25_MODEL_DIR="${GLINER25_MODEL_DIR:-${HOME:-/home/pierone}/.local/share/visualner/models/gliner2.5-multi-v1-onnx}"
+# Do not select GLiNER2.5 unless its model is installed and configured. The
+# semantic engine's built-in multilingual fallback handles entity extraction.
 set +a
 exec "$DIR/bin/pipelinegen" --mode "${VELOX_RUN_MODE:-all}"

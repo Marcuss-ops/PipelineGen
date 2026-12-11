@@ -23,6 +23,7 @@ package scriptgeneration
 
 import (
 	"context"
+	"fmt"
 	"strings"
 
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
@@ -90,8 +91,11 @@ func (r *Runner) attachVisualSemantics(
 	if r == nil || r.sceneSemanticAnalyzer == nil || len(highlights) == 0 {
 		return highlights
 	}
-	bundles, ok := r.analyzeSemanticBundles(ctx, language, inputs)
-	if !ok {
+	bundles, err := r.analyzeSemanticBundles(ctx, language, inputs)
+	if err != nil {
+		// Analysis is enrichment, not a render gate. Keep the existing values,
+		// but never treat a rejected batch as a valid zero-entity extraction.
+		r.log.Warn("semantic engine batch analysis unavailable; keeping existing values", zap.Error(err))
 		return highlights
 	}
 	return r.mergeSemanticCharts(inputs, highlights, bundles, chartsEnabled)
@@ -99,10 +103,10 @@ func (r *Runner) attachVisualSemantics(
 
 // analyzeSemanticBundles reuses the production batch interface so the caller
 // can pass the same extraction to Phrase Impact and visual projections.
-func (r *Runner) analyzeSemanticBundles(ctx context.Context, language string, inputs []scriptpkg.SceneAnalysisInput) (map[string]*SemanticCandidateBundle, bool) {
+func (r *Runner) analyzeSemanticBundles(ctx context.Context, language string, inputs []scriptpkg.SceneAnalysisInput) (map[string]*SemanticCandidateBundle, error) {
 	bundles := make(map[string]*SemanticCandidateBundle, len(inputs))
 	if r == nil || r.sceneSemanticAnalyzer == nil {
-		return bundles, false
+		return bundles, nil
 	}
 	if batch, ok := r.sceneSemanticAnalyzer.(SceneSemanticBatchAnalyzer); ok {
 		request := make([]SemanticSceneInput, 0, len(inputs))
@@ -115,8 +119,7 @@ func (r *Runner) analyzeSemanticBundles(ctx context.Context, language string, in
 		if len(request) > 0 {
 			result, err := batch.SemanticBundles(ctx, language, request)
 			if err != nil {
-				r.log.Warn("semantic engine batch analysis unavailable; keeping existing values", zap.Error(err))
-				return bundles, false
+				return bundles, err
 			}
 			bundles = result
 		}
@@ -132,14 +135,15 @@ func (r *Runner) analyzeSemanticBundles(ctx context.Context, language string, in
 			}
 			bundle, err := r.sceneSemanticAnalyzer.SemanticCandidates(ctx, language, text, visualBulletCandidateLimit)
 			if err != nil {
-				r.log.Warn("visualner semantic analysis unavailable; keeping existing values",
-					zap.String("scene_id", in.SceneID), zap.Error(err))
-				continue
+				return bundles, fmt.Errorf("visualner scene %s: %w", in.SceneID, err)
+			}
+			if bundle != nil && strings.TrimSpace(bundle.Status) != "" && !strings.EqualFold(strings.TrimSpace(bundle.Status), "valid") {
+				return bundles, fmt.Errorf("visualner scene %s rejected: status=%s reason=%s", in.SceneID, bundle.Status, bundle.Reason)
 			}
 			bundles[in.SceneID] = bundle
 		}
 	}
-	return bundles, true
+	return bundles, nil
 }
 
 // mergeSemanticMicroSummaries lets the editorial planner prefer the source

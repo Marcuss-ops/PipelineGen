@@ -3,6 +3,7 @@ package script
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"sync"
@@ -139,6 +140,89 @@ func TestPrewarmBatcherDoesNotReplayAnUnchangedConflict(t *testing.T) {
 	time.Sleep(300 * time.Millisecond)
 	if got := calls.Load(); got != 1 {
 		t.Fatalf("prewarm requests = %d, want 1 (the stale identity must not be replayed)", got)
+	}
+}
+
+// Ticket asset-semantic-hardening/05: the batcher used to launch one HTTP
+// goroutine per full batch, so a render burst could put 13 requests on the
+// Master at once. The shared ceiling keeps the speculative path at two.
+func TestPrewarmBatcherCapsSharedInFlightRequests(t *testing.T) {
+	var inFlight, maxInFlight, calls atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		current := inFlight.Add(1)
+		for {
+			observed := maxInFlight.Load()
+			if current <= observed || maxInFlight.CompareAndSwap(observed, current) {
+				break
+			}
+		}
+		time.Sleep(40 * time.Millisecond)
+		inFlight.Add(-1)
+		w.WriteHeader(http.StatusAccepted)
+		_, _ = w.Write([]byte(`{"ok":true,"queued_assets":1,"mode":"cache_only"}`))
+	}))
+	defer server.Close()
+
+	batcher := newFinalJobPrewarmBatcher(remotejob.New(server.URL, "token"), "run-1", "worker-57", 0, nil)
+	for i := 0; i < 6; i++ {
+		batcher.offer(context.Background(), remotejob.AssetPrewarmItem{
+			SHA256:      fmt.Sprintf("%064x", i+1),
+			DriveFileID: fmt.Sprintf("drive-%d", i+1),
+			SizeBytes:   10,
+			Kind:        "video",
+		})
+		batcher.flush(context.Background())
+	}
+	deadline := time.Now().Add(3 * time.Second)
+	for calls.Load() < 6 && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+	}
+	if got := calls.Load(); got != 6 {
+		t.Fatalf("prewarm calls = %d, want 6", got)
+	}
+	if got := maxInFlight.Load(); got > finalJobPrewarmMaxInFlight {
+		t.Fatalf("max concurrent prewarm requests = %d, want <= %d", got, finalJobPrewarmMaxInFlight)
+	}
+}
+
+// A 429 must be retried after Retry-After and must not disable the whole
+// speculative path for the run.
+func TestPrewarmBatcherRetries429WithoutDisabling(t *testing.T) {
+	var calls atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if calls.Add(1) == 1 {
+			w.Header().Set("Retry-After", "0")
+			w.WriteHeader(http.StatusTooManyRequests)
+			_, _ = w.Write([]byte(`{"ok":false,"error":"too many requests"}`))
+			return
+		}
+		w.WriteHeader(http.StatusAccepted)
+		_, _ = w.Write([]byte(`{"ok":true,"queued_assets":1,"mode":"cache_only"}`))
+	}))
+	defer server.Close()
+
+	batcher := newFinalJobPrewarmBatcher(remotejob.New(server.URL, "token"), "run-1", "worker-57", 0, nil)
+	batcher.offer(context.Background(), remotejob.AssetPrewarmItem{
+		SHA256:      "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+		DriveFileID: "drive-1", SizeBytes: 10, Kind: "video",
+	})
+	batcher.flush(context.Background())
+
+	deadline := time.Now().Add(4 * time.Second)
+	for calls.Load() < 2 && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+	}
+	if got := calls.Load(); got != 2 {
+		t.Fatalf("prewarm calls = %d, want 2 (429 + retry)", got)
+	}
+	batcher.mu.Lock()
+	defer batcher.mu.Unlock()
+	if batcher.disabled {
+		t.Fatal("a 429 burst must not disable prewarm for the run")
+	}
+	if batcher.failures != 0 {
+		t.Fatalf("failure counter = %d, want 0 after a successful retry", batcher.failures)
 	}
 }
 

@@ -427,4 +427,24 @@ func (m *Asset) SetSha256(v string) { m.SetMetadataString("sha256", v) }
 // SizeBytes is the verified byte size of the asset's content as recorded by
 // the ingest that copied it. Zero means UNKNOWN, never "empty file": callers
 // use it to skip a provider metadata round-trip only when it is positive.
-func (m *Asset) SizeBytes() int64 { return int64(m.GetMetadataInt("size_bytes")) }
+//
+// The strict int64 reader accepts both a numeric row (the canonical write) and
+// a historical decimal string ("763877"); a fractional, negative or malformed
+// value is UNKNOWN. It never truncates a large size through int.
+func (m *Asset) SizeBytes() int64 {
+	if m == nil {
+		return 0
+	}
+	value, ok := MetadataInt64(m.Metadata, "size_bytes")
+	if !ok || value < 0 {
+		return 0
+	}
+	return value
+}
+
+// SetSizeBytes records a verified byte size as a number. Ingest must use this
+// setter instead of formatting the value into a string: the metadata contract
+// is numeric, and only this writer owns the key.
+func (m *Asset) SetSizeBytes(value int64) {
+	m.SetMetadataInt64("size_bytes", value)
+}

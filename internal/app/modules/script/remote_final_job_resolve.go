@@ -158,7 +158,9 @@ func (a *RemoteFinalJobAdapter) WarmStockDriveReferencesBatch(ctx context.Contex
 			continue
 		}
 		size, sizeErr := resolveStockSize(ctx, savedAsset,
-			func(ctx context.Context) (int64, error) { return a.media.DriveLocationSize(ctx, id) },
+			func(ctx context.Context) (int64, error) {
+				return a.media.DriveLocationSize(ctx, savedAsset.ID, id, savedAsset.BinarySHA256())
+			},
 			driveSizeReader(a.stock, id),
 		)
 		if sizeErr != nil {
@@ -302,7 +304,9 @@ func (a *RemoteFinalJobAdapter) stockDriveReference(ctx context.Context, id stri
 	// asset_locations is the local second opinion; Drive is the last resort and
 	// is counted so a regression is visible in handoff_metrics.
 	resolution, err := resolveStockSize(ctx, saved,
-		func(ctx context.Context) (int64, error) { return a.media.DriveLocationSize(ctx, id) },
+		func(ctx context.Context) (int64, error) {
+			return a.media.DriveLocationSize(ctx, saved.ID, id, saved.BinarySHA256())
+		},
 		driveSizeReader(a.stock, id),
 	)
 	if err != nil {

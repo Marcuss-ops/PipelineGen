@@ -788,35 +788,78 @@ func scanMediaAssetRows(rows *sql.Rows) ([]MediaAssetRecord, error) {
 
 // ── absorbed from media_drive_location_size.go ──
 
+// ErrDriveLocationIdentityMismatch reports that the location row belongs to
+// an asset whose recorded content address is not the one the caller is
+// certifying. The location size must not be reused in that case: combining a
+// new SHA with an old size is exactly the identity conflict that failed jobs
+// at 70% (ticket asset-semantic-hardening/03).
+var ErrDriveLocationIdentityMismatch = errors.New("postgres media: drive location belongs to a different content identity")
+
 // DriveLocationSize returns the byte size this registry already recorded for a
 // Drive location. Ingest writes it to asset_locations.file_size_bytes from the
 // VerifiedArtifact it uploaded, so a handoff can use that fact instead of
 // asking the provider for metadata the commit already knew.
 //
+// The lookup is scoped to the canonical asset id AND, when expectedSHA256 is
+// provided, to the content address that asset currently records. The schema has
+// no revision column on asset_locations, so the SHA is the strongest proof
+// available that the size describes the same bytes; a mismatch is a typed
+// error, never a silent fallback to a location from another revision.
+//
 // A missing row or an unmeasured legacy row returns (0, nil): "unknown" stays
 // representable, and the caller decides whether the provider fallback is
 // justified.
-func (s *MediaSearcher) DriveLocationSize(ctx context.Context, fileID string) (int64, error) {
+func (s *MediaSearcher) DriveLocationSize(ctx context.Context, assetID, fileID, expectedSHA256 string) (int64, error) {
 	if s == nil || s.db == nil {
 		return 0, errors.New("postgres media: media read repository not wired")
 	}
 	id := strings.TrimSpace(fileID)
-	if id == "" {
+	asset := strings.TrimSpace(assetID)
+	if id == "" || asset == "" {
 		return 0, nil
 	}
 	var size int64
+	var binarySHA, contentSHA string
 	err := s.db.QueryRowContext(ctx, `
-		SELECT COALESCE(file_size_bytes, 0)
-		FROM asset_locations
-		WHERE location_kind = 'drive'
-		  AND (external_id = $1 OR uri = 'drive://' || $1)
-		ORDER BY is_primary DESC
-		LIMIT 1`, id).Scan(&size)
+		SELECT COALESCE(l.file_size_bytes, 0),
+		       COALESCE(a.binary_sha256, ''),
+		       COALESCE(a.content_sha256, '')
+		FROM asset_locations l
+		JOIN media_assets a ON a.id = l.asset_id
+		WHERE l.asset_id = $1
+		  AND l.location_kind = 'drive'
+		  AND (l.external_id = $2 OR l.uri = 'drive://' || $2)
+		ORDER BY l.updated_at DESC, l.is_primary DESC
+		LIMIT 1`, asset, id).Scan(&size, &binarySHA, &contentSHA)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, nil
 	}
 	if err != nil {
 		return 0, fmt.Errorf("postgres media: drive location size %q: %w", id, err)
 	}
+	expected := strings.ToLower(strings.TrimSpace(expectedSHA256))
+	if expected != "" && !driveLocationIdentitiesMatch(binarySHA, contentSHA, expected) {
+		recorded := strings.ToLower(strings.TrimSpace(binarySHA))
+		if recorded == "" {
+			recorded = strings.ToLower(strings.TrimSpace(contentSHA))
+		}
+		return 0, fmt.Errorf("%w: asset %s records %q, caller expected %q", ErrDriveLocationIdentityMismatch, asset, recorded, expected)
+	}
 	return size, nil
+}
+
+// driveLocationIdentitiesMatch is the schema-honest identity proof: the
+// asset_locations table has no content address or revision column, so the
+// joined media_assets row's SHA is the strongest available evidence that the
+// location size belongs to the bytes being certified. An asset with neither
+// hash recorded cannot prove the match and is refused when a SHA is expected.
+func driveLocationIdentitiesMatch(recordedBinary, recordedContent, expected string) bool {
+	expected = strings.ToLower(strings.TrimSpace(expected))
+	if expected == "" {
+		return true
+	}
+	if strings.EqualFold(strings.TrimSpace(recordedBinary), expected) {
+		return true
+	}
+	return strings.EqualFold(strings.TrimSpace(recordedContent), expected)
 }

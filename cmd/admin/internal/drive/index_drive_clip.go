@@ -352,11 +352,15 @@ func indexDriveClip(
 	clip.SetDownloadLink("https://drive.google.com/uc?export=download&id=" + driveID)
 	clip.SetLocalPath(localPath)
 	clip.SetContentHash(hash)
-	clip.SetMetadataString("size_bytes", fmt.Sprintf("%d", size))
+	// Physical facts are written as numbers, through the canonical setters.
+	// A string here was readable only by MetadataInt (not GetMetadataInt), so
+	// the same row reported 763877 to one consumer and 0 to another
+	// (ticket asset-semantic-hardening/02).
+	clip.SetSizeBytes(size)
 	// drive_bytes is the size Drive declares for the file we just downloaded.
 	// It is rewritten here so a re-encode that replaces the bytes in place
 	// cannot leave a size that describes a file which no longer exists.
-	clip.SetMetadataString("drive_bytes", fmt.Sprintf("%d", meta.Size))
+	clip.SetMetadataInt64("drive_bytes", meta.Size)
 	clip.SetMetadataString("mime_type", meta.MimeType)
 	// duration_source tags how the duration above was obtained:
 	//   "measured"           — ffprobe succeeded
@@ -373,7 +377,17 @@ func indexDriveClip(
 	for key, value := range facts.Metadata() {
 		clip.SetMetadataString(key, value)
 	}
+	// Editorial metadata is applied last, but it must never overwrite a fact
+	// the ingest just measured: the manifest is an editorial surface, not an
+	// authority for byte identity, size, duration or video facts. A reserved
+	// key is logged and skipped rather than silently replacing the certified
+	// value (ticket asset-semantic-hardening/02).
 	for k, v := range manifest.Metadata {
+		if isReservedAssetMetadata(k) {
+			log.Warn("manifest metadata key is reserved by the ingest; keeping the measured value",
+				zap.String("file", filename), zap.String("key", k))
+			continue
+		}
 		clip.SetMetadataString(k, v)
 	}
 
@@ -391,6 +405,40 @@ func indexDriveClip(
 		LocalPath:      localPath,
 		Facts:          facts,
 	}, nil
+}
+
+// reservedAssetMetadataKeys are the asset facts the ingest measures. The
+// manifest may describe a clip editorially (title, tags, description, subject,
+// timeline), but it cannot redefine what bytes the asset is or how they were
+// probed. Keeping this list next to the writer is the point of enforcement:
+// a future manifest key cannot reopen the stale-size bug by accident.
+var reservedAssetMetadataKeys = map[string]struct{}{
+	"sha256": {}, "content_hash": {}, "content_sha256": {}, "binary_sha256": {},
+	"legacy_file_md5": {}, "google_drive_md5": {},
+	"size_bytes": {}, "drive_bytes": {}, "size_source": {}, "size_verified_at": {},
+	"duration": {}, "duration_ms": {}, "duration_us": {}, "duration_source": {},
+	"container_duration_ms": {}, "video_duration_mismatch": {},
+	"mime_type": {}, "drive_file_id": {}, "drive_link": {},
+	"download_link": {}, "local_path": {},
+	"folder_id": {}, "folder_path": {}, "parent_folder_id": {},
+	"origin": {}, "video_contract_id": {}, "video_probe": {},
+	"delivery_status": {}, "index_state": {},
+	"is_folder": {}, "depth": {}, "child_count": {},
+}
+
+// isReservedAssetMetadata reports whether `key` is owned by the measured
+// ingest. The video_ prefix covers every assemblyready.VideoFacts key without
+// copying that list here and drifting from it.
+func isReservedAssetMetadata(key string) bool {
+	normalized := strings.ToLower(strings.TrimSpace(key))
+	if normalized == "" {
+		return true
+	}
+	if strings.HasPrefix(normalized, "video_") {
+		return true
+	}
+	_, reserved := reservedAssetMetadataKeys[normalized]
+	return reserved
 }
 
 func absDuration(value time.Duration) time.Duration {

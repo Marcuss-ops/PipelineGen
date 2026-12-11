@@ -3,6 +3,7 @@ package rustexec
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"sort"
@@ -74,6 +75,56 @@ const (
 	semanticManifestV4 = "semantic_manifest.v4"
 )
 
+// ErrSemanticAnalysisRejected reports a semantic batch in which every scene
+// was rejected. It is distinct from a worker failure: the worker answered, but
+// the projection cannot be used as an extraction. Callers must not turn this
+// into "zero entities" success (ticket asset-semantic-hardening/04).
+var ErrSemanticAnalysisRejected = errors.New("semantic-engine: every scene was rejected")
+
+// validateSemanticSceneOutcome fails closed when the whole batch is rejected.
+// A single rejected scene stays available through its bundle Status/Reason so
+// the caller can apply its own policy; a batch in which no scene produced a
+// valid projection means the analysis did not happen (missing model, invalid
+// input, or a configuration error), not that the script has zero entities.
+func validateSemanticSceneOutcome(result *semantic.ScriptSemanticResult) error {
+	if result == nil || len(result.Scenes) == 0 {
+		return fmt.Errorf("semantic-engine: analysis returned no scenes")
+	}
+	rejected := 0
+	reasons := make(map[string]int)
+	for _, bundle := range result.Scenes {
+		if bundle == nil {
+			return fmt.Errorf("semantic-engine: analysis returned a nil scene bundle")
+		}
+		status := strings.TrimSpace(bundle.Status)
+		if status == "" || status == "valid" {
+			continue
+		}
+		rejected++
+		reason := strings.TrimSpace(bundle.Reason)
+		if reason == "" {
+			reason = "unspecified"
+		}
+		reasons[reason]++
+	}
+	if rejected == 0 {
+		return nil
+	}
+	if rejected == len(result.Scenes) {
+		return fmt.Errorf("%w: %d/%d scenes rejected (%s)", ErrSemanticAnalysisRejected, rejected, len(result.Scenes), formatSemanticReasons(reasons))
+	}
+	return nil
+}
+
+func formatSemanticReasons(reasons map[string]int) string {
+	parts := make([]string, 0, len(reasons))
+	for reason, count := range reasons {
+		parts = append(parts, fmt.Sprintf("%s=%d", reason, count))
+	}
+	sort.Strings(parts)
+	return strings.Join(parts, ", ")
+}
+
 // workerFailure renders a worker failure for operators. The machine-stable
 // error_code (decode, unsupported_operation, execution) becomes a bracketed
 // tag so a log filter can select one class of failure without parsing prose.
@@ -121,6 +172,9 @@ func (a *SemanticEngineAdapter) semanticBundles(ctx context.Context, language st
 	}
 	result, err := buildSemanticCandidateBundles(manifest, request, texts)
 	if err != nil {
+		return nil, nil, err
+	}
+	if err := validateSemanticSceneOutcome(result); err != nil {
 		return nil, nil, err
 	}
 	if err := applySemanticDocumentProjections(manifest, texts, result); err != nil {

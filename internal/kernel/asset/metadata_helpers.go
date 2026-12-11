@@ -2,6 +2,7 @@ package asset
 
 import (
 	"encoding/json"
+	"math"
 	"strconv"
 	"strings"
 )
@@ -117,6 +118,10 @@ func MetadataStringSlice(meta map[string]any, key string) []string {
 // Accepts int, int32, int64, float64 (truncated), json.Number, and string
 // (via strconv.Atoi). Returns 0 when the map is nil, the key is absent,
 // or the value cannot be interpreted as an integer.
+//
+// This is the ONE integer parser for metadata. Asset.GetMetadataInt delegates
+// here so a value written as int32 or as a decimal string is read the same way
+// by every caller (ticket asset-semantic-hardening/01).
 func MetadataInt(meta map[string]any, key string) int {
 	if meta == nil {
 		return 0
@@ -128,11 +133,30 @@ func MetadataInt(meta map[string]any, key string) int {
 	switch v := raw.(type) {
 	case int:
 		return v
+	case int8:
+		return int(v)
+	case int16:
+		return int(v)
 	case int32:
 		return int(v)
 	case int64:
 		return int(v)
+	case uint:
+		return int(v)
+	case uint8:
+		return int(v)
+	case uint16:
+		return int(v)
+	case uint32:
+		return int(v)
+	case uint64:
+		if v > math.MaxInt {
+			return 0
+		}
+		return int(v)
 	case float64:
+		return int(v)
+	case float32:
 		return int(v)
 	case json.Number:
 		if i, err := v.Int64(); err == nil {
@@ -144,6 +168,90 @@ func MetadataInt(meta map[string]any, key string) int {
 		}
 	}
 	return 0
+}
+
+// MetadataInt64 extracts an exact int64 from a metadata map.
+//
+// It is the strict reader for file sizes and other physical facts (ticket
+// asset-semantic-hardening/01): a fractional, NaN/Inf, malformed or
+// overflowing value is rejected instead of being silently truncated. Integer
+// Go types, integral float64/json.Number values and base-10 integer strings
+// are accepted; "763877" and 763877 therefore have the same meaning. A
+// negative value is returned as-is so the caller can apply its own policy;
+// Asset.SizeBytes treats it as unknown.
+func MetadataInt64(meta map[string]any, key string) (int64, bool) {
+	if meta == nil {
+		return 0, false
+	}
+	raw, ok := meta[key]
+	if !ok || raw == nil {
+		return 0, false
+	}
+	switch v := raw.(type) {
+	case int:
+		return int64(v), true
+	case int8:
+		return int64(v), true
+	case int16:
+		return int64(v), true
+	case int32:
+		return int64(v), true
+	case int64:
+		return v, true
+	case uint:
+		if uint64(v) > math.MaxInt64 {
+			return 0, false
+		}
+		return int64(v), true
+	case uint8:
+		return int64(v), true
+	case uint16:
+		return int64(v), true
+	case uint32:
+		return int64(v), true
+	case uint64:
+		if v > math.MaxInt64 {
+			return 0, false
+		}
+		return int64(v), true
+	case float64:
+		return integralFloatToInt64(v)
+	case float32:
+		return integralFloatToInt64(float64(v))
+	case json.Number:
+		if i, err := v.Int64(); err == nil {
+			return i, true
+		}
+		f, err := v.Float64()
+		if err != nil {
+			return 0, false
+		}
+		return integralFloatToInt64(f)
+	case string:
+		s := strings.TrimSpace(v)
+		if s == "" {
+			return 0, false
+		}
+		if i, err := strconv.ParseInt(s, 10, 64); err == nil {
+			return i, true
+		}
+		f, err := strconv.ParseFloat(s, 64)
+		if err != nil {
+			return 0, false
+		}
+		return integralFloatToInt64(f)
+	}
+	return 0, false
+}
+
+func integralFloatToInt64(value float64) (int64, bool) {
+	if math.IsNaN(value) || math.IsInf(value, 0) || value != math.Trunc(value) {
+		return 0, false
+	}
+	if value < math.MinInt64 || value > math.MaxInt64 {
+		return 0, false
+	}
+	return int64(value), true
 }
 
 // MetadataStringSliceText joins a metadata string slice into a single
