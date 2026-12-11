@@ -90,6 +90,18 @@ var registry = []Knob{
 		Description:    "Assembly contract identifier (one audio stream, closed GOP), printed by media handoff logs; never read as configuration.",
 	},
 	{
+		Name: "VELOX_ASSET_PREWARM", Kind: KindEnv, Default: "on",
+		Owner:          "internal/app/modules/script/remote_final_job_prewarm.go",
+		SafeProduction: "on",
+		Description:    "Sends the best-effort cache-only t=0 asset prewarm to the pinned worker after MEDIA_PREFLIGHT (off disables speculative downloads).",
+	},
+	{
+		Name: "VELOX_ASSET_PREWARM_MAX_BYTES", Kind: KindConfig, Default: "2147483648",
+		Owner:          "internal/app/modules/script/remote_final_job_prewarm.go",
+		SafeProduction: "2147483648",
+		Description:    "Byte budget for speculative stock-pool prewarm; mandatory intro/outro and explicit stock bindings are always offered.",
+	},
+	{
 		Name: "VELOX_CONCURRENT_OLLAMA_CALLS", Kind: KindConfig, Default: "4",
 		Owner:          "internal/platform/config/types.go",
 		SafeProduction: "4",
@@ -211,10 +223,10 @@ var registry = []Knob{
 		Description:    "Catalog a final job resolves publishing_targets channel names with: master (the Master's unified catalog, default) or instaedit (legacy view the Master's delivery planner does not own).",
 	},
 	{
-		Name: "VELOX_FINAL_JOB_SPLIT_PREPARE", Kind: KindEnv, Default: "",
+		Name: "VELOX_FINAL_JOB_SPLIT_PREPARE", Kind: KindEnv, Default: "on",
 		Owner:          "internal/app/modules/script/remote_final_job_split.go",
-		SafeProduction: "unset until the Master advertises overlay_projection_finalize",
-		Description:    "Enables the split base PREPARE that overlaps the final overlay render; requires the Master capability overlay_projection_finalize.",
+		SafeProduction: "on (the adapter checks overlay_projection_finalize and falls back to serial)",
+		Description:    "Enables the split base PREPARE that overlaps the final overlay render; defaults on and falls back to serial when the Master lacks overlay_projection_finalize.",
 	},
 	{
 		Name: "VELOX_FINAL_JOB_WORKER_ID", Kind: KindEnv, Default: "",

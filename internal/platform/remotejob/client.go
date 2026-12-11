@@ -226,6 +226,21 @@ func ReadTokenFile(path string) (string, error) {
 // SUCCEEDED while the cancel was in flight.
 var ErrJobNotCancellable = errors.New("remote job is not cancellable")
 
+// HTTPStatusError is one non-2xx response that no more specific classifier
+// owns. It preserves the historical "HTTP <code>: <body>" text while letting a
+// caller branch on the status without parsing prose.
+type HTTPStatusError struct {
+	StatusCode int
+	Body       string
+}
+
+func (e *HTTPStatusError) Error() string {
+	if e == nil {
+		return "remote request failed"
+	}
+	return fmt.Sprintf("HTTP %d: %s", e.StatusCode, e.Body)
+}
+
 // Cancel asks the Master to stop a job that is still active. 200/202/204 mean
 // the cancellation was accepted; 409 means the job already finished, which is
 // the race the local-cancel reconciler resolves by polling again.
@@ -701,7 +716,7 @@ func (c *Client) requestOnce(ctx context.Context, method, path string, encoded [
 		if resp.StatusCode >= http.StatusInternalServerError {
 			return fmt.Errorf("%w: HTTP %d: %s", ErrRemoteTransient, resp.StatusCode, body)
 		}
-		return fmt.Errorf("HTTP %d: %s", resp.StatusCode, body)
+		return &HTTPStatusError{StatusCode: resp.StatusCode, Body: body}
 	}
 	if out != nil && len(data) > 0 {
 		if err := json.Unmarshal(data, out); err != nil {

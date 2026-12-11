@@ -1,6 +1,7 @@
 package wiring
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 	"strings"
@@ -62,6 +63,16 @@ func wireScriptGenerationOverlayQueue(runner *scriptgen.Runner, cfg *config.Conf
 			publicationPublisher, pubErr := wireDurableOverlayPublisher(root, overlayPublisher)
 			if pubErr != nil {
 				return pubErr
+			}
+			// Stream each certified overlay into the Master prewarm path as soon
+			// as the publisher has made it durable. The final FINALIZE then names
+			// bytes the Master and its workers already hold.
+			if submitter := runner.FinalJobSubmitter(); submitter != nil {
+				if warmer, ok := submitter.(interface {
+					PrewarmOverlayArtifact(context.Context, string, scriptgen.RenderArtifact)
+				}); ok {
+					publicationPublisher = scriptwiring.NewPrewarmOverlayPublisher(publicationPublisher, warmer.PrewarmOverlayArtifact)
+				}
 			}
 			renderEnqueuer.SetArtifactPublisher(publicationPublisher)
 			// RenderingGen has already certified immutable bytes when the

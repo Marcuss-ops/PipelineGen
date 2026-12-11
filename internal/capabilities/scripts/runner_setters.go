@@ -330,6 +330,33 @@ func (r *Runner) SetFinalJobSubmitter(submitter FinalJobSubmitter) {
 	}
 }
 
+// SetFinalJobAssetWarmer wires the t=0 asset prewarm used after MEDIA_PREFLIGHT.
+// The callback owns its concurrency: production returns immediately and does
+// the upload/HTTP work on a detached goroutine.
+func (r *Runner) SetFinalJobAssetWarmer(warm func(context.Context, string, contract.GenerateRequest)) {
+	if r != nil {
+		r.finalJobAssetWarmer = warm
+	}
+}
+
+// FinalJobSubmitter exposes the wired handoff so the overlay queue can reuse
+// the same Master client for streaming overlay prewarm.
+func (r *Runner) FinalJobSubmitter() FinalJobSubmitter {
+	if r == nil {
+		return nil
+	}
+	return r.finalJobSubmitter
+}
+
+// WarmFinalJobAssets starts the prewarm for one run. It is a no-op when the
+// composition root did not wire the capability.
+func (r *Runner) WarmFinalJobAssets(ctx context.Context, runID string, req contract.GenerateRequest) {
+	if r == nil || r.finalJobAssetWarmer == nil {
+		return
+	}
+	r.finalJobAssetWarmer(ctx, runID, req)
+}
+
 // SetFinalJobCapabilityPreflight wires the Master's stock-source certification
 // gate explicitly from the composition root. The standalone setter keeps the
 // optional interface path for tests and alternative submitters, while the

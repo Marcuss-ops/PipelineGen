@@ -618,6 +618,9 @@ func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, 
 	remoteFinalJob.SetMediaPreflighter(rustexec.NewClient(cfg.External.RustMusclesPath, cfg.External.FfmpegPath, log))
 	runner.SetFinalJobSubmitter(remoteFinalJob)
 	runner.SetFinalJobCapabilityPreflight(remoteFinalJob.CheckFinalJobCapabilities)
+	// t=0 prewarm: publish fixed media and declare stock sources immediately
+	// after MEDIA_PREFLIGHT, while the LLM/TTS/overlay work is still ahead.
+	runner.SetFinalJobAssetWarmer(remoteFinalJob.WarmFinalJobAssets)
 	// The HTTP preflight answers the same question before submit; without this
 	// the Master created an attempt, paid TTS/overlays, and only then learned
 	// that no lane could run the plan (2026-12-09).

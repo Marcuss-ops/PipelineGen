@@ -333,7 +333,12 @@ type RemoteFinalJobAdapter struct {
 	// runs, and only ever stores a reference to immutable content.
 	resolvedMu sync.Mutex
 	resolved   map[string]map[string]any
-	hits       int
+	// prewarmRuns holds one content-deduplicating batcher per run. The
+	// canonical prewarm targets an explicit worker, so the batcher is shared
+	// by the t=0 initial set and the overlay stream of the same run.
+	prewarmMu   sync.Mutex
+	prewarmRuns map[string]*finalJobPrewarmBatcher
+	hits        int
 	// publishingCatalog resolves channel names to opaque destinations. Nil is a
 	// valid configuration: payloads may name destinations explicitly.
 	publishingCatalog PublishingCatalog

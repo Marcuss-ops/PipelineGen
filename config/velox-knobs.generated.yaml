@@ -19,6 +19,18 @@ knobs:
     safe_production: "unset (or artifact-store token)"
     owner: "internal/app/modules/script/remote_final_job.go"
     description: "Bearer token used by remote_final_job when downloading artifacts from the artifact store."
+  VELOX_ASSET_PREWARM:
+    kind: env
+    default: "on"
+    safe_production: "on"
+    owner: "internal/app/modules/script/remote_final_job_prewarm.go"
+    description: "Sends the best-effort cache-only t=0 asset prewarm to the pinned worker after MEDIA_PREFLIGHT (off disables speculative downloads)."
+  VELOX_ASSET_PREWARM_MAX_BYTES:
+    kind: config
+    default: "2147483648"
+    safe_production: "2147483648"
+    owner: "internal/app/modules/script/remote_final_job_prewarm.go"
+    description: "Byte budget for speculative stock-pool prewarm; mandatory intro/outro and explicit stock bindings are always offered."
   VELOX_CONCURRENT_OLLAMA_CALLS:
     kind: config
     default: "4"
@@ -129,10 +141,10 @@ knobs:
     description: "Catalog a final job resolves publishing_targets channel names with: master (the Master's unified catalog, default) or instaedit (legacy view the Master's delivery planner does not own)."
   VELOX_FINAL_JOB_SPLIT_PREPARE:
     kind: env
-    default: ""
-    safe_production: "unset until the Master advertises overlay_projection_finalize"
+    default: "on"
+    safe_production: "on (the adapter checks overlay_projection_finalize and falls back to serial)"
     owner: "internal/app/modules/script/remote_final_job_split.go"
-    description: "Enables the split base PREPARE that overlaps the final overlay render; requires the Master capability overlay_projection_finalize."
+    description: "Enables the split base PREPARE that overlaps the final overlay render; defaults on and falls back to serial when the Master lacks overlay_projection_finalize."
   VELOX_FINAL_JOB_WORKER_ID:
     kind: env
     default: ""

@@ -229,6 +229,7 @@ func (e *Execution) mediaPreflightPhase() bool {
 			if err := e.validateEnabledVidRushProviders(c); err != nil {
 				return e.fail(runstate.StagePreflight, err)
 			}
+			e.warmFinalJobAssets(c)
 			return true
 		}
 		if err := e.host.UpdateStage(c, e.runID, runstate.RunStatusRunning, runstate.StagePreflight); err != nil {
@@ -239,6 +240,7 @@ func (e *Execution) mediaPreflightPhase() bool {
 				return e.fail(runstate.StagePreflight, err)
 			}
 			if e.req.Intro == nil && e.req.Outro == nil {
+				e.warmFinalJobAssets(c)
 				return true
 			}
 			result := PreflightResult{Failures: []PreflightFailure{{
@@ -262,12 +264,27 @@ func (e *Execution) mediaPreflightPhase() bool {
 		e.host.Logger().Info("media preflight completed",
 			zap.String("run_id", e.runID),
 			zap.Int64("wall_ms", result.WallMS))
+		e.warmFinalJobAssets(c)
 		return true
 	})
 }
 
 func needsStockWindowPreparation(req contract.GenerateRequest) bool {
 	return finaljob.NeedsStockWindowPreparation(req)
+}
+
+// warmFinalJobAssets starts the t=0 prewarm after the synchronous media
+// preflight has accepted the run. The hook is optional and advisory: an
+// implementation must not block the execution goroutine and must never turn a
+// prewarm failure into a run failure.
+func (e *Execution) warmFinalJobAssets(ctx context.Context) {
+	warmer, ok := e.host.(interface {
+		WarmFinalJobAssets(context.Context, string, contract.GenerateRequest)
+	})
+	if !ok {
+		return
+	}
+	warmer.WarmFinalJobAssets(ctx, e.runID, e.req)
 }
 
 func (e *Execution) validateEnabledVidRushProviders(ctx context.Context) error {

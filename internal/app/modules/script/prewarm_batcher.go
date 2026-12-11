@@ -1,0 +1,252 @@
+package script
+
+// prewarm_batcher.go turns the initial asset set and the streamed overlay
+// artifacts into a small number of cache-only prewarm requests. One HTTP call
+// per certified overlay would multiply control-plane traffic while the render
+// is running; batching keeps the speculative path quiet and preserves the
+// same worker/cache semantics.
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/remotejob"
+)
+
+const (
+	// finalJobPrewarmBatchSize is the ordinary request size. The Master's
+	// 500-asset limit is a safety cap, not a target.
+	finalJobPrewarmBatchSize = 16
+	// finalJobPrewarmFlushDelay bounds how long a partial batch waits for
+	// company. It is small enough that the first overlay reaches the worker
+	// long before FINALIZE and large enough to coalesce a render burst.
+	finalJobPrewarmFlushDelay = 200 * time.Millisecond
+	// finalJobPrewarmRequestTimeout covers one enqueue call only; the bytes
+	// download afterwards on the worker.
+	finalJobPrewarmRequestTimeout = 20 * time.Second
+	// finalJobPrewarmRunTTL retires a run's batcher after its last offer.
+	finalJobPrewarmRunTTL = 30 * time.Minute
+	// finalJobPrewarmFailureLimit disables the speculative path for a run
+	// after repeated rejection. PREPARE remains the source of truth.
+	finalJobPrewarmFailureLimit = 3
+)
+
+// finalJobPrewarmRefresher re-reads the current identity of the sources in one
+// rejected batch. It is keyed by the SHA-256 that was rejected, so the batcher
+// can resend ONLY an identity that actually changed.
+type finalJobPrewarmRefresher func(context.Context, []remotejob.AssetPrewarmItem) map[string]remotejob.AssetPrewarmItem
+
+type finalJobPrewarmBatcher struct {
+	client   *remotejob.Client
+	runID    string
+	workerID string
+	maxBytes int64
+	refresh  finalJobPrewarmRefresher
+
+	mu       sync.Mutex
+	pending  []remotejob.AssetPrewarmItem
+	seen     map[string]struct{}
+	bytes    int64
+	seq      int
+	timer    *time.Timer
+	failures int
+	disabled bool
+	lastUsed time.Time
+}
+
+func newFinalJobPrewarmBatcher(client *remotejob.Client, runID, workerID string, maxBytes int64, refresh finalJobPrewarmRefresher) *finalJobPrewarmBatcher {
+	return &finalJobPrewarmBatcher{
+		client: client, runID: runID, workerID: workerID, maxBytes: maxBytes, refresh: refresh,
+		seen: make(map[string]struct{}), lastUsed: time.Now(),
+	}
+}
+
+func (b *finalJobPrewarmBatcher) touch() {
+	if b == nil {
+		return
+	}
+	b.mu.Lock()
+	b.lastUsed = time.Now()
+	b.mu.Unlock()
+}
+
+func (b *finalJobPrewarmBatcher) idleSince() time.Time {
+	if b == nil {
+		return time.Time{}
+	}
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.lastUsed
+}
+
+// offer queues one immutable source. Deduplication is per run and by SHA-256:
+// a repeated overlay or a stock clip already in the initial set is not sent
+// twice. A full batch flushes immediately; a partial batch waits at most
+// finalJobPrewarmFlushDelay.
+func (b *finalJobPrewarmBatcher) offer(parent context.Context, item remotejob.AssetPrewarmItem) {
+	if b == nil || b.client == nil || b.workerID == "" {
+		return
+	}
+	item.SHA256 = strings.ToLower(strings.TrimSpace(item.SHA256))
+	if len(item.SHA256) != 64 || item.SizeBytes <= 0 {
+		return
+	}
+	drive := strings.TrimSpace(item.DriveFileID)
+	source := strings.TrimSpace(item.SourceURI)
+	if drive == "" && source == "" {
+		return
+	}
+	if drive != "" {
+		// One locator per asset. The Drive id is the stronger identity; the
+		// public URL is redundant and the client rejects the pair.
+		source = ""
+	}
+	item.DriveFileID = drive
+	item.SourceURI = source
+	item.Kind = strings.ToLower(strings.TrimSpace(item.Kind))
+	if item.Kind == "" {
+		item.Kind = "video"
+	}
+	if b.maxBytes > 0 && item.SizeBytes > b.maxBytes && len(b.pending) > 0 {
+		return
+	}
+
+	b.mu.Lock()
+	if b.disabled {
+		b.mu.Unlock()
+		return
+	}
+	if _, exists := b.seen[item.SHA256]; exists {
+		b.mu.Unlock()
+		return
+	}
+	if b.maxBytes > 0 && b.bytes+item.SizeBytes > b.maxBytes && len(b.pending) > 0 {
+		b.mu.Unlock()
+		b.flush(parent)
+		b.mu.Lock()
+		if b.disabled {
+			b.mu.Unlock()
+			return
+		}
+	}
+	b.seen[item.SHA256] = struct{}{}
+	b.pending = append(b.pending, item)
+	b.bytes += item.SizeBytes
+	b.lastUsed = time.Now()
+	shouldFlush := len(b.pending) >= finalJobPrewarmBatchSize
+	if !shouldFlush && b.timer == nil {
+		b.timer = time.AfterFunc(finalJobPrewarmFlushDelay, func() { b.flush(parent) })
+	}
+	b.mu.Unlock()
+	if shouldFlush {
+		b.flush(parent)
+	}
+}
+
+// flush sends the current batch on a detached, bounded context. It is safe to
+// call from the timer, from a full batch, and from the initial warm path.
+func (b *finalJobPrewarmBatcher) flush(parent context.Context) {
+	if b == nil || b.client == nil {
+		return
+	}
+	b.mu.Lock()
+	if b.timer != nil {
+		b.timer.Stop()
+		b.timer = nil
+	}
+	if b.disabled || len(b.pending) == 0 {
+		b.mu.Unlock()
+		return
+	}
+	items := b.pending
+	b.pending = nil
+	b.bytes = 0
+	b.seq++
+	requestID := fmt.Sprintf("%s-prewarm-%d", b.runID, b.seq)
+	b.lastUsed = time.Now()
+	b.mu.Unlock()
+
+	go func() {
+		if parent == nil {
+			parent = context.Background()
+		}
+		ctx, cancel := context.WithTimeout(context.WithoutCancel(parent), finalJobPrewarmRequestTimeout)
+		defer cancel()
+		started := time.Now()
+		receipt, err := b.client.PrewarmAssets(ctx, remotejob.AssetPrewarmRequest{
+			RequestID: requestID, WorkerID: b.workerID, Assets: items,
+		})
+		acceptedRequestID := requestID
+		refreshed := 0
+		if errors.Is(err, remotejob.ErrAssetPrewarmContentConflict) {
+			fresh := b.refreshAfterConflict(ctx, items)
+			refreshed = len(fresh)
+			if refreshed > 0 {
+				// A 409 says the submitted identity is stale. Resend ONLY the
+				// items whose SHA-256 or size actually changed; replaying an
+				// unchanged identity would reproduce the same conflict.
+				acceptedRequestID = requestID + "-refresh"
+				receipt, err = b.client.PrewarmAssets(ctx, remotejob.AssetPrewarmRequest{
+					RequestID: acceptedRequestID, WorkerID: b.workerID, Assets: fresh,
+				})
+			}
+		}
+		if err != nil {
+			log.Printf("asset prewarm request failed (best effort) run_id=%s request=%s assets=%d refreshed=%d err=%v",
+				b.runID, requestID, len(items), refreshed, err)
+			b.mu.Lock()
+			b.failures++
+			if b.failures >= finalJobPrewarmFailureLimit {
+				b.disabled = true
+			}
+			b.mu.Unlock()
+			return
+		}
+		log.Printf("asset prewarm accepted by Master run_id=%s request=%s worker=%s assets=%d certifications=%d refreshed=%d wall_ms=%d",
+			b.runID, acceptedRequestID, b.workerID, receipt.QueuedAssets, receipt.CertificationsQueued, refreshed, time.Since(started).Milliseconds())
+		b.mu.Lock()
+		b.failures = 0
+		b.mu.Unlock()
+	}()
+}
+
+// refreshAfterConflict asks the wired refresher for the current identity of a
+// rejected batch and keeps only the items whose SHA-256 or size changed. An
+// item that still has the submitted identity is dropped: retrying it with the
+// old values is exactly the behaviour the 409 forbids.
+func (b *finalJobPrewarmBatcher) refreshAfterConflict(ctx context.Context, sent []remotejob.AssetPrewarmItem) []remotejob.AssetPrewarmItem {
+	if b == nil || b.refresh == nil || len(sent) == 0 {
+		return nil
+	}
+	refreshed := b.refresh(ctx, sent)
+	if len(refreshed) == 0 {
+		return nil
+	}
+	out := make([]remotejob.AssetPrewarmItem, 0, len(sent))
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	for _, old := range sent {
+		item, ok := refreshed[old.SHA256]
+		if !ok {
+			continue
+		}
+		item.SHA256 = strings.ToLower(strings.TrimSpace(item.SHA256))
+		if len(item.SHA256) != 64 || item.SizeBytes <= 0 {
+			continue
+		}
+		if item.SHA256 == old.SHA256 && item.SizeBytes == old.SizeBytes {
+			continue
+		}
+		if _, exists := b.seen[item.SHA256]; exists {
+			continue
+		}
+		b.seen[item.SHA256] = struct{}{}
+		out = append(out, item)
+	}
+	return out
+}

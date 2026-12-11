@@ -71,7 +71,10 @@ type Runner struct {
 	// verification has completed and before GPU overlay rendering begins.
 	overlayModelHandoff         func(context.Context) error
 	finalJobCapabilityPreflight func(context.Context, contract.GenerateRequest) error
-	sceneSemanticAnalyzer       SceneSemanticAnalyzer
+	// finalJobAssetWarmer is the t=0 prewarm hook. It is advisory: a nil hook
+	// or a failed request never changes the run's outcome.
+	finalJobAssetWarmer   func(context.Context, string, contract.GenerateRequest)
+	sceneSemanticAnalyzer SceneSemanticAnalyzer
 
 	// ttsConcurrency bounds the TTS voiceover worker pool: the voiceover
 	// phase fans out scene×language synthesis to at most this many concurrent

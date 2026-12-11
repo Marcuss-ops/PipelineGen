@@ -11,6 +11,8 @@ a registry entry.
 | --- | --- | --- | --- | --- | --- |
 | `VELOX_ALLOW_NO_FINAL_JOB` | env |  | `internal/app/wiring/wire_script.go` | unset (boot fails closed without the final-job handoff in --mode all\|worker) | Explicit opt-out that lets a job-running mode boot without the remote final-job handoff; final_job=true requests then fail closed at submit. |
 | `VELOX_ARTIFACT_TOKEN` | env |  | `internal/app/modules/script/remote_final_job.go` | unset (or artifact-store token) | Bearer token used by remote_final_job when downloading artifacts from the artifact store. |
+| `VELOX_ASSET_PREWARM` | env | on | `internal/app/modules/script/remote_final_job_prewarm.go` | on | Sends the best-effort cache-only t=0 asset prewarm to the pinned worker after MEDIA_PREFLIGHT (off disables speculative downloads). |
+| `VELOX_ASSET_PREWARM_MAX_BYTES` | config | 2147483648 | `internal/app/modules/script/remote_final_job_prewarm.go` | 2147483648 | Byte budget for speculative stock-pool prewarm; mandatory intro/outro and explicit stock bindings are always offered. |
 | `VELOX_CONCURRENT_OLLAMA_CALLS` | config | 4 | `internal/platform/config/types.go` | 4 | Parallel Ollama calls allowed per host. |
 | `VELOX_CONCURRENT_VIDEO_EXTRACTS` | config | 5 | `internal/platform/config/types.go` | 5 | Parallel stock-video extraction jobs. |
 | `VELOX_CREDENTIALS_FILE` | config | credentials.json | `internal/platform/config/types_misc.go` | /etc/pipelinegen/credentials.json | OAuth client credentials file used by the Drive publisher. |
@@ -29,7 +31,7 @@ a registry entry.
 | `VELOX_FINAL_JOB_PREPARE_LANES` | env | 4 | `internal/app/wiring/final_job_segment_prepare.go` | 4 (1..16) | Number of final-job fragments prepared in parallel; 0 or malformed fails the job. |
 | `VELOX_FINAL_JOB_QUEUE_SECONDS` | env | 180 | `internal/app/modules/script/remote_final_job_config.go` | 180 | How long a handoff may sit NOT-STARTED before it is handed back (0 disables the budget). |
 | `VELOX_FINAL_JOB_SOCIAL_CATALOG` | env |  | `internal/app/modules/script/remote_final_job_catalog.go` | master | Catalog a final job resolves publishing_targets channel names with: master (the Master's unified catalog, default) or instaedit (legacy view the Master's delivery planner does not own). |
-| `VELOX_FINAL_JOB_SPLIT_PREPARE` | env |  | `internal/app/modules/script/remote_final_job_split.go` | unset until the Master advertises overlay_projection_finalize | Enables the split base PREPARE that overlaps the final overlay render; requires the Master capability overlay_projection_finalize. |
+| `VELOX_FINAL_JOB_SPLIT_PREPARE` | env | on | `internal/app/modules/script/remote_final_job_split.go` | on (the adapter checks overlay_projection_finalize and falls back to serial) | Enables the split base PREPARE that overlaps the final overlay render; defaults on and falls back to serial when the Master lacks overlay_projection_finalize. |
 | `VELOX_FINAL_JOB_WORKER_ID` | env |  | `internal/app/modules/script/remote_final_job_config.go` | unset (Master places the job) | Pins the handoff to one worker; the retired worker-51 id is rejected loudly. |
 | `VELOX_MASTER_ADMIN_TOKEN` | env |  | `internal/app/modules/script/remote_final_job.go` | unset (or Master admin token) | Fallback bearer token used by remote_final_job when VELOX_ARTIFACT_TOKEN is unset. |
 | `VELOX_MEDIA_MANIFEST_PATH` | env |  | `internal/capabilities/scripts/adapters/media_manifest_shim.go` | unset | Opt-in media_manifest fast-path used by the composition root. |
