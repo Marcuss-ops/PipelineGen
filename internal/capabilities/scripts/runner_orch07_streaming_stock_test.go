@@ -47,6 +47,14 @@ func TestORCH07_StreamingStockBindingsRenderOnlyUnboundScenes(t *testing.T) {
 	runner.textGen = streamer
 
 	req := defaultTestRequest()
+	// The streaming body position is derived from the immutable request
+	// segments (never from completion order), so the fixture must carry the
+	// same segments a real generate request carries.
+	req.ScriptParams.Segments = []scriptpkg.ScriptSegment{
+		{ID: "scene-0"},
+		{ID: "scene-1"},
+		{ID: "scene-2"},
+	}
 	// The R8 shape: a fixed-media opening clip plus stock-bound body scenes.
 	// The fixed intro is a real render unit; the stock scenes are not.
 	req.Intro = &scriptpkg.FixedSection{ClipIDs: []string{"intro-clip"}, DisplayText: "Welcome"}
