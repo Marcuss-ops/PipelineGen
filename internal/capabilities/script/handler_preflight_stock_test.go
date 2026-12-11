@@ -179,6 +179,7 @@ func TestScriptPreflightFailsWhenStockDriveFileIsNotRegistered(t *testing.T) {
 }
 
 func TestScriptPreflightAcceptsRegisteredStockDriveFile(t *testing.T) {
+	ready := true
 	stock := fakeStockReader{facts: map[string]StockPreflightFact{
 		"13Hsr2UnregisteredDriveFile": {
 			DriveFileID:      "13Hsr2UnregisteredDriveFile",
@@ -187,8 +188,9 @@ func TestScriptPreflightAcceptsRegisteredStockDriveFile(t *testing.T) {
 			SizeBytes:        1024,
 			ContentSHA256Len: 64,
 			// A certifiable stock source carries the measured canonical avcC;
-			// an unmeasured row is now refused (ticket 05).
-			ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+			// all measured bitstream facts must also pass (ticket 01).
+			ExtradataSHA256:    kernelmedia.CanonicalVideoExtradataSHA256,
+			VideoAssemblyReady: &ready,
 		},
 	}}
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
@@ -224,10 +226,12 @@ func TestScriptPreflightRejectsIncompatibleStockExtradata(t *testing.T) {
 // The second certified lane is a valid stock source: the preflight must accept
 // a measured fixed-GOP NVENC record instead of treating it as a codec defect.
 func TestScriptPreflightAcceptsCertifiedNVENCStockExtradata(t *testing.T) {
+	ready := true
 	stock := fakeStockReader{facts: map[string]StockPreflightFact{
 		"13Hsr2UnregisteredDriveFile": {
 			DriveFileID: "13Hsr2UnregisteredDriveFile", DurationUS: 5_000_000,
 			ContentSHA256Len: 64, ExtradataSHA256: kernelmedia.NVENCVideoExtradataSHA256,
+			VideoAssemblyReady: &ready,
 		},
 	}}
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
@@ -237,10 +241,12 @@ func TestScriptPreflightAcceptsCertifiedNVENCStockExtradata(t *testing.T) {
 }
 
 func TestScriptPreflightAcceptsCanonicalStockExtradata(t *testing.T) {
+	ready := true
 	stock := fakeStockReader{facts: map[string]StockPreflightFact{
 		"13Hsr2UnregisteredDriveFile": {
 			DriveFileID: "13Hsr2UnregisteredDriveFile", DurationUS: 5_000_000,
 			ContentSHA256Len: 64, ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+			VideoAssemblyReady: &ready,
 		},
 	}}
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
@@ -277,10 +283,9 @@ func TestScriptPreflightRejectsMeasuredNonAssemblyReadyStock(t *testing.T) {
 	}
 }
 
-// A row whose bitstream was never measured keeps the historical warning: the
-// final job certifies the bytes before assembly, so preflight must not invent
-// a refusal it cannot prove.
-func TestScriptPreflightWarnsWhenStockBitstreamIsUnmeasured(t *testing.T) {
+// A final job packet-copies stock bytes and therefore requires the complete
+// assembly-ready facts at preflight. Extradata alone cannot prove PTS/GOP/etc.
+func TestScriptPreflightRejectsUnmeasuredStockBitstream(t *testing.T) {
 	stock := fakeStockReader{facts: map[string]StockPreflightFact{
 		"13Hsr2UnregisteredDriveFile": {
 			DriveFileID: "13Hsr2UnregisteredDriveFile", Name: "raw-interview.mp4",
@@ -289,24 +294,20 @@ func TestScriptPreflightWarnsWhenStockBitstreamIsUnmeasured(t *testing.T) {
 		},
 	}}
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
-	if rec.Code != http.StatusOK {
-		t.Fatalf("status=%d body=%s, want 200", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s, want 422 for missing assembly-ready facts", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
-	for _, want := range []string{`"ok":true`, "profilo video non misurato"} {
+	for _, want := range []string{`"ok":false`, "profilo video non misurato", "SOURCE_CERTIFICATION_UNMEASURED", "video_* facts"} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("body missing %q: %s", want, body)
 		}
 	}
 }
 
-// An unmeasured decoder configuration is a WARNING on a concrete binding: the
-// row is resolved and certified, and the final job certifies the bytes before
-// assembly, so a working clip must not be blocked by a fact the preflight
-// cannot measure. The remedy is still named for the operator. A MEASURED
-// foreign configuration stays a refusal (test above); the pool gate stays
-// strict (handler_preflight_pool_test.go).
-func TestScriptPreflightWarnsWhenStockExtradataIsUnmeasured(t *testing.T) {
+// An unmeasured decoder configuration is not safe to pass to packet-copy
+// assembly. The gate names the missing evidence and blocks before submission.
+func TestScriptPreflightRejectsStockExtradataWithoutAssemblyFacts(t *testing.T) {
 	stock := fakeStockReader{facts: map[string]StockPreflightFact{
 		"13Hsr2UnregisteredDriveFile": {
 			DriveFileID: "13Hsr2UnregisteredDriveFile", Name: "raw-interview.mp4",
@@ -314,17 +315,14 @@ func TestScriptPreflightWarnsWhenStockExtradataIsUnmeasured(t *testing.T) {
 		},
 	}}
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
-	if rec.Code != http.StatusOK {
-		t.Fatalf("status=%d body=%s, want 200: an unmeasured avcC is a warning, not a block", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s, want 422 for missing bitstream facts", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
-	for _, want := range []string{`"ok":true`, `"resolved":true`, "extradata_sha256 assente in catalogo", "raw-interview.mp4", "admin ingest-stock-folder"} {
+	for _, want := range []string{`"ok":false`, `"resolved":true`, "extradata_sha256 assente in catalogo", "raw-interview.mp4", "SOURCE_CERTIFICATION_UNMEASURED", "admin ingest-stock-folder"} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("body missing %q: %s", want, body)
 		}
-	}
-	if strings.Contains(body, `"ok":false`) {
-		t.Fatalf("body refused an unmeasured binding: %s", body)
 	}
 }
 

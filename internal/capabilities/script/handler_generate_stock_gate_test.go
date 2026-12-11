@@ -61,10 +61,9 @@ func TestGenerateRejectsUnresolvableStockPool(t *testing.T) {
 	}
 }
 
-func TestGenerateAdmitsConcreteStockWithoutMeasuredExtradata(t *testing.T) {
-	// A concrete binding the operator selected is admitted with a warning: the
-	// final job can re-encode it. The preflight still names the risk; the submit
-	// boundary must not turn it into a refusal.
+func TestGenerateRejectsConcreteStockWithoutAssemblyFacts(t *testing.T) {
+	// A stock binding without measured assembly facts cannot be safely packet-
+	// copied. Refuse at request validation instead of spending a run on it.
 	stock := fakeStockReader{facts: map[string]StockPreflightFact{
 		"13Hsr2UnregisteredDriveFile": {
 			DriveFileID: "13Hsr2UnregisteredDriveFile", Name: "raw-interview.mp4",
@@ -72,11 +71,11 @@ func TestGenerateAdmitsConcreteStockWithoutMeasuredExtradata(t *testing.T) {
 		},
 	}}
 	rec := postGenerateTo(t, newGenerateRouterWithStock(t, stock, nil), preflightR14Payload, "stock-concrete-unmeasured")
-	if rec.Code != http.StatusServiceUnavailable {
-		t.Fatalf("status=%d body=%s, want the nil-submitter 503 past the stock gate", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s, want 422 for missing source certification", rec.Code, rec.Body.String())
 	}
-	if strings.Contains(rec.Body.String(), "STOCK_VALIDATION_FAILED") {
-		t.Fatalf("unmeasured concrete binding blocked: %s", rec.Body.String())
+	if !strings.Contains(rec.Body.String(), "SOURCE_CERTIFICATION_UNMEASURED") {
+		t.Fatalf("missing certification reason: %s", rec.Body.String())
 	}
 }
 

@@ -83,6 +83,13 @@ func NewOrchestrator(cfg OrchestratorConfig, deps OrchestratorDeps) *Orchestrato
 	}
 }
 
+// WithClipCertifier threads the assembly-ready certifier that must run on
+// every produced clip before publication. Nil keeps the historical behavior.
+func (o *Orchestrator) WithClipCertifier(certifier ClipCertifier) *Orchestrator {
+	o.clipCertifier = certifier
+	return o
+}
+
 // WithAssetPreparation threads the canonical ArtifactPreparationService.
 func (o *Orchestrator) WithAssetPreparation(svc finalization.ArtifactPreparationService) *Orchestrator {
 	o.artifactPreparation = svc

@@ -33,6 +33,18 @@ func main() {
 	name := os.Args[1]
 	args := os.Args[2:]
 
+	// --require-clean is a top-level flag: it is consumed here, never passed
+	// to a subcommand's own flag parser.
+	requireClean := false
+	if filtered, ok := stripRequireClean(args); ok {
+		requireClean = true
+		args = filtered
+	}
+	if err := enforceBuildRevision(requireClean); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+
 	err := dispatchSubcommand(name, args)
 	if err != nil {
 		if errors.Is(err, errUnknownCommand) {

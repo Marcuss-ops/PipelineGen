@@ -157,11 +157,13 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 	// upsert keeps the same digest and does not request a new vector.
 	newSemanticHash := ComputeSemanticDocumentHash(req.SearchText, title, embedding.CanonicalText.ModelID, embedding.CanonicalText.ModelRevision)
 	metadataMap[semanticDocumentHashField] = newSemanticHash
-	var prevSemanticHash, prevIndexState string
+	var prevSemanticHash, prevIndexState, prevContentHash string
 	if err := sqlTx.QueryRowContext(ctx, `
-		SELECT COALESCE(metadata_json::jsonb->>$1, ''), COALESCE(index_state, '')
+		SELECT COALESCE(metadata_json::jsonb->>$1, ''), COALESCE(index_state, ''),
+		       COALESCE(NULLIF(binary_sha256, ''), NULLIF(content_sha256, ''),
+		                COALESCE(NULLIF(metadata_json, '')::jsonb->>'content_hash', ''))
 		FROM media_assets WHERE id = $2 FOR UPDATE
-	`, semanticDocumentHashField, req.AssetID).Scan(&prevSemanticHash, &prevIndexState); err != nil && err != sql.ErrNoRows {
+	`, semanticDocumentHashField, req.AssetID).Scan(&prevSemanticHash, &prevIndexState, &prevContentHash); err != nil && err != sql.ErrNoRows {
 		return persistence.CommitResult{}, fmt.Errorf("asset committer: load previous semantic document: %w", err)
 	}
 	requestIndex := req.EmitIndexEvent && semanticIndexRequested(prevSemanticHash, prevIndexState, newSemanticHash)
@@ -171,6 +173,17 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 	// (godlike/06: content_sha256 vs index_revision vs semantic_document_hash
 	// are distinct and MUST NOT be conflated).
 	metadataMap["content_hash"] = req.ContentHash
+	// The digest above answers "would re-embedding change the vector?". It does
+	// not answer "are these the bytes the current vector describes?". A
+	// normalization/re-upload changes content_hash but not the embedding
+	// document, so no event is emitted and no fence ever writes
+	// indexed_content_hash: the operator read model then reports STALE forever
+	// (ticket 2026-12-11-saucedat-stock/06). Realign the freshness stamp in
+	// the same commit that moves content_hash; the vector itself is unchanged.
+	if byteIdentityRealignment(prevContentHash, req.ContentHash, prevIndexState, requestIndex) {
+		metadataMap["indexed_content_hash"] = req.ContentHash
+		metadataMap["indexed_at"] = nowStr
+	}
 	if sourceVersion != "" {
 		metadataMap[mediaregistry.IndexRevisionField] = sourceVersion
 	}

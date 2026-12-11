@@ -117,6 +117,16 @@ func (a *orchestratorRunner) LocalFS() LocalFSPort {
 	}
 	return a.orch.localFS
 }
+
+// ClipCertifier exposes the optional assembly-ready certifier. It is NOT part
+// of the StepRunner interface on purpose: a runner that does not implement it
+// keeps the legacy publish path instead of every fixture having to stub it.
+func (a *orchestratorRunner) ClipCertifier() ClipCertifier {
+	if a == nil || a.orch == nil {
+		return nil
+	}
+	return a.orch.clipCertifier
+}
 func (a *orchestratorRunner) ArtifactPreparation() finalization.ArtifactPreparationService {
 	return a.artifactPreparation
 }

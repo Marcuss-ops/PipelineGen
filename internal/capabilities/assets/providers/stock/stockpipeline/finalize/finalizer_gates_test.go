@@ -289,6 +289,43 @@ func TestBuildFinalizationRequest_HappyPath(t *testing.T) {
 	}
 }
 
+// The finalize spine write replaces metadata_json wholesale. The measured
+// video_* facts must travel with the chunk or the extract commit's audit is
+// erased (ticket 2026-12-11-saucedat-stock/02).
+func TestBuildFinalizationRequest_ChunkCarriesMeasuredVideoFacts(t *testing.T) {
+	chunks := []core.ChunkState{{
+		Index: 0, ArtifactID: "stock:job-1:chunk:0", LocalPath: "/tmp/c0.mp4",
+		SHA256: fakeSHA(0), RemoteFileID: "drive-0", SizeBytes: 1024, Filename: "c0.mp4",
+		VideoFacts: map[string]string{
+			"video_extradata_sha256":       "7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a",
+			"video_first_packet_pts_time":  "0.000000",
+			"video_first_packet_pts_known": "true",
+			"asset_kind":                   "must-not-overwrite-taxonomy",
+		},
+	}}
+	m := core.MetadataState{LocalPath: "/tmp/m.json", SHA256: fakeSHA(2), SizeBytes: 512, RemoteFileID: "drive-m"}
+	req, err := BuildFinalizationRequest("job-1", validLease("job-1"), []byte(`{"foo":1}`), chunks, m, "fp-test")
+	if err != nil {
+		t.Fatalf("BuildFinalizationRequest: %v", err)
+	}
+	for _, artifact := range req.Artifacts {
+		if artifact.ArtifactID != "stock:job-1:chunk:0" {
+			continue
+		}
+		meta := artifact.ArtifactMetadata
+		for _, key := range []string{"video_extradata_sha256", "video_first_packet_pts_time", "video_first_packet_pts_known"} {
+			if _, ok := meta[key]; !ok {
+				t.Fatalf("artifact metadata missing %q: %#v", key, meta)
+			}
+		}
+		if got := meta["asset_kind"]; got != core.StockAssetKind {
+			t.Fatalf("asset_kind = %#v, want the finalize taxonomy %q", got, core.StockAssetKind)
+		}
+		return
+	}
+	t.Fatal("chunk artifact not found")
+}
+
 // TestBuildFinalizationRequest_LeaseMismatch asserts the
 // Lease.JobID must match the Request JobID. Mismatched leases
 // indicate a programming error in the broker wiring — fail-fast.

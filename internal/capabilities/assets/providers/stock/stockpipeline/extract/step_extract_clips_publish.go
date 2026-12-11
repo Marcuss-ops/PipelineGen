@@ -125,6 +125,33 @@ func scanGroupItems(ctx context.Context, runner core.StepRunner, sourceID string
 			continue
 		}
 
+		// GATE: assembly-ready certification. A clip the probe cannot read, or
+		// that is not packet-copy compatible after the canonical normalize, is
+		// never hashed, uploaded or committed (ticket belen-stefano/01).
+		certified, facts, certErr := certifyCut(ctx, runner, item.OutputPath)
+		if certErr != nil {
+			if batchRepo != nil {
+				if stateErr := batchRepo.MarkArtifactFailed(ctx, artifactID, core.ArtifactStateFailedPermanent, "clip certification: "+certErr.Error()); stateErr != nil {
+					return publishScan{}, fmt.Errorf("%w: mark artifact %s failed after certification error: %w", core.ErrStockExtractClipsDurableStateFailed, artifactID, stateErr)
+				}
+			}
+			return publishScan{}, fmt.Errorf("orchestrator: stock.extract_clips: clip %d certification: %w", clipIdx, certErr)
+		}
+		if certified {
+			// The certifier may have replaced the bytes with the canonical
+			// normalize. The cutter measured size and SHA-256 BEFORE the repair,
+			// so reusing them would commit a hash of a file nobody stores
+			// (ticket 2026-12-11-saucedat-stock/01).
+			if statErr := refreshCertifiedClipBytes(runner, &item); statErr != nil {
+				if batchRepo != nil {
+					if stateErr := batchRepo.MarkArtifactFailed(ctx, artifactID, core.ArtifactStateFailedPermanent, statErr.Error()); stateErr != nil {
+						return publishScan{}, fmt.Errorf("%w: mark artifact %s failed after certification stat: %w", core.ErrStockExtractClipsDurableStateFailed, artifactID, stateErr)
+					}
+				}
+				return publishScan{}, fmt.Errorf("orchestrator: stock.extract_clips: clip %d after certification: %w", clipIdx, statErr)
+			}
+		}
+
 		hash, err := resolveClipHash(ctx, runner, batchRepo, artifactID, item, clipIdx)
 		if err != nil {
 			return publishScan{}, err
@@ -153,7 +180,7 @@ func scanGroupItems(ctx context.Context, runner core.StepRunner, sourceID string
 		// phase attaches it, immediately before the commit. Nothing is
 		// written to the media SSOT (and no indexing request is emitted)
 		// until that publication has returned successfully.
-		clip := buildRichStockAsset(plan, sourceIdx, clipIdx, item.OutputPath, hash)
+		clip := buildRichStockAsset(plan, sourceIdx, clipIdx, item.OutputPath, hash, certified, facts)
 		scan.pending = append(scan.pending, stockPendingCommit{
 			clip:      clip,
 			hash:      hash,
@@ -192,6 +219,24 @@ func markUnplayableClip(ctx context.Context, runner core.StepRunner, batchRepo c
 	if err := batchRepo.MarkArtifactFailed(ctx, artifactID, core.ArtifactStateFailedPermanent, "cut failed or empty output"); err != nil {
 		return fmt.Errorf("%w: mark artifact %s failed after cut failure: %w", core.ErrStockExtractClipsDurableStateFailed, artifactID, err)
 	}
+	return nil
+}
+
+// refreshCertifiedClipBytes re-reads size and clears the stale hash after a
+// certifier may have rewritten the file. Clearing SHA256Hex forces
+// resolveClipHash to hash the bytes that will be uploaded, never the cutter's
+// pre-repair digest.
+func refreshCertifiedClipBytes(runner core.StepRunner, item *core.CutItemResult) error {
+	fs := runner.LocalFS()
+	if fs == nil {
+		return nil
+	}
+	info, err := fs.Stat(item.OutputPath)
+	if err != nil {
+		return fmt.Errorf("stat certified clip: %w", err)
+	}
+	item.SizeBytes = info.Size()
+	item.SHA256Hex = ""
 	return nil
 }
 
@@ -255,7 +300,7 @@ func prepareClipPublication(clip *asset.Asset, plan core.ClipPlan, clipIdx int, 
 		PathLeafName:       leafName,
 	}
 
-	chunk := stockChunkState(plan, clipIdx, item.OutputPath, segmentFilename, hash, item.SizeBytes)
+	chunk := stockChunkState(plan, clipIdx, item.OutputPath, segmentFilename, hash, item.SizeBytes, stockVideoFacts(clip))
 	if resumed {
 		// Reattach the persisted Drive identity (the commit below
 		// persists it as the row's primary location) and record the

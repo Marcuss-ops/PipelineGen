@@ -282,6 +282,9 @@ type stockPreflightCheck struct {
 	Resolved          bool   `json:"resolved"`
 	Certified         bool   `json:"certified"`
 	DurationUS        int64  `json:"duration_us,omitempty"`
+	// VideoAssemblyReady is nil when the referenced bitstream has not been
+	// fully measured. final_job promotes that state to an error.
+	VideoAssemblyReady *bool `json:"video_assembly_ready,omitempty"`
 	// PoolDriveFiles/PoolCertified make a folder-pool verdict auditable without
 	// re-listing Drive: the counts are the ones the gate resolved.
 	PoolDriveFiles int      `json:"pool_drive_files,omitempty"`

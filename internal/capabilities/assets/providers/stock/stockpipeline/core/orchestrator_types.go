@@ -194,6 +194,10 @@ type Orchestrator struct {
 	// the SQLite-backed impl lands in a follow-up commit (the
 	// production composition root will switch to it).
 	stepStore steps.Store
+	// clipCertifier proves each produced clip is assembly-ready before it is
+	// hashed, uploaded and committed (ticket belen-stefano/01). nil keeps the
+	// historical behavior for fixtures that never assemble the bytes.
+	clipCertifier ClipCertifier
 	// dispatchSteps is the canonical 6-step typed []Step slice the
 	// Orchestrator iterates in RunResilient, in pipeline order.
 	// Default in NewTestStockOrchestrator is DefaultStockSteps() (the typed

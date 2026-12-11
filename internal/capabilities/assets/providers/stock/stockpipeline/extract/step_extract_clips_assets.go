@@ -9,6 +9,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/core"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/publish"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 )
 
 // core.StockAssetKind and core.StockSemanticRole are the canonical taxonomy dimensions
@@ -35,7 +36,7 @@ import (
 // GOP-16 (November 2026): identity construction (this function) and metadata
 // projection (applyStockAssetMetadata) are separate; every field is set
 // exactly as before.
-func buildRichStockAsset(plan core.ClipPlan, sourceIdx, clipIdx int, outputPath, hash string) *asset.Asset {
+func buildRichStockAsset(plan core.ClipPlan, sourceIdx, clipIdx int, outputPath, hash string, certified bool, facts assemblyready.VideoFacts) *asset.Asset {
 	_, _ = sourceIdx, clipIdx
 	slug := stockAssetSlug(plan)
 	provider := stockAssetProvider(plan)
@@ -81,7 +82,7 @@ func buildRichStockAsset(plan core.ClipPlan, sourceIdx, clipIdx int, outputPath,
 		CreatedAt:      time.Now().UTC(),
 	}
 
-	applyStockAssetMetadata(a, plan, outputPath, hash, slug)
+	applyStockAssetMetadata(a, plan, outputPath, hash, slug, certified, facts)
 	return a
 }
 
@@ -125,7 +126,7 @@ func stockAssetSearchText(plan core.ClipPlan) string {
 }
 
 // applyStockAssetMetadata writes the taxonomy plus the rich metadata surface.
-func applyStockAssetMetadata(a *asset.Asset, plan core.ClipPlan, outputPath, hash, slug string) {
+func applyStockAssetMetadata(a *asset.Asset, plan core.ClipPlan, outputPath, hash, slug string, certified bool, facts assemblyready.VideoFacts) {
 	// Every clip produced by the stock pipeline is a stock USAGE intent, even
 	// when the physical provenance is YouTube. `source` / `source_type` keep
 	// the acquisition provider (see buildRichStockAsset), while the searchable
@@ -163,6 +164,14 @@ func applyStockAssetMetadata(a *asset.Asset, plan core.ClipPlan, outputPath, has
 	if plan.SourceVideoID != "" {
 		a.SetMetadataSourceVideoID(plan.SourceVideoID)
 	}
+	if certified {
+		// The probe ran on these bytes before publication: record its facts in
+		// the same row the publish phase commits, so the preflight never sees a
+		// half-audited clip (ticket belen-stefano-postmortem/01, passo 2).
+		for key, value := range facts.Metadata() {
+			a.Metadata[key] = value
+		}
+	}
 	if plan.SourceID != "" {
 		// The typed SourceURL field is set in the struct literal above;
 		// the metadata key is a provenance mirror for pgvector search-text
@@ -170,4 +179,27 @@ func applyStockAssetMetadata(a *asset.Asset, plan core.ClipPlan, outputPath, has
 		// in sync (godlike/06 source_url convergence).
 		a.SetMetadataSourceURL(plan.SourceID)
 	}
+}
+
+// stockVideoFacts projects the measured video_* metadata so ChunkState can
+// carry it to the finalize spine write. The prefix filter is deliberate: only
+// the bitstream audit crosses the boundary, never the whole metadata map, so
+// an arbitrary key can never overwrite the finalize taxonomy.
+func stockVideoFacts(a *asset.Asset) map[string]string {
+	if a == nil {
+		return nil
+	}
+	out := make(map[string]string)
+	for key, value := range a.Metadata {
+		if !strings.HasPrefix(key, "video_") {
+			continue
+		}
+		if text, ok := value.(string); ok {
+			out[key] = text
+		}
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
 }

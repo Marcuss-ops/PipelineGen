@@ -57,6 +57,23 @@ func semanticIndexRequested(prevHash, prevState, newHash string) bool {
 	return strings.TrimSpace(prevHash) != strings.TrimSpace(newHash)
 }
 
+// byteIdentityRealignment reports whether the freshness stamp must follow a
+// byte change that leaves the embedding document untouched. The stamp is the
+// proof the current vector covers this row, so it moves in the same commit as
+// content_hash; no index event (and no re-embedding) is emitted.
+func byteIdentityRealignment(prevContentHash, newContentHash, prevIndexState string, indexRequested bool) bool {
+	if indexRequested {
+		// The outbox worker's fence will write the stamp when it indexes.
+		return false
+	}
+	if !strings.EqualFold(strings.TrimSpace(prevIndexState), semanticIndexedState) {
+		return false
+	}
+	prev := strings.TrimSpace(prevContentHash)
+	next := strings.TrimSpace(newContentHash)
+	return prev != "" && next != "" && prev != next
+}
+
 // semanticDocumentHashField is the metadata_json key, referenced through the
 // single mediaregistry owner so a rename has one edit site.
 const semanticDocumentHashField = mediaregistry.SemanticDocumentHashField

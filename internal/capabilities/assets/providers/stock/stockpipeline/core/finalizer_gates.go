@@ -196,6 +196,13 @@ type ChunkState struct {
 	RemoteWebViewLink string // publisher.Publish result
 
 	RemoteDownloadLink string // publisher.Publish result (may be empty for some providers)
+
+	// VideoFacts are the measured assembly-ready facts for these exact bytes
+	// (video_extradata_sha256, video_first_packet_pts_*, ...). They travel
+	// extract commit → ChunkState → finalize spine write so the second writer
+	// cannot erase what the first measured (ticket
+	// 2026-12-11-saucedat-stock/02). Empty means "not measured", never "zero".
+	VideoFacts map[string]string
 }
 
 // ComputeAndFillSHA256 reads the file at cs.LocalPath and populates

@@ -40,6 +40,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import time
 import urllib.error
@@ -161,6 +162,85 @@ def cmd_subs(a):
     return r
 
 
+CLAMP_TOLERANCE_SEC = 0.05
+
+
+def _parse_seconds(value):
+    """Parse "HH:MM:SS", "MM:SS" or a numeric string into seconds."""
+    if isinstance(value, (int, float)):
+        return float(value)
+    parts = [p for p in str(value).strip().split(":") if p != ""]
+    total = 0.0
+    for part in parts:
+        total = total * 60 + float(part)
+    return total
+
+
+def _format_hms(seconds):
+    total = max(0, int(seconds))
+    h, rem = divmod(total, 3600)
+    m, s = divmod(rem, 60)
+    return f"{h:02d}:{m:02d}:{s:02d}"
+
+
+def _source_duration_seconds(video_url):
+    """Return the duration the server measured for this source.
+
+    /api/clips/info is the same yt-dlp metadata the cutter sees, so a segment
+    clamped against it cannot be longer than the downloaded file. A failed
+    lookup is fatal: never submit segments against a guessed duration.
+    """
+    body = _request("GET", "/api/clips/info", params={"url": video_url})
+    duration = body.get("duration") if isinstance(body, dict) else None
+    try:
+        duration = float(duration)
+    except (TypeError, ValueError):
+        raise SystemExit("/api/clips/info non ha restituito una durata verificata; submit interrotto")
+    if not math.isfinite(duration) or duration <= 0:
+        raise SystemExit(f"durata sorgente non valida ({duration!r}); submit interrotto")
+    return duration
+
+
+def _clamp_segments(segments, duration):
+    """Clamp every segment to the measured source duration.
+
+    Ticket 2026-12-11-saucedat-stock/05: a transcribed timestamp past the end
+    of the video used to reach the cutter, which either truncated the clip or
+    failed the job at 95%. The rule is the ticket's: end <= duration, and a
+    segment shorter than one second after the clamp is dropped instead of
+    silently producing an empty file.
+    """
+    if duration is None or not math.isfinite(duration) or duration <= 0:
+        raise SystemExit("durata sorgente non verificata: rifiuto segmenti senza clamp")
+    kept = []
+    for seg in segments:
+        start = _parse_seconds(seg["start"])
+        end = _parse_seconds(seg["end"])
+        if not math.isfinite(start) or not math.isfinite(end) or end <= start:
+            raise SystemExit(f"segmento {seg['start']}-{seg['end']} non valido: timestamp non finiti o end <= start")
+        if start >= duration - CLAMP_TOLERANCE_SEC:
+            raise SystemExit(
+                f"segmento {seg['start']}-{seg['end']} inizia oltre la durata "
+                f"misurata della sorgente ({duration:.3f}s)")
+        clamped_start = max(0.0, min(start, duration))
+        clamped_end = max(clamped_start, min(end, duration))
+        if clamped_end - clamped_start < 1.0:
+            print(f"warning: segmento {seg['start']}-{seg['end']} dura meno di 1s "
+                  f"dopo il clamp a {duration:.3f}s — scartato")
+            continue
+        if (clamped_start, clamped_end) != (start, end):
+            print(f"clamped segment {seg['start']}-{seg['end']} -> "
+                  f"{_format_hms(clamped_start)}-{_format_hms(clamped_end)} "
+                  f"(sorgente {duration:.3f}s)")
+            seg = dict(seg)
+            seg["start"] = _format_hms(clamped_start)
+            seg["end"] = _format_hms(clamped_end)
+        kept.append(seg)
+    if not kept:
+        raise SystemExit("nessun segmento valido dopo il clamp alla durata della sorgente")
+    return kept
+
+
 def _normalize_segment(seg, a):
     out = {"start": seg["start"], "end": seg["end"], "name": seg["name"]}
     out["category"] = seg.get("category") or a.category
@@ -213,6 +293,7 @@ def _build_payload(a):
                 "source_title": a.source_title, "source_channel": a.source_channel,
                 "tags": a.tags}]
     segments = [_normalize_segment(s, a) for s in raw]
+    segments = _clamp_segments(segments, _source_duration_seconds(a.url))
     dest = {"folder_id": a.folder_id, "create_subfolder": bool(a.create_subfolder)}
     if a.subfolder:
         dest["subfolder_name"] = a.subfolder
@@ -364,7 +445,10 @@ def main(argv=None):
     s.add_argument("--tags", default="")
     s.add_argument("--source-title", default=""); s.add_argument("--source-channel", default="")
     s.add_argument("--subfolder", default=""); s.add_argument("--create-subfolder", action="store_true")
-    s.add_argument("--strategy", default="verify"); s.add_argument("--concurrency", type=int, default=2)
+    # The service allows six lanes; five is the measured CPU-safe maximum for
+    # canonical 1080p encodes (perf-clips/03). A lower per-request value
+    # silently leaves host capacity idle, so new tclip jobs use five by default.
+    s.add_argument("--strategy", default="verify"); s.add_argument("--concurrency", type=int, default=5)
     s.add_argument("--force-keyframes", action="store_true")
     s.add_argument("--with-transcript", action="store_true",
                    help="store the real spoken words of each window as a transcript track")

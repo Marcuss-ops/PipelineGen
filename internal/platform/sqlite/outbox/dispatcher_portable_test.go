@@ -181,6 +181,57 @@ func (txBoundOnlyDiscoveryCommitter) CommitDiscoveredAsset(context.Context, *sql
 	return nil
 }
 
+// Provenance is persisted in TYPED columns, not only in metadata_json. The
+// builder used to leave those fields zero, so every reindex silently erased
+// source_provider / source_video_id / start_ms / end_ms (ticket
+// 2026-12-11-saucedat-stock/03). Metadata arrives from JSON, so the fixture
+// deliberately mixes numeric and string timestamps.
+func TestBuildPortableCommitRequest_CarriesTypedProvenance(t *testing.T) {
+	clip := &asset.Asset{
+		ID:        "planner:3030316537663739:3",
+		Source:    asset.Source("youtube"),
+		Name:      "clip_070.mp4",
+		MediaType: asset.MediaType("video"),
+		Metadata: map[string]any{
+			"source_provider": "youtube",
+			"source_video_id": "0YQ9CHAxiO8",
+			"policy_version":  "stock_timestamp_v1",
+			"start_sec":       float64(12.5),
+			"end_sec":         "17.5",
+			"source_url":      "https://www.youtube.com/watch?v=0YQ9CHAxiO8",
+		},
+	}
+
+	req := buildPortableCommitRequest(clip, "sha256-abc", true)
+	if req.SourceProvider != "youtube" {
+		t.Errorf("SourceProvider = %q, want youtube", req.SourceProvider)
+	}
+	if req.SourceVideoID != "0YQ9CHAxiO8" {
+		t.Errorf("SourceVideoID = %q, want 0YQ9CHAxiO8", req.SourceVideoID)
+	}
+	if req.PolicyVersion != "stock_timestamp_v1" {
+		t.Errorf("PolicyVersion = %q, want stock_timestamp_v1", req.PolicyVersion)
+	}
+	if req.StartMs != 12500 || req.EndMs != 17500 {
+		t.Errorf("window = %d..%d, want 12500..17500", req.StartMs, req.EndMs)
+	}
+	if req.SourceURL != "https://www.youtube.com/watch?v=0YQ9CHAxiO8" {
+		t.Errorf("SourceURL = %q, want the metadata url", req.SourceURL)
+	}
+
+	// No provenance declared: only the acquisition family is forwarded, and
+	// nothing else is invented.
+	silent := &asset.Asset{ID: "artlist_abc", Source: asset.Source("artlist"), Name: "discovered.mp4", MediaType: asset.MediaType("video")}
+	silentReq := buildPortableCommitRequest(silent, "sha256-def", true)
+	if silentReq.SourceProvider != "artlist" || silentReq.SourceVideoID != "" || silentReq.PolicyVersion != "" {
+		t.Errorf("undeclared provenance = (%q, %q, %q), want (artlist, \"\", \"\")",
+			silentReq.SourceProvider, silentReq.SourceVideoID, silentReq.PolicyVersion)
+	}
+	if silentReq.StartMs != 0 || silentReq.EndMs != 0 {
+		t.Errorf("undeclared window = %d..%d, want 0..0", silentReq.StartMs, silentReq.EndMs)
+	}
+}
+
 // ── P0 stock-acquisition certification (September 2026) ──────────────────
 
 // TestBuildPortableCommitRequest_HonoursDeclaredTaxonomy pins the

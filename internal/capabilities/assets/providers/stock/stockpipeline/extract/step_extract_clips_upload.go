@@ -141,7 +141,7 @@ func uploadOneClip(ctx context.Context, runner core.StepRunner, task clipUploadT
 	}
 
 	chunk := stockChunkState(task.plan, task.clipIdx, task.cVA.LocalPath,
-		task.segmentFilename, task.cVA.SHA256, task.cVA.SizeBytes)
+		task.segmentFilename, task.cVA.SHA256, task.cVA.SizeBytes, stockVideoFacts(task.clip))
 	chunk.RemoteFileID = clipPublished.Location.FileID
 	chunk.RemoteWebViewLink = clipPublished.Location.WebViewLink
 	chunk.DrivePath = clipPublished.Location.WebViewLink
@@ -159,7 +159,8 @@ func uploadOneClip(ctx context.Context, runner core.StepRunner, task clipUploadT
 
 // stockChunkState builds the provider-agnostic projection shared by the
 // resumed and freshly-published paths. Remote fields are filled by the caller.
-func stockChunkState(plan core.ClipPlan, index int, localPath, filename, hash string, sizeBytes int64) core.ChunkState {
+// videoFacts carries the measured bitstream audit to the finalize spine write.
+func stockChunkState(plan core.ClipPlan, index int, localPath, filename, hash string, sizeBytes int64, videoFacts map[string]string) core.ChunkState {
 	return core.ChunkState{
 		Index:          index,
 		ArtifactID:     plan.OutputLogicalID,
@@ -178,5 +179,6 @@ func stockChunkState(plan core.ClipPlan, index int, localPath, filename, hash st
 		Tags:           append([]string(nil), plan.Tags...),
 		Category:       plan.Category,
 		Slug:           plan.Slug,
+		VideoFacts:     videoFacts,
 	}
 }

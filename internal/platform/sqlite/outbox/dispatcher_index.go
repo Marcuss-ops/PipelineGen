@@ -4,8 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/Marcuss-ops/PipelineGen/pkg/sqlport"
+	"math"
 	"time"
+
+	"github.com/Marcuss-ops/PipelineGen/pkg/sqlport"
 
 	"go.uber.org/zap"
 
@@ -126,13 +128,34 @@ func buildPortableCommitRequest(clip *asset.Asset, contentHash string, emitIndex
 		// later job finalizer would leave the event at normal priority.
 		indexPriority = persistence.IndexPriorityHigh
 	}
+	// Provenance has typed columns on media_assets (source_provider,
+	// source_video_id, policy_version, start_ms, end_ms, source_url). The
+	// metadata map is serialized as JSON, but the committer fills those
+	// columns from these fields: leaving them zero silently erased the
+	// provenance on every reindex/repair (ticket
+	// 2026-12-11-saucedat-stock/03). Only declared values are forwarded; an
+	// absent fact stays zero so no row is stamped by guesswork.
+	sourceProvider := clip.GetMetadataString("source_provider")
+	if sourceProvider == "" && clip.Source != "" {
+		sourceProvider = string(clip.Source)
+	}
+	sourceVideoID := clip.GetMetadataString("source_video_id")
+	policyVersion := clip.GetMetadataString("policy_version")
+	startMs := int64(math.Round(clip.StartSec() * 1000))
+	endMs := int64(math.Round(clip.EndSec() * 1000))
+	sourceURL := clip.SourceURL
+	if sourceURL == "" {
+		sourceURL = clip.GetMetadataString("source_url")
+	}
 	return persistence.CommitRequest{
 		AssetID: clip.ID, Source: string(clip.Source), Name: name, Filename: filename,
 		MediaType: mediaType, Category: clip.Category, DurationMs: clip.Duration.Milliseconds(),
 		ContentHash: contentHash, Description: clip.Description(), SearchText: clip.SearchText,
 		LifecycleState: lifecycleState, IndexState: clip.GetMetadataString("index_state"),
 		LocalPath: clip.LocalPath(), FolderID: clip.FolderID(), FolderPath: clip.FolderPath(),
-		ThumbnailURL: clip.ThumbnailURL, SourceURL: clip.SourceURL, Title: name,
+		ThumbnailURL: clip.ThumbnailURL, SourceURL: sourceURL, Title: name,
+		SourceProvider: sourceProvider, SourceVideoID: sourceVideoID,
+		PolicyVersion: policyVersion, StartMs: startMs, EndMs: endMs,
 		Metadata: persistence.TypedMetadata{Extra: clip.Metadata}, Locations: locations,
 		Taxonomy: taxonomy, IndexPriority: indexPriority,
 		EmitIndexEvent: emitIndexEvent,

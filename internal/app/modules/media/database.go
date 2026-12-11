@@ -37,7 +37,7 @@ func OpenMediaPostgres(ctx context.Context, cfg *config.Config) (*sql.DB, error)
 	// catalog read/write. Keep this idempotent bootstrap at the single media
 	// connection boundary so a deployment that missed migration 007 cannot
 	// enter a restart loop with "relation clip_folders does not exist".
-	if _, err := db.ExecContext(ctx, pgmigration.MediaClipFoldersDDL); err != nil {
+	if err := ensureMediaClipFoldersSchema(ctx, db, pgmigration.MediaClipFoldersDDL); err != nil {
 		_ = db.Close()
 		return nil, fmt.Errorf("media PostgreSQL: ensure clip_folders schema: %w", err)
 	}

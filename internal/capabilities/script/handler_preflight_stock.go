@@ -420,6 +420,7 @@ func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg
 	check.Resolved = true
 	check.DurationUS = fact.DurationUS
 	check.Certified = fact.ContentSHA256Len == 64
+	check.VideoAssemblyReady = fact.VideoAssemblyReady
 	if ref.Kind == scriptpkg.StockReferenceKindAsset && fact.DriveFileID != "" {
 		check.ResolvedReference = scriptpkg.StockReferenceKindDriveFile + ":" + fact.DriveFileID
 	}
@@ -439,14 +440,13 @@ func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg
 	problems, warnings := stockExtradataVerdict(source, fact.ExtradataSHA256)
 	check.Problems = append(check.Problems, problems...)
 	check.Warnings = append(check.Warnings, warnings...)
-	// A source whose bitstream was measured and is not assembly-ready can never
-	// be packet-copied by the final job, so it is refused here instead of at
-	// 95% of assembly. Unmeasured rows keep the extradata warning: the final
-	// job certifies the bytes and refuses them there.
+	// A source with no complete bitstream audit is refused before any job can
+	// spend time on it. Missing facts are not a safe warning: the final job
+	// packet-copies stock bytes and cannot repair them at assembly time.
 	switch {
 	case fact.VideoAssemblyReady == nil:
-		check.Warnings = append(check.Warnings, source+
-			": profilo video non misurato — assembly-ready non verificabile; il final job certifica i byte prima dell'assembly")
+		check.Problems = append(check.Problems, source+
+			": profilo video non misurato — SOURCE_CERTIFICATION_UNMEASURED: servono tutti i video_* facts e assembly_ready=true; indicizzare/certificare il file prima del montaggio")
 	case !*fact.VideoAssemblyReady:
 		detail := strings.Join(fact.VideoProblems, "; ")
 		if detail == "" {

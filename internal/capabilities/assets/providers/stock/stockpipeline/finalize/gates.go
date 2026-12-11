@@ -8,6 +8,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
+
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline/core"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
@@ -187,6 +189,16 @@ func BuildFinalizationRequest(
 		}
 		if c.Slug != "" {
 			chunkMeta["slug"] = c.Slug
+		}
+		// The extract commit measured these bytes before publication. This
+		// spine write replaces metadata_json wholesale, so the same facts must
+		// travel with the chunk: otherwise the second writer erases the audit
+		// the first one paid for and the row reports assembly_ready=false
+		// (ticket 2026-12-11-saucedat-stock/02).
+		for key, value := range c.VideoFacts {
+			if strings.HasPrefix(key, "video_") {
+				chunkMeta[key] = value
+			}
 		}
 
 		arts = append(arts, finalization.PublishedArtifact{

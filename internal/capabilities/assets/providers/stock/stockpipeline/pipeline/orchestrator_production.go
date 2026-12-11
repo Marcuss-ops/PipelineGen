@@ -132,7 +132,10 @@ func NewProductionStockOrchestrator(cfg core.OrchestratorConfig, deps Production
 			LocalFS:               deps.Runtime.LocalFS,
 		},
 		ExecutorLog: deps.Runtime.Logger,
-	}), nil
+		// Every produced clip is probed before publication: a non-zero first
+		// packet PTS is repaired with the canonical normalize or the clip is
+		// refused (ticket belen-stefano-postmortem/01).
+	}).WithClipCertifier(core.NewAssemblyReadyClipCertifier()), nil
 }
 
 func isNilProductionDependency(value any) bool {

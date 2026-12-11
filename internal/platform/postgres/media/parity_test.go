@@ -22,6 +22,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediacommit"
 	capregistry "github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/embedding"
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 )
 
@@ -368,6 +369,46 @@ func TestParity_CommitAndIndex_OutboxKeyProviderScopedAndIdempotent(t *testing.T
 	}
 	if got := countWhere(t, db, "outbox_events", "aggregate_id", req.Asset.AssetID); got != 1 {
 		t.Fatalf("outbox events after replay = %d, want 1", got)
+	}
+}
+
+// Replacing media bytes without changing the embedding document must advance
+// the indexed-content proof in the same commit, without asking the outbox to
+// produce the same vector again (ticket 2026-12-11-saucedat-stock/06).
+func TestParity_CommitAndIndex_ByteChangeRealignsFreshnessWithoutReembedding(t *testing.T) {
+	_, db := newPostgresCommitter(t)
+	raw := pgmedia.NewPostgresAssetCommitter(db, pgmedia.NewOutboxRepository(db), nil)
+	const assetID = "byte-realign-stock-clip"
+	const hash1 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+	const hash2 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+	semanticHash := pgmedia.ComputeSemanticDocumentHash("same searchable text", "same title", embedding.CanonicalText.ModelID, embedding.CanonicalText.ModelRevision)
+	request := persistence.CommitRequest{
+		AssetID: assetID, Source: "youtube", Name: "same title", Title: "same title",
+		Filename: "clip.mp4", MediaType: "video", ContentHash: hash1,
+		SearchText: "same searchable text", LifecycleState: "ACTIVE", IndexState: "INDEXED",
+		EmitIndexEvent: true,
+		Metadata: persistence.TypedMetadata{Extra: map[string]any{
+			"semantic_document_hash": semanticHash,
+			"indexed_content_hash":   hash1,
+		}},
+	}
+	if _, err := raw.CommitAndIndex(context.Background(), request); err != nil {
+		t.Fatalf("initial commit: %v", err)
+	}
+	request.ContentHash = hash2
+	result, err := raw.CommitAndIndex(context.Background(), request)
+	if err != nil {
+		t.Fatalf("byte-only re-commit: %v", err)
+	}
+	if result.OutboxInserted {
+		t.Fatal("byte-only change emitted an embedding event")
+	}
+	var indexedHash string
+	if err := db.QueryRow(`SELECT metadata_json::jsonb->>'indexed_content_hash' FROM media_assets WHERE id = $1`, assetID).Scan(&indexedHash); err != nil {
+		t.Fatal(err)
+	}
+	if indexedHash != hash2 {
+		t.Fatalf("indexed_content_hash = %q, want %q", indexedHash, hash2)
 	}
 }
 
