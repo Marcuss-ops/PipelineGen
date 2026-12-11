@@ -35,6 +35,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/embedding"
 )
 
 // PostgresAssetCommitter is the canonical adapter for
@@ -151,6 +152,19 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 
 	// 1. Build metadata_json from typed metadata.
 	metadataMap := req.Metadata.ToMap()
+	// Semantic document identity: the digest covers search_text, the result
+	// title and the canonical embedding contract. A folder/path/timestamp-only
+	// upsert keeps the same digest and does not request a new vector.
+	newSemanticHash := ComputeSemanticDocumentHash(req.SearchText, title, embedding.CanonicalText.ModelID, embedding.CanonicalText.ModelRevision)
+	metadataMap[semanticDocumentHashField] = newSemanticHash
+	var prevSemanticHash, prevIndexState string
+	if err := sqlTx.QueryRowContext(ctx, `
+		SELECT COALESCE(metadata_json::jsonb->>$1, ''), COALESCE(index_state, '')
+		FROM media_assets WHERE id = $2 FOR UPDATE
+	`, semanticDocumentHashField, req.AssetID).Scan(&prevSemanticHash, &prevIndexState); err != nil && err != sql.ErrNoRows {
+		return persistence.CommitResult{}, fmt.Errorf("asset committer: load previous semantic document: %w", err)
+	}
+	requestIndex := req.EmitIndexEvent && semanticIndexRequested(prevSemanticHash, prevIndexState, newSemanticHash)
 	// content_hash is BYTE identity (content_sha256) and must NEVER fold
 	// text-track/taxonomy/metadata changes. index_revision is the SEPARATE
 	// indexable-snapshot fingerprint the supersede gate compares
@@ -298,7 +312,7 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 	// emitter. All callers, including legacy dispatchers, delegate to this
 	// same function so the outbox write has one owner.
 	result := persistence.CommitResult{AssetRowsAffected: rowsAffected}
-	if req.EmitIndexEvent {
+	if requestIndex {
 		indexResult, err := CommitIndexRequestTx(ctx, sqlTx, c.box, IndexRequest{
 			AssetID:       req.AssetID,
 			Source:        req.Source,
@@ -338,6 +352,12 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 	}
 
 	if c.log != nil {
+		if req.EmitIndexEvent && !requestIndex {
+			c.log.Debug("asset committer: semantic document unchanged, index event skipped",
+				zap.String("asset_id", req.AssetID),
+				zap.String("semantic_document_hash", newSemanticHash),
+				zap.String("index_state", prevIndexState))
+		}
 		c.log.Debug("asset committer: asset committed",
 			zap.String("asset_id", req.AssetID),
 			zap.String("source", req.Source),

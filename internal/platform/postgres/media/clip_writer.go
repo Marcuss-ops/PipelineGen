@@ -27,6 +27,7 @@ import (
 	youtubeports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/ports"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/embedding"
 	"github.com/google/uuid"
 )
 
@@ -587,9 +588,30 @@ func (c *PostgresMediaCommitter) updateClipMetadataAndRequestIndex(
 
 	nowStr := time.Now().UTC().Format(time.RFC3339)
 
+	// 0) Read the CURRENT semantic identity before patching. The digest covers
+	// the exact embedder input; folder/path/timestamp-only writes must not emit
+	// a new index event. The row lock also orders two enrichment writers.
+	var prevSearchText, prevTitle, prevHash, prevIndexState string
+	if err := tx.QueryRowContext(ctx, `
+		SELECT COALESCE(search_text, ''), COALESCE(title, ''),
+		       COALESCE(metadata_json::jsonb->>$1, ''), COALESCE(index_state, '')
+		FROM media_assets WHERE id = $2 FOR UPDATE
+	`, semanticDocumentHashField, clipID).Scan(&prevSearchText, &prevTitle, &prevHash, &prevIndexState); err != nil {
+		return fmt.Errorf("PostgresMediaCommitter.updateClipMetadata: load current semantic document: %w", err)
+	}
+	newTitle := prevTitle
+	if m.Title != "" {
+		newTitle = m.Title
+	}
+	// The writer does not rebuild search_text; text tracks change the index
+	// revision and therefore must be part of the digest when present.
+	newHash := ComputeSemanticDocumentHash(prevSearchText, newTitle, embedding.CanonicalText.ModelID, embedding.CanonicalText.ModelRevision, m.SourceVersion)
+	requestIndex := semanticIndexRequested(prevHash, prevIndexState, newHash)
+
 	// 1) Metadata patch through the canonical committer boundary.
 	meta := map[string]any{}
 	metadataPatchFromCanonical(m, meta)
+	meta[semanticDocumentHashField] = newHash
 	patchJSON, err := json.Marshal(meta)
 	if err != nil {
 		return fmt.Errorf("PostgresMediaCommitter.updateClipMetadata: marshal patch: %w", err)
@@ -609,14 +631,18 @@ func (c *PostgresMediaCommitter) updateClipMetadataAndRequestIndex(
 	// "metadata:reindex:<clipID>:<sourceVersion>" so a re-write with the
 	// same content collapses via ON CONFLICT (idempotent) and a write
 	// with different content produces a fresh outbox row (re-index).
-	eventKey := BuildMetadataEventKey(clipID, m.SourceVersion)
-	payload, err := buildMetadataPayload(clipID, m, nowStr)
-	if err != nil {
-		return fmt.Errorf("PostgresMediaCommitter.updateClipMetadata: build payload: %w", err)
-	}
-	enqResult, err := c.box.Enqueue(ctx, tx, EventAssetIndexRequested, clipID, "media_asset", payload, eventKey)
-	if err != nil {
-		return fmt.Errorf("PostgresMediaCommitter.updateClipMetadata: outbox enqueue: %w", err)
+	var enqResult *EnqueueResult
+	var eventKey string
+	if requestIndex {
+		eventKey = BuildMetadataEventKey(clipID, m.SourceVersion)
+		payload, err := buildMetadataPayload(clipID, m, nowStr)
+		if err != nil {
+			return fmt.Errorf("PostgresMediaCommitter.updateClipMetadata: build payload: %w", err)
+		}
+		enqResult, err = c.box.Enqueue(ctx, tx, EventAssetIndexRequested, clipID, "media_asset", payload, eventKey)
+		if err != nil {
+			return fmt.Errorf("PostgresMediaCommitter.updateClipMetadata: outbox enqueue: %w", err)
+		}
 	}
 
 	if err := tx.Commit(); err != nil {
@@ -625,11 +651,17 @@ func (c *PostgresMediaCommitter) updateClipMetadataAndRequestIndex(
 	committed = true
 
 	if c.log != nil {
+		if !requestIndex {
+			c.log.Debug("canonical clip metadata writer: semantic document unchanged, index event skipped",
+				zap.String("clip_id", clipID),
+				zap.String("semantic_document_hash", newHash),
+				zap.String("index_state", prevIndexState))
+		}
 		// Surface ON CONFLICT suppression by an existing terminal row
 		// (dead_letter/superseded): the write committed but its re-index
 		// event was squelched — operators must be able to spot the
 		// dead_letter pinned row.
-		if !enqResult.Inserted && isTerminalOutboxStatus(enqResult.ExistingStatus) {
+		if requestIndex && !enqResult.Inserted && isTerminalOutboxStatus(enqResult.ExistingStatus) {
 			c.log.Warn("canonical clip metadata writer: outbox event suppressed by existing terminal row",
 				zap.String("clip_id", clipID),
 				zap.String("event_key", eventKey),
