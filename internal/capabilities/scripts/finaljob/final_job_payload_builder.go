@@ -43,6 +43,11 @@ type finalJobSceneBuilder struct {
 	poolFilesSet bool
 	poolExpanded bool
 	stockAssets  map[string]map[string]any
+	// invalidStockPoolAssets memoizes pool files that cannot be resolved. A
+	// folder with one bad entry used to retry that entry for every remaining
+	// window of the scene; the builder scope is a single plan compilation, so
+	// a transient error is not cached beyond it.
+	invalidStockPoolAssets map[string]error
 }
 
 func newFinalJobSceneBuilder(ctx context.Context, req contract.GenerateRequest, result *contract.GenerateResult, resolver FinalJobAssetResolver, stockPoolFolderID string) *finalJobSceneBuilder {
@@ -66,6 +71,7 @@ func newFinalJobSceneBuilder(ctx context.Context, req contract.GenerateRequest, 
 		stockBoundWindowsMS:    make(map[string]int64),
 		consumedPhraseOverlays: make(map[string]struct{}),
 		stockAssets:            make(map[string]map[string]any),
+		invalidStockPoolAssets: make(map[string]error),
 	}
 }
 
@@ -350,7 +356,10 @@ func (b *finalJobSceneBuilder) appendExpandedStockPoolScene(segment capabilityau
 		start = (localScene.Index * 7) % len(files)
 	}
 	remaining := sceneMS
-	placed, tried := 0, 0
+	placed := 0
+	cursor := 0
+	missesSincePlacement := 0
+	var lastErr error
 	delivery := finalJobPlanDelivery()
 	minFrameUS := kerneljob.FrameDurationUSAtFPS(1, int64(delivery.FPS.Num), int64(delivery.FPS.Den))
 	minFrameMS := (minFrameUS + 999) / 1000
@@ -365,15 +374,25 @@ func (b *finalJobSceneBuilder) appendExpandedStockPoolScene(segment capabilityau
 			remaining = 0
 			break
 		}
-		if tried >= len(files) {
-			return fmt.Errorf("final_job stock pool %q: no resolvable asset for the remaining %dms of scene %q", b.stockPoolFolderID, remaining, segment.ID)
+		if missesSincePlacement >= len(files) {
+			if lastErr != nil {
+				return fmt.Errorf("final_job stock pool %q: no resolvable asset for the remaining %dms of scene %q (scanned %d candidates; last error: %w)",
+					b.stockPoolFolderID, remaining, segment.ID, len(files), lastErr)
+			}
+			return fmt.Errorf("final_job stock pool %q: no resolvable asset for the remaining %dms of scene %q (scanned %d candidates)",
+				b.stockPoolFolderID, remaining, segment.ID, len(files))
 		}
-		file := files[(start+placed)%len(files)]
-		tried++
+		file := files[(start+cursor)%len(files)]
+		cursor++
 		asset, visibleMS, err := b.stockPoolAsset(file.ID)
 		if err != nil || visibleMS <= 0 {
+			missesSincePlacement++
+			if err != nil {
+				lastErr = err
+			}
 			continue
 		}
+		missesSincePlacement = 0
 		chunk := remaining
 		if chunk > visibleMS {
 			chunk = visibleMS
@@ -441,12 +460,18 @@ func (b *finalJobSceneBuilder) stockPoolAsset(id string) (map[string]any, int64,
 		}
 		return asset, windowMS, nil
 	}
+	if cachedErr, bad := b.invalidStockPoolAssets[id]; bad {
+		return nil, 0, cachedErr
+	}
 	asset, err := resolveFinalJobStockAsset(b.ctx, b.resolver, id)
 	if err != nil {
+		b.rememberInvalidStockPoolAsset(id, err)
 		return nil, 0, err
 	}
 	if asset == nil {
-		return nil, 0, fmt.Errorf("final_job stock pool file %q resolved no metadata", id)
+		err = fmt.Errorf("final_job stock pool file %q resolved no metadata", id)
+		b.rememberInvalidStockPoolAsset(id, err)
+		return nil, 0, err
 	}
 	durationMS := finalJobInt64(asset["duration_ms"])
 	if durationMS <= 0 {
@@ -463,7 +488,9 @@ func (b *finalJobSceneBuilder) stockPoolAsset(id string) (map[string]any, int64,
 	delivery := finalJobPlanDelivery()
 	minFrameUS := kerneljob.FrameDurationUSAtFPS(1, int64(delivery.FPS.Num), int64(delivery.FPS.Den))
 	if visibleMS*1000 < minFrameUS {
-		visibleMS = 0
+		err = fmt.Errorf("final_job stock pool file %q has no complete output frame after the safety margin (visible %dms)", id, visibleMS)
+		b.rememberInvalidStockPoolAsset(id, err)
+		return nil, 0, err
 	}
 	// Same rule as post_segments: a bound stock window is a placement, never a
 	// mutation of the asset's physical duration.
@@ -472,6 +499,19 @@ func (b *finalJobSceneBuilder) stockPoolAsset(id string) (map[string]any, int64,
 	asset["bound_duration_ms"] = visibleMS
 	b.stockAssets[id] = asset
 	return asset, visibleMS, nil
+}
+
+// rememberInvalidStockPoolAsset memoizes a failed pool lookup for the rest of
+// this plan compilation. Cancellation/deadline errors are intentionally not
+// cached: they describe the run, not the file.
+func (b *finalJobSceneBuilder) rememberInvalidStockPoolAsset(id string, err error) {
+	if err == nil || b.ctx.Err() != nil {
+		return
+	}
+	if b.invalidStockPoolAssets == nil {
+		b.invalidStockPoolAssets = make(map[string]error)
+	}
+	b.invalidStockPoolAssets[id] = err
 }
 
 func (b *finalJobSceneBuilder) appendClipScene(segment capabilityaudio.TimelineSegment, localScene contract.Scene) error {

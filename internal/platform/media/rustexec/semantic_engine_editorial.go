@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"sort"
 	"strings"
-	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/linguistics"
 	coreasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
@@ -126,6 +125,13 @@ func cacheSemanticSceneEntities(ctx context.Context, language string, scenes []s
 		if err != nil {
 			continue
 		}
+		// Never publish an empty projection: the per-scene extraction treats a
+		// cache hit as authoritative, and an empty hit is indistinguishable
+		// from a projection that lost the manifest entities. The scene will be
+		// extracted on demand instead.
+		if len(entities) == 0 {
+			continue
+		}
 		cache.Put(language, scene.Text, entities)
 	}
 }
@@ -231,7 +237,6 @@ func (a *SemanticEngineAdapter) prepareEditorialRequest(
 		},
 	}
 	if a.embedder != nil && !semantic.ResolveEditorialOptions(opts).LexicalOnly {
-		started := time.Now()
 		payload, err := json.Marshal(map[string]string{
 			"operation": "split_sentences", "transcript": transcript, "language": language,
 		})
@@ -272,7 +277,9 @@ func (a *SemanticEngineAdapter) prepareEditorialRequest(
 			}
 		}
 		request["embeddings"], request["lexical_only"] = vectors, false
-		request["embedding_ms"] = float64(time.Since(started).Microseconds()) / 1000
+		// embedding_ms is telemetry, not an input: putting wall-clock time in
+		// the request made the semantic-engine fingerprint (and therefore both
+		// the manifest and disk cache keys) unique on every call.
 	}
 	// The chapter directive travels with the segmentation profile: the worker
 	// owns the partition and therefore the decision of which chapter an authored

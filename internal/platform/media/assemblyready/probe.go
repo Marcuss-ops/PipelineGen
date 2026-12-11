@@ -138,7 +138,7 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 	facts.FirstFrameKeyframe = len(report.Packets) > 0 && packetIsKeyframe(report.Packets[0].Flags)
 	facts.ClosedGOP = facts.GOPAligned && facts.FirstFrameKeyframe && facts.HasBFrames == 0
 	if len(report.Packets) > 0 {
-		if firstPTS, parseErr := strconv.ParseFloat(strings.TrimSpace(report.Packets[0].PTSTime), 64); parseErr == nil {
+		if firstPTS, ok := parseFiniteFloat(report.Packets[0].PTSTime); ok {
 			facts.FirstPacketPTSTime = firstPTS
 			facts.FirstPacketPTSKnown = true
 		}

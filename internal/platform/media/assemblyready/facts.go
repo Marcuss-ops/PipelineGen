@@ -16,6 +16,7 @@ package assemblyready
 
 import (
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 	"time"
@@ -171,7 +172,9 @@ func (f VideoFacts) Deficiencies() []string {
 	if want := kernelmedia.CanonicalVideoCodecLevel; f.LevelLabel() != want {
 		problems = append(problems, fmt.Sprintf("level=%s (atteso %s)", orUnknown(f.LevelLabel()), want))
 	}
-	if f.HasBFrames != 0 {
+	if f.HasBFrames < 0 {
+		problems = append(problems, "b_frames non misurato (atteso 0); re-indicizza il file")
+	} else if f.HasBFrames != 0 {
 		problems = append(problems, fmt.Sprintf("b_frames=%d (atteso 0)", f.HasBFrames))
 	}
 	if f.Width != kernelmedia.CanonicalWidth || f.Height != kernelmedia.CanonicalHeight {
@@ -240,6 +243,8 @@ func (f VideoFacts) Deficiencies() []string {
 	}
 	if !f.FirstPacketPTSKnown {
 		problems = append(problems, "timestamp iniziale video non misurato (atteso 0); re-indicizza il file")
+	} else if math.IsNaN(f.FirstPacketPTSTime) || math.IsInf(f.FirstPacketPTSTime, 0) {
+		problems = append(problems, "timestamp iniziale video non valido (atteso 0); re-indicizza il file")
 	} else if f.FirstPacketPTSTime != 0 {
 		problems = append(problems, fmt.Sprintf("timestamp iniziale video %.6f s (atteso 0)", f.FirstPacketPTSTime))
 	}
@@ -277,8 +282,9 @@ func (f VideoFacts) Metadata() map[string]string {
 	}
 	// Write the origin only when it was measured, and always write the marker
 	// that says which answer this row carries (ticket belen-stefano/01).
-	metadata[MetaVideoFirstPacketPTSKnown] = strconv.FormatBool(f.FirstPacketPTSKnown)
-	if f.FirstPacketPTSKnown {
+	ptsKnown := f.FirstPacketPTSKnown && !math.IsNaN(f.FirstPacketPTSTime) && !math.IsInf(f.FirstPacketPTSTime, 0)
+	metadata[MetaVideoFirstPacketPTSKnown] = strconv.FormatBool(ptsKnown)
+	if ptsKnown {
 		metadata[MetaVideoFirstPacketPTS] = strconv.FormatFloat(f.FirstPacketPTSTime, 'f', 6, 64)
 	}
 	if f.StreamDuration > 0 {
@@ -304,7 +310,6 @@ func FromMetadata(get func(string) string) (VideoFacts, bool) {
 		Codec:              get(MetaVideoCodec),
 		Profile:            get(MetaVideoProfile),
 		Level:              parseLevel(get(MetaVideoLevel)),
-		HasBFrames:         atoiOrZero(get(MetaVideoBFrames)),
 		Width:              atoiOrZero(get(MetaVideoWidth)),
 		Height:             atoiOrZero(get(MetaVideoHeight)),
 		PixelFormat:        get(MetaVideoPixelFormat),
@@ -325,19 +330,46 @@ func FromMetadata(get func(string) string) (VideoFacts, bool) {
 		FirstFrameKeyframe: parseBool(get(MetaVideoFirstFrameKeyframe)),
 		ClosedGOP:          parseBool(get(MetaVideoClosedGOP)),
 	}
-	facts.FirstPacketPTSKnown = parseBool(get(MetaVideoFirstPacketPTSKnown))
-	if facts.FirstPacketPTSKnown {
-		facts.FirstPacketPTSTime = parseFloatOrZero(get(MetaVideoFirstPacketPTS))
+	// A zero B-frame count is a valid certification, so a missing or malformed
+	// field cannot silently become zero. -1 is the in-memory "not measured"
+	// sentinel and is reported by Deficiencies(); struct literals in tests keep
+	// using 0 for a measured zero.
+	bframes, bframesOK := parseNonNegativeInt(get(MetaVideoBFrames))
+	if !bframesOK {
+		bframes = -1
+	}
+	facts.HasBFrames = bframes
+	if parseBool(get(MetaVideoFirstPacketPTSKnown)) {
+		if pts, ok := parseFiniteFloat(get(MetaVideoFirstPacketPTS)); ok {
+			facts.FirstPacketPTSTime = pts
+			facts.FirstPacketPTSKnown = true
+		}
 	}
 	return facts, true
 }
 
-func parseFloatOrZero(raw string) float64 {
-	value, err := strconv.ParseFloat(strings.TrimSpace(raw), 64)
-	if err != nil {
-		return 0
+func parseFiniteFloat(raw string) (float64, bool) {
+	trimmed := strings.TrimSpace(raw)
+	if trimmed == "" {
+		return 0, false
 	}
-	return value
+	value, err := strconv.ParseFloat(trimmed, 64)
+	if err != nil || math.IsNaN(value) || math.IsInf(value, 0) {
+		return 0, false
+	}
+	return value, true
+}
+
+func parseNonNegativeInt(raw string) (int, bool) {
+	trimmed := strings.TrimSpace(raw)
+	if trimmed == "" {
+		return 0, false
+	}
+	value, err := strconv.Atoi(trimmed)
+	if err != nil || value < 0 {
+		return 0, false
+	}
+	return value, true
 }
 
 // parseLevel turns "4.0" (or a bare "40") into the ffprobe integer form.
