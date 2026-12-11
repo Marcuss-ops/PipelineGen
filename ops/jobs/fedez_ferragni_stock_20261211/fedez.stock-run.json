@@ -1,0 +1,51 @@
+{
+  "direct_urls": [
+    "https://www.youtube.com/watch?v=BtdnTZ3bJ_k",
+    "https://www.youtube.com/watch?v=GiThCdYdFSQ",
+    "https://www.youtube.com/watch?v=eSQqa7xVBQc",
+    "https://www.youtube.com/watch?v=mOGQFvmJseE",
+    "https://www.youtube.com/watch?v=HTAltapqZSo",
+    "https://www.youtube.com/watch?v=KaWfl0YO_60",
+    "https://www.youtube.com/watch?v=j-X0A3l0D5Q",
+    "https://www.youtube.com/watch?v=I6O2X8ZcjO0",
+    "https://www.youtube.com/watch?v=6dSN9EuHuRM",
+    "https://www.youtube.com/watch?v=-AK3V8nkUps",
+    "https://www.youtube.com/watch?v=doo4z5NwMn8"
+  ],
+  "source_titles": {
+    "https://www.youtube.com/watch?v=BtdnTZ3bJ_k": "Officine Editoriali #27 Gianluca Gotto e Fedez",
+    "https://www.youtube.com/watch?v=GiThCdYdFSQ": "Fedez racconta ''Disumano'' a teatro | ESSE",
+    "https://www.youtube.com/watch?v=eSQqa7xVBQc": "*DOMANDE A NASTRO* A FEDEZ!",
+    "https://www.youtube.com/watch?v=mOGQFvmJseE": "\"BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO\" - Con Fedez",
+    "https://www.youtube.com/watch?v=HTAltapqZSo": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+    "https://www.youtube.com/watch?v=KaWfl0YO_60": "Fedez - Breaking Italy Podcast",
+    "https://www.youtube.com/watch?v=j-X0A3l0D5Q": "La Confessione | Peter Gomez intervista Fedez | Episodio completo",
+    "https://www.youtube.com/watch?v=I6O2X8ZcjO0": "Fedez - La Zanzara 16.9.2025",
+    "https://www.youtube.com/watch?v=6dSN9EuHuRM": "CHIARA FERRAGNI, da Pizzighettone a Hollywood – Ep. 56",
+    "https://www.youtube.com/watch?v=-AK3V8nkUps": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+    "https://www.youtube.com/watch?v=doo4z5NwMn8": "Chiara Ferragni, intervistata quando ancora non era famosa"
+  },
+  "source_durations": {
+    "https://www.youtube.com/watch?v=BtdnTZ3bJ_k": 4480.0,
+    "https://www.youtube.com/watch?v=GiThCdYdFSQ": 6347.0,
+    "https://www.youtube.com/watch?v=eSQqa7xVBQc": 1158.0,
+    "https://www.youtube.com/watch?v=mOGQFvmJseE": 2329.0,
+    "https://www.youtube.com/watch?v=HTAltapqZSo": 2052.0,
+    "https://www.youtube.com/watch?v=KaWfl0YO_60": 6556.0,
+    "https://www.youtube.com/watch?v=j-X0A3l0D5Q": 4076.0,
+    "https://www.youtube.com/watch?v=I6O2X8ZcjO0": 1381.0,
+    "https://www.youtube.com/watch?v=6dSN9EuHuRM": 3031.0,
+    "https://www.youtube.com/watch?v=-AK3V8nkUps": 335.0,
+    "https://www.youtube.com/watch?v=doo4z5NwMn8": 122.0
+  },
+  "target_total_duration_seconds": 528,
+  "target_duration_per_source_seconds": 48,
+  "clips_per_source": 12,
+  "clip_duration_seconds": 4,
+  "download_mode": "sections_only",
+  "drive_folder_id": "1axXur8bRDsacFUz6CU3ygMD2SaF-aGch",
+  "total_minutes": 11,
+  "skip_unavailable_sources": true,
+  "async": true,
+  "persist": true
+}
