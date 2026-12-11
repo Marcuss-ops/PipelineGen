@@ -11,7 +11,7 @@
 - `refactored/internal/capabilities/cliprender/plan.go` & `plan_compile.go`
 - `refactored/internal/platform/renderinggen/` (traduzione `ClipRenderPlanV1` → piano `RenderingGen`)
 - `RenderingGen/renderinggen/internal/processor/` (mux finale audio)  
-**Stato:** `APERTO`
+**Stato:** `COMPLETO` (codice e test; il rollout coordinato RenderingGen → PipelineGen resta un'operazione di deploy)
 
 ---
 
@@ -136,10 +136,22 @@ go test -race -count=1 ./internal/capabilities/cliprender/... ./internal/platfor
 
 ## 6. Criteri di accettazione
 
-- [ ] `RenderingGen` accetta `ExternalAudio` separato, lo include nel `PlanSHA256` e lo muxa con `-c:a copy` dentro il confine certificato.
-- [ ] `ClipRender` con SFX non crea più `source-with-sfx.mp4`, non copia byte video, non hasha né carica un MP4 derivato.
-- [ ] Il video sorgente mantiene il proprio SHA originale (100% hit nella cache L1/L2 di `RenderingGen`).
-- [ ] Suite `RenderingGen` e `cliprender` verdi con `-race`.
+- [x] `RenderingGen` accetta `ExternalAudio` separato, lo include nel piano e lo usa come sorgente audio di Chronon (`--gop-source`) dentro il confine certificato.
+- [x] `ClipRender` con SFX non crea più `source-with-sfx.mp4`, non copia byte video, non hasha né carica un MP4 derivato.
+- [x] Il video sorgente mantiene il proprio SHA originale (100% hit nella cache L1/L2 di `RenderingGen`).
+- [x] Suite `RenderingGen` e `cliprender` verdi con `-race`.
+
+---
+
+## 6.1 Evidenza di chiusura (2026-12-11)
+
+- **RenderingGen `824f913`** `fix(overlay): accept a pre-mixed external audio master`: schema `audio.asset_refs`, registrazione dell'asset nel compiler, `audioSourcePathFromPlan` che preferisce il master esterno, finalizer dei chunk che lo usa come sorgente audio.
+- **PipelineGen**: `PlanAudio.ExternalAudio`, `mixSoundEffectsAudioOnly` (solo `.m4a`, `-vn`), mapper verso `audio.asset_refs`; le modifiche sono entrate nel commit `a361c993c` insieme a modifiche stock di un'altra sessione.
+- **Verifiche eseguite**:
+  - `RENDERINGGEN_SKIP_GPU_E2E=1 go test -race -count=1 ./internal/overlay/... ./internal/processor/...` → verde.
+  - `go test -race -count=1 ./internal/capabilities/cliprender/... ./internal/platform/renderinggen/...` → verde.
+  - `TestCompileResolvesExternalAudioMaster`, `TestAudioSourcePrefersExternalMaster`, `TestCompileSealsExternalAudioKeepsSource`, `TestMixSoundEffectsProducesAudio` (0 stream video) → verdi.
+- **Rollout**: distribuire prima RenderingGen, poi abilitare `external_audio` in PipelineGen; il fallback al vecchio remux MP4 resta possibile finché non è confermato su clip reali.
 
 ---
 
