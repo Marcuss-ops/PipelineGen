@@ -117,6 +117,29 @@ Il warning `IMAGES_ENTITY_ONLY_IN_MEDIA_MODE` conferma che in `stock_only` la
 lane di scena generica non acquisisce nulla: le immagini possono venire solo
 dalle entity images PERSON. È coerente con la decisione del ticket 04.
 
+## 3.3 Aggiornamento 2026-12-11 (wave 2): i cinque payload `20261211` sono diversi
+
+I cinque file `ops/jobs/belen_stefano_20261211/01..05-*.generate.json` non
+sono i tre `retry26` di questo ticket. Verificati con `jq` l'11/12:
+
+```text
+overlay_categories.images            = "disabled"
+entity_images.enabled                = true
+entity_images.required               = false
+entity_images.scope                  = "per_scene"
+entity_images.max_per_entity         = 5
+entity_images.upload_to_drive        = false
+media_plan.extraction.image_search_mode = "explicit_only"
+overlay_images                       = 2
+```
+
+Questa combinazione non è coperta dal fix di questo ticket: `explicit_only`
+spegne la lane identità in `entityImageSurfaceEnabled`, e `required=false`
+fa saltare i controlli di `required_entity_images.go`. La diagnosi e il fix
+sono nel [ticket 06](06-explicit-only-spegne-la-lane-e-contraddizione-images.md).
+Non applicare il §3 di questo ticket a questi cinque file senza il fix 06:
+`images: "enabled"` da solo non basta.
+
 ## 4. Validazione del payload (senza inviare)
 
 ```bash
