@@ -26,7 +26,6 @@ package cliprender
 
 import (
 	"fmt"
-	"strings"
 
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	api "github.com/Marcuss-ops/PipelineGen/internal/platform/httpserver"
@@ -68,13 +67,6 @@ type Dependencies struct {
 
 	// Logger is the structured logger. Optional (nil → zap.NewNop()).
 	Logger *zap.Logger
-
-	// RendererBuildSHA256 is the installed Chronon build digest the deployment
-	// was started with (CHRONON3D_BUILD_SHA256). Optional: empty keeps the
-	// historical lowering-only render identity. A non-empty value enters the
-	// render fingerprint, so installing a new binary invalidates cached
-	// artifacts instead of serving the pre-fix bytes (ticket 11).
-	RendererBuildSHA256 string
 
 	// ModuleOpts are optional RouteModule options (e.g. middleware).
 	ModuleOpts []api.RouteModuleOption
@@ -119,21 +111,6 @@ func Build(deps Dependencies) (api.Descriptor, error) {
 	log := deps.Logger
 	if log == nil {
 		log = zap.NewNop()
-	}
-
-	// Renderer epoch: fold the installed binary into the render identity. The
-	// transition is logged (and therefore auditable) but never rejects a
-	// malformed digest silently — SetRendererBuildSHA256 returns the error.
-	if sha := strings.TrimSpace(deps.RendererBuildSHA256); sha != "" {
-		previous, err := SetRendererBuildSHA256(sha)
-		if err != nil {
-			return nil, fmt.Errorf("cliprender.Build: invalid CHRONON3D_BUILD_SHA256: %w", err)
-		}
-		log.Info("cliprender.renderer_epoch",
-			zap.String("from", previous),
-			zap.String("to", sha),
-			zap.String("epoch", RendererEpoch()),
-			zap.String("abi_version", RendererABIVersion))
 	}
 
 	handler := NewHandler(deps.Jobs, log).

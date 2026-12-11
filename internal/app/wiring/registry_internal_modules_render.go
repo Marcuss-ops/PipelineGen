@@ -80,6 +80,20 @@ func registerClipRender(registry *module.Registry, log *zap.Logger, cfg *config.
 	if modeErr != nil {
 		return fmt.Errorf("registerClipRender: %w", modeErr)
 	}
+	// The deployment records the installed Chronon digest before Build; the
+	// capability folds it into the render fingerprint, so a renderer upgrade is
+	// a new identity instead of a stale cache hit (ticket 11).
+	if sha := strings.TrimSpace(os.Getenv("CHRONON3D_BUILD_SHA256")); sha != "" {
+		previous, err := cliprender.SetRendererBuildSHA256(sha)
+		if err != nil {
+			return fmt.Errorf("registerClipRender: invalid CHRONON3D_BUILD_SHA256: %w", err)
+		}
+		log.Info("cliprender.renderer_epoch",
+			zap.String("from", previous),
+			zap.String("to", sha),
+			zap.String("epoch", cliprender.RendererEpoch()),
+			zap.String("abi_version", cliprender.RendererABIVersion))
+	}
 	descriptor, err := cliprender.Build(cliprender.Dependencies{
 		Jobs:           root.Jobs.Facade,
 		EnabledFunc:    func() bool { return cfg.Features.ClipRenderEnabled },
@@ -91,10 +105,6 @@ func registerClipRender(registry *module.Registry, log *zap.Logger, cfg *config.
 		DestinationFolderResolverWired: deliveryMode != config.ClipRenderDeliveryObjectStore,
 		Logger:                         log,
 		ModuleOpts:                     nil,
-		// The deployment records the installed Chronon digest here; the
-		// capability folds it into the render fingerprint, so a renderer
-		// upgrade is a new identity instead of a stale cache hit (ticket 11).
-		RendererBuildSHA256: strings.TrimSpace(os.Getenv("CHRONON3D_BUILD_SHA256")),
 	})
 	if err != nil {
 		return fmt.Errorf("registerClipRender: cliprender.Build: %w", err)
