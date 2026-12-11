@@ -41,6 +41,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cli"
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
 	platformdrive "github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
+	"github.com/Marcuss-ops/PipelineGen/pkg/atomicwrite"
 )
 
 // driveReconcileReader is the narrow Drive surface this command needs. It is
@@ -183,7 +184,7 @@ func RunReconcileDriveIdentities(args []string) error {
 		if err != nil {
 			return fmt.Errorf("marshal report: %w", err)
 		}
-		if err := os.WriteFile(*reportPath, append(data, '\n'), 0o644); err != nil {
+		if err := atomicwrite.WriteFile(*reportPath, append(data, '\n'), 0o644); err != nil {
 			return fmt.Errorf("write report %s: %w", *reportPath, err)
 		}
 		fmt.Printf("Report: %s\n", *reportPath)
