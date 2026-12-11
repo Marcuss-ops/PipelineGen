@@ -80,21 +80,32 @@ func EstimateRequestDurationForLanguage(spec scriptpkg.ScriptSpec, intro, outro 
 		// the delivered files were 25-30. Only a no_voiceover cutaway (above)
 		// owns a real playback window here.
 		text := segment.SourceText
-		if scriptpkg.WordCount(text) == 0 {
+		if !spec.SourceTextVerbatim {
+			// For generated narration SourceText is editorial grounding for the
+			// model, not a transcript the voice reads verbatim. Estimate the
+			// generated passage from its declared budget so a short brief does
+			// not make a 30–45 minute job look like a four-minute video.
 			words := segment.TargetWords
 			if words == 0 {
 				words = segment.MaxWords
 			}
-			if words == 0 {
-				if spec.SourceTextVerbatim {
-					estimate.UnknownSegments++
-					continue
-				}
+			if words == 0 && scriptpkg.WordCount(text) == 0 {
 				// Generated segment with no declared budget: the canonical
 				// default is 80 words per scene.
 				words = 80
 			}
-			text = wordsAsText(words)
+			if words > 0 {
+				text = wordsAsText(words)
+			}
+		} else if scriptpkg.WordCount(text) == 0 {
+			if segment.TargetWords > 0 {
+				text = wordsAsText(segment.TargetWords)
+			} else if segment.MaxWords > 0 {
+				text = wordsAsText(segment.MaxWords)
+			} else {
+				estimate.UnknownSegments++
+				continue
+			}
 		}
 		add(id, scriptpkg.EstimateSpeechDurationMS(text, int(wpm+0.5)))
 	}

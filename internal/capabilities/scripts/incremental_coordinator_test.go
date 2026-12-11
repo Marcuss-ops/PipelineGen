@@ -44,9 +44,12 @@ func (f *fakeSegmentEnricher) Enrich(_ context.Context, _ *scriptpkg.ResolvedGen
 		Insights: scriptpkg.SegmentInsights{
 			SegmentID:      scene.ID,
 			TextHash:       SceneTextHash(scene.Text),
-			Entities:       []scriptpkg.ExtractedEntity{{Value: "subject", Type: "CONCEPT"}},
-			YouTubeQueries: []string{"subject visual"},
-			ImageQueries:   []string{"subject image"},
+			// The entity must be a span of the scene text: a projection whose
+			// values are absent from the narration is filtered out, and an empty
+			// projection is deliberately NOT cached (semantic-cache/v2).
+			Entities:       []scriptpkg.ExtractedEntity{{Value: "scene", Type: "CONCEPT"}},
+			YouTubeQueries: []string{"scene visual"},
+			ImageQueries:   []string{"scene image"},
 		},
 	}, nil
 }
