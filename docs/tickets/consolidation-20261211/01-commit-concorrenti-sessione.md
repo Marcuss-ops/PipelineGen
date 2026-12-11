@@ -30,6 +30,12 @@ PID 2329   bin/pipelinegen --mode all  (25 min di uptime)
 Non è un bug di codice: è la stessa classe della "guerra tra agenti" del
 ticket 09, ma sul **working tree**, non sul deploy.
 
+**Seconda prova, 2026-12-11:** durante la verifica finale del merge Velox,
+`preparation_gate.go` e `jobs_repository_transitions.go` sono ricomparsi
+modificati dopo il commit `0f9c77c9`, senza intervento di questa sessione. Il
+build e i test dei due package sono verdi, ma il WIP non è stato committato:
+prima del push va attribuito e revisionato.
+
 ## 2. Perché è pericoloso
 
 - Un agente che esegue `git add -A && git commit` può includere le modifiche

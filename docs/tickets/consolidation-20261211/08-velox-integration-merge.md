@@ -73,6 +73,12 @@ bash scripts/ci/ratchet-sql.sh
 
 Esito: build 0, test ok (worker 25.9 s), ratchet OK dopo baseline (ticket 06).
 
+Al momento della chiusura il branch è **0 behind / 9 ahead**. Un'altra sessione
+sta però modificando due file in parallelo (`preparation_gate.go` fail-fast e
+`jobs_repository_transitions.go` `cancelled_at`): build e test store/grpc sono
+verdi anche con quel WIP, ma **non è stato committato da questa sessione**.
+Prima del push va deciso se includerlo (ticket 01).
+
 6. Pubblicazione:
 
 ```bash

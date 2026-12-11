@@ -42,20 +42,20 @@ di identità `04fc1e33…`, 3 `final_job preflight` a zero entity-image, 3
 
 | # | Problema | Priorità | Stato | Prova che chiude |
 |---|---|---|---|---|
-| [01](01-stock-pts-videofacts.md) | PTS iniziale ≠ 0 e VideoFacts assenti sui clip stock | **P0** | `CHIUSO-CODICE` (`ec003941c`); backfill live bloccato | 255 clip certificate; 0 `timestamp_origin`; backfill misurato |
-| [02](02-ingest-parallelo-drive-id.md) | Basename duplicati nell'ingest parallelo e clip troncate | **P0** | codice (`d177b02c1`), verifica live aperta | due run parallele senza collisioni; 3 clip ripristinate |
-| [03](03-drive-identity-duplicati.md) | Righe duplicate PG, `ORDER BY created_at`, cache Master senza SHA | **P0** | `CHIUSO-CODICE` (`ec003941c`); 4 locator bloccati dal DB | 0 locator ambigui; cache Master legata allo SHA |
-| [04](04-durata-stream-vs-container.md) | Durata container usata al posto dello stream video | **P0** | codice (`d177b02c1`), re-index e deploy aperti | clip 3.333 ms; nessun `source_range_out_of_bounds` |
+| [01](01-stock-pts-videofacts.md) | PTS iniziale ≠ 0 e VideoFacts assenti sui clip stock | **P0** | `PARZIALE`: PTS/known corretti e test verdi; certificazione all'estrazione e backfill non eseguiti | 255 clip certificate; 0 `timestamp_origin`; backfill misurato |
+| [02](02-ingest-parallelo-drive-id.md) | Basename duplicati nell'ingest parallelo e clip troncate | **P0** | `CHIUSO-CODICE/TEST`: test drive verdi; prova live non eseguita | due run parallele senza collisioni; 3 clip ripristinate |
+| [03](03-drive-identity-duplicati.md) | Righe duplicate PG, `ORDER BY created_at`, cache Master senza SHA | **P0** | `CHIUSO-CODICE/TEST`: test drive verdi; 4 locator bloccati dal DB | 0 locator ambigui; cache Master legata allo SHA |
+| [04](04-durata-stream-vs-container.md) | Durata container usata al posto dello stream video | **P0** | `CHIUSO-CODICE/TEST`: test durata/reconcile verdi; re-index/deploy aperti | clip 3.333 ms; nessun `source_range_out_of_bounds` |
 | [05](05-master-fail-fast-contratto.md) | Il Master va in loop su contratto invalido invece di fallire | **P0** | `RISOLTO-CODICE` integrato in `integration/20261211`; deploy aperto | job `FAILED` in <1 s con errore esatto |
 | [06](06-master-cancel-tipizzato.md) | `CANCELLED` muto e riconciliazione lenta | **P1** | `RISOLTO-CODICE` integrato in `integration/20261211`; deploy aperto | `cancel_reason/source`; riconciliazione nello stesso tick |
-| [07](07-streaming-ordinal-scene.md) | `bodyOrdinal` fuori ordine con streaming | **P1** | test unitario PASS; verifica live aperta | 5 run con `concurrency=3` senza `index mismatch` |
-| [08](08-preflight-immagini-anticipato.md) | Immagini/entity richieste ma zero asset verificati | **P0** | `CHIUSO-CODICE` (`ec003941c`); prova live aperta | submit rifiutato prima di LLM/TTS |
-| [09](09-contesa-multi-agente.md) | Deploy/build/restart concorrenti uccidono i run | **P0** | `CHIUSO-CODICE` (`ec003941c`); drill live aperto | lock unico e `running_jobs=0` prima del restart |
-| [10](10-cli-disco-drift.md) | CLI senza env, GC bloccato, drift del poller | **P1** | `CHIUSO-CODICE` (`ec003941c`); GC live aperto | preflight CLI, GC osservato, drift esplicito |
-| [11](11-calibrazione-parole-durata.md) | Parole ↔ durata audio non calibrate prima del TTS | **P1** | `CHIUSO-CODICE` (`ec003941c`); accuratezza live aperta | stima pre-TTS entro ±10%; nessun run da 52 min |
-| [12](12-getfilemeta-seriale.md) | `GetFileMeta` seriale aggiunge ~40 s/job | **P0** | `CHIUSO-CODICE` (`ec003941c`); misura live aperta | `handoff_resolve_ms` < 5 s su 113 file |
+| [07](07-streaming-ordinal-scene.md) | `bodyOrdinal` fuori ordine con streaming | **P1** | `CHIUSO-CODICE/TEST`: test ordinal verdi; verifica live aperta | 5 run con `concurrency=3` senza `index mismatch` |
+| [08](08-preflight-immagini-anticipato.md) | Immagini/entity richieste ma zero asset verificati | **P0** | `PARZIALE`: gate statico al submit; gate catalogo pre-TTS assente | submit rifiutato prima di LLM/TTS |
+| [09](09-contesa-multi-agente.md) | Deploy/build/restart concorrenti uccidono i run | **P0** | `CHIUSO-CODICE/TEST`: selftest 11/11 verdi; drill live aperto | lock unico e `running_jobs=0` prima del restart |
+| [10](10-cli-disco-drift.md) | CLI senza env, GC bloccato, drift del poller | **P1** | `PARZIALE`: env loader, GC marker e disk guard verdi; `admin doctor` assente | preflight CLI, GC osservato, drift esplicito |
+| [11](11-calibrazione-parole-durata.md) | Parole ↔ durata audio non calibrate prima del TTS | **P1** | `CHIUSO-CODICE/TEST`: profili WPS/stima verdi; confronto live aperto | stima pre-TTS entro ±10%; nessun run da 52 min |
+| [12](12-getfilemeta-seriale.md) | `GetFileMeta` seriale aggiunge ~40 s/job | **P0** | `CHIUSO-CODICE/TEST`: test verdi; misura live aperta | `handoff_resolve_ms` < 5 s su 113 file |
 | [13](13-worktree-allineamento-velox.md) | 20 worktree aperti e VeloxEditiingg ahead 6/behind 67 | **P0** | `PARZIALE`: worktree ridotti a 3; rebase Velox rinviato per lavoro non committato | worktree ≤ 3; 6 commit rebasati e deployati |
-| [14](14-guardrail-processo-batch.md) | Errori di processo che hanno moltiplicato le ore | **P1** | `CHIUSO-CODICE` (`ec003941c`); applicazione live aperta | checklist applicata alla prossima wave |
+| [14](14-guardrail-processo-batch.md) | Errori di processo che hanno moltiplicato le ore | **P1** | `APERTO`: checklist pronta, non applicata a una nuova wave | checklist applicata alla prossima wave |
 
 ## Mappa delle cause
 
@@ -112,7 +112,8 @@ rispetto a `origin/main` (`0b1a0356`).
 ## Chiusura verificata
 
 Il dettaglio dei comandi, delle prove e dei blocchi residui è in
-[`CHIUSURA-20261211.md`](CHIUSURA-20261211.md).
+[`CHIUSURA-20261211.md`](CHIUSURA-20261211.md). La checklist riutilizzabile per
+la prossima wave è in [`WAVE-CHECKLIST.md`](WAVE-CHECKLIST.md).
 
 ## Regola di chiusura
 

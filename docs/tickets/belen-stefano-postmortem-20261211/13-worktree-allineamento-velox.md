@@ -16,7 +16,9 @@
 - Conflitti risolti privilegiando i fix upstream verificati; conservati
   l'adapter `CancelWithReason` e la classificazione dei pool versionati.
 - Build 0, test dei package Master/Worker verdi, `ratchet-sql.sh` OK.
-- Branch **0 behind / 8 ahead** di `origin/main` (non ancora pushato).
+- Branch **0 behind / 9 ahead** di `origin/main` (non ancora pushato). Una
+  sessione concorrente ha lasciato due file modificati e verdi (fail-fast e
+  `cancelled_at`): vanno revisionati prima del push (ticket 01).
 
 Residuo: push del branch, deploy 51/57 e canary 3/3. Procedura in
 `consolidation-20261211/08`.
