@@ -123,6 +123,10 @@ func BuildMaintBundle(ctx context.Context, cfg *config.Config, dbs *Databases, l
 		search.AssetIndexService, search.AssetTreeService, deletionSvc,
 		jobs.Service, maintRepos...,
 	)
+	// Foreground-aware admission: scheduled cleanup/backup defers while a
+	// script/render/voiceover production is running, with MaxDeferral
+	// anti-starvation and the emergency-disk override inside the service.
+	maintenanceSvc.SetForegroundPressureReader(maintenance.NewJobListerPressure(jobs.Service))
 
 	recertificationConfig := entitycatalog.DefaultRecertificationConfig()
 	if cfg != nil {
