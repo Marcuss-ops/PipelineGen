@@ -43,7 +43,9 @@ applicata con il `matte` esistente. Nessun readback: `gpu_cpu_pixel_readback_byt
 ```
 ./build-fast.sh video-dev      -> 745/745 target, 0 errori
 binario: .tmp/chronon-builds/linux-video-fast-dev/apps/chronon3d_cli/chronon3d_cli
-SHA-256: 4bf0c4620782c9d6eaee996217dee63f18ff5ea0de637076a77e1639ef4b1199
+SHA-256 (build 2026-12-10): 4bf0c4620782c9d6eaee996217dee63f18ff5ea0de637076a77e1639ef4b1199
+SHA-256 (installato/verificato): dd7a2519fde40e000b145e3c9ec6bd43634ef6f31dab06c5847c3471169e51bc
+commit sorgente: 41b605b00 (Chronon3d, pushato su origin/main il 2026-12-11)
 backup:  /usr/local/bin/chronon3d_cli.prev-20261210 (SHA beea98a4…)
 restart: systemctl restart chronon3d chronon3d-b -> entrambi active
 ```
