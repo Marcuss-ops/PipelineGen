@@ -3,7 +3,7 @@
 **Data:** 2026-12-11
 **Priorità:** P1 (tracciabilità del deploy, non il comportamento)
 **Area:** Producer 77 — `/health`, branch `deploy/prewarm-20261210-r2`
-**Stato:** **APERTO** — codice pushato, rebuild/restart da `main` da eseguire.
+**Stato:** **RISOLTO** il 2026-12-11 — rebuild da `027a1a03b` e restart a coda vuota.
 
 ## Sintomo
 
@@ -49,11 +49,32 @@ tree già compilato. Il deploy non registra il commit di `main` da cui parte.
    `git_dirty=false`, e un job `clip.render` breve completa con
    `renderer_epoch` coerente col binario Chronon.
 
-## Perché non è stato fatto in questa sessione
+## Esito (2026-12-11)
+
+Coda verificata vuota (`/api/jobs?status=RUNNING` → `count: 0`). Binario
+ricostruito dallo SHA con `make build-server-sha SHA=027a1a03b`, che usa un
+worktree pulito e il gate `check-clean-tree`:
+
+```
+build-server-from-sha: installed bin/pipelinegen from 027a1a03b
+SHA-256: 8d6fba66403f7be01ba90281b11fd3980508395475dee4f205e86dc6209573f5
+```
+
+`systemctl restart pipelinegen` e verifica:
+
+| Campo | Valore |
+|---|---|
+| `build.git_commit` | `027a1a03b` = `origin/main` |
+| `build.git_dirty` | `false` |
+| `build.binary_sha256` | `8d6fba66…` = SHA del file `bin/pipelinegen` |
+| `status` | `healthy` |
+| `renderer_epoch` | `sha256:dd7a2519…` = binario Chronon installato |
+
+## Perché era aperto
 
 Il rebuild/restart del Producer è un deploy: richiede l'assenza di job attivi e
-cambia il binario in produzione. Il push e la verifica dello SHA sono fatti; il
-restart va eseguito quando la coda è vuota.
+cambia il binario in produzione. Il push e la verifica dello SHA sono stati
+fatti prima; il restart è stato eseguito a coda vuota.
 
 ## Comando di verifica
 

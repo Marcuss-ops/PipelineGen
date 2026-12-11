@@ -49,7 +49,7 @@ MD5 `59763e8244b46b4052c363fc56f7391b`, Drive
 | 10 | [MASK-APPLY-LOG-CELATO-DIETRO-DIAG](10-MASK-APPLY-LOG-CELATO-DIETRO-DIAG.md) | **Risolto**: log di successo sempre attivo (una riga per processo) + contatori `mask_*_frames` nel sidecar e nel job | P2 |
 | 11 | [CACHE-PLAN-SHA-BLOCCA-RERENDER](11-CACHE-PLAN-SHA-BLOCCA-RERENDER.md) | **Risolto**: epoch del renderer nella fingerprint (`CHRONON3D_BUILD_SHA256`), `execution.force`, epoch in `/api/health` | P1 |
 | 12 | [MASK-FIX-NON-COMMITTATO](12-MASK-FIX-NON-COMMITTATO.md) | **Risolto**: fix committato e pushato in Chronon3d `41b605b00` | P1 |
-| 13 | [PRODUCER-SHA-FUORI-MAIN](13-PRODUCER-SHA-FUORI-MAIN.md) | Aperto: push fatto, manca rebuild/restart del Producer da `main` a coda vuota | P1 |
+| 13 | [PRODUCER-SHA-FUORI-MAIN](13-PRODUCER-SHA-FUORI-MAIN.md) | **Risolto**: rebuild da `027a1a03b` e restart; `/health` attribuibile a `main` | P1 |
 | 14 | [RECORD-BUILD-STALE](14-RECORD-BUILD-STALE.md) | **Risolto**: il ticket 07 distingue build, binario installato e commit | P3 |
 
 ## Cronologia della sessione
