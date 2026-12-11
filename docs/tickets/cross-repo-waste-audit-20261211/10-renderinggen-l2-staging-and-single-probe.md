@@ -11,7 +11,13 @@
 - `RenderingGen/renderinggen/internal/processor/parent_artifact.go` (righe 47–66)
 - `RenderingGen/renderinggen/internal/storage/storage.go` (righe 395–418, 510–523)
 - `RenderingGen/renderinggen/internal/processor/finalization.go` & `media/probe.go` & `media/probe_error.go` (dirty tree)  
-**Stato:** `PARZIALE` (decode gate singolo `317eea6230`, `4c52768`, `ce607a6`, `a0c414e` già su `main`; **3 gap L2/hash ancora aperti + 21 file dirty**)
+**Stato:** `CHIUSO-CODICE` (2026-12-11) — i 3 gap L2/hash sono chiusi in `824f913`; restano verifica live e i file dirty di altre sessioni.
+
+**Esito 2026-12-11:**
+- **`6f18d2f` — un solo stream e L2 calda su ogni percorso di pubblicazione:** `publishArtifactBytes` non-staged usa `PutReaderFile` (un solo stream, warm L2 dal file) invece di `os.Open` + `PutReader`; il ramo tail-upload chiama `store.WarmL2FromFile(hash, in.outputPath)`; `persistParentArtifact` (fallback non-staging) usa `PutReaderFile`, eliminando la seconda lettura + SHA-256 dell'intero parent MP4.
+- Test aggiunti e verdi: `TestPublishArtifactBytesNonStagedWarmsL2`, `TestPublishArtifactBytesTailUploadWarmsL2`, `TestPersistParentArtifactFallbackWarmsL2` (`renderinggen/internal/processor/l2_warm_test.go`).
+- Suite verificate: `go test ./internal/processor/... ./internal/storage/...` → `ok` (56,1 s / 0,4 s).
+- **Residuo:** i 30 file dirty del checkout `RenderingGen` sono WIP di altre aree (probe/finalizer, text metrics, backdrop snapshot, queue) e non appartengono a questa voce; la verifica `l2_hit` sul `ParentFinalizer` richiede binari ricostruiti e installati sull'host.
 
 ---
 

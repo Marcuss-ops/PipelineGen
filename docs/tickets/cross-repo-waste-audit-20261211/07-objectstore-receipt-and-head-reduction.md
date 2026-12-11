@@ -9,7 +9,14 @@
 - `refactored/internal/capabilities/cliprender/worker_sound_effect.go` (righe 196–243, `uploadObject`)
 - `RenderingGen/objectstore/` (handler `PUT /objects/{sha}`)  
 **Cross-reference:** estende [`waste-audit-2026-12-09/05-objectstore-head-receipt.md`](../waste-audit-2026-12-09/05-objectstore-head-receipt.md) (Fase D già chiusa in `0d21c73cf`)  
-**Stato:** `PARZIALE` (Fase D chiusa; Fasi A–C aperte)
+**Stato:** `CHIUSO-CODICE` (2026-12-11) — Fasi A–C in `HEAD` su entrambi i lati; resta la misura live e il deploy.
+
+**Esito 2026-12-11:**
+- **Server (`RenderingGen` `8d99658`):** `PUT /objects/{sha}` restituisce `objectstore.receipt.v1` con `sha256`, `size_bytes`, `committed_at`, `store_id`; i rifiuti (`422` mismatch, `409` conflitto) non portano receipt. Test `TestPutReturnsAuthoritativeReceipt`, `TestPutRejectionCarriesNoReceipt`.
+- **Client (`refactored`):** `final_job_objectstore.go` decodifica il receipt (`objectStorePutReceiptVersion`), verifica `sha256`/`size_bytes` e **salta il `HEAD` post-PUT**; body vuoto o non-JSON (store legacy) ricade sul `HEAD` come prima. Receipt malformato o discordante = errore, non accettazione.
+- **Test client verdi:** `TestPublishFinalJobVerifiedObjectSkipsPostPutHeadOnReceipt` (1 HEAD pre-PUT, 1 PUT, 0 HEAD post-PUT), `...FallsBackToPostPutHeadWithoutReceipt`, `...RejectsMismatchedReceipt`, `TestVerifyFinalJobRuntimeAssetAvailability*`.
+- `VerifyFinalJobRuntimeAssetAvailability` (pre-FINALIZE, concorrenza 8) resta attivo e fail-closed: la retention non è ancora garantita dallo storage.
+- **Residuo:** la metrica `objectstore_head_total{phase=...}` non è stata introdotta; la prova live (`post_put=0` su un run con Objectstore aggiornato) richiede il deploy congiunto store + Producer.
 
 ---
 

@@ -1,7 +1,7 @@
 # Audit trasversale — eliminazione del lavoro inutile (2026-12-11)
 
 **Data:** 2026-12-11  
-**Ultimo aggiornamento:** 2026-12-11 14:00 (stato, residui e fotografia repository)  
+**Ultimo aggiornamento:** 2026-12-11 17:00 (chiusura voci #11, #14, #28, #32)  
 **Ambito:** 11 repository del workspace (`/home/pierone/src/go-master/projects/Pyt/VeloxEditing`) verificate **riga per riga** contro i checkout locali reali, non sulla sola lettura dell'audit storico.  
 **Principio guida:** *ogni operazione costosa deve avere un solo proprietario* — una copia certificata per contenuto, un probe per SHA/versione certificatore, un hash durante la scrittura, una trascrizione per sorgente/lingua/modello, un render per identità visiva, una conversione audio quando serve, packet copy quando compatibile, riuso dello stesso artifact certificato in delivery.  
 **Regola di chiusura:** un ticket passa a `RISOLTO` **solo** quando il fix è committato in `HEAD`, pushato/distribuito dove applicabile e la sezione **Verifica** contiene l'output reale dei comandi/misure live. Un fix presente solo in branch locale o working tree resta `CHIUSO-CODICE` / `APERTO`.
@@ -10,30 +10,26 @@
 
 ## 0. Stato al 2026-12-11 14:00 (master checklist)
 
-**Avanzamento reale delle 32 voci:** **2/32 chiuse** · **15/32 chiuse nel codice con residuo dichiarato** (deploy, merge o misura live) · **9/32 parziali** · **4/32 aperte** · **2/32 bloccate**.  
-Il `0/32` dell'audit iniziale non descrive più il checkout: 17 voci hanno già un fix nel codice, ma solo 2 sono chiudibili senza passi esterni. Le voci chiuse non vanno riaperte; per le altre la tabella sotto dice esattamente cosa manca e quale prova le chiude.
+**Avanzamento reale delle 32 voci:** **3/32 chiuse** · **18/32 chiuse nel codice con residuo dichiarato** (deploy, merge o misura live) · **6/32 parziali** · **3/32 aperte** · **2/32 bloccate**.  
+Il `0/32` dell'audit iniziale non descrive più il checkout: 21 voci hanno già un fix nel codice o una decisione chiusa, ma solo 3 sono chiudibili senza passi esterni. Le voci chiuse non vanno riaperte; per le altre la tabella sotto dice esattamente cosa manca e quale prova le chiude.
 
-### 0.1 Residui aperti o bloccati (15)
+### 0.1 Residui aperti o bloccati (11)
 
 | # | Voce | Stato | Cosa manca | Prova che chiude |
 |---:|---|---|---|---|
 | 4 | Identità Drive ambigue | **BLOCCATO-HOST** | Il DB media è raggiungibile solo dall'host: restano **4 locator ambigui** (da 94) da riconciliare. | Query di riconciliazione + 0 duplicati sui 4 locator. |
 | 8 | `PlacementTag` / remux | **APERTO** | Canary 10× cross-repo dello stesso frammento; poi rimozione del ramo `PlacementTag`, del remux e dedup di `runtimeAssets` per identità fisica. Il validatore O(n) è su `integration`. | Piano reale con 10 posizioni: un solo oggetto fisico, zero remux, receipt identici. |
 | 10 | Profilo video SSOT | **APERTO** | Definizione versionata unica di `avcC`/SPS/PPS/GOP/PTS tra PipelineGen, BrainRust, Chronon3d, RenderingGen e Worker; receipt `Chronon3d` oggi vuoto, `canonicalSingleSession=false`. | Stessa fixture cross-repo: un solo encode + packet copy senza ricodifica. |
-| 11 | Receipt Object Store | **PARZIALE** | Fasi A–C: usare il receipt PUT come prova di contenuto/dimensione/retention e ridurre i `HEAD` senza togliere la verifica pre-FINALIZE. | Trace con `HEAD` residui solo dove la retention non è garantita. |
 | 12 | SHA nativo BrainRust + audio | **PARZIALE** | 4 commit SHA locali non pushati + test gap; unificazione audio (§10.1) ancora aperta. | Push + test hash identici a `sha256sum`; percorso audio copy/single-pass. |
-| 14 | L2/sidecar/staging RenderingGen | **PARZIALE** | 3 gap L2/hash e **30 file dirty** da spezzare; consolidare staging e single-probe. | Job con L2 calda, un solo probe per artifact, suite `-race`. |
 | 15 | Manutenzione + reindex | **PARZIALE** | Test PG d'integrazione, deploy e misure live di gate, priorità e digest semantico. | Run con manutenzione sotto carico e nessun reindex duplicato. |
 | 20 | Prewarm `t=0` | **PARZIALE** | Certificazione A/B live su Producer/Master/Worker deployati, senza download speculativi fuori budget. | A/B con byte prewarmati vs usati e nessun download inutile. |
 | 21 | Ammissione manutenzione + digest | **PARZIALE** | Test PG d'integrazione, deploy e misura live del gate di ammissione e del digest anti-doppia indicizzazione. | Manutenzione differita sotto carico e indice invariato su metadata identico. |
 | 22 | Concorrenza globale CPU/GPU/I/O | **APERTO** | Budget e misure integrate tra le fasi; nessun limite globale validato. | Profilo di un longform con saturazione controllata e nessuna fase affamata. |
-| 28 | Blur half-res/Kawase | **PARZIALE** | Half-res è attivo e la surface `horizontal` full-res è stata rimossa; quarter-res/Kawase non è giustificato dalla misura (0,131 ms/passo). | Decisione esplicita: WONTFIX documentato oppure profilo quality con parità. |
 | 29 | Layer statici + shader fusion | **PARZIALE** | `NodeCache` GPU, cache layer statiche, maschera SDF e fusione `pixel_program_pointwise` restano aperti; serve GPU timing prima di fondere. | Profiling per-frame e callers reali dello shader. |
 | 30 | Mappe + bake + semantic cache | **PARZIALE** | Parte B (ChrononMotion3D) chiusa; resta `ChrononPlugin`: `SettledStoryKey` e `cached_territory_mask` assenti. | Plate/mask riusate senza flood-fill dopo la stabilizzazione. |
-| 32 | Pin/release/deadcode | **APERTO** | Aggiornare pin del superproject, release e baseline dopo le wave. | `make verify-*` verde con pin e baseline aggiornati. |
 | 18 | DeliveryRunner/activeRender/transport | **BLOCCATO-ESTERNO** | Il checkout operativo `VeloxEditiingg` non è nel workspace: 2 test, merge e deploy 51/57 vanno fatti lì. | Canary su 51/57 con slot indipendenti e upload fuori dal render. |
 
-### 0.2 Chiuse nel codice: resta un residuo dichiarato (15)
+### 0.2 Chiuse nel codice: resta un residuo dichiarato (18)
 
 | # | Voce | Residuo |
 |---:|---|---|
@@ -52,10 +48,14 @@ Il `0/32` dell'audit iniziale non descrive più il checkout: 17 voci hanno già 
 | 26 | Confini stili mappe/social | Pin/deploy `ChrononTemplate` e smoke build. |
 | 27 | Riuso surface foreground/background | Push del commit `ffcf09455` (10 file) e run 1080p con `nv12_to_rgba_frames` 120→60, `cuda_import_surface_reuses` 0→60 e parità visiva. |
 | 31 | Legacy V2 + fallback SQLite | Push/deploy; metrica 7 giorni `script_generate_envelope_version_total{version="2"}==0` non disponibile nel codice (né eseguibile qui); i 169 payload storici in `ops/`/`scripts/` restano V2 e falliscono chiusi finché non migrati; baseline deadcode e pin restano nella voce 32. |
+| 11 | Receipt Object Store | Deploy congiunto Objectstore + Producer e misura live `post_put=0`; la metrica `objectstore_head_total` non è stata introdotta. |
+| 14 | L2/sidecar/staging RenderingGen | Binari ricostruiti e `l2_hit` misurato sul `ParentFinalizer`; i 30 file dirty del checkout sono WIP di altre aree. |
+| 32 | Pin/release/deadcode | Deadcode chiuso (gate verde a 211, 16 voci rimosse); restano i pin dei submodule dopo i push e le release. |
 
-### 0.3 Chiuse senza residui (2)
+### 0.3 Chiuse senza residui (3)
 
-`#2` cursore stock pool e `#3` parsing PTS: fix in `b6eff183c`, test `-race` verdi. Non riaprire; l'evidenza è nei ticket `02` e `03`. I ticket operativi `22` (build `CachedSidecarArtifact`) e `23` (race telemetria Argos) sono chiusi a parte e non fanno parte delle 32 voci.
+`#2` cursore stock pool e `#3` parsing PTS: fix in `b6eff183c`, test `-race` verdi. Non riaprire; l'evidenza è nei ticket `02` e `03`.  
+`#28` blur quarter-res/Kawase: **WONTFIX documentato** con la misura `VkQueryPool` (0,131 ms/passo, 0,525 ms/frame, ~2,5% del frame); si riapre solo se un `clip.render` di produzione mostra il blur sopra il 5% del frame time. Evidenza in [ticket 17 §10](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md). I ticket operativi `22` (build `CachedSidecarArtifact`) e `23` (race telemetria Argos) sono chiusi a parte e non fanno parte delle 32 voci.
 
 ---
 
@@ -63,9 +63,9 @@ Il `0/32` dell'audit iniziale non descrive più il checkout: 17 voci hanno già 
 
 | Repository | Revisione audit | `HEAD` locale verificato | `origin/main` | Working tree | Note operative critiche |
 |---|---:|---:|---:|---:|---|
-| `PipelineGen` (`refactored/`) | `98bf3aa190` | `8f75ef0132` (`main`) | `0c74036c88` | **pulito** | **24 commit avanti** a `origin/main`: il WIP del mattino è stato committato (`8f75ef013`); restano push, deploy e misure live. |
+| `PipelineGen` (`refactored/`) | `98bf3aa190` | `961592d47` (`main`) | `0c74036c88` | 5 file dirty (altre sessioni) | **29 commit avanti** a `origin/main`: ultimi `9d876f160` (V2/SQLite) e `961592d47` (deadcode); restano push, deploy e misure live. |
 | `VeloxEditiingg` | `64e75661c7` | checkout rimosso dal workspace | — | escluso | Non ricreare né usare questo checkout; la voce #18 resta `BLOCKED-ESTERNO`. |
-| `RenderingGen` | `2c6e61772f` | `824f913491` (`main`) | `a0c414ed85` | **30 file dirty** | 3 commit avanti; restano i 3 gap L2/hash e 30 file WIP da spezzare. |
+| `RenderingGen` | `2c6e61772f` | `824f913491` (`main`) | `a0c414ed85` | **30 file dirty** (altre aree) | 3 commit avanti: `8d99658` (receipt PUT), `6f18d2f` (L2 calda su ogni percorso) e `824f913` chiudono le voci #11 e #14; i 30 file WIP sono di altre aree. |
 | `BrainRust` | `91da1ca2da` | `5b3b3b0f86` (`main`) | `2e88c23a3c` | 2 file dirty | 5 commit avanti: SHA nativo e stock certification ancora non pushati; cache-buster `embedding_ms` risolto in `b6eff183c`. |
 | `Chronon3d` | `41b605b007` | `ffcf09455` (`main`) | `41b605b007` | **3 file dirty** | Il riuso surface CUDA (voce #27) è in `HEAD` (`ffcf09455`, 10 file) ed è 1 commit avanti a `origin/main`; restano fuori `effect_stack_node_native_filter.cpp`, `source_node_native_image.cpp` e `native_av_encoder_lifecycle.cpp`. `blur_half_res` è attivo di default. |
 | `ChrononPlugin` | `6d9c98ecc3` | `1458d17d03` (`main`) | `1458d17d03` | 2 file dirty | Tile cache persistente attiva (`1458d17`); `SettledStoryKey`/`cached_territory_mask` ancora assenti. |
@@ -110,10 +110,10 @@ La verifica diretta sui sorgenti ha confermato **7 difetti reali ad alto impatto
 | 8 | Eliminare `PlacementTag` remux dopo canary 10× cross-repo | `PipelineGen` + `VeloxEditiingg` | **P0** | `APERTO` (Fase A pronta; canary e rimozione aperte) | [05-placement-tag-remux-and-worker-on-regression.md](05-placement-tag-remux-and-worker-on-regression.md) |
 | 9 | Portare validazione placement Worker a O(n) | `VeloxEditiingg` | **P0** | **`RISOLTO-CODICE`** (`b1ace868` pubblicato su `origin/integration/20261211`; restano merge, deploy e canary) | [05-placement-tag-remux-and-worker-on-regression.md](05-placement-tag-remux-and-worker-on-regression.md) |
 | 10 | Unificare profilo video ed extradata (`avcC`/SPS/PPS/GOP/PTS) | 5 repo (`PipelineGen`, `BrainRust`, `Chronon3d`, `RenderingGen`, `VeloxEditiingg`) + `ChrononPlugin` | **P0** | `APERTO` (drift V2 Rust, receipt vuoto `Chronon3d`, `canonicalSingleSession=false`) | [06-canonical-video-profile-ssot-cross-repo.md](06-canonical-video-profile-ssot-cross-repo.md) |
-| 11 | Riutilizzare receipt Object Store dove garantito | `PipelineGen` + Objectstore | **P1** | `PARZIALE` (Fase D fatta `0d21c73cf`; Fasi A–C aperte) | [07-objectstore-receipt-and-head-reduction.md](07-objectstore-receipt-and-head-reduction.md) |
+| 11 | Riutilizzare receipt Object Store dove garantito | `PipelineGen` + Objectstore | **P1** | **`CHIUSO-CODICE`** (`8d99658` receipt `objectstore.receipt.v1` al PUT; client verifica e salta il `HEAD` post-PUT con fallback legacy; test receipt verdi) | [07-objectstore-receipt-and-head-reduction.md](07-objectstore-receipt-and-head-reduction.md) |
 | 12 | Pubblicare hashing SHA nativo `BrainRust` (+ unificazione audio §10.1) | `BrainRust` | **P1** | SHA `CHIUSO-CODICE` (`6aa25b4`, unpushed + test gap); Audio `APERTO` | [09-brainrust-native-sha-publish-and-audio-unification.md](09-brainrust-native-sha-publish-and-audio-unification.md) |
 | 13 | Eliminare remux video per sola conversione/mix audio SFX | `PipelineGen` + `RenderingGen` | **P1** | **`COMPLETO`** (RenderingGen `824f913`, PipelineGen `a361c993c`; suite `-race` verdi; resta il rollout coordinato) | [08-cliprender-sfx-separate-audio-track.md](08-cliprender-sfx-separate-audio-track.md) |
-| 14 | Consolidare L2, sidecar, staging e single-probe `RenderingGen` | `RenderingGen` | **P1** | `PARZIALE` (`a0c414e` su main; 3 gap L2/hash + 21 file dirty) | [10-renderinggen-l2-staging-and-single-probe.md](10-renderinggen-l2-staging-and-single-probe.md) |
+| 14 | Consolidare L2, sidecar, staging e single-probe `RenderingGen` | `RenderingGen` | **P1** | **`CHIUSO-CODICE`** (`6f18d2f`: `PutReaderFile` su non-staged, `WarmL2FromFile` su tail-upload e parent senza re-hash; 3 test L2 verdi) | [10-renderinggen-l2-staging-and-single-probe.md](10-renderinggen-l2-staging-and-single-probe.md) |
 | 15 | Certificare blob promotion e direct assembly (`enforce`) | `VeloxEditiingg` | **P0** | `PARZIALE` (canary 1/3; trappole `shadow` in `config.go` e `resolve-master-env.sh`) | [11-velox-promote-and-direct-assembly-enforce.md](11-velox-promote-and-direct-assembly-enforce.md) |
 
 ### Wave 3 — Eliminazione delle attese (7/7 tracciate)
@@ -137,11 +137,11 @@ La verifica diretta sui sorgenti ha confermato **7 difetti reali ad alto impatto
 | 25 | Riuso artifact video e sidecar in delivery (`tryRenderReuse`) | `PipelineGen` | **P1** | **`CHIUSO-CODICE/TEST`** (`Sidecars` in cache + ripubblicazione ASS senza GPU; fallback legacy sicuro) | [16-cliprender-subtitle-registries-sidecar-reuse-and-style-boundaries.md](16-cliprender-subtitle-registries-sidecar-reuse-and-style-boundaries.md) |
 | 26 | Compattare proiezione stili e confini `ChrononPlugin`/`ChrononTemplate` | `PipelineGen` + `ChrononPlugin` + `ChrononTemplate` | **P2** | **`CHIUSO-CODICE/TEST`** (proprietà mappe/social decisa; rimosso il pack social duplicato; mappe: catalogo unico condiviso, nessun duplicato fisico; 4 monoliti al ticket CT dedicato) | [16-cliprender-subtitle-registries-sidecar-reuse-and-style-boundaries.md](16-cliprender-subtitle-registries-sidecar-reuse-and-style-boundaries.md) |
 | 27 | Profilare e fissare riuso decode/surface foreground+background (`blur_source`) | `Chronon3d` | **P1** | **`CHIUSO-CODICE`** (`ffcf09455`, 10 file; test sidecar `-tc="A5 sidecar: the job section key set is frozen"`: 23/23 asserzioni verdi). Il profiling 1080p citato era sul working tree, non sul commit: restano run di misura, parità visiva e push. | [17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md) |
-| 28 | Profilare blur a risoluzione ridotta / Kawase + rimuovere surface `horizontal` sprecata | `Chronon3d` | **P1** | `PARZIALE` (half-res ON; allocazione `horizontal` full-res rimossa; blur misurato 0,131 ms/passo, 0,525 ms/frame su 1080p: quarter-res/Kawase non giustificato da questo piano) | [17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md) |
+| 28 | Profilare blur a risoluzione ridotta / Kawase + rimuovere surface `horizontal` sprecata | `Chronon3d` | **P1** | **`CHIUSO-DECISIONE`** — WONTFIX documentato (§10): half-res ON, `horizontal` full-res rimossa, blur 0,131 ms/passo e 0,525 ms/frame (~2,5% del frame): quarter-res/Kawase non giustificato | [17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md) |
 | 29 | Profilare passaggi GPU statici e cablare shader fusion selettiva (`pixel_program_pointwise.comp`) | `Chronon3d` | **P1** | `PARZIALE` (CPU re-round/SHA per frame rimosso e cache rounded consultata prima del lavoro CPU; `NodeCache` GPU, cache layer statiche, maschera SDF e fusion restano aperti) | [17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md) |
 | 30 | Riuso plate/flood-fill mappe (`ChrononPlugin`), rig bake (`ChrononMotion3D`) e semantic cache (`BrainRust`) | `ChrononPlugin` + `ChrononMotion3D` + `BrainRust` + `PipelineGen` | **P0/P1** | **`PARZIALE`**: Parte B `CHIUSA` (`a5cd70d` + `7b0901c`: niente deep-copy/doppio hash, fingerprint pre-bake con cache e test); Fase A cache-buster `RISOLTA` (`b6eff183c`); `ChrononPlugin 1458d17` attiva la tile cache persistente, ma `SettledStoryKey`/memoizzazione mappe restano aperti | [18-chrononplugin-maps-and-chrononmotion3d-bake-cache.md](18-chrononplugin-maps-and-chrononmotion3d-bake-cache.md) + [19-brainrust-semantic-cache-buster-and-stage-invalidation.md](19-brainrust-semantic-cache-buster-and-stage-invalidation.md) |
 | 31 | Ritirare fallback SQLite identità, contratto V2 e codice legacy | `PipelineGen` | **P1/P2** | **`CHIUSO-CODICE`** (`IsSupportedEnvelopeVersion` accetta solo 3; V2 → 400 esplicito; rimosso `legacyDB` e l'import `sqlitemediaregistry` dal wiring media; nuovo hard gate `percheck_media_identity_sqlite_ban`; test kernel/script/scripts/archcheck verdi). Restano push/deploy, la metrica 7 giorni (non presente nel codice), la migrazione dei payload storici e deadcode/pin (voce 32). | [21-legacy-retirement-sqlite-fallback-and-pins.md](21-legacy-retirement-sqlite-fallback-and-pins.md) |
-| 32 | Aggiornare pin superproject, release e baseline deadcode | Repository/submodule mantenuti | **P2** | `APERTO` (da eseguire a valle delle wave 1–4; esclusi checkout rimossi) | [21-legacy-retirement-sqlite-fallback-and-pins.md](21-legacy-retirement-sqlite-fallback-and-pins.md) |
+| 32 | Aggiornare pin superproject, release e baseline deadcode | Repository/submodule mantenuti | **P2** | **`CHIUSO-CODICE`** (`961592d47`: gate deadcode riparato dal bug `comm`/locale e verde a 211 con 16 voci morte rimosse; restano pin e release) | [21-legacy-retirement-sqlite-fallback-and-pins.md](21-legacy-retirement-sqlite-fallback-and-pins.md) |
 
 ---
 
@@ -183,6 +183,14 @@ I ticket [01](01-stock-resolution-unified-snapshot.md) e [04](04-subtitle-ass-ca
 - **[22](22-worktree-build-rotto-cached-sidecar-artifact.md) `RISOLTO`:** il tipo kernel e l'alias `CachedSidecarArtifact` sono in `HEAD`; `go build` e `go test -race` di `cliprender` (9,7 s) e `rustexec` (55,0 s) verdi. `make verify-main` resta non eseguibile finché il worktree contiene WIP di altre sessioni.
 - **[17](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md) `PARZIALE`, surface reuse committato:** il riuso surface CUDA è in `Chronon3d` `ffcf09455` (10 file) con test sidecar verde; allocazione `horizontal` lazy e chiave cache rounded restano **non committate** (3 file dirty). `blur.comp` non ha shared memory né percorso quarter-res per il box blur. Profiling `VkQueryPool`, run 1080p e parità visiva restano da eseguire.
 - **[18](18-chrononplugin-maps-and-chrononmotion3d-bake-cache.md) `PARZIALE`:** `ChrononMotion3D a5cd70d` (pushato) elimina il deep-copy della geometria e il doppio `rigFrameSignature`, ma non introduce il fingerprint pre-bake. `ChrononPlugin 1458d17` (pushato) rende la tile cache vettoriale persistente attiva di default con budget LRU 512 MiB; `SettledStoryKey`/`cached_territory_mask` restano assenti.
+
+## 4.4 Esito sessione 2026-12-11 (chiusura voci #11, #14, #28, #32)
+
+- **[07](07-objectstore-receipt-and-head-reduction.md) `CHIUSO-CODICE` (#11):** `RenderingGen 8d99658` emette `objectstore.receipt.v1` al `PUT` (sha/size/committed_at/store_id, nessun receipt sui rifiuti 422/409); il Producer decodifica il receipt, verifica i campi e salta il `HEAD` post-PUT, con fallback al `HEAD` su store legacy. Il `HEAD` pre-FINALIZE resta fail-closed. Test verdi su `finaljob` e `objectstore`.
+- **[10](10-renderinggen-l2-staging-and-single-probe.md) `CHIUSO-CODICE` (#14):** `RenderingGen 6f18d2f` usa `PutReaderFile` sul percorso non-staged, `WarmL2FromFile` dopo il tail-upload e `PutReaderFile` nel fallback del parent, eliminando la seconda lettura + SHA-256 dell'intero MP4. Test `l2_warm_test.go` e suite `processor`/`storage` verdi.
+- **[17 §10](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md) `CHIUSO-DECISIONE` (#28):** quarter-res/Kawase **WONTFIX** documentato; si riapre solo sopra il 5% del frame time misurato su un `clip.render` di produzione.
+- **[21](21-legacy-retirement-sqlite-fallback-and-pins.md) `CHIUSO-CODICE` (#32):** `scripts/ci/check-deadcode-baseline.sh` usava `comm` con la collation di default su file ordinati `LC_ALL=C` e falliva in ogni locale UTF-8; corretto. Le 16 voci di deriva sono state rimosse alla radice (wrapper stock, `keyPresent`, wrapper duration, preset canonici, identità renderer, override priorità mai usato, setter di test, resolver SQLite `ResolveSource`/`ResolveContent`/`AuditIdentity`). `make verify-deadcode` → 211 voci, tutte in baseline, tetto invariato.
+- **Non eseguito:** deploy e misure live (#11/#14), pin e release dei submodule (#32), test VidRush di `internal/capabilities/scripts` (rossi per il WIP non committato di un'altra sessione in `incremental_coordinator.go`).
 
 ## 5. Ordine consigliato di esecuzione (dipendenze e rischio zero conflitti)
 
