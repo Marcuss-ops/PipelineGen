@@ -42,8 +42,8 @@ func (f *fakeSegmentEnricher) Enrich(_ context.Context, _ *scriptpkg.ResolvedGen
 		Text:      scene.Text,
 		TextHash:  SceneTextHash(scene.Text),
 		Insights: scriptpkg.SegmentInsights{
-			SegmentID:      scene.ID,
-			TextHash:       SceneTextHash(scene.Text),
+			SegmentID: scene.ID,
+			TextHash:  SceneTextHash(scene.Text),
 			// The entity must be a span of the scene text: a projection whose
 			// values are absent from the narration is filtered out, and an empty
 			// projection is deliberately NOT cached (semantic-cache/v2).
