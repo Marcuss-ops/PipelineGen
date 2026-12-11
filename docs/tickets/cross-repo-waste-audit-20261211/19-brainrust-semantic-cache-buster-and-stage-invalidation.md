@@ -164,3 +164,15 @@ coincidano, e che cambiare il testo della scena cambi ancora il fingerprint
 Restano aperti: separazione degli stadi (Fase B), `SEMANTIC_CACHE_DIR` nella
 unit di produzione, cache dell'`overlay-compiler` (Fase C) e la misura
 live dell'hit-rate.
+
+## 9. Piano residuo per chiudere le Fasi B/C
+
+La Fase A P0 è chiusa. Non riaprire né modificare il fingerprint di Fase A salvo regressione. Eseguire il residuo in quest'ordine:
+
+1. **Stage 1 cache (`SemanticCore`):** introdurre una chiave versionata con lingua, testi canonici, versioni analyzer, reference date e safety cap. Escludere editorial settings, overlay style e telemetria. Aggiungere un test che cambia `chapter_overlay.style_family` e `duration_ms` e dimostra hit Stage 1 + ricostruzione editoriale corretta.
+2. **Cache NLP per scena:** separare la cache di analisi raw (testo/lingua/versioni) dalla risoluzione cross-scena (digest contesto). Con 5 scene, cambiare solo la quinta deve produrre almeno 4 hit NLP e risultati di linking corretti; includere mutation tests per lingua, testo e versioni modello.
+3. **Persistenza:** cablare `SEMANTIC_CACHE_DIR` nella unit/config di produzione solo dopo aver definito proprietario, permessi, cap (max 1 GiB), eviction e comportamento read-only/spazio esaurito. Riavvio del servizio deve mantenere gli hit; empty path deve disabilitare senza cambiare output.
+4. **Overlay compiler:** separare piano strutturale e pass cosmetico. La chiave può escludere soltanto colori che non cambiano geometria/overlap; font, size, margini, timing e admission restano nella chiave. Test: cambiando badge color cambia l'output colore ma non si rieseguono admission/overlap/coalescing; mutando un campo geometrico deve invalidare.
+5. **Misura e rilascio:** `cargo test -p semantic-core -p semantic-engine -p overlay-compiler --locked`, clippy workspace con `-D warnings`, test Rustexec Go `-race`; raccogliere contatori hit/miss su un workload ripetibile cold/warm, ricostruire i binari Rust e verificare `make verify-rust-binary`. Non dichiarare chiuso il ticket sulla sola unit test.
+
+**Criterio di chiusura:** Fasi B/C committate e pushate nei repository attivi, cache configurata e limitata in produzione, test e hit-rate allegati. Se il rollout non è disponibile, aggiornare lo stato a `CHIUSO-CODICE/TEST` e lasciare separato il blocco live.

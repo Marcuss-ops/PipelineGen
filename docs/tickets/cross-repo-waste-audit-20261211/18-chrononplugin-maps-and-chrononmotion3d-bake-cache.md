@@ -184,3 +184,21 @@ ctest --preset release-fast --output-on-failure -R "motion_rig"
 - Manca ancora il punto 3: non esiste `rigProgramInputFingerprint` e `BakedRigProgram::signature` resta solo un digest di output, quindi un secondo bake della stessa composizione viene rieseguito.
 
 Il ticket resta `PARZIALE`: nessuno dei quattro criteri di accettazione è completamente soddisfatto (manca la cache pre-bake, la memoizzazione mappe e i test di parità bit-per-bit richiesti).
+
+## 9. Sequenza residua per la chiusura
+
+### ChrononPlugin
+
+1. Aggiungere `SettledStoryKey` dai soli input visivi stabili: digest geometry/feature, viewport, zoom, tema/palette, treatment e versione algoritmo. Escludere `job_id`, `duration` e progress quando il risultato è davvero fermo; includere `frame_index` o disattivare il cache hit per effetti dinamici.
+2. Memoizzare separatamente la maschera base (`territory_mask`, Canny/blur) per i cinque treatment elencati al §1. Non cachare automaticamente l'intero composito se contiene pulse, particelle o animazioni.
+3. Usare tile cache persistente esistente come livello raster/vector; aggiungere LRU/budget e invalidazione per versione dati/stile. Testare restart, eviction, cache disabilitata e due job con durata/job ID differenti.
+4. Per ciascun treatment, fissare fixture e confrontare output prima/dopo pixel-per-pixel; il test deve contare che la preparazione costosa venga invocata una sola volta dopo la stabilizzazione e si invalida se cambia un input della chiave.
+
+### ChrononMotion3D
+
+1. Costruire `rigProgramInputFingerprint` prima del bake serializzando in ordine canonico ogni campo che influenza il risultato (`RigProgram`, animazione, rig/mesh, intervallo frame, fps e versione baker). Evitare hash delle geometrie di output per decidere se avviare il bake.
+2. Conservare `BakedRigProgram::signature` come digest dell'output e aggiungere un campo/key separato per fingerprint d'input. Una hit restituisce bake immutato; una miss esegue bake e poi memorizza fingerprint+risultato.
+3. Aggiungere mutation test: mutare ogni campo dell'input deve invalidare; input identico deve riusare; cambiare solo un campo irrilevante deve essere escluso solo se dimostrato dal contratto. Verificare identità bit-per-bit dei frame generati.
+4. Eseguire i test `motion_rig`, l'intera suite dei due repo e misurare `CHRONON_MAP_PROFILE=1` sullo stesso workload, riportando p50/p95, conteggio pass costosi e hit ratio.
+
+**Chiusura:** commit e push separati nei due repository, test di parità e profilo allegati. La tile cache e l'eliminazione del deep-copy/doppio hash già pushate non chiudono il ticket da sole.

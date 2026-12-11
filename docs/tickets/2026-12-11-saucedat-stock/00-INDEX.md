@@ -91,3 +91,7 @@ bootstrap concorrente sono presenti ma vengono saltati senza
 `TEST_POSTGRES_DSN`.
 
 Dettaglio dell'esecuzione: [RUN-20261211.md](RUN-20261211.md).
+
+## Stato di chiusura complessivo
+
+I ticket 01–07 sono `CHIUSO-CODICE/TEST`: fix e regressioni sono presenti, i 90 asset sono già certificati e il preflight live non segnala errori stock. Non segnare ancora `RISOLTO` a livello rilascio: i commit stock sono locali, `git push origin main` è stato bloccato dal gate globale (archcheck su debiti del checkout condiviso) e il servizio usa un build dirty con health non pronto. Sequenza residua: (1) ripristinare un worktree pulito senza incorporare WIP altrui; (2) rendere verdi i gate obbligatori senza bypass; (3) pushare `main`; (4) build/deploy pulito con revisione pubblicata; (5) verificare `/ready`, un preflight stock e un job controllato; (6) eseguire le due integrazioni PostgreSQL su DB disposable quando è disponibile `TEST_POSTGRES_DSN`. Fino a quei passaggi, ticket 04 e 01–03 restano chiusi sul codice ma aperti sul rollout, mentre 06–07 hanno anche verifica d'integrazione bloccata dall'ambiente.

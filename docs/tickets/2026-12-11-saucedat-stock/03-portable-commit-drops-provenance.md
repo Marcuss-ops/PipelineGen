@@ -174,3 +174,7 @@ dell'ultimo segmento).
   ogni campo tipizzato nuovo va aggiunto qui e coperto da test.
 - Aggiungere un test di contratto che confronti le colonne attese con
   `TypedMetadata` per un asset di esempio (source + timing).
+
+## Stato e chiusura residua (2026-12-11)
+
+**Stato:** `CHIUSO-CODICE/TEST`; round-trip dei campi tipizzati coperto. Dopo push/deploy pulito: (1) leggere i 90 record stock nel catalogo canonico e verificare `source_provider=youtube`, `source_video_id`, URL e intervallo `start_ms/end_ms`; (2) eseguire un reindex in-place su un asset campione; (3) confrontare i campi prima/dopo e accertare che l'ID canonico non duplichi il record. Backfill solo per record che falliscono la verifica. Il gate impedisce per ora push e rollout; dettagli in [RUN-20261211](RUN-20261211.md).

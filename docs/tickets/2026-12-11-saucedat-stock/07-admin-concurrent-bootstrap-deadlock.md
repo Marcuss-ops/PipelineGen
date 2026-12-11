@@ -96,3 +96,7 @@ grep -c 'deadlock detected' /tmp/up_*.log
 - Un solo bootstrap per database, non uno per processo.
 - I repair massivi devono avere un retry per-item e un report dei falliti,
   invece di dipendere dalla fortuna del lock.
+
+## Stato e chiusura residua (2026-12-11)
+
+**Stato:** `CHIUSO-CODICE/TEST`; advisory lock e retry limitato a `40P01/40001` sono implementati. Per chiuderlo del tutto: (1) fornire `TEST_POSTGRES_DSN` solo a un database disposable `_test`; (2) lanciare il test con quattro connessioni concorrenti e verificare una sola migrazione/schema ensure senza deadlock; (3) dopo il deploy pulito, ripetere un drill limitato di quattro bootstrap admin e archiviare log/tempi; (4) controllare che errori permanenti non siano ritentati. Se il DSN non è disponibile, il codice resta chiuso ma il criterio d'integrazione è `BLOCCATO-ENV`, non simulato.

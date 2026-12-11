@@ -193,3 +193,7 @@ cartella e abbia il filename richiesto; non crea duplicati.
   che non c'è).
 - Test end-to-end su un clip reale con offset di 1 frame: è il caso che ha
   bucato la certificazione.
+
+## Stato e chiusura residua (2026-12-11)
+
+**Stato:** `CHIUSO-CODICE/TEST`; verifica operativa già documentata per i 90 asset (`assembly_ready=true`, PTS zero, durata 5 s) e preflight stock senza errori. Per passare a `RISOLTO` secondo la regola dell'indice: (1) rendere pushabile `main` senza bypass del gate globale; (2) distribuire un build pulito contenente il certifier; (3) ripetere una probe/preflight su un campione stock e conservare ID job, asset e risposta. Non normalizzare nuovamente gli asset se hash e probe certificati sono già correnti. Vedi [RUN-20261211](RUN-20261211.md) per il blocco gate/deploy attuale.

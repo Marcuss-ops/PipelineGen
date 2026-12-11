@@ -111,3 +111,7 @@ curl -sS -G "$BASE/api/assets/operator/assets/planner:3030316537663739:3" \
 - Un solo modo documentato di eseguire admin: dal commit corrente.
 - Il server e `bin/admin` devono esporre la stessa revisione in `/api/health`
   e in `admin version`; un test di smoke può confrontarle.
+
+## Stato e chiusura residua (2026-12-11)
+
+**Stato:** `CHIUSO-CODICE/TEST`, ma il binario live ha ancora revisione dirty/stale secondo [RUN-20261211](RUN-20261211.md). Per completare: (1) attendere `main` pushabile e checkout pulito; (2) ricostruire `bin/admin` dalla revisione pubblicata seguendo la procedura di release; (3) controllare `admin build-info` e `--require-clean` contro HEAD; (4) eseguire il reindex campione e accertare che il probe scriva `video_first_packet_pts_known`; (5) riportare PID/revisione/hash del binario e health check. Non riusare il binario dirty attuale come prova di chiusura.

@@ -16,7 +16,7 @@
 - `src/render_graph/nodes/text_run/text_run_draw.cpp` (righe 83–233)
 - `src/render_graph/nodes/effect_stack_node.cpp` (righe 284–453) & `effect_stack_node_native_color.cpp` (righe 497–620)
 - `src/backends/vulkan/shaders/pixel_program_pointwise.comp` (righe 1–137) & `pixel_program_pointwise_encoder.hpp`  
-**Stato:** `PARZIALE` — due fix sono presenti **solo nel WIP non committato** di un'altra sessione (allocazione `horizontal` lazy, chiave cache rounded prima del crop); shared memory box blur, quarter-res/Kawase, profiling e parità visiva restano aperti.
+**Stato:** `PARZIALE` — Fase 1 (riuso surface CUDA), Fase 2 quick-fix (allocazione `horizontal` lazy) e Fase 3.1 (chiave rounded prima del lavoro CPU) implementate e compilate nel working tree di questa sessione; shared memory box blur, quarter-res/Kawase, cache layer statiche, fusione pointwise, profiling `VkQueryPool` e parità visiva restano aperti.
 
 ---
 
@@ -154,11 +154,11 @@ Verifiche obbligatorie:
 
 ## 6. Criteri di accettazione
 
-- [ ] Report `VkQueryPool` prima/dopo allegato al ticket con ms per `GpuPassKind`.
-- [ ] `blur_source` importa/converte la surface CUDA **1 sola volta** per timestamp.
-- [ ] Rimossa allocazione `horizontal` sprecata + eliminato CPU re-round/SHA-256 per frame su `image.radius > 0`.
-- [ ] Ottimizzazioni blur, maschera, static layer cache e pointwise fusion applicate **solo** dove confermate dai timing `VkQueryPool` e con parità visiva verificata.
-- [ ] Suite `linux-video-test` 100% verde.
+- [ ] Report `VkQueryPool` prima/dopo allegato al ticket con ms per `GpuPassKind` — **NOT RUN** (nessun piano `clip.render` rappresentativo con video+blur nel repo; i contatori ora necessari sono cablati).
+- [ ] `blur_source` importa/converte la surface CUDA **1 sola volta** per timestamp — implementato in codice; verifica live pendente.
+- [x] Rimossa allocazione `horizontal` sprecata + eliminato CPU re-round/SHA-256 per frame su `image.radius > 0` — implementato e compilato.
+- [ ] Ottimizzazioni blur, maschera, static layer cache e pointwise fusion applicate **solo** dove confermate dai timing `VkQueryPool` e con parità visiva verificata — **NOT RUN** (restano aperte).
+- [ ] Suite `linux-video-test` 100% verde — **NOT RUN** (build completa interrotta su richiesta; verificati i soli TU toccati).
 
 ---
 
@@ -172,19 +172,36 @@ Verifiche obbligatorie:
 
 ---
 
-## 8. Stato al 2026-12-11 (verifica del working tree)
+## 8. Avanzamento 2026-12-11 (Fasi 1, 2-quick-fix, 3.1)
 
-`Chronon3d` `HEAD` è ancora `41b605b00` e **non contiene** i fix: il working tree ha 13 file modificati da un'altra sessione. Due dei sei sprechi risultano già corretti in quel WIP, ma non sono committati né verificati con profiling:
+### Fatto e compilato
 
-- **§8.2 allocazione `horizontal`:** in `effect_stack_node_native_filter.cpp:270-284` la surface viene creata solo da `ensure_horizontal()`, invocato prima del primo pass che la usa; il percorso `half_res` non alloca più una surface full-res.
-- **§8.3 immagini arrotondate:** in `source_node_native_image.cpp:265-305` la chiave di cache (digest del sorgente + crop + radius) viene calcolata **prima** del crop/repack, e `gpu_asset_cache.find()` precede `apply_rounded_coverage_serial`; su hit non si esegue più lavoro CPU per frame.
+1. **§8.1 riuso della surface importata** — `src/backends/vulkan/vulkan_cuda_frame_importer.cpp`:
+   - `ImportFrameKey` = `(data[0], data[1], pts, dts, best_effort_timestamp, width, height, format, ColorMetadata)`.
+   - Se la chiave coincide con l'ultimo import e lo slot è ancora `pending` e valido, `import()` restituisce la stessa `RenderSurfaceHandle` **senza** avanzare `next_slot_`, **senza** drain, **senza** secondo kernel CUDA e **senza** secondo handoff C2V. Lo slot non viene riscritto, quindi non esiste finestra di tearing; viene riciclato normalmente quando arriva contenuto nuovo.
+   - Nuovo contatore `cuda_import_surface_reuses`, esposto da `NativeFrameImportSession::surface_reuse_count()`, sommato per delta dal decoder e propagato a `RenderCounters` → telemetria → sidecar GPU → test schema.
+2. **§8.2 quick fix** — `effect_stack_node_native_filter.cpp`: la scratch `horizontal` full-res non viene più creata prima del ramo `half_res`. È allocata l **lazy** solo dal percorso full-res (o dal fallback se il percorso half-res viene rifiutato); il successo half-res non alloca più alcuna surface 1920×1080 inutilizzata.
+3. **§8.3 CPU per frame su `image.radius > 0`** — `source_node_native_image.cpp`: la chiave della cache rounded è ora `SHA-256(digest contenuto sorgente + rect crop + radius)`, calcolata **prima** di crop/coverage/repack. Su HIT si salta l'intero lavoro CPU; su MISS il risultato viene memorizzato sotto la stessa chiave. Fallback corretto (hash dei pixel) solo per un `CachedImage` con digest assente.
 
-Restano aperti e senza modifica nel working tree:
+### Verifica eseguita
 
-- shared memory/running sum per `box_kernel == 0,1` in `blur.comp:107-121` (oggi solo il ramo Glow usa `shared`);
-- percorso quarter-res/Kawase per blur intensi;
-- condivisione della surface CUDA importata per `blur_source`;
-- cache GPU dei layer statici (`NodeCache` esclude le superfici GPU) e fusione pointwise;
-- baseline `VkQueryPool` e parità visiva: non eseguibili finché il WIP non è committato e buildabile in modo stabile.
+```bash
+cmake --preset linux-video-test   # exit 0
+ninja -C build/chronon/linux-video-test <7 object target dei file toccati>
+ninja -C build/chronon/linux-video-test <4 object media + 2 object test dipendenti>
+```
 
-Nessun criterio di accettazione del ticket è quindi ancora soddisfatto: il ticket resta aperto e i due fix WIP vanno attribuiti alla sessione che li ha scritti.
+Tutti i TU toccati e quelli che includono le intestazioni modificate (`native_frame_importer.hpp`, `native_video_frame_decoder.hpp`, `render_counter_macros.hpp`, `pipe_timing_sidecar.hpp`) compilano: **PASS**. `git diff --check`: **PASS**.
+
+### Non eseguito (limiti dichiarati)
+
+- **Fase 0 / report `VkQueryPool`**: nessun piano `clip.render` rappresentativo (video + `blur_source` + maschera + shadow + grain) disponibile nel repo; i golden disponibili coprono solo card statiche. Il contatore `cuda_import_surface_reuses` e i log `CHRONON3D_DIAG_IMPORT` rendono ora la misura possibile su un run reale.
+- **Suite `linux-video-test`**: build completa interrotta su richiesta esplicita; non è stata eseguita.
+- **Blur `blur.comp` tiling/shared, quarter-res/Kawase, `DropShadow`/`ShadowNode` static layer cache, maschera SDF vs coverage cachata, fusione pointwise, cache prepared per `TextStrokeMode::Vector`**: non applicati. Il ticket li subordina ai timing `VkQueryPool` e alla parità visiva; applicarli senza misura avrebbe violato il criterio 4.
+
+
+---
+
+## 9. Nota di stato precedente (superata)
+
+Una verifica precedente aveva rilevato due fix (allocazione `horizontal` lazy e chiave rounded prima del crop) solo come WIP non committato di un'altra sessione. Questa sessione li ha reimplementati e verificati insieme al riuso della surface CUDA; lo stato valido è la sezione 8.

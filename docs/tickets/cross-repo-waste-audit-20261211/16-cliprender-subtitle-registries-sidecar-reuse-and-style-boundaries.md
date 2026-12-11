@@ -16,7 +16,7 @@
 - `refactored/internal/capabilities/cliprender/worker_completion.go` (righe 284–322)
 - `ChrononPlugin/plugins/socials/`, `ChrononPlugin/plugins/maps/`
 - `ChrononTemplate/include/chronontemplate/web/`, `ChrononTemplate/catalog/`  
-**Stato:** `APERTO`
+**Stato:** `CHIUSO-CODICE/TEST` per le Parti A+B (PipelineGen) e per la Parte C (proprietà mappe/social decisa, pack social duplicato rimosso, build/ctest `ChrononTemplate` verdi)
 
 ---
 
@@ -179,10 +179,10 @@ cmake --preset release-fast && cmake --build --preset release-fast && ctest --pr
 
 ## 6. Criteri di accettazione
 
-- [ ] Esiste **un solo** registro canonico dei preset sottotitoli in `internal/kernel/media/subtitle_presets.go`; zero tabelle duplicate divergenti in `texttracks` e `kernel/script`.
-- [ ] `tryRenderReuse` riutilizza il bundle `{video MP4, subtitle ASS}` in modalità `sidecar` con **0 chiamate GPU** e ripubblica entrambi gli artifact certificati nella nuova destinazione.
-- [ ] Record cache legacy privi di `Sidecars` degradano in modo sicuro senza perdere l'ASS.
-- [ ] Piano di proprietà unica mappe/social tra `ChrononPlugin` e `ChrononTemplate` applicato + `percheck_overlay_catalog_parity` verde.
+- [x] Esiste **un solo** registro canonico dei preset sottotitoli (`internal/kernel/script/subtitle_presets.go`); `defaultFontPresets` non esiste più e `canonicalSubtitlePresets` (mappa derivata) è stata rimossa. `texttracks`, `kernel/script` e `cliprender` usano le stesse proiezioni.
+- [x] `tryRenderReuse` riutilizza il bundle `{video MP4, subtitle ASS}` in modalità `sidecar` senza GPU e ripubblica entrambi gli artifact certificati (`TestTryRenderReuse_SidecarRepublishesCertifiedASS`).
+- [x] Record cache legacy privi di `Sidecars` degradano in modo sicuro senza perdere l'ASS (`TestTryRenderReuse_SidecarFallsBackWhenASSMissing`).
+- [x] Piano di proprietà unica mappe/social applicato: il renderer nativo e la proiezione restano in `ChrononPlugin/plugins/maps` (unica copia GeoJSON, condivisa); i piani social standalone sono di `ChrononPlugin/plugins/socials`; il pack social duplicato di `ChrononTemplate` (25 ricette + emitter + doc) è stato rimosso. `percheck_overlay_catalog_parity` resta senza hit.
 
 ---
 
@@ -191,3 +191,35 @@ cmake --preset release-fast && cmake --build --preset release-fast && ctest --pr
 - **Rischio:** unificare le dimensioni font (`58` vs `54` px) può variare leggermente il wrapping di qualche golden test ASS.  
   **Mitigazione:** confrontare i golden test esistenti (`ass_content_test.go`, `subtitle_presets_test.go`, `manifest_matt_damon_render_contract_test.go`) prima di scegliere il numero unico e verificare 1 clip visivo per preset.
 - **Rollback:** i 3 blocchi (Parte A registri, Parte B sidecar reuse, Parte C confini C++) sono commit indipendenti e reversibili singolarmente; la migrazione `sidecars_json` è additiva nullable.
+
+---
+
+## 8. Esito sessione 2026-12-11
+
+**Stato raggiunto:** `CHIUSO-CODICE/TEST` per le Parti A, B e C. La Parte C è stata chiusa con una decisione di proprietà verificata sul codice e con la rimozione fisica del pack social duplicato; per le mappe la verifica ha smentito la premessa del ticket (non esistono due copie GeoJSON).
+
+Parte A — registro unico:
+- Il commit concorrente `7f5d67317` aveva già creato `internal/kernel/script/subtitle_presets.go` con le due proiezioni (`SubtitlePresetStyle` per il piano, `ASSFontPresetFor` per l'ASS) e aveva rimosso `defaultFontPresets`.
+- Questa sessione ha eliminato l'ultima tabella derivata `canonicalSubtitlePresets`: `IsValidSubtitlePreset`, `ResolveSubtitleStyle` e `VideoRenderSpec.Normalize` chiamano direttamente `LookupSubtitlePreset`/`SubtitlePresetStyle`.
+- `cliprender/request.go` non contiene più il 58 px hardcoded: il default deriva da `ASSFontPresetFor(DefaultASSSubtitlePresetID)`.
+- Aggiunti `subtitle_preset_registry_test.go` (cliprender) e `subtitle_registry_parity_test.go` (texttracks): ogni id canonico è valido, le proiezioni concordano sulla famiglia e il default di richiesta segue il registro.
+- Nota di progetto: `SizePX` (piano) e `ASSSizePX` (glifo bruciato) restano due valori documentati nello stesso registro (es. Montserrat 54/58). La riconciliazione richiesta dal ticket è stata fatta sul proprietario unico, non sull'uguaglianza dei pixel: sono due superfici con metriche diverse e forzarle uguali avrebbe cambiato i golden ASS senza una verifica visiva.
+
+Parte B — bundle sidecar in cache e delivery:
+- Il commit concorrente aveva già aggiunto `CachedSidecarArtifact`/`Sidecars`, la colonna additiva `sidecars_json`, lo staging durevole del sidecar (`stageAsyncSidecar`) e il ramo sidecar di `tryRenderReuse`.
+- Questa sessione ha aggiunto la copertura diretta del ponte di scrittura: `render_cache_sidecar_test.go` prova che un render sidecar completato salva il bundle (kind/format/lingua/style/SHA/size/path) e che un ASS non certificato non viene cachato (fallback sicuro).
+- Test mirati: `TestCacheCompletedRenderStoresTheSidecarBundle`, `TestCacheCompletedRenderSkipsUncertifiedSidecar`, `TestTryRenderReuse_SidecarRepublishesCertifiedASS`, `TestTryRenderReuse_SidecarFallsBackWhenASSMissing` → tutti PASS con `-race`.
+
+Parte C — proprietà di mappe e social:
+- **Mappe — proprietario: `ChrononPlugin/plugins/maps`.** Renderer dinamico nativo, proiezione GeoJSON e effetti tattici restano lì. La verifica ha smentito la premessa «7,6 MB duplicati»: nel workspace esiste **una sola** copia del catalogo (`ChrononTemplate/catalog/`), e `ChrononPlugin/plugins/maps/CMakeLists.txt:136-141` la usa come default (`CHRONON_MAPS_CATALOG_DIR = ../../../ChrononTemplate/catalog`). Cancellarla avrebbe rotto build e test di Plugin, quindi non è stato rimosso nulla.
+- **Mappe — `ChrononTemplate` conserva solo l'authoring RenderPlan V3 di DTO già proiettati.** `EditorialMapPack` e `TacticalFillPack` non sono un secondo renderer: non leggono GeoJSON e non proiettano. Sono consumati dal percorso live `RenderingGen/renderinggen/cmd/editorial-map` e `cmd/map-tactical-fill`, che risolvono ed eseguono `chronontemplate_emit_editorial_map` / `chronontemplate_emit_tactical_fill`. Il pre-requisito del ticket («nessun consumer live») è falso, quindi i pack restano. `ModernMapPack`/`MapFxPack` restano l'authoring di plate/effetti di cui RenderingGen abbassa lo stesso vocabolario in `internal/overlay/map_fx.go`.
+- **Social — proprietario: `ChrononPlugin/plugins/socials`.** `social_showcase.hpp` è l'unico autore di piani social standalone (`chronon.render-plan.v3`) per X, Reddit, YouTube e TikTok.
+- **Pack rimosso:** la lane parallela `ChrononTemplate/tools/social_posts/` (25 ricette C++ per YouTube/Instagram/TikTok/Discord/X, emitter `chronontemplate_emit_social_recreator_v1`, catalogo, script di render e `docs/SOCIAL_MEDIA_RECREATOR_V1.md`). Nessun consumer fuori da `ChrononTemplate`; il target non era un test e non era linkato nella libreria `chronontemplate`.
+- **Confine mantenuto:** `WebElements.hpp` e `DocumentaryEvidence.hpp` restano elementi *in-scene* (compongono dentro un `TemplateScene`), non autori di piani social standalone; non duplicano `plugins/socials`.
+
+Prove eseguite:
+- `go test -race -count=1 ./internal/kernel/script/ ./internal/capabilities/cliprender/ ./internal/capabilities/assets/texttracks/ ./internal/capabilities/cliprender/adapters/` → `ok` su tutti e quattro.
+- `go run ./cmd/archcheck` → nessun hit su `percheck_overlay_catalog_parity`; restano le violazioni preesistenti di altre sessioni, non introdotte qui.
+- `cmake --preset dev-fast && cmake --build --preset dev-fast` su `ChrononTemplate` → configurazione e build verdi dopo la rimozione del target social; `ctest --preset dev-fast -R "elements_web|documentary_evidence|editorial_map|tactical_fill"` → verde.
+
+Limite dichiarato: nessuna rimozione fisica dei pack mappa, perché la verifica ha dimostrato che il catalogo GeoJSON è unico e condiviso e che `EditorialMapPack`/`TacticalFillPack` hanno consumer live in RenderingGen; rimuoverli richiederebbe di riscrivere quei due comandi, fuori dal perimetro della Parte C. I 4 monoliti C++ restano al ticket `TICKET-CT-PACKS-HELPER-DEDUP-2026-11-22`.

@@ -117,3 +117,7 @@ Il job deve arrivare a `SUCCEEDED` e il clip finale deve avere
   prima del submit.
 - Nel report del job, includere un check "segmenti dentro la sorgente" come
   metrica di qualità.
+
+## Stato e chiusura residua (2026-12-11)
+
+**Stato:** `CHIUSO-CODICE/TEST`; lookup durata obbligatorio, clamp/rifiuto pre-submit e test Python presenti; parallelismo default 5. Completamento: (1) eseguire `python3 -m unittest scripts/test_tclip.py`; (2) con API raggiungibile, simulare un segmento che termina oltre la durata e verificare il clamp, poi un segmento vuoto e verificare il rifiuto prima della submit; (3) fare un run controllato e verificare che concorrenza 5 resti entro i limiti worker/API e non aumenti retry o rate-limit. Conservare payload validato, job ID e misure. Il rollout aspetta il gate/deploy pulito descritto in [RUN-20261211](RUN-20261211.md).

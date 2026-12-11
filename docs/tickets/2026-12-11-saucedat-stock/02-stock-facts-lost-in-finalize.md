@@ -206,3 +206,7 @@ tornare indietro basta rilanciare il commit precedente o ripristinare il
   e `assembly_ready` (oggi dipende dal solo metadata).
 - Nel job result, includere i facts per clip così l'operatore può verificarli
   senza interrogare il catalogo.
+
+## Stato e chiusura residua (2026-12-11)
+
+**Stato:** `CHIUSO-CODICE/TEST`. Il passaggio `ChunkState.VideoFacts` → finalize è implementato e coperto dai test. Completamento: (1) dopo push e deploy pulito, verificare che tutti i facts `video_*` sopravvivano nell'upsert finale; (2) interrogare catalogo sui 90 asset e contare `video_extradata_sha256`/PTS/duration presenti; (3) eseguire preflight con un clip stock e archiviare la risposta senza errori di facts mancanti. Se un campo manca, correggere il merge nel writer finale, non aggiungere un terzo writer né fare backfill alla cieca. Il deploy è attualmente bloccato dal gate globale, descritto in [RUN-20261211](RUN-20261211.md).

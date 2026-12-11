@@ -136,3 +136,7 @@ curl -sS -G "$BASE/api/assets/operator/assets/<id>" \
   cambia nello stesso commit", indipendentemente dal testo.
 - Test di regressione sul caso "stessi metadati, byte diversi" (è esattamente
   il repair di normalizzazione).
+
+## Stato e chiusura residua (2026-12-11)
+
+**Stato:** `CHIUSO-CODICE/TEST`; backfill già riallineato su 697 righe e i 90 asset SauceDat risultano `INDEXED`. Manca solo la prova d'integrazione PostgreSQL ripetibile: configurare `TEST_POSTGRES_DSN` verso un database disposable con suffisso `_test`, lanciare il test gated, verificare che una modifica ai byte riallinei lo stamp senza emettere un embedding duplicato, poi archiviare output e conteggi. Dopo il deploy, ricontrollare `index_health` per i 90 asset. Non usare il database live come target del test automatico.
