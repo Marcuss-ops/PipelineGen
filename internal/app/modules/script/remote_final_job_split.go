@@ -56,6 +56,7 @@ func (a *RemoteFinalJobAdapter) PrepareFinalJobSource(ctx context.Context, runID
 	started := time.Now()
 	a.beginHandoffCache(runID)
 	a.resolverNS.Store(0)
+	a.resetStockSizeCounters()
 	tracer, _ := a.segments.(finalJobSegmentHandoffTracer)
 	var scope uint64
 	if tracer != nil {
@@ -107,11 +108,14 @@ func (a *RemoteFinalJobAdapter) PrepareFinalJobSource(ctx context.Context, runID
 	prepared, err := a.client.PrepareJob(ctx, pre)
 	prepareMS := time.Since(prepareStarted).Milliseconds()
 	timing := &scriptgen.RemoteFinalJobTiming{
-		HandoffMS:        time.Since(started).Milliseconds(),
-		HandoffResolveMS: a.resolverNS.Load() / int64(time.Millisecond),
-		PayloadMS:        payloadBuiltAt.Sub(started).Milliseconds(),
-		PrepareMS:        prepareMS,
-		SplitPrepareMS:   time.Since(started).Milliseconds(),
+		HandoffMS:           time.Since(started).Milliseconds(),
+		HandoffResolveMS:    a.resolverNS.Load() / int64(time.Millisecond),
+		PayloadMS:           payloadBuiltAt.Sub(started).Milliseconds(),
+		PrepareMS:           prepareMS,
+		SplitPrepareMS:      time.Since(started).Milliseconds(),
+		StockSizeCatalog:    a.stockSizeCatalog.Load(),
+		StockSizeFallback:   a.stockSizeFallback.Load(),
+		StockSizeDriveCalls: a.stockSizeDriveCalls.Load(),
 	}
 	if tracer != nil && scope != 0 {
 		if prep := tracer.Timing(scope); prep.Segments > 0 || prep.Bytes > 0 {

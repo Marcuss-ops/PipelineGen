@@ -85,6 +85,9 @@ func certifiedStockAsset(driveID string) *asset.Asset {
 		GOPAligned:         true,
 		FirstFrameKeyframe: true,
 		ClosedGOP:          true,
+		// The start timestamp is part of the certified identity: a row whose
+		// probe never measured it is not assembly-ready.
+		FirstPacketPTSKnown: true,
 	}
 	for key, value := range facts.Metadata() {
 		saved.SetMetadataString(key, value)

@@ -82,6 +82,9 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		out = append(out, durationContractErrors(ref, item.ScriptParams)...)
 		out = append(out, subtitleFontErrors(item, ref)...)
 		out = append(out, mediaModeImageErrors(item, ref)...)
+		// Static entity-image contradictions must fail at SUBMIT, not after
+		// LLM/TTS (ticket belen-stefano-postmortem/08).
+		out = append(out, requiredEntityImageSurfaceErrors(item, ref)...)
 	}
 	// The builder's clip-only fallback requires an artifact this payload never
 	// asked anyone to produce; refuse it before TTS/render instead of after 25
@@ -227,10 +230,14 @@ func segmentBudgetFindings(ref, model string, segments []scriptpkg.ScriptSegment
 				// Impossible bounds are owned by SEGMENT_BOUNDS_IMPOSSIBLE;
 				// reporting them twice would make one defect look like two.
 				impossible := segment.MinWords > target || (segment.MaxWords > 0 && segment.MaxWords < segment.MinWords)
-				tight = !impossible && (ratio > 0.75 || narrow)
+				// Submission requires the same 30% margin at every target,
+				// not only above 120 words: a 55/70 scene passed the old 0.75
+				// band and then shortfalled at runtime (ticket 11).
+				tight = !impossible && (ratio > 0.70 || narrow)
 			}
 			if tight || (!submission && narrow) {
-				out = append(out, fmt.Sprintf("%s: SEGMENT_BOUNDS_TOO_TIGHT: segment %q target=%d min=%d max=%d (min=%.0f%% of target); leave at least a 30%% margin or omit min_words", ref, id, target, segment.MinWords, segment.MaxWords, ratio*100))
+				allowed := target * 70 / 100
+				out = append(out, fmt.Sprintf("%s: SEGMENT_BOUNDS_TOO_TIGHT: segment %q target=%d min=%d max=%d (min=%.0f%% of target); leave at least a 30%% margin (min <= %d) or omit min_words", ref, id, target, segment.MinWords, segment.MaxWords, ratio*100, allowed))
 			}
 		}
 		if target > 220 && !verbatim {

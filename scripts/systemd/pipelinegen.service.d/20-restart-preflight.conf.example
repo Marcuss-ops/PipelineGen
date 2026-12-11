@@ -1,0 +1,19 @@
+# Restart preflight (ticket belen-stefano-postmortem/09).
+#
+# Install after copying the guard to the host:
+#
+#   sudo install -m 0755 scripts/systemd/pipelinegen-preflight-restart \
+#     /usr/local/bin/pipelinegen-preflight-restart
+#   sudo install -m 0644 \
+#     scripts/systemd/pipelinegen.service.d/20-restart-preflight.conf.example \
+#     /etc/systemd/system/pipelinegen.service.d/20-restart-preflight.conf
+#   sudo systemctl daemon-reload
+#
+# The guard refuses a start while /ready reports running_jobs > 0, unless the
+# operator deliberately sets VELOX_ALLOW_RESTART_WITH_JOBS=1. The first boot
+# (no live endpoint) is allowed; an endpoint that answers UNKNOWN is not.
+#
+# It is shipped as .example on purpose: installing ExecStartPre automatically
+# would make a missing /usr/local/bin helper block every service start.
+[Service]
+ExecStartPre=/usr/local/bin/pipelinegen-preflight-restart

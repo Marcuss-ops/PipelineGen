@@ -306,11 +306,22 @@ func activeJobWorkspace(jobsDir, prefix string, cutoff time.Time) string {
 	if err != nil {
 		return ""
 	}
+	now := time.Now()
 	for _, entry := range entries {
 		if prefix != "" && !strings.HasPrefix(entry.Name(), prefix) {
 			continue
 		}
-		if !newestModTime(filepath.Join(jobsDir, entry.Name())).Before(cutoff) {
+		workspace := filepath.Join(jobsDir, entry.Name())
+		// A heartbeat marker is authoritative: a dead PID or a stale beat is
+		// collected even if some file in the tree is newer. Without a marker
+		// the historical mtime rule still applies.
+		if live, known := workspaceMarkerLive(workspace, now); known {
+			if live {
+				return entry.Name()
+			}
+			continue
+		}
+		if !newestModTime(workspace).Before(cutoff) {
 			return entry.Name()
 		}
 	}

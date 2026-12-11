@@ -153,18 +153,13 @@ func RunReconcileDriveIdentities(args []string) error {
 		return nil
 	}
 
-	hasUpdatedAtTS, err := mediaAssetsHaveUpdatedAtTS(ctx, db)
-	if err != nil {
-		return fmt.Errorf("inspect media_assets schema: %w", err)
-	}
-
 	fmt.Printf("Ambiguous Drive locators: %d (apply=%v)\n", len(locators), *apply)
 	results := make([]driveReconcileResult, 0, len(locators))
 	for i, locator := range locators {
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
-		result := reconcileOneDriveLocator(ctx, db, root.Drive.Reader, locator, *apply, hasUpdatedAtTS)
+		result := reconcileOneDriveLocator(ctx, db, root.Drive.Reader, locator, *apply)
 		results = append(results, result)
 		printDriveReconcileResult(i+1, len(locators), result)
 	}
@@ -208,8 +203,8 @@ func listAmbiguousDriveLocators(ctx context.Context, db *sql.DB, only map[string
 		  AND drive_file_id <> ''
 		  AND COALESCE(lifecycle_state, '') <> 'DELETED'
 		GROUP BY drive_file_id
-		HAVING COUNT(DISTINCT COALESCE(NULLIF(binary_sha256, ''), NULLIF(content_sha256, ''), content_sha256)) > 1
-		ORDER BY drive_file_id`)
+		HAVING COUNT(DISTINCT COALESCE(NULLIF(binary_sha256, ''), NULLIF(content_sha256, ''), content_sha256)) > $1
+		ORDER BY drive_file_id`, 1)
 	if err != nil {
 		return nil, fmt.Errorf("query ambiguous Drive locators: %w", err)
 	}
@@ -280,7 +275,7 @@ func loadDriveIdentityRows(ctx context.Context, q interface {
 	return out, nil
 }
 
-func reconcileOneDriveLocator(ctx context.Context, db *sql.DB, reader driveReconcileReader, locator string, apply, hasUpdatedAtTS bool) driveReconcileResult {
+func reconcileOneDriveLocator(ctx context.Context, db *sql.DB, reader driveReconcileReader, locator string, apply bool) driveReconcileResult {
 	result := driveReconcileResult{Locator: locator}
 	rows, err := loadDriveIdentityRows(ctx, db, locator, false)
 	if err != nil {
@@ -350,7 +345,7 @@ func reconcileOneDriveLocator(ctx context.Context, db *sql.DB, reader driveRecon
 		return result
 	}
 
-	if err := detachLegacyDriveRows(ctx, db, locator, winner, legacy, when, hasUpdatedAtTS); err != nil {
+	if err := detachLegacyDriveRows(ctx, db, locator, winner, legacy, when); err != nil {
 		result.Status = "apply_error"
 		result.Error = err.Error()
 		return result
@@ -428,7 +423,7 @@ func hashDriveFile(ctx context.Context, reader driveReconcileReader, fileID stri
 // superseded locator in metadata. One transaction per locator, with every row
 // locked and re-verified against the plan before the first update: a concurrent
 // re-index either aborts the whole locator or is left untouched.
-func detachLegacyDriveRows(ctx context.Context, db *sql.DB, locator string, winner *driveIdentityRow, legacy []driveIdentityRow, when string, hasUpdatedAtTS bool) error {
+func detachLegacyDriveRows(ctx context.Context, db *sql.DB, locator string, winner *driveIdentityRow, legacy []driveIdentityRow, when string) error {
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return fmt.Errorf("begin transaction: %w", err)
@@ -463,13 +458,10 @@ func detachLegacyDriveRows(ctx context.Context, db *sql.DB, locator string, winn
 		if err != nil {
 			return fmt.Errorf("asset %s: %w", r.ID, err)
 		}
-		query := `UPDATE media_assets SET drive_file_id = '', metadata_json = $1, updated_at = $2`
-		args := []any{metadata, now}
-		if hasUpdatedAtTS {
-			query += `, updated_at_ts = now()`
-		}
-		query += ` WHERE id = $3 AND drive_file_id = $4`
-		args = append(args, r.ID, locator)
+		// migration 004 contract: the TEXT timestamp and its TIMESTAMPTZ mirror
+		// are one fact and must be written together from the same bind.
+		const query = `UPDATE media_assets SET drive_file_id = '', metadata_json = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz WHERE id = $3 AND drive_file_id = $4`
+		args := []any{metadata, now, r.ID, locator}
 		res, err := tx.ExecContext(ctx, query, args...)
 		if err != nil {
 			return fmt.Errorf("detach asset %s: %w", r.ID, err)
@@ -535,16 +527,6 @@ func assetMetadataSize(raw string) int64 {
 		}
 	}
 	return 0
-}
-
-func mediaAssetsHaveUpdatedAtTS(ctx context.Context, db *sql.DB) (bool, error) {
-	var exists bool
-	err := db.QueryRowContext(ctx, `
-		SELECT EXISTS (
-			SELECT 1 FROM information_schema.columns
-			WHERE table_schema = 'public' AND table_name = 'media_assets' AND column_name = 'updated_at_ts'
-		)`).Scan(&exists)
-	return exists, err
 }
 
 func summarizeDriveReconcileResults(results []driveReconcileResult) map[string]int {

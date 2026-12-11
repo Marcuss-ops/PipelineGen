@@ -110,6 +110,26 @@ preflight() {
   fi
   server_commit=$(printf '%s' "$health_json" | jq -r '.build.git_commit // empty')
   local_commit=$(git -C "$ROOT" rev-parse --short=12 HEAD)
+  # A required fix is a hard, non-bypassable gate: --allow-server-revision can
+  # accept a release tree, but it must not accept a binary that predates a
+  # commit the payload depends on (ticket belen-stefano-postmortem/10).
+  local required_fix="${VELOX_REQUIRED_FIX:-}"
+  if [[ -n "$required_fix" ]]; then
+    local server_full
+    if ! server_full=$(git -C "$ROOT" rev-parse --verify --quiet "${server_commit}^{commit}"); then
+      printf 'preflight: required_fix=%s ma il commit del server (%s) non è nel checkout locale; impossibile provare il fix\n' "$required_fix" "${server_commit:-missing}" >&2
+      return 3
+    fi
+    if ! git -C "$ROOT" rev-parse --verify --quiet "${required_fix}^{commit}" >/dev/null 2>&1; then
+      printf 'preflight: VELOX_REQUIRED_FIX=%s non è un commit del checkout\n' "$required_fix" >&2
+      return 3
+    fi
+    if ! git -C "$ROOT" merge-base --is-ancestor "$required_fix" "$server_full" 2>/dev/null; then
+      printf 'preflight: il server %s non contiene il fix richiesto %s; esegui il deploy di una revisione che lo includa (bypass non disponibile)\n' "$server_full" "$required_fix" >&2
+      return 3
+    fi
+    printf 'preflight: required_fix=%s presente nel server=%s\n' "$required_fix" "$server_full" >&2
+  fi
   if [[ -z "$server_commit" || "$local_commit" != "$server_commit"* ]]; then
     # A commit is not the same thing as a code identity: `docs/`, `ops/jobs/`
     # payloads and any `*.md` never reach the binary, so a documentation-only

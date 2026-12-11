@@ -32,7 +32,14 @@ BIN="$TMP/pipelinegen"
 cp "$(command -v sleep)" "$BIN"
 chmod 0755 "$BIN"
 RUST_MANIFEST="$TMP/BRAINRUST_RELEASE.json"
-printf '{"source":"release"}\n' > "$RUST_MANIFEST"
+# step_rust_identity verifies release-pinned binaries against the manifest, so
+# the fixture must name the real hashes of the repo's bin/ pair. A manifest with
+# only {"source":"release"} makes the deploy fail after a successful restart,
+# which is what this selftest used to do.
+SEMANTIC_SHA="$(sha256sum "$SCRIPT_DIR/../../bin/semantic-engine" | cut -d' ' -f1)"
+MUSCLES_SHA="$(sha256sum "$SCRIPT_DIR/../../bin/pipelinegen-muscles" | cut -d' ' -f1)"
+printf '{"source":"release","binaries":{"semantic-engine":"%s","pipelinegen-muscles":"%s"}}\n' \
+  "$SEMANTIC_SHA" "$MUSCLES_SHA" > "$RUST_MANIFEST"
 
 # Fake pipelinegenctl: records the restart and can be made to fail.
 RESTART_LOG="$TMP/restart.log"
@@ -88,6 +95,8 @@ run_deploy() {
     DEPLOY_HEALTH_TIMEOUT=10 \
     DEPLOY_READY_TIMEOUT=5 \
     DEPLOY_DRAIN_SECONDS=0 \
+    DEPLOY_MIN_FREE_PERCENT=0 \
+    DEPLOY_MIN_FREE_BYTES=0 \
     DEPLOY_PROC_ROOT="/proc" \
     FAKE_CURL_STATE="$CURL_STATE" \
     "$@"
@@ -155,6 +164,18 @@ if run_deploy FAKE_MAIN_PID="$FAKE_PID2" DEPLOY_DRAIN_SECONDS=1 bash "$DEPLOY" -
   fi
 else
   fail "drain window run exits 0 ($(tail -1 "$TMP/c3b.out"))"
+fi
+
+# ── Case 3c: the disk floor fails closed before any build/restart ─────
+: > "$RESTART_LOG"; printf '0' > "$CURL_STATE"
+if run_deploy DEPLOY_MIN_FREE_PERCENT=101 bash "$DEPLOY" --skip-build --skip-restart >"$TMP/c3c.out" 2>&1; then
+  fail "disk floor refuses the deploy"
+else
+  if grep -q 'below the 101% floor' "$TMP/c3c.out"; then
+    pass "disk floor refuses the deploy"
+  else
+    fail "disk floor refuses with the right message ($(tail -1 "$TMP/c3c.out"))"
+  fi
 fi
 
 # ── Case 4: deploy-status verdicts ────────────────────────────────────

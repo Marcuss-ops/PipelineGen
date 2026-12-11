@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# pipelinegen-preflight-restart — ExecStartPre guard for pipelinegen.service.
+#
+# Refuses a start/restart while jobs are RUNNING, unless the operator explicitly
+# sets VELOX_ALLOW_RESTART_WITH_JOBS=1 (audited by the drop-in environment).
+# It also refuses when the disk is below the emergency floor: a render that
+# cannot write its workspace is worse than a delayed restart.
+#
+# A server that is not answering yet (first boot, crash recovery) is allowed:
+# the guard only denies when a live endpoint reports active work. UNKNOWN from
+# a live endpoint is a refusal, because "cannot tell" is not "zero".
+set -Eeuo pipefail
+
+BASE_URL="${PIPELINEGEN_BASE_URL:-http://127.0.0.1:8000}"
+DISK_PATH="${VELOX_PREFLIGHT_DISK_PATH:-/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored}"
+MIN_FREE_PERCENT="${VELOX_PREFLIGHT_MIN_FREE_PERCENT:-5}"
+ALLOW_JOBS="${VELOX_ALLOW_RESTART_WITH_JOBS:-0}"
+
+fail() {
+    printf '[pipelinegen-preflight-restart] REFUSED: %s\n' "$*" >&2
+    exit 1
+}
+
+# Disk guard. `df -P` avoids the wrapped long-device-name line.
+if command -v df >/dev/null 2>&1 && [ -d "$DISK_PATH" ]; then
+    free_percent="$(df -P "$DISK_PATH" | awk 'NR==2 {gsub("%","",$5); print 100-$5}')"
+    if [[ "$free_percent" =~ ^[0-9]+$ ]] && (( free_percent < MIN_FREE_PERCENT )); then
+        fail "disk free ${free_percent}% is below ${MIN_FREE_PERCENT}% at $DISK_PATH; run 'velox gc --apply' first"
+    fi
+fi
+
+body="$(curl -fsS --max-time 5 "$BASE_URL/ready" 2>/dev/null)" || {
+    # No live server: this is a start, not a restart over active work.
+    printf '[pipelinegen-preflight-restart] no live /ready; allowing start\n'
+    exit 0
+}
+
+if ! command -v jq >/dev/null 2>&1; then
+    fail "jq is required to read running_jobs from /ready"
+fi
+
+running="$(printf '%s' "$body" | jq -r '(.running_jobs // .jobs.running // "UNKNOWN")')"
+case "$running" in
+    ''|null) fail "running_jobs is missing from /ready; cannot prove the service is idle" ;;
+    UNKNOWN) fail "running_jobs is UNKNOWN; cannot prove the service is idle" ;;
+    *[!0-9]*) fail "running_jobs=$running is not a count" ;;
+esac
+
+if (( running > 0 )); then
+    if [ "$ALLOW_JOBS" = "1" ]; then
+        printf '[pipelinegen-preflight-restart] WARNING: %s RUNNING job(s); override VELOX_ALLOW_RESTART_WITH_JOBS=1\n' "$running" >&2
+        exit 0
+    fi
+    fail "$running RUNNING job(s); wait for drain or set VELOX_ALLOW_RESTART_WITH_JOBS=1 deliberately"
+fi
+
+printf '[pipelinegen-preflight-restart] PASS: 0 running jobs, disk ok\n'

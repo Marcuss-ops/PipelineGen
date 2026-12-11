@@ -325,6 +325,12 @@ type RemoteFinalJobAdapter struct {
 	// resolverNS is the accumulated runtime-asset resolution time reported in
 	// the receipt as handoff_resolve_ms (diagnostics only).
 	resolverNS atomic.Int64
+	// Stock size provenance (ticket belen-stefano-postmortem/12). A healthy
+	// handoff reads every size from the catalogue and makes zero Drive calls;
+	// stock_size_drive_calls > 0 is the regression signal.
+	stockSizeCatalog    atomic.Int64
+	stockSizeFallback   atomic.Int64
+	stockSizeDriveCalls atomic.Int64
 	// resolved caches one handoff's runtime-asset resolution by identity. The
 	// payload builder asks for the SAME source once per timeline window (85
 	// windows over ~13 sources in r50, 65,1 s of resolution); publishing and

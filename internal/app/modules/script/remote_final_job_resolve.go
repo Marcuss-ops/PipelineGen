@@ -183,36 +183,27 @@ func (a *RemoteFinalJobAdapter) stockDriveReference(ctx context.Context, id stri
 	if saved.Duration <= 0 || len(saved.ContentHash()) != 64 {
 		return nil, fmt.Errorf("stock Drive file %q lacks saved duration or SHA-256 metadata", id)
 	}
-	// The saved registry row carries the content certificate and duration, but
-	// legacy planner rows can retain a stale byte size after the Drive file is
-	// normalized in place. Prefer the current Drive size when available so two
-	// references to identical bytes cannot enter one final-job plan with
-	// different physical sizes.
-	size := saved.SizeBytes()
-	meta, metaErr := a.stock.GetFileMeta(ctx, id)
-	if metaErr == nil && meta != nil && meta.Size > 0 {
-		size = meta.Size
+	// Catalogue first (ticket belen-stefano-postmortem/12): ingest writes size
+	// and SHA together, so asking Drive for every asset added 113 serial
+	// round-trips (~40 s) without answering a question the catalogue cannot.
+	// asset_locations is the local second opinion; Drive is the last resort and
+	// is counted so a regression is visible in handoff_metrics.
+	resolution, err := resolveStockSize(ctx, saved,
+		func(ctx context.Context) (int64, error) { return a.media.DriveLocationSize(ctx, id) },
+		driveSizeReader(a.stock, id),
+	)
+	if err != nil {
+		return nil, fmt.Errorf("resolve stock Drive size %q: %w", id, err)
 	}
-	if size <= 0 {
-		// The asset row does not project asset_locations, where ingest
-		// records the uploaded artifact's verified size. Read that local
-		// fact before spending a serial Drive metadata round-trip; a
-		// failed read keeps the provider fallback rather than inventing a
-		// size.
-		if locationSize, sizeErr := a.media.DriveLocationSize(ctx, id); sizeErr == nil {
-			size = locationSize
-		}
+	if resolution.Source == stockSizeFromCatalog {
+		a.stockSizeCatalog.Add(1)
+	} else {
+		a.stockSizeFallback.Add(1)
 	}
-	if size <= 0 {
-		if metaErr != nil {
-			return nil, fmt.Errorf("read stock Drive metadata %q: %w", id, metaErr)
-		}
-		if meta == nil || meta.Size <= 0 {
-			return nil, fmt.Errorf("stock Drive file %q has no positive byte size", id)
-		}
-		size = meta.Size
+	if resolution.DriveCalled {
+		a.stockSizeDriveCalls.Add(1)
 	}
-	return finalJobStockDriveReference(id, saved, size), nil
+	return finalJobStockDriveReference(id, saved, resolution.Size), nil
 }
 
 // finalJobStockDriveReference is the metadata-only contract for a Drive stock

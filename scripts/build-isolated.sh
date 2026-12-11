@@ -24,6 +24,13 @@ fi
 SLICE="${VELOX_BUILD_SLICE:-velox-build.slice}"
 CMD=("$@")
 
+# A build must not race a deploy or a restart on the same host (ticket
+# belen-stefano-postmortem/09). The lock is inherited by the systemd scope and
+# released when the build exits; the trap covers the nice fallback path.
+# shellcheck source=lib/production-lock.sh
+source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/lib/production-lock.sh"
+velox_production_lock_acquire "isolated build: ${CMD[0]}" || exit $?
+
 fallback() {
     echo "build-isolated: ${1}; running with nice -n 19" >&2
     exec nice -n 19 "${CMD[@]}"

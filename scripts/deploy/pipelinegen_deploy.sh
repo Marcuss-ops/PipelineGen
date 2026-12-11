@@ -50,6 +50,12 @@ BASE_URL="${VELOX_BASE_URL:-http://127.0.0.1:8000}"
 HEALTH_TIMEOUT="${DEPLOY_HEALTH_TIMEOUT:-90}"
 READY_TIMEOUT="${DEPLOY_READY_TIMEOUT:-90}"
 DRAIN_SECONDS="${DEPLOY_DRAIN_SECONDS:-15}"
+# Disk guard (ticket belen-stefano-postmortem/10): a deploy that needs to write
+# a rebuild must not start on a full filesystem. 5% or 2 GiB is the hard floor;
+# 15% is the warning band.
+DISK_PATH="${DEPLOY_DISK_PATH:-$ROOT_DIR}"
+MIN_FREE_PERCENT="${DEPLOY_MIN_FREE_PERCENT:-5}"
+MIN_FREE_BYTES="${DEPLOY_MIN_FREE_BYTES:-2147483648}"
 
 MAKE_BIN="${DEPLOY_MAKE_BIN:-make}"
 CURL_BIN="${DEPLOY_CURL_BIN:-curl}"
@@ -61,6 +67,8 @@ PIPELINEGENCTL_BIN="${DEPLOY_PIPELINEGENCTL_BIN:-$ROOT_DIR/scripts/systemd/pipel
 PROC_ROOT="${DEPLOY_PROC_ROOT:-/proc}"
 
 BIN_PATH="${DEPLOY_BIN_PATH:-$ROOT_DIR/bin/pipelinegen}"
+# Production deploys are serialized by the shared operational lock acquired
+# after argument parsing above.
 BRAINRUST_MANIFEST="${DEPLOY_BRAINRUST_MANIFEST:-$ROOT_DIR/bin/BRAINRUST_RELEASE.json}"
 
 DRY_RUN=0
@@ -88,6 +96,13 @@ fi
 
 log() { printf '[deploy] %s\n' "$*"; }
 die() { printf '[deploy] ERROR: %s\n' "$*" >&2; exit 1; }
+
+# One production operation per host (ticket belen-stefano-postmortem/09). The
+# lock is taken before the build and held through install, restart and the
+# identity check, so two agents cannot install different binaries at once.
+# shellcheck source=../lib/production-lock.sh
+source "$ROOT_DIR/scripts/lib/production-lock.sh"
+velox_production_lock_acquire "deploy ${SERVICE}" || exit $?
 
 require_cmd() {
   command -v "$1" >/dev/null 2>&1 || die "missing required command: $1"
@@ -162,7 +177,32 @@ step_refresh_rust() {
   fi
 }
 
+# ── 0. disk guard ─────────────────────────────────────────────────────
+# `df -Pk` prints one line per filesystem with 1K blocks, avoiding the wrapped
+# long-device-name output. The byte floor catches a small volume where 5% is
+# still only a few hundred MB.
+step_disk_guard() {
+  require_cmd df
+  local avail_kb used_pct free_pct
+  read -r avail_kb used_pct <<<"$(df -Pk "$DISK_PATH" | awk 'NR==2 {gsub("%","",$5); print $4, $5}')"
+  if ! [[ "$avail_kb" =~ ^[0-9]+$ && "$used_pct" =~ ^[0-9]+$ ]]; then
+    die "cannot read free space for $DISK_PATH"
+  fi
+  free_pct=$((100 - used_pct))
+  if [ "$free_pct" -lt 15 ]; then
+    log "WARN: disk free ${free_pct}% at $DISK_PATH is below the 15% warning band"
+  fi
+  if [ "$free_pct" -lt "$MIN_FREE_PERCENT" ]; then
+    die "disk free ${free_pct}% is below the ${MIN_FREE_PERCENT}% floor at $DISK_PATH; run 'velox gc --apply' first"
+  fi
+  if [ $((avail_kb * 1024)) -lt "$MIN_FREE_BYTES" ]; then
+    die "disk free $((avail_kb / 1024)) MiB is below the $((MIN_FREE_BYTES / 1024 / 1024)) MiB floor at $DISK_PATH; run 'velox gc --apply' first"
+  fi
+  log "disk: ${free_pct}% free ($((avail_kb / 1024)) MiB) at $DISK_PATH"
+}
+
 step_preflight() {
+  step_disk_guard
   step_rust_freshness
   if [ "$SKIP_RESTART" = "1" ]; then
     log "preflight: restart skipped (--skip-restart)"
@@ -334,6 +374,7 @@ if [ "$DRY_RUN" = "1" ]; then
   log "  binary:       $BIN_PATH"
   log "  build:        $([ "$SKIP_BUILD" = "1" ] && echo skip || echo 'make build-server + build-tools')"
   log "  tools:        $ROOT_DIR/bin/{admin,velox} sha256 logged after build"
+  log "  disk:         ${DISK_PATH} (floor ${MIN_FREE_PERCENT}% / $((MIN_FREE_BYTES / 1024 / 1024)) MiB)"
   log "  drain:        $([ "$SKIP_RESTART" = "1" ] && echo skip || echo "${DRAIN_SECONDS}s before restart")"
   log "  restart:      $([ "$SKIP_RESTART" = "1" ] && echo skip || echo "$PIPELINEGENCTL_BIN restart")"
   if [ "$SKIP_RESTART" = "1" ]; then

@@ -38,13 +38,20 @@ type DurationEstimate struct {
 // ttsRate accepts the payload's percentage form ("+5%", "-10%"); an
 // unparseable or absent rate keeps the canonical 150 wpm.
 func EstimateRequestDuration(spec scriptpkg.ScriptSpec, intro, outro *scriptpkg.FixedSection, ttsRate string) DurationEstimate {
+	return EstimateRequestDurationForLanguage(spec, intro, outro, ttsRate, "")
+}
+
+// EstimateRequestDurationForLanguage is the calibrated form: the base rate
+// comes from the measured language profile (speech_profiles.json) and is then
+// scaled by the payload's tts_rate, which accepts both "+10%" and "1.1x".
+// An unknown language keeps the canonical 150 wpm rather than borrowing a
+// neighbouring language's pace.
+func EstimateRequestDurationForLanguage(spec scriptpkg.ScriptSpec, intro, outro *scriptpkg.FixedSection, ttsRate, language string) DurationEstimate {
 	estimate := DurationEstimate{MinMS: spec.MinDurationMS, MaxMS: spec.MaxDurationMS}
-	wpm := scriptpkg.DefaultSpeechWordsPerMinute
-	if pct := parseSpeechRatePercent(ttsRate); pct != 0 {
-		wpm = scriptpkg.DefaultSpeechWordsPerMinute * (100 + pct) / 100
-		if wpm < 30 {
-			wpm = 30
-		}
+	base, _ := SpeechWordsPerMinute(language)
+	wpm := base * parseSpeechRateMultiplier(ttsRate)
+	if wpm < 30 {
+		wpm = 30
 	}
 
 	add := func(id string, ms int64) {
@@ -97,7 +104,7 @@ func EstimateRequestDuration(spec scriptpkg.ScriptSpec, intro, outro *scriptpkg.
 			}
 			text = wordsAsText(words)
 		}
-		add(id, scriptpkg.EstimateSpeechDurationMS(text, wpm))
+		add(id, scriptpkg.EstimateSpeechDurationMS(text, int(wpm+0.5)))
 	}
 
 	sort.SliceStable(estimate.Contributors, func(i, j int) bool {
@@ -149,16 +156,35 @@ func wordsAsText(n int) string {
 	return strings.TrimSpace(strings.Repeat("parola ", n))
 }
 
-// parseSpeechRatePercent converts "+5%" / "-10%" into a signed percentage.
-// Unparseable input keeps the neutral rate.
-func parseSpeechRatePercent(raw string) int {
-	raw = strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(raw), "%"))
-	if raw == "" {
-		return 0
+// parseSpeechRateMultiplier converts every rate spelling the payloads use into
+// a speech multiplier: "+10%" -> 1.10, "-10%" -> 0.90, "1.1x" -> 1.10,
+// "110" -> 1.10, "1.1" -> 1.10. Unparseable input keeps 1.0.
+func parseSpeechRateMultiplier(raw string) float64 {
+	text := strings.ToLower(strings.TrimSpace(raw))
+	if text == "" {
+		return 1.0
 	}
-	value, err := strconv.Atoi(raw)
-	if err != nil {
-		return 0
+	switch {
+	case strings.HasSuffix(text, "x"):
+		value, err := strconv.ParseFloat(strings.TrimSpace(strings.TrimSuffix(text, "x")), 64)
+		if err != nil || value <= 0 {
+			return 1.0
+		}
+		return value
+	case strings.HasSuffix(text, "%"):
+		value, err := strconv.ParseFloat(strings.TrimSpace(strings.TrimSuffix(text, "%")), 64)
+		if err != nil {
+			return 1.0
+		}
+		return 1.0 + value/100.0
+	default:
+		value, err := strconv.ParseFloat(text, 64)
+		if err != nil || value <= 0 {
+			return 1.0
+		}
+		if value > 10 { // "110" is a percentage, not 110x
+			value /= 100.0
+		}
+		return value
 	}
-	return value
 }

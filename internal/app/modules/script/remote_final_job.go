@@ -222,9 +222,12 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	var handoffScope uint64
 	handoffTiming := func() *scriptgen.RemoteFinalJobTiming {
 		timing := &scriptgen.RemoteFinalJobTiming{
-			HandoffMS:        time.Since(handoffStarted).Milliseconds(),
-			HandoffResolveMS: resolveMS,
-			PrepareMS:        prepareMS,
+			HandoffMS:           time.Since(handoffStarted).Milliseconds(),
+			HandoffResolveMS:    resolveMS,
+			PrepareMS:           prepareMS,
+			StockSizeCatalog:    a.stockSizeCatalog.Load(),
+			StockSizeFallback:   a.stockSizeFallback.Load(),
+			StockSizeDriveCalls: a.stockSizeDriveCalls.Load(),
 		}
 		if !payloadBuiltAt.IsZero() {
 			// The payload build is a SUBSET of handoff_ms; measuring its end makes
@@ -240,6 +243,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	}
 	a.beginHandoffCache(runID)
 	a.resolverNS.Store(0)
+	a.resetStockSizeCounters()
 	if tracer != nil {
 		// The scope must be on the context BEFORE BuildFinalJobEnvelopeV1 asks
 		// the preparer for fragments; otherwise the work is recorded under scope
@@ -285,8 +289,8 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	a.resolvedMu.Lock()
 	uniqueResolved, dedupHits := len(a.resolved), a.hits
 	a.resolvedMu.Unlock()
-	log.Printf("final_job handoff resolve_ms=%d unique_resolved=%d dedup_hits=%d",
-		resolveMS, uniqueResolved, dedupHits)
+	log.Printf("final_job handoff resolve_ms=%d unique_resolved=%d dedup_hits=%d %s",
+		resolveMS, uniqueResolved, dedupHits, a.stockSizeMetrics())
 	workerID, err := finalJobWorkerPin()
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{}, err

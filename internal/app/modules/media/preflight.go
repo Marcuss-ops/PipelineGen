@@ -215,7 +215,7 @@ func (a *preflightAdapter) Run(ctx context.Context, req scriptgen.GenerateReques
 	// Duration is part of the request contract, not a note in the ticket. The
 	// estimate uses speech text/rate and fixed-media windows; see
 	// EstimateRequestDuration for why planned duration_ms is not trusted.
-	durationEstimate := scriptgen.EstimateRequestDuration(req.ScriptParams, req.Intro, req.Outro, req.TTSRate)
+	durationEstimate := scriptgen.EstimateRequestDurationForLanguage(req.ScriptParams, req.Intro, req.Outro, req.TTSRate, string(req.SourceLanguage))
 	in.DurationEstimate = &durationEstimate
 	if a.imageProviderHealth != nil && requestNeedsImageProviders(req) {
 		in.ImageProviderHealth = a.imageProviderHealth

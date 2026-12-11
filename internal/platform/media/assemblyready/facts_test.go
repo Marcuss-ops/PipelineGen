@@ -32,6 +32,10 @@ func canonicalFacts() VideoFacts {
 		GOPAligned:         true,
 		FirstFrameKeyframe: true,
 		ClosedGOP:          true,
+		// The canonical lane starts at PTS 0 and the probe must have measured
+		// it: an unknown start timestamp is a deficiency, not a zero value.
+		FirstPacketPTSTime:  0,
+		FirstPacketPTSKnown: true,
 	}
 }
 
@@ -41,6 +45,22 @@ func TestCanonicalFactsAreAssemblyReady(t *testing.T) {
 	}
 	if !canonicalFacts().AssemblyReady() {
 		t.Fatal("canonical facts are not assembly-ready")
+	}
+}
+
+// The start timestamp is part of the contract: a row whose probe never read
+// the first packet PTS must be refused with the re-index remedy, and a
+// measured non-zero origin must name the value. Regression for d177b02c1.
+func TestDeficienciesNameUnmeasuredStartTimestamp(t *testing.T) {
+	facts := canonicalFacts()
+	facts.FirstPacketPTSKnown = false
+	if joined := strings.Join(facts.Deficiencies(), "; "); !strings.Contains(joined, "timestamp iniziale video non misurato") {
+		t.Fatalf("deficiencies %q do not name the unmeasured origin", joined)
+	}
+	facts.FirstPacketPTSKnown = true
+	facts.FirstPacketPTSTime = 0.08
+	if joined := strings.Join(facts.Deficiencies(), "; "); !strings.Contains(joined, "timestamp iniziale video 0.080000 s") {
+		t.Fatalf("deficiencies %q do not name the shifted origin", joined)
 	}
 }
 
@@ -164,7 +184,8 @@ func TestFromMetadataLegacyRowNeedsGOPReindex(t *testing.T) {
 	if got := (VideoFacts{Codec: "h264", Profile: "high", Level: 40, Width: 1920, Height: 1080, PixelFormat: "yuv420p", FPSNum: 24, FPSDen: 1,
 		SARNum: 1, SARDen: 1, TimeBaseNum: 1, TimeBaseDen: kernelmedia.CanonicalVideoTimescale,
 		ColorRange: "tv", ColorSpace: "bt709", ColorTransfer: "bt709", ColorPrimaries: "bt709", FieldOrder: "progressive",
-		ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256, GOPAligned: true, FirstFrameKeyframe: true, ClosedGOP: true}).AssemblyReady(); !got {
+		ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256, GOPAligned: true, FirstFrameKeyframe: true, ClosedGOP: true,
+		FirstPacketPTSKnown: true}).AssemblyReady(); !got {
 		t.Fatal("the parsed profile facts must not be the reason the legacy row is refused")
 	}
 	if got := (VideoFacts{Level: 41}).LevelLabel(); got != "4.1" {
@@ -225,5 +246,66 @@ func TestFFprobePathTracksConfiguredFFmpeg(t *testing.T) {
 	}
 	if got := FFprobePath("ffmpeg"); got != "ffprobe" {
 		t.Fatalf("FFprobePath(bare) = %q", got)
+	}
+}
+
+// Ticket belen-stefano-postmortem/01: a failed probe used to write
+// video_first_packet_pts_time=0.000000, and FromMetadata called that
+// "measured". The explicit marker makes the two answers distinguishable.
+func TestMetadataKeepsUnknownOriginUnknown(t *testing.T) {
+	facts := canonicalFacts()
+	facts.FirstPacketPTSKnown = false
+
+	metadata := facts.Metadata()
+	if _, ok := metadata[MetaVideoFirstPacketPTS]; ok {
+		t.Fatalf("unknown origin wrote %s=%q; presence is not evidence", MetaVideoFirstPacketPTS, metadata[MetaVideoFirstPacketPTS])
+	}
+	if got := metadata[MetaVideoFirstPacketPTSKnown]; got != "false" {
+		t.Fatalf("%s = %q, want false", MetaVideoFirstPacketPTSKnown, got)
+	}
+
+	rebuilt, ok := FromMetadata(func(key string) string { return metadata[key] })
+	if !ok {
+		t.Fatal("row with a probe marker was reported as pre-audit")
+	}
+	if rebuilt.FirstPacketPTSKnown {
+		t.Fatal("an unmeasured origin came back as known")
+	}
+	if problems := strings.Join(rebuilt.Deficiencies(), "; "); !strings.Contains(problems, "timestamp iniziale video non misurato") {
+		t.Fatalf("deficiencies %q lost the unmeasured-origin remedy", problems)
+	}
+}
+
+func TestMetadataRoundTripsMeasuredZeroOrigin(t *testing.T) {
+	facts := canonicalFacts() // known=true, PTS=0
+	metadata := facts.Metadata()
+	if got := metadata[MetaVideoFirstPacketPTS]; got != "0.000000" {
+		t.Fatalf("%s = %q, want 0.000000", MetaVideoFirstPacketPTS, got)
+	}
+	if got := metadata[MetaVideoFirstPacketPTSKnown]; got != "true" {
+		t.Fatalf("%s = %q, want true", MetaVideoFirstPacketPTSKnown, got)
+	}
+	rebuilt, ok := FromMetadata(func(key string) string { return metadata[key] })
+	if !ok || !rebuilt.FirstPacketPTSKnown || rebuilt.FirstPacketPTSTime != 0 {
+		t.Fatalf("rebuilt facts = %+v ok=%v, want a measured zero origin", rebuilt, ok)
+	}
+	if problems := rebuilt.Deficiencies(); len(problems) != 0 {
+		t.Fatalf("measured zero origin reported %v", problems)
+	}
+}
+
+// A legacy row carries the old PTS key without the marker. It must be treated
+// as unknown and re-probed, even though the old value happens to be zero.
+func TestLegacyPTSValueWithoutMarkerStaysUnknown(t *testing.T) {
+	metadata := canonicalFacts().Metadata()
+	delete(metadata, MetaVideoFirstPacketPTSKnown)
+	metadata[MetaVideoFirstPacketPTS] = "0.000000"
+
+	rebuilt, ok := FromMetadata(func(key string) string { return metadata[key] })
+	if !ok {
+		t.Fatal("row with a probe marker was reported as pre-audit")
+	}
+	if rebuilt.FirstPacketPTSKnown {
+		t.Fatal("legacy value without the marker was accepted as certified")
 	}
 }

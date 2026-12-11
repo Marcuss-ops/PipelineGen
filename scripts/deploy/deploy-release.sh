@@ -46,6 +46,14 @@ die() { printf '[deploy-release] ERROR: %s\n' "$*" >&2; exit 1; }
 case "$SHA" in *[!0-9a-f]*) die "release SHA must be lowercase hex: $SHA" ;; esac
 [ "${#SHA}" -eq 40 ] || die "release SHA must be a full 40-character commit: $SHA"
 
+# Serialize the whole release against builds and other deploys. A dry run is
+# read-only and does not take the operational lock.
+# shellcheck source=../lib/production-lock.sh
+source "$ROOT_DIR/scripts/lib/production-lock.sh"
+if [ "$DRY_RUN" != "1" ]; then
+  velox_production_lock_acquire "deploy release $SHA" || exit $?
+fi
+
 RELEASE_DIR="$RELEASES_ROOT/$SHA"
 [ -x "$RELEASE_DIR/pipelinegen" ] || die "release binary not found: $RELEASE_DIR/pipelinegen (run scripts/build-release.sh first)"
 [ -x "$RELEASE_DIR/admin" ] || die "release admin not found: $RELEASE_DIR/admin"

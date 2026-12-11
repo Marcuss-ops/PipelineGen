@@ -37,6 +37,11 @@ var StandardSkipDirs = map[string]bool{
 	"docs":         true,
 	"data":         true,
 	"tmp":          true,
+	// .cache/ is the same kind of gitignored operator scratch: the
+	// verify harness keeps a whole checkout of origin/main in
+	// .cache/origin-check, so walking it reports archived source
+	// against the live tree and blocks every push.
+	".cache": true,
 }
 
 // SkipDirs returns a copy of StandardSkipDirs plus any scanner-specific

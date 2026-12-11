@@ -113,7 +113,20 @@ func (p *VideoProcessor) Cut(ctx context.Context, req stockpipeline.CutRequest) 
 			)
 			continue
 		}
-		result.Items[i].SizeBytes, result.Items[i].SHA256Hex = item.SizeBytes, item.SHA256
+		size, sha := item.SizeBytes, item.SHA256
+		if p.certifier != nil {
+			// Certification runs after the avcC gate and before the SHA is
+			// handed to the publisher: a repaired clip has different bytes
+			// and therefore a different identity (ticket belen-stefano/01).
+			certifiedSize, certifiedSHA, certErr := certifyStockCutItem(ctx, p.certifier, item.OutputPath)
+			if certErr != nil {
+				result.Items[i].Status = stockpipeline.CutItemStatusFailed
+				result.Items[i].Err = certErr
+				continue
+			}
+			size, sha = certifiedSize, certifiedSHA
+		}
+		result.Items[i].SizeBytes, result.Items[i].SHA256Hex = size, sha
 	}
 	return result, nil
 }

@@ -538,7 +538,7 @@ func collectDurationBudget(env *scriptpkg.GenerationEnvelopeV2, report *prefligh
 		if label == "" {
 			label = fmt.Sprintf("items[%d]", index)
 		}
-		estimate := scriptgen.EstimateRequestDuration(spec, item.Intro, item.Outro, item.Output.TTSRate)
+		estimate := scriptgen.EstimateRequestDurationForLanguage(spec, item.Intro, item.Outro, item.Output.TTSRate, item.Language)
 		if estimate.UnknownSegments > 0 {
 			report.Warnings = append(report.Warnings, fmt.Sprintf(
 				"%s: DURATION_BUDGET_UNPROVEN: %d verbatim segment(s) declare no text or word budget; the runtime estimate cannot be compared with min_duration_ms=%d",

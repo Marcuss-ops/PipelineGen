@@ -19,9 +19,12 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/runtimeenv"
 
 	platformconfig "github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/pkg/defaults"
@@ -48,6 +51,11 @@ func main() {
 }
 
 func run(args []string) int {
+	// Same canonical environment as the service and admin CLI (ticket 10).
+	if _, err := runtimeenv.Load(runtimeenv.Path()); err != nil {
+		fmt.Fprintf(os.Stderr, "velox: %v\n", err)
+		return exitUsage
+	}
 	if len(args) == 0 {
 		usage(os.Stderr)
 		return exitUsage

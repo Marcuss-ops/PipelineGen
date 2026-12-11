@@ -289,6 +289,16 @@ with_restart_lock() {
 
 restart_service() {
     local force="${1:-0}"
+    # The operational lock covers the whole restart, not only systemctl: a
+    # deploy may be building or installing while this restart runs. The
+    # existing RESTART_LOCK only serializes two pipelinegenctl restarts.
+    # shellcheck source=../lib/production-lock.sh
+    if [ -f "$SCRIPT_DIR/../lib/production-lock.sh" ]; then
+        source "$SCRIPT_DIR/../lib/production-lock.sh"
+        if ! velox_production_lock_acquire "pipelinegenctl restart" "${PIPELINEGEN_PRODUCTION_LOCK_WAIT:-0}"; then
+            fail 'another production operation is in progress; restart refused'
+        fi
+    fi
     check_no_rogue_instance "$force"
     if [[ "$force" == "1" ]]; then
         log 'restart forced; active jobs may be interrupted'

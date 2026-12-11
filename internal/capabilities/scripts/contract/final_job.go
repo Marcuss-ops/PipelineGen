@@ -108,6 +108,13 @@ type RemoteFinalJobTiming struct {
 	// Drive folder listings, media-SSOT lookups and source URL resolution. It is
 	// measured, never inferred.
 	HandoffResolveMS int64 `json:"handoff_resolve_ms,omitempty"`
+	// Stock size provenance (ticket belen-stefano-postmortem/12). A healthy
+	// handoff resolves every stock size from the catalogue and reports zero
+	// Drive calls; StockSizeDriveCalls > 0 is the regression signal that the
+	// serial GetFileMeta loop is back.
+	StockSizeCatalog    int64 `json:"stock_size_catalog,omitempty"`
+	StockSizeFallback   int64 `json:"stock_size_fallback,omitempty"`
+	StockSizeDriveCalls int64 `json:"stock_size_drive_calls,omitempty"`
 	// PayloadMS is the local payload build, measured from the start of the
 	// handoff until the PREPARE body exists. It contains HandoffResolveMS.
 	PayloadMS int64 `json:"payload_ms,omitempty"`

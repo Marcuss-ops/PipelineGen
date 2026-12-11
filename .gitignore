@@ -470,6 +470,12 @@ ops/jobs/*/cache/
 # reproducible inputs are ids.txt, jobs.tsv and the payloads.
 ops/jobs/*/page.html
 
+# Local operational artifacts of the Belén/Stefano wave (2026-12-11): six
+# 86 MB binary snapshots and a 138 MB local asset store are diagnosis inputs,
+# not repository state. Keep them on disk but out of every commit.
+ops/assets-store/
+ops/jobs/*/pipelinegen-*
+
 # Root-level build outputs (2026-12-03): `go build ./cmd/payloadlint` and
 # `go build ./cmd/verbatimcheck` drop ~29 MB and ~27 MB ELF binaries at the repo
 # root; both tools are run with `go run ./cmd/...`, so the binaries stay local.

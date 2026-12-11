@@ -142,6 +142,9 @@ var dualModeSyncSkipDirs = map[string]bool{
 	"examples":     true,
 	"scripts":      true,
 	"tmp":          true,
+	// .cache/ holds the verify harness checkout of origin/main
+	// (.cache/origin-check); it is not source of this tree.
+	".cache": true,
 }
 
 // dualModeSyncAllowlistMatch decides whether the given

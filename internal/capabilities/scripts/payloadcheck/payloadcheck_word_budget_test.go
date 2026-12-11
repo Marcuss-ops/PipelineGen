@@ -188,3 +188,22 @@ func TestSemanticWarningsIgnoresNonSmallModel(t *testing.T) {
 		}
 	}
 }
+
+// Ticket belen-stefano-postmortem/11: 55/70 (78.6%) passed the old 0.75 band
+// and then shortfalled at runtime. The submission gate now requires the same
+// 30% margin at every target.
+func TestSubmissionErrorsRejectsA786PercentBudget(t *testing.T) {
+	env := wordBudgetEnvelope("gemma4:e4b",
+		scriptpkg.ScriptSegment{ID: "larghi", TargetWords: 70, MinWords: 55},
+	)
+	errs := SubmissionErrors(env)
+	for _, err := range errs {
+		if strings.Contains(err, "SEGMENT_BOUNDS_TOO_TIGHT") {
+			if !strings.Contains(err, "min <= 49") {
+				t.Fatalf("finding does not name the allowed minimum: %s", err)
+			}
+			return
+		}
+	}
+	t.Fatalf("errors = %v, want SEGMENT_BOUNDS_TOO_TIGHT for 55/70", errs)
+}

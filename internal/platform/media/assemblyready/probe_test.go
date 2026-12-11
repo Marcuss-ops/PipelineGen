@@ -99,7 +99,7 @@ func gopPackets(frames int, keyframes map[int]bool) string {
 		if keyframes[index] {
 			flags = "K__"
 		}
-		fmt.Fprintf(&b, `{"flags":%q}`, flags)
+		fmt.Fprintf(&b, `{"flags":%q,"pts_time":"0.000000"}`, flags)
 	}
 	b.WriteByte(']')
 	return b.String()

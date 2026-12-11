@@ -87,6 +87,9 @@ func (r *Runner) runLease(parent context.Context, lease *jobs.Lease) (retErr err
 	defer func() {
 		_ = r.workspace.Cleanup(job.ID)
 	}()
+	// Keep the workspace marker fresh for the GC while the job runs.
+	stopHeartbeat := r.workspace.StartHeartbeat(jobCtx, job.ID)
+	defer stopHeartbeat()
 
 	tools := r.executionTools(job, jobDir, attempt.ledger)
 

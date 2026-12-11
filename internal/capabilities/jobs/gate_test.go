@@ -32,5 +32,9 @@ func TestStaticGate_NoJobsAPIInfrastructureLeaks(t *testing.T) {
 	gate.Walk(t, gate.Config{
 		Root:               ".",
 		ProhibitedPatterns: prohibitedPatterns,
+		// The prohibition guards the jobs HTTP transport layer declared
+		// above. The worker subpackage owns its own goroutine lifecycle
+		// (workspace heartbeat) and is not an API-infrastructure seam.
+		SkipDir: func(path string) bool { return path == "worker" },
 	})
 }

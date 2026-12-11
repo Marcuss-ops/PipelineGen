@@ -13,9 +13,18 @@ import (
 	"errors"
 	"fmt"
 	"os"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/runtimeenv"
 )
 
 func main() {
+	// Load the host environment BEFORE any subcommand resolves config or
+	// opens the database (ticket belen-stefano-postmortem/10). Explicit shell
+	// variables still win; a broken file fails with a readable message.
+	if _, err := runtimeenv.Load(runtimeenv.Path()); err != nil {
+		fmt.Fprintf(os.Stderr, "admin: %v\n", err)
+		os.Exit(2)
+	}
 	if len(os.Args) < 2 {
 		printUsage()
 		os.Exit(1)

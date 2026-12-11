@@ -58,6 +58,12 @@ const (
 	MetaVideoFirstFrameKeyframe = "video_first_frame_keyframe"
 	MetaVideoClosedGOP          = "video_closed_gop"
 	MetaVideoFirstPacketPTS     = "video_first_packet_pts_time"
+	// MetaVideoFirstPacketPTSKnown is the explicit "the probe measured the
+	// origin" marker. Before 2026-12-11 only the PTS value was written, so a
+	// failed probe that emitted 0.000000 was indistinguishable from a measured
+	// zero and FromMetadata called it certified. Presence of the value is not
+	// evidence: the marker is.
+	MetaVideoFirstPacketPTSKnown = "video_first_packet_pts_known"
 	// MetaVideoProbe is the presence marker: its value names the tool that
 	// measured the facts. A row without it was indexed before the bitstream
 	// audit existed, so its facts are UNKNOWN — not canonical.
@@ -268,7 +274,12 @@ func (f VideoFacts) Metadata() map[string]string {
 		MetaVideoGOPAligned:         strconv.FormatBool(f.GOPAligned),
 		MetaVideoFirstFrameKeyframe: strconv.FormatBool(f.FirstFrameKeyframe),
 		MetaVideoClosedGOP:          strconv.FormatBool(f.ClosedGOP),
-		MetaVideoFirstPacketPTS:     strconv.FormatFloat(f.FirstPacketPTSTime, 'f', 6, 64),
+	}
+	// Write the origin only when it was measured, and always write the marker
+	// that says which answer this row carries (ticket belen-stefano/01).
+	metadata[MetaVideoFirstPacketPTSKnown] = strconv.FormatBool(f.FirstPacketPTSKnown)
+	if f.FirstPacketPTSKnown {
+		metadata[MetaVideoFirstPacketPTS] = strconv.FormatFloat(f.FirstPacketPTSTime, 'f', 6, 64)
 	}
 	if f.StreamDuration > 0 {
 		metadata["video_stream_duration_ms"] = strconv.FormatInt(f.StreamDuration.Milliseconds(), 10)
@@ -286,33 +297,39 @@ func FromMetadata(get func(string) string) (VideoFacts, bool) {
 	if strings.TrimSpace(get(MetaVideoProbe)) == "" {
 		return VideoFacts{}, false
 	}
-	return VideoFacts{
-		Codec:               get(MetaVideoCodec),
-		Profile:             get(MetaVideoProfile),
-		Level:               parseLevel(get(MetaVideoLevel)),
-		HasBFrames:          atoiOrZero(get(MetaVideoBFrames)),
-		Width:               atoiOrZero(get(MetaVideoWidth)),
-		Height:              atoiOrZero(get(MetaVideoHeight)),
-		PixelFormat:         get(MetaVideoPixelFormat),
-		FPSNum:              fpsPart(get(MetaVideoFPS), 0),
-		FPSDen:              fpsPart(get(MetaVideoFPS), 1),
-		SARNum:              ratioPart(get(MetaVideoSAR), 0),
-		SARDen:              ratioPart(get(MetaVideoSAR), 1),
-		TimeBaseNum:         ratioPart(get(MetaVideoTimeBase), 0),
-		TimeBaseDen:         ratioPart(get(MetaVideoTimeBase), 1),
-		ColorRange:          get(MetaVideoColorRange),
-		ColorSpace:          get(MetaVideoColorSpace),
-		ColorTransfer:       get(MetaVideoColorTransfer),
-		ColorPrimaries:      get(MetaVideoColorPrimaries),
-		FieldOrder:          get(MetaVideoFieldOrder),
-		ExtradataSHA256:     get(MetaVideoExtradataSHA256),
-		GOPFrames:           atoiOrZero(get(MetaVideoGOPFrames)),
-		GOPAligned:          parseBool(get(MetaVideoGOPAligned)),
-		FirstFrameKeyframe:  parseBool(get(MetaVideoFirstFrameKeyframe)),
-		ClosedGOP:           parseBool(get(MetaVideoClosedGOP)),
-		FirstPacketPTSTime:  parseFloatOrZero(get(MetaVideoFirstPacketPTS)),
-		FirstPacketPTSKnown: strings.TrimSpace(get(MetaVideoFirstPacketPTS)) != "",
-	}, true
+	// The marker is authoritative. A legacy row that carries the PTS value but
+	// not the marker has an UNKNOWN origin: it must be re-probed, not trusted
+	// because the number happens to be zero.
+	facts := VideoFacts{
+		Codec:              get(MetaVideoCodec),
+		Profile:            get(MetaVideoProfile),
+		Level:              parseLevel(get(MetaVideoLevel)),
+		HasBFrames:         atoiOrZero(get(MetaVideoBFrames)),
+		Width:              atoiOrZero(get(MetaVideoWidth)),
+		Height:             atoiOrZero(get(MetaVideoHeight)),
+		PixelFormat:        get(MetaVideoPixelFormat),
+		FPSNum:             fpsPart(get(MetaVideoFPS), 0),
+		FPSDen:             fpsPart(get(MetaVideoFPS), 1),
+		SARNum:             ratioPart(get(MetaVideoSAR), 0),
+		SARDen:             ratioPart(get(MetaVideoSAR), 1),
+		TimeBaseNum:        ratioPart(get(MetaVideoTimeBase), 0),
+		TimeBaseDen:        ratioPart(get(MetaVideoTimeBase), 1),
+		ColorRange:         get(MetaVideoColorRange),
+		ColorSpace:         get(MetaVideoColorSpace),
+		ColorTransfer:      get(MetaVideoColorTransfer),
+		ColorPrimaries:     get(MetaVideoColorPrimaries),
+		FieldOrder:         get(MetaVideoFieldOrder),
+		ExtradataSHA256:    get(MetaVideoExtradataSHA256),
+		GOPFrames:          atoiOrZero(get(MetaVideoGOPFrames)),
+		GOPAligned:         parseBool(get(MetaVideoGOPAligned)),
+		FirstFrameKeyframe: parseBool(get(MetaVideoFirstFrameKeyframe)),
+		ClosedGOP:          parseBool(get(MetaVideoClosedGOP)),
+	}
+	facts.FirstPacketPTSKnown = parseBool(get(MetaVideoFirstPacketPTSKnown))
+	if facts.FirstPacketPTSKnown {
+		facts.FirstPacketPTSTime = parseFloatOrZero(get(MetaVideoFirstPacketPTS))
+	}
+	return facts, true
 }
 
 func parseFloatOrZero(raw string) float64 {

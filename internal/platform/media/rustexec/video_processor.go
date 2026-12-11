@@ -32,6 +32,11 @@ type VideoProcessor struct {
 	// encoderThreads is the opt-in encoder thread budget (-threads). Zero
 	// leaves the value to FFmpeg's heuristic.
 	encoderThreads int
+	// certifier proves a cut stock clip starts at PTS 0 before it is
+	// published (ticket belen-stefano-postmortem/01). Nil keeps the legacy
+	// unit-test fixtures that do not produce real mp4 bytes; every production
+	// constructor sets it.
+	certifier stockClipCertifier
 }
 
 // CombinedAudioRenderer is the production bridge from the durable script
@@ -92,14 +97,16 @@ func NewVideoProcessor(binaryPath, ffmpegPath string, log *zap.Logger) *VideoPro
 }
 
 func NewVideoProcessorWithExecutor(executor *Executor, log *zap.Logger) *VideoProcessor {
-	return &VideoProcessor{client: NewClientWithExecutor(executor, log)}
+	return &VideoProcessor{client: NewClientWithExecutor(executor, log), certifier: stdioStockClipCertifier{}}
 }
 
 // NewConfiguredVideoProcessor binds the single Go-owned encoder policy to all
 // encoding capabilities exposed by this adapter. Probe and copy operations do
 // not use it; encoded operations fail closed when it is absent.
 func NewConfiguredVideoProcessor(binaryPath, ffmpegPath string, policy mediaexec.EncoderPolicy, profile mediaexec.VideoProfile, log *zap.Logger) *VideoProcessor {
-	return NewConfiguredVideoProcessorWithExecutor(NewExecutor(binaryPath, ffmpegPath, log), policy, profile, log)
+	processor := NewConfiguredVideoProcessorWithExecutor(NewExecutor(binaryPath, ffmpegPath, log), policy, profile, log)
+	processor.certifier = stdioStockClipCertifier{ffmpegPath: ffmpegPath}
+	return processor
 }
 
 func NewConfiguredVideoProcessorWithExecutor(executor *Executor, policy mediaexec.EncoderPolicy, profile mediaexec.VideoProfile, log *zap.Logger) *VideoProcessor {
