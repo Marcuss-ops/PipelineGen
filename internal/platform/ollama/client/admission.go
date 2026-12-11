@@ -200,7 +200,6 @@ func WithBackgroundPriority(ctx context.Context) context.Context {
 	return context.WithValue(ctx, priorityContextKey{}, PriorityBackground)
 }
 
-
 func requestPriority(ctx context.Context) RequestPriority {
 	if ctx == nil {
 		return PriorityForeground

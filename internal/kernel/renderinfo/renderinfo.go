@@ -88,4 +88,3 @@ type Identity struct {
 	ABIVersion      string `json:"abi_version"`
 	LoweringVersion string `json:"lowering_version"`
 }
-
