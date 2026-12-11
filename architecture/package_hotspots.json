@@ -85,10 +85,10 @@
     },
     {
       "path": "internal/capabilities/cliprender",
-      "max_loc": 11525,
+      "max_loc": 12785,
 		"owner": "cliprender capability",
 		"deadline": "2027-03-31",
-		"note": "2026-12-06 re-ratchet to the measured 11,134 production LOC after the foley cue feature landed in commit 40a0484f9 (sound_effect.go + worker_sound_effect.go and their plan/request wiring) without a budget update. 2026-12-09 re-ratchet to the measured 11,239 production LOC after the destination/sequence work (handler.go, handler_batch.go, sequence_resolve.go). 2026-12-11 re-ratchet to the measured 11,333 production LOC after the renderer epoch and forced re-render controls (renderer_identity.go, force path in handler.go, mask counters). 2026-12-11 re-ratchet to the measured 11,525 production LOC: the certified subtitle bundle reuse and delivery identity (7cb9effc3) plus the unified subtitle presets (7f5d67317) added the sidecar cache path without a budget update, and moving the sidecar location into its own kernel value (media identity gate) adds four lines. Owner and deadline unchanged; further growth still hard-fails."
+		"note": "2026-12-06 re-ratchet to the measured 11,134 production LOC after the foley cue feature landed in commit 40a0484f9 (sound_effect.go + worker_sound_effect.go and their plan/request wiring) without a budget update. 2026-12-09 re-ratchet to the measured 11,239 production LOC after the destination/sequence work (handler.go, handler_batch.go, sequence_resolve.go). 2026-12-11 re-ratchet to the measured 11,333 production LOC after the renderer epoch and forced re-render controls (renderer_identity.go, force path in handler.go, mask counters). 2026-12-11 re-ratchet to the measured 11,525 production LOC: the certified subtitle bundle reuse and delivery identity (7cb9effc3) plus the unified subtitle presets (7f5d67317) added the sidecar cache path without a budget update, and moving the sidecar location into its own kernel value (media identity gate) adds four lines. 2026-12-11 re-ratchet to the measured 12,785 production LOC after the styles wave landed (style_catalog.go with the embedded clip_styles JSON catalog, style_resolver.go with explicit-presence overrides, trim.go, worker_audio.go, plus the resolved-style snapshot in the request/plan and the per-request Drive delivery policy in the publisher) without a budget update. Owner and deadline unchanged; further growth still hard-fails."
     }
   ],
   "root_migrations": [],
