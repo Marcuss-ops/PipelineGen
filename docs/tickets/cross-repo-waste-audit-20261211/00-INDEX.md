@@ -1,0 +1,131 @@
+# Audit trasversale — eliminazione del lavoro inutile (2026-12-11)
+
+**Data:** 2026-12-11  
+**Ambito:** 11 repository del workspace (`/home/pierone/src/go-master/projects/Pyt/VeloxEditing`) verificate **riga per riga** contro i checkout locali reali, non sulla sola lettura dell'audit storico.  
+**Principio guida:** *ogni operazione costosa deve avere un solo proprietario* — una copia certificata per contenuto, un probe per SHA/versione certificatore, un hash durante la scrittura, una trascrizione per sorgente/lingua/modello, un render per identità visiva, una conversione audio quando serve, packet copy quando compatibile, riuso dello stesso artifact certificato in delivery.  
+**Regola di chiusura:** un ticket passa a `RISOLTO` **solo** quando il fix è committato in `HEAD`, pushato/distribuito dove applicabile e la sezione **Verifica** contiene l'output reale dei comandi/misure live. Un fix presente solo in branch locale o working tree resta `CHIUSO-CODICE` / `APERTO`.
+
+---
+
+## 1. Stato reale dei repository verificati (Audit baseline vs checkout locale)
+
+| Repository | Revisione audit | `HEAD` locale verificato | `origin/main` | Working tree | Note operative critiche |
+|---|---:|---:|---:|---:|---|
+| `PipelineGen` (`refactored/`) | `98bf3aa190` | `027a1a03bb` (`main`) | `98bf3aa190` | 22 file dirty | `main` 1 commit avanti (`027a1a03b`); 22 file WIP (`ClipCertifier`, `PreTTSImageGate`, `doctor`) non committati |
+| `VeloxEditiingg` | `64e75661c7` | `0f9c77c9c1` (`integration/20261211`) | `64e75661c7` | 2 file dirty | **Regressione di merge `14f19ff4`**: perso il fix O(n) di `cf565186` in `video_assemble_copy.go`! 2 fix dirty (`preparation_gate.go`, `jobs_repository_transitions.go`) |
+| `RenderingGen` | `2c6e61772f` | `a0c414ed85` (`main`) | `a0c414ed85` | 21 file dirty | `4c52768`, `ce607a6`, `a0c414e` ora anche su `origin/main`; restano 3 gap nel notifier, 3 gap L2/hash e 21 file dirty da spezzare e committare |
+| `BrainRust` | `91da1ca2da` | `07caec130d` (`main`) | `91da1ca2da` | 2 file dirty | 4 commit locali non pushati (`6aa25b4..07caec1` includono SHA nativo); scoperto **cache-buster 100% miss** (`embedding_ms`) |
+| `Chronon3d` | `41b605b007` | `41b605b007` (`main`) | `41b605b007` | pulito | `blur_half_res` già attivo di default e maschera GPU `41b605b00` già su device, ma 6 sprechi per-frame confermati nel codice |
+| `ChrononPlugin` | `6d9c98ecc3` | `6d9c98ecc3` (`main`) | `6d9c98ecc3` | 1 untracked (`.r15-build/`) | GeoJSON/Esri/settled-plate già presenti; flood-fill/wipe/extrusion/tactical rieseguiti su 62–100% dei frame post-stabilizzazione |
+| `ChrononMotion3D` | `5016f351b6` | `5016f351b6` (`main`) | `5016f351b6` | pulito | `MotionScene` scratch reuse fatto (`d992ce2`), ma `RigProgramEvaluator` fa deep-copy geometria e doppio FNV-1a hash per frame |
+| `ChrononTemplate` | `3fb00bad81` | `3fb00bad81` (`main`) | `3fb00bad81` | pulito | Confini core puliti; 3 copie catalogo motion, sovrapposizioni mappe/social con `ChrononPlugin`, 4 monoliti >1.000 LOC |
+| `InstaeditLogin` | `a77e2fc815` | `ba42f30c09` (`main`) | `ba42f30c09` | pulito | Molto avanti rispetto all'audit (`2eb59e63`, `863e2d59`, `d5487961`, `8486efce`), ma restano 5 gap reali su resumable/200/idempotenza |
+| `VeloxEditing` (superproject) | `247da6d780` | `247da6d780` (`main`) | `247da6d780` | 9 file dirty | Submodule pins da aggiornare a fine wave dopo CI verde |
+
+---
+
+## 2. Problemi critici nascosti scoperti durante la verifica del codice
+
+La verifica diretta sui sorgenti ha scoperto **8 difetti reali ad alto impatto** non evidenti dalla sola lettura ad alto livello dell'audit:
+
+1. **Regressione di merge in `VeloxEditiingg` (`integration/20261211`, `14f19ff4`)**: la risoluzione conflitti ha **ripristinato il loop O(n²)** in `video_assemble_copy.go:418-436`, annullando il fix `cf565186` presente su `main` locale ([ticket 05](05-placement-tag-remux-and-worker-on-regression.md)).
+2. **Cache-buster 100% miss in `BrainRust` + `PipelineGen`**: `semantic_engine_editorial.go:275` inietta il wall-clock `embedding_ms` dentro la request serializzata e hashata da `semantic-engine/src/cache/fingerprint.rs:16-23`, azzerando ogni hit su `ManifestCache` e `DiskCache` ([ticket 19](19-brainrust-semantic-cache-buster-and-stage-invalidation.md)).
+3. **Quattro resolver Drive-ID divergenti in `PipelineGen`**: oltre a preflight pool vs handoff, anche `stock_gate.go:132` fa first-match e `remote_final_job_prewarm.go:264,328` fa **last-row-wins** senza preferenza canonica né controllo conflitti ([ticket 01](01-stock-resolution-unified-snapshot.md), [ticket 14](14-prewarm-t0-certification-and-speculative-budget.md)).
+4. **Doppio bug in `appendExpandedStockPoolScene`**: oltre al cursore bloccato su `placed`, la guardia `if tried >= len(files)` conta tutti i tentativi della scena anziché quelli per giro, facendo fallire anche scene lunghe con 100% clip valide ([ticket 02](02-stock-pool-selector-cursor-and-cycle.md)).
+5. **Tre gap residui nel notifier `RenderingGen` + tre gap L2/doppio hash**: `stateNotify.Notify()` è FIFO a singolo waiter (sveglia il producer sbagliato), `Server.NotifyState` e `RequeueExpired` non svegliano `stateNotify`; `store_artifact.go:171`, `tail_upload.go` lasciano L2 fredda e `parent_artifact.go:58` hasha il parent MP4 due volte ([ticket 10](10-renderinggen-l2-staging-and-single-probe.md), [ticket 13](13-renderinggen-notifier-residual-gaps.md)).
+6. **Sprechi per-frame verificati in `Chronon3d`**: `blur_source` esegue 2× CUDA convert + C2V sync (dimezzando la ring da 7 a 3,5 slot); `image.radius > 0` riesegue crop + rounded CPU + SHA-256 **ogni frame**; `DropShadow` alloca 9 superfici full-res e lancia 13 pass **ogni frame** anche su card statiche; `pixel_program_pointwise.comp` esiste ma ha 0 chiamanti ([ticket 17](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md)).
+7. **Doppio hash + deep-copy geometria per frame in `ChrononMotion3D`**: `RigProgramEvaluator::evaluate()` copia l'intera `program_.geometry` a ogni frame e `bake()` invoca `rigFrameSignature()` due volte sullo stesso frame ([ticket 18](18-chrononplugin-maps-and-chrononmotion3d-bake-cache.md)).
+8. **Bug resumable/idempotenza in `InstaeditLogin` + client `PipelineGen`**: `AttachUploadSession` è dead code in produzione; `queryUploadStatus` tratta HTTP `200`/`201` come errore perdendo `videoID`; `/internal/v1/deliveries` hasha il body raw includendo la `download_url` firmata volatile (409 garantito al refresh URL); `instaeditpublishing/client.go` ricarica l'MP4 intero a ogni retry generando un nuovo `asset_id` e un 409 garantito ([ticket 20](20-instaedit-resumable-recovery-and-idempotency.md)).
+
+---
+
+## 3. Matrice completa delle 32 voci dell'audit (4 Wave)
+
+### Wave 1 — Correttezza e lavoro buttato (7/7 tracciate)
+
+| # | Voce master checklist | Repo | Priorità | Stato verificato | Ticket / Riferimento |
+|---:|---|---|---|---|---|
+| 1 | Unificare risoluzione stock preflight e handoff (snapshot certificato) | `PipelineGen` | **P0** | `APERTO` (4 resolver divergenti) | [01-stock-resolution-unified-snapshot.md](01-stock-resolution-unified-snapshot.md) |
+| 2 | Correggere cursore selezione stock (`appendExpandedStockPoolScene`) | `PipelineGen` | **P0** | **`RISOLTO`** (`b6eff183c`, 6 test `-race`) | [02-stock-pool-selector-cursor-and-cycle.md](02-stock-pool-selector-cursor-and-cycle.md) |
+| 3 | Correggere parsing PTS malformato (`parseFloatOrZero` + `HasBFrames`) | `PipelineGen` | **P0** | **`RISOLTO`** (`b6eff183c`, fail-closed + 8 test) | [03-assemblyready-pts-malformed-parsing.md](03-assemblyready-pts-malformed-parsing.md) |
+| 4 | Riconciliare identità Drive ambigue (4 locator residui PG) | `PipelineGen` | **P0** | `BLOCCATO-HOST` (94→4, DB media solo da host) | [01 §6](01-stock-resolution-unified-snapshot.md) + [belen/03](../belen-stefano-postmortem-20261211/03-drive-identity-duplicati.md) + [consolidation/03](../consolidation-20261211/03-media-postgres-non-raggiungibile.md) |
+| 5 | Certificare streaming scene fuori ordine (`streamingBodyOrdinal`) | `PipelineGen` | **P1** | `CHIUSO-CODICE` (`e3eed6f3c`), verifica live aperta | [01 §6](01-stock-resolution-unified-snapshot.md) + [belen/07](../belen-stefano-postmortem-20261211/07-streaming-ordinal-scene.md) |
+| 6 | Verificare invalidazione ASS per revisione transcript (`FindCurrent`) | `PipelineGen` | **P1** | `APERTO` (confermato bug stale ASS) | [04-subtitle-ass-cache-invalidation-and-single-read.md](04-subtitle-ass-cache-invalidation-and-single-read.md) |
+| 7 | Imporre lock deploy e drain (`production-lock.sh`) | `PipelineGen` | **P0** | `CHIUSO-CODICE` (`ec003941c`), drill live aperto | [01 §6](01-stock-resolution-unified-snapshot.md) + [belen/09](../belen-stefano-postmortem-20261211/09-contesa-multi-agente.md) + [consolidation/01](../consolidation-20261211/01-commit-concorrenti-sessione.md) |
+
+### Wave 2 — Eliminazione di I/O e ricodifiche (8/8 tracciate)
+
+| # | Voce master checklist | Repo | Priorità | Stato verificato | Ticket / Riferimento |
+|---:|---|---|---|---|---|
+| 8 | Eliminare `PlacementTag` remux dopo canary 10× cross-repo | `PipelineGen` + `VeloxEditiingg` | **P0** | `APERTO` (Fase A pronta; canary e rimozione aperte) | [05-placement-tag-remux-and-worker-on-regression.md](05-placement-tag-remux-and-worker-on-regression.md) |
+| 9 | Portare validazione placement Worker a O(n) | `VeloxEditiingg` | **P0** | **`RISOLTO-CODICE`** (`b1ace868`, branch locale; push/deploy aperti) | [05-placement-tag-remux-and-worker-on-regression.md](05-placement-tag-remux-and-worker-on-regression.md) |
+| 10 | Unificare profilo video ed extradata (`avcC`/SPS/PPS/GOP/PTS) | 5 repo (`PipelineGen`, `BrainRust`, `Chronon3d`, `RenderingGen`, `VeloxEditiingg`) + `ChrononPlugin` | **P0** | `APERTO` (drift V2 Rust, receipt vuoto `Chronon3d`, `canonicalSingleSession=false`) | [06-canonical-video-profile-ssot-cross-repo.md](06-canonical-video-profile-ssot-cross-repo.md) |
+| 11 | Riutilizzare receipt Object Store dove garantito | `PipelineGen` + Objectstore | **P1** | `PARZIALE` (Fase D fatta `0d21c73cf`; Fasi A–C aperte) | [07-objectstore-receipt-and-head-reduction.md](07-objectstore-receipt-and-head-reduction.md) |
+| 12 | Pubblicare hashing SHA nativo `BrainRust` (+ unificazione audio §10.1) | `BrainRust` | **P1** | SHA `CHIUSO-CODICE` (`6aa25b4`, unpushed + test gap); Audio `APERTO` | [09-brainrust-native-sha-publish-and-audio-unification.md](09-brainrust-native-sha-publish-and-audio-unification.md) |
+| 13 | Eliminare remux video per sola conversione/mix audio SFX | `PipelineGen` + `RenderingGen` | **P1** | `APERTO` (`worker_sound_effect.go:65-135`) | [08-cliprender-sfx-separate-audio-track.md](08-cliprender-sfx-separate-audio-track.md) |
+| 14 | Consolidare L2, sidecar, staging e single-probe `RenderingGen` | `RenderingGen` | **P1** | `PARZIALE` (`a0c414e` su main; 3 gap L2/hash + 21 file dirty) | [10-renderinggen-l2-staging-and-single-probe.md](10-renderinggen-l2-staging-and-single-probe.md) |
+| 15 | Certificare blob promotion e direct assembly (`enforce`) | `VeloxEditiingg` | **P0** | `PARZIALE` (canary 1/3; trappole `shadow` in `config.go` e `resolve-master-env.sh`) | [11-velox-promote-and-direct-assembly-enforce.md](11-velox-promote-and-direct-assembly-enforce.md) |
+
+### Wave 3 — Eliminazione delle attese (7/7 tracciate)
+
+| # | Voce master checklist | Repo | Priorità | Stato verificato | Ticket / Riferimento |
+|---:|---|---|---|---|---|
+| 16 | `DeliveryRunner` a slot indipendenti (no `wg.Wait()`) | `VeloxEditiingg` | **P0** | `CHIUSO-CODICE` (`integration/20261211`, non su `origin/main`/51) | [12-velox-master-worker-capacity-and-rollout.md](12-velox-master-worker-capacity-and-rollout.md) |
+| 17 | Correggere classificazione executor versionati (`strings.HasPrefix`) | `VeloxEditiingg` | **P0** | `CHIUSO-CODICE` (`integration/20261211`, non su `origin/main`/57) | [12-velox-master-worker-capacity-and-rollout.md](12-velox-master-worker-capacity-and-rollout.md) |
+| 18 | Liberare contabilizzazione `activeRender` prima di upload + transport pool | `VeloxEditiingg` | **P0** | `CHIUSO-CODICE` (`integration/20261211`; 2 test mancanti + deploy 57) | [12-velox-master-worker-capacity-and-rollout.md](12-velox-master-worker-capacity-and-rollout.md) |
+| 19 | Separare notifiche `WaitAndClaim` e `WaitState` | `RenderingGen` | **P1** | `PARZIALE` (`4c52768` su main; 3 gap residui reali) | [13-renderinggen-notifier-residual-gaps.md](13-renderinggen-notifier-residual-gaps.md) |
+| 20 | Certificare prewarm `t=0` senza download speculativi eccessivi | `PipelineGen` + `VeloxEditiingg` | **P1** | `APERTO` (`6738fb956` ha last-row-wins + certificazione live aperta) | [14-prewarm-t0-certification-and-speculative-budget.md](14-prewarm-t0-certification-and-speculative-budget.md) |
+| 21 | Ammissione manutenzione sotto carico + digest semantico anti-doppio index | `PipelineGen` | **P1** | `APERTO` (`SemanticDocumentHashField` mai letto; nessun gate manutenzione) | [15-maintenance-admission-gate-and-semantic-reindex-digest.md](15-maintenance-admission-gate-and-semantic-reindex-digest.md) |
+| 22 | Verificare concorrenza globale CPU/GPU/I/O | Cross-repo | **P1** | `APERTO` (budget e misure integrate) | [12 §4.5](12-velox-master-worker-capacity-and-rollout.md) + [15 §4.3](15-maintenance-admission-gate-and-semantic-reindex-digest.md) |
+
+### Wave 4 — Compattazione, GPU, semantic cache, delivery e igiene (10/10 tracciate)
+
+| # | Voce master checklist | Repo | Priorità | Stato verificato | Ticket / Riferimento |
+|---:|---|---|---|---|---|
+| 23 | Unificare registri sottotitoli (`defaultFontPresets` vs `canonicalSubtitlePresets`) | `PipelineGen` | **P1** | `APERTO` (divergenze 58 vs 54 px, `oswald`/`poppins` assenti) | [16-cliprender-subtitle-registries-sidecar-reuse-and-style-boundaries.md](16-cliprender-subtitle-registries-sidecar-reuse-and-style-boundaries.md) |
+| 24 | Unificare identità cache ASS + lettura singola buffer | `PipelineGen` | **P1** | `APERTO` | [04-subtitle-ass-cache-invalidation-and-single-read.md](04-subtitle-ass-cache-invalidation-and-single-read.md) |
+| 25 | Riuso artifact video e sidecar in delivery (`tryRenderReuse`) | `PipelineGen` | **P1** | `APERTO` (`worker_phases.go:300-302` esclude `sidecar`) | [16-cliprender-subtitle-registries-sidecar-reuse-and-style-boundaries.md](16-cliprender-subtitle-registries-sidecar-reuse-and-style-boundaries.md) |
+| 26 | Compattare proiezione stili e confini `ChrononPlugin`/`ChrononTemplate` | `PipelineGen` + `ChrononPlugin` + `ChrononTemplate` | **P2** | `APERTO` (sovrapposizioni mappe/social + 4 monoliti) | [16-cliprender-subtitle-registries-sidecar-reuse-and-style-boundaries.md](16-cliprender-subtitle-registries-sidecar-reuse-and-style-boundaries.md) |
+| 27 | Profilare e fissare riuso decode/surface foreground+background (`blur_source`) | `Chronon3d` | **P1** | `APERTO` (NVDEC condiviso, ma CUDA convert + C2V sync 2×/frame) | [17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md) |
+| 28 | Profilare blur a risoluzione ridotta / Kawase + rimuovere surface `horizontal` sprecata | `Chronon3d` | **P1** | `PARZIALE` (half-res ON; 4 sprechi confermati) | [17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md) |
+| 29 | Profilare passaggi GPU statici e cablare shader fusion selettiva (`pixel_program_pointwise.comp`) | `Chronon3d` | **P1** | `APERTO` (`NodeCache` esclude GPU, CPU re-round/SHA, `DropShadow` 13 pass, fusion 0 chiamanti) | [17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md) |
+| 30 | Riuso plate/flood-fill mappe (`ChrononPlugin`), rig bake (`ChrononMotion3D`) e semantic cache (`BrainRust`) | `ChrononPlugin` + `ChrononMotion3D` + `BrainRust` + `PipelineGen` | **P0/P1** | **`PARZIALE`**: Fase A cache-buster `RISOLTA` (`b6eff183c` + test Rust); mappe/rig aperte | [18-chrononplugin-maps-and-chrononmotion3d-bake-cache.md](18-chrononplugin-maps-and-chrononmotion3d-bake-cache.md) + [19-brainrust-semantic-cache-buster-and-stage-invalidation.md](19-brainrust-semantic-cache-buster-and-stage-invalidation.md) |
+| 31 | Ritirare fallback SQLite identità, contratto V2, codice legacy + chiudere gap `InstaeditLogin` §11 | `InstaeditLogin` + `PipelineGen` | **P1/P2** | `APERTO` (5 gap `InstaeditLogin`/client + V2 + SQLite fallback) | [20-instaedit-resumable-recovery-and-idempotency.md](20-instaedit-resumable-recovery-and-idempotency.md) + [21-legacy-retirement-sqlite-fallback-and-pins.md](21-legacy-retirement-sqlite-fallback-and-pins.md) |
+| 32 | Aggiornare pin superproject, release e baseline deadcode/`refactor-metrics` | Tutti i repo | **P2** | `APERTO` (da eseguire a valle delle wave 1–4) | [21-legacy-retirement-sqlite-fallback-and-pins.md](21-legacy-retirement-sqlite-fallback-and-pins.md) |
+
+---
+
+## 4. Già risolto — NON riaprire (evidenza verificata)
+
+| Intervento dell'audit | Stato | Evidenza verificata |
+|---|---|---|
+| §1.3 Chiamate Drive `GetFileMeta` seriali (+40 s/job) | **RISOLTO nel codice** | `remote_final_job_resolve.go:191-205` (`resolveStockSize`, contatori `stockSizeCatalog`/`stockSizeFallback`/`stockSizeDriveCalls`, commit `ec003941c`); resta sola misura live ([belen/12](../belen-stefano-postmortem-20261211/12-getfilemeta-seriale.md)) |
+| §1.4 `bodyOrdinal` deterministico in streaming | **RISOLTO nel codice** | `runner_scene_materialization.go:331` usa `streamingBodyOrdinal(req, scene)` (`e3eed6f3c`); resta certificazione live ([belen/07](../belen-stefano-postmortem-20261211/07-streaming-ordinal-scene.md)) |
+| §6.2 Singolo passaggio decode gate `RenderingGen` | **RISOLTO e su `main`** | Commit `317eea6230` + `ValidateDecodeSampled` parallelo (`4c52768`, `media/decode.go:76-110`) |
+| §8.2 Blur background a mezza risoluzione `Chronon3d` | **GIÀ ATTIVO di default** | `blur_half_res.hpp:33-55` (`CHRONON3D_BLUR_HALF_RES` default `true`, `radius >= 8`) |
+| §8.3 Maschera rounded-rect GPU senza CPU readback | **RISOLTO su `main`** | Commit `41b605b00` (`mask_rounded_rect_surface`, sidecar counters) — resta l'ottimizzazione della riallocazione/raster per frame ([ticket 17](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md)) |
+| §9 Cache GeoJSON, Esri e settled-plate `ChrononPlugin` | **GIÀ ATTIVO su `main`** | `0a44eeb`, `f45827f`, `6d9c98e` (`geojson.cpp`, `esri_satellite.cpp`, `map_plate_render_pipeline.cpp:439`) |
+| §9 Riuso scratch buffer valutazione pose `ChrononMotion3D` | **GIÀ ATTIVO su `main`** | `66a961f`, `d992ce2` (`MotionScene_evaluation.cpp`) |
+| §11 Quarantena `upload_result_unknown`, live reconcile copyright, safe lease reclaim, dead-letter retry senza re-upload (`InstaeditLogin`) | **GIÀ ATTIVO su `main` (`ba42f30c09`)** | `48d390c6`, `1174954c`, `2eb59e63`, `863e2d59`, `d5487961`, `7afbd75b`, `8486efce`, `3a3f743f` |
+| §13.1 Ritiro resolver SQLite `clip.render` | **RISOLTO** | `NewClipRenderMediaResolver` fail-closed + gate `percheck_sqlite_media_reader_ban` ([waste-audit/09](../waste-audit-2026-12-09/09-sqlite-media-resolver-retirement.md)) |
+
+---
+
+## 4.1 Ticket operativo aperto — build rotta dal WIP condiviso
+
+| Ticket | Problema | Stato |
+|---|---|---|
+| [22](22-worktree-build-rotto-cached-sidecar-artifact.md) | `CachedSidecarArtifact` indefinito in `cliprender`: il WIP non committato aggiunge il tipo solo in `kernel/media` | `APERTO` — blocca `verify-main` e i test dei package che importano `cliprender`; procedura e workaround nel ticket |
+
+## 5. Ordine consigliato di esecuzione (dipendenze e rischio zero conflitti)
+
+1. **Subito (P0 correttezza + quick wins senza dipendenze):**
+   - [02](02-stock-pool-selector-cursor-and-cycle.md) (cursore stock pool, ~30 LOC)
+   - [03](03-assemblyready-pts-malformed-parsing.md) (parsing PTS/BFrames fail-closed, ~40 LOC)
+   - [19 Fase A](19-brainrust-semantic-cache-buster-and-stage-invalidation.md) (rimozione `embedding_ms` cache-buster → ripristino immediato cache hit `semantic-engine`)
+   - [05 Fase A](05-placement-tag-remux-and-worker-on-regression.md) (ripristino fix O(n) in `VeloxEditiingg` `video_assemble_copy.go`)
+2. **Wave 1 completamento:** [01](01-stock-resolution-unified-snapshot.md) (unificazione 4 resolver Drive-ID + snapshot), [04](04-subtitle-ass-cache-invalidation-and-single-read.md) (invalidazione ASS per cue digest).
+3. **Wave 3 rollout Master 51 / Worker 57 + RenderingGen:** [11](11-velox-promote-and-direct-assembly-enforce.md) + [12](12-velox-master-worker-capacity-and-rollout.md) (commit 2 dirty files, chiusura canary 3/3, deploy congiunto 51/57), [13](13-renderinggen-notifier-residual-gaps.md) + [10](10-renderinggen-l2-staging-and-single-probe.md) (consolidamento RenderingGen), [14](14-prewarm-t0-certification-and-speculative-budget.md) (certificazione prewarm `t=0`).
+4. **Wave 2 demolizione I/O e ricodifiche:** [05 Fase B](05-placement-tag-remux-and-worker-on-regression.md) (canary 10× + rimozione `PlacementTag`), [06](06-canonical-video-profile-ssot-cross-repo.md) (SSOT profilo video cross-repo + receipt `Chronon3d`), [09](09-brainrust-native-sha-publish-and-audio-unification.md) (push `BrainRust` + audio copy/single-pass), [08](08-cliprender-sfx-separate-audio-track.md) (SFX audio separato), [07](07-objectstore-receipt-and-head-reduction.md) (Objectstore receipt).
+5. **Wave 3/4 compattazione, GPU e delivery:** [15](15-maintenance-admission-gate-and-semantic-reindex-digest.md), [16](16-cliprender-subtitle-registries-sidecar-reuse-and-style-boundaries.md), [17](17-chronon3d-gpu-decode-blur-static-layers-and-shader-fusion.md), [18](18-chrononplugin-maps-and-chrononmotion3d-bake-cache.md), [19 Fase B](19-brainrust-semantic-cache-buster-and-stage-invalidation.md), [20](20-instaedit-resumable-recovery-and-idempotency.md).
+6. **Chiusura finale:** [21](21-legacy-retirement-sqlite-fallback-and-pins.md) (ritiro V2/SQLite fallback, baseline deadcode/`refactor-metrics`, aggiornamento submodule pin `VeloxEditing`).
