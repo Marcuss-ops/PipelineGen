@@ -1,5 +1,7 @@
 # Cleanup wave — 2026-11-24
 
+> **ARCHIVIATO 2026-12-10** — wave chiusa: i ticket sono in [`archive/`](archive/). Restano come prova storica e non contano come lavoro aperto.
+
 **Data:** 2026-11-24
 **Base misurata:** `refactored` @ `2a3ea0b2c` (working tree pulito, esclusi i ticket di questa wave)
 **Origine:** radiografia 2026-11-24, Ondata 1.
@@ -62,13 +64,13 @@ sono corretti in §3.
 
 | ID | Area | Priorità | Stato |
 | --- | --- | --- | --- |
-| [CLEANUP-01](01-DEAD-CODE-ORPHANS.md) | 10 funzioni morte e import orfani | P1 | DONE (`b7a7ca2ec`) |
-| [CLEANUP-02](02-TEST-ONLY-PRODUCTION-HELPERS.md) | 12 helper test-only fuori dai file di produzione | P1 | DONE (`d41dcdf52`) |
-| [CLEANUP-03](03-DUPLICATE-HELPERS.md) | 5 cloni esatti verso i leaf package | P1 | DONE (`c6126a4ef`) |
-| [CLEANUP-04](04-DEFER-IN-LOOP-REACHABILITY.md) | `defer` ridondante nel loop orphan | P2 | DONE (`d21cc4de9`) |
-| [CLEANUP-05](05-ONDATA-2-RUSTEXEC-PORTS.md) | 13 adapter `rustexec` → contratti nel kernel | P1 | CLOSED (2026-11-24) — rustexec 0 |
-| [CLEANUP-06](06-ONDATA-2-SQL-PORTS.md) | 21 file capability con `database/sql` → porte tipizzate | P1 | CLOSED (2026-11-24) — SQL inventory 0; surface `pkg/sqlport` |
-| [CLEANUP-07](07-ONDATA-2-PLATFORM-ROWS.md) | 2 `ollama` + 9 `sqlite` → row types nel kernel | P1 | **CLOSED (2026-11-24)** — platform inventory 0 |
+| [CLEANUP-01](archive/01-DEAD-CODE-ORPHANS.md) | 10 funzioni morte e import orfani | P1 | DONE (`b7a7ca2ec`) |
+| [CLEANUP-02](archive/02-TEST-ONLY-PRODUCTION-HELPERS.md) | 12 helper test-only fuori dai file di produzione | P1 | DONE (`d41dcdf52`) |
+| [CLEANUP-03](archive/03-DUPLICATE-HELPERS.md) | 5 cloni esatti verso i leaf package | P1 | DONE (`c6126a4ef`) |
+| [CLEANUP-04](archive/04-DEFER-IN-LOOP-REACHABILITY.md) | `defer` ridondante nel loop orphan | P2 | DONE (`d21cc4de9`) |
+| [CLEANUP-05](archive/05-ONDATA-2-RUSTEXEC-PORTS.md) | 13 adapter `rustexec` → contratti nel kernel | P1 | CLOSED (2026-11-24) — rustexec 0 |
+| [CLEANUP-06](archive/06-ONDATA-2-SQL-PORTS.md) | 21 file capability con `database/sql` → porte tipizzate | P1 | CLOSED (2026-11-24) — SQL inventory 0; surface `pkg/sqlport` |
+| [CLEANUP-07](archive/07-ONDATA-2-PLATFORM-ROWS.md) | 2 `ollama` + 9 `sqlite` → row types nel kernel | P1 | **CLOSED (2026-11-24)** — platform inventory 0 |
 
 ## 5. Ondata 2 chiusa; Ondate 3–4 fuori perimetro
 

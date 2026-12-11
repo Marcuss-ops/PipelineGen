@@ -1,5 +1,10 @@
 # Gratteri r7 clip locations pass preflight with unresolved catalog warnings
 
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-03) — la proiezione del preflight usa la stessa identità del catalogo della materializzazione.
+**Evidenza:** `go test ./internal/kernel/script/ ./internal/app/wiring/scriptpreflight/ -run 'ClipMediaProblems|Preflight' -count=1` → 13 PASS; resta dichiarato il limite del rerun r7 non eseguito.
+
 **Type:** media catalog location resolution  
 **Observed:** 2026-12-02  
 **Payload:** `ops/jobs/gratteri_longform_20261202/gratteri-nuovi-video-longform-r7.generate.json`

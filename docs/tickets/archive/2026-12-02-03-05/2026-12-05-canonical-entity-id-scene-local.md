@@ -1,6 +1,10 @@
 # Canonical entity IDs are scene-local, so one person becomes several identities
 
-**Status:** RESOLVED  
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-05) — alias multi-token e join key globale `person:<slug>`.
+**Evidenza:** `cargo test -p semantic-core --lib stage_name_and_legal_name_link_to_one_seed_identity --offline` → 1 PASS; `go test ./internal/capabilities/scripts/vidrush/ -run 'Canonical|Alias'` → PASS; runtime RT002 PASS (già nel ticket).
+
 **Priority:** P0  
 **Area:** Entity extraction, canonical identity, entity image catalog, image reuse  
 **Reproduced:** 2026-12-05, RT-001/RT-002 runtime certification (5-scene Al Bano / Romina Power)  

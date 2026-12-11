@@ -1,5 +1,7 @@
 # Refactor audit — wave del 2026-11-21
 
+> **ARCHIVIATO 2026-12-10** — wave chiusa: i ticket sono in [`archive/`](archive/). Restano come prova storica e non contano come lavoro aperto.
+
 **Data:** 2026-11-21
 **Base misurata:** `refactored` @ `34d21526c` + working tree (misure eseguite il 2026-11-21)
 **Origine:** report esterno "Verdetto Esecutivo / Matrice Hotspot / Piano d'Azione" ricevuto il 2026-11-21.
@@ -131,29 +133,29 @@ modifiche e i check che chiudono la scheda. Un ticket si chiude solo con la sezi
 
 | ID | Area | Priorità | Dipende da | Stato |
 | --- | --- | --- | --- | --- |
-| [RA-01](01-PLATFORM-PORT-BOUNDARY.md) | Port boundary: contratti semantici fuori da `capabilities/scripts` | P0 | — | **DONE (verificato)** — import dal kernel, 0 violazioni; da committare |
-| [RA-02](02-HOTSPOT-CAPS.md) | Hotspot caps: `wiring` 72→≤70, `scripts` 146→≤141 | P0 | — | **DONE** — 70/140, `scripts` ratchetato a 140; da committare |
-| [RA-03](03-DEADCODE-BUDGET.md) | Budget dead code (guard ≤292) | P0 | — | **DONE** — `deadcode -test=false` = **229**; guard ratchettato a ≤229, oracoli in allowlist |
-| [RA-04](04-DEFER-IN-LOOP-VIDRUSH.md) | `defer` in loop: lock discovery trattenuti | P0 | — | **DONE** |
-| [RA-05](05-REMOTE-ARTIFACT-FAIL-CLOSED.md) | Artifact remoto: fail-closed provato + timeout HTTP | P0 | — | **DONE** |
-| [RA-06](06-RUNNER-ERROR-PROPAGATION.md) | Runner/voiceover: errori inghiottiti e stato "completed" falso | P0 | — | **DONE** — §1.1/§1.2/§1.3 chiusi; commit fallito → orphan cleanup provato |
-| [RA-07](07-OUTBOX-FALSE-SUCCESS.md) | Outbox: successo su dipendenze nil e retry infinito su validazione | P1 | — | **DONE** — voiceover, delivery e `index_delete` chiusi |
-| [RA-08](08-RETRY-HYGIENE.md) | Retry: spin loop, sleep finale, jitter, ctx | P1 | — | **DONE** |
-| [RA-09](09-GLOBAL-STATE-RACES.md) | Stato globale mutabile e race (`sync.Once`, `logSink`, registry, cache) | P1 | — | **DONE** — font, logSink, registry Ollama, clock seam e matcher atomici; cache VidRush già LRU thread-safe |
-| [RA-10](10-OVERLAYSTATUS-WRITE-LOCK.md) | `overlaystatus`: mutex globale su I/O disco | P1 | — | **DONE** |
-| [RA-11](11-CAPABILITY-PLATFORM-CYCLES.md) | Cicli `capabilities ↔ platform` e fan-out | P1 | RA-01 | **DONE** — coppie 19→18, `system ↔ httpserver` risolta, percheck attivo; fan-out wiring 217 |
-| [RA-12](12-SCRIPTS-SCC-SPLIT.md) | SCC di `scripts`: split contract-first di `GenerateRequest/Result` | P1 | RA-02 | **CLOSED (SUPERSEDED 2026-11-24)** — root 63 file, SCC ≤63; audio migrato, il residuo generation dei campi piatti è in BON-01 §Riapertura |
-| [RA-13](13-SQL-IN-CAPABILITIES.md) | SQL/DDL dentro le capability (I/O binder) | P1 | — | **DONE** — tre adapter in `platform`, migrazioni 015/016, percheck `capability_sql_ban` con inventario 21 file |
-| [RA-14](14-PORT-BYPASS-DB.md) | Port bypass `interface{ DB() *sql.DB }` | P1 | — | **DONE** — porta `EngineHandle`, SQL media in `platform/postgres/media`, percheck `capability_db_bypass` |
-| [RA-15](15-WIRING-BUSINESS-LOGIC.md) | Logica media dentro `app/wiring` | P1 | RA-02 | **DONE** — pipeline in `platform/media/finaljob`, contratti kernel, wiring 66 file, gate `os/exec` |
-| [RA-16](16-UNTYPED-FINALJOB-BUS.md) | Bus `map[string]any` e ri-serializzazioni del final job | P1 | RA-12 | **DONE** — builder 92→3, fasi ≤30, porte/wire tipizzati, golden round-trip |
-| [RA-17](17-PRIMITIVE-OBSESSION.md) | Primitive obsession e parametri opachi | P2 | RA-19 | **DONE** — bundle `overlayPlanImageOptions`, 0 `...bool`, tipi valore in kernel |
-| [RA-18](18-GOD-FUNCTIONS.md) | Sei funzioni oltre soglia di complessità | P1 | — | **DONE** — `materialize` 107→13, `semanticBundles` 93→8; `buildFinalJobPayloads` 92 tracciato in RA-16 |
-| [RA-19](19-DUPLICATION-SSOT.md) | Duplicazioni e deriva semantica (validatori, mirror, env) | P2 | — | **DONE** — tutti i sei punti chiusi (grid, mirror, cache L1/L2, parser/URL Drive, helper SHA/colore/lingua, env store) |
-| [RA-20](20-REGEXP-PRECOMPILE.md) | `regexp.MustCompile` a runtime | P2 | — | **DONE** — 11 siti a package-level |
-| [RA-21](21-QUADRATIC-LOOPS.md) | Loop quadratici e allocazioni nascoste | P2 | — | **DONE** — nessuna misura bench, solo complessità |
-| [RA-22](22-UNBOUNDED-STATE-IO.md) | Stati illimitati e I/O senza limiti | P2 | — | **DONE** |
-| [RA-23](23-GOVERNANCE-DRIFT.md) | Deriva di governance e artefatti locali | P2 | — | **DONE** — baseline vuota + gate sulle deadline |
+| [RA-01](archive/01-PLATFORM-PORT-BOUNDARY.md) | Port boundary: contratti semantici fuori da `capabilities/scripts` | P0 | — | **DONE (verificato)** — import dal kernel, 0 violazioni; da committare |
+| [RA-02](archive/02-HOTSPOT-CAPS.md) | Hotspot caps: `wiring` 72→≤70, `scripts` 146→≤141 | P0 | — | **DONE** — 70/140, `scripts` ratchetato a 140; da committare |
+| [RA-03](archive/03-DEADCODE-BUDGET.md) | Budget dead code (guard ≤292) | P0 | — | **DONE** — `deadcode -test=false` = **229**; guard ratchettato a ≤229, oracoli in allowlist |
+| [RA-04](archive/04-DEFER-IN-LOOP-VIDRUSH.md) | `defer` in loop: lock discovery trattenuti | P0 | — | **DONE** |
+| [RA-05](archive/05-REMOTE-ARTIFACT-FAIL-CLOSED.md) | Artifact remoto: fail-closed provato + timeout HTTP | P0 | — | **DONE** |
+| [RA-06](archive/06-RUNNER-ERROR-PROPAGATION.md) | Runner/voiceover: errori inghiottiti e stato "completed" falso | P0 | — | **DONE** — §1.1/§1.2/§1.3 chiusi; commit fallito → orphan cleanup provato |
+| [RA-07](archive/07-OUTBOX-FALSE-SUCCESS.md) | Outbox: successo su dipendenze nil e retry infinito su validazione | P1 | — | **DONE** — voiceover, delivery e `index_delete` chiusi |
+| [RA-08](archive/08-RETRY-HYGIENE.md) | Retry: spin loop, sleep finale, jitter, ctx | P1 | — | **DONE** |
+| [RA-09](archive/09-GLOBAL-STATE-RACES.md) | Stato globale mutabile e race (`sync.Once`, `logSink`, registry, cache) | P1 | — | **DONE** — font, logSink, registry Ollama, clock seam e matcher atomici; cache VidRush già LRU thread-safe |
+| [RA-10](archive/10-OVERLAYSTATUS-WRITE-LOCK.md) | `overlaystatus`: mutex globale su I/O disco | P1 | — | **DONE** |
+| [RA-11](archive/11-CAPABILITY-PLATFORM-CYCLES.md) | Cicli `capabilities ↔ platform` e fan-out | P1 | RA-01 | **DONE** — coppie 19→18, `system ↔ httpserver` risolta, percheck attivo; fan-out wiring 217 |
+| [RA-12](archive/12-SCRIPTS-SCC-SPLIT.md) | SCC di `scripts`: split contract-first di `GenerateRequest/Result` | P1 | RA-02 | **CLOSED (SUPERSEDED 2026-11-24)** — root 63 file, SCC ≤63; audio migrato, il residuo generation dei campi piatti è in BON-01 §Riapertura |
+| [RA-13](archive/13-SQL-IN-CAPABILITIES.md) | SQL/DDL dentro le capability (I/O binder) | P1 | — | **DONE** — tre adapter in `platform`, migrazioni 015/016, percheck `capability_sql_ban` con inventario 21 file |
+| [RA-14](archive/14-PORT-BYPASS-DB.md) | Port bypass `interface{ DB() *sql.DB }` | P1 | — | **DONE** — porta `EngineHandle`, SQL media in `platform/postgres/media`, percheck `capability_db_bypass` |
+| [RA-15](archive/15-WIRING-BUSINESS-LOGIC.md) | Logica media dentro `app/wiring` | P1 | RA-02 | **DONE** — pipeline in `platform/media/finaljob`, contratti kernel, wiring 66 file, gate `os/exec` |
+| [RA-16](archive/16-UNTYPED-FINALJOB-BUS.md) | Bus `map[string]any` e ri-serializzazioni del final job | P1 | RA-12 | **DONE** — builder 92→3, fasi ≤30, porte/wire tipizzati, golden round-trip |
+| [RA-17](archive/17-PRIMITIVE-OBSESSION.md) | Primitive obsession e parametri opachi | P2 | RA-19 | **DONE** — bundle `overlayPlanImageOptions`, 0 `...bool`, tipi valore in kernel |
+| [RA-18](archive/18-GOD-FUNCTIONS.md) | Sei funzioni oltre soglia di complessità | P1 | — | **DONE** — `materialize` 107→13, `semanticBundles` 93→8; `buildFinalJobPayloads` 92 tracciato in RA-16 |
+| [RA-19](archive/19-DUPLICATION-SSOT.md) | Duplicazioni e deriva semantica (validatori, mirror, env) | P2 | — | **DONE** — tutti i sei punti chiusi (grid, mirror, cache L1/L2, parser/URL Drive, helper SHA/colore/lingua, env store) |
+| [RA-20](archive/20-REGEXP-PRECOMPILE.md) | `regexp.MustCompile` a runtime | P2 | — | **DONE** — 11 siti a package-level |
+| [RA-21](archive/21-QUADRATIC-LOOPS.md) | Loop quadratici e allocazioni nascoste | P2 | — | **DONE** — nessuna misura bench, solo complessità |
+| [RA-22](archive/22-UNBOUNDED-STATE-IO.md) | Stati illimitati e I/O senza limiti | P2 | — | **DONE** |
+| [RA-23](archive/23-GOVERNANCE-DRIFT.md) | Deriva di governance e artefatti locali | P2 | — | **DONE** — baseline vuota + gate sulle deadline |
 
 ## 5. Ordine di esecuzione
 

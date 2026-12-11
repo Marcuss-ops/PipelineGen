@@ -1,5 +1,10 @@
 # Fixed intro: typewriter motion rejects long display text
 
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-10) — l'hook intro sceglie una motion `long_phrase` per testi ≥ 6 parole.
+**Evidenza:** `go test ./internal/capabilities/scripts/overlayplan/ -run TestAppendFixedIntroHookUsesLongPhraseMotionForLongDisplayText -count=1` → 1 PASS.
+
 **Type:** rendering reliability  
 **Observed:** 2026-12-02  
 **Job:** `job_1796220308320840602_06ab9d6c`

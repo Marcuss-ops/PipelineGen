@@ -1,6 +1,10 @@
 # Fixed-media clip window exceeds the certified source duration
 
-**Status:** OPEN — mitigated in the v6 payload; runtime validation still needed (root cause & piano strutturale completo in [`structural-fixes-2026-12-03/05-FIXED-MEDIA-PLAYBACK-DURATION-AND-PREFLIGHT.md`](structural-fixes-2026-12-03/05-FIXED-MEDIA-PLAYBACK-DURATION-AND-PREFLIGHT.md))
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-10) — sentinel `SourceOutMS=0` e preflight del trim esplicito.
+**Evidenza:** `go test ./internal/capabilities/scripts/ -run 'FixedMediaUnprovenanced|ApplySegmentNoVoiceoverScenesDefers'` → 2 PASS; `go test ./internal/app/modules/media/ -run TestPreflightRejectsOutOfRangeNoVoiceoverSegmentDuration` → PASS. Residuo dichiarato: rerun live senza il workaround `duration_ms: 49002`.
+
 **Priority:** P1
 **Area:** Script generation preflight, fixed-media clip audio
 **Observed:** 2026-12-03

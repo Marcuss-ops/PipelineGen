@@ -1,5 +1,10 @@
 # Italian narration voice selection was changed against the user's preference
 
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-02) — voce Remy ripristinata per `it`; r6 ha 21 voiceover `language=it`.
+**Evidenza:** `go test ./internal/platform/config/ -run MultilingualVoice -count=1` → 1 PASS; r6: 21 voiceover `generated`, voce `fr-FR-RemyMultilingualNeural`, master 39:46.
+
 **Type:** audio localization / configuration defect  
 **Observed:** 2026-12-02  
 **Affected renders:** Gratteri longform, revisions r4–r5  

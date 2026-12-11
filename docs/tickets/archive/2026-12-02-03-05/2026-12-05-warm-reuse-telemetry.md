@@ -1,6 +1,10 @@
 # Warm reuse is invisible in cache telemetry: `MISS` on every scene and an inflated upload counter
 
-**Status:** RESOLVED  
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-05) — `HIT_CATALOG` e contatore upload solo per pubblicazioni nuove.
+**Evidenza:** `go test ./internal/capabilities/scripts/vidrush/ -run TestVidRushMaterializationCountsOnlyNewDrivePublications` → PASS; runtime RT004 PASS (shared=11/11, new=0, uploads=0).
+
 **Priority:** P2  
 **Area:** Image cache telemetry, RT-004 certification, regression gate  
 **Reproduced:** 2026-12-05, RT-001 warm runs  

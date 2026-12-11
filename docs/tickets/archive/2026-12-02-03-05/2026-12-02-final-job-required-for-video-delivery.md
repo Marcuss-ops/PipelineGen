@@ -1,5 +1,10 @@
 # Make final video delivery explicit in script generation
 
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-10) — preflight e risultato distinguono scene-only da final video.
+**Evidenza:** `go test ./internal/capabilities/jobs/ ./internal/capabilities/script/ -run 'ExtractDeliveryVisibility|GenerateResponse_DeliveryVisibility' -count=1` → 14 PASS, 0 FAIL.
+
 **Type:** API and operator workflow  
 **Observed:** 2026-12-02  
 **Job:** `job_1796221772340512500_6ca9b0cd`

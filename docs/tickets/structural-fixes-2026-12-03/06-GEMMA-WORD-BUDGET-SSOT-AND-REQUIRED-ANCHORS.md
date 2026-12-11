@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-03
 **Priorità:** **P1** — garantisce il rispetto deterministico dei limiti di parole e dei fatti chiave prima del TTS
-**Stato:** IMPLEMENTATO — bounds hard, repair bidirezionale e required facts coperti da test (vedi [09-IMPLEMENTATION-STATUS-2026-12-03.md](./09-IMPLEMENTATION-STATUS-2026-12-03.md)) *(analisi strutturale e piano di risoluzione unificati per [`../2026-12-03-gemma-clip-intro-word-limit.md`](../2026-12-03-gemma-clip-intro-word-limit.md) e [`../2026-12-03-gemma-epilogue-minimum-word-limit.md`](../2026-12-03-gemma-epilogue-minimum-word-limit.md))*
+**Stato:** IMPLEMENTATO — bounds hard, repair bidirezionale e required facts coperti da test (vedi [09-IMPLEMENTATION-STATUS-2026-12-03.md](./09-IMPLEMENTATION-STATUS-2026-12-03.md)) *(analisi strutturale e piano di risoluzione unificati per [`../2026-12-03-gemma-clip-intro-word-limit.md`](../archive/2026-12-02-03-05/2026-12-03-gemma-clip-intro-word-limit.md) e [`../2026-12-03-gemma-epilogue-minimum-word-limit.md`](../archive/2026-12-02-03-05/2026-12-03-gemma-epilogue-minimum-word-limit.md))*
 **Repository coinvolti:** `refactored/` (PipelineGen)
 **Job affetto:** `job_1796308028117439827_e657ec50` (`v6`)
 

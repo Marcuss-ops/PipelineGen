@@ -1,6 +1,8 @@
 # Entity-image verification accepts group photos, sibling photos and text-heavy thumbnails
 
-**Status:** DEFERRED — runtime policy: no VLM in the serving path  
+**Stato:** DEFERRED (2026-12-05) — VLM fuori dal serving path per decisione operativa; rischio residuo accettato.
+**Evidenza:** decisione e residuo nel §“Decision (2026-12-05)”; richiede un valutatore offline, non un modello in `script.generate`.
+
 **Priority:** P0  
 **Area:** Entity image semantic/visual verification (RT-005/RT-006)  
 **Reproduced:** 2026-12-05, RT-001 contact-sheet review  

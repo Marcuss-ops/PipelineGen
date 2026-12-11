@@ -1,5 +1,10 @@
 # Locally built semantic engine did not match BrainRust HEAD
 
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-10) — il deploy rifiuta un manifest Rust stantio e offre `--refresh-rust`.
+**Evidenza:** `scripts/deploy/pipelinegen_deploy.sh` righe 34, 77, 87; `bash -n scripts/deploy/pipelinegen_deploy.sh` → exit 0.
+
 **Type:** build and deployment reliability  
 **Observed:** 2026-12-02
 

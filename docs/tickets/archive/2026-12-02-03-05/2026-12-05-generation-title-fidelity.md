@@ -1,6 +1,10 @@
 # Generation drops a proper title from the source brief ("Per tutta la vita" → "la vita")
 
-**Status:** RESOLVED  
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-05) — titoli propri preservati e check `RT001-TITLE`.
+**Evidenza:** runtime `RT001-TITLE` PASS, 11/11 titoli preservati (già nel ticket).
+
 **Priority:** P2  
 **Area:** Script generation prompt / narrative fidelity (RT-001 quality)  
 **Reproduced:** 2026-12-05, RT-001 certification run  

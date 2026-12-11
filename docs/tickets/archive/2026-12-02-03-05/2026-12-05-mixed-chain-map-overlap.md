@@ -1,6 +1,10 @@
 # Mixed chain window overlaps a map card and fails the whole job at COMPILING_AUDIO
 
-**Status:** RESOLVED  
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-05) — catene e mappe non si sovrappongono più nel planner/validator.
+**Evidenza:** `cargo test -p overlay-compiler --lib cumulative_chain --offline` → 5 PASS, 0 FAIL.
+
 **Priority:** P0  
 **Area:** Overlay plan compilation, BrainRust editorial plan v2, map/chain timing  
 **Reproduced:** 2026-12-05, RT-001 runtime certification (second fresh run)  

@@ -211,3 +211,11 @@ Solo a fix distribuito:
 - Scheduler/handoff: [24](24-overlap-cooldown-ready-wake.md).
 - Cancellazione remote job: [incidente 03](../incident-2026-12-10/03-remote-final-job-cancelled-asset.md).
 - Correzione IP Master: [`../audit-lean-20261207/15-verifica-master51-remoto.md`](../audit-lean-20261207/15-verifica-master51-remoto.md).
+
+## Riverifica 2026-12-10 20:45 UTC
+
+- `51.91.11.36:22` e `57.129.132.133:22` rispondono (TCP aperto).
+- `ssh -o BatchMode=yes pierone@51.91.11.36 true` → `Permission denied (publickey,password)`; `~/.ssh` non contiene chiavi.
+- Lo scope M2M `social.channels.read` **non è più** il blocco:
+  `GET /api/v1/social/channels?workspace_id=5&platform=youtube` → HTTP 200 con
+  canali reali. Resta solo l'accesso SSH per deploy/log del Worker 57.

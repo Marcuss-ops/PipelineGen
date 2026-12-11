@@ -1,5 +1,7 @@
 # Refactor P0 — wave del 2026-11-26
 
+> **ARCHIVIATO 2026-12-10** — wave chiusa: i ticket sono in [`archive/`](archive/). Restano come prova storica e non contano come lavoro aperto.
+
 **Data:** 2026-11-26
 **Base audit:** `refactored` @ `81dc06bca` (working tree pulito)
 **Verifica finale:** `refactored` @ `cd43abdb7` (working tree P0 + modifiche esterne non tracciate)
@@ -55,15 +57,15 @@ riconciliazione e la classificazione sono nel ticket 08.
 
 | ID | Area | Priorità | Stato |
 | --- | --- | --- | --- |
-| [P0-01](01-LOCALIZED-RENDER-FAIL-FAST.md) | Render localizzato: no-op nil → errore tipizzato + preflight | P0 | **DONE** |
-| [P0-02](02-QUEUE-ENQUEUE-COMPLEXITY.md) | `queue.Enqueue` cyclo 73 → helper nominati | P0 | **DONE** |
-| [P0-03](03-MAP-CAMERA-VALIDATION-COMPLEXITY.md) | `MapOverlay` camera validation 77/58 → validator | P0 | **DONE** |
-| [P0-04](04-CYCLO-RATCHET.md) | Ratchet cyclo eseguibile con baseline | P0 | **DONE** |
-| [P1-09](09-ARCHCHECK-HARD-GATE-RESIDUAL.md) | Archcheck: budget `scripts` + `kernel/jsonwire` | P1 | **DONE** |
-| [P1-05](05-CAPABILITY-PLATFORM-RESIDUAL.md) | Archi capability→platform: 157→146, coppie 18→17 | P1 | **DONE** |
-| [P2-06](06-DUPLICATION-RESIDUAL.md) | 28 → 20 gruppi clone cross-file, owner condivisi | P2 | **DONE** |
-| [P2-07](07-ALLOCATION-PROFILING.md) | Allocazioni nei loop: misura assente | P2 | **DONE (misura)** |
-| [P2-08](08-DEADCODE-ROOT-RECONCILIATION.md) | 267/216/219: riconciliare i root set, classificare e ritirare | P2 | **DONE** |
+| [P0-01](archive/01-LOCALIZED-RENDER-FAIL-FAST.md) | Render localizzato: no-op nil → errore tipizzato + preflight | P0 | **DONE** |
+| [P0-02](archive/02-QUEUE-ENQUEUE-COMPLEXITY.md) | `queue.Enqueue` cyclo 73 → helper nominati | P0 | **DONE** |
+| [P0-03](archive/03-MAP-CAMERA-VALIDATION-COMPLEXITY.md) | `MapOverlay` camera validation 77/58 → validator | P0 | **DONE** |
+| [P0-04](archive/04-CYCLO-RATCHET.md) | Ratchet cyclo eseguibile con baseline | P0 | **DONE** |
+| [P1-09](archive/09-ARCHCHECK-HARD-GATE-RESIDUAL.md) | Archcheck: budget `scripts` + `kernel/jsonwire` | P1 | **DONE** |
+| [P1-05](archive/05-CAPABILITY-PLATFORM-RESIDUAL.md) | Archi capability→platform: 157→146, coppie 18→17 | P1 | **DONE** |
+| [P2-06](archive/06-DUPLICATION-RESIDUAL.md) | 28 → 20 gruppi clone cross-file, owner condivisi | P2 | **DONE** |
+| [P2-07](archive/07-ALLOCATION-PROFILING.md) | Allocazioni nei loop: misura assente | P2 | **DONE (misura)** |
+| [P2-08](archive/08-DEADCODE-ROOT-RECONCILIATION.md) | 267/216/219: riconciliare i root set, classificare e ritirare | P2 | **DONE** |
 
 ## 4. Check comuni di chiusura
 

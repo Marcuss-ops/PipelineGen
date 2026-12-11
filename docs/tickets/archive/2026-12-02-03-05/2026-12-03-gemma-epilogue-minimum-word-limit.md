@@ -1,6 +1,10 @@
 # Gemma returns an epilogue below its minimum word count
 
-**Status:** OPEN (root cause `-40%` floor override & piano strutturale completo in [`structural-fixes-2026-12-03/06-GEMMA-WORD-BUDGET-SSOT-AND-REQUIRED-ANCHORS.md`](structural-fixes-2026-12-03/06-GEMMA-WORD-BUDGET-SSOT-AND-REQUIRED-ANCHORS.md))
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-10) — minimo esplicito hard e `required_facts` verificati pre-TTS.
+**Evidenza:** `go test ./internal/capabilities/scripts/usecase/gencore/ -run 'Epilogue|RequiredFacts' -count=1` → PASS; `TestValidateSegmentTexts_EpilogueExplicitMinimumIsHard`, `TestValidateSegmentTexts_RequiredFactsMustAppear`.
+
 **Priority:** P2
 **Area:** Gemma scene-text generation and word-budget validation
 **Observed:** 2026-12-03

@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-03
 **Priorità:** **P1** — evita fallimenti tardivi in `COMPILING_AUDIO` dopo generazione, TTS e render già completati
-**Stato:** IMPLEMENTATO — test locali verdi (sentinel + preflight trim) (vedi [09-IMPLEMENTATION-STATUS-2026-12-03.md](./09-IMPLEMENTATION-STATUS-2026-12-03.md)) *(analisi strutturale e piano di risoluzione completi per [`../2026-12-03-gratteri-v6-fixed-clip-duration-window.md`](../2026-12-03-gratteri-v6-fixed-clip-duration-window.md))*
+**Stato:** IMPLEMENTATO — test locali verdi (sentinel + preflight trim) (vedi [09-IMPLEMENTATION-STATUS-2026-12-03.md](./09-IMPLEMENTATION-STATUS-2026-12-03.md)) *(analisi strutturale e piano di risoluzione completi per [`../2026-12-03-gratteri-v6-fixed-clip-duration-window.md`](../archive/2026-12-02-03-05/2026-12-03-gratteri-v6-fixed-clip-duration-window.md))*
 **Repository coinvolti:** `refactored/` (PipelineGen)
 **Job affetti:** `job_1796307352016719641_2f67df59` (`v5`, fallito); workaround applicato in `v6` (`job_1796308028117439827_e657ec50`)
 

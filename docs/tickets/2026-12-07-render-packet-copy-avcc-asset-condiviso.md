@@ -4,7 +4,7 @@
 **Priorità:** P0 — nessun MP4 consegnato per il video Albano e per ogni long-form con intro + corpo stock
 **Area:** renderer remoto `video.assemble.copy.v1` (`staging_copy_inputs`) + materializzazione asset del Master
 **Stato:** APERTO
-**Ticket collegati:** [05 — avcC canonico](audit-lean-20261207/05-avcc-profilo-canonico-unico.md), [03 — failure non persistita](audit-lean-180-20261207/03-run-duplicati-e-failure-non-persistita.md), decisione Master [STOCK-POOL-MASTER-FIX-2026-11-16](../../../docs/stato/STOCK-POOL-MASTER-FIX-2026-11-16.md), [profilo video canonico](../../operations/canonical-video-profile.md)
+**Ticket collegati:** [05 — avcC canonico](audit-lean-20261207/05-avcc-profilo-canonico-unico.md), [03 — failure non persistita](audit-lean-180-20261207/03-run-duplicati-e-failure-non-persistita.md), decisione Master [STOCK-POOL-MASTER-FIX-2026-11-16](../../../docs/stato/STOCK-POOL-MASTER-FIX-2026-11-16.md), [profilo video canonico](../operations/canonical-video-profile.md)
 
 ## Riassunto per l'operatore
 

@@ -6,8 +6,11 @@
 (`asset_preparation`), Producer (`settleFinalJob`, retry)
 **Stato:** **DIAGNOSI COMPLETA; FIX BLOCCATO** dall'accesso SSH a Master 51 /
 Worker 57 (ticket [34](../perf-audit-20261210/34-master51-worker57-deploy-ssh.md)).
-Il retry `job_1796930241306232240_b41784ce` è già fallito con il secondo
-`CANCELLED`; fix Master/Producer da applicare.
+Il retry `job_1796930241306232240_b41784ce` è fallito con il secondo
+`CANCELLED`; il **terzo** tentativo `job_1796932988259249537_c26646cc` è stato
+cancellato a `PUBLISHING_DOCUMENTS` con un asset già in cache. Le 8 clip intro
+non assembly-ready sono state ri-indicizzate e il preflight ora è verde; resta
+il fix Master/Producer della cancellazione.
 
 ## Evidenza
 
@@ -114,6 +117,49 @@ L'asset è **diverso** dal primo job e non è mai stato marcato `FAILED`:
 la cancellazione arriva mentre il worker sta ancora scaricando. Questo
 esclude un singolo asset corrotto e sposta la causa sulla sessione/lease
 del Worker 57 o su una cancellazione esplicita.
+
+## Terzo tentativo (20:03–20:17): cancel dopo il render, asset in cache
+
+Il retry `job_1796932988259249537_c26646cc` (correlation
+`belen-stefano-storia-completa-reconcile20`, run
+`run_f7bd6aa1-9163-45a9-8c32-f635785d11ee`) ha generato il remote job
+`job_e352263fcc232064`, cancellato **dopo** il render:
+
+| Campo | Valore |
+|---|---|
+| Creato | `2026-12-10T20:09:58Z` |
+| Lease Worker 57 | `2026-12-10T20:10:15Z` |
+| Finalizzato | `2026-12-10T20:10:18.048175717Z` |
+| Stato | `CANCELLED`, `dispatch_status=job_cancelled`, `error=""` |
+| `completed_at` | `null` |
+| Asset | `ced00d7497d6de01e5a9db2880c1dc6734af6813d57c3172341ad2335f4f3eff` |
+| Sorgente | `objectstore`, 839.791 byte, **`cache_hit=true`**, `download_ms=0` |
+| Asset state | `DOWNLOADING`, `assets_ready=0`, `assets_failed=0` |
+| Worker timing | `wall_clock_ms=498.7`, `render=490 ms`, `finalize=null` |
+| Producer | `FAILED` a `PUBLISHING_DOCUMENTS`, `PUBLISHING_DOCUMENTS_FAILED` |
+
+Questo terzo caso esclude definitivamente un asset corrotto o un download
+lento: l'asset era già in cache (`cache_hit=true`, zero byte di rete), il
+worker ha renderizzato in 490 ms e il job è stato cancellato prima di
+`finalize`, con `error` vuoto e `completed_at=null`. La cancellazione colpisce
+quindi la sessione/lease del Worker 57 o un cancel esplicito, non la
+preparazione dell'asset; colpisce inoltre **fasi diverse**
+(`asset_preparation`, `PUBLISHING_DOCUMENTS`), quindi non è un singolo stage.
+
+### Riparazione dati già eseguita
+
+Le 8 clip intro del payload erano rifiutate dal preflight con
+`timestamp iniziale video non misurato`. Sono state ri-indicizzate in place con
+il catalogo Postgres e il Drive reali:
+
+```bash
+admin index-drive-clip --asset-id <drive-file-id>
+```
+
+Tutte e 8 hanno risposto `Drive clip indexed` con `first_keyframe=true`,
+`gop_aligned=true`, `closed_gop=true`, `extradata=7201ce80…`. Il preflight
+dello stesso payload ora restituisce `ok:true` (solo warning editoriali) e il
+canary `job_1796934857901103142_11a0685f` è stato inviato alle 20:34 UTC.
 
 ## Blocco operativo
 
@@ -246,5 +292,7 @@ secondo la procedura del ticket
   (`settleFinalJob`, `failRunWithRetry`).
 - Master: `internal/handlers/server/pipeline/job_cancel.go`.
 - Evidenza live: `job_1796926146287952447_0021e023`,
-  `job_9837d78746558c1a`, `job_1796930241306232240_b41784ce`.
+  `job_9837d78746558c1a`, `job_1796930241306232240_b41784ce`,
+  `job_1796932988259249537_c26646cc` / `job_e352263fcc232064`,
+  canary `job_1796934857901103142_11a0685f`.
 - Asset: `ef69d30a8349970519fdf1f81bf1c5a50ea73511f2fb73f73e68b7644a0aab30`.

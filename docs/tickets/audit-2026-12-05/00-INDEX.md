@@ -1,5 +1,7 @@
 # Audit tecnico read-only — wave del 2026-12-05
 
+> **ARCHIVIATO 2026-12-10** — wave chiusa: i ticket sono in [`archive/`](archive/). Restano come prova storica e non contano come lavoro aperto.
+
 **Data:** 2026-12-05
 **Base:** `main` @ `7ea0cb45e527a9bf1a43ae231b97be7841b4d91a` + albero di lavoro con 63 file modificati e 32 non tracciati (snapshot dell'audit).
 **Natura:** audit **read-only**. La wave di audit non ha modificato file di produzione; ha prodotto solo i ticket sotto `docs/tickets/audit-2026-12-05/`. I ticket sono stati **chiusi il 2026-12-05** in una wave successiva: ogni ticket porta in fondo la sezione `## Esito` con il criterio di verifica realmente eseguito.
@@ -24,22 +26,22 @@
 
 | # | Pri | Titolo | Area | Stato |
 |---|---|---|---|---|
-| 01 | **P1** | [Un file Go non tracciato in `ops/` rende `go build ./...` non eseguibile nel worktree e disattiva la guardia dead-code](01-ops-unbuildable-file-breaks-repo-tooling.md) | dead code / governance | CLOSED |
-| 02 | **P0** | [`percheck_metadata_key_registry` protegge un whitelist fantasma (`["X"]`) e il registry non ha funzioni](02-metadata-key-registry-ghost-whitelist.md) | SSOT / governance | CLOSED |
-| 03 | **P1** | [Ratchet dead-code regredito: 230 > 214 (guardia non misurabile nel worktree)](03-deadcode-ratchet-regression.md) | dead code | CLOSED |
-| 04 | **P1** | [Budget ciclomatico rosso: 5 regressioni](04-cyclo-budget-red.md) | complessità | CLOSED |
-| 05 | **P1** | [Gate archcheck rosso su due budget di package](05-archcheck-package-budgets-red.md) | governance | CLOSED |
-| 06 | **P1** | [`jobs.new_jobs_paused` accettato e mai letto: la pausa operativa è un no-op](06-new-jobs-paused-no-consumer.md) | contratti | CLOSED |
-| 07 | **P1** | [`features.drive_enabled` (default `false`) non ha consumer](07-drive-enabled-flag-dead.md) | contratti | CLOSED |
-| 08 | **P1** | [`security.webhook_secret` validato al boot ma nessun receiver lo legge](08-webhook-secret-never-read.md) | contratti / sicurezza | CLOSED |
-| 09 | **P1** | [Estrazione Drive file ID duplicata con regex bare in path distruttivi](09-drive-file-id-semantic-drift.md) | utility / duplicazione semantica | CLOSED |
-| 10 | **P1** | [Nove implementazioni locali di hash file/SHA-256 fuori da `kernel/digest`](10-file-hash-duplication.md) | utility / SSOT | CLOSED |
-| 11 | **P2** | [Il sidecar di staging confronta `SizeBytes` del payload con la lunghezza del JSON](11-stager-meta-size-check-wrong.md) | error handling / dead logic | CLOSED |
-| 12 | **P2** | [`legacyTaxonomy` accetta `filename` e lo scarta (`_ = filename`)](12-legacy-taxonomy-dead-parameter.md) | dead code | CLOSED |
-| 13 | **P2** | [Nomi dei provider immagini come literal fuori dalla tassonomia canonica](13-image-provider-literals.md) | literal di identità | CLOSED |
-| 14 | **P2** | [Digest overlay: round-trip JSON generico per item, misurato sul payload build](14-overlay-digest-json-roundtrip.md) | hot path / allocazioni | CLOSED |
-| 15 | **P2** | [`delivery_replay_window_seconds` validato ma non applicato](15-delivery-replay-window-unenforced.md) | contratti | CLOSED |
-| 16 | **P3** | [Residui puntuali di codice morto (`containsMetaCommentary`, sort scartato)](16-micro-dead-code-residue.md) | dead code | CLOSED |
+| 01 | **P1** | [Un file Go non tracciato in `ops/` rende `go build ./...` non eseguibile nel worktree e disattiva la guardia dead-code](archive/01-ops-unbuildable-file-breaks-repo-tooling.md) | dead code / governance | CLOSED |
+| 02 | **P0** | [`percheck_metadata_key_registry` protegge un whitelist fantasma (`["X"]`) e il registry non ha funzioni](archive/02-metadata-key-registry-ghost-whitelist.md) | SSOT / governance | CLOSED |
+| 03 | **P1** | [Ratchet dead-code regredito: 230 > 214 (guardia non misurabile nel worktree)](archive/03-deadcode-ratchet-regression.md) | dead code | CLOSED |
+| 04 | **P1** | [Budget ciclomatico rosso: 5 regressioni](archive/04-cyclo-budget-red.md) | complessità | CLOSED |
+| 05 | **P1** | [Gate archcheck rosso su due budget di package](archive/05-archcheck-package-budgets-red.md) | governance | CLOSED |
+| 06 | **P1** | [`jobs.new_jobs_paused` accettato e mai letto: la pausa operativa è un no-op](archive/06-new-jobs-paused-no-consumer.md) | contratti | CLOSED |
+| 07 | **P1** | [`features.drive_enabled` (default `false`) non ha consumer](archive/07-drive-enabled-flag-dead.md) | contratti | CLOSED |
+| 08 | **P1** | [`security.webhook_secret` validato al boot ma nessun receiver lo legge](archive/08-webhook-secret-never-read.md) | contratti / sicurezza | CLOSED |
+| 09 | **P1** | [Estrazione Drive file ID duplicata con regex bare in path distruttivi](archive/09-drive-file-id-semantic-drift.md) | utility / duplicazione semantica | CLOSED |
+| 10 | **P1** | [Nove implementazioni locali di hash file/SHA-256 fuori da `kernel/digest`](archive/10-file-hash-duplication.md) | utility / SSOT | CLOSED |
+| 11 | **P2** | [Il sidecar di staging confronta `SizeBytes` del payload con la lunghezza del JSON](archive/11-stager-meta-size-check-wrong.md) | error handling / dead logic | CLOSED |
+| 12 | **P2** | [`legacyTaxonomy` accetta `filename` e lo scarta (`_ = filename`)](archive/12-legacy-taxonomy-dead-parameter.md) | dead code | CLOSED |
+| 13 | **P2** | [Nomi dei provider immagini come literal fuori dalla tassonomia canonica](archive/13-image-provider-literals.md) | literal di identità | CLOSED |
+| 14 | **P2** | [Digest overlay: round-trip JSON generico per item, misurato sul payload build](archive/14-overlay-digest-json-roundtrip.md) | hot path / allocazioni | CLOSED |
+| 15 | **P2** | [`delivery_replay_window_seconds` validato ma non applicato](archive/15-delivery-replay-window-unenforced.md) | contratti | CLOSED |
+| 16 | **P3** | [Residui puntuali di codice morto (`containsMetaCommentary`, sort scartato)](archive/16-micro-dead-code-residue.md) | dead code | CLOSED |
 
 ## Stato: chiuso
 

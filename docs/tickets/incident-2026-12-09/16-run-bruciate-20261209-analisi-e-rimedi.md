@@ -1525,3 +1525,37 @@ che richiedono il Master 51 / worker 57 o un replay reale con LLM:
 preflight HTTP su v2/v3/v8/v9d, 3 longform concorrenti con wall e lease, SHA dei
 tool dopo un deploy reale, 89/90 cache hit su v7, e la lista 1–7 qui sopra con
 gli output allegati.
+
+### 15.2 Prove HTTP eseguite il 2026-12-10 (Producer `cf26d5618`)
+
+Comando comune:
+
+```bash
+VELOX_PREFLIGHT_ONLY=1 scripts/submit-and-poll.sh <payload> garlasco <key> 60 --allow-server-revision
+```
+
+| Payload | Exit | Output verificato |
+|---|---:|---|
+| `garlasco-ris-longform-20261209-v3.generate.json` | 1 | **6× `SCENE_WITHOUT_VISUAL_SOURCE`**, 2× `EFFECT_NEARLY_INVISIBLE` |
+| `garlasco-ris-longform-20261209-v8.generate.json` | 1 | **2× `CLIP_DURATION_MISMATCH`** |
+| `garlasco-saviano-longform-v9d.generate.json` | 1 | rifiutato prima del mismatch: asset YouTube non assembly-ready (`timestamp iniziale video non misurato`) |
+| `garlasco-ris-longform-20261209-v2.generate.json` | 1 | rifiutato prima del predicato sottotitoli: 6× `SCENE_WITHOUT_VISUAL_SOURCE`, 2× `EFFECT_NEARLY_INVISIBLE`; nessun `SOURCE_SUBTITLES_*` |
+
+Prove 1, 2 (parziale: v8) e 7 del §15 hanno quindi l'output HTTP. Le prove 2
+(v9d), 3 (v2), 4 (89/90 cache hit), 5 (3 longform) e 6 (batch `subfolder_name`)
+restano aperte: le prime due richiedono di ri-indicizzare gli asset YouTube
+`yt_*` non assembly-ready; la 4 e la 5 richiedono un replay reale con LLM e la
+lane longform libera; la 6 richiede il payload batch object_store.
+
+**SHA dei tool dopo il deploy (Producer `73329a0e0`, 2026-12-10 20:59 UTC):**
+
+```text
+57bbfaa406726f714e3e3fc7c7660f5743e3b26e1c87802976bb4b9031f27908  bin/pipelinegen
+d19c0b2373ca257e1548aa10e6ab2dced340ee2bacc73521c9d443ad5f585df6  bin/semantic-engine
+0057e6a9f72ebac1f34e2486f9b78023b186b6479e37564bb974cc21a0dcfa54  bin/pipelinegen-muscles
+```
+
+`/health` riporta `git_commit=73329a0e0`, `git_dirty=false`; `/ready` è HTTP
+200. Il canary final job di P0-7 è stato interrotto da un deploy esterno dirty
+e da un cleanup (`context canceled` a `COMPILING_AUDIO`), non dal difetto
+sottotitoli.

@@ -1,5 +1,10 @@
 # Script generation defaults to a slow TTS rate
 
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-10) — default `+0%` SSOT e rate esplicito onorato.
+**Evidenza:** `go test ./internal/kernel/audio/ ./internal/capabilities/script/ -run 'NormalizeTTSRate|ScriptPreflightReportsEffectiveTTSRate' -count=1` → 3 PASS. Residuo dichiarato: rigenerazione/ascolto del render r4 con `1.1x`.
+
 **Type:** voiceover configuration / product default  
 **Observed:** 2026-12-02  
 **Affected render:** Gratteri longform, revision r4  

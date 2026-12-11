@@ -1,5 +1,10 @@
 # Script generation retries regenerate all scenes after a downstream TTS failure
 
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-10) — checkpoint pre-TTS e breaker TTS consapevole del cooldown.
+**Evidenza:** `go test ./internal/capabilities/scripts/ -run TestPreTTSSceneTextSnapshotReusesTextsOnRetry` → PASS; `go test ./internal/app/modules/voiceover/ -run 'ContentErrors|TTSCircuitBreaker|Chunked'` → 3 PASS. Residuo dichiarato: prova E2E “0 chiamate Gemma”.
+
 **Type:** script pipeline retry / checkpointing defect  
 **Observed:** 2026-12-03  
 **Runtime:** PipelineGen `0ec6336d0`  
@@ -31,8 +36,8 @@ TTS failures appear to invalidate successful script work.
   and finally failed on `contesto-02`. Its three attempts regenerated the
   scene set each time and never reached rendering.
 - Related provider and language-gate behavior is tracked in
-  [the Remy Italian/French ticket](2026-12-02-tts-remy-speaks-italian-as-french.md)
-  and [the De Gennaro generation blockers](2026-12-02-de-gennaro-viral-video-generation-blockers.md).
+  [the Remy Italian/French ticket](../../2026-12-02-tts-remy-speaks-italian-as-french.md)
+  and [the De Gennaro generation blockers](../../2026-12-02-de-gennaro-viral-video-generation-blockers.md).
 
 ## Root cause location
 

@@ -1,5 +1,10 @@
 # Longform generation reports little progress during long model stages
 
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-10) — heartbeat con substage, stato, scena completata e retry.
+**Evidenza:** `go test ./internal/capabilities/scripts/ -run StageHeartbeat -count=1` → 3 PASS; campi in `internal/capabilities/scripts/runner_stage_heartbeat.go:78`.
+
 **Type:** job observability / generation latency  
 **Observed:** 2026-12-02  
 **Job:** `job_1796225111209202702_c8b72662`

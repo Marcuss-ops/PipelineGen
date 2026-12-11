@@ -669,8 +669,9 @@ sono verificati.
 
 **Stato del blocco (2026-12-07 12:15Z):** il Master è raggiungibile da questo
 host (`https://veloxmanager.duckdns.org/health` → 200; porta 22 aperta su
-`77.93.152.122`). Il blocco non è la rete: è la credenziale
-(`Permission denied (publickey,password)` su `root@77.93.152.122`). Serve una
+`51.91.11.36`; `77.93.152.122` è il Producer 77 locale). Il blocco non è la
+rete: è la credenziale (`Permission denied (publickey,password)` su
+`root@51.91.11.36`). Serve una
 chiave SSH o un altro accesso con cui copiare il DB.
 
 **Come risolverlo**

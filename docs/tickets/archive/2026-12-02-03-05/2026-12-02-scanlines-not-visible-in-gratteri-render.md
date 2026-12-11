@@ -1,9 +1,13 @@
 # Scanlines were not visible in the Gratteri render
 
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-02) — scanlines visibili in r6.
+**Evidenza:** frame r6 a 10:00 e 22:00 con scanlines visibili; 42/42 render, 0 failure, `planned_overlay_count: 0` (già nel ticket).
+
 **Type:** localized video render / visual quality defect  
 **Observed:** 2026-12-02  
 **Affected render:** Gratteri longform, revision r5  
-**Status:** CLOSED (2026-12-02) — corrected and visually checked in revision r6 (`job_1796227148282603684_b1170d46`)
 
 ## Problem
 

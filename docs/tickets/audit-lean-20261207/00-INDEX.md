@@ -92,7 +92,7 @@ l'audit ha ragione a segnalarlo come buco.
 | 45 | 954 ticket markdown | **IMPRECISO** | 833 attivi (1382 includendo gli snapshot) |
 | 46 | 142 eccezioni strutturali in BrainRust | **NON VERIFICABILE** | nessun riferimento trovato in `BrainRust/docs` o negli script |
 | 47 | 81/350 campi YAML senza riferimenti | **NON VERIFICABILE** | misura di un audit precedente, non riprodotta |
-| 48 | Master 51: DB 8,39 GB, 676 QUARANTINED, 8.362 DELETED, 1.406 FK | **NON VERIFICABILE** | host remoto `77.93.152.122`; serve verifica dedicata (ticket 15) |
+| 48 | Master 51: DB 8,39 GB, 676 QUARANTINED, 8.362 DELETED, 1.406 FK | **NON VERIFICABILE** | host remoto `51.91.11.36`; serve verifica dedicata (ticket 15) |
 | 49 | Disco al 98% il 6/12 con 7,7 GB liberi | **NON VERIFICABILE** | dato storico; alle 11:05 del 7/12: 234/319 GB (77%, 72 GB liberi) — in crescita |
 | 50 | Voce Remy `fr-FR` usata per l'italiano | **VERO** | `config.yaml:214` primaria `fr-FR-RemyMultilingualNeural`; fallback `it-IT-DiegoNeural` alla riga 461 |
 | 51 | Immagini entità con `semantic_score` fisso 0,75 a VLM spento | **VERO, ma dichiarato** | `entity_image_resolver.go:439-454`; è una scelta documentata ("too slow"), non un bug nascosto |

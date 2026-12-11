@@ -1,6 +1,10 @@
 # Entity images can be persisted and indexed without a Drive copy
 
-**Status:** RESOLVED  
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-05) — il fast path catalogo richiede Drive e il finalizer fallisce esplicito.
+**Evidenza:** `go test ./internal/capabilities/scripts/vidrush/ -run TestVidRushMaterializationPublishesCatalogHitWithoutDriveCopy` → PASS; runtime RT001-IMG-DRIVE 18/18, 191 `drive_file_id` (già nel ticket).
+
 **Priority:** P1  
 **Area:** Entity image materialization, catalog reuse, Google Drive publication  
 **Reproduced:** 2026-12-05, RT-001 first run (not reproduced in the second run)  

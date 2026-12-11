@@ -1,6 +1,10 @@
 # Entity-image `asset_id` is the provider page title, not a stable asset identity
 
-**Status:** RESOLVED  
+> **ARCHIVIATO 2026-12-10** — chiuso con prova; registro: [CHIUSURA-20261210.md](../../CHIUSURA-20261210.md).
+
+**Stato:** CHIUSO (2026-12-05) — `asset_id` content-addressed, non più il titolo della pagina.
+**Evidenza:** `go test ./internal/app/modules/script/ -run TestInternetImageCandidateUsesStableAssetIdentity` → 1 PASS; runtime RT001-IMG-ASSETID 18/18 (già nel ticket).
+
 **Priority:** P0  
 **Area:** Image ingestion, asset identity, deduplication, entity image catalog  
 **Reproduced:** 2026-12-05, RT-001/RT-003 runtime certification  

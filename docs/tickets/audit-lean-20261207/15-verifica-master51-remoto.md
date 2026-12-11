@@ -2,10 +2,10 @@
 
 **Data:** 2026-12-07
 **Priorità:** P3 (verifica, non remediation)
-**Area:** Master 51 (`77.93.152.122`), SQLite degli asset
+**Area:** Master 51 (`51.91.11.36`; `77.93.152.122` è il Producer 77, non il Master), SQLite degli asset
 **Impatto:** se confermati, sono un rischio di integrità per la risoluzione
 asset e per lo spazio.
-**Stato:** VERIFICA — BLOCKED, ma il blocco è cambiato: il Master **è** raggiungibile da questo host (HTTPS `https://veloxmanager.duckdns.org/health` → 200; porta 22 aperta su `77.93.152.122`), manca però una credenziale SSH (`root@77.93.152.122: Permission denied (publickey,password)`), quindi non posso copiare il DB né leggere le tre cifre. L'affermazione precedente ("non raggiungibile") era sbagliata.
+**Stato:** VERIFICA — BLOCKED, ma il blocco è cambiato: il Master **è** raggiungibile da questo host (HTTPS `https://veloxmanager.duckdns.org/health` → 200; porta 22 aperta su `51.91.11.36`), manca però una credenziale SSH (`root@51.91.11.36: Permission denied (publickey,password)`), quindi non posso copiare il DB né leggere le tre cifre. L'affermazione precedente ("non raggiungibile") era sbagliata; anche l'IP `77.93.152.122` era sbagliato: è il Producer 77 locale, non il Master 51.
 **Piano:** [PIANO-COMPLETAMENTO.md](PIANO-COMPLETAMENTO.md) — come risolverlo e come completarlo.
 
 ## Affermazioni da verificare

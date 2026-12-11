@@ -9,11 +9,12 @@ Gli snapshot (`.r15-build/`, `.pg-fixbuild/`, `.cache/`) non sono fonti:
 contengono copie di ticket e non vanno citati.
 
 **Archivio e piano di chiusura:** [CHIUSURA-20261210.md](CHIUSURA-20261210.md)
-— 56 ticket archiviati fisicamente il 2026-12-10 in quattro wave chiuse
+— 74 ticket archiviati il 2026-12-10: 56 in quattro wave chiuse
 (`cleanup-2026-11-24`, `refactor-p0-2026-11-26`, `refactor-audit-2026-11-21`,
-`audit-2026-12-05`); per ogni ticket ancora aperto elenca cosa manca, come si
-chiude e quale prova lo chiude. I ticket archiviati non contano come lavoro
-aperto.
+`audit-2026-12-05`) e 18 del 2–5 dicembre in
+[`archive/2026-12-02-03-05/`](archive/2026-12-02-03-05/). Per ogni ticket
+ancora aperto elenca cosa manca, come si chiude e quale prova lo chiude. I
+ticket archiviati non contano come lavoro aperto.
 
 ## Aree
 
