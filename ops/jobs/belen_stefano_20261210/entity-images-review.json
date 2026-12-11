@@ -1,0 +1,51 @@
+{
+  "schema": "entity_image_review.v1",
+  "entities": {
+    "Belén Rodríguez": {
+      "canonical_entity_id": "person:bel-n-rodr-guez",
+      "article": "Belén Rodríguez",
+      "requested": 1,
+      "candidates": [
+        {
+          "file_title": "File:Belen Rodriguez 1.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Belen_Rodriguez_1.jpg/1280px-Belen_Rodriguez_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3ABelen_Rodriguez_1.jpg",
+          "width": 1280,
+          "height": 1707,
+          "lead": false,
+          "name_match": true,
+          "sha256": "96cdb93acb41588f5de1a948cfe28fd2a842257c43322e0ad9c2b8a8fd75607f",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/bel-n-rodr-guez/01-Belen-Rodriguez-1.jpg"
+          },
+          "approved": true
+        }
+      ]
+    },
+    "Stefano De Martino": {
+      "canonical_entity_id": "person:stefano-de-martino",
+      "article": "Stefano De Martino",
+      "requested": 1,
+      "candidates": [
+        {
+          "file_title": "File:Stefano De Martino 2024 Funweek.png",
+          "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Stefano_De_Martino_2024_Funweek.png?width=1024",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AStefano_De_Martino_2024_Funweek.png",
+          "width": 790,
+          "height": 941,
+          "lead": true,
+          "name_match": true,
+          "sha256": "57a217b480b82826b747d51733417b34b9d1ab6ca9f41b91622a6fbab326c06d",
+          "trusted_source": true,
+          "provenance": "wikidata_p18",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/stefano-de-martino/01-Stefano-De-Martino-2024-Funweek.png"
+          },
+          "approved": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "source_asset_id": "128795TMCnsXpL_Y4-sYbQUyYOaZETrKj",
+  "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+  },
+  "background": {
+    "mode": "blur_source",
+    "blur_px": 28,
+    "zoom": 1.06
+  },
+  "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+      "font": "Poppins",
+      "font_size_px": 58,
+      "position": "bottom_center",
+      "color": "#FFFFFF",
+      "stroke": {
+        "color": "#000000",
+        "width": 3
+      },
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.6,
+        "blur_px": 6,
+        "offset_y": 2
+      },
+      "background": {
+        "color": "#0E1A2B",
+        "opacity": 0.72,
+        "radius": 12,
+        "padding": [
+          22,
+          10
+        ]
+      }
+    }
+  },
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1,
+    "foreground_scale_percent": 85,
+    "source_frame": {
+      "clip_radius_px": 30
+    },
+    "grid": {
+      "color": "#FFFFFF",
+      "line_width_px": 1,
+      "opacity": 0.12,
+      "scope": "full_canvas",
+      "spacing_px": 96,
+      "style": "lines"
+    }
+  },
+  "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": [
+      {
+        "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+        "at_ms": 0,
+        "duration_ms": 250,
+        "gain_db": -6
+      }
+    ]
+  },
+  "destination": {
+    "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+  }
+}

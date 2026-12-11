@@ -1,0 +1,449 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "belen-stefano-due-carriere-una-famiglia-20261210-pool18",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "belen-stefano-due-carriere-una-famiglia",
+      "project": "produzioni-20261210",
+      "title": "Belén e Stefano: due carriere, una famiglia, una storia pubblica",
+      "language": "it",
+      "media_mode": "stock_only",
+      "model": "gemma4:e4b",
+      "tone": "documentario narrativo, sobrio, empatico e rigorosamente fattuale",
+      "style": "Racconta il documentario in italiano con tono sobrio, empatico e fattuale. Mantieni cinque capitoli principali, ciascuno diviso in due sottosezioni narrative, più un epilogo. Ogni sottosezione mira a 700 parole e deve restare tra 490 e 700; non ripetere i contenuti già trattati. Le immagini video di supporto vanno dai clip stock approvati nella cartella dedicata; le fotografie dei protagonisti sono ritratti d’identificazione, non immagini d’archivio datate. Quando compaiono eventi cronologici, mostra una scheda grafica con la data precisa; evidenzia frasi-chiave con overlay brevi e leggibili. Non inventare citazioni, retroscena, motivazioni private o aggiornamenti dopo il 2023; attribuisci in modo esplicito le versioni diverse del 2023 e non decidere chi abbia ragione. Non descrivere i clip introduttivi e non usare Santiago come espediente di gossip. L’angolo di questa versione: La vicenda vista dal rapporto tra visibilità televisiva, carriere autonome e responsabilità familiari. Belén e Stefano come due professionisti e genitori, non soltanto come coppia raccontata dal gossip.. Concludi l’epilogo con un pensiero completo. Per ogni passaggio cronologico inserisci una scheda data in sovrimpressione quando è disponibile una data precisa. Inserisci frasi-chiave brevi, grounded e leggibili, senza trasformare parafrasi in citazioni. Usa i ritratti verificati di Belén e Stefano come immagini dei protagonisti; richiedi almeno un’immagine verificata nel montaggio.",
+      "source": {
+        "type": "text",
+        "topic": "La storia di Belén Rodríguez e Stefano De Martino vista attraverso le loro carriere, la genitorialità e l’esposizione mediatica: dal 2012 alla separazione resa pubblica nel 2023.",
+        "source_text": "Cinque capitoli cronologici articolati in dieci sottosezioni narrative più un epilogo; periodo documentato 2012–2023. Le date e i fatti da attribuire sono specificati nei brief delle singole sezioni.",
+        "guidelines": "Attieniti ai fatti dei brief. Le dichiarazioni delle interviste 2023 restano versioni attribuite, non fatti accertati. Le fotografie sono ritratti non datati; non presentarle come fotografie degli eventi narrati."
+      },
+      "script_params": {
+        "target_words": 7700,
+        "min_words": 5280,
+        "segments": [
+          {
+            "id": "scene-1a-incontro",
+            "kind": "narration",
+            "topic": "2012 — L’incontro ad Amici",
+            "source_text": "Nel 2012 Belén Rodríguez e Stefano De Martino si incontrano nell’ambiente di Amici. Stefano è un ballerino cresciuto nel programma; Belén è già una figura nota dello spettacolo. Racconta l’incontro senza inventare dialoghi, luoghi più specifici o intenzioni private. Spiega che il programma fornisce il contesto professionale, mentre la relazione appartiene alla loro vita personale.",
+            "target_words": 700,
+            "min_words": 480,
+            "max_words": 700,
+            "stock_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ"
+          },
+          {
+            "id": "scene-1b-esposizione",
+            "kind": "narration",
+            "topic": "2012 — Una relazione sotto i riflettori",
+            "source_text": "La relazione diventa rapidamente argomento dei media. L’attenzione pubblica segue la notorietà di Belén e il percorso di Stefano nel talent, trasformando apparizioni e interviste in nuovi racconti. Distingui le immagini e i fatti pubblici dalle interpretazioni dei giornali; non ricostruire retroscena o attribuire motivazioni. Il tema è il confine fragile tra lavoro televisivo e vita privata.",
+            "target_words": 700,
+            "min_words": 480,
+            "max_words": 700,
+            "stock_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ"
+          },
+          {
+            "id": "scene-2a-santiago",
+            "kind": "narration",
+            "topic": "2013 — La nascita di Santiago",
+            "source_text": "Santiago nasce il 9 aprile 2013. Racconta la nascita come una tappa familiare, senza dettagli privati non documentati e senza usare il figlio come leva di gossip. Inserisci la data in modo chiaro e collega la notizia al fatto che la coppia vive già una forte esposizione mediatica. Mantieni il punto di vista rispettoso e concentrato sugli adulti.",
+            "target_words": 700,
+            "min_words": 480,
+            "max_words": 700,
+            "stock_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ"
+          },
+          {
+            "id": "scene-2b-matrimonio-carriere",
+            "kind": "narration",
+            "topic": "2013 — Il matrimonio e due percorsi professionali",
+            "source_text": "Belén e Stefano si sposano il 20 settembre 2013 a Comignago. In quel periodo Belén è già affermata nello spettacolo, mentre Stefano cerca di costruire una carriera autonoma dopo la visibilità ottenuta ad Amici. Racconta il matrimonio accanto ai percorsi professionali di entrambi, senza ridurre le loro identità alla coppia e senza inventare dettagli della cerimonia.",
+            "target_words": 700,
+            "min_words": 480,
+            "max_words": 700,
+            "stock_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ"
+          },
+          {
+            "id": "scene-3a-separazione",
+            "kind": "narration",
+            "topic": "2015 — La prima separazione",
+            "source_text": "Nel dicembre 2015 viene annunciata la separazione. Presenta il passaggio come una svolta della vicenda pubblica, non come un verdetto sulle ragioni private. Le fonti non permettono di ridurre la crisi a una causa unica; evita spiegazioni definitive e attribuzioni non confermate. La scena deve mostrare la differenza tra ciò che è comunicato pubblicamente e ciò che resta personale.",
+            "target_words": 700,
+            "min_words": 480,
+            "max_words": 700,
+            "stock_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ"
+          },
+          {
+            "id": "scene-3b-anni-lontani",
+            "kind": "narration",
+            "topic": "Dopo il 2015 — Le vite proseguono separate",
+            "source_text": "Negli anni successivi Belén e Stefano proseguono percorsi distinti e mantengono un legame familiare attraverso Santiago. Non descrivere accordi privati né trasformare la genitorialità in una prova del rapporto sentimentale. Concentrati sulla continuità delle responsabilità familiari e sul fatto che, da fuori, il pubblico conosce soltanto frammenti della loro vita.",
+            "target_words": 700,
+            "min_words": 480,
+            "max_words": 700,
+            "stock_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ"
+          },
+          {
+            "id": "scene-4a-ritorno-2019",
+            "kind": "narration",
+            "topic": "2019–2020 — Un riavvicinamento e una nuova pausa",
+            "source_text": "Nel 2019 Belén conferma un riavvicinamento con Stefano. La relazione riprende e attorno al 2020 attraversa un’altra rottura. Tieni distinti questi passaggi dal ritorno del 2022: non fonderli in un solo evento e non aggiungere cause private. Racconta come ogni nuova apparizione alimenti attese del pubblico senza consentire previsioni affidabili.",
+            "target_words": 700,
+            "min_words": 480,
+            "max_words": 700,
+            "stock_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ"
+          },
+          {
+            "id": "scene-4b-ritorno-2022",
+            "kind": "narration",
+            "topic": "2022 — Il nuovo ritorno",
+            "source_text": "Nel 2022 si parla di un nuovo riavvicinamento, visibile anche attraverso gesti pubblici e interviste. A Verissimo Belén racconta che i due sono ancora sposati e che le richieste di divorzio non si erano concluse. Attribuisci questa informazione a lei, mantieni separati i fatti verificabili dalle interpretazioni e non presentare il ritorno come garanzia sul futuro.",
+            "target_words": 700,
+            "min_words": 480,
+            "max_words": 700,
+            "stock_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ"
+          },
+          {
+            "id": "scene-5a-belve",
+            "kind": "narration",
+            "topic": "Settembre 2023 — La dichiarazione di Stefano",
+            "source_text": "A settembre 2023, ospite di Belve, Stefano afferma che il matrimonio non è finito per un tradimento. Presenta la frase come una dichiarazione attribuita a lui, nel contesto dell’intervista. Non trasformarla in una conclusione indipendente sui fatti privati. Mostra come il formato televisivo dia spazio alla sua versione senza rendere pubblico ogni elemento della relazione.",
+            "target_words": 700,
+            "min_words": 480,
+            "max_words": 700,
+            "stock_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ"
+          },
+          {
+            "id": "scene-5b-domenica-in",
+            "kind": "narration",
+            "topic": "Dicembre 2023 — Il racconto di Belén",
+            "source_text": "A dicembre 2023, a Domenica In, Belén racconta una versione diversa, parlando di tradimenti e della sofferenza vissuta. Attribuisci chiaramente le parole a lei e non formulare un verdetto sulla controversia. Confronta i due racconti solo per spiegare che le interviste restituiscono prospettive differenti e non permettono agli spettatori di ricostruire tutta la vita privata.",
+            "target_words": 700,
+            "min_words": 480,
+            "max_words": 700,
+            "stock_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ"
+          },
+          {
+            "id": "epilogo-storia-aperta",
+            "kind": "narration",
+            "topic": "Epilogo — Una storia pubblica, una vita privata",
+            "source_text": "Ripercorri i passaggi documentati dal 2012 al 2023: incontro ad Amici, nascita di Santiago e matrimonio nel 2013, separazione del 2015, riavvicinamento del 2019, pausa, ritorno del 2022 e nuove dichiarazioni nel 2023. Non suggerire aggiornamenti successivi né prevedere il futuro. Concludi ricordando che la visibilità televisiva offre immagini e voci, non accesso completo ai sentimenti o alle ragioni private.",
+            "target_words": 700,
+            "min_words": 480,
+            "max_words": 700,
+            "stock_folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ"
+          }
+        ],
+        "auto_beats": true,
+        "concurrency": 1
+      },
+      "overlay_categories": {
+        "phrases": "enabled",
+        "numbers": "enabled",
+        "quotes": "enabled",
+        "titles": "enabled",
+        "bullets": "enabled",
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "brand_text": "disabled"
+      },
+      "max_overlays_per_scene": 15,
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "1.1x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "enabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "stock_enabled": "enabled",
+        "render": {
+          "background": {
+            "mode": "asset",
+            "asset_id": "drive-background-vecchie-celebrity"
+          },
+          "drive_folder_id": "1TQT3K3fZwM1Fy6k4LhQe47mWGVRY0tuj",
+          "drive_subfolder_name": "belen-stefano-due-carriere-una-famiglia-retry18",
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.12
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            },
+            {
+              "type": "noise",
+              "amount": 0.025,
+              "size": 1,
+              "seed": 18,
+              "animated": true
+            }
+          ],
+          "enabled": true,
+          "foreground_scale_percent": 85,
+          "grid": {
+            "color": "#7FA8C8",
+            "line_width_px": 1,
+            "opacity": 0.08,
+            "scope": "foreground",
+            "spacing_px": 96,
+            "style": "lines"
+          },
+          "subtitles": {
+            "enabled": false,
+            "mode": "burn",
+            "style": {
+              "font": "Poppins",
+              "font_size_px": 58,
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#000000",
+                "width": 3
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.55,
+                "blur_px": 4,
+                "offset_y": 2
+              }
+            },
+            "style_id": "subs-young"
+          },
+          "source_frame": {
+            "stroke": {
+              "color": "#000000",
+              "width_px": 3
+            }
+          },
+          "watermark": {
+            "enabled": true,
+            "text": "Gossipando",
+            "position": "top_right",
+            "opacity": 0.82,
+            "margin_px": 36,
+            "style": {
+              "font": "inter_bold",
+              "font_size_px": 32,
+              "color": "#FFFFFF",
+              "stroke": {
+                "color": "#101820",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.7,
+                "blur_px": 8,
+                "offset_y": 3
+              }
+            }
+          }
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ],
+          "mode": "required"
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm4",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -6,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -12,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ],
+        "random_sfx_on_clip_start": false
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": false,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 6,
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 1,
+            "upload_to_drive": true
+          }
+        },
+        "planner": {
+          "candidate_limit": 24,
+          "max_images_per_scene": 2
+        },
+        "include_trace": true,
+        "intro": {
+          "mode": "manual",
+          "clips": [
+            {
+              "asset_id": "1K4wzOjCG_Z3lQdVTDekKS451tz-S98Cs"
+            },
+            {
+              "asset_id": "1-s2wogtTvD5RNDbqF4hQ3ebDueVDCth0"
+            },
+            {
+              "asset_id": "1srnkAqKE8ZpAtdoU6y-tQC6GJIEtfp2j"
+            },
+            {
+              "asset_id": "1a_acsopsEnRkRHsqYIpmHkyVLC-JcSPZ"
+            },
+            {
+              "asset_id": "1ZLA05vmt3Eyuo8YeEnSMpTE34QdCbxxT"
+            },
+            {
+              "asset_id": "16uNE159th42S2WkJGQUoUoiQsvbLTedJ"
+            },
+            {
+              "asset_id": "1TxEHGEhe9zUSZiUS0XWolU8BTPqtPOlQ"
+            },
+            {
+              "asset_id": "1bQ9fwx2E8NbZfUBql6ZfJoh4LBZ40lL6"
+            }
+          ],
+          "max_clips": 8,
+          "goal": "Aprire con otto clip d’archivio di Belén e Stefano; poi raccontare cinque capitoli, ciascuno in due sottosezioni, e un epilogo."
+        }
+      },
+      "max_phrase_overlays": 60,
+      "max_phrases_per_scene": 6,
+      "max_image_overlays": 24,
+      "date_motion_family": "typewriter",
+      "animation_counts": {
+        "chain_disabled": 1,
+        "dates": 10,
+        "important_phrase": 45,
+        "short_important_phrase": 20
+      },
+      "overlay_images": [
+        {
+          "scene_id": "scene-1a-incontro",
+          "asset_id": "entity-photo-belen-commons-01",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/bel-n-rodr-guez/01-Belen-Rodriguez-1.jpg",
+          "sha256": "96cdb93acb41588f5de1a948cfe28fd2a842257c43322e0ad9c2b8a8fd75607f",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "scene-2a-santiago",
+          "asset_id": "entity-photo-stefano-commons-01",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/stefano-de-martino/01-Stefano-De-Martino-2024-Funweek.png",
+          "sha256": "57a217b480b82826b747d51733417b34b9d1ab6ca9f41b91622a6fbab326c06d",
+          "mime_type": "image/png"
+        },
+        {
+          "scene_id": "scene-3a-separazione",
+          "asset_id": "entity-photo-belen-commons-01",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/bel-n-rodr-guez/01-Belen-Rodriguez-1.jpg",
+          "sha256": "96cdb93acb41588f5de1a948cfe28fd2a842257c43322e0ad9c2b8a8fd75607f",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "scene-4a-ritorno-2019",
+          "asset_id": "entity-photo-stefano-commons-01",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/stefano-de-martino/01-Stefano-De-Martino-2024-Funweek.png",
+          "sha256": "57a217b480b82826b747d51733417b34b9d1ab6ca9f41b91622a6fbab326c06d",
+          "mime_type": "image/png"
+        },
+        {
+          "scene_id": "scene-5a-belve",
+          "asset_id": "entity-photo-belen-commons-01",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/bel-n-rodr-guez/01-Belen-Rodriguez-1.jpg",
+          "sha256": "96cdb93acb41588f5de1a948cfe28fd2a842257c43322e0ad9c2b8a8fd75607f",
+          "mime_type": "image/jpeg"
+        },
+        {
+          "scene_id": "epilogo-storia-aperta",
+          "asset_id": "entity-photo-stefano-commons-01",
+          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/stefano-de-martino/01-Stefano-De-Martino-2024-Funweek.png",
+          "sha256": "57a217b480b82826b747d51733417b34b9d1ab6ca9f41b91622a6fbab326c06d",
+          "mime_type": "image/png"
+        }
+      ],
+      "overlay_style": {
+        "font_family": "poppins",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow": {
+          "enabled": true,
+          "color": "#000000",
+          "opacity": 0.85,
+          "blur": 10,
+          "offset": [
+            0,
+            4
+          ]
+        },
+        "glow_size": 0,
+        "stroke_size": 0,
+        "bullet": {
+          "font_family": "poppins"
+        }
+      },
+      "image_motions": [
+        "image_fade_reveal"
+      ]
+    }
+  ]
+}

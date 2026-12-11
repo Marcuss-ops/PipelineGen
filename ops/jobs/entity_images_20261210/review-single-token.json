@@ -1,0 +1,659 @@
+{
+  "schema": "entity_image_review.v1",
+  "entities": {
+    "Fedez": {
+      "canonical_entity_id": "person:fedez",
+      "article": "Fedez",
+      "requested": 15,
+      "candidates": [
+        {
+          "file_title": "File:Emanuel Cosmin Stoica con Fedez e Luis Sal al podcast Muschio Selvaggio (2022).jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Emanuel_Cosmin_Stoica_con_Fedez_e_Luis_Sal_al_podcast_Muschio_Selvaggio_%282022%29.jpg/1280px-Emanuel_Cosmin_Stoica_con_Fedez_e_Luis_Sal_al_podcast_Muschio_Selvaggio_%282022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEmanuel_Cosmin_Stoica_con_Fedez_e_Luis_Sal_al_podcast_Muschio_Selvaggio_%282022%29.jpg",
+          "width": 1280,
+          "height": 1280,
+          "lead": false,
+          "name_match": true,
+          "sha256": "b7d52799a54428d51e68745a039db8bc2908d95e718ba9a206e9b53970df487d",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/01-Emanuel-Cosmin-Stoica-con-Fedez-e-Luis-Sal-al-podcast-Muschio-Selvaggio-2022-.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Fedez a Sanremo 2026 01.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Fedez_a_Sanremo_2026_01.jpg/1280px-Fedez_a_Sanremo_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFedez_a_Sanremo_2026_01.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "4d0a00f9a2732811aaeb65bfd7adda4249df0ad887a2c635342584cd8aed4ded",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/02-Fedez-a-Sanremo-2026-01.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Fedez a Sanremo 2026 02.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Fedez_a_Sanremo_2026_02.jpg/1280px-Fedez_a_Sanremo_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFedez_a_Sanremo_2026_02.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "b7c27e357c1048231dcb00289c44a83ded238c9303f8c44028eeb5f4f6e8f2b6",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/03-Fedez-a-Sanremo-2026-02.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Fedez a Sanremo 2026 03.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Fedez_a_Sanremo_2026_03.jpg/1280px-Fedez_a_Sanremo_2026_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFedez_a_Sanremo_2026_03.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "228d0e78068b15327bca69ce24feab5129a7170a14eb9cb26f54d272a2a1b56a",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/04-Fedez-a-Sanremo-2026-03.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Fedez crop, Grugliasco (TO), 2015-07-18.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Fedez_crop%2C_Grugliasco_%28TO%29%2C_2015-07-18.jpg/1280px-Fedez_crop%2C_Grugliasco_%28TO%29%2C_2015-07-18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFedez_crop%2C_Grugliasco_%28TO%29%2C_2015-07-18.jpg",
+          "width": 1280,
+          "height": 1498,
+          "lead": false,
+          "name_match": true,
+          "sha256": "a789095c3d577abe61c68dc0b638b74b5551c1de2152024a1c75bc6d3a26c630",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/05-Fedez-crop-Grugliasco-TO-2015-07-18.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Fedez e Marco Masini a Sanremo 2026 01.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Fedez_e_Marco_Masini_a_Sanremo_2026_01.jpg/1280px-Fedez_e_Marco_Masini_a_Sanremo_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFedez_e_Marco_Masini_a_Sanremo_2026_01.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "188c12a2120dbea3a6ed147cb0e77a1290a5f507606b971ae6924025bcb64fc9",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/06-Fedez-e-Marco-Masini-a-Sanremo-2026-01.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Fedez e Marco Masini a Sanremo 2026 02.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Fedez_e_Marco_Masini_a_Sanremo_2026_02.jpg/1280px-Fedez_e_Marco_Masini_a_Sanremo_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFedez_e_Marco_Masini_a_Sanremo_2026_02.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "70e2cac537c7a69fa18e2c312a054b265dbf2ba6f4c5e4632d0ddc851760229c",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/07-Fedez-e-Marco-Masini-a-Sanremo-2026-02.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Fedez e Marco Masini a Sanremo 2026 03.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Fedez_e_Marco_Masini_a_Sanremo_2026_03.jpg/1280px-Fedez_e_Marco_Masini_a_Sanremo_2026_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFedez_e_Marco_Masini_a_Sanremo_2026_03.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "f66806f02180c40904b40941d0b3c2b07ae299e76ac66a32382f5b61645d2e62",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/08-Fedez-e-Marco-Masini-a-Sanremo-2026-03.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Fedez e Marco Masini a Sanremo 2026 04.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Fedez_e_Marco_Masini_a_Sanremo_2026_04.jpg/1280px-Fedez_e_Marco_Masini_a_Sanremo_2026_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFedez_e_Marco_Masini_a_Sanremo_2026_04.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "fd4bcf5b2fd17cd256e65abb87fe644a6df642a000149ef27d40b788f187191b",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/09-Fedez-e-Marco-Masini-a-Sanremo-2026-04.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Fedez e Marco Masini a Sanremo 2026 05.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Fedez_e_Marco_Masini_a_Sanremo_2026_05.jpg/1280px-Fedez_e_Marco_Masini_a_Sanremo_2026_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFedez_e_Marco_Masini_a_Sanremo_2026_05.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "d2b00bd69b3dbaaa613d3feca590fdb35282dee9bb3f290973b4f4016d3e4bd3",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/10-Fedez-e-Marco-Masini-a-Sanremo-2026-05.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Fedez e Marco Masini a Sanremo 2026 06.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Fedez_e_Marco_Masini_a_Sanremo_2026_06.jpg/1280px-Fedez_e_Marco_Masini_a_Sanremo_2026_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFedez_e_Marco_Masini_a_Sanremo_2026_06.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "9b5d4c3ccda93eecb93e92e8e12175f4a7435b7699eff28468ce91fac09272a0",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/11-Fedez-e-Marco-Masini-a-Sanremo-2026-06.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Fedez e Marco Masini a Sanremo 2026 07.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Fedez_e_Marco_Masini_a_Sanremo_2026_07.jpg/1280px-Fedez_e_Marco_Masini_a_Sanremo_2026_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFedez_e_Marco_Masini_a_Sanremo_2026_07.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "facca037bfa322cbd1b15cb43c0feb7b489418260ffb343b2a7edf40c51a0feb",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/12-Fedez-e-Marco-Masini-a-Sanremo-2026-07.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Fedez e Marco Masini a Sanremo 2026 08.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Fedez_e_Marco_Masini_a_Sanremo_2026_08.jpg/1280px-Fedez_e_Marco_Masini_a_Sanremo_2026_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFedez_e_Marco_Masini_a_Sanremo_2026_08.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "bdfe4b09029578f04d28c4a563c01c9278385d9d22453ec983c04a9b970d50bd",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/13-Fedez-e-Marco-Masini-a-Sanremo-2026-08.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Capodanno con Fedez (24559990297).jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Capodanno_con_Fedez_%2824559990297%29.jpg/1280px-Capodanno_con_Fedez_%2824559990297%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACapodanno_con_Fedez_%2824559990297%29.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "bb9060c44b3e3bf1ab7270c6f0391d4a1aad592e74f3311602f932e1e2b5a60a",
+          "trusted_source": true,
+          "provenance": "commons_category:Category:Fedez",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/14-Capodanno-con-Fedez-24559990297-.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Deejay On Stage - Fedez (29356156104).jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Deejay_On_Stage_-_Fedez_%2829356156104%29.jpg/1280px-Deejay_On_Stage_-_Fedez_%2829356156104%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3ADeejay_On_Stage_-_Fedez_%2829356156104%29.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "7d4829e02e6fb5f055f13438096cac4e4fb3f5c773ac5d2ee7252d6afcc9b6eb",
+          "trusted_source": true,
+          "provenance": "commons_category:Category:Fedez",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/15-Deejay-On-Stage---Fedez-29356156104-.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Deejay On Stage - Fedez (29356264734).jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Deejay_On_Stage_-_Fedez_%2829356264734%29.jpg/1280px-Deejay_On_Stage_-_Fedez_%2829356264734%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3ADeejay_On_Stage_-_Fedez_%2829356264734%29.jpg",
+          "width": 1280,
+          "height": 853,
+          "lead": false,
+          "name_match": true,
+          "sha256": "bdbf42905f60da113b1b0c72639b09de6783b3db04506d0de56b46a9c2ee7166",
+          "trusted_source": true,
+          "provenance": "commons_category:Category:Fedez",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/16-Deejay-On-Stage---Fedez-29356264734-.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Deejay On Stage - Fedez (29357148953).jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Deejay_On_Stage_-_Fedez_%2829357148953%29.jpg/1280px-Deejay_On_Stage_-_Fedez_%2829357148953%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3ADeejay_On_Stage_-_Fedez_%2829357148953%29.jpg",
+          "width": 1280,
+          "height": 1920,
+          "lead": false,
+          "name_match": true,
+          "sha256": "b5533d9b55152570b0c91c8c6277d85c1139c3c4b3adc4619cfc0b6c1d7d7412",
+          "trusted_source": true,
+          "provenance": "commons_category:Category:Fedez",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/17-Deejay-On-Stage---Fedez-29357148953-.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Deejay On Stage - Fedez (29689781120).jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Deejay_On_Stage_-_Fedez_%2829689781120%29.jpg/1280px-Deejay_On_Stage_-_Fedez_%2829689781120%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3ADeejay_On_Stage_-_Fedez_%2829689781120%29.jpg",
+          "width": 1280,
+          "height": 1920,
+          "lead": false,
+          "name_match": true,
+          "sha256": "41cc3fd0fd57f9eed94dbdfbdd2174183561d5fc8ec48dd485e87713381542fc",
+          "trusted_source": true,
+          "provenance": "commons_category:Category:Fedez",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/18-Deejay-On-Stage---Fedez-29689781120-.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Deejay On Stage - Fedez (29690858060).jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Deejay_On_Stage_-_Fedez_%2829690858060%29.jpg/1280px-Deejay_On_Stage_-_Fedez_%2829690858060%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3ADeejay_On_Stage_-_Fedez_%2829690858060%29.jpg",
+          "width": 1280,
+          "height": 1920,
+          "lead": false,
+          "name_match": true,
+          "sha256": "7b8a3c42b16afe630ff10fe5629a962744ebeece387330e34c418775b2779a81",
+          "trusted_source": true,
+          "provenance": "commons_category:Category:Fedez",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/19-Deejay-On-Stage---Fedez-29690858060-.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Deejay On Stage - Fedez (29900433461).jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Deejay_On_Stage_-_Fedez_%2829900433461%29.jpg/1280px-Deejay_On_Stage_-_Fedez_%2829900433461%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3ADeejay_On_Stage_-_Fedez_%2829900433461%29.jpg",
+          "width": 1280,
+          "height": 1920,
+          "lead": false,
+          "name_match": true,
+          "sha256": "cb12512d091f4f096ded89817b0977c488e233c2936186b049488c15db35134e",
+          "trusted_source": true,
+          "provenance": "commons_category:Category:Fedez",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/fedez/20-Deejay-On-Stage---Fedez-29900433461-.jpg"
+          },
+          "approved": true
+        }
+      ]
+    },
+    "Marracash": {
+      "canonical_entity_id": "person:marracash",
+      "article": "Marracash",
+      "requested": 15,
+      "candidates": [
+        {
+          "file_title": "File:Marracash-11 (cropped).jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Marracash-11_%28cropped%29.jpg/1280px-Marracash-11_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarracash-11_%28cropped%29.jpg",
+          "width": 1280,
+          "height": 1389,
+          "lead": true,
+          "name_match": true,
+          "sha256": "f65dce20a94e354b6261c6af83abc8785547ae113b2124039d21498e5593629d",
+          "trusted_source": true,
+          "provenance": "wikidata_p18",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/01-Marracash-11-cropped-.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Bored Marra.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bored_Marra.jpg/1280px-Bored_Marra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3ABored_Marra.jpg",
+          "width": 1280,
+          "height": 1707,
+          "lead": false,
+          "name_match": false,
+          "sha256": "b2a652e1ac53c3d538afcea23aa6400bdbd340e1a25a52ce06a3cf47d56aa331",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/02-Bored-Marra.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Conferenza Marragaddon.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Conferenza_Marragaddon.jpg/1280px-Conferenza_Marragaddon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AConferenza_Marragaddon.jpg",
+          "width": 1280,
+          "height": 960,
+          "lead": false,
+          "name_match": false,
+          "sha256": "4a1b9d8f9338055a99aaaad4c5f7a769383c7230b03d8729009122929b650b37",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/03-Conferenza-Marragaddon.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Marra & Zukar.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Marra_%26_Zukar.jpg/1280px-Marra_%26_Zukar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarra_%26_Zukar.jpg",
+          "width": 1280,
+          "height": 960,
+          "lead": false,
+          "name_match": false,
+          "sha256": "77dd3677c75ec13c0f105867f94927d23f8bb20422ea4bfee97cd246e109b0cc",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/04-Marra-Zukar.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Marra Cash Montana.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Marra_Cash_Montana.jpg/1280px-Marra_Cash_Montana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarra_Cash_Montana.jpg",
+          "width": 1280,
+          "height": 1707,
+          "lead": false,
+          "name_match": false,
+          "sha256": "b2af1db5d02ce361ad20a39d033996772fd4fe20f05dc558b8fbaa225dd40259",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/05-Marra-Cash-Montana.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Marra Cash.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Marra_Cash.jpg/1280px-Marra_Cash.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarra_Cash.jpg",
+          "width": 1280,
+          "height": 1707,
+          "lead": false,
+          "name_match": false,
+          "sha256": "b7d33de6332fe24654e31475d31d1a08e80eacc3490a14388253a32ba10d2c49",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/06-Marra-Cash.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Marra Montana.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Marra_Montana.jpg/1280px-Marra_Montana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarra_Montana.jpg",
+          "width": 1280,
+          "height": 1707,
+          "lead": false,
+          "name_match": false,
+          "sha256": "ac2d20134db6f036ecee1e6aa6c812e69c688889986ae87f90490228a792242b",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/07-Marra-Montana.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Marra2023.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Marra2023.jpg/1280px-Marra2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarra2023.jpg",
+          "width": 1280,
+          "height": 1707,
+          "lead": false,
+          "name_match": false,
+          "sha256": "73a27da438efeabd1840d00cd1333354227c3da60f9f8e15b1a277289e27dfa6",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/08-Marra2023.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:MarraGUEddon.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/MarraGUEddon.jpg/1280px-MarraGUEddon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarraGUEddon.jpg",
+          "width": 1280,
+          "height": 1707,
+          "lead": false,
+          "name_match": false,
+          "sha256": "08dbdaa7113c1a110076f505756541eb7f8ed0a6d920aebcf40b3ab03cb45e17",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/09-MarraGUEddon.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:MarraMan.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/MarraMan.jpg/1280px-MarraMan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarraMan.jpg",
+          "width": 1280,
+          "height": 1707,
+          "lead": false,
+          "name_match": false,
+          "sha256": "169915e05923c319b06c76b71df3411d0ecae06878eb15af7a6dc72e7c23ed2b",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/10-MarraMan.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Marracasba.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Marracasba.jpg/1280px-Marracasba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarracasba.jpg",
+          "width": 1280,
+          "height": 1707,
+          "lead": false,
+          "name_match": false,
+          "sha256": "d6b9363086872d6557d9b003006b6bd5d3c9baf632cc409a5ab630bf2061a70a",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/11-Marracasba.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Marracash e la Paola.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Marracash_e_la_Paola.jpg/1280px-Marracash_e_la_Paola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarracash_e_la_Paola.jpg",
+          "width": 1280,
+          "height": 960,
+          "lead": false,
+          "name_match": true,
+          "sha256": "d23182786cc8b2139f075a70059fae72d827f1a754fc34046cb8129c5aa2414f",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/12-Marracash-e-la-Paola.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Marramoney e Paola Zukar.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Marramoney_e_Paola_Zukar.jpg/1280px-Marramoney_e_Paola_Zukar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarramoney_e_Paola_Zukar.jpg",
+          "width": 1280,
+          "height": 960,
+          "lead": false,
+          "name_match": false,
+          "sha256": "7e6b2673dc2a0a98eae3ad6e3c003b1004e49240f80a9b32e52be1240cf35a35",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/13-Marramoney-e-Paola-Zukar.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Marrix.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Marrix.jpg/1280px-Marrix.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarrix.jpg",
+          "width": 1280,
+          "height": 1707,
+          "lead": false,
+          "name_match": false,
+          "sha256": "8814345d975e684109b5ce7414639b4b9cc43a8130fcf8ab6d533ed7aecfec08",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/14-Marrix.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Paola Sugar.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Paola_Sugar.jpg/1280px-Paola_Sugar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3APaola_Sugar.jpg",
+          "width": 1280,
+          "height": 1707,
+          "lead": false,
+          "name_match": false,
+          "sha256": "96db3c788c840fde30633771aabdeaade49ac1c77be3be86993b321b2d3ba6a4",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/15-Paola-Sugar.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Smiling Marra.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Smiling_Marra.jpg/1280px-Smiling_Marra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASmiling_Marra.jpg",
+          "width": 1280,
+          "height": 1707,
+          "lead": false,
+          "name_match": false,
+          "sha256": "024ee71cf527480ecad06e5730c3f1468ff7f1aac9e9e1641363b6b4c5702d68",
+          "trusted_source": true,
+          "provenance": "commons_depicts",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/16-Smiling-Marra.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Gué Pequeno & Marracash @ Wind Music Awards 2016 01.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Gu%C3%A9_Pequeno_%26_Marracash_%40_Wind_Music_Awards_2016_01.jpg/1280px-Gu%C3%A9_Pequeno_%26_Marracash_%40_Wind_Music_Awards_2016_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AGu%C3%A9_Pequeno_%26_Marracash_%40_Wind_Music_Awards_2016_01.jpg",
+          "width": 1280,
+          "height": 854,
+          "lead": false,
+          "name_match": true,
+          "sha256": "20352cc2e4e1e45c861f8cd0c8d0f31c7dba19a9f4ac86ddc19f70b06729a200",
+          "trusted_source": true,
+          "provenance": "commons_category:Category:Marracash",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/17-Gu-Pequeno-Marracash-Wind-Music-Awards-2016-01.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Gué Pequeno & Marracash @ Wind Music Awards 2016 02.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Gu%C3%A9_Pequeno_%26_Marracash_%40_Wind_Music_Awards_2016_02.jpg/1280px-Gu%C3%A9_Pequeno_%26_Marracash_%40_Wind_Music_Awards_2016_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AGu%C3%A9_Pequeno_%26_Marracash_%40_Wind_Music_Awards_2016_02.jpg",
+          "width": 1280,
+          "height": 854,
+          "lead": false,
+          "name_match": true,
+          "sha256": "d1e88cac1cbe7b92745882e01c5cdbdcd67ce1cf66e59d70a45fab604f61870a",
+          "trusted_source": true,
+          "provenance": "commons_category:Category:Marracash",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/18-Gu-Pequeno-Marracash-Wind-Music-Awards-2016-02.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Gué Pequeno & Marracash @ Wind Music Awards 2016 03.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Gu%C3%A9_Pequeno_%26_Marracash_%40_Wind_Music_Awards_2016_03.jpg/1280px-Gu%C3%A9_Pequeno_%26_Marracash_%40_Wind_Music_Awards_2016_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AGu%C3%A9_Pequeno_%26_Marracash_%40_Wind_Music_Awards_2016_03.jpg",
+          "width": 1280,
+          "height": 854,
+          "lead": false,
+          "name_match": true,
+          "sha256": "d111f841f86e8c939bb33b75d81c1bfdfaff742b30e0b20785649f4884dc5cf8",
+          "trusted_source": true,
+          "provenance": "commons_category:Category:Marracash",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/19-Gu-Pequeno-Marracash-Wind-Music-Awards-2016-03.jpg"
+          },
+          "approved": true
+        },
+        {
+          "file_title": "File:Gué Pequeno & Marracash @ Wind Music Awards 2016 04.jpg",
+          "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Gu%C3%A9_Pequeno_%26_Marracash_%40_Wind_Music_Awards_2016_04.jpg/1280px-Gu%C3%A9_Pequeno_%26_Marracash_%40_Wind_Music_Awards_2016_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3AGu%C3%A9_Pequeno_%26_Marracash_%40_Wind_Music_Awards_2016_04.jpg",
+          "width": 1280,
+          "height": 854,
+          "lead": false,
+          "name_match": true,
+          "sha256": "2759abc0379a8dbf81b25f7239451363e1157264a65eb0e5a9e9ffa1e19bc1e0",
+          "trusted_source": true,
+          "provenance": "commons_category:Category:Marracash",
+          "archive": {
+            "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/marracash/20-Gu-Pequeno-Marracash-Wind-Music-Awards-2016-04.jpg"
+          },
+          "approved": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "folder_id": "1hqb3MCsWJxkm_HbWg6S7RKmsbtWtYCBQ",
+  "reason": "retire old canonical stock rows after replacement Drive IDs were indexed and old files trashed",
+  "rows": [
+    {
+      "id": "1Ym9mRnT4FLQDF9aide1A__VxsACM6vSU",
+      "drive_file_id": "1Ym9mRnT4FLQDF9aide1A__VxsACM6vSU",
+      "content_sha256": "2d2e81bc61fe229e374b5b6173155a8b271cd0f68b40ca33a05b1f0aed8ebc42",
+      "lifecycle_state": "ACTIVE",
+      "index_state": "INDEXED",
+      "folder_id": "",
+      "metadata_json": "{\"content_hash\":\"2d2e81bc61fe229e374b5b6173155a8b271cd0f68b40ca33a05b1f0aed8ebc42\",\"download_link\":\"https://drive.google.com/uc?export=download\\u0026id=1Ym9mRnT4FLQDF9aide1A__VxsACM6vSU\",\"drive_bytes\":\"1869294\",\"drive_file_id\":\"1Ym9mRnT4FLQDF9aide1A__VxsACM6vSU\",\"drive_link\":\"https://drive.google.com/file/d/1Ym9mRnT4FLQDF9aide1A__VxsACM6vSU/view\",\"duration_source\":\"measured\",\"embedding_model\":\"intfloat/multilingual-e5-base\",\"embedding_model_version\":\"2026-06-26-v1\",\"index_revision\":\"2d2e81bc61fe229e374b5b6173155a8b271cd0f68b40ca33a05b1f0aed8ebc42\",\"index_state\":\"INDEXED\",\"indexed_at\":\"2026-12-10T13:30:44Z\",\"indexed_content_hash\":\"2d2e81bc61fe229e374b5b6173155a8b271cd0f68b40ca33a05b1f0aed8ebc42\",\"local_path\":\"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/2d/2d2e81bc61fe229e374b5b6173155a8b271cd0f68b40ca33a05b1f0aed8ebc42.mp4\",\"mime_type\":\"video/mp4\",\"size_bytes\":\"1869294\",\"source_version\":\"2d2e81bc61fe229e374b5b6173155a8b271cd0f68b40ca33a05b1f0aed8ebc42\",\"title\":\"clip 135\",\"video_closed_gop\":\"true\",\"video_codec\":\"h264\",\"video_color_primaries\":\"bt709\",\"video_color_range\":\"tv\",\"video_color_space\":\"bt709\",\"video_color_transfer\":\"bt709\",\"video_extradata_sha256\":\"7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a\",\"video_field_order\":\"progressive\",\"video_first_frame_keyframe\":\"true\",\"video_first_packet_pts_time\":\"0.000000\",\"video_fps\":\"24/1\",\"video_gop_aligned\":\"true\",\"video_gop_frames\":\"48\",\"video_has_b_frames\":\"0\",\"video_height\":\"1080\",\"video_level\":\"4.0\",\"video_pix_fmt\":\"yuv420p\",\"video_probe\":\"ffprobe\",\"video_profile\":\"high\",\"video_sar\":\"1:1\",\"video_time_base\":\"1/90000\",\"video_width\":\"1920\"}",
+      "deleted_at": {
+        "String": "",
+        "Valid": true
+      },
+      "updated_at": "2026-12-10T13:43:47Z"
+    },
+    {
+      "id": "1XChquF7x0psU8ofXwpV6jAt0vZEgYvmm",
+      "drive_file_id": "1XChquF7x0psU8ofXwpV6jAt0vZEgYvmm",
+      "content_sha256": "ce95c6dfa14102ab640dcdc579b45390bdd2d9c9351d6fd1825eea195e0b81d2",
+      "lifecycle_state": "ACTIVE",
+      "index_state": "INDEXED",
+      "folder_id": "",
+      "metadata_json": "{\"content_hash\":\"ce95c6dfa14102ab640dcdc579b45390bdd2d9c9351d6fd1825eea195e0b81d2\",\"download_link\":\"https://drive.google.com/uc?export=download\\u0026id=1XChquF7x0psU8ofXwpV6jAt0vZEgYvmm\",\"drive_bytes\":\"1356299\",\"drive_file_id\":\"1XChquF7x0psU8ofXwpV6jAt0vZEgYvmm\",\"drive_link\":\"https://drive.google.com/file/d/1XChquF7x0psU8ofXwpV6jAt0vZEgYvmm/view\",\"duration_source\":\"measured\",\"embedding_model\":\"intfloat/multilingual-e5-base\",\"embedding_model_version\":\"2026-06-26-v1\",\"index_revision\":\"ce95c6dfa14102ab640dcdc579b45390bdd2d9c9351d6fd1825eea195e0b81d2\",\"index_state\":\"INDEXED\",\"indexed_at\":\"2026-12-10T13:30:32Z\",\"indexed_content_hash\":\"ce95c6dfa14102ab640dcdc579b45390bdd2d9c9351d6fd1825eea195e0b81d2\",\"local_path\":\"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/ce/ce95c6dfa14102ab640dcdc579b45390bdd2d9c9351d6fd1825eea195e0b81d2.mp4\",\"mime_type\":\"video/mp4\",\"size_bytes\":\"1356299\",\"source_version\":\"ce95c6dfa14102ab640dcdc579b45390bdd2d9c9351d6fd1825eea195e0b81d2\",\"title\":\"clip 134\",\"video_closed_gop\":\"true\",\"video_codec\":\"h264\",\"video_color_primaries\":\"bt709\",\"video_color_range\":\"tv\",\"video_color_space\":\"bt709\",\"video_color_transfer\":\"bt709\",\"video_extradata_sha256\":\"7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a\",\"video_field_order\":\"progressive\",\"video_first_frame_keyframe\":\"true\",\"video_first_packet_pts_time\":\"0.000000\",\"video_fps\":\"24/1\",\"video_gop_aligned\":\"true\",\"video_gop_frames\":\"48\",\"video_has_b_frames\":\"0\",\"video_height\":\"1080\",\"video_level\":\"4.0\",\"video_pix_fmt\":\"yuv420p\",\"video_probe\":\"ffprobe\",\"video_profile\":\"high\",\"video_sar\":\"1:1\",\"video_time_base\":\"1/90000\",\"video_width\":\"1920\"}",
+      "deleted_at": {
+        "String": "",
+        "Valid": true
+      },
+      "updated_at": "2026-12-10T13:43:46Z"
+    },
+    {
+      "id": "1l8vxIYiXjP7DNtEHqs51I2J4G6wRTv2O",
+      "drive_file_id": "1l8vxIYiXjP7DNtEHqs51I2J4G6wRTv2O",
+      "content_sha256": "718f69c53d60e8becdb907b1c292b24c63ba0dc9a96f3d42133e58f172df3b11",
+      "lifecycle_state": "ACTIVE",
+      "index_state": "INDEXED",
+      "folder_id": "",
+      "metadata_json": "{\"content_hash\":\"718f69c53d60e8becdb907b1c292b24c63ba0dc9a96f3d42133e58f172df3b11\",\"download_link\":\"https://drive.google.com/uc?export=download\\u0026id=1l8vxIYiXjP7DNtEHqs51I2J4G6wRTv2O\",\"drive_bytes\":\"1512621\",\"drive_file_id\":\"1l8vxIYiXjP7DNtEHqs51I2J4G6wRTv2O\",\"drive_link\":\"https://drive.google.com/file/d/1l8vxIYiXjP7DNtEHqs51I2J4G6wRTv2O/view\",\"duration_source\":\"measured\",\"embedding_model\":\"intfloat/multilingual-e5-base\",\"embedding_model_version\":\"2026-06-26-v1\",\"index_revision\":\"718f69c53d60e8becdb907b1c292b24c63ba0dc9a96f3d42133e58f172df3b11\",\"index_state\":\"INDEXED\",\"indexed_at\":\"2026-12-10T13:30:32Z\",\"indexed_content_hash\":\"718f69c53d60e8becdb907b1c292b24c63ba0dc9a96f3d42133e58f172df3b11\",\"local_path\":\"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/71/718f69c53d60e8becdb907b1c292b24c63ba0dc9a96f3d42133e58f172df3b11.mp4\",\"mime_type\":\"video/mp4\",\"size_bytes\":\"1512621\",\"source_version\":\"718f69c53d60e8becdb907b1c292b24c63ba0dc9a96f3d42133e58f172df3b11\",\"title\":\"clip 133\",\"video_closed_gop\":\"true\",\"video_codec\":\"h264\",\"video_color_primaries\":\"bt709\",\"video_color_range\":\"tv\",\"video_color_space\":\"bt709\",\"video_color_transfer\":\"bt709\",\"video_extradata_sha256\":\"7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a\",\"video_field_order\":\"progressive\",\"video_first_frame_keyframe\":\"true\",\"video_first_packet_pts_time\":\"0.000000\",\"video_fps\":\"24/1\",\"video_gop_aligned\":\"true\",\"video_gop_frames\":\"48\",\"video_has_b_frames\":\"0\",\"video_height\":\"1080\",\"video_level\":\"4.0\",\"video_pix_fmt\":\"yuv420p\",\"video_probe\":\"ffprobe\",\"video_profile\":\"high\",\"video_sar\":\"1:1\",\"video_time_base\":\"1/90000\",\"video_width\":\"1920\"}",
+      "deleted_at": {
+        "String": "",
+        "Valid": true
+      },
+      "updated_at": "2026-12-10T13:43:45Z"
+    },
+    {
+      "id": "17EBS5K-Un-w2p_6QgiyUzxG7xyT2vNXg",
+      "drive_file_id": "17EBS5K-Un-w2p_6QgiyUzxG7xyT2vNXg",
+      "content_sha256": "929b3bd1df2b9112a1fbafeddac900a5cf5ae03ebe4fff1323dd14184dd2f3c5",
+      "lifecycle_state": "ACTIVE",
+      "index_state": "INDEXED",
+      "folder_id": "",
+      "metadata_json": "{\"content_hash\":\"929b3bd1df2b9112a1fbafeddac900a5cf5ae03ebe4fff1323dd14184dd2f3c5\",\"download_link\":\"https://drive.google.com/uc?export=download\\u0026id=17EBS5K-Un-w2p_6QgiyUzxG7xyT2vNXg\",\"drive_bytes\":\"1887364\",\"drive_file_id\":\"17EBS5K-Un-w2p_6QgiyUzxG7xyT2vNXg\",\"drive_link\":\"https://drive.google.com/file/d/17EBS5K-Un-w2p_6QgiyUzxG7xyT2vNXg/view\",\"duration_source\":\"measured\",\"embedding_model\":\"intfloat/multilingual-e5-base\",\"embedding_model_version\":\"2026-06-26-v1\",\"index_revision\":\"929b3bd1df2b9112a1fbafeddac900a5cf5ae03ebe4fff1323dd14184dd2f3c5\",\"index_state\":\"INDEXED\",\"indexed_at\":\"2026-12-10T13:30:32Z\",\"indexed_content_hash\":\"929b3bd1df2b9112a1fbafeddac900a5cf5ae03ebe4fff1323dd14184dd2f3c5\",\"local_path\":\"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/92/929b3bd1df2b9112a1fbafeddac900a5cf5ae03ebe4fff1323dd14184dd2f3c5.mp4\",\"mime_type\":\"video/mp4\",\"size_bytes\":\"1887364\",\"source_version\":\"929b3bd1df2b9112a1fbafeddac900a5cf5ae03ebe4fff1323dd14184dd2f3c5\",\"title\":\"clip 132\",\"video_closed_gop\":\"true\",\"video_codec\":\"h264\",\"video_color_primaries\":\"bt709\",\"video_color_range\":\"tv\",\"video_color_space\":\"bt709\",\"video_color_transfer\":\"bt709\",\"video_extradata_sha256\":\"7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a\",\"video_field_order\":\"progressive\",\"video_first_frame_keyframe\":\"true\",\"video_first_packet_pts_time\":\"0.000000\",\"video_fps\":\"24/1\",\"video_gop_aligned\":\"true\",\"video_gop_frames\":\"48\",\"video_has_b_frames\":\"0\",\"video_height\":\"1080\",\"video_level\":\"4.0\",\"video_pix_fmt\":\"yuv420p\",\"video_probe\":\"ffprobe\",\"video_profile\":\"high\",\"video_sar\":\"1:1\",\"video_time_base\":\"1/90000\",\"video_width\":\"1920\"}",
+      "deleted_at": {
+        "String": "",
+        "Valid": true
+      },
+      "updated_at": "2026-12-10T13:43:44Z"
+    },
+    {
+      "id": "1Tkj_AO__90FTIDIHRwyDqbAvEKyRWZNU",
+      "drive_file_id": "1Tkj_AO__90FTIDIHRwyDqbAvEKyRWZNU",
+      "content_sha256": "d6fe70b97326d3fd24d1e3205dcd1732b2c53870aef09d408fe5979b75a0688d",
+      "lifecycle_state": "ACTIVE",
+      "index_state": "INDEXED",
+      "folder_id": "",
+      "metadata_json": "{\"content_hash\":\"d6fe70b97326d3fd24d1e3205dcd1732b2c53870aef09d408fe5979b75a0688d\",\"download_link\":\"https://drive.google.com/uc?export=download\\u0026id=1Tkj_AO__90FTIDIHRwyDqbAvEKyRWZNU\",\"drive_bytes\":\"1582281\",\"drive_file_id\":\"1Tkj_AO__90FTIDIHRwyDqbAvEKyRWZNU\",\"drive_link\":\"https://drive.google.com/file/d/1Tkj_AO__90FTIDIHRwyDqbAvEKyRWZNU/view\",\"duration_source\":\"measured\",\"embedding_model\":\"intfloat/multilingual-e5-base\",\"embedding_model_version\":\"2026-06-26-v1\",\"index_revision\":\"d6fe70b97326d3fd24d1e3205dcd1732b2c53870aef09d408fe5979b75a0688d\",\"index_state\":\"INDEXED\",\"indexed_at\":\"2026-12-10T13:30:32Z\",\"indexed_content_hash\":\"d6fe70b97326d3fd24d1e3205dcd1732b2c53870aef09d408fe5979b75a0688d\",\"local_path\":\"/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/d6/d6fe70b97326d3fd24d1e3205dcd1732b2c53870aef09d408fe5979b75a0688d.mp4\",\"mime_type\":\"video/mp4\",\"size_bytes\":\"1582281\",\"source_version\":\"d6fe70b97326d3fd24d1e3205dcd1732b2c53870aef09d408fe5979b75a0688d\",\"title\":\"clip 131\",\"video_closed_gop\":\"true\",\"video_codec\":\"h264\",\"video_color_primaries\":\"bt709\",\"video_color_range\":\"tv\",\"video_color_space\":\"bt709\",\"video_color_transfer\":\"bt709\",\"video_extradata_sha256\":\"7201ce80a2b2b32a0c1a89501851099f267c1767d59ff799db744f72032aae5a\",\"video_field_order\":\"progressive\",\"video_first_frame_keyframe\":\"true\",\"video_first_packet_pts_time\":\"0.000000\",\"video_fps\":\"24/1\",\"video_gop_aligned\":\"true\",\"video_gop_frames\":\"48\",\"video_has_b_frames\":\"0\",\"video_height\":\"1080\",\"video_level\":\"4.0\",\"video_pix_fmt\":\"yuv420p\",\"video_probe\":\"ffprobe\",\"video_profile\":\"high\",\"video_sar\":\"1:1\",\"video_time_base\":\"1/90000\",\"video_width\":\"1920\"}",
+      "deleted_at": {
+        "String": "",
+        "Valid": true
+      },
+      "updated_at": "2026-12-10T13:43:43Z"
+    }
+  ]
+}
