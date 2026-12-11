@@ -817,7 +817,7 @@ func TestGenerate_RemoveSilenceKeepsMediaExtension(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Generate: %v", err)
 	}
-	want := filepath.Join(outDir, "cleaned_chunk-01.mp3")
+	want := filepath.Join(outDir, "cleaned_chunk-01.m4a")
 	if res.CleanedPath != want {
 		t.Fatalf("cleaned path = %q, want %q", res.CleanedPath, want)
 	}

@@ -372,7 +372,10 @@ func (p *Processor) postprocessSynthesizedAudio(ctx context.Context, input *Audi
 		// Generate accepts an extensionless Filename and appends ".mp3", so
 		// input.Filename is not guaranteed to carry the media extension.
 		if input.RemoveSilence {
-			cleanedPath := filepath.Join(filepath.Dir(result.LocalPath), "cleaned_"+filepath.Base(result.LocalPath))
+			// remove_silence writes canonical AAC-LC; an .m4a container is
+			// required (AAC cannot mux into the old .mp3 name).
+			cleanedName := "cleaned_" + strings.TrimSuffix(filepath.Base(result.LocalPath), filepath.Ext(result.LocalPath)) + ".m4a"
+			cleanedPath := filepath.Join(filepath.Dir(result.LocalPath), cleanedName)
 			media, mediaErr := p.mediaExecutor()
 			if mediaErr != nil {
 				return fmt.Errorf("remove silence: %w", mediaErr)
@@ -549,7 +552,10 @@ func (p *Processor) generateLegacy(ctx context.Context, input *AudioInput, safeN
 
 	// Optional silence removal.
 	if input.RemoveSilence {
-		cleanedPath := filepath.Join(input.OutputDir, "cleaned_"+safeName)
+		// See postprocessSynthesizedAudio: the cleaned intermediate is AAC in
+		// an .m4a, not the MP3 the TTS provider produced.
+		cleanedName := "cleaned_" + strings.TrimSuffix(safeName, filepath.Ext(safeName)) + ".m4a"
+		cleanedPath := filepath.Join(input.OutputDir, cleanedName)
 		media, mediaErr := p.mediaExecutor()
 		if mediaErr != nil {
 			return nil, fmt.Errorf("remove silence: %w", mediaErr)

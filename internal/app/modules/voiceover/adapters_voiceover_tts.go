@@ -26,6 +26,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -298,9 +299,11 @@ func (a *useCaseAudioAdapter) Process(ctx context.Context, in voiceover.AudioPos
 	if in.OutputDir == "" || in.Filename == "" {
 		return voiceover.AudioPostOutput{}, fmt.Errorf("voiceover.audio_post: empty OutputDir/Filename (use case contract violation)")
 	}
-	// clean file goes to <OutputDir>/cleaned_<basename>; matches the
-	// canonical convention used by audioasset.Processor (processor.go:103).
-	cleaned := in.OutputDir + "/cleaned_" + in.Filename
+	// clean file goes to <OutputDir>/cleaned_<stem>.m4a; matches the
+	// canonical convention used by audioasset.Processor. remove_silence emits
+	// AAC-LC, so the container extension must be .m4a, not the provider's .mp3.
+	cleanedName := "cleaned_" + strings.TrimSuffix(in.Filename, filepath.Ext(in.Filename)) + ".m4a"
+	cleaned := filepath.Join(in.OutputDir, cleanedName)
 	if a.log != nil {
 		a.log.Info("voiceover.audio_post: stripping silence",
 			zap.String("input", in.LocalPath),

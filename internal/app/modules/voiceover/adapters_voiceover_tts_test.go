@@ -69,7 +69,7 @@ func TestUseCaseAudioAdapterHashesAndMeasuresCleanedFile(t *testing.T) {
 		t.Fatalf("Process: %v", err)
 	}
 
-	cleaned := filepath.Join(dir, "cleaned_voice.mp3")
+	cleaned := filepath.Join(dir, "cleaned_voice.m4a")
 	if out.CleanedPath != cleaned {
 		t.Fatalf("CleanedPath = %q, want %q", out.CleanedPath, cleaned)
 	}
