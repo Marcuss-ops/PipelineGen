@@ -15,6 +15,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/app/knobs"
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
+	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 	kernelrenderqueue "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/renderqueue"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/remotejob"
 )
@@ -218,6 +219,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	handoffStarted := time.Now()
 	var resolveMS, prepareMS int64
 	var payloadBuiltAt time.Time
+	var prewarmRuntimeAssets []kerneljob.RuntimeAssetV1
 	tracer, _ := a.segments.(finalJobSegmentHandoffTracer)
 	var handoffScope uint64
 	handoffTiming := func() *scriptgen.RemoteFinalJobTiming {
@@ -239,6 +241,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 				timing.SegmentPrep = &prep
 			}
 		}
+		a.attachPrewarmMetrics(runID, prewarmRuntimeAssets, timing)
 		return timing
 	}
 	a.beginHandoffCache(runID)
@@ -256,6 +259,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{}, err
 	}
+	prewarmRuntimeAssets = envelope.Finalize.RuntimeAssets
 	publishingTargets, err := a.resolvePublishingTargets(ctx, req)
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{}, err

@@ -13,6 +13,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	drivepkg "github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/stockpool"
 	"github.com/Marcuss-ops/PipelineGen/pkg/urlutil"
 	"go.uber.org/zap"
 )
@@ -31,49 +32,7 @@ var ErrFinalJobLocalAssetMismatch = errors.New("LOCAL_ASSET_MISMATCH")
 // bytes are SHA B, leaving the Master to reject the render with HTTP 409 after
 // the Producer had already spent it.
 func selectDriveAssetIdentity(driveFileID string, assets []*asset.Asset) (*asset.Asset, error) {
-	driveFileID = strings.TrimSpace(driveFileID)
-	candidates := make([]*asset.Asset, 0, len(assets))
-	var canonical *asset.Asset
-	for _, candidate := range assets {
-		if candidate == nil {
-			continue
-		}
-		if canonical == nil && strings.TrimSpace(candidate.ID) == driveFileID {
-			canonical = candidate
-		}
-		candidates = append(candidates, candidate)
-	}
-	if canonical != nil {
-		return canonical, nil
-	}
-	if len(candidates) == 0 {
-		return nil, nil
-	}
-	// A row without a canonical SHA cannot outrank a certified identity; when
-	// at least one row has bytes, ignore the incomplete legacy rows.
-	certified := make([]*asset.Asset, 0, len(candidates))
-	for _, candidate := range candidates {
-		if len(strings.TrimSpace(candidate.BinarySHA256())) == 64 {
-			certified = append(certified, candidate)
-		}
-	}
-	if len(certified) > 0 {
-		candidates = certified
-	}
-	first := candidates[0]
-	firstSHA := strings.ToLower(strings.TrimSpace(first.BinarySHA256()))
-	firstSize := first.SizeBytes()
-	for _, other := range candidates[1:] {
-		otherSHA := strings.ToLower(strings.TrimSpace(other.BinarySHA256()))
-		otherSize := other.SizeBytes()
-		if otherSHA == firstSHA && otherSize == firstSize {
-			continue
-		}
-		return nil, fmt.Errorf(
-			"Drive file %q resolves to conflicting catalog identities (%s size %d and %s size %d); reconcile the drive_file_id rows before publishing",
-			driveFileID, firstSHA, firstSize, otherSHA, otherSize)
-	}
-	return first, nil
+	return stockpool.SelectCanonical(driveFileID, assets)
 }
 
 // verifyFinalJobLocalSource hashes the file and compares it with the certified

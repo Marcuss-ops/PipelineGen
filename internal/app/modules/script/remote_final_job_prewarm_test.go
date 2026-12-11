@@ -2,9 +2,13 @@ package script
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/remotejob"
 )
 
 func TestBuildFinalJobPrewarmItemsIgnoresNothingWhenNoSourcesExist(t *testing.T) {
@@ -12,6 +16,80 @@ func TestBuildFinalJobPrewarmItemsIgnoresNothingWhenNoSourcesExist(t *testing.T)
 	items := adapter.buildFinalJobPrewarmItems(context.Background(), scriptgen.GenerateRequest{FinalJob: true})
 	if len(items) != 0 {
 		t.Fatalf("prewarm items = %+v, want none", items)
+	}
+}
+
+func TestEstimatedStockPoolClipsNeededBoundsToTargetDuration(t *testing.T) {
+	req := scriptgen.GenerateRequest{ScriptParams: scriptpkg.ScriptSpec{MaxDurationMS: 180_000}}
+	got := estimatedStockPoolClipsNeeded(req)
+	// 180s / 4.8s = 38 chunks, +25% = 47. The old code warmed the full 200.
+	if got < 38 || got > 50 {
+		t.Fatalf("estimated clips = %d, want 38..50 for a 3-minute video", got)
+	}
+}
+
+func TestSelectPrewarmPoolFilesUsesSceneOffsetsAndDedupes(t *testing.T) {
+	files := make([]scriptgen.FinalJobStockFile, 200)
+	for i := range files {
+		files[i] = scriptgen.FinalJobStockFile{ID: fmt.Sprintf("file-%03d", i)}
+	}
+	selected := selectPrewarmPoolFiles(files, 20, 8)
+	if len(selected) != 20 {
+		t.Fatalf("selected = %d files, want 20", len(selected))
+	}
+	seen := make(map[string]bool, len(selected))
+	for _, file := range selected {
+		if seen[file.ID] {
+			t.Fatalf("duplicate file %q in %+v", file.ID, selected)
+		}
+		seen[file.ID] = true
+	}
+	// Scene 0 starts at 0 and scene 1 at (1*7)%200. The old truncation would
+	// never offer file-007 for a 3-minute video.
+	for _, want := range []string{"file-000", "file-007"} {
+		if !seen[want] {
+			t.Fatalf("selected set does not contain %q: %+v", want, selected)
+		}
+	}
+}
+
+func TestPrewarmExcludesLocalImagesAndBGM(t *testing.T) {
+	adapter := &RemoteFinalJobAdapter{}
+	req := scriptgen.GenerateRequest{
+		FinalJob: true,
+		OverlayImages: []scriptpkg.OverlayImageAsset{{
+			AssetID: "local-image", LocalPath: "/tmp/local.png", SHA256: fmt.Sprintf("%064d", 1),
+		}},
+	}
+	items := adapter.buildFinalJobPrewarmItems(context.Background(), req)
+	if len(items) != 0 {
+		t.Fatalf("prewarm items = %+v, want none for locally rendered images", items)
+	}
+}
+
+func TestAttachPrewarmMetricsCountsUsedAndMismatch(t *testing.T) {
+	const shaA = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+	const shaB = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+	const shaC = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+	batcher := newFinalJobPrewarmBatcher(nil, "run-1", "w1", 0, nil)
+	batcher.mu.Lock()
+	batcher.recordOfferedLocked(remotejob.AssetPrewarmItem{SHA256: shaA, DriveFileID: "drive-a", SizeBytes: 100})
+	batcher.recordOfferedLocked(remotejob.AssetPrewarmItem{SHA256: shaB, DriveFileID: "drive-b", SizeBytes: 200})
+	batcher.mu.Unlock()
+	adapter := &RemoteFinalJobAdapter{prewarmRuns: map[string]*finalJobPrewarmBatcher{"run-1": batcher}}
+	timing := &scriptgen.RemoteFinalJobTiming{}
+	adapter.attachPrewarmMetrics("run-1", []kerneljob.RuntimeAssetV1{
+		{SHA256: shaA, DriveFileID: "drive-a"},
+		{SHA256: shaC, DriveFileID: "drive-b"},
+	}, timing)
+	if timing.PrewarmOfferedAssets != 2 || timing.PrewarmOfferedBytes != 300 {
+		t.Fatalf("offered = %d/%d, want 2/300", timing.PrewarmOfferedAssets, timing.PrewarmOfferedBytes)
+	}
+	if timing.PrewarmUsedAssets != 1 || timing.PrewarmWastedAssets != 1 || timing.PrewarmWastedBytes != 200 {
+		t.Fatalf("used/wasted = %d/%d/%d, want 1/1/200", timing.PrewarmUsedAssets, timing.PrewarmWastedAssets, timing.PrewarmWastedBytes)
+	}
+	if timing.PrewarmSHAMismatchCount != 1 {
+		t.Fatalf("sha mismatches = %d, want 1 for drive-b", timing.PrewarmSHAMismatchCount)
 	}
 }
 

@@ -17,6 +17,8 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/app/knobs"
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/stockpool"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/remotejob"
 	"github.com/Marcuss-ops/PipelineGen/pkg/urlutil"
 )
@@ -30,6 +32,13 @@ const (
 	// finalJobPrewarmDefaultMaxBytes is the stock-pool byte budget. Mandatory
 	// intro/outro and explicit stock bindings are always offered.
 	finalJobPrewarmDefaultMaxBytes int64 = 2 << 30
+	// finalJobPrewarmStockChunkMS mirrors finaljob.finalJobPoolChunkMS: the
+	// builder spends at most one 4.8s stock window per chunk, so this is the
+	// unit that converts the target duration into a plausible clip count.
+	finalJobPrewarmStockChunkMS int64 = 4800
+	// finalJobPrewarmMinPoolAssets keeps a short video from warming too few
+	// clips to cover its opening scenes.
+	finalJobPrewarmMinPoolAssets = 8
 )
 
 // finalJobAssetPrewarmEnabled is the deployment gate. It defaults ON because
@@ -239,9 +248,17 @@ func (a *RemoteFinalJobAdapter) buildFinalJobPrewarmItems(ctx context.Context, r
 		log.Printf("asset prewarm stock pool folder=%s listing failed: %v", folderID, err)
 		return items
 	}
-	if len(files) > finalJobPrewarmMaxPoolAssets {
-		log.Printf("asset prewarm stock pool folder=%s truncating %d files to %d", folderID, len(files), finalJobPrewarmMaxPoolAssets)
-		files = files[:finalJobPrewarmMaxPoolAssets]
+	// The pool can hold hundreds of clips, but one job consumes at most one
+	// 4.8s window per chunk. Select the same scene offsets the final builder
+	// uses and bound the set to the target duration BEFORE resolving metadata:
+	// warming 200 clips for a 3-minute video writes ~2 GiB the worker never
+	// opens. The builder's start is (scene.Index*7)%len(files); selecting the
+	// first N files of the listing (the old behaviour) could miss every offset
+	// beyond N entirely.
+	wanted := estimatedStockPoolClipsNeeded(req)
+	files = selectPrewarmPoolFiles(files, wanted, estimatedStockPoolScenes(req))
+	if len(files) == 0 {
+		return items
 	}
 	ids := make([]string, 0, len(files))
 	for _, file := range files {
@@ -252,48 +269,129 @@ func (a *RemoteFinalJobAdapter) buildFinalJobPrewarmItems(ctx context.Context, r
 	if len(ids) == 0 {
 		return items
 	}
-	saved, err := a.media.ResolveByDriveFileIDs(ctx, ids)
-	if err != nil {
+	// ONE batch resolution seeds both the prewarm items and the handoff cache.
+	// The handoff later finds these exact (sha256, size) values in memory, so
+	// the speculative download and the FINALIZE payload cannot disagree and the
+	// handoff pays zero additional catalog reads for this pool.
+	if err := a.WarmStockDriveReferencesBatch(ctx, ids); err != nil {
 		log.Printf("asset prewarm stock pool folder=%s metadata lookup failed: %v", folderID, err)
 		return items
-	}
-	type stockFact struct {
-		sha  string
-		size int64
-	}
-	byDrive := make(map[string]stockFact, len(saved))
-	for _, candidate := range saved {
-		if candidate == nil {
-			continue
-		}
-		driveID := strings.TrimSpace(candidate.DriveFileID())
-		sha := strings.ToLower(strings.TrimSpace(candidate.ContentHash()))
-		if driveID == "" || len(sha) != 64 || candidate.SizeBytes() <= 0 {
-			continue
-		}
-		byDrive[driveID] = stockFact{sha: sha, size: candidate.SizeBytes()}
 	}
 	maxBytes := finalJobPrewarmMaxBytes()
 	var poolBytes int64
 	for _, file := range files {
-		fact, ok := byDrive[strings.TrimSpace(file.ID)]
+		id := strings.TrimSpace(file.ID)
+		ref, ok := a.cachedStockReference(id)
 		if !ok {
+			log.Printf("asset prewarm skipped unindexed or ambiguous drive_id=%s", id)
 			continue
 		}
-		if maxBytes > 0 && poolBytes+fact.size > maxBytes {
+		sha, _ := ref["sha256"].(string)
+		size, _ := ref["size_bytes"].(int64)
+		if len(strings.TrimSpace(sha)) != 64 || size <= 0 {
+			continue
+		}
+		if maxBytes > 0 && poolBytes+size > maxBytes {
 			log.Printf("asset prewarm stock pool folder=%s stopped at byte budget %d", folderID, maxBytes)
 			break
 		}
 		before := len(items)
 		add(remotejob.AssetPrewarmItem{
-			SHA256: fact.sha, DriveFileID: file.ID, SizeBytes: fact.size,
+			SHA256: sha, DriveFileID: id, SizeBytes: size,
 			Kind: "video", MIMEType: "video/mp4",
 		})
 		if len(items) > before {
-			poolBytes += fact.size
+			poolBytes += size
 		}
 	}
 	return items
+}
+
+// estimatedStockPoolClipsNeeded converts the request's target duration into a
+// plausible number of stock chunks. A 3-minute video needs ~38 chunks, so it
+// warms ~48 clips (with a 25% margin) instead of the 200-file hard cap. The
+// normal PREPARE download covers any miss: the prewarm is only an accelerator.
+func estimatedStockPoolClipsNeeded(req scriptgen.GenerateRequest) int {
+	durationMS := req.ScriptParams.MaxDurationMS
+	if durationMS <= 0 {
+		durationMS = req.ScriptParams.MinDurationMS
+	}
+	if durationMS <= 0 {
+		for _, segment := range req.ScriptParams.Segments {
+			if segment.DurationMS > 0 {
+				durationMS += segment.DurationMS
+			}
+		}
+	}
+	if durationMS <= 0 {
+		words := req.ScriptParams.TargetWords
+		if words <= 0 {
+			words = 700
+		}
+		// 150 words per minute is the speech planning rate used elsewhere.
+		durationMS = int64(words) * 400
+	}
+	clips := (durationMS + finalJobPrewarmStockChunkMS - 1) / finalJobPrewarmStockChunkMS
+	clips += clips / 4
+	if clips < finalJobPrewarmMinPoolAssets {
+		clips = finalJobPrewarmMinPoolAssets
+	}
+	if clips > finalJobPrewarmMaxPoolAssets {
+		clips = finalJobPrewarmMaxPoolAssets
+	}
+	return int(clips)
+}
+
+// estimatedStockPoolScenes returns the number of authored scene offsets the
+// pool expansion can start from. One scene is the safe fallback when the
+// request carries no segment contract.
+func estimatedStockPoolScenes(req scriptgen.GenerateRequest) int {
+	if n := len(req.ScriptParams.Segments); n > 0 {
+		return n
+	}
+	return 1
+}
+
+// selectPrewarmPoolFiles mirrors appendExpandedStockPoolScene's deterministic
+// order: scene s starts at (s*7)%len(files) and consumes consecutive files.
+// The result is deduplicated by Drive id and bounded to wanted.
+func selectPrewarmPoolFiles(files []scriptgen.FinalJobStockFile, wanted, scenes int) []scriptgen.FinalJobStockFile {
+	if wanted <= 0 || scenes <= 0 || len(files) == 0 {
+		return nil
+	}
+	if wanted > len(files) {
+		wanted = len(files)
+	}
+	perScene := (wanted + scenes - 1) / scenes
+	if perScene < 1 {
+		perScene = 1
+	}
+	selected := make([]scriptgen.FinalJobStockFile, 0, wanted)
+	seen := make(map[string]bool, wanted)
+	appendFile := func(file scriptgen.FinalJobStockFile) bool {
+		id := strings.TrimSpace(file.ID)
+		if id == "" || seen[id] || len(selected) >= wanted {
+			return false
+		}
+		seen[id] = true
+		selected = append(selected, file)
+		return true
+	}
+	for scene := 0; scene < scenes && len(selected) < wanted; scene++ {
+		start := (scene * 7) % len(files)
+		for offset := 0; offset < perScene && len(selected) < wanted; offset++ {
+			appendFile(files[(start+offset)%len(files)])
+		}
+	}
+	// A short folder can exhaust the per-scene windows before the budget; fill
+	// the remainder in listing order so the byte budget stays predictable.
+	for _, file := range files {
+		if len(selected) >= wanted {
+			break
+		}
+		appendFile(file)
+	}
+	return selected
 }
 
 // refreshFinalJobPrewarmItems is the 409 recovery path. The Master rejects a
@@ -321,43 +419,80 @@ func (a *RemoteFinalJobAdapter) refreshFinalJobPrewarmItems(ctx context.Context,
 		log.Printf("asset prewarm conflict refresh failed: %v", err)
 		return nil
 	}
-	type identity struct {
-		sha  string
-		size int64
-	}
-	byDrive := make(map[string]identity, len(saved))
-	for _, candidate := range saved {
-		if candidate == nil {
-			continue
-		}
-		driveID := strings.TrimSpace(candidate.DriveFileID())
-		sha := strings.ToLower(strings.TrimSpace(candidate.ContentHash()))
-		if driveID == "" || len(sha) != 64 || candidate.SizeBytes() <= 0 {
-			continue
-		}
-		byDrive[driveID] = identity{sha: sha, size: candidate.SizeBytes()}
-	}
+	resolved := stockpool.SelectCanonicalByDriveID(saved)
 	refreshed := make(map[string]remotejob.AssetPrewarmItem, len(sent))
 	for _, item := range sent {
 		driveID := strings.TrimSpace(item.DriveFileID)
 		if driveID == "" {
 			continue
 		}
-		fresh, ok := byDrive[driveID]
-		if !ok {
+		resolution, ok := resolved[driveID]
+		if !ok || resolution.Conflict || stockpool.Verdict(resolution.Asset) != "" {
+			continue
+		}
+		freshSHA := strings.ToLower(strings.TrimSpace(resolution.Asset.ContentHash()))
+		freshSize := resolution.Asset.SizeBytes()
+		if len(freshSHA) != 64 || freshSize <= 0 {
 			continue
 		}
 		staleSHA := strings.ToLower(strings.TrimSpace(item.SHA256))
-		if fresh.sha == staleSHA && fresh.size == item.SizeBytes {
+		if freshSHA == staleSHA && freshSize == item.SizeBytes {
 			continue
 		}
-		item.SHA256 = fresh.sha
-		item.SizeBytes = fresh.size
+		item.SHA256 = freshSHA
+		item.SizeBytes = freshSize
 		item.DriveFileID = driveID
 		item.SourceURI = ""
 		refreshed[staleSHA] = item
 	}
 	return refreshed
+}
+
+// attachPrewarmMetrics compares what this run offered to the worker with the
+// runtime assets FINALIZE actually names. used is an intersection by SHA;
+// mismatch is the dangerous case: the same Drive id was warmed with a different
+// content identity than the plan selected, so the worker will re-download it.
+func (a *RemoteFinalJobAdapter) attachPrewarmMetrics(runID string, runtimeAssets []kerneljob.RuntimeAssetV1, timing *scriptgen.RemoteFinalJobTiming) {
+	if a == nil || timing == nil {
+		return
+	}
+	runID = strings.TrimSpace(runID)
+	if runID == "" {
+		return
+	}
+	a.prewarmMu.Lock()
+	batcher := a.prewarmRuns[runID]
+	a.prewarmMu.Unlock()
+	if batcher == nil {
+		return
+	}
+	offered, offeredBytes, shas, drives := batcher.offeredSnapshot()
+	if offered == 0 {
+		return
+	}
+	var used int64
+	var usedBytes int64
+	var mismatches int64
+	for _, asset := range runtimeAssets {
+		sha := strings.ToLower(strings.TrimSpace(asset.SHA256))
+		if size, ok := shas[sha]; ok {
+			used++
+			usedBytes += size
+		}
+		drive := strings.TrimSpace(asset.DriveFileID)
+		if drive == "" || sha == "" {
+			continue
+		}
+		if offeredSHA, ok := drives[drive]; ok && offeredSHA != sha {
+			mismatches++
+		}
+	}
+	timing.PrewarmOfferedAssets = int64(offered)
+	timing.PrewarmOfferedBytes = offeredBytes
+	timing.PrewarmUsedAssets = used
+	timing.PrewarmWastedAssets = int64(offered) - used
+	timing.PrewarmWastedBytes = offeredBytes - usedBytes
+	timing.PrewarmSHAMismatchCount = mismatches
 }
 
 func firstPrewarmValue(values ...string) string {

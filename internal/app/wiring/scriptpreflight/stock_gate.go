@@ -19,9 +19,9 @@ import (
 
 	scriptapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
-	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/stockpool"
 )
 
 // StockRegistryReader is the narrow read surface of the media registry: the
@@ -98,14 +98,35 @@ func (g scriptStockPreflightGate) PreflightStockFacts(ctx context.Context, ref s
 	if saved == nil {
 		return scriptapi.StockPreflightFact{}, false, nil
 	}
+	assemblyReady, assemblyProblems := stockAssemblyReadiness(saved)
 	return scriptapi.StockPreflightFact{
-		DriveFileID:      saved.DriveFileID(),
-		Name:             saved.Name,
-		DurationUS:       saved.Duration.Microseconds(),
-		SizeBytes:        saved.SizeBytes(),
-		ContentSHA256Len: len(strings.ToLower(saved.ContentHash())),
-		ExtradataSHA256:  firstNonempty(saved.GetMetadataString("video_extradata_sha256"), saved.GetMetadataString("extradata_sha256")),
+		DriveFileID:        saved.DriveFileID(),
+		Name:               saved.Name,
+		DurationUS:         saved.Duration.Microseconds(),
+		SizeBytes:          saved.SizeBytes(),
+		ContentSHA256Len:   len(strings.ToLower(saved.ContentHash())),
+		ExtradataSHA256:    firstNonempty(saved.GetMetadataString("video_extradata_sha256"), saved.GetMetadataString("extradata_sha256")),
+		VideoAssemblyReady: assemblyReady,
+		VideoProblems:      assemblyProblems,
 	}, true, nil
+}
+
+// stockAssemblyReadiness rebuilds the same facts the operator inventory uses.
+// nil means "never measured" and stays a warning for the caller; a non-nil
+// false is a measured deficiency and a hard refusal.
+func stockAssemblyReadiness(saved *asset.Asset) (*bool, []string) {
+	if saved == nil {
+		return nil, nil
+	}
+	facts, ok := assemblyready.FromMetadata(saved.GetMetadataString)
+	if !ok {
+		return nil, nil
+	}
+	ready := facts.AssemblyReady()
+	if ready {
+		return &ready, nil
+	}
+	return &ready, facts.Deficiencies()
 }
 
 func firstNonempty(values ...string) string {
@@ -133,12 +154,11 @@ func (g scriptStockPreflightGate) resolve(ctx context.Context, ref scriptapi.Sto
 		if err != nil {
 			return nil, err
 		}
-		for _, candidate := range assets {
-			if candidate != nil && candidate.DriveFileID() == id {
-				return candidate, nil
-			}
-		}
-		return nil, nil
+		// The single-reference gate answers with the same fail-closed rule as
+		// the pool, the prewarm and the handoff. Selecting the first row the
+		// database returned let a stale duplicate pass preflight here and then
+		// lose to the canonical row at FINALIZE.
+		return stockpool.SelectCanonical(id, assets)
 	default:
 		return nil, nil
 	}
@@ -206,20 +226,10 @@ func (g scriptStockFoldersGate) PreflightStockPool(ctx context.Context, folderID
 	if err != nil {
 		return scriptapi.StockPoolPreflightFact{}, false, fmt.Errorf("resolve stock pool %q: %w", folderID, err)
 	}
-	byDrive := make(map[string]*asset.Asset, len(assets))
-	for _, candidate := range assets {
-		if candidate == nil {
-			continue
-		}
-		id := strings.TrimSpace(candidate.DriveFileID())
-		if id == "" {
-			continue
-		}
-		if prior, exists := byDrive[id]; exists && !preferStockPoolAsset(candidate, prior) {
-			continue
-		}
-		byDrive[id] = candidate
-	}
+	// One shared selector decides both the canonical row and the ambiguity
+	// verdict. A conflict is reported as an actionable preflight problem: it
+	// is never resolved by slice order.
+	byDrive := stockpool.SelectCanonicalByDriveID(assets)
 	for _, file := range video {
 		name := strings.TrimSpace(file.Name)
 		switch {
@@ -228,12 +238,16 @@ func (g scriptStockFoldersGate) PreflightStockPool(ctx context.Context, folderID
 		case file.ID != "":
 			name = name + " (" + file.ID + ")"
 		}
-		saved, indexed := byDrive[strings.TrimSpace(file.ID)]
-		if !indexed || saved == nil {
+		resolution, indexed := byDrive[strings.TrimSpace(file.ID)]
+		if !indexed || (resolution.Asset == nil && !resolution.Conflict) {
 			fact.Unindexed = append(fact.Unindexed, name)
 			continue
 		}
-		reason := stockPoolAssetVerdict(saved)
+		if resolution.Conflict {
+			fact.NotAssemblyReady = append(fact.NotAssemblyReady, name+": identità Drive ambigua (righe non canoniche con sha256/size diversi); riconcilia le righe in media_assets")
+			continue
+		}
+		reason := stockPoolAssetVerdict(resolution.Asset)
 		if reason == "" {
 			fact.Certified++
 			continue
@@ -245,27 +259,11 @@ func (g scriptStockFoldersGate) PreflightStockPool(ctx context.Context, folderID
 	return fact, true, nil
 }
 
-// preferStockPoolAsset makes the per-Drive-id choice independent of the
-// repository row order. The canonical ingest row (asset id == Drive file id)
-// wins; between rows of the same rank, a certified row beats an incomplete
-// one; otherwise the first row is kept. Two certified rows that disagree on
-// SHA are not resolved here: the final-job consumer refuses that ambiguity
-// instead of certifying whichever row happened to be last.
+// preferStockPoolAsset delegates to the shared selector: the prewarm uses the
+// same rule, so the preflight and the speculative download cannot choose two
+// different rows for one Drive id.
 func preferStockPoolAsset(candidate, prior *asset.Asset) bool {
-	if candidate == nil {
-		return false
-	}
-	if prior == nil {
-		return true
-	}
-	candidateCanonical := strings.TrimSpace(candidate.ID) == strings.TrimSpace(candidate.DriveFileID())
-	priorCanonical := strings.TrimSpace(prior.ID) == strings.TrimSpace(prior.DriveFileID())
-	if candidateCanonical != priorCanonical {
-		return candidateCanonical
-	}
-	candidateCertified := stockPoolAssetVerdict(candidate) == ""
-	priorCertified := stockPoolAssetVerdict(prior) == ""
-	return candidateCertified && !priorCertified
+	return stockpool.Prefer(candidate, prior)
 }
 
 // listPoolFolder prefers the recursive listing so the validated set matches
@@ -306,33 +304,5 @@ func stockPoolVideoFile(file drive.DriveFileInfo) bool {
 // without the measurement is UNKNOWN, which is not the same as canonical and is
 // therefore refused — with a reason that tells the operator to re-index.
 func stockPoolAssetVerdict(saved *asset.Asset) string {
-	if saved == nil {
-		return "nessuna riga di catalogo"
-	}
-	if strings.TrimSpace(saved.DriveFileID()) == "" {
-		return "riga di catalogo senza drive_file_id"
-	}
-	if saved.LifecycleState != asset.StateActive {
-		return "asset non attivo (stato " + string(saved.LifecycleState) + ")"
-	}
-	if saved.Duration <= 0 {
-		return "durata non registrata"
-	}
-	if len(strings.TrimSpace(saved.ContentHash())) != 64 {
-		return "sha256 del contenuto non registrato"
-	}
-	facts, measured := assemblyready.FromMetadata(saved.GetMetadataString)
-	if !measured {
-		return "profilo video non misurato: riga indicizzata prima dell'audit del bitstream, re-indicizza il file con index-drive-clip o ingest-stock-folder"
-	}
-	// A legacy row may carry only the extradata digest written by the older
-	// build of this gate's counterpart; treat it as part of the facts rather
-	// than ignoring evidence the worker would use.
-	if strings.TrimSpace(facts.ExtradataSHA256) == "" {
-		facts.ExtradataSHA256 = firstNonempty(saved.GetMetadataString("video_extradata_sha256"), saved.GetMetadataString("extradata_sha256"))
-	}
-	if problems := facts.Deficiencies(); len(problems) > 0 {
-		return "non assembly-ready (" + kernelmedia.CanonicalVideoCodecProfile + " " + kernelmedia.CanonicalVideoCodecLevel + "): " + strings.Join(problems, "; ")
-	}
-	return ""
+	return stockpool.Verdict(saved)
 }

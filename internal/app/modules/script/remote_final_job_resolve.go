@@ -13,6 +13,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/stockpool"
 )
 
 // Runtime-asset resolution for the remote final job: the identity cache that
@@ -111,19 +112,132 @@ func (a *RemoteFinalJobAdapter) resolveOnce(key string, build func() (map[string
 
 // beginHandoffCache scopes the per-handoff resolution cache to ONE run without
 // throwing away what an earlier attempt of the SAME run already resolved.
+// WarmStockDriveReferencesBatch resolves a whole stock selection in ONE
+// indexed batch and seeds the handoff cache with the exact reference FINALIZE
+// will publish. The prewarm calls it at t=0, so the later handoff answers each
+// prewarmed Drive id from memory (zero additional ResolveByDriveFileID calls)
+// and cannot disagree with the bytes the worker cached.
+//
+// Best-effort by contract: a missing, ambiguous or incomplete row is skipped
+// with a log line; only a failed batch read is returned to the caller. The
+// normal per-asset resolution remains the fallback for anything not seeded.
+func (a *RemoteFinalJobAdapter) WarmStockDriveReferencesBatch(ctx context.Context, ids []string) error {
+	if a == nil || a.media == nil || a.stock == nil || len(ids) == 0 {
+		return nil
+	}
+	unique := make([]string, 0, len(ids))
+	seen := make(map[string]struct{}, len(ids))
+	for _, raw := range ids {
+		id := strings.TrimSpace(raw)
+		if id == "" {
+			continue
+		}
+		if _, ok := seen[id]; ok {
+			continue
+		}
+		seen[id] = struct{}{}
+		unique = append(unique, id)
+	}
+	if len(unique) == 0 {
+		return nil
+	}
+	saved, err := a.media.ResolveByDriveFileIDs(ctx, unique)
+	if err != nil {
+		return fmt.Errorf("batch resolve stock Drive ids: %w", err)
+	}
+	resolved := stockpool.SelectCanonicalByDriveID(saved)
+	for _, id := range unique {
+		resolution, ok := resolved[id]
+		if !ok || resolution.Conflict || resolution.Asset == nil {
+			log.Printf("stock snapshot skipped drive_id=%s: unindexed or ambiguous", id)
+			continue
+		}
+		savedAsset := resolution.Asset
+		if reason := stockpool.Verdict(savedAsset); reason != "" {
+			log.Printf("stock snapshot skipped drive_id=%s: %s", id, reason)
+			continue
+		}
+		size, sizeErr := resolveStockSize(ctx, savedAsset,
+			func(ctx context.Context) (int64, error) { return a.media.DriveLocationSize(ctx, id) },
+			driveSizeReader(a.stock, id),
+		)
+		if sizeErr != nil {
+			log.Printf("stock snapshot size failed drive_id=%s: %v", id, sizeErr)
+			continue
+		}
+		if size.Source == stockSizeFromCatalog {
+			a.stockSizeCatalog.Add(1)
+		} else {
+			a.stockSizeFallback.Add(1)
+		}
+		if size.DriveCalled {
+			a.stockSizeDriveCalls.Add(1)
+		}
+		if size.Size <= 0 {
+			log.Printf("stock snapshot skipped drive_id=%s: no size", id)
+			continue
+		}
+		a.rememberStockReference(id, savedAsset, size.Size)
+	}
+	a.resolvedMu.Lock()
+	runID := a.resolvedRunID
+	a.resolvedMu.Unlock()
+	a.persistStockSnapshot(runID)
+	return nil
+}
+
+// rememberStockReference seeds the per-run handoff cache with the same map the
+// per-asset resolver would build, so a later call is an identity-stable cache
+// hit rather than a second catalog read.
+func (a *RemoteFinalJobAdapter) rememberStockReference(id string, saved *asset.Asset, size int64) {
+	if a == nil || saved == nil {
+		return
+	}
+	id = strings.TrimSpace(id)
+	if id == "" {
+		return
+	}
+	ref := finalJobStockDriveReference(id, saved, size)
+	a.resolvedMu.Lock()
+	defer a.resolvedMu.Unlock()
+	if a.resolved == nil {
+		a.resolved = make(map[string]map[string]any, 16)
+	}
+	a.resolved["drive:"+id] = copyFinalJobRef(ref)
+}
+
+// cachedStockReference returns a copy of one seeded stock reference.
+func (a *RemoteFinalJobAdapter) cachedStockReference(id string) (map[string]any, bool) {
+	if a == nil {
+		return nil, false
+	}
+	a.resolvedMu.Lock()
+	defer a.resolvedMu.Unlock()
+	ref, ok := a.resolved["drive:"+strings.TrimSpace(id)]
+	if !ok {
+		return nil, false
+	}
+	return copyFinalJobRef(ref), true
+}
+
 func (a *RemoteFinalJobAdapter) beginHandoffCache(runID string) {
 	if a == nil {
 		return
 	}
 	runID = strings.TrimSpace(runID)
 	a.resolvedMu.Lock()
-	defer a.resolvedMu.Unlock()
 	if a.resolvedRunID == runID && a.resolved != nil {
+		a.resolvedMu.Unlock()
 		return
 	}
 	a.resolvedRunID = runID
 	a.resolved = nil
 	a.hits = 0
+	a.resolvedMu.Unlock()
+	// A previous process may already have resolved this run's stock. Restore
+	// the snapshot instead of paying one catalog read per source again; a miss
+	// is harmless and the per-asset resolver remains authoritative.
+	a.loadStockSnapshot(runID)
 }
 
 func copyFinalJobRef(ref map[string]any) map[string]any {
@@ -164,12 +278,11 @@ func (a *RemoteFinalJobAdapter) stockDriveReference(ctx context.Context, id stri
 	if err != nil {
 		return nil, fmt.Errorf("read saved stock metadata for Drive file %q: %w", id, err)
 	}
-	var saved *asset.Asset
-	for _, candidate := range assets {
-		if candidate != nil && candidate.DriveFileID() == id {
-			saved = candidate
-			break
-		}
+	// One fail-closed rule: the canonical row wins, an ambiguous non-canonical
+	// catalog is an error, never the first row SQL happened to return.
+	saved, err := stockpool.SelectCanonical(id, assets)
+	if err != nil {
+		return nil, fmt.Errorf("resolve stock Drive file %q: %w", id, err)
 	}
 	if saved == nil {
 		if byID, idErr := a.media.ResolveByMediaAssetID(ctx, id); idErr == nil && byID != nil && strings.TrimSpace(byID.DriveFileID()) != "" {

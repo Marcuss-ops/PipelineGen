@@ -115,6 +115,16 @@ type RemoteFinalJobTiming struct {
 	StockSizeCatalog    int64 `json:"stock_size_catalog,omitempty"`
 	StockSizeFallback   int64 `json:"stock_size_fallback,omitempty"`
 	StockSizeDriveCalls int64 `json:"stock_size_drive_calls,omitempty"`
+	// Prewarm parity (ticket 14). Offered counts the t=0 cache-only set the
+	// Producer sent; used is the intersection with FINALIZE runtime assets;
+	// mismatch counts a Drive id offered with a different SHA than the final
+	// plan asked for (must stay 0).
+	PrewarmOfferedAssets    int64 `json:"prewarm_offered_assets,omitempty"`
+	PrewarmOfferedBytes     int64 `json:"prewarm_offered_bytes,omitempty"`
+	PrewarmUsedAssets       int64 `json:"prewarm_used_by_final_plan_assets,omitempty"`
+	PrewarmWastedAssets     int64 `json:"prewarm_wasted_assets,omitempty"`
+	PrewarmWastedBytes      int64 `json:"prewarm_wasted_bytes,omitempty"`
+	PrewarmSHAMismatchCount int64 `json:"prewarm_sha_mismatch_count,omitempty"`
 	// PayloadMS is the local payload build, measured from the start of the
 	// handoff until the PREPARE body exists. It contains HandoffResolveMS.
 	PayloadMS int64 `json:"payload_ms,omitempty"`
@@ -201,7 +211,7 @@ func (t *RemoteFinalJobTiming) Merge(other *RemoteFinalJobTiming) *RemoteFinalJo
 	for _, phase := range []struct {
 		dst *int64
 		src int64
-	}{{&t.QueueMS, other.QueueMS}, {&t.ExecutionMS, other.ExecutionMS}, {&t.HandoffMS, other.HandoffMS}, {&t.HandoffResolveMS, other.HandoffResolveMS}, {&t.PayloadMS, other.PayloadMS}, {&t.PrepareMS, other.PrepareMS}, {&t.FinalizeMS, other.FinalizeMS}, {&t.FinalizePayloadMS, other.FinalizePayloadMS}, {&t.SplitPrepareMS, other.SplitPrepareMS}, {&t.SplitOverlapMS, other.SplitOverlapMS}, {&t.WaitMS, other.WaitMS}, {&t.PollLagMS, other.PollLagMS}, {&t.ArtifactDownloadMS, other.ArtifactDownloadMS}, {&t.ArtifactDownloadBytes, other.ArtifactDownloadBytes}} {
+	}{{&t.QueueMS, other.QueueMS}, {&t.ExecutionMS, other.ExecutionMS}, {&t.HandoffMS, other.HandoffMS}, {&t.HandoffResolveMS, other.HandoffResolveMS}, {&t.PayloadMS, other.PayloadMS}, {&t.PrepareMS, other.PrepareMS}, {&t.FinalizeMS, other.FinalizeMS}, {&t.FinalizePayloadMS, other.FinalizePayloadMS}, {&t.SplitPrepareMS, other.SplitPrepareMS}, {&t.SplitOverlapMS, other.SplitOverlapMS}, {&t.WaitMS, other.WaitMS}, {&t.PollLagMS, other.PollLagMS}, {&t.ArtifactDownloadMS, other.ArtifactDownloadMS}, {&t.ArtifactDownloadBytes, other.ArtifactDownloadBytes}, {&t.PrewarmOfferedAssets, other.PrewarmOfferedAssets}, {&t.PrewarmOfferedBytes, other.PrewarmOfferedBytes}, {&t.PrewarmUsedAssets, other.PrewarmUsedAssets}, {&t.PrewarmWastedAssets, other.PrewarmWastedAssets}, {&t.PrewarmWastedBytes, other.PrewarmWastedBytes}, {&t.PrewarmSHAMismatchCount, other.PrewarmSHAMismatchCount}} {
 		if phase.src > 0 {
 			*phase.dst = phase.src
 		}

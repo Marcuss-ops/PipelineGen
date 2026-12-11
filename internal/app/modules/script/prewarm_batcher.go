@@ -48,21 +48,26 @@ type finalJobPrewarmBatcher struct {
 	maxBytes int64
 	refresh  finalJobPrewarmRefresher
 
-	mu       sync.Mutex
-	pending  []remotejob.AssetPrewarmItem
-	seen     map[string]struct{}
-	bytes    int64
-	seq      int
-	timer    *time.Timer
-	failures int
-	disabled bool
-	lastUsed time.Time
+	mu      sync.Mutex
+	pending []remotejob.AssetPrewarmItem
+	seen    map[string]struct{}
+	// offered is every identity handed to the Master in this run, kept even
+	// after the batch is flushed so handoff_metrics can compare it with the
+	// FINALIZE runtime assets. offeredDrive maps a Drive id to the offered SHA.
+	offered      map[string]int64
+	offeredDrive map[string]string
+	bytes        int64
+	seq          int
+	timer        *time.Timer
+	failures     int
+	disabled     bool
+	lastUsed     time.Time
 }
 
 func newFinalJobPrewarmBatcher(client *remotejob.Client, runID, workerID string, maxBytes int64, refresh finalJobPrewarmRefresher) *finalJobPrewarmBatcher {
 	return &finalJobPrewarmBatcher{
 		client: client, runID: runID, workerID: workerID, maxBytes: maxBytes, refresh: refresh,
-		seen: make(map[string]struct{}), lastUsed: time.Now(),
+		seen: make(map[string]struct{}), offered: make(map[string]int64), offeredDrive: make(map[string]string), lastUsed: time.Now(),
 	}
 }
 
@@ -135,6 +140,7 @@ func (b *finalJobPrewarmBatcher) offer(parent context.Context, item remotejob.As
 		}
 	}
 	b.seen[item.SHA256] = struct{}{}
+	b.recordOfferedLocked(item)
 	b.pending = append(b.pending, item)
 	b.bytes += item.SizeBytes
 	b.lastUsed = time.Now()
@@ -215,6 +221,43 @@ func (b *finalJobPrewarmBatcher) flush(parent context.Context) {
 	}()
 }
 
+// recordOfferedLocked records one accepted identity for handoff metrics. The
+// caller holds b.mu.
+func (b *finalJobPrewarmBatcher) recordOfferedLocked(item remotejob.AssetPrewarmItem) {
+	if b.offered == nil {
+		b.offered = make(map[string]int64)
+	}
+	b.offered[item.SHA256] = item.SizeBytes
+	if drive := strings.TrimSpace(item.DriveFileID); drive != "" {
+		if b.offeredDrive == nil {
+			b.offeredDrive = make(map[string]string)
+		}
+		b.offeredDrive[drive] = item.SHA256
+	}
+}
+
+// offeredSnapshot returns the identities already offered to the Master. The
+// maps are copies: callers must not read the batcher's state after the lock is
+// released.
+func (b *finalJobPrewarmBatcher) offeredSnapshot() (int, int64, map[string]int64, map[string]string) {
+	if b == nil {
+		return 0, 0, nil, nil
+	}
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	shas := make(map[string]int64, len(b.offered))
+	var total int64
+	for sha, size := range b.offered {
+		shas[sha] = size
+		total += size
+	}
+	drives := make(map[string]string, len(b.offeredDrive))
+	for drive, sha := range b.offeredDrive {
+		drives[drive] = sha
+	}
+	return len(shas), total, shas, drives
+}
+
 // refreshAfterConflict asks the wired refresher for the current identity of a
 // rejected batch and keeps only the items whose SHA-256 or size changed. An
 // item that still has the submitted identity is dropped: retrying it with the
@@ -246,6 +289,7 @@ func (b *finalJobPrewarmBatcher) refreshAfterConflict(ctx context.Context, sent 
 			continue
 		}
 		b.seen[item.SHA256] = struct{}{}
+		b.recordOfferedLocked(item)
 		out = append(out, item)
 	}
 	return out

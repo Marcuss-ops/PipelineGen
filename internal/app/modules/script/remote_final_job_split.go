@@ -117,6 +117,7 @@ func (a *RemoteFinalJobAdapter) PrepareFinalJobSource(ctx context.Context, runID
 		StockSizeFallback:   a.stockSizeFallback.Load(),
 		StockSizeDriveCalls: a.stockSizeDriveCalls.Load(),
 	}
+	a.attachPrewarmMetrics(runID, handoff.Finalize.RuntimeAssets, timing)
 	if tracer != nil && scope != 0 {
 		if prep := tracer.Timing(scope); prep.Segments > 0 || prep.Bytes > 0 {
 			timing.SegmentPrep = &prep
