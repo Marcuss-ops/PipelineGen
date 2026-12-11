@@ -214,7 +214,11 @@ func (a *SemanticEngineAdapter) executeSemanticEngineRequest(ctx context.Context
 		return nil, fmt.Errorf("semantic-engine: v3 manifest omits entity index provenance")
 	}
 	if manifest.Entities == nil {
-		return nil, fmt.Errorf("semantic-engine: v3 manifest omits its entity projection")
+		// An empty projection is serialized as an omitted (or null) field by
+		// the v3 manifest. Treat it as the empty registry it represents; a
+		// malformed projection is caught by the per-entity decoder, not by
+		// the presence of the key.
+		manifest.Entities = []semanticEngineLinkedEntity{}
 	}
 	if len(manifest.Scenes) != len(request.Scenes) {
 		return nil, fmt.Errorf("semantic-engine: manifest has %d scenes, request had %d", len(manifest.Scenes), len(request.Scenes))
@@ -652,7 +656,13 @@ func (a *SemanticEngineAdapter) Extract(
 	sourceText string,
 	_ int,
 ) ([]semantic.VisualEntity, error) {
-	if entities, ok := semantic.SceneEntityCacheFromContext(ctx).Get(language, sourceText); ok {
+	// A cached empty projection is not evidence that the scene has no
+	// entities. The whole-script pass can return a bundle whose entity
+	// projection is empty (an editorial-only manifest, a projection that lost
+	// the manifest entities, or an older worker), and serving that slice made
+	// every scene silently entity-free. Only a non-empty projection is
+	// authoritative; an empty entry falls through to the per-scene extraction.
+	if entities, ok := semantic.SceneEntityCacheFromContext(ctx).Get(language, sourceText); ok && len(entities) > 0 {
 		return entities, nil
 	}
 	result, _, err := a.semanticBundles(ctx, language, []semantic.SemanticSceneInput{{SceneID: "scene", Text: sourceText}}, nil)

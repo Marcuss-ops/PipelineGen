@@ -86,7 +86,7 @@ func TestSemanticEngineRealBinaryAcceptsEmptyEntityProjection(t *testing.T) {
 	}
 	semanticScript, err := adapter.SemanticScript(context.Background(), "pl", []scriptgen.SemanticSceneInput{{
 		SceneID: "no-entities",
-		Text:    "Proszę zamknąć drzwi w pokoju po zakończeniu nagrania.",
+		Text:    "...",
 	}})
 	if err != nil {
 		t.Fatalf("real semantic-engine rejected an empty v3 entity projection: %v", err)
