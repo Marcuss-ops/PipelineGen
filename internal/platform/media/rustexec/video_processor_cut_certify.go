@@ -12,13 +12,11 @@ package rustexec
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"fmt"
-	"io"
 	"os"
 	"strings"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 )
 
@@ -74,10 +72,13 @@ func certifyStockCutItem(ctx context.Context, certifier stockClipCertifier, path
 		return 0, "", fmt.Errorf("re-read certified stock clip %s: %w", path, err)
 	}
 	defer file.Close()
-	hash := sha256.New()
-	size, err := io.Copy(hash, file)
+	sha, err := digest.SHA256Reader(file)
 	if err != nil {
 		return 0, "", fmt.Errorf("hash certified stock clip %s: %w", path, err)
 	}
-	return size, hex.EncodeToString(hash.Sum(nil)), nil
+	info, err := file.Stat()
+	if err != nil {
+		return 0, "", fmt.Errorf("stat certified stock clip %s: %w", path, err)
+	}
+	return info.Size(), sha, nil
 }
