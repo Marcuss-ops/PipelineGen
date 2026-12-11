@@ -128,6 +128,12 @@ type StockPreflightFact struct {
 	SizeBytes        int64
 	ContentSHA256Len int
 	ExtradataSHA256  string
+	// VideoAssemblyReady is nil when the stock row carries no measured
+	// bitstream facts. A measured false is a refusal: the final job
+	// packet-copies the source and cannot repair a non-zero first PTS
+	// (ticket 2026-12-11-saucedat-stock/01).
+	VideoAssemblyReady *bool
+	VideoProblems      []string
 }
 
 // StockPreflightReader resolves one stock reference against the media registry.

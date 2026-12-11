@@ -439,6 +439,22 @@ func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg
 	problems, warnings := stockExtradataVerdict(source, fact.ExtradataSHA256)
 	check.Problems = append(check.Problems, problems...)
 	check.Warnings = append(check.Warnings, warnings...)
+	// A source whose bitstream was measured and is not assembly-ready can never
+	// be packet-copied by the final job, so it is refused here instead of at
+	// 95% of assembly. Unmeasured rows keep the extradata warning: the final
+	// job certifies the bytes and refuses them there.
+	switch {
+	case fact.VideoAssemblyReady == nil:
+		check.Warnings = append(check.Warnings, source+
+			": profilo video non misurato — assembly-ready non verificabile; il final job certifica i byte prima dell'assembly")
+	case !*fact.VideoAssemblyReady:
+		detail := strings.Join(fact.VideoProblems, "; ")
+		if detail == "" {
+			detail = "bitstream non conforme"
+		}
+		check.Problems = append(check.Problems, source+
+			": video non assembly-ready: "+detail+"; normalizzare/certificare il file (ffmpeg -c copy non basta) prima del job")
+	}
 	return check
 }
 

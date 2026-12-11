@@ -252,6 +252,54 @@ func TestScriptPreflightAcceptsCanonicalStockExtradata(t *testing.T) {
 	}
 }
 
+// A MEASURED non-assembly-ready source is refused here, not at assembly time:
+// the final job packet-copies the bytes and cannot repair a non-zero first PTS.
+func TestScriptPreflightRejectsMeasuredNonAssemblyReadyStock(t *testing.T) {
+	notReady := false
+	stock := fakeStockReader{facts: map[string]StockPreflightFact{
+		"13Hsr2UnregisteredDriveFile": {
+			DriveFileID: "13Hsr2UnregisteredDriveFile", Name: "clip_070.mp4",
+			DurationUS: 5_000_000, ContentSHA256Len: 64,
+			ExtradataSHA256:    kernelmedia.CanonicalVideoExtradataSHA256,
+			VideoAssemblyReady: &notReady,
+			VideoProblems:      []string{"timestamp iniziale video 0.021000 s (atteso 0)"},
+		},
+	}}
+	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s, want 422: a measured non-ready source cannot be assembled", rec.Code, rec.Body.String())
+	}
+	body := rec.Body.String()
+	for _, want := range []string{`"ok":false`, "video non assembly-ready", "0.021000", "normalizzare/certificare"} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("body missing %q: %s", want, body)
+		}
+	}
+}
+
+// A row whose bitstream was never measured keeps the historical warning: the
+// final job certifies the bytes before assembly, so preflight must not invent
+// a refusal it cannot prove.
+func TestScriptPreflightWarnsWhenStockBitstreamIsUnmeasured(t *testing.T) {
+	stock := fakeStockReader{facts: map[string]StockPreflightFact{
+		"13Hsr2UnregisteredDriveFile": {
+			DriveFileID: "13Hsr2UnregisteredDriveFile", Name: "raw-interview.mp4",
+			DurationUS: 5_000_000, ContentSHA256Len: 64,
+			ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+		},
+	}}
+	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, nil), preflightR14Payload)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status=%d body=%s, want 200", rec.Code, rec.Body.String())
+	}
+	body := rec.Body.String()
+	for _, want := range []string{`"ok":true`, "profilo video non misurato"} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("body missing %q: %s", want, body)
+		}
+	}
+}
+
 // An unmeasured decoder configuration is a WARNING on a concrete binding: the
 // row is resolved and certified, and the final job certifies the bytes before
 // assembly, so a working clip must not be blocked by a fact the preflight
