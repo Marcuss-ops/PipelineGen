@@ -190,6 +190,14 @@ var mediaIdentityNoLocationExemptFiles = map[string]bool{
 	// one the Master already sends inspectable. The location fields stay owned
 	// by the wire owner and never feed a decision on identity.
 	"internal/kernel/script/finaljob/contract.go": true,
+	// The Producer-side asset.prewarm.v1 DTO mirrors the Master's wire
+	// contract: a prewarm item must name both the content identity (sha256)
+	// and exactly one provider locator (Drive file id or HTTPS source URI) for
+	// the worker to verify the bytes. It is a transport shape, not a durable
+	// identity record; the Master owns the contract and the Producer cannot
+	// resolve a source without both facts. No decision derives the identity
+	// from the locator.
+	"internal/platform/remotejob/client_prewarm.go": true,
 }
 
 // mediaIdentityNoLocationStructRe matches a struct type declaration opener.

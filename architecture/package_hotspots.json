@@ -5,13 +5,13 @@
       "path": "internal/capabilities/scripts",
       "owner": "scripts capability (research/generation/runner surface)",
       "deadline": "2027-03-31",
-      "baseline_files": 66,
+      "baseline_files": 67,
       "baseline": {
-        "files": 66,
+        "files": 67,
         "max_loc": 0
       },
       "current": {
-        "files": 66,
+        "files": 67,
         "max_loc": 0
       },
       "note": "Registered 2026-09-12: scripts capability surface beyond max_files_per_package=65. Contract-first split (2026-11-23/24) moved the shared vocabulary to scripts/contract and the phase families to scripts/{runner,audio,vidrush,overlayplan,finaljob,runstate,renderunits,workunits,clips,overlayproject,renderqueue}; the root is now the compatibility facade. Ratcheted down 2026-11-26 with DEMOL-06: the single overlay orchestrator removed runner_overlay_render_barrier.go and its test, so the measured root is 62 production files / 18,418 LOC and the line budget follows at 18,418 (160 LOC below the previous 18,957). 2026-11-26 DEMOL-07 added the typed immutable phase inputs (OverlayPlanningInput, overlayRenderInput, FinalJobSplitInput) and the checkpoint-boundary detachment inside the existing owner files, so the measured root is 62 production files / 18,696 LOC and the line budget follows at 18,696; the file count did not grow. This is a registered ratchet, not an exemption: owner and deadline are unchanged and any further root growth still hard-fails. The target subpackages remain runner/audio/vidrush; no new split is planned. 2026-11-27 (second audit, P1-11): runner_phase_voiceover.go was split by responsibility into the phase, synthesis and metrics owners; the root therefore measures 65 production files / 18,715 LOC and both the file baseline and the line budget move with the split (62->65 files, 18,696->18,715 LOC). No logic changed and no subpackage was added. The vidrush line budget is re-baselined separately because commit e7468c776 added 150 net LOC to the entity-image lane after the previous ratchet (11,705 -> 11,818 -> 11,889). 2026-12-06: duration_estimate.go (the ingress runtime estimate, commit 96300bb0c) is the 66th production root file; the file baseline follows at 66. The measured root is 18,715 LOC, exactly at the line budget; the working tree currently carries 9 additional LOC from the pending tickets 05-23 work.",
@@ -57,24 +57,24 @@
   "line_budgets": [
     {
       			"path": "internal/app/wiring",
-			"max_loc": 10176,
+			"max_loc": 10204,
 			"owner": "composition root (wiring)",
 			"deadline": "2027-03-31",
-			"note": "2026-12-10 re-ratchet to the measured 10,176 production LOC: the 2026-12-09 stock tickets wave (d360dc37b) added 7 LOC after the previous 10,169 baseline. Owner and deadline unchanged; further root growth still hard-fails."
+			"note": "2026-12-10 re-ratchet to the measured 10,176 production LOC: the 2026-12-09 stock tickets wave (d360dc37b) added 7 LOC after the previous 10,169 baseline. 2026-12-11 re-ratchet to the measured 10,204 production LOC after the t=0 asset-prewarm wiring and the renderer-epoch setter moved into the composition root. Owner and deadline unchanged; further root growth still hard-fails."
     },
     {
       "path": "internal/capabilities/scripts",
-      "max_loc": 19201,
+      "max_loc": 19323,
       "owner": "scripts capability (root facade)",
       "deadline": "2027-03-31",
-      "note": "2026-12-07 re-ratchet to the measured 18,762 production LOC after the lean-audit working tree landed (cache compile wiring + preflight split). 2026-12-09 re-ratchet to the measured 19,201 production LOC after the tickets 16-24 wave (scene-ready coordinator, builder visual slots, overlay/SFX and media preflight). runner_duration_budget.go was folded into runner_phase_audio.go, so the root stays at 66 production files. Owner and deadline unchanged; further root growth still hard-fails."
+      "note": "2026-12-07 re-ratchet to the measured 18,762 production LOC after the lean-audit working tree landed (cache compile wiring + preflight split). 2026-12-09 re-ratchet to the measured 19,201 production LOC after the tickets 16-24 wave (scene-ready coordinator, builder visual slots, overlay/SFX and media preflight). runner_duration_budget.go was folded into runner_phase_audio.go, so the root stays at 66 production files. 2026-12-11 re-ratchet to the measured 19,323 production LOC and 67 production root files after speech_profiles.go (the WPM calibration table, commit ec003941c) joined the facade; the file baseline and the line budget move with the feature. Owner and deadline unchanged; further root growth still hard-fails."
     },
     {
       			"path": "internal/platform/postgres/media",
-			"max_loc": 13728,
+			"max_loc": 13847,
 			"owner": "postgres media SSOT",
 			"deadline": "2027-03-31",
-			"note": "2026-12-10 re-ratchet to the measured 13,728 production LOC: the deferred Drive delivery key now hashes the full delivery intent (clip_drive_delivery.go, +9), so identical bytes re-extracted into a different folder get a fresh obligation instead of being suppressed by the old completed event. This is a registered ratchet, not an exemption: owner and deadline are unchanged and further growth still hard-fails."
+			"note": "2026-12-10 re-ratchet to the measured 13,728 production LOC: the deferred Drive delivery key now hashes the full delivery intent (clip_drive_delivery.go, +9), so identical bytes re-extracted into a different folder get a fresh obligation instead of being suppressed by the old completed event. 2026-12-11 re-ratchet to the measured 13,847 production LOC: the Drive locator detach transaction moved here from cmd/admin so media_assets is written only by the canonical package. This is a registered ratchet, not an exemption: owner and deadline are unchanged and further growth still hard-fails."
     },
     {
       "path": "internal/capabilities/scripts/vidrush",
@@ -85,10 +85,10 @@
     },
     {
       "path": "internal/capabilities/cliprender",
-      "max_loc": 11239,
-      "owner": "cliprender capability",
-      "deadline": "2027-03-31",
-      "note": "2026-12-06 re-ratchet to the measured 11,134 production LOC after the foley cue feature landed in commit 40a0484f9 (sound_effect.go + worker_sound_effect.go and their plan/request wiring) without a budget update. 2026-12-09 re-ratchet to the measured 11,239 production LOC after the destination/sequence work (handler.go, handler_batch.go, sequence_resolve.go). Owner and deadline unchanged; further growth still hard-fails."
+      "max_loc": 11333,
+		"owner": "cliprender capability",
+		"deadline": "2027-03-31",
+		"note": "2026-12-06 re-ratchet to the measured 11,134 production LOC after the foley cue feature landed in commit 40a0484f9 (sound_effect.go + worker_sound_effect.go and their plan/request wiring) without a budget update. 2026-12-09 re-ratchet to the measured 11,239 production LOC after the destination/sequence work (handler.go, handler_batch.go, sequence_resolve.go). 2026-12-11 re-ratchet to the measured 11,333 production LOC after the renderer epoch and forced re-render controls (renderer_identity.go, force path in handler.go, mask counters). Owner and deadline unchanged; further growth still hard-fails."
     }
   ],
   "root_migrations": [],

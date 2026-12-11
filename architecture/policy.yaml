@@ -107,7 +107,7 @@ forbidden_top_level_dirs: service, repository, models, utils, helpers
 # kernel zone, not a capability: both request contracts must reject unknown
 # keys with identical taxonomy, and encoding/json hands a custom
 # UnmarshalJSON its whole subtree, so each custom decoder needs the same gate.
-kernel_subzones: asset, job, script, event, observability, embedding, entitytype, digest, color, media, assembly, delivery, primitives, transcript, idempotency, models, audio, sceneir, geodesy, overlayplan, jsonwire, outbox, driveurl, outbox, driveurl
+kernel_subzones: asset, job, script, event, observability, embedding, entitytype, digest, color, media, assembly, delivery, primitives, transcript, idempotency, models, audio, sceneir, geodesy, overlayplan, jsonwire, outbox, driveurl, outbox, driveurl, renderinfo
 
 # Canonical data/config ownership doc (path relative to project root) — the
 # single source of truth for the data+config ownership axis (DB rules,
