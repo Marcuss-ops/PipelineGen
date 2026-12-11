@@ -135,6 +135,53 @@ func TestVerifyVidRushImageFileConvertsGIFToTempWithoutMutatingSource(t *testing
 	}
 }
 
+func TestVerifyVidRushImageFileConvertsGIFToNewPath(t *testing.T) {
+	file, err := os.CreateTemp(t.TempDir(), "source-*.gif")
+	if err != nil {
+		t.Fatal(err)
+	}
+	img := image.NewRGBA(image.Rect(0, 0, 640, 360))
+	for y := 0; y < 360; y++ {
+		for x := 0; x < 640; x++ {
+			img.Set(x, y, color.RGBA{R: uint8(x % 255), G: uint8(y % 255), B: uint8((x + y) % 255), A: 255})
+		}
+	}
+	if err := gif.Encode(file, img, nil); err != nil {
+		t.Fatal(err)
+	}
+	if err := file.Close(); err != nil {
+		t.Fatal(err)
+	}
+	original, err := os.ReadFile(file.Name())
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, err := os.Stat(file.Name())
+	if err != nil {
+		t.Fatal(err)
+	}
+	verified, err := VerifyVidRushImageFile(scriptpkg.SegmentAssetCandidate{
+		AssetID: "gif-image", Provider: scriptpkg.VidRushProviderInternetImages, RightsStatus: "verified",
+	}, file.Name(), DefaultVidRushImagePolicy())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if verified.LocalPath == file.Name() || verified.MIMEType != "image/jpeg" {
+		t.Fatalf("converted artifact = path %q MIME %q, want a new JPEG path", verified.LocalPath, verified.MIMEType)
+	}
+	afterBytes, err := os.ReadFile(file.Name())
+	if err != nil {
+		t.Fatal(err)
+	}
+	after, err := os.Stat(file.Name())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(afterBytes, original) || !after.ModTime().Equal(before.ModTime()) {
+		t.Fatal("GIF source changed during read-only verification")
+	}
+}
+
 func TestVidRushLifecycleDoesNotBindUnpersistedOrUnverifiedRights(t *testing.T) {
 	candidate := scriptpkg.SegmentAssetCandidate{
 		AssetID: "asset-1", Provider: scriptpkg.VidRushProviderInternetImages,

@@ -3,6 +3,9 @@ package vidrush
 import (
 	"bytes"
 	"context"
+	"image"
+	"image/color"
+	"image/jpeg"
 	"os"
 	"path/filepath"
 	"testing"
@@ -56,6 +59,64 @@ func TestAcquireResolvesFromLocalCASBeforeTheProvider(t *testing.T) {
 	}
 	// The source URL is unreachable on purpose: reaching it would have failed
 	// the call, so a successful return proves the network was never used.
+}
+
+func TestAcquireFromCASThenVerifyPreservesObjectBytesAndMtime(t *testing.T) {
+	var encoded bytes.Buffer
+	img := image.NewRGBA(image.Rect(0, 0, 640, 360))
+	for y := 0; y < 360; y++ {
+		for x := 0; x < 640; x++ {
+			img.Set(x, y, color.RGBA{R: uint8(x % 255), G: uint8(y % 255), B: uint8((x + y) % 255), A: 255})
+		}
+	}
+	if err := jpeg.Encode(&encoded, img, &jpeg.Options{Quality: 92}); err != nil {
+		t.Fatal(err)
+	}
+	store := newTestCASStore(t)
+	object, err := store.Put(context.Background(), bytes.NewReader(encoded.Bytes()))
+	if err != nil {
+		t.Fatalf("put JPEG in CAS: %v", err)
+	}
+	path, err := store.LocalPath(object.SHA256)
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, err := os.Stat(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	beforeHash, beforeSize, err := digest.SHA256File(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	provider := &vidRushInternetImageProvider{cas: store, log: zap.NewNop()}
+	candidate := unreachableSourceCandidate("entity-image-cas-verify", object.SHA256)
+	artifact, err := provider.Acquire(context.Background(), candidate)
+	if err != nil {
+		t.Fatalf("Acquire from CAS: %v", err)
+	}
+	verified, err := provider.Verify(context.Background(), artifact)
+	if err != nil {
+		t.Fatalf("Verify CAS artifact: %v", err)
+	}
+	after, err := os.Stat(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	afterHash, afterSize, err := digest.SHA256File(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if verified.LocalPath != path {
+		t.Fatalf("verified local path = %q, want immutable CAS path %q", verified.LocalPath, path)
+	}
+	if beforeHash != object.SHA256 || afterHash != beforeHash || afterSize != beforeSize {
+		t.Fatalf("CAS content changed during Verify: before=%s/%d after=%s/%d", beforeHash, beforeSize, afterHash, afterSize)
+	}
+	if !after.ModTime().Equal(before.ModTime()) {
+		t.Fatalf("CAS mtime changed during Verify: before=%s after=%s", before.ModTime(), after.ModTime())
+	}
 }
 
 type fakeImageDriveRecovery struct {
