@@ -301,9 +301,13 @@ type PlanAudio struct {
 	SampleRate int    `json:"sample_rate"`
 	Channels   int    `json:"channels"`
 	// SoundEffects records the exact cues baked into the source audio before
-	// the render. The worker mixes them into a derived source artifact, so the
-	// render itself still copies the audio stream.
+	// the render. The worker mixes them into an audio-only master track, so the
+	// video source stays byte-identical.
 	SoundEffects []PlanSoundEffect `json:"sound_effects,omitempty"`
+	// ExternalAudio is the pre-mixed master track (AAC-LC 48 kHz stereo) the
+	// render muxes instead of the source stream. It is absent when the source
+	// audio is copied verbatim.
+	ExternalAudio *PlanExternalAudio `json:"external_audio,omitempty"`
 }
 
 // PlanSoundEffect is one resolved cue: the indexed asset, its verified bytes,
@@ -314,6 +318,17 @@ type PlanSoundEffect struct {
 	StartMS    int64   `json:"start_ms"`
 	DurationMS int64   `json:"duration_ms"`
 	GainDB     float64 `json:"gain_db"`
+}
+
+// PlanExternalAudio is the content-addressed audio-only master produced when
+// SFX are mixed. RenderingGen materializes it by SHA-256 and hands it to
+// Chronon as the audio source, leaving the visual source untouched.
+type PlanExternalAudio struct {
+	AssetID    string `json:"asset_id"`
+	SHA256     string `json:"sha256"`
+	Path       string `json:"path"`
+	SizeBytes  int64  `json:"size_bytes,omitempty"`
+	DurationMS int64  `json:"duration_ms,omitempty"`
 }
 
 // ResolvedSoundEffect is the preparation-phase result for one cue: the
@@ -404,9 +419,12 @@ type CompileInput struct {
 	// drop shadow). It travels verbatim into the sealed plan's output block.
 	SourceFrame *PlanSourceFrame
 	Effects     []ClipEffectSpec
-	// SoundEffects are the materialized cues mixed into the source before the
-	// render; Compile seals them into the plan's audio block.
+	// SoundEffects are the materialized cues mixed into the audio master before
+	// the render; Compile seals them into the plan's audio block.
 	SoundEffects []ResolvedSoundEffect
+	// ExternalAudio is the audio-only master carrying those cues. The video
+	// source is never replaced, so its SHA remains the original one.
+	ExternalAudio *MaterializedAsset
 	// LightLeak is the request's clip-tail light leak; the plan resolves its
 	// window against the final clip duration.
 	LightLeak *LightLeakSpec

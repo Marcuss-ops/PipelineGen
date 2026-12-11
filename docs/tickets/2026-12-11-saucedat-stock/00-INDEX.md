@@ -22,7 +22,7 @@ indice li elenca in ordine di gravità e indica lo stato al 2026-12-11.
 | 4 | [04 — Binario admin stale](04-stale-admin-binary.md) | `video_first_packet_pts_known` assente pur con PTS misurato | Asset resta `assembly_ready=false` dopo repair | **Risolto**: warning `vcs.revision/modified`, confronto con HEAD del checkout e `--require-clean`; test verdi |
 | 5 | [05 — Segmento tclip oltre la durata sorgente](05-tclip-segment-beyond-source.md) | `end` al limite/superiore alla durata misurata → job al 95% | Job finale fallito/retry | **Risolto**: lookup durata obbligatorio, clamp e rifiuto pre-submit; default al parallelismo 5 misurato |
 | 6 | [06 — `index_health=STALE` dopo reindex](06-index-health-stale-after-reindex.md) | `INDEXED` + embedding, ma `indexed_content_hash` vuoto | Warning permanente; nessun blocco preflight attuale | **Risolto**: riallineamento nello stesso commit del cambio byte; test unitari verdi; test DB aggiunto, non eseguibile qui senza `TEST_POSTGRES_DSN`; 90/90 live già riallineati |
-| 7 | [07 — Deadlock bootstrap admin concorrente](07-admin-concurrent-bootstrap-deadlock.md) | `SQLSTATE 40P01` su `ensure clip_folders schema` con 4 admin | 1 upload fallito su 90 | **Risolto**: advisory lock + retry 40P01/40001; test verdi |
+| 7 | [07 — Deadlock bootstrap admin concorrente](07-admin-concurrent-bootstrap-deadlock.md) | `SQLSTATE 40P01` su `ensure clip_folders schema` con 4 admin | 1 upload fallito su 90 | **Risolto**: advisory lock + retry 40P01/40001; unit test verdi, stress test PostgreSQL aggiunto e gated da `TEST_POSTGRES_DSN` |
 
 ## Ordine di lettura consigliato
 
@@ -86,7 +86,8 @@ python3 -m unittest scripts/test_tclip.py
 
 Include il test FFmpeg reale del ticket 01: genera un MP4 canonico, gli
 introduce PTS `0.021 s` e verifica che il certifier lo normalizzi e lo
-ricertifichi prima della pubblicazione. Il test PostgreSQL del ticket 06 è
-presente ma viene saltato senza `TEST_POSTGRES_DSN`.
+ricertifichi prima della pubblicazione. I test PostgreSQL byte-only e di
+bootstrap concorrente sono presenti ma vengono saltati senza
+`TEST_POSTGRES_DSN`.
 
 Dettaglio dell'esecuzione: [RUN-20261211.md](RUN-20261211.md).

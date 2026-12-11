@@ -60,37 +60,41 @@ func (w *Worker) resolveSoundEffects(ctx context.Context, req *RenderRequest, du
 	return cues, nil
 }
 
-// applySoundEffects mixes the resolved cues into a derived source and stages
-// the bytes in the object store. The returned asset is the plan's source.
+// applySoundEffects mixes the resolved cues into an audio-only master and
+// stages only those bytes in the object store. The video source is never
+// copied, hashed or re-uploaded, so its SHA remains the original one.
 func (w *Worker) applySoundEffects(ctx context.Context, source *MaterializedAsset, cues []ResolvedSoundEffect, runDir string) (*MaterializedAsset, error) {
 	if source == nil {
 		return nil, errors.New("clip.render: sound effects require a materialized source")
 	}
 	if len(cues) == 0 {
-		return source, nil
+		return nil, nil
 	}
-	out := filepath.Join(runDir, "source-with-sfx.mp4")
-	if err := mixSoundEffects(ctx, source.LocalPath, source.DurationMS, cues, out); err != nil {
+	out := filepath.Join(runDir, "audio-with-sfx.m4a")
+	if err := mixSoundEffectsAudioOnly(ctx, source.LocalPath, source.DurationMS, cues, out); err != nil {
 		return nil, err
 	}
 	sha, size, err := digest.SHA256File(out)
 	if err != nil {
-		return nil, fmt.Errorf("clip.render: hash SFX-mixed source: %w", err)
+		return nil, fmt.Errorf("clip.render: hash SFX audio master: %w", err)
 	}
-	if err := uploadObject(ctx, sha, out); err != nil {
+	if err := uploadObject(ctx, sha, out, "audio/mp4"); err != nil {
 		return nil, err
 	}
-	derived := *source
-	derived.LocalPath = out
-	derived.SHA256 = sha
-	derived.SizeBytes = size
-	derived.FromCache = false
-	return &derived, nil
+	return &MaterializedAsset{
+		AssetID:    "audio-" + sha,
+		LocalPath:  out,
+		SHA256:     sha,
+		SizeBytes:  size,
+		DurationMS: source.DurationMS,
+		FromCache:  false,
+	}, nil
 }
 
-// mixSoundEffects builds and runs the ffmpeg mix. Video is copied; only the
-// audio track is re-encoded once, at the contract's 48kHz stereo.
-func mixSoundEffects(ctx context.Context, sourcePath string, durationMS int64, cues []ResolvedSoundEffect, outPath string) error {
+// mixSoundEffectsAudioOnly builds and runs the ffmpeg mix. The output has no
+// video stream at all: only the master audio is encoded once, at the
+// contract's 48kHz stereo.
+func mixSoundEffectsAudioOnly(ctx context.Context, sourcePath string, durationMS int64, cues []ResolvedSoundEffect, outPath string) error {
 	if strings.TrimSpace(sourcePath) == "" || durationMS <= 0 || len(cues) == 0 {
 		return errors.New("clip.render: sound effect mix requires source and duration")
 	}
@@ -115,8 +119,8 @@ func mixSoundEffects(ctx context.Context, sourcePath string, durationMS int64, c
 
 	args = append(args,
 		"-filter_complex", strings.Join(filters, ";"),
-		"-map", "0:v:0", "-map", "[a]",
-		"-c:v", "copy",
+		"-vn",
+		"-map", "[a]",
 		"-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
 		"-t", strconv.FormatFloat(float64(durationMS)/1000, 'f', 3, 64),
 		"-movflags", "+faststart",
@@ -193,7 +197,7 @@ func ffprobePath() string {
 // PUT verifies the digest server-side (422 on mismatch), so a 2xx is proof the
 // bytes under the key are the bytes the plan names. An existing object is
 // reused: content addressing makes the key immutable.
-func uploadObject(ctx context.Context, sha, path string) error {
+func uploadObject(ctx context.Context, sha, path, contentType string) error {
 	base := strings.TrimRight(firstNonEmpty(
 		os.Getenv("RENDERINGGEN_STORE_URL"),
 		os.Getenv("OBJECTSTORE_PUBLIC_URL"),
@@ -226,7 +230,10 @@ func uploadObject(ctx context.Context, sha, path string) error {
 		return fmt.Errorf("clip.render: build object upload: %w", err)
 	}
 	req.ContentLength = info.Size()
-	req.Header.Set("Content-Type", "video/mp4")
+	if strings.TrimSpace(contentType) == "" {
+		contentType = "application/octet-stream"
+	}
+	req.Header.Set("Content-Type", contentType)
 	if token := strings.TrimSpace(os.Getenv("OBJECTSTORE_TOKEN")); token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
 	}

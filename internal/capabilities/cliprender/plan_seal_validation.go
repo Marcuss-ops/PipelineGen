@@ -11,6 +11,19 @@ import (
 
 // validatePlanSoundEffects re-checks the sealed cue set: every cue names an
 // indexed asset with verified bytes and a window inside the clip.
+func validatePlanExternalAudio(audio *PlanExternalAudio) error {
+	if audio == nil {
+		return nil
+	}
+	if audio.AssetID == "" || audio.Path == "" || !digest.IsCanonicalSHA256(audio.SHA256) {
+		return fmt.Errorf("audio.external_audio: asset_id, path and sha256 are required")
+	}
+	if audio.DurationMS <= 0 {
+		return fmt.Errorf("audio.external_audio: duration_ms must be positive")
+	}
+	return nil
+}
+
 func validatePlanSoundEffects(cues []PlanSoundEffect, durationMS int64) error {
 	if len(cues) > MaxClipSoundEffects {
 		return fmt.Errorf("audio.sound_effects: at most %d cues (got %d)", MaxClipSoundEffects, len(cues))
@@ -123,6 +136,9 @@ func (p ClipRenderPlanV1) Validate() error {
 		return fmt.Errorf("%w: audio contract is incomplete", ErrInvalidClipPlan)
 	}
 	if err := validatePlanSoundEffects(p.Audio.SoundEffects, p.DurationMS); err != nil {
+		return fmt.Errorf("%w: %w", ErrInvalidClipPlan, err)
+	}
+	if err := validatePlanExternalAudio(p.Audio.ExternalAudio); err != nil {
 		return fmt.Errorf("%w: %w", ErrInvalidClipPlan, err)
 	}
 

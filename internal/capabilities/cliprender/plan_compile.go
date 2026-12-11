@@ -32,6 +32,7 @@ func Compile(in CompileInput) (ClipRenderPlanV1, error) {
 	}
 	applyPlanLightLeak(&plan, in)
 	applyPlanSoundEffects(&plan, in)
+	applyPlanExternalAudio(&plan, in)
 	if err := ValidateClipEffects(plan.Output.Effects, plan.Output.Grid); err != nil {
 		return ClipRenderPlanV1{}, fmt.Errorf("%w: output.%w", ErrInvalidClipPlan, err)
 	}
@@ -59,6 +60,22 @@ func applyPlanSoundEffects(plan *ClipRenderPlanV1, in CompileInput) {
 			DurationMS: cue.DurationMS,
 			GainDB:     cue.GainDB,
 		})
+	}
+}
+
+// applyPlanExternalAudio seals the audio-only master produced by the SFX mix.
+// The video source is deliberately untouched: the plan carries the original
+// source SHA and a separate external audio asset.
+func applyPlanExternalAudio(plan *ClipRenderPlanV1, in CompileInput) {
+	if in.ExternalAudio == nil {
+		return
+	}
+	plan.Audio.ExternalAudio = &PlanExternalAudio{
+		AssetID:    in.ExternalAudio.AssetID,
+		SHA256:     in.ExternalAudio.SHA256,
+		Path:       in.ExternalAudio.LocalPath,
+		SizeBytes:  in.ExternalAudio.SizeBytes,
+		DurationMS: in.ExternalAudio.DurationMS,
 	}
 }
 
@@ -91,6 +108,9 @@ func validateCompileInput(in CompileInput) error {
 	if err := validateResolvedSoundEffects(in.SoundEffects, in.DurationMS); err != nil {
 		return fmt.Errorf("%w: %w", ErrInvalidClipPlan, err)
 	}
+	if err := validateResolvedExternalAudio(in.ExternalAudio, in.DurationMS); err != nil {
+		return fmt.Errorf("%w: %w", ErrInvalidClipPlan, err)
+	}
 	if strings.TrimSpace(in.OutputPath) == "" {
 		return fmt.Errorf("%w: output_path is required", ErrInvalidClipPlan)
 	}
@@ -100,6 +120,19 @@ func validateCompileInput(in CompileInput) error {
 		return fmt.Errorf("%w: audio mode transcode is not supported: the native mux copies the source stream", ErrInvalidClipPlan)
 	default:
 		return fmt.Errorf("%w: audio mode must be copy_if_compatible (got %q)", ErrInvalidClipPlan, in.AudioMode)
+	}
+	return nil
+}
+
+func validateResolvedExternalAudio(audio *MaterializedAsset, durationMS int64) error {
+	if audio == nil {
+		return nil
+	}
+	if audio.AssetID == "" || audio.LocalPath == "" || !isSHA256Hex(audio.SHA256) {
+		return fmt.Errorf("external_audio: asset_id, path and sha256 are required")
+	}
+	if audio.DurationMS <= 0 || (durationMS > 0 && (audio.DurationMS < durationMS-100 || audio.DurationMS > durationMS+100)) {
+		return fmt.Errorf("external_audio: duration_ms must match the clip duration (got %d, want %d)", audio.DurationMS, durationMS)
 	}
 	return nil
 }

@@ -141,20 +141,23 @@ func (w *Worker) preparePlan(ctx context.Context, req *RenderRequest, runID stri
 			})
 		}
 	}
-	// SFX are baked into a derived source BEFORE the plan is compiled: the
-	// render boundary keeps copying audio, and the plan names the mixed bytes.
+	// SFX are mixed into an audio-only master BEFORE the plan is compiled.
+	// The video source is untouched: the plan carries its original SHA and a
+	// separate external audio asset, so RenderingGen never copies or hashes the
+	// whole MP4.
 	var soundEffects []ResolvedSoundEffect
+	var externalAudio *MaterializedAsset
 	if req.Audio != nil && len(req.Audio.SoundEffects) > 0 {
 		soundEffects, err = w.resolveSoundEffects(ctx, req, prepared.Source.DurationMS)
 		if err != nil {
 			return nil, ClipRenderPlanV1{}, nil, -1, err
 		}
-		prepared.Source, err = w.applySoundEffects(ctx, prepared.Source, soundEffects, runDir)
+		externalAudio, err = w.applySoundEffects(ctx, prepared.Source, soundEffects, runDir)
 		if err != nil {
 			return nil, ClipRenderPlanV1{}, nil, -1, err
 		}
-		emit("clip.render.sound_effects.mixed", "sound effects baked into the source audio", map[string]any{
-			"cue_count": len(soundEffects), "source_sha256": prepared.Source.SHA256,
+		emit("clip.render.sound_effects.mixed", "sound effects mixed into an audio-only master", map[string]any{
+			"cue_count": len(soundEffects), "audio_sha256": externalAudio.SHA256,
 		})
 	}
 	var subtitleArtifact *SubtitleArtifact
@@ -223,8 +226,9 @@ func (w *Worker) preparePlan(ctx context.Context, req *RenderRequest, runID stri
 		ForegroundScalePercent: req.Output.ForegroundScalePercent,
 		SourceFrame:            req.Output.SourceFrame,
 		Effects:                req.Output.Effects, Grid: req.Output.Grid,
-		SoundEffects: soundEffects,
-		LightLeak:    req.LightLeak,
+		SoundEffects:  soundEffects,
+		ExternalAudio: externalAudio,
+		LightLeak:     req.LightLeak,
 	})
 	if err != nil {
 		return nil, ClipRenderPlanV1{}, nil, -1, fmt.Errorf("clip.render: compile plan: %w", err)

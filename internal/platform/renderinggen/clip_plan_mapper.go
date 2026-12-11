@@ -128,6 +128,9 @@ type overlayAudio struct {
 	Codec      string `json:"codec,omitempty"`
 	SampleRate int    `json:"sample_rate,omitempty"`
 	Channels   int    `json:"channels,omitempty"`
+	// AssetRefs names a pre-mixed master track instead of the source stream.
+	// RenderingGen materializes it and muxes it without touching the video.
+	AssetRefs []overlayAssetRef `json:"asset_refs,omitempty"`
 }
 
 // Semantic contract slots for a rendered video overlay item. They mirror the
@@ -393,12 +396,25 @@ func mapClipPlanToOverlayPlan(plan cliprender.ClipRenderPlanV1, includeAudio boo
 	// once over the assembled video. The audio-less document is schema-valid
 	// (overlay-plan.v1 declares audio as optional).
 	if includeAudio {
-		op.Audio = &overlayAudio{
+		audio := &overlayAudio{
 			Mode:       plan.Audio.Mode,
 			Codec:      plan.Audio.Codec,
 			SampleRate: plan.Audio.SampleRate,
 			Channels:   plan.Audio.Channels,
 		}
+		if ext := plan.Audio.ExternalAudio; ext != nil {
+			assetID := strings.TrimSpace(ext.AssetID)
+			if assetID == "" {
+				assetID = ext.SHA256
+			}
+			audio.AssetRefs = []overlayAssetRef{{
+				AssetID:   assetID,
+				SHA256:    ext.SHA256,
+				URL:       hashAddressedPath(assetID, "audio.m4a"),
+				MediaType: "audio/mp4",
+			}}
+		}
+		op.Audio = audio
 	}
 
 	// Entity overlays — one pre-rendered segment PER certified overlay.render

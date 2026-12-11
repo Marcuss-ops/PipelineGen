@@ -5,9 +5,12 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media/pgtest"
+	pgmigration "github.com/Marcuss-ops/PipelineGen/migrations/postgres"
 	"github.com/jackc/pgx/v5/pgconn"
 )
 
@@ -85,5 +88,32 @@ func TestRunWithDeadlockRetryStopsWhenTheContextIsCancelled(t *testing.T) {
 	}
 	if attempts != 1 {
 		t.Fatalf("attempts = %d, want 1", attempts)
+	}
+}
+
+// This is the original failure mode: several admin processes concurrently
+// enter the same idempotent bootstrap DDL. The test is opt-in because it needs
+// a real PostgreSQL database; pgtest enforces a *_test database name before
+// truncating any surfaces. Run with `make test-postgres` for the live case.
+func TestConcurrentMediaBootstrapSerializesAcrossConnections(t *testing.T) {
+	db := pgtest.NewTruncatedDB(t)
+	const workers = 4
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	errs := make(chan error, workers)
+	var wg sync.WaitGroup
+	for i := 0; i < workers; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			errs <- ensureMediaClipFoldersSchema(ctx, db, pgmigration.MediaClipFoldersDDL)
+		}()
+	}
+	wg.Wait()
+	close(errs)
+	for err := range errs {
+		if err != nil {
+			t.Fatalf("concurrent bootstrap failed: %v", err)
+		}
 	}
 }

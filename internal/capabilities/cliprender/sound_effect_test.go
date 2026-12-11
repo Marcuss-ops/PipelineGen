@@ -137,7 +137,7 @@ func TestMixSoundEffectsProducesAudio(t *testing.T) {
 	dir := t.TempDir()
 	source := filepath.Join(dir, "source.mp4")
 	sfx := filepath.Join(dir, "sfx.m4a")
-	out := filepath.Join(dir, "mixed.mp4")
+	out := filepath.Join(dir, "mixed.m4a")
 
 	run := func(args ...string) {
 		t.Helper()
@@ -162,19 +162,63 @@ func TestMixSoundEffectsProducesAudio(t *testing.T) {
 		DurationMS: 300,
 		GainDB:     -3,
 	}
-	if err := mixSoundEffects(context.Background(), source, 1000, []ResolvedSoundEffect{cue}, out); err != nil {
+	if err := mixSoundEffectsAudioOnly(context.Background(), source, 1000, []ResolvedSoundEffect{cue}, out); err != nil {
 		t.Fatalf("mix: %v", err)
 	}
-	probe, err := exec.Command("ffprobe", "-v", "error", "-select_streams", "a:0",
-		"-show_entries", "stream=codec_name,sample_rate,channels", "-of", "csv=p=0", out).Output()
+	probe, err := exec.Command("ffprobe", "-v", "error",
+		"-show_entries", "stream=codec_type,codec_name,sample_rate,channels", "-of", "csv=p=0", out).Output()
 	if err != nil {
 		t.Fatalf("ffprobe mixed: %v", err)
+	}
+	if strings.Contains(string(probe), "video") {
+		t.Errorf("audio-only master must not carry a video stream: %q", probe)
 	}
 	if !strings.Contains(string(probe), "aac") || !strings.Contains(string(probe), "48000") {
 		t.Errorf("mixed audio stream: %q", probe)
 	}
 	if _, statErr := os.Stat(out); statErr != nil {
 		t.Errorf("mixed output missing: %v", statErr)
+	}
+}
+
+func TestCompileSealsExternalAudioKeepsSource(t *testing.T) {
+	in := baseCompileInput()
+	in.DurationMS = 4000
+	in.ExternalAudio = &MaterializedAsset{
+		AssetID:    "audio-ext",
+		LocalPath:  "/tmp/audio.m4a",
+		SHA256:     strings.Repeat("d", 64),
+		SizeBytes:  2048,
+		DurationMS: 4000,
+	}
+
+	plan, err := Compile(in)
+	if err != nil {
+		t.Fatalf("Compile: %v", err)
+	}
+	if plan.Source.SHA256 != in.Source.SHA256 {
+		t.Fatalf("external audio must not replace the video source: got %s want %s", plan.Source.SHA256, in.Source.SHA256)
+	}
+	if plan.Audio.ExternalAudio == nil {
+		t.Fatal("external audio block was not sealed")
+	}
+	if plan.Audio.ExternalAudio.SHA256 != in.ExternalAudio.SHA256 || plan.Audio.ExternalAudio.DurationMS != 4000 {
+		t.Errorf("sealed external audio: %+v", plan.Audio.ExternalAudio)
+	}
+	firstSHA := plan.PlanSHA256
+
+	in.ExternalAudio.SHA256 = strings.Repeat("e", 64)
+	second, err := Compile(in)
+	if err != nil {
+		t.Fatalf("Compile with different audio: %v", err)
+	}
+	if second.PlanSHA256 == firstSHA {
+		t.Fatal("a different external audio track must change the sealed plan SHA")
+	}
+
+	in.ExternalAudio.DurationMS = 1000
+	if _, err := Compile(in); err == nil {
+		t.Fatal("external audio shorter than the clip must fail closed")
 	}
 }
 

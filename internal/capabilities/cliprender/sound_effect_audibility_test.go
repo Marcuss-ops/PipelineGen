@@ -91,7 +91,7 @@ func TestSoundEffectAudibleAgainstBaseline(t *testing.T) {
 		DurationMS: cueDurMS,
 		GainDB:     -3,
 	}
-	if err := mixSoundEffects(context.Background(), source, 3000, []ResolvedSoundEffect{cue}, mixed); err != nil {
+	if err := mixSoundEffectsAudioOnly(context.Background(), source, 3000, []ResolvedSoundEffect{cue}, mixed); err != nil {
 		t.Fatalf("mix: %v", err)
 	}
 
