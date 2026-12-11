@@ -1,10 +1,13 @@
 package finaljob
 
 import (
+	"bytes"
 	"context"
 	"crypto/hmac"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"os"
@@ -165,6 +168,53 @@ func publishFinalJobVerifiedObject(ctx context.Context, path, sha string, sizeBy
 	return publishFinalJobVerifiedObjectAfterMiss(ctx, path, sha, sizeBytes)
 }
 
+// objectStorePutReceipt is the authoritative acknowledgement of a verified
+// PUT. The store computes it from the bytes it installed (never from the
+// request), so a matching receipt answers the question the post-PUT HEAD used
+// to ask: are THESE bytes visible under THIS address with THIS size?
+const objectStorePutReceiptVersion = "objectstore.receipt.v1"
+
+type objectStorePutReceipt struct {
+	Version        string `json:"version"`
+	SHA256         string `json:"sha256"`
+	SizeBytes      int64  `json:"size_bytes"`
+	CommittedAt    string `json:"committed_at"`
+	StoreID        string `json:"store_id"`
+	RetentionUntil string `json:"retention_until"`
+}
+
+func (r objectStorePutReceipt) matches(sha string, sizeBytes int64) bool {
+	return r.Version == objectStorePutReceiptVersion &&
+		strings.EqualFold(r.SHA256, sha) &&
+		r.SizeBytes == sizeBytes
+}
+
+// decodeObjectStoreReceipt reads an optional PUT receipt. An empty body or a
+// non-JSON response is a legacy store and returns hasReceipt=false so the
+// caller keeps the post-PUT HEAD. Anything that claims to be JSON but is not a
+// well-formed receipt is an error: a 201 without a trustworthy acknowledgement
+// must not be treated as proof.
+func decodeObjectStoreReceipt(resp *http.Response) (objectStorePutReceipt, bool, error) {
+	if resp == nil || !strings.HasPrefix(strings.ToLower(strings.TrimSpace(resp.Header.Get("Content-Type"))), "application/json") {
+		return objectStorePutReceipt{}, false, nil
+	}
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
+	if err != nil {
+		return objectStorePutReceipt{}, false, fmt.Errorf("read objectstore put receipt: %w", err)
+	}
+	if len(bytes.TrimSpace(body)) == 0 {
+		return objectStorePutReceipt{}, false, nil
+	}
+	var receipt objectStorePutReceipt
+	if err := json.Unmarshal(body, &receipt); err != nil {
+		return objectStorePutReceipt{}, false, fmt.Errorf("decode objectstore put receipt: %w", err)
+	}
+	if receipt.Version != objectStorePutReceiptVersion {
+		return objectStorePutReceipt{}, false, fmt.Errorf("objectstore put receipt has unsupported version %q", receipt.Version)
+	}
+	return receipt, true, nil
+}
+
 // publishFinalJobVerifiedObjectAfterMiss uploads when the caller has already
 // probed the address and did not find the object. The probe is advisory: a
 // non-200 answer is treated as a miss on this path, exactly as before, so a
@@ -193,6 +243,19 @@ func publishFinalJobVerifiedObjectAfterMiss(ctx context.Context, path, sha strin
 	if resp.StatusCode != http.StatusCreated && resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("objectstore rejected creator-local asset upload with status %d", resp.StatusCode)
 	}
+	receipt, hasReceipt, err := decodeObjectStoreReceipt(resp)
+	if err != nil {
+		return err
+	}
+	if hasReceipt {
+		if !receipt.matches(strings.ToLower(sha), sizeBytes) {
+			return fmt.Errorf("objectstore put receipt does not describe the uploaded object %s (%d bytes): sha=%q size=%d", sha, sizeBytes, receipt.SHA256, receipt.SizeBytes)
+		}
+		// The receipt is authoritative: the store verified and installed these
+		// bytes after the upload, so a second HEAD answers nothing new.
+		return nil
+	}
+	// Legacy store without the receipt: keep the post-PUT existence check.
 	return ensureFinalJobObjectStored(ctx, strings.ToLower(sha), sizeBytes)
 }
 
