@@ -17,10 +17,13 @@ type AdminUploadService struct {
 type AdminUploadCommand struct {
 	// LocalPath is a process-local input: the bytes are read by the publisher
 	// in this process and never cross a serialization boundary.
-	LocalPath   string `json:"-"`
-	FolderID    string
-	Filename    string
-	Description string
+	LocalPath string `json:"-"`
+	FolderID  string
+	Filename  string
+	// TargetFileID pins an explicitly authorized update to one Drive object.
+	// Use only after the caller has resolved and validated the existing ID.
+	TargetFileID string
+	Description  string
 	// Optional identity carried by the canonical operator upload command.
 	// ContentHash is the hex SHA-256 of the local bytes; IdempotencyKey makes
 	// a resumed upload find the file it already created instead of writing a
@@ -68,6 +71,7 @@ func (s *AdminUploadService) Publish(ctx context.Context, cmd AdminUploadCommand
 		Destination:         DestinationAdmin,
 		LocalPath:           cmd.LocalPath,
 		Filename:            cmd.Filename,
+		TargetFileID:        strings.TrimSpace(cmd.TargetFileID),
 		Description:         cmd.Description,
 		DestinationFolderID: cmd.FolderID,
 		ConflictPolicy:      policy,

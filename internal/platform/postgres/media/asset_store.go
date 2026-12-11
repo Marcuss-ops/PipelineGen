@@ -514,8 +514,11 @@ func (s *MediaSearcher) ResolveByExternalProviderID(ctx context.Context, provide
 }
 
 // ResolveByDriveFileID expands a Drive file id into every live
-// media_assets row that references it, ordered by creation time. It mirrors
-// the legacy SQLite ClipsRepository.ResolveByDriveFileID contract.
+// media_assets row that references it. Canonical rows (whose media asset id
+// is the Drive file id itself) come first, followed by the most recently
+// updated rows. A Drive id can have legacy planner rows alongside a newer
+// canonical ingest, so callers that select the first match must not resolve
+// to stale planner metadata.
 func (s *MediaSearcher) ResolveByDriveFileID(ctx context.Context, fileID string) ([]*asset.Asset, error) {
 	if s == nil || s.db == nil {
 		return nil, errors.New("postgres media: media read repository not wired")
@@ -525,7 +528,7 @@ func (s *MediaSearcher) ResolveByDriveFileID(ctx context.Context, fileID string)
 		return nil, nil
 	}
 	rows, err := s.db.QueryContext(ctx,
-		`SELECT `+mediaAssetReadColumns+` FROM media_assets WHERE drive_file_id = $1 AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY `+TimestampExpr("created_at")+` ASC`,
+		`SELECT `+mediaAssetReadColumns+` FROM media_assets WHERE drive_file_id = $1 AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY CASE WHEN id = drive_file_id THEN 0 ELSE 1 END, `+TimestampExpr("updated_at")+` DESC, `+TimestampExpr("created_at")+` DESC`,
 		trimmed)
 	if err != nil {
 		return nil, fmt.Errorf("postgres media: ResolveByDriveFileID(%q): %w", trimmed, err)
@@ -577,7 +580,7 @@ func (s *MediaSearcher) ResolveByDriveFileIDs(ctx context.Context, fileIDs []str
 			placeholders[i] = fmt.Sprintf("$%d", i+1)
 			args[i] = id
 		}
-		query := `SELECT ` + mediaAssetReadColumns + ` FROM media_assets WHERE drive_file_id IN (` + strings.Join(placeholders, ", ") + `) AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY ` + TimestampExpr("created_at") + ` ASC`
+		query := `SELECT ` + mediaAssetReadColumns + ` FROM media_assets WHERE drive_file_id IN (` + strings.Join(placeholders, ", ") + `) AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY CASE WHEN id = drive_file_id THEN 0 ELSE 1 END, ` + TimestampExpr("updated_at") + ` DESC, ` + TimestampExpr("created_at") + ` DESC`
 		rows, err := s.db.QueryContext(ctx, query, args...)
 		if err != nil {
 			return nil, fmt.Errorf("postgres media: ResolveByDriveFileIDs: %w", err)

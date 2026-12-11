@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"time"
 
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
@@ -56,6 +57,7 @@ const (
 	MetaVideoGOPAligned         = "video_gop_aligned"
 	MetaVideoFirstFrameKeyframe = "video_first_frame_keyframe"
 	MetaVideoClosedGOP          = "video_closed_gop"
+	MetaVideoFirstPacketPTS     = "video_first_packet_pts_time"
 	// MetaVideoProbe is the presence marker: its value names the tool that
 	// measured the facts. A row without it was indexed before the bitstream
 	// audit existed, so its facts are UNKNOWN — not canonical.
@@ -68,15 +70,19 @@ const ProbeToolFFprobe = "ffprobe"
 // VideoFacts is the measured video-stream profile of one file. Zero values
 // mean "not observed" and are reported as deficiencies, never assumed away.
 type VideoFacts struct {
-	Codec       string // ffprobe codec_name, lower-case ("h264")
-	Profile     string // ffprobe profile, lower-case ("high")
-	Level       int    // ffprobe level (40 == 4.0)
-	HasBFrames  int    // ffprobe has_b_frames
-	Width       int
-	Height      int
-	PixelFormat string
-	FPSNum      int
-	FPSDen      int
+	// StreamDuration is the measured duration of v:0, bounded by its frame
+	// count when ffprobe also reports nb_frames. Source windows use video
+	// duration, never the longer container/audio duration.
+	StreamDuration time.Duration
+	Codec          string // ffprobe codec_name, lower-case ("h264")
+	Profile        string // ffprobe profile, lower-case ("high")
+	Level          int    // ffprobe level (40 == 4.0)
+	HasBFrames     int    // ffprobe has_b_frames
+	Width          int
+	Height         int
+	PixelFormat    string
+	FPSNum         int
+	FPSDen         int
 	// SAR is the sample (pixel) aspect ratio. 1:1 is the only shape the
 	// delivery contract accepts: a non-square ratio makes the same 1920x1080
 	// frame describe different pixels.
@@ -105,6 +111,10 @@ type VideoFacts struct {
 	// ClosedGOP combines the no-B-frames rule with the aligned keyframe grid:
 	// every inter frame then references only pictures inside its own GOP.
 	ClosedGOP bool
+	// FirstPacketPTSTime is the first selected video packet PTS in seconds.
+	// The remote packet-copy certifier requires a verified zero timestamp origin.
+	FirstPacketPTSTime  float64
+	FirstPacketPTSKnown bool
 }
 
 // FPSLabel renders the measured frame rate as num/den.
@@ -222,6 +232,11 @@ func (f VideoFacts) Deficiencies() []string {
 	if !f.ClosedGOP {
 		problems = append(problems, "GOP aperto (servono keyframe IDR a ogni confine e zero B-frame)")
 	}
+	if !f.FirstPacketPTSKnown {
+		problems = append(problems, "timestamp iniziale video non misurato (atteso 0); re-indicizza il file")
+	} else if f.FirstPacketPTSTime != 0 {
+		problems = append(problems, fmt.Sprintf("timestamp iniziale video %.6f s (atteso 0)", f.FirstPacketPTSTime))
+	}
 	return problems
 }
 
@@ -231,7 +246,7 @@ func (f VideoFacts) AssemblyReady() bool { return len(f.Deficiencies()) == 0 }
 // Metadata renders the facts as Asset.Metadata key/value pairs. Written in the
 // same transaction as the row, so the preflight never sees a half-audited file.
 func (f VideoFacts) Metadata() map[string]string {
-	return map[string]string{
+	metadata := map[string]string{
 		MetaVideoProbe:              ProbeToolFFprobe,
 		MetaVideoCodec:              strings.ToLower(strings.TrimSpace(f.Codec)),
 		MetaVideoProfile:            strings.ToLower(strings.TrimSpace(f.Profile)),
@@ -253,7 +268,12 @@ func (f VideoFacts) Metadata() map[string]string {
 		MetaVideoGOPAligned:         strconv.FormatBool(f.GOPAligned),
 		MetaVideoFirstFrameKeyframe: strconv.FormatBool(f.FirstFrameKeyframe),
 		MetaVideoClosedGOP:          strconv.FormatBool(f.ClosedGOP),
+		MetaVideoFirstPacketPTS:     strconv.FormatFloat(f.FirstPacketPTSTime, 'f', 6, 64),
 	}
+	if f.StreamDuration > 0 {
+		metadata["video_stream_duration_ms"] = strconv.FormatInt(f.StreamDuration.Milliseconds(), 10)
+	}
+	return metadata
 }
 
 // FromMetadata rebuilds the facts a row recorded at indexing time. ok=false
@@ -267,30 +287,40 @@ func FromMetadata(get func(string) string) (VideoFacts, bool) {
 		return VideoFacts{}, false
 	}
 	return VideoFacts{
-		Codec:              get(MetaVideoCodec),
-		Profile:            get(MetaVideoProfile),
-		Level:              parseLevel(get(MetaVideoLevel)),
-		HasBFrames:         atoiOrZero(get(MetaVideoBFrames)),
-		Width:              atoiOrZero(get(MetaVideoWidth)),
-		Height:             atoiOrZero(get(MetaVideoHeight)),
-		PixelFormat:        get(MetaVideoPixelFormat),
-		FPSNum:             fpsPart(get(MetaVideoFPS), 0),
-		FPSDen:             fpsPart(get(MetaVideoFPS), 1),
-		SARNum:             ratioPart(get(MetaVideoSAR), 0),
-		SARDen:             ratioPart(get(MetaVideoSAR), 1),
-		TimeBaseNum:        ratioPart(get(MetaVideoTimeBase), 0),
-		TimeBaseDen:        ratioPart(get(MetaVideoTimeBase), 1),
-		ColorRange:         get(MetaVideoColorRange),
-		ColorSpace:         get(MetaVideoColorSpace),
-		ColorTransfer:      get(MetaVideoColorTransfer),
-		ColorPrimaries:     get(MetaVideoColorPrimaries),
-		FieldOrder:         get(MetaVideoFieldOrder),
-		ExtradataSHA256:    get(MetaVideoExtradataSHA256),
-		GOPFrames:          atoiOrZero(get(MetaVideoGOPFrames)),
-		GOPAligned:         parseBool(get(MetaVideoGOPAligned)),
-		FirstFrameKeyframe: parseBool(get(MetaVideoFirstFrameKeyframe)),
-		ClosedGOP:          parseBool(get(MetaVideoClosedGOP)),
+		Codec:               get(MetaVideoCodec),
+		Profile:             get(MetaVideoProfile),
+		Level:               parseLevel(get(MetaVideoLevel)),
+		HasBFrames:          atoiOrZero(get(MetaVideoBFrames)),
+		Width:               atoiOrZero(get(MetaVideoWidth)),
+		Height:              atoiOrZero(get(MetaVideoHeight)),
+		PixelFormat:         get(MetaVideoPixelFormat),
+		FPSNum:              fpsPart(get(MetaVideoFPS), 0),
+		FPSDen:              fpsPart(get(MetaVideoFPS), 1),
+		SARNum:              ratioPart(get(MetaVideoSAR), 0),
+		SARDen:              ratioPart(get(MetaVideoSAR), 1),
+		TimeBaseNum:         ratioPart(get(MetaVideoTimeBase), 0),
+		TimeBaseDen:         ratioPart(get(MetaVideoTimeBase), 1),
+		ColorRange:          get(MetaVideoColorRange),
+		ColorSpace:          get(MetaVideoColorSpace),
+		ColorTransfer:       get(MetaVideoColorTransfer),
+		ColorPrimaries:      get(MetaVideoColorPrimaries),
+		FieldOrder:          get(MetaVideoFieldOrder),
+		ExtradataSHA256:     get(MetaVideoExtradataSHA256),
+		GOPFrames:           atoiOrZero(get(MetaVideoGOPFrames)),
+		GOPAligned:          parseBool(get(MetaVideoGOPAligned)),
+		FirstFrameKeyframe:  parseBool(get(MetaVideoFirstFrameKeyframe)),
+		ClosedGOP:           parseBool(get(MetaVideoClosedGOP)),
+		FirstPacketPTSTime:  parseFloatOrZero(get(MetaVideoFirstPacketPTS)),
+		FirstPacketPTSKnown: strings.TrimSpace(get(MetaVideoFirstPacketPTS)) != "",
 	}, true
+}
+
+func parseFloatOrZero(raw string) float64 {
+	value, err := strconv.ParseFloat(strings.TrimSpace(raw), 64)
+	if err != nil {
+		return 0
+	}
+	return value
 }
 
 // parseLevel turns "4.0" (or a bare "40") into the ffprobe integer form.

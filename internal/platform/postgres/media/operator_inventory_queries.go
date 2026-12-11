@@ -140,6 +140,7 @@ func operatorAssemblyReadySQL(alias string) string {
 		boolean("video_gop_aligned"),
 		boolean("video_first_frame_keyframe"),
 		boolean("video_closed_gop"),
+		"COALESCE(" + meta("video_first_packet_pts_time") + ", '') = '0.000000'",
 	}
 	return "(" + strings.Join(clauses, " AND ") + ")"
 }

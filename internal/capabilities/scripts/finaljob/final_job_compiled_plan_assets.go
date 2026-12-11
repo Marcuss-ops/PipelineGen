@@ -253,6 +253,64 @@ func alignFinalJobCompiledPlanAssetIDs(plan *FinalJobCompiledPlan, runtimeAssets
 	return nil
 }
 
+// reconcileFinalJobPlanAssetDurations reapplies the physical durations from
+// the exact runtime references at the last handoff boundary. Scene metadata
+// can carry a stale duration_us while the canonical Drive reference has the
+// refreshed duration_ms/duration_us pair; the Master validates source windows
+// against the plan asset, so retain the runtime reference as the physical
+// authority immediately before serialization.
+func reconcileFinalJobPlanAssetDurations(plan *FinalJobCompiledPlan, runtimeAssets []finaljob.RuntimeAssetV1) error {
+	if plan == nil {
+		return nil
+	}
+	durations := make(map[string]int64, len(runtimeAssets))
+	for index, runtimeAsset := range runtimeAssets {
+		ref, err := runtimeAsset.Map()
+		if err != nil {
+			return fmt.Errorf("encode final_job runtime asset %d for duration reconciliation: %w", index, err)
+		}
+		sha := strings.ToLower(strings.TrimSpace(FinalJobStringValue(ref["sha256"])))
+		if len(sha) != 64 {
+			continue
+		}
+		duration := finalJobInt64(ref["duration_us"])
+		if duration <= 0 {
+			duration = finalJobInt64(ref["duration_ms"]) * 1000
+		}
+		if duration <= 0 {
+			continue
+		}
+		if prior := durations[sha]; prior > 0 && prior != duration {
+			return fmt.Errorf("final_job runtime assets disagree on physical duration for %s: %d vs %d", sha, prior, duration)
+		}
+		durations[sha] = duration
+	}
+	assetsByID := make(map[string]*FinalJobPlanAsset, len(plan.Assets))
+	for index := range plan.Assets {
+		asset := &plan.Assets[index]
+		assetsByID[asset.AssetID] = asset
+		if duration := durations[strings.ToLower(strings.TrimSpace(asset.SHA256))]; duration > 0 &&
+			(asset.DurationUS <= 0 || duration < asset.DurationUS) {
+			// Reconciliation is a bound, not an override: runtime metadata may
+			// be stale and longer than the sealed plan's measured video stream.
+			// Never widen a source window beyond either duration.
+			asset.DurationUS = duration
+		}
+	}
+	for trackIndex, track := range plan.VideoTracks {
+		for segmentIndex, segment := range track.Segments {
+			asset := assetsByID[segment.AssetID]
+			if asset == nil || asset.DurationUS <= 0 || segment.SourceDurationUS <= 0 {
+				continue
+			}
+			if segment.SourceInUS < 0 || segment.SourceInUS+segment.SourceDurationUS > asset.DurationUS {
+				return fmt.Errorf("final_job segment %q physical source window %d+%d exceeds runtime asset duration %d (track=%d segment=%d)", segment.SegmentID, segment.SourceInUS, segment.SourceDurationUS, asset.DurationUS, trackIndex, segmentIndex)
+			}
+		}
+	}
+	return ValidateFinalJobPlanBindingRules(*plan)
+}
+
 // --- the asset registry both plan builders share ---
 
 // finalJobPlanAssets is the ONE registry a CompiledRenderPlanV2 is built

@@ -117,7 +117,7 @@ func TestManifestForDescribesTheDriveLocation(t *testing.T) {
 			t.Errorf("tags %q missing %q", joined, want)
 		}
 	}
-	if got, want := ing.localPath(file.relPath), cfg.Storage.FullPath(filepath.Join("media", "stock", "5mi4ZM_kKPU", "5mi4ZM_kKPU_main_02_part01.mp4")); got != want {
+	if got, want := ing.localPath(file), cfg.Storage.FullPath(filepath.Join("media", "stock", file.info.ID, "5mi4ZM_kKPU", "5mi4ZM_kKPU_main_02_part01.mp4")); got != want {
 		t.Fatalf("localPath = %q, want %q", got, want)
 	}
 }

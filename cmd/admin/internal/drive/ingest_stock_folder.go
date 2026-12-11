@@ -351,7 +351,7 @@ func (ing *stockFolderIngest) run(ctx context.Context, files []stockFile, parall
 }
 
 func (ing *stockFolderIngest) processOne(ctx context.Context, file stockFile, position, total int64) error {
-	localPath := ing.localPath(file.relPath)
+	localPath := ing.localPath(file)
 	if err := os.MkdirAll(filepath.Dir(localPath), 0o755); err != nil {
 		return fmt.Errorf("create local directory: %w", err)
 	}
@@ -421,9 +421,10 @@ func (ing *stockFolderIngest) replaceInPlace(ctx context.Context, file stockFile
 		return fmt.Errorf("drive publisher is not wired")
 	}
 	result, err := ing.upload.Publish(ctx, delivery.AdminUploadCommand{
-		LocalPath: localPath,
-		FolderID:  file.parentID,
-		Filename:  file.info.Name,
+		LocalPath:    localPath,
+		FolderID:     file.parentID,
+		Filename:     file.info.Name,
+		TargetFileID: file.info.ID,
 	})
 	if err != nil {
 		return fmt.Errorf("upload normalized clip: %w", err)
@@ -554,8 +555,11 @@ func (ing *stockFolderIngest) manifestFor(file stockFile) *indexClipManifest {
 	}
 }
 
-func (ing *stockFolderIngest) localPath(relPath string) string {
-	return ing.cfg.Storage.FullPath(filepath.Join(ing.cfg.Storage.MediaDir, ing.opts.localSubdir, filepath.FromSlash(relPath)))
+func (ing *stockFolderIngest) localPath(file stockFile) string {
+	// Drive pools may contain duplicate basenames. Keep each download and its
+	// .normalize.mp4 sibling isolated by immutable Drive ID so parallel workers
+	// never overwrite or rename one another's temporary files.
+	return ing.cfg.Storage.FullPath(filepath.Join(ing.cfg.Storage.MediaDir, ing.opts.localSubdir, file.info.ID, filepath.FromSlash(file.relPath)))
 }
 
 func (ing *stockFolderIngest) download(ctx context.Context, fileID, localPath string) error {

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -27,6 +28,8 @@ const probeTimeout = 2 * time.Minute
 // canonical hash to compare at all.
 type ffprobeStream struct {
 	CodecName         string `json:"codec_name"`
+	Duration          string `json:"duration"`
+	NBFrames          string `json:"nb_frames"`
 	Profile           string `json:"profile"`
 	Level             int    `json:"level"`
 	Width             int    `json:"width"`
@@ -49,7 +52,8 @@ type ffprobeStream struct {
 // are cheap to read (no decode) and are the same evidence the remote certifier
 // uses for packet-copy windows.
 type ffprobePacket struct {
-	Flags string `json:"flags"`
+	Flags   string `json:"flags"`
+	PTSTime string `json:"pts_time"`
 }
 
 // FFprobePath derives the probe binary from the configured ffmpeg path so the
@@ -82,7 +86,7 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 		"-v", "error",
 		"-select_streams", "v:0",
 		"-show_streams",
-		"-show_entries", "packet=flags",
+		"-show_entries", "packet=flags,pts_time",
 		"-show_data_hash", "sha256",
 		"-of", "json",
 		path,
@@ -109,6 +113,7 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 	sarNum, sarDen := parseSampleAspectRatio(stream.SampleAspectRatio)
 	timeBaseNum, timeBaseDen := parseFrameRate(stream.TimeBase)
 	facts := VideoFacts{
+		StreamDuration:  measuredVideoStreamDuration(stream.Duration, stream.NBFrames, fpsNum, fpsDen),
 		Codec:           strings.ToLower(strings.TrimSpace(stream.CodecName)),
 		Profile:         strings.ToLower(strings.TrimSpace(stream.Profile)),
 		Level:           stream.Level,
@@ -132,7 +137,31 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 	facts.GOPFrames, facts.GOPAligned = gopCadence(report.Packets)
 	facts.FirstFrameKeyframe = len(report.Packets) > 0 && packetIsKeyframe(report.Packets[0].Flags)
 	facts.ClosedGOP = facts.GOPAligned && facts.FirstFrameKeyframe && facts.HasBFrames == 0
+	if len(report.Packets) > 0 {
+		if firstPTS, parseErr := strconv.ParseFloat(strings.TrimSpace(report.Packets[0].PTSTime), 64); parseErr == nil {
+			facts.FirstPacketPTSTime = firstPTS
+			facts.FirstPacketPTSKnown = true
+		}
+	}
 	return facts, nil
+}
+
+// measuredVideoStreamDuration takes the most conservative positive duration
+// supported by ffprobe's v:0 stream facts. Container duration is not queried:
+// an AAC tail must not widen a video source window past its final frame.
+func measuredVideoStreamDuration(rawDuration, rawFrames string, fpsNum, fpsDen int) time.Duration {
+	var duration time.Duration
+	if seconds, err := strconv.ParseFloat(strings.TrimSpace(rawDuration), 64); err == nil && seconds > 0 {
+		duration = time.Duration(seconds * float64(time.Second))
+	}
+	frames, frameErr := strconv.ParseInt(strings.TrimSpace(rawFrames), 10, 64)
+	if frameErr == nil && frames > 0 && fpsNum > 0 && fpsDen > 0 {
+		fromFrames := time.Duration(float64(frames) * float64(fpsDen) / float64(fpsNum) * float64(time.Second))
+		if fromFrames > 0 && (duration <= 0 || fromFrames < duration) {
+			duration = fromFrames
+		}
+	}
+	return duration
 }
 
 // gopCadence derives the observed keyframe spacing and whether the stream

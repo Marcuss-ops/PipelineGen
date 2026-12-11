@@ -204,6 +204,7 @@ func (p *Publisher) Publish(ctx context.Context, req delivery.PublishRequest) (*
 		ContentType:    req.ContentType,
 		FolderID:       resolved.FolderID,
 		Filename:       filename,
+		TargetFileID:   strings.TrimSpace(req.TargetFileID),
 		Description:    req.Description,
 		ConflictPolicy: req.ConflictPolicy,
 		IdempotencyKey: req.IdempotencyKey,

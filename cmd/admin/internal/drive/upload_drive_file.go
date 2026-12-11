@@ -74,6 +74,7 @@ func RunUploadDriveFile(args []string) error {
 	input := fs.String("input", "", "local file to upload (alias: --file)")
 	folderID := fs.String("folder-id", "", "Google Drive destination folder ID (alias: --parent)")
 	filename := fs.String("filename", "", "destination filename on Drive (default: basename) (alias: --name)")
+	targetFileID := fs.String("target-file-id", "", "update this exact Drive file ID in place; validates that it is in --folder-id with the requested filename")
 	// The ticket-shaped aliases are honoured alongside the historical names: an
 	// operator must not have to remember two spellings of the same upload.
 	fileAlias := fs.String("file", "", "alias of --input")
@@ -159,6 +160,7 @@ func RunUploadDriveFile(args []string) error {
 		LocalPath:      *input,
 		FolderID:       *folderID,
 		Filename:       *filename,
+		TargetFileID:   *targetFileID,
 		Description:    *description,
 		ContentHash:    identity.SHA256,
 		IdempotencyKey: key,

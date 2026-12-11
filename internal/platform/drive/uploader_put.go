@@ -145,6 +145,38 @@ func (u *Uploader) PutFile(ctx context.Context, req PutFileRequest) (*PutFileRes
 	}
 
 	result, err := retry.DoWithValue(ctx, func() (*PutFileResult, error) {
+		if targetID := strings.TrimSpace(req.TargetFileID); targetID != "" {
+			file, getErr := u.Service.Files.Get(targetID).
+				Fields("id,name,parents,webViewLink,md5Checksum,trashed").
+				Context(ctx).Do()
+			if getErr != nil {
+				return nil, fmt.Errorf("putFile: read target Drive file %s: %w", targetID, getErr)
+			}
+			if file == nil || file.Id != targetID || file.Trashed {
+				return nil, fmt.Errorf("putFile: target Drive file %s is missing or trashed", targetID)
+			}
+			if file.Name != req.Filename {
+				return nil, fmt.Errorf("putFile: target Drive file %s name %q does not match requested filename %q", targetID, file.Name, req.Filename)
+			}
+			parentMatches := false
+			for _, parentID := range file.Parents {
+				if parentID == req.FolderID {
+					parentMatches = true
+					break
+				}
+			}
+			if !parentMatches {
+				return nil, fmt.Errorf("putFile: target Drive file %s is not in requested folder %s", targetID, req.FolderID)
+			}
+			existing := &RemoteFile{
+				FileID:      file.Id,
+				Name:        file.Name,
+				WebViewLink: file.WebViewLink,
+				MD5Checksum: file.Md5Checksum,
+			}
+			return u.doPutFile(ctx, req, existing)
+		}
+
 		// Step 1: lookup existing. FAIL-CLOSED on BOTH axes (Wave B1 + Wave B2).
 		//   - lookup *error* (Wave B1): wrapped via fmt.Errorf %w so
 		//     pkg/retry's IsRetryable predicate surfaces the inner

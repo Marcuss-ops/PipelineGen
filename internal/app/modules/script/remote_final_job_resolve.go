@@ -183,12 +183,16 @@ func (a *RemoteFinalJobAdapter) stockDriveReference(ctx context.Context, id stri
 	if saved.Duration <= 0 || len(saved.ContentHash()) != 64 {
 		return nil, fmt.Errorf("stock Drive file %q lacks saved duration or SHA-256 metadata", id)
 	}
-	// The saved registry row already carries the certificate the handoff
-	// needs (content SHA-256 and duration). Its size is a verified ingest
-	// fact too, so querying Drive again was a serial metadata round-trip per
-	// source for information this process already had. Only a row that never
-	// recorded a size falls back to the provider.
+	// The saved registry row carries the content certificate and duration, but
+	// legacy planner rows can retain a stale byte size after the Drive file is
+	// normalized in place. Prefer the current Drive size when available so two
+	// references to identical bytes cannot enter one final-job plan with
+	// different physical sizes.
 	size := saved.SizeBytes()
+	meta, metaErr := a.stock.GetFileMeta(ctx, id)
+	if metaErr == nil && meta != nil && meta.Size > 0 {
+		size = meta.Size
+	}
 	if size <= 0 {
 		// The asset row does not project asset_locations, where ingest
 		// records the uploaded artifact's verified size. Read that local
@@ -200,9 +204,8 @@ func (a *RemoteFinalJobAdapter) stockDriveReference(ctx context.Context, id stri
 		}
 	}
 	if size <= 0 {
-		meta, err := a.stock.GetFileMeta(ctx, id)
-		if err != nil {
-			return nil, fmt.Errorf("read stock Drive metadata %q: %w", id, err)
+		if metaErr != nil {
+			return nil, fmt.Errorf("read stock Drive metadata %q: %w", id, metaErr)
 		}
 		if meta == nil || meta.Size <= 0 {
 			return nil, fmt.Errorf("stock Drive file %q has no positive byte size", id)

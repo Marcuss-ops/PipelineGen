@@ -157,6 +157,10 @@ type PublishRequest struct {
 
 	// Filename is the desired name on Drive (e.g. "clip_abc123.mp4").
 	Filename string `json:"filename"`
+	// TargetFileID pins an in-place update to one known Drive object. It is
+	// reserved for operator workflows that already enumerated the exact file
+	// ID; ordinary publishes must resolve conflicts by the canonical lookup.
+	TargetFileID string `json:"target_file_id,omitempty"`
 
 	// Description is an optional description visible in the Drive UI.
 	Description string `json:"description,omitempty"`

@@ -56,9 +56,12 @@ type PutFileRequest struct {
 	// using ExpectedSize as the upload length.
 	SourceURL string
 	// ContentType, when set, overrides the extension-derived multipart type.
-	ContentType    string
-	FolderID       string
-	Filename       string
+	ContentType string
+	FolderID    string
+	Filename    string
+	// TargetFileID selects an exact existing Drive object for an authorized
+	// in-place update, avoiding ambiguous name+parent matches.
+	TargetFileID   string
 	Description    string                  // optional; empty means "no description"
 	ConflictPolicy delivery.ConflictPolicy // zero = ConflictOverwrite (legacy default)
 	IdempotencyKey string                  // P0.6: Drive appProperties key for conflict detection

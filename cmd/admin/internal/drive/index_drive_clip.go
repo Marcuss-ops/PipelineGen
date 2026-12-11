@@ -300,11 +300,19 @@ func indexDriveClip(
 		return nil, fmt.Errorf("audit clip bitstream: %w", err)
 	}
 
-	prober := rustexec.NewVideoProcessor(cfg.External.RustMusclesPath, cfg.External.FfmpegPath, log)
-	probeDuration, probeErr := cli.ProbeSoundEffectDuration(ctx, prober, localPath)
-	duration, durationSource, err := resolveClipDuration(probeDuration, probeErr, manifest.DurationFallbackSeconds, allowDeclared)
+	duration, durationSource, err := resolveClipDuration(facts.StreamDuration, nil, manifest.DurationFallbackSeconds, allowDeclared)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("measure video stream duration: %w", err)
+	}
+	prober := rustexec.NewVideoProcessor(cfg.External.RustMusclesPath, cfg.External.FfmpegPath, log)
+	containerDuration, containerErr := cli.ProbeSoundEffectDuration(ctx, prober, localPath)
+	durationMismatch := containerErr == nil && absDuration(containerDuration-duration) > 250*time.Millisecond
+	if durationMismatch {
+		log.Warn("container and video stream durations differ; indexing by video stream duration",
+			zap.String("file", filename),
+			zap.Int64("container_duration_ms", containerDuration.Milliseconds()),
+			zap.Int64("video_duration_ms", duration.Milliseconds()),
+		)
 	}
 
 	clip := target
@@ -358,6 +366,8 @@ func indexDriveClip(
 	// The key is set unconditionally so downstream consumers can
 	// filter on it without inspecting the asset's history.
 	clip.SetMetadataString("duration_source", durationSource)
+	clip.SetMetadataString("container_duration_ms", durationOrZero(containerDuration, containerErr))
+	clip.SetMetadataString("video_duration_mismatch", fmt.Sprintf("%t", durationMismatch))
 	// The bitstream facts the stock preflight gates on. Written in the same
 	// row update as the hash, so a visible row always has a measured profile.
 	for key, value := range facts.Metadata() {
@@ -381,6 +391,20 @@ func indexDriveClip(
 		LocalPath:      localPath,
 		Facts:          facts,
 	}, nil
+}
+
+func absDuration(value time.Duration) time.Duration {
+	if value < 0 {
+		return -value
+	}
+	return value
+}
+
+func durationOrZero(value time.Duration, err error) string {
+	if err != nil || value <= 0 {
+		return "0"
+	}
+	return fmt.Sprintf("%d", value.Milliseconds())
 }
 
 // resolveClipDuration decides which duration to use for the indexed clip

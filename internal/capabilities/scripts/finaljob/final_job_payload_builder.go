@@ -762,6 +762,9 @@ func finalJobFinalizeEnvelope(ctx context.Context, runID string, req contract.Ge
 		// back to master_asset_bridge for the velox-asset:// placeholder.
 		exposeFinalJobTypedSourceURLs(runtimeAssets)
 	}
+	if err := reconcileFinalJobPlanAssetDurations(compiledPlanObject, runtimeAssets); err != nil {
+		return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, fmt.Errorf("reconcile final_job physical asset durations before handoff: %w", err)
+	}
 	// DRY-RUN OF THE COMPILER (ticket 07). At this point both documents the
 	// Master needs are final: the sealed, prepared plan and the runtime asset
 	// list that carries its bytes. Nothing has been serialized or submitted, so

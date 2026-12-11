@@ -126,8 +126,15 @@ func appendFinalJobRuntimeAssetTyped(dst *[]finaljob.RuntimeAssetV1, seen map[st
 		return nil
 	}
 	id := FinalJobStringValue(ref["drive_file_id"])
-	if id == "" {
-		id = FinalJobStringValue(ref["asset_id"])
+	assetID := FinalJobStringValue(ref["asset_id"])
+	if strings.EqualFold(strings.TrimSpace(role), "stock") && assetID != "" {
+		// Stock pool folders can contain separate Drive copies of identical
+		// bytes. Runtime stock identity is content-addressed, so send one locator
+		// per content hash and avoid presenting duplicate Drive IDs as distinct
+		// assets to Master.
+		id = assetID
+	} else if id == "" {
+		id = assetID
 	}
 	if id == "" || seen[role+":"+id] {
 		return nil
