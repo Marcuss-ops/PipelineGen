@@ -73,7 +73,7 @@ func TestResolveStockSizeCallsDriveOnlyWhenBothLocalFactsAreMissing(t *testing.T
 // Drive rewrite may have changed the bytes before the reconciler caught up.
 func TestResolveStockSizeHonoursStaleMarker(t *testing.T) {
 	saved := stockAssetWithSize(1_870_981)
-	saved.SetMetadataString("size_stale", "true")
+	saved.SetMetadataString("provider.size_stale", "true")
 	resolution, err := resolveStockSize(context.Background(), saved,
 		func(context.Context) (int64, error) { return 808_583, nil },
 		func(context.Context) (int64, error) { t.Fatal("location answered before Drive"); return 0, nil },

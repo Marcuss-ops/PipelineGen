@@ -51,7 +51,7 @@ func stockSizeStale(saved *asset.Asset) bool {
 	if saved == nil {
 		return false
 	}
-	raw := strings.TrimSpace(saved.GetMetadataString("size_stale"))
+	raw := strings.TrimSpace(saved.GetMetadataString("provider.size_stale"))
 	return strings.EqualFold(raw, "true") || raw == "1"
 }
 

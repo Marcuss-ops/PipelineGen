@@ -80,6 +80,7 @@ type MetadataKeySpec struct {
 // key requires a producer in the same change; removing the last
 // entry is a fail-closed configuration error, not a valid state.
 var allowedMetadataKeys = []MetadataKeySpec{
+	{Key: "provider.size_stale", Owner: "internal/app/modules/script/", Type: "string", Doc: "Marks the saved asset size as stale (\"true\" or \"1\") after an in-place Drive replacement, so the catalogue-first resolver re-reads the measured size."},
 	{Key: "youtube.channel_id", Owner: "internal/capabilities/assets/youtube/", Type: "string", Doc: "Canonical YouTube channel ID — the {channel_id} segment of https://www.youtube.com/channel/{channel_id}."},
 	{Key: "youtube.video_id", Owner: "internal/capabilities/assets/youtube/", Type: "string", Doc: "Canonical YouTube video ID — the {video_id} segment of https://youtu.be/{video_id}."},
 }
