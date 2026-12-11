@@ -12,7 +12,15 @@
 - `refactored/scripts/ci/deadcode-baseline.txt`
 - `/home/pierone/src/go-master/projects/Pyt/VeloxEditing/.gitmodules` & submodule pointers  
 **Cross-reference:** [`waste-audit-2026-12-09/08-legacy-v2-contract-retirement.md`](../waste-audit-2026-12-09/08-legacy-v2-contract-retirement.md), [`waste-audit-2026-12-09/09-sqlite-media-resolver-retirement.md`](../waste-audit-2026-12-09/09-sqlite-media-resolver-retirement.md), [`waste-audit-2026-12-09/16-deadcode-deriva-226-vs-211.md`](../waste-audit-2026-12-09/16-deadcode-deriva-226-vs-211.md), [`consolidation-20261211/06-ratchet-sql-assetreconcile.md`](../consolidation-20261211/06-ratchet-sql-assetreconcile.md)  
-**Stato:** `APERTO`
+**Stato:** `CHIUSO-CODICE` (2026-12-11 14:00) — V2 e fallback SQLite ritirati nel codice; restano push/deploy, metrica 7 giorni, migrazione dei payload storici e baseline/pin (voce #32).
+
+**Esito 2026-12-11 14:00:**
+- `IsSupportedEnvelopeVersion` accetta solo `EnvelopeVersionCanonical` (3); la costante `EnvelopeVersionLegacy` è rimossa. Un payload V2 risponde 400 con `envelope version 2 is retired; migrate to version 3 (canonical); got 2`.
+- Il fallback SQLite di identità è rimosso: `NewCanonicalIdentityResolver(mediaDB *sql.DB)` non accetta più `legacyDB`, non importa `internal/platform/sqlite/mediaregistry` e torna `NoopCanonicalIdentityResolver` quando PostgreSQL manca o non si cabla.
+- Nuovo hard gate `percheck_media_identity_sqlite_ban` (scanner + test) vieta il reingresso dell'import nel wiring media.
+- Test verdi: `./internal/kernel/script/...`, `./internal/capabilities/script/...`, `./internal/capabilities/scripts/...`, `./internal/app/wiring/media/...`, `./cmd/archcheck/scan/boundaries/...`.
+- **Prerequisito non soddisfatto:** la metrica `script_generate_envelope_version_total{version="2"}` non esiste nel codice e non è stata osservata per 7 giorni. Il ritiro è stato eseguito su richiesta esplicita; i 169 payload JSON storici in `ops/`/`scripts/` restano V2 e falliscono chiusi finché non vengono migrati (i risultati di benchmark sono evidenza storica, non input attivi).
+- **Residuo:** push dei commit PipelineGen, deploy Producer, baseline `verify-deadcode` e pin del superproject (voce #32).
 
 **Perimetro aggiornato:** il publisher sociale esterno è fuori dal piano attivo perché il servizio live è su un'altra macchina; non accedere né modificare i suoi checkout. Anche il checkout locale VeloxEditiingg è stato rimosso dal workspace e non va ricreato per questo ticket. I vecchi riferimenti a metriche/script di checkout rimossi sotto sono contesto storico, escluso dai criteri di chiusura qui.
 

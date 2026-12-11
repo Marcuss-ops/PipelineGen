@@ -16,29 +16,37 @@ func decodeForVersion(t *testing.T, version int, items string) *GenerationEnvelo
 	return env
 }
 
-func TestValidateAcceptsLegacyAndCanonicalEnvelopeVersions(t *testing.T) {
+func TestValidateAcceptsCanonicalEnvelopeVersion(t *testing.T) {
 	item := `{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100}}`
-	for _, version := range []int{EnvelopeVersionLegacy, EnvelopeVersionCanonical} {
-		if err := decodeForVersion(t, version, item).Validate(); err != nil {
-			t.Fatalf("version %d must be accepted: %v", version, err)
-		}
+	if err := decodeForVersion(t, EnvelopeVersionCanonical, item).Validate(); err != nil {
+		t.Fatalf("version %d must be accepted: %v", EnvelopeVersionCanonical, err)
 	}
 }
 
 func TestValidateRejectsUnsupportedEnvelopeVersion(t *testing.T) {
 	item := `{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100}}`
-	for _, version := range []int{0, 1, 4, -1} {
-		err := decodeForVersion(t, version, item).Validate()
+	cases := []struct {
+		version int
+		want    string
+	}{
+		{2, "envelope version 2 is retired; migrate to version 3"},
+		{0, "version must be 3"},
+		{1, "version must be 3"},
+		{4, "version must be 3"},
+		{-1, "version must be 3"},
+	}
+	for _, tc := range cases {
+		err := decodeForVersion(t, tc.version, item).Validate()
 		if err == nil {
-			t.Fatalf("version %d must be rejected", version)
+			t.Fatalf("version %d must be rejected", tc.version)
 		}
-		if !strings.Contains(err.Error(), "version must be 2") {
-			t.Fatalf("version %d error = %v", version, err)
+		if !strings.Contains(err.Error(), tc.want) {
+			t.Fatalf("version %d error = %v, want %q", tc.version, err, tc.want)
 		}
 	}
 }
 
-func TestRetiredContractFieldReasonRejectsV2OnlyOwners(t *testing.T) {
+func TestRetiredContractFieldReasonRejectsRetiredSpellings(t *testing.T) {
 	cases := []struct {
 		name string
 		item string
@@ -83,10 +91,6 @@ func TestRetiredContractFieldReasonRejectsV2OnlyOwners(t *testing.T) {
 				if !strings.Contains(reason, want) {
 					t.Fatalf("reason = %q, want it to contain %q", reason, want)
 				}
-			}
-			// The same body is still readable as legacy V2.
-			if reason := RetiredContractFieldReason([]byte(body), EnvelopeVersionLegacy); reason != "" {
-				t.Fatalf("version 2 must keep the legacy spelling readable, got %q", reason)
 			}
 		})
 	}

@@ -66,7 +66,7 @@ func TestGenerate_P0B_Scenario1_SameKeySamePayload(t *testing.T) {
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/script"))
 
-	body := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	body := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 	idemKey := "p0b-replay-fixed-key"
 
 	// Request 1: first enqueue.
@@ -139,9 +139,9 @@ func TestGenerate_P0B_Scenario2_SameKeyDifferentPayload(t *testing.T) {
 	handler.RegisterRoutes(router.Group("/api/script"))
 
 	idemKey := "p0b-conflict-fixed-key"
-	body1 := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"alpha"},"script_params":{"target_words":100}}]}`
+	body1 := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"alpha"},"script_params":{"target_words":100}}]}`
 	// Body 2 differs ONLY in `topic` to trigger fingerprint change.
-	body2 := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"beta"},"script_params":{"target_words":100}}]}`
+	body2 := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"beta"},"script_params":{"target_words":100}}]}`
 
 	// Request 1: prime the idempotency store.
 	req1 := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(body1))
@@ -193,7 +193,7 @@ func TestGenerate_P0B_Scenario3_MissingKey(t *testing.T) {
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/script"))
 
-	body := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	body := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 
 	req := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(body))
 	req.Header.Set("Content-Type", "application/json")
@@ -241,8 +241,8 @@ func TestGenerate_P0B_Scenario4_ForceRefreshBypassesReplay(t *testing.T) {
 	handler.RegisterRoutes(router.Group("/api/script"))
 
 	idemKey := "p0b-force-refresh-fixed-key"
-	bodyNormal := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
-	bodyForce := `{"version":2,"preset":"custom","force_refresh":true,"items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	bodyNormal := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	bodyForce := `{"version":3,"preset":"custom","force_refresh":true,"items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 
 	// Request 1: prime the idempotency store with a normal call.
 	req1 := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(bodyNormal))

@@ -427,7 +427,7 @@ func TestBuildGenerateRequest_IntroV2CentralizedBackgroundPlate(t *testing.T) {
 		return &env
 	}
 	clipScript := func(render string) string {
-		return `{"version":2,"items":[{"title":"intro-v2","project":"test-project","language":"en","source":{"type":"clips","clip_ids":["clip-a"]},"output":{"voiceover_enabled":true` + render + `},"audio":{"mode":"COMBINED_TIMELINE"}}]}`
+		return `{"version":3,"items":[{"title":"intro-v2","project":"test-project","language":"en","source":{"type":"clips","clip_ids":["clip-a"]},"output":{"voiceover_enabled":true` + render + `},"audio":{"mode":"COMBINED_TIMELINE"}}]}`
 	}
 
 	t.Run("a blank background is filled with a canonical plate", func(t *testing.T) {

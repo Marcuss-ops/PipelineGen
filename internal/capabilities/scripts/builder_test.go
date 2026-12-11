@@ -84,7 +84,7 @@ func TestMikeTyson1000WordManifestBuildsFiveSceneTenLanguageRuntimeRequest(t *te
 
 func TestBuildGenerateRequest_PropagatesLLMIdentity(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"test","language":"en","tone":"playful","style":"short funny social narration","model":"gemma4:e2b","source":{"type":"text","topic":"topic"}}]}`), &env)
+	err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"test","language":"en","tone":"playful","style":"short funny social narration","model":"gemma4:e2b","source":{"type":"text","topic":"topic"}}]}`), &env)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -99,7 +99,7 @@ func TestBuildGenerateRequest_PropagatesLLMIdentity(t *testing.T) {
 
 func TestBuildGenerateRequest_PropagatesEditorialGatePolicy(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"test","language":"en","editorial_gate_policy":" STRICT ","source":{"type":"text","topic":"topic"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"test","language":"en","editorial_gate_policy":" STRICT ","source":{"type":"text","topic":"topic"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "editorial-policy")
@@ -113,7 +113,7 @@ func TestBuildGenerateRequest_PropagatesEditorialGatePolicy(t *testing.T) {
 
 func TestBuildGenerateRequest_PropagatesMinimumVisualMoments(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"test","language":"en","min_visual_moments_per_scene":10,"source":{"type":"text","topic":"topic"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"test","language":"en","min_visual_moments_per_scene":10,"source":{"type":"text","topic":"topic"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "visual-moments")
@@ -130,7 +130,7 @@ func TestBuildGenerateRequest_PropagatesMinimumVisualMoments(t *testing.T) {
 // must reach the durable request so the Master owns the complete video.
 func TestBuildGenerateRequest_FinalJobForcesRemoteHandoff(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	err := json.Unmarshal([]byte(`{"version":2,"final_job":true,"items":[{"title":"test","language":"en","tone":"playful","style":"short funny social narration","model":"gemma4:e2b","source":{"type":"text","topic":"topic"}}]}`), &env)
+	err := json.Unmarshal([]byte(`{"version":3,"final_job":true,"items":[{"title":"test","language":"en","tone":"playful","style":"short funny social narration","model":"gemma4:e2b","source":{"type":"text","topic":"topic"}}]}`), &env)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -142,14 +142,14 @@ func TestBuildGenerateRequest_FinalJobForcesRemoteHandoff(t *testing.T) {
 		t.Fatal("final_job was dropped by the builder")
 	}
 
-	if _, err := scriptpkg.DecodeGenerationEnvelopeStrict([]byte(`{"version":2,"final_job_remote":true,"items":[]}`)); err == nil {
+	if _, err := scriptpkg.DecodeGenerationEnvelopeStrict([]byte(`{"version":3,"final_job_remote":true,"items":[]}`)); err == nil {
 		t.Fatal("final_job_remote was retired; a payload still carrying it must fail closed")
 	}
 }
 
 func TestBuildGenerateRequestCarriesAnimationCounts(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"styles","language":"en","source":{"type":"text","topic":"topic"},"animation_counts":{"images":3,"important_phrase":4,"maps":2,"chain_mode_cumulative":1}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"styles","language":"en","source":{"type":"text","topic":"topic"},"animation_counts":{"images":3,"important_phrase":4,"maps":2,"chain_mode_cumulative":1}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	request, err := BuildGenerateRequest(&env, "animation-counts")
@@ -179,7 +179,7 @@ func TestBuildGenerateRequestDefaultsOverlayChainGapToFiveSeconds(t *testing.T) 
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			var env scriptpkg.GenerationEnvelopeV2
-			payload := `{"version":2,"items":[{"title":"chain","language":"en","source":{"type":"text","topic":"topic"}` + tc.config + `}]}`
+			payload := `{"version":3,"items":[{"title":"chain","language":"en","source":{"type":"text","topic":"topic"}` + tc.config + `}]}`
 			if err := json.Unmarshal([]byte(payload), &env); err != nil {
 				t.Fatal(err)
 			}
@@ -195,7 +195,7 @@ func TestBuildGenerateRequestDefaultsOverlayChainGapToFiveSeconds(t *testing.T) 
 }
 
 func TestBuildGenerateRequestPropagatesMixedMediaMode(t *testing.T) {
-	env := &scriptpkg.GenerationEnvelopeV2{Version: 2, Items: []scriptpkg.GenerationItemV2{{
+	env := &scriptpkg.GenerationEnvelopeV2{Version: 3, Items: []scriptpkg.GenerationItemV2{{
 		ID: "mixed-builder", Language: "en", MediaMode: scriptpkg.MediaModeMixed,
 		Source: scriptpkg.SourceSpec{Type: scriptpkg.SourceClips, ClipIDs: []string{"clip-0"}},
 		Output: scriptpkg.OutputSpec{StockEnabled: scriptpkg.ToggleEnabled, StockBindings: []scriptpkg.StockBindingInput{{
@@ -237,7 +237,7 @@ func TestBuildGenerateRequest_ForceRefreshReachesGenerationAndVidRush(t *testing
 
 func TestBuildGenerateRequest_PropagatesSegmentEntityExtractionOverrides(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	payload := `{"version":2,"items":[{"source":{"type":"text","topic":"editorial"},"script_params":{"segments":[{"id":"scene-on","topic":"enabled","extract_entities":"enabled"},{"id":"scene-off","topic":"disabled","extract_entities":"disabled"}]},"output":{"extract_entities":"disabled"}}]}`
+	payload := `{"version":3,"items":[{"source":{"type":"text","topic":"editorial"},"script_params":{"segments":[{"id":"scene-on","topic":"enabled","extract_entities":"enabled"},{"id":"scene-off","topic":"disabled","extract_entities":"disabled"}]},"output":{"extract_entities":"disabled"}}]}`
 	if err := json.Unmarshal([]byte(payload), &env); err != nil {
 		t.Fatal(err)
 	}
@@ -255,7 +255,7 @@ func TestBuildGenerateRequest_PropagatesSegmentEntityExtractionOverrides(t *test
 
 func TestBuildGenerateRequest_PropagatesVerbatimSourceText(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"source":{"type":"text","topic":"existing script"},"script_params":{"source_text_verbatim":true,"segments":[{"id":"scene-one","topic":"first","source_text":"Exact scene text."}]}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"source":{"type":"text","topic":"existing script"},"script_params":{"source_text_verbatim":true,"segments":[{"id":"scene-one","topic":"first","source_text":"Exact scene text."}]}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "verbatim-key")
@@ -269,7 +269,7 @@ func TestBuildGenerateRequest_PropagatesVerbatimSourceText(t *testing.T) {
 
 func TestBuildGenerateRequest_PropagatesSaveToDB(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"persisted","language":"it","source":{"type":"text","topic":"topic"},"output":{"save_to_db":true}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"persisted","language":"it","source":{"type":"text","topic":"topic"},"output":{"save_to_db":true}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "persist-key")
@@ -287,7 +287,7 @@ func TestBuildGenerateRequest_PropagatesVideoRenderContract(t *testing.T) {
 	// .subtitles. The legacy top-level output.watermark/output.subtitles
 	// compatibility blocks were removed (SSOT: one owner per fact).
 	err := json.Unmarshal([]byte(`{
-		"version":2,
+		"version":3,
 		"items":[{
 			"language":"it",
 			"source":{"type":"clips","clip_ids":["clip-a"]},
@@ -321,7 +321,7 @@ func TestBuildGenerateRequest_PropagatesVideoRenderContract(t *testing.T) {
 func TestBuildGenerateRequest_PropagatesOverlayStyle(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
 	err := json.Unmarshal([]byte(`{
-		"version":2,"items":[{
+		"version":3,"items":[{
 			"source":{"type":"clips","clip_ids":["clip-a"]},
 			"overlay_style":{
 				"color":[1,0.5,0.1,1],
@@ -357,7 +357,7 @@ func TestBuildGenerateRequest_PropagatesOverlayStyle(t *testing.T) {
 func TestBuildGenerateRequest_PreservesEnglishPerClipSourceText(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
 	err := json.Unmarshal([]byte(`{
-		"version":2,
+		"version":3,
 		"items":[{
 			"language":"en",
 			"source":{"type":"clips","transcript_policy":"source_text_fallback"},
@@ -388,7 +388,7 @@ func TestBuildGenerateRequest_PreservesEnglishPerClipSourceText(t *testing.T) {
 func TestBuildGenerateRequest_MapsExplicitDocsConfig(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
 	err := json.Unmarshal([]byte(`{
-		"version": 2,
+		"version": 3,
 		"items": [{
 			"title": "test",
 			"language": "it",
@@ -416,7 +416,7 @@ func TestBuildGenerateRequest_MapsExplicitDocsConfig(t *testing.T) {
 func TestBuildGenerateRequest_MapsResearchSourcePolicy(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
 	if err := json.Unmarshal([]byte(`{
-		"version": 2,
+		"version": 3,
 		"items": [{
 			"title": "research",
 			"language": "it",
@@ -451,7 +451,7 @@ func TestBuildGenerateRequest_MapsResearchSourcePolicy(t *testing.T) {
 
 func TestBuildGenerateRequest_MapsExplicitAudioMode(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"combined","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"combined","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "audio-mode-key")
@@ -470,7 +470,7 @@ func TestBuildGenerateRequest_MapsExplicitAudioMode(t *testing.T) {
 // without staging local binaries or enqueuing a render job.
 func TestBuildGenerateRequest_GenerateTimelineDoesNotImplyAudio(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"timeline-only","language":"en","source":{"type":"text","topic":"topic"},"output":{"generate_timeline":true}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"timeline-only","language":"en","source":{"type":"text","topic":"topic"},"output":{"generate_timeline":true}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "timeline-only-key")
@@ -523,7 +523,7 @@ func TestBuildGenerateRequest_MapsMediaPlan(t *testing.T) {
 // any video render gate: the audio master is never blocked by render flags.
 func TestBuildGenerateRequest_CombinedTimelineIsTheOnlyAudioGate(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"combined","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"generate_timeline":true,"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"combined","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"generate_timeline":true,"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "audio-mode-no-render")
@@ -543,7 +543,7 @@ func TestBuildGenerateRequest_CombinedTimelineIsTheOnlyAudioGate(t *testing.T) {
 // []BackgroundMusicIntent.
 func TestBuildGenerateRequest_MapsAudioIntentBlock(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"audio-intents","project":"test-project","language":"en",		"source":{"type":"text","topic":"topic"},"random_light_leak_on_clip_start":true,"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE","mix_policy":"voiceover_with_ducked_clip","random_sfx_on_clip_start":true,"random_sfx_on_image_overlay":true,"random_sfx_on_phrase_overlay":true,"background_music":{"asset_id":"music_123","start_ms":0,"end":"video_end","loop":true,"gain_db":-24},"sound_effects":[{"asset_id":"whoosh","scene_id":"scene_2","anchor":"end","offset_ms":-300,"gain_db":-8}]}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"audio-intents","project":"test-project","language":"en",		"source":{"type":"text","topic":"topic"},"random_light_leak_on_clip_start":true,"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE","mix_policy":"voiceover_with_ducked_clip","random_sfx_on_clip_start":true,"random_sfx_on_image_overlay":true,"random_sfx_on_phrase_overlay":true,"background_music":{"asset_id":"music_123","start_ms":0,"end":"video_end","loop":true,"gain_db":-24},"sound_effects":[{"asset_id":"whoosh","scene_id":"scene_2","anchor":"end","offset_ms":-300,"gain_db":-8}]}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "audio-intents-key")
@@ -577,7 +577,7 @@ func TestBuildGenerateRequest_MapsAudioIntentBlock(t *testing.T) {
 
 func TestBuildGenerateRequest_SFXWithoutModeEnablesCombinedTimeline(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"sfx-auto-mix","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"audio":{"sound_effects":[{"asset_id":"whoosh","at_ms":1000}]}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"sfx-auto-mix","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"audio":{"sound_effects":[{"asset_id":"whoosh","at_ms":1000}]}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "sfx-auto-mix")
@@ -591,7 +591,7 @@ func TestBuildGenerateRequest_SFXWithoutModeEnablesCombinedTimeline(t *testing.T
 
 func TestBuildGenerateRequest_RejectsSFXInExplicitNonCombinedMode(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"sfx-muted","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"audio":{"mode":"NONE","sound_effects":[{"asset_id":"whoosh","at_ms":1000}]}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"sfx-muted","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"audio":{"mode":"NONE","sound_effects":[{"asset_id":"whoosh","at_ms":1000}]}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := BuildGenerateRequest(&env, "sfx-muted"); err == nil || !strings.Contains(err.Error(), "require audio.mode=COMBINED_TIMELINE") {
@@ -616,7 +616,7 @@ func TestBuildGenerateRequestCarriesOverlayGroupSFX(t *testing.T) {
 
 func TestBuildGenerateRequest_MapsOverlayStartLightLeak(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"leak","project":"leak","language":"it","source":{"type":"text","topic":"topic"},"random_light_leak_on_overlay_start":true}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"leak","project":"leak","language":"it","source":{"type":"text","topic":"topic"},"random_light_leak_on_overlay_start":true}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "overlay-leak-key")
@@ -633,7 +633,7 @@ func TestBuildGenerateRequest_MapsOverlayStartLightLeak(t *testing.T) {
 // transition instead of only opening on one.
 func TestBuildGenerateRequest_MapsOverlayEndLightLeak(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"leak-end","project":"leak-end","language":"it","source":{"type":"text","topic":"topic"},"random_light_leak_on_overlay_end":true}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"leak-end","project":"leak-end","language":"it","source":{"type":"text","topic":"topic"},"random_light_leak_on_overlay_end":true}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "overlay-leak-end-key")
@@ -650,7 +650,7 @@ func TestBuildGenerateRequest_MapsOverlayEndLightLeak(t *testing.T) {
 // survive the builder untouched.
 func TestBuildGenerateRequest_MapsSegmentedBackgroundMusic(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"segmented-bgm","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE","background_music":[{"asset_id":"music_intro","start_ms":0,"end_ms":60000,"loop":true},{"asset_id":"music_dark","start_ms":60000,"end":"video_end","loop":true}]}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"segmented-bgm","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE","background_music":[{"asset_id":"music_intro","start_ms":0,"end_ms":60000,"loop":true},{"asset_id":"music_dark","start_ms":60000,"end":"video_end","loop":true}]}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "segmented-bgm-key")
@@ -673,7 +673,7 @@ func TestBuildGenerateRequest_MapsSegmentedBackgroundMusic(t *testing.T) {
 // nested output.audio shape is used.
 func TestBuildGenerateRequest_AudioIntentFallsBackToOutputAudio(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"fallback","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true,"audio":{"mix_policy":"VOICEOVER_ONLY","background_music":[{"asset_id":"music_fb"}]}},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"fallback","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true,"audio":{"mix_policy":"VOICEOVER_ONLY","background_music":[{"asset_id":"music_fb"}]}},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "audio-intent-fallback-key")
@@ -695,7 +695,7 @@ func TestBuildGenerateRequest_AudioIntentFallsBackToOutputAudio(t *testing.T) {
 // never invents a mix and never auto-places SFX).
 func TestBuildGenerateRequest_NoAudioIntentsGetPolicyDefaults(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"plain","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"plain","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "plain-key")
@@ -716,7 +716,7 @@ func TestBuildGenerateRequest_NoAudioIntentsGetPolicyDefaults(t *testing.T) {
 // required/best-effort fail-closed semantics end-to-end.
 func TestBuildGenerateRequest_PropagatesVoiceoverTiming(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"timing","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE","timing":{"mode":"required","boundary":"word","formats":["json","srt","vtt"]}}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"timing","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE","timing":{"mode":"required","boundary":"word","formats":["json","srt","vtt"]}}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "timing-key")
@@ -739,7 +739,7 @@ func TestBuildGenerateRequest_PropagatesVoiceoverTiming(t *testing.T) {
 
 func TestBuildGenerateRequest_PropagatesVoiceoverLanguageSelection(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"source-only-voice","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true,"languages":["it","de"]},"audio":{"mode":"CHUNKED_VOICEOVER","voiceover_languages":["en"]}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"source-only-voice","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true,"languages":["it","de"]},"audio":{"mode":"CHUNKED_VOICEOVER","voiceover_languages":["en"]}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "voiceover-language-key")
@@ -759,7 +759,7 @@ func TestBuildGenerateRequest_PropagatesVoiceoverLanguageSelection(t *testing.T)
 // output.audio.timing shape is used.
 func TestBuildGenerateRequest_TimingFallsBackToOutputAudio(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"timing","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true,"audio":{"timing":{"mode":"required","boundary":"word","formats":["json"]}}},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"timing","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true,"audio":{"timing":{"mode":"required","boundary":"word","formats":["json"]}}},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "timing-fallback-key")
@@ -776,7 +776,7 @@ func TestBuildGenerateRequest_TimingFallsBackToOutputAudio(t *testing.T) {
 // the explicit generation input, so no downstream component re-derives it.
 func TestBuildGenerateRequest_ResolvesExplicitProject(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"mike-tyson-documentary","project":"project-namespace","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"mike-tyson-documentary","project":"project-namespace","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "project-key")
@@ -802,7 +802,7 @@ func TestBuildGenerateRequest_VoiceoverWithoutProjectFailsAtPreflight(t *testing
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			var env scriptpkg.GenerationEnvelopeV2
-			raw := `{"version":2,"items":[{"title":"no-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"` + tc.mode + `"}}]}`
+			raw := `{"version":3,"items":[{"title":"no-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"` + tc.mode + `"}}]}`
 			if err := json.Unmarshal([]byte(raw), &env); err != nil {
 				t.Fatal(err)
 			}
@@ -821,7 +821,7 @@ func TestBuildGenerateRequest_VoiceoverWithoutProjectFailsAtPreflight(t *testing
 // whitespace-only Project is treated as empty (TrimSpace) at the gate.
 func TestBuildGenerateRequest_WhitespaceProjectFailsAtPreflight(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"ws-project","project":"   ","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"ws-project","project":"   ","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	_, err := BuildGenerateRequest(&env, "ws-project-key")
@@ -834,7 +834,7 @@ func TestBuildGenerateRequest_WhitespaceProjectFailsAtPreflight(t *testing.T) {
 // conditional: a non-voiceover request (no audio mode) must NOT require Project.
 func TestBuildGenerateRequest_NoAudioDoesNotRequireProject(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"text-only","language":"en","source":{"type":"text","topic":"topic"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"text-only","language":"en","source":{"type":"text","topic":"topic"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "text-only-key")
@@ -851,7 +851,7 @@ func TestBuildGenerateRequest_NoAudioDoesNotRequireProject(t *testing.T) {
 // capture is never implicitly mandatory).
 func TestBuildGenerateRequest_NoTimingStaysNil(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"no-timing","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"no-timing","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "no-timing-key")
@@ -869,7 +869,7 @@ func TestBuildGenerateRequest_NoTimingStaysNil(t *testing.T) {
 // explicitly enabled on the independent output.render path.
 func TestBuildGenerateRequest_FinalPayloadEnablesNLPAndVeloxRender(t *testing.T) {
 	const raw = `{
-		"version": 2,
+		"version": 3,
 		"items": [{
 			"id": "michael-jordan-overlay-cert",
 			"title": "Michael Jordan overlay certification",
@@ -921,7 +921,7 @@ func TestBuildGenerateRequest_FinalPayloadEnablesNLPAndVeloxRender(t *testing.T)
 
 func TestBuildGenerateRequest_ConnectsOutputDriveFolderToRender(t *testing.T) {
 	const raw = `{
-		"version": 2,
+		"version": 3,
 		"items": [{
 			"title": "Mike Tyson overlay",
 			"language": "it",
@@ -950,7 +950,7 @@ func TestBuildGenerateRequest_ConnectsOutputDriveFolderToRender(t *testing.T) {
 
 func TestBuildGenerateRequest_OneSourceFansOutLanguages(t *testing.T) {
 	const raw = `{
-		"version": 2,
+		"version": 3,
 		"items": [{
 			"id": "multilingual-source-once",
 			"title": "multilingual overlay",
@@ -984,7 +984,7 @@ func TestBuildGenerateRequest_OneSourceFansOutLanguages(t *testing.T) {
 // delivered source text tagged as Italian and still reached SUCCEEDED. A
 // configured translator with no differing target is now rejected at submit.
 func TestBuildGenerateRequest_RejectsTranslationProviderWithoutTarget(t *testing.T) {
-	const raw = `{"version":2,"items":[{"title":"r108","language":"it","translation":{"provider":"argos"},"source":{"type":"text","topic":"topic"},"output":{"languages":["it"]}}]}`
+	const raw = `{"version":3,"items":[{"title":"r108","language":"it","translation":{"provider":"argos"},"source":{"type":"text","topic":"topic"},"output":{"languages":["it"]}}]}`
 	var env scriptpkg.GenerationEnvelopeV2
 	if err := json.Unmarshal([]byte(raw), &env); err != nil {
 		t.Fatal(err)
@@ -996,7 +996,7 @@ func TestBuildGenerateRequest_RejectsTranslationProviderWithoutTarget(t *testing
 }
 
 func TestBuildGenerateRequest_AcceptsTranslationProviderWithTarget(t *testing.T) {
-	const raw = `{"version":2,"items":[{"title":"r109","language":"en","translation":{"provider":"argos"},"source":{"type":"text","topic":"topic"},"output":{"languages":["it"]}}]}`
+	const raw = `{"version":3,"items":[{"title":"r109","language":"en","translation":{"provider":"argos"},"source":{"type":"text","topic":"topic"},"output":{"languages":["it"]}}]}`
 	var env scriptpkg.GenerationEnvelopeV2
 	if err := json.Unmarshal([]byte(raw), &env); err != nil {
 		t.Fatal(err)
@@ -1015,7 +1015,7 @@ func TestBuildGenerateRequest_AcceptsTranslationProviderWithTarget(t *testing.T)
 // image when canvas.entity_image_motions is empty, but an omitted pool means
 // automatic rotation. The builder now resolves the certified pool once.
 func TestBuildGenerateRequest_DefaultsEntityImageMotionPool(t *testing.T) {
-	const raw = `{"version":2,"items":[{"title":"entity-pool","language":"en","source":{"type":"text","topic":"topic"},"media_plan":{"extraction":{"entity_images":{"enabled":true}}}}]}`
+	const raw = `{"version":3,"items":[{"title":"entity-pool","language":"en","source":{"type":"text","topic":"topic"},"media_plan":{"extraction":{"entity_images":{"enabled":true}}}}]}`
 	var env scriptpkg.GenerationEnvelopeV2
 	if err := json.Unmarshal([]byte(raw), &env); err != nil {
 		t.Fatal(err)
@@ -1041,7 +1041,7 @@ func TestBuildGenerateRequest_DefaultsEntityImageMotionPool(t *testing.T) {
 // submission and stable across retries, which is exactly the required
 // semantics; an explicit motion_seed still wins.
 func TestBuildGenerateRequest_DefaultsMotionSeedToTheJobIdentity(t *testing.T) {
-	const raw = `{"version":2,"items":[{"title":"motion-seed","language":"en","source":{"type":"text","topic":"topic"}}]}`
+	const raw = `{"version":3,"items":[{"title":"motion-seed","language":"en","source":{"type":"text","topic":"topic"}}]}`
 	build := func(key string) string {
 		t.Helper()
 		var env scriptpkg.GenerationEnvelopeV2
@@ -1064,7 +1064,7 @@ func TestBuildGenerateRequest_DefaultsMotionSeedToTheJobIdentity(t *testing.T) {
 }
 
 func TestBuildGenerateRequest_PreservesExplicitMotionSeed(t *testing.T) {
-	const raw = `{"version":2,"items":[{"title":"motion-seed","language":"en","motion_seed":"pinned-seed","source":{"type":"text","topic":"topic"}}]}`
+	const raw = `{"version":3,"items":[{"title":"motion-seed","language":"en","motion_seed":"pinned-seed","source":{"type":"text","topic":"topic"}}]}`
 	var env scriptpkg.GenerationEnvelopeV2
 	if err := json.Unmarshal([]byte(raw), &env); err != nil {
 		t.Fatal(err)
@@ -1081,7 +1081,7 @@ func TestBuildGenerateRequest_PreservesExplicitMotionSeed(t *testing.T) {
 func TestBuildGenerateRequest_DefaultDriveSubfolderIsRunScoped(t *testing.T) {
 	build := func(key string) string {
 		t.Helper()
-		const raw = `{"version":2,"items":[{"title":"Same title","language":"en","source":{"type":"text","topic":"Same topic"},"output":{"render":{"enabled":true}}}]}`
+		const raw = `{"version":3,"items":[{"title":"Same title","language":"en","source":{"type":"text","topic":"Same topic"},"output":{"render":{"enabled":true}}}]}`
 		var env scriptpkg.GenerationEnvelopeV2
 		if err := json.Unmarshal([]byte(raw), &env); err != nil {
 			t.Fatal(err)
@@ -1105,7 +1105,7 @@ func TestBuildGenerateRequest_DefaultDriveSubfolderIsRunScoped(t *testing.T) {
 }
 
 func TestBuildGenerateRequest_PreservesExplicitDriveSubfolder(t *testing.T) {
-	const raw = `{"version":2,"items":[{"title":"t","language":"en","source":{"type":"text","topic":"topic"},"output":{"render":{"enabled":true,"drive_subfolder_name":"operator-folder"}}}]}`
+	const raw = `{"version":3,"items":[{"title":"t","language":"en","source":{"type":"text","topic":"topic"},"output":{"render":{"enabled":true,"drive_subfolder_name":"operator-folder"}}}]}`
 	var env scriptpkg.GenerationEnvelopeV2
 	if err := json.Unmarshal([]byte(raw), &env); err != nil {
 		t.Fatal(err)
@@ -1125,7 +1125,7 @@ const publishingBuilderItem = `{"title":"La storia di Roma","language":"it","sou
 // destination), so it must reach the durable request intact and by value.
 func TestBuildGenerateRequestPropagatesPublishingIntent(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	raw := `{"version":2,"final_job":true,
+	raw := `{"version":3,"final_job":true,
 		"publishing_targets":[{"workspace_id":5,"platform":"youtube","channel_name":"Storie Italiane"},{"destination_id":"extdst_documentari"}],
 		"publication_metadata":{"title":"La storia di Roma","description":"Documentario","privacy_status":"public","tags":["storia","roma"]},
 		"items":[` + publishingBuilderItem + `]}`
@@ -1160,7 +1160,7 @@ func TestBuildGenerateRequestPropagatesPublishingIntent(t *testing.T) {
 // owns the final video, so the local lane would never produce a file to publish.
 func TestBuildGenerateRequestRejectsPublishingTargetWithoutFinalJob(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	raw := `{"version":2,"publishing_targets":[{"destination_id":"extdst_x"}],"items":[` + publishingBuilderItem + `]}`
+	raw := `{"version":3,"publishing_targets":[{"destination_id":"extdst_x"}],"items":[` + publishingBuilderItem + `]}`
 	if err := json.Unmarshal([]byte(raw), &env); err != nil {
 		t.Fatal(err)
 	}
@@ -1179,7 +1179,7 @@ func TestBuildGenerateRequestRejectsDuplicatePublishingTargets(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			var env scriptpkg.GenerationEnvelopeV2
-			raw := `{"version":2,"final_job":true,"publishing_targets":` + targets + `,"items":[` + publishingBuilderItem + `]}`
+			raw := `{"version":3,"final_job":true,"publishing_targets":` + targets + `,"items":[` + publishingBuilderItem + `]}`
 			if err := json.Unmarshal([]byte(raw), &env); err != nil {
 				t.Fatal(err)
 			}
@@ -1200,7 +1200,7 @@ func TestBuildGenerateRequestRejectsUnlocatablePublishingTarget(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			var env scriptpkg.GenerationEnvelopeV2
-			raw := `{"version":2,"final_job":true,"publishing_targets":` + targets + `,"items":[` + publishingBuilderItem + `]}`
+			raw := `{"version":3,"final_job":true,"publishing_targets":` + targets + `,"items":[` + publishingBuilderItem + `]}`
 			if err := json.Unmarshal([]byte(raw), &env); err != nil {
 				t.Fatal(err)
 			}
@@ -1213,7 +1213,7 @@ func TestBuildGenerateRequestRejectsUnlocatablePublishingTarget(t *testing.T) {
 
 func TestBuildGenerateRequestRejectsUnsupportedPublishingPlatform(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	raw := `{"version":2,"final_job":true,"publishing_targets":[{"workspace_id":5,"platform":"tiktok","channel_name":"Storie"}],"items":[` + publishingBuilderItem + `]}`
+	raw := `{"version":3,"final_job":true,"publishing_targets":[{"workspace_id":5,"platform":"tiktok","channel_name":"Storie"}],"items":[` + publishingBuilderItem + `]}`
 	if err := json.Unmarshal([]byte(raw), &env); err != nil {
 		t.Fatal(err)
 	}
@@ -1234,7 +1234,7 @@ func TestBuildGenerateRequestRejectsInvalidPublicationMetadata(t *testing.T) {
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
 			var env scriptpkg.GenerationEnvelopeV2
-			raw := `{"version":2,"final_job":true,"publishing_targets":[{"destination_id":"extdst_x"}],"publication_metadata":` + tc.metadata + `,"items":[` + publishingBuilderItem + `]}`
+			raw := `{"version":3,"final_job":true,"publishing_targets":[{"destination_id":"extdst_x"}],"publication_metadata":` + tc.metadata + `,"items":[` + publishingBuilderItem + `]}`
 			if err := json.Unmarshal([]byte(raw), &env); err != nil {
 				t.Fatal(err)
 			}
@@ -1250,7 +1250,7 @@ func TestBuildGenerateRequestRejectsInvalidPublicationMetadata(t *testing.T) {
 // describe a publication the run never asked for.
 func TestBuildGenerateRequestRejectsMetadataWithoutTargets(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	raw := `{"version":2,"final_job":true,"publication_metadata":{"title":"t"},"items":[` + publishingBuilderItem + `]}`
+	raw := `{"version":3,"final_job":true,"publication_metadata":{"title":"t"},"items":[` + publishingBuilderItem + `]}`
 	if err := json.Unmarshal([]byte(raw), &env); err != nil {
 		t.Fatal(err)
 	}
@@ -1264,7 +1264,7 @@ func TestBuildGenerateRequestRejectsMetadataWithoutTargets(t *testing.T) {
 // with neither a metadata title nor its own title cannot publish.
 func TestBuildGenerateRequestRequiresATitleWhenPublishing(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	raw := `{"version":2,"final_job":true,"publishing_targets":[{"destination_id":"extdst_x"}],
+	raw := `{"version":3,"final_job":true,"publishing_targets":[{"destination_id":"extdst_x"}],
 		"items":[{"language":"it","source":{"type":"text","topic":"topic"}}]}`
 	if err := json.Unmarshal([]byte(raw), &env); err != nil {
 		t.Fatal(err)

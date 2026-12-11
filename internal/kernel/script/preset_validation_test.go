@@ -12,7 +12,7 @@ import (
 
 func TestEnvelopeRejectsUnknownPreset(t *testing.T) {
 	env := &GenerationEnvelopeV2{
-		Version: 2,
+		Version: EnvelopeVersionCanonical,
 		Preset:  Preset("news"),
 		Items:   []GenerationItemV2{{Source: SourceSpec{Type: "text", Topic: "t"}}},
 	}
@@ -28,7 +28,7 @@ func TestEnvelopeRejectsUnknownPreset(t *testing.T) {
 func TestEnvelopeAcceptsCanonicalPresets(t *testing.T) {
 	for _, preset := range []Preset{"", PresetCustom, PresetWithImages, PresetFullMedia, PresetCatalog, PresetSearch, PresetBatch} {
 		env := &GenerationEnvelopeV2{
-			Version: 2,
+			Version: EnvelopeVersionCanonical,
 			Preset:  preset,
 			Items: []GenerationItemV2{{
 				Source:       SourceSpec{Type: "text", Topic: "t"},

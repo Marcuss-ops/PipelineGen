@@ -37,7 +37,7 @@ func TestJobPolicyResolver_ResolveUnknownReturnsError(t *testing.T) {
 func TestSubmitRequestFactory_Build(t *testing.T) {
 	factory := NewSubmitRequestFactory()
 	env := &scriptdomain.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptdomain.PresetCustom,
 		Items: []scriptdomain.GenerationItemV2{
 			{
@@ -106,7 +106,7 @@ func TestSubmitRequestFactory_Build(t *testing.T) {
 func TestSubmitRequestFactory_Build_ForceRefreshPropagated(t *testing.T) {
 	factory := NewSubmitRequestFactory()
 	env := &scriptdomain.GenerationEnvelopeV2{
-		Version:      2,
+		Version:      3,
 		Preset:       scriptdomain.PresetCustom,
 		ForceRefresh: true,
 		Items: []scriptdomain.GenerationItemV2{
@@ -149,7 +149,7 @@ func TestSubmitRequestFactory_Build_EmptyIdentity(t *testing.T) {
 	factory := NewSubmitRequestFactory()
 	// An envelope with no items produces an empty identity.
 	env := &scriptdomain.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptdomain.PresetCustom,
 	}
 	_, err := factory.Build(GenerateCommand{

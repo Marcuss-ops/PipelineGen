@@ -414,6 +414,12 @@ hard_gates:
   # the explicitly grandfathered legacy read plane. The grandfather set is a
   # debt register that ratchets to zero as the P2-9 Phase 2 consumers migrate.
   - percheck_sqlite_media_reader_ban
+  # Media IDENTITY side (added 2026-12-11): the retired SQLite identity
+  # fallback must not return to the composition root. PostgreSQL is the only
+  # media identity authority; a missing media plane is fail-closed, never a
+  # read of the operational SQLite mirror. Admin audit/backfill tools are
+  # deliberately outside this exact-directory gate.
+  - percheck_media_identity_sqlite_ban
   # RA-14: app/capabilities must not expose or assert DB() *sql.DB; the
   # PostgreSQL engine handle is a typed port (pgmedia.EngineHandle).
   - percheck_capability_db_bypass

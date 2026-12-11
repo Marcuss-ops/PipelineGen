@@ -28,7 +28,7 @@ func TestGenerate_ActiveKeyReturnsSameJobID(t *testing.T) {
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/script"))
 
-	body := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	body := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 
 	req1 := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(body))
 	req1.Header.Set("Content-Type", "application/json")
@@ -64,7 +64,7 @@ func TestGenerate_IdempotencyKeyRequired(t *testing.T) {
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/script"))
 
-	body := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	body := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 	req := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(body))
 	req.Header.Set("Content-Type", "application/json")
 	// No Idempotency-Key header
@@ -85,7 +85,7 @@ func TestGenerate_IdempotencyReplayReturnsSameJobID(t *testing.T) {
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/script"))
 
-	body := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	body := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 	idemKey := "idem-replay-1"
 
 	req1 := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(body))
@@ -129,8 +129,8 @@ func TestGenerate_IdempotencyConflictDifferentPayload(t *testing.T) {
 	handler.RegisterRoutes(router.Group("/api/script"))
 
 	idemKey := "idem-conflict-1"
-	body1 := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
-	body2 := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"different"},"script_params":{"target_words":100}}]}`
+	body1 := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	body2 := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"different"},"script_params":{"target_words":100}}]}`
 
 	req1 := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(body1))
 	req1.Header.Set("Content-Type", "application/json")
@@ -165,7 +165,7 @@ func TestGenerate_ForceRefreshTrue_BypassesIdempotencyStore(t *testing.T) {
 	handler.RegisterRoutes(router.Group("/api/script"))
 
 	idemKey := "idem-force-refresh-1"
-	body := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	body := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 
 	// First request: create a completed idempotency record.
 	req1 := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(body))
@@ -177,7 +177,7 @@ func TestGenerate_ForceRefreshTrue_BypassesIdempotencyStore(t *testing.T) {
 
 	// Second request with force_refresh=true and the same key must
 	// bypass the store and enqueue a new job.
-	forceBody := `{"version":2,"preset":"custom","force_refresh":true,"items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	forceBody := `{"version":3,"preset":"custom","force_refresh":true,"items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 	req2 := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(forceBody))
 	req2.Header.Set("Content-Type", "application/json")
 	req2.Header.Set("Idempotency-Key", idemKey)
@@ -199,7 +199,7 @@ func TestGenerate_ForceRefreshTrue_ActiveKeyEmpty(t *testing.T) {
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/script"))
 
-	body := `{"version":2,"preset":"custom","force_refresh":true,"items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	body := `{"version":3,"preset":"custom","force_refresh":true,"items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 	req := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(body))
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Idempotency-Key", "idem-force-refresh-2")
@@ -222,7 +222,7 @@ func TestGenerate_ForceRefreshFalse_ActiveKeySet(t *testing.T) {
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/script"))
 
-	body := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	body := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 	req := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(body))
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Idempotency-Key", "idem-force-refresh-3")
@@ -242,7 +242,7 @@ func TestGenerate_ActiveKeyDerivedFromFingerprint(t *testing.T) {
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/script"))
 
-	body := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	body := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 	req := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(body))
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Idempotency-Key", "idem-active-key-1")

@@ -12,7 +12,7 @@ import (
 // must keep the certified editorial behaviour (the batch runs).
 func TestBuildGenerateRequestCarriesDisableEditorialEnrichment(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"lean","language":"it","source":{"type":"text","topic":"topic"},"disable_editorial_enrichment":true}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"lean","language":"it","source":{"type":"text","topic":"topic"},"disable_editorial_enrichment":true}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	if !env.Items[0].DisableEditorialEnrichment {
@@ -30,7 +30,7 @@ func TestBuildGenerateRequestCarriesDisableEditorialEnrichment(t *testing.T) {
 	}
 
 	var plain scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"normal","language":"it","source":{"type":"text","topic":"topic"}}]}`), &plain); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"normal","language":"it","source":{"type":"text","topic":"topic"}}]}`), &plain); err != nil {
 		t.Fatal(err)
 	}
 	plainRequest, err := BuildGenerateRequest(&plain, "editorial-enrichment-default-key")

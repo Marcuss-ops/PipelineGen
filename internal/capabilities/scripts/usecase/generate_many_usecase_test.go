@@ -63,7 +63,7 @@ func (b *blockingFanoutBroker) EnqueueScriptItem(ctx context.Context, _ string, 
 
 func makeManyEnv(items ...scriptpkg.GenerationItemV2) *scriptpkg.GenerationEnvelopeV2 {
 	return &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items:   items,
 	}

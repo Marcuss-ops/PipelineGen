@@ -7,7 +7,7 @@ import (
 )
 
 func TestGenerationEnvelopeRejectsUnknownOverlayCategory(t *testing.T) {
-	envelope := script.GenerationEnvelopeV2{Version: 2, Items: []script.GenerationItemV2{{
+	envelope := script.GenerationEnvelopeV2{Version: script.EnvelopeVersionCanonical, Items: []script.GenerationItemV2{{
 		ID: "item", Source: script.SourceSpec{Type: script.SourceText, Topic: "topic"},
 		ScriptParams:      script.ScriptSpec{TargetWords: 100},
 		OverlayCategories: map[script.OverlayCategory]script.Toggle{"unrecognized": script.ToggleDisabled},
@@ -18,7 +18,7 @@ func TestGenerationEnvelopeRejectsUnknownOverlayCategory(t *testing.T) {
 }
 
 func TestGenerationEnvelopeRejectsInvalidOverlayCategoryToggle(t *testing.T) {
-	envelope := script.GenerationEnvelopeV2{Version: 2, Items: []script.GenerationItemV2{{
+	envelope := script.GenerationEnvelopeV2{Version: script.EnvelopeVersionCanonical, Items: []script.GenerationItemV2{{
 		ID: "item", Source: script.SourceSpec{Type: script.SourceText, Topic: "topic"},
 		ScriptParams: script.ScriptSpec{TargetWords: 100, Segments: []script.ScriptSegment{{Topic: "scene", OverlayCategories: map[script.OverlayCategory]script.Toggle{script.OverlayCategoryImages: "sometimes"}}}},
 	}}}
@@ -28,7 +28,7 @@ func TestGenerationEnvelopeRejectsInvalidOverlayCategoryToggle(t *testing.T) {
 }
 
 func TestGenerationEnvelopeAcceptsEntitiesOverlayCategory(t *testing.T) {
-	envelope := script.GenerationEnvelopeV2{Version: 2, Items: []script.GenerationItemV2{{
+	envelope := script.GenerationEnvelopeV2{Version: script.EnvelopeVersionCanonical, Items: []script.GenerationItemV2{{
 		ID: "item", Source: script.SourceSpec{Type: script.SourceText, Topic: "topic"},
 		ScriptParams:      script.ScriptSpec{TargetWords: 100},
 		OverlayCategories: map[script.OverlayCategory]script.Toggle{script.OverlayCategoryEntities: script.ToggleDisabled},

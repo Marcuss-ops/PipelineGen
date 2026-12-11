@@ -103,7 +103,7 @@ func TestGenerationEnvelopeRejectsInvalidIntroHookBinding(t *testing.T) {
 		},
 		ScriptParams: ScriptSpec{Segments: introHookSegments()},
 	}
-	err := (&GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{item}}).Validate()
+	err := (&GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{item}}).Validate()
 	if err == nil {
 		t.Fatal("expected intro-hook index violation to fail validation")
 	}
@@ -125,7 +125,7 @@ func TestGenerationEnvelopeAcceptsCanonicalIntroHookBinding(t *testing.T) {
 		},
 		ScriptParams: ScriptSpec{Segments: introHookSegments()},
 	}
-	if err := (&GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{item}}).Validate(); err != nil {
+	if err := (&GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{item}}).Validate(); err != nil {
 		t.Fatalf("canonical intro-hook envelope rejected: %v", err)
 	}
 }

@@ -12,7 +12,7 @@ import (
 )
 
 const validPreflightPayload = `{
-  "version": 2,
+  "version": 3,
   "preset": "custom",
   "items": [
     {
@@ -72,7 +72,7 @@ func TestPreflightRejectsWrongVersion(t *testing.T) {
 	if code != exitFailure {
 		t.Fatalf("exit=%d, want %d (err=%q)", code, exitFailure, errOut)
 	}
-	if !strings.Contains(errOut, "version must be 2") {
+	if !strings.Contains(errOut, "version must be 3") {
 		t.Fatalf("error = %q, want the canonical validator detail", errOut)
 	}
 }
@@ -82,7 +82,7 @@ func TestPreflightRejectsWrongVersion(t *testing.T) {
 // not something to discover after generation.
 func TestPreflightRejectsFinalJobWithoutRender(t *testing.T) {
 	path := writePreflightPayload(t, `{
-	  "version": 2,
+	  "version": 3,
 	  "final_job": true,
 	  "items": [{
 	    "id": "f1", "language": "it",
@@ -105,7 +105,7 @@ func TestPreflightRejectsFinalJobWithoutRender(t *testing.T) {
 // key is a 400 at ingress, never silently ignored.
 func TestPreflightRejectsUnknownField(t *testing.T) {
 	path := writePreflightPayload(t, `{
-	  "version": 2,
+	  "version": 3,
 	  "assemble_final": true,
 	  "items": [{
 	    "id": "f1", "language": "it",
@@ -129,7 +129,7 @@ func TestPreflightRejectsUnknownField(t *testing.T) {
 // command as a gate accepted a payload the server would reject with 400.
 func TestPreflightJSONFailureExitsNonZero(t *testing.T) {
 	path := writePreflightPayload(t, `{
-	  "version": 2,
+	  "version": 3,
 	  "items": [{
 	    "id": "f1", "language": "it",
 	    "script_params": {"target_words": 150},
@@ -158,7 +158,7 @@ func TestPreflightJSONFailureExitsNonZero(t *testing.T) {
 // the preflight must say so before the submit.
 func TestPreflightCatchesMisfiledItemField(t *testing.T) {
 	path := writePreflightPayload(t, `{
-	  "version": 2,
+	  "version": 3,
 	  "items": [{
 	    "id": "f1", "language": "it",
 	    "max_overlays_per_scene": 10,
@@ -197,7 +197,7 @@ func TestPreflightRejectsInvalidJSON(t *testing.T) {
 func TestPreflightWithoutTokenReportsMissingTokenOnce(t *testing.T) {
 	t.Setenv("VELOX_ADMIN_TOKEN", "")
 	path := writePreflightPayload(t, `{
-	  "version": 2,
+	  "version": 3,
 	  "items": [{
 	    "id": "f1", "language": "it",
 	    "script_params": {
@@ -255,7 +255,7 @@ func TestCheckAssetsCollapsesAuthRejection(t *testing.T) {
 // verificati" and the summary line right below claimed "22 clip(s) verificati".
 func TestPreflightOfflineDoesNotClaimVerifiedClips(t *testing.T) {
 	path := writePreflightPayload(t, `{
-	  "version": 2,
+	  "version": 3,
 	  "items": [{
 	    "id": "f1", "language": "it",
 	    "script_params": {

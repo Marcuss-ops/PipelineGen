@@ -9,7 +9,7 @@ import (
 
 func TestGenerationEnvelopeV2_RoundTripPreservesContract(t *testing.T) {
 	original := GenerationEnvelopeV2{
-		Version:       2,
+		Version:       EnvelopeVersionCanonical,
 		Preset:        PresetCustom,
 		CorrelationID: "corr-json-audit",
 		ForceRefresh:  true,
@@ -84,23 +84,32 @@ func TestGenerationEnvelopeV2_RoundTripPreservesContract(t *testing.T) {
 }
 
 func TestGenerationEnvelopeV2_DecodeRejectsInvalidRunEntityExtractionToggle(t *testing.T) {
-	_, err := DecodeEnvelopeV2(json.RawMessage(`{"version":2,"items":[{"source":{"type":"text","topic":"topic"},"script_params":{"target_words":100},"output":{"extract_entities":"maybe"}}]}`))
+	_, err := DecodeEnvelopeV2(json.RawMessage(`{"version":3,"items":[{"source":{"type":"text","topic":"topic"},"script_params":{"target_words":100},"output":{"extract_entities":"maybe"}}]}`))
 	if err == nil || !strings.Contains(err.Error(), "invalid Toggle string value") {
 		t.Fatalf("invalid run toggle decode error = %v", err)
 	}
 }
 
 func TestGenerationEnvelopeV2_DecodeRejectsInvalidSegmentEntityExtractionToggle(t *testing.T) {
-	_, err := DecodeEnvelopeV2(json.RawMessage(`{"version":2,"items":[{"source":{"type":"text","topic":"topic"},"script_params":{"target_words":100,"segments":[{"topic":"scene","extract_entities":"maybe"}]}}]}`))
+	_, err := DecodeEnvelopeV2(json.RawMessage(`{"version":3,"items":[{"source":{"type":"text","topic":"topic"},"script_params":{"target_words":100,"segments":[{"topic":"scene","extract_entities":"maybe"}]}}]}`))
 	if err == nil || !strings.Contains(err.Error(), "invalid Toggle string value") {
 		t.Fatalf("invalid segment toggle decode error = %v", err)
 	}
 }
 
 func TestGenerationEnvelopeV2_DecodeRejectsInvalidVersionWithoutChangingContract(t *testing.T) {
-	_, err := DecodeEnvelopeV2(json.RawMessage(`{"version":1,"items":[]}`))
-	if err == nil || !strings.Contains(err.Error(), "version must be 2") {
-		t.Fatalf("expected version validation error, got %v", err)
+	cases := []struct {
+		raw  string
+		want string
+	}{
+		{`{"version":1,"items":[]}`, "version must be 3"},
+		{`{"version":2,"items":[]}`, "envelope version 2 is retired; migrate to version 3"},
+	}
+	for _, tc := range cases {
+		_, err := DecodeEnvelopeV2(json.RawMessage(tc.raw))
+		if err == nil || !strings.Contains(err.Error(), tc.want) {
+			t.Fatalf("decode %s error = %v, want %q", tc.raw, err, tc.want)
+		}
 	}
 }
 

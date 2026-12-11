@@ -33,19 +33,19 @@ func TestBuildGenerateRequest_MapsExtractEntitiesToggle(t *testing.T) {
 			// which EntityExtractionDisabled treats exactly like default: not
 			// explicitly disabled, so extraction keeps running.
 			name:         "omitted keeps extraction on",
-			raw:          `{"version":2,"items":[{"title":"t","language":"en","source":{"type":"text","topic":"topic"}}]}`,
+			raw:          `{"version":3,"items":[{"title":"t","language":"en","source":{"type":"text","topic":"topic"}}]}`,
 			want:         scriptpkg.Toggle(""),
 			wantDisabled: false,
 		},
 		{
 			name:         "explicit false disables",
-			raw:          `{"version":2,"items":[{"title":"t","language":"en","source":{"type":"text","topic":"topic"},"output":{"extract_entities":false}}]}`,
+			raw:          `{"version":3,"items":[{"title":"t","language":"en","source":{"type":"text","topic":"topic"},"output":{"extract_entities":false}}]}`,
 			want:         scriptpkg.ToggleDisabled,
 			wantDisabled: true,
 		},
 		{
 			name:         "explicit true enables",
-			raw:          `{"version":2,"items":[{"title":"t","language":"en","source":{"type":"text","topic":"topic"},"output":{"extract_entities":true}}]}`,
+			raw:          `{"version":3,"items":[{"title":"t","language":"en","source":{"type":"text","topic":"topic"},"output":{"extract_entities":true}}]}`,
 			want:         scriptpkg.ToggleEnabled,
 			wantDisabled: false,
 		},

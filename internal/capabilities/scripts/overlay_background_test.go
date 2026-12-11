@@ -81,7 +81,7 @@ func TestOverlayStyleProjectsImageBackdropWithMemberOwnedPhotos(t *testing.T) {
 
 func TestImageBackdropGridPayloadJSONProjectsToPlan(t *testing.T) {
 	raw := []byte(`{
-		"version": 2,
+		"version": 3,
 		"preset": "custom",
 		"items": [{
 			"source": {"type": "text", "topic": "image backdrop", "source_text": "Una sola fotografia."},
@@ -191,7 +191,7 @@ func TestResolveOverlayBackgroundFailsClosedWithoutIdentity(t *testing.T) {
 // children.
 func TestImageEffectsAndGridPayloadJSONProjectsToPlan(t *testing.T) {
 	raw := []byte(`{
-		"version": 2,
+		"version": 3,
 		"preset": "custom",
 		"items": [{
 			"source": {"type": "text", "topic": "image treatments", "source_text": "Una sola fotografia."},

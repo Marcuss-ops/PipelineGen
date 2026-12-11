@@ -36,7 +36,7 @@ func TestGenerate_Concurrency(t *testing.T) {
 			defer wg.Done()
 			// Vary the topic per goroutine so each request derives a
 			// distinct request hash and submits a distinct job.
-			body := `{"version":2,"preset":"custom","items":[{"id":"item-` + strconv.Itoa(idx) + `","source":{"type":"text","topic":"concurrency-` + strconv.Itoa(idx) + `"},"script_params":{"target_words":100}}]}`
+			body := `{"version":3,"preset":"custom","items":[{"id":"item-` + strconv.Itoa(idx) + `","source":{"type":"text","topic":"concurrency-` + strconv.Itoa(idx) + `"},"script_params":{"target_words":100}}]}`
 			req := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(body))
 			req.Header.Set("Content-Type", "application/json")
 			req.Header.Set("Idempotency-Key", idemKey+strconv.Itoa(idx))

@@ -6,7 +6,7 @@ import (
 )
 
 func TestGenerationEnvelopeV2_RejectsInvalidRunEntityExtractionToggle(t *testing.T) {
-	env := GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+	env := GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 		Source: SourceSpec{Type: SourceText, Topic: "topic"},
 		Output: OutputSpec{ExtractEntities: Toggle("sometimes")},
 	}}}
@@ -17,7 +17,7 @@ func TestGenerationEnvelopeV2_RejectsInvalidRunEntityExtractionToggle(t *testing
 }
 
 func TestGenerationEnvelopeV2_RejectsInvalidSegmentEntityExtractionToggle(t *testing.T) {
-	env := GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+	env := GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 		Source: SourceSpec{Type: SourceText, Topic: "topic"},
 		ScriptParams: ScriptSpec{Segments: []ScriptSegment{{
 			Topic: "scene", ExtractEntities: Toggle("sometimes"),
@@ -31,7 +31,7 @@ func TestGenerationEnvelopeV2_RejectsInvalidSegmentEntityExtractionToggle(t *tes
 
 func TestGenerationEnvelopeV2_AcceptsValidSegmentEntityExtractionToggles(t *testing.T) {
 	for _, toggle := range []Toggle{"", ToggleDefault, ToggleEnabled, ToggleDisabled} {
-		env := GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+		env := GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 			Source: SourceSpec{Type: SourceText, Topic: "topic"},
 			ScriptParams: ScriptSpec{Segments: []ScriptSegment{{
 				Topic: "scene", ExtractEntities: toggle,

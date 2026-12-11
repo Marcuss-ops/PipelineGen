@@ -29,7 +29,7 @@ func (f fakeAssetReader) PreflightAssetFacts(_ context.Context, clipID string) (
 }
 
 const preflightRoutePayload = `{
-  "version": 2,
+  "version": 3,
   "items": [{
     "id": "item-1",
     "language": "it",
@@ -140,7 +140,7 @@ func TestScriptPreflightReportsEffectiveTTSRate(t *testing.T) {
 			if tc.rate != "" {
 				rateBlock = `,"output":{"tts_rate":` + tc.rate + `}`
 			}
-			body := `{"version":2,"items":[{"id":"item-rate","language":"it","script_params":{"target_words":150},"source":{"type":"text","source_text":"testo"}` + rateBlock + `}]}`
+			body := `{"version":3,"items":[{"id":"item-rate","language":"it","script_params":{"target_words":150},"source":{"type":"text","source_text":"testo"}` + rateBlock + `}]}`
 			rec := postPreflight(t, fakeAssetReader{}, body)
 			if rec.Code != tc.wantStatus {
 				t.Fatalf("status=%d want=%d body=%s", rec.Code, tc.wantStatus, rec.Body.String())
@@ -159,7 +159,7 @@ func TestScriptPreflightReportsEffectiveTTSRate(t *testing.T) {
 // the archive lint warns about a 70/65/80 scene, but a NEW submission must be
 // refused with 422 before it reaches the LLM/TTS/render pipeline.
 func TestScriptPreflightRejectsTightSmallModelBudget(t *testing.T) {
-	body := `{"version":2,"items":[{"id":"item-budget","model":"gemma4:e4b","language":"it","script_params":{"target_words":70,"segments":[{"id":"s1","kind":"text","topic":"budget","target_words":70,"min_words":65,"max_words":80}]},"source":{"type":"text","source_text":"testo"}}]}`
+	body := `{"version":3,"items":[{"id":"item-budget","model":"gemma4:e4b","language":"it","script_params":{"target_words":70,"segments":[{"id":"s1","kind":"text","topic":"budget","target_words":70,"min_words":65,"max_words":80}]},"source":{"type":"text","source_text":"testo"}}]}`
 	rec := postPreflight(t, fakeAssetReader{}, body)
 	if rec.Code != http.StatusUnprocessableEntity {
 		t.Fatalf("status=%d body=%s, want 422 for a tight small-model budget", rec.Code, rec.Body.String())
@@ -286,7 +286,7 @@ func TestScriptPreflightRejectsIntroWindowLongerThanTheShortestClip(t *testing.T
 			LocalPath: "data/media/clips/general/clip-short.mp4", HasLocalFile: true},
 	}}
 	const payload = `{
-  "version": 2,
+  "version": 3,
   "items": [{
     "id": "intro-window",
     "language": "it",
@@ -320,7 +320,7 @@ func TestScriptPreflightAcceptsFeasibleIntroWindow(t *testing.T) {
 			LocalPath: "data/media/clips/general/clip-short.mp4", HasLocalFile: true},
 	}}
 	const payload = `{
-  "version": 2,
+  "version": 3,
   "items": [{
     "id": "intro-window",
     "language": "it",
@@ -343,7 +343,7 @@ func TestScriptPreflightAcceptsFeasibleIntroWindow(t *testing.T) {
 // would hand out greens the server then refuses.
 func TestScriptPreflightRejectsUnknownField(t *testing.T) {
 	body := `{
-	  "version": 2,
+	  "version": 3,
 	  "assemble_final": true,
 	  "items": [{"id": "i", "language": "it", "source": {"type": "text", "source_text": "x"}}]
 	}`
@@ -411,7 +411,7 @@ func TestScriptPreflightDriveOnlyClipIsResolvedWithoutWarning(t *testing.T) {
 // the operator (and the submit output) without blocking the job.
 func TestScriptPreflightWarnsStockScenesAreCaptionFree(t *testing.T) {
 	const payload = `{
-  "version": 2,
+  "version": 3,
   "items": [{
     "id": "stock-subs",
     "language": "it",

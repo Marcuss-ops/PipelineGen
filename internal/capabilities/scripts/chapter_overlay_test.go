@@ -28,7 +28,7 @@ func buildChapterOverlayRequest(t *testing.T, payload string) (scriptpkg.Chapter
 // envelope carries it verbatim and a policy the contract rejects never reaches
 // a run.
 func TestBuildGenerateRequestCarriesChapterOverlay(t *testing.T) {
-	overlay, err := buildChapterOverlayRequest(t, `{"version":2,"items":[{"title":"chapters","language":"it",
+	overlay, err := buildChapterOverlayRequest(t, `{"version":3,"items":[{"title":"chapters","language":"it",
 		"source":{"type":"text","topic":"topic"},
 		"chapter_overlay":{"mode":"explicit","style_family":"documentary","duration_ms":3500,
 		"grounding":"authored","titles":[{"scene_id":"scene_02","title":"Parte seconda","chapter_number":1}]}}]}`)
@@ -43,7 +43,7 @@ func TestBuildGenerateRequestCarriesChapterOverlay(t *testing.T) {
 
 	// No directive keeps the historical automatic chapters.
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"plain","language":"it","source":{"type":"text","topic":"topic"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"plain","language":"it","source":{"type":"text","topic":"topic"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	plain, err := BuildGenerateRequest(&env, "chapter-plain-key")
@@ -66,7 +66,7 @@ func TestBuildGenerateRequestRejectsAnInvalidChapterOverlay(t *testing.T) {
 		"title without key": `{"mode":"explicit","duration_ms":3500,"grounding":"authored","titles":[{"scene_id":"","title":"Uno","chapter_number":1}]}`,
 	}
 	for name, chapter := range cases {
-		payload := `{"version":2,"items":[{"title":"bad","language":"it","source":{"type":"text","topic":"topic"},"chapter_overlay":` + chapter + `}]}`
+		payload := `{"version":3,"items":[{"title":"bad","language":"it","source":{"type":"text","topic":"topic"},"chapter_overlay":` + chapter + `}]}`
 		var env scriptpkg.GenerationEnvelopeV2
 		if err := json.Unmarshal([]byte(payload), &env); err != nil {
 			t.Fatalf("%s: %v", name, err)

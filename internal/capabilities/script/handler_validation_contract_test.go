@@ -79,7 +79,7 @@ import (
 //
 // Both error surfaces are caught by HandlerGenerate.Generate BEFORE
 // the broker is touched.
-func TestGenerate_ValidationContract_V2RejectionPaths(t *testing.T) {
+func TestGenerate_ValidationContract_EnvelopeRejectionPaths(t *testing.T) {
 	t.Parallel()
 
 	cases := []struct {
@@ -89,93 +89,99 @@ func TestGenerate_ValidationContract_V2RejectionPaths(t *testing.T) {
 		errDetail string // expected substring in error.message (regression lock)
 	}{
 		{
-			name:      "version_not_2",
+			name:      "version_unsupported",
 			body:      `{"version":1,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
-			errDetail: "version must be 2",
+			errDetail: "version must be 3",
+		},
+		{
+			name:      "version_2_retired",
+			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100}}]}`,
+			wantCode:  "INVALID_PAYLOAD",
+			errDetail: "envelope version 2 is retired",
 		},
 		{
 			name:      "items_empty",
-			body:      `{"version":2,"preset":"custom","items":[]}`,
+			body:      `{"version":3,"preset":"custom","items":[]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "at least one item is required",
 		},
 		{
 			name:      "source_type_missing",
-			body:      `{"version":2,"preset":"custom","items":[{"source":{},"script_params":{"target_words":100}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"source":{},"script_params":{"target_words":100}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "source.type is required",
 		},
 		{
 			name:      "clips_source_empty_clip_ids",
-			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"clips"},"script_params":{"target_words":100}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"source":{"type":"clips"},"script_params":{"target_words":100}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "clips source requires at least one clip_id",
 		},
 		{
 			name:      "clip_id_empty",
-			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"clips","clip_ids":[""]},"script_params":{"target_words":100}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"source":{"type":"clips","clip_ids":[""]},"script_params":{"target_words":100}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "clip_ids cannot be empty",
 		},
 		{
 			name:      "clip_id_duplicate",
-			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"clips","clip_ids":["a","a"]},"script_params":{"target_words":100}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"source":{"type":"clips","clip_ids":["a","a"]},"script_params":{"target_words":100}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "duplicate clip_id",
 		},
 		{
 			name:      "unsupported_language",
-			body:      `{"version":2,"preset":"custom","items":[{"language":"qq","source":{"type":"text","topic":"x"},"script_params":{"target_words":100}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"language":"qq","source":{"type":"text","topic":"x"},"script_params":{"target_words":100}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "unsupported language",
 		},
 		{
 			name:      "target_words_zero",
-			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":0}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":0}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "target_words",
 		},
 		{
 			name:      "target_words_negative",
-			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":-5}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":-5}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "target_words",
 		},
 		{
 			name:      "invalid_grounding_policy",
-			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"clips","clip_ids":["a"],"grounding_policy":"bogus"},"script_params":{"target_words":100}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"source":{"type":"clips","clip_ids":["a"],"grounding_policy":"bogus"},"script_params":{"target_words":100}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "invalid grounding_policy",
 		},
 		{
 			name:      "invalid_fallback_policy",
-			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"clips","clip_ids":["a"],"fallback_policy":"bogus"},"script_params":{"target_words":100}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"source":{"type":"clips","clip_ids":["a"],"fallback_policy":"bogus"},"script_params":{"target_words":100}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "invalid fallback_policy",
 		},
 		{
 			name:      "fallback_policy_incompatible_source",
-			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"x","fallback_policy":"strict"},"script_params":{"target_words":100}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"x","fallback_policy":"strict"},"script_params":{"target_words":100}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "fallback_policy is only compatible with source.type=clips",
 		},
 		// ── PR-CS-1 / FASE 6 (DoD #8): ScriptSegment sentinel ──
 		{
 			name:      "segments_empty_present",
-			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100,"segments":[]}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100,"segments":[]}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "script_params.segments must not be empty",
 		},
 		{
 			name:      "segment_topic_empty",
-			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100,"segments":[{"topic":"intro"},{"topic":""}]}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100,"segments":[{"topic":"intro"},{"topic":""}]}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "topic is required",
 		},
 		{
 			name:      "segments_and_topic_topics_both_set",
-			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100,"segment_topics":["a","b"],"segments":[{"topic":"x"}]}}]}`,
+			body:      `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100,"segment_topics":["a","b"],"segments":[{"topic":"x"}]}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
 			errDetail: "cannot both be set",
 		},
@@ -262,7 +268,7 @@ func TestGenerate_ValidationContract_V2RejectionPaths(t *testing.T) {
 			// The validator runs BEFORE submission, so the fake submitter
 			// must remain untouched.
 			assert.Equalf(t, 0, submit.submitCount,
-				"V2 contract violation MUST NOT submit a job; submitCount=%d body=%s",
+				"envelope contract violation MUST NOT submit a job; submitCount=%d body=%s",
 				submit.submitCount, w.Body.String())
 		})
 	}
@@ -278,7 +284,7 @@ func buildSegmentsJSON(n int) string {
 	for i := range segs {
 		segs[i] = `{"topic":"s"}`
 	}
-	return `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100,"segments":[` + strings.Join(segs, ",") + `]}}]}`
+	return `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100,"segments":[` + strings.Join(segs, ",") + `]}}]}`
 }
 
 // TestGenerate_ValidationContract_MalformedJSONReturns400 pins the

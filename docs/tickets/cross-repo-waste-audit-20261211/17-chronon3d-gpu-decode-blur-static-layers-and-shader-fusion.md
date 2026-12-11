@@ -3,7 +3,7 @@
 **Data:** 2026-12-11  
 **Priorità:** **P1** (su 35 minuti @ 24 fps = **50.400 frame**, ogni pass o copia inutile per frame pesa decine di secondi)  
 **Wave:** Wave 4 — Compattazione e qualità (Master Checklist #27, #28, #29 + audit §8.1–§8.4)  
-**Repo & Revisione verificata:** `Chronon3d` `HEAD=41b605b007` (`origin/main=41b605b007`, pulito)  
+**Repo & Revisione verificata:** `Chronon3d` `HEAD=ffcf09455` (`origin/main=41b605b007`, 1 commit avanti; 3 file dirty fuori dal riuso surface)  
 **File esatti:**
 - `src/media/video/native_video_frame_decoder_decode.cpp` (righe 138–171) & `native_video_frame_decoder_decode_at.cpp` (righe 192–202)
 - `src/backends/vulkan/vulkan_cuda_frame_importer.cpp` (righe 52–257)
@@ -16,7 +16,7 @@
 - `src/render_graph/nodes/text_run/text_run_draw.cpp` (righe 83–233)
 - `src/render_graph/nodes/effect_stack_node.cpp` (righe 284–453) & `effect_stack_node_native_color.cpp` (righe 497–620)
 - `src/backends/vulkan/shaders/pixel_program_pointwise.comp` (righe 1–137) & `pixel_program_pointwise_encoder.hpp`  
-**Stato:** `PARZIALE` — Fase 1 (riuso surface CUDA) implementata, compilata e **misurata** su un piano 1080p reale; Fase 2 quick-fix (allocazione `horizontal` lazy) e Fase 3.1 (chiave rounded prima del lavoro CPU) implementate e compilate; shared memory box blur, quarter-res/Kawase, cache layer statiche, fusione pointwise e misura su un `clip.render` di produzione restano aperti.
+**Stato:** `CHIUSO-CODICE` per la voce #27 — Fase 1 (riuso surface CUDA) è committata in `ffcf09455` (10 file) e il test sidecar `A5 sidecar: the job section key set is frozen` passa (23/23 asserzioni). La misura 1080p citata (120→60 conversioni, 60 riusi, `render_ms` -2,2%) era stata rilevata sul working tree pre-commit: vanno rifatti run di misura e parità visiva sul commit. Fase 2 quick-fix (allocazione `horizontal` lazy) e Fase 3.1 (chiave rounded prima del lavoro CPU) restano **non committate** (3 file dirty); shared memory box blur, quarter-res/Kawase, cache layer statiche, fusione pointwise e misura su un `clip.render` di produzione restano aperti.
 
 ---
 

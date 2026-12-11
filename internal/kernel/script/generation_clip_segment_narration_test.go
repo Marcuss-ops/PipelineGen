@@ -13,7 +13,7 @@ import (
 // on 2026-12-03 this class reached scene_ready_wait and failed the run after
 // paying the whole script phase.
 func TestValidateRejectsClipSegmentWithoutExplicitNarration(t *testing.T) {
-	env := &GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+	env := &GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 		ID:        "clip",
 		MediaMode: MediaModeClipOnly,
 		Source:    SourceSpec{Type: SourceClips, ClipIDs: []string{"clip-1"}},
@@ -38,7 +38,7 @@ func TestValidateRejectsClipSegmentWithoutExplicitNarration(t *testing.T) {
 
 // The same cutaway is admissible once it states that it owns no narration.
 func TestValidateAcceptsClipCutawayWithNoVoiceover(t *testing.T) {
-	env := &GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+	env := &GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 		ID:        "clip",
 		MediaMode: MediaModeClipOnly,
 		Source:    SourceSpec{Type: SourceClips, ClipIDs: []string{"clip-1"}},

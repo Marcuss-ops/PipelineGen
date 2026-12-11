@@ -110,7 +110,7 @@ func TestEnvelope_4MixedItems_Isolation(t *testing.T) {
 	handler.RegisterRoutes(router.Group("/api/script"))
 
 	body := `{
-		"version": 2,
+		"version": 3,
 		"preset": "custom",
 		"items": [
 			{
@@ -212,7 +212,7 @@ func TestEnvelope_OneItemInvalid_FailsFast_AllOrNothing(t *testing.T) {
 	// invalid item (item-pacquiao-1, item-text-only, then
 	// item-invalid triggers the PlanInvalidError return).
 	body := `{
-		"version": 2,
+		"version": 3,
 		"preset": "custom",
 		"items": [
 			{"id": "item-pacquiao", "source": {"type": "clips", "clip_ids": ["clip-1"]}, "script_params": {"target_words": 100}},
@@ -274,7 +274,7 @@ func TestConcurrency_10SameKey_SameJob(t *testing.T) {
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/script"))
 
-	body := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	body := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 
 	const N = 10
 	idemKey := "idem-p2a-conc-same-key"
@@ -349,7 +349,7 @@ func TestConcurrency_10DifferentKeys_10Jobs(t *testing.T) {
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/script"))
 
-	body := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
+	body := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100}}]}`
 
 	const N = 10
 	var wg sync.WaitGroup
@@ -424,7 +424,7 @@ func TestConcurrency_10DifferentBodies_10JobsClips(t *testing.T) {
 			defer wg.Done()
 			clipID := fmt.Sprintf("clip-probe-%d", idx)
 			body := fmt.Sprintf(
-				`{"version":2,"preset":"custom","items":[{"id":"item-%d","source":{"type":"clips","clip_ids":[%q]},"script_params":{"target_words":100}}]}`,
+				`{"version":3,"preset":"custom","items":[{"id":"item-%d","source":{"type":"clips","clip_ids":[%q]},"script_params":{"target_words":100}}]}`,
 				idx, clipID,
 			)
 			req := httptest.NewRequest(http.MethodPost, "/api/script/generate", bytes.NewBufferString(body))

@@ -12,9 +12,9 @@ func TestDecodeEnvelopeV2ReportsSchemaFieldPaths(t *testing.T) {
 		raw  string
 		want string
 	}{
-		{name: "version type", raw: `{"version":"2","items":[]}`, want: "version: expected integer 2"},
-		{name: "correlation type", raw: `{"version":2,"correlation_id":7,"items":[]}`, want: "correlation_id: expected string"},
-		{name: "unknown top-level", raw: `{"version":2,"correlation":7,"items":[]}`, want: "unknown field (accepted schema:"},
+		{name: "version type", raw: `{"version":"2","items":[]}`, want: "version: expected integer 3"},
+		{name: "correlation type", raw: `{"version":3,"correlation_id":7,"items":[]}`, want: "correlation_id: expected string"},
+		{name: "unknown top-level", raw: `{"version":3,"correlation":7,"items":[]}`, want: "unknown field (accepted schema:"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

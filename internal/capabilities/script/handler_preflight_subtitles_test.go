@@ -63,7 +63,7 @@ func postSubtitlePreflight(t *testing.T, reader AssetPreflightReader, prober *fa
 }
 
 const subtitlePreflightBody = `{
-  "version": 2,
+  "version": 3,
   "items": [{
     "id": "item-subs",
     "language": "it",
@@ -150,7 +150,7 @@ func TestHTTPPreflightNoTrackStillFails(t *testing.T) {
 // unusable when every cue lies outside [start, start+duration).
 func TestHTTPPreflightRejectsCuesOutsideWindow(t *testing.T) {
 	body := `{
-  "version": 2,
+  "version": 3,
   "items": [{
     "id": "item-window",
     "language": "it",

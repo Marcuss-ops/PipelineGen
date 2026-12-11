@@ -90,6 +90,7 @@ var defaultRules = []rule{
 	{"percheck_media_assets_writer_canonical", simple(boundaries.ScanMediaAssetsWriterCanonical)},
 	{"percheck_media_txn_boundary", simple(boundaries.ScanMediaTxBoundary)},
 	{"percheck_sqlite_media_reader_ban", simple(boundaries.ScanSQLiteMediaReaderBan)},
+	{"percheck_media_identity_sqlite_ban", simple(boundaries.ScanMediaIdentitySQLiteBan)},
 	{"percheck_capability_db_bypass", simple(boundaries.ScanCapabilityDBBypass)},
 	{"percheck_capability_sql_ban", simple(boundaries.ScanCapabilitySQLBan)},
 	{"percheck_system_http_boundary", simple(boundaries.ScanSystemHTTPBoundary)},

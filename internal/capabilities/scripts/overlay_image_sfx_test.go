@@ -369,7 +369,7 @@ func TestExtendAudioPlanWithOverlaySFXAddsCuesAndAssets(t *testing.T) {
 
 func TestOverlayImageSFXPayloadValidation(t *testing.T) {
 	valid := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Items: []scriptpkg.GenerationItemV2{{
 			Source: scriptpkg.SourceSpec{Type: "text", Topic: "image sfx"},
 			OverlayImages: []scriptpkg.OverlayImageAsset{{

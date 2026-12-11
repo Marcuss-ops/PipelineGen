@@ -10,7 +10,7 @@ import (
 // the media PostgreSQL SSOT is available, provider discovery canonicalises
 // identity there instead of against the operational SQLite registry.
 func TestNewCanonicalIdentityResolver_PrefersPostgres(t *testing.T) {
-	resolver := NewCanonicalIdentityResolver(&sql.DB{}, nil)
+	resolver := NewCanonicalIdentityResolver(&sql.DB{})
 	adapter, ok := resolver.(*canonicalIdentityAdapter)
 	if !ok {
 		t.Fatalf("resolver = %T, want *canonicalIdentityAdapter", resolver)
@@ -20,21 +20,11 @@ func TestNewCanonicalIdentityResolver_PrefersPostgres(t *testing.T) {
 	}
 }
 
-// TestNewCanonicalIdentityResolver_LegacyFallback pins the documented
-// graceful-degrade path: media PostgreSQL intentionally disabled falls back to
-// the legacy SQLite registry instead of failing boot.
-func TestNewCanonicalIdentityResolver_LegacyFallback(t *testing.T) {
-	resolver := NewCanonicalIdentityResolver(nil, &sql.DB{})
-	if _, ok := resolver.(*canonicalIdentityAdapter); !ok {
-		t.Fatalf("resolver = %T, want *canonicalIdentityAdapter (legacy SQLite registry)", resolver)
-	}
-}
-
 // TestNewCanonicalIdentityResolver_NoSurfaceIsFailClosed pins fail-closed
-// wiring: no durable handle at all yields a resolver that never fabricates an
-// identity.
+// wiring: no media handle at all yields a resolver that never fabricates an
+// identity, and there is no SQLite identity fallback to switch to.
 func TestNewCanonicalIdentityResolver_NoSurfaceIsFailClosed(t *testing.T) {
-	resolver := NewCanonicalIdentityResolver(nil, nil)
+	resolver := NewCanonicalIdentityResolver(nil)
 	if _, ok := resolver.(*canonicalIdentityAdapter); ok {
 		t.Fatal("no durable handle must not produce an adapter-backed resolver")
 	}

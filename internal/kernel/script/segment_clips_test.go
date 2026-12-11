@@ -227,7 +227,7 @@ func TestNewClipEvidence_DeepCopyPreservesNilSlicesAndMaps(t *testing.T) {
 
 func TestGenerationEnvelopeValidate_AllowsAdvancedOwnershipMixedWithRoot(t *testing.T) {
 	envelope := GenerationEnvelopeV2{
-		Version: 2,
+		Version: EnvelopeVersionCanonical,
 		Items: []GenerationItemV2{{
 			ID: "advanced", Source: SourceSpec{Type: SourceClips, ClipIDs: []string{"legacy-root"}},
 			ScriptParams: ScriptSpec{Segments: []ScriptSegment{{Topic: "Scene", ClipIDs: []string{"clip-a"}}}},
@@ -244,7 +244,7 @@ func TestGenerationEnvelopeValidate_AllowsAdvancedOwnershipMixedWithRoot(t *test
 
 func TestGenerationEnvelopeValidate_AllowsLegacyRootClipsForNarrationSegments(t *testing.T) {
 	envelope := GenerationEnvelopeV2{
-		Version: 2,
+		Version: EnvelopeVersionCanonical,
 		Items: []GenerationItemV2{{
 			ID:     "legacy-narration",
 			Source: SourceSpec{Type: SourceClips, ClipIDs: []string{"clip-a", "clip-b"}},
@@ -265,7 +265,7 @@ func TestGenerationEnvelopeValidate_AllowsLegacyRootClipsForNarrationSegments(t 
 
 func TestGenerationEnvelopeValidate_AllowsSegmentOnlyClipSource(t *testing.T) {
 	envelope := GenerationEnvelopeV2{
-		Version: 2,
+		Version: EnvelopeVersionCanonical,
 		Items: []GenerationItemV2{{
 			ID: "segment-only", Source: SourceSpec{Type: SourceClips},
 			ScriptParams: ScriptSpec{Segments: []ScriptSegment{{Topic: "Scene", ClipIDs: []string{"clip-a"}}}},
@@ -278,7 +278,7 @@ func TestGenerationEnvelopeValidate_AllowsSegmentOnlyClipSource(t *testing.T) {
 
 func TestGenerationEnvelopePayloadContract_PreservesEditorialSegments(t *testing.T) {
 	original := GenerationEnvelopeV2{
-		Version: 2, Preset: PresetCustom,
+		Version: EnvelopeVersionCanonical, Preset: PresetCustom,
 		Items: []GenerationItemV2{{
 			ID: "payload-contract", Source: SourceSpec{Type: SourceClips},
 			ScriptParams: ScriptSpec{Segments: []ScriptSegment{
@@ -321,7 +321,7 @@ func TestGenerationEnvelopePayloadContract_ResolvesOnlyDeclaredClips(t *testing.
 }
 
 func TestGenerationEnvelopePayloadContract_RejectsDuplicateClipWithinOneSegment(t *testing.T) {
-	envelope := GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+	envelope := GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 		ID: "duplicate", Source: SourceSpec{Type: SourceClips},
 		ScriptParams: ScriptSpec{Segments: []ScriptSegment{{Topic: "Scene", ClipIDs: []string{"clip-a", "clip-a"}}}},
 	}}}
@@ -331,7 +331,7 @@ func TestGenerationEnvelopePayloadContract_RejectsDuplicateClipWithinOneSegment(
 }
 
 func TestGenerationEnvelopePayloadContract_AllowsExplicitClipReuseAcrossSegments(t *testing.T) {
-	envelope := GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+	envelope := GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 		ID: "reuse", Source: SourceSpec{Type: SourceClips},
 		ScriptParams: ScriptSpec{Segments: []ScriptSegment{{Topic: "First", ClipIDs: []string{"clip-a"}}, {Topic: "Second", ClipIDs: []string{"clip-a"}}}},
 	}}}
@@ -341,7 +341,7 @@ func TestGenerationEnvelopePayloadContract_AllowsExplicitClipReuseAcrossSegments
 }
 
 func TestGenerationEnvelopeValidate_RejectsAllEmptyExplicitSegmentsWithoutIntro(t *testing.T) {
-	envelope := GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+	envelope := GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 		ID: "all-empty", Source: SourceSpec{Type: SourceClips, ClipIDs: []string{"ignored-root"}},
 		ScriptParams: ScriptSpec{Segments: []ScriptSegment{{Topic: "One", ClipIDs: []string{}}, {Topic: "Two", ClipIDs: []string{}}}},
 	}}}
@@ -351,7 +351,7 @@ func TestGenerationEnvelopeValidate_RejectsAllEmptyExplicitSegmentsWithoutIntro(
 }
 
 func TestGenerationEnvelopeValidate_RejectsDuplicateLegacyIntroClipIDs(t *testing.T) {
-	envelope := GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+	envelope := GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 		ID: "duplicate-intro", Source: SourceSpec{Type: SourceClips, IntroClipIDs: []string{"intro", "intro"}},
 	}}}
 	if err := envelope.Validate(); err == nil {
@@ -360,7 +360,7 @@ func TestGenerationEnvelopeValidate_RejectsDuplicateLegacyIntroClipIDs(t *testin
 }
 
 func TestGenerationEnvelopeValidate_RejectsDuplicateAcrossLegacyFields(t *testing.T) {
-	envelope := GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+	envelope := GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 		ID: "duplicate-legacy", Source: SourceSpec{Type: SourceClips, IntroClipIDs: []string{"shared"}, ClipIDs: []string{"shared"}},
 	}}}
 	if err := envelope.Validate(); err == nil {
@@ -369,7 +369,7 @@ func TestGenerationEnvelopeValidate_RejectsDuplicateAcrossLegacyFields(t *testin
 }
 
 func TestGenerationEnvelopePayloadContract_AcceptsStockClipIDsSubset(t *testing.T) {
-	envelope := GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+	envelope := GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 		ID: "stock-marked", Source: SourceSpec{Type: SourceClips},
 		ScriptParams: ScriptSpec{Segments: []ScriptSegment{
 			{ID: "scene-a", Topic: "A", ClipIDs: []string{"clip-a", "clip-b"}, StockClipIDs: []string{"clip-b"}},
@@ -382,7 +382,7 @@ func TestGenerationEnvelopePayloadContract_AcceptsStockClipIDsSubset(t *testing.
 }
 
 func TestGenerationEnvelopeValidate_RejectsStockClipOutsideSegmentClipIDs(t *testing.T) {
-	envelope := GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+	envelope := GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 		ID: "stock-foreign", Source: SourceSpec{Type: SourceClips},
 		ScriptParams: ScriptSpec{Segments: []ScriptSegment{{Topic: "Scene", ClipIDs: []string{"clip-a"}, StockClipIDs: []string{"clip-b"}}}},
 	}}}
@@ -392,7 +392,7 @@ func TestGenerationEnvelopeValidate_RejectsStockClipOutsideSegmentClipIDs(t *tes
 }
 
 func TestGenerationEnvelopeValidate_RejectsStockMarkingWithoutClipIDs(t *testing.T) {
-	envelope := GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+	envelope := GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 		ID: "stock-unowned", Source: SourceSpec{Type: SourceClips, ClipIDs: []string{"root-clip"}},
 		ScriptParams: ScriptSpec{Segments: []ScriptSegment{{Topic: "Scene", StockClipIDs: []string{"root-clip"}}}},
 	}}}
@@ -406,7 +406,7 @@ func TestGenerationEnvelopeValidate_RejectsDuplicateAndEmptyStockClipIDs(t *test
 		"duplicate": {Topic: "Scene", ClipIDs: []string{"clip-a"}, StockClipIDs: []string{"clip-a", "clip-a"}},
 		"empty":     {Topic: "Scene", ClipIDs: []string{"clip-a"}, StockClipIDs: []string{"clip-a", "  "}},
 	} {
-		envelope := GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{{
+		envelope := GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{{
 			ID: "stock-" + name, Source: SourceSpec{Type: SourceClips},
 			ScriptParams: ScriptSpec{Segments: []ScriptSegment{segment}},
 		}}}

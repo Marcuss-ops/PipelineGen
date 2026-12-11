@@ -10,7 +10,8 @@
 // the PostgreSQL media SSOT (media_asset_sources + media_assets.content_sha256)
 // — the same database the canonical committer writes. Resolving against the
 // operational SQLite registry canonicalised provider discoveries against a
-// different database than the assets they were deduplicated against.
+// different database than the assets they were deduplicated against, so that
+// fallback was retired: a missing media plane is fail-closed, never SQLite.
 package media
 
 import (
@@ -21,7 +22,6 @@ import (
 	search "github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/search"
 	capregistry "github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
-	sqlitemediaregistry "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/mediaregistry"
 )
 
 type canonicalIdentityAdapter struct {
@@ -31,29 +31,16 @@ type canonicalIdentityAdapter struct {
 var _ search.CanonicalIdentityResolver = (*canonicalIdentityAdapter)(nil)
 
 // NewCanonicalIdentityResolver wires the search capability to the durable
-// media registry. PostgreSQL is the media SSOT, so every media-enabled
-// deployment resolves identity there; the legacy SQLite registry is retained
-// ONLY for the documented graceful-degrade path where the media plane is
-// intentionally disabled (mediaDB == nil).
+// media registry. PostgreSQL is the only identity authority; there is no
+// SQLite fallback to a different catalog.
 //
-// A missing handle is fail-closed: the provider candidate keeps its external
-// identity and is never assigned a fabricated AssetID.
-func NewCanonicalIdentityResolver(mediaDB, legacyDB *sql.DB) search.CanonicalIdentityResolver {
-	if mediaDB != nil {
-		inner, err := pgmedia.NewPostgresCanonicalIdentityResolver(mediaDB)
-		if err != nil {
-			// A configured media SSOT that cannot be wired must never silently
-			// switch identity authority to SQLite. Fail closed; the SQLite path
-			// below is retained only for the explicit media-disabled mode until
-			// production orphan checks authorize its retirement.
-			return search.NewNoopCanonicalIdentityResolver()
-		}
-		return &canonicalIdentityAdapter{inner: inner}
-	}
-	if legacyDB == nil {
+// A missing or unwireable media handle is fail-closed: the provider candidate
+// keeps its external identity and is never assigned a fabricated AssetID.
+func NewCanonicalIdentityResolver(mediaDB *sql.DB) search.CanonicalIdentityResolver {
+	if mediaDB == nil {
 		return search.NewNoopCanonicalIdentityResolver()
 	}
-	inner, err := sqlitemediaregistry.NewCanonicalIdentityResolver(legacyDB)
+	inner, err := pgmedia.NewPostgresCanonicalIdentityResolver(mediaDB)
 	if err != nil {
 		return search.NewNoopCanonicalIdentityResolver()
 	}

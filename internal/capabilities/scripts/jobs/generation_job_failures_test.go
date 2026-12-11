@@ -91,7 +91,7 @@ var _ usecase.FanoutItemBroker = (*stubFanoutBroker)(nil)
 func makeEnvelopeJSON(t *testing.T, items ...domainScript.GenerationItemV2) []byte {
 	t.Helper()
 	env := &domainScript.GenerationEnvelopeV2{
-		Version: domainScript.EnvelopeVersion,
+		Version: domainScript.EnvelopeVersionCanonical,
 		Preset:  domainScript.PresetCustom,
 		Items:   items,
 	}
@@ -154,7 +154,7 @@ func TestGenerateJobHandler_SingleFailureReturnsError(t *testing.T) {
 	handler, tools := newTestHandler(t, 2)
 
 	env := &domainScript.GenerationEnvelopeV2{
-		Version: domainScript.EnvelopeVersion,
+		Version: domainScript.EnvelopeVersionCanonical,
 		Preset:  domainScript.PresetCustom,
 		Items: []domainScript.GenerationItemV2{
 			{

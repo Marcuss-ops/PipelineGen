@@ -39,7 +39,7 @@ func mixedItem() GenerationItemV2 {
 
 func validateMediaItem(t *testing.T, item GenerationItemV2) *PayloadValidationError {
 	t.Helper()
-	err := (&GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{item}}).Validate()
+	err := (&GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{item}}).Validate()
 	if err == nil {
 		t.Fatal("expected validation error")
 	}
@@ -51,7 +51,7 @@ func validateMediaItem(t *testing.T, item GenerationItemV2) *PayloadValidationEr
 }
 
 func TestMediaModeStockOnlyAcceptsFolderBindings(t *testing.T) {
-	if err := (&GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{stockOnlyItem()}}).Validate(); err != nil {
+	if err := (&GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{stockOnlyItem()}}).Validate(); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -64,7 +64,7 @@ func TestMediaModeStockOnlyExpandsSegmentDriveFolder(t *testing.T) {
 			{ID: "boxer-1", Topic: "Boxer 1", StockFolderID: testFolderID},
 		}},
 	}
-	env := &GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{item}}
+	env := &GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{item}}
 	if err := env.Validate(); err != nil {
 		t.Fatal(err)
 	}
@@ -89,7 +89,7 @@ func TestMediaModeStockOnlyExpandsSegmentDriveFolderLink(t *testing.T) {
 	item.ScriptParams = ScriptSpec{Segments: []ScriptSegment{{
 		ID: "boxer-1", Topic: "Boxer 1", StockFolderLink: testFolderLink,
 	}}}
-	if err := (&GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{item}}).Validate(); err != nil {
+	if err := (&GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{item}}).Validate(); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -103,7 +103,7 @@ func TestMediaModeStockOnlyRejectsMismatchedSegmentDriveFolder(t *testing.T) {
 			StockFolderLink: "https://drive.google.com/drive/folders/other-folder",
 		}}},
 	}
-	err := (&GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{item}}).Validate()
+	err := (&GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{item}}).Validate()
 	var pve *PayloadValidationError
 	if !errors.As(err, &pve) || pve.Code != "INVALID_STOCK_FOLDER" {
 		t.Fatalf("error = %v, want INVALID_STOCK_FOLDER", err)
@@ -140,7 +140,7 @@ func TestMediaModeStockOnlyRejectsDeprecatedIntroClipIDs(t *testing.T) {
 	// media-mode dispatch, regardless of source type.
 	i := stockOnlyItem()
 	i.Source.IntroClipIDs = []string{"clip-1"}
-	err := (&GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{i}}).Validate()
+	err := (&GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{i}}).Validate()
 	if err == nil {
 		t.Fatal("expected deprecation rejection for source.intro_clip_ids")
 	}
@@ -154,7 +154,7 @@ func TestMediaModeStockOnlyAcceptsDirectAssetID(t *testing.T) {
 	i.Output.StockBindings[0].AssetID = "cliprender_aa0918e0ef885811b1990c13"
 	i.Output.StockBindings[0].FolderID = ""
 	i.Output.StockBindings[0].FolderLink = ""
-	if err := (&GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{i}}).Validate(); err != nil {
+	if err := (&GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{i}}).Validate(); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -164,7 +164,7 @@ func TestMediaModeStockOnlyAcceptsDriveFileLink(t *testing.T) {
 	i.Output.StockBindings[0].DriveLink = "https://drive.google.com/file/d/file-1/view"
 	i.Output.StockBindings[0].FolderID = ""
 	i.Output.StockBindings[0].FolderLink = ""
-	if err := (&GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{i}}).Validate(); err != nil {
+	if err := (&GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{i}}).Validate(); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -191,13 +191,13 @@ func TestMediaModeStockOnlyRequiresMatchingFolderIDAndLink(t *testing.T) {
 }
 
 func TestMediaModeClipOnlyAcceptsSourceClips(t *testing.T) {
-	if err := (&GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{clipOnlyItem()}}).Validate(); err != nil {
+	if err := (&GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{clipOnlyItem()}}).Validate(); err != nil {
 		t.Fatal(err)
 	}
 }
 
 func TestMediaModeMixedAcceptsClipSourceAndStockBindings(t *testing.T) {
-	if err := (&GenerationEnvelopeV2{Version: 2, Items: []GenerationItemV2{mixedItem()}}).Validate(); err != nil {
+	if err := (&GenerationEnvelopeV2{Version: EnvelopeVersionCanonical, Items: []GenerationItemV2{mixedItem()}}).Validate(); err != nil {
 		t.Fatal(err)
 	}
 }

@@ -6,29 +6,30 @@ import (
 	"strings"
 )
 
-// The script.generate envelope declares its contract in `version`. Two
-// versions are accepted, and the field is no longer decorative:
+// The script.generate envelope declares its contract in `version`. Only the
+// canonical wire is accepted:
 //
-//   - 2 — the legacy wire. It keeps accepting the duplicate spellings that
-//     Phase 1 reconciled with lint warnings (script_params.force_refresh,
-//     script_params.voiceover_group, output.audio), so the recorded job
-//     corpus replays byte-identically.
-//   - 3 — the canonical wire. Every fact has exactly ONE owner: those three
-//     duplicate keys are rejected instead of being reinterpreted, so a
-//     payload can never carry a value that the runtime silently discards.
+//   - 3 — every fact has exactly ONE owner. The duplicate spellings that the
+//     legacy wire tolerated (script_params.force_refresh,
+//     script_params.voiceover_group, output.audio, and the map scalar
+//     aliases) are rejected instead of being reinterpreted, so a payload can
+//     never carry a value that the runtime silently discards.
 //
-// Any other value fails closed. Before this existed the field had to be 2 and
-// a body declaring 3 was accepted while nothing read the value — the same
-// no-fake-availability bug as the retired `news` preset.
+// Version 2 is RETIRED. The recorded job corpus that still carries it is
+// historical evidence, not a live input: replaying it now fails closed with an
+// actionable message until it is migrated to version 3. Before the version
+// field was enforced, a body declaring 3 was accepted while nothing read the
+// value — the same no-fake-availability bug as the retired `news` preset.
 const (
-	EnvelopeVersionLegacy    = 2
 	EnvelopeVersionCanonical = 3
 )
 
 // IsSupportedEnvelopeVersion reports whether the envelope version is one this
-// build implements.
+// build implements. Version 2 is deliberately absent: the legacy backport was
+// removed after the canonical wire became the only supported producer
+// contract.
 func IsSupportedEnvelopeVersion(version int) bool {
-	return version == EnvelopeVersionLegacy || version == EnvelopeVersionCanonical
+	return version == EnvelopeVersionCanonical
 }
 
 // canonicalOnlyRetiredFields lists the V2-only spellings that version 3

@@ -18,7 +18,7 @@ func decodeEnvelopeForTest(t *testing.T, body string) (*GenerationEnvelopeV2, er
 }
 
 func TestStrictDecodeRejectsUnknownOutputKey(t *testing.T) {
-	_, err := decodeEnvelopeForTest(t, `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"output":{"drive_subfolder_name":"job-r25"}}]}`)
+	_, err := decodeEnvelopeForTest(t, `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"output":{"drive_subfolder_name":"job-r25"}}]}`)
 	if err == nil {
 		t.Fatal("output.drive_subfolder_name is not an OutputSpec key and must fail closed")
 	}
@@ -28,7 +28,7 @@ func TestStrictDecodeRejectsUnknownOutputKey(t *testing.T) {
 }
 
 func TestStrictDecodeAcceptsCanonicalRenderSubfolder(t *testing.T) {
-	env, err := decodeEnvelopeForTest(t, `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"output":{"render":{"enabled":true,"drive_subfolder_name":"job-r25"}}}]}`)
+	env, err := decodeEnvelopeForTest(t, `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"output":{"render":{"enabled":true,"drive_subfolder_name":"job-r25"}}}]}`)
 	if err != nil {
 		t.Fatalf("canonical output.render.drive_subfolder_name must decode: %v", err)
 	}
@@ -38,7 +38,7 @@ func TestStrictDecodeAcceptsCanonicalRenderSubfolder(t *testing.T) {
 }
 
 func TestStrictDecodeRejectsUnknownBackgroundKey(t *testing.T) {
-	_, err := decodeEnvelopeForTest(t, `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"output":{"render":{"background":{"mode":"blur_source","blur":"28"}}}}]}`)
+	_, err := decodeEnvelopeForTest(t, `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"output":{"render":{"background":{"mode":"blur_source","blur":"28"}}}}]}`)
 	if err == nil {
 		t.Fatal("an unknown background key must fail closed instead of being dropped")
 	}
@@ -48,7 +48,7 @@ func TestStrictDecodeRejectsUnknownBackgroundKey(t *testing.T) {
 }
 
 func TestStrictDecodeRejectsUnknownAudioKey(t *testing.T) {
-	_, err := decodeEnvelopeForTest(t, `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"audio":{"mixpolicy":"VOICEOVER_ONLY"}}]}`)
+	_, err := decodeEnvelopeForTest(t, `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"audio":{"mixpolicy":"VOICEOVER_ONLY"}}]}`)
 	if err == nil {
 		t.Fatal("a misspelled audio key must fail closed")
 	}
@@ -58,7 +58,7 @@ func TestStrictDecodeRejectsUnknownAudioKey(t *testing.T) {
 }
 
 func TestStrictDecodeRejectsUnknownBackgroundMusicKey(t *testing.T) {
-	_, err := decodeEnvelopeForTest(t, `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"audio":{"background_music":[{"asset_id":"music-bed","gain":"loud"}]}}]}`)
+	_, err := decodeEnvelopeForTest(t, `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"audio":{"background_music":[{"asset_id":"music-bed","gain":"loud"}]}}]}`)
 	if err == nil {
 		t.Fatal("an unknown background_music key must fail closed")
 	}
@@ -68,7 +68,7 @@ func TestStrictDecodeRejectsUnknownBackgroundMusicKey(t *testing.T) {
 }
 
 func TestStrictDecodeRejectsUnknownSoundEffectKey(t *testing.T) {
-	_, err := decodeEnvelopeForTest(t, `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"audio":{"sound_effects":[{"asset_id":"whoosh","at_msec":10}]}}]}`)
+	_, err := decodeEnvelopeForTest(t, `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"audio":{"sound_effects":[{"asset_id":"whoosh","at_msec":10}]}}]}`)
 	if err == nil {
 		t.Fatal("an unknown sound_effect key must fail closed")
 	}
@@ -78,7 +78,7 @@ func TestStrictDecodeRejectsUnknownSoundEffectKey(t *testing.T) {
 }
 
 func TestStrictDecodeRejectsUnknownMediaPlanKey(t *testing.T) {
-	_, err := decodeEnvelopeForTest(t, `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"media_plan":{"image_search":"automatic"}}]}`)
+	_, err := decodeEnvelopeForTest(t, `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"media_plan":{"image_search":"automatic"}}]}`)
 	if err == nil {
 		t.Fatal("an unknown media_plan key must fail closed")
 	}
@@ -91,7 +91,7 @@ func TestStrictDecodeRejectsUnknownMediaPlanKey(t *testing.T) {
 // payload through it. It must not be more lenient than the HTTP boundary, or
 // a body the API rejects could still be replayed from storage.
 func TestDecodeEnvelopeV2StaysStrictForNestedBlocks(t *testing.T) {
-	_, err := DecodeEnvelopeV2([]byte(`{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"output":{"drive_subfolder_name":"job-r25"}}]}`))
+	_, err := DecodeEnvelopeV2([]byte(`{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"output":{"drive_subfolder_name":"job-r25"}}]}`))
 	if err == nil {
 		t.Fatal("DecodeEnvelopeV2 must reject a nested unknown key")
 	}
@@ -140,7 +140,7 @@ func TestScriptSegmentAnchorsMergesBothSpellings(t *testing.T) {
 // The audio and media_plan decoders exist to accept legacy wire shapes. The
 // strict gate must not turn those accepted aliases into rejections.
 func TestStrictDecodeKeepsLegacyAliases(t *testing.T) {
-	env, err := decodeEnvelopeForTest(t, `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"audio":{"background_music":{"asset_id":"music-bed","end_ms":5000}},"media_plan":{"providers":["internet_images"]}}]}`)
+	env, err := decodeEnvelopeForTest(t, `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"audio":{"background_music":{"asset_id":"music-bed","end_ms":5000}},"media_plan":{"providers":["internet_images"]}}]}`)
 	if err != nil {
 		t.Fatalf("legacy aliases must keep decoding: %v", err)
 	}

@@ -91,7 +91,7 @@ func postPreflightTo(t *testing.T, router *gin.Engine, body string) *httptest.Re
 // preflightR14Payload is the r14 shape: one scene, one stock binding that
 // references a Drive FILE directly (not a folder), and no clips at all.
 const preflightR14Payload = `{
-  "version": 2,
+  "version": 3,
   "items": [{
     "id": "item-r14",
     "project": "de_gennaro_gratteri_compilation_20261127",
@@ -117,7 +117,7 @@ const preflightR14Payload = `{
 // preflightR12Payload is the r12 shape: a stock_pool_slot bound to a Drive
 // folder, while the item declares a completely different project.
 const preflightR12Payload = `{
-  "version": 2,
+  "version": 3,
   "items": [{
     "id": "item-r12",
     "project": "de_gennaro_gratteri_compilation_20261127",
@@ -144,7 +144,7 @@ const preflightR12Payload = `{
 // preflightClipDurationPayload declares an editorial 53010 ms window for a clip
 // whose catalog copy is 52010 ms: the one-second drift the ticket recorded.
 const preflightClipDurationPayload = `{
-  "version": 2,
+  "version": 3,
   "items": [{
     "id": "item-duration",
     "language": "it",

@@ -13,7 +13,7 @@ import (
 
 func deliveryTestEnvelope(delivery DeliverySpec, publishFinalVideo bool) *GenerationEnvelopeV2 {
 	return &GenerationEnvelopeV2{
-		Version: 2,
+		Version: EnvelopeVersionCanonical,
 		Items: []GenerationItemV2{{
 			Source:       SourceSpec{Type: "text", Topic: "t"},
 			ScriptParams: ScriptSpec{TargetWords: 800},

@@ -21,7 +21,7 @@ func TestGenerateRejectsSemanticSubmissionErrors(t *testing.T) {
 	handler.GenerateRoute(router.Group("/api/script"))
 
 	const body = `{
-  "version": 2,
+  "version": 3,
   "items": [{
     "id": "oversized-budget",
     "title": "Oversized budget",
@@ -60,7 +60,7 @@ func TestGenerateKeepsSemanticallyGreenPayloadPastTheGate(t *testing.T) {
 	handler.GenerateRoute(router.Group("/api/script"))
 
 	const body = `{
-  "version": 2,
+  "version": 3,
   "items": [{
     "id": "healthy-budget",
     "title": "Healthy budget",

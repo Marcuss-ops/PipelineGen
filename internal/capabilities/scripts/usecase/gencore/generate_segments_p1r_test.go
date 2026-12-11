@@ -365,7 +365,7 @@ func TestSegments_PayloadValidator_RejectsEmpty(t *testing.T) {
 	t.Parallel()
 	v := NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -403,7 +403,7 @@ func TestSegments_PayloadValidator_RejectsEmptyTopic(t *testing.T) {
 	t.Parallel()
 	v := NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -447,7 +447,7 @@ func TestSegments_PayloadValidator_RejectsNegativeTargetWords(t *testing.T) {
 	t.Parallel()
 	v := NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -494,7 +494,7 @@ func TestSegments_PayloadValidator_RejectsTooManySegments(t *testing.T) {
 		segs[i] = scriptpkg.ScriptSegment{Topic: fmt.Sprintf("topic_%d", i)}
 	}
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{

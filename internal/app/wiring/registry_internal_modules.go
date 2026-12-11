@@ -2,7 +2,6 @@ package wiring
 
 import (
 	"context"
-	"database/sql"
 	"fmt"
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring/buildbundle"
 	"strings"
@@ -167,14 +166,10 @@ func registerInternalModules(ctx context.Context, registry *module.Registry, log
 	// resolver instead of fabricating an AssetID from the provider ID.
 	var canonicalResolver search.CanonicalIdentityResolver
 	if root != nil {
-		var legacyDB *sql.DB
-		if root.DB != nil {
-			legacyDB = root.DB.DB
-		}
 		// Identity is a MEDIA fact: resolve against the PostgreSQL media SSOT
-		// whenever it is deployed, and keep the operational SQLite registry
-		// only for the graceful-degrade path (MEDIA-SSOT P1-8).
-		canonicalResolver = wiringmedia.NewCanonicalIdentityResolver(root.MediaPostgres, legacyDB)
+		// only. A missing media plane is fail-closed (MEDIA-SSOT P1-8); the
+		// operational SQLite registry is not an identity authority.
+		canonicalResolver = wiringmedia.NewCanonicalIdentityResolver(root.MediaPostgres)
 	}
 	var localScorer search.LocalScorer
 	if _, ok := mediaRepo.(searchwiring.PostgresLocalSearchPort); ok {

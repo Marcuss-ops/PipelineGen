@@ -18,7 +18,7 @@ import (
 
 func envelopeWithExtraction(mode string, entitiesEnabled bool) *scriptpkg.GenerationEnvelopeV2 {
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{{
 			ID:     "item-1",

@@ -438,7 +438,7 @@ func TestGetFull_ExposesSceneCriticalPathAndWarmRunMode(t *testing.T) {
 		outID:      "job-dag-warm",
 		outType:    pushedType,
 		outStatus:  job.StatusSucceeded,
-		outPayload: json.RawMessage(`{"version":2,"preset":"custom","force_refresh":false,"items":[{"id":"item-1"}]}`),
+		outPayload: json.RawMessage(`{"version":3,"preset":"custom","force_refresh":false,"items":[{"id":"item-1"}]}`),
 	}
 	body := runGetFullWithHistory(t, stub, &stubHistoryReader{report: raw})
 
@@ -469,7 +469,7 @@ func TestGetFull_ForceRefreshMarksColdRunMode(t *testing.T) {
 		outID:      "job-dag-cold",
 		outType:    pushedType,
 		outStatus:  job.StatusSucceeded,
-		outPayload: json.RawMessage(`{"version":2,"preset":"custom","force_refresh":true,"items":[]}`),
+		outPayload: json.RawMessage(`{"version":3,"preset":"custom","force_refresh":true,"items":[]}`),
 	}
 	body := runGetFullWithHistory(t, stub, &stubHistoryReader{report: raw})
 

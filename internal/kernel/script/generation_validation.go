@@ -9,14 +9,16 @@ import (
 // Returns a PlanInvalidError with structured details on failure,
 // or nil when the envelope is structurally valid.
 func (e *GenerationEnvelopeV2) Validate() error {
-	// Version selects the wire contract: 2 keeps the legacy duplicate
-	// spellings readable (the recorded job corpus replays unchanged), 3 is
-	// the canonical wire where every fact has one owner. Any other value is
-	// rejected instead of being accepted as a decoration nothing reads.
+	// Version selects the wire contract. Only version 3 is supported: every
+	// fact has one owner, so the retired duplicate spellings cannot be
+	// reinterpreted. Version 2 fails closed with a migration message instead
+	// of being accepted as a decoration nothing reads.
 	if !IsSupportedEnvelopeVersion(e.Version) {
-		return &PlanInvalidError{
-			Details: []string{"version must be 2 (legacy) or 3 (canonical); got " + strconv.Itoa(e.Version)},
+		detail := "version must be 3 (canonical); got " + strconv.Itoa(e.Version)
+		if e.Version == 2 {
+			detail = "envelope version 2 is retired; migrate to version 3 (canonical); got 2"
 		}
+		return &PlanInvalidError{Details: []string{detail}}
 	}
 	// Preset is the endpoint-variant selector. An unknown value used to be
 	// accepted and silently did nothing (61 real job payloads carried

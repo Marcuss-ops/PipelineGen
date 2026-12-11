@@ -9,7 +9,7 @@ import (
 
 func TestBuildGenerateRequest_ForceRefreshReachesAllGenerationCaches(t *testing.T) {
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version:      2,
+		Version:      3,
 		ForceRefresh: true,
 		Items: []scriptpkg.GenerationItemV2{{
 			ID:       "vidrush-cold",

@@ -12,7 +12,7 @@ import (
 // so the runner still fills the certified default.
 func TestBuildGenerateRequestCarriesHeavyPhrasePriority(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"catalog","language":"it","source":{"type":"text","topic":"topic"},"heavy_phrase_priority":9999}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"catalog","language":"it","source":{"type":"text","topic":"topic"},"heavy_phrase_priority":9999}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	request, err := BuildGenerateRequest(&env, "heavy-priority-key")
@@ -24,7 +24,7 @@ func TestBuildGenerateRequestCarriesHeavyPhrasePriority(t *testing.T) {
 	}
 
 	var plain scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":2,"items":[{"title":"normal","language":"it","source":{"type":"text","topic":"topic"}}]}`), &plain); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"normal","language":"it","source":{"type":"text","topic":"topic"}}]}`), &plain); err != nil {
 		t.Fatal(err)
 	}
 	plainRequest, err := BuildGenerateRequest(&plain, "heavy-default-key")

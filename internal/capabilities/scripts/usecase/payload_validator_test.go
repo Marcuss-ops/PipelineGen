@@ -16,7 +16,7 @@ import (
 func TestPayloadValidator_ValidEnvelope(t *testing.T) {
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -39,7 +39,7 @@ func TestPayloadValidator_ValidEnvelope(t *testing.T) {
 func TestPayloadValidator_SourceTextTooManyChars(t *testing.T) {
 	v := gencore.NewPayloadValidator(config.ScriptsConfig{MaxSourceTextChars: 10})
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -68,7 +68,7 @@ func TestPayloadValidator_SourceTextTooManyChars(t *testing.T) {
 func TestPayloadValidator_SourceTextTooManyBytes(t *testing.T) {
 	v := gencore.NewPayloadValidator(config.ScriptsConfig{MaxSourceTextBytes: 10})
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -96,7 +96,7 @@ func TestPayloadValidator_SourceTextTooManyBytes(t *testing.T) {
 func TestPayloadValidator_SourceTextExceedsTargetRatio(t *testing.T) {
 	v := gencore.NewPayloadValidator(config.ScriptsConfig{MaxSourceTextToTargetWordsRatio: 2.0})
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -124,7 +124,7 @@ func TestPayloadValidator_SourceTextExceedsTargetRatio(t *testing.T) {
 func TestPayloadValidator_TokenEstimate(t *testing.T) {
 	v := gencore.NewPayloadValidator(config.ScriptsConfig{MaxSourceTextTokens: 2})
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -156,7 +156,7 @@ func TestPayloadValidator_SourceTextExceedsMultipleLimits(t *testing.T) {
 		MaxSourceTextTokens: 1,
 	})
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -187,7 +187,7 @@ func TestPayloadValidator_SourceTextTooLargeDoesNotLeakText(t *testing.T) {
 	v := gencore.NewPayloadValidator(config.ScriptsConfig{MaxSourceTextChars: 5})
 	secret := "this source text contains a secret 12345"
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -214,7 +214,7 @@ func TestPayloadValidator_SourceTextTooLargeDoesNotLeakText(t *testing.T) {
 func TestPayloadValidator_DuplicateClipIDs(t *testing.T) {
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -239,7 +239,7 @@ func TestPayloadValidator_DuplicateClipIDs(t *testing.T) {
 func TestPayloadValidator_TargetWordsMustBePositive(t *testing.T) {
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -268,7 +268,7 @@ func TestPayloadValidator_TargetWordsMustBePositive(t *testing.T) {
 func TestPayloadValidator_UnsupportedLanguage(t *testing.T) {
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -294,7 +294,7 @@ func TestPayloadValidator_UnsupportedLanguage(t *testing.T) {
 func TestPayloadValidator_InvalidGroundingPolicy(t *testing.T) {
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -320,7 +320,7 @@ func TestPayloadValidator_InvalidGroundingPolicy(t *testing.T) {
 func TestPayloadValidator_IncompatibleFallbackPolicy(t *testing.T) {
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -346,7 +346,7 @@ func TestPayloadValidator_IncompatibleFallbackPolicy(t *testing.T) {
 func TestPayloadValidator_UnknownSourceType(t *testing.T) {
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -371,7 +371,7 @@ func TestPayloadValidator_UnknownSourceType(t *testing.T) {
 func TestPayloadValidator_ClipsSourceWithoutClipIDs(t *testing.T) {
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -398,7 +398,7 @@ func TestPayloadValidator_TargetWordsZeroWithSegmentsAllowed(t *testing.T) {
 	t.Parallel()
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -425,7 +425,7 @@ func TestPayloadValidator_SegmentsEmpty(t *testing.T) {
 	t.Parallel()
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -455,7 +455,7 @@ func TestPayloadValidator_SegmentTopicEmpty(t *testing.T) {
 	t.Parallel()
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -494,7 +494,7 @@ func TestPayloadValidator_TooManySegments(t *testing.T) {
 		segments[i] = scriptpkg.ScriptSegment{Topic: fmt.Sprintf("topic_%d", i)}
 	}
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -524,7 +524,7 @@ func TestPayloadValidator_HappyPathFourSegments(t *testing.T) {
 	t.Parallel()
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -553,7 +553,7 @@ func TestPayloadValidator_HappyPathFourSegments(t *testing.T) {
 func TestPayloadValidator_LongSourceTextWithinLimit(t *testing.T) {
 	v := gencore.NewPayloadValidator(config.ScriptsConfig{MaxSourceTextChars: 100})
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -574,7 +574,7 @@ func TestPayloadValidator_LongSourceTextWithinLimit(t *testing.T) {
 func TestPayloadValidator_VideoMetadataEmpty(t *testing.T) {
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -604,7 +604,7 @@ func TestPayloadValidator_VideoMetadataEmpty(t *testing.T) {
 func TestPayloadValidator_VideoMetadataWhitespaceOnly(t *testing.T) {
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{{
 			ID:    "whitespace-metadata",
@@ -635,7 +635,7 @@ func TestPayloadValidator_VideoMetadataWhitespaceOnly(t *testing.T) {
 func TestPayloadValidator_VideoMetadataValid(t *testing.T) {
 	v := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{
@@ -659,7 +659,7 @@ func TestPayloadValidator_VideoMetadataValid(t *testing.T) {
 func TestPayloadValidator_RejectsEmptyVideoMetadata(t *testing.T) {
 	validator := gencore.NewDefaultPayloadValidator()
 	env := &scriptpkg.GenerationEnvelopeV2{
-		Version: 2,
+		Version: 3,
 		Preset:  scriptpkg.PresetCustom,
 		Items: []scriptpkg.GenerationItemV2{
 			{

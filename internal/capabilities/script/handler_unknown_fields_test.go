@@ -30,7 +30,7 @@ func TestGenerate_RejectsUnknownFieldInsideOutputBlock(t *testing.T) {
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/script"))
 
-	body := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100},"output":{"drive_subfolder_name":"job-r25"}}]}`
+	body := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100},"output":{"drive_subfolder_name":"job-r25"}}]}`
 	req := httptest.NewRequest(http.MethodPost, "/api/script/generate", strings.NewReader(body))
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Idempotency-Key", "unknown-output-key")
@@ -45,9 +45,10 @@ func TestGenerate_RejectsUnknownFieldInsideOutputBlock(t *testing.T) {
 }
 
 // Version 3 is the canonical wire: the duplicate owners that version 2 still
-// reconciles (and that payloadlint only warns about) are rejected at ingress.
-// The SAME body keeps working as legacy V2, so the recorded corpus replays.
-func TestGenerate_RejectsV3DuplicateOwnerAndAcceptsV2(t *testing.T) {
+// reconciled (and that payloadlint only warned about) are rejected at ingress.
+// Version 2 itself is retired, so the same body now fails closed with a
+// migration message instead of replaying the legacy spelling.
+func TestGenerate_RejectsV2AndV3DuplicateOwner(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	jobsSvc, _ := newTestJobsService(t)
 	deps, submit := newMinimalScriptFlowDepsForTest(jobsSvc)
@@ -74,7 +75,9 @@ func TestGenerate_RejectsV3DuplicateOwnerAndAcceptsV2(t *testing.T) {
 	w2 := httptest.NewRecorder()
 	router.ServeHTTP(w2, v2)
 
-	require.Equal(t, http.StatusAccepted, w2.Code, "legacy V2 keeps the duplicate spelling readable")
+	require.Equal(t, http.StatusBadRequest, w2.Code)
+	require.Contains(t, w2.Body.String(), "envelope version 2 is retired")
+	require.Equal(t, 0, submit.submitCount)
 }
 
 func TestGenerate_RejectsRemovedAssembleFinalField(t *testing.T) {
@@ -86,7 +89,7 @@ func TestGenerate_RejectsRemovedAssembleFinalField(t *testing.T) {
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/script"))
 
-	body := `{"version":2,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100},"output":{"render":{"enabled":true,"assemble_final":true}}}]}`
+	body := `{"version":3,"preset":"custom","items":[{"id":"item-1","source":{"type":"text","topic":"test"},"script_params":{"target_words":100},"output":{"render":{"enabled":true,"assemble_final":true}}}]}`
 	req := httptest.NewRequest(http.MethodPost, "/api/script/generate", strings.NewReader(body))
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Idempotency-Key", "removed-assemble-final")

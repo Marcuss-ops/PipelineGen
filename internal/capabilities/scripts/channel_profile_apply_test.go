@@ -220,7 +220,7 @@ func TestBuildGenerateRequestAppliesTheChannelProfile(t *testing.T) {
 		// channel_id is an ITEM field; every style choice lives inside
 		// output.render (the envelope's only render block), which is where the
 		// builder reads it from.
-		return `{"version":2,"items":[{"title":"channel-profile","project":"test-project","language":"en",` +
+		return `{"version":3,"items":[{"title":"channel-profile","project":"test-project","language":"en",` +
 			`"source":{"type":"clips","clip_ids":["clip-a"]},` +
 			`"output":{"voiceover_enabled":true,"render":{"enabled":true` + renderExtra + `}},` +
 			`"audio":{"mode":"COMBINED_TIMELINE"}` + itemExtra + `}]}`

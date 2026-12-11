@@ -9,7 +9,7 @@ import (
 
 func TestBuildGenerateRequestMapsClipStartSoundEffects(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	payload := `{"version":2,"items":[{"title":"clip-sfx","project":"p","language":"en",` +
+	payload := `{"version":3,"items":[{"title":"clip-sfx","project":"p","language":"en",` +
 		`"source":{"type":"clips","clip_ids":["clip-a"]},` +
 		`"script_params":{"target_words":10},` +
 		`"audio":{"clip_start_sound_effects":[{"clip_id":"clip-a","asset_id":"whoosh1",` +

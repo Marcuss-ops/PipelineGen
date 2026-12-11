@@ -262,7 +262,7 @@ func canonicalSubmitRequest(scope operations.Scope, key, hash string) operations
 		RequestHash:    hash,
 		ForceRefresh:   false,
 		JobType:        "script.generate",
-		JobPayload:     json.RawMessage(`{"version":2,"items":[]}`),
+		JobPayload:     json.RawMessage(`{"version":3,"items":[]}`),
 		JobPriority:    5,
 		JobMaxRetries:  2,
 	}

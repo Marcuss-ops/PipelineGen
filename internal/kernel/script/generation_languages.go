@@ -75,7 +75,7 @@ func DecodeEnvelopeV2(raw json.RawMessage) (*GenerationEnvelopeV2, error) {
 		case "version":
 			var version int
 			if err := json.Unmarshal(value, &version); err != nil {
-				return nil, &PlanInvalidError{Details: []string{"version: expected integer 2"}}
+				return nil, &PlanInvalidError{Details: []string{"version: expected integer 3"}}
 			}
 		case "correlation_id":
 			var correlation string
