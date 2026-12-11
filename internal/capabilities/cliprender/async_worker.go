@@ -141,13 +141,46 @@ func (w *Worker) preparePlan(ctx context.Context, req *RenderRequest, runID stri
 			})
 		}
 	}
+	// Trim is applied BEFORE every timeline consumer: the source bytes, the
+	// transcript cues, the SFX windows and the plan duration all describe the
+	// same shorter clip (ticket 04).
+	if req.Trim != nil {
+		prepared.Source, err = w.applyTrim(ctx, prepared.Source, req.Trim, runDir)
+		if err != nil {
+			return nil, ClipRenderPlanV1{}, nil, -1, err
+		}
+		if prepared.Transcript != nil {
+			prepared.Transcript.Cues = rebaseCues(prepared.Transcript.Cues, req.Trim)
+		}
+		emit("clip.render.source.trimmed", "source window materialized and cues rebased", map[string]any{
+			"start_ms": req.Trim.StartMS, "end_ms": req.Trim.EndMS,
+			"duration_ms": prepared.Source.DurationMS, "source_sha256": prepared.Source.SHA256,
+		})
+	}
+	// A mono/incompatible source is normalized by re-encoding ONLY its audio
+	// (video copied). The SFX mix already outputs contract stereo, so it owns
+	// the normalization when cues are present.
+	hasSoundEffects := req.Audio != nil && len(req.Audio.SoundEffects) > 0
+	if !hasSoundEffects {
+		before := prepared.Source.SHA256
+		prepared.Source, err = w.ensureCompatibleSourceAudio(ctx, prepared.Source, prepared.Contract, runDir)
+		if err != nil {
+			return nil, ClipRenderPlanV1{}, nil, -1, err
+		}
+		if prepared.Source.SHA256 != before {
+			emit("clip.render.source.audio_normalized", "source audio re-encoded to the output contract (video copied)", map[string]any{
+				"source_sha256": prepared.Source.SHA256,
+			})
+		}
+	}
+
 	// SFX are mixed into an audio-only master BEFORE the plan is compiled.
 	// The video source is untouched: the plan carries its original SHA and a
 	// separate external audio asset, so RenderingGen never copies or hashes the
 	// whole MP4.
 	var soundEffects []ResolvedSoundEffect
 	var externalAudio *MaterializedAsset
-	if req.Audio != nil && len(req.Audio.SoundEffects) > 0 {
+	if hasSoundEffects {
 		soundEffects, err = w.resolveSoundEffects(ctx, req, prepared.Source.DurationMS)
 		if err != nil {
 			return nil, ClipRenderPlanV1{}, nil, -1, err
@@ -169,7 +202,8 @@ func (w *Worker) preparePlan(ctx context.Context, req *RenderRequest, runID stri
 		subtitleCompileStart := time.Now()
 		subtitleArtifact, err = w.subtitles.Compile(ctx, SubtitleCompileInput{
 			RunID: runID, AssetID: req.SourceAssetID, Language: prepared.Transcript.Language,
-			Mode: req.Subtitles.Mode, StyleID: req.Subtitles.StyleID, Cues: prepared.Transcript.Cues,
+			Mode: req.Subtitles.Mode, StyleID: req.Subtitles.StyleID, Style: req.Subtitles.Style,
+			Cues:           prepared.Transcript.Cues,
 			ClipDurationMS: prepared.Source.DurationMS, SourceSHA256: prepared.Source.SHA256, OutputDir: runDir,
 		})
 		kernobs.RecordStage(ctx, kernobs.StageInfo{Stage: StageClipSubtitles}, subtitleCompileStart, time.Now(), err)
@@ -222,6 +256,7 @@ func (w *Worker) preparePlan(ctx context.Context, req *RenderRequest, runID stri
 		BackgroundBlurPX: req.Background.BlurPX, BackgroundZoom: req.Background.Zoom,
 		Subtitles: subtitleArtifact, SubtitlesStyle: req.Subtitles.Style,
 		Cues: prepared.Transcript.Cues, Contract: prepared.Contract, AudioMode: req.Audio.Mode,
+		Style: req.Style, Trim: req.Trim,
 		Overlay: overlayInput, OutputPath: filepath.Join(runDir, "rendered-clip.mp4"),
 		ForegroundScalePercent: req.Output.ForegroundScalePercent,
 		SourceFrame:            req.Output.SourceFrame,

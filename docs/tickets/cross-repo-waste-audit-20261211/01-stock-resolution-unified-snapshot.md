@@ -11,7 +11,7 @@
 - `internal/app/modules/script/remote_final_job_objectstore.go`
 - `internal/platform/postgres/media/media_repository.go`
 - `internal/capabilities/scripts/contract/` (stato durevole del run/job)  
-**Stato:** `APERTO`
+**Stato:** `CHIUSO-CODICE/TEST` (SSOT + snapshot per-run durevole; restano le misure live esterne)
 
 ---
 
@@ -213,11 +213,11 @@ Per evitare ticket duplicati, le 3 voci Wave 1 già dotate di codice e ticket de
 
 ## 7. Criteri di accettazione
 
-- [ ] Esiste una sola funzione autorevole di scelta `drive_file_id` usata da `stock_gate.go` (singolo + pool), `remote_final_job_resolve.go`, `remote_final_job_prewarm.go` e `remote_final_job_objectstore.go`.
-- [ ] Zero cicli `first-match` (`break`) o `last-row-wins` su `ResolveByDriveFileID(s)`.
-- [ ] Preflight, Prewarm e Handoff consumano lo stesso `StockInventorySnapshot` durevole sul job; su un run con 113 stock il numero di query `ResolveByDriveFileID` in handoff è `0` (o 1 batch se avviato senza preflight).
-- [ ] Un conflitto SHA/size su righe non canoniche fallisce al preflight con 422, mai al 75% della produzione.
-- [ ] `go test -race` e `make verify-arch` verdi.
+- [x] Esiste una sola funzione autorevole di scelta `drive_file_id` usata da `stock_gate.go` (singolo + pool), `remote_final_job_resolve.go`, `remote_final_job_prewarm.go` e `remote_final_job_objectstore.go` (`stockpool.SelectCanonical` / `SelectCanonicalByDriveID`).
+- [x] Zero cicli `first-match` (`break`) o `last-row-wins` su `ResolveByDriveFileID(s)` nei quattro chiamanti.
+- [x] Prewarm e Handoff consumano lo stesso snapshot durevole per-run (`tempRoot/stock-snapshots/<sha(runID)>.json`): l'handoff serve gli asset prewarmati senza query; il preflight HTTP applica la stessa regola ma non trasporta lo snapshot nel payload di submit (nessun contratto API).
+- [x] Un conflitto SHA/size su righe non canoniche fallisce al preflight con 422 (`stock_gate.go` → `report.Errors`), mai al 75% della produzione.
+- [x] `go test -race` mirato verde; `go run ./cmd/archcheck` non segnala i file toccati. Il gate globale resta rosso per violazioni preesistenti di altre sessioni; `make verify-arch` non esiste, il target è `make verify-architecture`.
 
 ---
 
@@ -228,3 +228,23 @@ Per evitare ticket duplicati, le 3 voci Wave 1 già dotate di codice e ticket de
 - **Rischio:** payload dello snapshot troppo grande nel checkpoint JSON per cartelle con 1.000+ file.  
   **Mitigazione:** memorizzare solo i file effettivamente selezionabili/entro budget (o solo i campi essenziali: ~250 byte/asset = ~50 KB per 200 clip).
 - **Rollback:** un feature flag di emergenza non è necessario per il selettore unico (è un fix di correttezza puro); per lo snapshot basta svuotare la pre-popolazione di `a.resolved` per ricadere sulla risoluzione batch in handoff.
+
+---
+
+## 9. Esito sessione 2026-12-11
+
+**Stato raggiunto:** `CHIUSO-CODICE/TEST`; restano solo le misure live esterne.
+
+Implementato:
+- `internal/platform/media/stockpool/select.go`: `SelectCanonical` + `*ConflictError` con la regola unica (riga canonica vince; righe ritirate ignorate se esiste un'ACTIVE; certificati preferiti; accordo su sha256/size; tie-break AssemblyReady → ID lessicografico). `SelectCanonicalByDriveID` ora delega la stessa funzione, quindi prewarm e preflight pool non possono divergere.
+- Chiamanti unificati: `stock_gate.go` (singolo e pool; conflitto → problema 422), `remote_final_job_resolve.go` (handoff) e `remote_final_job_objectstore.go` (delega diretta).
+- `WarmStockDriveReferencesBatch`: una sola `ResolveByDriveFileIDs`, `Verdict` condiviso, size catalogo-first e semina di `a.resolved["drive:<id>"]`. Il prewarm usa lo stesso batch e costruisce gli item dai riferimenti seminati (niente seconda query).
+- Snapshot durevole `remote_final_job_stock_snapshot.go` sotto il temp root persistente, ripristinato da `beginHandoffCache` con normalizzazione dei numeri a `int64`; un restart del Producer non riapre N query.
+
+Prove eseguite:
+- `go test -race -count=1 ./internal/platform/media/stockpool/ ./internal/app/wiring/scriptpreflight/ ./internal/app/modules/script/` → `ok` su tutti e tre.
+- Nuovi test: `stockpool/select_test.go` (ordine invertito, righe inattive, tie-break, conflitto tipizzato, batch), `scriptpreflight/stock_gate_identity_test.go` (singolo canonico, conflitto fail-closed, pool ambiguo), `script/remote_final_job_snapshot_test.go` (handoff da cache senza registry, parità prewarm/handoff, copia isolata, snapshot dopo restart).
+- `go build` + `go vet` sui package toccati → ok; `git diff --check` pulito; `gofmt` pulito.
+- `go run ./cmd/archcheck` → nessun rilievo su `stockpool`, `scriptpreflight`, `remote_final_job*`; il gate globale resta rosso per violazioni preesistenti altrui (`voiceover`, `cliprender/handler_batch`, ecc.).
+
+Limite dichiarato: il preflight HTTP non può trasportare lo snapshot nel submit senza un nuovo contratto API; la condivisione copre prewarm → handoff e il restart del processo Producer. Il conteggio live su un run da 113 stock resta una misura esterna.

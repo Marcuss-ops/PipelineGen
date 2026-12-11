@@ -1,0 +1,22 @@
+{
+  "id": "fx-halftone",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Retino da stampa (halftone).",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "halftone",
+        "size": 8,
+        "angle": 15,
+        "amount": 0.8
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

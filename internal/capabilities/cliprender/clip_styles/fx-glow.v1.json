@@ -1,0 +1,21 @@
+{
+  "id": "fx-glow",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Bagliore diffuso sulle alte luci.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "glow",
+        "radius": 48,
+        "intensity": 1.2
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

@@ -450,8 +450,8 @@ type VideoSubtitlesSpec struct {
 }
 
 // The canonical preset table is OWNED by subtitle_presets.go: one registry,
-// two projections (generation-time text layer and burned ASS). Normalize
-// consults the derived map below; adding a preset is one entry there.
+// two projections (generation-time text layer and burned ASS). Every lookup
+// goes directly to that registry; there is no second stored table to drift.
 
 // IsValidSubtitlePreset reports whether id names a CANONICAL subtitle preset
 // (the table above). Request-local presets are deliberately out of scope: they
@@ -464,7 +464,7 @@ func IsValidSubtitlePreset(id string) bool {
 	if trimmed == "" {
 		return false
 	}
-	_, ok := canonicalSubtitlePresets[trimmed]
+	_, ok := LookupSubtitlePreset(trimmed)
 	return ok
 }
 
@@ -478,7 +478,7 @@ func ResolveSubtitleStyle(presetID string, inline *VideoVisualStyleSpec) (*Video
 	if id == "" {
 		return inline, nil
 	}
-	preset, ok := canonicalSubtitlePresets[id]
+	preset, ok := SubtitlePresetStyle(id)
 	if !ok {
 		return nil, fmt.Errorf("script: unknown subtitle preset %q", strings.TrimSpace(presetID))
 	}
@@ -557,7 +557,7 @@ func (r *VideoRenderSpec) Normalize() {
 			// fields in an inline style remain authoritative: in particular,
 			// a caller-provided stroke/shadow must not disappear merely because
 			// the font and size came from a named preset.
-			if preset, ok := canonicalSubtitlePresets[presetID]; ok {
+			if preset, ok := SubtitlePresetStyle(presetID); ok {
 				style := mergeSubtitlePreset(r.Subtitles.Style, preset)
 				r.Subtitles.Style = &style
 			} else if preset, ok := r.SubtitlePresets[presetID]; ok {

@@ -1,0 +1,24 @@
+{
+  "id": "fx-retro-tv",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Tubo catodico: curvatura, scanline e flicker.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "retro_tv",
+        "amount": 0.7,
+        "intensity": 0.5,
+        "radius": 4,
+        "size": 2,
+        "speed": 24
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

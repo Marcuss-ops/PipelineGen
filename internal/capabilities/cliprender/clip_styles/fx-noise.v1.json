@@ -1,0 +1,23 @@
+{
+  "id": "fx-noise",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Rumore animato da pellicola sporca.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "noise",
+        "amount": 0.35,
+        "size": 2,
+        "seed": 5,
+        "animated": true
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "fx-bloom",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Bloom con soglia alta, alone soffice.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "bloom",
+        "radius": 40,
+        "intensity": 1.1,
+        "threshold": 0.7
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

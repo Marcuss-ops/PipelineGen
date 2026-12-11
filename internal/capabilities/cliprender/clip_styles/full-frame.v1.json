@@ -1,0 +1,14 @@
+{
+  "id": "full-frame",
+  "version": 1,
+  "description": "Full frame pulito: la clip riempie la tela, nessun box, nessun effetto, sottotitoli spenti.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

@@ -315,21 +315,63 @@ func (a *internetImageSearchAdapter) searchImageProviders(ctx context.Context, r
 	// leaves the materializer with a full list of bad candidates and no chance
 	// to recover. Add independent SearXNG candidates for context searches even
 	// when DDG returned rows; downstream acquisition and image decoding decide
-	// which sources are actually usable. Keep short identity searches on their
-	// dedicated person/Commons path so this does not weaken portrait matching.
+	// which sources are actually usable.
+	//
+	// A PERSON pool is a special case of the same rule: one Wikipedia pageimage
+	// is a prior, not a full portrait library. When the durable pool is still
+	// thinner than the requested limit, supplement it with licensed Commons
+	// candidates and then independent SearXNG rows. The old condition ran
+	// SearXNG only when the result set was completely empty, so a single
+	// pageimage starved every other provider on exactly the biographies the
+	// portrait lane needs most.
+	//
 	// Empty DDG rows always get the recovery path — that is the original
-	// fallback and short identity queries rely on it. The always-on fan-out is
-	// limited to genuinely long scene queries (or a query that is itself the
-	// entity), so a short "John Cena"-shaped search still hits the provider once.
+	// fallback and short identity queries rely on it. The always-on fan-out for
+	// non-person queries stays limited to genuinely long scene queries (or a
+	// query that is itself the entity), so a short "John Cena"-shaped search
+	// still hits the provider once.
 	longContextQuery := strings.EqualFold(strings.TrimSpace(req.Query), strings.TrimSpace(req.Entity)) || len(strings.Fields(strings.TrimSpace(req.Query))) > 4
+	// thinPersonPool is the PERSON supplement trigger: a positive limit that
+	// the current (Wikipedia + DDG + portrait variant) pool has not filled.
+	thinPersonPool := personRoute && req.Limit > 0 && len(results) < req.Limit
+	if thinPersonPool {
+		// Commons is the licensed prior for an identity query. Ask it before
+		// the broad-web fallback so an encyclopedic portrait can enter the
+		// pool without depending on SearXNG availability.
+		if explicit, ok := a.resolver.(interface {
+			ResolveProvider(string) (imagesrouting.ImageSearcher, error)
+		}); ok {
+			if commonsSearcher, commonsErr := explicit.ResolveProvider(string(asset.ProviderWikimediaCommons)); commonsErr == nil {
+				commonsFilter := filter
+				if entity := strings.TrimSpace(req.Entity); entity != "" {
+					commonsFilter.SubjectID = entity
+				}
+				commons, searchErr := searchImageProvider(queryCtx, imageSearchProviderTimeout, commonsSearcher, commonsFilter)
+				if searchErr != nil {
+					a.log.Warn("VidRush Commons person supplement failed", zap.String("query", commonsFilter.SubjectID), zap.Error(searchErr))
+				} else if len(commons) > 0 {
+					a.log.Info("VidRush Commons person supplement added candidates", zap.String("query", commonsFilter.SubjectID), zap.Int("count", len(commons)))
+					results = interleaveImageSearchResults(results, commons)
+				}
+			}
+		}
+	}
 	// A routed editorial hit already carries a licensed asset from Commons;
 	// adding a broad-web provider would spend the budget the route just saved.
-	if len(results) == 0 || (!editorialRoute && !personRoute && longContextQuery) {
+	if len(results) == 0 || (!editorialRoute && !personRoute && longContextQuery) || thinPersonPool {
 		if explicit, ok := a.resolver.(interface {
 			ResolveProvider(string) (imagesrouting.ImageSearcher, error)
 		}); ok {
 			if fallback, fallbackErr := explicit.ResolveProvider(string(asset.ProviderSearXNG)); fallbackErr == nil {
-				fallbackResults, searchErr := searchImageProvider(queryCtx, searxImageSearchTimeout, fallback, filter)
+				fallbackFilter := filter
+				if personRoute {
+					// The person query is the identity, never the scene text: a
+					// long contextual query has no portrait in the web index.
+					if entity := strings.TrimSpace(req.Entity); entity != "" {
+						fallbackFilter.SubjectID = entity
+					}
+				}
+				fallbackResults, searchErr := searchImageProvider(queryCtx, searxImageSearchTimeout, fallback, fallbackFilter)
 				if searchErr != nil {
 					a.log.Warn("VidRush SearXNG image fallback failed", zap.String("query", req.Query), zap.Error(searchErr))
 				} else if len(fallbackResults) > 0 {

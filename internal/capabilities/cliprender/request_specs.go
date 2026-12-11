@@ -2,6 +2,7 @@
 package cliprender
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 
@@ -37,6 +38,34 @@ type BackgroundSpec struct {
 	// samples outside the frame at the edges; a small zoom (1.05–1.15) keeps
 	// the plate clean and also lets a preset punch the background in.
 	Zoom float64 `json:"zoom,omitempty"`
+
+	// present records which keys the decoded document actually carried. Style
+	// resolution needs to distinguish "caller left it to the preset" from
+	// "caller explicitly asked for 0/false/empty". Unexported so the wire
+	// shape is unchanged.
+	present map[string]bool
+}
+
+func (b *BackgroundSpec) keyPresent(key string) bool {
+	return b != nil && b.present[key]
+}
+
+// UnmarshalJSON records key presence and keeps the strict-decoding gate
+// inside the block (the outer DisallowUnknownFields no longer reaches a type
+// with a custom unmarshaler).
+func (b *BackgroundSpec) UnmarshalJSON(data []byte) error {
+	present, err := strictObjectKeys(data, "mode", "asset_id", "revision", "kind", "blur_px", "zoom")
+	if err != nil {
+		return err
+	}
+	type backgroundAlias BackgroundSpec
+	var decoded backgroundAlias
+	if err := decodeStrictBlock(data, &decoded); err != nil {
+		return err
+	}
+	*b = BackgroundSpec(decoded)
+	b.present = present
+	return nil
 }
 
 // WatermarkSpec overlays a canonical watermark asset. When disabled the
@@ -93,7 +122,7 @@ func (w *WatermarkSpec) UnmarshalJSON(data []byte) error {
 	}
 	type watermarkAlias WatermarkSpec
 	var decoded watermarkAlias
-	if err := json.Unmarshal(data, &decoded); err != nil {
+	if err := decodeStrictBlock(data, &decoded); err != nil {
 		return err
 	}
 	*w = WatermarkSpec(decoded)
@@ -155,7 +184,7 @@ func (t *TranscriptSpec) UnmarshalJSON(data []byte) error {
 	}
 	type transcriptAlias TranscriptSpec
 	var decoded transcriptAlias
-	if err := json.Unmarshal(data, &decoded); err != nil {
+	if err := decodeStrictBlock(data, &decoded); err != nil {
 		return err
 	}
 	*t = TranscriptSpec(decoded)
@@ -173,6 +202,27 @@ type SubtitlesSpec struct {
 	// transition). It is the kernel/script SSOT definition — this boundary
 	// projects it verbatim, never re-defines it.
 	Style *scriptpkg.VideoVisualStyleSpec `json:"style,omitempty"`
+
+	present map[string]bool
+}
+
+func (s *SubtitlesSpec) keyPresent(key string) bool {
+	return s != nil && s.present[key]
+}
+
+func (s *SubtitlesSpec) UnmarshalJSON(data []byte) error {
+	present, err := strictObjectKeys(data, "enabled", "mode", "style_id", "style")
+	if err != nil {
+		return err
+	}
+	type subtitlesAlias SubtitlesSpec
+	var decoded subtitlesAlias
+	if err := decodeStrictBlock(data, &decoded); err != nil {
+		return err
+	}
+	*s = SubtitlesSpec(decoded)
+	s.present = present
+	return nil
 }
 
 // Effect and grid shapes are kernel-owned so generation ingress and clip.render
@@ -203,6 +253,27 @@ type OutputSpec struct {
 	Effects []ClipEffectSpec `json:"effects,omitempty"`
 	// Grid is a procedural full-canvas overlay, distinct from image filters.
 	Grid *ClipGridSpec `json:"grid,omitempty"`
+
+	present map[string]bool
+}
+
+func (o *OutputSpec) keyPresent(key string) bool {
+	return o != nil && o.present[key]
+}
+
+func (o *OutputSpec) UnmarshalJSON(data []byte) error {
+	present, err := strictObjectKeys(data, "contract", "width", "height", "fps_num", "fps_den", "foreground_scale_percent", "source_frame", "effects", "grid")
+	if err != nil {
+		return err
+	}
+	type outputAlias OutputSpec
+	var decoded outputAlias
+	if err := decodeStrictBlock(data, &decoded); err != nil {
+		return err
+	}
+	*o = OutputSpec(decoded)
+	o.present = present
+	return nil
 }
 
 // AudioSpec selects the audio copy policy and, optionally, the sound effects
@@ -258,6 +329,18 @@ type DestinationSpec struct {
 	// <clip>.mp4. Empty = publish directly into DriveFolderID (legacy
 	// pre-resolved leaf behaviour).
 	SubfolderName string `json:"subfolder_name,omitempty"`
+	// Drive selects the delivery policy for THIS request, independently of the
+	// deployment-wide mode:
+	//   - "" / "optional": deliver through the configured mode (object_store
+	//     only, or object_store + asynchronous Drive) without failing the
+	//     render if Drive is unavailable;
+	//   - "none": object store only, no Drive intent at all;
+	//   - "required": the certified artifact MUST be committed with a Drive
+	//     delivery intent; a deployment without Drive wiring rejects the
+	//     request at the edge instead of silently downgrading.
+	// An upload failure never triggers a rerender: the outbox retries the
+	// certified artifact.
+	Drive string `json:"drive,omitempty"`
 }
 
 // ExecutionSpec selects the render execution policy. It never names a
@@ -320,4 +403,57 @@ type OverlayRefSpec struct {
 	// EndUS is the declared compositing window end on the final video
 	// timeline (integer microseconds, the EditingOverlaySpan.EndUS).
 	EndUS int64 `json:"end_us"`
+}
+
+// TrimSpec selects one window of the source BEFORE the render. Video, audio,
+// subtitles and every timeline field are expressed on the TRIMMED timeline:
+// the cut is applied first, so a 10-second window always yields a 10-second
+// clip regardless of the source duration.
+//
+// The window is resolved during preparation (ticket 04). Subtitles are
+// intersected with the window and rebased to zero; overlay/SFX windows are
+// declared on the resulting timeline; light_leak stays anchored to the new
+// clip tail.
+type TrimSpec struct {
+	StartMS int64 `json:"start_ms"`
+	EndMS   int64 `json:"end_ms"`
+}
+
+// DurationMS is the requested window length.
+func (t *TrimSpec) DurationMS() int64 {
+	if t == nil || t.EndMS <= t.StartMS {
+		return 0
+	}
+	return t.EndMS - t.StartMS
+}
+
+// decodeStrictBlock re-establishes DisallowUnknownFields INSIDE a block with a
+// custom unmarshaler. The outer decoder cannot reach through it, so without
+// this a typo in a nested object (source_frame, style…) would be silently
+// ignored and the block defaults applied.
+func decodeStrictBlock(data []byte, out any) error {
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	return decoder.Decode(out)
+}
+
+// strictObjectKeys enforces the unknown-field gate inside a nested block that
+// owns a custom UnmarshalJSON, and records which keys the document carried.
+func strictObjectKeys(data []byte, allowed ...string) (map[string]bool, error) {
+	var raw map[string]json.RawMessage
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return nil, err
+	}
+	allowedSet := make(map[string]bool, len(allowed))
+	for _, key := range allowed {
+		allowedSet[key] = true
+	}
+	present := make(map[string]bool, len(raw))
+	for key := range raw {
+		if !allowedSet[key] {
+			return nil, fmt.Errorf("json: unknown field %q", key)
+		}
+		present[key] = true
+	}
+	return present, nil
 }

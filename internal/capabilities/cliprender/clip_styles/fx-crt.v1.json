@@ -1,0 +1,35 @@
+{
+  "id": "fx-crt",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). CRT da sala giochi: retro TV, scanline e vignettatura.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "retro_tv",
+        "amount": 0.6,
+        "intensity": 0.45,
+        "radius": 3,
+        "size": 1,
+        "speed": 18
+      },
+      {
+        "type": "scanlines",
+        "amount": 0.12,
+        "wavelength": 0.02
+      },
+      {
+        "type": "vignette",
+        "amount": 0.2,
+        "radius": 0.8,
+        "softness": 0.5
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

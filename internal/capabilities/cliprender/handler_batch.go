@@ -176,7 +176,7 @@ func (h *Handler) RenderBatch(c *gin.Context) {
 			return
 		}
 	}
-	perItemFP, ok := normalizeBatchItems(c, req.Items)
+	perItemFP, ok := h.normalizeBatchItems(c, req.Items)
 	if !ok {
 		return
 	}
@@ -309,9 +309,17 @@ func (h *Handler) decodeBatchRenderRequest(c *gin.Context) (*BatchRenderRequest,
 // normalizeBatchItems normalizes, validates and fingerprints every item,
 // failing the whole batch on the first bad item (godlike/07 fail-fast; the
 // caller fixes the batch atomically).
-func normalizeBatchItems(c *gin.Context, items []RenderRequest) ([]string, bool) {
+func (h *Handler) normalizeBatchItems(c *gin.Context, items []RenderRequest) ([]string, bool) {
 	perItemFP := make([]string, len(items))
 	for i := range items {
+		if err := h.applyStyle(&items[i]); err != nil {
+			c.JSON(http.StatusBadRequest, renderResponse{
+				Status:    StatusError,
+				Error:     fmt.Sprintf("item %d: %v", i, err),
+				ErrorCode: ErrCodeInvalidPayload,
+			})
+			return nil, false
+		}
 		items[i].Normalize()
 		if err := items[i].Validate(); err != nil {
 			c.JSON(http.StatusBadRequest, renderResponse{

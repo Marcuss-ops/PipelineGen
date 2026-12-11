@@ -1,0 +1,22 @@
+{
+  "id": "fx-vignette",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Vignettatura morbida ai bordi.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "vignette",
+        "amount": 0.35,
+        "radius": 0.75,
+        "softness": 0.45
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

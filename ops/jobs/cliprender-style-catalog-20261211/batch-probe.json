@@ -1,0 +1,294 @@
+{
+  "items": [
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-anamorphic",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-black-white",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-bloom",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-blur",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-bulge",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-chromatic",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-crt",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-datamosh",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-distort",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-dream",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-film-look",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-fisheye",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-glitch",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-glow",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-grain",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-halftone",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-mosaic",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-noise",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-radial-blur",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-retro-tv",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-ripple",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-scanlines",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-sharpen",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-twirl",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-vhs",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "fx-vignette",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "grid-dots",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "light-leak-anamorphic",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    },
+    {
+      "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+      "style_id": "light-leak-film",
+      "style_version": 1,
+      "transcript": {
+        "mode": "auto",
+        "language": "it",
+        "persist": false
+      }
+    }
+  ]
+}

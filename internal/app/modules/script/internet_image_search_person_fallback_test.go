@@ -7,6 +7,7 @@ import (
 
 	imagesrouting "github.com/Marcuss-ops/PipelineGen/internal/capabilities/images"
 	adapters "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // These tests pin the PERSON fallback contract: Wikipedia is a prior, not a
@@ -106,6 +107,115 @@ func TestPersonRouteKeepsDuckDuckGoWhenWikipediaSearchFails(t *testing.T) {
 		},
 	}
 	runPersonFallbackSearch(t, resolver)
+}
+
+func personFallbackProviderResult(provider, slug string) imagesrouting.ImageSearchResult {
+	return imagesrouting.ImageSearchResult{
+		AssetID:    provider + "-" + slug,
+		Provider:   provider,
+		PreviewURL: "https://images.example/" + provider + "-" + slug + ".jpg",
+		Width:      1200,
+		Height:     1200,
+	}
+}
+
+func personFallbackProviderCounts(candidates []scriptpkg.SegmentAssetCandidate) map[string]int {
+	counts := make(map[string]int, len(candidates))
+	for _, candidate := range candidates {
+		counts[candidate.Provider]++
+	}
+	return counts
+}
+
+// TestPersonRouteSupplementsThinPoolWithSearXNG pins the fix for the
+// single-pageimage starvation: one Wikipedia portrait must not suppress the
+// independent providers while the requested pool is still unfilled.
+func TestPersonRouteSupplementsThinPoolWithSearXNG(t *testing.T) {
+	wikipedia := &personFallbackSearcher{results: []imagesrouting.ImageSearchResult{personFallbackProviderResult("wikipedia", "john-cena")}}
+	searxng := &personFallbackSearcher{results: []imagesrouting.ImageSearchResult{
+		personFallbackProviderResult("searxng", "john-cena-1"),
+		personFallbackProviderResult("searxng", "john-cena-2"),
+	}}
+	resolver := &personFallbackResolver{providers: map[string]imagesrouting.ImageSearcher{
+		"wikipedia":         wikipedia,
+		"duckduckgo":        &personFallbackSearcher{results: []imagesrouting.ImageSearchResult{personFallbackDuckDuckGoResult()}},
+		"searxng":           searxng,
+		"wikimedia_commons": &personFallbackSearcher{},
+	}}
+	adapter := NewInternetImageSearchAdapter(resolver, nil)
+	got, err := adapter.SearchImages(context.Background(), adapters.InternetImageSearchRequest{
+		Entity: "John Cena", Query: "John Cena", QueryClass: "PERSON", Limit: 6,
+	})
+	if err != nil {
+		t.Fatalf("SearchImages: %v", err)
+	}
+	counts := personFallbackProviderCounts(got)
+	if counts["searxng"] < 2 {
+		t.Fatalf("provider counts = %v, want the two SearXNG candidates in a thin PERSON pool", counts)
+	}
+	if counts["wikipedia"] < 1 || counts["duckduckgo"] < 1 {
+		t.Fatalf("provider counts = %v, want the Wikipedia prior and DuckDuckGo rows preserved", counts)
+	}
+	if len(searxng.queries) != 1 || searxng.queries[0] != "John Cena" {
+		t.Fatalf("searxng queries = %v, want the canonical entity name", searxng.queries)
+	}
+}
+
+// TestPersonRouteSupplementsThinPoolWithCommons pins the licensed supplement:
+// Commons is asked before the broad-web fallback when the person pool is thin.
+func TestPersonRouteSupplementsThinPoolWithCommons(t *testing.T) {
+	commons := &personFallbackSearcher{results: []imagesrouting.ImageSearchResult{
+		personFallbackProviderResult("wikimedia_commons", "john-cena-1"),
+		personFallbackProviderResult("wikimedia_commons", "john-cena-2"),
+	}}
+	resolver := &personFallbackResolver{providers: map[string]imagesrouting.ImageSearcher{
+		"wikipedia":         &personFallbackSearcher{results: []imagesrouting.ImageSearchResult{personFallbackProviderResult("wikipedia", "john-cena")}},
+		"duckduckgo":        &personFallbackSearcher{results: []imagesrouting.ImageSearchResult{personFallbackDuckDuckGoResult()}},
+		"searxng":           &personFallbackSearcher{},
+		"wikimedia_commons": commons,
+	}}
+	adapter := NewInternetImageSearchAdapter(resolver, nil)
+	got, err := adapter.SearchImages(context.Background(), adapters.InternetImageSearchRequest{
+		Entity: "John Cena", Query: "John Cena", QueryClass: "PERSON", Limit: 6,
+	})
+	if err != nil {
+		t.Fatalf("SearchImages: %v", err)
+	}
+	if got := personFallbackProviderCounts(got)["wikimedia_commons"]; got < 2 {
+		t.Fatalf("commons candidates = %d, want 2", got)
+	}
+	if len(commons.queries) != 1 || commons.queries[0] != "John Cena" {
+		t.Fatalf("commons queries = %v, want the canonical entity name", commons.queries)
+	}
+}
+
+// TestPersonRouteSkipsSupplementalProvidersAtLimit keeps the fan-out bounded:
+// once the requested pool is filled, no extra provider is asked.
+func TestPersonRouteSkipsSupplementalProvidersAtLimit(t *testing.T) {
+	commons := &personFallbackSearcher{}
+	searxng := &personFallbackSearcher{}
+	resolver := &personFallbackResolver{providers: map[string]imagesrouting.ImageSearcher{
+		"wikipedia": &personFallbackSearcher{results: []imagesrouting.ImageSearchResult{personFallbackProviderResult("wikipedia", "john-cena")}},
+		"duckduckgo": &personFallbackSearcher{results: []imagesrouting.ImageSearchResult{
+			personFallbackDuckDuckGoResult(),
+			personFallbackProviderResult("duckduckgo", "john-cena-2"),
+			personFallbackProviderResult("duckduckgo", "john-cena-3"),
+		}},
+		"searxng":           searxng,
+		"wikimedia_commons": commons,
+	}}
+	adapter := NewInternetImageSearchAdapter(resolver, nil)
+	if _, err := adapter.SearchImages(context.Background(), adapters.InternetImageSearchRequest{
+		Entity: "John Cena", Query: "John Cena", QueryClass: "PERSON", Limit: 1,
+	}); err != nil {
+		t.Fatalf("SearchImages: %v", err)
+	}
+	if len(searxng.queries) != 0 {
+		t.Fatalf("searxng was queried %v times after the pool was filled", searxng.queries)
+	}
+	if len(commons.queries) != 0 {
+		t.Fatalf("commons was queried %v times after the pool was filled", commons.queries)
+	}
 }
 
 func TestPersonRouteKeepsDuckDuckGoWhenWikipediaProviderIsMissing(t *testing.T) {

@@ -122,6 +122,45 @@ func TestIsUsableCandidateQualityDefersUnknownDimensionsButKeepsProvenanceFailCl
 	}
 }
 
+// TestIsUsableCandidateQualityAcceptsEveryDeterministicVerdictSuffix pins the
+// runtime/catalog contract: the deterministic scorer records why no model ran,
+// so all of its suffixes must be reusable. The first two are what the VLM-off
+// serving path writes; the third is the encyclopedia-proven identity. An exact
+// "(trusted source)" match rejected the first two and made the durable pool
+// write-only.
+func TestIsUsableCandidateQualityAcceptsEveryDeterministicVerdictSuffix(t *testing.T) {
+	base := Candidate{
+		CanonicalEntityID: "person:michael-jordan",
+		Provider:          "searxng",
+		Rank:              1,
+		SourceURL:         "https://images.example/michael-jordan/portrait.jpg",
+		Status:            CandidateStatusFresh,
+		SemanticStatus:    CandidateSemanticAccepted,
+		SemanticScore:     0.75,
+		TechnicalScore:    0.9,
+		Width:             1200,
+		Height:            800,
+		VerifierVersion:   CandidateVerifierVersion,
+	}
+	for _, reason := range []string{
+		"deterministic identity verification confirmed (vlm disabled)",
+		"deterministic identity verification confirmed (vlm unconfigured)",
+		"deterministic identity verification confirmed (trusted source)",
+	} {
+		candidate := base
+		candidate.QualityReason = reason
+		if !IsUsableCandidateQuality(candidate) {
+			t.Errorf("deterministic verdict %q was not reusable", reason)
+		}
+	}
+
+	candidate := base
+	candidate.QualityReason = "query matched the entity name and the image is large enough"
+	if IsUsableCandidateQuality(candidate) {
+		t.Fatal("metadata-only acceptance must stay fail-closed")
+	}
+}
+
 func TestIsUsableCandidateQualityRequiresCurrentVerifierVersion(t *testing.T) {
 	base := Candidate{
 		CanonicalEntityID: "person:michael-jordan",

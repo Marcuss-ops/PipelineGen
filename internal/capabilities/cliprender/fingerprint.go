@@ -153,6 +153,15 @@ func (r *RenderRequest) fingerprintCanonical(includeDestination bool) (string, e
 	if subtitles != nil && !subtitles.Enabled {
 		subtitles = nil
 	}
+	if subtitles != nil {
+		// StyleID is a NAME, not a pixel: after style resolution the concrete
+		// font/size/color/stroke live in Subtitles.Style, and two presets that
+		// describe the same pixels must share one cache entry. The ASS style
+		// row name changes, not the rendered frames.
+		block := *subtitles
+		block.StyleID = ""
+		subtitles = &block
+	}
 
 	// Execution is deliberately NOT render identity. Chronon is the only
 	// backend and is GPU-native, so require_gpu changes an assertion, not the
@@ -160,27 +169,38 @@ func (r *RenderRequest) fingerprintCanonical(includeDestination bool) (string, e
 	// equivalent requests miss the same cache entry. Destination stays in the
 	// identity because a hit returns the previously published asset.
 	type fp struct {
-		RendererVersion string           `json:"renderer_version"`
-		SourceAssetID   string           `json:"source_asset_id"`
-		SourceRevision  string           `json:"source_revision,omitempty"`
-		Background      *BackgroundSpec  `json:"background,omitempty"`
-		Watermark       *WatermarkSpec   `json:"watermark,omitempty"`
-		Transcript      *TranscriptSpec  `json:"transcript"`
-		Subtitles       *SubtitlesSpec   `json:"subtitles,omitempty"`
-		Output          *OutputSpec      `json:"output"`
-		Audio           *AudioSpec       `json:"audio"`
-		Overlays        []OverlayRefSpec `json:"overlays,omitempty"`
+		RendererVersion string `json:"renderer_version"`
+		SourceAssetID   string `json:"source_asset_id"`
+		SourceRevision  string `json:"source_revision,omitempty"`
+		// Trim changes WHICH source frames are rendered, so it is render
+		// identity even though the expanded source sha is only known later.
+		// Without it a trimmed and an untrimmed request addressed one cache
+		// entry and the second got the first's bytes.
+		Trim       *TrimSpec        `json:"trim,omitempty"`
+		Background *BackgroundSpec  `json:"background,omitempty"`
+		Watermark  *WatermarkSpec   `json:"watermark,omitempty"`
+		Transcript *TranscriptSpec  `json:"transcript"`
+		Subtitles  *SubtitlesSpec   `json:"subtitles,omitempty"`
+		Output     *OutputSpec      `json:"output"`
+		Audio      *AudioSpec       `json:"audio"`
+		Overlays   []OverlayRefSpec `json:"overlays,omitempty"`
 		// LightLeak changes the rendered pixels (a tail transition drawn by the
 		// renderer), so it is part of the render identity; omitting it served a
 		// cached leak-free clip for a leak request.
 		LightLeak     *LightLeakSpec `json:"light_leak,omitempty"`
 		DriveFolderID string         `json:"drive_folder_id,omitempty"`
 		SubfolderName string         `json:"subfolder_name,omitempty"`
+		// DrivePolicy is delivery identity: a hit returns the previously
+		// PUBLISHED artifact, so "drive=none" must not be served the artifact
+		// already queued for Drive delivery. It stays out of
+		// RenderFingerprint (same pixels, different delivery).
+		DrivePolicy string `json:"drive_policy,omitempty"`
 	}
 	canonical := fp{
 		RendererVersion: RendererEpoch(),
 		SourceAssetID:   cp.SourceAssetID,
 		SourceRevision:  normalizeSHA256(cp.SourceRevision),
+		Trim:            cp.Trim,
 		Background:      background,
 		Watermark:       watermark,
 		Transcript:      cp.Transcript,
@@ -193,6 +213,12 @@ func (r *RenderRequest) fingerprintCanonical(includeDestination bool) (string, e
 	if includeDestination {
 		canonical.DriveFolderID = cp.Destination.DriveFolderID
 		canonical.SubfolderName = cp.Destination.SubfolderName
+		// The deployment default (optional) is omitted so introducing the field
+		// did not invalidate every existing cache entry. Only an explicit
+		// non-default delivery policy splits the destination identity.
+		if cp.Destination.Drive != "" && cp.Destination.Drive != DeliveryDriveOptional {
+			canonical.DrivePolicy = cp.Destination.Drive
+		}
 	}
 	b, err := json.Marshal(canonical)
 	if err != nil {

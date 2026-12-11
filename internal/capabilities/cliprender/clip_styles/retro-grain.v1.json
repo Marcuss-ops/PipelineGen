@@ -1,0 +1,38 @@
+{
+  "id": "retro-grain",
+  "version": 1,
+  "description": "Grana analogica, vignettatura e bordi arrotondati per un look da pellicola.",
+  "background": {
+    "mode": "blur_source",
+    "blur_px": 32,
+    "zoom": 1.1
+  },
+  "output": {
+    "foreground_scale_percent": 88,
+    "source_frame": {
+      "clip_radius_px": 18
+    },
+    "effects": [
+      { "type": "banded_grain", "intensity": 0.35, "speed": 1 },
+      { "type": "vignette", "amount": 0.28, "radius": 0.72, "softness": 0.45 }
+    ],
+    "grid": {
+      "style": "dots",
+      "scope": "full_canvas",
+      "spacing_px": 128,
+      "dot_radius_px": 2,
+      "color": "#E8D8B0",
+      "opacity": 0.14
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style_id": "subs-young-pop",
+    "style": {
+      "position": "bottom_center",
+      "color": "#FFF3D6",
+      "stroke": { "color": "#1A1208", "width": 4 }
+    }
+  }
+}

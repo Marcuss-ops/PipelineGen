@@ -5,7 +5,8 @@
 **Area:** `internal/capabilities/scripts/payloadcheck`,
 `internal/capabilities/scripts/finaljob/final_job_image_preflight.go`,
 runner `COMPILING_AUDIO`
-**Stato:** `CHIUSO-CODICE` in `ec003941c` (gate statico al submit); prova
+**Stato:** `CHIUSO-CODICE/TEST` in `ec003941c` (gate statico al submit) +
+gate pre-TTS (2026-12-11); prova
 live `APERTA`.
 
 ## Aggiornamento 2026-12-11 — cosa è cambiato
@@ -21,6 +22,20 @@ live `APERTA`.
 
 Residuo: la prova HTTP sul binario distribuito (ticket
 `consolidation-20261211/07`).
+
+### Gate pre-TTS (2026-12-11)
+
+- `runner/pre_tts_image_gate.go`: un run `entity_images.required=true` la cui
+  prepare ha selezionato **zero** entità PERSON fallisce con
+  `REQUIRED_ENTITY_IMAGES_ZERO_ENTITIES` prima di `RunVoiceoverPhase`.
+- Per i soli run strict la prepare semantica gira **prima** del TTS (invece che
+  in parallelo): è l'unico modo per conoscere le annotazioni prima di pagare il
+  voiceover. I run non strict restano paralleli.
+- Limite dichiarato: la copertura "ogni entità ha un ritratto verificato" resta
+  al gate finale. Gli `AssetRefs` nascono solo nel piano finale, quindi il gate
+  pre-TTS non può distinguere un catalogo vuoto da un piano non ancora
+  materializzato; la prova su catalogo vuoto richiede il live.
+- Test: `go test ./internal/capabilities/scripts/runner/ -run 'PreTTSImageGate|StrictEntityImages'`.
 
 ## 1. Sintomo
 

@@ -1,0 +1,15 @@
+{
+  "source_asset_id": "cliprender_7ebbfb9e9ccca82d4564fe0c",
+  "style_version": 1,
+  "transcript": {
+    "mode": "auto",
+    "language": "it",
+    "persist": false
+  },
+  "style_id": "grid-lines",
+  "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style_id": "poppins"
+  }
+}

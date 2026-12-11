@@ -1,0 +1,32 @@
+{
+  "id": "fx-distort",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Distorsione liquida: twirl, bulge e ripple.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "twirl",
+        "angle": 60,
+        "radius": 0.55
+      },
+      {
+        "type": "bulge",
+        "amount": 0.3,
+        "radius": 0.5
+      },
+      {
+        "type": "ripple",
+        "radius": 0.6,
+        "amount": 0.3,
+        "speed": 1
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

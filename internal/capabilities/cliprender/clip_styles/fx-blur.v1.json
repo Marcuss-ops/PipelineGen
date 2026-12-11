@@ -1,0 +1,20 @@
+{
+  "id": "fx-blur",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Sfocatura gaussiana sull'intero fotogramma.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "gaussian_blur",
+        "radius": 14
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

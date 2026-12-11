@@ -1,0 +1,45 @@
+{
+  "id": "albano-black-box",
+  "version": 1,
+  "description": "Bounded box: clip arrotondata sopra la stessa clip sfocata, sottotitoli bianchi in plate nero bounded, nessuna griglia.",
+  "background": {
+    "mode": "blur_source",
+    "blur_px": 28,
+    "zoom": 1.06
+  },
+  "output": {
+    "foreground_scale_percent": 85,
+    "source_frame": {
+      "clip_radius_px": 30
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style_id": "poppins",
+    "style": {
+      "position": "bottom_center",
+      "font_size_px": 58,
+      "color": "#FFFFFF",
+      "stroke": {
+        "color": "#000000",
+        "width": 3
+      },
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.6,
+        "blur_px": 6,
+        "offset_y": 2
+      },
+      "background": {
+        "color": "#0E0E0E",
+        "opacity": 0.92,
+        "radius": 10,
+        "padding": [
+          22,
+          10
+        ]
+      }
+    }
+  }
+}

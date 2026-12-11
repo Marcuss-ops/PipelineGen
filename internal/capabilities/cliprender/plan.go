@@ -344,10 +344,18 @@ type ResolvedSoundEffect struct {
 // JSON handed to the RenderingGen/Chronon boundary. Chronon makes NO business
 // selections: every field is final.
 type ClipRenderPlanV1 struct {
-	Version    string          `json:"version"`
-	RunID      string          `json:"run_id"`
-	DurationMS int64           `json:"duration_ms,omitempty"`
-	Source     PlanSource      `json:"source"`
+	Version    string     `json:"version"`
+	RunID      string     `json:"run_id"`
+	DurationMS int64      `json:"duration_ms,omitempty"`
+	Source     PlanSource `json:"source"`
+	// Style is the resolved catalog provenance (id/version/digest). The PIXELS
+	// come from the expanded blocks below; this field makes the sealed plan
+	// self-describing for audit and golden-frame tests.
+	Style *StyleRef `json:"style,omitempty"`
+	// Trim records the requested source window. Source.Path/SHA256 already
+	// point at the cut artifact, so the renderer needs nothing from this block;
+	// it proves WHICH window produced the sealed bytes.
+	Trim       *TrimSpec       `json:"trim,omitempty"`
 	Background *PlanBackground `json:"background,omitempty"`
 	Watermark  *PlanWatermark  `json:"watermark,omitempty"`
 	Subtitles  *PlanSubtitles  `json:"subtitles,omitempty"`
@@ -388,6 +396,8 @@ type CompileInput struct {
 	RunID          string
 	Source         *MaterializedAsset
 	DurationMS     int64
+	Style          *StyleRef
+	Trim           *TrimSpec
 	Watermark      *MaterializedAsset // nil when disabled
 	WatermarkSpec  *WatermarkSpec     // normalized request watermark block; the SINGLE owner of watermark text/position/opacity/margin/style. A text-only watermark is WatermarkSpec.Text with Watermark == nil.
 	Background     *MaterializedAsset // the materialized background asset; non-nil ONLY for mode=asset

@@ -1,0 +1,22 @@
+{
+  "id": "grid-dots",
+  "version": 1,
+  "description": "Full frame con griglia a punti ambra (scope full_canvas), senza box e senza subs.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "grid": {
+      "style": "dots",
+      "scope": "full_canvas",
+      "spacing_px": 64,
+      "dot_radius_px": 2,
+      "color": "#FFD166",
+      "opacity": 0.35
+    }
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

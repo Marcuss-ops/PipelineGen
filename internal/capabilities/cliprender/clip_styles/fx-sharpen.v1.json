@@ -1,0 +1,20 @@
+{
+  "id": "fx-sharpen",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Microcontrasto marcato.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "sharpen",
+        "amount": 1.5
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

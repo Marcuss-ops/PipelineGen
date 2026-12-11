@@ -4,7 +4,7 @@
 **Priorità:** P0 (blocca il packet-copy e brucia il render in pubblicazione)
 **Area:** stock pipeline (`cut_batch` → `stock.extract_clips` → indicizzazione),
 `internal/platform/media/assemblyready`
-**Stato:** `CHIUSO-CODICE` in `ec003941c`; backfill e verifica live `BLOCCATI`
+**Stato:** `CHIUSO-CODICE/TEST` in `ec003941c` + certificazione all'estrazione (2026-12-11); backfill e verifica live `BLOCCATI`
 (ticket `consolidation-20261211/03` e `/07`).
 
 ## Aggiornamento 2026-12-11 — cosa è cambiato

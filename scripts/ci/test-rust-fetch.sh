@@ -134,4 +134,21 @@ printf '#!/bin/sh\nexit 0\n' > "$tmp/bin-ok/semantic-engine"
 chmod 0755 "$tmp/bin-ok/semantic-engine"
 expect_fail "installed stale manifest contract" fetch "$tmp/release-ok" "$tmp/bin-ok" 72
 
+# 8. Stamp and manifest match the release but a worker was replaced afterwards
+# (the 2026-12-11 drift): the shortcut must fail closed instead of trusting
+# the stamp, and the forced path must restore the pinned bytes.
+release="$tmp/release-drift"
+make_release "$release" 72
+bin="$tmp/bin-drift"
+fetch "$release" "$bin" 72
+printf '#!/bin/sh\necho local-build\n' > "$bin/visualner"
+chmod 0755 "$bin/visualner"
+expect_fail "drifted installed binary" fetch "$release" "$bin" 72
+grep -q 'drifted from the manifest' "$tmp/err" || fail "drift failure did not name the manifest drift"
+RUST_FETCH_FORCE=1 fetch "$release" "$bin" 72 || fail "forced refetch failed"
+cmp -s "$release/visualner" "$bin/visualner" || fail "forced refetch did not restore the pinned visualner"
+
+# 9. RUST_FETCH_FORCE=1 reinstalls even when everything already matches.
+RUST_FETCH_FORCE=1 fetch "$release" "$bin" 72 || fail "forced reinstall of a matching release failed"
+
 echo "✅ rust-fetch tests passed"

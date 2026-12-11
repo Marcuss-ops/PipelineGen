@@ -117,6 +117,19 @@ The per-candidate detail (provider, status, hash, verifier version) remains in
 `segments[].assets`. These counters are the summary; they are not a substitute
 for the candidate rows.
 
+## The deterministic verdict is one phrase, not one suffix
+
+The runtime writes the deterministic verdict with the reason the model did not
+run: `deterministic identity verification confirmed (vlm disabled)`,
+`(vlm unconfigured)`, or `(trusted source)` for an encyclopedia-proven
+identity. Both consumers — `imagegate.ReusablePersonImageVerdict` and
+`entitycatalog.IsUsableCandidateQuality` — match the phrase
+`deterministic identity verification confirmed`, never one exact suffix.
+Matching only `(trusted source)` rejected every portrait the VLM-off runtime had
+just certified: the catalog wrote hundreds of accepted rows and then refused to
+reuse any of them. Metadata-only reasons (`query matched the entity name`) do
+not carry the phrase and stay fail-closed.
+
 ## Failure rules
 
 1. A search hit is never reported as a bound image.

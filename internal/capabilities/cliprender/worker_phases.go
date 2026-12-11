@@ -377,6 +377,7 @@ func (w *Worker) tryRenderReuse(ctx context.Context, j *job.Job, req *RenderRequ
 		ArtifactContentType: rec.ContentType,
 		Transcript:          &TranscriptResult{Language: rec.Language},
 		Subtitles:           reusedSubtitles,
+		DrivePolicy:         req.Destination.Drive,
 	})
 	if reusedSidecarTemp != "" {
 		_ = os.Remove(reusedSidecarTemp)

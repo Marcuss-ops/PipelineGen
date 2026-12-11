@@ -9,7 +9,7 @@
 - `internal/capabilities/assets/texttracks/ass_materialize.go` (righe 125–205)
 - `internal/capabilities/assets/texttracks/ass_materializer.go` (righe 145–225)
 - `internal/kernel/asset/detail/` (`SubtitleArtifact`, `SubtitleArtifactRepository`)  
-**Stato:** `APERTO`
+**Stato:** `CHIUSO-CODICE/TEST` (CuesHash gate + identità unica LRU/disco + lettura singola)
 
 ---
 
@@ -177,10 +177,10 @@ go test -race -count=1 -v \
 
 ## 6. Criteri di accettazione
 
-- [ ] `FindCurrent()` non può mai restituire un ASS generato da una revisione precedente del transcript.
-- [ ] Registro DB, LRU RAM e storage locale condividono la stessa `SubtitleArtifactIdentity` (`CuesHash` + `ArtifactKey`).
-- [ ] Validazione ASS e calcolo SHA-256 avvengono sullo stesso buffer letto una sola volta.
-- [ ] Suite `texttracks` e `cliprender/adapters` verdi con `-race`.
+- [x] `FindCurrent()` non può restituire un ASS di una revisione precedente: l'hit richiede `CuesHash` non vuoto e uguale all'identità dei cue normalizzati correnti.
+- [x] La stessa `ComputeSubtitleArtifactIdentity` governa registro (`CuesHash`), LRU e `subtitle-cache/<ArtifactKey>.ass`. `ArtifactKey` non è persistito su DB (nessuna colonna): il registro confronta `CuesHash` + `StyleVersion`.
+- [x] Validazione ASS e SHA-256 avvengono sullo stesso buffer con `ReadValidateAndHashASS` (una sola `os.ReadFile`).
+- [x] `go test -race -count=1 ./internal/capabilities/assets/texttracks/ ./internal/capabilities/cliprender/adapters/` verde.
 
 ---
 
@@ -188,4 +188,22 @@ go test -race -count=1 -v \
 
 - **Rischio:** righe `subtitle_artifacts` preesistenti senza `CuesHash` popolato faranno un cache miss alla prima richiesta dopo il deploy.  
   **Mitigazione:** la compilazione ASS di una clip da 60 s richiede < 2 ms in RAM; un miss una-tantum è trascurabile e ripopola la riga con l'identità completa.
-- **Rollback:** revert del commit sui due package (`texttracks`, `cliprender/adapters`); nessun breaking change sullo schema se `ArtifactKey` è opzionale o memorizzato nei metadata esistenti.
+- **Rollback:** revert del commit sui due package (`texttracks`, `cliprender/adapters`); nessun breaking change sullo schema perché `ArtifactKey` resta opzionale e non persistito.
+
+---
+
+## 8. Esito sessione 2026-12-11
+
+**Stato raggiunto:** `CHIUSO-CODICE/TEST`.
+
+Implementato:
+- `internal/capabilities/assets/texttracks/subtitle_identity.go`: `ASSCompilerVersion`, `SubtitleCanvas`, `SubtitleArtifactIdentity`, `ComputeSubtitleArtifactIdentity` (CuesHash con framing `json.Marshal` invariato, quindi le righe esistenti restano comparabili) e `ReadValidateAndHashASS` (stat + read + validate + hash sullo stesso buffer, cap 16 MiB).
+- `cliprender_plan.go`: normalizzazione e identità calcolate PRIMA di `FindCurrent`; hit solo con `Status=READY`, `StyleVersion` uguale, `CuesHash` non vuoto e uguale; validazione/hash con una sola lettura; LRU e `subtitle-cache` indicizzati per `ArtifactKey`.
+- `ass_materialize.go`: `CuesHash` deriva dallo stesso `ComputeSubtitleArtifactIdentity`; nessuna migrazione e nessuna invalidazione di massa (il framing dei cue è invariato).
+
+Prove eseguite:
+- `go test -race -count=1 ./internal/capabilities/assets/texttracks/ ./internal/capabilities/cliprender/adapters/` → `ok`.
+- Nuovi test: `subtitle_identity_test.go` (mutazione di language/style/cues/canvas/explicit-style, stabilità, helper valido/malformato/mancante) e due test nel compiler (hit con `CuesHash` uguale; miss con transcript cambiato che rigenera i cue correnti).
+- `go build` + `go vet` sui package → ok; `gofmt` e `git diff --check` puliti; archcheck non segnala i file toccati.
+
+Limite dichiarato: `ArtifactKey` non è persistito perché `asset_subtitle_artifacts` non ha la colonna; la correttezza è garantita dal confronto `CuesHash` + `StyleVersion`, e un'eventuale persistenza richiede una migrazione dedicata.

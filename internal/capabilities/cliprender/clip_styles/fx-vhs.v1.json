@@ -1,0 +1,32 @@
+{
+  "id": "fx-vhs",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). VHS: scanline forti, aberrazione cromatica e rumore.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "scanlines",
+        "amount": 0.24,
+        "wavelength": 0.03
+      },
+      {
+        "type": "chromatic_aberration",
+        "amount": 4
+      },
+      {
+        "type": "noise",
+        "amount": 0.25,
+        "size": 2,
+        "seed": 3,
+        "animated": true
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

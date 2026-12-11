@@ -12,6 +12,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/backfill"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cleanup"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/database"
+	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/doctor"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/drive"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/entityimages"
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/maintenance"
@@ -72,6 +73,7 @@ var commandRegistry = map[string]commandHandler{
 	"db-rotate":                      withTimeout(database.RunDBRotate, 5*time.Minute),
 	"db-retention":                   withTimeout(database.RunDBRetention, 30*time.Minute),
 	"db-status":                      withTimeout(database.RunDBStatus, 5*time.Minute),
+	"doctor":                         doctor.RunDoctor,
 	"delete-drive-images":            cleanup.RunDeleteDriveImages,
 	"download-sound-effects":         soundeffects.RunDownloadSoundEffects,
 	"drive-bootstrap":                drive.RunDriveBootstrap,

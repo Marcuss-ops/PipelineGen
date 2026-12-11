@@ -339,8 +339,3 @@ func lookupSubtitlePresetByFamilySuffix(id string) (SubtitlePreset, bool) {
 // a named constant so the fallback is visible and testable instead of being
 // an implicit last branch.
 const DefaultASSSubtitlePresetID = "montserrat"
-
-// canonicalSubtitlePresets is the SHIPPED generation-time table. It is
-// derived from the registry above, so the two cannot drift. Kept as a package
-// variable because VideoRenderSpec.Normalize and existing tests read it.
-var canonicalSubtitlePresets = CanonicalSubtitlePresets()

@@ -61,7 +61,7 @@ func TestVidRushInternetImageSearcherReturnsOneSharedAdapter(t *testing.T) {
 	}
 }
 
-func TestInternetImageSearchRoutesPeopleAwayFromCommons(t *testing.T) {
+func TestInternetImageSearchSupplementsThinPersonPoolWithCommons(t *testing.T) {
 	ddg := &routingFakeSearcher{provider: "duckduckgo", results: []imagesrouting.ImageSearchResult{
 		{PreviewURL: "https://ddg.invalid/stasi.jpg", Provider: "duckduckgo", Score: 1},
 	}}
@@ -76,8 +76,8 @@ func TestInternetImageSearchRoutesPeopleAwayFromCommons(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if commons.calls != 0 {
-		t.Fatalf("person query reached Commons %d times", commons.calls)
+	if commons.calls != 1 {
+		t.Fatalf("thin person pool reached Commons %d times, want one licensed supplement", commons.calls)
 	}
 	if ddg.calls != 2 {
 		t.Fatalf("person query DDG calls = %d, want primary + portrait", ddg.calls)

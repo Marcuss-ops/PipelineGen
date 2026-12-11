@@ -23,7 +23,11 @@
 VELOX_PRODUCTION_LOCK="${VELOX_PRODUCTION_LOCK:-/var/lock/velox-production.lock}"
 VELOX_PRODUCTION_LOCK_WAIT="${VELOX_PRODUCTION_LOCK_WAIT:-0}"
 VELOX_PRODUCTION_LOCK_FD="${VELOX_PRODUCTION_LOCK_FD:-9}"
-VELOX_LOCK_HELD=0
+# Never clobber an inherited marker: a child that sources this file (a deploy
+# calling pipelinegenctl restart) must inherit "already held", otherwise the
+# re-entrancy check below is dead code and the child re-opens the lock file and
+# refuses its own parent with exit 75.
+VELOX_LOCK_HELD="${VELOX_LOCK_HELD:-0}"
 
 velox_production_lock_path() {
     printf '%s' "${VELOX_PRODUCTION_LOCK}"

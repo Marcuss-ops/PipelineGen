@@ -16,7 +16,7 @@
 - `src/render_graph/nodes/text_run/text_run_draw.cpp` (righe 83–233)
 - `src/render_graph/nodes/effect_stack_node.cpp` (righe 284–453) & `effect_stack_node_native_color.cpp` (righe 497–620)
 - `src/backends/vulkan/shaders/pixel_program_pointwise.comp` (righe 1–137) & `pixel_program_pointwise_encoder.hpp`  
-**Stato:** `PARZIALE` — Fase 1 (riuso surface CUDA), Fase 2 quick-fix (allocazione `horizontal` lazy) e Fase 3.1 (chiave rounded prima del lavoro CPU) implementate e compilate nel working tree di questa sessione; shared memory box blur, quarter-res/Kawase, cache layer statiche, fusione pointwise, profiling `VkQueryPool` e parità visiva restano aperti.
+**Stato:** `PARZIALE` — Fase 1 (riuso surface CUDA) implementata, compilata e **misurata** su un piano 1080p reale; Fase 2 quick-fix (allocazione `horizontal` lazy) e Fase 3.1 (chiave rounded prima del lavoro CPU) implementate e compilate; shared memory box blur, quarter-res/Kawase, cache layer statiche, fusione pointwise e misura su un `clip.render` di produzione restano aperti.
 
 ---
 
@@ -154,11 +154,11 @@ Verifiche obbligatorie:
 
 ## 6. Criteri di accettazione
 
-- [ ] Report `VkQueryPool` prima/dopo allegato al ticket con ms per `GpuPassKind` — **NOT RUN** (nessun piano `clip.render` rappresentativo con video+blur nel repo; i contatori ora necessari sono cablati).
-- [ ] `blur_source` importa/converte la surface CUDA **1 sola volta** per timestamp — implementato in codice; verifica live pendente.
+- [x] Report `VkQueryPool` prima/dopo allegato al ticket con ms per `GpuPassKind` — piano reale 1920×1080, 60 frame (sintetico, non un `clip.render` di produzione).
+- [x] `blur_source` importa/converte la surface CUDA **1 sola volta** per timestamp — misurato: `nv12_to_rgba_frames` 120 → 60, `cuda_import_surface_reuses` 0 → 60.
 - [x] Rimossa allocazione `horizontal` sprecata + eliminato CPU re-round/SHA-256 per frame su `image.radius > 0` — implementato e compilato.
-- [ ] Ottimizzazioni blur, maschera, static layer cache e pointwise fusion applicate **solo** dove confermate dai timing `VkQueryPool` e con parità visiva verificata — **NOT RUN** (restano aperte).
-- [ ] Suite `linux-video-test` 100% verde — **NOT RUN** (build completa interrotta su richiesta; verificati i soli TU toccati).
+- [ ] Ottimizzazioni blur, maschera, static layer cache e pointwise fusion applicate **solo** dove confermate dai timing `VkQueryPool` e con parità visiva verificata — **NOT RUN** (restano aperte; la misura 1080p mostra blur a 0,525 ms/frame).
+- [ ] Suite `linux-video-test` 100% verde — **NOT RUN** (verify completa non eseguita; compilati CLI e TU toccati).
 
 ---
 
@@ -193,9 +193,68 @@ ninja -C build/chronon/linux-video-test <4 object media + 2 object test dipenden
 
 Tutti i TU toccati e quelli che includono le intestazioni modificate (`native_frame_importer.hpp`, `native_video_frame_decoder.hpp`, `render_counter_macros.hpp`, `pipe_timing_sidecar.hpp`) compilano: **PASS**. `git diff --check`: **PASS**.
 
+### Profilazione reale `VkQueryPool` (2026-12-11)
+
+Piano reale eseguito con il CLI `linux-video-test` (Debug, `--backend vulkan`, `--gpu-hot-path-mode require_gpu_native`): 60 frame, 1920×1080@30, due layer video sullo stesso sorgente (`assets/images/documentary_paper_alive.mp4`, 1920×1080): plate full-canvas con `gaussian_blur` radius 28 + foreground 1280×720 centrato. Riproduce il lavoro di `blur_source` (stessa sorgente e stesso timestamp su due layer).
+
+```bash
+# baseline: riuso disabilitato
+CHRONON3D_IMPORT_SURFACE_REUSE=0 chronon3d_cli render --plan blur-source-profile.plan.json \
+  --assets-root "$PWD" --backend vulkan --gpu-hot-path-mode require_gpu_native \
+  --frames 0-59 -o /tmp/blur-source-profile/baseline.mp4 --benchmark-all --report
+# after: riuso attivo (default), stesso comando senza la variabile
+```
+
+Piano usato (fixture temporanea, non committata):
+
+```json
+{
+  "schema": "chronon.render-plan.v3", "version": 3, "job_id": "blur-source-profile",
+  "canvas": { "width": 1920, "height": 1080, "fps_num": 30, "fps_den": 1, "duration_frames": 60 },
+  "layers": [
+    { "id": "blurred_source_plate", "type": "video",
+      "source": "assets/images/documentary_paper_alive.mp4", "size": [1920, 1080],
+      "fit": "stretch", "start_frame": 0, "duration_frames": 60,
+      "effects": [{ "type": "gaussian_blur", "radius": 28 }] },
+    { "id": "foreground_source", "type": "video",
+      "source": "assets/images/documentary_paper_alive.mp4", "size": [1280, 720],
+      "position": [320, 180], "fit": "stretch", "start_frame": 0, "duration_frames": 60 }
+  ],
+  "output": { "path": "/tmp/blur-source-profile/out.mp4", "format": "mp4", "codec": "h264" }
+}
+```
+
+| Contatore (`job.gpu`) | Baseline | Reuse ON | Delta |
+|---|---:|---:|---:|
+| `cuda_import_surface_reuses` | 0 | 60 | +60 |
+| `nv12_to_rgba_frames` | 120 | 60 | **-50%** |
+| `cuda_composite_frames` | 180 | 120 | -60 |
+| `cuda_composite_wall_us` | 8.513 | 6.368 | -2,145 ms |
+| `cuda_vulkan_signal_count` | 180 | 120 | -60 |
+| `cuda_vulkan_wait_count` | 173 | 113 | -60 |
+| `render_ms` (60 frame) | 1266,19 | 1238,12 | -28,07 ms (-2,2%) |
+| `summary.mean_frame_ms` | 21,08 | 20,61 | -0,47 ms |
+| `summary.render_loop_fps` | 47,39 | 48,46 | +1,07 |
+
+`VkQueryPool` (`job.gpu.pass_breakdown_ms`, 60 frame, 840 passi identici nei due run):
+
+| GpuPassKind | Pass/frame | Baseline ms | Reuse ON ms | ms/pass (ON) |
+|---|---:|---:|---:|---:|
+| blur | 4 | 31,477 | 31,291 | 0,131 |
+| composite | 5 | 39,415 | 39,390 | 0,131 |
+| affine_transform | 3 | 27,668 | 27,339 | 0,154 |
+| transform | 1 | 3,049 | 3,284 | 0,055 |
+| **device span totale** | — | **101,949** | **101,711** | **1,699/frame** |
+
+Lettura misurata:
+
+- Il riuso elimina esattamente una conversione NV12→RGBA e un handoff C2V per frame (60 su 120); i passi Vulkan restano identici (840 in entrambi i run).
+- Su questo piano 1080p il blur half-res costa **0,525 ms/frame** (4 passi) su un frame medio di 21 ms (~2,5%): il percorso quarter-res/Kawase **non è giustificato da questi numeri**. La voce «fino a 40 pass/frame» del ticket va rimisurata su un `clip.render` di produzione prima di implementarlo.
+- `p95`/`max` sono dominati da compilazione shader e encoder (max 439,8 ms baseline vs 380,7 ms after): non sono un segnale del riuso.
+
 ### Non eseguito (limiti dichiarati)
 
-- **Fase 0 / report `VkQueryPool`**: nessun piano `clip.render` rappresentativo (video + `blur_source` + maschera + shadow + grain) disponibile nel repo; i golden disponibili coprono solo card statiche. Il contatore `cuda_import_surface_reuses` e i log `CHRONON3D_DIAG_IMPORT` rendono ora la misura possibile su un run reale.
+- **Misura su un `clip.render` di produzione**: la profilazione sopra usa un piano reale ma sintetico (60 frame, blur 4 pass/frame); il caso lungo con decine di pass/frame resta da misurare su un job reale.
 - **Suite `linux-video-test`**: build completa interrotta su richiesta esplicita; non è stata eseguita.
 - **Blur `blur.comp` tiling/shared, quarter-res/Kawase, `DropShadow`/`ShadowNode` static layer cache, maschera SDF vs coverage cachata, fusione pointwise, cache prepared per `TextStrokeMode::Vector`**: non applicati. Il ticket li subordina ai timing `VkQueryPool` e alla parità visiva; applicarli senza misura avrebbe violato il criterio 4.
 

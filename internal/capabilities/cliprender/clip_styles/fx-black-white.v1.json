@@ -1,0 +1,20 @@
+{
+  "id": "fx-black-white",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Bianco e nero pieno, look archivio.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "black_and_white",
+        "amount": 1.0
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "fx-datamosh",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Datamosh: glitch e mosaico.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "glitch",
+        "amount": 0.55,
+        "seed": 11
+      },
+      {
+        "type": "mosaic",
+        "block_size": 32
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

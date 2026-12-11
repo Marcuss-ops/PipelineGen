@@ -348,9 +348,17 @@ func IsUsableCandidateQuality(candidate Candidate) bool {
 	// verification, or an offline content-addressed pin. Historical catalog
 	// writes that used only a query/name match plus dimensions remain audit-only.
 	qualityReason := strings.ToLower(strings.TrimSpace(candidate.QualityReason))
+	// The deterministic runtime verdict is written with a suffix that records
+	// why no model ran: "(vlm disabled)", "(vlm unconfigured)", or
+	// "(trusted source)" for encyclopedia-proven identities. Match the verdict
+	// phrase, not one exact suffix. Requiring "(trusted source)" here rejected
+	// every portrait the VLM-off runtime had just certified, so the catalog
+	// wrote hundreds of accepted rows and then refused to reuse any of them on
+	// the next run. Metadata-only reasons ("query matched the entity name") do
+	// not carry this phrase and still fail closed.
 	if !strings.Contains(qualityReason, "ollama visual identity verification confirmed") &&
 		!strings.Contains(qualityReason, "manual visual identity review confirmed") &&
-		!strings.Contains(qualityReason, "deterministic identity verification confirmed (trusted source)") &&
+		!strings.Contains(qualityReason, "deterministic identity verification confirmed") &&
 		!strings.Contains(qualityReason, "pinned by media_manifest.v1: offline sha256 verify") {
 		return false
 	}

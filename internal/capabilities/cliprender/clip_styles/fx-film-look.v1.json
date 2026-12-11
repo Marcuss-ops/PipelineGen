@@ -1,0 +1,38 @@
+{
+  "id": "fx-film-look",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Pellicola: bloom, glow e grana.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "bloom",
+        "radius": 32,
+        "intensity": 0.9,
+        "threshold": 0.72
+      },
+      {
+        "type": "glow",
+        "radius": 24,
+        "intensity": 0.6
+      },
+      {
+        "type": "banded_grain",
+        "intensity": 0.3,
+        "speed": 1
+      },
+      {
+        "type": "vignette",
+        "amount": 0.22,
+        "radius": 0.75,
+        "softness": 0.5
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

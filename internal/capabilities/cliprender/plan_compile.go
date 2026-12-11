@@ -18,6 +18,8 @@ func Compile(in CompileInput) (ClipRenderPlanV1, error) {
 		return ClipRenderPlanV1{}, err
 	}
 	plan := newPlanSkeleton(in)
+	plan.Style = in.Style
+	plan.Trim = in.Trim
 	if err := applyPlanBackground(&plan, in); err != nil {
 		return ClipRenderPlanV1{}, err
 	}

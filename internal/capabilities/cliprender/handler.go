@@ -15,6 +15,7 @@ import (
 	"go.uber.org/zap"
 
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/pkg/apiutil"
 )
 
@@ -79,6 +80,12 @@ type Handler struct {
 	inputRevisions InputDigestResolver
 	log            *zap.Logger
 
+	// styleCatalog is the embedded, versioned ClipRender style catalog. A load
+	// failure is kept (not panicked) so an unstyled request still works while
+	// any styled request fails closed with a server error.
+	styleCatalog    *StyleCatalog
+	styleCatalogErr error
+
 	// Idempotency is the reusable Gin idempotency middleware applied
 	// to POST /clips/render. nil disables (test fixtures).
 	Idempotency gin.HandlerFunc
@@ -93,7 +100,35 @@ func NewHandler(jobsSvc job.Service, log *zap.Logger) *Handler {
 	if log == nil {
 		log = zap.NewNop()
 	}
-	return &Handler{jobsSvc: jobsSvc, log: log}
+	catalog, catalogErr := DefaultStyleCatalog()
+	if catalogErr != nil {
+		log.Error("clip.render style catalog failed to load", zap.Error(catalogErr))
+	}
+	return &Handler{jobsSvc: jobsSvc, log: log, styleCatalog: catalog, styleCatalogErr: catalogErr}
+}
+
+// WithStyleCatalog replaces the embedded catalog (tests / composition-root
+// overrides).
+func (h *Handler) WithStyleCatalog(catalog *StyleCatalog) *Handler {
+	if h != nil {
+		h.styleCatalog = catalog
+		h.styleCatalogErr = nil
+	}
+	return h
+}
+
+// applyStyle expands style_id/style_version and the named subtitle preset
+// into the typed request blocks. It runs BEFORE Normalize/Validate and before
+// any job is created, so an unknown style is a 400 and the persisted payload
+// always carries the fully-resolved, versioned configuration.
+func (h *Handler) applyStyle(req *RenderRequest) error {
+	if req == nil {
+		return fmt.Errorf("%w: request is nil", ErrInvalidRequest)
+	}
+	if strings.TrimSpace(req.StyleID) != "" && h.styleCatalogErr != nil {
+		return fmt.Errorf("style catalog unavailable: %w", h.styleCatalogErr)
+	}
+	return ResolveRequestStyle(req, h.styleCatalog)
 }
 
 // WithDestinationFolderResolverWired records whether the worker can create a
@@ -113,8 +148,18 @@ func (h *Handler) validateDestination(req *RenderRequest) error {
 	if req == nil || req.Destination == nil {
 		return nil
 	}
+	policy := strings.ToLower(strings.TrimSpace(req.Destination.Drive))
 	name := strings.TrimSpace(req.Destination.SubfolderName)
-	if name == "" || h.destinationFolderWired {
+	if policy == DeliveryDriveRequired && !h.destinationFolderWired {
+		return fmt.Errorf("destination.drive=required is not supported by this deployment: Drive delivery is not wired (set jobs.clip_render_delivery_mode=drive or both)")
+	}
+	if name == "" {
+		return nil
+	}
+	if policy == DeliveryDriveNone {
+		return fmt.Errorf("destination.subfolder_name=%q requires Drive delivery but destination.drive=none", name)
+	}
+	if h.destinationFolderWired {
 		return nil
 	}
 	return fmt.Errorf("destination.subfolder_name=%q is not supported in delivery_mode=object_store: Drive folder creation is disabled; omit subfolder_name or set jobs.clip_render_delivery_mode=drive", name)
@@ -152,6 +197,46 @@ func (h *Handler) RegisterRoutes(r *gin.RouterGroup) {
 	r.GET("/render/batch/:batch_id", h.GetRenderBatch)
 	r.DELETE("/render/batch/:batch_id", h.CancelRenderBatch)
 	r.POST("/render/sequence", idem, h.RenderSequence)
+	// Read-only catalog: the frontend/gallery selects an id+version from here;
+	// it never needs the private preset files or a second registry.
+	r.GET("/render/styles", h.ListStyles)
+}
+
+// ListStyles handles GET /api/clips/render/styles. It returns the newest
+// version of every shipped style plus the canonical subtitle presets, so a
+// caller can build a style picker without hardcoding vocabulary.
+func (h *Handler) ListStyles(c *gin.Context) {
+	if h.styleCatalogErr != nil || h.styleCatalog == nil {
+		apiutil.InternalError(c, fmt.Errorf("clip.render style catalog unavailable: %w", h.styleCatalogErr))
+		return
+	}
+	styles := h.styleCatalog.List()
+	out := make([]gin.H, 0, len(styles))
+	for _, style := range styles {
+		entry := gin.H{
+			"id":      style.ID,
+			"version": style.Version,
+			"digest":  style.Digest,
+		}
+		if style.Description != "" {
+			entry["description"] = style.Description
+		}
+		if style.Background != nil {
+			entry["background"] = style.Background
+		}
+		if style.Output != nil {
+			entry["output"] = style.Output
+		}
+		if style.Subtitles != nil {
+			entry["subtitles"] = style.Subtitles
+		}
+		out = append(out, entry)
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"styles":           out,
+		"subtitle_presets": scriptpkg.KnownSubtitlePresetIDs(),
+		"catalog_version":  "clip-style.v1",
+	})
 }
 
 // Render handles POST /api/clips/render.
@@ -176,6 +261,14 @@ func (h *Handler) Render(c *gin.Context) {
 		return
 	}
 	if err := h.validateDestination(&req); err != nil {
+		c.JSON(http.StatusBadRequest, renderResponse{
+			Status:    StatusError,
+			Error:     err.Error(),
+			ErrorCode: ErrCodeInvalidPayload,
+		})
+		return
+	}
+	if err := h.applyStyle(&req); err != nil {
 		c.JSON(http.StatusBadRequest, renderResponse{
 			Status:    StatusError,
 			Error:     err.Error(),

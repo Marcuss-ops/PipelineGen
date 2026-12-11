@@ -204,7 +204,7 @@
             "asset_id": "drive-background-vecchie-celebrity"
           },
           "drive_folder_id": "1TQT3K3fZwM1Fy6k4LhQe47mWGVRY0tuj",
-          "drive_subfolder_name": "belen-stefano-ritorni-e-separazioni-retry26",
+          "drive_subfolder_name": "belen-stefano-ritorni-e-separazioni-entityimages-r1",
           "effects": [
             {
               "type": "scanlines",
@@ -319,7 +319,7 @@
         "mode": "hybrid",
         "provider_policy": {
           "youtube": "disabled",
-          "internet_images": "disabled",
+          "internet_images": "enabled",
           "image_generation": "disabled",
           "artlist": "disabled"
         },
@@ -344,8 +344,9 @@
             "entity_types": [
               "PERSON"
             ],
-            "max_per_entity": 1,
-            "upload_to_drive": true
+            "max_per_entity": 5,
+            "upload_to_drive": true,
+            "scope": "per_scene"
           }
         },
         "planner": {
@@ -397,13 +398,6 @@
       },
       "overlay_images": [
         {
-          "scene_id": "scene-1a-incontro",
-          "asset_id": "entity-photo-belen-commons-01",
-          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/bel-n-rodr-guez/01-Belen-Rodriguez-1.jpg",
-          "sha256": "96cdb93acb41588f5de1a948cfe28fd2a842257c43322e0ad9c2b8a8fd75607f",
-          "mime_type": "image/jpeg"
-        },
-        {
           "scene_id": "scene-2a-santiago",
           "asset_id": "entity-photo-stefano-commons-01",
           "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/stefano-de-martino/01-Stefano-De-Martino-2024-Funweek.png",
@@ -411,32 +405,11 @@
           "mime_type": "image/png"
         },
         {
-          "scene_id": "scene-3a-separazione",
+          "scene_id": "scene-1a-incontro",
           "asset_id": "entity-photo-belen-commons-01",
           "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/bel-n-rodr-guez/01-Belen-Rodriguez-1.jpg",
           "sha256": "96cdb93acb41588f5de1a948cfe28fd2a842257c43322e0ad9c2b8a8fd75607f",
           "mime_type": "image/jpeg"
-        },
-        {
-          "scene_id": "scene-4a-ritorno-2019",
-          "asset_id": "entity-photo-stefano-commons-01",
-          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/stefano-de-martino/01-Stefano-De-Martino-2024-Funweek.png",
-          "sha256": "57a217b480b82826b747d51733417b34b9d1ab6ca9f41b91622a6fbab326c06d",
-          "mime_type": "image/png"
-        },
-        {
-          "scene_id": "scene-5a-belve",
-          "asset_id": "entity-photo-belen-commons-01",
-          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/bel-n-rodr-guez/01-Belen-Rodriguez-1.jpg",
-          "sha256": "96cdb93acb41588f5de1a948cfe28fd2a842257c43322e0ad9c2b8a8fd75607f",
-          "mime_type": "image/jpeg"
-        },
-        {
-          "scene_id": "epilogo-storia-aperta",
-          "asset_id": "entity-photo-stefano-commons-01",
-          "local_path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/assets-store/entities/stefano-de-martino/01-Stefano-De-Martino-2024-Funweek.png",
-          "sha256": "57a217b480b82826b747d51733417b34b9d1ab6ca9f41b91622a6fbab326c06d",
-          "mime_type": "image/png"
         }
       ],
       "overlay_style": {

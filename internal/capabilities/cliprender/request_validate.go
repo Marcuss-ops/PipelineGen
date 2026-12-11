@@ -40,6 +40,9 @@ func (r *RenderRequest) Validate() error {
 	if err := validateDestinationSpec(r.Destination); err != nil {
 		return err
 	}
+	if err := validateTrimSpec(r.Trim); err != nil {
+		return err
+	}
 	if err := validateOverlayLineages(r.Overlays); err != nil {
 		return err
 	}
@@ -195,6 +198,17 @@ func validateSubtitlesSpec(subtitles *SubtitlesSpec) error {
 	default:
 		return fmt.Errorf("%w: subtitles.mode must be one of burn, sidecar (got %q)", ErrInvalidRequest, subtitles.Mode)
 	}
+	// An explicitly requested subtitle preset must exist. The historical
+	// silent Montserrat fallback made a typo look like a successful render
+	// with the wrong typography; the API now fails before the render.
+	if err := scriptpkg.ValidateSubtitlePresetID(subtitles.StyleID); err != nil {
+		return fmt.Errorf("%w: subtitles.style_id: %v", ErrInvalidRequest, err)
+	}
+	if subtitles.Style != nil {
+		if err := scriptpkg.ValidateSubtitleFontResolvable(subtitles.Style.Font); err != nil {
+			return fmt.Errorf("%w: subtitles.style.font: %v", ErrInvalidRequest, err)
+		}
+	}
 	if err := validateTextBackground(subtitles.Style, "subtitles.style.background"); err != nil {
 		return err
 	}
@@ -270,6 +284,27 @@ func validateAudioSpec(audio *AudioSpec) error {
 func validateDestinationSpec(destination *DestinationSpec) error {
 	if destination.DriveFolderID == "" {
 		return fmt.Errorf("%w: destination.drive_folder_id is required (default DefaultDriveRootFolderID)", ErrInvalidRequest)
+	}
+	switch destination.Drive {
+	case DeliveryDriveNone, DeliveryDriveOptional, DeliveryDriveRequired:
+	default:
+		return fmt.Errorf("%w: destination.drive must be one of none, optional, required (got %q)", ErrInvalidRequest, destination.Drive)
+	}
+	return nil
+}
+
+func validateTrimSpec(trim *TrimSpec) error {
+	if trim == nil {
+		return nil
+	}
+	if trim.StartMS < 0 {
+		return fmt.Errorf("%w: trim.start_ms must be >= 0 (got %d)", ErrInvalidRequest, trim.StartMS)
+	}
+	if trim.EndMS <= trim.StartMS {
+		return fmt.Errorf("%w: trim.end_ms must be greater than trim.start_ms (got %d <= %d)", ErrInvalidRequest, trim.EndMS, trim.StartMS)
+	}
+	if duration := trim.DurationMS(); duration < MinTrimDurationMS {
+		return fmt.Errorf("%w: trim window must be at least %dms (got %dms)", ErrInvalidRequest, MinTrimDurationMS, duration)
 	}
 	return nil
 }

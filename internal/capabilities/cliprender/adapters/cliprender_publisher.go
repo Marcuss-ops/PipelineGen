@@ -216,6 +216,21 @@ func (p *ClipRenderPublisher) Publish(ctx context.Context, in cliprender.RenderP
 		return nil, fmt.Errorf("clip.render publisher: asset committer is required")
 	}
 	mode := p.mode()
+	// Per-request delivery policy. "required" is a promise that a Drive
+	// delivery intent is committed, so a deployment without Drive wiring must
+	// fail the request instead of silently publishing object-store only.
+	switch strings.ToLower(strings.TrimSpace(in.DrivePolicy)) {
+	case cliprender.DeliveryDriveNone:
+		mode = deliveryModeObjectStore
+	case cliprender.DeliveryDriveRequired:
+		if p.drive == nil || mode == deliveryModeObjectStore {
+			return nil, fmt.Errorf("clip.render publisher: destination.drive=required but this deployment has no Drive delivery wiring (mode=%s)", mode)
+		}
+	case "":
+		// Deployment default.
+	default:
+		// Optional and any value validated at the edge: keep the mode.
+	}
 	if mode != deliveryModeObjectStore && p.drive == nil {
 		return nil, fmt.Errorf("clip.render publisher: Drive publisher is required for %s delivery", mode)
 	}

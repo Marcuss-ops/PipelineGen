@@ -1,0 +1,22 @@
+{
+  "id": "grid-lines",
+  "version": 1,
+  "description": "Full frame con griglia a linee bianche al 18% (scope full_canvas), senza box e senza subs.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "grid": {
+      "style": "lines",
+      "scope": "full_canvas",
+      "spacing_px": 96,
+      "line_width_px": 2,
+      "color": "#FFFFFF",
+      "opacity": 0.18
+    }
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

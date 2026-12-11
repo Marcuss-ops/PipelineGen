@@ -14,6 +14,7 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/doctor"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/runtimeenv"
 )
 
@@ -47,6 +48,12 @@ func main() {
 
 	err := dispatchSubcommand(name, args)
 	if err != nil {
+		// `admin doctor` reports an incomplete environment with exit 2, the
+		// canonical "prerequisites missing" code, so a wrapper can tell it
+		// apart from a command failure (exit 1).
+		if errors.Is(err, doctor.ErrPrerequisites) {
+			os.Exit(2)
+		}
 		if errors.Is(err, errUnknownCommand) {
 			fmt.Printf("Unknown command: %s\n\n", name)
 			printUsage()

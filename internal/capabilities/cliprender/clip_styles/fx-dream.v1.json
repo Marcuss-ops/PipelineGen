@@ -1,0 +1,27 @@
+{
+  "id": "fx-dream",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Onirico: glow ampio e bloom soffice.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "glow",
+        "radius": 60,
+        "intensity": 1.5
+      },
+      {
+        "type": "bloom",
+        "radius": 48,
+        "intensity": 1.2,
+        "threshold": 0.6
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

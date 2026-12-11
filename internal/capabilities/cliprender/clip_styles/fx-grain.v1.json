@@ -1,0 +1,21 @@
+{
+  "id": "fx-grain",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Grana analogica a bande.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "banded_grain",
+        "intensity": 0.4,
+        "speed": 1
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

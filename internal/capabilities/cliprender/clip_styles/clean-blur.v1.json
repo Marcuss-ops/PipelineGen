@@ -1,0 +1,40 @@
+{
+  "id": "clean-blur",
+  "version": 1,
+  "description": "Foreground arrotondato su una lastra sfocata, griglia sottile a pieno canvas, sottotitoli editoriali.",
+  "background": {
+    "mode": "blur_source",
+    "blur_px": 28,
+    "zoom": 1.06
+  },
+  "output": {
+    "foreground_scale_percent": 85,
+    "source_frame": {
+      "clip_radius_px": 30
+    },
+    "grid": {
+      "style": "lines",
+      "scope": "full_canvas",
+      "spacing_px": 96,
+      "line_width_px": 1,
+      "color": "#FFFFFF",
+      "opacity": 0.12
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style_id": "poppins",
+    "style": {
+      "position": "bottom_center",
+      "color": "#FFFFFF",
+      "stroke": { "color": "#000000", "width": 3 },
+      "background": {
+        "color": "#0E1A2B",
+        "opacity": 0.72,
+        "radius": 12,
+        "padding": [22, 10]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "asset.text.materialize",
+  "project": "cliprender-multilingual-9lang-20261211",
+  "correlation_id": "cliprender-multilingual-9lang-20261211-materialize",
+  "payload": {
+    "asset_id": "19KlgcJKOFEdKtx4Zi344ELh_84ZTyI_S",
+    "source_language": "it",
+    "text_kinds": ["transcript"],
+    "target_languages": ["en", "es", "de", "fr", "pt-BR", "pl", "ru", "tr"]
+  }
+}

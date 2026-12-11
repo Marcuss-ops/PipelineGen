@@ -1,0 +1,21 @@
+{
+  "id": "minimal",
+  "version": 1,
+  "description": "Full frame senza decorazioni: solo sottotitoli leggibili.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100
+  },
+  "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style_id": "subs-young-clean",
+    "style": {
+      "position": "bottom_center",
+      "color": "#FFFFFF",
+      "stroke": { "color": "#000000", "width": 3 }
+    }
+  }
+}

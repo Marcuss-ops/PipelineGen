@@ -1,0 +1,29 @@
+{
+  "id": "editorial",
+  "version": 1,
+  "description": "Cornice sottile color crema e tipografia serif per un taglio da rivista.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 78,
+    "source_frame": {
+      "border": {
+        "width_px": 10,
+        "color": "#F5F1E8",
+        "radius_px": 8
+      }
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style_id": "subs-young-clean",
+    "style": {
+      "position": "bottom_center",
+      "font": "Playfair Display",
+      "color": "#FFFFFF",
+      "stroke": { "color": "#000000", "width": 2 }
+    }
+  }
+}

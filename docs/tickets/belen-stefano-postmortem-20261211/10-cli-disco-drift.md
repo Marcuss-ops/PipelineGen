@@ -4,7 +4,8 @@
 **Priorità:** P1 (operazioni fallite tardi e disco al 97%)
 **Area:** `cmd/admin`, `bin/velox gc`, `scripts/submit-and-poll.sh`,
 `scripts/systemd/pipelinegen-scratch-gc.*`
-**Stato:** `CHIUSO-CODICE` in `ec003941c`; GC live `APERTO`.
+**Stato:** `CHIUSO-CODICE/TEST` in `ec003941c` + `admin doctor` (2026-12-11);
+GC live `APERTO`.
 
 ## Aggiornamento 2026-12-11 — cosa è cambiato
 
@@ -21,6 +22,17 @@
 
 Residuo: eseguire il GC reale e registrare lo spazio liberato; richiede host
 condiviso e lock (ticket `consolidation-20261211/07`).
+
+### `admin doctor` (2026-12-11)
+
+- `cmd/admin/internal/doctor`: valida `storage.data_dir`, `storage.temp_dir`,
+  `storage.media_dir`, il DB primario derivato, `security.admin_token`
+  (`VELOX_ADMIN_TOKEN`) e `security.worker_token`, senza aprire il database e
+  senza stampare i segreti.
+- Elenca **tutti** i campi mancanti in una volta, con `--json` per i wrapper;
+  esce 2 se almeno un prerequisito manca (exit 1 resta il fallimento comando).
+- Test: `go test ./cmd/admin/internal/doctor/` (ambiente completo, campi
+  multipli mancanti, placeholder, nessun leak, errore di config).
 
 ## 1. Sintomo
 

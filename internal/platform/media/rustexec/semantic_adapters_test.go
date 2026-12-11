@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	semantic "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/semantic"
 )
 
 type semanticRunner struct {
@@ -21,6 +22,20 @@ func (r *semanticRunner) Run(_ context.Context, _ string, input []byte, _ int64)
 }
 func executorForSemantic(r *semanticRunner) *Executor {
 	return &Executor{runner: r, outputLimit: 64 * 1024}
+}
+
+func TestVisualNERAdapterEmptyCacheEntryDoesNotSuppressExtraction(t *testing.T) {
+	ctx := semantic.WithSceneEntityCache(context.Background())
+	semantic.SceneEntityCacheFromContext(ctx).Put("en", "Greek salad", nil)
+	r := &semanticRunner{output: []byte(`{"entities":[{"text":"Greek salad","start":0,"end":11,"score":0.9}]}`)}
+	a, _ := NewVisualNERAdapter(executorForSemantic(r))
+	entities, err := a.Extract(ctx, "en", "Greek salad", 3)
+	if err != nil {
+		t.Fatalf("extraction with an empty cache entry: %v", err)
+	}
+	if len(entities) != 1 || r.calls != 1 {
+		t.Fatalf("entities=%d calls=%d, want one extraction after an empty cache hit", len(entities), r.calls)
+	}
 }
 
 func TestVisualNERAdapterRequiresLanguage(t *testing.T) {

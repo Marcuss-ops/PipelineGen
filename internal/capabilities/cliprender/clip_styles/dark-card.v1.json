@@ -1,0 +1,36 @@
+{
+  "id": "dark-card",
+  "version": 1,
+  "description": "Card scura flottante con ombra profonda, pensata per sorgenti luminose.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 84,
+    "source_frame": {
+      "border": {
+        "width_px": 16,
+        "color": "#0E1A2B",
+        "radius_px": 24
+      },
+      "clip_radius_px": 24,
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.55,
+        "blur_px": 56,
+        "offset_x_px": 0,
+        "offset_y_px": 18
+      }
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style_id": "subs-young",
+    "style": {
+      "position": "bottom_center",
+      "color": "#FFFFFF",
+      "stroke": { "color": "#000000", "width": 4 }
+    }
+  }
+}

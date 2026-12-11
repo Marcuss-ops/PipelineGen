@@ -1,0 +1,21 @@
+{
+  "id": "fx-scanlines",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Scanline CRT (preset crt_visible).",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "scanlines",
+        "amount": 0.18,
+        "wavelength": 0.025
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

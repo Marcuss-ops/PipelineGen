@@ -213,6 +213,7 @@ func (w *Worker) publishCompletion(
 		Transcript:          prepared.Transcript,
 		Subtitles:           subtitleArtifact,
 		DriveFolderID:       publishFolderID,
+		DrivePolicy:         req.Destination.Drive,
 		CertifiedSHA256:     outcome.SHA256,
 		CertifiedSizeBytes:  outcome.SizeBytes,
 	})

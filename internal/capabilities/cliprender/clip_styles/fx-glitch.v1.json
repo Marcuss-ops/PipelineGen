@@ -1,0 +1,21 @@
+{
+  "id": "fx-glitch",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Glitch digitale a blocchi.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "glitch",
+        "amount": 0.45,
+        "seed": 7
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "white-card",
+  "version": 1,
+  "description": "Cornice bianca pulita attorno alla clip con ombra morbida e sottotitoli ad alto contrasto.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 82,
+    "source_frame": {
+      "border": {
+        "width_px": 18,
+        "color": "#FFFFFF",
+        "radius_px": 28
+      },
+      "shadow": {
+        "color": "#000000",
+        "opacity": 0.35,
+        "blur_px": 40,
+        "offset_x_px": 0,
+        "offset_y_px": 12
+      }
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style_id": "subs-young-clean",
+    "style": {
+      "position": "bottom_center",
+      "color": "#FFFFFF",
+      "stroke": { "color": "#000000", "width": 3 }
+    }
+  }
+}

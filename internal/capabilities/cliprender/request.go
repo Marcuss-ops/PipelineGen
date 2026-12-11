@@ -103,6 +103,16 @@ const (
 	// contract exactly instead of being rounded/forced to an integer.
 	DefaultLanguage = "en"
 
+	// Per-request Drive delivery policies (destination.drive).
+	DeliveryDriveNone     = "none"
+	DeliveryDriveOptional = "optional"
+	DeliveryDriveRequired = "required"
+
+	// MinTrimDurationMS is the smallest trim window the pipeline accepts. A
+	// shorter window cannot carry a subtitle cue or a sound effect and is
+	// almost always a unit error (seconds sent as milliseconds).
+	MinTrimDurationMS int64 = 100
+
 	// Bounds.
 	MinDimension = 16
 	MaxDimension = 7680
@@ -123,6 +133,21 @@ var ErrInvalidRequest = errors.New("invalid clip.render request")
 // worker.
 type RenderRequest struct {
 	SourceAssetID string `json:"source_asset_id"`
+	// StyleID selects a versioned style from the shipped catalog
+	// (assets/clip_styles). The preset is expanded into the typed blocks below
+	// BEFORE normalization and persisted with the job, so a later catalog edit
+	// cannot change a queued render. StyleVersion pins the revision; omitted
+	// means the catalog's current version.
+	StyleID      string `json:"style_id,omitempty"`
+	StyleVersion int    `json:"style_version,omitempty"`
+	// Style is SERVER-POPULATED provenance: the resolved catalog id/version and
+	// the digest of the preset used. It is never render input (the expanded
+	// fields are), and it is excluded from the fingerprint on purpose: two
+	// presets that resolve to the same pixels must share one cache entry.
+	Style *StyleRef `json:"style,omitempty"`
+	// Trim selects one source window; every downstream timeline is based on
+	// the cut result. Absent means the whole source.
+	Trim *TrimSpec `json:"trim,omitempty"`
 	// SourceRevision is the optional content revision (SHA-256 hex) of the
 	// source bytes this render was requested against. It enters the render
 	// fingerprint, so changing the revision is a different cache identity.
@@ -224,10 +249,9 @@ func (r *RenderRequest) Normalize() {
 	if r.Subtitles.Enabled && r.Subtitles.Style == nil {
 		// Do not leave the default white subtitle glyphs unoutlined: on bright
 		// source frames they become unreadable and the intended shadow is lost.
-		// 58 px matches the shorts-v1 ASS preset (ResolveFontPreset) so the
-		// burned layer and the sidecar agree, and the keyline is ~5% of the em
-		// rather than a fixed 5 px that merged adjacent glyph contours.
-		r.Subtitles.Style = defaultOverlayTextStyle(58, 3, 6)
+		// The size is the ASS projection of the canonical default preset, so the
+		// burned layer and the sidecar cannot drift when the registry changes.
+		r.Subtitles.Style = defaultSubtitleTextStyle()
 	}
 	if r.Subtitles.Style != nil && r.Subtitles.Style.Background != nil {
 		// Geometry is the renderer's call: RenderingGen measures the burned cue
@@ -272,6 +296,10 @@ func (r *RenderRequest) Normalize() {
 	}
 	if r.Destination.DriveFolderID == "" {
 		r.Destination.DriveFolderID = DefaultDriveRootFolderID
+	}
+	// Delivery policy: empty means the deployment default (optional).
+	if r.Destination.Drive == "" {
+		r.Destination.Drive = DeliveryDriveOptional
 	}
 	if r.Execution == nil {
 		r.Execution = &ExecutionSpec{}

@@ -21,6 +21,42 @@
       }
     },
     {
+      "name": "accepted_deterministic_vlm_disabled",
+      "want_eligible": true,
+      "candidate": {
+        "candidate_id": 8,
+        "canonical_entity_id": "person:contract-person",
+        "provider": "searxng",
+        "rank": 1,
+        "source_url": "https://images.example/contract-person/vlm-disabled.jpg",
+        "width": 1200,
+        "height": 800,
+        "status": "fresh",
+        "semantic_status": "accepted",
+        "semantic_score": 0.75,
+        "technical_score": 0.88,
+        "quality_reason": "deterministic identity verification confirmed (vlm disabled)"
+      }
+    },
+    {
+      "name": "accepted_deterministic_vlm_unconfigured",
+      "want_eligible": true,
+      "candidate": {
+        "candidate_id": 9,
+        "canonical_entity_id": "person:contract-person",
+        "provider": "duckduckgo",
+        "rank": 1,
+        "source_url": "https://images.example/contract-person/vlm-unconfigured.jpg",
+        "width": 1200,
+        "height": 800,
+        "status": "fresh",
+        "semantic_status": "accepted",
+        "semantic_score": 0.75,
+        "technical_score": 0.88,
+        "quality_reason": "deterministic identity verification confirmed (vlm unconfigured)"
+      }
+    },
+    {
       "name": "rejected_status",
       "want_eligible": false,
       "candidate": {

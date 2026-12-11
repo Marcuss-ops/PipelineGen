@@ -85,6 +85,45 @@ func TestWholeScriptAnalysisFeedsExtractionFromTheRunCache(t *testing.T) {
 	}
 }
 
+// An empty cache entry must not suppress the per-scene extraction. This is
+// the silent failure that made every scene of a run entity-free: the
+// whole-script projection was empty, the cache stored it, and Extract served
+// it as an authoritative hit.
+func TestEmptySceneCacheEntryDoesNotSuppressExtraction(t *testing.T) {
+	ctx := semantic.WithSceneEntityCache(context.Background())
+	semantic.SceneEntityCacheFromContext(ctx).Put("en", semanticSceneOne, nil)
+
+	runner := &semanticRunner{output: semanticExtractionFixture(t)}
+	adapter, err := NewSemanticEngineAdapter(executorForSemantic(runner))
+	if err != nil {
+		t.Fatal(err)
+	}
+	entities, err := adapter.Extract(ctx, "en", semanticSceneOne, 3)
+	if err != nil {
+		t.Fatalf("extraction with an empty cache entry: %v", err)
+	}
+	if len(entities) == 0 {
+		t.Fatal("empty cache entry suppressed the per-scene extraction")
+	}
+	if runner.calls != 1 {
+		t.Fatalf("semantic worker calls = %d, want 1 after an empty cache hit", runner.calls)
+	}
+}
+
+// The writer must not publish an empty projection either: the reader cannot
+// distinguish it from a lost projection, and the next run would pay a second
+// extraction anyway.
+func TestCacheSemanticSceneEntitiesSkipsEmptyProjection(t *testing.T) {
+	ctx := semantic.WithSceneEntityCache(context.Background())
+	result := &semantic.ScriptSemanticResult{Scenes: map[string]*semantic.SemanticCandidateBundle{
+		"scene_01": {},
+	}}
+	cacheSemanticSceneEntities(ctx, "en", []scriptpkg.SceneAnalysisInput{{SceneID: "scene_01", Text: "no entities here"}}, result)
+	if entities, ok := semantic.SceneEntityCacheFromContext(ctx).Get("en", "no entities here"); ok {
+		t.Fatalf("empty projection was cached: %+v", entities)
+	}
+}
+
 // A cache hit must not leak into a later run that happens to contain the same
 // sentence: the cache is run-scoped, and a fresh context performs the
 // extraction call again.

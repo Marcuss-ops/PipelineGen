@@ -1,0 +1,25 @@
+{
+  "source_asset_id": "16l4UjU1az2_Fh5DsrRX-zGRNFKjHeCSR",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100
+  },
+  "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+  },
+  "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style_id": "subs-young"
+  },
+  "audio": {
+    "mode": "copy_if_compatible"
+  },
+  "execution": {
+    "require_gpu": true
+  }
+}

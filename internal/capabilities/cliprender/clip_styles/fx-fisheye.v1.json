@@ -1,0 +1,21 @@
+{
+  "id": "fx-fisheye",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Distorsione grandangolare (fisheye).",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "lens_distortion",
+        "curvature": -0.35,
+        "scale": 1.08
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

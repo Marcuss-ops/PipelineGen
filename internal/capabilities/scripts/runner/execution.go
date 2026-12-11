@@ -392,25 +392,44 @@ func (e *Execution) parallelFanOut() bool {
 	// its own branch so it overlaps both NLP and TTS.
 	branchStart := time.Now()
 	semanticDone := make(chan PrepareOutcome, 1)
-	go func() {
+	// Strict entity images are the one case where the semantic branch must NOT
+	// run concurrently with TTS: the promise "every selected entity has a
+	// portrait" is only checkable once the annotations exist, and discovering
+	// the contradiction after paying for TTS is the r10 failure class
+	// (ticket belen-stefano-postmortem/08).
+	var precomputed *PrepareOutcome
+	if entityImagePolicy(e.req) {
 		res, err := e.host.RunVidRushJoinAndPrepare(prepareCtx, e.runID, e.req, e.snapshot)
 		if err != nil {
-			semanticDone <- PrepareOutcome{Err: err, CompletedAt: time.Now()}
-			return
+			return e.fail(runstate.StageGeneratingSceneText, err)
 		}
-		// Translated NLP rides the SAME branch as the prepare it depends on.
-		// It needs the translations (final since the translate phase) and the
-		// source annotations just computed — never TTS. Computing it here
-		// overlaps it with the TTS branch still in flight instead of queueing it
-		// behind the global join, where it used to be pure serial tail latency.
-		//
-		// It computes VALUES only: the application runs on this phase goroutine
-		// after the join, because the TTS writer snapshots whole Scene structs
-		// (localizedRenderClipFields) and marshals the result per unit, so any
-		// concurrent write onto result.Scenes would be a data race.
+		if gateErr := PreTTSImageGate(e.req, res); gateErr != nil {
+			return e.fail(runstate.StageGeneratingVoiceovers, gateErr)
+		}
 		localized, nlpErr := e.host.ComputeLocalizedAnnotations(prepareCtx, e.req, nlpInput, res.Annotations)
-		semanticDone <- PrepareOutcome{Result: res, LocalizedAnnotations: localized, NLPErr: nlpErr, CompletedAt: time.Now()}
-	}()
+		precomputed = &PrepareOutcome{Result: res, LocalizedAnnotations: localized, NLPErr: nlpErr, CompletedAt: time.Now()}
+	}
+	if precomputed == nil {
+		go func() {
+			res, err := e.host.RunVidRushJoinAndPrepare(prepareCtx, e.runID, e.req, e.snapshot)
+			if err != nil {
+				semanticDone <- PrepareOutcome{Err: err, CompletedAt: time.Now()}
+				return
+			}
+			// Translated NLP rides the SAME branch as the prepare it depends on.
+			// It needs the translations (final since the translate phase) and the
+			// source annotations just computed — never TTS. Computing it here
+			// overlaps it with the TTS branch still in flight instead of queueing it
+			// behind the global join, where it used to be pure serial tail latency.
+			//
+			// It computes VALUES only: the application runs on this phase goroutine
+			// after the join, because the TTS writer snapshots whole Scene structs
+			// (localizedRenderClipFields) and marshals the result per unit, so any
+			// concurrent write onto result.Scenes would be a data race.
+			localized, nlpErr := e.host.ComputeLocalizedAnnotations(prepareCtx, e.req, nlpInput, res.Annotations)
+			semanticDone <- PrepareOutcome{Result: res, LocalizedAnnotations: localized, NLPErr: nlpErr, CompletedAt: time.Now()}
+		}()
+	}
 
 	// Audio prefetch is independent of semantic enrichment; keep it on a
 	// second branch so it also overlaps both NLP and TTS.
@@ -532,6 +551,10 @@ func (e *Execution) parallelFanOut() bool {
 		semanticErr := kernobs.MeasureOperation(stageCtx, kernobs.OperationInfo{
 			Stage: kernobs.StageName("prepare_join"), Component: kernobs.ComponentProviderResolver, Operation: kernobs.OperationJoinBarrier,
 		}, func(context.Context) error {
+			if precomputed != nil {
+				semanticOutcome = *precomputed
+				return semanticOutcome.Err
+			}
 			semanticOutcome = <-semanticDone
 			return semanticOutcome.Err
 		})

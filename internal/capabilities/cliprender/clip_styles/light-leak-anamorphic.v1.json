@@ -1,0 +1,18 @@
+{
+  "id": "light-leak-anamorphic",
+  "version": 1,
+  "description": "Full frame con light leak anamorfico orizzontale in coda (900ms), nessun box.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "light_leak": {
+      "motion_id": "lightleak_horizontal_sweep",
+      "duration_ms": 900
+    }
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

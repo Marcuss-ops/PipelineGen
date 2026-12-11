@@ -1,0 +1,20 @@
+{
+  "id": "fx-mosaic",
+  "version": 1,
+  "description": "Full frame, nessun box, sottotitoli spenti (attivabili dal chiamante). Mosaico a pixel grossi.",
+  "background": {
+    "mode": "none"
+  },
+  "output": {
+    "foreground_scale_percent": 100,
+    "effects": [
+      {
+        "type": "mosaic",
+        "block_size": 28
+      }
+    ]
+  },
+  "subtitles": {
+    "enabled": false
+  }
+}

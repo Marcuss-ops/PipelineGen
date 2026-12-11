@@ -71,8 +71,11 @@ for soname in "libicuuc.so.$RUST_ICU_MAJOR" "libicui18n.so.$RUST_ICU_MAJOR"; do
 done
 
 # Skip the download when this exact release is already installed and complete.
+# RUST_FETCH_FORCE=1 skips the shortcut and re-verifies + reinstalls the pinned
+# release; it is the documented remedy when the installed bytes drifted.
 stamp="$RUST_BIN_DIR/.rust-release"
-if [ -f "$stamp" ] \
+if [ "${RUST_FETCH_FORCE:-0}" != "1" ] \
+    && [ -f "$stamp" ] \
     && grep -qx "version=$BRAINRUST_VERSION" "$stamp" \
     && grep -qx "icu_major=$RUST_ICU_MAJOR" "$stamp" \
     && [ -s "$RUST_BIN_DIR/BRAINRUST_RELEASE.json" ]; then
@@ -86,6 +89,25 @@ if [ -f "$stamp" ] \
         python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m.get("version")==sys.argv[2] and m.get("mediaexec_schema")=="mediaexec.v2"' \
             "$RUST_BIN_DIR/BRAINRUST_RELEASE.json" "$BRAINRUST_VERSION" \
             || die "installed BrainRust $BRAINRUST_VERSION does not publish the mediaexec.v2 cut checksum contract; pin a matching release"
+        # The stamp only proves that this release was installed once. A worker
+        # copied over bin/ afterwards (the 2026-12-11 drift: local 5b3b3b0f
+        # binaries behind a v0.3.8 manifest) leaves the stamp and the manifest
+        # intact, so the skip path must compare the bytes it is about to trust.
+        if ! python3 - "$RUST_BIN_DIR" <<'PY'
+import hashlib, json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+manifest = json.loads((root / "BRAINRUST_RELEASE.json").read_text(encoding="utf-8"))
+want = manifest.get("binaries", {})
+bad = sorted(name for name, digest in want.items()
+             if not (root / name).is_file()
+             or hashlib.sha256((root / name).read_bytes()).hexdigest() != digest)
+if bad:
+    print("drifted from the manifest: " + ", ".join(bad), file=sys.stderr)
+    raise SystemExit(1)
+PY
+        then
+            die "installed BrainRust $BRAINRUST_VERSION binaries drifted from $RUST_BIN_DIR/BRAINRUST_RELEASE.json (see message above); reinstall the pinned release with RUST_FETCH_FORCE=1 make rust-fetch"
+        fi
         echo "✅ BrainRust $BRAINRUST_VERSION already installed in $RUST_BIN_DIR (ICU $RUST_ICU_MAJOR)"
         exit 0
     fi

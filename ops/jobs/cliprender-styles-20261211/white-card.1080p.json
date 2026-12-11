@@ -1,0 +1,19 @@
+{
+  "source_asset_id": "128795TMCnsXpL_Y4-sYbQUyYOaZETrKj",
+  "style_id": "white-card",
+  "style_version": 1,
+  "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+  },
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+  },
+  "destination": {
+    "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS"
+  }
+}

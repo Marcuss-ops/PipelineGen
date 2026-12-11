@@ -406,7 +406,9 @@ func (a *VisualNERAdapter) Extract(ctx context.Context, language, sourceText str
 	}
 	// The unified whole-script analysis has already extracted this scene in
 	// the same run. Serve its projection instead of paying a second NER pass.
-	if entities, ok := semantic.SceneEntityCacheFromContext(ctx).Get(language, sourceText); ok {
+	// An empty projection is not a hit: it cannot be distinguished from a lost
+	// projection, and serving it would silently remove every entity.
+	if entities, ok := semantic.SceneEntityCacheFromContext(ctx).Get(language, sourceText); ok && len(entities) > 0 {
 		return entities, nil
 	}
 	language = strings.TrimSpace(language)

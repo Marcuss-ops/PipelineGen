@@ -62,4 +62,29 @@ if [ "$status" -ne 0 ]; then
   exit 1
 fi
 
+# 4. Re-entrancy: a child that sources the lib while the parent holds the lock
+#    (deploy -> pipelinegenctl restart) must inherit the marker and proceed.
+#    Without this, the child re-opens the lock file and refuses its own parent.
+child_script="$(mktemp)"
+cat >"$child_script" <<'CHILD'
+#!/usr/bin/env bash
+set -Eeuo pipefail
+source "$1/scripts/lib/production-lock.sh"
+velox_production_lock_acquire "test child"
+CHILD
+reentry_log="$(mktemp)"
+set +e
+bash -c '
+  source "$1/scripts/lib/production-lock.sh"
+  velox_production_lock_acquire "test parent" || exit $?
+  bash "$2" "$1"
+' _ "$ROOT_DIR" "$child_script" >"$reentry_log" 2>&1
+status=$?
+set -e
+rm -f "$child_script" "$reentry_log"
+if [ "$status" -ne 0 ]; then
+  echo "FAIL: re-entrant child exited $status, want 0" >&2
+  exit 1
+fi
+
 echo "PASS: production lock serializes operations and releases on exit"

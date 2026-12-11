@@ -329,6 +329,10 @@ type RenderPublishInput struct {
 	// as an .ass sidecar next to the clip.
 	Subtitles     *SubtitleArtifact
 	DriveFolderID string // fully-resolved leaf folder (the worker resolved subfolder_name; the publisher never creates folders)
+	// DrivePolicy is destination.drive: "" / optional keeps the deployment
+	// mode, none forces object-store delivery, required demands a Drive
+	// delivery intent and fails when the deployment has no Drive wiring.
+	DrivePolicy string
 
 	// CertifiedSHA256/CertifiedSizeBytes certify the EXACT bytes published at
 	// OutputPath. The worker forwards the digest the producing boundary
