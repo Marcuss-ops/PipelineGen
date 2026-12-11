@@ -4,7 +4,8 @@
 **Priorità:** P1 (render completo buttato, resubmit manuale)
 **Osservato durante:** payload `totti-ilary-20261209-glitch-r9`
 **Area:** certificazione durata clip / `finaljob` prepare / preflight
-**Stato:** risolto nel codice (`6eb76589b`, 2026-12-10 06:57) e presente nel
+**Stato:** risolto nel codice (`6eb76589b`, 2026-12-10 06:57; riconciliazione
+runtime delle durate all'handoff in `d177b02c1`, 2026-12-11) e presente nel
 binario in esecuzione dal riavvio delle **08:13** del 2026-12-10 (tree pulito,
 `git_dirty=false`). **Prova live ancora aperta:** il run r11 (07:12) è partito
 prima del riavvio e non contiene la clip da 75.010 ms, quindi il fix non è
@@ -93,6 +94,11 @@ Test verdi: `go test ./internal/kernel/media/`,
 `go test ./internal/capabilities/script/`,
 `go test ./internal/platform/media/finaljob/...` e `go vet` sui pacchetti
    toccati.
+4. **Riconciliazione all'handoff (`d177b02c1`).** Il compilatore del piano
+   (`internal/capabilities/scripts/finaljob/final_job_compiled_plan_assets.go`)
+   riconcilia le durate runtime prima di costruire il piano e rifiuta le
+   finestre che superano la sorgente. È una seconda barriera rispetto al clamp
+   frame-aligned, non un sostituto del preflight.
 
 ## 7. Esito operativo 2026-12-10 — r9b, r10, r11
 

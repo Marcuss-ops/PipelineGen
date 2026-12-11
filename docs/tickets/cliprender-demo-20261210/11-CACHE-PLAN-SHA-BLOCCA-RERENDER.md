@@ -5,7 +5,7 @@
 continua a servire l'artefatto vecchio, quindi il fix non è verificabile né
 consegnabile senza alterare il payload)
 **Area:** `clip.render` (PipelineGen) → deduplica per piano sigillato
-**Stato:** RISOLTO (2026-12-10) — epoch del renderer nella chiave + `execution.force`
+**Stato:** RISOLTO (2026-12-10; committato in `f92d4ac3a` il 2026-12-11) — epoch del renderer nella chiave + `execution.force`
 **Scoperto durante:** verifica del fix del ticket 07
 
 ---
@@ -29,6 +29,9 @@ calcolata in `internal/kernel/renderinfo`.
   "nessun epoch", che avrebbe riaperto il ticket esattamente dopo un upgrade.
 - L'epoch è pubblicato su `/api/health` come `renderer_epoch`
   (`kernel/renderinfo` + `transport.HealthHandler.SetRendererEpoch`).
+
+Committato in `f92d4ac3a` (2026-12-11); lo stesso commit porta i contatori
+nativi della maschera arrotondata nel sidecar e nei metadati del job.
 
 ### 0.2 `execution.force`
 

@@ -123,6 +123,12 @@ dopo un canary; inoltre il vincolo `FinalAudio != nil` resta necessario.
 
 **Verifica.** `TestFinalJobSplitGateHonorsTheOptInEnvironment`.
 
+**Aggiornamento 2026-12-11.** Il commit `6738fb956` riporta il default a `on`,
+ma solo perché il gate ora verifica `overlay_projection_finalize` sul Master e
+ricade sul percorso seriale quando la capability manca. La condizione
+`FinalAudio != nil` resta. Il default safe per un Master vecchio è quindi il
+fallback, non l'assenza della feature.
+
 ## 10. Il 77 mandava due locator per lo stesso asset
 
 **Sintomo.** Per lo stock il 77 mandava sia `drive_file_id` sia `source_uri`; in

@@ -88,11 +88,11 @@ final job le rifiuta, come sopra.
 
 ### 3. Ordinamento del repository
 
-Nel working tree `ResolveByDriveFileID` e `ResolveByDriveFileIDs` ordinano già
+`ResolveByDriveFileID` e `ResolveByDriveFileIDs` ordinano
 `CASE WHEN id = drive_file_id THEN 0 ELSE 1 END, updated_at DESC, created_at
-DESC`. Questa modifica è di una sessione concorrente e **non è ancora
-committata**: i due fix sopra non dipendono dall'ordine, quindi sono corretti
-anche se quella modifica non viene pubblicata.
+DESC`; il commit `d177b02c1` (2026-12-11) porta l'ordinamento in `main`.
+Resta locale finché non viene pushato. I due fix sopra non dipendono
+dall'ordine, quindi restano corretti anche senza quella modifica.
 
 ## Test eseguiti
 
@@ -271,6 +271,6 @@ ridistribuito.
 
 ## Residuo noto
 
-`internal/app/modules/script/remote_final_job_prewarm.go` (working tree della
-sessione prewarm) costruisce ancora `byDrive` con last-wins. Va applicata la
-stessa preferenza di `preferStockPoolAsset` prima del commit di quel lavoro.
+Verificato il 2026-12-11: `internal/app/modules/script/remote_final_job_prewarm.go`
+(codice committato in `6738fb956`) costruisce ancora `byDrive` con last-wins.
+Va applicata la stessa preferenza di `preferStockPoolAsset`.

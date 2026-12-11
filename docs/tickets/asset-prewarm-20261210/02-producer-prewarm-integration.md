@@ -1,5 +1,8 @@
 # 02 — Integrazione del Producer 77
 
+**Stato:** implementato e committato in `6738fb956` (2026-12-11); deploy del
+Producer ancora da eseguire.
+
 **File:** `refactored/internal/app/modules/script/remote_final_job_prewarm.go`,
 `prewarm_batcher.go`, `overlay_prewarm_publisher.go`,
 `internal/platform/remotejob/client_prewarm.go`.
@@ -120,7 +123,7 @@ QueueRenderEnqueuer
 | `VELOX_ASSET_PREWARM` | `on` | `off/false/0/disabled` disabilita ogni richiesta |
 | `VELOX_ASSET_PREWARM_MAX_BYTES` | `2147483648` | budget del solo pool |
 | `VELOX_FINAL_JOB_WORKER_ID` | vuoto | senza pin il prewarm è saltato |
-| `VELOX_FINAL_JOB_SPLIT_PREPARE` | vuoto/off | split opt-in, da attivare dopo canary |
+| `VELOX_FINAL_JOB_SPLIT_PREPARE` | on (dal `6738fb956`) | lo split parte solo se il Master annuncia `overlay_projection_finalize`; altrimenti il percorso resta seriale |
 
 Rollback immediato: `VELOX_ASSET_PREWARM=off` + restart del 77. Nessuna
 migrazione, nessun job da annullare.

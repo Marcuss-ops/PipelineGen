@@ -1,9 +1,9 @@
 # 04 — Prewarm del Producer e certificazione del delivery
 
 **Priorità:** P0
-**Stato prewarm:** client, proiezione, batcher e hook presenti nel working tree
-della sessione concorrente; test verdi; nessun deploy e nessun readback
-sincrono.
+**Stato prewarm:** client, proiezione, batcher e hook committati in `6738fb956`
+(2026-12-11, locale: `main` è 19 commit avanti a `origin/main`); test verdi;
+nessun deploy e nessun readback sincrono.
 **Stato delivery:** i quattro fix sono committati; l'E2E da 20 clip non è stato
 rifatto dopo il deploy.
 
@@ -33,7 +33,7 @@ Il Master risponde `202 Accepted`; non crea job, task o delivery. Il Worker
 scarica in cache content-addressed con priorità speculativa e, con
 `certify_video`, esegue `video.source.certify.v1` sul lifecycle stream.
 
-### Cosa è implementato nel Producer (working tree)
+### Cosa è implementato nel Producer (commit `6738fb956`)
 
 | Area | File | Comportamento |
 | --- | --- | --- |
@@ -54,10 +54,10 @@ go test ./internal/app/modules/script/ ./internal/platform/remotejob/ ./internal
 
 ### Cosa manca
 
-1. **Commit dei file non tracciati.** `remote_final_job_prewarm.go`,
-   `prewarm_batcher.go`, `client_prewarm.go`, `overlay_prewarm_publisher.go` e i
-   relativi test sono `??`. Il commit appartiene alla sessione che li ha
-   scritti: non vanno pushati da qui mescolati ad altri commit.
+1. ~~Commit dei file non tracciati.~~ **Fatto in `6738fb956`** (2026-12-11):
+   `remote_final_job_prewarm.go`, `prewarm_batcher.go`, `client_prewarm.go`,
+   `overlay_prewarm_publisher.go` e i relativi test sono tracciati. Restano
+   push e deploy.
 2. **Deploy del Producer.** `/ready` deve riportare lo SHA che contiene il
    prewarm e `git_dirty=false`.
 3. **Canary con certificato persistito.** Il ticket del Master riporta 1
@@ -66,9 +66,10 @@ go test ./internal/app/modules/script/ ./internal/platform/remotejob/ ./internal
 4. **Readback.** Il `202` significa accodato, non completato. Per un fail-fast
    prima della GPU serve una proiezione degli esiti lifecycle per `request_id`;
    non un nuovo scheduler.
-5. **Fix dell'identità ambigua nel prewarm.** La mappa `byDrive` in
-   `remote_final_job_prewarm.go` è ancora last-wins. Va applicata la preferenza
-   di [01](01-drive-identity.md) prima del commit.
+5. **Fix dell'identità ambigua nel prewarm.** Verificato il 2026-12-11: la
+   mappa `byDrive` in `remote_final_job_prewarm.go` assegna ancora
+   `byDrive[driveID] = …` in un ciclo (last-wins). Va applicata la preferenza
+   di [01](01-drive-identity.md); il commit `6738fb956` non la include.
 
 ### Ordine di esecuzione
 
@@ -144,9 +145,10 @@ curl -fsS localhost:8000/ready | jq '{git_sha,git_dirty,build_time}'
 - [ ] Resume dopo interruzione senza re-upload completo.
 - [ ] Le metriche sono registrate nel ticket con il run ID.
 
-## Guardia che resta
+## Guardia sullo split
 
-`VELOX_FINAL_JOB_SPLIT_PREPARE` resta **off**. Il drop-in documenta un caso in
-cui il `FINALIZE` remoto dichiarava `SUCCEEDED` con un MP4 che conteneva solo la
-clip base. Riabilitarlo solo dopo un confronto pixel a pixel su un job con
-overlay.
+`6738fb956` porta `VELOX_FINAL_JOB_SPLIT_PREPARE` al default **`on`**. Il gate
+verifica che il Master annunci `overlay_projection_finalize` e ricade sul
+percorso seriale quando la capability manca, quindi un Master vecchio non
+riceve un `PREPARE` base-only. Resta la guardia operativa: confronto pixel a
+pixel su un job con overlay e canary prima di considerare lo split certificato.

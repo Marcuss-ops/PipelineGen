@@ -6,6 +6,9 @@
 il 77 genera ancora testo, audio e overlay, senza creare job remoti incompleti
 e senza duplicare l'infrastruttura già presente nel Master.
 
+**Stato:** codice committato in `6738fb956` (2026-12-11, locale: `main` è 19
+commit avanti a `origin/main`); deploy e verifica live restano nel ticket 06.
+
 ## Correzione di rotta
 
 La prima proposta di questo lavoro introduceva un nuovo endpoint
@@ -75,7 +78,7 @@ fonte di verità per il render
 | Worker pin | `remote_final_job_config.go` (`finalJobWorkerPin`) | prewarm solo con `VELOX_FINAL_JOB_WORKER_ID` esplicito |
 | Gate | `VELOX_ASSET_PREWARM` | default `on`; `off/false/0/disabled` disabilita |
 | Budget | `VELOX_ASSET_PREWARM_MAX_BYTES` | default 2 GiB, applicato solo al pool |
-| Split PREPARE | `remote_final_job_split.go` | resta **opt-in** (`on/true/1/enabled`), da attivare dopo canary |
+| Split PREPARE | `remote_final_job_split.go` | default **`on`** dal `6738fb956`; il gate richiede `overlay_projection_finalize` e ricade sul seriale se manca |
 
 ## Criteri di accettazione
 
@@ -117,7 +120,8 @@ go test ./internal/app/modules/script/ ./internal/platform/remotejob/ ./internal
   dal worker durante il prewarm e loggata dal Master, ma il 77 non ha una
   proiezione sincrona dell'esito. PREPARE/FINALIZE restano il gate autorevole.
 - **Nessun benchmark live eseguito.** I tempi attesi non sono una misura.
-- **Nessun deploy.** Il runbook è nel ticket 06.
+- **Nessun deploy.** Il codice è committato localmente (`6738fb956`) ma non
+  pushato né distribuito; il runbook è nel ticket 06.
 
 ## Ordine di lettura
 

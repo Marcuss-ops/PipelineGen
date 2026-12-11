@@ -22,6 +22,7 @@ prova manca, il ticket dice esattamente quale comando la produce.
 | Rifiuto delle identità Drive ambigue nel consumer | [01](01-drive-identity.md) | `go test ./internal/app/modules/script/ -run TestSelectDriveAssetIdentity` |
 | Scelta per Drive id indipendente dall'ordine SQL nel preflight stock | [01](01-drive-identity.md) | `go test ./internal/app/wiring/scriptpreflight/` |
 | Audit read-only delle identità Drive | [01](01-drive-identity.md) | 94 locator ambigui, 89 con canonica, 5 senza |
+| Commit del prewarm Producer | [04](04-prewarm-delivery.md) | `6738fb956`: client, proiezione, batcher, overlay publisher e hook |
 | Deploy Producer con entrambe le linee | [08](08-live-execution-20261210.md) | `/ready` `1d0a19ff9`, dirty false, health ok |
 | Manifest BrainRust completo | [08](08-live-execution-20261210.md) | `make verify-rust-binary` PASS |
 | Test runner-level out-of-order | [02](02-streaming-scene-ordinal.md) | `TestSceneTextStreaming_OutOfOrderScenesKeepTheirStockBindings` |
@@ -42,9 +43,9 @@ deploy descritto in [04](04-prewarm-delivery.md) e [07](07-release-acceptance.md
 
 | # | Attività | Stato | Dove |
 | --- | --- | --- | --- |
-| 1 | Riconciliare Drive ID, SHA e record PostgreSQL obsoleti | **codice + audit eseguito** (94/89/5); riconciliazione manuale | [01](01-drive-identity.md) |
+| 1 | Riconciliare Drive ID, SHA e record PostgreSQL obsoleti | **codice + audit e riconciliazione eseguiti** (94 → 4 locator ambigui; 90 risolti, 4 file 404) | [01](01-drive-identity.md) |
 | 2 | Correggere il `bodyOrdinal` concorrente | **codice** | [02](02-streaming-scene-ordinal.md) |
-| 3 | Certificare VideoFacts e PTS durante l'ingest stock | **codice nel working tree**; backfill da eseguire | [03](03-stock-lease.md) |
+| 3 | Certificare VideoFacts e PTS durante l'ingest stock | **codice committato** (`d177b02c1`); backfill delle 6.965 righe da eseguire | [03](03-stock-lease.md) |
 | 4 | Completare lifecycle e rinnovo lease remoto | **codice**; test d'integrazione da eseguire | [03](03-stock-lease.md) |
 | 5 | Certificare i tre fix del delivery al 95% | **codice**; replay bloccato dal deploy | [04](04-prewarm-delivery.md) |
 | 6 | Consolidare release e commit locali | **deploy `1d0a19ff9`**; `main` senza merge Codex; push non autorizzato | [08](08-live-execution-20261210.md) |
@@ -53,11 +54,11 @@ deploy descritto in [04](04-prewarm-delivery.md) e [07](07-release-acceptance.md
 
 | # | Attività | Stato | Dove |
 | --- | --- | --- | --- |
-| 7 | Collegare `PrewarmAssets` al Producer | **codice nel working tree** | [04](04-prewarm-delivery.md) |
-| 8 | Prewarm dopo `MEDIA_PREFLIGHT` con snapshot canonico | **codice nel working tree** | [04](04-prewarm-delivery.md) |
-| 9 | Streaming clip e overlay certificati | **codice** per gli overlay pubblicati | [04](04-prewarm-delivery.md) |
+| 7 | Collegare `PrewarmAssets` al Producer | **codice** (`6738fb956`) | [04](04-prewarm-delivery.md) |
+| 8 | Prewarm dopo `MEDIA_PREFLIGHT` con snapshot canonico | **codice** (`6738fb956`) | [04](04-prewarm-delivery.md) |
+| 9 | Streaming clip e overlay certificati | **codice** (`6738fb956`) per gli overlay pubblicati | [04](04-prewarm-delivery.md) |
 | 10 | Canary con nuovo certificato persistito | **bloccato**: serve il deploy Master/Worker | [04](04-prewarm-delivery.md) |
-| 11 | Attivare split `PREPARE` dopo verifica capability | **non attivare**: guardia di correttezza | [04](04-prewarm-delivery.md) |
+| 11 | Attivare split `PREPARE` dopo verifica capability | **default `on`** (`6738fb956`) con fallback seriale se manca `overlay_projection_finalize`; canary ancora da fare | [04](04-prewarm-delivery.md) |
 | 12 | Esporre esiti anticipati per asset obbligatori | **progettato**, non implementato | [04](04-prewarm-delivery.md) |
 
 ### P1 — Demolizione del lavoro inutile

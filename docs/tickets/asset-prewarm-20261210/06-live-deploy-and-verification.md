@@ -1,5 +1,10 @@
 # 06 — Deploy e verifica live
 
+**Stato (2026-12-11):** il codice del prewarm è committato in `6738fb956`
+(locale, non pushato). Lo split `PREPARE` è `on` di default nel codice, con
+fallback seriale quando il Master non espone `overlay_projection_finalize`.
+Restano il deploy e il canary; §7 descrive l'esito live del 2026-12-10.
+
 ## Ordine
 
 1. **Master 51 / Worker 57**: devono girare su `origin/main` con il prewarm

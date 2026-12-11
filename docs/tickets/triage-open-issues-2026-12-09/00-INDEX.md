@@ -121,3 +121,11 @@ Serve quindi un lettore Drive autenticato dedicato, oppure il download manuale d
 6. **#46(c)**, **#37**, **#8** — restano sui rispettivi repository/programmi.
 
 > Nota operativa: per aggiornare le issue su GitHub serve `gh auth login` (oggi non autenticato), oppure un token con scope `issues:write`.
+
+> **Aggiornamento 2026-12-11.** Il prewarm cache-only del Producer è
+> committato (`6738fb956`, locale, non pushato) e lo split `PREPARE` è `on`
+> con fallback seriale quando il Master non espone
+> `overlay_projection_finalize`. Sono stati pubblicati commenti di stato su
+> #46 e #45. Nessuna delle 5 issue è chiudibile: restano i criteri elencati
+> in §4 (E2E a 0 entità, QA frame, benchmark ≤ 3m30s, misura copy-only,
+> programmi #37/#8).

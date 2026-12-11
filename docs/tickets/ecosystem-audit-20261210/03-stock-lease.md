@@ -1,9 +1,10 @@
 # 03 — Stock certificato all'ingest e autorità della lease
 
 **Priorità:** P0
-**Stato:** certificazione VideoFacts/PTS presente nel working tree (sessione
-concorrente, non committata); lease già dotata di primitiva e test, manca la
-prova live oltre il TTL.
+**Stato:** certificazione VideoFacts/PTS committata in `d177b02c1` (2026-12-11,
+locale: `main` è 19 commit avanti a `origin/main`); lease già dotata di primitiva
+e test, manca la prova live oltre il TTL. Il backfill delle 6.965 righe storiche
+resta da eseguire.
 
 ## Parte A — Il primo PTS non può essere riparato a ogni produzione
 
@@ -36,22 +37,25 @@ canonico.
 
 ### Stato nel repository
 
-`internal/platform/media/assemblyready/facts.go` e `probe.go` (working tree)
-contengono:
+Il commit `d177b02c1` porta in `main` il lavoro che era nel working tree.
+`internal/platform/media/assemblyready/facts.go` e `probe.go` contengono:
 
 - `MetaVideoFirstPacketPTS = "video_first_packet_pts_time"`;
 - `Facts.FirstPacketPTSTime` e `FirstPacketPTSKnown`;
 - `Probe` che imposta il fatto dal primo packet del report ffprobe;
 - `AssemblyProblems` che rifiuta sia `known=false` sia un valore diverso da 0;
 - `MetaVideoProbe = "video_probe"` come marcatore di "misurato davvero": una
-  riga precedente all'audit è `UNKNOWN`, non zero per default.
+  riga precedente all'audit è `UNKNOWN`, non zero per default;
+- `StreamDuration` misurata sullo stream video (non sul container) e scritta
+  come `video_stream_duration_ms`; `index-drive-clip` registra anche
+  `container_duration_ms` e `video_duration_mismatch` (`d177b02c1`).
 
 `cmd/admin/internal/drive/ingest_stock_folder.go` (working tree) usa lo stesso
 percorso `index-drive-clip`, quindi la riga di catalogo e il pool preflight
 leggono un solo produttore di fatti.
 
-Questi file sono modificati da una sessione concorrente: il commit va
-coordinato, non sovrascritto.
+Il commit è locale e non ancora pushato: va pushato e distribuito prima della
+prova live.
 
 ### Rollout compatibile con il catalogo storico
 
@@ -103,6 +107,9 @@ coordinato, non sovrascritto.
 - [ ] Il backfill misura solo gli asset selezionati e non ricodifica.
 - [ ] Un pool con clip backfillate passa il preflight e il packet-copy.
 - [ ] Il commit dei file `assemblyready` è nel binario distribuito.
+
+Stato al 2026-12-11: il codice che introduce i fatti è committato; restano
+backfill, distribuzione e prova live.
 
 ## Parte B — Lease: rinnova solo chi la possiede
 
