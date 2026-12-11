@@ -7,6 +7,7 @@ package cliprender
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
@@ -44,6 +45,7 @@ const renderCacheDDL = `
 			input_sha256 TEXT NOT NULL DEFAULT '',
 			source_title TEXT NOT NULL DEFAULT '',
 			language     TEXT NOT NULL DEFAULT '',
+			sidecars_json TEXT NOT NULL DEFAULT '[]',
 			asset_id     TEXT NOT NULL,
 			storage_key  TEXT NOT NULL DEFAULT '',
 			artifact_url TEXT NOT NULL DEFAULT '',
@@ -62,6 +64,7 @@ const renderCacheDDL = `
 		ALTER TABLE clip_render_cache ADD COLUMN IF NOT EXISTS input_sha256 TEXT NOT NULL DEFAULT '';
 		ALTER TABLE clip_render_cache ADD COLUMN IF NOT EXISTS source_title TEXT NOT NULL DEFAULT '';
 		ALTER TABLE clip_render_cache ADD COLUMN IF NOT EXISTS language TEXT NOT NULL DEFAULT '';
+		ALTER TABLE clip_render_cache ADD COLUMN IF NOT EXISTS sidecars_json TEXT NOT NULL DEFAULT '[]';
 		CREATE INDEX IF NOT EXISTS idx_clip_render_cache_asset
 			ON clip_render_cache (asset_id);
 		CREATE INDEX IF NOT EXISTS idx_clip_render_cache_render_fp
@@ -83,7 +86,7 @@ func EnsureRenderCacheTable(ctx context.Context, db *sql.DB) error {
 // renderCacheGetQuery resolves a fingerprint to a certified locator, but only
 // while the media row it references still carries the same bytes.
 const renderCacheGetQuery = `
-		SELECT c.fingerprint, c.render_fingerprint, c.input_sha256, c.source_title, c.language,
+		SELECT c.fingerprint, c.render_fingerprint, c.input_sha256, c.source_title, c.language, c.sidecars_json,
 		       c.asset_id, c.storage_key, c.artifact_url, c.content_type,
 		       c.sha256, c.size_bytes, c.duration_sec, c.width, c.height, c.fps_num, c.fps_den, c.backend,
 		       COALESCE(a.drive_file_id, ''),
@@ -108,7 +111,8 @@ func (c *PostgresRenderCache) Get(ctx context.Context, fingerprint string) (*ker
 	row := c.db.QueryRowContext(ctx, renderCacheGetQuery, fingerprint)
 	var r kernelmedia.RenderCacheRecord
 	var backend string
-	if err := row.Scan(&r.Fingerprint, &r.RenderFingerprint, &r.InputSHA256, &r.SourceTitle, &r.Language,
+	var sidecarsJSON string
+	if err := row.Scan(&r.Fingerprint, &r.RenderFingerprint, &r.InputSHA256, &r.SourceTitle, &r.Language, &sidecarsJSON,
 		&r.AssetID, &r.StorageKey, &r.ArtifactURL, &r.ContentType,
 		&r.SHA256, &r.SizeBytes, &r.DurationSec, &r.Width, &r.Height, &r.FPSNum, &r.FPSDen, &backend,
 		&r.DriveFileID, &r.DeliveryStatus); err != nil {
@@ -116,6 +120,9 @@ func (c *PostgresRenderCache) Get(ctx context.Context, fingerprint string) (*ker
 			return nil, kernelmedia.ErrCacheMiss
 		}
 		return nil, fmt.Errorf("clip.render cache: get %q: %w", fingerprint, err)
+	}
+	if err := json.Unmarshal([]byte(sidecarsJSON), &r.Sidecars); err != nil {
+		return nil, fmt.Errorf("clip.render cache: decode sidecars for %q: %w", fingerprint, err)
 	}
 	r.Backend = kernelmedia.RenderBackend(backend)
 	return &r, nil
@@ -134,7 +141,7 @@ func (c *PostgresRenderCache) GetByRender(ctx context.Context, renderFingerprint
 		return nil, fmt.Errorf("clip.render cache: not wired (media DB nil)")
 	}
 	const q = `
-		SELECT c.fingerprint, c.render_fingerprint, c.input_sha256, c.source_title, c.language,
+		SELECT c.fingerprint, c.render_fingerprint, c.input_sha256, c.source_title, c.language, c.sidecars_json,
 		       c.asset_id, c.storage_key, c.artifact_url, c.content_type,
 		       c.sha256, c.size_bytes, c.duration_sec, c.width, c.height, c.fps_num, c.fps_den, c.backend,
 		       COALESCE(a.drive_file_id, ''),
@@ -152,7 +159,8 @@ func (c *PostgresRenderCache) GetByRender(ctx context.Context, renderFingerprint
 	row := c.db.QueryRowContext(ctx, q, renderFingerprint)
 	var r kernelmedia.RenderCacheRecord
 	var backend string
-	if err := row.Scan(&r.Fingerprint, &r.RenderFingerprint, &r.InputSHA256, &r.SourceTitle, &r.Language,
+	var sidecarsJSON string
+	if err := row.Scan(&r.Fingerprint, &r.RenderFingerprint, &r.InputSHA256, &r.SourceTitle, &r.Language, &sidecarsJSON,
 		&r.AssetID, &r.StorageKey, &r.ArtifactURL, &r.ContentType,
 		&r.SHA256, &r.SizeBytes, &r.DurationSec, &r.Width, &r.Height, &r.FPSNum, &r.FPSDen, &backend,
 		&r.DriveFileID, &r.DeliveryStatus); err != nil {
@@ -160,6 +168,9 @@ func (c *PostgresRenderCache) GetByRender(ctx context.Context, renderFingerprint
 			return nil, kernelmedia.ErrCacheMiss
 		}
 		return nil, fmt.Errorf("clip.render cache: get by render %q: %w", renderFingerprint, err)
+	}
+	if err := json.Unmarshal([]byte(sidecarsJSON), &r.Sidecars); err != nil {
+		return nil, fmt.Errorf("clip.render cache: decode sidecars for render %q: %w", renderFingerprint, err)
 	}
 	r.Backend = kernelmedia.RenderBackend(backend)
 	return &r, nil
@@ -196,7 +207,7 @@ func (c *PostgresRenderCache) GetMany(ctx context.Context, fingerprints []string
 		args[i] = fp
 	}
 	query := fmt.Sprintf(`
-		SELECT c.fingerprint, c.render_fingerprint, c.input_sha256, c.source_title, c.language,
+		SELECT c.fingerprint, c.render_fingerprint, c.input_sha256, c.source_title, c.language, c.sidecars_json,
 		       c.asset_id, c.storage_key, c.artifact_url, c.content_type,
 		       c.sha256, c.size_bytes, c.duration_sec, c.width, c.height, c.fps_num, c.fps_den, c.backend,
 		       COALESCE(a.drive_file_id, ''),
@@ -216,11 +227,15 @@ func (c *PostgresRenderCache) GetMany(ctx context.Context, fingerprints []string
 	for rows.Next() {
 		var r kernelmedia.RenderCacheRecord
 		var backend string
-		if err := rows.Scan(&r.Fingerprint, &r.RenderFingerprint, &r.InputSHA256, &r.SourceTitle, &r.Language,
+		var sidecarsJSON string
+		if err := rows.Scan(&r.Fingerprint, &r.RenderFingerprint, &r.InputSHA256, &r.SourceTitle, &r.Language, &sidecarsJSON,
 			&r.AssetID, &r.StorageKey, &r.ArtifactURL, &r.ContentType,
 			&r.SHA256, &r.SizeBytes, &r.DurationSec, &r.Width, &r.Height, &r.FPSNum, &r.FPSDen, &backend,
 			&r.DriveFileID, &r.DeliveryStatus); err != nil {
 			return nil, fmt.Errorf("clip.render cache: get many scan: %w", err)
+		}
+		if err := json.Unmarshal([]byte(sidecarsJSON), &r.Sidecars); err != nil {
+			return nil, fmt.Errorf("clip.render cache: decode sidecars for %q: %w", r.Fingerprint, err)
 		}
 		r.Backend = kernelmedia.RenderBackend(backend)
 		out[r.Fingerprint] = &r
@@ -242,17 +257,22 @@ func (c *PostgresRenderCache) Put(ctx context.Context, rec *kernelmedia.RenderCa
 	if c == nil || c.db == nil {
 		return fmt.Errorf("clip.render cache: not wired (media DB nil)")
 	}
+	sidecarsJSON, err := json.Marshal(rec.Sidecars)
+	if err != nil {
+		return fmt.Errorf("clip.render cache: encode sidecars: %w", err)
+	}
 	const q = `
 		INSERT INTO clip_render_cache
-			(fingerprint, render_fingerprint, input_sha256, source_title, language,
+			(fingerprint, render_fingerprint, input_sha256, source_title, language, sidecars_json,
 			 asset_id, storage_key, artifact_url, content_type,
 			 sha256, size_bytes, duration_sec, width, height, fps_num, fps_den, backend, created_at)
-		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17, NOW()::text)
+		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18, NOW()::text)
 		ON CONFLICT (fingerprint) DO UPDATE SET
 			render_fingerprint = EXCLUDED.render_fingerprint,
 			input_sha256 = EXCLUDED.input_sha256,
 			source_title = EXCLUDED.source_title,
 			language     = EXCLUDED.language,
+			sidecars_json = EXCLUDED.sidecars_json,
 			asset_id     = EXCLUDED.asset_id,
 			storage_key  = EXCLUDED.storage_key,
 			artifact_url = EXCLUDED.artifact_url,
@@ -267,9 +287,9 @@ func (c *PostgresRenderCache) Put(ctx context.Context, rec *kernelmedia.RenderCa
 			backend      = EXCLUDED.backend,
 			created_at   = NOW()::text
 	`
-	_, err := c.db.ExecContext(ctx, q,
+	_, err = c.db.ExecContext(ctx, q,
 		strings.ToLower(rec.Fingerprint), strings.ToLower(rec.RenderFingerprint), strings.ToLower(rec.InputSHA256),
-		rec.SourceTitle, rec.Language,
+		rec.SourceTitle, rec.Language, string(sidecarsJSON),
 		rec.AssetID, rec.StorageKey, rec.ArtifactURL, rec.ContentType,
 		strings.ToLower(rec.SHA256), rec.SizeBytes, rec.DurationSec,
 		rec.Width, rec.Height, rec.FPSNum, rec.FPSDen, string(rec.Backend))

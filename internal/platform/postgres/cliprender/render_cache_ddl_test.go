@@ -19,6 +19,10 @@ func TestRenderCacheDDLOwnsOnlyTheWholeClipTable(t *testing.T) {
 	if !strings.Contains(renderCacheDDL, "idx_clip_render_cache_asset") {
 		t.Fatal("DDL must create the clip_render_cache asset index")
 	}
+	if !strings.Contains(renderCacheDDL, "sidecars_json TEXT NOT NULL DEFAULT '[]'") ||
+		!strings.Contains(renderCacheDDL, "ADD COLUMN IF NOT EXISTS sidecars_json") {
+		t.Fatal("DDL must add a backward-compatible sidecar bundle column")
+	}
 	if strings.Contains(renderCacheDDL, "chunk") {
 		t.Fatalf("DDL must not mention the removed chunk cache:\n%s", renderCacheDDL)
 	}

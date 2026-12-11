@@ -298,8 +298,8 @@ func TestPublishYouTube(t *testing.T) {
 	if fake.uploadBody != "video-bytes" {
 		t.Errorf("upload body = %q", fake.uploadBody)
 	}
-	if fake.idempotencyKey != "job-1" {
-		t.Errorf("idempotency key = %q", fake.idempotencyKey)
+	if len(fake.idempotencyKey) != 64 || fake.idempotencyKey == "job-1" {
+		t.Errorf("idempotency key = %q, want composite SHA-256", fake.idempotencyKey)
 	}
 	if fake.pollCalls < 2 {
 		t.Errorf("poll calls = %d", fake.pollCalls)
@@ -339,12 +339,13 @@ func TestPublishYouTubeByDestinationID(t *testing.T) {
 	fake, server := newFakeInstaEdit(t, true, "published")
 	client := testClient(t, server)
 	result, err := client.PublishYouTube(context.Background(), ports.YouTubeUploadRequest{
-		DestinationID: "instaedit_extdst_test",
-		WorkspaceID:   5,
-		PublicationID: "main",
-		VideoPath:     testVideo(t),
-		Title:         "Titolo",
-		PrivacyStatus: "unlisted",
+		DestinationID:  "instaedit_extdst_test",
+		WorkspaceID:    5,
+		PublicationID:  "main",
+		VideoPath:      testVideo(t),
+		Title:          "Titolo",
+		PrivacyStatus:  "unlisted",
+		IdempotencyKey: "intent-destination",
 	})
 	if err != nil {
 		t.Fatalf("PublishYouTube: %v", err)
@@ -428,6 +429,7 @@ func TestPublishYouTubeTargetFailure(t *testing.T) {
 		PlatformAccountID: 9,
 		VideoPath:         testVideo(t),
 		Title:             "Titolo",
+		IdempotencyKey:    "job-target-failure",
 	})
 	if err == nil || !strings.Contains(err.Error(), "failed") || !strings.Contains(err.Error(), "boom") {
 		t.Fatalf("error = %v, want failed/boom", err)

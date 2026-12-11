@@ -61,6 +61,24 @@ type RenderCacheRecord struct {
 	// exist": is the Drive delivery complete? Empty means not instrumented.
 	DeliveryStatus string
 	DriveFileID    string
+	// Sidecars are part of the certified render bundle. Empty is valid for old
+	// cache rows and means a sidecar request must fall back to rendering.
+	Sidecars []CachedSidecarArtifact
+}
+
+// CachedSidecarArtifact is the durable locator and content identity for one
+// render sidecar. LocalPath is accepted only when it points at the publisher's
+// durable staging area; a per-job workspace path is never cacheable.
+type CachedSidecarArtifact struct {
+	Kind        string `json:"kind"`
+	Format      string `json:"format"`
+	Language    string `json:"language"`
+	StyleID     string `json:"style_id"`
+	SHA256      string `json:"sha256"`
+	SizeBytes   int64  `json:"size_bytes"`
+	StorageKey  string `json:"storage_key,omitempty"`
+	ArtifactURL string `json:"artifact_url,omitempty"`
+	LocalPath   string `json:"local_path,omitempty"`
 }
 
 // RenderCache is the port for the deterministic render cache.

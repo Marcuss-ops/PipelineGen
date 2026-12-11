@@ -3,9 +3,13 @@ package cliprender
 import (
 	"context"
 	"errors"
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	"go.uber.org/zap"
 )
@@ -142,6 +146,107 @@ func TestTryRenderReuse_DeliversWithoutRender(t *testing.T) {
 	}
 	if recC.AssetID != "cliprender_asset_c" || recC.DriveFileID != "drive-file-C" {
 		t.Fatalf("C row = asset %q drive %q, want C's own locator", recC.AssetID, recC.DriveFileID)
+	}
+}
+
+func TestTryRenderReuse_SidecarRepublishesCertifiedASS(t *testing.T) {
+	assPath := filepath.Join(t.TempDir(), "certified.ass")
+	assBytes := []byte("[Script Info]\nTitle: certified\n")
+	if err := os.WriteFile(assPath, assBytes, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	assSHA, assSize, err := digest.SHA256File(assPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	reqA := &RenderRequest{SourceAssetID: "asset-reuse"}
+	reqA.Normalize()
+	reqA.Destination.DriveFolderID = "folder-A"
+	reqA.Transcript.Language = "it"
+	reqA.Subtitles = &SubtitlesSpec{Enabled: true, Mode: SubtitlesModeSidecar, StyleID: "montserrat"}
+	reqB := *reqA
+	destB := *reqA.Destination
+	destB.DriveFolderID = "folder-B"
+	reqB.Destination = &destB
+
+	fpA, _ := reqA.Fingerprint()
+	renderFP, _ := reqA.RenderFingerprint()
+	cache := newMemoryRenderCache()
+	if err := cache.Put(context.Background(), &RenderCacheRecord{
+		Fingerprint: fpA, RenderFingerprint: renderFP, InputSHA256: "input-digest-v1",
+		SourceTitle: "Certified Clip", Language: "it", AssetID: "cliprender_asset_a",
+		StorageKey: "renders/a.mp4", ArtifactURL: "https://objectstore/renders/a.mp4",
+		ContentType: "video/mp4", SHA256: strings.Repeat("a", 64), SizeBytes: 2048,
+		DurationSec: 3, Width: 1920, Height: 1080, FPSNum: 24, FPSDen: 1,
+		Backend:  BackendChrononVulkan,
+		Sidecars: []CachedSidecarArtifact{{Kind: "subtitle_ass", Format: "ass", Language: "it", StyleID: "montserrat", SHA256: assSHA, SizeBytes: assSize, LocalPath: assPath}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	pub := &sidecarCapturingPublisher{out: RenderPublishResult{AssetID: "cliprender_asset_b", DriveFileID: "drive-B", DeliveryStatus: "pending", SizeBytes: 2048}}
+	w := &Worker{renderCache: cache, publisher: pub, inputRevisions: fixedInputDigest("input-digest-v1"), log: zap.NewNop()}
+	if _, ok, err := w.tryRenderReuse(context.Background(), &job.Job{ID: "job-B"}, &reqB, "folder-B", time.Now(), func(int, string) {}); err != nil || !ok {
+		t.Fatalf("sidecar render reuse: ok=%v err=%v", ok, err)
+	}
+	if pub.calls != 1 || pub.input.Subtitles == nil {
+		t.Fatalf("publisher calls=%d subtitles=%+v; wanted one publish with ASS", pub.calls, pub.input.Subtitles)
+	}
+	if pub.sidecarSHA != assSHA || pub.sidecarSize != assSize || pub.input.Subtitles.SHA256 != assSHA || pub.input.Subtitles.Mode != SubtitlesModeSidecar {
+		t.Fatalf("reused ASS = %+v, want certified cached artifact", pub.input.Subtitles)
+	}
+	recB, err := cache.Get(context.Background(), reqFingerprintOrEmpty(&reqB))
+	if err != nil || len(recB.Sidecars) != 1 || recB.Sidecars[0].SHA256 != assSHA {
+		t.Fatalf("destination B cache sidecar = %+v, err=%v", recB, err)
+	}
+}
+
+type sidecarCapturingPublisher struct {
+	calls       int
+	input       RenderPublishInput
+	out         RenderPublishResult
+	sidecarSHA  string
+	sidecarSize int64
+	err         error
+}
+
+func (p *sidecarCapturingPublisher) Publish(_ context.Context, input RenderPublishInput) (*RenderPublishResult, error) {
+	p.calls++
+	p.input = input
+	if input.Subtitles != nil {
+		sha, size, err := digest.SHA256File(input.Subtitles.LocalPath)
+		if err != nil {
+			return nil, err
+		}
+		p.sidecarSHA, p.sidecarSize = sha, size
+	}
+	if p.err != nil {
+		return nil, p.err
+	}
+	result := p.out
+	return &result, nil
+}
+
+func TestTryRenderReuse_SidecarFallsBackWhenASSMissing(t *testing.T) {
+	req := &RenderRequest{SourceAssetID: "asset-reuse"}
+	req.Normalize()
+	req.Destination.DriveFolderID = "folder-A"
+	req.Subtitles = &SubtitlesSpec{Enabled: true, Mode: SubtitlesModeSidecar, StyleID: "montserrat"}
+	renderFP, _ := req.RenderFingerprint()
+	fp, _ := req.Fingerprint()
+	cache := newMemoryRenderCache()
+	_ = cache.Put(context.Background(), &RenderCacheRecord{
+		Fingerprint: fp, RenderFingerprint: renderFP, InputSHA256: "digest", SourceTitle: "Clip",
+		Language: DefaultLanguage, AssetID: "cliprender_asset_a", ArtifactURL: "https://objectstore/a.mp4",
+		SHA256: strings.Repeat("a", 64), SizeBytes: 100,
+	})
+	pub := &fakeRenderPublisher{}
+	w := &Worker{renderCache: cache, publisher: pub, inputRevisions: fixedInputDigest("digest"), log: zap.NewNop()}
+	if _, ok, err := w.tryRenderReuse(context.Background(), &job.Job{ID: "job"}, req, "folder-B", time.Now(), func(int, string) {}); err != nil || ok {
+		t.Fatalf("legacy cache without ASS should fall back, ok=%v err=%v", ok, err)
+	}
+	if pub.called != 0 {
+		t.Fatalf("publisher called %d times despite missing cached ASS", pub.called)
 	}
 }
 

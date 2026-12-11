@@ -16,6 +16,8 @@ package instaeditpublishing
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -155,6 +157,23 @@ func (c *Client) PublishYouTube(ctx context.Context, req ports.YouTubeUploadRequ
 	if err != nil {
 		return nil, err
 	}
+	destinationIdentity := canonicalDestinationID(channel)
+	if destinationIdentity == "" {
+		destinationIdentity = strings.TrimSpace(req.DestinationID)
+	}
+	if destinationIdentity == "" && channel != nil {
+		destinationIdentity = strings.TrimSpace(channel.ChannelID)
+	}
+	publishIntentID := strings.TrimSpace(req.IdempotencyKey)
+	if publishIntentID == "" {
+		publishIntentID = strings.TrimSpace(req.PublicationID)
+	}
+	intentKey, err := compositeIdempotencyKey(destinationIdentity, video.SHA256,
+		channel.PlatformAccountID, publishIntentID)
+	if err != nil {
+		return nil, err
+	}
+	req.IdempotencyKey = intentKey
 	asset, err := c.presign(ctx, video)
 	if err != nil {
 		return nil, err
@@ -177,7 +196,7 @@ func (c *Client) PublishYouTube(ctx context.Context, req ports.YouTubeUploadRequ
 	// calls /publish. Keep /publish as a defensive fallback only for an
 	// unexpected draft response.
 	if strings.EqualFold(post.postStatus(), "draft") {
-		if err := c.publishPost(ctx, postID); err != nil {
+		if err := c.publishPost(ctx, postID, req.IdempotencyKey); err != nil {
 			return nil, err
 		}
 	}
@@ -540,12 +559,42 @@ func (c *Client) fetchPostTargets(ctx context.Context, postID int64) ([]postTarg
 	return response.Targets, nil
 }
 
-func (c *Client) publishPost(ctx context.Context, postID int64) error {
+func (c *Client) publishPost(ctx context.Context, postID int64, idempotencyKey string) error {
 	path := fmt.Sprintf("/api/v1/posts/%d/publish", postID)
-	if _, err := c.do(ctx, http.MethodPost, path, nil, ""); err != nil {
+	if _, err := c.do(ctx, http.MethodPost, path, nil, idempotencyKey); err != nil {
 		return fmt.Errorf("publish InstaEdit post %d: %w", postID, err)
 	}
 	return nil
+}
+
+// compositeIdempotencyKey binds a delivery attempt to its semantic identity:
+// destination, bytes, channel and explicit publish intent. A retry keeps the
+// same key; an intentional republish supplies a new intent ID.
+func compositeIdempotencyKey(destinationID, contentSHA256 string, accountID int64, publishIntentID string) (string, error) {
+	destinationID = strings.TrimSpace(destinationID)
+	contentSHA256 = strings.ToLower(strings.TrimSpace(contentSHA256))
+	publishIntentID = strings.TrimSpace(publishIntentID)
+	if destinationID == "" || len(contentSHA256) != 64 || accountID <= 0 || publishIntentID == "" {
+		return "", fmt.Errorf("composite idempotency key requires destination, SHA-256, positive account id, and publish intent")
+	}
+	if _, err := hex.DecodeString(contentSHA256); err != nil {
+		return "", fmt.Errorf("composite idempotency key has invalid content SHA-256: %w", err)
+	}
+	canonical := fmt.Sprintf("v2|%s|%s|%d|%s", destinationID, contentSHA256, accountID, publishIntentID)
+	digest := sha256.Sum256([]byte(canonical))
+	return hex.EncodeToString(digest[:]), nil
+}
+
+func canonicalDestinationID(channel *channelTarget) string {
+	if channel == nil {
+		return ""
+	}
+	for _, candidate := range []string{channel.ExternalDestinationID, channel.VeloxDestinationID, channel.DestinationID} {
+		if candidate = strings.TrimSpace(candidate); candidate != "" {
+			return candidate
+		}
+	}
+	return ""
 }
 
 func (c *Client) waitForTarget(ctx context.Context, targetID int64) (*postTarget, error) {

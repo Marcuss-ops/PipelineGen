@@ -5,9 +5,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"os"
 	"strings"
 	"time"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	"go.uber.org/zap"
@@ -289,17 +292,15 @@ func (w *Worker) tryCachedCompletion(ctx context.Context, j *job.Job, req *Rende
 //
 // Pre-condition failures deliberately fall back to a full render: a cache port
 // without the destination-independent lookup, an uncertified input digest, a
-// changed input revision, sidecar subtitles (the bundle is not in the cache
-// record) and an artifact with no locator to stream from. A PUBLISH failure is
-// different and is returned: the delivery may already be partially committed,
+// changed input revision, an absent or invalid cached ASS sidecar, and an
+// artifact with no locator to stream from. Reuse requires both artifacts to
+// pass their independent digest checks. A PUBLISH failure is returned: the delivery may already be partially committed,
 // so re-rendering would duplicate it.
 func (w *Worker) tryRenderReuse(ctx context.Context, j *job.Job, req *RenderRequest, publishFolderID string, jobStart time.Time, progress func(int, string)) (job.Result, bool, error) {
 	if w.renderCache == nil || w.publisher == nil || req == nil {
 		return nil, false, nil
 	}
-	if req.Subtitles != nil && req.Subtitles.Enabled && req.Subtitles.Mode == SubtitlesModeSidecar {
-		return nil, false, nil
-	}
+	wantsSubtitleSidecar := req.Subtitles != nil && req.Subtitles.Enabled && req.Subtitles.Mode == SubtitlesModeSidecar
 	byRender, ok := w.renderCache.(RenderCacheByRender)
 	if !ok {
 		return nil, false, nil
@@ -314,6 +315,15 @@ func (w *Worker) tryRenderReuse(ctx context.Context, j *job.Job, req *RenderRequ
 	}
 	if rec.ArtifactURL == "" && rec.StorageKey == "" {
 		return nil, false, nil
+	}
+	var reusedSubtitles *SubtitleArtifact
+	if wantsSubtitleSidecar {
+		reusedSubtitles = cachedSubtitleArtifact(req, rec)
+		if reusedSubtitles == nil {
+			// Legacy cache rows have no certified ASS bundle. Rendering falls
+			// through and must rematerialize the sidecar before publication.
+			return nil, false, nil
+		}
 	}
 	// A reused artifact has no fresh render behind it to prove the inputs: the
 	// digest recorded at publish time is the ONLY certification available.
@@ -350,6 +360,10 @@ func (w *Worker) tryRenderReuse(ctx context.Context, j *job.Job, req *RenderRequ
 		outcome.Metrics.BackendSelected = rec.Backend
 	}
 	progress(20, "render already certified; delivering to the requested destination")
+	reusedSidecarTemp := ""
+	if reusedSubtitles != nil {
+		reusedSidecarTemp = reusedSubtitles.LocalPath
+	}
 	publication, pubErr := w.publisher.Publish(ctx, RenderPublishInput{
 		RunID:               j.ID,
 		SourceAssetID:       req.SourceAssetID,
@@ -362,7 +376,11 @@ func (w *Worker) tryRenderReuse(ctx context.Context, j *job.Job, req *RenderRequ
 		ArtifactStorageKey:  rec.StorageKey,
 		ArtifactContentType: rec.ContentType,
 		Transcript:          &TranscriptResult{Language: rec.Language},
+		Subtitles:           reusedSubtitles,
 	})
+	if reusedSidecarTemp != "" {
+		_ = os.Remove(reusedSidecarTemp)
+	}
 	if pubErr != nil {
 		// The artifact may already be committed: re-rendering would duplicate the
 		// delivery. Surface the failure so the job retries the delivery instead.
@@ -373,6 +391,16 @@ func (w *Worker) tryRenderReuse(ctx context.Context, j *job.Job, req *RenderRequ
 	// cache entry, so a later hit for B returns B's locator and a re-delivery to
 	// A cannot touch it.
 	if fp, fpErr := req.Fingerprint(); fpErr == nil {
+		sidecarsForB := append([]CachedSidecarArtifact(nil), rec.Sidecars...)
+		if reusedSubtitles != nil {
+			if _, statErr := os.Stat(reusedSubtitles.LocalPath); statErr == nil {
+				for i := range sidecarsForB {
+					if sidecarsForB[i].Kind == "subtitle_ass" && sidecarsForB[i].StyleID == reusedSubtitles.StyleID {
+						sidecarsForB[i].LocalPath = reusedSubtitles.LocalPath
+					}
+				}
+			}
+		}
 		recB := &RenderCacheRecord{
 			Fingerprint:       fp,
 			RenderFingerprint: renderFP,
@@ -393,6 +421,7 @@ func (w *Worker) tryRenderReuse(ctx context.Context, j *job.Job, req *RenderRequ
 			Backend:           outcome.Backend,
 			DeliveryStatus:    publication.DeliveryStatus,
 			DriveFileID:       publication.DriveFileID,
+			Sidecars:          sidecarsForB,
 		}
 		if putErr := w.renderCache.Put(ctx, recB); putErr != nil {
 			w.log.Warn("clip.render cache put failed for reused delivery",
@@ -441,6 +470,64 @@ func reqFingerprintOrEmpty(req *RenderRequest) string {
 		return ""
 	}
 	return fp
+}
+
+func cachedSubtitleArtifact(req *RenderRequest, rec *RenderCacheRecord) *SubtitleArtifact {
+	if req == nil || req.Subtitles == nil || rec == nil {
+		return nil
+	}
+	wantLanguage := DefaultLanguage
+	if req.Transcript != nil && strings.TrimSpace(req.Transcript.Language) != "" {
+		wantLanguage = strings.TrimSpace(req.Transcript.Language)
+	}
+	wantStyle := strings.TrimSpace(req.Subtitles.StyleID)
+	for _, sidecar := range rec.Sidecars {
+		if sidecar.Kind != "subtitle_ass" || sidecar.Format != "ass" ||
+			!strings.EqualFold(strings.TrimSpace(sidecar.Language), wantLanguage) ||
+			strings.TrimSpace(sidecar.StyleID) != wantStyle ||
+			strings.TrimSpace(sidecar.SHA256) == "" || strings.TrimSpace(sidecar.LocalPath) == "" {
+			continue
+		}
+		info, err := os.Stat(sidecar.LocalPath)
+		if err != nil || !info.Mode().IsRegular() || info.Size() != sidecar.SizeBytes {
+			return nil
+		}
+		sha, size, err := digest.SHA256File(sidecar.LocalPath)
+		if err != nil || size != sidecar.SizeBytes || !strings.EqualFold(sha, sidecar.SHA256) {
+			return nil
+		}
+		source, err := os.Open(sidecar.LocalPath)
+		if err != nil {
+			return nil
+		}
+		temp, err := os.CreateTemp("", "cliprender-cached-subtitle-*.ass")
+		if err != nil {
+			_ = source.Close()
+			return nil
+		}
+		if _, err := io.Copy(temp, source); err != nil {
+			_ = source.Close()
+			_ = temp.Close()
+			_ = os.Remove(temp.Name())
+			return nil
+		}
+		if err := source.Close(); err != nil {
+			_ = temp.Close()
+			_ = os.Remove(temp.Name())
+			return nil
+		}
+		if err := temp.Close(); err != nil {
+			_ = os.Remove(temp.Name())
+			return nil
+		}
+		return &SubtitleArtifact{
+			LocalPath: temp.Name(),
+			SHA256:    strings.ToLower(sidecar.SHA256),
+			Mode:      SubtitlesModeSidecar,
+			StyleID:   sidecar.StyleID,
+		}
+	}
+	return nil
 }
 
 // runSubmitPhase performs the first half of the async boundary: persist the

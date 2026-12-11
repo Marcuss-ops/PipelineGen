@@ -66,6 +66,9 @@ import (
 // the cliprender API unchanged for every caller.
 type RenderCacheRecord = kernelmedia.RenderCacheRecord
 
+// CachedSidecarArtifact is the durable locator of a cached subtitle sidecar.
+type CachedSidecarArtifact = kernelmedia.CachedSidecarArtifact
+
 // RenderCache is the port for the deterministic render cache.
 type RenderCache = kernelmedia.RenderCache
 

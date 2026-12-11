@@ -40,9 +40,15 @@ var _ search.CanonicalIdentityResolver = (*canonicalIdentityAdapter)(nil)
 // identity and is never assigned a fabricated AssetID.
 func NewCanonicalIdentityResolver(mediaDB, legacyDB *sql.DB) search.CanonicalIdentityResolver {
 	if mediaDB != nil {
-		if inner, err := pgmedia.NewPostgresCanonicalIdentityResolver(mediaDB); err == nil {
-			return &canonicalIdentityAdapter{inner: inner}
+		inner, err := pgmedia.NewPostgresCanonicalIdentityResolver(mediaDB)
+		if err != nil {
+			// A configured media SSOT that cannot be wired must never silently
+			// switch identity authority to SQLite. Fail closed; the SQLite path
+			// below is retained only for the explicit media-disabled mode until
+			// production orphan checks authorize its retirement.
+			return search.NewNoopCanonicalIdentityResolver()
 		}
+		return &canonicalIdentityAdapter{inner: inner}
 	}
 	if legacyDB == nil {
 		return search.NewNoopCanonicalIdentityResolver()

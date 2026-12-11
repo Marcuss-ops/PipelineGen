@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"os"
+	"strings"
 	"time"
 
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
@@ -65,7 +67,7 @@ func (w *Worker) completeRendered(
 	w.logRenderCompletion(j, resultJob, req, publication, outcome, totalMS, renderMS)
 	// Populate deterministic cache for future identical POSTs. Best-effort:
 	// a cache put failure must never fail the render that already succeeded.
-	w.cacheCompletedRender(ctx, req, prepared, outcome, publication)
+	w.cacheCompletedRender(ctx, req, prepared, subtitleArtifact, outcome, publication)
 	// Chronon phase projection from the raw `*.timing.json` sidecar the render
 	// outcome references. Best-effort by construction — metrics must never fail
 	// the render they measure — and the ONLY place those bytes are fetched and
@@ -281,7 +283,7 @@ func (w *Worker) logRenderCompletion(j, resultJob *job.Job, req *RenderRequest, 
 	)
 }
 
-func (w *Worker) cacheCompletedRender(ctx context.Context, req *RenderRequest, prepared *Prepared, outcome *RenderOutcome, publication *RenderPublishResult) {
+func (w *Worker) cacheCompletedRender(ctx context.Context, req *RenderRequest, prepared *Prepared, subtitles *SubtitleArtifact, outcome *RenderOutcome, publication *RenderPublishResult) {
 	if w.renderCache == nil || req == nil {
 		return
 	}
@@ -313,6 +315,16 @@ func (w *Worker) cacheCompletedRender(ctx context.Context, req *RenderRequest, p
 		Backend:           outcome.Backend,
 		DeliveryStatus:    publicationDeliveryStatus(publication),
 		DriveFileID:       publication.DriveFileID,
+	}
+	if subtitles != nil && subtitles.Mode == SubtitlesModeSidecar && subtitles.DriveFileID == "" &&
+		strings.TrimSpace(subtitles.LocalPath) != "" && strings.TrimSpace(subtitles.SHA256) != "" {
+		if info, statErr := os.Stat(subtitles.LocalPath); statErr == nil && info.Mode().IsRegular() && info.Size() > 0 {
+			rec.Sidecars = []CachedSidecarArtifact{{
+				Kind: "subtitle_ass", Format: "ass", Language: preparedLanguage(prepared),
+				StyleID: subtitles.StyleID, SHA256: strings.ToLower(subtitles.SHA256),
+				SizeBytes: info.Size(), LocalPath: subtitles.LocalPath,
+			}}
+		}
 	}
 	if err := w.renderCache.Put(ctx, rec); err != nil {
 		w.log.Warn("clip.render cache put failed",

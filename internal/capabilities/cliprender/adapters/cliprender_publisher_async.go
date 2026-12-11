@@ -240,6 +240,10 @@ func (p *ClipRenderPublisher) stageAsyncSubtitle(in cliprender.RenderPublishInpu
 	if err != nil {
 		return nil, fmt.Errorf("clip.render publisher: stage subtitle sidecar: %w", err)
 	}
+	// The worker's cache writer runs after Publish returns. Replace the
+	// ephemeral workspace path with the verified durable staged path so a
+	// destination-independent reuse can republish the exact ASS bundle.
+	in.Subtitles.LocalPath = staged
 	language := "und"
 	textHash := ""
 	if in.Transcript != nil {
