@@ -229,17 +229,6 @@ func SubtitlePresetStyle(id string) (VideoVisualStyleSpec, bool) {
 	return presetStyle(preset), true
 }
 
-// CanonicalSubtitlePresets returns a copy of the generation-time preset
-// table, keyed by canonical id. Request-local presets still layer on top;
-// this is the SHIPPED table.
-func CanonicalSubtitlePresets() map[string]VideoVisualStyleSpec {
-	out := make(map[string]VideoVisualStyleSpec, len(subtitlePresetRegistry))
-	for _, preset := range subtitlePresetRegistry {
-		out[preset.ID] = presetStyle(preset)
-	}
-	return out
-}
-
 // presetStyle projects a registry entry onto the generation-time text-layer
 // style. Stroke/Shadow/Background pointers are copied so a caller cannot
 // mutate the registry.

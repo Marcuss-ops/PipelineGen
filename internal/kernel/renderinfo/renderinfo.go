@@ -89,12 +89,3 @@ type Identity struct {
 	LoweringVersion string `json:"lowering_version"`
 }
 
-// Current returns the identity of the running renderer binding.
-func Current() Identity {
-	return Identity{
-		Epoch:           Epoch(),
-		BuildSHA256:     BuildSHA256(),
-		ABIVersion:      ABIVersion,
-		LoweringVersion: LoweringVersion,
-	}
-}

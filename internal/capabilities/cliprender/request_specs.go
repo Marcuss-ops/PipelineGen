@@ -46,9 +46,6 @@ type BackgroundSpec struct {
 	present map[string]bool
 }
 
-func (b *BackgroundSpec) keyPresent(key string) bool {
-	return b != nil && b.present[key]
-}
 
 // UnmarshalJSON records key presence and keeps the strict-decoding gate
 // inside the block (the outer DisallowUnknownFields no longer reaches a type
@@ -206,9 +203,6 @@ type SubtitlesSpec struct {
 	present map[string]bool
 }
 
-func (s *SubtitlesSpec) keyPresent(key string) bool {
-	return s != nil && s.present[key]
-}
 
 func (s *SubtitlesSpec) UnmarshalJSON(data []byte) error {
 	present, err := strictObjectKeys(data, "enabled", "mode", "style_id", "style")
@@ -257,9 +251,6 @@ type OutputSpec struct {
 	present map[string]bool
 }
 
-func (o *OutputSpec) keyPresent(key string) bool {
-	return o != nil && o.present[key]
-}
 
 func (o *OutputSpec) UnmarshalJSON(data []byte) error {
 	present, err := strictObjectKeys(data, "contract", "width", "height", "fps_num", "fps_den", "foreground_scale_percent", "source_frame", "effects", "grid")

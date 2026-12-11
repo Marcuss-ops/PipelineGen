@@ -109,7 +109,7 @@ func TestCanonicalLongformTemplate(t *testing.T) {
 		t.Fatalf("canonical payload does not lint: %v", findings)
 	}
 	item := env.Items[0]
-	estimate := scriptgen.EstimateRequestDuration(item.ScriptParams, item.Intro, item.Outro, item.Output.TTSRate)
+	estimate := scriptgen.EstimateRequestDurationForLanguage(item.ScriptParams, item.Intro, item.Outro, item.Output.TTSRate, "")
 	if estimate.EstimatedMS < item.ScriptParams.MinDurationMS || estimate.EstimatedMS > item.ScriptParams.MaxDurationMS {
 		t.Fatalf("estimate %dms is outside %d..%dms", estimate.EstimatedMS, item.ScriptParams.MinDurationMS, item.ScriptParams.MaxDurationMS)
 	}

@@ -21,7 +21,7 @@ func minuteSpec(wordsPerSegment int, segments int, minMS, maxMS int64) scriptpkg
 // duration_ms. 5,400 words at 150 wpm is 36 minutes.
 func TestEstimateRequestDurationUsesSpeechRate(t *testing.T) {
 	spec := minuteSpec(900, 6, 35*60_000, 50*60_000)
-	estimate := EstimateRequestDuration(spec, nil, nil, "")
+	estimate := EstimateRequestDurationForLanguage(spec, nil, nil, "", "")
 	if got := estimate.EstimatedMS / 60_000; got != 36 {
 		t.Fatalf("estimate = %d minutes, want 36", got)
 	}
@@ -31,7 +31,7 @@ func TestEstimateRequestDurationUsesSpeechRate(t *testing.T) {
 
 	// +10% speech rate shortens the same text to ~32.7 minutes, below the
 	// declared floor: the contract must catch the delivery risk at ingress.
-	fast := EstimateRequestDuration(spec, nil, nil, "+10%")
+	fast := EstimateRequestDurationForLanguage(spec, nil, nil, "+10%", "")
 	if fast.WithinRange() {
 		t.Fatalf("estimate at +10%% = %dms must fall below the 35-minute floor", fast.EstimatedMS)
 	}
@@ -45,7 +45,7 @@ func TestEstimateRequestDurationIgnoresNarratedEditorialWindow(t *testing.T) {
 		{ID: "contesto-01", DurationMS: 80_000, TargetWords: 25},
 		{ID: "epilogo-01", DurationMS: 60_000, TargetWords: 150},
 	}}
-	estimate := EstimateRequestDuration(spec, nil, nil, "")
+	estimate := EstimateRequestDurationForLanguage(spec, nil, nil, "", "")
 	// 25 + 150 words at 150 wpm = 70 s, not the 140 s of planned windows.
 	if estimate.EstimatedMS != 70_000 {
 		t.Fatalf("estimate = %dms, want 70,000 from words rather than the 140,000ms of windows", estimate.EstimatedMS)
@@ -65,7 +65,7 @@ func TestEstimateRequestDurationCountsFixedWindows(t *testing.T) {
 			{ID: "narration", TargetWords: 150}, // 60s at 150 wpm
 		},
 	}
-	estimate := EstimateRequestDuration(spec, nil, nil, "")
+	estimate := EstimateRequestDurationForLanguage(spec, nil, nil, "", "")
 	if estimate.EstimatedMS != 105_000 {
 		t.Fatalf("estimate = %dms, want 45,000 + 60,000", estimate.EstimatedMS)
 	}
@@ -88,7 +88,7 @@ func TestEstimateRequestDurationUsesVerbatimText(t *testing.T) {
 			{ID: "verbatim", SourceText: long}, // 300 words = 120s
 		},
 	}
-	estimate := EstimateRequestDuration(spec, nil, nil, "")
+	estimate := EstimateRequestDurationForLanguage(spec, nil, nil, "", "")
 	if estimate.EstimatedMS != 120_000 {
 		t.Fatalf("estimate = %dms, want 120,000", estimate.EstimatedMS)
 	}

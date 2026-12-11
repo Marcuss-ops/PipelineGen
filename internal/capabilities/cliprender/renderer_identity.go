@@ -24,13 +24,9 @@ func SetRendererBuildSHA256(sha string) (previous string, err error) {
 	return renderinfo.SetBuildSHA256(sha)
 }
 
-// RendererBuildSHA256 returns the configured build digest ("" when unset).
-func RendererBuildSHA256() string { return renderinfo.BuildSHA256() }
 
 // RendererEpoch is the renderer identity used by the fingerprint. Unset build
 // digest → the lowering version (historical digest, no cache churn); set build
 // digest → lowering + ABI + binary digest (an upgrade is a new identity).
 func RendererEpoch() string { return renderinfo.Epoch() }
 
-// CurrentRendererIdentity is the health projection of the same facts.
-func CurrentRendererIdentity() renderinfo.Identity { return renderinfo.Current() }

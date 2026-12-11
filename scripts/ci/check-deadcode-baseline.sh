@@ -94,9 +94,11 @@ if [[ ! -f "$BASELINE" ]]; then
 	exit 2
 fi
 
-# comm works on sorted input; the baseline is stored sorted with LC_ALL=C.
-NEW="$(comm -13 "$BASELINE" "$CURRENT")"
-GONE="$(comm -23 "$BASELINE" "$CURRENT")"
+# comm works on sorted input; the baseline and $CURRENT are sorted with
+# LC_ALL=C, so comm must read them with the SAME collation. Without this the
+# gate fails with "comm: file 1 is not in sorted order" in any UTF-8 locale.
+NEW="$(LC_ALL=C comm -13 "$BASELINE" "$CURRENT")"
+GONE="$(LC_ALL=C comm -23 "$BASELINE" "$CURRENT")"
 
 if [[ -n "$NEW" ]]; then
 	echo "❌ dead-code regression: new unreachable production function(s)" >&2

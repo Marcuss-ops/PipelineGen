@@ -62,25 +62,6 @@ func Verdict(saved *asset.Asset) string {
 	return ""
 }
 
-// Prefer reports whether candidate should replace prior for the same Drive id,
-// independently of repository row order.
-func Prefer(candidate, prior *asset.Asset) bool {
-	if candidate == nil {
-		return false
-	}
-	if prior == nil {
-		return true
-	}
-	candidateCanonical := strings.TrimSpace(candidate.ID) == strings.TrimSpace(candidate.DriveFileID())
-	priorCanonical := strings.TrimSpace(prior.ID) == strings.TrimSpace(prior.DriveFileID())
-	if candidateCanonical != priorCanonical {
-		return candidateCanonical
-	}
-	candidateCertified := Verdict(candidate) == ""
-	priorCertified := Verdict(prior) == ""
-	return candidateCertified && !priorCertified
-}
-
 // SelectCanonicalByDriveID groups the rows by Drive id and applies the SAME
 // fail-closed selector as the single-reference callers. A group whose
 // surviving rows disagree on content identity is returned as Conflict so the

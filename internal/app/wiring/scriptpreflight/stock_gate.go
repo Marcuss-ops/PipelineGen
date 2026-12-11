@@ -259,13 +259,6 @@ func (g scriptStockFoldersGate) PreflightStockPool(ctx context.Context, folderID
 	return fact, true, nil
 }
 
-// preferStockPoolAsset delegates to the shared selector: the prewarm uses the
-// same rule, so the preflight and the speculative download cannot choose two
-// different rows for one Drive id.
-func preferStockPoolAsset(candidate, prior *asset.Asset) bool {
-	return stockpool.Prefer(candidate, prior)
-}
-
 // listPoolFolder prefers the recursive listing so the validated set matches
 // what the Master can expand, including subfolders.
 func (g scriptStockFoldersGate) listPoolFolder(ctx context.Context, folderID string) ([]drive.DriveFileInfo, error) {

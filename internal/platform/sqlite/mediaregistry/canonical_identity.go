@@ -1,13 +1,11 @@
 // Package mediaregistry — canonical_identity.go: SQLite adapter for the
-// canonical identity resolver + expand/backfill/cutover tooling.
+// expand/backfill/cutover tooling.
 //
-// ResolveSource / ResolveContent read durable registry facts
-// (media_asset_sources, media_assets.content_sha256) — never the AssetID
-// prefix. The classification rule is shared with the PostgreSQL media adapter
-// (capregistry.ResolveSourceObservations / ResolveContentObservations), so the
-// two stores cannot disagree about identity. Backfill reconstructs media_asset_sources rows from the canonical
-// media_assets columns (source_video_id for youtube, drive_file_id for
-// drive) and reports the fail-closed UNKNOWN set instead of guessing.
+// The runtime resolve half (ResolveSource / ResolveContent / AuditIdentity) was
+// the SQLite identity fallback retired in ticket 21: PostgreSQL is the single
+// runtime authority. Backfill reconstructs media_asset_sources rows from the
+// canonical media_assets columns (source_video_id for youtube, drive_file_id
+// for drive) and reports the fail-closed UNKNOWN set instead of guessing.
 package mediaregistry
 
 import (
@@ -25,7 +23,9 @@ import (
 )
 
 // CanonicalIdentityResolver is the SQLite implementation of
-// capregistry.CanonicalIdentityResolver + capregistry.CanonicalIdentityBackfiller.
+// capregistry.CanonicalIdentityBackfiller. The resolve/audit half was the
+// runtime fallback retired with ticket 21:
+// only the administrative backfill still consumes this type.
 type CanonicalIdentityResolver struct {
 	db *sql.DB
 }
@@ -38,82 +38,7 @@ func NewCanonicalIdentityResolver(db *sql.DB) (*CanonicalIdentityResolver, error
 	return &CanonicalIdentityResolver{db: db}, nil
 }
 
-var (
-	_ capregistry.CanonicalIdentityResolver   = (*CanonicalIdentityResolver)(nil)
-	_ capregistry.CanonicalIdentityBackfiller = (*CanonicalIdentityResolver)(nil)
-)
-
-// ResolveSource resolves (sourceType, sourceRef) to the canonical asset.
-//
-// This adapter owns ONLY the SQLite SELECT and its scan errors: the
-// classification (not found, ambiguity, which row wins) lives in
-// capregistry.ResolveSourceObservations, the single implementation shared with
-// the PostgreSQL media adapter.
-func (r *CanonicalIdentityResolver) ResolveSource(ctx context.Context, sourceType, sourceRef string) (capregistry.CanonicalIdentity, error) {
-	if r == nil || r.db == nil {
-		return capregistry.CanonicalIdentity{}, ErrNotWired
-	}
-	sourceType, sourceRef, err := capregistry.NormalizeSourceQuery(sourceType, sourceRef)
-	if err != nil {
-		return capregistry.CanonicalIdentity{}, err
-	}
-
-	rows, err := r.db.QueryContext(ctx, `
-		SELECT asset_id, content_sha256 FROM media_asset_sources
-		WHERE source_type = ? AND source_uri = ?
-		ORDER BY is_primary DESC, discovered_at ASC`, sourceType, sourceRef)
-	if err != nil {
-		return capregistry.CanonicalIdentity{}, fmt.Errorf("canonical identity resolver: resolve source (%s, %s): %w", sourceType, sourceRef, err)
-	}
-	defer func() { _ = rows.Close() }()
-
-	observations := make([]capregistry.SourceObservation, 0, 4)
-	for rows.Next() {
-		var observation capregistry.SourceObservation
-		if err := rows.Scan(&observation.AssetID, &observation.ContentSHA256); err != nil {
-			return capregistry.CanonicalIdentity{}, fmt.Errorf("canonical identity resolver: scan source: %w", err)
-		}
-		observations = append(observations, observation)
-	}
-	if err := rows.Err(); err != nil {
-		return capregistry.CanonicalIdentity{}, fmt.Errorf("canonical identity resolver: iterate sources: %w", err)
-	}
-	return capregistry.ResolveSourceObservations(sourceType, sourceRef, observations)
-}
-
-// ResolveContent resolves contentSHA256 to its canonical identity. The
-// multi-provenance rule (several assets → AssetID empty) is the shared one in
-// capregistry.ResolveContentObservations.
-func (r *CanonicalIdentityResolver) ResolveContent(ctx context.Context, contentSHA256 string) (capregistry.CanonicalIdentity, error) {
-	if r == nil || r.db == nil {
-		return capregistry.CanonicalIdentity{}, ErrNotWired
-	}
-	contentSHA256, err := capregistry.NormalizeContentQuery(contentSHA256)
-	if err != nil {
-		return capregistry.CanonicalIdentity{}, err
-	}
-
-	rows, err := r.db.QueryContext(ctx, `
-		SELECT id FROM media_assets
-		WHERE content_sha256 = ? AND content_sha256 != ''`, contentSHA256)
-	if err != nil {
-		return capregistry.CanonicalIdentity{}, fmt.Errorf("canonical identity resolver: resolve content %q: %w", contentSHA256, err)
-	}
-	defer func() { _ = rows.Close() }()
-
-	var assetIDs []string
-	for rows.Next() {
-		var assetID string
-		if err := rows.Scan(&assetID); err != nil {
-			return capregistry.CanonicalIdentity{}, fmt.Errorf("canonical identity resolver: scan content: %w", err)
-		}
-		assetIDs = append(assetIDs, assetID)
-	}
-	if err := rows.Err(); err != nil {
-		return capregistry.CanonicalIdentity{}, fmt.Errorf("canonical identity resolver: iterate content: %w", err)
-	}
-	return capregistry.ResolveContentObservations(contentSHA256, assetIDs)
-}
+var _ capregistry.CanonicalIdentityBackfiller = (*CanonicalIdentityResolver)(nil)
 
 // Backfill reconstructs media_asset_sources rows from the canonical
 // media_assets columns and returns the expand/backfill/cutover report.

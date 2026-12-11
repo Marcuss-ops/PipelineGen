@@ -200,15 +200,6 @@ func WithBackgroundPriority(ctx context.Context) context.Context {
 	return context.WithValue(ctx, priorityContextKey{}, PriorityBackground)
 }
 
-// WithForegroundPriority is the explicit override for a foreground lane that
-// inherited a background context (for example a request resumed by an
-// operator).
-func WithForegroundPriority(ctx context.Context) context.Context {
-	if ctx == nil {
-		return context.Background()
-	}
-	return context.WithValue(ctx, priorityContextKey{}, PriorityForeground)
-}
 
 func requestPriority(ctx context.Context) RequestPriority {
 	if ctx == nil {

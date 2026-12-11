@@ -16,7 +16,7 @@
 - `src/render_graph/nodes/text_run/text_run_draw.cpp` (righe 83–233)
 - `src/render_graph/nodes/effect_stack_node.cpp` (righe 284–453) & `effect_stack_node_native_color.cpp` (righe 497–620)
 - `src/backends/vulkan/shaders/pixel_program_pointwise.comp` (righe 1–137) & `pixel_program_pointwise_encoder.hpp`  
-**Stato:** `CHIUSO-CODICE` per la voce #27 — Fase 1 (riuso surface CUDA) è committata in `ffcf09455` (10 file) e il test sidecar `A5 sidecar: the job section key set is frozen` passa (23/23 asserzioni). La misura 1080p citata (120→60 conversioni, 60 riusi, `render_ms` -2,2%) era stata rilevata sul working tree pre-commit: vanno rifatti run di misura e parità visiva sul commit. Fase 2 quick-fix (allocazione `horizontal` lazy) e Fase 3.1 (chiave rounded prima del lavoro CPU) restano **non committate** (3 file dirty); shared memory box blur, quarter-res/Kawase, cache layer statiche, fusione pointwise e misura su un `clip.render` di produzione restano aperti.
+**Stato:** voce #27 `CHIUSO-CODICE`, voce #28 `CHIUSO-DECISIONE` (WONTFIX documentato, §10), voce #29 `PARZIALE`. Fase 1 (riuso surface CUDA) è committata in `ffcf09455` (10 file) e il test sidecar `A5 sidecar: the job section key set is frozen` passa (23/23 asserzioni). La misura 1080p citata (120→60 conversioni, 60 riusi, `render_ms` -2,2%) era stata rilevata sul working tree pre-commit: vanno rifatti run di misura e parità visiva sul commit. Fase 2 quick-fix (allocazione `horizontal` lazy) e Fase 3.1 (chiave rounded prima del lavoro CPU) restano **non committate** (3 file dirty); shared memory box blur, quarter-res/Kawase, cache layer statiche, fusione pointwise e misura su un `clip.render` di produzione restano aperti.
 
 ---
 
@@ -263,4 +263,27 @@ Lettura misurata:
 
 ## 9. Nota di stato precedente (superata)
 
+
 Una verifica precedente aveva rilevato due fix (allocazione `horizontal` lazy e chiave rounded prima del crop) solo come WIP non committato di un'altra sessione. Questa sessione li ha reimplementati e verificati insieme al riuso della surface CUDA; lo stato valido è la sezione 8.
+
+---
+
+## 10. Decisione di chiusura voce #28 — quarter-res/Kawase: WONTFIX (2026-12-11)
+
+La voce #28 ammetteva due esiti: implementare quarter-res/Kawase con parità visiva, oppure un **WONTFIX documentato**. I numeri misurati scelgono il secondo.
+
+**Misura (piano 1920×1080, 60 frame, blur gaussiano radius 28 sul plate full-canvas, §8):**
+
+| Voce | Valore |
+|---|---:|
+| passi blur | 4 per frame |
+| costo blur medio | 0,131 ms/passo → **0,525 ms/frame** |
+| frame medio | 20,61 ms (reuse ON) |
+| quota blur sul frame | **~2,5%** |
+| risparmio teorico quarter-res (−75% pixel sul blur) | ~0,39 ms/frame (~1,9%) |
+
+**Decisione:** quarter-res e piramide Kawase **non vengono implementati**. Il guadagno massimo misurabile è sotto il 2% del frame time, mentre il percorso richiede un secondo ramo di rendering con parità visiva da certificare su sfondi in movimento (rischio di banding/aliasing) e un nuovo kill-switch: costo e rischio superano il beneficio.
+
+**Condizioni per riaprire (una sola):** una misura su un `clip.render` di produzione reale in cui il blur superi il **5% del frame time** (soglia già usata in §4 Fase 3/4 per decidere gli altri lavori GPU). Fino ad allora il percorso half-res resta l'unico blur ridotto, attivo di default (`blur_half_res.hpp`: `CHRONON3D_BLUR_HALF_RES` default ON, ammissione `radius >= 8`, full-frame, origine zero). Nel codice non esiste alcun ramo quarter-res: la voce #28 non lascia lavoro a metà.
+
+**Cosa resta aperto (voce #29, non #28):** `NodeCache` GPU per sotto-alberi statici, cache layer statiche (`DropShadow` su card, sottotitoli in hold), maschera SDF vs coverage cachata e fusione `pixel_program_pointwise` restano subordinati ai timing per-pass su un `clip.render` di produzione; la misura sintetica attuale non li giustifica.

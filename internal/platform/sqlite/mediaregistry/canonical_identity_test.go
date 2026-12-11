@@ -3,7 +3,6 @@ package mediaregistry
 import (
 	"context"
 	"database/sql"
-	"errors"
 	"strings"
 	"testing"
 
@@ -61,48 +60,6 @@ func newCanonicalIdentityResolver(t *testing.T) (*CanonicalIdentityResolver, *sq
 	return resolver, db
 }
 
-func seedSource(t *testing.T, db *sql.DB, assetID, sourceType, sourceRef, contentSHA string) {
-	t.Helper()
-	sourceID := legacyAssetSourceID(assetID, sourceType, sourceRef, "")
-	if _, err := db.Exec(`INSERT INTO media_asset_sources (source_id, asset_id, content_sha256, source_type, source_uri, source_version, discovered_at, is_primary)
-		VALUES (?, ?, ?, ?, ?, '', '2026-08-14T00:00:00Z', 1)`,
-		sourceID, assetID, contentSHA, sourceType, sourceRef); err != nil {
-		t.Fatalf("seed source: %v", err)
-	}
-}
-
-func TestResolveSource_Found(t *testing.T) {
-	r, db := newCanonicalIdentityResolver(t)
-	seedSource(t, db, "asset-a", "youtube", "dQw4w9", "sha256:bytes")
-
-	got, err := r.ResolveSource(context.Background(), "youtube", "dQw4w9")
-	if err != nil {
-		t.Fatalf("ResolveSource: %v", err)
-	}
-	if got.AssetID != "asset-a" || got.SourceType != "youtube" || got.SourceRef != "dQw4w9" || got.ContentSHA256 != "sha256:bytes" {
-		t.Fatalf("unexpected identity: %+v", got)
-	}
-}
-
-func TestResolveSource_NotFound(t *testing.T) {
-	r, _ := newCanonicalIdentityResolver(t)
-	_, err := r.ResolveSource(context.Background(), "youtube", "missing")
-	if !errors.Is(err, capregistry.ErrCanonicalIdentityNotFound) {
-		t.Fatalf("err = %v, want ErrCanonicalIdentityNotFound", err)
-	}
-}
-
-func TestResolveSource_Ambiguous(t *testing.T) {
-	r, db := newCanonicalIdentityResolver(t)
-	seedSource(t, db, "asset-a", "youtube", "dQw4w9", "")
-	seedSource(t, db, "asset-b", "youtube", "dQw4w9", "")
-
-	_, err := r.ResolveSource(context.Background(), "youtube", "dQw4w9")
-	if !errors.Is(err, capregistry.ErrCanonicalIdentityAmbiguous) {
-		t.Fatalf("err = %v, want ErrCanonicalIdentityAmbiguous", err)
-	}
-}
-
 func TestCanonicalSourceID_DoesNotDependOnAssetID(t *testing.T) {
 	a := capregistry.DeriveCanonicalSourceID("youtube", "dQw4w9", "")
 	b := capregistry.DeriveCanonicalSourceID("youtube", "dQw4w9", "")
@@ -111,45 +68,6 @@ func TestCanonicalSourceID_DoesNotDependOnAssetID(t *testing.T) {
 	}
 	if a == legacyAssetSourceID("asset-a", "youtube", "dQw4w9", "") {
 		t.Fatal("canonical source id must not silently retain the legacy asset-dependent format")
-	}
-}
-
-func TestResolveContent_SingleAsset(t *testing.T) {
-	r, db := newCanonicalIdentityResolver(t)
-	if _, err := db.Exec(`INSERT INTO media_assets (id, source, media_type, content_sha256) VALUES ('asset-a', 'youtube', 'video', 'sha256:bytes')`); err != nil {
-		t.Fatalf("seed asset: %v", err)
-	}
-
-	got, err := r.ResolveContent(context.Background(), "sha256:bytes")
-	if err != nil {
-		t.Fatalf("ResolveContent: %v", err)
-	}
-	if got.AssetID != "asset-a" || got.ContentSHA256 != "sha256:bytes" {
-		t.Fatalf("unexpected identity: %+v", got)
-	}
-}
-
-func TestResolveContent_MultiProvenance(t *testing.T) {
-	r, db := newCanonicalIdentityResolver(t)
-	for _, id := range []string{"asset-a", "asset-b", "asset-c"} {
-		if _, err := db.Exec(`INSERT INTO media_assets (id, source, media_type, content_sha256) VALUES (?, 'youtube', 'video', 'sha256:bytes')`, id); err != nil {
-			t.Fatalf("seed asset: %v", err)
-		}
-	}
-	got, err := r.ResolveContent(context.Background(), "sha256:bytes")
-	if err != nil {
-		t.Fatalf("ResolveContent: %v", err)
-	}
-	if got.AssetID != "" {
-		t.Fatalf("multi-provenance content must leave AssetID empty, got %q", got.AssetID)
-	}
-}
-
-func TestResolveContent_NotFound(t *testing.T) {
-	r, _ := newCanonicalIdentityResolver(t)
-	_, err := r.ResolveContent(context.Background(), "sha256:missing")
-	if !errors.Is(err, capregistry.ErrCanonicalIdentityNotFound) {
-		t.Fatalf("err = %v, want ErrCanonicalIdentityNotFound", err)
 	}
 }
 

@@ -33,14 +33,6 @@ type DurationEstimate struct {
 	UnknownSegments int
 }
 
-// EstimateRequestDuration estimates the final timeline of a request.
-//
-// ttsRate accepts the payload's percentage form ("+5%", "-10%"); an
-// unparseable or absent rate keeps the canonical 150 wpm.
-func EstimateRequestDuration(spec scriptpkg.ScriptSpec, intro, outro *scriptpkg.FixedSection, ttsRate string) DurationEstimate {
-	return EstimateRequestDurationForLanguage(spec, intro, outro, ttsRate, "")
-}
-
 // EstimateRequestDurationForLanguage is the calibrated form: the base rate
 // comes from the measured language profile (speech_profiles.json) and is then
 // scaled by the payload's tts_rate, which accepts both "+10%" and "1.1x".

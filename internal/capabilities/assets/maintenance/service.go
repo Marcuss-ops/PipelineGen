@@ -156,28 +156,6 @@ func (s *Service) SetForegroundPressureReader(reader ForegroundPressureReader) {
 	s.foreground = reader
 }
 
-// SetDiskFreeReader overrides the free-space probe (tests / non-Linux hosts).
-func (s *Service) SetDiskFreeReader(fn func() (int64, error)) {
-	if s == nil {
-		return
-	}
-	s.diskFree = fn
-}
-
-// SetMaintenanceDeferral overrides the anti-starvation window and the delay
-// requested on each deferral. Zero keeps the defaults.
-func (s *Service) SetMaintenanceDeferral(maxDeferral, delay time.Duration) {
-	if s == nil {
-		return
-	}
-	if maxDeferral > 0 {
-		s.maxDeferral = maxDeferral
-	}
-	if delay > 0 {
-		s.deferralDelay = delay
-	}
-}
-
 func defaultDiskFreeBytes() (int64, error) {
 	var stat syscall.Statfs_t
 	if err := syscall.Statfs("/", &stat); err != nil {

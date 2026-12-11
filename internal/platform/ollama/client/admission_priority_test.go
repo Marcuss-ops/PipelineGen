@@ -117,9 +117,6 @@ func TestAdmissionPriorityContextDefaultIsForeground(t *testing.T) {
 	if got := requestPriority(WithBackgroundPriority(context.Background())); got != PriorityBackground {
 		t.Fatalf("background context priority = %v, want background", got)
 	}
-	if got := requestPriority(WithForegroundPriority(WithBackgroundPriority(context.Background()))); got != PriorityForeground {
-		t.Fatalf("foreground override priority = %v, want foreground", got)
-	}
 }
 
 func TestAdmissionCancelledForegroundDoesNotBlockBackground(t *testing.T) {

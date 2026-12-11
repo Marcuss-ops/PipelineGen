@@ -37,7 +37,7 @@ func TestContrattiValidazionePayloadHonoursNewContracts(t *testing.T) {
 	spec := item.ScriptParams
 
 	// Ticket 07: the declared range must contain the estimator's own result.
-	estimate := EstimateRequestDuration(spec, item.Intro, item.Outro, item.Output.TTSRate)
+	estimate := EstimateRequestDurationForLanguage(spec, item.Intro, item.Outro, item.Output.TTSRate, "")
 	if spec.MinDurationMS <= 0 || spec.MaxDurationMS <= 0 {
 		t.Fatalf("duration contract missing: min=%d max=%d", spec.MinDurationMS, spec.MaxDurationMS)
 	}
