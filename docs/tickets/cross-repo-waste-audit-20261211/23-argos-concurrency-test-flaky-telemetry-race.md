@@ -85,14 +85,24 @@ go test -race -count=5 ./internal/capabilities/translation/ \
 # ok  .../translation  19.207s
 ```
 
-`make verify-main` viene rilanciato dopo il commit; l'esito va registrato qui.
+```
+$ make verify-main
+✅ Architecture verification passed
+verify-clean-build: OK (tracked archive builds)
+batch verify: 1 ledger(s) OK
+✅ verify-main passed
+EXIT=0
+```
+
+Eseguito su un clone pulito al commit `44e894a64` (che contiene il fix
+`5ee1cf06e`).
 
 ## 5. Criteri di accettazione
 
 - [x] La telemetria è scritta prima della risposta HTTP.
 - [x] Il decremento di `_inflight` resta nel `finally`.
 - [x] 20 esecuzioni normali + 5 con `-race` verdi.
-- [ ] `make verify-main` verde su un albero pulito (da allegare dopo il commit).
+- [x] `make verify-main` verde su un albero pulito (`44e894a64`, `EXIT=0`).
 
 ## 6. Cosa NON fare
 
