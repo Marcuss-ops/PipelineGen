@@ -16,7 +16,7 @@
 - `ChrononMotion3D/include/chrononmotion/motion/RigBaking.hpp` (righe 79–99)
 - `ChrononMotion3D/src/chrononmotion/motion/RigProgram.cpp` (righe 50–99, 232–234, 292–320)
 - `ChrononMotion3D/tools/rigged_glb_to_renderplan.cpp` (righe 716–836, 1144–1148, 1230)  
-**Stato:** `APERTO`
+**Stato:** `PARZIALE` — `ChrononMotion3D a5cd70d` (pushato) elimina deep-copy e doppio hash ma non introduce il fingerprint pre-bake; `ChrononPlugin 1458d17` (pushato) rende la tile cache persistente default-on (512 MiB LRU); `SettledStoryKey`/`cached_territory_mask` restano assenti.
 
 ---
 
@@ -149,8 +149,8 @@ ctest --preset release-fast --output-on-failure -R "motion_rig"
 ## 6. Criteri di accettazione
 
 - [ ] `ChrononPlugin`: sui frame stabilizzati (`story_progress == 1.0`, camera ferma), `flood_fill`/`wipe`/`extrusion`/`named_place`/`tactical` statico eseguono `territory_mask`+`Canny`+`GaussianBlur` **1 volta**, non su tutti i frame; output pixel-identico al riferimento.
-- [ ] `ChrononPlugin`: cache tile/plate persistente attiva con budget LRU e chiave indipendente da `job_id`/`duration`.
-- [ ] `ChrononMotion3D`: `RigProgramEvaluator::bake()` chiama `rigFrameSignature()` **1 volta** per frame, non copia `program_.geometry` per frame, e riusa il bake tramite `rigProgramInputFingerprint` con `BakedRigProgram::signature` identica bit-per-bit.
+- [ ] `ChrononPlugin`: cache tile/plate persistente attiva con budget LRU e chiave indipendente da `job_id`/`duration` (tile vettoriale: fatto in `1458d17`, default-on 512 MiB LRU; la plate intera resta per-render, manca il riuso cross-job).
+- [ ] `ChrononMotion3D`: `RigProgramEvaluator::bake()` chiama `rigFrameSignature()` **1 volta** per frame, non copia `program_.geometry` per frame, e riusa il bake tramite `rigProgramInputFingerprint` con `BakedRigProgram::signature` identica bit-per-bit (deep-copy e doppio hash: fatti in `a5cd70d`; `rigProgramInputFingerprint` e la cache pre-bake mancano).
 - [ ] Tutti i test `ChrononPlugin` e `ChrononMotion3D` verdi + misura `CHRONON_MAP_PROFILE=1` prima/dopo allegata.
 
 ---
@@ -162,3 +162,25 @@ ctest --preset release-fast --output-on-failure -R "motion_rig"
 - **Rischio (`ChrononMotion3D`):** un campo del `RigProgram` dimenticato in `rigProgramInputFingerprint` causerebbe un falso cache hit.  
   **Mitigazione:** serializzare la struct completa (o derivare l'hash dallo stesso visitor di validazione di `RigProgram`) e aggiungere un mutation-test che muta ogni singolo campo di `RigProgram` verificando che il fingerprint cambi sempre.
 - **Rollback:** env flag kill-switch `CHRONON_MAP_SETTLED_CACHE=0` e `CHRONON_RIG_BAKE_CACHE=0` + revert indipendenti per repo.
+
+---
+
+## 8. Stato al 2026-12-11 (verifica dei due repository)
+
+### ChrononPlugin
+
+`HEAD=1458d17` (`perf(maps): enable bounded persistent tile cache`, pushato su `origin/main`).
+
+- Il commit rende la cache vettoriale persistente **attiva di default**: `map_plate_render_pipeline.cpp:306-330` usa `DiskCacheOptions` con `max_bytes = 512 MiB` (eviction LRU per mtime, `map_plate_raster.hpp:50-51`), directory da `CHRONON_MAP_TILE_CACHE_DIR`, altrimenti `XDG_CACHE_HOME/chrononplugin/maps/vector-tiles` o `~/.cache/...`; `CHRONON_MAP_TILE_CACHE_DIR=off` disattiva.
+- Una ricerca su `plugins/maps/src/` non trova né `SettledStoryKey` né `cached_territory_mask`: la memoizzazione dei treatment stabilizzati (`flood_fill`, `wipe`, `extrusion`, `named_place`, `tactical`) non è stata implementata.
+- Resta una modifica non committata di 6 righe in `plugins/maps/src/map_plate_render_encoder.cpp` e la directory `.r15-build/`; non riguardano questo ticket e vanno lasciate alla sessione che le sta scrivendo.
+
+### ChrononMotion3D
+
+`HEAD=a5cd70d` (`perf(rig): avoid geometry copies and duplicate bake hashes`, pushato su `origin/main`); working tree pulito.
+
+- Il deep-copy integrale di `program_.geometry` non c'è più: `RigProgram.cpp:240-243` legge i binding per riferimento e `RigDeformers.cpp` applica i pesi senza duplicare la geometria.
+- `rigFrameSignature()` compare **una sola volta** in `RigProgram.cpp` (riga 312, dentro `bake()`); `evaluate()` non lo usa più come finiteness check.
+- Manca ancora il punto 3: non esiste `rigProgramInputFingerprint` e `BakedRigProgram::signature` resta solo un digest di output, quindi un secondo bake della stessa composizione viene rieseguito.
+
+Il ticket resta `PARZIALE`: nessuno dei quattro criteri di accettazione è completamente soddisfatto (manca la cache pre-bake, la memoizzazione mappe e i test di parità bit-per-bit richiesti).

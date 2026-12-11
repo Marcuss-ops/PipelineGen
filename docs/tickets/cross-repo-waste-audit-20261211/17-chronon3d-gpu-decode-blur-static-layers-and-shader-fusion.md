@@ -16,7 +16,7 @@
 - `src/render_graph/nodes/text_run/text_run_draw.cpp` (righe 83–233)
 - `src/render_graph/nodes/effect_stack_node.cpp` (righe 284–453) & `effect_stack_node_native_color.cpp` (righe 497–620)
 - `src/backends/vulkan/shaders/pixel_program_pointwise.comp` (righe 1–137) & `pixel_program_pointwise_encoder.hpp`  
-**Stato:** `APERTO` (**profilare prima con i timestamp `VkQueryPool` già integrati, poi applicare nell'ordine dei millisecondi misurati**)
+**Stato:** `PARZIALE` — due fix sono presenti **solo nel WIP non committato** di un'altra sessione (allocazione `horizontal` lazy, chiave cache rounded prima del crop); shared memory box blur, quarter-res/Kawase, profiling e parità visiva restano aperti.
 
 ---
 
@@ -169,3 +169,22 @@ Verifiche obbligatorie:
 - **Rischio:** cache GPU statica senza limite esaurisce la VRAM su RTX A4000 (16 GB).  
   **Mitigazione:** budget rigido LRU (es. 128 MB) con eviction automatica al cambio job e telemetria VRAM nel sidecar.
 - **Rollback:** ogni fase ha un commit autonomo e, per quarter-res blur e pointwise fusion, un env flag di kill-switch (`CHRONON3D_BLUR_QUARTER_RES=0`, `CHRONON3D_FUSE_POINTWISE=0`).
+
+---
+
+## 8. Stato al 2026-12-11 (verifica del working tree)
+
+`Chronon3d` `HEAD` è ancora `41b605b00` e **non contiene** i fix: il working tree ha 13 file modificati da un'altra sessione. Due dei sei sprechi risultano già corretti in quel WIP, ma non sono committati né verificati con profiling:
+
+- **§8.2 allocazione `horizontal`:** in `effect_stack_node_native_filter.cpp:270-284` la surface viene creata solo da `ensure_horizontal()`, invocato prima del primo pass che la usa; il percorso `half_res` non alloca più una surface full-res.
+- **§8.3 immagini arrotondate:** in `source_node_native_image.cpp:265-305` la chiave di cache (digest del sorgente + crop + radius) viene calcolata **prima** del crop/repack, e `gpu_asset_cache.find()` precede `apply_rounded_coverage_serial`; su hit non si esegue più lavoro CPU per frame.
+
+Restano aperti e senza modifica nel working tree:
+
+- shared memory/running sum per `box_kernel == 0,1` in `blur.comp:107-121` (oggi solo il ramo Glow usa `shared`);
+- percorso quarter-res/Kawase per blur intensi;
+- condivisione della surface CUDA importata per `blur_source`;
+- cache GPU dei layer statici (`NodeCache` esclude le superfici GPU) e fusione pointwise;
+- baseline `VkQueryPool` e parità visiva: non eseguibili finché il WIP non è committato e buildabile in modo stabile.
+
+Nessun criterio di accettazione del ticket è quindi ancora soddisfatto: il ticket resta aperto e i due fix WIP vanno attribuiti alla sessione che li ha scritti.

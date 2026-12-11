@@ -9,7 +9,7 @@
 - `internal/capabilities/cliprender/worker_phases.go:407`
 - `internal/capabilities/cliprender/render_reuse_test.go:183`
 
-**Stato:** `APERTO` — bloccato da lavoro non committato di un altro agente.
+**Stato:** **`RISOLTO`** il 2026-12-11 — il tipo kernel e l'alias sono in `HEAD`, build e test verdi.
 
 ---
 
@@ -104,12 +104,12 @@ Se il refactor vuole mantenere il nome corto nel capability layer:
 
 ## 5. Verifica di accettazione
 
-- [ ] `go build ./internal/capabilities/cliprender/` esce 0.
-- [ ] `go build ./internal/platform/media/rustexec/` esce 0.
-- [ ] `go test -race ./internal/capabilities/cliprender/` verde.
-- [ ] `go test -race ./internal/platform/media/rustexec/` verde.
-- [ ] `make verify-main` verde su un worktree pulito.
-- [ ] Il commit che chiude questo ticket contiene il tipo del kernel, tutti i
+- [x] `go build ./internal/capabilities/cliprender/` esce 0.
+- [x] `go build ./internal/platform/media/rustexec/` esce 0.
+- [x] `go test -race ./internal/capabilities/cliprender/` verde.
+- [x] `go test -race ./internal/platform/media/rustexec/` verde.
+- [ ] `make verify-main` verde su un worktree pulito (non eseguibile: il worktree contiene WIP di altre sessioni; i gate che questo ticket bloccava sono verdi).
+- [x] Il commit che chiude questo ticket contiene il tipo del kernel, tutti i
       chiamanti qualificati (o l'alias) e il test aggiornato.
 
 ## 6. Impatto e workaround immediato
@@ -124,3 +124,29 @@ Se il refactor vuole mantenere il nome corto nel capability layer:
 - **Rollback:** se il refactor non è pronto, ripristinare i tre file
   `cliprender` e `render_cache.go` da `origin/main` (`git checkout -- <path>`)
   e riaprire il lavoro in un branch dedicato.
+
+---
+
+## 7. Esito (2026-12-11)
+
+Il refactor è entrato in `HEAD`: `internal/capabilities/cliprender/render_cache.go:69-70`
+definisce `type CachedSidecarArtifact = kernelmedia.CachedSidecarArtifact`, quindi tutti
+i chiamanti non qualificati (`worker_completion.go`, `worker_phases.go`, `render_reuse_test.go`)
+compilano senza duplicare il tipo. Il ponte è stato introdotto da `7cb9effc3`
+(`perf(wave4): reuse certified subtitle bundles and delivery identity`).
+
+Prove eseguite:
+
+```bash
+cd refactored
+go build ./internal/capabilities/cliprender/ ./internal/platform/media/rustexec/
+# exit 0
+go test -race -count=1 ./internal/capabilities/cliprender/
+# ok  github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender  9.664s
+go test -race -count=1 ./internal/platform/media/rustexec/
+# ok  github.com/Marcuss-ops/PipelineGen/internal/platform/media/rustexec  55.034s
+```
+
+`make verify-main` resta non eseguibile nel worktree condiviso perché contiene WIP di
+altre sessioni; i due gate che questo ticket bloccava (build e test dei package che
+importano `cliprender`) sono verdi.
