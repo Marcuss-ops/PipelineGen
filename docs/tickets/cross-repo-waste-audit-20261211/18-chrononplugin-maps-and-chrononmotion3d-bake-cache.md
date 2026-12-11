@@ -183,11 +183,11 @@ ctest --preset release-fast --output-on-failure -R "motion_rig"
 - `rigFrameSignature()` compare **una sola volta** in `RigProgram.cpp` (riga 312, dentro `bake()`); `evaluate()` non lo usa più come finiteness check.
 - Manca ancora il punto 3: non esiste `rigProgramInputFingerprint` e `BakedRigProgram::signature` resta solo un digest di output, quindi un secondo bake della stessa composizione viene rieseguito.
 
-Il ticket resta `PARZIALE`: la Parte B è stata completata nella sessione successiva (§9); restano la memoizzazione mappe e i test pixel-identici della Parte A.
+Il ticket resta `PARZIALE`: la Parte B è stata completata nella sessione successiva (§8.1); restano la memoizzazione mappe e i test pixel-identici della Parte A.
 
 ---
 
-## 9. Esito Parte B (2026-12-11)
+## 8.1 Esito Parte B (2026-12-11)
 
 **Stato:** `CHIUSO-CODICE/TEST` per `ChrononMotion3D`; il ticket resta `PARZIALE` per la Parte A mappe.
 
