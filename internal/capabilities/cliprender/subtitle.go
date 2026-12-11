@@ -14,6 +14,8 @@ package cliprender
 import (
 	"context"
 	"errors"
+
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // ErrSubtitleCompileUnavailable is the typed sentinel when subtitle
@@ -26,11 +28,16 @@ var ErrSubtitleCompileUnavailable = errors.New("clip.render: subtitle ASS compil
 // verbatim from the canonical transcript (never re-derived). OutputDir is the
 // scratch directory the compiler must write the deterministic .ass into.
 type SubtitleCompileInput struct {
-	RunID          string
-	AssetID        string
-	Language       string
-	Mode           string // burn | sidecar
-	StyleID        string
+	RunID    string
+	AssetID  string
+	Language string
+	Mode     string // burn | sidecar
+	// StyleID is the named typography preset (exact alias lookup).
+	StyleID string
+	// Style is the FULLY RESOLVED visual style. When present it wins over the
+	// preset for every property ASS can represent, so the sidecar and the
+	// burned GPU layers describe the same font, size, outline and color.
+	Style          *scriptpkg.VideoVisualStyleSpec
 	Cues           []Cue
 	ClipDurationMS int64
 	SourceSHA256   string

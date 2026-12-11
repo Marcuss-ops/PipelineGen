@@ -38,6 +38,9 @@ const (
 	MetaVideoPixelFormat     = "video_pix_fmt"
 	MetaVideoFPS             = "video_fps"
 	MetaVideoExtradataSHA256 = "video_extradata_sha256"
+	// MetaLegacyExtradataSHA256 is the pre-audit spelling. It is READ for
+	// backward compatibility; every writer uses MetaVideoExtradataSHA256.
+	MetaLegacyExtradataSHA256 = "extradata_sha256"
 	// Pixel-geometry and VUI facts. They are part of the avcC (the SPS carries
 	// the sample aspect ratio and the colour tags), so a file can match on
 	// codec/level/geometry and still describe different pixels. Storing them is
