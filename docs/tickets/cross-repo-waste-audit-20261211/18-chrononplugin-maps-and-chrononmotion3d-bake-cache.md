@@ -16,7 +16,7 @@
 - `ChrononMotion3D/include/chrononmotion/motion/RigBaking.hpp` (righe 79–99)
 - `ChrononMotion3D/src/chrononmotion/motion/RigProgram.cpp` (righe 50–99, 232–234, 292–320)
 - `ChrononMotion3D/tools/rigged_glb_to_renderplan.cpp` (righe 716–836, 1144–1148, 1230)  
-**Stato:** `PARZIALE` — `ChrononMotion3D a5cd70d` (pushato) elimina deep-copy e doppio hash ma non introduce il fingerprint pre-bake; `ChrononPlugin 1458d17` (pushato) rende la tile cache persistente default-on (512 MiB LRU); `SettledStoryKey`/`cached_territory_mask` restano assenti.
+**Stato:** `PARZIALE` — Parte B (`ChrononMotion3D`) **CHIUSA-CODICE/TEST** con `7b0901c` (fingerprint pre-bake + cache); Parte A (`ChrononPlugin`) resta aperta: `SettledStoryKey`/`cached_territory_mask` assenti, tile cache già default-on (`1458d17`).
 
 ---
 
@@ -150,7 +150,7 @@ ctest --preset release-fast --output-on-failure -R "motion_rig"
 
 - [ ] `ChrononPlugin`: sui frame stabilizzati (`story_progress == 1.0`, camera ferma), `flood_fill`/`wipe`/`extrusion`/`named_place`/`tactical` statico eseguono `territory_mask`+`Canny`+`GaussianBlur` **1 volta**, non su tutti i frame; output pixel-identico al riferimento.
 - [ ] `ChrononPlugin`: cache tile/plate persistente attiva con budget LRU e chiave indipendente da `job_id`/`duration` (tile vettoriale: fatto in `1458d17`, default-on 512 MiB LRU; la plate intera resta per-render, manca il riuso cross-job).
-- [ ] `ChrononMotion3D`: `RigProgramEvaluator::bake()` chiama `rigFrameSignature()` **1 volta** per frame, non copia `program_.geometry` per frame, e riusa il bake tramite `rigProgramInputFingerprint` con `BakedRigProgram::signature` identica bit-per-bit (deep-copy e doppio hash: fatti in `a5cd70d`; `rigProgramInputFingerprint` e la cache pre-bake mancano).
+- [x] `ChrononMotion3D`: `RigProgramEvaluator::bake()` chiama `rigFrameSignature()` **1 volta** per frame, non copia `program_.geometry` per frame, e riusa il bake tramite `rigProgramInputFingerprint` con `BakedRigProgram::signature` identica bit-per-bit (deep-copy e doppio hash: `a5cd70d`; fingerprint e cache: `7b0901c`, coperti da `motion_rig_program`).
 - [ ] Tutti i test `ChrononPlugin` e `ChrononMotion3D` verdi + misura `CHRONON_MAP_PROFILE=1` prima/dopo allegata.
 
 ---
@@ -183,7 +183,30 @@ ctest --preset release-fast --output-on-failure -R "motion_rig"
 - `rigFrameSignature()` compare **una sola volta** in `RigProgram.cpp` (riga 312, dentro `bake()`); `evaluate()` non lo usa più come finiteness check.
 - Manca ancora il punto 3: non esiste `rigProgramInputFingerprint` e `BakedRigProgram::signature` resta solo un digest di output, quindi un secondo bake della stessa composizione viene rieseguito.
 
-Il ticket resta `PARZIALE`: nessuno dei quattro criteri di accettazione è completamente soddisfatto (manca la cache pre-bake, la memoizzazione mappe e i test di parità bit-per-bit richiesti).
+Il ticket resta `PARZIALE`: la Parte B è stata completata nella sessione successiva (§9); restano la memoizzazione mappe e i test pixel-identici della Parte A.
+
+---
+
+## 9. Esito Parte B (2026-12-11)
+
+**Stato:** `CHIUSO-CODICE/TEST` per `ChrononMotion3D`; il ticket resta `PARZIALE` per la Parte A mappe.
+
+Implementato in `7b0901c`:
+
+- `rigProgramInputFingerprint(program, firstFrame, lastFrame, fps)`: FNV-1a su grafo (nodi, bind/rest, dipendenze, constraints), driver, animazione, spazi, pose, IK, geometria (sorgenti, normali, morph, morphTracks, skin, inverse bind, indici, deformatori), pesi, campioni secondary, range e fps. Gli operatori IK/geometria/animazione sono ordinati per ID, come fa il costruttore, quindi l'ordine di input non cambia il fingerprint.
+- `RigProgramEvaluator::bakeShared()`: cache a una entrata per evaluator, protetta da mutex; su hit restituisce lo stesso oggetto senza valutare alcun frame. `bake()` usa la stessa cache; `bakeInputFingerprint()`, `bakeCacheStats()` e `clearBakeCache()` espongono lo stato.
+- `BakedRigProgram::inputFingerprint` e `bake_input_fingerprint` nel manifest del CLI `chrononmotion_character_plan`.
+- `bakeUncached()` conserva la valutazione pura; la validazione di range e budget resta in `bakeShared()`.
+
+Prove eseguite:
+
+- Build `release-fast` (Werror) dei target `chrononmotion_rig_program`, `chrononmotion_rig_pipeline`, `chrononmotion_rig_canaries`, `chrononmotion_rig_performance`, `chrononmotion_face_rig` → exit 0.
+- `ctest -R "chrononmotion_rig_program|chrononmotion_rig_pipeline|chrononmotion_rig_canaries|chrononmotion_rig_performance|chrononmotion_face_rig"` → **5/5 PASS**.
+- `chrononmotion_rig_program` → **1759 checks, 0 failures**. Nuovi test: hit/miss, stesso puntatore restituito, range/fps diversi, mutazione di ogni categoria di input, canonicalizzazione per ID.
+- Build `chrononmotion_character_plan` con `CHRONON3D_INCLUDE_DIR` (Werror) → exit 0; `tests/check_character_plan_cli.cmake` → exit 0.
+- Due run CLI sullo stesso rig producono la stessa `bake_signature` (`1737689337923211312`) e lo stesso `bake_input_fingerprint` (`8689035179878922841`).
+
+Limite: la cache è per evaluator e a una entrata, non un archivio cross-process; un nuovo processo ricalcola il primo bake. La Parte A (`SettledStoryKey`, `cached_territory_mask`, pixel-diff mappe) resta aperta.
 
 ## 9. Sequenza residua per la chiusura
 
