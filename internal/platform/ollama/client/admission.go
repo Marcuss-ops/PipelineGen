@@ -98,13 +98,21 @@ type AdmissionStats struct {
 type ollamaAdmission struct {
 	endpoint string
 	limit    int
-	slots    chan struct{}
 
-	inFlight atomic.Int64
-	peak     atomic.Int64
-	deferred atomic.Int64
-	granted  atomic.Int64
-	observer atomic.Pointer[admissionObserverBox]
+	// mu/cond implement the priority queue. A foreground request is granted
+	// before any background request that is already waiting; background can
+	// still use a free slot while a foreground request is merely running.
+	mu                sync.Mutex
+	cond              *sync.Cond
+	inFlight          int
+	foregroundWaiting int
+
+	current        atomic.Int64
+	inFlightAtomic atomic.Int64
+	peak           atomic.Int64
+	deferred       atomic.Int64
+	granted        atomic.Int64
+	observer       atomic.Pointer[admissionObserverBox]
 }
 
 // admissionLimiters is keyed by normalized endpoint so two Client instances
@@ -149,7 +157,7 @@ func (a *ollamaAdmission) stats() AdmissionStats {
 	return AdmissionStats{
 		Endpoint: a.endpoint,
 		Limit:    a.limit,
-		InFlight: a.inFlight.Load(),
+		InFlight: a.inFlightAtomic.Load(),
 		Peak:     a.peak.Load(),
 		Deferred: a.deferred.Load(),
 		Granted:  a.granted.Load(),
@@ -169,34 +177,110 @@ func (a *ollamaAdmission) recordPeak(value int64) {
 	}
 }
 
+// RequestPriority classifies one model request. The zero value is
+// foreground: every existing call site keeps its current behaviour unless it
+// explicitly marks itself as background maintenance (translations, autotag,
+// enrichment).
+type RequestPriority int
+
+const (
+	PriorityForeground RequestPriority = iota
+	PriorityBackground
+)
+
+type priorityContextKey struct{}
+
+// WithBackgroundPriority marks work that must yield to a foreground
+// production. The marker travels in the context, so no call signature and no
+// second queue is needed.
+func WithBackgroundPriority(ctx context.Context) context.Context {
+	if ctx == nil {
+		return context.Background()
+	}
+	return context.WithValue(ctx, priorityContextKey{}, PriorityBackground)
+}
+
+// WithForegroundPriority is the explicit override for a foreground lane that
+// inherited a background context (for example a request resumed by an
+// operator).
+func WithForegroundPriority(ctx context.Context) context.Context {
+	if ctx == nil {
+		return context.Background()
+	}
+	return context.WithValue(ctx, priorityContextKey{}, PriorityForeground)
+}
+
+func requestPriority(ctx context.Context) RequestPriority {
+	if ctx == nil {
+		return PriorityForeground
+	}
+	if priority, ok := ctx.Value(priorityContextKey{}).(RequestPriority); ok {
+		return priority
+	}
+	return PriorityForeground
+}
+
 // acquire takes one slot, blocking until the server has room. The returned
 // flag reports whether the caller had to queue for its slot. It is
 // cancellation-aware: a pool that is shutting down must not hold the budget
 // hostage.
-func (a *ollamaAdmission) acquire(ctx context.Context) (bool, error) {
+//
+// Foreground priority is STRICT: while at least one foreground request is
+// waiting, no background request may take a slot, even if one is free. This is
+// the fix for the measured 30.7s Ollama queue on 35 asset.text.materialize
+// translations while a script production was active.
+func (a *ollamaAdmission) acquire(ctx context.Context, priority RequestPriority) (bool, error) {
 	if a == nil {
 		return false, nil
 	}
 
-	waited := false
-	select {
-	case a.slots <- struct{}{}:
-		// Fast path: the server had room, no queueing at all.
-	default:
-		// The budget is saturated. Record it, because this counter is what
-		// distinguishes "the server is the bottleneck" from "the pool is".
-		waited = true
-		a.deferred.Add(1)
-		select {
-		case a.slots <- struct{}{}:
-		case <-ctx.Done():
-			// Wrap BOTH sentinels: callers classify the queue fact and the
-			// context cause, and neither may be lost.
-			return false, fmt.Errorf("%w: %w", ErrAdmissionCanceled, ctx.Err())
+	a.mu.Lock()
+	if a.cond == nil {
+		a.cond = sync.NewCond(&a.mu)
+	}
+	foreground := priority == PriorityForeground
+	if foreground {
+		a.foregroundWaiting++
+	}
+	// The cleanup runs with a.mu held (registered last, so it runs first).
+	defer func() {
+		if foreground {
+			a.foregroundWaiting--
 		}
+		a.cond.Broadcast()
+		a.mu.Unlock()
+	}()
+	stop := context.AfterFunc(ctx, func() {
+		a.mu.Lock()
+		a.cond.Broadcast()
+		a.mu.Unlock()
+	})
+	defer stop()
+
+	canRun := func() bool {
+		if a.inFlight >= a.limit {
+			return false
+		}
+		if !foreground && a.foregroundWaiting > 0 {
+			return false
+		}
+		return true
+	}
+	waited := !canRun()
+	if waited {
+		a.deferred.Add(1)
+	}
+	for !canRun() {
+		if err := ctx.Err(); err != nil {
+			return false, fmt.Errorf("%w: %w", ErrAdmissionCanceled, err)
+		}
+		a.cond.Wait()
 	}
 
-	inFlight := a.inFlight.Add(1)
+	a.inFlight++
+	a.current.Store(int64(a.inFlight))
+	a.inFlightAtomic.Store(int64(a.inFlight))
+	inFlight := a.inFlightAtomic.Load()
 	a.recordPeak(inFlight)
 	a.granted.Add(1)
 	if waited {
@@ -213,8 +297,16 @@ func (a *ollamaAdmission) release() {
 	if a == nil {
 		return
 	}
-	a.inFlight.Add(-1)
-	<-a.slots
+	a.mu.Lock()
+	if a.inFlight > 0 {
+		a.inFlight--
+	}
+	a.current.Store(int64(a.inFlight))
+	a.inFlightAtomic.Store(int64(a.inFlight))
+	if a.cond != nil {
+		a.cond.Broadcast()
+	}
+	a.mu.Unlock()
 	a.notifyAdmissionChanged()
 }
 
@@ -261,11 +353,12 @@ func admissionFor(baseURL string) *ollamaAdmission {
 		return existing
 	}
 
+	limit := resolveAdmissionLimit()
 	limiter := &ollamaAdmission{
 		endpoint: endpoint,
-		limit:    resolveAdmissionLimit(),
-		slots:    make(chan struct{}, resolveAdmissionLimit()),
+		limit:    limit,
 	}
+	limiter.cond = sync.NewCond(&limiter.mu)
 	admissionLimiters[endpoint] = limiter
 	return limiter
 }
@@ -280,7 +373,7 @@ func (c *Client) acquireOllamaSlot(ctx context.Context) error {
 	if c.useVLLM || c.useNvidiaForLLM {
 		return nil
 	}
-	waited, err := c.admission.acquire(ctx)
+	waited, err := c.admission.acquire(ctx, requestPriority(ctx))
 	if err != nil {
 		if errors.Is(err, ErrAdmissionCanceled) {
 			logger.Warn("ollama admission budget saturated until the request deadline — request never reached the model",

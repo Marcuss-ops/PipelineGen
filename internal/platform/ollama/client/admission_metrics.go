@@ -57,7 +57,7 @@ func (a *ollamaAdmission) notifyAdmissionChanged() {
 	if observer == nil {
 		return
 	}
-	observer.AdmissionChanged(a.endpoint, a.limit, a.inFlight.Load())
+	observer.AdmissionChanged(a.endpoint, a.limit, a.inFlightAtomic.Load())
 }
 
 // notifyAdmissionDeferred publishes one queued request.

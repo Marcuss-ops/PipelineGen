@@ -17,7 +17,7 @@ func TestAdmissionCanceledWaitIsTyped(t *testing.T) {
 
 	limiter := admissionFor("http://admission-typed.test:11434")
 	for i := 0; i < limiter.Limit(); i++ {
-		if _, err := limiter.acquire(context.Background()); err != nil {
+		if _, err := limiter.acquire(context.Background(), PriorityForeground); err != nil {
 			t.Fatalf("fill slot %d: %v", i, err)
 		}
 	}
@@ -30,7 +30,7 @@ func TestAdmissionCanceledWaitIsTyped(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
 	defer cancel()
 
-	_, err := limiter.acquire(ctx)
+	_, err := limiter.acquire(ctx, PriorityForeground)
 	if err == nil {
 		limiter.release()
 		t.Fatal("a saturated budget must not grant a slot once the context is dead")
@@ -57,7 +57,7 @@ func TestSaturatedAdmissionDoesNotOpenTheModelBreaker(t *testing.T) {
 		t.Fatal("a real client must own its endpoint's admission limiter")
 	}
 	for i := 0; i < limiter.Limit(); i++ {
-		if _, err := limiter.acquire(context.Background()); err != nil {
+		if _, err := limiter.acquire(context.Background(), PriorityForeground); err != nil {
 			t.Fatalf("fill slot %d: %v", i, err)
 		}
 	}

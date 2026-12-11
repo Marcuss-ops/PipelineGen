@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	ollama "github.com/Marcuss-ops/PipelineGen/internal/platform/ollama"
+	ollamaclient "github.com/Marcuss-ops/PipelineGen/internal/platform/ollama/client"
 	"go.uber.org/zap"
 )
 
@@ -51,6 +52,9 @@ func NewOllamaTranslator(gen *ollama.Generator, log *zap.Logger) *OllamaTranslat
 // (cache audit is delegated to the underlying gen today; a future
 // step inlines the cache audit into the result envelope).
 func (o *OllamaTranslator) Translate(ctx context.Context, cmd TranslationCommand) (TranslationResult, error) {
+	// Batch/catalog translations are background maintenance: they must yield
+	// to a foreground script production on the shared Ollama budget.
+	ctx = ollamaclient.WithBackgroundPriority(ctx)
 	// Resolve the model: cmd.ModelPolicy.Model > "" (server picks).
 	resolvedModel := ""
 	if cmd.ModelPolicy != nil && cmd.ModelPolicy.Model != "" {
