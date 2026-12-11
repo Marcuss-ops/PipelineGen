@@ -25,9 +25,7 @@ package drive
 
 import (
 	"context"
-	"crypto/sha256"
 	"database/sql"
-	"encoding/hex"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -40,7 +38,9 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cli"
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	platformdrive "github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
+	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 	"github.com/Marcuss-ops/PipelineGen/pkg/atomicwrite"
 )
 
@@ -54,11 +54,11 @@ type driveReconcileReader interface {
 
 type driveIdentityRow struct {
 	ID             string
-	DriveFileID    string
+	DriveFileID    string `json:"-"`
 	LifecycleState string
 	BinarySHA256   string
 	ContentSHA256  string
-	LocalPath      string
+	LocalPath      string `json:"-"`
 	MetadataJSON   string
 	SortTS         string // updated_at_ts when present, otherwise updated_at
 }
@@ -411,12 +411,25 @@ func hashDriveFile(ctx context.Context, reader driveReconcileReader, fileID stri
 		return "", 0, err
 	}
 	defer func() { _ = body.Close() }()
-	h := sha256.New()
-	n, err := io.Copy(h, body)
+	counted := &countingReader{reader: body}
+	sha, err := digest.SHA256Reader(counted)
 	if err != nil {
 		return "", 0, err
 	}
-	return hex.EncodeToString(h.Sum(nil)), n, nil
+	return sha, counted.bytes, nil
+}
+
+// countingReader counts the bytes consumed by the digest without buffering the
+// file: a source clip can be hundreds of MB.
+type countingReader struct {
+	reader io.Reader
+	bytes  int64
+}
+
+func (c *countingReader) Read(p []byte) (int, error) {
+	n, err := c.reader.Read(p)
+	c.bytes += int64(n)
+	return n, err
 }
 
 // detachLegacyDriveRows clears drive_file_id on the legacy rows and records the
@@ -424,60 +437,19 @@ func hashDriveFile(ctx context.Context, reader driveReconcileReader, fileID stri
 // locked and re-verified against the plan before the first update: a concurrent
 // re-index either aborts the whole locator or is left untouched.
 func detachLegacyDriveRows(ctx context.Context, db *sql.DB, locator string, winner *driveIdentityRow, legacy []driveIdentityRow, when string) error {
-	tx, err := db.BeginTx(ctx, nil)
-	if err != nil {
-		return fmt.Errorf("begin transaction: %w", err)
-	}
-	defer func() { _ = tx.Rollback() }()
-
-	current, err := loadDriveIdentityRows(ctx, tx, locator, true)
-	if err != nil {
-		return fmt.Errorf("lock catalog rows: %w", err)
-	}
-	if len(current) != len(legacy)+1 {
-		return fmt.Errorf("catalog rows for %s changed while reconciling (expected %d, found %d); transaction aborted", locator, len(legacy)+1, len(current))
-	}
-	byID := make(map[string]driveIdentityRow, len(current))
-	for _, r := range current {
-		byID[r.ID] = r
-	}
-	lockedWinner, ok := byID[winner.ID]
-	if !ok || !strings.EqualFold(strings.TrimSpace(lockedWinner.SHA()), strings.TrimSpace(winner.SHA())) {
-		return fmt.Errorf("winner %s changed while reconciling %s; transaction aborted", winner.ID, locator)
-	}
-	for _, r := range legacy {
-		locked, ok := byID[r.ID]
-		if !ok || !strings.EqualFold(strings.TrimSpace(locked.SHA()), strings.TrimSpace(r.SHA())) {
-			return fmt.Errorf("legacy row %s changed while reconciling %s; transaction aborted", r.ID, locator)
-		}
-	}
-
-	now := time.Now().UTC().Format(time.RFC3339)
+	plan := make([]pgmedia.DriveLocatorDetachment, 0, len(legacy))
 	for _, r := range legacy {
 		metadata, err := markSupersededMetadata(r.MetadataJSON, locator, winner.ID, when)
 		if err != nil {
 			return fmt.Errorf("asset %s: %w", r.ID, err)
 		}
-		// migration 004 contract: the TEXT timestamp and its TIMESTAMPTZ mirror
-		// are one fact and must be written together from the same bind.
-		const query = `UPDATE media_assets SET drive_file_id = '', metadata_json = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz WHERE id = $3 AND drive_file_id = $4`
-		args := []any{metadata, now, r.ID, locator}
-		res, err := tx.ExecContext(ctx, query, args...)
-		if err != nil {
-			return fmt.Errorf("detach asset %s: %w", r.ID, err)
-		}
-		affected, err := res.RowsAffected()
-		if err != nil {
-			return fmt.Errorf("detach asset %s: %w", r.ID, err)
-		}
-		if affected != 1 {
-			return fmt.Errorf("detach asset %s: expected 1 row, updated %d; transaction aborted", r.ID, affected)
-		}
+		plan = append(plan, pgmedia.DriveLocatorDetachment{
+			AssetID:        r.ID,
+			ExpectedSHA256: r.SHA(),
+			MetadataJSON:   metadata,
+		})
 	}
-	if err := tx.Commit(); err != nil {
-		return fmt.Errorf("commit reconciliation: %w", err)
-	}
-	return nil
+	return pgmedia.DetachDriveLocators(ctx, db, locator, winner.ID, winner.SHA(), plan, when)
 }
 
 // markSupersededMetadata preserves every existing key and adds the provenance
