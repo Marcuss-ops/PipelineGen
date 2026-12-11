@@ -71,4 +71,5 @@ regexes = [
   "figlio-riina-reazione-20261204-v8",  # ops/jobs/de_gennaro_contorno_20261204/trilogy-20261204/jobs.json:46 — deterministic job idempotency key recorded by the submit script, not a credential
   "saviano-reagisce-contorno-de-gennaro-20261204-v2",  # ops/jobs/de_gennaro_contorno_20261204/saviano-reazione-20261204/jobs.json:17 — deterministic job idempotency key recorded by the submit script, not a credential
   "saviano-reagisce-contorno-de-gennaro-20261204-v1",  # ops/jobs/de_gennaro_contorno_20261204/saviano-reazione-20261204/jobs.json:36 — deterministic job idempotency key recorded by the submit script, not a credential
+  "ml9-final-materialize-20261211",  # ops/jobs/cliprender-multilingual-9lang-20261211/materialize-subtitles-source.json:21 — deterministic job idempotency key recorded by the submit script, not a credential
 ]
