@@ -11,7 +11,7 @@
 - `refactored/internal/app/modules/script/prewarm_batcher.go`
 - `refactored/internal/app/modules/script/overlay_prewarm_publisher.go`
 - `refactored/internal/platform/remotejob/client_prewarm.go`  
-**Stato:** `APERTO` (codice in `HEAD`, ma 3 gap di correttezza/budget + certificazione live assente)
+**Stato:** `PARZIALE — CODICE/TEST CHIUSI` (identità canonica, budget e metriche implementati e verdi; resta la certificazione live A/B sul Producer/Master/Worker deployati)
 
 ---
 
@@ -126,6 +126,15 @@ go test -race -count=1 -v ./internal/platform/remotejob/ -run 'Test.*Prewarm'
 - [ ] Misura live A/B (`VELOX_ASSET_PREWARM=on` vs `off`) documentata nel ticket senza degradare i download foreground sul Worker 57.
 
 ---
+
+## 8. Esito sessione 2026-12-11
+
+- **Identità canonica condivisa:** nuovo package `internal/platform/media/stockpool` (`Verdict`, `Prefer`, `SelectCanonicalByDriveID`). Il preflight (`stock_gate.go`) e il prewarm usano la stessa regola: riga canonica (`asset_id == drive_file_id`) vince; due righe certificate non canoniche con SHA diverso sono `Conflict` e vengono **saltate**, mai scelte a caso. Eliminato il `last-row-wins` sia in `buildFinalJobPrewarmItems` sia in `refreshFinalJobPrewarmItems`.
+- **Solo `AssemblyReady`:** il prewarm filtra con `stockpool.Verdict` e logga il motivo per ogni clip scartata (profilo non misurato, codec, PTS, ecc.).
+- **Budget reale:** rimosso il troncamento alfabetico a 200 file. `estimatedStockPoolClipsNeeded` usa `MaxDurationMS`/`MinDurationMS`, poi la somma dei segmenti, poi `target_words` (150 wpm), con +25% di margine, minimo 8 e cap 200. `selectPrewarmPoolFiles` replica gli offset del builder (`scene*7 % len(files)`) e deduplica per Drive id; un video di 3 minuti offre ~47 clip invece di 200.
+- **Metriche `handoff_metrics`:** `RemoteFinalJobTiming` espone `prewarm_offered_assets/bytes`, `prewarm_used_by_final_plan_assets`, `prewarm_wasted_assets/bytes`, `prewarm_sha_mismatch_count`. Il batcher conserva le identità offerte anche dopo il flush e l'adapter calcola l'intersezione con `Finalize.RuntimeAssets` (split e non-split).
+- **Test verdi:** `stockpool` (canonica, conflitto, non misurata), prewarm (`TestEstimatedStockPoolClipsNeededBoundsToTargetDuration`, `TestSelectPrewarmPoolFilesUsesSceneOffsetsAndDedupes`, `TestPrewarmExcludesLocalImagesAndBGM`, `TestAttachPrewarmMetricsCountsUsedAndMismatch`), `go test ./internal/app/modules/script/ ./internal/app/wiring/scriptpreflight/ ./internal/platform/media/stockpool/` → **ok**.
+- **Residuo esterno:** 2 run reali (cold/warm) con `VELOX_ASSET_PREWARM=on/off` per misurare hit rate, wasted bytes <30% e nessun degrado dei download foreground; richiede Master 51 / Worker 57 aggiornati (ticket 12) e Producer deployato.
 
 ## 7. Rischi e rollback
 

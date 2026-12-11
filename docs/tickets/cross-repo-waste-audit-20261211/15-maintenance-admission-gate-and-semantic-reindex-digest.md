@@ -13,7 +13,7 @@
 - `refactored/internal/app/modules/lifecycle/maintenance.go` (righe 84–444)
 - `refactored/internal/capabilities/assets/maintenance/service.go` (righe 66–93)  
 **Cross-reference:** completa [`waste-audit-2026-12-09/11-background-contention.md`](../waste-audit-2026-12-09/11-background-contention.md)  
-**Stato:** `APERTO`
+**Stato:** `PARZIALE — CODICE/TEST UNIT CHIUSI` (digest, gate manutenzione e priorità Ollama implementati e verdi; restano test PG d'integrazione, deploy e misure live)
 
 ---
 
@@ -156,6 +156,26 @@ TEST_POSTGRES_DSN="postgres://pipelinegen:pipelinegen@localhost:16432/pipelinege
 - [ ] Tutti i test Go + PG verdi con `-race`.
 
 ---
+
+## 8. Esito sessione 2026-12-11
+
+### Parte A — digest semantico
+- `internal/platform/postgres/media/semantic_digest.go`: `ComputeSemanticDocumentHash(searchText, title, embeddingModel, embeddingModelVersion, extra...)` con `semanticHashSchemaVersion = "v1"` e `digest.Fingerprint`; `semanticIndexRequested(prevHash, prevState, newHash)` restituisce true anche quando la riga non è `INDEXED` (prima indicizzazione / recovery enrich).
+- `clip_writer.go`: legge `search_text`, `title`, `metadata_json->>'semantic_document_hash'`, `index_state` con `FOR UPDATE`; persiste il nuovo hash nel patch e accoda `EventAssetIndexRequested` **solo** se il digest cambia o la riga non è `INDEXED`. Le text track cambiano il digest tramite `m.SourceVersion` passato come parte extra.
+- `committer.go`: stesso confronto prima dell'UPSERT; un cambio di sola `folder_id`/`folder_path`/timestamp o una ripubblicazione identica non emette più l'evento. Il commit iniziale continua a emetterlo (`prevState == ""`).
+- Test: `TestSemanticDocumentHashIgnoresOperationalFields`, `TestSemanticDocumentHashChangesWithDocument`, `TestSemanticIndexRequestedMatrix` → **ok** (`go test ./internal/platform/postgres/media/ -run TestSemantic`).
+- **Residuo:** test PG d'integrazione (`TestUpdateClipMetadataAndRequestIndex_*`, `TestCommitter_FirstIndex*`) richiedono `TEST_POSTGRES_DSN`, non disponibile in questa sessione; la difesa nel consumer pre-embed non è stata aggiunta (il gate è sui due writer).
+
+### Parte B — gate manutenzione
+- `maintenance.Service` ha `ForegroundPressureReader`, `SetForegroundPressureReader`, `SetMaintenanceDeferral`, `SetDiskFreeReader`; `HandleJob` restituisce `job.DeferredAfter(5m, "foreground production active")` quando c'è pressione. `MaxDeferral` 30m (cleanup) / 2h (backup) garantisce l'anti-starvation; sotto 15 GiB liberi il cleanup gira comunque. `NewJobListerPressure` conta solo i tipi foreground (`script.generate`, `clip.render`, `voiceover.*`, `youtube_clip.extract`, …) e ignora `system.cleanup`, `stale-job-sweeper`, reconciler e orphan sweeper.
+- Wiring in `build_bundles_maint.go`: `maintenanceSvc.SetForegroundPressureReader(maintenance.NewJobListerPressure(jobs.Service))`.
+- Test: deferral, emergenza disco, anti-starvation, assenza di pressione, classificazione essenziali, lister, errore che fallisce aperto → **ok** (`go test ./internal/capabilities/assets/maintenance/`).
+- **Residuo:** il build del wiring completo è bloccato da un errore preesistente di un'altra sessione in `internal/capabilities/cliprender` (`CachedSidecarArtifact`), non da queste modifiche; i ticker in-process (dedup, recertification, autotag) non sono stati avvolti uno per uno: il gate copre il job `system.cleanup` e il lettore di pressione è pronto per gli altri.
+
+### Parte C — priorità Ollama
+- `client/admission.go`: priorità strict nel limiter condiviso. `WithBackgroundPriority(ctx)` / `WithForegroundPriority(ctx)`; mentre esiste un foreground in attesa, nessun background prende uno slot. Default foreground per tutti i chiamanti esistenti. `OllamaTranslator.Translate` marca le traduzioni batch come background.
+- Test: foreground supera un background già in coda, background non prende slot libero con foreground in attesa, default foreground, cancellazione del foreground non blocca il background → **ok** (`go test ./internal/platform/ollama/client/`, 17.2s).
+- **Residuo live:** misurare `ollama_inflight_fg/bg` e `ollama_wait_ms_p95` durante una produzione longform; richiede deploy.
 
 ## 7. Rischi e rollback
 

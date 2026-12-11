@@ -58,7 +58,7 @@ La verifica diretta sui sorgenti ha scoperto **8 difetti reali ad alto impatto**
 | # | Voce master checklist | Repo | Priorità | Stato verificato | Ticket / Riferimento |
 |---:|---|---|---|---|---|
 | 8 | Eliminare `PlacementTag` remux dopo canary 10× cross-repo | `PipelineGen` + `VeloxEditiingg` | **P0** | `APERTO` (Fase A pronta; canary e rimozione aperte) | [05-placement-tag-remux-and-worker-on-regression.md](05-placement-tag-remux-and-worker-on-regression.md) |
-| 9 | Portare validazione placement Worker a O(n) | `VeloxEditiingg` | **P0** | **`RISOLTO-CODICE`** (`b1ace868`, branch locale; push/deploy aperti) | [05-placement-tag-remux-and-worker-on-regression.md](05-placement-tag-remux-and-worker-on-regression.md) |
+| 9 | Portare validazione placement Worker a O(n) | `VeloxEditiingg` | **P0** | **`RISOLTO-CODICE`** (`b1ace868` pubblicato su `origin/integration/20261211`; restano merge, deploy e canary) | [05-placement-tag-remux-and-worker-on-regression.md](05-placement-tag-remux-and-worker-on-regression.md) |
 | 10 | Unificare profilo video ed extradata (`avcC`/SPS/PPS/GOP/PTS) | 5 repo (`PipelineGen`, `BrainRust`, `Chronon3d`, `RenderingGen`, `VeloxEditiingg`) + `ChrononPlugin` | **P0** | `APERTO` (drift V2 Rust, receipt vuoto `Chronon3d`, `canonicalSingleSession=false`) | [06-canonical-video-profile-ssot-cross-repo.md](06-canonical-video-profile-ssot-cross-repo.md) |
 | 11 | Riutilizzare receipt Object Store dove garantito | `PipelineGen` + Objectstore | **P1** | `PARZIALE` (Fase D fatta `0d21c73cf`; Fasi A–C aperte) | [07-objectstore-receipt-and-head-reduction.md](07-objectstore-receipt-and-head-reduction.md) |
 | 12 | Pubblicare hashing SHA nativo `BrainRust` (+ unificazione audio §10.1) | `BrainRust` | **P1** | SHA `CHIUSO-CODICE` (`6aa25b4`, unpushed + test gap); Audio `APERTO` | [09-brainrust-native-sha-publish-and-audio-unification.md](09-brainrust-native-sha-publish-and-audio-unification.md) |
@@ -72,10 +72,10 @@ La verifica diretta sui sorgenti ha scoperto **8 difetti reali ad alto impatto**
 |---:|---|---|---|---|---|
 | 16 | `DeliveryRunner` a slot indipendenti (no `wg.Wait()`) | `VeloxEditiingg` | **P0** | `CHIUSO-CODICE` (`integration/20261211`, non su `origin/main`/51) | [12-velox-master-worker-capacity-and-rollout.md](12-velox-master-worker-capacity-and-rollout.md) |
 | 17 | Correggere classificazione executor versionati (`strings.HasPrefix`) | `VeloxEditiingg` | **P0** | `CHIUSO-CODICE` (`integration/20261211`, non su `origin/main`/57) | [12-velox-master-worker-capacity-and-rollout.md](12-velox-master-worker-capacity-and-rollout.md) |
-| 18 | Liberare contabilizzazione `activeRender` prima di upload + transport pool | `VeloxEditiingg` | **P0** | `CHIUSO-CODICE` (`integration/20261211`; 2 test mancanti + deploy 57) | [12-velox-master-worker-capacity-and-rollout.md](12-velox-master-worker-capacity-and-rollout.md) |
-| 19 | Separare notifiche `WaitAndClaim` e `WaitState` | `RenderingGen` | **P1** | `PARZIALE` (`4c52768` su main; 3 gap residui reali) | [13-renderinggen-notifier-residual-gaps.md](13-renderinggen-notifier-residual-gaps.md) |
-| 20 | Certificare prewarm `t=0` senza download speculativi eccessivi | `PipelineGen` + `VeloxEditiingg` | **P1** | `APERTO` (`6738fb956` ha last-row-wins + certificazione live aperta) | [14-prewarm-t0-certification-and-speculative-budget.md](14-prewarm-t0-certification-and-speculative-budget.md) |
-| 21 | Ammissione manutenzione sotto carico + digest semantico anti-doppio index | `PipelineGen` | **P1** | `APERTO` (`SemanticDocumentHashField` mai letto; nessun gate manutenzione) | [15-maintenance-admission-gate-and-semantic-reindex-digest.md](15-maintenance-admission-gate-and-semantic-reindex-digest.md) |
+| 18 | Liberare contabilizzazione `activeRender` prima di upload + transport pool | `VeloxEditiingg` | **P0** | `BLOCKED-ESTERNO` (copia locale non operativa eliminata; 2 test + deploy 51/57 nel checkout operativo) | [12-velox-master-worker-capacity-and-rollout.md](12-velox-master-worker-capacity-and-rollout.md) |
+| 19 | Separare notifiche `WaitAndClaim` e `WaitState` | `RenderingGen` | **P1** | `CHIUSO-CODICE/TEST` (JobStateNotifier per jobID, 5 test race verdi; deploy esterno) | [13-renderinggen-notifier-residual-gaps.md](13-renderinggen-notifier-residual-gaps.md) |
+| 20 | Certificare prewarm `t=0` senza download speculativi eccessivi | `PipelineGen` + `VeloxEditiingg` | **P1** | `PARZIALE` (identità canonica + budget + metriche verdi; A/B live esterno) | [14-prewarm-t0-certification-and-speculative-budget.md](14-prewarm-t0-certification-and-speculative-budget.md) |
+| 21 | Ammissione manutenzione sotto carico + digest semantico anti-doppio index | `PipelineGen` | **P1** | `PARZIALE` (digest + gate + priorità Ollama verdi; test PG/live esterni) | [15-maintenance-admission-gate-and-semantic-reindex-digest.md](15-maintenance-admission-gate-and-semantic-reindex-digest.md) |
 | 22 | Verificare concorrenza globale CPU/GPU/I/O | Cross-repo | **P1** | `APERTO` (budget e misure integrate) | [12 §4.5](12-velox-master-worker-capacity-and-rollout.md) + [15 §4.3](15-maintenance-admission-gate-and-semantic-reindex-digest.md) |
 
 ### Wave 4 — Compattazione, GPU, semantic cache, delivery e igiene (10/10 tracciate)
@@ -116,6 +116,7 @@ La verifica diretta sui sorgenti ha scoperto **8 difetti reali ad alto impatto**
 | Ticket | Problema | Stato |
 |---|---|---|
 | [22](22-worktree-build-rotto-cached-sidecar-artifact.md) | `CachedSidecarArtifact` indefinito in `cliprender`: il WIP non committato aggiunge il tipo solo in `kernel/media` | `APERTO` — blocca `verify-main` e i test dei package che importano `cliprender`; procedura e workaround nel ticket |
+| [23](23-argos-concurrency-test-flaky-telemetry-race.md) | Test Argos `peak in-flight = 0` sotto carico: lo stub scriveva la telemetria dopo la risposta HTTP | **`RISOLTO`** — record prima della risposta; 20 run + 5 `-race` verdi |
 
 ## 5. Ordine consigliato di esecuzione (dipendenze e rischio zero conflitti)
 

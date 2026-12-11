@@ -12,7 +12,7 @@
 - `refactored/internal/capabilities/scripts/finaljob/final_job_plan_prepare.go` (righe 120–262)
 - `refactored/internal/platform/media/finaljob/placement.go` (righe 21–115, 190–198)
 - `refactored/internal/kernel/media/finaljob/` (`VideoSegmentRequest.PlacementTag`, `ReuseFromSHA256`, `ReuseFromURI`)  
-**Stato:** Fase A **RISOLTA nel codice** (`b1ace868`, branch locale `integration/20261211`, non ancora su `origin`); Fasi B/C **APERTE**.
+**Stato:** Fase A **RISOLTA e PUBBLICATA** (`b1ace868` su `origin/integration/20261211`); restano merge su `main`, deploy Worker 57 e Fasi B/C.
 
 ---
 
@@ -222,9 +222,9 @@ ok  velox-worker-agent/internal/taskrunner/executors  1.206s
 
 ### Cosa manca per chiudere il ticket
 
-1. **Pubblicare il fix**: il branch `integration/20261211` non ha un upstream.
-   Portare `b1ace868` su `origin/main` (merge/rebase) o aprire il branch remoto,
-   poi verificare `git branch -r --contains b1ace868`.
+1. ~~**Pubblicare il fix**~~: fatto il 2026-12-11 con
+   `git push -u origin integration/20261211`; `git branch -r --contains b1ace868`
+   ora restituisce `origin/integration/20261211`. Resta il merge su `main`.
 2. **Deploy Worker 57** con il binario che contiene `b1ace868`; registrare lo
    SHA distribuito nel ticket 12.
 3. **Fase B**: canary E2E 10× Producer → Master 51 → Worker 57 → C++ muxer,
@@ -234,6 +234,7 @@ ok  velox-worker-agent/internal/taskrunner/executors  1.206s
    `TestPrepareFinalJobVideoSegments_ReusesSinglePhysicalAssetAcross10Placements`
    e `TestValidateFinalJobPlanBindingRules_RejectsOrphanAnchorStartFrame`.
 
-La Fase A è quindi chiusa nel codice e verificata; il ticket resta aperto per
-push, deploy e canary, che richiedono gli host Master/Worker non raggiungibili
-da questa sessione.
+La Fase A è quindi chiusa nel codice, verificata e pubblicata sul branch di
+integrazione; il ticket resta aperto per merge su `main`, deploy Worker 57 e
+canary, che richiedono gli host Master/Worker non raggiungibili da questa
+sessione.

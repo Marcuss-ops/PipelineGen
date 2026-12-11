@@ -10,7 +10,7 @@
 - `VeloxEditiingg/RemoteCodex/native/worker-agent-go/internal/worker/task_execution.go` (righe 71–346)
 - `VeloxEditiingg/RemoteCodex/native/worker-agent-go/internal/worker/asset_transferer.go` (righe 324–336, 376–386) & `asset_transfer_http.go` (righe 8–13)
 - `VeloxEditiingg/RemoteCodex/native/worker-agent-go/internal/worker/lease_renewal.go` (righe 22–72)  
-**Stato:** `CHIUSO-CODICE (IN BRANCH LOCALE integration/20261211 — NON SU origin/main, NON DEPLOYATO, 2 TEST MANCANTI)`
+**Stato:** `BLOCKED-ESTERNO (repo operativo non presente in questo workspace; la copia locale non operativa è stata eliminata su richiesta. 2 test, merge/push, deploy 51/57 e budget sotto carico restano da eseguire nel checkout operativo.)`
 
 ---
 
@@ -117,6 +117,13 @@ Verifica live post-deploy (Master 51 + Worker 57):
 - [ ] Budget di concorrenza globale CPU/GPU/I/O verificato sotto carico longform reale senza starvation né timeout lease.
 
 ---
+
+## 8. Esito sessione 2026-12-11
+
+- La copia `VeloxEditiingg/` presente nel workspace era **non operativa** (clone di lavoro, non il checkout servito su Master 51 / Worker 57). Su richiesta dell'operatore è stata **eliminata**; nessuna modifica di codice o test è stata lasciata in quella copia.
+- I 4 fix restano quelli già verificati nel branch `integration/20261211` (`runner.go`, `worker_capacity.go`, `task_execution.go`, `asset_transferer.go`): questo ticket non li riscrive.
+- **Non eseguiti qui:** i 2 unit test (`TestExecuteTask_ReleasesActiveRenderBeforeUploadAndKeepsLease`, `TestAssetTransferRequestForSourceUsesPooledAssetTransport`), `make verify`, push su `origin/main`, deploy Master 51 / Worker 57, prova di overlap e budget globale. Vanno fatti nel repository operativo con gli stessi passi dei §4–5.
+- **Criteri 1–4:** non raggiungibili da questo workspace. Nessun criterio è stato marcato come completato.
 
 ## 7. Rischi e rollback
 

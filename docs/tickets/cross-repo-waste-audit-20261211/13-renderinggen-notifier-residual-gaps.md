@@ -10,7 +10,7 @@
 - `RenderingGen/queue/internal/service/wait.go` (righe 39, 68, 76, 93)
 - `RenderingGen/queue/internal/service/transitions.go` (righe 30–31, 48–49, 71–72, 118–125, 150–151)
 - `RenderingGen/queue/internal/server/notifications.go` (righe 10–11)  
-**Stato:** `PARZIALE` (lo split `notify` vs `stateNotify` di `4c52768` è già su `main`, ma **restano 3 bug reali verificati**)
+**Stato:** `CHIUSO-CODICE/TEST` (i 3 gap sono corretti e coperti; resta solo il deploy del binario queue, esterno)
 
 ---
 
@@ -171,6 +171,14 @@ go test -race -count=1 -v ./internal/service/... ./internal/server/...
 - [ ] `go test -race ./internal/service/... ./internal/server/...` verde + binario `RenderingGen` queue deployato.
 
 ---
+
+## 8. Esito sessione 2026-12-11
+
+- Nuovo `JobStateNotifier` per `jobID` in `queue/internal/service/notify_job_state.go`: mappa `jobID -> set di waiter`, `NotifyJob` sveglia **tutti** i waiter di quel job, `Broadcast` per notifiche esterne senza identità. `Forget` rimuove anche la entry vuota.
+- Cablaggio: `WaitState` parcheggia **prima** della prima lettura (chiude la finestra commit/primo park) e ri-registra dopo ogni wake; `Complete`, `Rendered`, `Fail`, `FailPermanently`, `Cancel` chiamano `NotifyJobState(jobID)`; `RequeueExpired` fa `Broadcast` perché il repository restituisce solo il conteggio; `Server.NotifyState` sveglia anche i producer (broadcast) oltre ai claim.
+- Test aggiunti: `TestWaitStateConcurrentDifferentJobsWakesExactJob` (<250 ms, job-1 resta parcheggiato), `TestWaitStateMultipleWaitersOnSameJobAllWake`, `TestWaitStateForgetLeavesZeroLeakedMapEntries` (100 wait), `TestRequeueExpiredTerminalJobWakesStateWaiter`, `TestServerNotifyStateWakesWaitStateWaiter`; aggiornati i test FIFO esistenti.
+- Verifica: `go test -race -count=1 ./internal/service/... ./internal/server/...` → **ok** (service 5.4s, server 6.6s).
+- **Residuo esterno:** build/deploy del binario `RenderingGen` queue e verifica in multi-replica PostgreSQL `LISTEN/NOTIFY` in produzione.
 
 ## 7. Rischi e rollback
 
