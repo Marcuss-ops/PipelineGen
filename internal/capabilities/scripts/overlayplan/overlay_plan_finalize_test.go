@@ -258,6 +258,32 @@ func TestDedupeReanchoredPhrasePlanItemsKeepsChapterBullet(t *testing.T) {
 	}
 }
 
+func TestKeepFirstEntityImageHonorsPerSceneScope(t *testing.T) {
+	items := []capmodel.OverlayItem{
+		{ID: "belen-scene-a-first", SceneID: "scene-a", Kind: string(capmodel.KindEntityImage), EntityCaption: "Belén Rodríguez", StartMs: 100},
+		{ID: "belen-scene-a-duplicate", SceneID: "scene-a", Kind: string(capmodel.KindEntityImage), EntityCaption: "Belén Rodríguez", StartMs: 200},
+		{ID: "belen-scene-b", SceneID: "scene-b", Kind: string(capmodel.KindEntityImage), EntityCaption: "Belén Rodríguez", StartMs: 300},
+		{ID: "stefano-scene-a", SceneID: "scene-a", Kind: string(capmodel.KindEntityImage), EntityCaption: "Stefano De Martino", StartMs: 400},
+	}
+
+	perScene := &capmodel.OverlayPlan{Items: append([]capmodel.OverlayItem(nil), items...)}
+	keepFirstEntityImage(perScene, overlayPlanImageOptions{PerSceneEntityCards: true})
+	if len(perScene.Items) != 3 {
+		t.Fatalf("per-scene image count = %d, want 3: %+v", len(perScene.Items), perScene.Items)
+	}
+	for _, item := range perScene.Items {
+		if item.ID == "belen-scene-a-duplicate" {
+			t.Fatal("duplicate image for the same entity in one scene was retained")
+		}
+	}
+
+	entityScope := &capmodel.OverlayPlan{Items: append([]capmodel.OverlayItem(nil), items...)}
+	keepFirstEntityImage(entityScope)
+	if len(entityScope.Items) != 2 {
+		t.Fatalf("entity-scope image count = %d, want one per entity: %+v", len(entityScope.Items), entityScope.Items)
+	}
+}
+
 func TestDedupeReanchoredPhrasePlanItemsDropsPhraseDuplicatedInsideChain(t *testing.T) {
 	chain := capmodel.OverlayItem{
 		ID: "phrase-chain", SceneID: "scene-02", Kind: capmodel.KindMixedChain,

@@ -56,7 +56,7 @@ func TestHydrateScriptWidePersonAliasHandlesMultiTokenSurface(t *testing.T) {
 	spec := scriptpkg.SpecSceneOutput{Scenes: []scriptpkg.SpecScene{{
 		ID: "scene-1",
 		Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{{
-			Type: "PERSON", Text: "Al Bano", CanonicalName: "Al Bano", CanonicalEntityID: "local:person:al-bano",
+			Type: "PERSON", Text: "Al Bano", CanonicalName: "Al Bano", CanonicalEntityID: "person:al-bano",
 		}}},
 	}}}
 	segment := scriptpkg.VidRushSegmentResult{Insights: scriptpkg.SegmentInsights{Entities: []scriptpkg.ExtractedEntity{{
@@ -98,7 +98,7 @@ func TestHydrateScriptWidePersonAliasUsesUniqueFullNameAcrossScenes(t *testing.T
 	spec := scriptpkg.SpecSceneOutput{Scenes: []scriptpkg.SpecScene{{
 		ID: "scene-1",
 		Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{{
-			Type: "PERSON", Text: "Ilary Blasi", CanonicalName: "Ilary Blasi", CanonicalEntityID: "local:script:person_02",
+			Type: "PERSON", Text: "Ilary Blasi", CanonicalName: "Ilary Blasi", CanonicalEntityID: "person:ilary-blasi",
 		}}},
 	}}}
 	segment := scriptpkg.VidRushSegmentResult{Insights: scriptpkg.SegmentInsights{Entities: []scriptpkg.ExtractedEntity{{
@@ -110,5 +110,24 @@ func TestHydrateScriptWidePersonAliasUsesUniqueFullNameAcrossScenes(t *testing.T
 	}
 	if got := segment.Insights.ImageEntityCanonicalIDs["Ilary"]; got != "person:ilary-blasi" {
 		t.Fatalf("canonical alias id = %q, want person:ilary-blasi", got)
+	}
+}
+
+func TestHydrateScriptWidePersonAliasesRejectsUnlinkedNERTitle(t *testing.T) {
+	spec := scriptpkg.SpecSceneOutput{Scenes: []scriptpkg.SpecScene{{
+		ID: "scene-title",
+		Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{{
+			Type: "PERSON", Text: "Domenica In", CanonicalName: "Domenica In", CanonicalEntityID: "local:script:person_01",
+		}}},
+	}}}
+	segment := scriptpkg.VidRushSegmentResult{Insights: scriptpkg.SegmentInsights{Entities: []scriptpkg.ExtractedEntity{{
+		Type: "PERSON", Value: "Domenica In", CanonicalID: "local:scene:person_01",
+	}}}}
+	hydrateScriptWidePersonAliases(spec, &segment)
+	if _, ok := segment.Insights.ImageEntityCanonicalIDs["Domenica In"]; ok {
+		t.Fatal("unlinked NER title was promoted into a person identity")
+	}
+	if intent := resolveImageIntent(segment, segment.Insights.Entities[0]); intent.Purpose == imageIntentPortrait {
+		t.Fatalf("unlinked NER title became a portrait intent: %+v", intent)
 	}
 }

@@ -62,7 +62,7 @@ func CompileOverlayPlanWithMotionOffset(ctx context.Context, result *contract.Ge
 	// not wire-eligible until its derived render identity and master extent are
 	// stamped. Doing this here (not later in the render phase) keeps the bundle
 	// hash, audit, checkpoint and renderer bound to the same document.
-	return SealCompiledOverlayPlan(compiled, input.Result, input.Language, input.Resolved, input.Canvas)
+	return SealCompiledOverlayPlan(compiled, input.Result, input.Language, input.Resolved, input.Canvas, perSceneImages...)
 }
 
 // applySceneMapToggles enforces explicit per-scene map opt-outs after the
@@ -392,7 +392,7 @@ const MaxGenericSceneImagesPerScene = 10
 // owns only the derived render identity and the master extent, so the document
 // that reaches the bundle hash, audit, renderer and checkpoint is the same
 // sealed document.
-func SealCompiledOverlayPlan(plan *capmodel.OverlayPlan, result *contract.GenerateResult, language contract.Language, resolved []contract.ResolvedScene, canvas OverlayCanvasSpec) (*capmodel.OverlayPlan, error) {
+func SealCompiledOverlayPlan(plan *capmodel.OverlayPlan, result *contract.GenerateResult, language contract.Language, resolved []contract.ResolvedScene, canvas OverlayCanvasSpec, perSceneImages ...overlayPlanImageOptions) (*capmodel.OverlayPlan, error) {
 	if plan == nil {
 		return nil, nil
 	}
@@ -400,7 +400,7 @@ func SealCompiledOverlayPlan(plan *capmodel.OverlayPlan, result *contract.Genera
 	plan.Language = string(language)
 	classifyYearCards(plan)
 	enforceNumericCardDurationFloor(plan, resolved)
-	keepFirstEntityImage(plan)
+	keepFirstEntityImage(plan, perSceneImages...)
 	resolveImageEntityCardOverlaps(plan, resolved)
 	if err := reanchorPhrasePlanItems(plan, result); err != nil {
 		return nil, err

@@ -192,13 +192,14 @@ func isImageOverlay(item capmodel.OverlayItem) bool {
 	return strings.EqualFold(strings.TrimSpace(item.TemplateID), "IMAGE_OVERLAY")
 }
 
-// keepFirstEntityImage keeps the portrait attached to an entity's first
-// appearance in the video. Later mentions remain eligible for their text
-// cards, while contextual stills continue through the independent image lane.
-func keepFirstEntityImage(plan *capmodel.OverlayPlan) {
+// keepFirstEntityImage keeps one portrait per entity for entity scope, or one
+// portrait per scene/entity for per-scene scope. Contextual stills continue
+// through the independent image lane.
+func keepFirstEntityImage(plan *capmodel.OverlayPlan, imageOptions ...overlayPlanImageOptions) {
 	if plan == nil || len(plan.Items) < 2 {
 		return
 	}
+	sceneScoped := len(imageOptions) > 0 && imageOptions[0].perSceneEntityCards()
 	indices := make([]int, len(plan.Items))
 	for i := range indices {
 		indices[i] = i
@@ -224,6 +225,9 @@ func keepFirstEntityImage(plan *capmodel.OverlayPlan) {
 		}
 		if key == "" {
 			continue
+		}
+		if sceneScoped {
+			key = strings.TrimSpace(item.SceneID) + "|" + key
 		}
 		if _, exists := seen[key]; exists {
 			keep[index] = false

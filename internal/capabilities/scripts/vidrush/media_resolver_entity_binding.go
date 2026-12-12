@@ -357,9 +357,17 @@ func entityImageSearchQuery(entity scriptpkg.AnnotatedEntity, seg scriptpkg.VidR
 func scriptWidePersonNames(spec scriptpkg.SpecSceneOutput, segments []scriptpkg.VidRushSegmentResult) []string {
 	seen := make(map[string]struct{})
 	var names []string
-	add := func(value, kind string) {
+	add := func(value, kind, canonicalID string) {
 		value = strings.TrimSpace(value)
 		if !strings.EqualFold(strings.TrimSpace(kind), "PERSON") || len(strings.Fields(value)) < 2 {
+			return
+		}
+		// A locally derived "person:<slug>" is not evidence that a NER
+		// surface is a person; AnnotationCanonicalEntityID can mint that
+		// shape from type + text alone. Alias hydration must start from an
+		// explicit linked identity carried by the scene or semantic extractor.
+		linkedKind := canonicalImageEntityKindFromID(canonicalID)
+		if linkedKind != "PERSON" && linkedKind != "WD" {
 			return
 		}
 		key := normalizeEntityMatch(value)
@@ -381,12 +389,12 @@ func scriptWidePersonNames(spec scriptpkg.SpecSceneOutput, segments []scriptpkg.
 			if strings.TrimSpace(name) == "" {
 				name = entity.Text
 			}
-			add(name, entity.Type)
+			add(name, entity.Type, entity.CanonicalEntityID)
 		}
 	}
 	for _, segment := range segments {
 		for _, entity := range segment.Insights.Entities {
-			add(entity.Value, entity.Type)
+			add(entity.Value, entity.Type, entity.CanonicalID)
 		}
 	}
 	return names
