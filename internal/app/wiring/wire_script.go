@@ -493,6 +493,11 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 				DriveFolders: preflightDriveFolders,
 			},
 			ClipSemantic: preflightClipSemantic,
+			Semantic: scriptpreflight.NewSemanticProbe(
+				cfg.External.RustSemanticEnginePath,
+				cfg.External.FfmpegPath,
+				log,
+			),
 			RecentScripts: func() scriptports.RecentNarrativeReader {
 				if root.Repos == nil || root.Repos.ScriptsRepo == nil {
 					return nil
@@ -502,7 +507,7 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 			Background: scriptpreflight.NewBackgroundAvailabilityGate(
 				root.Drive.Reader,
 				cfg.Storage.FullPath("cas/sha256"),
-				cfg.Storage.FullPath(cfg.Storage.MediaDir+"/backgrounds"),
+				cfg.Storage.BackgroundsPaths()...,
 			),
 			VoiceForLanguage: func(language string) string {
 				base := voicelanguage.Base(language)

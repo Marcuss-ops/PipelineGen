@@ -63,6 +63,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/rustexec"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/toolchain"
+	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outbox"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outboxevents"
 )
@@ -164,12 +165,62 @@ func RunIndexDriveClip(args []string) error {
 	if err != nil {
 		return err
 	}
+	// The commit's asset.index.requested key is deterministic, so re-indexing a
+	// row whose event already reached a terminal status inserts NOTHING: the
+	// row stays DISCOVERED with no embedding and the command still exits 0
+	// (ticket rossella-izzo-clips-20261212/07). RequestIndex owns exactly that
+	// decision — coalesce into a pending event, or mint a fresh key when the
+	// existing one is terminal — so the explicit in-place reindex (--asset-id)
+	// asks it instead of guessing. A fresh batch does not: its event is already
+	// the one the commit emitted, and asking again would double-index it.
+	if target != nil {
+		if err := requestIndexAfterCommit(ctx, root, indexed.ID); err != nil {
+			return err
+		}
+	}
 	fmt.Printf("Drive clip indexed: id=%s name=%s duration=%.3fs duration_source=%s level=%s b_frames=%d extradata=%s gop=%d gop_aligned=%v first_keyframe=%v closed_gop=%v local=%s manifest=%s\n",
 		indexed.ID, indexed.Name, indexed.Duration.Seconds(), indexed.DurationSource,
 		indexed.Facts.LevelLabel(), indexed.Facts.HasBFrames, indexed.Facts.ExtradataSHA256,
 		indexed.Facts.GOPFrames, indexed.Facts.GOPAligned,
 		indexed.Facts.FirstFrameKeyframe, indexed.Facts.ClosedGOP,
 		indexed.LocalPath, *manifestPath)
+	return nil
+}
+
+// guardCASPath refuses a content-address store that is not absolute or that
+// lands inside ops/jobs.
+//
+// storage.data_dir is resolved against the process working directory, so an
+// index run started from ops/jobs/<job> silently created a second CAS there
+// and wrote that path into the catalog (ticket
+// rossella-izzo-clips-20261212/05). Fail closed instead of duplicating bytes
+// in a directory that is not durable.
+func guardCASPath(casDir string) error {
+	slash := filepath.ToSlash(casDir)
+	if strings.Contains(slash, "/ops/jobs") {
+		return fmt.Errorf("refusing to write the CAS inside ops/jobs (%s): storage.data_dir resolved against the working directory; run admin from the repository root or with an absolute data dir", casDir)
+	}
+	if !filepath.IsAbs(casDir) {
+		return fmt.Errorf("refusing to write the CAS to a relative path (%s): the content store must be absolute so two working directories cannot disagree", casDir)
+	}
+	return nil
+}
+
+// requestIndexAfterCommit re-emits asset.index.requested through the canonical
+// requester. The requester coalesces into an in-flight event and mints a fresh
+// idempotency key (":reindex:<uuid>") when the deterministic one is already
+// terminal, which is the only way a re-created row gets an embedding.
+func requestIndexAfterCommit(ctx context.Context, root *wiring.ComposeRoot, assetID string) error {
+	if root == nil || root.MediaPostgres == nil {
+		return fmt.Errorf("request reindex for asset %s: PostgreSQL media handle is not wired, the row would stay unindexed", assetID)
+	}
+	requester := pgmedia.NewReindexRequester(root.MediaPostgres)
+	if requester == nil {
+		return fmt.Errorf("request reindex for asset %s: reindex requester is unavailable", assetID)
+	}
+	if err := requester.RequestIndex(ctx, assetID); err != nil {
+		return fmt.Errorf("request reindex for asset %s: %w", assetID, err)
+	}
 	return nil
 }
 
@@ -281,6 +332,9 @@ func indexDriveClip(
 	// The bytes live under their content address so two Drive files with the
 	// same name can never overwrite each other (r4z).
 	casDir := cfg.Storage.FullPath(filepath.Join("cas", "sha256"))
+	if err := guardCASPath(casDir); err != nil {
+		return nil, err
+	}
 
 	reader, _, err := root.Drive.Reader.DownloadFile(ctx, driveID)
 	if err != nil {
@@ -394,8 +448,11 @@ func indexDriveClip(
 	if err := root.Outbox.Dispatcher.EnqueueAndIndex(ctx, clip, hash); err != nil {
 		return nil, fmt.Errorf("save and index drive clip: %w", err)
 	}
-	if err := cli.WaitForAssetIndexOutbox(ctx, root, deadLettersBefore); err != nil {
-		return nil, err
+	// Only THIS clip's outbox events decide whether the index succeeded. The
+	// global counter turned another job's dead letter into a failure here
+	// (ticket rossella-izzo-clips-20261212/09).
+	if err := cli.WaitForAssetIndexOutboxAsset(ctx, root, clip.ID); err != nil {
+		return nil, fmt.Errorf("wait for asset index (asset=%s drive=%s): %w", clip.ID, driveID, err)
 	}
 	return &indexedClip{
 		ID:             clip.ID,

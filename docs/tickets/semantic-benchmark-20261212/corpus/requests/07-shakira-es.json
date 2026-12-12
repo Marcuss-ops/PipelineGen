@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "es",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Shakira nació en Barranquilla, Colombia. Su trayectoria musical comenzó en un entorno cultural marcado por ritmos y estilos diversos. Desde sus primeras etapas, la cantante desarrolló una identidad artística que combinaba influencias de distintos lugares."
+    },
+    {
+      "scene_id": "s02",
+      "text": "El álbum Pies descalzos marcó una etapa importante de su carrera. Shakira presentó una identidad musical propia, con referencias a América Latina. Las canciones y las actuaciones de esa época ampliaron el público que seguía su trabajo."
+    },
+    {
+      "scene_id": "s03",
+      "text": "La historia internacional incluye la canción Waka Waka y el Mundial de 2010 en Sudáfrica. Shakira se convirtió en una de las figuras musicales asociadas a aquel acontecimiento deportivo. Su música alcanzó públicos de diferentes países."
+    },
+    {
+      "scene_id": "s04",
+      "text": "El relato vuelve a la cantante colombiana. Shakira ha desarrollado una carrera que atraviesa estilos musicales, escenarios y mercados internacionales. Sus actuaciones forman parte de una historia de conexiones entre culturas y generaciones."
+    }
+  ]
+}

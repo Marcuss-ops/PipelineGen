@@ -1,0 +1,138 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "10-apollo-en",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "10-apollo-en",
+      "project": "semantic-multilingual-benchmark",
+      "title": "The Apollo 11 Moon landing",
+      "language": "en",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "The Apollo 11 Moon landing",
+        "source_text": "Apollo 11 was the mission that carried Neil Armstrong, Buzz Aldrin and Michael Collins to the Moon in 1969. NASA organized the mission. The journey brought together years of engineering, training and preparation for a landing on the lunar surface.\n\nArmstrong and Aldrin descended to the lunar surface in the lunar module Eagle. Collins remained in lunar orbit. The crew members carried out distinct tasks during the mission, with the spacecraft playing a central role in their journey.\n\nNeil stepped onto the lunar surface in July 1969. Buzz participated in the surface operations, while Michael was in orbit. The equipment and the landscape became enduring visual elements of the historical event.\n\nThe Apollo 11 crew returned to Earth. The closing chapter connects the historical event to NASA and the spacecraft used during the mission. Armstrong, Aldrin and Collins became closely associated with this milestone in space exploration."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 147,
+        "min_words": 147,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "The Apollo 11 Moon landing",
+            "source_text": "Apollo 11 was the mission that carried Neil Armstrong, Buzz Aldrin and Michael Collins to the Moon in 1969. NASA organized the mission. The journey brought together years of engineering, training and preparation for a landing on the lunar surface.",
+            "target_words": 40,
+            "min_words": 40,
+            "max_words": 40
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "The Apollo 11 Moon landing",
+            "source_text": "Armstrong and Aldrin descended to the lunar surface in the lunar module Eagle. Collins remained in lunar orbit. The crew members carried out distinct tasks during the mission, with the spacecraft playing a central role in their journey.",
+            "target_words": 38,
+            "min_words": 38,
+            "max_words": 38
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "The Apollo 11 Moon landing",
+            "source_text": "Neil stepped onto the lunar surface in July 1969. Buzz participated in the surface operations, while Michael was in orbit. The equipment and the landscape became enduring visual elements of the historical event.",
+            "target_words": 33,
+            "min_words": 33,
+            "max_words": 33
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "The Apollo 11 Moon landing",
+            "source_text": "The Apollo 11 crew returned to Earth. The closing chapter connects the historical event to NASA and the spacecraft used during the mission. Armstrong, Aldrin and Collins became closely associated with this milestone in space exploration.",
+            "target_words": 36,
+            "min_words": 36,
+            "max_words": 36
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 3,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 5,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

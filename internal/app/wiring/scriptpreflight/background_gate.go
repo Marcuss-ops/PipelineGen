@@ -14,10 +14,17 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
+	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
+)
+
+const (
+	defaultAvailableTTL   = 10 * time.Minute
+	defaultUnavailableTTL = time.Minute
 )
 
 // BackgroundDriveReader is the narrow Drive metadata surface the gate needs.
@@ -31,17 +38,123 @@ type BackgroundAvailabilityGate struct {
 	reader    BackgroundDriveReader
 	casDir    string
 	mediaDirs []string
+
+	// Availability is memoized per plate: one payload can carry many items and
+	// every item asks the same question. An available verdict is cached longer
+	// than a refusal, so a transient Drive error cannot keep a plate blocked
+	// for the whole TTL.
+	mu      sync.Mutex
+	cache   map[string]availabilityEntry
+	okTTL   time.Duration
+	failTTL time.Duration
+}
+
+type availabilityEntry struct {
+	available bool
+	reason    string
+	err       error
+	expires   time.Time
 }
 
 // NewBackgroundAvailabilityGate builds the gate. casDir is the root of
 // cas/sha256; mediaDirs are optional legacy local roots (for example
 // data/media/backgrounds).
 func NewBackgroundAvailabilityGate(reader BackgroundDriveReader, casDir string, mediaDirs ...string) *BackgroundAvailabilityGate {
-	return &BackgroundAvailabilityGate{reader: reader, casDir: strings.TrimSpace(casDir), mediaDirs: mediaDirs}
+	return &BackgroundAvailabilityGate{
+		reader:    reader,
+		casDir:    strings.TrimSpace(casDir),
+		mediaDirs: mediaDirs,
+		cache:     make(map[string]availabilityEntry),
+		okTTL:     defaultAvailableTTL,
+		failTTL:   defaultUnavailableTTL,
+	}
+}
+
+// WithCacheTTL overrides the memoization windows. A non-positive value keeps
+// the default. Tests use a zero window to observe every probe.
+func (g *BackgroundAvailabilityGate) WithCacheTTL(available, unavailable time.Duration) *BackgroundAvailabilityGate {
+	if g == nil {
+		return g
+	}
+	if available > 0 {
+		g.okTTL = available
+	}
+	if unavailable > 0 {
+		g.failTTL = unavailable
+	}
+	return g
+}
+
+// AvailableFunc adapts the gate to mediaregistry's availability predicate so
+// policy selection and preflight ask the same question.
+func (g *BackgroundAvailabilityGate) AvailableFunc() func(string) bool {
+	if g == nil {
+		return nil
+	}
+	return func(assetID string) bool {
+		ok, _, _ := g.BackgroundAvailable(context.Background(), assetID)
+		return ok
+	}
+}
+
+// Invalidate drops a memoized verdict. force_refresh uses it so a repaired
+// asset becomes selectable on the next submit.
+func (g *BackgroundAvailabilityGate) Invalidate(assetID string) {
+	if g == nil {
+		return
+	}
+	g.mu.Lock()
+	delete(g.cache, assetID)
+	g.mu.Unlock()
 }
 
 // BackgroundAvailable implements the script preflight port.
 func (g *BackgroundAvailabilityGate) BackgroundAvailable(ctx context.Context, assetID string) (bool, string, error) {
+	if g == nil {
+		return false, "gate non collegato", nil
+	}
+	if entry, ok := g.cached(assetID); ok {
+		return entry.available, entry.reason, entry.err
+	}
+	available, reason, err := g.probe(ctx, assetID)
+	g.store(assetID, available, reason, err)
+	return available, reason, err
+}
+
+func (g *BackgroundAvailabilityGate) cached(assetID string) (availabilityEntry, bool) {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	entry, ok := g.cache[assetID]
+	if !ok {
+		return availabilityEntry{}, false
+	}
+	if time.Now().After(entry.expires) {
+		delete(g.cache, assetID)
+		return availabilityEntry{}, false
+	}
+	return entry, true
+}
+
+func (g *BackgroundAvailabilityGate) store(assetID string, available bool, reason string, err error) {
+	ttl := g.failTTL
+	if available {
+		ttl = g.okTTL
+	}
+	if ttl <= 0 {
+		return
+	}
+	g.mu.Lock()
+	if g.cache == nil {
+		g.cache = make(map[string]availabilityEntry)
+	}
+	g.cache[assetID] = availabilityEntry{available: available, reason: reason, err: err, expires: time.Now().Add(ttl)}
+	g.mu.Unlock()
+}
+
+// probe answers the single question: are the certified bytes reachable from
+// CAS or from one of the configured plate roots, and otherwise is the Drive
+// identity still a live video?
+func (g *BackgroundAvailabilityGate) probe(ctx context.Context, assetID string) (bool, string, error) {
 	asset, ok := mediaregistry.LookupEditorialBackground(assetID)
 	if !ok {
 		return false, fmt.Sprintf("%q non è un plate editoriale", assetID), nil

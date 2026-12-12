@@ -54,6 +54,29 @@ func (r *Repository) CountByEventTypeAndStatus(ctx context.Context, eventType, s
 	return n, nil
 }
 
+// CountByEventTypeStatusAndAggregate scopes a status count to ONE aggregate
+// (for the media plane, the asset id). Callers use it to answer "is THIS asset
+// still waiting?" instead of "is anything in the system waiting?", which
+// turned somebody else's dead letter into a local failure (ticket
+// rossella-izzo-clips-20261212/09).
+func (r *Repository) CountByEventTypeStatusAndAggregate(ctx context.Context, eventType, status, aggregateID string) (int64, error) {
+	if r.db == nil {
+		return 0, fmt.Errorf("outboxevents.Repository: db is nil")
+	}
+	if eventType == "" || status == "" || aggregateID == "" {
+		return 0, fmt.Errorf("outboxevents.CountByEventTypeStatusAndAggregate: eventType, status and aggregateID are required")
+	}
+	var n int64
+	err := r.db.QueryRowContext(ctx,
+		"SELECT COUNT(*) FROM outbox_events WHERE event_type = ? AND status = ? AND aggregate_id = ?",
+		eventType, status, aggregateID,
+	).Scan(&n)
+	if err != nil {
+		return 0, fmt.Errorf("outboxevents.CountByEventTypeStatusAndAggregate(%q,%q,%q): %w", eventType, status, aggregateID, err)
+	}
+	return n, nil
+}
+
 // ListPending returns all pending/processing events for dashboard.
 func (r *Repository) ListPending(ctx context.Context) ([]Event, error) {
 	rows, err := r.db.QueryContext(ctx, `

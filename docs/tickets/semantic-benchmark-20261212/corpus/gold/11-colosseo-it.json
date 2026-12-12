@@ -1,0 +1,40 @@
+{
+  "case_id": "11-colosseo-it",
+  "language": "it",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [],
+  "other_entities_to_review": [
+    "Colosseo",
+    "Anfiteatro Flavio",
+    "Roma"
+  ],
+  "contextual_query_examples_for_review": [
+    "Colosseo Roma esterno",
+    "Anfiteatro Flavio interno"
+  ],
+  "not_person_in_context": [
+    "Colosseo",
+    "Anfiteatro Flavio"
+  ],
+  "expect_no_person": true,
+  "notes": "Reference labels authored before running the engine; not exhaustive human gold. Query examples are semantic expectations, not required exact strings. No gold fields are sent to the engine.",
+  "expectations": {
+    "types": {
+      "Colosseo": [
+        "LOCATION",
+        "WORK"
+      ],
+      "Anfiteatro Flavio": [
+        "LOCATION",
+        "WORK"
+      ],
+      "Roma": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": []
+  }
+}

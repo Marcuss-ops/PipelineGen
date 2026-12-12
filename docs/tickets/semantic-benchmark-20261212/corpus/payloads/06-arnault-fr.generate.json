@@ -1,0 +1,138 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "06-arnault-fr",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "06-arnault-fr",
+      "project": "semantic-multilingual-benchmark",
+      "title": "L’histoire de Bernard Arnault et de LVMH",
+      "language": "fr",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "L’histoire de Bernard Arnault et de LVMH",
+        "source_text": "Bernard Arnault est associé à l’histoire du groupe LVMH. Son parcours s’inscrit dans le développement international du secteur du luxe. Les maisons, les boutiques et les collections constituent les différentes dimensions de cette activité économique.\n\nArnault a développé un groupe qui rassemble des maisons comme Louis Vuitton et Christian Dior. Ces marques possèdent des histoires et des univers distincts. Leur présence dans le groupe illustre une stratégie fondée sur la diversité des activités du luxe.\n\nÀ Paris, les vitrines et les défilés occupent une place importante dans la communication des maisons de mode. Bernard s’inscrit dans ce paysage économique. Le développement international de LVMH relie aussi ce milieu à de nombreux marchés étrangers.\n\nLe retour sur Arnault permet de parler de diversification et de gestion. L’histoire du groupe repose sur plusieurs métiers, des produits et des marques qui s’adressent à des publics différents."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 143,
+        "min_words": 143,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "L’histoire de Bernard Arnault et de LVMH",
+            "source_text": "Bernard Arnault est associé à l’histoire du groupe LVMH. Son parcours s’inscrit dans le développement international du secteur du luxe. Les maisons, les boutiques et les collections constituent les différentes dimensions de cette activité économique.",
+            "target_words": 35,
+            "min_words": 35,
+            "max_words": 35
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "L’histoire de Bernard Arnault et de LVMH",
+            "source_text": "Arnault a développé un groupe qui rassemble des maisons comme Louis Vuitton et Christian Dior. Ces marques possèdent des histoires et des univers distincts. Leur présence dans le groupe illustre une stratégie fondée sur la diversité des activités du luxe.",
+            "target_words": 40,
+            "min_words": 40,
+            "max_words": 40
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "L’histoire de Bernard Arnault et de LVMH",
+            "source_text": "À Paris, les vitrines et les défilés occupent une place importante dans la communication des maisons de mode. Bernard s’inscrit dans ce paysage économique. Le développement international de LVMH relie aussi ce milieu à de nombreux marchés étrangers.",
+            "target_words": 38,
+            "min_words": 38,
+            "max_words": 38
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "L’histoire de Bernard Arnault et de LVMH",
+            "source_text": "Le retour sur Arnault permet de parler de diversification et de gestion. L’histoire du groupe repose sur plusieurs métiers, des produits et des marques qui s’adressent à des publics différents.",
+            "target_words": 30,
+            "min_words": 30,
+            "max_words": 30
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "fr"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 3,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 5,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

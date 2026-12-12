@@ -1,0 +1,106 @@
+{
+  "case_id": "10-apollo-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Neil Armstrong",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Neil Armstrong"
+        ],
+        "s02": [
+          "Armstrong"
+        ],
+        "s03": [
+          "Neil"
+        ],
+        "s04": [
+          "Armstrong"
+        ]
+      }
+    },
+    {
+      "canonical": "Buzz Aldrin",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Buzz Aldrin"
+        ],
+        "s02": [
+          "Aldrin"
+        ],
+        "s03": [
+          "Buzz"
+        ],
+        "s04": [
+          "Aldrin"
+        ]
+      }
+    },
+    {
+      "canonical": "Michael Collins",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Michael Collins"
+        ],
+        "s02": [
+          "Collins"
+        ],
+        "s03": [
+          "Michael"
+        ],
+        "s04": [
+          "Collins"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Apollo 11",
+    "NASA",
+    "Moon",
+    "Eagle"
+  ],
+  "contextual_query_examples_for_review": [
+    "Apollo 11 Eagle lunar module 1969",
+    "Apollo 11 crew NASA"
+  ],
+  "not_person_in_context": [
+    "Apollo 11",
+    "NASA",
+    "Eagle"
+  ],
+  "expect_no_person": false,
+  "notes": "Reference labels authored before running the engine; not exhaustive human gold. Query examples are semantic expectations, not required exact strings. No gold fields are sent to the engine.",
+  "expectations": {
+    "types": {
+      "Apollo 11": [
+        "EVENT",
+        "WORK",
+        "PRODUCT"
+      ],
+      "NASA": [
+        "ORG"
+      ],
+      "Moon": [
+        "LOCATION"
+      ],
+      "Eagle": [
+        "PRODUCT",
+        "WORK"
+      ]
+    },
+    "dates": [
+      "1969"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Neil Armstrong",
+      "Buzz Aldrin",
+      "Michael Collins"
+    ]
+  }
+}

@@ -421,6 +421,9 @@ func hydrateScriptWidePersonAliases(spec scriptpkg.SpecSceneOutput, segment *scr
 		if !strings.EqualFold(strings.TrimSpace(entity.Type), "PERSON") {
 			continue
 		}
+		if status := strings.TrimSpace(entity.LinkStatus); status != "" && !strings.EqualFold(status, "linked") {
+			continue
+		}
 		alias := strings.TrimSpace(entity.Value)
 		matches := exactScriptPersonNameMatches(alias, names)
 		if len(matches) == 0 && len(strings.Fields(alias)) == 1 {
@@ -456,7 +459,7 @@ func hydrateScriptWidePersonAliases(spec scriptpkg.SpecSceneOutput, segment *scr
 		}
 		if !present {
 			segment.Insights.Entities = append(segment.Insights.Entities, scriptpkg.ExtractedEntity{
-				Value: matches[0], Type: "PERSON", CanonicalID: identity.CanonicalEntityID,
+				Value: matches[0], Type: "PERSON", CanonicalID: identity.CanonicalEntityID, LinkStatus: "linked",
 				SearchIntents: []string{matches[0]},
 			})
 		}
@@ -465,6 +468,9 @@ func hydrateScriptWidePersonAliases(spec scriptpkg.SpecSceneOutput, segment *scr
 
 func canonicalizeScriptPersonAlias(entity *scriptpkg.AnnotatedEntity, names []string) {
 	if entity == nil || !strings.EqualFold(strings.TrimSpace(entity.Type), "PERSON") {
+		return
+	}
+	if status := strings.TrimSpace(entity.LinkStatus); status != "" && !strings.EqualFold(status, "linked") {
 		return
 	}
 	name := strings.TrimSpace(entity.CanonicalName)

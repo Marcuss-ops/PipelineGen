@@ -1,0 +1,99 @@
+{
+  "case_id": "03-merkel-de",
+  "language": "de",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Angela Merkel",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Angela Merkel"
+        ],
+        "s02": [
+          "Merkel",
+          "Angela Merkel"
+        ],
+        "s03": [
+          "Angela",
+          "Merkel"
+        ],
+        "s04": [
+          "Merkels",
+          "Angela Merkel"
+        ]
+      }
+    },
+    {
+      "canonical": "Emmanuel Macron",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s03": [
+          "Emmanuel Macron",
+          "Macron"
+        ]
+      }
+    },
+    {
+      "canonical": "Olaf Scholz",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s04": [
+          "Olaf Scholz"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Hamburg",
+    "DDR",
+    "CDU",
+    "Berlin",
+    "Europäische Union"
+  ],
+  "contextual_query_examples_for_review": [
+    "Angela Merkel Bundeskanzlerin 2005",
+    "Bundestag Berlin"
+  ],
+  "not_person_in_context": [
+    "CDU",
+    "Bundestag",
+    "Europäische Union"
+  ],
+  "expect_no_person": false,
+  "notes": "Reference labels authored before running the engine; not exhaustive human gold. Query examples are semantic expectations, not required exact strings. No gold fields are sent to the engine.",
+  "expectations": {
+    "types": {
+      "Hamburg": [
+        "LOCATION",
+        "GPE"
+      ],
+      "DDR": [
+        "LOCATION",
+        "GPE",
+        "ORG"
+      ],
+      "CDU": [
+        "ORG"
+      ],
+      "Berlin": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Europäische Union": [
+        "ORG"
+      ]
+    },
+    "dates": [
+      "1954",
+      "2005",
+      "2021"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Angela Merkel",
+      "Emmanuel Macron",
+      "Olaf Scholz"
+    ]
+  }
+}

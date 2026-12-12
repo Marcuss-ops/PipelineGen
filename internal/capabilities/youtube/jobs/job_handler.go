@@ -71,9 +71,25 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *job.Job, tools *jobtool
 
 	var req youtubetypes.ExtractRequest
 	if len(job.Payload) > 0 {
-		if err := json.Unmarshal(job.Payload, &req); err != nil {
+		// Queued payloads predate the strict decode and may still carry the
+		// fields removed on 2026-12-10. Strip the tolerated ones (the DTO's
+		// owner names them) so a historical job keeps running, then let the
+		// strict decode reject anything the server truly does not know.
+		payload, stripErr := youtubetypes.StripToleratedExtractFields(job.Payload)
+		if stripErr != nil {
+			return nil, fmt.Errorf("failed to unmarshal payload: %w", stripErr)
+		}
+		if err := json.Unmarshal(payload, &req); err != nil {
 			return nil, fmt.Errorf("failed to unmarshal payload: %w", err)
 		}
+	}
+	// The HTTP handler validates the treatment, but a job submitted straight
+	// to the jobs API never passes through it. Validate again here so a bad
+	// value fails before any download instead of failing the render after it
+	// (ticket rossella-izzo-clips-20261212/04). The executor rejects the same
+	// bounds, so this is the cheap half of a fail-closed pair.
+	if err := req.Copyright.Validate(); err != nil {
+		return nil, fmt.Errorf("invalid job payload: %w", err)
 	}
 
 	h.log.Info("YouTube extract job payload parsed",

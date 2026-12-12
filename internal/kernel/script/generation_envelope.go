@@ -510,6 +510,7 @@ type FixedPlaybackPolicy struct {
 	AudioMode   FixedPlaybackAudioMode `json:"audio_mode"`
 	SourceInMS  int64                  `json:"source_in_ms,omitempty"`
 	SourceOutMS int64                  `json:"source_out_ms,omitempty"`
+	UseFullClip bool                   `json:"use_full_clip,omitempty"`
 }
 
 // DefaultFixedPlaybackDurationMS is the safe editorial window used when a
@@ -522,7 +523,7 @@ func (p FixedPlaybackPolicy) Normalize() FixedPlaybackPolicy {
 	if p.AudioMode == "" {
 		p.AudioMode = FixedPlaybackOriginalClip
 	}
-	if p.SourceInMS == 0 && p.SourceOutMS == 0 {
+	if p.SourceInMS == 0 && p.SourceOutMS == 0 && !p.UseFullClip {
 		p.SourceOutMS = DefaultFixedPlaybackDurationMS
 	}
 	return p
@@ -535,6 +536,9 @@ func (p FixedPlaybackPolicy) Valid() bool {
 	p = p.Normalize()
 	if (p.AudioMode != FixedPlaybackOriginalClip && p.AudioMode != FixedPlaybackSilence) || p.SourceInMS < 0 || p.SourceOutMS < 0 {
 		return false
+	}
+	if p.UseFullClip {
+		return p.SourceOutMS == 0
 	}
 	if p.SourceOutMS == 0 {
 		return p.SourceInMS == 0

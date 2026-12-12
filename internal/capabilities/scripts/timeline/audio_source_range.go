@@ -55,7 +55,9 @@ func ValidateAudioSourceRanges(scenes []contract.Scene) error {
 				timelineDurationUS > durationUS-intent.TimelineOffsetUS) {
 				return fmt.Errorf("%w: segment %d audio source range", audio.ErrInvalidTimeline, segment)
 			}
-			if intent.Mode == audio.AudioClip && intent.SourceDurationUS <= 0 {
+			fullClipSentinel := scene.ExecutionMode.IsFixedMedia() && scene.FixedPlayback != nil &&
+				scene.FixedPlayback.UseFullClip && intent.ProtectedOriginalAudio && intent.UseOriginalAudio
+			if intent.Mode == audio.AudioClip && intent.SourceDurationUS <= 0 && !fullClipSentinel {
 				return fmt.Errorf("%w: segment %d audio source range", audio.ErrInvalidTimeline, segment)
 			}
 			if intent.ProtectedOriginalAudio &&

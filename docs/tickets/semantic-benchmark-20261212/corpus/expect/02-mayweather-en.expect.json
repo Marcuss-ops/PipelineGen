@@ -1,0 +1,55 @@
+{
+  "case_id": "02-mayweather-en",
+  "language": "en",
+  "scene_count": 4,
+  "total_words": {
+    "min": 162,
+    "max": 700
+  },
+  "persons": [
+    "Floyd Mayweather Jr.",
+    "Manny Pacquiao",
+    "Conor McGregor"
+  ],
+  "aliases": {
+    "Floyd Mayweather Jr.": [
+      "Floyd",
+      "Floyd Mayweather Jr.",
+      "Mayweather",
+      "Money"
+    ],
+    "Manny Pacquiao": [
+      "Manny Pacquiao",
+      "Pacquiao"
+    ],
+    "Conor McGregor": [
+      "Conor McGregor"
+    ]
+  },
+  "expect_no_person": false,
+  "other_entities": {
+    "Las Vegas": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Mayweather Promotions": [
+      "ORG"
+    ]
+  },
+  "dates": [
+    "2015",
+    "2017"
+  ],
+  "numbers": [
+    "100 million",
+    "20 percent"
+  ],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": [
+      "Floyd Mayweather Jr.",
+      "Manny Pacquiao",
+      "Conor McGregor"
+    ]
+  }
+}

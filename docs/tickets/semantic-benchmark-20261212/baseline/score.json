@@ -1,0 +1,527 @@
+{
+  "cases": [
+    {
+      "case": "01-totti-it",
+      "persons": "2/2",
+      "persons_miss": [],
+      "alias": "5/8",
+      "alias_miss": [
+        [
+          "Francesco Totti",
+          "s03",
+          "Francesco",
+          "person:francesco-totti"
+        ],
+        [
+          "Ilary Blasi",
+          "s02",
+          "Ilary",
+          "person:ilary-blasi"
+        ],
+        [
+          "Ilary Blasi",
+          "s03",
+          "Ilary",
+          "person:ilary-blasi"
+        ]
+      ],
+      "false_persons": [],
+      "others": [
+        [
+          "Roma",
+          "LOCATION"
+        ]
+      ],
+      "expect_no_person": false,
+      "person_count": 5
+    },
+    {
+      "case": "02-mayweather-en",
+      "persons": "3/3",
+      "persons_miss": [],
+      "alias": "4/9",
+      "alias_miss": [
+        [
+          "Floyd Mayweather Jr.",
+          "s02",
+          "Mayweather",
+          "person:floyd-mayweather-jr"
+        ],
+        [
+          "Floyd Mayweather Jr.",
+          "s02",
+          "Floyd",
+          "person:floyd-mayweather-jr"
+        ],
+        [
+          "Floyd Mayweather Jr.",
+          "s03",
+          "Floyd",
+          "person:floyd-mayweather-jr"
+        ],
+        [
+          "Floyd Mayweather Jr.",
+          "s04",
+          "Floyd",
+          "person:floyd-mayweather-jr"
+        ],
+        [
+          "Floyd Mayweather Jr.",
+          "s04",
+          "Money",
+          "person:floyd-mayweather-jr"
+        ]
+      ],
+      "false_persons": [],
+      "others": [
+        [
+          "Las Vegas",
+          "LOCATION"
+        ],
+        [
+          "Mayweather Promotions",
+          "PERSON"
+        ]
+      ],
+      "expect_no_person": false,
+      "person_count": 5
+    },
+    {
+      "case": "03-merkel-de",
+      "persons": "3/3",
+      "persons_miss": [],
+      "alias": "8/10",
+      "alias_miss": [
+        [
+          "Angela Merkel",
+          "s03",
+          "Angela",
+          "person:angela-merkel"
+        ],
+        [
+          "Angela Merkel",
+          "s04",
+          "Merkels",
+          "person:angela-merkel"
+        ]
+      ],
+      "false_persons": [
+        [
+          "s04",
+          "Merkels Amtszeit"
+        ]
+      ],
+      "others": [
+        [
+          "Hamburg",
+          "LOCATION"
+        ],
+        [
+          "DDR",
+          "MISSING"
+        ],
+        [
+          "CDU",
+          "MISSING"
+        ],
+        [
+          "Berlin",
+          "LOCATION"
+        ],
+        [
+          "Europäische Union",
+          "PERSON"
+        ]
+      ],
+      "expect_no_person": false,
+      "person_count": 10
+    },
+    {
+      "case": "04-belen-it",
+      "persons": "2/2",
+      "persons_miss": [],
+      "alias": "2/7",
+      "alias_miss": [
+        [
+          "Belén Rodríguez",
+          "s02",
+          "Belén",
+          "person:belén-rodríguez"
+        ],
+        [
+          "Belén Rodríguez",
+          "s04",
+          "Belén",
+          "person:belén-rodríguez"
+        ],
+        [
+          "Belén Rodríguez",
+          "s04",
+          "Rodríguez",
+          "person:belén-rodríguez"
+        ],
+        [
+          "Stefano De Martino",
+          "s02",
+          "Stefano",
+          "person:stefano-de-martino"
+        ],
+        [
+          "Stefano De Martino",
+          "s03",
+          "Stefano",
+          "person:stefano-de-martino"
+        ]
+      ],
+      "false_persons": [],
+      "others": [
+        [
+          "Amici",
+          "MISSING"
+        ],
+        [
+          "Domenica In",
+          "MISSING"
+        ]
+      ],
+      "expect_no_person": false,
+      "person_count": 2
+    },
+    {
+      "case": "05-tyson-en",
+      "persons": "5/5",
+      "persons_miss": [],
+      "alias": "8/13",
+      "alias_miss": [
+        [
+          "Mike Tyson",
+          "s02",
+          "Mike",
+          "person:mike-tyson"
+        ],
+        [
+          "Mike Tyson",
+          "s03",
+          "Mike",
+          "person:mike-tyson"
+        ],
+        [
+          "Mike Tyson",
+          "s04",
+          "Mike",
+          "person:mike-tyson"
+        ],
+        [
+          "Buster Douglas",
+          "s03",
+          "Douglas",
+          "person:buster-douglas"
+        ],
+        [
+          "Evander Holyfield",
+          "s04",
+          "Holyfield",
+          "person:evander-holyfield"
+        ]
+      ],
+      "false_persons": [],
+      "others": [
+        [
+          "Tokyo",
+          "LOCATION"
+        ]
+      ],
+      "expect_no_person": false,
+      "person_count": 8
+    },
+    {
+      "case": "06-arnault-fr",
+      "persons": "1/1",
+      "persons_miss": [],
+      "alias": "3/4",
+      "alias_miss": [
+        [
+          "Bernard Arnault",
+          "s03",
+          "Bernard",
+          "person:bernard-arnault"
+        ]
+      ],
+      "false_persons": [],
+      "others": [
+        [
+          "LVMH",
+          "MISSING"
+        ],
+        [
+          "Louis Vuitton",
+          "PERSON"
+        ],
+        [
+          "Christian Dior",
+          "PERSON"
+        ],
+        [
+          "Paris",
+          "LOCATION"
+        ]
+      ],
+      "expect_no_person": false,
+      "person_count": 5
+    },
+    {
+      "case": "07-shakira-es",
+      "persons": "0/1",
+      "persons_miss": [
+        "Shakira"
+      ],
+      "alias": "0/4",
+      "alias_miss": [
+        [
+          "Shakira",
+          "s01",
+          "Shakira",
+          null
+        ],
+        [
+          "Shakira",
+          "s02",
+          "Shakira",
+          null
+        ],
+        [
+          "Shakira",
+          "s03",
+          "Shakira",
+          null
+        ],
+        [
+          "Shakira",
+          "s04",
+          "Shakira",
+          null
+        ]
+      ],
+      "false_persons": [
+        [
+          "s02",
+          "América Latina"
+        ]
+      ],
+      "others": [
+        [
+          "Barranquilla",
+          "LOCATION"
+        ],
+        [
+          "Colombia",
+          "LOCATION"
+        ],
+        [
+          "Pies descalzos",
+          "MISSING"
+        ],
+        [
+          "Waka Waka",
+          "PERSON"
+        ],
+        [
+          "Sudáfrica",
+          "MISSING"
+        ]
+      ],
+      "expect_no_person": false,
+      "person_count": 2
+    },
+    {
+      "case": "08-senna-pt",
+      "persons": "2/2",
+      "persons_miss": [],
+      "alias": "7/10",
+      "alias_miss": [
+        [
+          "Ayrton Senna",
+          "s02",
+          "Ayrton",
+          "person:ayrton-senna"
+        ],
+        [
+          "Ayrton Senna",
+          "s03",
+          "Ayrton",
+          "person:ayrton-senna"
+        ],
+        [
+          "Ayrton Senna",
+          "s04",
+          "Ayrton",
+          "person:ayrton-senna"
+        ]
+      ],
+      "false_persons": [
+        [
+          "s03",
+          "Grande Prêmio"
+        ]
+      ],
+      "others": [
+        [
+          "São Paulo",
+          "LOCATION"
+        ],
+        [
+          "Fórmula 1",
+          "MISSING"
+        ],
+        [
+          "McLaren",
+          "MISSING"
+        ],
+        [
+          "Mônaco",
+          "MISSING"
+        ],
+        [
+          "Ímola",
+          "LOCATION"
+        ]
+      ],
+      "expect_no_person": false,
+      "person_count": 8
+    },
+    {
+      "case": "09-auto-de",
+      "persons": "0/0",
+      "persons_miss": [],
+      "alias": "0/0",
+      "alias_miss": [],
+      "false_persons": [],
+      "others": [
+        [
+          "BMW",
+          "MISSING"
+        ],
+        [
+          "Mercedes-Benz",
+          "MISSING"
+        ],
+        [
+          "München",
+          "LOCATION"
+        ],
+        [
+          "Stuttgart",
+          "LOCATION"
+        ]
+      ],
+      "expect_no_person": true,
+      "person_count": 0
+    },
+    {
+      "case": "10-apollo-en",
+      "persons": "3/3",
+      "persons_miss": [],
+      "alias": "7/12",
+      "alias_miss": [
+        [
+          "Neil Armstrong",
+          "s02",
+          "Armstrong",
+          "person:neil-armstrong"
+        ],
+        [
+          "Neil Armstrong",
+          "s03",
+          "Neil",
+          "person:neil-armstrong"
+        ],
+        [
+          "Neil Armstrong",
+          "s04",
+          "Armstrong",
+          "person:neil-armstrong"
+        ],
+        [
+          "Buzz Aldrin",
+          "s03",
+          "Buzz",
+          "person:buzz-aldrin"
+        ],
+        [
+          "Michael Collins",
+          "s03",
+          "Michael",
+          "person:michael-collins"
+        ]
+      ],
+      "false_persons": [],
+      "others": [
+        [
+          "Apollo 11",
+          "MISSING"
+        ],
+        [
+          "NASA",
+          "ORG"
+        ],
+        [
+          "Moon",
+          "MISSING"
+        ],
+        [
+          "Eagle",
+          "ANIMAL"
+        ]
+      ],
+      "expect_no_person": false,
+      "person_count": 7
+    },
+    {
+      "case": "11-colosseo-it",
+      "persons": "0/0",
+      "persons_miss": [],
+      "alias": "0/0",
+      "alias_miss": [],
+      "false_persons": [
+        [
+          "s02",
+          "L’Anfiteatro Flavio"
+        ]
+      ],
+      "others": [
+        [
+          "Colosseo",
+          "LOCATION"
+        ],
+        [
+          "Anfiteatro Flavio",
+          "MISSING"
+        ],
+        [
+          "Roma",
+          "LOCATION"
+        ]
+      ],
+      "expect_no_person": true,
+      "person_count": 1
+    },
+    {
+      "case": "12-interest-en",
+      "persons": "0/0",
+      "persons_miss": [],
+      "alias": "0/0",
+      "alias_miss": [],
+      "false_persons": [],
+      "others": [],
+      "expect_no_person": true,
+      "person_count": 0
+    }
+  ],
+  "totals": {
+    "persons_ok": 21,
+    "persons": 22,
+    "alias_ok": 44,
+    "alias": 77,
+    "false_person": 4
+  }
+}

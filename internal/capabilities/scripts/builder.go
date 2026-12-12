@@ -184,6 +184,7 @@ func promoteFinalJobVisualSlots(env *scriptpkg.GenerationEnvelopeV2, item *scrip
 				AudioMode:   finalJobVisualSlotAudioMode(ids),
 				SourceInMS:  first.StartMs,
 				SourceOutMS: sourceOutMS,
+				UseFullClip: first.DurationMs == 0,
 			},
 		}
 		item.MediaPlan.Intro = nil
@@ -233,7 +234,7 @@ func normalizeBuilderItem(env *scriptpkg.GenerationEnvelopeV2, idempotencyKey st
 	// Rendered clips are grouped under the generated script name. The default
 	// is run-scoped so two submissions with the same title never publish into
 	// one folder; an explicit caller folder remains authoritative.
-	if strings.TrimSpace(item.Output.Render.DriveSubfolderName) == "" {
+	if strings.TrimSpace(item.Output.Render.DriveSubfolderName) == "" && !item.Output.Render.DriveRootOnly {
 		item.Output.Render.DriveSubfolderName = defaultRenderSubfolderName(item.Title, item.Source.Topic, idempotencyKey)
 	}
 	if err := resolveBackgroundReference(&item.Output.Render); err != nil {

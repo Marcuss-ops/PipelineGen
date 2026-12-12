@@ -33,7 +33,7 @@ import "time"
 //     an expired entry is a miss, never a lost fact.
 //
 // Tables that are empty on this deployment and stay empty under this plan are
-// documented in docs/tickets/audit-lean-20261207/10-retention-ttl-database.md:
+// documented in docs/tickets/audit-lean-20261207/archive/10-retention-ttl-database.md:
 // they all have live writers, so no migration drops them.
 //
 // api_requests keeps its existing DeleteOldAPIRequests path in

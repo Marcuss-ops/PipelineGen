@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "pt",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Ayrton Senna nasceu em São Paulo e tornou-se um dos nomes mais conhecidos da Fórmula 1. Sua trajetória no automobilismo passou por equipes, circuitos e competições internacionais. Senna ficou associado a uma época marcante das corridas."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Senna conquistou títulos mundiais pela McLaren em 1988, 1990 e 1991. Alain Prost foi um de seus grandes rivais. As disputas entre Prost e Ayrton chamaram a atenção do público e marcaram a história da competição."
+    },
+    {
+      "scene_id": "s03",
+      "text": "O Grande Prêmio de Mônaco foi um cenário marcante da carreira de Ayrton. As ruas estreitas e as curvas do circuito exigiam grande precisão. Senna construiu uma relação especial com essa prova ao longo de sua trajetória."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Em 1994, Senna sofreu o acidente fatal em Ímola. O acontecimento comoveu o mundo do automobilismo. A memória de Ayrton permanece ligada às suas conquistas e ao impacto que teve sobre gerações de fãs."
+    }
+  ]
+}

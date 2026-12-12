@@ -217,6 +217,19 @@ func (r *Runner) computePhraseImpactEnrichment(ctx context.Context, transcript s
 		semanticResult, impactRes, err := batch.AnalyzeSemanticEditorial(ctx, transcript, language, sceneInputs, req.ChapterOverlay,
 			semantic.EditorialOptions{LexicalOnly: !needsSemanticEmbeddings(req)})
 		if err == nil {
+			// A refused scene is not a failure of the script, but it must never
+			// be silent: the projection of a rejected scene is empty, which is
+			// indistinguishable from a text that produced no facts (ticket 11).
+			if rejected := semanticResult.RejectedScenes; len(rejected) > 0 && r.log != nil {
+				scenes := make([]string, 0, len(rejected))
+				for _, refusal := range rejected {
+					scenes = append(scenes, refusal.SceneID+":"+refusal.Reason)
+				}
+				r.log.Warn("semantic engine rejected scenes; their overlays stay empty",
+					zap.Int("rejected", len(rejected)),
+					zap.Int("scenes", len(semanticResult.Scenes)),
+					zap.Strings("details", scenes))
+			}
 			r.adoptSemanticPlannerView(out, semanticResult, req)
 			out.summary = impactRes.Summary
 			out.bullets = impactRes.BulletPoints

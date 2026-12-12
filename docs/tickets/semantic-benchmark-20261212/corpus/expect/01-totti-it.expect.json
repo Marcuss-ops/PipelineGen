@@ -1,0 +1,43 @@
+{
+  "case_id": "01-totti-it",
+  "language": "it",
+  "scene_count": 4,
+  "total_words": {
+    "min": 155,
+    "max": 700
+  },
+  "persons": [
+    "Francesco Totti",
+    "Ilary Blasi"
+  ],
+  "aliases": {
+    "Francesco Totti": [
+      "Francesco",
+      "Francesco Totti",
+      "Totti"
+    ],
+    "Ilary Blasi": [
+      "Blasi",
+      "Ilary",
+      "Ilary Blasi"
+    ]
+  },
+  "expect_no_person": false,
+  "other_entities": {
+    "Roma": [
+      "LOCATION",
+      "GPE"
+    ]
+  },
+  "dates": [
+    "2005"
+  ],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": [
+      "Francesco Totti",
+      "Ilary Blasi"
+    ]
+  }
+}

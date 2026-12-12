@@ -1,0 +1,59 @@
+{
+  "case_id": "05-tyson-en",
+  "language": "en",
+  "scene_count": 4,
+  "total_words": {
+    "min": 162,
+    "max": 700
+  },
+  "persons": [
+    "Mike Tyson",
+    "Cus D’Amato",
+    "Trevor Berbick",
+    "Buster Douglas",
+    "Evander Holyfield"
+  ],
+  "aliases": {
+    "Mike Tyson": [
+      "Mike",
+      "Mike Tyson",
+      "Tyson"
+    ],
+    "Cus D’Amato": [
+      "Cus D’Amato"
+    ],
+    "Trevor Berbick": [
+      "Trevor Berbick"
+    ],
+    "Buster Douglas": [
+      "Buster Douglas",
+      "Douglas"
+    ],
+    "Evander Holyfield": [
+      "Evander Holyfield",
+      "Holyfield"
+    ]
+  },
+  "expect_no_person": false,
+  "other_entities": {
+    "Tokyo": [
+      "LOCATION",
+      "GPE"
+    ]
+  },
+  "dates": [
+    "1986",
+    "1990"
+  ],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": [
+      "Mike Tyson",
+      "Cus D’Amato",
+      "Trevor Berbick",
+      "Buster Douglas",
+      "Evander Holyfield"
+    ]
+  }
+}

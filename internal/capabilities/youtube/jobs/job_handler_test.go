@@ -84,6 +84,71 @@ func TestHandleJob_ThreeSegmentPayload_ClassificationSuccess(t *testing.T) {
 	require.Equal(t, 3, res["stats"].(*youtubetypes.ExtractStats).Requested)
 }
 
+// TestHandleJob_LegacyWriteSummaryPayloadStillRuns pins the migration of the
+// strict decode to the queue: payloads enqueued before 2026-12-10 still carry
+// write_summary, so the handler strips the tolerated key before decoding.
+func TestHandleJob_LegacyWriteSummaryPayloadStillRuns(t *testing.T) {
+	extractor := &recordingExtractor{}
+	h := NewJobHandler(extractor, zap.NewNop())
+
+	raw := []byte(`{"url":"https://www.youtube.com/watch?v=vdC5GXxS-qU","write_summary":true,` +
+		`"segments":[{"start":"00:00","end":"00:05","name":"probe-0"}]}`)
+
+	_, err := h.HandleJob(context.Background(), &job.Job{ID: "job-legacy-summary", Payload: raw}, &appjobs.JobTools{})
+	require.NoError(t, err)
+	require.NotNil(t, extractor.lastReq)
+}
+
+// TestHandleJob_RejectsInvalidCopyrightBeforeExtraction pins the worker-side
+// half of the treatment validation: a job submitted straight to the jobs API
+// never passes through the HTTP handler, so an out-of-range zoom must be
+// rejected here instead of failing the render after a download.
+func TestHandleJob_RejectsInvalidCopyrightBeforeExtraction(t *testing.T) {
+	extractor := &recordingExtractor{}
+	h := NewJobHandler(extractor, zap.NewNop())
+
+	payload := map[string]any{
+		"url": "https://www.youtube.com/watch?v=vdC5GXxS-qU",
+		"segments": []map[string]any{
+			{"start": "00:00", "end": "00:05", "name": "probe-0"},
+		},
+		"copyright": map[string]any{"zoom_percent": 40},
+	}
+	raw, err := json.Marshal(payload)
+	require.NoError(t, err)
+
+	_, err = h.HandleJob(context.Background(), &job.Job{ID: "job-bad-copyright", Payload: raw}, &appjobs.JobTools{})
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "zoom_percent")
+	require.Nil(t, extractor.lastReq, "extraction must never start with an invalid treatment")
+}
+
+// TestHandleJob_ForwardsCopyrightToExtractor pins the decode hop: the JSON
+// block must reach the extraction service intact, otherwise the treatment is
+// silently lost at the job boundary.
+func TestHandleJob_ForwardsCopyrightToExtractor(t *testing.T) {
+	extractor := &recordingExtractor{}
+	h := NewJobHandler(extractor, zap.NewNop())
+
+	payload := map[string]any{
+		"url": "https://www.youtube.com/watch?v=vdC5GXxS-qU",
+		"segments": []map[string]any{
+			{"start": "00:00", "end": "00:05", "name": "probe-0"},
+		},
+		"copyright": map[string]any{"zoom_percent": 5, "mirror": true, "old_tv_audio": true},
+	}
+	raw, err := json.Marshal(payload)
+	require.NoError(t, err)
+
+	_, err = h.HandleJob(context.Background(), &job.Job{ID: "job-copyright", Payload: raw}, &appjobs.JobTools{})
+	require.NoError(t, err)
+	require.NotNil(t, extractor.lastReq)
+	require.NotNil(t, extractor.lastReq.Copyright)
+	require.Equal(t, float64(5), extractor.lastReq.Copyright.ZoomPercent)
+	require.True(t, extractor.lastReq.Copyright.Mirror)
+	require.True(t, extractor.lastReq.Copyright.OldTVAudio)
+}
+
 func TestHandleJob_ClassifiedFailure_PreservesEveryOriginalItemError(t *testing.T) {
 	extractor := &multiFailingExtractor{}
 	h := NewJobHandler(extractor, zap.NewNop())

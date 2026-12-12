@@ -27,6 +27,12 @@ import (
 
 // ── Domain DTOs (canonical shape at the application–infra seam) ────────────
 
+// CopyrightTransform is the canonical opt-in anti-rematch treatment declared
+// by the extraction request (zoom, mirror, old-TV audio). The wire shape and
+// its validation live in dto/; this alias keeps the port spelling local
+// without a second definition.
+type CopyrightTransform = youtubetypes.CopyrightTransform
+
 // DownloaderMetadata is the canonical app-layer DTO produced by every
 // video-metadata fetcher (yt-dlp dump-json, YouTube Data API, etc.).
 type DownloaderMetadata struct {
@@ -108,6 +114,13 @@ type VideoCutRequest struct {
 	// SkipMetadataFetch avoids a best-effort yt-dlp metadata subprocess on the
 	// critical extraction path when the caller already supplied clip metadata.
 	SkipMetadataFetch bool
+	// Copyright is the opt-in anti-rematch treatment (zoom, mirror, old-TV
+	// audio) declared by the caller. It MUST travel to the executor on every
+	// path: a silently dropped treatment publishes an untreated copy of a
+	// copyrighted source (ticket rossella-izzo-clips-20261212/04). The
+	// executor refuses to stream-copy with a treatment, so callers set
+	// CutMode=Normalize whenever this is active.
+	Copyright *CopyrightTransform
 }
 
 // VideoCutResult wraps the output of a video cut operation with the local file path

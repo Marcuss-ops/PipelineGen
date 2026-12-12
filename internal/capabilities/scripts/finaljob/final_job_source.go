@@ -145,7 +145,10 @@ func FinalJobAudioInput(result contract.GenerateResult, language contract.Langua
 		// audio. The remote final-job path deliberately hands that clip to 51,
 		// so the local audio projection treats the slot as generated silence
 		// or narration while retaining its explicit duration.
-		if fixedMedia {
+		// A complete-clip intro has no source_out_ms until the clip-audio
+		// resolver probes the physical asset. Keep that scene fixed through the
+		// resolver so it can seal the source window before canonical compilation.
+		if fixedMedia && (scene.FixedPlayback == nil || !scene.FixedPlayback.UseFullClip) {
 			scene.ExecutionMode = scriptpkg.SceneExecutionGenerated
 		}
 		intents := scene.AudioIntents

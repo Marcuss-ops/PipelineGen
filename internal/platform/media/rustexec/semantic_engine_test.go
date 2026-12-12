@@ -14,6 +14,17 @@ import (
 const semanticSceneOne = "Marco Rossi founded the studio. Revenue grew 25% against 18% in 2024."
 const semanticSceneTwo = "The hearing was on 15 March 2008."
 
+func TestLinkedCanonicalEntityIDKeepsUnlinkedPersonLocal(t *testing.T) {
+	identity := semantic.SemanticIdentity{Kind: "PERSON", CanonicalID: "wd:Q123", CanonicalName: "Domenica In", LinkStatus: "unlinked"}
+	if got := linkedCanonicalEntityID(identity, "local:scene:person_01"); got != "local:scene:person_01" {
+		t.Fatalf("unlinked identity id=%q, want local fallback", got)
+	}
+	identity.LinkStatus = "linked"
+	if got := linkedCanonicalEntityID(identity, "local:scene:person_01"); got != "person:domenica-in" {
+		t.Fatalf("linked identity id=%q, want canonical person id", got)
+	}
+}
+
 // semanticFixture is the manifest the fake worker returns: two scenes, one
 // grounded bullet each, one comparable chart (25% vs 18%), one date.
 const semanticFixture = `{
@@ -593,7 +604,7 @@ func TestLinkedPersonCanonicalIDUsesCatalogJoinKeyAcrossAliases(t *testing.T) {
 	// Non-person linked identities keep their KB id: the catalog is PERSON-only
 	// and places/orgs are addressed by the KB projection.
 	if got := linkedCanonicalEntityID(semantic.SemanticIdentity{
-		Kind: "ORG", CanonicalName: "Nike", CanonicalID: "wd:Q42262",
+		Kind: "ORG", CanonicalName: "Nike", CanonicalID: "wd:Q42262", LinkStatus: "linked",
 	}, "local:org:nike"); got != "wd:Q42262" {
 		t.Fatalf("linked ORG canonical id = %q, want the KB id", got)
 	}

@@ -15,16 +15,29 @@ import (
 )
 
 func TestCanonicalYouTubeCutOptionsDelegatesEncoderPolicy(t *testing.T) {
-	opts := canonicalYouTubeCutOptions(true)
+	opts := canonicalYouTubeCutOptions(true, nil)
 
 	require.False(t, opts.NoAudio)
 	require.Empty(t, opts.Codec,
 		"videomuscles must delegate codec selection to the configured FFmpeg policy")
 	require.Empty(t, opts.Preset)
 	require.Zero(t, opts.CRF)
+	require.Nil(t, opts.Copyright)
 
-	noAudio := canonicalYouTubeCutOptions(false)
+	noAudio := canonicalYouTubeCutOptions(false, nil)
 	require.True(t, noAudio.NoAudio)
+}
+
+// TestCanonicalYouTubeCutOptionsCarriesCopyright pins the seam between the
+// pipeline request and the executor options: the treatment must survive it,
+// otherwise the cut renders an untreated copy while every layer reports
+// success (ticket rossella-izzo-clips-20261212/04).
+func TestCanonicalYouTubeCutOptionsCarriesCopyright(t *testing.T) {
+	treatment := &mediaexec.CopyrightTransform{ZoomPercent: 5, Mirror: true, OldTVAudio: true}
+
+	opts := canonicalYouTubeCutOptions(true, treatment)
+
+	require.Same(t, treatment, opts.Copyright)
 }
 
 func TestYouTubeSectionBoundaryUsesSerializedMillisecondPrecision(t *testing.T) {

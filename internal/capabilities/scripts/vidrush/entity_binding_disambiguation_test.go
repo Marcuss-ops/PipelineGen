@@ -82,6 +82,17 @@ func TestCanonicalizeScriptPersonAliasUpgradesMultiTokenName(t *testing.T) {
 	}
 }
 
+func TestCanonicalizeScriptPersonAliasKeepsExplicitlyUnlinkedEntityLocal(t *testing.T) {
+	entity := scriptpkg.AnnotatedEntity{
+		Type: "PERSON", Text: "Stefano De Martino", CanonicalName: "Stefano De Martino",
+		CanonicalEntityID: "local:person:stefano-de-martino", LinkStatus: "unlinked",
+	}
+	canonicalizeScriptPersonAlias(&entity, []string{"Stefano De Martino"})
+	if entity.CanonicalEntityID != "local:person:stefano-de-martino" {
+		t.Fatalf("unlinked canonical id = %q, want local id", entity.CanonicalEntityID)
+	}
+}
+
 func TestGlobalPersonCanonicalIDStripsOnlyTheLocalScope(t *testing.T) {
 	if got := scriptpkg.GlobalPersonCanonicalID("local:person:al-bano"); got != "person:al-bano" {
 		t.Fatalf("global id = %q, want person:al-bano", got)
@@ -121,7 +132,7 @@ func TestHydrateScriptWidePersonAliasesRejectsUnlinkedNERTitle(t *testing.T) {
 		}}},
 	}}}
 	segment := scriptpkg.VidRushSegmentResult{Insights: scriptpkg.SegmentInsights{Entities: []scriptpkg.ExtractedEntity{{
-		Type: "PERSON", Value: "Domenica In", CanonicalID: "local:scene:person_01",
+		Type: "PERSON", Value: "Domenica In", CanonicalID: "local:person:domenica-in", LinkStatus: "unlinked", SearchIntents: []string{"Domenica In"},
 	}}}}
 	hydrateScriptWidePersonAliases(spec, &segment)
 	if _, ok := segment.Insights.ImageEntityCanonicalIDs["Domenica In"]; ok {
@@ -129,5 +140,8 @@ func TestHydrateScriptWidePersonAliasesRejectsUnlinkedNERTitle(t *testing.T) {
 	}
 	if intent := resolveImageIntent(segment, segment.Insights.Entities[0]); intent.Purpose == imageIntentPortrait {
 		t.Fatalf("unlinked NER title became a portrait intent: %+v", intent)
+	}
+	if got := canonicalImageSearchEntityID(segment, "Domenica In"); got != "local:person:domenica-in" {
+		t.Fatalf("unlinked NER title catalog id = %q, want document-scoped id", got)
 	}
 }

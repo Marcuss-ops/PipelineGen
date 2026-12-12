@@ -297,10 +297,12 @@ func canonicalImageSearchEntityID(segment scriptpkg.VidRushSegmentResult, query 
 	for _, entity := range segment.Insights.Entities {
 		for _, intent := range entity.SearchIntents {
 			if normalizeEntityMatch(intent) == key && strings.TrimSpace(entity.CanonicalID) != "" {
-				// The semantic worker projects named people as
-				// local:person:<slug>; the catalog join key drops the transport
-				// scope so every scene writes the same PERSON pool.
-				return scriptpkg.GlobalPersonCanonicalID(entity.CanonicalID)
+				// Only a linked identity may enter the global catalog namespace.
+				// Unlinked PERSON-shaped local ids stay document scoped.
+				if strings.EqualFold(strings.TrimSpace(entity.LinkStatus), "linked") {
+					return scriptpkg.GlobalPersonCanonicalID(entity.CanonicalID)
+				}
+				return strings.TrimSpace(entity.CanonicalID)
 			}
 		}
 	}

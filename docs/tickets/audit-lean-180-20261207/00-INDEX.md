@@ -1,5 +1,8 @@
 # Audit Lean 180 domande — 2026-12-07: ticket aperti
 
+> **ARCHIVIATI 2026-12-12** — i ticket 01, 03, 04 e 05 sono chiusi con prova e
+> si trovano in [`archive/`](archive/). Restano aperti 02, 06 e 07.
+
 **Data della verifica:** 2026-12-07 (UTC), 17:00–17:40
 **Oggetto:** audit Lean *evidence-based* sulla pipeline VeloxEditing, secondo il
 piano a 180 domande (8 categorie di muda, macroaree A–F).
@@ -30,11 +33,11 @@ duplicati: sono elencati in fondo con il rimando.
 
 | # | Ticket | Priorità | Muda | Evidenza sintetica | Stato |
 |---|---|---|---|---|---|
-| 01 | [location_kind `objectstore` viola il CHECK](01-asset-location-kind-objectstore-viola-check.md) | **P0** | Difetti + Inventario | 176 commit falliti/run, ~113 s; 0 immagini nuove in catalogo dopo le 14:00 | **CHIUSO** — 155 immagini, 524 eventi Drive, 0 CHECK |
+| 01 | [location_kind `objectstore` viola il CHECK](archive/01-asset-location-kind-objectstore-viola-check.md) | **P0** | Difetti + Inventario | 176 commit falliti/run, ~113 s; 0 immagini nuove in catalogo dopo le 14:00 | **CHIUSO-ARCHIVIATO** — 155 immagini, 524 eventi Drive, 0 CHECK |
 | 02 | [TTS 907 s per scena e secondo run intero](02-tts-timeout-per-tentativo-e-preflight-remy.md) | **P1** | Attese + Difetti | job `0e9c9ef5`: 15m07s persi + 300 s; job 32,6 min | PARZIALE — probe pre-fan-out `14e44879f`; resta il fallback whole-scene |
-| 03 | [Run duplicate e failure non persistita](03-run-duplicati-e-failure-non-persistita.md) | **P1** | Difetti + Inventario | 266 run wrapper senza stage; 174 FAILED senza `finished_at`; `UNKNOWN_STAGE` | **CHIUSO** — 268 righe chiuse, fallimento live con `finished_at` |
-| 04 | [450 dead letter `asset.index` / 441 asset](04-indice-asset-dead-letter-search-text-vuoto.md) | **P1** | Difetti + Inventario | 155 asset ancora `DISCOVERED`; 217 immagini con `search_text` vuoto | **CHIUSO** — 0 dead letter, 0 immagini vuote, 0 immagini `DISCOVERED` |
-| 05 | [12.810 embedding di asset `DELETED`](05-embedding-asset-cancellati.md) | P2 | Inventario + Potenziale | 33,6% dell'indice ANN è su asset cancellati | **CHIUSO** — prune 12.810 vettori, join su `DELETED` = 0 |
+| 03 | [Run duplicate e failure non persistita](archive/03-run-duplicati-e-failure-non-persistita.md) | **P1** | Difetti + Inventario | 266 run wrapper senza stage; 174 FAILED senza `finished_at`; `UNKNOWN_STAGE` | **CHIUSO-ARCHIVIATO** — 268 righe chiuse, fallimento live con `finished_at` |
+| 04 | [450 dead letter `asset.index` / 441 asset](archive/04-indice-asset-dead-letter-search-text-vuoto.md) | **P1** | Difetti + Inventario | 155 asset ancora `DISCOVERED`; 217 immagini con `search_text` vuoto | **CHIUSO-ARCHIVIATO** — 0 dead letter, 0 immagini vuote, 0 immagini `DISCOVERED` |
+| 05 | [12.810 embedding di asset `DELETED`](archive/05-embedding-asset-cancellati.md) | P2 | Inventario + Potenziale | 33,6% dell'indice ANN è su asset cancellati | **CHIUSO-ARCHIVIATO** — prune 12.810 vettori, join su `DELETED` = 0 |
 | 06 | [Fasi non misurate: `remote_final_job`, `scene_analysis`](06-fasi-non-misurate-remote-final-job-scene-analysis.md) | P2 | Potenziale + Attese | 12.198 s di handoff, 86% dei run senza operation; 92 s su 146 non attribuiti | **PARZIALE** — `remote_final_job` CHIUSO (5 op, 183%); `ollama/generate` aperto |
 | 07 | [482 file Drive ridondanti per content hash](07-duplicati-contenuto-libreria-immagini.md) | P3 | Trasporto + Inventario | 325 gruppi, 807 righe, 807 file Drive distinti | APERTO |
 
@@ -110,7 +113,7 @@ verificati.
 
 | Problema | Ticket esistente |
 |---|---|
-| 35/74 segmenti ri-encodati per `avcC` | [audit-lean 05](../audit-lean-20261207/05-avcc-profilo-canonico-unico.md) |
+| 35/74 segmenti ri-encodati per `avcC` | [audit-lean 05](../audit-lean-20261207/archive/05-avcc-profilo-canonico-unico.md) |
 | Contesa build / swap / 8+ `cc1plus` | [audit-lean 01](../audit-lean-20261207/01-build-contention-nodo-produzione.md) |
 | YouTube 429/409, 60 job in dead letter | [audit-lean 02](../audit-lean-20261207/02-youtube-upload-instaedit-429-409.md) |
 | Cache `scene_analysis` (6/6 hit) | [audit-lean 04](../audit-lean-20261207/04-cache-scene-analysis.md) |
@@ -118,17 +121,19 @@ verificati.
 | GPU lane wait, tripla decodifica, finalizer doppio | `RenderingGen/docs/tickets/pipeline-latency-2026-12-05/` |
 | Immagini entità: upload sincrono, clip VidRush, GC | [drive-locale 00](../drive-locale-20261207/00-INDEX.md) |
 | Contesa `asset.text.materialize` / sweeper | [speed-opt 09](../pipeline-speed-optimization-2026-12-02/09-BACKGROUND-JOB-CONTENTION-AND-IDLE-SWEEPERS.md) |
-| Retention DB e VACUUM | [audit-lean 10](../audit-lean-20261207/10-retention-ttl-database.md) |
+| Retention DB e VACUUM | [audit-lean 10](../audit-lean-20261207/archive/10-retention-ttl-database.md) |
 
 ## Ordine consigliato
 
-1. **01** — è una perdita attiva di dati e si corregge con una funzione di
-   mapping + test; sblocca anche l'archivio Drive asincrono.
-2. **03** — senza diagnosi affidabile gli altri ticket non sono verificabili.
+1. ~~**01** — è una perdita attiva di dati e si corregge con una funzione di
+   mapping + test; sblocca anche l'archivio Drive asincrono.~~ Fatto e archiviato.
+2. ~~**03** — senza diagnosi affidabile gli altri ticket non sono verificabili.~~
+   Fatto e archiviato.
 3. **02** — il costo è certo (15–20 min per evento) e il fix è circoscritto.
-4. **04** — restituisce valore alla libreria già esistente (replay + repair).
+4. ~~**04** — restituisce valore alla libreria già esistente (replay + repair).~~
+   Fatto e archiviato.
 5. **06** — sblocca la contabilità LLM/token che l'audit richiede.
-6. **05**, **07** — pulizia programmata, dopo la chiusura di 01/04.
+6. ~~**05**~~ (archiviato), **07** — pulizia programmata, dopo la chiusura di 01/04.
 
 ## Stato live al 2026-12-07 19:10 UTC
 

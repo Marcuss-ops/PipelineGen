@@ -40,6 +40,7 @@ import (
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/planlint"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/clips"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/editorialgate"
@@ -248,6 +249,35 @@ func (r *Runner) computeOverlayPlanProjection(ctx context.Context, runID string,
 		cause := fmt.Errorf("overlay plan compilation failed: %w", err)
 		return cause
 	}
+	// Layout lint on the compiled plan (ticket 12): a card that is too short,
+	// overflows its window or repeats one position in every scene is a planning
+	// defect, and it must be caught before materialization, not by watching a
+	// 30-minute render. Errors block the run; warnings are reported and kept.
+	if result.OverlayPlan != nil {
+		// Report at compile time; enforce at the final-job gate. A blocking
+		// error here would abort the overlay branch after the audio branch is
+		// already waiting on the join barrier, which turns a layout defect into
+		// a hung run instead of a clear failure.
+		lintPolicy := planlint.LintPolicy{Required: req.MaxImageOverlays > 0, WarnOnly: true}.WithDefaults()
+		issues := planlint.LintOverlayPlan(result.OverlayPlan, lintPolicy)
+		if blocking := planlint.LintErrors(issues); len(blocking) > 0 {
+			details := make([]string, 0, len(blocking))
+			for i, issue := range blocking {
+				if i == 5 {
+					details = append(details, fmt.Sprintf("and %d more", len(blocking)-5))
+					break
+				}
+				details = append(details, fmt.Sprintf("%s item=%s scene=%s: %s", issue.Code, issue.ItemID, issue.SceneID, issue.Detail))
+			}
+			return fmt.Errorf("overlay plan lint: %s", strings.Join(details, "; "))
+		}
+		if len(issues) > 0 && r.log != nil {
+			r.log.Warn("overlay plan lint warnings",
+				zap.String("run_id", runID),
+				zap.Any("codes", planlint.LintCodes(issues)),
+				zap.Int("issues", len(issues)))
+		}
+	}
 	if req.EnableEditorialCompositions {
 		if result.OverlayPlan != nil {
 			if err := enableEditorialCompositions(result.OverlayPlan); err != nil {
@@ -383,22 +413,18 @@ func (r *Runner) startOverlayPlanBranch(ctx context.Context, runID string, req c
 func (r *Runner) computeOverlayPlanBranchProjection(ctx context.Context, req contract.GenerateRequest, mode capabilityaudio.AudioMode, planning OverlayPlanningInput, clipAudio *clips.ClipAudioLatch) (*contract.GenerateResult, error) {
 	runID, jobID := planning.RunID, planning.JobID
 	input := planning.document()
-	// The master compute resolves the same projection right after the
-	// clip-audio prepare; a checkpointed run may already carry one.
-	if len(input.ResolvedScenes) == 0 {
-		resolved, err := ResolveScenes(input.Scenes, primaryVoiceoverLanguage(req), mode, false)
-		if err != nil {
-			return nil, fmt.Errorf("resolve scenes for the plan branch failed: %w", err)
-		}
-		input.ResolvedScenes = resolved
-	}
 	// Fixed-media timing is the one plan input the master-side prepare can
 	// still rebuild: consume the SAME facts the master resolved instead of
 	// materializing and probing every clip a second time.
-	if hasFixedMediaScene(input.Scenes) {
+	fixedMedia := hasFixedMediaScene(input.Scenes)
+	if fixedMedia {
 		if err := clipAudio.ApplyTo(input); err != nil {
 			return nil, fmt.Errorf("plan branch fixed-media timing: %w", err)
 		}
+	}
+	// Resolve only after the fixed-media snapshot is applied: a full-clip
+	// sentinel has no editorial window until the physical clip probe seals it.
+	if len(input.ResolvedScenes) == 0 || fixedMedia {
 		resolved, err := ResolveScenes(input.Scenes, primaryVoiceoverLanguage(req), mode, false)
 		if err != nil {
 			return nil, fmt.Errorf("resolve scenes for the plan branch failed: %w", err)

@@ -276,6 +276,7 @@ type AnnotatedEntity struct {
 	// provenance available to the localized merge and downstream consumers.
 	Role       string  `json:"role,omitempty"`
 	Confidence float64 `json:"confidence,omitempty"`
+	LinkStatus string  `json:"link_status,omitempty"`
 	// EditorialDecision preserves the v3 linker decision through localization
 	// and durable projections. Consumers copy it; they do not re-run the rules.
 	EditorialDecision bool                `json:"editorial_decision,omitempty"`

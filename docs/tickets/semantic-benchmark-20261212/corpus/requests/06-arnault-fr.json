@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "fr",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Bernard Arnault est associé à l’histoire du groupe LVMH. Son parcours s’inscrit dans le développement international du secteur du luxe. Les maisons, les boutiques et les collections constituent les différentes dimensions de cette activité économique."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Arnault a développé un groupe qui rassemble des maisons comme Louis Vuitton et Christian Dior. Ces marques possèdent des histoires et des univers distincts. Leur présence dans le groupe illustre une stratégie fondée sur la diversité des activités du luxe."
+    },
+    {
+      "scene_id": "s03",
+      "text": "À Paris, les vitrines et les défilés occupent une place importante dans la communication des maisons de mode. Bernard s’inscrit dans ce paysage économique. Le développement international de LVMH relie aussi ce milieu à de nombreux marchés étrangers."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Le retour sur Arnault permet de parler de diversification et de gestion. L’histoire du groupe repose sur plusieurs métiers, des produits et des marques qui s’adressent à des publics différents."
+    }
+  ]
+}

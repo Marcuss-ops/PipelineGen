@@ -403,13 +403,13 @@ func finalJobCompleteVideoFrameCoverageWithStockAssets(segments []FinalJobPlanSe
 	// allows exactly this one-frame gap; asking the preparer for the frame
 	// would end in window_past_source after the whole voiceover (ticket 12).
 	//
-	// Stock-backed bytes must NOT take this shape: the Master packet-copies
-	// the whole file, so a sub-window/short-source segment is inadmissible and
-	// an unabsorbable stock tail stays fail-closed.
-	if _, stockBound := sourceLockedAssetIDs[segment.AssetID]; stockBound || totalFrames <= 0 {
-		return nil, fmt.Errorf("final_job V2 trailing segment %q needs one frame but no earlier stock-pool placement can absorb it", segment.SegmentID)
+	// A one-frame tail is the muxer's documented final-frame hold. Keep the
+	// stock source range immutable and leave its track one frame short; the
+	// coverage validator and remote plan contract both admit that bounded hold.
+	if missing == 1 {
+		return segments, nil
 	}
-	return segments, nil
+	return nil, fmt.Errorf("final_job V2 trailing segment %q needs %d more frames but no earlier stock-pool placement can absorb them", segment.SegmentID, missing)
 }
 
 // FinalJobValidateVideoCoverage proves the sealed video track is either

@@ -212,7 +212,7 @@ func projectSemanticEntities(entities []contract.VisualEntity, policy mediadomai
 		}
 		projection.extracted = append(projection.extracted, scriptpkg.ExtractedEntity{
 			Value: entity.Text, Type: string(entityType), Confidence: float64(entity.Score),
-			IdentityID: entity.IdentityID, CanonicalID: entity.CanonicalID, Role: entity.Role,
+			IdentityID: entity.IdentityID, CanonicalID: entity.CanonicalID, LinkStatus: entity.LinkStatus, Role: entity.Role,
 			SearchIntents: append([]string(nil), entity.SearchIntents...), EntityIndex: entity.EntityIndex,
 			EditorialDecision: entity.EditorialDecision, EditorialSurface: entity.EditorialSurface,
 			EditorialType: entity.EditorialType, PromptEcho: entity.PromptEcho, VisualAdmission: entity.VisualAdmission,

@@ -1,0 +1,71 @@
+{
+  "case_id": "07-shakira-es",
+  "language": "es",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Shakira",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Shakira"
+        ],
+        "s02": [
+          "Shakira"
+        ],
+        "s03": [
+          "Shakira"
+        ],
+        "s04": [
+          "Shakira"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Barranquilla",
+    "Colombia",
+    "Pies descalzos",
+    "Waka Waka",
+    "Sudáfrica"
+  ],
+  "contextual_query_examples_for_review": [
+    "Shakira Pies descalzos",
+    "Shakira Waka Waka Mundial 2010"
+  ],
+  "not_person_in_context": [
+    "Pies descalzos",
+    "Waka Waka"
+  ],
+  "expect_no_person": false,
+  "notes": "Reference labels authored before running the engine; not exhaustive human gold. Query examples are semantic expectations, not required exact strings. No gold fields are sent to the engine.",
+  "expectations": {
+    "types": {
+      "Barranquilla": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Colombia": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Pies descalzos": [
+        "WORK"
+      ],
+      "Waka Waka": [
+        "WORK"
+      ],
+      "Sudáfrica": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [
+      "2010"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Shakira"
+    ]
+  }
+}

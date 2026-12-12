@@ -1,0 +1,138 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "07-shakira-es",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "07-shakira-es",
+      "project": "semantic-multilingual-benchmark",
+      "title": "La trayectoria de Shakira",
+      "language": "es",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "La trayectoria de Shakira",
+        "source_text": "Shakira nació en Barranquilla, Colombia. Su trayectoria musical comenzó en un entorno cultural marcado por ritmos y estilos diversos. Desde sus primeras etapas, la cantante desarrolló una identidad artística que combinaba influencias de distintos lugares.\n\nEl álbum Pies descalzos marcó una etapa importante de su carrera. Shakira presentó una identidad musical propia, con referencias a América Latina. Las canciones y las actuaciones de esa época ampliaron el público que seguía su trabajo.\n\nLa historia internacional incluye la canción Waka Waka y el Mundial de 2010 en Sudáfrica. Shakira se convirtió en una de las figuras musicales asociadas a aquel acontecimiento deportivo. Su música alcanzó públicos de diferentes países.\n\nEl relato vuelve a la cantante colombiana. Shakira ha desarrollado una carrera que atraviesa estilos musicales, escenarios y mercados internacionales. Sus actuaciones forman parte de una historia de conexiones entre culturas y generaciones."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 141,
+        "min_words": 141,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "La trayectoria de Shakira",
+            "source_text": "Shakira nació en Barranquilla, Colombia. Su trayectoria musical comenzó en un entorno cultural marcado por ritmos y estilos diversos. Desde sus primeras etapas, la cantante desarrolló una identidad artística que combinaba influencias de distintos lugares.",
+            "target_words": 35,
+            "min_words": 35,
+            "max_words": 35
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "La trayectoria de Shakira",
+            "source_text": "El álbum Pies descalzos marcó una etapa importante de su carrera. Shakira presentó una identidad musical propia, con referencias a América Latina. Las canciones y las actuaciones de esa época ampliaron el público que seguía su trabajo.",
+            "target_words": 37,
+            "min_words": 37,
+            "max_words": 37
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "La trayectoria de Shakira",
+            "source_text": "La historia internacional incluye la canción Waka Waka y el Mundial de 2010 en Sudáfrica. Shakira se convirtió en una de las figuras musicales asociadas a aquel acontecimiento deportivo. Su música alcanzó públicos de diferentes países.",
+            "target_words": 36,
+            "min_words": 36,
+            "max_words": 36
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "La trayectoria de Shakira",
+            "source_text": "El relato vuelve a la cantante colombiana. Shakira ha desarrollado una carrera que atraviesa estilos musicales, escenarios y mercados internacionales. Sus actuaciones forman parte de una historia de conexiones entre culturas y generaciones.",
+            "target_words": 33,
+            "min_words": 33,
+            "max_words": 33
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "es"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 3,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 5,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

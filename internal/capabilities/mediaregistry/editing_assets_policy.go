@@ -172,6 +172,71 @@ func (p EditingAssetsPolicy) SelectBackgroundForChannel(seed, channel string) (E
 	return p.SelectBackground(seed)
 }
 
+// ErrNoAvailableBackground reports that every plate in the policy pool failed
+// the availability predicate. It is a runtime condition, never a config error.
+var ErrNoAvailableBackground = errors.New("no available background plate in the policy pool")
+
+// selectAvailableCandidatesForChannel returns the ordered candidates the
+// availability-aware selection walks: the channel plate first when it is in the
+// pool, then the deterministic rotation from the same index SelectBackground
+// uses. The order never depends on which plates are available, so two runs of
+// the same job pick the same plate until the availability answer changes.
+func (p EditingAssetsPolicy) selectAvailableCandidatesForChannel(seed, channel string) []EditorialBackgroundAsset {
+	n := len(p.Backgrounds.Pool)
+	if n == 0 {
+		return nil
+	}
+	out := make([]EditorialBackgroundAsset, 0, n)
+	seen := make(map[string]struct{}, n)
+	add := func(id string) {
+		if _, ok := seen[id]; ok {
+			return
+		}
+		asset, ok := LookupEditorialBackground(id)
+		if !ok {
+			return
+		}
+		seen[id] = struct{}{}
+		out = append(out, asset)
+	}
+	if plate, ok := ResolveEditorialBackgroundReference(strings.TrimSpace(channel)); ok {
+		for _, id := range p.Backgrounds.Pool {
+			if id == plate.ID {
+				add(id)
+				break
+			}
+		}
+	}
+	start := deterministicIndex(seed, "background", n)
+	for offset := 0; offset < n; offset++ {
+		add(p.Backgrounds.Pool[(start+offset)%n])
+	}
+	return out
+}
+
+// SelectAvailableBackground returns the first plate the predicate accepts, in
+// the deterministic rotation above. skipped lists the plates that were refused,
+// in order, so the caller can report the fallback without guessing. When no
+// plate is available it returns ErrNoAvailableBackground; the caller decides
+// whether that is a warning (implicit selection) or an error (explicit asset).
+func (p EditingAssetsPolicy) SelectAvailableBackground(seed, channel string, available func(string) bool) (EditorialBackgroundAsset, []string, error) {
+	if err := validateBackgroundPool(p.Backgrounds.Pool); err != nil {
+		return EditorialBackgroundAsset{}, nil, err
+	}
+	candidates := p.selectAvailableCandidatesForChannel(seed, channel)
+	if available == nil {
+		return candidates[0], nil, nil
+	}
+	skipped := make([]string, 0, len(candidates))
+	for _, candidate := range candidates {
+		if available(candidate.ID) {
+			return candidate, skipped, nil
+		}
+		skipped = append(skipped, candidate.ID)
+	}
+	return EditorialBackgroundAsset{}, skipped, fmt.Errorf("%w (scartati: %s)", ErrNoAvailableBackground, strings.Join(skipped, ", "))
+}
+
 // SelectBGM deterministically picks a background-music track from the pool.
 func (p EditingAssetsPolicy) SelectBGM(seed string) (EditorialAudioAsset, error) {
 	if err := validateAudioPool("bgm", p.BGM.Pool, "music"); err != nil {

@@ -138,6 +138,7 @@ type ExtractedEntity struct {
 	Confidence  float64 `json:"confidence"`
 	IdentityID  string  `json:"identity_id,omitempty"`
 	CanonicalID string  `json:"canonical_id,omitempty"`
+	LinkStatus  string  `json:"link_status,omitempty"`
 	// Role is BrainRust's EntityRole projection: named_entity or
 	// visual_concept. Empty only on pre-v3 producers; consumers must not
 	// re-derive it from Type when it is present.
@@ -633,12 +634,19 @@ func (s VidRushSegmentResult) CanonicalSemanticProfile() SegmentSemanticProfile 
 // IDs are document scoped; this accessor never derives a global ID from text.
 func (s VidRushSegmentResult) ResolverCanonicalID(canonical, value string) string {
 	for _, entity := range s.Insights.Entities {
+		matchesSurface := strings.EqualFold(strings.TrimSpace(entity.Value), strings.TrimSpace(canonical)) ||
+			strings.EqualFold(strings.TrimSpace(entity.Value), strings.TrimSpace(value))
+		if matchesSurface && (strings.EqualFold(strings.TrimSpace(entity.LinkStatus), "unlinked") || strings.EqualFold(strings.TrimSpace(entity.LinkStatus), "ambiguous")) {
+			return strings.TrimSpace(entity.CanonicalID)
+		}
 		if entity.CanonicalID == "" {
 			continue
 		}
-		if strings.EqualFold(strings.TrimSpace(entity.Value), strings.TrimSpace(canonical)) ||
-			strings.EqualFold(strings.TrimSpace(entity.Value), strings.TrimSpace(value)) {
-			return GlobalPersonCanonicalID(entity.CanonicalID)
+		if matchesSurface {
+			if strings.EqualFold(strings.TrimSpace(entity.LinkStatus), "linked") {
+				return GlobalPersonCanonicalID(entity.CanonicalID)
+			}
+			return strings.TrimSpace(entity.CanonicalID)
 		}
 	}
 	ids := s.Insights.ImageEntityCanonicalIDs

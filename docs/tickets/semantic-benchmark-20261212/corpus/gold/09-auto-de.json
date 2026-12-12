@@ -1,0 +1,44 @@
+{
+  "case_id": "09-auto-de",
+  "language": "de",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [],
+  "other_entities_to_review": [
+    "BMW",
+    "Mercedes-Benz",
+    "München",
+    "Stuttgart"
+  ],
+  "contextual_query_examples_for_review": [
+    "BMW München Hauptsitz",
+    "Mercedes-Benz historische Fahrzeuge"
+  ],
+  "not_person_in_context": [
+    "BMW",
+    "Mercedes-Benz",
+    "Elektromobilität"
+  ],
+  "expect_no_person": true,
+  "notes": "Reference labels authored before running the engine; not exhaustive human gold. Query examples are semantic expectations, not required exact strings. No gold fields are sent to the engine.",
+  "expectations": {
+    "types": {
+      "BMW": [
+        "ORG"
+      ],
+      "Mercedes-Benz": [
+        "ORG"
+      ],
+      "München": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Stuttgart": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": []
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "11-colosseo-it",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "11-colosseo-it",
+      "project": "semantic-multilingual-benchmark",
+      "title": "La storia del Colosseo",
+      "language": "it",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "La storia del Colosseo",
+        "source_text": "Il Colosseo sorge a Roma ed è uno dei monumenti più riconoscibili dell’antichità romana. L’edificio si inserisce nel paesaggio urbano del centro storico. Le sue arcate raccontano la storia dell’architettura e delle tecniche costruttive dell’epoca.\n\nL’Anfiteatro Flavio venne inaugurato nell’80 dopo Cristo. La struttura era destinata a ospitare spettacoli pubblici. La pianta dell’edificio e la disposizione delle gradinate consentivano la presenza di un gran numero di spettatori.\n\nIl monumento occupa uno spazio importante nel paesaggio del centro di Roma. Gli interni, le arcate e i diversi livelli dell’anfiteatro mostrano aspetti differenti della sua struttura. Nei secoli l’edificio ha conosciuto molte trasformazioni.\n\nIl racconto si chiude con la conservazione del Colosseo come patrimonio storico. L’anfiteatro è diventato un simbolo della città e un luogo attraverso cui osservare il rapporto tra il passato e la vita urbana contemporanea."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 136,
+        "min_words": 136,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "La storia del Colosseo",
+            "source_text": "Il Colosseo sorge a Roma ed è uno dei monumenti più riconoscibili dell’antichità romana. L’edificio si inserisce nel paesaggio urbano del centro storico. Le sue arcate raccontano la storia dell’architettura e delle tecniche costruttive dell’epoca.",
+            "target_words": 35,
+            "min_words": 35,
+            "max_words": 35
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "La storia del Colosseo",
+            "source_text": "L’Anfiteatro Flavio venne inaugurato nell’80 dopo Cristo. La struttura era destinata a ospitare spettacoli pubblici. La pianta dell’edificio e la disposizione delle gradinate consentivano la presenza di un gran numero di spettatori.",
+            "target_words": 32,
+            "min_words": 32,
+            "max_words": 32
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "La storia del Colosseo",
+            "source_text": "Il monumento occupa uno spazio importante nel paesaggio del centro di Roma. Gli interni, le arcate e i diversi livelli dell’anfiteatro mostrano aspetti differenti della sua struttura. Nei secoli l’edificio ha conosciuto molte trasformazioni.",
+            "target_words": 34,
+            "min_words": 34,
+            "max_words": 34
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "La storia del Colosseo",
+            "source_text": "Il racconto si chiude con la conservazione del Colosseo come patrimonio storico. L’anfiteatro è diventato un simbolo della città e un luogo attraverso cui osservare il rapporto tra il passato e la vita urbana contemporanea.",
+            "target_words": 35,
+            "min_words": 35,
+            "max_words": 35
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 3,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 5,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

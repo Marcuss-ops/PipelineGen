@@ -184,7 +184,7 @@ func localizedSourceVisualEntities(matches []localizedSourceMatch) []VisualEntit
 	out := make([]VisualEntity, 0, len(matches))
 	for _, match := range matches {
 		out = append(out, VisualEntity{
-			Text: match.Surface, Type: match.Kind, Score: float32(match.Source.Confidence), Role: match.Source.Role,
+			Text: match.Surface, Type: match.Kind, Score: float32(match.Source.Confidence), Role: match.Source.Role, LinkStatus: match.Source.LinkStatus,
 			EditorialDecision: match.Source.EditorialDecision, EditorialSurface: match.Source.EditorialSurface,
 			EditorialType: match.Source.EditorialType, PromptEcho: match.Source.PromptEcho,
 			VisualAdmission: match.Source.VisualAdmission,

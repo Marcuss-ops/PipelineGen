@@ -137,6 +137,15 @@ func (r *Runner) runAudioCompilePhase(ctx context.Context, runID string, req con
 				r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
 				return false
 			}
+			// The audio input is a detached final-job projection. Apply the same
+			// certified clip facts to the durable result too, so ResolveScenes
+			// and later render handoff see the exact full-clip window probed above.
+			if err := planBranch.clipAudio.ApplyTo(result); err != nil {
+				cause := fmt.Errorf("apply original clip audio facts to result failed: %w", err)
+				r.failExecutionStepBestEffort(ctx, exec, audioStep, cause)
+				r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
+				return false
+			}
 			compileTimings.ClipAudioPrepareMS = clipPrepareMS
 			// The audio intent block (BGM/SFX) is layered onto the same
 			// VO-governed timeline: asset resolution → BGM windows → loop

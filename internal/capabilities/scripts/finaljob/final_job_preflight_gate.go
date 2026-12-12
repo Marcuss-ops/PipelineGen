@@ -2,7 +2,11 @@ package finaljob
 
 import (
 	"context"
+	"fmt"
+	"strings"
 
+	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/planlint"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 )
 
@@ -57,11 +61,40 @@ func FinalJobImagePreflightOnce(ctx context.Context, imageRequested bool, result
 // verification. It runs only for a final job that asked for images, and only
 // when at least one render is about to be submitted.
 func FinalJobPreRenderPreflight(ctx context.Context, req contract.GenerateRequest, result *contract.GenerateResult) error {
-	if result == nil || result.OverlayPlan == nil || !FinalJobImageRequested(req) {
+	if result == nil || result.OverlayPlan == nil {
+		return nil
+	}
+	// Layout lint runs for every final job, with or without images: a card a
+	// viewer cannot read is a defect of the render, not of the image lane. It
+	// runs BEFORE any bytes are fetched, so an unreadable plan costs nothing.
+	if err := FinalJobOverlayLint(result.OverlayPlan); err != nil {
+		return err
+	}
+	if !FinalJobImageRequested(req) {
 		return nil
 	}
 	if err := FinalJobEntityImageGate(result.OverlayAudit, true); err != nil {
 		return err
 	}
 	return FinalJobImagePreflightOnce(ctx, true, result)
+}
+
+// FinalJobOverlayLint blocks a final render whose compiled plan violates a
+// layout invariant (ticket 12). The compile-time lint reports warnings; this is
+// the gate that turns them into a fast, named failure before the GPU render.
+func FinalJobOverlayLint(plan *capmodel.OverlayPlan) error {
+	issues := planlint.LintOverlayPlan(plan, planlint.LintPolicy{}.WithDefaults())
+	blocking := planlint.LintErrors(issues)
+	if len(blocking) == 0 {
+		return nil
+	}
+	details := make([]string, 0, len(blocking))
+	for i, issue := range blocking {
+		if i == 5 {
+			details = append(details, fmt.Sprintf("and %d more", len(blocking)-5))
+			break
+		}
+		details = append(details, fmt.Sprintf("%s item=%s scene=%s: %s", issue.Code, issue.ItemID, issue.SceneID, issue.Detail))
+	}
+	return fmt.Errorf("final_job overlay lint: %s", strings.Join(details, "; "))
 }

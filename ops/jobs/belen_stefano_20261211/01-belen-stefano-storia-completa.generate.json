@@ -1,7 +1,7 @@
 {
   "version": 3,
   "preset": "custom",
-  "correlation_id": "belen-stefano-20261211-storia-completa",
+  "correlation_id": "belen-redo-01-20261212",
   "force_refresh": true,
   "final_job": true,
   "items": [
@@ -18,7 +18,7 @@
         "type": "text",
         "topic": "Una ricostruzione cronologica della storia pubblica dal 2012 al 2023, con attenzione ai passaggi documentati, alle diverse versioni attribuite e al confine tra racconto mediatico e vita privata.",
         "source_text": "Sei capitoli cronologici articolati in dodici sottosezioni narrative più un epilogo; periodo documentato 2012–2023. Le date e i fatti da attribuire sono specificati nei brief delle singole sezioni. Aggiornamento introduttivo breve: indiscrezioni non confermate di possibile riavvicinamento, da distinguere dai fatti. ",
-        "guidelines": "Attieniti ai fatti dei brief. Le dichiarazioni delle interviste 2023 restano versioni attribuite, non fatti accertati. Le fotografie sono ritratti non datati; non presentarle come fotografie degli eventi narrati. Nell’apertura dedica due frasi alle indiscrezioni pubblicate da RDS il 1 dicembre 2026 su Belén e Sanremo 2027 e sulle decisioni di Stefano. Specifica che i due non hanno commentato queste voci, che restano non confermate e non dimostrano una riconciliazione. Poi passa alla storia documentata, senza insistere sul gossip."
+        "guidelines": "Voce narrante naturale e colloquiale ma precisa; usa frasi con ritmo e lunghezze variate, evita formule notarili e ripetizioni. Distingui i fatti verificati, le dichiarazioni attribuite e le indiscrezioni non confermate. Le fotografie sono ritratti non datati: non presentarle come immagini degli eventi narrati. Nell’apertura cita brevemente le indiscrezioni pubblicate da RDS il 1 dicembre 2026 su Belén e Sanremo 2027 e sulle decisioni di Stefano, chiarendo che i due non hanno commentato e che le voci non dimostrano una riconciliazione; poi concentra il racconto sulla storia documentata."
       },
       "script_params": {
         "target_words": 8500,
@@ -293,7 +293,26 @@
             "duck_release_ms": 500
           }
         ],
-        "random_sfx_on_clip_start": false
+        "random_sfx_on_clip_start": true,
+        "random_sfx_on_image_overlay": true,
+        "random_sfx_on_phrase_overlay": true,
+        "overlay_group_sfx": {
+          "default": {
+            "mode": "none"
+          },
+          "images": {
+            "mode": "random",
+            "family": "photo"
+          },
+          "entities": {
+            "mode": "random",
+            "family": "photo"
+          },
+          "phrases": {
+            "mode": "random",
+            "family": "transition"
+          }
+        }
       },
       "media_plan": {
         "mode": "hybrid",
@@ -339,13 +358,11 @@
           "mode": "manual",
           "clips": [
             {
-              "asset_id": "1K4wzOjCG_Z3lQdVTDekKS451tz-S98Cs",
-              "start_ms": 1,
-              "duration_ms": 5000
+              "asset_id": "1K4wzOjCG_Z3lQdVTDekKS451tz-S98Cs"
             }
           ],
           "max_clips": 1,
-          "goal": "Aprire con un estratto di soli 5 secondi della clip originale, distinto dall’introduzione narrata; poi passare alla storia documentata e all’epilogo."
+          "goal": "Aprire con la clip iniziale selezionata, mantenendone la durata originale certificata; poi passare alla storia documentata e all’epilogo."
         }
       },
       "max_phrase_overlays": 60,

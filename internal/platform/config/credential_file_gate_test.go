@@ -37,6 +37,11 @@ func TestCredentialFileStaysBehindTheAuthWrapper(t *testing.T) {
 		filepath.Join(root, "scripts", "lib", "dotenv.sh"):                                    true,
 		filepath.Join(root, "make", "build.mk"):                                               true,
 		filepath.Join(root, "internal", "platform", "config", "credential_file_gate_test.go"): true,
+		// The CLI env loader names the file to supply paths and non-secret
+		// settings. It refuses every credential-shaped variable
+		// (runtimeenv.IsCredentialKey), so the secret still reaches a process
+		// only through scripts/with-velox-auth.
+		filepath.Join(root, "internal", "platform", "runtimeenv", "envfile.go"): true,
 	}
 	scanned := map[string]bool{".go": true, ".sh": true, ".mk": true, ".py": true, ".service": true, ".conf": true}
 	skipDirs := map[string]bool{

@@ -207,6 +207,7 @@ func buildSegmentCommand(
 		RequireTranscriptReady:         req.RequireTranscriptReady,
 		SkipRegister:                   req.Probe || (req.Register != nil && !*req.Register),
 		MaterializeBatch:               batch,
+		Copyright:                      req.Copyright,
 	}
 }
 

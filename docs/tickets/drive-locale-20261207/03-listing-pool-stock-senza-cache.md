@@ -113,6 +113,6 @@ resta il bound del TTL, che il codice mantiene.
 
 ## Note
 
-Il ticket [05 dell'audit Lean](../audit-lean-20261207/05-avcc-profilo-canonico-unico.md)
+Il ticket [05 dell'audit Lean](../audit-lean-20261207/archive/05-avcc-profilo-canonico-unico.md)
 usa lo stesso indice per il gate assembly-ready: la sonda GOP va calcolata
 in ingest, non al resolve.

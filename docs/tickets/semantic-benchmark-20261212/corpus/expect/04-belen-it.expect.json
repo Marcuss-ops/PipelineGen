@@ -1,0 +1,49 @@
+{
+  "case_id": "04-belen-it",
+  "language": "it",
+  "scene_count": 4,
+  "total_words": {
+    "min": 152,
+    "max": 700
+  },
+  "persons": [
+    "Belén Rodríguez",
+    "Stefano De Martino"
+  ],
+  "aliases": {
+    "Belén Rodríguez": [
+      "Belén",
+      "Belén Rodríguez",
+      "Rodríguez"
+    ],
+    "Stefano De Martino": [
+      "Stefano",
+      "Stefano De Martino"
+    ]
+  },
+  "expect_no_person": false,
+  "other_entities": {
+    "Amici": [
+      "WORK",
+      "PRODUCT",
+      "EVENT"
+    ],
+    "Domenica In": [
+      "WORK",
+      "PRODUCT",
+      "EVENT"
+    ]
+  },
+  "dates": [
+    "2012",
+    "2013"
+  ],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": [
+      "Belén Rodríguez",
+      "Stefano De Martino"
+    ]
+  }
+}

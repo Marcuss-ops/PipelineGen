@@ -1,0 +1,98 @@
+{
+  "case_id": "05-tyson-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Mike Tyson",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Mike Tyson"
+        ],
+        "s02": [
+          "Tyson",
+          "Mike"
+        ],
+        "s03": [
+          "Tyson",
+          "Mike"
+        ],
+        "s04": [
+          "Mike",
+          "Tyson"
+        ]
+      }
+    },
+    {
+      "canonical": "Cus D’Amato",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Cus D’Amato"
+        ]
+      }
+    },
+    {
+      "canonical": "Trevor Berbick",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s02": [
+          "Trevor Berbick"
+        ]
+      }
+    },
+    {
+      "canonical": "Buster Douglas",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s03": [
+          "Buster Douglas",
+          "Douglas"
+        ]
+      }
+    },
+    {
+      "canonical": "Evander Holyfield",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s04": [
+          "Evander Holyfield",
+          "Holyfield"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Tokyo"
+  ],
+  "contextual_query_examples_for_review": [
+    "Tyson Berbick 1986",
+    "Tyson Douglas Tokyo 1990"
+  ],
+  "not_person_in_context": [
+    "boxing ring"
+  ],
+  "expect_no_person": false,
+  "notes": "Reference labels authored before running the engine; not exhaustive human gold. Query examples are semantic expectations, not required exact strings. No gold fields are sent to the engine.",
+  "expectations": {
+    "types": {
+      "Tokyo": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [
+      "1986",
+      "1990"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Mike Tyson",
+      "Cus D’Amato",
+      "Trevor Berbick",
+      "Buster Douglas",
+      "Evander Holyfield"
+    ]
+  }
+}

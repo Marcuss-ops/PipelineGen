@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaexec"
+	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
@@ -31,6 +32,59 @@ func TestStagedBoundaryKeyframeAligned(t *testing.T) {
 				t.Fatalf("stagedBoundaryKeyframeAligned(%d, %v) = %v, want %v", tc.start, tc.offset, got, tc.want)
 			}
 		})
+	}
+}
+
+// canonicalStagedFacts is a staged source that fully conforms to the delivery
+// profile, i.e. the only shape where a stream copy is ever eligible.
+func canonicalStagedFacts() mediaexec.MediaFacts {
+	target := mediaexec.VideoProfile{}.WithDefaults()
+	return mediaexec.MediaFacts{
+		VideoCodec:           "h264",
+		PixelFormat:          "yuv420p",
+		VideoExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+		Width:                target.Width,
+		Height:               target.Height,
+		FPSNum:               target.FPSNum,
+		FPSDen:               target.FPSDen,
+		HasAudio:             true,
+		AudioCodec:           "aac",
+		SampleRate:           target.SampleRate,
+		Channels:             target.Channels,
+	}
+}
+
+// TestResolveSegmentCutMode_CopyrightForcesRender pins the interaction the
+// executor enforces from its side: a copyright treatment is an FFmpeg filter
+// chain, so cut_copy is rejected. The Go decision must therefore never
+// resolve Copy for a treated segment — not even for the one segment that is
+// provably keyframe aligned and would otherwise copy.
+func TestResolveSegmentCutMode_CopyrightForcesRender(t *testing.T) {
+	facts := canonicalStagedFacts()
+	target := mediaexec.VideoProfile{}.WithDefaults()
+	base := youtubetypes.ProcessSegmentCommand{
+		PreDownloadedPath:      "/tmp/staged.mp4",
+		PreDownloadedOffsetSec: 0,
+		SourceFacts:            &facts,
+	}
+
+	untreated := base
+	if got := resolveSegmentCutMode(untreated, target, 0, 30, true); got != mediaexec.CutModeCopy {
+		t.Fatalf("untreated origin segment = %q, want %q (fixture must stay copy-eligible)", got, mediaexec.CutModeCopy)
+	}
+
+	treated := base
+	treated.Copyright = &youtubetypes.CopyrightTransform{ZoomPercent: 5, Mirror: true, OldTVAudio: true}
+	if got := resolveSegmentCutMode(treated, target, 0, 30, true); got != mediaexec.CutModeNormalize {
+		t.Fatalf("treated origin segment = %q, want %q", got, mediaexec.CutModeNormalize)
+	}
+
+	// A present but all-off block is a no-op in the executor: it must not
+	// cost a re-encode.
+	inert := base
+	inert.Copyright = &youtubetypes.CopyrightTransform{}
+	if got := resolveSegmentCutMode(inert, target, 0, 30, true); got != mediaexec.CutModeCopy {
+		t.Fatalf("inert treatment block = %q, want %q", got, mediaexec.CutModeCopy)
 	}
 }
 

@@ -92,7 +92,8 @@ func validateSemanticSceneOutcome(result *semantic.ScriptSemanticResult) error {
 	}
 	rejected := 0
 	reasons := make(map[string]int)
-	for _, bundle := range result.Scenes {
+	result.RejectedScenes = nil
+	for sceneID, bundle := range result.Scenes {
 		if bundle == nil {
 			return fmt.Errorf("semantic-engine: analysis returned a nil scene bundle")
 		}
@@ -106,7 +107,11 @@ func validateSemanticSceneOutcome(result *semantic.ScriptSemanticResult) error {
 			reason = "unspecified"
 		}
 		reasons[reason]++
+		result.RejectedScenes = append(result.RejectedScenes, semantic.SemanticSceneRejection{SceneID: sceneID, Reason: reason})
 	}
+	sort.Slice(result.RejectedScenes, func(i, j int) bool {
+		return result.RejectedScenes[i].SceneID < result.RejectedScenes[j].SceneID
+	})
 	if rejected == 0 {
 		return nil
 	}
@@ -308,6 +313,9 @@ func stableLocalCanonicalID(bundleFingerprint string, entity semantic.SemanticEn
 // every surface of that person converges on one catalog pool. Other entity
 // kinds keep the KB id, and an unlinked identity keeps the local fallback.
 func linkedCanonicalEntityID(identity semantic.SemanticIdentity, fallback string) string {
+	if !strings.EqualFold(strings.TrimSpace(identity.LinkStatus), "linked") {
+		return fallback
+	}
 	if capentity.NormalizeType(identity.Kind) == capentity.CanonicalTypePerson {
 		if name := strings.TrimSpace(identity.CanonicalName); name != "" {
 			if id := capentity.CanonicalEntityID(identity.Kind, name); id != "" {
@@ -742,6 +750,7 @@ func projectBundleToVisualEntities(result *semantic.ScriptSemanticResult, bundle
 	for _, entity := range bundle.Entities {
 		canonicalID := ""
 		role := ""
+		linkStatus := ""
 		var searchIntents []string
 		editorialDecision := false
 		editorialSurface, editorialType := "", ""
@@ -753,6 +762,7 @@ func projectBundleToVisualEntities(result *semantic.ScriptSemanticResult, bundle
 			}
 			canonicalID = stableLocalCanonicalID(bundle.Fingerprint, entity, identity)
 			role = strings.TrimSpace(identity.Role)
+			linkStatus = strings.TrimSpace(identity.LinkStatus)
 			if role != "named_entity" && role != "visual_concept" {
 				return nil, fmt.Errorf("semantic-engine: identity %q has unsupported role %q", entity.IdentityID, role)
 			}
@@ -767,7 +777,7 @@ func projectBundleToVisualEntities(result *semantic.ScriptSemanticResult, bundle
 		}
 		out = append(out, semantic.VisualEntity{
 			Text: entity.Text, Type: scriptpkg.EntityType(entity.Kind), Score: float32(entity.Score),
-			Start: entity.Start, End: entity.End, Evidence: entity.Evidence, IdentityID: entity.IdentityID, CanonicalID: canonicalID,
+			Start: entity.Start, End: entity.End, Evidence: entity.Evidence, IdentityID: entity.IdentityID, CanonicalID: canonicalID, LinkStatus: linkStatus,
 			Role:              role,
 			SearchIntents:     append([]string(nil), searchIntents...),
 			EntityIndex:       bundle.Analyzers.EntityIndex,

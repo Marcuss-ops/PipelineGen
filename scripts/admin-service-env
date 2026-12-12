@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Run an admin/CLI command with the exact environment of the live pipelinegen
+# process, from a stable working directory.
+#
+# Why: bin/admin loads the same config as the service and needs the secrets that
+# live only in the systemd unit (/proc/<pid>/environ, readable only as root).
+# Before this wrapper existed the only copy lived under ops/jobs/garlasco_.../,
+# so every operator rediscovered it (or got "drive uploader not configured").
+# See docs/tickets/rossella-izzo-clips-20261212/06-admin-env-servizio-e-token-root.md
+#
+# Usage:
+#   sudo bash scripts/admin-service-env bin/admin index-drive-clip --manifest ...
+set -Eeuo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PID="${PIPELINEGEN_PID:-$(pgrep -f 'bin/pipelinegen --mode all' | head -1)}"
+
+if [[ -z "${PID}" || ! -r "/proc/${PID}/environ" ]]; then
+  printf 'admin-service-env: environ of process %s is not readable (run with sudo)\n' "${PID:-?}" >&2
+  exit 2
+fi
+
+# The Drive OAuth token is rewritten by the process on refresh. When the command
+# runs as root the file would change owner and the next unprivileged run would
+# fail with a misleading 401. Restore the invoking user's ownership on exit.
+restore_token_owner() {
+  local token="${VELOX_TOKEN_FILE:-}"
+  [[ -n "$token" && -f "$token" ]] || return 0
+  [[ -n "${SUDO_UID:-}" && -n "${SUDO_GID:-}" ]] || return 0
+  chown "${SUDO_UID}:${SUDO_GID}" "$token" 2>/dev/null || true
+}
+trap restore_token_owner EXIT
+
+mapfile -d '' -t ENVP < "/proc/${PID}/environ"
+
+# A relative storage.data_dir is resolved against the working directory
+# (internal/platform/config/types_storage.go), so the cwd is part of the
+# command's meaning. Start from the repository root, always.
+cd "${REPO_ROOT}"
+exec env -i "${ENVP[@]}" "$@"

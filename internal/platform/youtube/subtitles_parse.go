@@ -166,27 +166,7 @@ func ParseVTTFile(vttPath string, startSec, endSec float64) (string, error) {
 		return "", err
 	}
 
-	// YouTube rolling-cue dedup.
-	var deduped []vttCue
-	for i := 0; i < len(cues); i++ {
-		longest := cues[i]
-		j := i + 1
-		for ; j < len(cues); j++ {
-			if cues[j].start < longest.end || cues[j].start < longest.start+0.5 {
-				if len(cues[j].text) > len(longest.text) {
-					longest = cues[j]
-				}
-				continue
-			}
-			break
-		}
-		deduped = append(deduped, longest)
-		i = j - 1
-	}
-
-	for i := 1; i < len(deduped); i++ {
-		deduped[i].text = stripCueOverlap(deduped[i-1].text, deduped[i].text)
-	}
+	deduped := trimCueOverlaps(dedupeRollingCues(cues))
 
 	parts := make([]string, 0, len(deduped))
 	for _, c := range deduped {
@@ -211,11 +191,51 @@ func ParseVTTEntries(vttPath string, startSec, endSec float64) ([]TimedEntry, er
 	if err != nil {
 		return nil, err
 	}
+	// The structured path used to skip the rolling-cue dedup that the text
+	// path already applied, so every sentence reached JSON consumers twice:
+	// the progressive render and the final one (ticket
+	// rossella-izzo-clips-20261212/08). One parser, one normalization.
+	cues = trimCueOverlaps(dedupeRollingCues(cues))
 	out := make([]TimedEntry, 0, len(cues))
 	for _, c := range cues {
+		if c.text == "" {
+			continue
+		}
 		out = append(out, TimedEntry{Start: c.start, End: c.end, Text: c.text})
 	}
 	return out, nil
+}
+
+// dedupeRollingCues collapses YouTube's rolling captions: while the next cue
+// starts before the current one ends (or within 0.5 s of its start), it is the
+// in-progress render of the same sentence, so the longest text wins.
+func dedupeRollingCues(cues []vttCue) []vttCue {
+	var deduped []vttCue
+	for i := 0; i < len(cues); i++ {
+		longest := cues[i]
+		j := i + 1
+		for ; j < len(cues); j++ {
+			if cues[j].start < longest.end || cues[j].start < longest.start+0.5 {
+				if len(cues[j].text) > len(longest.text) {
+					longest = cues[j]
+				}
+				continue
+			}
+			break
+		}
+		deduped = append(deduped, longest)
+		i = j - 1
+	}
+	return deduped
+}
+
+// trimCueOverlaps removes the repeated words a rolling caption repeats at the
+// head of the next cue ("...da tutta la vita" / "insieme da tutta la vita").
+func trimCueOverlaps(cues []vttCue) []vttCue {
+	for i := 1; i < len(cues); i++ {
+		cues[i].text = stripCueOverlap(cues[i-1].text, cues[i].text)
+	}
+	return cues
 }
 
 // stripCueOverlap removes the suffix/prefix overlap between

@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "en",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Compound interest is the process of earning interest on both the original principal and the accumulated interest. Consider a hypothetical deposit of 1000 euros earning 5 percent per year. The balance changes as interest is added at the end of each annual period."
+    },
+    {
+      "scene_id": "s02",
+      "text": "After one year the hypothetical balance is 1050 euros. In the next year interest is applied to the increased balance, not only to the initial deposit. The second year therefore produces a slightly larger amount of interest than the first."
+    },
+    {
+      "scene_id": "s03",
+      "text": "The length of the investment period and the interest rate influence the result. Simple interest grows in equal increments when the principal and rate are fixed. Compound interest grows on an increasing balance when the rate is positive."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Compounding can also apply to debt. The conditions of an agreement determine how and when interest is calculated. The frequency of compounding, the duration and any additional costs all affect the final amount."
+    }
+  ]
+}

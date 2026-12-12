@@ -85,6 +85,13 @@ type StorageConfig struct {
 	// on-disk filesystem layout (voiceovers, images, youtube, etc.).
 	MediaDir string `yaml:"media_dir" env:"PIPELINEGEN_MEDIA_DIR" default:"media"`
 	TempDir  string `yaml:"temp_dir" env:"VELOX_TEMP_DIR" default:"tmp"`
+	// BackgroundsDir is an optional extra root that holds the certified
+	// background plates, for example the renderer fixture tree
+	// (`RenderingGen/assets/backgrounds`). Empty keeps only the canonical
+	// `<DataDir>/<MediaDir>/backgrounds` layout. The preflight availability
+	// gate reads every root and accepts a file only when its SHA-256 matches
+	// the editorial registry, so a wrong tree can never make a plate healthy.
+	BackgroundsDir string `yaml:"backgrounds_dir" env:"VELOX_BACKGROUNDS_DIR" default:""`
 	// StagingDir is the canonical root for the FASE 3 Spina Dorsale
 	// staging workspace. The artifact_stages pipeline writes each
 	// Stage-verify request under `{StagingDir}/{job_id}/{stage_id}`;
@@ -135,6 +142,25 @@ func (s StorageConfig) FullPath(subDir string) string {
 // mediaSubPath returns the absolute path to a subdirectory under MediaDir.
 func (s StorageConfig) mediaSubPath(sub string) string {
 	return filepath.Join(s.absDataDir(), s.MediaDir, sub)
+}
+
+// BackgroundsPaths returns every root that may hold a certified background
+// plate: the canonical <DataDir>/<MediaDir>/backgrounds directory first, then
+// BackgroundsDir when an operator points at an external fixture tree.
+// Duplicates are collapsed so the availability gate does not stat the same
+// file twice.
+func (s StorageConfig) BackgroundsPaths() []string {
+	canonical := s.mediaSubPath("backgrounds")
+	out := []string{canonical}
+	extra := strings.TrimSpace(s.BackgroundsDir)
+	if extra == "" {
+		return out
+	}
+	resolved := s.FullPath(extra)
+	if filepath.Clean(resolved) != filepath.Clean(canonical) {
+		out = append(out, resolved)
+	}
+	return out
 }
 
 // VoiceoversPath returns the full path to the voiceovers directory.

@@ -2,9 +2,7 @@ package core
 
 import (
 	"context"
-	"fmt"
 	"os"
-	"path/filepath"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
@@ -45,35 +43,13 @@ type assemblyReadyClipCertifier struct {
 	ffmpegPath string
 }
 
-// certifiedSuffix is the repair target. It lives next to the produced clip so
-// the atomic rename stays on the same filesystem.
-const certifiedSuffix = ".certified.mp4"
-
 func (c assemblyReadyClipCertifier) CertifyClip(ctx context.Context, clipPath string) (assemblyready.VideoFacts, error) {
-	ffprobePath := assemblyready.FFprobePath(c.ffmpegPath)
-	facts, err := assemblyready.ProbeVideo(ctx, ffprobePath, clipPath)
+	// The repair-in-place recipe is owned by assemblyready (CertifyClip), the
+	// same primitive the YouTube extraction publish gate calls: one definition
+	// of "probe, NormalizeVerified, prove" for every publisher.
+	facts, _, err := assemblyready.CertifyClip(ctx, c.ffmpegPath, assemblyready.FFprobePath(c.ffmpegPath), clipPath)
 	if err != nil {
-		return assemblyready.VideoFacts{}, fmt.Errorf("certify stock clip %s: %w", filepath.Base(clipPath), err)
+		return assemblyready.VideoFacts{}, err
 	}
-	if facts.AssemblyReady() {
-		return facts, nil
-	}
-
-	// The clip cannot be packet-copied by the remote assembler. NormalizeVerified
-	// is the ONLY repair path (no ad-hoc -ss/-itsoffset): it proves the output
-	// with a fresh probe before the caller may publish it.
-	repairedPath := clipPath + certifiedSuffix
-	normalized, err := assemblyready.NormalizeVerified(ctx, c.ffmpegPath, ffprobePath, clipPath, repairedPath)
-	if err != nil {
-		return facts, fmt.Errorf("normalize stock clip %s (initial deficiencies: %s): %w", filepath.Base(clipPath), strings.Join(facts.Deficiencies(), "; "), err)
-	}
-	if deficiencies := normalized.Deficiencies(); len(deficiencies) != 0 {
-		_ = os.Remove(repairedPath)
-		return facts, fmt.Errorf("normalized stock clip %s is still not assembly-ready: %s", filepath.Base(clipPath), strings.Join(deficiencies, "; "))
-	}
-	if err := os.Rename(repairedPath, clipPath); err != nil {
-		_ = os.Remove(repairedPath)
-		return facts, fmt.Errorf("replace stock clip %s after normalize: %w", filepath.Base(clipPath), err)
-	}
-	return normalized, nil
+	return facts, nil
 }

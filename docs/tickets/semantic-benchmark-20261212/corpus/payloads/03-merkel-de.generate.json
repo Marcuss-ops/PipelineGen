@@ -1,0 +1,138 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "03-merkel-de",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "03-merkel-de",
+      "project": "semantic-multilingual-benchmark",
+      "title": "Die Geschichte von Angela Merkel",
+      "language": "de",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Die Geschichte von Angela Merkel",
+        "source_text": "Angela Merkel wurde 1954 in Hamburg geboren und wuchs in der DDR auf. Ihre frühen Jahre führten sie in die Wissenschaft. Später veränderte der politische Umbruch in Deutschland ihren beruflichen Weg und eröffnete ihr den Zugang zur Politik.\n\nMerkel wurde 2005 Bundeskanzlerin. Die CDU spielte in ihrer politischen Laufbahn eine zentrale Rolle. In Berlin führte Angela Merkel die Regierung und stand bei vielen Debatten im Bundestag im Mittelpunkt der öffentlichen Aufmerksamkeit.\n\nWährend ihrer Amtszeit arbeitete Angela mit anderen europäischen Regierungschefs zusammen, darunter Emmanuel Macron. Die Europäische Union bildete einen wichtigen institutionellen Rahmen für diese Zusammenarbeit. Macron und Merkel begegneten sich bei zahlreichen politischen Beratungen.\n\nIm Jahr 2021 endete Merkels Amtszeit. Olaf Scholz wurde ihr Nachfolger als Bundeskanzler. Der Rückblick auf Angela Merkel führt noch einmal nach Berlin, wo das Reichstagsgebäude zu den bekannten Symbolen der deutschen Politik gehört."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 138,
+        "min_words": 138,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Die Geschichte von Angela Merkel",
+            "source_text": "Angela Merkel wurde 1954 in Hamburg geboren und wuchs in der DDR auf. Ihre frühen Jahre führten sie in die Wissenschaft. Später veränderte der politische Umbruch in Deutschland ihren beruflichen Weg und eröffnete ihr den Zugang zur Politik.",
+            "target_words": 38,
+            "min_words": 38,
+            "max_words": 38
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Die Geschichte von Angela Merkel",
+            "source_text": "Merkel wurde 2005 Bundeskanzlerin. Die CDU spielte in ihrer politischen Laufbahn eine zentrale Rolle. In Berlin führte Angela Merkel die Regierung und stand bei vielen Debatten im Bundestag im Mittelpunkt der öffentlichen Aufmerksamkeit.",
+            "target_words": 33,
+            "min_words": 33,
+            "max_words": 33
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Die Geschichte von Angela Merkel",
+            "source_text": "Während ihrer Amtszeit arbeitete Angela mit anderen europäischen Regierungschefs zusammen, darunter Emmanuel Macron. Die Europäische Union bildete einen wichtigen institutionellen Rahmen für diese Zusammenarbeit. Macron und Merkel begegneten sich bei zahlreichen politischen Beratungen.",
+            "target_words": 33,
+            "min_words": 33,
+            "max_words": 33
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Die Geschichte von Angela Merkel",
+            "source_text": "Im Jahr 2021 endete Merkels Amtszeit. Olaf Scholz wurde ihr Nachfolger als Bundeskanzler. Der Rückblick auf Angela Merkel führt noch einmal nach Berlin, wo das Reichstagsgebäude zu den bekannten Symbolen der deutschen Politik gehört.",
+            "target_words": 34,
+            "min_words": 34,
+            "max_words": 34
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "de"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 3,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 5,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

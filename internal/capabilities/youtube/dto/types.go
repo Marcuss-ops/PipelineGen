@@ -21,8 +21,10 @@
 package dto
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
+	"math"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaexec"
@@ -110,6 +112,44 @@ type ExtractRequest struct {
 	// available transcript language(s) only.
 	RequireAllLanguagesBeforeVideo *bool `json:"require_all_languages_before_video,omitempty"`
 	Shuffle                        bool  `json:"shuffle,omitempty"`
+	// Copyright is the opt-in treatment for copyrighted sources (zoom, mirror,
+	// old-TV audio). It mirrors mediaexec.v2's `copyright` object
+	// (BrainRust/contract/mediaexec.v2/request.schema.json) and the Rust
+	// executor's CopyrightTransform. Before this field existed the block was
+	// decoded away and silently ignored, so a successful job produced an
+	// untreated clip (ticket rossella-izzo-clips-20261212/04).
+	Copyright *CopyrightTransform `json:"copyright,omitempty"`
+}
+
+// CopyrightTransform is the canonical anti-rematch treatment declared by the
+// mediaexec.v2 contract. The Go side validates and forwards it; the Rust
+// executor applies it at cut time.
+type CopyrightTransform struct {
+	ZoomPercent float64 `json:"zoom_percent"`
+	Mirror      bool    `json:"mirror"`
+	OldTVAudio  bool    `json:"old_tv_audio"`
+}
+
+// Validate enforces the contract limits (zoom 0..25). Keeping the same bounds
+// as BrainRust/pipelinegen-muscles/src/config.rs is deliberate: a value the
+// executor rejects must be a 400 here, not a failed job later.
+func (c *CopyrightTransform) Validate() error {
+	if c == nil {
+		return nil
+	}
+	if math.IsNaN(c.ZoomPercent) || math.IsInf(c.ZoomPercent, 0) {
+		return fmt.Errorf("copyright.zoom_percent must be a finite number")
+	}
+	if c.ZoomPercent < 0 || c.ZoomPercent > 25 {
+		return fmt.Errorf("copyright.zoom_percent must be between 0 and 25, got %v", c.ZoomPercent)
+	}
+	return nil
+}
+
+// Active reports whether the block asks for any treatment. The executor treats
+// an all-off block as a no-op, so an inert block must not force a re-encode.
+func (c *CopyrightTransform) Active() bool {
+	return c != nil && (c.ZoomPercent > 0 || c.Mirror || c.OldTVAudio)
 }
 
 // SegmentSelectionMode is the typed value for SegmentSelection.Mode.
@@ -135,6 +175,38 @@ type SegmentSelection struct {
 	Language      string `json:"language,omitempty"`       // transcript language for important mode (empty → "und")
 	MaxSegments   int    `json:"max_segments,omitempty"`   // max important segments (default 5)
 	PolicyVersion string `json:"policy_version,omitempty"` // clip-ID policy version (default v1)
+}
+
+// ToleratedExtractPayloadFields are payload keys that were removed on purpose
+// and are still accepted from historical callers. They are STRIPPED before the
+// strict decode, never applied: the HTTP handler logs each dropped name, and
+// the job handler strips them before decoding a queued payload.
+//
+// `write_summary` was removed on 2026-12-10 (decoded, never read).
+var ToleratedExtractPayloadFields = []string{"write_summary"}
+
+// StripToleratedExtractFields removes the tolerated keys from a raw payload.
+// Callers that decode with DisallowUnknownFields MUST run this first, otherwise
+// a historical payload fails where it used to be accepted.
+func StripToleratedExtractFields(raw []byte) ([]byte, error) {
+	if len(raw) == 0 {
+		return raw, nil
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return nil, err
+	}
+	changed := false
+	for _, name := range ToleratedExtractPayloadFields {
+		if _, ok := fields[name]; ok {
+			delete(fields, name)
+			changed = true
+		}
+	}
+	if !changed {
+		return raw, nil
+	}
+	return json.Marshal(fields)
 }
 
 // UnmarshalJSON rejects the pre-destination wire shape instead of silently
@@ -164,9 +236,17 @@ func (r *ExtractRequest) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("destination fields must be nested under destination: %s", strings.Join(present, ", "))
 	}
 
+	// The alias decode MUST stay strict. A custom UnmarshalJSON short-circuits
+	// the caller's json.Decoder, so encoding/json never applies the outer
+	// DisallowUnknownFields to this type: a plain json.Unmarshal here made
+	// `{"campo_inventato":1}` a 200 that silently ignored the field — exactly
+	// the false-green the strict decode exists to remove (ticket
+	// rossella-izzo-clips-20261212/04).
 	type extractRequestAlias ExtractRequest
 	var decoded extractRequestAlias
-	if err := json.Unmarshal(data, &decoded); err != nil {
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&decoded); err != nil {
 		return err
 	}
 	*r = ExtractRequest(decoded)
@@ -398,6 +478,10 @@ type ProcessSegmentCommand struct {
 	// so one source produces a batched fan-out (split into two chunks by the
 	// fan-out helper) rather than one job per clip.
 	MaterializeBatch MaterializeBatchSink `json:"-"`
+	// Copyright is the opt-in treatment declared on the extraction request and
+	// forwarded verbatim to the cut. It reaches the executor as the
+	// mediaexec.v2 `copyright` object (ticket rossella-izzo-clips-20261212/04).
+	Copyright *CopyrightTransform
 }
 
 type ProcessSegmentResult struct {

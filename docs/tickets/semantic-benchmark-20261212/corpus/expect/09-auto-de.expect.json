@@ -1,0 +1,34 @@
+{
+  "case_id": "09-auto-de",
+  "language": "de",
+  "scene_count": 4,
+  "total_words": {
+    "min": 122,
+    "max": 700
+  },
+  "persons": [],
+  "aliases": {},
+  "expect_no_person": true,
+  "other_entities": {
+    "BMW": [
+      "ORG"
+    ],
+    "Mercedes-Benz": [
+      "ORG"
+    ],
+    "München": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Stuttgart": [
+      "LOCATION",
+      "GPE"
+    ]
+  },
+  "dates": [],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": []
+  }
+}

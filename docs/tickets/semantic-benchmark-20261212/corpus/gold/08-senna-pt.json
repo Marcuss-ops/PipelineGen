@@ -1,0 +1,91 @@
+{
+  "case_id": "08-senna-pt",
+  "language": "pt",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Ayrton Senna",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Ayrton Senna",
+          "Senna"
+        ],
+        "s02": [
+          "Senna",
+          "Ayrton"
+        ],
+        "s03": [
+          "Ayrton",
+          "Senna"
+        ],
+        "s04": [
+          "Senna",
+          "Ayrton"
+        ]
+      }
+    },
+    {
+      "canonical": "Alain Prost",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s02": [
+          "Alain Prost",
+          "Prost"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "São Paulo",
+    "Fórmula 1",
+    "McLaren",
+    "Mônaco",
+    "Ímola"
+  ],
+  "contextual_query_examples_for_review": [
+    "Ayrton Senna McLaren 1988",
+    "Grande Prêmio de Mônaco Senna"
+  ],
+  "not_person_in_context": [
+    "McLaren",
+    "Fórmula 1"
+  ],
+  "expect_no_person": false,
+  "notes": "Reference labels authored before running the engine; not exhaustive human gold. Query examples are semantic expectations, not required exact strings. No gold fields are sent to the engine.",
+  "expectations": {
+    "types": {
+      "São Paulo": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Fórmula 1": [
+        "EVENT",
+        "ORG",
+        "WORK"
+      ],
+      "McLaren": [
+        "ORG"
+      ],
+      "Mônaco": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Ímola": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [
+      "1988",
+      "1990",
+      "1991",
+      "1994"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Ayrton Senna",
+      "Alain Prost"
+    ]
+  }
+}

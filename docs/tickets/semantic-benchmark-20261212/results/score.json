@@ -1,0 +1,816 @@
+{
+  "schema": "semantic_benchmark_gold_score.v1",
+  "gold_status": "PROVISIONAL",
+  "thresholds": {
+    "primary_person_recall": 1.0,
+    "ner_precision": 0.95,
+    "ner_recall": 0.9,
+    "alias_link_recall": 1.0,
+    "critical_false_person": 0,
+    "type_coverage": 0.89
+  },
+  "totals": {
+    "person_recall": 1.0,
+    "alias_link_recall": 0.8441558441558441,
+    "false_persons": 0,
+    "false_persons_in_negative_cases": 0,
+    "type_coverage": 1.0,
+    "grounding_bad": 0,
+    "persons": {
+      "ok": 22,
+      "total": 22
+    },
+    "aliases": {
+      "ok": 65,
+      "total": 77
+    },
+    "types": {
+      "ok": 36,
+      "total": 36
+    }
+  },
+  "failures": [
+    "alias_link_recall 0.84 < 1.0"
+  ],
+  "cases": [
+    {
+      "case": "01-totti-it",
+      "annotation_status": "proposed_reference_review_required",
+      "provisional": true,
+      "expect_no_person": false,
+      "persons_matched": [
+        "Francesco Totti",
+        "Ilary Blasi"
+      ],
+      "persons_missing": [],
+      "alias_missed": [],
+      "false_persons": [],
+      "types": [
+        {
+          "entity": "Roma",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        }
+      ],
+      "grounding": [],
+      "measures": {
+        "person_recall": 1.0,
+        "alias_link_recall": 1.0,
+        "false_persons": 0,
+        "type_coverage": 1.0,
+        "grounding_bad": 0,
+        "date_coverage": 1.0,
+        "number_coverage": null
+      },
+      "not_run": [
+        "number_coverage",
+        "determinism"
+      ],
+      "failures": [],
+      "status": "PASS_WITH_NOT_RUN",
+      "alias_total": 8
+    },
+    {
+      "case": "02-mayweather-en",
+      "annotation_status": "proposed_reference_review_required",
+      "provisional": true,
+      "expect_no_person": false,
+      "persons_matched": [
+        "Floyd Mayweather Jr.",
+        "Manny Pacquiao",
+        "Conor McGregor"
+      ],
+      "persons_missing": [],
+      "alias_missed": [
+        {
+          "person": "Floyd Mayweather Jr.",
+          "scene": "s04",
+          "surface": "Floyd"
+        },
+        {
+          "person": "Floyd Mayweather Jr.",
+          "scene": "s04",
+          "surface": "Money"
+        }
+      ],
+      "false_persons": [],
+      "types": [
+        {
+          "entity": "Las Vegas",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        },
+        {
+          "entity": "Mayweather Promotions",
+          "expected": [
+            "ORG"
+          ],
+          "actual": "ORG",
+          "ok": true
+        }
+      ],
+      "grounding": [],
+      "measures": {
+        "person_recall": 1.0,
+        "alias_link_recall": 0.7777777777777778,
+        "false_persons": 0,
+        "type_coverage": 1.0,
+        "grounding_bad": 0,
+        "date_coverage": 1.0,
+        "number_coverage": 1.0
+      },
+      "not_run": [
+        "determinism"
+      ],
+      "failures": [
+        "alias_link_recall 0.78 < 1.0"
+      ],
+      "status": "FAIL",
+      "alias_total": 9
+    },
+    {
+      "case": "03-merkel-de",
+      "annotation_status": "proposed_reference_review_required",
+      "provisional": true,
+      "expect_no_person": false,
+      "persons_matched": [
+        "Angela Merkel",
+        "Emmanuel Macron",
+        "Olaf Scholz"
+      ],
+      "persons_missing": [],
+      "alias_missed": [
+        {
+          "person": "Angela Merkel",
+          "scene": "s04",
+          "surface": "Merkels"
+        }
+      ],
+      "false_persons": [],
+      "types": [
+        {
+          "entity": "Hamburg",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        },
+        {
+          "entity": "DDR",
+          "expected": [
+            "LOCATION",
+            "GPE",
+            "ORG"
+          ],
+          "actual": "ORG",
+          "ok": true
+        },
+        {
+          "entity": "CDU",
+          "expected": [
+            "ORG"
+          ],
+          "actual": "ORG",
+          "ok": true
+        },
+        {
+          "entity": "Berlin",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        },
+        {
+          "entity": "Europäische Union",
+          "expected": [
+            "ORG"
+          ],
+          "actual": "ORG",
+          "ok": true
+        }
+      ],
+      "grounding": [],
+      "measures": {
+        "person_recall": 1.0,
+        "alias_link_recall": 0.9,
+        "false_persons": 0,
+        "type_coverage": 1.0,
+        "grounding_bad": 0,
+        "date_coverage": 1.0,
+        "number_coverage": null
+      },
+      "not_run": [
+        "number_coverage",
+        "determinism"
+      ],
+      "failures": [
+        "alias_link_recall 0.90 < 1.0"
+      ],
+      "status": "FAIL",
+      "alias_total": 10
+    },
+    {
+      "case": "04-belen-it",
+      "annotation_status": "proposed_reference_review_required",
+      "provisional": true,
+      "expect_no_person": false,
+      "persons_matched": [
+        "Belén Rodríguez",
+        "Stefano De Martino"
+      ],
+      "persons_missing": [],
+      "alias_missed": [
+        {
+          "person": "Belén Rodríguez",
+          "scene": "s02",
+          "surface": "Belén"
+        },
+        {
+          "person": "Belén Rodríguez",
+          "scene": "s04",
+          "surface": "Belén"
+        },
+        {
+          "person": "Belén Rodríguez",
+          "scene": "s04",
+          "surface": "Rodríguez"
+        },
+        {
+          "person": "Stefano De Martino",
+          "scene": "s02",
+          "surface": "Stefano"
+        },
+        {
+          "person": "Stefano De Martino",
+          "scene": "s03",
+          "surface": "Stefano"
+        }
+      ],
+      "false_persons": [],
+      "types": [
+        {
+          "entity": "Amici",
+          "expected": [
+            "WORK",
+            "PRODUCT",
+            "EVENT"
+          ],
+          "actual": "WORK",
+          "ok": true
+        },
+        {
+          "entity": "Domenica In",
+          "expected": [
+            "WORK",
+            "PRODUCT",
+            "EVENT"
+          ],
+          "actual": "WORK",
+          "ok": true
+        }
+      ],
+      "grounding": [],
+      "measures": {
+        "person_recall": 1.0,
+        "alias_link_recall": 0.2857142857142857,
+        "false_persons": 0,
+        "type_coverage": 1.0,
+        "grounding_bad": 0,
+        "date_coverage": 1.0,
+        "number_coverage": null
+      },
+      "not_run": [
+        "number_coverage",
+        "determinism"
+      ],
+      "failures": [
+        "alias_link_recall 0.29 < 1.0"
+      ],
+      "status": "FAIL",
+      "alias_total": 7
+    },
+    {
+      "case": "05-tyson-en",
+      "annotation_status": "proposed_reference_review_required",
+      "provisional": true,
+      "expect_no_person": false,
+      "persons_matched": [
+        "Mike Tyson",
+        "Cus D’Amato",
+        "Trevor Berbick",
+        "Buster Douglas",
+        "Evander Holyfield"
+      ],
+      "persons_missing": [],
+      "alias_missed": [
+        {
+          "person": "Buster Douglas",
+          "scene": "s03",
+          "surface": "Douglas"
+        },
+        {
+          "person": "Evander Holyfield",
+          "scene": "s04",
+          "surface": "Holyfield"
+        }
+      ],
+      "false_persons": [],
+      "types": [
+        {
+          "entity": "Tokyo",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        }
+      ],
+      "grounding": [],
+      "measures": {
+        "person_recall": 1.0,
+        "alias_link_recall": 0.8461538461538461,
+        "false_persons": 0,
+        "type_coverage": 1.0,
+        "grounding_bad": 0,
+        "date_coverage": 1.0,
+        "number_coverage": null
+      },
+      "not_run": [
+        "number_coverage",
+        "determinism"
+      ],
+      "failures": [
+        "alias_link_recall 0.85 < 1.0"
+      ],
+      "status": "FAIL",
+      "alias_total": 13
+    },
+    {
+      "case": "06-arnault-fr",
+      "annotation_status": "proposed_reference_review_required",
+      "provisional": true,
+      "expect_no_person": false,
+      "persons_matched": [
+        "Bernard Arnault"
+      ],
+      "persons_missing": [],
+      "alias_missed": [],
+      "false_persons": [],
+      "types": [
+        {
+          "entity": "LVMH",
+          "expected": [
+            "ORG"
+          ],
+          "actual": "ORG",
+          "ok": true
+        },
+        {
+          "entity": "Louis Vuitton",
+          "expected": [
+            "ORG"
+          ],
+          "actual": "ORG",
+          "ok": true
+        },
+        {
+          "entity": "Christian Dior",
+          "expected": [
+            "ORG"
+          ],
+          "actual": "ORG",
+          "ok": true
+        },
+        {
+          "entity": "Paris",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        }
+      ],
+      "grounding": [],
+      "measures": {
+        "person_recall": 1.0,
+        "alias_link_recall": 1.0,
+        "false_persons": 0,
+        "type_coverage": 1.0,
+        "grounding_bad": 0,
+        "date_coverage": null,
+        "number_coverage": null
+      },
+      "not_run": [
+        "date_coverage",
+        "number_coverage",
+        "determinism"
+      ],
+      "failures": [],
+      "status": "PASS_WITH_NOT_RUN",
+      "alias_total": 4
+    },
+    {
+      "case": "07-shakira-es",
+      "annotation_status": "proposed_reference_review_required",
+      "provisional": true,
+      "expect_no_person": false,
+      "persons_matched": [
+        "Shakira"
+      ],
+      "persons_missing": [],
+      "alias_missed": [],
+      "false_persons": [],
+      "types": [
+        {
+          "entity": "Barranquilla",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        },
+        {
+          "entity": "Colombia",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        },
+        {
+          "entity": "Pies descalzos",
+          "expected": [
+            "WORK"
+          ],
+          "actual": "WORK",
+          "ok": true
+        },
+        {
+          "entity": "Waka Waka",
+          "expected": [
+            "WORK"
+          ],
+          "actual": "WORK",
+          "ok": true
+        },
+        {
+          "entity": "Sudáfrica",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        }
+      ],
+      "grounding": [],
+      "measures": {
+        "person_recall": 1.0,
+        "alias_link_recall": 1.0,
+        "false_persons": 0,
+        "type_coverage": 1.0,
+        "grounding_bad": 0,
+        "date_coverage": 1.0,
+        "number_coverage": null
+      },
+      "not_run": [
+        "number_coverage",
+        "determinism"
+      ],
+      "failures": [],
+      "status": "PASS_WITH_NOT_RUN",
+      "alias_total": 4
+    },
+    {
+      "case": "08-senna-pt",
+      "annotation_status": "proposed_reference_review_required",
+      "provisional": true,
+      "expect_no_person": false,
+      "persons_matched": [
+        "Ayrton Senna",
+        "Alain Prost"
+      ],
+      "persons_missing": [],
+      "alias_missed": [],
+      "false_persons": [],
+      "types": [
+        {
+          "entity": "São Paulo",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        },
+        {
+          "entity": "Fórmula 1",
+          "expected": [
+            "EVENT",
+            "ORG",
+            "WORK"
+          ],
+          "actual": "EVENT",
+          "ok": true
+        },
+        {
+          "entity": "McLaren",
+          "expected": [
+            "ORG"
+          ],
+          "actual": "ORG",
+          "ok": true
+        },
+        {
+          "entity": "Mônaco",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        },
+        {
+          "entity": "Ímola",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        }
+      ],
+      "grounding": [],
+      "measures": {
+        "person_recall": 1.0,
+        "alias_link_recall": 1.0,
+        "false_persons": 0,
+        "type_coverage": 1.0,
+        "grounding_bad": 0,
+        "date_coverage": 1.0,
+        "number_coverage": null
+      },
+      "not_run": [
+        "number_coverage",
+        "determinism"
+      ],
+      "failures": [],
+      "status": "PASS_WITH_NOT_RUN",
+      "alias_total": 10
+    },
+    {
+      "case": "09-auto-de",
+      "annotation_status": "proposed_reference_review_required",
+      "provisional": true,
+      "expect_no_person": true,
+      "persons_matched": [],
+      "persons_missing": [],
+      "alias_missed": [],
+      "false_persons": [],
+      "types": [
+        {
+          "entity": "BMW",
+          "expected": [
+            "ORG"
+          ],
+          "actual": "ORG",
+          "ok": true
+        },
+        {
+          "entity": "Mercedes-Benz",
+          "expected": [
+            "ORG"
+          ],
+          "actual": "ORG",
+          "ok": true
+        },
+        {
+          "entity": "München",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        },
+        {
+          "entity": "Stuttgart",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        }
+      ],
+      "grounding": [],
+      "measures": {
+        "person_recall": 1.0,
+        "alias_link_recall": 1.0,
+        "false_persons": 0,
+        "type_coverage": 1.0,
+        "grounding_bad": 0,
+        "date_coverage": null,
+        "number_coverage": null
+      },
+      "not_run": [
+        "date_coverage",
+        "number_coverage",
+        "required_persons_with_image",
+        "determinism"
+      ],
+      "failures": [],
+      "status": "PASS_WITH_NOT_RUN",
+      "alias_total": 0
+    },
+    {
+      "case": "10-apollo-en",
+      "annotation_status": "proposed_reference_review_required",
+      "provisional": true,
+      "expect_no_person": false,
+      "persons_matched": [
+        "Neil Armstrong",
+        "Buzz Aldrin",
+        "Michael Collins"
+      ],
+      "persons_missing": [],
+      "alias_missed": [
+        {
+          "person": "Neil Armstrong",
+          "scene": "s02",
+          "surface": "Armstrong"
+        },
+        {
+          "person": "Neil Armstrong",
+          "scene": "s04",
+          "surface": "Armstrong"
+        }
+      ],
+      "false_persons": [],
+      "types": [
+        {
+          "entity": "Apollo 11",
+          "expected": [
+            "EVENT",
+            "WORK",
+            "PRODUCT"
+          ],
+          "actual": "EVENT",
+          "ok": true
+        },
+        {
+          "entity": "NASA",
+          "expected": [
+            "ORG"
+          ],
+          "actual": "ORG",
+          "ok": true
+        },
+        {
+          "entity": "Moon",
+          "expected": [
+            "LOCATION"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        },
+        {
+          "entity": "Eagle",
+          "expected": [
+            "PRODUCT",
+            "WORK"
+          ],
+          "actual": "PRODUCT",
+          "ok": true
+        }
+      ],
+      "grounding": [],
+      "measures": {
+        "person_recall": 1.0,
+        "alias_link_recall": 0.8333333333333334,
+        "false_persons": 0,
+        "type_coverage": 1.0,
+        "grounding_bad": 0,
+        "date_coverage": 1.0,
+        "number_coverage": null
+      },
+      "not_run": [
+        "number_coverage",
+        "determinism"
+      ],
+      "failures": [
+        "alias_link_recall 0.83 < 1.0"
+      ],
+      "status": "FAIL",
+      "alias_total": 12
+    },
+    {
+      "case": "11-colosseo-it",
+      "annotation_status": "proposed_reference_review_required",
+      "provisional": true,
+      "expect_no_person": true,
+      "persons_matched": [],
+      "persons_missing": [],
+      "alias_missed": [],
+      "false_persons": [],
+      "types": [
+        {
+          "entity": "Colosseo",
+          "expected": [
+            "LOCATION",
+            "WORK"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        },
+        {
+          "entity": "Anfiteatro Flavio",
+          "expected": [
+            "LOCATION",
+            "WORK"
+          ],
+          "actual": "WORK",
+          "ok": true
+        },
+        {
+          "entity": "Roma",
+          "expected": [
+            "LOCATION",
+            "GPE"
+          ],
+          "actual": "LOCATION",
+          "ok": true
+        }
+      ],
+      "grounding": [],
+      "measures": {
+        "person_recall": 1.0,
+        "alias_link_recall": 1.0,
+        "false_persons": 0,
+        "type_coverage": 1.0,
+        "grounding_bad": 0,
+        "date_coverage": null,
+        "number_coverage": null
+      },
+      "not_run": [
+        "date_coverage",
+        "number_coverage",
+        "required_persons_with_image",
+        "determinism"
+      ],
+      "failures": [],
+      "status": "PASS_WITH_NOT_RUN",
+      "alias_total": 0
+    },
+    {
+      "case": "12-interest-en",
+      "annotation_status": "proposed_reference_review_required",
+      "provisional": true,
+      "expect_no_person": true,
+      "persons_matched": [],
+      "persons_missing": [],
+      "alias_missed": [],
+      "false_persons": [],
+      "types": [],
+      "grounding": [],
+      "measures": {
+        "person_recall": 1.0,
+        "alias_link_recall": 1.0,
+        "false_persons": 0,
+        "type_coverage": null,
+        "grounding_bad": 0,
+        "date_coverage": null,
+        "number_coverage": 1.0
+      },
+      "not_run": [
+        "type_coverage",
+        "date_coverage",
+        "required_persons_with_image",
+        "determinism"
+      ],
+      "failures": [],
+      "status": "PASS_WITH_NOT_RUN",
+      "alias_total": 0
+    }
+  ],
+  "not_run": [
+    "determinism"
+  ],
+  "status": "FAIL"
+}

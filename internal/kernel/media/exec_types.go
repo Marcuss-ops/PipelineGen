@@ -132,6 +132,29 @@ type CutAndNormalizeOptions struct {
 	Codec, Preset  string
 	CRF            int
 	NoAudio        bool
+	// Copyright is the opt-in anti-rematch treatment for copyrighted
+	// sources. nil keeps the historical byte-identical render. A non-nil
+	// value forces a re-encode: the executor refuses stream-copy with a
+	// treatment, so the cut mode must already be Normalize.
+	Copyright *CopyrightTransform
+}
+
+// CopyrightTransform mirrors mediaexec.v2's `copyright` object
+// (contract/mediaexec.v2/request.schema.json) and the Rust executor's
+// config::CopyrightTransform. The kernel owns the shape so the capability
+// layer and the infra transport share one definition instead of each
+// re-declaring the three fields.
+type CopyrightTransform struct {
+	ZoomPercent float64
+	Mirror      bool
+	OldTVAudio  bool
+}
+
+// Active reports whether any effect is enabled. A present-but-inert block
+// (zoom 0, no mirror, no old-TV audio) is a no-op in the executor, so the
+// callers can skip forcing a re-encode for it.
+func (c *CopyrightTransform) Active() bool {
+	return c != nil && (c.ZoomPercent > 0 || c.Mirror || c.OldTVAudio)
 }
 
 type MediaInfo struct {

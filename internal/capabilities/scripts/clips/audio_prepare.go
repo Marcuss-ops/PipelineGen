@@ -52,8 +52,9 @@ const clipAudioPrepareConcurrency = 8
 // It carries facts only — never scene state — so the owner of a scene can apply
 // them without sharing the document that produced them.
 type ClipAudioFact struct {
-	AudioPath  string
-	DurationUS int64
+	AudioPath       string
+	DurationUS      int64
+	VideoDurationUS int64
 	// ApplyWindow marks a fact produced by the resolver: its duration must be
 	// validated against the scene window. A caller-supplied path that already
 	// existed is a path fact only and must not be re-windowed.
@@ -103,7 +104,7 @@ func (s *ClipAudioSnapshot) ApplyTo(result *contract.GenerateResult) error {
 				clip.AudioPath = fact.AudioPath
 			case scene.ExecutionMode.IsFixedMedia():
 				clip.AudioPath = fact.AudioPath
-				if err := ApplyFixedPlaybackWindow(scene, clip, fact.DurationUS); err != nil {
+				if err := ApplyFixedPlaybackWindow(scene, clip, fact.DurationUS, fact.VideoDurationUS); err != nil {
 					return fmt.Errorf("scene %s clip %s fixed playback validation failed: %w", scene.ID, clip.ID, err)
 				}
 			default:
@@ -281,9 +282,10 @@ func PrepareClipAudioSnapshot(ctx context.Context, result *contract.GenerateResu
 				return nil, 0, fmt.Errorf("scene %s clip %s audio materialized to an empty path", task.scene.ID, task.clip.ID)
 			}
 			snapshot.facts[task.clip.ID] = ClipAudioFact{
-				AudioPath:   resolved.Path,
-				DurationUS:  resolved.DurationUS,
-				ApplyWindow: true,
+				AudioPath:       resolved.Path,
+				DurationUS:      resolved.DurationUS,
+				VideoDurationUS: resolved.VideoDurationUS,
+				ApplyWindow:     true,
 			}
 		}
 	}
@@ -344,7 +346,7 @@ func ClampClipAudioRanges(scene *contract.Scene, clipID string, durationUS int64
 	return nil
 }
 
-func ApplyFixedPlaybackWindow(scene *contract.Scene, clip *contract.ClipReference, sourceDurationUS int64) error {
+func ApplyFixedPlaybackWindow(scene *contract.Scene, clip *contract.ClipReference, sourceDurationUS int64, measuredVideoDurationUS ...int64) error {
 	if scene == nil || clip == nil || scene.FixedPlayback == nil {
 		return fmt.Errorf("fixed playback policy is missing")
 	}
@@ -367,20 +369,39 @@ func ApplyFixedPlaybackWindow(scene *contract.Scene, clip *contract.ClipReferenc
 	if startUS < 0 || endUS <= startUS || endUS > sourceDurationUS {
 		return fmt.Errorf("source window [%d,%d]ms exceeds original audio duration %dms", playback.SourceInMS, playback.SourceOutMS, sourceDurationUS/1000)
 	}
+	playbackEndUS := endUS
+	if playback.UseFullClip {
+		// Video and embedded audio streams can have different physical ends.
+		// Keep the complete video window on its own duration while limiting
+		// source audio to the probed audio stream; the renderer pads the short
+		// audio tail with silence instead of reading beyond the audio packets.
+		if len(measuredVideoDurationUS) > 0 {
+			playbackEndUS = measuredVideoDurationUS[0]
+		}
+		if playbackEndUS <= startUS {
+			playbackEndUS = scene.DurationUS
+		}
+		if playbackEndUS <= startUS {
+			playbackEndUS = clip.DurationUS
+		}
+		if playbackEndUS <= startUS {
+			playbackEndUS = endUS
+		}
+	}
 	clip.SourceInMS = playback.SourceInMS
-	clip.SourceOutMS = endUS / 1000
+	clip.SourceOutMS = (playbackEndUS + 999) / 1000
 	for i := range scene.AudioIntents {
 		intent := &scene.AudioIntents[i]
 		if intent.Mode == capabilityaudio.AudioClip && intent.ClipAssetID == clip.ID {
 			intent.SourceInUS = startUS
 			intent.SourceDurationUS = endUS - startUS
-			intent.TimelineDurationUS = endUS - startUS
+			intent.TimelineDurationUS = playbackEndUS - startUS
 		}
 	}
 	if scene.Audio.Mode == capabilityaudio.AudioClip && scene.Audio.ClipAssetID == clip.ID {
 		scene.Audio.SourceInUS = startUS
 		scene.Audio.SourceDurationUS = endUS - startUS
-		scene.Audio.TimelineDurationUS = endUS - startUS
+		scene.Audio.TimelineDurationUS = playbackEndUS - startUS
 	}
 	// The caller rebuilds the complete ordered projection after every fixed
 	// clip has been resolved. Rebuilding here would reject a valid two-clip
@@ -433,7 +454,9 @@ func RebuildFixedMediaTiming(scene *contract.Scene) error {
 					continue
 				}
 				intent.SourceInUS = clip.SourceInMS * 1000
-				intent.SourceDurationUS = windowUS
+				if scene.FixedPlayback == nil || !scene.FixedPlayback.UseFullClip || intent.SourceDurationUS <= 0 {
+					intent.SourceDurationUS = windowUS
+				}
 				intent.TimelineOffsetUS = offsetUS
 				intent.TimelineDurationUS = windowUS
 				intent.UseOriginalAudio = true

@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "de",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "BMW und Mercedes-Benz gehören zu den bekanntesten deutschen Automarken. Die Entwicklung beider Unternehmen verbindet Industriegeschichte, technische Veränderungen und die Gestaltung von Fahrzeugen. Ihre Marken sind auf internationalen Märkten präsent."
+    },
+    {
+      "scene_id": "s02",
+      "text": "BMW ist eng mit München verbunden. Die Geschichte des Unternehmens umfasst verschiedene Fahrzeugbaureihen und Entwicklungen in der Produktion. Der Hauptsitz und die Automobile prägen das öffentliche Bild der Marke."
+    },
+    {
+      "scene_id": "s03",
+      "text": "Mercedes-Benz hat eine starke Verbindung zu Stuttgart. Historische Fahrzeuge zeigen den Wandel der Technik über verschiedene Jahrzehnte. Die Gestaltung der Modelle spiegelt Veränderungen in der Industrie und in den Erwartungen der Kundschaft wider."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Der Vergleich zwischen BMW und Mercedes-Benz endet mit dem Thema Elektromobilität. Beide Marken entwickeln Fahrzeuge mit unterschiedlichen gestalterischen und technischen Eigenschaften. Batterien und elektrische Antriebe verändern die Anforderungen an die Automobilindustrie."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "en",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Mike Tyson became a heavyweight champion in 1986. His trainer Cus D’Amato was an important figure in his early career. The years that preceded the championship were shaped by rigorous training and the rapid development of his reputation in professional boxing."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Tyson fought Trevor Berbick in 1986. The victory became a defining moment in his career. The boxing ring was the setting in which the young champion demonstrated the speed and power that had made Mike one of the most discussed prospects in the sport."
+    },
+    {
+      "scene_id": "s03",
+      "text": "In 1990 Buster Douglas defeated Tyson in Tokyo. The result surprised the boxing world and interrupted a period of extraordinary success. Douglas became the central figure in one of the most remembered upsets, while Mike faced a turning point in his career."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Mike later fought Evander Holyfield. The rivalry between Tyson and Holyfield became another major chapter in the history of heavyweight boxing. The two men entered the ring with established reputations and attracted intense international attention."
+    }
+  ]
+}

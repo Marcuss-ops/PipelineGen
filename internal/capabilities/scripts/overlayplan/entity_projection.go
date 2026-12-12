@@ -25,6 +25,61 @@ import (
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
+const minUnlinkedPersonSceneOccurrences = 3
+
+// recurringEditorialPersonNames admits document-local PERSON candidates only
+// when the extractor independently names them in several scenes. This keeps
+// a strong, repeated person candidate usable for image search without
+// promoting a one-off NER mistake (often a program or organization) into a
+// global person identity.
+func recurringEditorialPersonNames(segments []scriptpkg.VidRushSegmentResult) map[string]struct{} {
+	scenesByName := make(map[string]map[string]struct{})
+	for _, seg := range segments {
+		for _, entity := range seg.Insights.Entities {
+			if !entitytype.Is(entity.Type, entitytype.Person) || !entity.EditorialDecision || !entity.VisualAdmission {
+				continue
+			}
+			status := strings.ToLower(strings.TrimSpace(entity.LinkStatus))
+			if status != "unlinked" && status != "ambiguous" {
+				continue
+			}
+			name := entitySurfaceKey(entity.EditorialSurface)
+			if name == "" {
+				name = entitySurfaceKey(entity.Value)
+			}
+			if name == "" {
+				continue
+			}
+			sceneID := strings.TrimSpace(seg.SceneID)
+			if sceneID == "" {
+				sceneID = "position:" + strconv.Itoa(seg.Position)
+			}
+			if scenesByName[name] == nil {
+				scenesByName[name] = make(map[string]struct{})
+			}
+			scenesByName[name][sceneID] = struct{}{}
+		}
+	}
+	accepted := make(map[string]struct{})
+	for name, scenes := range scenesByName {
+		if len(scenes) >= minUnlinkedPersonSceneOccurrences {
+			accepted[name] = struct{}{}
+		}
+	}
+	return accepted
+}
+
+// RecurringEditorialPersonNames exposes the cross-scene admission evidence to
+// the concurrent overlay-prepare branch, which projects scene annotations
+// before the final result projection runs.
+func RecurringEditorialPersonNames(segments []scriptpkg.VidRushSegmentResult) map[string]struct{} {
+	return recurringEditorialPersonNames(segments)
+}
+
+func entitySurfaceKey(value string) string {
+	return strings.ToLower(strings.Join(strings.Fields(strings.TrimSpace(value)), " "))
+}
+
 // AggregateEntityResult merges the fenced per-scene VidRush segment results
 // into one canonical EntityResult. Classification is deterministic and matches
 // the legacy batch projection: PERSON → persons; LOCATION/PLACE/COUNTRY/CITY →
@@ -35,6 +90,7 @@ import (
 // block instead of exposing an empty aggregate.
 func AggregateEntityResult(segments []scriptpkg.VidRushSegmentResult) *scriptpkg.EntityResult {
 	agg := &scriptpkg.EntityResult{}
+	recurringPeople := recurringEditorialPersonNames(segments)
 	seenPhrases := make(map[string]struct{})
 	seenWords := make(map[string]struct{})
 	seenPersons := make(map[string]int)
@@ -86,6 +142,11 @@ func AggregateEntityResult(segments []scriptpkg.VidRushSegmentResult) *scriptpkg
 				continue
 			}
 			if entitytype.Is(ent.Type, entitytype.Person) {
+				if strings.EqualFold(strings.TrimSpace(ent.LinkStatus), "unlinked") || strings.EqualFold(strings.TrimSpace(ent.LinkStatus), "ambiguous") {
+					if _, recurring := recurringPeople[entitySurfaceKey(value)]; !recurring || !ent.EditorialDecision || !ent.VisualAdmission {
+						continue
+					}
+				}
 				// One identity per person: a surname-only mention that this
 				// segment resolves to a grounded full name collapses onto it,
 				// exactly like the annotation projection.

@@ -3,6 +3,7 @@ package rustexec
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"strings"
 )
 
@@ -92,6 +93,22 @@ type request struct {
 	// Preflight is the typed, read-only pre-render payload. The report comes
 	// back in response.Preflight and Go derives the blocking decision.
 	Preflight *PreflightRequest `json:"preflight,omitempty"`
+	// Copyright is the opt-in anti-rematch treatment (mediaexec.v2
+	// `copyright`). Absent keeps the historical byte-identical cut; present
+	// makes the executor append the zoom/mirror/old-TV filters to the
+	// canonical chain. cut_copy rejects it, so the caller must have selected
+	// the re-encode path.
+	Copyright *cutRequestCopyright `json:"copyright,omitempty"`
+}
+
+// cutRequestCopyright is the wire shape of mediaexec.v2's `copyright` object
+// (BrainRust contract/mediaexec.v2/request.schema.json: zoom_percent 0..25,
+// mirror, old_tv_audio). All three keys are always emitted so the treatment
+// is auditable in the request log; Rust defaults each field anyway.
+type cutRequestCopyright struct {
+	ZoomPercent float64 `json:"zoom_percent"`
+	Mirror      bool    `json:"mirror"`
+	OldTVAudio  bool    `json:"old_tv_audio"`
 }
 
 // Validate checks the transport envelope and the operation-specific required
@@ -103,6 +120,14 @@ func (r request) Validate() error {
 	}
 	if !r.Operation.valid() {
 		return fmt.Errorf("unsupported media operation: %q", r.Operation)
+	}
+	// Mirror the executor's fail-closed bounds so a bad treatment is a Go
+	// error before the process spawn, never a failed render after a
+	// successful download.
+	if c := r.Copyright; c != nil {
+		if math.IsNaN(c.ZoomPercent) || math.IsInf(c.ZoomPercent, 0) || c.ZoomPercent < 0 || c.ZoomPercent > 25 {
+			return fmt.Errorf("copyright.zoom_percent must be between 0 and 25, got %v", c.ZoomPercent)
+		}
 	}
 	requireSource := func() error {
 		if strings.TrimSpace(r.SourcePath) == "" {

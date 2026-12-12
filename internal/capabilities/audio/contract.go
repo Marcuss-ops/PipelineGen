@@ -327,6 +327,10 @@ type ResolvedAudioAsset struct {
 	// the asset registry probe). Zero means unknown — the loop expander
 	// fails closed on unknown BGM durations.
 	DurationUS int64 `json:"duration_us,omitempty"`
+	// VideoDurationUS is the containing clip's measured video/container
+	// duration when this asset is a video with embedded audio. It differs from
+	// DurationUS when the audio stream ends before the last video frame.
+	VideoDurationUS int64 `json:"video_duration_us,omitempty"`
 }
 
 type ResolvedAudioAssets []ResolvedAudioAsset

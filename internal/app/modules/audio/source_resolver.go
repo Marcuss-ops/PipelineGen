@@ -19,9 +19,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
 	"mime"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
@@ -331,6 +334,7 @@ func (r *AudioAssetSourceAdapter) ResolveClipAudioAsset(ctx context.Context, ass
 		return audio.ResolvedAudioAsset{}, fmt.Errorf("materialize clip %q: %w", assetID, err)
 	}
 	durationUS := a.Duration.Microseconds()
+	videoDurationUS := int64(0)
 	if r.mediaProbe != nil {
 		info, probeErr := r.mediaProbe.Probe(ctx, result.LocalPath)
 		if probeErr != nil {
@@ -339,7 +343,43 @@ func (r *AudioAssetSourceAdapter) ResolveClipAudioAsset(ctx context.Context, ass
 		if info == nil || !info.HasAudio || info.Duration <= 0 {
 			return audio.ResolvedAudioAsset{}, fmt.Errorf("clip %q has no measurable audio stream", assetID)
 		}
-		durationUS = info.Duration.Microseconds()
+		videoDurationUS = info.Duration.Microseconds()
+		durationUS = videoDurationUS
+		// The generic media probe reports the container/video duration. Audio
+		// tracks can end earlier (AAC packets in this clip end 143ms before the
+		// last video frame), so protected original-audio ranges need the first
+		// audio stream's own duration when ffprobe exposes it.
+		if audioDurationUS, audioProbeErr := probeFirstAudioStreamDurationUS(ctx, result.LocalPath); audioProbeErr == nil && audioDurationUS > 0 && audioDurationUS < durationUS {
+			durationUS = audioDurationUS
+		}
 	}
-	return audio.ResolvedAudioAsset{AssetID: a.ID, Path: result.LocalPath, DurationUS: durationUS}, nil
+	return audio.ResolvedAudioAsset{AssetID: a.ID, Path: result.LocalPath, DurationUS: durationUS, VideoDurationUS: videoDurationUS}, nil
+}
+
+func probeFirstAudioStreamDurationUS(ctx context.Context, path string) (int64, error) {
+	probe := strings.TrimSpace(os.Getenv("FFPROBE_PATH"))
+	if probe == "" {
+		if ffmpeg := strings.TrimSpace(os.Getenv("FFMPEG_PATH")); ffmpeg != "" {
+			probe = filepath.Join(filepath.Dir(ffmpeg), "ffprobe")
+		} else {
+			probe = "ffprobe"
+		}
+	}
+	args := []string{"-v", "error", "-select_streams", "a:0", "-show_entries", "stream=duration", "-of", "default=noprint_wrappers=1:nokey=1", path}
+	out, err := exec.CommandContext(ctx, probe, args...).Output()
+	if err != nil {
+		return 0, err
+	}
+	value := strings.TrimSpace(string(out))
+	if value == "" || value == "N/A" {
+		return 0, fmt.Errorf("first audio stream duration is unavailable")
+	}
+	seconds, err := strconv.ParseFloat(value, 64)
+	if err != nil || seconds <= 0 {
+		return 0, fmt.Errorf("invalid first audio stream duration %q", value)
+	}
+	// time.Duration stores nanoseconds, so multiplying seconds by
+	// time.Microsecond would return nanoseconds (1,000x too small), despite
+	// this function's microsecond contract. Convert seconds to microseconds.
+	return int64(math.Round(seconds * 1_000_000)), nil
 }

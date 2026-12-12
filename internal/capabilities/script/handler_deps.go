@@ -99,6 +99,7 @@ func NewScriptFlowHandler(deps ScriptFlowDeps) *ScriptFlowHandler {
 	gen.SetPublishingPreflight(deps.Preflight.Delivery.Publishing)
 	gen.SetDriveSubfolderPreflight(deps.Preflight.Delivery.DriveFolders)
 	gen.SetBackgroundPreflight(deps.Preflight.Background)
+	gen.SetSemanticProbe(deps.Preflight.Semantic)
 	gen.SetRecentScriptsPreflight(deps.Preflight.RecentScripts)
 	gen.SetVoiceLanguagePreflight(deps.Preflight.VoiceForLanguage)
 	gen.SetClipSemanticPreflight(deps.Preflight.ClipSemantic)

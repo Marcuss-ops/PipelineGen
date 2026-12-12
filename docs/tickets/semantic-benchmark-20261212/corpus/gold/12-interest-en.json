@@ -1,0 +1,24 @@
+{
+  "case_id": "12-interest-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [],
+  "other_entities_to_review": [],
+  "contextual_query_examples_for_review": [],
+  "not_person_in_context": [
+    "compound interest",
+    "principal",
+    "interest rate",
+    "5 percent"
+  ],
+  "expect_no_person": true,
+  "notes": "Reference labels authored before running the engine; not exhaustive human gold. Query examples are semantic expectations, not required exact strings. No gold fields are sent to the engine.",
+  "expectations": {
+    "types": {},
+    "dates": [],
+    "numbers": [
+      "5 percent"
+    ],
+    "required_persons_with_image": []
+  }
+}

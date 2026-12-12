@@ -42,6 +42,10 @@ type NormalizeOptions = kernelmedia.NormalizeOptions
 // CutAndNormalizeOptions is the canonical cut+normalize request.
 type CutAndNormalizeOptions = kernelmedia.CutAndNormalizeOptions
 
+// CopyrightTransform is the canonical opt-in anti-rematch treatment carried by
+// CutAndNormalizeOptions (mediaexec.v2 `copyright`).
+type CopyrightTransform = kernelmedia.CopyrightTransform
+
 // MediaInfo is the canonical probe result of a media file.
 type MediaInfo = kernelmedia.MediaInfo
 

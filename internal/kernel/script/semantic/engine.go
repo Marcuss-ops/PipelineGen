@@ -102,6 +102,25 @@ type ScriptSemanticResult struct {
 	Consolidation  *SemanticVisualConsolidation
 	SearchFeedback *SemanticSearchFeedback
 	Scenes         map[string]*SemanticCandidateBundle
+	// RejectedScenes lists the scenes the analyzer refused, in request order.
+	// A refusal is not a failure of the script: the remaining scenes are valid.
+	// It must still be surfaced, because a scene with no entities, no queries
+	// and no images looks exactly like a text that produced nothing.
+	RejectedScenes []SemanticSceneRejection
+}
+
+// SemanticSceneRejection is one refused scene and the analyzer's reason.
+type SemanticSceneRejection struct {
+	SceneID string
+	Reason  string
+}
+
+// RejectedSceneCount reports how many scenes the analyzer refused.
+func (r *ScriptSemanticResult) RejectedSceneCount() int {
+	if r == nil {
+		return 0
+	}
+	return len(r.RejectedScenes)
 }
 
 // IdentityByID indexes the script registry for scene-local id resolution.

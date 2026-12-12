@@ -26,14 +26,43 @@ import (
 	apiutil "github.com/Marcuss-ops/PipelineGen/pkg/apiutil"
 	"github.com/Marcuss-ops/PipelineGen/pkg/urlutil"
 	"github.com/gin-gonic/gin"
+	"go.uber.org/zap"
 )
 
 // Extract enqueues a YouTube clip extraction job. When Destination.Group
 // is set the caller's root folder is rewritten to a per-group channel
 // subfolder so clips land in Root/<Group>/video-title/.
+// toleratedExtractFields are payload keys this endpoint accepted and then
+// IGNORED in the past. They are dropped with a warning instead of a 400 so
+// historical payloads keep decoding; every other unknown field is rejected by
+// apiutil.BindJSONStrict. `write_summary` was removed on 2026-12-10 because it
+// advertised a cost control that did not exist; `copyright` is the same class
+// of defect and is now a real, validated field of ExtractRequest (ticket
+// rossella-izzo-clips-20261212/04).
+var toleratedExtractFields = func() map[string]struct{} {
+	set := make(map[string]struct{}, len(yttypes.ToleratedExtractPayloadFields))
+	for _, name := range yttypes.ToleratedExtractPayloadFields {
+		set[name] = struct{}{}
+	}
+	return set
+}()
+
 func (h *YouTubeClipHandler) Extract(c *gin.Context) {
-	req, ok := apiutil.BindJSON[yttypes.ExtractRequest](c)
+	req, dropped, ok := apiutil.BindJSONStrictDropped[yttypes.ExtractRequest](c, toleratedExtractFields)
 	if !ok {
+		return
+	}
+	// A tolerated field is dropped, never applied: say so instead of repeating
+	// the silent no-op this endpoint was fixed for.
+	if h.log != nil {
+		for _, field := range dropped {
+			h.log.Warn("ignoring tolerated extraction payload field",
+				zap.String("field", field),
+				zap.String("endpoint", "/api/clips/process"))
+		}
+	}
+	if err := req.Copyright.Validate(); err != nil {
+		apiutil.BadRequest(c, err.Error())
 		return
 	}
 

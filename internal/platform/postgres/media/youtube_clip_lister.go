@@ -157,6 +157,25 @@ func (r *MediaDuplicateGroupReader) DB() *sql.DB {
 // ever drift apart.
 const youtubeIDExpr = `(NULLIF(metadata_json, '')::jsonb)->>'youtube_video_id'`
 
+// duplicateYouTubeIDGroupsQuery is the sweep's enumeration. The window
+// predicate is load-bearing: a row without a real source window cannot be
+// PROVEN a duplicate of another (two editorial clips of the same video with
+// start_ms/end_ms at 0 may be two different cuts). Without it every clip of a
+// video collapses into one (vid, 0, 0) group and the sweep retires all but the
+// newest — observed 2026-12-12: 33 of 43 clips soft-deleted right after a
+// successful index (ticket rossella-izzo-clips-20261212/02).
+const duplicateYouTubeIDGroupsQuery = `
+		SELECT ` + youtubeIDExpr + ` AS vid, COALESCE(start_ms, 0), COALESCE(end_ms, 0), COUNT(*) AS n
+		FROM media_assets
+		WHERE lifecycle_state <> 'DELETED'
+		  AND ` + youtubeIDExpr + ` IS NOT NULL
+		  AND ` + youtubeIDExpr + ` <> ''
+		  AND COALESCE(start_ms, 0) > 0
+		  AND COALESCE(end_ms, 0) > COALESCE(start_ms, 0)
+		GROUP BY 1, 2, 3
+		HAVING COUNT(*) > 1
+		ORDER BY 1, 2, 3`
+
 // DuplicateYouTubeIDGroups returns up to limit youtube_video_id groups holding
 // more than one live media asset. A limit <= 0 means no limit.
 //
@@ -168,15 +187,7 @@ func (r *MediaDuplicateGroupReader) DuplicateYouTubeIDGroups(ctx context.Context
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	query := `
-		SELECT ` + youtubeIDExpr + ` AS vid, COALESCE(start_ms, 0), COALESCE(end_ms, 0), COUNT(*) AS n
-		FROM media_assets
-		WHERE lifecycle_state <> 'DELETED'
-		  AND ` + youtubeIDExpr + ` IS NOT NULL
-		  AND ` + youtubeIDExpr + ` <> ''
-		GROUP BY 1, 2, 3
-		HAVING COUNT(*) > 1
-		ORDER BY 1, 2, 3`
+	query := duplicateYouTubeIDGroupsQuery
 	args := []any{}
 	if limit > 0 {
 		query += ` LIMIT $1`
@@ -218,6 +229,12 @@ func (r *MediaDuplicateGroupReader) DuplicateAssetIDsByYouTubeID(ctx context.Con
 		return nil, fmt.Errorf("media duplicate group reader: media SSOT handle is not configured")
 	}
 	if videoID == "" {
+		return nil, nil
+	}
+	// Same fail-safe as DuplicateYouTubeIDGroups: an asset without a measured
+	// window has no clip identity, so it is never returned as a duplicate to
+	// retire (ticket rossella-izzo-clips-20261212/02).
+	if startMs <= 0 || endMs <= startMs {
 		return nil, nil
 	}
 	if err := ctx.Err(); err != nil {

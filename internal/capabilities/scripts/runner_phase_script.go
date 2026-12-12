@@ -554,7 +554,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 }
 
 func applyDefaultSceneRenderSubfolder(req *contract.GenerateRequest) {
-	if !req.Render.Enabled || strings.TrimSpace(req.Render.DriveSubfolderName) != "" {
+	if !req.Render.Enabled || req.Render.DriveRootOnly || strings.TrimSpace(req.Render.DriveSubfolderName) != "" {
 		return
 	}
 	req.Render.DriveSubfolderName = defaultRenderSubfolderName(req.Title, req.Source.Topic, req.IdempotencyKey)

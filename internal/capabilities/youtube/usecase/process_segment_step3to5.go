@@ -61,6 +61,44 @@ func stagedBoundaryKeyframeAligned(startSec int, stagedOffsetSec float64) bool {
 	return math.Abs(float64(startSec)-stagedOffsetSec) < 1e-3
 }
 
+// resolveSegmentCutMode is the single decision point for copy-vs-render on the
+// extraction path.
+//
+// A copyright treatment is executed as an FFmpeg filter chain, so the segment
+// MUST be re-encoded: the Rust executor rejects cut_copy when a treatment is
+// present (transform_operations.rs). Forcing Normalize here keeps the
+// fail-closed verdict on the Go side instead of failing a job after a
+// successful download (ticket rossella-izzo-clips-20261212/04).
+//
+// Otherwise a stream copy is eligible only when the boundary is PROVABLY
+// keyframe aligned. Every staged section opens with an IDR at its own t=0
+// (yt-dlp rewrites the cut with --force-keyframes-at-cuts, the mirror path
+// encodes it locally), so the single segment that starts exactly at the staged
+// origin is aligned; any segment starting mid-file would be a stream-copy at an
+// arbitrary GOP offset, which shifts the clip start by up to one GOP and still
+// emits a "valid" file with the wrong seconds. Those render once.
+func resolveSegmentCutMode(
+	cmd youtubetypes.ProcessSegmentCommand,
+	profile mediaexec.VideoProfile,
+	startSec, endSec int,
+	keepAudio bool,
+) mediaexec.CutMode {
+	if cmd.Copyright.Active() {
+		return mediaexec.CutModeNormalize
+	}
+	if cmd.PreDownloadedPath == "" || cmd.SourceFacts == nil {
+		return mediaexec.CutModeNormalize
+	}
+	return mediaexec.ResolveCutMode(mediaexec.CutEligibilityInput{
+		Source:         *cmd.SourceFacts,
+		Target:         profile,
+		StartSec:       float64(startSec),
+		EndSec:         float64(endSec),
+		KeepAudio:      keepAudio,
+		StreamCopySafe: stagedBoundaryKeyframeAligned(startSec, cmd.PreDownloadedOffsetSec),
+	})
+}
+
 func (u *ProcessYouTubeSegmentUseCase) step3to5_CutRetryHash(
 	ctx context.Context,
 	cmd youtubetypes.ProcessSegmentCommand,
@@ -87,25 +125,7 @@ func (u *ProcessYouTubeSegmentUseCase) step3to5_CutRetryHash(
 	// otherwise. There is no longer a copy-then-render chain, and the
 	// caller-facing Normalize flag is retired (the resolver decides, not
 	// the API).
-	cutMode := mediaexec.CutModeNormalize
-	if cmd.PreDownloadedPath != "" && cmd.SourceFacts != nil {
-		// Copy is eligible only when the boundary is PROVABLY keyframe
-		// aligned. Every staged section opens with an IDR at its own t=0
-		// (yt-dlp rewrites the cut with --force-keyframes-at-cuts, the
-		// mirror path encodes it locally), so the single segment that
-		// starts exactly at the staged origin is aligned; any segment
-		// starting mid-file would be a stream-copy at an arbitrary GOP
-		// offset, which shifts the clip start by up to one GOP and still
-		// emits a "valid" file with the wrong seconds. Those render once.
-		cutMode = mediaexec.ResolveCutMode(mediaexec.CutEligibilityInput{
-			Source:         *cmd.SourceFacts,
-			Target:         u.media.CutProfile,
-			StartSec:       float64(startSec),
-			EndSec:         float64(endSec),
-			KeepAudio:      keepAudio,
-			StreamCopySafe: stagedBoundaryKeyframeAligned(startSec, cmd.PreDownloadedOffsetSec),
-		})
-	}
+	cutMode := resolveSegmentCutMode(cmd, u.media.CutProfile, startSec, endSec, keepAudio)
 	cutReq := youtubeports.VideoCutRequest{
 		URL:               cmd.VideoURL,
 		VideoID:           cmd.VideoID,
@@ -123,6 +143,7 @@ func (u *ProcessYouTubeSegmentUseCase) step3to5_CutRetryHash(
 		// topics and speakers. Do not spawn a best-effort yt-dlp metadata
 		// subprocess before every clip download.
 		SkipMetadataFetch: true,
+		Copyright:         cmd.Copyright,
 	}
 
 	// Step 4 — retry download with exponential backoff. Pre-flight guard.

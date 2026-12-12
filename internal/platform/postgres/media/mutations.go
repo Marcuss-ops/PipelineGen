@@ -225,11 +225,30 @@ func (c *PostgresAssetCommitter) UpdateFolderPathTx(ctx context.Context, tx pers
 	return UpdateMediaAssetFolderPath(ctx, tx, assetID, folderID, folderPath, updatedAt)
 }
 
+// UpdateMediaAssetFolderPath moves an asset to a Drive folder.
+//
+// The update is CONSERVATIVE: an empty argument leaves the stored value alone
+// instead of wiping it. The old unconditional SET turned every call with an
+// empty folder into a silent erase — `index-drive-clip` re-indexed a clip and
+// the row lost `folder_path`, so the only grouping key clips have
+// (`group_name` is empty for category=clips) disappeared until a manual
+// backfill (ticket rossella-izzo-clips-20261212/03). Callers that really mean
+// "detach the folder" use ClearMediaAssetFolderPath.
 func UpdateMediaAssetFolderPath(ctx context.Context, exec mediaAssetSQLExecutor, assetID, folderID, folderPath, updatedAt string) error {
 	if strings.TrimSpace(updatedAt) == "" {
 		updatedAt = time.Now().UTC().Format(time.RFC3339)
 	}
-	return execAssetUpdate(ctx, exec, assetID, "folder path update", `UPDATE media_assets SET folder_id = $1, folder_path = $2, updated_at = $3, updated_at_ts = NULLIF($3, '')::timestamptz WHERE id = $4`, folderID, folderPath, updatedAt, assetID)
+	return execAssetUpdate(ctx, exec, assetID, "folder path update", `UPDATE media_assets SET folder_id = COALESCE(NULLIF($1, ''), folder_id), folder_path = COALESCE(NULLIF($2, ''), folder_path), updated_at = $3, updated_at_ts = NULLIF($3, '')::timestamptz WHERE id = $4`, folderID, folderPath, updatedAt, assetID)
+}
+
+// ClearMediaAssetFolderPath is the explicit detach: both folder columns are
+// emptied on purpose. It exists so the conservative update above never needs
+// an "empty means clear" special case.
+func ClearMediaAssetFolderPath(ctx context.Context, exec mediaAssetSQLExecutor, assetID, updatedAt string) error {
+	if strings.TrimSpace(updatedAt) == "" {
+		updatedAt = time.Now().UTC().Format(time.RFC3339)
+	}
+	return execAssetUpdate(ctx, exec, assetID, "folder path clear", `UPDATE media_assets SET folder_id = '', folder_path = '', updated_at = $1, updated_at_ts = NULLIF($1, '')::timestamptz WHERE id = $2`, updatedAt, assetID)
 }
 
 func (c *PostgresAssetCommitter) UpdateLifecycle(ctx context.Context, assetID string, state, deletedAt, updatedAt string) error {

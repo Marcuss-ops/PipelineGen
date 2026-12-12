@@ -164,6 +164,77 @@ func TestCutAndNormalizeCarriesEncoderThreadBudget(t *testing.T) {
 	}
 }
 
+// TestCutAndNormalizeCarriesCopyright pins the last hop of the treatment:
+// the mediaexec.v2 request must carry the canonical `copyright` object with
+// the Rust contract's three keys, and an untreated render must omit the key
+// entirely so its bytes stay identical to the historical cut.
+func TestCutAndNormalizeCarriesCopyright(t *testing.T) {
+	profile := mediaexec.VideoProfile{
+		Width: 1920, Height: 1080, FPSNum: 24, FPSDen: 1, KeyframeInterval: 48,
+		AudioCodec: "aac", AudioBitrate: "192k", SampleRate: 48000, Channels: 2,
+	}
+	build := func(copyright *mediaexec.CopyrightTransform) map[string]any {
+		processor := &VideoProcessor{}
+		wire := processor.cutAndNormalizeWire(
+			"/in.mp4", "/out.mp4", 1, 6,
+			mediaexec.CutAndNormalizeOptions{NoAudio: false, Copyright: copyright}, profile,
+			"libx264", "veryfast", 23,
+		)
+		// The transport stamps the version when it sends; validate the same
+		// envelope the executor will receive.
+		wire.Version = ProtocolVersion
+		if err := wire.Validate(); err != nil {
+			t.Fatalf("cut_and_normalize request failed validation: %v", err)
+		}
+		raw, err := json.Marshal(wire)
+		if err != nil {
+			t.Fatalf("marshal cut_and_normalize request: %v", err)
+		}
+		var fields map[string]any
+		if err := json.Unmarshal(raw, &fields); err != nil {
+			t.Fatalf("decode cut_and_normalize request: %v", err)
+		}
+		return fields
+	}
+
+	treated := build(&mediaexec.CopyrightTransform{ZoomPercent: 5, Mirror: true, OldTVAudio: true})
+	block, ok := treated["copyright"].(map[string]any)
+	if !ok {
+		t.Fatalf("copyright block missing from cut_and_normalize wire: %v", treated["copyright"])
+	}
+	if block["zoom_percent"] != float64(5) || block["mirror"] != true || block["old_tv_audio"] != true {
+		t.Fatalf("copyright block drift: %+v", block)
+	}
+
+	if value, present := build(nil)["copyright"]; present {
+		t.Fatalf("copyright must be omitted when unset, got %v", value)
+	}
+}
+
+// TestRequestValidateRejectsOutOfRangeCopyright keeps the treatment fail-closed
+// before the executor spawn: the Rust side rejects the same bounds, so a bad
+// value must be a Go error, not a failed render after a download.
+func TestRequestValidateRejectsOutOfRangeCopyright(t *testing.T) {
+	for _, zoom := range []float64{-1, 25.5, 1e9} {
+		req := request{
+			Version: ProtocolVersion, Operation: OperationCutAndNormalize,
+			SourcePath: "/in.mp4", OutputPath: "/out.mp4",
+			Copyright: &cutRequestCopyright{ZoomPercent: zoom},
+		}
+		if err := req.Validate(); err == nil {
+			t.Fatalf("Validate() accepted zoom_percent %v", zoom)
+		}
+	}
+	ok := request{
+		Version: ProtocolVersion, Operation: OperationCutAndNormalize,
+		SourcePath: "/in.mp4", OutputPath: "/out.mp4",
+		Copyright: &cutRequestCopyright{ZoomPercent: 25, Mirror: true},
+	}
+	if err := ok.Validate(); err != nil {
+		t.Fatalf("Validate() rejected the boundary value 25: %v", err)
+	}
+}
+
 func TestRequestValidateAcceptsRenderAudioPlanEnvelope(t *testing.T) {
 	req := request{Version: ProtocolVersion, Operation: OperationRenderAudioPlan, OutputPath: "/tmp/final_audio.m4a", AudioPlan: json.RawMessage(`{"version":"compiled-audio-plan.v1"}`), AudioAssets: []audioAsset{{AssetID: "vo-1", Path: "/tmp/vo.mp3"}}}
 	if err := req.Validate(); err != nil {

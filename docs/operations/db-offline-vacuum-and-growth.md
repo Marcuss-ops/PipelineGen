@@ -435,7 +435,7 @@ loro finestra o il `DeleteExpired` del rispettivo store, non il `VACUUM`.
 
 ## Riferimenti
 
-- [Ticket 10](../tickets/audit-lean-20261207/10-retention-ttl-database.md)
+- [Ticket 10](../tickets/audit-lean-20261207/archive/10-retention-ttl-database.md)
 - [PIANO-COMPLETAMENTO.md §10](../tickets/audit-lean-20261207/PIANO-COMPLETAMENTO.md)
 - `internal/platform/sqlite/retention_plans.go` — piano unico
 - `internal/platform/sqlite/retention.go` — `ApplyRetentionPlan` (VACUUM dopo i delete)

@@ -8,17 +8,23 @@ import (
 )
 
 func buildReport(
-	inputPath, language, text string,
+	inputPath, mode, language, text string,
 	sceneWords int,
 	scenes []scriptgen.SemanticSceneInput,
 	bundles map[string]*scriptgen.SemanticCandidateBundle,
+	identities []scriptgen.SemanticIdentity,
 	consolidation *scriptgen.SemanticVisualConsolidation,
 	plan *scriptgen.SemanticProductionPlan,
 ) extractionReport {
 	report := extractionReport{
-		Schema: "semantic_cold_extraction.v1",
-		Input:  inputReport{Path: inputPath, Language: language, WordCount: len(strings.Fields(text)), SceneCount: len(scenes), SceneWords: sceneWords},
-		Scenes: make([]sceneReport, 0, len(scenes)),
+		Schema:     "semantic_cold_extraction.v1",
+		Input:      inputReport{Path: inputPath, Mode: mode, Language: language, WordCount: len(strings.Fields(text)), SceneCount: len(scenes), SceneWords: sceneWords},
+		Identities: identityReports(identities),
+		Scenes:     make([]sceneReport, 0, len(scenes)),
+	}
+	identityByID := make(map[string]scriptgen.SemanticIdentity, len(identities))
+	for _, identity := range identities {
+		identityByID[identity.ID] = identity
 	}
 	if consolidation != nil {
 		report.Inventory = inventoryReport{
@@ -73,8 +79,13 @@ func buildReport(
 				seenEngine = true
 			}
 			for _, entity := range bundle.Entities {
-				entry.Entities = append(entry.Entities, entityReport{ID: entity.ID, Text: entity.Text, Kind: entity.Kind, Score: entity.Score, Evidence: entity.Evidence, Start: entity.Start, End: entity.End})
+				entityType := ""
+				if identity, ok := identityByID[entity.IdentityID]; ok {
+					entityType = identity.Kind
+				}
+				entry.Entities = append(entry.Entities, entityReport{ID: entity.ID, Text: entity.Text, Kind: entity.Kind, Type: entityType, Score: entity.Score, Evidence: entity.Evidence, Start: entity.Start, End: entity.End})
 			}
+			entry.Identities = sceneIdentityReports(bundle.IdentityIDs, identityByID, input.SceneID)
 			for _, query := range bundle.ContextualImageQueries {
 				entry.ContextualQueries = append(entry.ContextualQueries, contextualReport(query))
 			}
@@ -96,6 +107,44 @@ func buildReport(
 		report.Scenes = append(report.Scenes, entry)
 	}
 	return report
+}
+
+// identityReports projects the whole registry in a stable order.
+func identityReports(identities []scriptgen.SemanticIdentity) []identityReport {
+	out := make([]identityReport, 0, len(identities))
+	for _, identity := range identities {
+		entry := identityReport{ID: identity.ID, Type: identity.Kind, CanonicalName: identity.CanonicalName, Surface: identity.CanonicalSurface, LinkStatus: identity.LinkStatus, CanonicalID: identity.CanonicalID}
+		entry.Mentions = mentionReports(identity.Mentions, "")
+		out = append(out, entry)
+	}
+	return out
+}
+
+// sceneIdentityReports narrows the registry to the identities this scene
+// references, keeping the mention offsets that fall inside the scene.
+func sceneIdentityReports(ids []string, byID map[string]scriptgen.SemanticIdentity, sceneID string) []identityReport {
+	out := make([]identityReport, 0, len(ids))
+	for _, id := range ids {
+		identity, ok := byID[id]
+		if !ok {
+			continue
+		}
+		entry := identityReport{ID: identity.ID, Type: identity.Kind, CanonicalName: identity.CanonicalName, Surface: identity.CanonicalSurface, LinkStatus: identity.LinkStatus, CanonicalID: identity.CanonicalID}
+		entry.Mentions = mentionReports(identity.Mentions, sceneID)
+		out = append(out, entry)
+	}
+	return out
+}
+
+func mentionReports(mentions []scriptgen.SemanticIdentityMention, sceneID string) []identityMentionReport {
+	out := make([]identityMentionReport, 0, len(mentions))
+	for _, mention := range mentions {
+		if sceneID != "" && mention.SceneID != sceneID {
+			continue
+		}
+		out = append(out, identityMentionReport{SceneID: mention.SceneID, Surface: mention.Surface, Start: mention.Start, End: mention.End})
+	}
+	return out
 }
 
 func contextualReport(query scriptgen.SemanticContextualImageQuery) queryReport {

@@ -220,6 +220,16 @@ func (u *ProcessYouTubeSegmentUseCase) Execute(ctx context.Context, cmd youtubet
 		return out, nil
 	}
 
+	// Canonical publish gate: never upload or commit bytes the remote
+	// assembler would refuse. A copy from a certified source can still be
+	// non-canonical in its GOP/timing; anything not assembly-ready is
+	// normalized in place here, and the hash/size that Step 8 uploads and
+	// Step 9 commits are re-measured on the repaired bytes.
+	localPath, fileHash, err = u.certifyCanonicalPublish(ctx, &out, clipID, localPath, fileHash)
+	if err != nil {
+		return out, err
+	}
+
 	// Steps 6-9 — subtitle slicing (Step 6) + Whisper fallback (Step 7) +
 	// Drive upload (Step 8) + canonical ClipAsset Writer commit (Step 9).
 	//

@@ -12,31 +12,43 @@
 #   RT001-WORDS-SCENE     every scene inside its own window
 #   RT001-LANG-IT         Italian source language + Italian scene text
 #   RT001-PERSIST         script readable back from GET /api/scripts/{id}
-#   RT001-NER-MAIN        Al Bano + Romina Power extracted
+#   RT001-NER-MAIN        every expect.persons[name] extracted
 #   RT002-CANON-ALIAS     RT-002: alias forms collapse to one canonical id
-#   RT001-NER-YLENIA      Ylenia (Carrisi / Maria Sole) extracted
-#   RT001-DATES           1970, 1984, 1994, 2013 present in the narration
+#   RT001-NER-ALIAS       every declared alias maps to its canonical person
+#   RT001-NEG-PERSON      expect_no_person: zero PERSON identities, zero portraits
+#   RT001-DATES           expect.dates present in the narration (empty = NOT_RUN)
 #   RT001-IMG-QUERY       every entity image carries a query naming its entity
 #   RT001-IMG-VERIFIED    selected images carry a verified/accepted verdict
 #   RT001-IMG-BYTES       local CAS bytes exist and decode (ffprobe w/h > 0)
 #   RT001-TITLE           proper titles from source_text survive narration
 #   RT001-IMG-ASSETID     stable asset_id + content_sha256 per image
 #   RT001-IMG-DRIVE       every selected image has a public Drive link
-#   RT001-IMG-MAIN        Al Bano + Romina Power + Ylenia all bound to an image
+#   RT001-IMG-MAIN        expect.images.required_persons_bound bound to an image
+#   RT001-IMG-DELIVERY    CAS-first: bytes + sha always, Drive only when required
 #   RT001-TIMING          entity mentions have valid local/absolute timing
 #   RT004-REUSE           second warm run reuses the catalog: no provider search,
 #                         no new upload, no duplicate Drive link (--warm)
 #   RT004-UPLOAD-METRIC   the new-upload counter agrees with the Drive links
 #
+# Every expectation comes from a per-case JSON file; nothing is hardcoded.
+#   bash tests/operational/editorial_runtime_cert.sh \
+#     --payload .../01-totti-it.generate.json \
+#     --expect  .../expect/01-totti-it.expect.json --label totti-it
+#
 # Usage:
 #   bash tests/operational/editorial_runtime_cert.sh
-#   bash tests/operational/editorial_runtime_cert.sh --payload FILE --label NAME
+#   bash tests/operational/editorial_runtime_cert.sh --payload FILE --expect FILE --label NAME
 #   bash tests/operational/editorial_runtime_cert.sh --warm      # RT-004
 #   bash tests/operational/editorial_runtime_cert.sh --cold      # force refresh
+#   bash tests/operational/editorial_runtime_cert.sh --matrix FILE  # media_mode x scope x required
 #   bash tests/operational/editorial_runtime_cert.sh --dry
 #
-# Exit codes: 0 no FAIL (NOT_RUN is reported separately), 1 at least one FAIL,
-# 2 setup/preflight error, 124 timeout.
+# Without --expect the Albano payload keeps its historical expectations and
+# prints "DEPRECATED default case"; any other payload exits 2.
+#
+# Exit codes: 0 all checks PASS, 1 at least one FAIL, 2 setup/preflight error,
+# 3 no FAIL but at least one NOT_RUN (an unexecuted check is never green),
+# 124 timeout.
 
 set -Eeuo pipefail
 
@@ -45,6 +57,9 @@ ROOT=$(cd "$DIR/../.." && pwd)
 
 PAYLOAD=""
 LABEL=""
+EXPECT_FILE=""
+MATRIX_FILE=""
+HELP_FLAG=0
 WARM=0
 COLD=0
 LIB_ARGS=()
@@ -53,9 +68,13 @@ while (( $# > 0 )); do
         --warm) WARM=1 ;;
         --cold) COLD=1 ;;
         --dry) LIB_ARGS+=(--dry) ;;
-        -h|--help) LIB_ARGS+=(-h) ;;
+        -h|--help) LIB_ARGS+=(-h); HELP_FLAG=1 ;;
         --payload) shift; PAYLOAD="${1:-}" ;;
         --payload=*) PAYLOAD="${1#*=}" ;;
+        --expect) shift; EXPECT_FILE="${1:-}" ;;
+        --expect=*) EXPECT_FILE="${1#*=}" ;;
+        --matrix) shift; MATRIX_FILE="${1:-}" ;;
+        --matrix=*) MATRIX_FILE="${1#*=}" ;;
         --label) shift; LABEL="${1:-}" ;;
         --label=*) LABEL="${1#*=}" ;;
         *) printf 'setup error: unknown flag %s\n' "$1" >&2; exit 2 ;;
@@ -64,12 +83,65 @@ while (( $# > 0 )); do
 done
 set -- ${LIB_ARGS[@]+"${LIB_ARGS[@]}"}
 
-PAYLOAD="${PAYLOAD:-$ROOT/ops/jobs/runtime_editorial_certification/rt001-albano-romina-5scene.generate.json}"
+DEFAULT_PAYLOAD="$ROOT/ops/jobs/runtime_editorial_certification/rt001-albano-romina-5scene.generate.json"
+PAYLOAD="${PAYLOAD:-$DEFAULT_PAYLOAD}"
 [[ -r "$PAYLOAD" ]] || { printf 'setup error: payload non leggibile: %s\n' "$PAYLOAD" >&2; exit 2; }
 LABEL="${LABEL:-$(basename "$PAYLOAD" .generate.json)}"
 
+# Historical Albano expectations. They are the ONLY built-in case, and they are
+# expressed in the same shape as a per-case expect file so the checks below
+# never branch on the case name.
+DEFAULT_EXPECT='{
+  "language": "it",
+  "expect_no_person": false,
+  "persons": ["Al Bano", "Romina Power", "Ylenia Carrisi"],
+  "aliases": {
+    "Al Bano": ["Al Bano", "Albano Carrisi", "Al Bano Carrisi"],
+    "Romina Power": ["Romina Power", "Romina"],
+    "Ylenia Carrisi": ["Ylenia Carrisi", "Ylenia", "Ylenia Maria Sole"]
+  },
+  "other_entities": {},
+  "dates": ["1970", "1984", "1994", "2013"],
+  "total_words": {"min": 400, "max": 700},
+  "images": {"drive_required": true, "required_persons_bound": ["Al Bano", "Romina Power", "Ylenia Carrisi"]}
+}'
+if [[ -n "$EXPECT_FILE" ]]; then
+    [[ -r "$EXPECT_FILE" ]] || { printf 'setup error: expect non leggibile: %s\n' "$EXPECT_FILE" >&2; exit 2; }
+    jq -e 'type == "object"' "$EXPECT_FILE" >/dev/null 2>&1 || { printf 'setup error: expect non è un oggetto JSON: %s\n' "$EXPECT_FILE" >&2; exit 2; }
+    EXPECT_JSON=$(jq -c '.' "$EXPECT_FILE")
+else
+    EXPECT_FILE=""
+    if [[ "$(readlink -f "$PAYLOAD")" == "$(readlink -f "$DEFAULT_PAYLOAD")" ]]; then
+        if [[ "$HELP_FLAG" != "1" ]]; then
+            printf 'DEPRECATED default case — --expect non fornito, uso le aspettative Albano\n' >&2
+        fi
+        EXPECT_JSON=$DEFAULT_EXPECT
+    else
+        printf 'setup error: --expect richiesto per payload non Albano: %s\n' "$PAYLOAD" >&2
+        exit 2
+    fi
+fi
+if [[ -n "$MATRIX_FILE" ]]; then
+    [[ -r "$MATRIX_FILE" ]] || { printf 'setup error: matrix non leggibile: %s\n' "$MATRIX_FILE" >&2; exit 2; }
+    jq -e 'type == "array" and length > 0' "$MATRIX_FILE" >/dev/null 2>&1 || { printf 'setup error: matrix deve essere un array non vuoto: %s\n' "$MATRIX_FILE" >&2; exit 2; }
+fi
+EXPECT_LANG=$(jq -r '.language // "it"' <<<"$EXPECT_JSON")
+EXPECT_NO_PERSON=$(jq -r '.expect_no_person // false' <<<"$EXPECT_JSON")
+EXPECT_PERSONS=$(jq -c '.persons // []' <<<"$EXPECT_JSON")
+EXPECT_DATES=$(jq -c '.dates // []' <<<"$EXPECT_JSON")
+EXPECT_BOUND=$(jq -c '.images.required_persons_bound // []' <<<"$EXPECT_JSON")
+EXPECT_DRIVE_REQUIRED=$(jq -r '.images.drive_required // false' <<<"$EXPECT_JSON")
+
 EXPECTED_SCENES=$(jq -r '.items[0].script_params.segments | length' "$PAYLOAD")
+if [[ "$(jq -r '.scene_count // 0' <<<"$EXPECT_JSON")" =~ ^[1-9][0-9]*$ ]] && \
+   [[ "$(jq -r '.scene_count' <<<"$EXPECT_JSON")" != "$EXPECTED_SCENES" ]]; then
+    printf 'setup error: expect.scene_count=%s ma il payload ha %s scene\n' \
+        "$(jq -r '.scene_count' <<<"$EXPECT_JSON")" "$EXPECTED_SCENES" >&2
+    exit 2
+fi
+MIN_TOTAL="${MIN_TOTAL:-$(jq -r '.total_words.min // empty' <<<"$EXPECT_JSON" || true)}"
 MIN_TOTAL="${MIN_TOTAL:-$(jq -r '.items[0].script_params.min_words // 400' "$PAYLOAD")}"
+MAX_TOTAL="${MAX_TOTAL:-$(jq -r '.total_words.max // empty' <<<"$EXPECT_JSON" || true)}"
 MAX_TOTAL="${MAX_TOTAL:-700}"
 MIN_SCENE="${MIN_SCENE:-$(jq -r '[.items[0].script_params.segments[].min_words] | min' "$PAYLOAD")}"
 MAX_SCENE="${MAX_SCENE:-$(jq -r '[.items[0].script_params.segments[].max_words] | max' "$PAYLOAD")}"
@@ -90,7 +162,7 @@ smoke_require curl jq
 smoke_require ffprobe file sha256sum
 
 if [[ "${HELP_REQUESTED:-0}" == "1" ]]; then
-    sed -n '1,55p' "${BASH_SOURCE[0]}"
+    awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "${BASH_SOURCE[0]}"
     exit 0
 fi
 
@@ -132,6 +204,9 @@ make_payload "$RUN_PAYLOAD" "$RUN_ID" "$([[ $COLD == 1 ]] && echo true || echo f
 if [[ "$DRY_RUN" == "1" ]]; then
     printf '%sDRY RUN%s — payload: %s\n' "$CYAN" "$RESET" "$RUN_PAYLOAD"
     printf '  label        : %s\n' "$LABEL"
+    printf '  expect       : %s\n' "${EXPECT_FILE:-built-in Albano (DEPRECATED)}"
+    printf '  lingua       : %s  persone: %s  no-person: %s\n' "$EXPECT_LANG" "$EXPECT_PERSONS" "$EXPECT_NO_PERSON"
+    printf '  drive        : %s  binding richiesti: %s\n' "$EXPECT_DRIVE_REQUIRED" "$EXPECT_BOUND"
     printf '  scene        : %s (%s..%s parole ciascuna; totale %s..%s)\n' \
         "$EXPECTED_SCENES" "$MIN_SCENE" "$MAX_SCENE" "$MIN_TOTAL" "$MAX_TOTAL"
     printf '  modello      : %s\n' "$(jq -r '.items[0].model' "$RUN_PAYLOAD")"
@@ -241,13 +316,13 @@ else
 fi
 
 LANG=$(jq -r '.source_language // .overlay_plan.language // ""' "$RESULT_FILE")
-IT_SCENES=$(jq -r '[.scenes[]? | select((.text | type) == "object" and ((.text["it"] // "") != ""))] | length' "$RESULT_FILE")
-if [[ "$LANG" == "it" && "$IT_SCENES" == "$EXPECTED_SCENES" ]]; then
-    pass RT001-LANG-IT "source=$LANG scene_it=$IT_SCENES/$EXPECTED_SCENES"
-    record RT001-LANG-IT "Italian narration" PASS "$LANG/$IT_SCENES" "$EXPECTED_SCENES scenes"
+LANG_SCENES=$(jq -r --arg lang "$EXPECT_LANG" '[.scenes[]? | select((.text | type) == "object" and ((.text[$lang] // "") != ""))] | length' "$RESULT_FILE")
+if [[ "$LANG" == "$EXPECT_LANG" && "$LANG_SCENES" == "$EXPECTED_SCENES" ]]; then
+    pass RT001-LANG "source=$LANG scene_$EXPECT_LANG=$LANG_SCENES/$EXPECTED_SCENES"
+    record RT001-LANG "Narration language" PASS "$LANG/$LANG_SCENES" "$EXPECTED_SCENES scenes"
 else
-    failed RT001-LANG-IT "source=$LANG scene_it=$IT_SCENES/$EXPECTED_SCENES"
-    record RT001-LANG-IT "Italian narration" FAIL "$LANG/$IT_SCENES" "$EXPECTED_SCENES scenes"
+    failed RT001-LANG "source=$LANG scene_$EXPECT_LANG=$LANG_SCENES/$EXPECTED_SCENES"
+    record RT001-LANG "Narration language" FAIL "$LANG/$LANG_SCENES" "$EXPECTED_SCENES scenes"
 fi
 
 NARRATION=$(jq -r "$SCENE_TEXT_DEF"'[.scenes[]? | (scene_text)] | join("\n")' "$RESULT_FILE")
@@ -278,61 +353,105 @@ fi
 
 # ── RT-001 / RT-002: entities and canonicalization ───────────────────────
 PERSONS=$(jq -c '[.entities.persons[]?.value] | unique' "$RESULT_FILE")
-if jq -e 'index("Al Bano") != null and index("Romina Power") != null' <<<"$PERSONS" >/dev/null; then
+MISSING_PERSONS=$(jq -r --argjson persons "$PERSONS" '
+    . as $expect
+    | [ .persons[]? | . as $want
+        | select(($persons | map(ascii_downcase) | index($want | ascii_downcase)) == null)
+        | $want ]
+' <<<"$EXPECT_JSON")
+if [[ "$(jq -r 'length' <<<"$EXPECT_PERSONS")" == "0" ]]; then
+    notrun RT001-NER-MAIN "expect.persons vuoto"
+    record RT001-NER-MAIN "Expected persons extracted" NOT_RUN "" "expect.persons empty"
+elif [[ "$(jq -r 'length' <<<"$MISSING_PERSONS")" == "0" ]]; then
     pass RT001-NER-MAIN "$PERSONS"
-    record RT001-NER-MAIN "Protagonists extracted" PASS "$PERSONS" "Al Bano + Romina Power"
+    record RT001-NER-MAIN "Expected persons extracted" PASS "$PERSONS" "$(jq -c '.persons' <<<"$EXPECT_JSON")"
 else
-    failed RT001-NER-MAIN "mancano protagonisti: $PERSONS"
-    record RT001-NER-MAIN "Protagonists extracted" FAIL "$PERSONS" "Al Bano + Romina Power"
+    failed RT001-NER-MAIN "mancano: $MISSING_PERSONS"
+    record RT001-NER-MAIN "Expected persons extracted" FAIL "$MISSING_PERSONS" "$(jq -c '.persons' <<<"$EXPECT_JSON")"
 fi
 
 ENTITY_MAP=$(jq -c '[.scenes[] as $s | $s.annotations.primary_entities[]? | {t: .text, c: .canonical_entity_id, scene: $s.id}]' "$RESULT_FILE")
 canon_group() { # NAMES_JSON
     jq -c --argjson names "$1" '[.[] | select(.t as $t | $names | index($t)) | .c] | unique' <<<"$ENTITY_MAP"
 }
-ALIAS_FAILS=()
-ALIAS_RUN=0
-for group in '["Al Bano","Albano Carrisi","Al Bano Carrisi"]' '["Romina Power","Romina"]' '["Ylenia Carrisi","Ylenia","Ylenia Maria Sole"]'; do
-    ids=$(canon_group "$group")
-    forms=$(jq -r --argjson names "$group" '[.[] | select(.t as $t | $names | index($t)) | .t] | unique | length' <<<"$ENTITY_MAP")
-    if (( forms == 0 )); then
-        continue
-    fi
-    ALIAS_RUN=1
-    # One canonical id per person, whether the text used one surface form in
-    # every scene or several alias forms. A scene-fingerprint-local id counts
-    # as a distinct identity: it cannot be the catalog join key.
-    if [[ "$(jq -r 'length' <<<"$ids")" != "1" ]]; then
-        ALIAS_FAILS+=("$group -> $ids (forms=$forms)")
-    fi
-done
-if (( ALIAS_RUN == 0 )); then
+# RT002 checks alias SURFACE coverage: a declared form that the narration uses
+# must appear as an extracted mention. RT001-NER-ALIAS (below) checks that all
+# those forms collapse onto one canonical id.
+ALIAS_SURFACE_MISS=()
+ALIAS_SURFACE_SEEN=0
+while IFS=$'\t' read -r person forms; do
+    [[ -z "$person" ]] && continue
+    while IFS= read -r form; do
+        [[ -z "$form" ]] && continue
+        grep -Fq "$form" <<<"$NARRATION" || continue
+        ALIAS_SURFACE_SEEN=$((ALIAS_SURFACE_SEEN + 1))
+        jq -e --arg form "$form" 'any(.[]; (.t | ascii_downcase) == ($form | ascii_downcase))' <<<"$ENTITY_MAP" >/dev/null || \
+            ALIAS_SURFACE_MISS+=("$person:$form")
+    done < <(jq -r '.[]' <<<"$forms")
+done < <(jq -r '(.aliases // {}) | to_entries[] | [.key, (.value | @json)] | @tsv' <<<"$EXPECT_JSON")
+if (( ALIAS_SURFACE_SEEN == 0 )); then
     notrun RT002-CANON-ALIAS "nessuna forma alias presente nel testo"
-    record RT002-CANON-ALIAS "Alias canonicalization" NOT_RUN "no alias forms" "needs >=2 forms of one person"
-elif (( ${#ALIAS_FAILS[@]} == 0 )); then
-    pass RT002-CANON-ALIAS "una identità canonica per persona"
-    record RT002-CANON-ALIAS "Alias canonicalization" PASS "$ENTITY_MAP" "one canonical id per alias group"
+    record RT002-CANON-ALIAS "Alias coverage" NOT_RUN "no alias forms" "expect.aliases"
+elif (( ${#ALIAS_SURFACE_MISS[@]} == 0 )); then
+    pass RT002-CANON-ALIAS "$ALIAS_SURFACE_SEEN forme agganciate"
+    record RT002-CANON-ALIAS "Alias coverage" PASS "$ALIAS_SURFACE_SEEN" "every used alias form is an extraction"
 else
-    failed RT002-CANON-ALIAS "${ALIAS_FAILS[*]}"
-    record RT002-CANON-ALIAS "Alias canonicalization" FAIL "${ALIAS_FAILS[*]}" "$ENTITY_MAP"
+    failed RT002-CANON-ALIAS "forme non estratte: ${ALIAS_SURFACE_MISS[*]}"
+    record RT002-CANON-ALIAS "Alias coverage" FAIL "${ALIAS_SURFACE_MISS[*]}" "expect.aliases"
 fi
 
-YLENIA=$(jq -r '[.entities.persons[]?.value | select(test("Ylenia"; "i"))] | unique | join(", ")' "$RESULT_FILE")
-if [[ -n "$YLENIA" ]]; then
-    pass RT001-NER-YLENIA "$YLENIA"
-    record RT001-NER-YLENIA "Ylenia extracted" PASS "$YLENIA" "entities.persons"
+# Every declared alias that the text actually uses must resolve to the same
+# canonical id as its person. Groups with fewer than two surface forms are not
+# measurable here and stay NOT_RUN instead of passing silently.
+ALIAS_FAILS=()
+ALIAS_RUN=0
+while IFS=$'\t' read -r person forms; do
+    [[ -z "$person" ]] && continue
+    ids=$(canon_group "$forms")
+    used=$(jq -r --argjson names "$forms" '[.[] | select(.t as $t | $names | index($t)) | .t] | unique | length' <<<"$ENTITY_MAP")
+    (( used >= 2 )) || continue
+    ALIAS_RUN=1
+    if [[ "$(jq -r 'length' <<<"$ids")" != "1" ]]; then
+        ALIAS_FAILS+=("$person -> $ids (forms=$used)")
+    fi
+done < <(jq -r '(.aliases // {}) | to_entries[] | [.key, (.value | @json)] | @tsv' <<<"$EXPECT_JSON")
+if (( ALIAS_RUN == 0 )); then
+    notrun RT001-NER-ALIAS "nessun alias multiplo nel testo"
+    record RT001-NER-ALIAS "Alias resolution" NOT_RUN "no multi-form person" "expect.aliases"
+elif (( ${#ALIAS_FAILS[@]} == 0 )); then
+    pass RT001-NER-ALIAS "un id canonico per persona"
+    record RT001-NER-ALIAS "Alias resolution" PASS "$(jq -c '.aliases' <<<"$EXPECT_JSON")" "one canonical id per alias group"
 else
-    failed RT001-NER-YLENIA "Ylenia non estratta"
-    record RT001-NER-YLENIA "Ylenia extracted" FAIL "" "entities.persons"
+    failed RT001-NER-ALIAS "${ALIAS_FAILS[*]}"
+    record RT001-NER-ALIAS "Alias resolution" FAIL "${ALIAS_FAILS[*]}" "expect.aliases"
+fi
+
+if [[ "$EXPECT_NO_PERSON" == "true" ]]; then
+    PERSON_IDENTITIES=$(jq -r '[.entities.persons[]?] | length' "$RESULT_FILE")
+    PORTRAITS=$(jq -r '[.segments[].assets.secondary_images[]? | select((.entity // "") != "" and (.asset_id // "") != "")] | length' "$RESULT_FILE")
+    if (( PERSON_IDENTITIES == 0 && PORTRAITS == 0 )); then
+        pass RT001-NEG-PERSON "0 identità PERSON, 0 ritratti"
+        record RT001-NEG-PERSON "Negative case has no person" PASS "persons=0 portraits=0" "expect_no_person"
+    else
+        failed RT001-NEG-PERSON "persons=$PERSON_IDENTITIES portraits=$PORTRAITS"
+        record RT001-NEG-PERSON "Negative case has no person" FAIL "persons=$PERSON_IDENTITIES portraits=$PORTRAITS" "expect_no_person"
+    fi
+else
+    notrun RT001-NEG-PERSON "caso positivo"
+    record RT001-NEG-PERSON "Negative case has no person" NOT_RUN "expect_no_person=false" "expect_no_person"
 fi
 
 MISSING_DATES=()
-for d in 1970 1984 1994 2013; do
+while IFS= read -r d; do
+    [[ -z "$d" ]] && continue
     grep -Fq "$d" <<<"$NARRATION" || MISSING_DATES+=("$d")
-done
-if (( ${#MISSING_DATES[@]} == 0 )); then
-    pass RT001-DATES "1970 1984 1994 2013"
-    record RT001-DATES "Editorial dates present" PASS "1970,1984,1994,2013" "narration"
+done < <(jq -r '.[]' <<<"$EXPECT_DATES")
+if [[ "$(jq -r 'length' <<<"$EXPECT_DATES")" == "0" ]]; then
+    notrun RT001-DATES "expect.dates vuoto"
+    record RT001-DATES "Editorial dates present" NOT_RUN "" "expect.dates empty"
+elif (( ${#MISSING_DATES[@]} == 0 )); then
+    pass RT001-DATES "$(jq -r 'join(" ")' <<<"$EXPECT_DATES")"
+    record RT001-DATES "Editorial dates present" PASS "$(jq -r 'join(",")' <<<"$EXPECT_DATES")" "narration"
 else
     failed RT001-DATES "date mancanti: ${MISSING_DATES[*]}"
     record RT001-DATES "Editorial dates present" FAIL "${MISSING_DATES[*]}" "narration"
@@ -424,28 +543,44 @@ else
     record RT001-IMG-ASSETID "Stable asset identity" FAIL "$ASSETID_OK/$IMAGE_COUNT" "$BAD_IDS"
 fi
 
+# CAS-first delivery (ticket 10): the canonical storage copy is the contract.
+# A Drive URL is required only when the case declares drive_required=true.
+CAS_OK=$(jq -r '[.[] | select(((.asset_id // "") != "") and ((.content_sha256 // "") | test("^[a-fA-F0-9]{64}$")))] | length' <<<"$IMAGE_ASSETS")
 DRIVE_OK=$(jq -r '[.[] | select(((.drive_link // "") | startswith("http")))] | length' <<<"$IMAGE_ASSETS")
-if (( IMAGE_COUNT > 0 && DRIVE_OK == IMAGE_COUNT )); then
-    pass RT001-IMG-DRIVE "$DRIVE_OK/$IMAGE_COUNT"
-    record RT001-IMG-DRIVE "Drive publication" PASS "$DRIVE_OK/$IMAGE_COUNT" "http drive_link"
+if (( IMAGE_COUNT == 0 )); then
+    notrun RT001-IMG-DELIVERY "nessuna immagine nel run"
+    record RT001-IMG-DELIVERY "Image delivery contract" NOT_RUN "0 images" "drive_required=$EXPECT_DRIVE_REQUIRED"
+elif [[ "$EXPECT_DRIVE_REQUIRED" == "true" ]]; then
+    if (( CAS_OK == IMAGE_COUNT && DRIVE_OK == IMAGE_COUNT )); then
+        pass RT001-IMG-DELIVERY "CAS $CAS_OK/$IMAGE_COUNT + Drive $DRIVE_OK/$IMAGE_COUNT"
+        record RT001-IMG-DELIVERY "Image delivery contract" PASS "cas=$CAS_OK drive=$DRIVE_OK" "drive_required=true"
+    else
+        failed RT001-IMG-DELIVERY "CAS $CAS_OK/$IMAGE_COUNT Drive $DRIVE_OK/$IMAGE_COUNT (richiesto)"
+        record RT001-IMG-DELIVERY "Image delivery contract" FAIL "cas=$CAS_OK drive=$DRIVE_OK" "drive_required=true"
+    fi
+elif (( CAS_OK == IMAGE_COUNT )); then
+    pass RT001-IMG-DELIVERY "CAS $CAS_OK/$IMAGE_COUNT (Drive NOT_REQUIRED)"
+    record RT001-IMG-DELIVERY "Image delivery contract" PASS "cas=$CAS_OK drive=$DRIVE_OK" "drive_required=false"
 else
-    failed RT001-IMG-DRIVE "$DRIVE_OK/$IMAGE_COUNT con Drive"
-    record RT001-IMG-DRIVE "Drive publication" FAIL "$DRIVE_OK/$IMAGE_COUNT" "http drive_link"
+    failed RT001-IMG-DELIVERY "CAS $CAS_OK/$IMAGE_COUNT senza sha256"
+    record RT001-IMG-DELIVERY "Image delivery contract" FAIL "cas=$CAS_OK" "drive_required=false"
 fi
 
 BOUND_PERSONS=$(jq -c '[.[] | select((.asset_id // "") != "") | .entity // empty] | unique' <<<"$IMAGE_ASSETS")
-MAIN_BOUND=0
-if jq -e 'index("Al Bano") != null' <<<"$BOUND_PERSONS" >/dev/null && \
-   jq -e 'index("Romina Power") != null' <<<"$BOUND_PERSONS" >/dev/null && \
-   jq -e 'any(.[]; test("Ylenia"; "i"))' <<<"$BOUND_PERSONS" >/dev/null; then
-    MAIN_BOUND=1
-fi
-if (( MAIN_BOUND == 1 )); then
-    pass RT001-IMG-MAIN "Al Bano + Romina Power + Ylenia"
-    record RT001-IMG-MAIN "Main identities bound" PASS "$BOUND_PERSONS" "three main people"
+MISSING_BOUND=$(jq -r --argjson bound "$BOUND_PERSONS" '
+    [ .[] | . as $want
+      | select(($bound | map(ascii_downcase) | index($want | ascii_downcase)) == null)
+      | $want ]
+' <<<"$EXPECT_BOUND")
+if [[ "$(jq -r 'length' <<<"$EXPECT_BOUND")" == "0" ]]; then
+    notrun RT001-IMG-MAIN "expect.images.required_persons_bound vuoto"
+    record RT001-IMG-MAIN "Required identities bound" NOT_RUN "$BOUND_PERSONS" "no required binding"
+elif [[ "$(jq -r 'length' <<<"$MISSING_BOUND")" == "0" ]]; then
+    pass RT001-IMG-MAIN "$BOUND_PERSONS"
+    record RT001-IMG-MAIN "Required identities bound" PASS "$BOUND_PERSONS" "$(jq -c '.' <<<"$EXPECT_BOUND")"
 else
-    failed RT001-IMG-MAIN "binding principale incompleto: $BOUND_PERSONS"
-    record RT001-IMG-MAIN "Main identities bound" FAIL "$BOUND_PERSONS" "Al Bano + Romina Power + Ylenia"
+    failed RT001-IMG-MAIN "binding mancante: $MISSING_BOUND"
+    record RT001-IMG-MAIN "Required identities bound" FAIL "$MISSING_BOUND" "$(jq -c '.' <<<"$EXPECT_BOUND")"
 fi
 
 # ── RT-003: read-only SQL catalog audit ─────────────────────────────────
@@ -557,9 +692,9 @@ if [[ "${NO_CONTACT_SHEET:-0}" != "1" ]]; then
         printf '<!doctype html><meta charset="utf-8"><title>%s — contact sheet</title>\n' "$RUN_ID"
         printf '<style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;padding:24px}table{border-collapse:collapse;width:100%%}td,th{border:1px solid #333;padding:8px;vertical-align:top;font-size:13px}img{max-width:220px;max-height:220px}a{color:#7dd3fc}code{color:#fbbf24}</style>\n'
         printf '<h1>%s — contact sheet</h1><p>job <code>%s</code>, payload <code>%s</code></p>\n' "$RUN_ID" "$JOB_ID" "$(basename "$PAYLOAD")"
-        printf '<table><tr><th>#</th><th>immagine</th><th>scena</th><th>entità</th><th>query</th><th>asset_id</th><th>sha256</th><th>Drive</th><th>stato</th></tr>\n'
+        printf '<table><tr><th>#</th><th>immagine</th><th>scena</th><th>entità canonica</th><th>menzione</th><th>query</th><th>provider</th><th>fonte</th><th>verifica tecnica</th><th>verifica semantica</th><th>sha</th><th>selezione</th><th>motivo</th></tr>\n'
         idx=0
-        while IFS=$'\t' read -r entity scene query asset_id sha drive local_path status; do
+        while IFS=$'\t' read -r entity scene query asset_id sha drive local_path status provider source mention selection reason; do
             idx=$((idx + 1))
             thumb=""
             if [[ -n "$local_path" ]]; then
@@ -580,9 +715,25 @@ if [[ "${NO_CONTACT_SHEET:-0}" != "1" ]]; then
             fi
             drive_cell="-"
             [[ "$drive" == http* ]] && drive_cell=$(printf '<a href="%s">Drive</a>' "$drive")
-            printf '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td><code>%s</code></td><td><code>%s</code></td><td>%s</td><td>%s</td></tr>\n' \
-                "$idx" "$thumb" "$scene" "$entity" "$query" "$asset_id" "$sha" "$drive_cell" "$status"
-        done < <(jq -r '.[] | [(.entity // "" | if . == "" then "-" else . end), (.scene_id // .segment_id // "" | if . == "" then "-" else . end), (.query // "" | if . == "" then "-" else . end), (.asset_id // "" | if . == "" then "-" else . end), (.content_sha256 // "" | if . == "" then "-" else . end), (.drive_link // "" | if . == "" then "-" else . end), (.local_path // "" | if . == "" then "-" else . end), (.verification_status // .semantic_status // "" | if . == "" then "-" else . end)] | @tsv' <<<"$IMAGE_ASSETS")
+            printf '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td><code>%s</code></td><td>%s</td><td>%s</td></tr>\n' \
+                "$idx" "$thumb" "$scene" "$entity" "$mention" "$query" "$provider" "$source" \
+                "$status" "$status" "$sha" "$selection" "$reason"
+            if [[ "$drive" == http* ]]; then printf '<tr><td></td><td colspan="12">Drive: %s</td></tr>\n' "$drive_cell"; fi
+        done < <(jq -r '.[] | [
+            (.entity // "" | if . == "" then "-" else . end),
+            (.scene_id // .segment_id // "" | if . == "" then "-" else . end),
+            (.query // "" | if . == "" then "-" else . end),
+            (.asset_id // "" | if . == "" then "-" else . end),
+            (.content_sha256 // "" | if . == "" then "-" else . end),
+            (.drive_link // "" | if . == "" then "-" else . end),
+            (.local_path // "" | if . == "" then "-" else . end),
+            (.verification_status // .semantic_status // "" | if . == "" then "-" else . end),
+            (.provider // "" | if . == "" then "-" else . end),
+            (.source // .source_kind // .origin // "" | if . == "" then "-" else . end),
+            (.entity_mention // .mention // .resolution_basis // "" | if . == "" then "-" else . end),
+            (.selection // .selection_reason // .rank // "" | if . == "" then "-" else . end),
+            (.resolution_basis // .exclusion_reason // .reason // .dropped_reason // "" | if . == "" then "-" else . end)
+        ] | @tsv' <<<"$IMAGE_ASSETS")
         printf '</table>\n'
     } > "$SHEET"
 fi
@@ -716,6 +867,26 @@ jq -n \
     printf '## Evidenze\n\n- `full.json`, `result.json`, `script-%s.json`\n- `contact-sheet.html` e `images/`\n- `report.json`\n' "$SCRIPT_ID"
 } > "$REPORT_MD"
 
+# ── Declarative media matrix (ticket 10, Passo F) ───────────────────────
+# The combinations are executed one session at a time. A declared but
+# unexecuted combination is NOT_RUN, never PASS.
+if [[ -n "$MATRIX_FILE" ]]; then
+    MATRIX_LEN=$(jq -r 'length' "$MATRIX_FILE")
+    MATRIX_JSON='[]'
+    for ((mi = 0; mi < MATRIX_LEN; mi++)); do
+        combo=$(jq -c ".[$mi]" "$MATRIX_FILE")
+        mode=$(jq -r '.media_plan.mode // .mode // "?"' <<<"$combo")
+        scope=$(jq -r '.scope // "?"' <<<"$combo")
+        required=$(jq -r '.required // "?"' <<<"$combo")
+        id="RT001-MATRIX-${mode}-${scope}-${required}"
+        notrun "$id" "combinazione dichiarata, non eseguita"
+        record "$id" "media_mode=$mode scope=$scope required=$required" NOT_RUN "not executed in this session" "$MATRIX_FILE"
+        MATRIX_JSON=$(jq -c --arg id "$id" --arg mode "$mode" --arg scope "$scope" --arg req "$required" \
+            '. + [{id: $id, mode: $mode, scope: $scope, required: $req, status: "NOT_RUN"}]' <<<"$MATRIX_JSON")
+    done
+    printf '%s\n' "$MATRIX_JSON" > "$OUT_DIR/matrix.json"
+fi
+
 printf '\n%s===== RIEPILOGO =====%s\n' "$CYAN" "$RESET"
 printf '  run      : %s\n  job      : %s\n  scene    : %s  parole: %s  totale: %s\n' \
     "$RUN_ID" "$JOB_ID" "$EXPECTED_SCENES" "$WORDS_JSON" "$TOTAL_WORDS"
@@ -726,4 +897,8 @@ if (( FAILS > 0 )); then
     printf '\n%sFAIL%s — %s check fallite\n' "$RED" "$RESET" "$FAILS" >&2
     exit 1
 fi
-printf '\n%sPASS%s — nessuna check fallita\n' "$GREEN" "$RESET"
+if (( NOTRUNS > 0 )); then
+    printf '\n%sNOT_RUN%s — %s check non eseguite: un NOT_RUN non è PASS\n' "$YELLOW" "$RESET" "$NOTRUNS" >&2
+    exit 3
+fi
+printf '\n%sPASS%s — nessuna check fallita, nessuna non eseguita\n' "$GREEN" "$RESET"

@@ -16,6 +16,7 @@ import (
 	// DTOs (VideoCutRequest/Result, DownloaderMetadata, VideoChapter) live in ports/.
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/videomuscles"
 	youtubeapp "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/ports"
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
 // VideoPipelineAdapter wraps videomuscles.Pipeline and converts between
@@ -28,6 +29,21 @@ type VideoPipelineAdapter struct {
 // NewVideoPipelineAdapter creates a new adapter.
 func NewVideoPipelineAdapter(p *videomuscles.Pipeline) *VideoPipelineAdapter {
 	return &VideoPipelineAdapter{inner: p}
+}
+
+// copyrightTransform converts the application-layer treatment DTO into the
+// kernel media-execution shape the pipeline and the wire transport consume.
+// nil in, nil out: an untreated request must reach the executor exactly as
+// before (no `copyright` key on the wire).
+func copyrightTransform(in *youtubeapp.CopyrightTransform) *kernelmedia.CopyrightTransform {
+	if in == nil {
+		return nil
+	}
+	return &kernelmedia.CopyrightTransform{
+		ZoomPercent: in.ZoomPercent,
+		Mirror:      in.Mirror,
+		OldTVAudio:  in.OldTVAudio,
+	}
 }
 
 // DownloadAndCutYouTubeVideo implements youtube.VideoPipeline.
@@ -46,6 +62,7 @@ func (a *VideoPipelineAdapter) DownloadAndCutYouTubeVideo(ctx context.Context, r
 		PreDownloadedPath: req.PreDownloadedPath,
 		SourceOffsetSec:   req.SourceOffsetSec,
 		SkipMetadataFetch: req.SkipMetadataFetch,
+		Copyright:         copyrightTransform(req.Copyright),
 	}
 
 	infraResult, err := a.inner.DownloadAndCutYouTubeVideo(ctx, infraReq)

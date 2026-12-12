@@ -1,6 +1,6 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-11
+**Aggiornato:** 2026-12-12
 **Fonte di verità:** questo file per lo stato; il ticket per l'evidenza.
 **Regola di chiusura:** un ticket `RISOLTO` deve contenere uno SHA (o un
 comando con output) che lo dimostri. Un ticket senza prova resta `APERTO`.
@@ -15,6 +15,71 @@ contengono copie di ticket e non vanno citati.
 [`archive/2026-12-02-03-05/`](archive/2026-12-02-03-05/). Per ogni ticket
 ancora aperto elenca cosa manca, come si chiude e quale prova lo chiude. I
 ticket archiviati non contano come lavoro aperto.
+
+## Passata del 2026-12-12
+
+**Archiviati oggi: 18 ticket in 6 wave** (file in `<wave>/archive/`, banner
+`ARCHIVIATO 2026-12-12`, link aggiornati nell'indice della wave).
+
+| Wave | Archiviati | Prova |
+|---|---|---|
+| [semantic-benchmark-20261212](semantic-benchmark-20261212/00-INDEX.md) | 01, 02, 08, 09, 11 | preflight 12/12 `ok=true` con fallback `boxe`; `report_test.go`; 6 test dello scorer; `RejectedScenes` + probe |
+| [sfx-20261212](sfx-20261212/00-INDEX.md) | 01, 02, 03, 05 | 344/344 SFX con path locali; proiezione `READY`; `/ready` 200; ricetta endpoint |
+| [belen-live-20261212](belen-live-20261212/00-INDEX.md) | 01 | deploy `b059f17d1`, `/ready` 200 `git_dirty=false`, preflight exit 0 |
+| [audit-lean-180-20261207](audit-lean-180-20261207/00-INDEX.md) | 01, 03, 04, 05 | misure live del 2026-12-07: 0 CHECK, 268 righe chiuse, 0 dead letter, 12.810 vettori potati |
+| [crime-today-reruns-2026-11-30](crime-today-reruns-2026-11-30/00-INDEX.md) | 04 | retention ObjectStore + scratch GC del 2026-12-02, 87 GiB liberi |
+| [audit-lean-20261207](audit-lean-20261207/00-INDEX.md) | 05, 10, 11 | run `encode=0` con 61/61 segmenti copy; timer retention 03:30:55Z con `freelist_count=0`; 120 MB in quarantena e 1,7 GB di parziali rimossi |
+
+**Nessuna wave è stata spostata in blocco.** Le wave chiuse, o con il solo
+residuo dichiarato fuori wave,
+(`produzioni-20261206`, `stock-belen-stefano-20261210`,
+`de_gennaro_contorno_20261204`, `drive-and-objectstore-cleanup-2026-12-02`,
+`ops-hardening-2026-11-26`) restano in sede perché `ops/`, i payload o altri
+ticket le usano come riferimento (regola §5.4 di CHIUSURA). Sono
+`CHIUSO-IN-SEDE` e non contano come lavoro aperto.
+
+### Aperti reali al 2026-12-12
+
+| Wave | Aperti | Prossimo passo che sblocca |
+|---|---|---|
+| [2026-12-07 packet-copy](2026-12-07-render-packet-copy-avcc-asset-condiviso.md) | 1 (P0) | eviction della cache `cb391896…` sul Worker 57 e replay r4e |
+| [incident-2026-12-09](incident-2026-12-09/00-INDEX.md) | 01–15 (deploy), 16, 17 | deploy 51/57, scope M2M, split PREPARE |
+| [incident-2026-12-10](incident-2026-12-10/00-INDEX.md) | 03 (P0) | lease/sessione del Worker 57, poi retry del payload |
+| [audit-lean-20261207](audit-lean-20261207/00-INDEX.md) | 01–04, 07, 08, 12, 14, 15, 16 | replay live 01/02/03, handoff pre-audio 08, scope `social.channels.read` 16 |
+| [audit-lean-180-20261207](audit-lean-180-20261207/00-INDEX.md) | 02, 06, 07 | fallback whole-scene TTS, `ollama/generate`, 482 file Drive |
+| [bonifica-wave2-2026-11-27](bonifica-wave2-2026-11-27/00-INDEX.md) | 4 OPEN, 4 PARTIAL, 1 BLOCKED | cyclo budget, alias legacy, raggiungibilità planner |
+| [2026-12-03-baseline](2026-12-03-baseline-audit-closure/00-INDEX.md) | CI (A), 4 non misurati | push autorizzata; `golangci-lint` assente sull'host |
+| [2026-12-04-speed-wave](2026-12-04-speed-wave/00-INDEX.md) | 01, 07 BLOCCATI; 02–04 da misurare | protocollo Master v2; patch in `DataServer` |
+| [structural-fixes-2026-12-03](structural-fixes-2026-12-03/00-INDEX.md) | prove live | longform su Master 51 e upload Drive |
+| [drive-locale-20261207](drive-locale-20261207/00-INDEX.md) | 05 live | misure su run nuove |
+| [crime-today-reruns-2026-11-30](crime-today-reruns-2026-11-30/00-INDEX.md) | 01–03 | causa radice rotazione clip, ASS localizzato, conteggi |
+| [totti-ilary-certification](totti-ilary-certification-2026-11-30/00-INDEX.md) | 25, 26; 31, 35, 36 PARZIALI | timing pin mappe, preflight worker-fetch, VRAM |
+| [mike-tyson-10lang](mike-tyson-10lang-2026-11-28/00-INDEX.md) | 01, 02, 06, 08 | certificazione progressiva e smoke positivo |
+| [final-acceptance-20261210](final-acceptance-20261210/00-INDEX.md) | 05 BLOCCATO | cartella stock di test |
+| [audit-2026-12-09-strutturale](audit-2026-12-09-strutturale/00-INDEX.md) | B3–B5, C2–C3, D2–D5 | misure sugli host 77/51/57 |
+| [perf-clips-20261210](perf-clips-20261210/00-INDEX.md) | 05, 09, 10, 13 | lease renew, deploy, probe a host idle |
+| [perf-extraction-20261210](perf-extraction-20261210/00-INDEX.md) | misure live | daemon Whisper, outbox, NVENC |
+| [perf-garlasco-longform](perf-garlasco-longform-20261209/00-INDEX.md) | 6 | lane GPU, doppia codifica, coalescing |
+| [cliprender-demo-20261210](cliprender-demo-20261210/00-INDEX.md) | 02, 03, 04, 08, 09 | audio mono, delivery, trim, build tree |
+| [cliprender-styles-20261211](cliprender-styles-20261211/00-INDEX.md) | 05, 07, 08, 09, 10, 11 | trim nativo, maschera Chronon, build-id, golden, blur |
+| [asset-prewarm-20261210](asset-prewarm-20261210/00-INDEX.md) | 06 | deploy e verifica sul Worker 57 |
+| [consolidation-20261211](consolidation-20261211/00-INDEX.md) | 9 | push, deploy, DB media, selftest |
+| [cross-repo-waste-audit](cross-repo-waste-audit-20261211/00-INDEX.md) | 17, 18 PARZIALI + misure | fix GPU nel WIP, mappe |
+| [entity-image-runtime](entity-image-runtime-20261211/00-INDEX.md) | 07, 10, 11, 12 (06/08/09 chiusi dopo) | linking, finalità doppia, gate, canary |
+| [semantic-benchmark](semantic-benchmark-20261212/00-INDEX.md) | 03–07, 10, 12 | motore BrainRust; runner reale; lint live |
+| [belen-live-20261212](belen-live-20261212/00-INDEX.md) | 02–06 | prefetch Drive ID, word budget, guardrail intro, fixture, SFX canary |
+| [belen-stefano-postmortem](belen-stefano-postmortem-20261211/00-INDEX.md) | 01–14 CHIUSO-CODICE | push, deploy 51/57, canary 3/3, misure live |
+| [2026-12-11-saucedat-stock](2026-12-11-saucedat-stock/00-INDEX.md) | 01–07 rollout | push `main`, build pulita, `/ready`, preflight e job controllato |
+| [sfx-20261212](sfx-20261212/00-INDEX.md) | 04, 06 | rebuild `chronon3d_cli`; guardia di deploy completa |
+| [rossella-izzo-clips-20261212](rossella-izzo-clips-20261212/00-INDEX.md) | 01–09 | perdita dati in `ops/jobs`, soft-cancel YouTube, `folder_path`, admin env |
+
+### Stato live al 2026-12-12 11:53Z
+
+| Componente | Stato |
+|---|---|
+| Producer 77 | release `b059f17d1`, `/ready` 200, `git_dirty=false`, PID 1041922 |
+| Checkout `refactored` | HEAD `414575b42`, 12 commit avanti a `origin/main`, 103 file sporchi (altre sessioni) |
+| Job Belén | ultimo run 10:07Z morto al 40% (`ASSET_CONTENT_MISMATCH`, ticket 02); il canary non è ancora ripartito |
 
 **Wave ClipRender stili 2026-12-11:** nuovo indice
 [`cliprender-styles-20261211/00-INDEX.md`](cliprender-styles-20261211/00-INDEX.md).
@@ -39,9 +104,9 @@ avanti a `origin/main`. Restano push, deploy, canary e misure live.
 
 | Area | Indice | Stato |
 |---|---|---|
-| Audit Lean 2026-12-07 | [audit-lean-20261207/00-INDEX.md](audit-lean-20261207/00-INDEX.md) | 1 chiuso (13 con commit `9ef3f0231`, più 09 WONTFIX) + 4 committati e attivi sul Producer (01 `f8a209bfe`, 02 `62106c09d`, 04 `46ff765e1`, speed-wave 08 `22ee66ac2`/BrainRust `1a590d9`) + 1 committato non distribuito (16 `622e0a873`), 2 parziali (07, 12), 5 aperti e 15 in verifica |
-| Audit Lean 180 domande 2026-12-07 | [audit-lean-180-20261207/00-INDEX.md](audit-lean-180-20261207/00-INDEX.md) | 7 ticket da misure live del 7/12. **CHIUSI**: **01** P0 `location_kind` (155 immagini, 524 eventi Drive, 0 CHECK su run nuove), **03** (268 righe terminali chiuse, fallimento live con `finished_at`), **04** (450 dead letter replay + 217 immagini riparate + 85 indicizzate), **05** (12.810 embedding `DELETED` potati). **06 PARZIALE**: `remote_final_job` chiuso (5 operation, 183% nominale su run live), resta aperto `ollama/generate`. Restano **02** parziale (probe pre-fan-out fatto, resta il fallback whole-scene) e **07** (482 file Drive, decisione operativa irreversibile) |
-| Produzioni 2026-12-06 | [produzioni-20261206/00-INDEX.md](produzioni-20261206/00-INDEX.md) | 03 e 05–27 chiusi nel repo e distribuiti su Master 51 / Worker 57 (`71e2936b`, `1f39a3f5`); 21 chiuso e verificato live sul binario `9d3db8485` (installato 11:51Z) |
+| Audit Lean 2026-12-07 | [audit-lean-20261207/00-INDEX.md](audit-lean-20261207/00-INDEX.md) | **05, 10, 11 RISOLTI e ARCHIVIATI** (2026-12-12, banner e link aggiornati; riferimenti in `docs/operations/` riscritti); 01–04 committati e attivi sul Producer (`f8a209bfe`, `62106c09d`, `46ff765e1`, speed-wave 08 `22ee66ac2`/BrainRust `1a590d9`); 16 deployato (`d1b758a65`) ma bloccato dallo scope M2M; 07/12 parziali; 08 aperto; 14 decisione di prodotto; 15 credenziale SSH. Restano 01–04, 07, 08, 12, 14–16 |
+| Audit Lean 180 domande 2026-12-07 | [audit-lean-180-20261207/00-INDEX.md](audit-lean-180-20261207/00-INDEX.md) | 7 ticket da misure live del 7/12. **CHIUSI E ARCHIVIATI 2026-12-12**: **01** P0 `location_kind` (155 immagini, 524 eventi Drive, 0 CHECK su run nuove), **03** (268 righe terminali chiuse, fallimento live con `finished_at`), **04** (450 dead letter replay + 217 immagini riparate + 85 indicizzate), **05** (12.810 embedding `DELETED` potati). **06 PARZIALE**: `remote_final_job` chiuso (5 operation, 183% nominale su run live), resta aperto `ollama/generate`. Restano **02** parziale (probe pre-fan-out fatto, resta il fallback whole-scene) e **07** (482 file Drive, decisione operativa irreversibile) |
+| Produzioni 2026-12-06 | [produzioni-20261206/00-INDEX.md](produzioni-20261206/00-INDEX.md) | **01–27 chiusi e in sede** (`CHIUSO-IN-SEDE`: referenziati da `ops/jobs/`); 03 e 05–27 distribuiti su Master 51 / Worker 57 (`71e2936b`, `1f39a3f5`); 21 verificato live sul binario `9d3db8485` (11:51Z) |
 | Drive → locale 2026-12-07 | [drive-locale-20261207/00-INDEX.md](drive-locale-20261207/00-INDEX.md) | 01–04 implementati in `cbd857251` (non distribuiti): policy autorevole sulle immagini entità, indice `drive_id → sha256` per le clip, snapshot TTL del pool stock con marker cross-process, clip VidRush intermedie, GC che tiene le cache mentre un run è vivo. 05 implementato in `c4fe57a93` e completato in `dea7ff943`: `output.delivery.drive: required\|optional\|none` (default `required`; `optional` consegna dal Master senza attesa e senza far rientrare il composito sul Producer, `none` non consegna). Verifiche: `make verify-main` verde; restano le misure live |
 | ClipRender stili 2026-12-11 | [cliprender-styles-20261211/00-INDEX.md](cliprender-styles-20261211/00-INDEX.md) | **nuovo**: catalogo stili versionato, preset sottotitoli unificati, trim, audio mono, delivery per richiesta. 6 ticket chiusi nel codice; 5 aperti con procedura (trim nativo, maschera Chronon, build-id/archivio, golden, blur/ordine). Un test preesistente del routing immagini resta rosso (ticket 11) |
 | Incidente 2026-12-09 (15 ticket) | [incident-2026-12-09/00-INDEX.md](incident-2026-12-09/00-INDEX.md) | **nuovo**: 5 P0 (probe ffprobe, split-brain di processo, build pulita, GOP grid, cache overlay), 9 P1/P2 (preflight, long-form, release tree, Drive/M2M, catalogo, durata, duplicazione testo, ledger, telemetria tempi). Legge `38a9a640f` con 55 file non committati: la bonifica è il primo passo |
@@ -54,7 +119,13 @@ avanti a `origin/main`. Restano push, deploy, canary e misure live.
 | Postmortem Belén/Stefano 2026-12-11 (14 ticket) | [belen-stefano-postmortem-20261211/00-INDEX.md](belen-stefano-postmortem-20261211/00-INDEX.md) | **codice chiuso in `ec003941c`**: PTS marker, certificazione clip, gate entity-images, WPM per lingua + `1.1x`, lock deploy/restart, env CLI e GC marker, size stock catalogo-first. 01/03/07/08/09/10/11/12/13/14 `CHIUSO-CODICE`; 05/06 `RISOLTO-CODICE` da upstream. Restano push, deploy, canary 3/3 e misure live |
 | Consolidamento 2026-12-11 (9 ticket) | [consolidation-20261211/00-INDEX.md](consolidation-20261211/00-INDEX.md) | **nuovo**: i problemi incontrati durante l'esecuzione — sessioni concorrenti, `main` non pubblicato, DB media non raggiungibile, binari non tracciati, selftest deploy, ratchet SQL `assetreconcile`, misure live bloccate, merge Velox, `1.1x` ignorato. Ogni ticket: causa, procedura passo-passo, verifica, criteri e rollback |
 | Audit trasversale sprechi 2026-12-11 | [cross-repo-waste-audit-20261211/00-INDEX.md](cross-repo-waste-audit-20261211/00-INDEX.md) | verifica delle 32 voci/4 wave sui repository mantenuti (checkout rimossi e publisher sociale su altra macchina esclusi). **Aggiornamento 2026-12-11:** 01/04/08/22 `CHIUSI` nel codice e testati; 02/03 già risolti; 16 Parti A+B+C chiuse; 17 `PARZIALE` (fix GPU solo nel WIP); 18 `PARZIALE` (Parte B rig chiusa con `7b0901c`, resta la Parte A mappe). Restano misure, deploy e canary esterni. |
-| Entity-image runtime 2026-12-11 (12 ticket) | [entity-image-runtime-20261211/00-INDEX.md](entity-image-runtime-20261211/00-INDEX.md) | **wave 1 (01–05)**: **01** cache vuota che azzerava le entità (fix + 3 test); **02** cascata PERSON Commons/SearXNG; **03** filtro di riuso allineato e **3 falsi positivi Belén ritirati** (backup 521 MB, `integrity ok`); **04** decisione registrata, 312 non eseguita; **05** payload applicato. **wave 2 (06–12, analisi del 2026-12-11)**: **06** `explicit_only` spegne la lane identità in 13 punti + contraddizione `images=disabled`; **07** linking prima del ritratto (niente `Domenica In portrait`); **08** pool run-scoped e target catalogo; **09** branch CAS non merged e path invertito; **10** due finalità ritratto/contestuale; **11** gate di copertura e contatori; **12** runbook canary. Preflight ancora bloccato dai **21 errori PTS** dei clip stock: restano deploy, normalizzazione stock e canary |
+| Entity-image runtime 2026-12-11 (12 ticket) | [entity-image-runtime-20261211/00-INDEX.md](entity-image-runtime-20261211/00-INDEX.md) | **wave 1 (01–05)**: **01** cache vuota che azzerava le entità (fix + 3 test); **02** cascata PERSON Commons/SearXNG; **03** filtro di riuso allineato e **3 falsi positivi Belén ritirati** (backup 521 MB, `integrity ok`); **04** decisione registrata, 312 non eseguita; **05** payload applicato. **wave 2 (06–12, analisi del 2026-12-11)**: **06 CHIUSO** (`207195c7a`), **07** linking prima del ritratto (niente `Domenica In portrait`), **08 CHIUSO** (`e61ad3498`, ritratti per scena + `runSeed`), **09 CHIUSO** (`059cb69aa`, CAS immutabile), **10** due finalità ritratto/contestuale, **11** gate di copertura e contatori, **12** runbook canary. Preflight ancora bloccato dai **21 errori PTS** dei clip stock: restano deploy, normalizzazione stock e canary |
+| Semantic benchmark 2026-12-12 (12 ticket) | [semantic-benchmark-20261212/00-INDEX.md](semantic-benchmark-20261212/00-INDEX.md) | **05/12 archiviati**: 01 preflight plate (12/12 verdi), 02 fallback pool, 08 report adapter, 09 scorer gold, 11 scene rifiutate. Motore 12/12 sul contratto, ma **persons 21/22, alias 44/77, falsi PERSON 4**; restano 03–07 sul motore BrainRust, 10 runner (job reale non eseguito) e 12 lint (codice chiuso, live da rifare). Verificate chiuse su `059cb69aa`: `required:false`, seed delle foto, immutabilità CAS |
+| SFX overlay 2026-12-12 | [sfx-20261212/00-INDEX.md](sfx-20261212/00-INDEX.md) | **01/02/03/05 archiviati**: 344/344 SFX con path locali, proiezione `READY`, `/ready` 200. Restano 04 (fix in Chronon3d, rebuild `chronon3d_cli` mancante) e 06 (stash di sessione, guardia di deploy parziale) |
+| Rossella Izzo clip 2026-12-12 | [rossella-izzo-clips-20261212/00-INDEX.md](rossella-izzo-clips-20261212/00-INDEX.md) | 9 ticket aperti: perdita dati in `ops/jobs` (P0), `youtube_video_id` soft-cancella 33/43 clip (P0), `folder_path` azzerato, cwd/env di `admin`, reindex, cue duplicati, errori transitori |
+| Stock SauceDatTV 2026-12-11 | [2026-12-11-saucedat-stock/00-INDEX.md](2026-12-11-saucedat-stock/00-INDEX.md) | 90 clip su Drive, 01–07 `CHIUSO-CODICE/TEST`; rollout aperto: push `main`, build pulita, `/ready`, preflight e job controllato |
+| Incidente 2026-12-10 | [incident-2026-12-10/00-INDEX.md](incident-2026-12-10/00-INDEX.md) | 01 e 02 chiusi; 03 aperto: il Worker 57 cancella i remote job in `asset_preparation` |
+| Belén live 2026-12-12 (6 ticket) | [belen-live-20261212/00-INDEX.md](belen-live-20261212/00-INDEX.md) | **01 RISOLTO e archiviato**: deploy `b059f17d1` alle 11:53Z, `/ready` 200, `git_dirty=false`, preflight exit 0. L'ultimo job Belén (10:07Z) è morto a 40% per `ASSET_CONTENT_MISMATCH` su un'immagine entità con Drive ID stantio (`d21f7ff…`: materializzazione `1I9G…`, prefetch `1Iu-b…`) → ticket 02; restano calibrazione parole/durata (03), guardrail intro (04), fixture negative del planlint dai 5 video reali (05) e prova SFX overlay sul canary (06). Non riapre CAS (`059cb69aa`), scope (`207195c7a`), ritratti per scena (`e61ad3498`) né il motion delle card-anno (`38df7e741`) |
 | RenderingGen latenza | `../../../RenderingGen/docs/tickets/pipeline-latency-2026-12-05/` | RG-LAT-01 chiuso (`8c1d5b9` + benchmark di crossover); RG-LAT-02/03 implementati offline, replay live aperto |
 | RenderingGen audit 2026-12-05 | `../../../RenderingGen/docs/tickets/audit-2026-12-05/` | tracciato in RenderingGen |
 | BrainRust / Chronon3d / VeloxEditiingg | `../../../BrainRust/docs/tickets/`, `../../../Chronon3d/docs/tickets/`, `../../../VeloxEditiingg/docs/tickets/` | VeloxEditiingg pulito e pushato; BrainRust pulito, audio a segmenti committato (`1a590d9`); BR-NEW-07 aperto |
@@ -83,13 +154,13 @@ attiva di immagini) è corretto e distribuito; la prova end-to-end richiede una 
 | 02 | [InstaEdit 429/409](audit-lean-20261207/02-youtube-upload-instaedit-429-409.md) | P0 | committato (`62106c09d`), attivo sul Producer | deploy Master/Worker + replay dei 60 job falliti |
 | 03 | [fix non distribuiti](audit-lean-20261207/03-fix-non-committati-non-distribuiti.md) | P0 | wave committata; Producer `f4ca73c961c6` pulito (12:09Z), Master 51 / Worker 57 su `71e2936b` / `1f39a3f5` (9dbb274a), chronon3d `9d3db8485` live (11:51Z) | replay dei job falliti e verifiche live remote |
 | 04 | [cache scene_analysis](audit-lean-20261207/04-cache-scene-analysis.md) | P1 | committato e attivo (`46ff765e1`; migrazione 310 applicata) | run reale con 6/6 `cache_hit` |
-| 05 | [avcC canonico](audit-lean-20261207/05-avcc-profilo-canonico-unico.md) | P1 | **risolto (2026-12-08)**: rifiuto delle incompatibilità misurate, warning sulle righe non misurate, metrica/alert copy-miss; run `encode=0` con 61/61 segmenti copy e output Drive reale | — |
+| 05 | [avcC canonico](audit-lean-20261207/archive/05-avcc-profilo-canonico-unico.md) | P1 | **risolto (2026-12-08)**: rifiuto delle incompatibilità misurate, warning sulle righe non misurate, metrica/alert copy-miss; run `encode=0` con 61/61 segmenti copy e output Drive reale | — |
 | 06 | [checkpoint/resume](audit-lean-20261207/archive/06-checkpoint-resume-per-fase.md) | P1 | **chiuso, archiviato**: flag attivi; 105 checkpoint audio; kill-test certificato (retry senza nuove chiamate testo/TTS/traduzione, < 60 s) | — |
-| 07 | [preflight dry-run](audit-lean-20261207/07-preflight-dry-run-final-job.md) | P1 | parziale; replay r12–r16: **4/5 rifiutati** (r14 chiuso in `67e3a7088`); r13 è un guasto di provider | `avcC` (05) e sottocartella Drive (12); la rotta non può compilare il piano (l'asset di r12 non è nel payload) |
+| 07 | [preflight dry-run](audit-lean-20261207/07-preflight-dry-run-final-job.md) | P1 | parziale; replay r12–r16: **4/5 rifiutati** (r14 chiuso in `67e3a7088`); r13 è un guasto di provider | sottocartella Drive (12); la rotta non può compilare il piano (l'asset di r12 non è nel payload). Il formato `avcC` è risolto e archiviato (05) |
 | 08 | [handoff pre-audio](audit-lean-20261207/08-prepare-pre-audio-e-upload-diretto.md) | P1 | aperto | separare PREPARE e trasferire una volta |
 | 09 | [voce italiana](audit-lean-20261207/archive/09-voce-italiana-nativa.md) | P1 | WONTFIX, **archiviato** | voce fr-FR confermata; gate lingua resta |
-| 10 | [retention/TTL](audit-lean-20261207/10-retention-ttl-database.md) | P1 | **risolto (2026-12-08)**: timer osservato alle 03:30:55Z (5 righe, VACUUM `jobs`, `freelist_count=0`), `db-growth.sh --check` ok; resta il trend a 30 giorni | — (monitoraggio) |
-| 11 | [pulizia disco](audit-lean-20261207/11-pulizia-disco-artefatti.md) | P2 | **risolto (2026-12-08)**: 120 MB di binari in quarantena, 1,7 GB di parziali rimossi, worktree potato, 65 GB liberi; `/var/tmp/pipelinegen` è staging vivo | — (spool dei job attivi) |
+| 10 | [retention/TTL](audit-lean-20261207/archive/10-retention-ttl-database.md) | P1 | **risolto (2026-12-08)**: timer osservato alle 03:30:55Z (5 righe, VACUUM `jobs`, `freelist_count=0`), `db-growth.sh --check` ok; resta il trend a 30 giorni | — (monitoraggio) |
+| 11 | [pulizia disco](audit-lean-20261207/archive/11-pulizia-disco-artefatti.md) | P2 | **risolto (2026-12-08)**: 120 MB di binari in quarantena, 1,7 GB di parziali rimossi, worktree potato, 65 GB liberi; `/var/tmp/pipelinegen` è staging vivo | — (spool dei job attivi) |
 | 12 | [payload/cartella Drive](audit-lean-20261207/12-template-payload-e-cartella-drive-unica.md) | P2 | parziale, committato (`622e0a873`); regola claim applicata: in corso 422, terminale warning (5/5 v30 warn); template + `velox payload render` + nome per SHA (`fda7134ac`) | adozione: rigenerare i 31 payload esistenti dal template |
 | 13 | [fonte unica ticket](audit-lean-20261207/archive/13-fonte-unica-ticket.md) | P2 | fatto (`9ef3f0231`), **archiviato** | `make verify-tickets` attivo; snapshot fuori dalle ricerche |
 | 14 | [immagini VLM off](audit-lean-20261207/14-verifica-immagini-vlm-off.md) | P2 | rinviato di proposito: decisione prodotto/ML (modello embedding, reference, coda); 0,75 è pinnato e documentato | decidere modello/reference e contratto `image_verification`; nessuna modifica alla selezione senza misura |
@@ -103,21 +174,27 @@ restano come prova e smettono di contare come lavoro aperto.
 
 | # | Ticket | Prova |
 |---|---|---|
+| 05 | avcC canonico unico | run `job_1796760179697284029_6a086c6e` SUCCEEDED con `encode_ms=0`, 61/61 segmenti dalla lane copy, output 718 MB su Drive; test copy-miss e preflight verdi |
 | 06 | checkpoint/resume per fase | `go test -run TestDeferredRemoteRenderResumesThroughTheFullLadder ./internal/capabilities/scripts`; `job_checkpoints` 105 righe `stage=audio` |
 | 09 | voce italiana (WONTFIX) | decisione di prodotto: voce `fr-FR-RemyMultilingualNeural` confermata; il gate lingua resta |
+| 10 | retention/TTL database | timer del 2026-12-08 03:30:55Z: 5 righe rimosse, VACUUM `jobs`, `freelist_count=0`; `db-growth.sh --check` → `check: ok` |
+| 11 | pulizia disco | 120 MB di binari in quarantena, 1,7 GB di parziali rimossi, worktree potato; 65 GB liberi, nessun eseguibile > 1 MB nella root |
 | 13 | fonte unica ticket | `make verify-tickets` → 19 file OK; script in `verify-foundation`; `.gitignore` di root esclude `.r15-build/`, `.pg-fixbuild/`, `.trash-cleanup-*/` (`git check-ignore -v`) |
 
 Il ticket 02 era elencato qui: i 4 test nuovi e `client.go` (+306 righe) sono
 ora committati (`62106c09d`), quindi per la regola di chiusura esce dai non
 committati; resta aperto solo per il deploy e il replay.
 
+I ticket 05, 10 e 11 sono stati archiviati il 2026-12-12: i riferimenti in
+`docs/operations/`, negli altri ticket e nei commenti di codice puntano ora a
+`archive/`.
+
 ## Parziali e WONTFIX
 
 | # | Ticket | Stato | Prova |
 |---|---|---|---|
 | 12 | payload/cartella Drive | parziale | unicità al preflight con la regola claim in corso/terminale; manca il template parametrico |
-| 09 | voce italiana | WONTFIX | decisione di prodotto: voce `fr-FR` invariata, l'operatore la trova migliore dell'italiana nativa; il gate lingua resta |
-| 11 | pulizia disco | risolto | 120 MB di binari e 1,7 GB di parziali rimossi (2026-12-08); worktree potato; 65 GB liberi; `/var/tmp/pipelinegen` = staging dei job vivi |
+| 09 | voce italiana | WONTFIX, **archiviato** | decisione di prodotto: voce `fr-FR` invariata, l'operatore la trova migliore dell'italiana nativa; il gate lingua resta |
 
 ## Committati e pushati, non distribuiti (2026-12-07)
 

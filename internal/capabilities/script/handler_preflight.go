@@ -223,6 +223,9 @@ type PreflightDeps struct {
 	Folders    StockFolderPreflightReader
 	Delivery   DeliveryPreflightPorts
 	Background BackgroundAvailabilityReader
+	// Semantic proves the configured semantic engine answers a minimal
+	// fixture in the payload language. nil keeps the route contract-only.
+	Semantic SemanticEngineProbe
 	// RecentScripts reads the delivered narratives the duplicate gate compares
 	// against. nil leaves the check explicitly unverified.
 	RecentScripts scriptports.RecentNarrativeReader
@@ -362,6 +365,15 @@ type preflightReport struct {
 	// the operator sees the choice before the render.
 	BackgroundResolved string `json:"background_resolved,omitempty"`
 
+	// SemanticEngine is the verdict of the engine probe: "ok" or the failure
+	// code. Empty means the route has no probe wired and proves nothing.
+	SemanticEngine string `json:"semantic_engine,omitempty"`
+
+	// BackgroundFallbackFrom names the first plate the policy had to skip
+	// because it was not materializable. It is empty when the preferred plate
+	// was used, so a green run never hides a fallback.
+	BackgroundFallbackFrom string `json:"background_fallback_from,omitempty"`
+
 	// ScriptOverlap records the duplicate-text verdict (ticket 12). An
 	// unverified verdict is explicit, never a silent pass.
 	ScriptOverlap *scriptOverlapReport `json:"script_overlap,omitempty"`
@@ -495,6 +507,7 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	h.collectPreflightEditorialSlots(env, &report)
 	h.collectPreflightClipSemantics(ctx, env, &report)
 	h.collectPreflightBackground(ctx, env, &report)
+	h.collectPreflightSemanticEngine(ctx, env, &report)
 	reqs := scriptpkg.CollectClipRequirements(env)
 	report.Clips = len(reqs)
 	h.collectPreflightAssets(ctx, reqs, &report)
@@ -677,22 +690,41 @@ func (h *HandlerGenerate) collectPreflightBackground(ctx context.Context, env *s
 		if mode == "none" || mode == "blur_source" {
 			continue
 		}
-		if assetID == "" {
-			plate, err := policy.SelectBackgroundForChannel(item.MotionSeed, item.ChannelID)
-			if err != nil {
-				report.Errors = append(report.Errors, fmt.Sprintf("%s: BACKGROUND_PLATE_UNAVAILABLE: %v", label, err))
+		// An explicit asset is the author's decision: an unavailable one is a
+		// hard error. A plate the policy picks is a preference: an unavailable
+		// one must fall back (or be dropped), never block a job that never asked
+		// for it. Conflating the two is what turned one dead Drive file into a
+		// refusal of every payload (ticket 01, 2026-12-12).
+		explicitAsset := assetID != ""
+		if !explicitAsset {
+			if h.preflightBackground == nil {
+				plate, err := policy.SelectBackgroundForChannel(item.MotionSeed, item.ChannelID)
+				if err != nil {
+					report.Errors = append(report.Errors, fmt.Sprintf("%s: BACKGROUND_PLATE_UNAVAILABLE: %v", label, err))
+					continue
+				}
+				report.recordBackgroundResolved(plate.ID)
 				continue
 			}
-			assetID = plate.ID
+			plate, skipped, err := policy.SelectAvailableBackground(item.MotionSeed, item.ChannelID, h.backgroundAvailableFunc())
+			if err != nil {
+				report.Warnings = append(report.Warnings, fmt.Sprintf(
+					"%s: BACKGROUND_PLATE_NONE_AVAILABLE: nessun plate del pool è disponibile; il job usa lo sfondo neutro (%v)", label, err))
+				continue
+			}
+			if len(skipped) > 0 {
+				report.Warnings = append(report.Warnings, fmt.Sprintf(
+					"%s: BACKGROUND_PLATE_FALLBACK: %s non disponibile, uso %s", label, strings.Join(skipped, ", "), plate.ID))
+				report.recordBackgroundFallback(skipped[0], plate.ID)
+			}
+			report.recordBackgroundResolved(plate.ID)
+			continue
 		}
-		if report.BackgroundResolved == "" {
-			report.BackgroundResolved = assetID
-		}
+		report.recordBackgroundResolved(assetID)
 		if h.preflightBackground == nil {
-			// The plate is still named (background_resolved), but without a
-			// reader this route cannot prove availability. No warning: every
-			// payload has a policy plate, and a per-job warning on all of them
-			// would be noise that hides the real ones.
+			// The plate is named (background_resolved), but without a reader this
+			// route cannot prove availability. No warning: a per-job warning on
+			// every payload would be noise that hides the real ones.
 			continue
 		}
 		available, reason, err := h.preflightBackground.BackgroundAvailable(ctx, assetID)
@@ -710,7 +742,40 @@ func (h *HandlerGenerate) collectPreflightBackground(ctx context.Context, env *s
 	}
 }
 
-// collectPreflightAssets fills the per-clip section. A nil catalog reader is
+// backgroundAvailableFunc adapts the wired reader to the policy predicate.
+// The interface intentionally stays one method: a reader that cannot memoize
+// still works, it just asks once per candidate.
+func (h *HandlerGenerate) backgroundAvailableFunc() func(string) bool {
+	if h == nil || h.preflightBackground == nil {
+		return nil
+	}
+	if fn, ok := h.preflightBackground.(interface{ AvailableFunc() func(string) bool }); ok {
+		return fn.AvailableFunc()
+	}
+	return func(assetID string) bool {
+		ok, _, _ := h.preflightBackground.BackgroundAvailable(context.Background(), assetID)
+		return ok
+	}
+}
+
+// recordBackgroundResolved keeps the first resolved plate. Later items inform
+// the operator about their own fallback through warnings; the top-level field
+// stays the plate the first item will render.
+func (r *preflightReport) recordBackgroundResolved(assetID string) {
+	if r == nil || r.BackgroundResolved != "" || assetID == "" {
+		return
+	}
+	r.BackgroundResolved = assetID
+}
+
+// recordBackgroundFallback records the first plate the policy had to skip so a
+// job never reports a green background as if the preferred plate were used.
+func (r *preflightReport) recordBackgroundFallback(from, to string) {
+	if r == nil || r.BackgroundFallbackFrom != "" {
+		return
+	}
+	r.BackgroundFallbackFrom = from
+}
 // reported as unverified, never as a green contract.
 func (h *HandlerGenerate) collectPreflightAssets(ctx context.Context, reqs []scriptpkg.ClipRequirement, report *preflightReport) {
 	switch {

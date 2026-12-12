@@ -1,6 +1,6 @@
 # Profilo video canonico e identità `avcC`
 
-Documento di riferimento per il ticket [05 — profilo `avcC` canonico unico](../tickets/audit-lean-20261207/05-avcc-profilo-canonico-unico.md).
+Documento di riferimento per il ticket [05 — profilo `avcC` canonico unico](../tickets/audit-lean-20261207/archive/05-avcc-profilo-canonico-unico.md).
 Risponde a una domanda sola: **quali byte video possono entrare nell'assemblaggio
 senza essere ricodificati, e chi li garantisce**. Dal 2026-12-09 le identità
 ammesse sono **due** (libx264 e NVENC fixed-GOP), elencate nel registro

@@ -1,5 +1,8 @@
 # SFX overlay lane — ticket index (2026-12-12)
 
+> **ARCHIVIATI 2026-12-12** — i ticket 01, 02, 03 e 05 sono chiusi con prova e
+> si trovano in [`archive/`](archive/). Non contano come lavoro aperto.
+
 Goal: 300 ms entrance SFX on image/entity overlay moments, without a dead
 catalog row failing the run.
 
@@ -7,11 +10,11 @@ catalog row failing the run.
 
 | Ticket | Problem | Status |
 |---|---|---|
-| [01](01-sfx-pool-bytes-missing.md) | 29/31 SFX assets have no bytes; Drive unreachable | **RESOLVED** — 344/344 indexed, all local paths present |
-| [02](02-clip-certification-without-drive.md) | Clips cannot be certified without Drive; Drive link gate | **RESOLVED** — facts measured, projection `READY`, bulk loop documented |
-| [03](03-ready-503-drive-checks.md) | `/ready` 503 from Drive checks on a serving server | **RESOLVED (Option A)** — `/ready` 200, all `drive_*` ok |
-| [04](04-render-stall-native-blur.md) | `overlay.render` stalls in software backend (`native-blur` loop) | FIXED IN SOURCE — chronon3d_cli rebuild pending |
-| [05](05-endpoint-verification-recipe.md) | How to verify SFX on endpoints cheaply | DONE |
+| [01](archive/01-sfx-pool-bytes-missing.md) | 29/31 SFX assets have no bytes; Drive unreachable | **RESOLVED-ARCHIVIATO** — 344/344 indexed, all local paths present |
+| [02](archive/02-clip-certification-without-drive.md) | Clips cannot be certified without Drive; Drive link gate | **RESOLVED-ARCHIVIATO** — facts measured, projection `READY`, bulk loop documented |
+| [03](archive/03-ready-503-drive-checks.md) | `/ready` 503 from Drive checks on a serving server | **RESOLVED-ARCHIVIATO (Option A)** — `/ready` 200, all `drive_*` ok |
+| [04](04-render-stall-native-blur.md) | `overlay.render` stalls in software backend (`native-blur` loop) | APERTO — fix in source, `chronon3d_cli` rebuild pending |
+| [05](archive/05-endpoint-verification-recipe.md) | How to verify SFX on endpoints cheaply | **DONE-ARCHIVIATO** |
 | [06](06-concurrent-session-stash.md) | Concurrent session stashed uncommitted files | PARTIALLY FIXED — deploy revision guard added |
 
 ## Code landed in this session (main)

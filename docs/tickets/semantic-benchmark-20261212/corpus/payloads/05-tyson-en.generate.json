@@ -1,0 +1,138 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "05-tyson-en",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "05-tyson-en",
+      "project": "semantic-multilingual-benchmark",
+      "title": "The rise and fall of Mike Tyson",
+      "language": "en",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "The rise and fall of Mike Tyson",
+        "source_text": "Mike Tyson became a heavyweight champion in 1986. His trainer Cus D’Amato was an important figure in his early career. The years that preceded the championship were shaped by rigorous training and the rapid development of his reputation in professional boxing.\n\nTyson fought Trevor Berbick in 1986. The victory became a defining moment in his career. The boxing ring was the setting in which the young champion demonstrated the speed and power that had made Mike one of the most discussed prospects in the sport.\n\nIn 1990 Buster Douglas defeated Tyson in Tokyo. The result surprised the boxing world and interrupted a period of extraordinary success. Douglas became the central figure in one of the most remembered upsets, while Mike faced a turning point in his career.\n\nMike later fought Evander Holyfield. The rivalry between Tyson and Holyfield became another major chapter in the history of heavyweight boxing. The two men entered the ring with established reputations and attracted intense international attention."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 162,
+        "min_words": 162,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "The rise and fall of Mike Tyson",
+            "source_text": "Mike Tyson became a heavyweight champion in 1986. His trainer Cus D’Amato was an important figure in his early career. The years that preceded the championship were shaped by rigorous training and the rapid development of his reputation in professional boxing.",
+            "target_words": 41,
+            "min_words": 41,
+            "max_words": 41
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "The rise and fall of Mike Tyson",
+            "source_text": "Tyson fought Trevor Berbick in 1986. The victory became a defining moment in his career. The boxing ring was the setting in which the young champion demonstrated the speed and power that had made Mike one of the most discussed prospects in the sport.",
+            "target_words": 44,
+            "min_words": 44,
+            "max_words": 44
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "The rise and fall of Mike Tyson",
+            "source_text": "In 1990 Buster Douglas defeated Tyson in Tokyo. The result surprised the boxing world and interrupted a period of extraordinary success. Douglas became the central figure in one of the most remembered upsets, while Mike faced a turning point in his career.",
+            "target_words": 42,
+            "min_words": 42,
+            "max_words": 42
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "The rise and fall of Mike Tyson",
+            "source_text": "Mike later fought Evander Holyfield. The rivalry between Tyson and Holyfield became another major chapter in the history of heavyweight boxing. The two men entered the ring with established reputations and attracted intense international attention.",
+            "target_words": 35,
+            "min_words": 35,
+            "max_words": 35
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 3,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 5,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

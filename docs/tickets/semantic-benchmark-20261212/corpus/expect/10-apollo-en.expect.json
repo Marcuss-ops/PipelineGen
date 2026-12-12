@@ -1,0 +1,61 @@
+{
+  "case_id": "10-apollo-en",
+  "language": "en",
+  "scene_count": 4,
+  "total_words": {
+    "min": 147,
+    "max": 700
+  },
+  "persons": [
+    "Neil Armstrong",
+    "Buzz Aldrin",
+    "Michael Collins"
+  ],
+  "aliases": {
+    "Neil Armstrong": [
+      "Armstrong",
+      "Neil",
+      "Neil Armstrong"
+    ],
+    "Buzz Aldrin": [
+      "Aldrin",
+      "Buzz",
+      "Buzz Aldrin"
+    ],
+    "Michael Collins": [
+      "Collins",
+      "Michael",
+      "Michael Collins"
+    ]
+  },
+  "expect_no_person": false,
+  "other_entities": {
+    "Apollo 11": [
+      "EVENT",
+      "WORK",
+      "PRODUCT"
+    ],
+    "NASA": [
+      "ORG"
+    ],
+    "Moon": [
+      "LOCATION"
+    ],
+    "Eagle": [
+      "PRODUCT",
+      "WORK"
+    ]
+  },
+  "dates": [
+    "1969"
+  ],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": [
+      "Neil Armstrong",
+      "Buzz Aldrin",
+      "Michael Collins"
+    ]
+  }
+}

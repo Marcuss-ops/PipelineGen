@@ -23,7 +23,8 @@ const stockExtradataRemedy = "re-indicizza il file con `admin ingest-stock-folde
 //     become a straitjacket.
 //   - the row WAS measured and carries a foreign configuration: a REFUSAL. The
 //     run would certainly re-encode or die late, so there is no point starting
-//     it. The remedy is named (ticket audit-lean-20261207/05, criteria 3 and 5).
+//     it. The remedy is named (ticket audit-lean-20261207/archive/05, criteria
+//     3 and 5).
 //
 // The POOL gate is deliberately not relaxed: the Master picks a pool file at
 // random, so one unmeasured member is still a refusal (stock_gate.go).

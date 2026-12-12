@@ -119,6 +119,11 @@ type HandlerGenerate struct {
 	// preflightBackground answers whether the policy-selected plate is
 	// materializable. Optional: nil reports the plate as unverified.
 	preflightBackground BackgroundAvailabilityReader
+
+	// preflightSemantic proves the configured semantic engine answers a
+	// minimal fixture before a job pays for TTS. A nil probe keeps the route
+	// contract-only.
+	preflightSemantic SemanticEngineProbe
 	// preflightRecentScripts reads delivered narratives for the duplicate-text
 	// gate. Optional: nil reports the gate as unverified.
 	preflightRecentScripts scriptports.RecentNarrativeReader

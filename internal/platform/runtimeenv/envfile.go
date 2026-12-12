@@ -64,6 +64,13 @@ func Load(path string) (bool, error) {
 		if _, exists := os.LookupEnv(key); exists {
 			continue
 		}
+		// Secrets are never loaded in process: the canonical credential file is
+		// delivered by scripts/with-velox-auth, and copying a token into a CLI
+		// would bypass the wrapper the authentication SSOT requires. The loader
+		// still supplies the paths and non-secret settings the CLI needs.
+		if IsCredentialKey(key) {
+			continue
+		}
 		if err := os.Setenv(key, value); err != nil {
 			problems = append(problems, fmt.Sprintf("line %d: set %s: %v", line, key, err))
 		}
@@ -75,6 +82,26 @@ func Load(path string) (bool, error) {
 		return true, fmt.Errorf("parse env file %s: %s", path, strings.Join(problems, "; "))
 	}
 	return true, nil
+}
+
+// credentialMarkers are the variable-name fragments this loader refuses to
+// load. They are matched case-insensitively on the name, not the value, so a
+// path that contains "key" is still loaded.
+var credentialMarkers = []string{"TOKEN", "SECRET", "PASSWORD", "PASSWD", "APIKEY", "API_KEY", "PRIVATE_KEY", "CREDENTIALS"}
+
+// IsCredentialKey reports whether an environment variable name carries a
+// secret that only scripts/with-velox-auth may deliver.
+func IsCredentialKey(key string) bool {
+	upper := strings.ToUpper(strings.TrimSpace(key))
+	if upper == "" {
+		return false
+	}
+	for _, marker := range credentialMarkers {
+		if strings.Contains(upper, marker) {
+			return true
+		}
+	}
+	return false
 }
 
 // parseLine accepts KEY=VALUE, optional `export `, comments and blank lines.

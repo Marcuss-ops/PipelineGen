@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 
@@ -61,7 +62,30 @@ func IsPlaceholderValue(v string) bool {
 // every other error (corrupted YAML, bad permissions, read
 // failures) is an inescapable boot failure.
 func Get() (*Config, error) {
-	return GetFromPath("config.yaml")
+	return GetFromPath(resolveDefaultConfigPath())
+}
+
+// resolveDefaultConfigPath finds config.yaml in the working directory, and if
+// it is absent there, next to the running binary's parent (bin/../config.yaml).
+//
+// Without this, every command started outside the repository root silently ran
+// on defaults: `bin/admin index-drive-clip` from ops/jobs/<job> found no
+// config.yaml and resolved storage.data_dir against that job directory, which
+// created a second CAS there (ticket rossella-izzo-clips-20261212/05).
+func resolveDefaultConfigPath() string {
+	const name = "config.yaml"
+	if info, err := os.Stat(name); err == nil && !info.IsDir() {
+		return name
+	}
+	exe, err := os.Executable()
+	if err != nil {
+		return name
+	}
+	candidate := filepath.Join(filepath.Dir(exe), "..", name)
+	if info, err := os.Stat(candidate); err == nil && !info.IsDir() {
+		return candidate
+	}
+	return name
 }
 
 // GetFromPath loads configuration from an explicit file path.
@@ -165,7 +189,36 @@ func GetFromPath(path string) (*Config, error) {
 	// and makes the final Config ready for validation and freezing.
 	applyEnvVars(cfg)
 	applyCanonicalModelDefaults(cfg)
+	anchorDataDirToConfigFile(cfg, path)
 	return cfg, nil
+}
+
+// anchorDataDirToConfigFile makes a RELATIVE storage.data_dir resolve against
+// the directory of the config file that declares it, not the caller's working
+// directory.
+//
+// filepath.Abs (StorageConfig.absDataDir) resolves against the cwd, so the same
+// config meant different data roots depending on where the operator stood
+// (ticket rossella-izzo-clips-20261212/05). When the file does not exist there
+// is nothing to anchor to and the historical cwd-relative behaviour is kept.
+func anchorDataDirToConfigFile(cfg *Config, path string) {
+	if cfg == nil {
+		return
+	}
+	dataDir := strings.TrimSpace(cfg.Storage.DataDir)
+	if dataDir == "" || filepath.IsAbs(dataDir) {
+		return
+	}
+	if info, err := os.Stat(path); err != nil || info.IsDir() {
+		return
+	}
+	dir := filepath.Dir(path)
+	if dir == "." || dir == "" {
+		return
+	}
+	if abs, err := filepath.Abs(filepath.Join(dir, dataDir)); err == nil {
+		cfg.Storage.DataDir = abs
+	}
 }
 
 // hostPortConflict reports whether two URLs share the same host:port.

@@ -1,0 +1,64 @@
+{
+  "case_id": "06-arnault-fr",
+  "language": "fr",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Bernard Arnault",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Bernard Arnault"
+        ],
+        "s02": [
+          "Arnault"
+        ],
+        "s03": [
+          "Bernard"
+        ],
+        "s04": [
+          "Arnault"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "LVMH",
+    "Louis Vuitton",
+    "Christian Dior",
+    "Paris"
+  ],
+  "contextual_query_examples_for_review": [
+    "LVMH Paris boutiques",
+    "Louis Vuitton boutique"
+  ],
+  "not_person_in_context": [
+    "LVMH",
+    "Louis Vuitton",
+    "Christian Dior"
+  ],
+  "expect_no_person": false,
+  "notes": "Reference labels authored before running the engine; not exhaustive human gold. Query examples are semantic expectations, not required exact strings. No gold fields are sent to the engine.",
+  "expectations": {
+    "types": {
+      "LVMH": [
+        "ORG"
+      ],
+      "Louis Vuitton": [
+        "ORG"
+      ],
+      "Christian Dior": [
+        "ORG"
+      ],
+      "Paris": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Bernard Arnault"
+    ]
+  }
+}

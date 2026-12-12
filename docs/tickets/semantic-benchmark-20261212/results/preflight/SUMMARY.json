@@ -1,0 +1,121 @@
+{
+  "schema": "semantic_benchmark_preflight.v1",
+  "count": 12,
+  "all_ok": true,
+  "errors": 0,
+  "fallback_warnings": 12,
+  "cases": [
+    {
+      "case": "01-totti-it",
+      "ok": true,
+      "warnings": [
+        "01-totti-it: BACKGROUND_PLATE_FALLBACK: drive-background-06 non disponibile, uso drive-background-boxe"
+      ],
+      "errors": [],
+      "semantic_engine": "ok"
+    },
+    {
+      "case": "02-mayweather-en",
+      "ok": true,
+      "warnings": [
+        "02-mayweather-en: BACKGROUND_PLATE_FALLBACK: drive-background-06 non disponibile, uso drive-background-boxe"
+      ],
+      "errors": [],
+      "semantic_engine": "ok"
+    },
+    {
+      "case": "03-merkel-de",
+      "ok": true,
+      "warnings": [
+        "03-merkel-de: BACKGROUND_PLATE_FALLBACK: drive-background-06 non disponibile, uso drive-background-boxe",
+        "SCRIPT_DUPLICATE_OVERLAP_UNVERIFIED: no previous de episode is recorded for project \"semantic-multilingual-benchmark\"; the text could not be compared"
+      ],
+      "errors": [],
+      "semantic_engine": "ok"
+    },
+    {
+      "case": "04-belen-it",
+      "ok": true,
+      "warnings": [
+        "04-belen-it: BACKGROUND_PLATE_FALLBACK: drive-background-06 non disponibile, uso drive-background-boxe"
+      ],
+      "errors": [],
+      "semantic_engine": "ok"
+    },
+    {
+      "case": "05-tyson-en",
+      "ok": true,
+      "warnings": [
+        "05-tyson-en: BACKGROUND_PLATE_FALLBACK: drive-background-06 non disponibile, uso drive-background-boxe"
+      ],
+      "errors": [],
+      "semantic_engine": "ok"
+    },
+    {
+      "case": "06-arnault-fr",
+      "ok": true,
+      "warnings": [
+        "06-arnault-fr: BACKGROUND_PLATE_FALLBACK: drive-background-06 non disponibile, uso drive-background-boxe"
+      ],
+      "errors": [],
+      "semantic_engine": "ok"
+    },
+    {
+      "case": "07-shakira-es",
+      "ok": true,
+      "warnings": [
+        "07-shakira-es: BACKGROUND_PLATE_FALLBACK: drive-background-06 non disponibile, uso drive-background-boxe",
+        "SCRIPT_DUPLICATE_OVERLAP_UNVERIFIED: no previous es episode is recorded for project \"semantic-multilingual-benchmark\"; the text could not be compared"
+      ],
+      "errors": [],
+      "semantic_engine": "ok"
+    },
+    {
+      "case": "08-senna-pt",
+      "ok": true,
+      "warnings": [
+        "08-senna-pt: BACKGROUND_PLATE_FALLBACK: drive-background-06 non disponibile, uso drive-background-boxe",
+        "SCRIPT_DUPLICATE_OVERLAP_UNVERIFIED: no previous pt episode is recorded for project \"semantic-multilingual-benchmark\"; the text could not be compared"
+      ],
+      "errors": [],
+      "semantic_engine": "ok"
+    },
+    {
+      "case": "09-auto-de",
+      "ok": true,
+      "warnings": [
+        "09-auto-de: BACKGROUND_PLATE_FALLBACK: drive-background-06 non disponibile, uso drive-background-boxe",
+        "SCRIPT_DUPLICATE_OVERLAP_UNVERIFIED: no previous de episode is recorded for project \"semantic-multilingual-benchmark\"; the text could not be compared"
+      ],
+      "errors": [],
+      "semantic_engine": "ok"
+    },
+    {
+      "case": "10-apollo-en",
+      "ok": true,
+      "warnings": [
+        "10-apollo-en: BACKGROUND_PLATE_FALLBACK: drive-background-06 non disponibile, uso drive-background-boxe"
+      ],
+      "errors": [],
+      "semantic_engine": "ok"
+    },
+    {
+      "case": "11-colosseo-it",
+      "ok": true,
+      "warnings": [
+        "11-colosseo-it: BACKGROUND_PLATE_FALLBACK: drive-background-06 non disponibile, uso drive-background-boxe"
+      ],
+      "errors": [],
+      "semantic_engine": "ok"
+    },
+    {
+      "case": "12-interest-en",
+      "ok": true,
+      "warnings": [
+        "12-interest-en: BACKGROUND_PLATE_FALLBACK: drive-background-06 non disponibile, uso drive-background-boxe"
+      ],
+      "errors": [],
+      "semantic_engine": "ok"
+    }
+  ]
+}

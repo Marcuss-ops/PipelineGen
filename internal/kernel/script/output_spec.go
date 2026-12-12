@@ -231,6 +231,9 @@ type VideoRenderSpec struct {
 	// DriveSubfolderName is set, the renderer creates/reuses that child.
 	DriveFolderID      string `json:"drive_folder_id,omitempty"`
 	DriveSubfolderName string `json:"drive_subfolder_name,omitempty"`
+	// DriveRootOnly keeps rendered files directly in DriveFolderID when true.
+	// The normal run-scoped subfolder default remains enabled otherwise.
+	DriveRootOnly bool `json:"drive_root_only,omitempty"`
 	// RequireGPU is the request's explicit GPU demand. It is tri-state on
 	// purpose: absent (nil) keeps the renderer's own execution policy, which is
 	// what every payload written before this field was honoured expects.

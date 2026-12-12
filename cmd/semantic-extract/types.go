@@ -14,16 +14,38 @@ type scene struct {
 }
 
 type extractionReport struct {
-	Schema    string          `json:"schema"`
-	Input     inputReport     `json:"input"`
-	Engine    engineReport    `json:"engine"`
-	Inventory inventoryReport `json:"inventory"`
-	Plan      planReport      `json:"production_plan"`
-	Scenes    []sceneReport   `json:"scenes"`
+	Schema     string           `json:"schema"`
+	Input      inputReport      `json:"input"`
+	Engine     engineReport     `json:"engine"`
+	Inventory  inventoryReport  `json:"inventory"`
+	Plan       planReport       `json:"production_plan"`
+	Identities []identityReport `json:"identities"`
+	Scenes     []sceneReport    `json:"scenes"`
+}
+
+// identityReport is the kernel identity the engine linked, with its type. The
+// benchmark gold labels compare on this value, so the report must expose it
+// next to the per-scene mentions instead of forcing a reader to re-derive it.
+type identityReport struct {
+	ID            string                  `json:"id"`
+	Type          string                  `json:"type"`
+	CanonicalName string                  `json:"canonical_name"`
+	Surface       string                  `json:"canonical_surface"`
+	LinkStatus    string                  `json:"link_status,omitempty"`
+	CanonicalID   string                  `json:"canonical_id,omitempty"`
+	Mentions      []identityMentionReport `json:"mentions"`
+}
+
+type identityMentionReport struct {
+	SceneID string `json:"scene_id"`
+	Surface string `json:"surface"`
+	Start   int    `json:"start_byte"`
+	End     int    `json:"end_byte"`
 }
 
 type inputReport struct {
 	Path       string `json:"path"`
+	Mode       string `json:"mode"`
 	Language   string `json:"language"`
 	WordCount  int    `json:"word_count"`
 	SceneCount int    `json:"scene_count"`
@@ -76,19 +98,21 @@ type planMetricsReport struct {
 }
 
 type sceneReport struct {
-	SceneID           string         `json:"scene_id"`
-	Text              string         `json:"text"`
-	Status            string         `json:"status"`
-	Entities          []entityReport `json:"entities"`
-	ContextualQueries []queryReport  `json:"contextual_image_queries"`
-	ComposedQueries   []queryReport  `json:"composed_image_queries"`
-	ProductionUnits   []unitReport   `json:"production_units"`
+	SceneID           string           `json:"scene_id"`
+	Text              string           `json:"text"`
+	Status            string           `json:"status"`
+	Entities          []entityReport   `json:"entities"`
+	Identities        []identityReport `json:"identities"`
+	ContextualQueries []queryReport    `json:"contextual_image_queries"`
+	ComposedQueries   []queryReport    `json:"composed_image_queries"`
+	ProductionUnits   []unitReport     `json:"production_units"`
 }
 
 type entityReport struct {
 	ID       string  `json:"id"`
 	Text     string  `json:"text"`
 	Kind     string  `json:"kind"`
+	Type     string  `json:"type,omitempty"`
 	Score    float64 `json:"score"`
 	Evidence string  `json:"evidence"`
 	Start    int     `json:"start_byte"`

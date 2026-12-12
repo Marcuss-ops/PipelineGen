@@ -1,0 +1,61 @@
+{
+  "case_id": "08-senna-pt",
+  "language": "pt",
+  "scene_count": 4,
+  "total_words": {
+    "min": 143,
+    "max": 700
+  },
+  "persons": [
+    "Ayrton Senna",
+    "Alain Prost"
+  ],
+  "aliases": {
+    "Ayrton Senna": [
+      "Ayrton",
+      "Ayrton Senna",
+      "Senna"
+    ],
+    "Alain Prost": [
+      "Alain Prost",
+      "Prost"
+    ]
+  },
+  "expect_no_person": false,
+  "other_entities": {
+    "São Paulo": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Fórmula 1": [
+      "EVENT",
+      "ORG",
+      "WORK"
+    ],
+    "McLaren": [
+      "ORG"
+    ],
+    "Mônaco": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Ímola": [
+      "LOCATION",
+      "GPE"
+    ]
+  },
+  "dates": [
+    "1988",
+    "1990",
+    "1991",
+    "1994"
+  ],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": [
+      "Ayrton Senna",
+      "Alain Prost"
+    ]
+  }
+}

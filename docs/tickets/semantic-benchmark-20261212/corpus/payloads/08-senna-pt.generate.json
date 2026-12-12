@@ -1,0 +1,138 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "08-senna-pt",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "08-senna-pt",
+      "project": "semantic-multilingual-benchmark",
+      "title": "A história de Ayrton Senna",
+      "language": "pt",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "A história de Ayrton Senna",
+        "source_text": "Ayrton Senna nasceu em São Paulo e tornou-se um dos nomes mais conhecidos da Fórmula 1. Sua trajetória no automobilismo passou por equipes, circuitos e competições internacionais. Senna ficou associado a uma época marcante das corridas.\n\nSenna conquistou títulos mundiais pela McLaren em 1988, 1990 e 1991. Alain Prost foi um de seus grandes rivais. As disputas entre Prost e Ayrton chamaram a atenção do público e marcaram a história da competição.\n\nO Grande Prêmio de Mônaco foi um cenário marcante da carreira de Ayrton. As ruas estreitas e as curvas do circuito exigiam grande precisão. Senna construiu uma relação especial com essa prova ao longo de sua trajetória.\n\nEm 1994, Senna sofreu o acidente fatal em Ímola. O acontecimento comoveu o mundo do automobilismo. A memória de Ayrton permanece ligada às suas conquistas e ao impacto que teve sobre gerações de fãs."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 143,
+        "min_words": 143,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "A história de Ayrton Senna",
+            "source_text": "Ayrton Senna nasceu em São Paulo e tornou-se um dos nomes mais conhecidos da Fórmula 1. Sua trajetória no automobilismo passou por equipes, circuitos e competições internacionais. Senna ficou associado a uma época marcante das corridas.",
+            "target_words": 36,
+            "min_words": 36,
+            "max_words": 36
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "A história de Ayrton Senna",
+            "source_text": "Senna conquistou títulos mundiais pela McLaren em 1988, 1990 e 1991. Alain Prost foi um de seus grandes rivais. As disputas entre Prost e Ayrton chamaram a atenção do público e marcaram a história da competição.",
+            "target_words": 36,
+            "min_words": 36,
+            "max_words": 36
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "A história de Ayrton Senna",
+            "source_text": "O Grande Prêmio de Mônaco foi um cenário marcante da carreira de Ayrton. As ruas estreitas e as curvas do circuito exigiam grande precisão. Senna construiu uma relação especial com essa prova ao longo de sua trajetória.",
+            "target_words": 37,
+            "min_words": 37,
+            "max_words": 37
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "A história de Ayrton Senna",
+            "source_text": "Em 1994, Senna sofreu o acidente fatal em Ímola. O acontecimento comoveu o mundo do automobilismo. A memória de Ayrton permanece ligada às suas conquistas e ao impacto que teve sobre gerações de fãs.",
+            "target_words": 34,
+            "min_words": 34,
+            "max_words": 34
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "pt"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 3,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 5,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

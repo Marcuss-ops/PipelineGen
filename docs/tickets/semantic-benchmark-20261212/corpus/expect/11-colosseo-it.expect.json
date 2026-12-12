@@ -1,0 +1,32 @@
+{
+  "case_id": "11-colosseo-it",
+  "language": "it",
+  "scene_count": 4,
+  "total_words": {
+    "min": 136,
+    "max": 700
+  },
+  "persons": [],
+  "aliases": {},
+  "expect_no_person": true,
+  "other_entities": {
+    "Colosseo": [
+      "LOCATION",
+      "WORK"
+    ],
+    "Anfiteatro Flavio": [
+      "LOCATION",
+      "WORK"
+    ],
+    "Roma": [
+      "LOCATION",
+      "GPE"
+    ]
+  },
+  "dates": [],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": []
+  }
+}

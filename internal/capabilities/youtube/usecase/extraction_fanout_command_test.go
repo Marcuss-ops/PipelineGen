@@ -41,3 +41,37 @@ func TestBuildSegmentCommand_WiresResolvedSubtitleFolderID(t *testing.T) {
 	require.NotNil(t, cmd.KeepAudio)
 	require.True(t, *cmd.KeepAudio)
 }
+
+// TestBuildSegmentCommand_ForwardsCopyright pins the first hop of the
+// treatment: the request-level copyright block must reach every segment
+// command. A dropped field here publishes untreated clips while the job
+// reports success (ticket rossella-izzo-clips-20261212/04).
+func TestBuildSegmentCommand_ForwardsCopyright(t *testing.T) {
+	treatment := &youtubetypes.CopyrightTransform{ZoomPercent: 5, Mirror: true, OldTVAudio: true}
+	req := &youtubetypes.ExtractRequest{
+		URL:       "https://www.youtube.com/watch?v=abc12345678",
+		Copyright: treatment,
+	}
+
+	cmd := buildSegmentCommand(
+		req,
+		youtubetypes.Segment{Start: "00:00", End: "00:05"},
+		0,
+		"abc12345678",
+		"/tmp/out",
+		"", "", "",
+		true,
+		nil,
+	)
+
+	require.Same(t, treatment, cmd.Copyright, "the request treatment must reach the segment command verbatim")
+}
+
+func TestBuildSegmentCommand_NoCopyrightStaysNil(t *testing.T) {
+	req := &youtubetypes.ExtractRequest{URL: "https://www.youtube.com/watch?v=abc12345678"}
+
+	cmd := buildSegmentCommand(req, youtubetypes.Segment{Start: "00:00", End: "00:05"}, 0,
+		"abc12345678", "/tmp/out", "", "", "", true, nil)
+
+	require.Nil(t, cmd.Copyright, "an untreated request must not fabricate a treatment block")
+}

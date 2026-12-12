@@ -1,0 +1,72 @@
+{
+  "case_id": "01-totti-it",
+  "language": "it",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Francesco Totti",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Francesco Totti"
+        ],
+        "s02": [
+          "Totti"
+        ],
+        "s03": [
+          "Francesco"
+        ],
+        "s04": [
+          "Totti"
+        ]
+      }
+    },
+    {
+      "canonical": "Ilary Blasi",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Ilary Blasi"
+        ],
+        "s02": [
+          "Ilary"
+        ],
+        "s03": [
+          "Ilary"
+        ],
+        "s04": [
+          "Blasi"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Roma"
+  ],
+  "contextual_query_examples_for_review": [
+    "Totti e Ilary matrimonio 2005",
+    "Stadio Olimpico Roma"
+  ],
+  "not_person_in_context": [
+    "matrimonio",
+    "Stadio Olimpico"
+  ],
+  "expect_no_person": false,
+  "notes": "Reference labels authored before running the engine; not exhaustive human gold. Query examples are semantic expectations, not required exact strings. No gold fields are sent to the engine.",
+  "expectations": {
+    "types": {
+      "Roma": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [
+      "2005"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Francesco Totti",
+      "Ilary Blasi"
+    ]
+  }
+}

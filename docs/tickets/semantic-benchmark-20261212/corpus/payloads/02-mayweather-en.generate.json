@@ -1,0 +1,138 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "02-mayweather-en",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "02-mayweather-en",
+      "project": "semantic-multilingual-benchmark",
+      "title": "Floyd Mayweather: wealth and business empire",
+      "language": "en",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Floyd Mayweather: wealth and business empire",
+        "source_text": "Floyd Mayweather Jr. built a public image around boxing, business and luxury. Las Vegas is closely associated with his career. The sporting events that made him famous also brought together ticket sales, promotion, broadcasting and the commercial world surrounding professional boxing.\n\nMayweather faced Manny Pacquiao in Las Vegas in 2015. The event illustrates how a major boxing match can generate revenue through tickets, broadcasting and sponsorship. Pacquiao was already an internationally recognized fighter, and Floyd entered the match with an established reputation.\n\nFloyd also fought Conor McGregor in 2017. The story moves from sporting competition to promotion and the business of a large event. Mayweather Promotions is part of the commercial landscape surrounding the boxer and the events associated with his career.\n\nThe nickname Money became part of Floyd’s public persona. To understand the economics, consider a hypothetical contract worth 100 million dollars with costs of 20 percent. These illustrative figures describe a business example rather than the boxer’s actual personal wealth."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 162,
+        "min_words": 162,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Floyd Mayweather: wealth and business empire",
+            "source_text": "Floyd Mayweather Jr. built a public image around boxing, business and luxury. Las Vegas is closely associated with his career. The sporting events that made him famous also brought together ticket sales, promotion, broadcasting and the commercial world surrounding professional boxing.",
+            "target_words": 41,
+            "min_words": 41,
+            "max_words": 41
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Floyd Mayweather: wealth and business empire",
+            "source_text": "Mayweather faced Manny Pacquiao in Las Vegas in 2015. The event illustrates how a major boxing match can generate revenue through tickets, broadcasting and sponsorship. Pacquiao was already an internationally recognized fighter, and Floyd entered the match with an established reputation.",
+            "target_words": 41,
+            "min_words": 41,
+            "max_words": 41
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Floyd Mayweather: wealth and business empire",
+            "source_text": "Floyd also fought Conor McGregor in 2017. The story moves from sporting competition to promotion and the business of a large event. Mayweather Promotions is part of the commercial landscape surrounding the boxer and the events associated with his career.",
+            "target_words": 40,
+            "min_words": 40,
+            "max_words": 40
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Floyd Mayweather: wealth and business empire",
+            "source_text": "The nickname Money became part of Floyd’s public persona. To understand the economics, consider a hypothetical contract worth 100 million dollars with costs of 20 percent. These illustrative figures describe a business example rather than the boxer’s actual personal wealth.",
+            "target_words": 40,
+            "min_words": 40,
+            "max_words": 40
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 3,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 5,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

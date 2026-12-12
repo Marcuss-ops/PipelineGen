@@ -1,5 +1,9 @@
 # Entity-image runtime — 12 ticket (5 chiusi in codice + 7 nuovi dall'analisi del 2026-12-11)
 
+> **Aggiornato 2026-12-12** — 06, 08 e 09 sono chiusi dai commit
+> `207195c7a`, `e61ad3498` e `059cb69aa`; restano aperti 07, 10, 11, 12 e i
+> residui di deploy di 01–03/05.
+
 **Data:** 2026-12-11
 **Origine:** verifica dei tre video Belén/Stefano (`4f137dfc`, `ec0b693e`,
 `6b1bffdb`): 2 immagini in 36 minuti, entrambe manuali, zero immagini trovate
@@ -16,10 +20,10 @@ uno SHA; un ticket senza prova resta `APERTO`.
 | 03 | [Riuso catalogo `vlm disabled`](03-catalog-reuse-verdict.md) | P0 | `CHIUSO-CODICE/TEST/DATI` — resta il re-index ANN | le foto verificate tornano riusabili; 3 falsi positivi ritirati |
 | 04 | [Catalogo PERSON-only e byte](04-catalog-scope-content-identity.md) | P1 | `DECISIONE REGISTRATA` — 312 non eseguita | in `stock_only` contano solo le entity images PERSON |
 | 05 | [Payload Belén/Stefano](05-belen-stefano-payload.md) | P0 | `APPLICATO` — preflight bloccato dai PTS stock | payload corretto e validato; il blocco è il ticket postmortem 01 |
-| 06 | [`explicit_only` spegne la lane + `images: disabled`](06-explicit-only-spegne-la-lane-e-contraddizione-images.md) | P0 | `APERTO` — causa verificata | riaccende i ritratti nei 5 payload del 2026-12-11 e rifiuta la contraddizione |
+| 06 | [`explicit_only` spegne la lane + `images: disabled`](06-explicit-only-spegne-la-lane-e-contraddizione-images.md) | P0 | `CHIUSO` — `207195c7a` | riaccende i ritratti nei 5 payload del 2026-12-11 e rifiuta la contraddizione |
 | 07 | [NER non è identità: linking prima del ritratto](07-ner-non-e-identita-linking-prima-del-ritratto.md) | P0 | `APERTO` — design pronto | impedisce `Domenica In portrait` senza blacklist |
-| 08 | [Pool entity-image: riuso e scene 4–13](08-pool-entity-image-riuso-rotazione-e-scene-4-13.md) | P0 | `APERTO` — pool esistente, manca run-scope | copertura su tutte le 13 scene e zero re-download |
-| 09 | [CAS immutabile: branch e path invertito](09-cas-immutabile-branch-e-path-invertito.md) | P0 | `APERTO` — branch non merged | protegge gli oggetti CAS e chiude il mismatch byte |
+| 08 | [Pool entity-image: riuso e scene 4–13](08-pool-entity-image-riuso-rotazione-e-scene-4-13.md) | P0 | `CHIUSO` — `e61ad3498` (ritratti per scena + `runSeed`) | copertura su tutte le 13 scene e zero re-download |
+| 09 | [CAS immutabile: branch e path invertito](09-cas-immutabile-branch-e-path-invertito.md) | P0 | `CHIUSO` — `059cb69aa` (CAS immutabile e path sharded) | protegge gli oggetti CAS e chiude il mismatch byte |
 | 10 | [Due finalità: ritratto e contestuale](10-due-finalita-ritratto-e-contestuale.md) | P1 | `APERTO` — design pronto | immagini di scena sopra lo stock senza contaminare i ritratti |
 | 11 | [Gate: copertura primaria e contatori](11-gate-copertura-e-osservabilita.md) | P0/P1 | `APERTO` — policy pronta | un falso PERSON non uccide il video; trace per scena |
 | 12 | [Canary Belén e criteri di chiusura](12-canary-belen-e-criteri-di-chiusura.md) | P0 | `APERTO` — runbook | job ID, metriche, SHA, Drive e revisione visiva |

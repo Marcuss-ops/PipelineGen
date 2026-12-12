@@ -23,6 +23,16 @@ import (
 // skipped, never faked. Returns nil when the segment produced no grounded
 // entity.
 func ProjectEntityAnnotations(text, language string, seg scriptpkg.VidRushSegmentResult) *scriptpkg.SceneAnnotations {
+	return projectEntityAnnotations(text, language, seg, nil)
+}
+
+// ProjectEntityAnnotationsWithRecurringPeople projects one scene using
+// document-wide admission evidence prepared by the caller.
+func ProjectEntityAnnotationsWithRecurringPeople(text, language string, seg scriptpkg.VidRushSegmentResult, recurringPeople map[string]struct{}) *scriptpkg.SceneAnnotations {
+	return projectEntityAnnotations(text, language, seg, recurringPeople)
+}
+
+func projectEntityAnnotations(text, language string, seg scriptpkg.VidRushSegmentResult, recurringPeople map[string]struct{}) *scriptpkg.SceneAnnotations {
 	ann := &scriptpkg.SceneAnnotations{Version: 1, Language: strings.TrimSpace(language), Status: "completed"}
 	if ann.Language == "" {
 		ann.Language = "und"
@@ -74,8 +84,17 @@ func ProjectEntityAnnotations(text, language string, seg scriptpkg.VidRushSegmen
 		kind := NormalizeEntityAnnotationType(entity.Type)
 		admitted := true
 		if entity.EditorialDecision {
-			value = strings.TrimSpace(entity.EditorialSurface)
 			kind = NormalizeEntityAnnotationType(entity.EditorialType)
+			if kind == "PERSON" && (strings.EqualFold(strings.TrimSpace(entity.LinkStatus), "unlinked") || strings.EqualFold(strings.TrimSpace(entity.LinkStatus), "ambiguous")) {
+				_, recurring := recurringPeople[entitySurfaceKey(value)]
+				if !recurring {
+					_, recurring = recurringPeople[entitySurfaceKey(entity.EditorialSurface)]
+				}
+				if !recurring || !entity.VisualAdmission {
+					continue
+				}
+			}
+			value = strings.TrimSpace(entity.EditorialSurface)
 			if value == "" || entity.PromptEcho || kind == "" {
 				continue
 			}
@@ -121,7 +140,7 @@ func ProjectEntityAnnotations(text, language string, seg scriptpkg.VidRushSegmen
 		item := scriptpkg.AnnotatedEntity{
 			ID: "entity-" + safeEntityID(canonical), Text: canonical,
 			CanonicalName: canonical, Type: kind, Role: entity.Role,
-			Confidence: entity.Confidence, Mentions: mentions,
+			Confidence: entity.Confidence, LinkStatus: entity.LinkStatus, Mentions: mentions,
 			EditorialDecision: entity.EditorialDecision, EditorialSurface: entity.EditorialSurface,
 			EditorialType: entity.EditorialType, PromptEcho: entity.PromptEcho, VisualAdmission: entity.VisualAdmission,
 		}
@@ -449,6 +468,7 @@ func ApplySegmentEntityAnnotations(result *contract.GenerateResult, language con
 	for i := range result.Scenes {
 		bySceneID[result.Scenes[i].ID] = i
 	}
+	recurringPeople := recurringEditorialPersonNames(segments)
 	for _, seg := range segments {
 		idx, ok := bySceneID[seg.SceneID]
 		if !ok && seg.SceneID == "" {
@@ -465,7 +485,7 @@ func ApplySegmentEntityAnnotations(result *contract.GenerateResult, language con
 		if text == "" {
 			continue
 		}
-		if ann := ProjectEntityAnnotations(text, string(language), seg); ann != nil {
+		if ann := projectEntityAnnotations(text, string(language), seg, recurringPeople); ann != nil {
 			result.Scenes[idx].Annotations = ann
 		}
 	}
@@ -483,6 +503,7 @@ func ProjectSegmentAnnotations(spec *scriptpkg.SpecSceneOutput, language contrac
 	for i := range spec.Scenes {
 		bySceneID[spec.Scenes[i].ID] = i
 	}
+	recurringPeople := recurringEditorialPersonNames(segments)
 	for _, seg := range segments {
 		idx, ok := bySceneID[seg.SceneID]
 		if !ok && seg.SceneID == "" && seg.Position >= 0 && seg.Position < len(spec.Scenes) {
@@ -495,7 +516,7 @@ func ProjectSegmentAnnotations(spec *scriptpkg.SpecSceneOutput, language contrac
 		if text == "" {
 			continue
 		}
-		if annotations := ProjectEntityAnnotations(text, string(language), seg); annotations != nil {
+		if annotations := projectEntityAnnotations(text, string(language), seg, recurringPeople); annotations != nil {
 			spec.Scenes[idx].Annotations = annotations
 		}
 	}
@@ -513,6 +534,7 @@ func ApplySegmentEntityResults(result *contract.GenerateResult, segments []scrip
 	for i := range result.Scenes {
 		bySceneID[result.Scenes[i].ID] = i
 	}
+	recurringPeople := recurringEditorialPersonNames(segments)
 	for _, seg := range segments {
 		idx, ok := bySceneID[seg.SceneID]
 		if !ok && seg.SceneID == "" {
@@ -523,7 +545,7 @@ func ApplySegmentEntityResults(result *contract.GenerateResult, segments []scrip
 		if !ok {
 			continue
 		}
-		res := ProjectSceneEntityResult(seg)
+		res := projectSceneEntityResult(seg, recurringPeople)
 		result.Scenes[idx].Entities = res
 		result.Scenes[idx].EntityOverlayRequired = EntityResultHasValues(res)
 	}

@@ -282,6 +282,20 @@ func (p *VideoProcessor) cutAndNormalizeWire(input, output string, startSec, end
 		// encode used FFmpeg's ~1.5x-cores heuristic. 0 still omits the
 		// field entirely (historical bit-reproducible default).
 		EncoderThreads: uint32(p.encoderThreads),
+		Copyright:      copyrightWire(opts.Copyright),
+	}
+}
+
+// copyrightWire carries the treatment into the mediaexec.v2 request. nil in,
+// nil out — an untreated render must stay byte-identical and key-free.
+func copyrightWire(in *kernelmedia.CopyrightTransform) *cutRequestCopyright {
+	if in == nil {
+		return nil
+	}
+	return &cutRequestCopyright{
+		ZoomPercent: in.ZoomPercent,
+		Mirror:      in.Mirror,
+		OldTVAudio:  in.OldTVAudio,
 	}
 }
 

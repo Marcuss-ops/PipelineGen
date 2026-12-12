@@ -112,6 +112,55 @@ func WaitForAssetIndexOutbox(ctx context.Context, root *wiring.ComposeRoot, dead
 	}
 }
 
+// WaitForAssetIndexOutboxAsset waits until THIS asset's asset.index.requested
+// events are drained, and only fails on a dead letter belonging to the asset.
+//
+// The global variant below waits for the whole event type: a dead letter
+// produced by any other asset, job or worker aborts a perfectly healthy index
+// (the batch of 2026-12-12 lost 3 of 66 clips to exactly that, and the retry
+// with no change succeeded — ticket rossella-izzo-clips-20261212/09).
+func WaitForAssetIndexOutboxAsset(ctx context.Context, root *wiring.ComposeRoot, assetID string) error {
+	if root == nil || root.Outbox == nil || root.Outbox.EventsRepo == nil {
+		return fmt.Errorf("outbox event repository is not wired; cannot wait for asset %s", assetID)
+	}
+	if strings.TrimSpace(assetID) == "" {
+		return errors.New("asset id is required to wait for its index event")
+	}
+	repo := root.Outbox.EventsRepo
+	eventType := outboxevents.EventAssetIndexRequested
+	deadLettersBefore, err := repo.CountByEventTypeStatusAndAggregate(ctx, eventType, "dead_letter", assetID)
+	if err != nil {
+		return err
+	}
+	ticker := time.NewTicker(200 * time.Millisecond)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-ticker.C:
+			pending, err := repo.CountByEventTypeStatusAndAggregate(ctx, eventType, "pending", assetID)
+			if err != nil {
+				return err
+			}
+			processing, err := repo.CountByEventTypeStatusAndAggregate(ctx, eventType, "processing", assetID)
+			if err != nil {
+				return err
+			}
+			deadLetters, err := repo.CountByEventTypeStatusAndAggregate(ctx, eventType, "dead_letter", assetID)
+			if err != nil {
+				return err
+			}
+			if deadLetters > deadLettersBefore {
+				return fmt.Errorf("outbox event for asset %s dead-lettered (dead letters %d -> %d)", assetID, deadLettersBefore, deadLetters)
+			}
+			if pending == 0 && processing == 0 {
+				return nil
+			}
+		}
+	}
+}
+
 func SplitCSV(raw string) []string {
 	parts := strings.Split(raw, ",")
 	result := make([]string, 0, len(parts))

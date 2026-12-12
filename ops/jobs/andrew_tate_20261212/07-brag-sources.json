@@ -1,0 +1,18 @@
+{
+  "created": "2026-12-12",
+  "note": "Interviste in cui Andrew Tate si vanta (flex). Tutte verificate con /api/clips/info: has_captions true. Timestamp da estrarre con /api/clips/transcript.",
+  "sources": [
+    {"video_id": "EBJmj-cxF0Q", "duration_seconds": 11129, "channel": "No Thumbs Official", "angle": "Intervista lunga: monologhi su soldi, auto, potere."},
+    {"video_id": "fVawwXZwp4Q", "duration_seconds": 10925, "channel": "MickyOTW", "angle": "Vanto continuo su ricchezza e successo."},
+    {"video_id": "HZ6FhDfa9UY", "duration_seconds": 4943, "channel": "Layah Heilpern", "angle": "Tate spiega perché è ricco e le donne lo seguono."},
+    {"video_id": "2QcZSVu3CCY", "duration_seconds": 2764, "channel": "Piers Morgan Uncensored", "angle": "Confronto pubblico: vanto e smentita immediata di Piers."},
+    {"video_id": "2oWbDCql4JA", "duration_seconds": 4523, "channel": "Piers Morgan Uncensored", "angle": "Seconda parte: Tate insiste sulle sue regole di vita."},
+    {"video_id": "kHQJtvafZjY", "duration_seconds": 5710, "channel": "Elite Clips Knight", "angle": "Clip di vanto su Bugatti, case, isole."},
+    {"video_id": "aPwnz-plHlc", "duration_seconds": 2885, "channel": "Oyoyo", "angle": "Bruce Rivers, avvocato: corregge i vanti legali di Tate."},
+    {"video_id": "hRhO-Ifso7E", "duration_seconds": 1054, "channel": "Aj's Highlights", "angle": "Compilation di frasi di vanto su soldi e donne."},
+    {"video_id": "614mwOQkDRg", "duration_seconds": 549, "channel": "HIPHOP IG LIVE", "angle": "Live: Tate si vanta del suo patrimonio."},
+    {"video_id": "IeGVe2CrUrg", "duration_seconds": 661, "channel": "Dave Aronberg", "angle": "Il deposito cauzionale mostra il lusso finto."},
+    {"video_id": "VWNSPxtFfzY", "duration_seconds": 1007, "channel": "Money Exposed", "angle": "Analisi dei soldi dichiarati da Tate contro i fatti."},
+    {"video_id": "jUXGN-ffKlk", "duration_seconds": 12, "channel": "hook", "angle": "Hook di 12s: la frase sulla Bugatti."}
+  ]
+}

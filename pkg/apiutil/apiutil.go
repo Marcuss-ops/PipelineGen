@@ -11,7 +11,12 @@
 package apiutil
 
 import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
 	"net/http"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 )
@@ -35,6 +40,94 @@ func BindJSON[T any](c *gin.Context) (T, bool) {
 		return req, false
 	}
 	return req, true
+}
+
+// BindJSONStrict decodes like BindJSON but REJECTS unknown fields with a 400.
+//
+// This is the fix for the silent-no-op class: a payload field the server does
+// not know ("copyright", before it existed; "write_summary", removed in
+// 2026-12-10) used to be decoded and then never read, so the caller saw 200 and
+// a job that quietly ignored the request (ticket
+// rossella-izzo-clips-20261212/04).
+//
+// tolerated names fields that were removed on purpose: they are dropped and
+// the decode succeeds, so historical payloads keep working. Anything else is
+// an error naming the field.
+func BindJSONStrict[T any](c *gin.Context, tolerated map[string]struct{}) (T, bool) {
+	req, _, ok := BindJSONStrictDropped[T](c, tolerated)
+	return req, ok
+}
+
+// BindJSONStrictDropped is BindJSONStrict plus the names of the tolerated
+// fields that were actually dropped. A tolerated field is accepted for
+// historical payloads, but accepting it silently is the same false-green
+// shape the strict decode exists to remove: the caller must be able to log
+// that the field was ignored.
+func BindJSONStrictDropped[T any](c *gin.Context, tolerated map[string]struct{}) (T, []string, bool) {
+	var req T
+	var dropped []string
+	raw, err := io.ReadAll(io.LimitReader(c.Request.Body, 8<<20))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"ok": false, "error": err.Error()})
+		return req, dropped, false
+	}
+
+	body := raw
+	for attempts := 0; attempts < 16; attempts++ {
+		decoder := json.NewDecoder(bytes.NewReader(body))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&req); err == nil {
+			return req, dropped, true
+		} else if field, ok := unknownField(err); ok {
+			if _, allowed := tolerated[field]; !allowed {
+				c.JSON(http.StatusBadRequest, gin.H{
+					"ok":    false,
+					"error": fmt.Sprintf("unknown field %q: this server would ignore it, so the request is rejected", field),
+				})
+				return req, dropped, false
+			}
+			stripped, stripErr := dropTopLevelField(body, field)
+			if stripErr != nil {
+				c.JSON(http.StatusBadRequest, gin.H{"ok": false, "error": stripErr.Error()})
+				return req, dropped, false
+			}
+			dropped = append(dropped, field)
+			body = stripped
+			continue
+		} else {
+			c.JSON(http.StatusBadRequest, gin.H{"ok": false, "error": err.Error()})
+			return req, dropped, false
+		}
+	}
+	c.JSON(http.StatusBadRequest, gin.H{"ok": false, "error": "too many unknown fields tolerated"})
+	return req, dropped, false
+}
+
+// unknownField extracts the field name from encoding/json's
+// `json: unknown field "name"` error.
+func unknownField(err error) (string, bool) {
+	const marker = `unknown field "`
+	msg := err.Error()
+	i := strings.Index(msg, marker)
+	if i < 0 {
+		return "", false
+	}
+	rest := msg[i+len(marker):]
+	if j := strings.IndexByte(rest, '"'); j > 0 {
+		return rest[:j], true
+	}
+	return "", false
+}
+
+// dropTopLevelField re-encodes the body without one top-level key, keeping
+// every other field's raw JSON untouched.
+func dropTopLevelField(body []byte, field string) ([]byte, error) {
+	var obj map[string]json.RawMessage
+	if err := json.Unmarshal(body, &obj); err != nil {
+		return nil, err
+	}
+	delete(obj, field)
+	return json.Marshal(obj)
 }
 
 // ParseJSON decodes raw JSON bytes into a map. Returns nil on error.

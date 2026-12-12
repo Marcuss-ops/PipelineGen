@@ -1,0 +1,76 @@
+{
+  "case_id": "04-belen-it",
+  "language": "it",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Belén Rodríguez",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Belén Rodríguez"
+        ],
+        "s02": [
+          "Belén"
+        ],
+        "s04": [
+          "Belén",
+          "Rodríguez"
+        ]
+      }
+    },
+    {
+      "canonical": "Stefano De Martino",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Stefano De Martino"
+        ],
+        "s02": [
+          "Stefano"
+        ],
+        "s03": [
+          "Stefano"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Amici",
+    "Domenica In"
+  ],
+  "contextual_query_examples_for_review": [
+    "Belén Stefano matrimonio 2013",
+    "Amici programma televisivo 2012"
+  ],
+  "not_person_in_context": [
+    "Domenica In",
+    "Amici",
+    "L’ambiente di Amici"
+  ],
+  "expect_no_person": false,
+  "notes": "Reference labels authored before running the engine; not exhaustive human gold. Query examples are semantic expectations, not required exact strings. No gold fields are sent to the engine.",
+  "expectations": {
+    "types": {
+      "Amici": [
+        "WORK",
+        "PRODUCT",
+        "EVENT"
+      ],
+      "Domenica In": [
+        "WORK",
+        "PRODUCT",
+        "EVENT"
+      ]
+    },
+    "dates": [
+      "2012",
+      "2013"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Belén Rodríguez",
+      "Stefano De Martino"
+    ]
+  }
+}

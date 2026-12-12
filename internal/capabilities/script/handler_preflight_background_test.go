@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -48,6 +49,95 @@ func TestPreflightRejectsUnavailableBackgroundPlate(t *testing.T) {
 	}
 	if report.BackgroundResolved != "drive-background-04" {
 		t.Fatalf("background_resolved = %q", report.BackgroundResolved)
+	}
+}
+
+// backgroundAvailabilitySet answers per plate and exposes the adapter the
+// policy selection uses, so the fallback path is exercised exactly as in the
+// wired gate.
+type backgroundAvailabilitySet struct {
+	available map[string]bool
+	asked     []string
+}
+
+func (s *backgroundAvailabilitySet) BackgroundAvailable(_ context.Context, assetID string) (bool, string, error) {
+	s.asked = append(s.asked, assetID)
+	if s.available[assetID] {
+		return true, "", nil
+	}
+	return false, "Drive metadata: HTTP 404", nil
+}
+
+func (s *backgroundAvailabilitySet) AvailableFunc() func(string) bool {
+	return func(assetID string) bool {
+		s.asked = append(s.asked, assetID)
+		return s.available[assetID]
+	}
+}
+
+func implicitBackgroundPreflightReport(t *testing.T, reader BackgroundAvailabilityReader) (preflightReport, string) {
+	t.Helper()
+	h := &HandlerGenerate{}
+	h.SetBackgroundPreflight(reader)
+	report := preflightReport{}
+	h.collectPreflightBackground(context.Background(), &scriptpkg.GenerationEnvelopeV2{
+		Items: []scriptpkg.GenerationItemV2{{ID: "item-1"}},
+	}, &report)
+	preferred, err := mediaregistry.DefaultEditingAssetsPolicy().SelectBackground("")
+	if err != nil {
+		t.Fatalf("preferred plate: %v", err)
+	}
+	return report, preferred.ID
+}
+
+// TestPreflightFallsBackWhenImplicitPlateUnavailable pins ticket 01/02: a plate
+// the payload never asked for must never block the job. The fallback is
+// reported, so a green run does not hide it.
+func TestPreflightFallsBackWhenImplicitPlateUnavailable(t *testing.T) {
+	policy := mediaregistry.DefaultEditingAssetsPolicy()
+	_, err := policy.SelectBackground("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	preferred, err := policy.SelectBackground("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	next := ""
+	for _, id := range policy.Backgrounds.Pool {
+		if id != preferred.ID {
+			next = id
+			break
+		}
+	}
+	reader := &backgroundAvailabilitySet{available: map[string]bool{next: true}}
+
+	report, _ := implicitBackgroundPreflightReport(t, reader)
+	if len(report.Errors) != 0 {
+		t.Fatalf("implicit unavailable plate produced errors: %v", report.Errors)
+	}
+	if report.BackgroundResolved == next {
+		t.Fatalf("resolved %q, want the rotation plate, not the only available one", next)
+	}
+	if report.BackgroundFallbackFrom == "" {
+		t.Fatalf("fallback not recorded: resolved=%q warnings=%v", report.BackgroundResolved, report.Warnings)
+	}
+	if len(report.Warnings) == 0 || !strings.Contains(strings.Join(report.Warnings, " "), "BACKGROUND_PLATE_FALLBACK") {
+		t.Fatalf("warnings = %v, want BACKGROUND_PLATE_FALLBACK", report.Warnings)
+	}
+}
+
+func TestPreflightWarnsWhenNoImplicitPlateIsAvailable(t *testing.T) {
+	reader := &backgroundAvailabilitySet{available: map[string]bool{}}
+	report, _ := implicitBackgroundPreflightReport(t, reader)
+	if len(report.Errors) != 0 {
+		t.Fatalf("no available plate produced errors: %v", report.Errors)
+	}
+	if len(report.Warnings) == 0 || !strings.Contains(strings.Join(report.Warnings, " "), "BACKGROUND_PLATE_NONE_AVAILABLE") {
+		t.Fatalf("warnings = %v, want BACKGROUND_PLATE_NONE_AVAILABLE", report.Warnings)
+	}
+	if report.BackgroundResolved != "" {
+		t.Fatalf("resolved = %q, want empty", report.BackgroundResolved)
 	}
 }
 

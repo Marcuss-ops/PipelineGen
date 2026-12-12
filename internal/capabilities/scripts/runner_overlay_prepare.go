@@ -25,6 +25,7 @@ import (
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	geography "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/geography"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/overlayplan"
 	scriptrunner "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runner"
 	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
@@ -337,6 +338,12 @@ func computeSegmentEntityAnnotations(ctx context.Context, selector PhraseSelecto
 	for _, s := range snapshot {
 		indexByID[s.ID] = s.Index
 	}
+	// A person with a document-local identity can be admitted only when the
+	// extractor independently surfaced the same editorial PERSON in several
+	// scenes. Compute that evidence across the complete segment set before
+	// projecting each scene; a one-segment call would drop every unlinked
+	// portrait before the overlay planner can see it.
+	recurringPeople := overlayplan.RecurringEditorialPersonNames(segments)
 	for _, seg := range segments {
 		idx, ok := indexByID[seg.SceneID]
 		if !ok && seg.SceneID == "" {
@@ -353,7 +360,7 @@ func computeSegmentEntityAnnotations(ctx context.Context, selector PhraseSelecto
 		if text == "" {
 			continue
 		}
-		if ann := projectEntityAnnotations(text, string(language), seg); ann != nil {
+		if ann := overlayplan.ProjectEntityAnnotationsWithRecurringPeople(text, string(language), seg, recurringPeople); ann != nil {
 			annotations[idx] = ann
 		}
 	}

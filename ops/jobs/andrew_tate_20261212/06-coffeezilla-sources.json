@@ -1,0 +1,39 @@
+{
+  "created": "2026-12-12",
+  "note": "Sorgenti Coffeezilla su Andrew Tate trovate con /api/clips/search (discovery live YouTube). Verificate con /api/clips/info.",
+  "destination": {
+    "name": "PierTv-AndrewTate - Coffeezilla",
+    "folder_id": "1huqrRnu2MTF2mO6eQlZX1pwKeGwHeIsS",
+    "parent_id": "1ER4nVLS2Pp23bgLFpKSt6LHT44uFj1i7",
+    "parent_name": "PierTv/AndrewTate"
+  },
+  "primary_sources": [
+    {
+      "video_id": "BijOF8I2t_4",
+      "url": "https://www.youtube.com/watch?v=BijOF8I2t_4",
+      "title": "I joined Andrew Tate's cult and it was worse than I thought",
+      "channel": "Coffeezilla",
+      "duration_seconds": 791,
+      "has_captions": true,
+      "why": "Coffeezilla entra nel programma di Tate e lo smonta dall'interno."
+    },
+    {
+      "video_id": "e4UJE8XbrUs",
+      "url": "https://www.youtube.com/watch?v=e4UJE8XbrUs",
+      "title": "Exposing Andrew Tate's Crypto Grift",
+      "channel": "Coffeezilla",
+      "duration_seconds": 963,
+      "has_captions": true,
+      "why": "Indagine sul lancio crypto di Tate: promesse, token, soldi dei fan."
+    }
+  ],
+  "secondary_sources": [
+    {"video_id": "bbrcLwrWoOk", "channel": "Secular Talk", "duration_seconds": 804, "title": "Coffeezilla EXPOSES The Tate Brothers Criminal Enterprise"},
+    {"video_id": "59PoW1WoP4g", "channel": "Lex Clips", "duration_seconds": 1085, "title": "Lex Fridman and Coffeezilla on Andrew Tate and Hustlers University"},
+    {"video_id": "R0AQ8gxkGbM", "channel": "The Gasp", "duration_seconds": 922, "title": "Coffeezilla Was Right About Andrew Tate's Crypto Grift"},
+    {"video_id": "FKHO63fDLbE", "channel": "PP24S", "duration_seconds": 1064, "title": "Coffeezilla Just Fully Exposed Andrew Tate..."},
+    {"video_id": "Grkyf13AfKc", "channel": "Influence Circuit", "duration_seconds": 1473, "title": "Coffeezilla EXPOSES Andrew Tate's Empire"},
+    {"video_id": "IIx6mio-Jvk", "channel": "voidzilla", "duration_seconds": 259, "title": "andrew tate is having a meltdown (and it's my fault)"},
+    {"video_id": "wkhSAHJxI5k", "channel": "voidzilla", "duration_seconds": 733, "title": "tate brothers released despite crimes"}
+  ]
+}

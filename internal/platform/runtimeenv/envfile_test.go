@@ -6,6 +6,60 @@ import (
 	"testing"
 )
 
+// TestLoadNeverImportsCredentials pins the authentication SSOT: the loader may
+// supply paths, never a secret. A CLI that received the token here would
+// bypass scripts/with-velox-auth.
+func TestLoadNeverImportsCredentials(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "pipelinegen.env")
+	content := "" +
+		"VELOX_ENV_TEST_PATH=/var/lib/pipelinegen\n" +
+		"VELOX_ADMIN_TOKEN=super-secret\n" +
+		"AWS_SECRET_ACCESS_KEY=also-secret\n" +
+		"SOME_PASSWORD=secret\n" +
+		"QUASIKEY_WORD=not-a-secret-term\n"
+	if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for _, key := range []string{"VELOX_ENV_TEST_PATH", "VELOX_ADMIN_TOKEN", "AWS_SECRET_ACCESS_KEY", "SOME_PASSWORD"} {
+		os.Unsetenv(key)
+	}
+	t.Cleanup(func() {
+		for _, key := range []string{"VELOX_ENV_TEST_PATH", "VELOX_ADMIN_TOKEN", "AWS_SECRET_ACCESS_KEY", "SOME_PASSWORD"} {
+			os.Unsetenv(key)
+		}
+	})
+
+	if _, err := Load(path); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if got := os.Getenv("VELOX_ENV_TEST_PATH"); got != "/var/lib/pipelinegen" {
+		t.Fatalf("non-secret setting not loaded: %q", got)
+	}
+	for _, key := range []string{"VELOX_ADMIN_TOKEN", "AWS_SECRET_ACCESS_KEY", "SOME_PASSWORD"} {
+		if got := os.Getenv(key); got != "" {
+			t.Fatalf("%s was imported from the env file: %q", key, got)
+		}
+	}
+}
+
+func TestIsCredentialKey(t *testing.T) {
+	for key, want := range map[string]bool{
+		"VELOX_ADMIN_TOKEN":    true,
+		"API_KEY":              true,
+		"GEMINI_APIKEY":        true,
+		"DB_PASSWORD":          true,
+		"CLIENT_SECRET":        true,
+		"PIPELINEGEN_ENV_FILE": false,
+		"VELOX_DATA_DIR":       false,
+		"":                     false,
+	} {
+		if got := IsCredentialKey(key); got != want {
+			t.Fatalf("IsCredentialKey(%q) = %v, want %v", key, got, want)
+		}
+	}
+}
+
 func TestLoadSetsMissingVariablesAndKeepsOverrides(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "pipelinegen.env")

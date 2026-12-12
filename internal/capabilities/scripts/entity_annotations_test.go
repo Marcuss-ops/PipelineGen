@@ -266,6 +266,15 @@ func TestProjectEntityAnnotations_SkipsVisualSubject(t *testing.T) {
 	require.Nil(t, ann, "VISUAL_SUBJECT entity must not produce annotations")
 }
 
+func TestProjectEntityAnnotations_SkipsUnlinkedEditorialPersonCard(t *testing.T) {
+	seg := scriptpkg.VidRushSegmentResult{Insights: scriptpkg.SegmentInsights{Entities: []scriptpkg.ExtractedEntity{{
+		Value: "L'apparizione di Stefano", Type: "PERSON", LinkStatus: "unlinked",
+		EditorialDecision: true, EditorialSurface: "L'apparizione di Stefano", EditorialType: "PERSON",
+	}}}}
+	ann := projectEntityAnnotations("L'apparizione di Stefano è stata ripresa in televisione.", "it", seg)
+	require.Nil(t, ann, "unlinked editorial PERSON must not become a text card")
+}
+
 // TestNormalizeEntityAnnotationType_Golden02Vocabulary certifies the GOLDEN 02
 // entity/type vocabulary maps onto the canonical annotation kinds
 // (PERSON / company→ORG / MONEY / DATE / NUMBER / place→GPE), and that an

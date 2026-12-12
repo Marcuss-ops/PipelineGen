@@ -39,6 +39,10 @@ func ResolveEntityCaptionMotionPool(requested []string) []string {
 // (never nil) so a scene with no entities is represented as entities=[] with
 // entity_overlay_required=false — no entity is invented.
 func ProjectSceneEntityResult(seg scriptpkg.VidRushSegmentResult) *scriptpkg.EntityResult {
+	return projectSceneEntityResult(seg, nil)
+}
+
+func projectSceneEntityResult(seg scriptpkg.VidRushSegmentResult, recurringPeople map[string]struct{}) *scriptpkg.EntityResult {
 	res := &scriptpkg.EntityResult{
 		Persons:          []scriptpkg.Entity{},
 		Places:           []scriptpkg.Entity{},
@@ -50,6 +54,11 @@ func ProjectSceneEntityResult(seg scriptpkg.VidRushSegmentResult) *scriptpkg.Ent
 		value := strings.TrimSpace(ent.Value)
 		if value == "" {
 			continue
+		}
+		if entitytype.Is(ent.Type, entitytype.Person) && (strings.EqualFold(strings.TrimSpace(ent.LinkStatus), "unlinked") || strings.EqualFold(strings.TrimSpace(ent.LinkStatus), "ambiguous")) {
+			if _, recurring := recurringPeople[entitySurfaceKey(value)]; !recurring || !ent.EditorialDecision || !ent.VisualAdmission {
+				continue
+			}
 		}
 		entity := scriptpkg.Entity{Value: value, Type: ent.Type, Score: float32(ent.Confidence)}
 		switch {

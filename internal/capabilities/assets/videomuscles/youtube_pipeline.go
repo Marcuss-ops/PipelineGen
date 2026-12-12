@@ -52,6 +52,10 @@ type YouTubeCutRequest struct {
 	// PreDownloadedPath is empty.
 	SourceOffsetSec   float64
 	SkipMetadataFetch bool
+	// Copyright is the opt-in anti-rematch treatment applied at cut time.
+	// nil keeps the historical byte-identical render; a non-nil, active block
+	// forces the canonical re-encode path.
+	Copyright *mediaexec.CopyrightTransform
 }
 
 // Pipeline represents the core video processing muscles.
@@ -134,9 +138,10 @@ func (p *Pipeline) buildYouTubeSectionDownloadRequest(req YouTubeCutRequest, out
 // canonicalYouTubeCutOptions keeps encoder selection in the FFmpeg processor's
 // configured policy. The videomuscles application owns the clip intent (duration
 // and audio), but must not select a concrete video encoder such as libx264.
-func canonicalYouTubeCutOptions(keepAudio bool) mediaexec.CutAndNormalizeOptions {
+func canonicalYouTubeCutOptions(keepAudio bool, copyright *mediaexec.CopyrightTransform) mediaexec.CutAndNormalizeOptions {
 	return mediaexec.CutAndNormalizeOptions{
-		NoAudio: !keepAudio,
+		NoAudio:   !keepAudio,
+		Copyright: copyright,
 	}
 }
 
@@ -170,8 +175,10 @@ func (p *Pipeline) DownloadAndCutYouTubeVideo(ctx context.Context, req YouTubeCu
 	}
 	outputPath := filepath.Join(videoDir, safeOutputName+".mp4")
 
-	// Strategy: replace always skips cache
-	if req.Strategy != "replace" {
+	// Strategy: replace always skips cache. A copyright treatment also skips it:
+	// a cached artifact was rendered WITHOUT the treatment, and serving it
+	// would report success while publishing an untreated copy of the source.
+	if req.Strategy != "replace" && !req.Copyright.Active() {
 		if ok, err := fileutil.UsableCachedClip(outputPath); err != nil {
 			p.log.Warn("failed to inspect cached youtube clip", zap.String("path", outputPath), zap.Error(err))
 		} else if ok {
@@ -231,7 +238,7 @@ func (p *Pipeline) DownloadAndCutYouTubeVideo(ctx context.Context, req YouTubeCu
 
 		renderTimer := time.Now()
 		var cutErr error
-		if req.CutMode == mediaexec.CutModeCopy {
+		if req.CutMode == mediaexec.CutModeCopy && !req.Copyright.Active() {
 			// Stream-copy the segment straight to the final artifact: the
 			// source is already canonical (resolver-verified conformance),
 			// so no re-encode is needed.
@@ -241,7 +248,7 @@ func (p *Pipeline) DownloadAndCutYouTubeVideo(ctx context.Context, req YouTubeCu
 			// through a temp copy). The source interval is exact; encoder
 			// selection is delegated to clipProcess (central VideoConfig
 			// policy).
-			cutErr = p.clipProcess.CutAndNormalize(ctx, req.PreDownloadedPath, outputPath, startStr, endStr, canonicalYouTubeCutOptions(req.KeepAudio))
+			cutErr = p.clipProcess.CutAndNormalize(ctx, req.PreDownloadedPath, outputPath, startStr, endStr, canonicalYouTubeCutOptions(req.KeepAudio, req.Copyright))
 		}
 
 		status := "success"
@@ -311,7 +318,7 @@ func (p *Pipeline) DownloadAndCutYouTubeVideo(ctx context.Context, req YouTubeCu
 		// download path is the fallback when section staging is
 		// unavailable; the segment is always normalized here.)
 		renderTimer := time.Now()
-		normalizeErr := p.clipProcess.CutAndNormalize(ctx, rawFile, outputPath, p.formatTime(cutStart), p.formatTime(cutEnd), canonicalYouTubeCutOptions(req.KeepAudio))
+		normalizeErr := p.clipProcess.CutAndNormalize(ctx, rawFile, outputPath, p.formatTime(cutStart), p.formatTime(cutEnd), canonicalYouTubeCutOptions(req.KeepAudio, req.Copyright))
 
 		status := "success"
 		if normalizeErr != nil {

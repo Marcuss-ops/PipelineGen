@@ -98,7 +98,7 @@ Conseguenze per ticket:
   manca una run con `optional`/`none`.
 - **fuori wave, misurato qui**: 36/73 segmenti ancora ri-encodati per il
   profilo decoder (`encode_ms` 206.134) — è il ticket
-  [05 dell'audit Lean](../audit-lean-20261207/05-avcc-profilo-canonico-unico.md),
+  [05 dell'audit Lean](../audit-lean-20261207/archive/05-avcc-profilo-canonico-unico.md),
   che resta aperto con questa misura.
 
 ## Ordine consigliato

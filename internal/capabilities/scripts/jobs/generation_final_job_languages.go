@@ -280,7 +280,7 @@ func finalJobLanguageRequest(parent scriptgen.GenerateRequest, language string) 
 	if baseFolder == "" {
 		baseFolder = strings.TrimSpace(child.OutputName)
 	}
-	if baseFolder != "" {
+	if baseFolder != "" && !child.Render.DriveRootOnly {
 		child.Render.DriveSubfolderName = baseFolder + "-" + language
 	}
 	return child

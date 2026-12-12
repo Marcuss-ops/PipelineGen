@@ -1,0 +1,138 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "04-belen-it",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "04-belen-it",
+      "project": "semantic-multilingual-benchmark",
+      "title": "Belén Rodríguez e Stefano De Martino",
+      "language": "it",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Belén Rodríguez e Stefano De Martino",
+        "source_text": "Belén Rodríguez e Stefano De Martino si incontrarono nell’ambiente di Amici nel 2012. Il programma televisivo era un punto d’incontro per artisti, ballerini e professionisti dello spettacolo. La loro relazione attirò rapidamente l’attenzione della stampa italiana.\n\nNel 2013 Belén e Stefano si sposarono. Il matrimonio ebbe grande risonanza nelle cronache di spettacolo. Le fotografie della cerimonia raccontano una fase della loro storia personale, mentre entrambi continuavano a sviluppare le proprie carriere professionali.\n\nLa carriera di Stefano si è sviluppata anche attraverso la conduzione televisiva. Domenica In e Amici sono tra i programmi che appartengono al panorama dello spettacolo italiano. L’ambiente di Amici era stato un elemento importante dei suoi primi anni di notorietà.\n\nIl racconto ritorna su Belén e sulle sue esperienze televisive. La carriera di Rodríguez ha attraversato programmi, apparizioni pubbliche e momenti di grande attenzione mediatica. Negli anni il pubblico ha seguito le evoluzioni di quella storia personale e professionale."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 152,
+        "min_words": 152,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Belén Rodríguez e Stefano De Martino",
+            "source_text": "Belén Rodríguez e Stefano De Martino si incontrarono nell’ambiente di Amici nel 2012. Il programma televisivo era un punto d’incontro per artisti, ballerini e professionisti dello spettacolo. La loro relazione attirò rapidamente l’attenzione della stampa italiana.",
+            "target_words": 36,
+            "min_words": 36,
+            "max_words": 36
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Belén Rodríguez e Stefano De Martino",
+            "source_text": "Nel 2013 Belén e Stefano si sposarono. Il matrimonio ebbe grande risonanza nelle cronache di spettacolo. Le fotografie della cerimonia raccontano una fase della loro storia personale, mentre entrambi continuavano a sviluppare le proprie carriere professionali.",
+            "target_words": 36,
+            "min_words": 36,
+            "max_words": 36
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Belén Rodríguez e Stefano De Martino",
+            "source_text": "La carriera di Stefano si è sviluppata anche attraverso la conduzione televisiva. Domenica In e Amici sono tra i programmi che appartengono al panorama dello spettacolo italiano. L’ambiente di Amici era stato un elemento importante dei suoi primi anni di notorietà.",
+            "target_words": 41,
+            "min_words": 41,
+            "max_words": 41
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Belén Rodríguez e Stefano De Martino",
+            "source_text": "Il racconto ritorna su Belén e sulle sue esperienze televisive. La carriera di Rodríguez ha attraversato programmi, apparizioni pubbliche e momenti di grande attenzione mediatica. Negli anni il pubblico ha seguito le evoluzioni di quella storia personale e professionale.",
+            "target_words": 39,
+            "min_words": 39,
+            "max_words": 39
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 3,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 5,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

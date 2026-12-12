@@ -1,0 +1,21 @@
+{
+  "case_id": "12-interest-en",
+  "language": "en",
+  "scene_count": 4,
+  "total_words": {
+    "min": 154,
+    "max": 700
+  },
+  "persons": [],
+  "aliases": {},
+  "expect_no_person": true,
+  "other_entities": {},
+  "dates": [],
+  "numbers": [
+    "5 percent"
+  ],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": []
+  }
+}
