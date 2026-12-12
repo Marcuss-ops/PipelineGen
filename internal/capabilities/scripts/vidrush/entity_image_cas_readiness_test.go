@@ -38,10 +38,19 @@ func TestInternetImageCandidateReady_AcceptsCASOnlyLocation(t *testing.T) {
 	require.True(t, internetImageCandidateReady(candidate, false))
 	require.True(t, readyVidRushCandidate(candidate))
 
+	// The catalog also serves jobs that only ever saw the Drive copy: the
+	// content address plus the Drive locator are the durable location, so the
+	// hit is ready without a local download. Requiring local bytes here was the
+	// reason a Drive-only catalog hit re-acquired every image (ticket 08).
 	driveOnly := candidate
 	driveOnly.LocalPath = ""
 	driveOnly.DriveLink = "https://drive.example/file"
-	require.False(t, internetImageCandidateReady(driveOnly, false))
+	require.True(t, internetImageCandidateReady(driveOnly, false))
+
+	// Without either location the bytes are unproven: stay fail-closed.
+	nowhere := candidate
+	nowhere.LocalPath = ""
+	require.False(t, internetImageCandidateReady(nowhere, false))
 }
 
 // TestInternetImageCandidateReady_StillRequiresADurableLocation keeps the

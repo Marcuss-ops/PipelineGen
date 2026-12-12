@@ -95,29 +95,33 @@ func implicitBackgroundPreflightReport(t *testing.T, reader BackgroundAvailabili
 // reported, so a green run does not hide it.
 func TestPreflightFallsBackWhenImplicitPlateUnavailable(t *testing.T) {
 	policy := mediaregistry.DefaultEditingAssetsPolicy()
-	_, err := policy.SelectBackground("")
-	if err != nil {
-		t.Fatal(err)
+	// The fallback must walk the same deterministic rotation the selector uses,
+	// so the neighbour is read from the selection order and not from the pool
+	// order: a pool-order neighbour made this test unsatisfiable.
+	// Refusing every plate is the way to read the whole rotation back: the
+	// skipped list is the selection order.
+	_, rotation, err := policy.SelectAvailableBackground("", "", func(string) bool { return false })
+	if !errors.Is(err, mediaregistry.ErrNoAvailableBackground) {
+		t.Fatalf("rotation: %v", err)
 	}
-	preferred, err := policy.SelectBackground("")
-	if err != nil {
-		t.Fatal(err)
+	if len(rotation) < 2 {
+		t.Fatalf("rotation too short to fall back: %v", rotation)
 	}
-	next := ""
-	for _, id := range policy.Backgrounds.Pool {
-		if id != preferred.ID {
-			next = id
-			break
-		}
+	preferred, skipped := rotation[0], rotation[1]
+	if skipped == preferred {
+		t.Fatalf("rotation repeats the preferred plate: %v", rotation)
 	}
-	reader := &backgroundAvailabilitySet{available: map[string]bool{next: true}}
+	reader := &backgroundAvailabilitySet{available: map[string]bool{skipped: true}}
 
 	report, _ := implicitBackgroundPreflightReport(t, reader)
 	if len(report.Errors) != 0 {
 		t.Fatalf("implicit unavailable plate produced errors: %v", report.Errors)
 	}
-	if report.BackgroundResolved == next {
-		t.Fatalf("resolved %q, want the rotation plate, not the only available one", next)
+	if report.BackgroundResolved != skipped {
+		t.Fatalf("resolved %q, want the rotation neighbour %q", report.BackgroundResolved, skipped)
+	}
+	if report.BackgroundFallbackFrom != preferred {
+		t.Fatalf("fallback from %q, want %q", report.BackgroundFallbackFrom, preferred)
 	}
 	if report.BackgroundFallbackFrom == "" {
 		t.Fatalf("fallback not recorded: resolved=%q warnings=%v", report.BackgroundResolved, report.Warnings)

@@ -418,20 +418,36 @@ func internetImageCandidateReady(candidate scriptpkg.SegmentAssetCandidate, allo
 		return (strings.TrimSpace(candidate.SourceURL) != "" || strings.TrimSpace(candidate.PreviewURL) != "") &&
 			strings.EqualFold(strings.TrimSpace(candidate.SemanticStatus), "accepted")
 	}
+	// Durability is satisfied by EITHER a Drive copy, addressed by the canonical
+	// content address the catalog joins on, OR local CAS bytes verified against
+	// that same address. Requiring the local copy alone dropped every Drive-only
+	// catalog image out of the ready set, which is exactly the reuse path the
+	// entity-image catalog exists for (ticket 08: zero re-download).
 	durable := strings.EqualFold(candidate.PersistenceStatus, scriptpkg.VidRushStatusPersisted) &&
 		vidRushIndexReady(candidate.IndexStatus) &&
-		hasVerifiedLocalImageBytes(candidate)
+		hasVerifiedImageLocation(candidate)
 	if durable {
 		return true
 	}
 	// Older lanes can record a usable Drive copy with a non-canonical index
 	// status (for example "queued"). The lifecycle predicate remains the
 	// authority; the fallback only accepts a candidate that already proves it
-	// is ready for binding and has both a content address and a durable
-	// CAS location with the exact recorded bytes. A Drive link alone is only a
-	// source for re-acquisition; a remote URL can change without its catalog
-	// content address changing.
-	return candidate.ReadyForBinding() && hasVerifiedLocalImageBytes(candidate)
+	// is ready for binding and has a durable location. Neither a Drive link nor
+	// a remote URL alone proves bytes: the content address must be recorded, and
+	// a local path must hash to it.
+	return candidate.ReadyForBinding() && hasVerifiedImageLocation(candidate)
+}
+
+func hasVerifiedImageLocation(candidate scriptpkg.SegmentAssetCandidate) bool {
+	if strings.TrimSpace(candidate.ContentSHA256) == "" {
+		return false
+	}
+	// A Drive copy is the durable location when the catalog holds its content
+	// address; the bytes are fetched from there on the materialization step.
+	if strings.TrimSpace(candidate.DriveLink) != "" {
+		return true
+	}
+	return hasVerifiedLocalImageBytes(candidate)
 }
 
 func hasVerifiedLocalImageBytes(candidate scriptpkg.SegmentAssetCandidate) bool {
