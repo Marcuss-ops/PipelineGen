@@ -776,6 +776,7 @@ func (r *preflightReport) recordBackgroundFallback(from, to string) {
 	}
 	r.BackgroundFallbackFrom = from
 }
+
 // reported as unverified, never as a green contract.
 func (h *HandlerGenerate) collectPreflightAssets(ctx context.Context, reqs []scriptpkg.ClipRequirement, report *preflightReport) {
 	switch {
