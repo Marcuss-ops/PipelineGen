@@ -1,8 +1,6 @@
 package overlayplan
 
 import (
-	"crypto/sha256"
-	"encoding/binary"
 	"sort"
 	"strconv"
 	"strings"
@@ -11,9 +9,24 @@ import (
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 const numericCardMinimumHoldUS int64 = 1_800_000
+
+// seedIndex maps a seed to a stable index in [0,n) through the digest SSOT.
+// It reads the same first eight bytes the previous crypto/sha256 call did, so
+// the selected candidate is byte-identical for every recorded seed.
+func seedIndex(seed string, n int) int {
+	if n <= 0 {
+		return 0
+	}
+	value, err := strconv.ParseUint(digest.SHA256Bytes([]byte(seed))[:16], 16, 64)
+	if err != nil {
+		return 0
+	}
+	return int(value % uint64(n))
+}
 
 func normalizePhraseMotionFamilies(plan *capmodel.OverlayPlan) {
 	if plan == nil {
@@ -55,9 +68,7 @@ func longPhraseMotionForText(runSeed, itemID, text, current string, longMotions 
 		return current
 	}
 	seed := strings.TrimSpace(runSeed) + "\x00" + strings.TrimSpace(itemID)
-	digest := sha256.Sum256([]byte(seed))
-	index := int(binary.BigEndian.Uint64(digest[:8]) % uint64(len(longMotions)))
-	return longMotions[index]
+	return longMotions[seedIndex(seed, len(longMotions))]
 }
 
 func classifyYearCards(plan *capmodel.OverlayPlan) {
@@ -101,9 +112,7 @@ func dateMotionForYearCard(runSeed, itemID, current string) string {
 		}
 	}
 	seed := strings.TrimSpace(runSeed) + "\x00" + strings.TrimSpace(itemID) + "\x00" + strings.TrimSpace(current)
-	digest := sha256.Sum256([]byte(seed))
-	index := int(binary.BigEndian.Uint64(digest[:8]) % uint64(len(candidates)))
-	return candidates[index]
+	return candidates[seedIndex(seed, len(candidates))]
 }
 
 func enforceNumericCardDurationFloor(plan *capmodel.OverlayPlan, resolved []contract.ResolvedScene) {

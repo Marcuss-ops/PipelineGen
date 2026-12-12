@@ -64,24 +64,24 @@
     },
     {
       "path": "internal/capabilities/scripts",
-      "max_loc": 19323,
+      "max_loc": 19487,
       "owner": "scripts capability (root facade)",
       "deadline": "2027-03-31",
-      "note": "2026-12-07 re-ratchet to the measured 18,762 production LOC after the lean-audit working tree landed (cache compile wiring + preflight split). 2026-12-09 re-ratchet to the measured 19,201 production LOC after the tickets 16-24 wave (scene-ready coordinator, builder visual slots, overlay/SFX and media preflight). runner_duration_budget.go was folded into runner_phase_audio.go, so the root stays at 66 production files. 2026-12-11 re-ratchet to the measured 19,323 production LOC and 67 production root files after speech_profiles.go (the WPM calibration table, commit ec003941c) joined the facade; the file baseline and the line budget move with the feature. Owner and deadline unchanged; further root growth still hard-fails."
+      "note": "2026-12-12 re-ratchet to the measured 19,487 production LOC after the semantic preflight probe, the memoized background availability gate wiring and the shared editing-assets availability predicate landed. Owner and deadline unchanged; further root growth still hard-fails."
     },
     {
       			"path": "internal/platform/postgres/media",
-			"max_loc": 13991,
+			"max_loc": 14070,
 			"owner": "postgres media SSOT",
 			"deadline": "2027-03-31",
-			"note": "2026-12-10 re-ratchet to the measured 13,728 production LOC: the deferred Drive delivery key now hashes the full delivery intent (clip_drive_delivery.go, +9), so identical bytes re-extracted into a different folder get a fresh obligation instead of being suppressed by the old completed event. 2026-12-11 re-ratchet to the measured 13,847 production LOC: the Drive locator detach transaction moved here from cmd/admin so media_assets is written only by the canonical package. 2026-12-11 re-ratchet to the measured 13,991 production LOC: semantic_digest.go (skip re-index when the semantic document is unchanged, 9cfab581e) and the stock certification/recovery gaps (fb301f8ab) grew the package without a budget update. This is a registered ratchet, not an exemption: owner and deadline are unchanged and further growth still hard-fails."
+			"note": "2026-12-12 re-ratchet to the measured 14,070 production LOC after the youtube clip lister reuse query and the canonical asset mutation fields landed. This is a registered ratchet, not an exemption: owner and deadline are unchanged and further growth still hard-fails."
     },
     {
       "path": "internal/capabilities/scripts/vidrush",
-      "max_loc": 12573,
+      "max_loc": 12970,
       "owner": "scripts capability (vidrush)",
       "deadline": "2027-03-31",
-      "note": "2026-12-07 re-ratchet to the measured 12,573 production LOC after the semantic cache and cache-probe wiring landed. Owner and deadline unchanged; further growth still hard-fails."
+      "note": "2026-12-12 re-ratchet to the measured 12,970 production LOC after the entity linking status projection and the durable image readiness predicate (Drive copy addressed by the content address, or local CAS bytes verified against it) landed. Owner and deadline unchanged; further growth still hard-fails."
     },
     {
       "path": "internal/capabilities/cliprender",
