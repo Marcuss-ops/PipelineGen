@@ -265,3 +265,13 @@ func TestAudioAssetSourceAdapter_UnwiredRegistryFailsClosed(t *testing.T) {
 	require.Error(t, err)
 	require.Contains(t, err.Error(), "registry not wired")
 }
+
+func TestProbeFirstAudioStreamDurationUSConvertsSecondsToMicroseconds(t *testing.T) {
+	probe := filepath.Join(t.TempDir(), "ffprobe")
+	require.NoError(t, os.WriteFile(probe, []byte("#!/bin/sh\nprintf '15.022\\n'\n"), 0o700))
+	t.Setenv("FFPROBE_PATH", probe)
+
+	durationUS, err := probeFirstAudioStreamDurationUS(context.Background(), "/tmp/intro.mp4")
+	require.NoError(t, err)
+	require.Equal(t, int64(15_022_000), durationUS)
+}
