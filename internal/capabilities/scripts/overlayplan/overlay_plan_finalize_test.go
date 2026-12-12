@@ -3,11 +3,40 @@ package overlayplan
 import (
 	"testing"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/animreg"
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
+
+func TestClassifyYearCardsUsesDateMotion(t *testing.T) {
+	plan := &capmodel.OverlayPlan{
+		MotionSeed: "belen-canary-20261212",
+		Items: []capmodel.OverlayItem{{
+			ID: "metric-didone-column-rise__2023__date_number__01", Kind: "number",
+			TemplateID: metricStatCardTemplate, Text: "2023", MotionID: "metric_didone_column_rise",
+		}},
+	}
+
+	classifyYearCards(plan)
+	item := plan.Items[0]
+	if item.TemplateID != timelineDateCardTemplate {
+		t.Fatalf("year template = %q, want %q", item.TemplateID, timelineDateCardTemplate)
+	}
+	if item.MotionID == "metric_didone_column_rise" || !animreg.AnimationSelectable(item.MotionID, "entity.date") {
+		t.Fatalf("year motion = %q, want a selectable date motion", item.MotionID)
+	}
+
+	second := &capmodel.OverlayPlan{
+		MotionSeed: plan.MotionSeed,
+		Items:      []capmodel.OverlayItem{{ID: plan.Items[0].ID, Kind: "number", TemplateID: metricStatCardTemplate, Text: "2023", MotionID: "metric_didone_column_rise"}},
+	}
+	classifyYearCards(second)
+	if got := second.Items[0].MotionID; got != item.MotionID {
+		t.Fatalf("same run produced date motions %q and %q", item.MotionID, got)
+	}
+}
 
 func TestEditorialGateConfigExcludesFixedMediaFromSceneDensityFloor(t *testing.T) {
 	result := &contract.GenerateResult{Scenes: []contract.Scene{
