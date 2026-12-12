@@ -1,0 +1,151 @@
+{
+  "schema": "rossella_izzo_entity_images.v1",
+  "entity": {
+    "canonical_entity_id": "person:rossella-izzo",
+    "canonical_name": "Rossella Izzo"
+  },
+  "review": {
+    "reviewer": "operator",
+    "date": "2026-12-12",
+    "method": "manual visual identity review on contact sheet and full-size files",
+    "rights": "press/editorial images; verify or license before publication; Alamy comps excluded"
+  },
+  "images": [
+    {
+      "asset_id": "0363c2f29389e3b16369cab0b02fec50f55c07aafaae34aa5de5b51d1e17c573",
+      "local_file": "rossella-izzo-0363c2f29389.jpg",
+      "source_url": "https://staticr1.blastingcdncf.com/media/photogallery/2026/12/9/660x290/b_1200x675x95/e-morta-rossella-izzo-voce-di-meryl-streep-e-regista-di-grandi-c-creative-commons_3418411.jpg",
+      "drive_link": "https://drive.google.com/file/d/1c7RJ-0uqm5HWnLNG_X89xdJA4IoWEE2r/view?usp=drivesdk",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "asset_id": "070fbb5bcd03ace6d26cfd086235bb1698549beb33525ff3c31593842a522a1d",
+      "local_file": "rossella-izzo-070fbb5bcd03.webp",
+      "source_url": "https://www.cettinella.com/wp-content/uploads/2026/12/addio-a-rossella-izzo.webp",
+      "drive_link": "https://drive.google.com/file/d/1X6xIFKar0P_uwvPVgH3cCHfTRb7bReLk/view?usp=drivesdk",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "asset_id": "0e164de9c483f8d638001eff2c8595db9dfea41f44cba67e64f3a9530a4e6015",
+      "local_file": "rossella-izzo-0e164de9c483.png",
+      "source_url": "https://www.cinefily.com/wp-content/uploads/2026/12/Rossella-Izzo-copia.png",
+      "drive_link": "https://drive.google.com/file/d/1Upazx5k7UBZAadp00Iq2f87zvryy_GvW/view?usp=drivesdk",
+      "width": 1280,
+      "height": 721
+    },
+    {
+      "asset_id": "20ee4aa830eb44e10900a70ba1981dc6f0ea112478d2c48de6f664e41ca5e1f6",
+      "local_file": "rossella-izzo-20ee4aa830eb.jpg",
+      "source_url": "https://cinemaserietv.it/wp-content/uploads/2026/12/rossella-izzo-malattia.jpg",
+      "drive_link": "https://drive.google.com/file/d/1TV6furAqrBmeJBTUj_iHzLUy4qnpCpS9/view?usp=drivesdk",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "asset_id": "30b7363a739b36ded7ed31cd9a4f3ce237c9af9b03b45f3e6940850f65456b19",
+      "local_file": "rossella-izzo-30b7363a739b.webp",
+      "source_url": "https://www.ilsussidiario.net/wp-content/uploads/2026/12/10/rossella_izzo_SCREENSHOT_2026-1200x675.jpg.webp",
+      "drive_link": "https://drive.google.com/file/d/1sUci-tZMM1asGBJtAo4HAwyxKwWi3KSI/view?usp=drivesdk",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "asset_id": "4fbb99cbe631801395322cc33304366ad00c424c9b4a60e5f9a517d3d5e6ce39",
+      "local_file": "rossella-izzo-4fbb99cbe631.jpg",
+      "source_url": "https://www.ilsussidiario.net/wp-content/uploads/2026/12/10/rossella_izzo_SCREENSHOT_2026-1.jpg",
+      "drive_link": "https://drive.google.com/file/d/17ObTzBZbxroI6QS0OBTQcj2_e6QUAgvC/view?usp=drivesdk",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "asset_id": "83f6ba59eeeae89c2d153a635150ff5ecd8db2fd0d45603bf64ee4f4c870fc9c",
+      "local_file": "rossella-izzo-83f6ba59eeea.jpg",
+      "source_url": "https://tg24.sky.it/assets/images/610955b8a9cbdd12db2dffc8b2eb56c298d2f86f/skytg24/it/spettacolo/cinema/2026/12/10/rossella-izzo-voce/rossella-izzo-ipa10.jpg?im=Resize,width=1218",
+      "drive_link": "https://drive.google.com/file/d/1eUQud85qiNm0U3NdUoqyjpdSKeouLO2j/view?usp=drivesdk",
+      "width": 1218,
+      "height": 762
+    },
+    {
+      "asset_id": "93d8062706ee6272232c114845e624179be4876533ba1404f41b770d9e3cbe39",
+      "local_file": "rossella-izzo-93d8062706ee.jpg",
+      "source_url": "https://ilarge.lisimg.com/image/23000828/1118full-rossella-izzo.jpg",
+      "drive_link": "https://drive.google.com/file/d/1bMJQW6W5yT8kvgIQ2I8COhHKoxPRwF-x/view?usp=drivesdk",
+      "width": 1118,
+      "height": 651
+    },
+    {
+      "asset_id": "9cba04a2d6deba114457dd9d06de0ec82cd5da690ebccf7658ff913387696c76",
+      "local_file": "rossella-izzo-9cba04a2d6de.jpg",
+      "source_url": "https://cinemaserietv.it/wp-content/uploads/2026/12/rossella-izzo.jpg",
+      "drive_link": "https://drive.google.com/file/d/1C_bpNuioiEwazPKi0484v0v-Uaxro8zb/view?usp=drivesdk",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "asset_id": "afce0b899fd1acd538bfa5b07283c8bbf48fa373fa99d2ea6c7840eabd4ec31c",
+      "local_file": "rossella-izzo-afce0b899fd1.png",
+      "source_url": "https://www.bigodino.it/wp-content/uploads/2026/12/rossella-izzo-morta-73-anni-doppiaggio-italiano-cover-1200x627.png",
+      "drive_link": "https://drive.google.com/file/d/1e0bNX8MlOvFm9g150C0IeqLYqlviVic9/view?usp=drivesdk",
+      "width": 1200,
+      "height": 627
+    },
+    {
+      "asset_id": "c36c85e0a31c0effc11e8aa32aba1f22b3c96275ad280a225200596fcef6d4ab",
+      "local_file": "rossella-izzo-c36c85e0a31c.jpg",
+      "source_url": "https://www.starbene.it/content/uploads/2026/12/rossella-izzo.jpg",
+      "drive_link": "https://drive.google.com/file/d/1S4wpgWGFzGwpl7-ahhgK8fKaImbeZdN1/view?usp=drivesdk",
+      "width": 1200,
+      "height": 680
+    },
+    {
+      "asset_id": "c42e60d716ca433af5b34e3d10e57e241e16d18ce443801e7cd9f96c1fd1d290",
+      "local_file": "rossella-izzo-c42e60d716ca.jpg",
+      "source_url": "https://staticfanpage.akamaized.net/wp-content/uploads/sites/25/2026/12/rossella-izzo-morta.jpg",
+      "drive_link": "https://drive.google.com/file/d/13I9nnVsjDq10RFjz_lbs1xqwKk9BzuKR/view?usp=drivesdk",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "asset_id": "cd21be31f9b977428f02a3c5330db035f2ba3cc8738f70416c54e9732efd3604",
+      "local_file": "rossella-izzo-cd21be31f9b9.jpg",
+      "source_url": "https://images2-wpo.rcsobjects.it/3JbWN76ih0zBQl5WNfSxiiUqKgU=/smart/www.oggi.it/assets/uploads/202612/ccc532d701ecd2c9bba4359ba884db6b.jpg",
+      "drive_link": "https://drive.google.com/file/d/165bj1Wm_cZzE4MozL9uSyZoBBZQcNHSq/view?usp=drivesdk",
+      "width": 1920,
+      "height": 960
+    },
+    {
+      "asset_id": "dd7064927231041815f1b211d366e11a29fdc67f4c784f9093c2db4a6ba8ef76",
+      "local_file": "rossella-izzo-dd7064927231.jpg",
+      "source_url": "https://i.ytimg.com/vi/MDYb9SCyZtA/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGHIgVShBMA8=&rs=AOn4CLDwQYN64YPvVytBLS96rEaL0Acy0Q",
+      "drive_link": "https://drive.google.com/file/d/1ykm1P6MMI0UwQLilCOetxoaIzOWyqfgH/view?usp=drivesdk",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "asset_id": "f4089d89d25ca86fa86ef49fa717bf6c249609ba956067d19ed772358acd425c",
+      "local_file": "rossella-izzo-f4089d89d25c.jpg",
+      "source_url": "https://media-assets.vanityfair.it/photos/6b1a698e08a9204810cbfdb4/master/w_1600%2Cc_limit/2265076532",
+      "drive_link": "https://drive.google.com/file/d/12_EdYYk_mZ3NPZy_q-NF_kYnnCSrZIEK/view?usp=drivesdk",
+      "width": 1600,
+      "height": 2400
+    },
+    {
+      "asset_id": "fa4afcfeaf075d38d152b461310d677bc5c063cd09221bbc1c56fc64aee6ad93",
+      "local_file": "rossella-izzo-fa4afcfeaf07.jpeg",
+      "source_url": "https://dilei.it/wp-content/uploads/sites/3/2026/12/rossella-izzo-2.jpeg",
+      "drive_link": "https://drive.google.com/file/d/1u7tejhuZhoLlMWI3Fdf9KTMgOOF3QLoz/view?usp=drivesdk",
+      "width": 1217,
+      "height": 694
+    },
+    {
+      "asset_id": "fc3a5d83a61ffddbbad74b7301616b128d1edd39723b8ea0333674b1e5ed12e5",
+      "local_file": "rossella-izzo-fc3a5d83a61f.jpg",
+      "source_url": "https://www.ildigitale.it/app/uploads/2026/12/rossella-izzo.jpg",
+      "drive_link": "https://drive.google.com/file/d/1AQHs2M2FS3TGA5BW7en9RejEBQ2OaNvT/view?usp=drivesdk",
+      "width": 1200,
+      "height": 630
+    }
+  ]
+}
