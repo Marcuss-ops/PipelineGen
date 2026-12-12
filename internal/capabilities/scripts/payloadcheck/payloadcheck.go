@@ -83,7 +83,10 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		out = append(out, subtitleFontErrors(item, ref)...)
 		out = append(out, mediaModeImageErrors(item, ref)...)
 		// Static entity-image contradictions must fail at SUBMIT, not after
-		// LLM/TTS (ticket belen-stefano-postmortem/08).
+		// LLM/TTS (ticket belen-stefano-postmortem/08). Coherence findings are
+		// independent of `required`: required controls the missing-image
+		// verdict, not whether the payload contradicts itself.
+		out = append(out, entityImageSurfaceErrors(item, ref)...)
 		out = append(out, requiredEntityImageSurfaceErrors(item, ref)...)
 	}
 	// The builder's clip-only fallback requires an artifact this payload never

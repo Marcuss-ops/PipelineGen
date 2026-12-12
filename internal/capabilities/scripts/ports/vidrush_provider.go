@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"time"
 
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -91,6 +92,16 @@ type VidRushAssetProvider interface {
 // VerifiedArtifact -> Drive -> SQLite/media_assets -> outbox -> pgvector path.
 type VidRushArtifactFinalizer interface {
 	Finalize(context.Context, VerifiedArtifact) (scriptpkg.SegmentAssetCandidate, error)
+}
+
+// VidRushDriveLinkWaiter is an optional extension of the finalizer for
+// deployments that enqueue Google Drive publication asynchronously. The
+// finalizer returns as soon as the durable archive intent is committed, so an
+// explicit upload_to_drive contract must observe the projection before the
+// candidate is accepted. A finalizer that publishes synchronously does not
+// need to implement it.
+type VidRushDriveLinkWaiter interface {
+	AwaitDriveLink(context.Context, string, time.Duration) (string, error)
 }
 
 // VidRushCachePort is the durable L2 cache for provider discovery and

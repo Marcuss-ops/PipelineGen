@@ -17,6 +17,30 @@ import (
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
+// entityImageSurfaceErrors covers coherence findings that are visible in the
+// payload and do not depend on the strict `required` mode. `required` decides
+// whether the job fails when an image is missing; it does not decide whether
+// the payload itself is coherent.
+func entityImageSurfaceErrors(item *scriptpkg.GenerationItemV2, ref string) []string {
+	if item == nil {
+		return nil
+	}
+	extraction := item.MediaPlan.Extraction
+	entity := extraction.EntityImages
+	if !entity.Enabled && !extraction.EntityImageSurfaceEnabled() {
+		return nil
+	}
+	toggle, ok := item.OverlayCategories[scriptpkg.OverlayCategoryImages]
+	if !ok || toggle != scriptpkg.ToggleDisabled {
+		return nil
+	}
+	code := "ENTITY_IMAGES_WITH_IMAGES_DISABLED"
+	if entity.Required {
+		code = "REQUIRED_ENTITY_IMAGES_WITHOUT_OVERLAY"
+	}
+	return []string{fmt.Sprintf("%s: %s: entity images are requested but overlay_categories.images=disabled; enable the images category or disable entity_images", ref, code)}
+}
+
 func requiredEntityImageSurfaceErrors(item *scriptpkg.GenerationItemV2, ref string) []string {
 	if item == nil {
 		return nil
@@ -31,9 +55,6 @@ func requiredEntityImageSurfaceErrors(item *scriptpkg.GenerationItemV2, ref stri
 	}
 	if strings.EqualFold(strings.TrimSpace(item.MediaPlan.Extraction.ImageSearchMode), media.ImageSearchModeDisabled) {
 		out = append(out, fmt.Sprintf("%s: REQUIRED_ENTITY_IMAGES_WITHOUT_SEARCH: entity_images.required=true but image_search_mode=disabled", ref))
-	}
-	if toggle, ok := item.OverlayCategories[scriptpkg.OverlayCategoryImages]; ok && toggle == scriptpkg.ToggleDisabled {
-		out = append(out, fmt.Sprintf("%s: REQUIRED_ENTITY_IMAGES_WITHOUT_OVERLAY: entity_images.required=true but overlay_categories.images=disabled", ref))
 	}
 	// stock_only owns the scene visual. Required entity portraits need an
 	// explicit entity lane: either the catalog is uploaded through the Drive

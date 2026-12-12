@@ -29,22 +29,33 @@ func casOnlyImage() scriptpkg.SegmentAssetCandidate {
 }
 
 // TestInternetImageCandidateReady_AcceptsCASOnlyLocation locks the CAS-first
-// half of Ticket 01: a persisted image with a content address and a local CAS
-// path is ready for binding even though it was never uploaded to Drive.
+// half of Ticket 01: a persisted image with a content address and matching
+// local CAS bytes is ready for binding even though it was never uploaded to Drive.
 func TestInternetImageCandidateReady_AcceptsCASOnlyLocation(t *testing.T) {
-	require.True(t, internetImageCandidateReady(casOnlyImage(), false))
-	require.True(t, readyVidRushCandidate(casOnlyImage()))
+	path, sha := writeCASFixture(t)
+	candidate := casOnlyImage()
+	candidate.LocalPath, candidate.ContentSHA256 = path, sha
+	require.True(t, internetImageCandidateReady(candidate, false))
+	require.True(t, readyVidRushCandidate(candidate))
+
+	driveOnly := candidate
+	driveOnly.LocalPath = ""
+	driveOnly.DriveLink = "https://drive.example/file"
+	require.False(t, internetImageCandidateReady(driveOnly, false))
 }
 
 // TestInternetImageCandidateReady_StillRequiresADurableLocation keeps the
 // fail-closed half: neither a Drive copy nor the CAS object means the bytes
-// have no home, so the candidate is not bindable.
+// have no verified local bytes, so the candidate is not bindable.
 func TestInternetImageCandidateReady_StillRequiresADurableLocation(t *testing.T) {
+	path, sha := writeCASFixture(t)
 	orphan := casOnlyImage()
+	orphan.LocalPath, orphan.ContentSHA256 = path, sha
 	orphan.LocalPath = ""
 	require.False(t, internetImageCandidateReady(orphan, false))
 
 	noAddress := casOnlyImage()
+	noAddress.LocalPath, noAddress.ContentSHA256 = path, sha
 	noAddress.ContentSHA256 = ""
 	require.False(t, internetImageCandidateReady(noAddress, false))
 }

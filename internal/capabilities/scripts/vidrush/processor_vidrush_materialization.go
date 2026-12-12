@@ -231,7 +231,7 @@ func (p *VidRushMaterializationProcessor) Process(ctx context.Context, plan *scr
 				if _, loaded := pools[identity.CanonicalEntityID]; loaded {
 					continue
 				}
-				pool, poolErr := entityImageCatalogCandidates(ctx, p.catalog, identity, entityImageCatalogPoolSize, p.contentStore)
+				pool, poolErr := entityImageCatalogCandidates(ctx, p.catalog, identity, entityImageCatalogPoolSize, p.contentStore, entityImagePolicy.MaxPerEntity)
 				if poolErr != nil {
 					return nil, fmt.Errorf("vidrush materialization: load per-scene entity image pool %s: %w", identity.CanonicalEntityID, poolErr)
 				}
@@ -246,7 +246,7 @@ func (p *VidRushMaterializationProcessor) Process(ctx context.Context, plan *scr
 			}
 		}
 	}
-	updatedSpecScene := projectEntityImageBindings(input.SpecScene, segments, entityImagePolicy)
+	updatedSpecScene := projectEntityImageBindingsForRun(input.SpecScene, segments, entityImagePolicy, plan.MotionSeed)
 	// Entity-image candidates have now been projected onto their owning
 	// annotations. A stock-bound scene may carry them during that projection,
 	// but they are not scene media and must not cross the certification

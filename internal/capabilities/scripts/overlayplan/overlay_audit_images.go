@@ -169,13 +169,27 @@ func buildOverlayAuditEntityImages(audit *contract.OverlayAudit, bundle *capabil
 	for _, key := range order {
 		entity := bestAuditImageEntity(groups[key])
 		info.Selected++
+		primary := isPrimaryEntityImagePromise(entity)
+		if primary {
+			info.Primary++
+		} else {
+			info.Optional++
+		}
 		reason := EntityImageOutcome(entity, verified)
 		info.Reasons[reason]++
 		if reason == EntityImageReasonBound {
 			info.Bound++
+			if primary {
+				info.PrimaryBound++
+			}
 			continue
 		}
 		info.Missing++
+		if primary {
+			info.PrimaryMissing++
+		} else {
+			info.OptionalMissing++
+		}
 		if len(info.MissingEntities) < maxAuditMissingEntities {
 			info.MissingEntities = append(info.MissingEntities, contract.OverlayAuditMissingImage{
 				EntityID:   entity.ID,
@@ -194,7 +208,70 @@ func buildOverlayAuditEntityImages(audit *contract.OverlayAudit, bundle *capabil
 		return left.SceneID < right.SceneID
 	})
 	info.Pipeline = buildOverlayAuditImagePipeline(audit)
+	info.SceneTraces = buildOverlayAuditSceneImageTraces(audit)
 	return info
+}
+
+// isPrimaryEntityImagePromise is the coverage class. A primary promise is a
+// selected linked person (person:/wd:) or a PERSON card the planner selected;
+// a selected work/org/place is optional and may degrade to text. The canonical
+// identity is the authority; NER's PERSON claim alone is not.
+func isPrimaryEntityImagePromise(entity contract.OverlayAuditEntity) bool {
+	if !entity.ImageRequired {
+		return false
+	}
+	id := strings.ToLower(strings.TrimSpace(entity.CanonicalEntityID))
+	if id != "" {
+		return strings.HasPrefix(id, "person:") || strings.HasPrefix(id, "wd:")
+	}
+	return strings.EqualFold(strings.TrimSpace(entity.Type), "PERSON")
+}
+
+// buildOverlayAuditSceneImageTraces explains, per scene, how many detected
+// identities were linked, planned and bound. It is a projection of the same
+// audit rows the gate uses, so the trace cannot disagree with the verdict.
+func buildOverlayAuditSceneImageTraces(audit *contract.OverlayAudit) []contract.OverlayAuditSceneImageTrace {
+	if audit == nil {
+		return nil
+	}
+	verified := make(map[string]bool, len(audit.DetectedEntities))
+	for _, entity := range audit.DetectedEntities {
+		if entity.HasVerifiedImage || strings.TrimSpace(entity.ImageSHA256) != "" {
+			verified[entity.ID] = true
+		}
+	}
+	byScene := make(map[string]*contract.OverlayAuditSceneImageTrace)
+	order := make([]string, 0)
+	for _, entity := range audit.DetectedEntities {
+		sceneID := strings.TrimSpace(entity.SceneID)
+		trace, ok := byScene[sceneID]
+		if !ok {
+			trace = &contract.OverlayAuditSceneImageTrace{SceneID: sceneID, Reasons: make(map[string]int)}
+			byScene[sceneID] = trace
+			order = append(order, sceneID)
+		}
+		trace.Detected++
+		if strings.TrimSpace(entity.CanonicalEntityID) != "" {
+			trace.Linked++
+		}
+		planned := strings.EqualFold(strings.TrimSpace(entity.ImageStatus), "planned")
+		if planned {
+			trace.Planned++
+		}
+		if entity.HasVerifiedImage || strings.TrimSpace(entity.ImageSHA256) != "" {
+			trace.Verified++
+		}
+		if planned && (entity.HasVerifiedImage || strings.TrimSpace(entity.ImageSHA256) != "") {
+			trace.Bound++
+		}
+		trace.Reasons[EntityImageOutcome(entity, verified)]++
+	}
+	sort.Strings(order)
+	out := make([]contract.OverlayAuditSceneImageTrace, 0, len(order))
+	for _, sceneID := range order {
+		out = append(out, *byScene[sceneID])
+	}
+	return out
 }
 
 // buildOverlayAuditImagePipeline projects the same selected-identity groups the
@@ -205,7 +282,17 @@ func buildOverlayAuditImagePipeline(audit *contract.OverlayAudit) *contract.Over
 	if audit == nil {
 		return nil
 	}
-	out := &contract.OverlayAuditImagePipeline{}
+	out := &contract.OverlayAuditImagePipeline{Detected: len(audit.DetectedEntities)}
+	for _, entity := range audit.DetectedEntities {
+		if strings.TrimSpace(entity.CanonicalEntityID) != "" {
+			out.Linked++
+		}
+	}
+	for _, item := range audit.PlannedOverlays {
+		if item.ImageCount > 0 {
+			out.Rendered++
+		}
+	}
 	seen := make(map[string]struct{}, len(audit.DetectedEntities))
 	for _, entity := range audit.DetectedEntities {
 		if !entityExpectsImage(entity) {
@@ -448,9 +535,33 @@ func EnforceEntityImageGate(audit *contract.OverlayAudit) error {
 		return nil
 	}
 	info := audit.EntityImages
+	if info.Selected == 0 {
+		return fmt.Errorf("%w: required=true but zero entity-image promises were selected; the payload asked for images but the plan has no eligible identity", ErrEntityImageGate)
+	}
+	coverage := info.Coverage
+	if coverage != nil {
+		if coverage.RequirePrimary && info.PrimaryMissing > 0 {
+			return fmt.Errorf("%w: %d of %d primary entity-image promises have no bound image; reasons: %s",
+				ErrEntityImageGate, info.PrimaryMissing, info.Primary, entityImageGateReasons(info))
+		}
+		if info.Missing > 0 && !coverage.AllowOptionalTextOnly {
+			return fmt.Errorf("%w: %d of %d entity-image promises have no bound image; reasons: %s",
+				ErrEntityImageGate, info.Missing, info.Selected, entityImageGateReasons(info))
+		}
+		if coverage.MinBound > 0 && info.Bound < coverage.MinBound {
+			return fmt.Errorf("%w: bound=%d below the requested min_bound=%d", ErrEntityImageGate, info.Bound, coverage.MinBound)
+		}
+		return nil
+	}
 	if info.Missing == 0 {
 		return nil
 	}
+	return fmt.Errorf("%w: %d of %d planned entity-image promises have no bound image (%s); reasons: %s",
+		ErrEntityImageGate, info.Missing, info.Selected,
+		strings.Join(entityImageGateNames(info), ", "), entityImageGateReasons(info))
+}
+
+func entityImageGateNames(info *contract.OverlayAuditEntityImages) []string {
 	names := make([]string, 0, 3)
 	for _, item := range info.MissingEntities {
 		if name := strings.TrimSpace(item.Entity); name != "" {
@@ -460,17 +571,19 @@ func EnforceEntityImageGate(audit *contract.OverlayAudit) error {
 			break
 		}
 	}
+	return names
+}
+
+func entityImageGateReasons(info *contract.OverlayAuditEntityImages) string {
 	reasons := make([]string, 0, len(info.Reasons))
 	for reason, count := range info.Reasons {
-		if reason == EntityImageReasonBound {
+		if reason == EntityImageReasonBound || count == 0 {
 			continue
 		}
 		reasons = append(reasons, fmt.Sprintf("%s=%d", reason, count))
 	}
 	sort.Strings(reasons)
-	return fmt.Errorf("%w: %d of %d planned entity-image promises have no bound image (%s); reasons: %s",
-		ErrEntityImageGate, info.Missing, info.Selected,
-		strings.Join(names, ", "), strings.Join(reasons, ", "))
+	return strings.Join(reasons, ", ")
 }
 
 // ── The plan's own entity-image bindings (merged from

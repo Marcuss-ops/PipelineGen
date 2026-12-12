@@ -17,6 +17,7 @@ import (
 	"time"
 
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -310,8 +311,13 @@ func TestFinalJobImageRequested_R20MinutiPayloadShape(t *testing.T) {
 		t.Fatal("an enabled entity-image extraction surface is an image request without a second overlay toggle")
 	}
 	zeroBudget.OverlayCategories[scriptpkg.OverlayCategoryImages] = scriptpkg.ToggleDisabled
+	// A contextual payload with no entity surface stays disarmed by the
+	// category toggle. The entity surface has its own test below: it is an
+	// independent contract and must not be silently disarmed.
+	zeroBudget.MediaPlan.Extraction.Include = nil
+	zeroBudget.MediaPlan.Extraction.EntityImages = media.EntityImagePolicy{}
 	if finalJobImageRequested(zeroBudget) {
-		t.Fatal("an explicit images=disabled category must not arm the preflight")
+		t.Fatal("an explicit images=disabled category must not arm a contextual-only preflight")
 	}
 	groupDisabled := req
 	groupDisabled.OverlayGroupLimits = map[string]int{overlayGroupImages: 0}
@@ -337,6 +343,8 @@ func TestFinalJobImageRequested_R20MinutiPayloadShape(t *testing.T) {
 		mute func(*GenerateRequest)
 	}{
 		{name: "images category disabled", mute: func(r *GenerateRequest) {
+			r.MediaPlan.Extraction.Include = nil
+			r.MediaPlan.Extraction.EntityImages = media.EntityImagePolicy{}
 			r.OverlayCategories = map[scriptpkg.OverlayCategory]scriptpkg.Toggle{
 				scriptpkg.OverlayCategoryImages: scriptpkg.ToggleDisabled,
 			}
@@ -369,6 +377,36 @@ func TestFinalJobImagePreflight_CoversEntityKindWithAssetRefs(t *testing.T) {
 	}
 	if err := finalJobImagePreflight([]capmodel.OverlayItem{item}, nil, false); err == nil {
 		t.Fatal("an entity card with an unverified asset reference must be validated regardless of its kind")
+	}
+}
+
+func TestFinalJobEntityImageGateUsesCoveragePolicy(t *testing.T) {
+	audit := &OverlayAudit{EntityImages: &OverlayAuditEntityImages{
+		Required: true,
+		Selected: 2, Bound: 1, Missing: 1,
+		Primary: 1, PrimaryBound: 1, Optional: 1, OptionalMissing: 1,
+		Coverage: &contract.OverlayAuditImageCoverage{
+			RequirePrimary: true, AllowOptionalTextOnly: true,
+		},
+	}}
+	if err := finalJobEntityImageGate(audit, true); err != nil {
+		t.Fatalf("optional degradation must pass the final-job gate: %v", err)
+	}
+	audit.EntityImages.PrimaryMissing = 1
+	audit.EntityImages.PrimaryBound = 0
+	if err := finalJobEntityImageGate(audit, true); err == nil {
+		t.Fatal("a missing primary promise must fail the final-job gate")
+	}
+}
+
+func TestFinalJobImageRequestedEntitySurfaceWinsOverDisabledCategory(t *testing.T) {
+	req := GenerateRequest{}
+	req.MediaPlan.Extraction.EntityImages = media.EntityImagePolicy{Enabled: true, EntityTypes: []string{"PERSON"}}
+	req.OverlayCategories = map[scriptpkg.OverlayCategory]scriptpkg.Toggle{
+		scriptpkg.OverlayCategoryImages: scriptpkg.ToggleDisabled,
+	}
+	if !finalJobImageRequested(req) {
+		t.Fatal("entity_images must arm the audit even when the generic images category is disabled")
 	}
 }
 

@@ -91,6 +91,7 @@ func TestIncrementalFanoutAllowsOnlyExplicitEntityImageSidecarForStock(t *testin
 	// has no query and the test would assert the wrong contract.
 	segment := stockGateSegment()
 	segment.Insights.Entities = []scriptpkg.ExtractedEntity{{Value: "Milton Leite", Type: "PERSON", SearchIntents: []string{"Milton Leite"}}}
+	segment.Insights.ImageEntityCanonicalIDs = map[string]string{"Milton Leite": "person:milton-leite"}
 	got, err := fanout.ResolveProviders(context.Background(), plan, segment)
 	if err != nil {
 		t.Fatal(err)

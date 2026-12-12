@@ -27,7 +27,7 @@ func BuildPlan(item scriptpkg.GenerationItemV2) scriptpkg.ResolvedGenerationPlan
 		title = "Untitled Script"
 	}
 	plan := scriptpkg.ResolvedGenerationPlan{
-		ID: item.ID, Title: title, Topic: topic, Language: item.Language,
+		ID: item.ID, MotionSeed: item.MotionSeed, Title: title, Topic: topic, Language: item.Language,
 		// Project is the canonical artifact-routing namespace. Keep it on
 		// the resolved plan because the batch postprocessor path builds
 		// voiceover commands from this plan (the durable runner carries the

@@ -174,6 +174,8 @@ func TestEntityImageGateDeduplicatesRepeatedIdentityOccurrences(t *testing.T) {
 // TestVerifiedAssetNotPlannedIsNotABindingFailure pins the r41 vocabulary bug:
 // a verified portrait that the planner did not select is an editorial choice,
 // not a missing binding. It must stay outside the strict gate's denominator.
+// With required=true, however, zero selected promises is still a false 0/0
+// pass and must fail closed (ticket 11).
 func TestVerifiedAssetNotPlannedIsNotBindingMissing(t *testing.T) {
 	t.Setenv(requireEntityImagesEnv, "1")
 	name := "Anastasia Trofimova"
@@ -192,7 +194,7 @@ func TestVerifiedAssetNotPlannedIsNotBindingMissing(t *testing.T) {
 	applyRequestedEntityImageContract(audit, bundle, nil, true, false, []string{"PERSON"})
 	require.NotNil(t, audit.EntityImages)
 	require.Equal(t, 0, audit.EntityImages.Selected, "unplanned mentions are not image promises")
-	require.NoError(t, enforceEntityImageGate(audit), "a verified-but-unplanned asset must not fail the gate")
+	require.Error(t, enforceEntityImageGate(audit), "required=true with zero selected promises must fail closed")
 
 	outcome := entityImageOutcome(OverlayAuditEntity{
 		ID: stable, Type: "PERSON", Text: name, ImageStatus: "verified_asset_not_planned",

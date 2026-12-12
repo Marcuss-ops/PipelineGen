@@ -40,6 +40,10 @@ func isPersonOrgOrPlace(raw string) bool {
 // never promoted to an entity image, preventing unrelated images from being
 // presented as a person/org/place match.
 func projectEntityImageBindings(spec scriptpkg.SpecSceneOutput, segments []scriptpkg.VidRushSegmentResult, policy mediadomain.EntityImagePolicy) scriptpkg.SpecSceneOutput {
+	return projectEntityImageBindingsForRun(spec, segments, policy, "")
+}
+
+func projectEntityImageBindingsForRun(spec scriptpkg.SpecSceneOutput, segments []scriptpkg.VidRushSegmentResult, policy mediadomain.EntityImagePolicy, runSeed string) scriptpkg.SpecSceneOutput {
 	if !policy.Enabled || len(spec.Scenes) == 0 {
 		return spec
 	}
@@ -87,6 +91,12 @@ func projectEntityImageBindings(spec scriptpkg.SpecSceneOutput, segments []scrip
 	// reuse it in every scene: per_scene controls overlay placement, not the
 	// obligation to find N distinct photos of one face.
 	usedCandidates := make(map[string]struct{})
+	// The discovery pool is run-scoped: a verified portrait discovered for
+	// scene 1 must remain available to scene 12 even when that later segment
+	// did not receive its own provider hit. The pool only widens the candidate
+	// set; findEntityImageCandidateFrom still filters by canonical identity and
+	// the usedCandidates ledger still spreads variants across scenes.
+	runPool := runScopedEntityImageCandidates(segments)
 	personNames := scriptWidePersonNames(spec, segments)
 	for i := range out.Scenes {
 		if out.Scenes[i].Annotations == nil {
@@ -107,14 +117,40 @@ func projectEntityImageBindings(spec scriptpkg.SpecSceneOutput, segments []scrip
 				entity.Image = missingEntityImageBinding(previousImage, "SEGMENT_MISSING")
 				return
 			}
+			surface := strings.TrimSpace(entity.CanonicalName)
+			if surface == "" {
+				surface = strings.TrimSpace(entity.Text)
+			}
+			// Check the linked identity before the script-wide PERSON alias
+			// upgrade: canonicalizeScriptPersonAlias must not turn a linked
+			// work ("Domenica In") into a local person just because NER called
+			// the surface PERSON.
+			if kind := canonicalImageEntityKindForSurface(*seg, surface, entity.CanonicalEntityID, entity.Type); kind != "" && kind != "PERSON" && kind != "WD" {
+				entity.Image = missingEntityImageBinding(previousImage, "IDENTITY_TYPE_MISMATCH", entityImageSearchQuery(*entity, *seg, personNames...))
+				return
+			}
 			canonicalizeScriptPersonAlias(entity, personNames)
-			variantSeed := strings.TrimSpace(out.Scenes[i].ID) + "|" + entityImageIdentity(*entity)
+			variantSeed := strings.TrimSpace(runSeed) + "|" + strings.TrimSpace(out.Scenes[i].ID) + "|" + entityImageIdentity(*entity)
+			// Prefer this segment's own candidates so a scene keeps the image it
+			// actually discovered. The run-scoped pool is a fallback for later
+			// scenes whose provider pass returned nothing, not a replacement for
+			// per-scene selection.
 			candidate, ok := findEntityImageCandidateFrom(*entity, *seg, variantSeed, usedCandidates)
+			poolSegment := *seg
+			if !ok && len(runPool) > 0 {
+				poolSegment.Assets.Candidates = AppendProviderCandidatesUnique(poolSegment.Assets.Candidates, runPool)
+				candidate, ok = findEntityImageCandidateFrom(*entity, poolSegment, variantSeed, usedCandidates)
+			}
 			if !ok {
 				// The unused-variant pass is a preference, not a requirement.
 				// Reusing one verified portrait across scenes is correct when the
 				// entity pool has a single usable image.
-				candidate, ok = findEntityImageCandidateFrom(*entity, *seg, variantSeed)
+				if len(runPool) > 0 {
+					candidate, ok = findEntityImageCandidateFrom(*entity, poolSegment, variantSeed)
+				}
+				if !ok {
+					candidate, ok = findEntityImageCandidateFrom(*entity, *seg, variantSeed)
+				}
 			}
 			if ok {
 				candidate = withStableImageAssetID(candidate)
@@ -177,6 +213,31 @@ func projectEntityImageBindings(spec scriptpkg.SpecSceneOutput, segments []scrip
 // SegmentAssetCandidate, but the plan/audit contract requires the id to prove
 // that an uploaded entity image is drive-addressable; deriving it here keeps
 // the projection lossless without widening the candidate schema.
+func runScopedEntityImageCandidates(segments []scriptpkg.VidRushSegmentResult) []scriptpkg.SegmentAssetCandidate {
+	seen := make(map[string]struct{})
+	var out []scriptpkg.SegmentAssetCandidate
+	for _, segment := range segments {
+		for _, candidate := range append(append([]scriptpkg.SegmentAssetCandidate(nil), segment.Assets.Candidates...), segment.Assets.SecondaryImages...) {
+			if !strings.EqualFold(strings.TrimSpace(candidate.Provider), scriptpkg.VidRushProviderInternetImages) {
+				continue
+			}
+			key := vidRushCandidateIdentity(candidate)
+			if key == "" {
+				key = strings.TrimSpace(candidate.AssetID)
+			}
+			if key == "" {
+				continue
+			}
+			if _, duplicate := seen[key]; duplicate {
+				continue
+			}
+			seen[key] = struct{}{}
+			out = append(out, candidate)
+		}
+	}
+	return out
+}
+
 func entityImageDriveFileID(candidate scriptpkg.SegmentAssetCandidate) string {
 	return driveFileIDFromLink(candidate.DriveLink)
 }
@@ -224,6 +285,16 @@ func missingEntityImageBinding(previous *scriptpkg.EntityImageBinding, reason st
 }
 
 func entityImageSearchQuery(entity scriptpkg.AnnotatedEntity, seg scriptpkg.VidRushSegmentResult, scriptWideNames ...string) string {
+	surface := strings.TrimSpace(entity.CanonicalName)
+	if surface == "" {
+		surface = strings.TrimSpace(entity.Text)
+	}
+	// A canonical non-person identity is not a portrait, regardless of the
+	// NER type. The fan-out uses the same rule; this guard keeps provenance
+	// and failure reasons from reintroducing a portrait query for a work.
+	if kind := canonicalImageEntityKindForSurface(seg, surface, entity.CanonicalEntityID, entity.Type); kind != "" && kind != "PERSON" {
+		return ""
+	}
 	want := normalizeEntityMatch(entity.CanonicalName)
 	if want == "" {
 		want = normalizeEntityMatch(entity.Text)

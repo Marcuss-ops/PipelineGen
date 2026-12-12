@@ -4,13 +4,14 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"os"
 	"strings"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters/imagegate"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/images/entitycatalog"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -381,8 +382,8 @@ func resolveMaterializedImageLocalPath(store EntityImageContentStore, contentSHA
 	if path == "" {
 		return ""
 	}
-	info, err := os.Stat(path)
-	if err != nil || info.IsDir() || info.Size() == 0 {
+	actual, size, err := digest.SHA256File(path)
+	if err != nil || size == 0 || !strings.EqualFold(actual, asset.ResolveContentAddress(sha)) {
 		return ""
 	}
 	return path

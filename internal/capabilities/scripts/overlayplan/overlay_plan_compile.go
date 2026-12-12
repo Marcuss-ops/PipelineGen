@@ -398,13 +398,29 @@ func SealCompiledOverlayPlan(plan *capmodel.OverlayPlan, result *contract.Genera
 	}
 	plan.SchemaVersion = capmodel.SchemaVersionPlan
 	plan.Language = string(language)
+	classifyYearCards(plan)
+	enforceNumericCardDurationFloor(plan, resolved)
+	keepFirstEntityImage(plan)
+	resolveImageEntityCardOverlaps(plan, resolved)
 	if err := reanchorPhrasePlanItems(plan, result); err != nil {
 		return nil, err
 	}
+	normalizePhraseMotionFamilies(plan)
 	dedupeReanchoredPhrasePlanItems(plan)
-	resolveReanchoredPhraseOverlaps(plan)
+	resolveReanchoredPhraseOverlapsWithinBounds(plan, overlaySceneEndBounds(resolved))
 	enforcePhraseDurationFloor(plan)
 	return finalizeSealedOverlayPlan(*plan, result, language, resolved, canvas)
+}
+
+func overlaySceneEndBounds(resolved []contract.ResolvedScene) map[string]int64 {
+	ends := make(map[string]int64, len(resolved))
+	for _, scene := range resolved {
+		if scene.DurationUS <= 0 {
+			continue
+		}
+		ends[strings.TrimSpace(scene.ID)] = scene.TimelineStartUS + scene.DurationUS
+	}
+	return ends
 }
 
 // finalizeSealedOverlayPlan derives the master extent, resets provisional render

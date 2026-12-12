@@ -15,17 +15,18 @@ import (
 	"golang.org/x/text/unicode/norm"
 )
 
-// entityImageSurfaceEnabled applies both the entity-image policy and the
-// caller's retrieval mode. explicit_only grants the retrieval stage authority
-// only to the searches in the media plan; disabled grants no image search to
-// any stage. Without this shared guard, later materialization could launch a
-// second entity query after the fan-out had correctly honored the mode.
+// entityImageSurfaceEnabled answers the IDENTITY question: did the operator
+// ask for named-entity portraits? explicit_only restricts inferred CONTEXTUAL
+// queries; it does not revoke an explicit entity_images.enabled request. Only
+// disabled turns both lanes off. Contextual discovery has its own guard in
+// planInternetImageDiscovery/automaticImageSearch, so it must not be encoded
+// here. This one predicate is shared by all identity-lane call sites.
 func entityImageSurfaceEnabled(plan *scriptpkg.ResolvedGenerationPlan) bool {
 	if plan == nil || !plan.MediaPlan.Extraction.EntityImageSurfaceEnabled() {
 		return false
 	}
-	mode := strings.TrimSpace(plan.MediaPlan.Extraction.ImageSearchMode)
-	return mode != mediadomain.ImageSearchModeExplicitOnly && mode != mediadomain.ImageSearchModeDisabled
+	return strings.TrimSpace(plan.MediaPlan.Extraction.ImageSearchMode) !=
+		mediadomain.ImageSearchModeDisabled
 }
 
 // normalizeEntityMatch is the identity join for entity-image candidates:
@@ -239,6 +240,14 @@ type internetImageDiscoveryPlan struct {
 //     candidate — otherwise the segment search would be suppressed by a warm
 //     generic scene image.
 func planInternetImageDiscovery(contextual, entity, manual []string, entityMode, fanoutOwned bool, covers func(string) bool) internetImageDiscoveryPlan {
+	return planInternetImageDiscoveryWithContext(contextual, entity, manual, entityMode, false, fanoutOwned, covers)
+}
+
+// planInternetImageDiscoveryWithContext is the automatic-mode variant: the
+// identity and contextual lanes are independent discovery contracts and must
+// coexist. explicit_only passes includeContextual=false, preserving its
+// caller-authored scope.
+func planInternetImageDiscoveryWithContext(contextual, entity, manual []string, entityMode, includeContextual, fanoutOwned bool, covers func(string) bool) internetImageDiscoveryPlan {
 	// Explicit media-plan searches are the operator's complete retrieval scope
 	// for this segment. Mixing them with inferred entities or semantic hints
 	// lets generic fragments (for example a month or a court label) consume the
@@ -262,7 +271,11 @@ func planInternetImageDiscovery(contextual, entity, manual []string, entityMode,
 	base := imageQueryList(contextual)
 	if entityMode {
 		if identity := imageQueryList(entity); len(identity) > 0 {
-			base = identity
+			if includeContextual {
+				base = imageQueryList(append(identity, contextual...))
+			} else {
+				base = identity
+			}
 		}
 	}
 	queries := imageQueryList(append(append([]string(nil), base...), manual...))

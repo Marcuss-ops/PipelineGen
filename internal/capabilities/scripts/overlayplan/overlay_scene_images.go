@@ -59,6 +59,21 @@ func SceneImageCandidate(result *contract.GenerateResult, sceneID string, startU
 	return candidates[0], true
 }
 
+// sceneImageCandidateAllowed is the lane boundary: a portrait candidate may
+// fill an entity card but never a scene slot. Unknown purpose preserves the
+// legacy behavior for callers that predate the field, except for an explicit
+// person/Wikidata entity id, which is never scene media.
+func sceneImageCandidateAllowed(candidate scriptpkg.SegmentAssetCandidate) bool {
+	switch candidate.Purpose {
+	case scriptpkg.ImagePurposePortrait:
+		return false
+	case scriptpkg.ImagePurposeContextual, scriptpkg.ImagePurposeManual:
+		return true
+	}
+	id := strings.ToLower(strings.TrimSpace(candidate.EntityID))
+	return !strings.HasPrefix(id, "person:") && !strings.HasPrefix(id, "wd:")
+}
+
 // SceneImageCandidates projects distinct contextual stills onto one scene.
 // When a scene has enough certified duration, later stills run sequentially
 // after the first one, preserving the replace-only image timeline contract.
@@ -140,6 +155,9 @@ func SceneImageCandidates(result *contract.GenerateResult, sceneID string, start
 				continue
 			}
 			seen[assetID] = struct{}{}
+			if !sceneImageCandidateAllowed(candidate) {
+				continue
+			}
 			if !SceneImageCandidateReady(candidate, digest) {
 				continue
 			}

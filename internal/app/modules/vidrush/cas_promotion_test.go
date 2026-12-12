@@ -47,7 +47,10 @@ func TestPromoteArtifactToCASReturnsContentAddress(t *testing.T) {
 	}
 
 	finalizer := &vidRushArtifactFinalizer{cas: store, log: zap.NewNop()}
-	path := finalizer.promoteArtifactToCAS(context.Background(), source, object.SHA256)
+	path, gotHash := finalizer.promoteArtifactToCAS(context.Background(), source, object.SHA256)
+	if gotHash != object.SHA256 {
+		t.Fatalf("promoted hash = %q, want %q", gotHash, object.SHA256)
+	}
 	if !strings.HasSuffix(path, object.SHA256) {
 		t.Fatalf("promoted path = %q, want the content address %q", path, object.SHA256)
 	}
@@ -65,11 +68,11 @@ func TestPromoteArtifactToCASReturnsContentAddress(t *testing.T) {
 func TestPromoteArtifactToCASKeepsTheSourcePathWhenUnavailable(t *testing.T) {
 	finalizer := &vidRushArtifactFinalizer{log: zap.NewNop()}
 	const source = "/tmp/vidrush-image-missing"
-	if got := finalizer.promoteArtifactToCAS(context.Background(), source, "abc"); got != source {
+	if got, gotHash := finalizer.promoteArtifactToCAS(context.Background(), source, "abc"); got != source || gotHash != "" {
 		t.Fatalf("path = %q, want the original %q", got, source)
 	}
 	finalizer.cas = newTestCASStore(t)
-	if got := finalizer.promoteArtifactToCAS(context.Background(), filepath.Join(t.TempDir(), "absent"), "abc"); got == "" {
+	if got, gotHash := finalizer.promoteArtifactToCAS(context.Background(), filepath.Join(t.TempDir(), "absent"), "abc"); got == "" || gotHash != "" {
 		t.Fatal("a missing source must keep a usable path")
 	}
 }

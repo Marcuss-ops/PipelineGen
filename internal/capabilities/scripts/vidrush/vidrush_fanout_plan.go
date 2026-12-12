@@ -6,6 +6,8 @@ import (
 	"unicode/utf8"
 
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -237,26 +239,14 @@ func sceneScopedImageQueriesForTypes(segment scriptpkg.VidRushSegmentResult, ent
 			continue
 		}
 		if kind == "PERSON" {
-			// Keep portrait retrieval on a dedicated identity-focused query.
-			// SearchIntents may include scene context (e.g. a program or book),
-			// which correctly belongs to the separate contextual-image lane; a
-			// bare name would let collages/news cards bind as portraits.
-			name := strings.TrimSpace(entity.Value)
-			// Scene-local one-token PERSON surfaces (for example "Ilary" or
-			// "Blasi") are not safe portrait queries. Use a script-resolved
-			// canonical name when one is available; otherwise leave the identity
-			// lane empty until the script-wide resolver can disambiguate it.
-			if len(strings.Fields(name)) < 2 {
-				canonical := canonicalImageEntityName(segment, name)
-				if len(strings.Fields(strings.TrimSpace(canonical))) >= 2 {
-					name = canonical
-				} else if !hasLinkedMononymIdentity(segment, name) {
-					continue
-				}
+			// The NER PERSON claim is not an identity. Only a linked canonical
+			// person may produce a portrait query; a work/organisation surface
+			// that NER mislabelled as PERSON must stay contextual (ticket 07).
+			intent := resolveImageIntent(segment, entity)
+			if intent.Purpose != imageIntentPortrait {
+				continue
 			}
-			if name != "" {
-				queries = appendUniqueImageQueries(queries, []string{name + " portrait"})
-			}
+			queries = appendUniqueImageQueries(queries, []string{intent.Query})
 			continue
 		}
 		queries = appendUniqueImageQueries(queries, entity.SearchIntents)
@@ -429,7 +419,7 @@ func internetImageCandidateReady(candidate scriptpkg.SegmentAssetCandidate, allo
 	}
 	durable := strings.EqualFold(candidate.PersistenceStatus, scriptpkg.VidRushStatusPersisted) &&
 		vidRushIndexReady(candidate.IndexStatus) &&
-		hasDurableImageLocation(candidate)
+		hasVerifiedLocalImageBytes(candidate)
 	if durable {
 		return true
 	}
@@ -437,8 +427,20 @@ func internetImageCandidateReady(candidate scriptpkg.SegmentAssetCandidate, allo
 	// status (for example "queued"). The lifecycle predicate remains the
 	// authority; the fallback only accepts a candidate that already proves it
 	// is ready for binding and has both a content address and a durable
-	// location (Drive copy or CAS object).
-	return candidate.ReadyForBinding() && hasDurableImageLocation(candidate)
+	// CAS location with the exact recorded bytes. A Drive link alone is only a
+	// source for re-acquisition; a remote URL can change without its catalog
+	// content address changing.
+	return candidate.ReadyForBinding() && hasVerifiedLocalImageBytes(candidate)
+}
+
+func hasVerifiedLocalImageBytes(candidate scriptpkg.SegmentAssetCandidate) bool {
+	expected := asset.ResolveContentAddress(candidate.ContentSHA256)
+	path := strings.TrimSpace(candidate.LocalPath)
+	if expected == "" || path == "" {
+		return false
+	}
+	actual, size, err := digest.SHA256File(path)
+	return err == nil && size > 0 && strings.EqualFold(actual, expected)
 }
 
 func vidRushIndexReady(status string) bool {

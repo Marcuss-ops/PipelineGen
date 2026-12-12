@@ -125,6 +125,7 @@ func TestMediaManifestPinsDoNotSuppressEntityImageDiscovery(t *testing.T) {
 	input.VidRushSegments[0].Insights.Entities = []scriptpkg.ExtractedEntity{{
 		Value: "Chiara Binda", Type: "PERSON", Confidence: 1, SearchIntents: []string{"Chiara Binda"},
 	}}
+	input.VidRushSegments[0].Insights.ImageEntityCanonicalIDs = map[string]string{"Chiara Binda": "person:chiara-binda"}
 	plan := manifestTestPlan(false)
 	plan.MediaPlan.Extraction.EntityImages = media.EntityImagePolicy{Enabled: true, Scope: "per_scene"}
 
@@ -149,6 +150,7 @@ func TestVidRushProviderFanoutPinnedEntityImagesStillSearch(t *testing.T) {
 	input.VidRushSegments[0].Insights.Entities = []scriptpkg.ExtractedEntity{{
 		Value: "Chiara Binda", Type: "PERSON", Confidence: 1, SearchIntents: []string{"Chiara Binda"},
 	}}
+	input.VidRushSegments[0].Insights.ImageEntityCanonicalIDs = map[string]string{"Chiara Binda": "person:chiara-binda"}
 	plan := manifestTestPlan(false)
 	plan.MediaPlan.Extraction.EntityImages = media.EntityImagePolicy{Enabled: true, Scope: "per_scene"}
 

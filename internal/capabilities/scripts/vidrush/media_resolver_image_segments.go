@@ -132,7 +132,7 @@ func (p *MediaResolverImageStage) processInternetImageSegmentsPhase(ctx context.
 	if entityImagePolicy.PerScene() && !entityImagePolicy.Enabled {
 		updatedSegments = scriptpkg.RemoveCrossSceneImageCandidateReuse(updatedSegments)
 	}
-	updatedSpecScene := projectEntityImageBindings(input.SpecScene, updatedSegments, entityImagePolicy)
+	updatedSpecScene := projectEntityImageBindingsForRun(input.SpecScene, updatedSegments, entityImagePolicy, plan.MotionSeed)
 	return &PostProcessResult{
 		VidRushSegments:  updatedSegments,
 		UpdatedSpecScene: updatedSpecScene,
@@ -598,8 +598,9 @@ func (p *MediaResolverImageStage) planSegmentInternetImageDiscovery(
 		}
 	}
 	manualImageQueries := ResolveManualSegmentQueries(plan, scriptpkg.CanonicalSegment{ID: updated.SegmentID}, scriptpkg.VidRushProviderInternetImages, mediadomain.SlotSecondaryImage)
-	discovery := planInternetImageDiscovery(
-		updated.Insights.ImageQueries, entityQueries, manualImageQueries, entityImagesEnabled,
+	includeContextual := !strings.EqualFold(strings.TrimSpace(plan.MediaPlan.Extraction.ImageSearchMode), mediadomain.ImageSearchModeExplicitOnly)
+	discovery := planInternetImageDiscoveryWithContext(
+		updated.Insights.ImageQueries, entityQueries, manualImageQueries, entityImagesEnabled, includeContextual,
 		fanoutAlreadyOwnsInternetImageDiscovery(plan, updated),
 		func(query string) bool { return len(entityImageMatches(normalizeEntityMatch(query), "", *updated)) > 0 },
 	)

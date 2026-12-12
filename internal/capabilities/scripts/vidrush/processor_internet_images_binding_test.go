@@ -406,7 +406,8 @@ func TestEntityImage_SceneQueriesIncludeEntitiesMissingFromPartialAnnotations(t 
 
 // TestEntityImage_ProjectionBindsOnlyIdentityScopedCandidate certifies the
 // end-to-end binding projection: the matching identity candidate resolves,
-// while a scene carrying only a generic candidate stays not_found.
+// and a later scene reuses the verified identity portrait instead of binding
+// its generic scene candidate.
 func TestEntityImage_ProjectionBindsOnlyIdentityScopedCandidate(t *testing.T) {
 	spec := scriptpkg.SpecSceneOutput{Version: 1, Scenes: []scriptpkg.SpecScene{
 		{ID: "scene-a", SegmentID: "scene-a", Index: 0, Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{{CanonicalName: "Dwayne Johnson", Text: "Dwayne Johnson", Type: "PERSON"}}}},
@@ -426,8 +427,8 @@ func TestEntityImage_ProjectionBindsOnlyIdentityScopedCandidate(t *testing.T) {
 	if img := out.Scenes[0].Annotations.PrimaryEntities[0].Image; img == nil || img.Status != "resolved" || img.AssetID != "asset-dwayne" {
 		t.Fatalf("scene-a entity image = %+v, want resolved asset-dwayne", img)
 	}
-	if img := out.Scenes[1].Annotations.PrimaryEntities[0].Image; img == nil || img.Status != "not_found" {
-		t.Fatalf("scene-b entity image = %+v, want not_found (generic candidate must not bind)", img)
+	if img := out.Scenes[1].Annotations.PrimaryEntities[0].Image; img == nil || img.Status != "resolved" || img.AssetID != "asset-dwayne" {
+		t.Fatalf("scene-b entity image = %+v, want the run-scoped asset-dwayne, not the generic candidate", img)
 	}
 }
 

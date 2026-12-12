@@ -15,6 +15,20 @@ type OverlayAuditEntityImages struct {
 	Selected int `json:"selected_entities"`
 	Bound    int `json:"bound"`
 	Missing  int `json:"missing"`
+	// Primary is the subset of selected promises that must have a portrait:
+	// a linked PERSON (person:/wd:) or a PERSON card selected for the video.
+	// Optional covers selected non-person identities (work/org/place); a
+	// missing optional image degrades to text without failing the job.
+	Primary         int `json:"primary,omitempty"`
+	PrimaryBound    int `json:"primary_bound,omitempty"`
+	PrimaryMissing  int `json:"primary_missing,omitempty"`
+	Optional        int `json:"optional,omitempty"`
+	OptionalMissing int `json:"optional_missing,omitempty"`
+	// Coverage echoes the policy. Nil preserves the historical strict rule
+	// (any Missing fails); a non-nil value opts into primary-only enforcement.
+	Coverage *OverlayAuditImageCoverage `json:"coverage,omitempty"`
+	// SceneTraces explains the zero-image scenes without requiring journalctl.
+	SceneTraces []OverlayAuditSceneImageTrace `json:"scene_traces,omitempty"`
 	// Reasons counts the outcome per entity, including "bound".
 	Reasons         map[string]int             `json:"reasons,omitempty"`
 	MissingEntities []OverlayAuditMissingImage `json:"missing_entities,omitempty"`
@@ -31,12 +45,42 @@ type OverlayAuditEntityImages struct {
 // means both selected and verified; skipped means an image promise had no
 // planned image.
 type OverlayAuditImagePipeline struct {
+	// Detected/Linked describe the extraction→linking boundary. Retrieved and
+	// the later stages describe one selected identity, not every provider hit.
+	Detected     int `json:"detected,omitempty"`
+	Linked       int `json:"linked,omitempty"`
+	CatalogPool  int `json:"catalog_pool,omitempty"`
+	FanoutNew    int `json:"fanout_new,omitempty"`
 	Retrieved    int `json:"retrieved"`
 	Verified     int `json:"verified"`
 	Selected     int `json:"selected"`
 	Materialized int `json:"materialized"`
 	Bound        int `json:"bound"`
+	Rendered     int `json:"rendered,omitempty"`
 	Skipped      int `json:"skipped"`
+}
+
+// OverlayAuditImageCoverage is the explicit gate policy. Nil Coverage keeps
+// the historical behavior for every existing caller.
+type OverlayAuditImageCoverage struct {
+	RequirePrimary        bool `json:"require_primary"`
+	AllowOptionalTextOnly bool `json:"allow_optional_text_only"`
+	MinBound              int  `json:"min_bound,omitempty"`
+}
+
+// OverlayAuditSceneImageTrace is the per-scene explanation of the image
+// pipeline. CatalogAvailable/FanoutNew are populated when the media stage
+// supplies them; zero is an honest "not measured here", never a claim.
+type OverlayAuditSceneImageTrace struct {
+	SceneID          string         `json:"scene_id"`
+	Detected         int            `json:"detected"`
+	Linked           int            `json:"linked"`
+	CatalogAvailable int            `json:"catalog_available,omitempty"`
+	FanoutNew        int            `json:"fanout_new,omitempty"`
+	Verified         int            `json:"verified"`
+	Bound            int            `json:"bound"`
+	Planned          int            `json:"planned"`
+	Reasons          map[string]int `json:"reasons,omitempty"`
 }
 
 // OverlayAuditMissingImage names one selected entity whose image is absent and

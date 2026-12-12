@@ -74,6 +74,7 @@ func TestVidRushFanoutDoesNotSearchUnresolvedSingleTokenPersonAliases(t *testing
 		t.Fatalf("unresolved alias portrait queries = %#v, want none", fanout.imageQueries)
 	}
 
+	segment.Insights.ImageEntityCanonicalIDs = map[string]string{"Ilary": "person:ilary-blasi", "Blasi": "person:ilary-blasi"}
 	segment.Insights.ImageEntityCanonicalNames = map[string]string{"Ilary": "Ilary Blasi", "Blasi": "Ilary Blasi"}
 	fanout = buildVidRushFanoutPlan(plan, segment, &gatedImageSearcher{}, nil)
 	want := []string{"Ilary Blasi portrait"}
@@ -129,7 +130,11 @@ func TestVidRushFanoutPlanPerSceneImagesUsesCanonicalEntityQuery(t *testing.T) {
 	base := scriptpkg.VidRushSegmentResult{
 		SegmentID: "scene-2", TextHash: "hash-2", Text: "Milton Leite compareceu ao tribunal para a audiência de custódia.",
 		SourceText: "A operação Vectura Corrupta cumpriu dezesseis mandados e prendeu Milton Leite.",
-		Insights:   scriptpkg.SegmentInsights{Entities: []scriptpkg.ExtractedEntity{{Value: "Milton Leite", Type: "PERSON", SearchIntents: []string{"Milton Leite"}}}, ImageQueries: []string{"Milton Leite"}},
+		Insights: scriptpkg.SegmentInsights{
+			Entities:                []scriptpkg.ExtractedEntity{{Value: "Milton Leite", Type: "PERSON", SearchIntents: []string{"Milton Leite"}}},
+			ImageQueries:            []string{"Milton Leite"},
+			ImageEntityCanonicalIDs: map[string]string{"Milton Leite": "person:milton-leite"},
+		},
 	}
 	first := buildVidRushFanoutPlan(plan, base, &gatedImageSearcher{}, nil)
 	base.SegmentID, base.TextHash = "scene-3", "hash-3"
@@ -154,6 +159,10 @@ func TestVidRushFanoutPlanPerSceneImagesKeepsBothPeople(t *testing.T) {
 				{Value: "Giada Bocellari", Type: "PERSON", SearchIntents: []string{"Giada Bocellari"}},
 			},
 			ImageQueries: []string{"Alberto Stasi", "Giada Bocellari"},
+			ImageEntityCanonicalIDs: map[string]string{
+				"Alberto Stasi":   "person:alberto-stasi",
+				"Giada Bocellari": "person:giada-bocellari",
+			},
 		},
 	}
 	fanout := buildVidRushFanoutPlan(plan, segment, &gatedImageSearcher{}, nil)
@@ -170,8 +179,9 @@ func TestVidRushFanoutPlanPerSceneImageQueryIgnoresNarrativeSuffix(t *testing.T)
 	segment := scriptpkg.VidRushSegmentResult{
 		SegmentID: "delitto-e-luogo", TextHash: "hash", SourceText: "Presenta Chiara Poggi, ventiseienne uccisa nella sua abitazione a Garlasco.",
 		Insights: scriptpkg.SegmentInsights{
-			Entities:     []scriptpkg.ExtractedEntity{{Value: "Chiara Poggi", Type: "PERSON", SearchIntents: []string{"Chiara Poggi"}}},
-			ImageQueries: []string{"Chiara Poggi Presenta Chiara Poggi, ventiseienne uccisa"},
+			Entities:                []scriptpkg.ExtractedEntity{{Value: "Chiara Poggi", Type: "PERSON", SearchIntents: []string{"Chiara Poggi"}}},
+			ImageQueries:            []string{"Chiara Poggi Presenta Chiara Poggi, ventiseienne uccisa"},
+			ImageEntityCanonicalIDs: map[string]string{"Chiara Poggi": "person:chiara-poggi"},
 		},
 	}
 	fanout := buildVidRushFanoutPlan(plan, segment, &gatedImageSearcher{}, nil)
@@ -221,9 +231,10 @@ func TestVidRushFanoutPlanEntityModeDoesNotAddGenericLadder(t *testing.T) {
 	segment := scriptpkg.VidRushSegmentResult{
 		SegmentID: "scene-1", TextHash: "hash-1", Text: "Garlasco, piazza duomo",
 		Insights: scriptpkg.SegmentInsights{
-			Entities:     []scriptpkg.ExtractedEntity{{Value: "Alberto Stasi", Type: "PERSON", SearchIntents: []string{"Alberto Stasi"}}, {Value: "Garlasco", Type: "GPE", SearchIntents: []string{"Garlasco"}}},
-			NounChunks:   []string{"piazza duomo"},
-			ImageQueries: []string{"Alberto Stasi", "Garlasco"},
+			Entities:                []scriptpkg.ExtractedEntity{{Value: "Alberto Stasi", Type: "PERSON", SearchIntents: []string{"Alberto Stasi"}}, {Value: "Garlasco", Type: "GPE", SearchIntents: []string{"Garlasco"}}},
+			NounChunks:              []string{"piazza duomo"},
+			ImageQueries:            []string{"Alberto Stasi", "Garlasco"},
+			ImageEntityCanonicalIDs: map[string]string{"Alberto Stasi": "person:alberto-stasi"},
 		},
 	}
 	fanout := buildVidRushFanoutPlan(plan, segment, &gatedImageSearcher{}, nil)
@@ -313,8 +324,9 @@ func TestVidRushFanoutPlanPlannerCeilingDoesNotAddGenericLadder(t *testing.T) {
 	segment := scriptpkg.VidRushSegmentResult{
 		SegmentID: "scene-1", TextHash: "hash-1", Text: "Francis Kaufmann arriva in villa.",
 		Insights: scriptpkg.SegmentInsights{
-			Entities:     []scriptpkg.ExtractedEntity{{Value: "Francis Kaufmann", Type: "PERSON", SearchIntents: []string{"Francis Kaufmann"}}},
-			ImageQueries: []string{"Francis Kaufmann"},
+			Entities:                []scriptpkg.ExtractedEntity{{Value: "Francis Kaufmann", Type: "PERSON", SearchIntents: []string{"Francis Kaufmann"}}},
+			ImageQueries:            []string{"Francis Kaufmann"},
+			ImageEntityCanonicalIDs: map[string]string{"Francis Kaufmann": "person:francis-kaufmann"},
 		},
 	}
 	fanout := buildVidRushFanoutPlan(plan, segment, &gatedImageSearcher{}, nil)

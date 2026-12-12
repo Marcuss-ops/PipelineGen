@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"net/http"
 	"os"
 	"path/filepath"
 	"strings"
@@ -185,7 +186,39 @@ func (f *vidRushArtifactFinalizer) Finalize(ctx context.Context, artifact script
 	// here on the artifact's local path is content-addressed and stable: the
 	// caller may delete the ephemeral download, and a later run can re-open the
 	// bytes by hash instead of fetching them from Drive again.
-	artifact.LocalPath = f.promoteArtifactToCAS(ctx, artifact.LocalPath, artifact.ContentSHA256)
+	var casSHA256 string
+	artifact.LocalPath, casSHA256 = f.promoteArtifactToCAS(ctx, artifact.LocalPath, artifact.ContentSHA256)
+	if casSHA256 != "" && !strings.EqualFold(asset.ResolveContentAddress(artifact.ContentSHA256), casSHA256) {
+		// If the temporary provider bytes changed after the first verification,
+		// the CAS object is an immutable snapshot of the bytes
+		// we will hand to the renderer. Re-verify that snapshot and bind its
+		// actual digest; never publish the earlier digest beside different bytes.
+		snapshot, readErr := os.ReadFile(artifact.LocalPath)
+		if readErr != nil {
+			return scriptpkg.SegmentAssetCandidate{}, fmt.Errorf("vidrush finalizer: read CAS snapshot: %w", readErr)
+		}
+		reverified, verifyErr := adapters.VerifyVidRushImageBytes(candidate, snapshot, http.DetectContentType(snapshot), adapters.DefaultVidRushImagePolicy())
+		if verifyErr != nil {
+			return scriptpkg.SegmentAssetCandidate{}, fmt.Errorf("vidrush finalizer: CAS snapshot re-verification: %w", verifyErr)
+		}
+		if !strings.EqualFold(asset.ResolveContentAddress(reverified.ContentSHA256), casSHA256) {
+			return scriptpkg.SegmentAssetCandidate{}, fmt.Errorf("vidrush finalizer: CAS snapshot hash changed during re-verification")
+		}
+		artifact.Candidate = reverified.Candidate
+		artifact.ContentSHA256 = casSHA256
+		artifact.MIMEType = reverified.MIMEType
+		artifact.SizeBytes = reverified.SizeBytes
+		artifact.Width = reverified.Width
+		artifact.Height = reverified.Height
+		artifact.Candidate.LocalPath = artifact.LocalPath
+		reverified.LocalPath = artifact.LocalPath
+		reverified.Candidate.LocalPath = artifact.LocalPath
+		candidate = artifact.Candidate
+		if f.log != nil {
+			f.log.Warn("vidrush finalizer: rebound image identity to re-verified CAS bytes",
+				zap.String("asset_id", candidate.AssetID), zap.String("content_sha256", casSHA256))
+		}
+	}
 	kind := finalization.KindImage
 	ext := filepath.Ext(artifact.LocalPath)
 	if ext == "" {
@@ -448,10 +481,11 @@ func (p *vidRushImageGenerationProvider) Verify(_ context.Context, artifact scri
 		return scriptports.VerifiedArtifact{}, err
 	}
 	candidate := verified.Candidate
+	candidate.LocalPath = verified.LocalPath
 	candidate.RightsStatus = "verified"
 	candidate.RightsBasis = "image.generate.google provider manifest"
 	candidate.VerificationStatus = scriptpkg.VidRushStatusVerified
-	return scriptports.VerifiedArtifact{Candidate: candidate, LocalPath: artifact.LocalPath, MIMEType: verified.MIMEType, SizeBytes: verified.SizeBytes, ContentSHA256: verified.ContentSHA256, Width: verified.Width, Height: verified.Height, RightsStatus: candidate.RightsStatus, VerificationNote: "generated ArtifactManifest and image decode validated", Manifest: artifact.Manifest}, nil
+	return scriptports.VerifiedArtifact{Candidate: candidate, LocalPath: verified.LocalPath, MIMEType: verified.MIMEType, SizeBytes: verified.SizeBytes, ContentSHA256: verified.ContentSHA256, Width: verified.Width, Height: verified.Height, RightsStatus: candidate.RightsStatus, VerificationNote: "generated ArtifactManifest and image decode validated", Manifest: artifact.Manifest}, nil
 }
 
 func (p *vidRushInternetImageProvider) Name() string { return scriptpkg.VidRushProviderInternetImages }
@@ -512,6 +546,7 @@ func (p *vidRushInternetImageProvider) Verify(_ context.Context, artifact script
 		return scriptports.VerifiedArtifact{}, err
 	}
 	candidate := verified.Candidate
+	candidate.LocalPath = verified.LocalPath
 	if !strings.EqualFold(strings.TrimSpace(candidate.RightsStatus), "verified") {
 		candidate.RightsStatus = "unknown_allowed"
 		if strings.TrimSpace(candidate.RightsBasis) == "" {
@@ -521,7 +556,7 @@ func (p *vidRushInternetImageProvider) Verify(_ context.Context, artifact script
 	candidate.VerificationStatus = scriptpkg.VidRushStatusVerified
 	// Production binding remains verified-only; unknown_allowed is retained
 	// as a durable candidate but cannot become the scene winner.
-	return scriptports.VerifiedArtifact{Candidate: candidate, LocalPath: artifact.LocalPath, MIMEType: verified.MIMEType, SizeBytes: verified.SizeBytes, ContentSHA256: verified.ContentSHA256, Width: verified.Width, Height: verified.Height, RightsStatus: candidate.RightsStatus, VerificationNote: "image decoded and dimensions validated"}, nil
+	return scriptports.VerifiedArtifact{Candidate: candidate, LocalPath: verified.LocalPath, MIMEType: verified.MIMEType, SizeBytes: verified.SizeBytes, ContentSHA256: verified.ContentSHA256, Width: verified.Width, Height: verified.Height, RightsStatus: candidate.RightsStatus, VerificationNote: "image decoded and dimensions validated"}, nil
 }
 
 // newCanonicalAssetCommitterBridge resolves the canonical media writer

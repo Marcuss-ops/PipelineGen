@@ -314,7 +314,8 @@ func overlayScene1Annotations() *scriptpkg.SceneAnnotations {
 }
 
 // TestRunner_OverlayPlanAppliesRunLevelEditorialBudget certifies that a real
-// timed run keeps only editorial overlay categories — grounded phrases and
+// timed run keeps only editorial overlay categories — grounded phrases when
+// their windows remain clear after date-card safety, and
 // images under their five-item global ceilings, the independent number and
 // brand lanes, and the text-only named entity cards the entity resolver
 // derives from the certified timeline — with no invented phrase backfill.
@@ -337,8 +338,8 @@ func TestRunner_OverlayPlanAppliesRunLevelEditorialBudget(t *testing.T) {
 	})
 	// The two grounded dates start at 1.7s and 1.9s. Keep five seconds of
 	// audible scene after them so the final card fits inside the scene; the
-	// earlier card is sequenced to end before the next spoken date, so the
-	// word boundaries themselves stay at 100ms.
+	// cards must serialize at the readable 1.8s floor without deleting the
+	// grounded phrase overlay.
 	runner := NewRunner(repo, textGen, newStubTranslator(), &entityTimelineVoiceoverGenerator{tailUS: 5_000_000})
 	runner.SetPhraseAligner(testPhraseAligner{})
 	runner.SetOverlayPlanCompiler(frozenRunnerPlanResolver{plan: loadFrozenRunnerPlan(t, "editorial_budget.plan.json")})
@@ -391,8 +392,8 @@ func TestRunner_OverlayPlanAppliesRunLevelEditorialBudget(t *testing.T) {
 		}
 	}
 	require.Len(t, dateDurations, 2, "both certified date candidates survive the run-level budget")
-	require.Equal(t, int64(100), dateDurations["2025"], "the earlier date is sequenced before the next spoken date")
-	require.Equal(t, int64(5000), dateDurations["March 5, 2026"], "the final date keeps its five-second presentation")
+	require.Equal(t, int64(1800), dateDurations["2025"], "the earlier date meets the readable date-card floor")
+	require.Equal(t, int64(4400), dateDurations["March 5, 2026"], "the final date is trimmed to the scene boundary while retaining a readable hold")
 	finalAudioDurationUS := res.FinalAudio.DurationUS
 	if finalAudioDurationUS <= 0 {
 		finalAudioDurationUS = res.FinalAudio.DurationMS * 1000
@@ -434,11 +435,11 @@ func TestRunner_OverlayPlanAppliesRunLevelEditorialBudget(t *testing.T) {
 		}
 	}
 	require.Equal(t, 1, images)
-	require.Equal(t, 1, phrases)
-	require.Equal(t, 5, numbers, "spoken value cards survive on their independent bounded lane")
+	require.Equal(t, 1, phrases, "the phrase in the next scene survives after numeric cards are clipped to their own scene")
+	require.Equal(t, 2, numbers, "only the two date cards that fit the scene survive the independent numeric lane")
 	require.Equal(t, 0, brands, "verified Apple logo asset suppresses the brand-text fallback")
 	require.Equal(t, 1, namedCards, "Cupertino keeps its text-only place card")
-	require.Len(t, res.OverlayPlan.Items, 8)
+	require.Len(t, res.OverlayPlan.Items, 5)
 	budget := *res.PhraseOverlayBudget
 	require.Equal(t, capabilityoverlay.MaxPhraseOverlaysPerRun, budget.Requested)
 	require.Equal(t, 1, budget.Materialized)
@@ -467,18 +468,12 @@ func TestRunner_OverlayPlanAppliesRunLevelEditorialBudget(t *testing.T) {
 	require.Len(t, person.AssetRefs, 1)
 	require.Equal(t, "person:tim-cook", person.EntityRef.CanonicalEntityID)
 	require.NotEmpty(t, person.PresetID, "the Rust planner must choose a preset for the entity image")
-	value := overlayItemByText(t, res.OverlayPlan.Items, "number", "ten million")
-	requireReviewName(t, value.ID, "ten-million", "date_number")
-	require.Equal(t, "METRIC_STAT_CARD", value.TemplateID)
-	require.NotEmpty(t, value.MotionID, "the Rust planner must choose a motion for the value card")
 	for _, tc := range []struct {
 		text, template string
 		start, end     int64
 	}{
-		{"2025", "TIMELINE_DATE_CARD", 1700, 1800},
-		{"March 5, 2026", "TIMELINE_DATE_CARD", 1900, 6900},
-		{"25%", "METRIC_STAT_CARD", 6900, 7000},
-		{"$2 million", "METRIC_STAT_CARD", 7000, 7200},
+		{"2025", "TIMELINE_DATE_CARD", 1700, 3500},
+		{"March 5, 2026", "TIMELINE_DATE_CARD", 3500, 7900},
 	} {
 		var item capmodel.OverlayItem
 		for _, candidate := range res.OverlayPlan.Items {

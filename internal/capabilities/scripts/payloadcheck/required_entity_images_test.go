@@ -49,6 +49,15 @@ func TestRequiredEntityImagesAcceptsStockOnlyWithDriveLane(t *testing.T) {
 	}
 }
 
+func TestOptionalEntityImagesRejectDisabledOverlay(t *testing.T) {
+	env := requiredEntityEnvelope()
+	env.Items[0].MediaPlan.Extraction.EntityImages.Required = false
+	env.Items[0].OverlayCategories = map[scriptpkg.OverlayCategory]scriptpkg.Toggle{
+		scriptpkg.OverlayCategoryImages: scriptpkg.ToggleDisabled,
+	}
+	requireFinding(t, SubmissionErrors(env), "ENTITY_IMAGES_WITH_IMAGES_DISABLED")
+}
+
 func TestOptionalEntityImagesAreNotGated(t *testing.T) {
 	env := requiredEntityEnvelope()
 	env.Items[0].MediaPlan.Extraction.EntityImages.Required = false

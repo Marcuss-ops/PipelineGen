@@ -82,26 +82,42 @@ type entityImageCatalogPool struct {
 	Sufficient  bool
 }
 
-func entityImageCatalogPoolTarget(limit int) int {
-	if limit <= 1 {
-		return 1
+func entityImageCatalogPoolTarget(limit int, maxPerEntity ...int) int {
+	target := 1
+	if limit > 1 {
+		// Keep the reusable-pool target below the provider query limit, but do
+		// not force a fresh provider/VLM pass every run once a modest verified
+		// pool can already serve normal per-scene demand.
+		target = min(limit-2, entityImageCatalogMinimumReusePool)
+		if target < 1 {
+			target = 1
+		}
 	}
-	// Keep the reusable-pool target below the provider query limit, but do not
-	// force a fresh provider/VLM pass every run once a modest verified pool can
-	// already serve normal per-scene demand. Larger pools still add choice when
-	// available.
-	if target := limit - 2; target > 0 {
-		return min(target, entityImageCatalogMinimumReusePool)
+	// max_per_entity is the number of DISTINCT portraits the run wants for one
+	// identity; the catalog must not report "insufficient" below it. With
+	// limit=10 and max_per_entity=5 the target is 5, not 4.
+	demand := 0
+	if len(maxPerEntity) > 0 {
+		demand = maxPerEntity[0]
 	}
-	return 1
+	if demand > target {
+		target = demand
+	}
+	if limit > 0 && target > limit {
+		target = limit
+	}
+	return target
 }
 
 // entityImageCatalogPoolMeetsDemand avoids another provider call when the
 // catalog already has enough visually verified candidates for this scene's
 // configured image count. The larger reusable-pool target remains useful for
 // jobs that do not declare a per-scene demand.
-func entityImageCatalogPoolMeetsDemand(pool entityImageCatalogPool, imagesPerScene int) bool {
-	return pool.Sufficient || (imagesPerScene > 0 && pool.UsableCount >= imagesPerScene)
+func entityImageCatalogPoolMeetsDemand(pool entityImageCatalogPool, imagesPerScene int, maxPerEntity ...int) bool {
+	if pool.Sufficient || (imagesPerScene > 0 && pool.UsableCount >= imagesPerScene) {
+		return true
+	}
+	return len(maxPerEntity) > 0 && maxPerEntity[0] > 0 && pool.UsableCount >= maxPerEntity[0]
 }
 
 // entityImageCatalogCandidates converts durable catalog rows into the normal
@@ -110,11 +126,11 @@ func entityImageCatalogPoolMeetsDemand(pool entityImageCatalogPool, imagesPerSce
 // sees the existing Drive/hash state and does not download or upload again.
 // entityImageCatalogCandidates loads and projects the durable catalog pool.
 // Row loading and pool construction remain in the phase helper.
-func entityImageCatalogCandidates(ctx context.Context, repo entitycatalog.Repository, identity entitycatalog.PersonIdentity, limit int, contentStore EntityImageContentStore) (entityImageCatalogPool, error) {
-	return entityImageCatalogCandidatesPhase(ctx, repo, identity, limit, contentStore)
+func entityImageCatalogCandidates(ctx context.Context, repo entitycatalog.Repository, identity entitycatalog.PersonIdentity, limit int, contentStore EntityImageContentStore, maxPerEntity ...int) (entityImageCatalogPool, error) {
+	return entityImageCatalogCandidatesPhase(ctx, repo, identity, limit, contentStore, maxPerEntity...)
 }
 
-func entityImageCatalogCandidatesPhase(ctx context.Context, repo entitycatalog.Repository, identity entitycatalog.PersonIdentity, limit int, contentStore EntityImageContentStore) (entityImageCatalogPool, error) {
+func entityImageCatalogCandidatesPhase(ctx context.Context, repo entitycatalog.Repository, identity entitycatalog.PersonIdentity, limit int, contentStore EntityImageContentStore, maxPerEntity ...int) (entityImageCatalogPool, error) {
 	if repo == nil || identity.CanonicalEntityID == "" {
 		return entityImageCatalogPool{}, nil
 	}
@@ -174,7 +190,7 @@ func entityImageCatalogCandidatesPhase(ctx context.Context, repo entitycatalog.R
 	if limit > 0 && len(out) > limit {
 		out = out[:limit]
 	}
-	target := entityImageCatalogPoolTarget(limit)
+	target := entityImageCatalogPoolTarget(limit, maxPerEntity...)
 	if known > 0 && known < target {
 		target = known
 	}

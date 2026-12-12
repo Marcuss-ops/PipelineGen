@@ -17,6 +17,7 @@ import (
 
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
@@ -62,14 +63,23 @@ func (p *vidRushInternetImageProvider) acquireFromLocalCAS(candidate scriptpkg.S
 		return scriptports.LocalArtifact{}, false
 	}
 	if p != nil && p.cas != nil {
-		if path, err := p.cas.LocalPath(contentSHA256); err == nil && fileHasBytes(path) {
+		if path, err := p.cas.LocalPath(contentSHA256); err == nil && localImageMatchesAddress(path, contentSHA256) {
 			return vidRushLocalArtifact(candidate, path, contentSHA256), true
 		}
 	}
-	if path := strings.TrimSpace(candidate.LocalPath); fileHasBytes(path) {
+	if path := strings.TrimSpace(candidate.LocalPath); localImageMatchesAddress(path, contentSHA256) {
 		return vidRushLocalArtifact(candidate, path, contentSHA256), true
 	}
 	return scriptports.LocalArtifact{}, false
+}
+
+func localImageMatchesAddress(path, expected string) bool {
+	expected = asset.ResolveContentAddress(expected)
+	if expected == "" || strings.TrimSpace(path) == "" {
+		return false
+	}
+	actual, size, err := digest.SHA256File(path)
+	return err == nil && size > 0 && strings.EqualFold(actual, expected)
 }
 
 // acquireFromDrive rehydrates the archived copy: same content address, bytes

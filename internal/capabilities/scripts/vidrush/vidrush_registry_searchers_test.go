@@ -585,8 +585,9 @@ func TestVidRushProviderFanoutRetriesEmptyEntityImageResults(t *testing.T) {
 	segment := scriptpkg.VidRushSegmentResult{
 		SegmentID: "scene-0", TextHash: "same-hash", Text: "Alberto Stasi al processo",
 		Insights: scriptpkg.SegmentInsights{
-			ImageQueries: []string{"Alberto Stasi"},
-			Entities:     []scriptpkg.ExtractedEntity{{Type: "PERSON", Value: "Alberto Stasi", SearchIntents: []string{"Alberto Stasi"}}},
+			ImageQueries:            []string{"Alberto Stasi"},
+			Entities:                []scriptpkg.ExtractedEntity{{Type: "PERSON", Value: "Alberto Stasi", SearchIntents: []string{"Alberto Stasi"}}},
+			ImageEntityCanonicalIDs: map[string]string{"Alberto Stasi": "person:alberto-stasi"},
 		},
 	}
 	for i := 0; i < 2; i++ {

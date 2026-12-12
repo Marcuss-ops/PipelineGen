@@ -289,19 +289,20 @@ func FinalJobImageRequested(req contract.GenerateRequest) bool {
 	if limit, ok := req.OverlayGroupLimits[OverlayGroupImages]; ok && limit == 0 {
 		return false
 	}
+	// Entity-image extraction is an independent surface. Check it before the
+	// category toggle: a stale or contradictory images=disabled category must
+	// not disarm the audit. The payload checker rejects that contradiction
+	// before submission; this gate stays fail-closed for payloads that bypass
+	// the checker. The legacy category remains the toggle for contextual
+	// images only.
+	if req.MediaPlan.Extraction.EntityImages.Enabled || req.MediaPlan.Extraction.EntityImageSurfaceEnabled() {
+		return true
+	}
 	// The category is the feature toggle; an explicit images=disabled wins
 	// over a stale budget left in the payload.
 	toggle, hasCategory := req.OverlayCategories[scriptpkg.OverlayCategoryImages]
 	if hasCategory && toggle == scriptpkg.ToggleDisabled {
 		return false
-	}
-	// Entity-image extraction is an independent surface. It must be checked
-	// before the legacy internet-images provider toggle: a payload can request
-	// entity cards through the extraction surface while the generic provider
-	// policy is absent or disabled, and skipping the preflight there produced
-	// the silent image-free render this gate exists to prevent.
-	if req.MediaPlan.Extraction.EntityImages.Enabled || req.MediaPlan.Extraction.EntityImageSurfaceEnabled() {
-		return true
 	}
 	if !req.MediaPlan.ProviderPolicy.InternetImages.AsBool() {
 		return false
@@ -342,6 +343,18 @@ func FinalJobEntityImageGate(audit *contract.OverlayAudit, imageRequested bool) 
 	}
 	if info.Selected == 0 {
 		return fmt.Errorf("final_job preflight: entity images were requested but the audit selected zero entity-image occurrences; refusing a false 0/0 pass")
+	}
+	if coverage := info.Coverage; coverage != nil {
+		if coverage.RequirePrimary && info.PrimaryMissing > 0 {
+			return fmt.Errorf("final_job preflight: %d of %d primary entity-image promises have no verified asset; refusing text-only cards for required identities", info.PrimaryMissing, info.Primary)
+		}
+		if info.Missing > 0 && !coverage.AllowOptionalTextOnly {
+			return fmt.Errorf("final_job preflight: %d of %d selected image entities have no verified asset; refusing text-only cards for requested images", info.Missing, info.Selected)
+		}
+		if coverage.MinBound > 0 && info.Bound < coverage.MinBound {
+			return fmt.Errorf("final_job preflight: bound=%d below the requested min_bound=%d", info.Bound, coverage.MinBound)
+		}
+		return nil
 	}
 	if info.Missing == 0 {
 		return nil

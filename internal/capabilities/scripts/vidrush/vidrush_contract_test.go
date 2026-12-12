@@ -1,12 +1,13 @@
 package vidrush
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"image"
 	"image/color"
+	"image/gif"
 	"image/jpeg"
-	"image/png"
 	"net/http"
 	"os"
 	"strings"
@@ -76,7 +77,7 @@ func TestVerifyVidRushImageBytesAddsHashDimensionsAndLifecycle(t *testing.T) {
 	}
 }
 
-func TestVerifyVidRushImageFileCanonicalizesTransparentPNG(t *testing.T) {
+func TestVerifyVidRushImageFileConvertsGIFToTempWithoutMutatingSource(t *testing.T) {
 	file, err := os.CreateTemp(t.TempDir(), "source-*.gif")
 	if err != nil {
 		t.Fatal(err)
@@ -88,10 +89,14 @@ func TestVerifyVidRushImageFileCanonicalizesTransparentPNG(t *testing.T) {
 		}
 	}
 	img.Set(0, 0, color.RGBA{A: 0})
-	if err := png.Encode(file, img); err != nil {
+	if err := gif.Encode(file, img, nil); err != nil {
 		t.Fatal(err)
 	}
 	if err := file.Close(); err != nil {
+		t.Fatal(err)
+	}
+	source, err := os.ReadFile(file.Name())
+	if err != nil {
 		t.Fatal(err)
 	}
 	verified, err := VerifyVidRushImageFile(scriptpkg.SegmentAssetCandidate{
@@ -101,15 +106,32 @@ func TestVerifyVidRushImageFileCanonicalizesTransparentPNG(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if verified.MIMEType != "image/png" {
-		t.Fatalf("canonical MIME = %q, want image/png", verified.MIMEType)
+	if verified.LocalPath == file.Name() {
+		t.Fatal("converted image must be written to a temporary path, not the source")
 	}
-	data, err := os.ReadFile(file.Name())
+	defer os.Remove(verified.LocalPath)
+	after, err := os.ReadFile(file.Name())
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(data) < 4 || string(data[:4]) != "\x89PNG" {
-		t.Fatalf("canonical file does not contain PNG bytes")
+	if !bytes.Equal(source, after) {
+		t.Fatal("source image was mutated by verification")
+	}
+	data, err := os.ReadFile(verified.LocalPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	switch verified.MIMEType {
+	case "image/png":
+		if len(data) < 4 || string(data[:4]) != "\x89PNG" {
+			t.Fatal("converted PNG file does not contain PNG bytes")
+		}
+	case "image/jpeg":
+		if len(data) < 2 || data[0] != 0xff || data[1] != 0xd8 {
+			t.Fatal("converted JPEG file does not contain JPEG bytes")
+		}
+	default:
+		t.Fatalf("unexpected converted MIME %q", verified.MIMEType)
 	}
 }
 

@@ -76,12 +76,12 @@ func resolveEntityImageCatalogCache(
 
 	if useCatalog && !force {
 		lookupStarted := time.Now()
-		pool, err := entityImageCatalogCandidates(ctx, deps.catalog, catalogIdentity, entityImageCatalogPoolSize, deps.contentStore)
+		pool, err := entityImageCatalogCandidates(ctx, deps.catalog, catalogIdentity, entityImageCatalogPoolSize, deps.contentStore, plan.MediaPlan.Extraction.EntityImages.MaxPerEntity)
 		observeEntityImageCatalogLookup(deps.metrics, lookupStarted)
 		if err != nil {
 			return resolution, err
 		}
-		if entityImageCatalogPoolMeetsDemand(pool, plan.ImagesPerScene) && entityImageCatalogPoolMeetsDriveDemand(plan, pool) {
+		if entityImageCatalogPoolMeetsDemand(pool, plan.ImagesPerScene, plan.MediaPlan.Extraction.EntityImages.MaxPerEntity) && entityImageCatalogPoolMeetsDriveDemand(plan, pool) {
 			if catalogMetrics != nil {
 				catalogMetrics.IncEntityImageCatalogLookup(true)
 			}
@@ -117,7 +117,7 @@ func resolveEntityImageCatalogCache(
 	// of leaving the scene with zero images.
 	if useCatalog && force {
 		release := entityImageLocks.Lock("entity-catalog:" + catalogIdentity.CanonicalEntityID)
-		pool, err := entityImageCatalogCandidates(ctx, deps.catalog, catalogIdentity, entityImageCatalogPoolSize, deps.contentStore)
+		pool, err := entityImageCatalogCandidates(ctx, deps.catalog, catalogIdentity, entityImageCatalogPoolSize, deps.contentStore, plan.MediaPlan.Extraction.EntityImages.MaxPerEntity)
 		release()
 		if err != nil {
 			return resolution, err
@@ -134,11 +134,11 @@ func resolveEntityImageCatalogCache(
 		}()
 		// A concurrent first population may have filled the catalog while this
 		// request waited. Re-check before spending a provider call.
-		pool, err := entityImageCatalogCandidates(ctx, deps.catalog, catalogIdentity, entityImageCatalogPoolSize, deps.contentStore)
+		pool, err := entityImageCatalogCandidates(ctx, deps.catalog, catalogIdentity, entityImageCatalogPoolSize, deps.contentStore, plan.MediaPlan.Extraction.EntityImages.MaxPerEntity)
 		if err != nil {
 			return resolution, err
 		}
-		if entityImageCatalogPoolMeetsDemand(pool, plan.ImagesPerScene) && entityImageCatalogPoolMeetsDriveDemand(plan, pool) {
+		if entityImageCatalogPoolMeetsDemand(pool, plan.ImagesPerScene, plan.MediaPlan.Extraction.EntityImages.MaxPerEntity) && entityImageCatalogPoolMeetsDriveDemand(plan, pool) {
 			if catalogMetrics != nil {
 				catalogMetrics.IncEntityImageCatalogLookup(true)
 			}

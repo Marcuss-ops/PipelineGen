@@ -28,6 +28,10 @@ import (
 type ResolvedGenerationPlan struct {
 	// ID echoes GenerationItemV2.ID for result correlation.
 	ID string `json:"id,omitempty"`
+	// MotionSeed is the idempotent per-submission creative seed. It is shared
+	// by overlay motion and media variant selection so retries replay while
+	// separately submitted videos can choose different verified variants.
+	MotionSeed string `json:"motion_seed,omitempty"`
 
 	// ── Identity ──────────────────────────────────────────────────────
 	Title       string    `json:"title"`

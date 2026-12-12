@@ -8,7 +8,6 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"os"
 	"strings"
 
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
@@ -70,7 +69,7 @@ func (f *vidRushArtifactFinalizer) reusePublishedImageByContent(ctx context.Cont
 	if assetID == "" {
 		return scriptpkg.SegmentAssetCandidate{}, false
 	}
-	localPath := f.reusableLocalPath(contentSHA256, artifact.LocalPath)
+	localPath := f.reusableLocalPath(ctx, contentSHA256, artifact.LocalPath)
 	if driveLink == "" && localPath == "" {
 		// Neither a Drive locator nor the bytes on this host: the row is a
 		// projection with no current location, so it cannot authorize a reuse.
@@ -108,20 +107,23 @@ func (f *vidRushArtifactFinalizer) reusePublishedImageByContent(ctx context.Cont
 // reusableLocalPath returns a local path for the content address: the CAS copy
 // when this host holds it, otherwise the verified download the caller already
 // has. Empty means the bytes are not here (a Drive-only legacy row).
-func (f *vidRushArtifactFinalizer) reusableLocalPath(contentSHA256, verifiedPath string) string {
+func (f *vidRushArtifactFinalizer) reusableLocalPath(ctx context.Context, contentSHA256, verifiedPath string) string {
 	if f.cas != nil {
-		if path, err := f.cas.LocalPath(contentSHA256); err == nil {
-			if info, statErr := os.Stat(path); statErr == nil && !info.IsDir() && info.Size() > 0 {
-				return path
-			}
-		}
-	}
-	if path := strings.TrimSpace(verifiedPath); path != "" {
-		if info, err := os.Stat(path); err == nil && !info.IsDir() && info.Size() > 0 {
+		if path, err := f.cas.LocalPath(contentSHA256); err == nil && localImageMatchesAddress(path, contentSHA256) {
 			return path
 		}
 	}
-	return ""
+	path := strings.TrimSpace(verifiedPath)
+	if !localImageMatchesAddress(path, contentSHA256) {
+		return ""
+	}
+	if f.cas != nil {
+		promoted, hash := f.promoteArtifactToCAS(ctx, path, contentSHA256)
+		if hash != "" && strings.EqualFold(asset.ResolveContentAddress(hash), asset.ResolveContentAddress(contentSHA256)) && localImageMatchesAddress(promoted, contentSHA256) {
+			return promoted
+		}
+	}
+	return path
 }
 
 // isPublishedImageCandidate limits content-address reuse to the image families

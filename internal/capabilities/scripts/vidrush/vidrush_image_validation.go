@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"image"
 	"image/jpeg"
 	"image/png"
 	"io"
@@ -264,11 +265,13 @@ func VerifyVidRushImageBytes(candidate scriptpkg.SegmentAssetCandidate, data []b
 // VerifyVidRushImageFile is the file-based bridge used by providers that
 // stage bytes on disk. It intentionally shares all validation with the byte
 // path and never writes database state.
+//
+// A valid JPEG/PNG is verified in place and never rewritten: the path may be
+// an immutable CAS object or a provider's verified archive. Formats that the
+// renderer cannot consume are converted into a fresh temporary file, and the
+// caller finalizes verified.LocalPath rather than the input path.
 func VerifyVidRushImageFile(candidate scriptpkg.SegmentAssetCandidate, path string, policy VidRushImagePolicy) (scriptports.VerifiedArtifact, error) {
 	policy = normalizeVidRushImagePolicy(policy)
-	if err := CanonicalizeVidRushImageFile(path, policy); err != nil {
-		return scriptports.VerifiedArtifact{}, err
-	}
 	info, err := os.Stat(path)
 	if err != nil {
 		return scriptports.VerifiedArtifact{}, err
@@ -281,45 +284,87 @@ func VerifyVidRushImageFile(candidate scriptpkg.SegmentAssetCandidate, path stri
 		return scriptports.VerifiedArtifact{}, err
 	}
 	mime := http.DetectContentType(data)
+	verifiedPath := path
+	if mime != "image/jpeg" && mime != "image/png" {
+		canonical, canonicalMIME, canonicalErr := canonicalizeVidRushImageBytes(data, policy)
+		if canonicalErr != nil {
+			return scriptports.VerifiedArtifact{}, canonicalErr
+		}
+		tmp, createErr := os.CreateTemp("", "vidrush-canonical-*")
+		if createErr != nil {
+			return scriptports.VerifiedArtifact{}, createErr
+		}
+		verifiedPath = tmp.Name()
+		if _, writeErr := tmp.Write(canonical); writeErr != nil {
+			_ = tmp.Close()
+			_ = os.Remove(verifiedPath)
+			return scriptports.VerifiedArtifact{}, writeErr
+		}
+		if closeErr := tmp.Close(); closeErr != nil {
+			_ = os.Remove(verifiedPath)
+			return scriptports.VerifiedArtifact{}, closeErr
+		}
+		data, mime = canonical, canonicalMIME
+	}
 	verified, err := VerifyVidRushImageBytes(candidate, data, mime, policy)
 	if err != nil {
+		if verifiedPath != path {
+			_ = os.Remove(verifiedPath)
+		}
 		return scriptports.VerifiedArtifact{}, err
 	}
-	verified.LocalPath = path
-	verified.Candidate.LocalPath = path
+	verified.LocalPath = verifiedPath
+	verified.Candidate.LocalPath = verifiedPath
 	return verified, nil
 }
 
-// CanonicalizeVidRushImageFile normalizes an acquired image in-place before
-// it crosses the common finalizer boundary. Opaque images become JPEG;
-// images with transparency remain PNG. This keeps the persisted MIME type,
-// extension and hash aligned and avoids storing animated/opaque GIF bytes as
-// a misleading .jpg artifact.
+// CanonicalizeVidRushImageFile is a compatibility validation shim. It never
+// changes the source file; VerifyVidRushImageFile owns any required conversion
+// and returns the new temporary path. CAS paths are rejected explicitly so a
+// future caller cannot accidentally restore the old in-place mutation.
 func CanonicalizeVidRushImageFile(path string, policy VidRushImagePolicy) error {
 	policy = normalizeVidRushImagePolicy(policy)
+	if isCASContentAddressPath(path) {
+		return fmt.Errorf("vidrush image: refusing to mutate immutable CAS object %q", path)
+	}
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return err
 	}
+	_, _, err = canonicalizeVidRushImageBytes(data, policy)
+	return err
+}
+
+func canonicalizeVidRushImageBytes(data []byte, policy VidRushImagePolicy) ([]byte, string, error) {
 	if len(data) == 0 || int64(len(data)) > policy.MaxBytes {
-		return ErrVidRushImageTooLarge
+		return nil, "", ErrVidRushImageTooLarge
 	}
 	config, _, err := digest.DecodeImageConfigBounded(data, policy.MaxPixels)
 	if err != nil {
 		if errors.Is(err, digest.ErrImagePixelBudget) {
-			return ErrVidRushImageTooLarge
+			return nil, "", ErrVidRushImageTooLarge
 		}
-		return ErrVidRushImageInvalid
+		return nil, "", ErrVidRushImageInvalid
 	}
 	if !policy.AcceptsDimensions(config.Width, config.Height) {
-		return ErrVidRushImageInvalid
+		return nil, "", ErrVidRushImageInvalid
+	}
+	_, format, err := image.DecodeConfig(bytes.NewReader(data))
+	if err != nil {
+		return nil, "", ErrVidRushImageInvalid
+	}
+	if format == "jpeg" {
+		return data, "image/jpeg", nil
+	}
+	if format == "png" {
+		return data, "image/png", nil
 	}
 	img, _, err := digest.DecodeImageBounded(data, policy.MaxPixels)
 	if err != nil {
 		if errors.Is(err, digest.ErrImagePixelBudget) {
-			return ErrVidRushImageTooLarge
+			return nil, "", ErrVidRushImageTooLarge
 		}
-		return ErrVidRushImageInvalid
+		return nil, "", ErrVidRushImageInvalid
 	}
 	opaque := true
 	if probe, ok := img.(interface{ Opaque() bool }); ok {
@@ -334,26 +379,28 @@ func CanonicalizeVidRushImageFile(path string, policy VidRushImagePolicy) error 
 		err = jpeg.Encode(&encoded, img, &jpeg.Options{Quality: 90})
 	}
 	if err != nil || encoded.Len() == 0 || int64(encoded.Len()) > policy.MaxBytes {
-		return ErrVidRushImageInvalid
+		return nil, "", ErrVidRushImageInvalid
 	}
-	tmp, err := os.CreateTemp(filepath.Dir(path), ".vidrush-canonical-*")
-	if err != nil {
-		return err
+	return encoded.Bytes(), mime, nil
+}
+
+// isCASContentAddressPath is the fallback shape check for callers without a
+// cas.Store. The canonical layout is root/<sha[0:2]>/<sha[2:4]>/<sha>
+// (internal/platform/cas/store.go): the grandparent is the first shard, the
+// parent is the second. The branch implementation had these two swapped.
+func isCASContentAddressPath(path string) bool {
+	base := filepath.Base(filepath.Clean(path))
+	if len(base) != 64 {
+		return false
 	}
-	tmpName := tmp.Name()
-	defer func() { _ = os.Remove(tmpName) }()
-	if _, err := tmp.Write(encoded.Bytes()); err != nil {
-		_ = tmp.Close()
-		return err
+	for _, char := range base {
+		if !((char >= '0' && char <= '9') || (char >= 'a' && char <= 'f')) {
+			return false
+		}
 	}
-	if err := tmp.Close(); err != nil {
-		return err
-	}
-	if err := os.Rename(tmpName, path); err != nil {
-		return err
-	}
-	_ = mime // MIME is recomputed from the canonical bytes by verification.
-	return nil
+	parent := filepath.Base(filepath.Dir(filepath.Clean(path)))
+	grandparent := filepath.Base(filepath.Dir(filepath.Dir(filepath.Clean(path))))
+	return grandparent == base[:2] && parent == base[2:4]
 }
 
 func allowedVidRushImageMIME(mime string) bool {

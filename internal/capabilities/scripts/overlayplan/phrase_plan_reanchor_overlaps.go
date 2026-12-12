@@ -12,10 +12,9 @@ const (
 	// numeric card templates the reanchored overlap pass reasons about.
 	timelineDateCardTemplate = "TIMELINE_DATE_CARD"
 	metricStatCardTemplate   = "METRIC_STAT_CARD"
-	// phraseReadableWindowUS is the shortest hold worth keeping: a card
-	// trimmed below 600 ms is unreadable, so such a collision is resolved by
-	// priority admission instead of by trimming.
-	phraseReadableWindowUS = 600_000
+	// phraseReadableWindowUS is the shortest hold worth keeping for either a
+	// phrase or a numeric card; shorter date/metric flashes are not readable.
+	phraseReadableWindowUS = numericCardMinimumHoldUS
 	// reanchoredTokenCutset is the punctuation trimmed off a card token
 	// before the duplicate-number comparison ("June 28," matches "28").
 	reanchoredTokenCutset = ".,;:!?()[]{}\"'“”‘’"
@@ -85,11 +84,16 @@ func singleToken(text string) (string, bool) {
 // serialization, tail trimming, then priority admission — so each rule can be
 // read (and tested) on its own.
 func resolveReanchoredPhraseOverlaps(plan *capmodel.OverlayPlan) {
+	resolveReanchoredPhraseOverlapsWithinBounds(plan, nil)
+}
+
+func resolveReanchoredPhraseOverlapsWithinBounds(plan *capmodel.OverlayPlan, sceneEnds map[string]int64) {
 	if plan == nil || len(plan.Items) < 2 {
 		return
 	}
 	items := dropDuplicatedNumericFacts(plan.Items)
 	serializeMetricsAfterDates(items)
+	items = clipNumericCardsToScene(items, sceneEnds)
 	trimNumericTailsAtPhraseEntrances(items)
 	kept := acceptReanchoredOverlapsByPriority(items)
 	if len(kept) == len(items) {
@@ -98,6 +102,35 @@ func resolveReanchoredPhraseOverlaps(plan *capmodel.OverlayPlan) {
 	}
 	plan.Items = kept
 	plan.Intake.RecordStage("reanchored_overlap", len(items), len(kept))
+}
+
+// clipNumericCardsToScene keeps a safety-extended date or metric inside its
+// owning scene. If the scene cannot offer the 1.8s readable floor, omit that
+// card; a card that bleeds into the next scene can suppress otherwise valid
+// overlays there and confuse the narration.
+func clipNumericCardsToScene(items []capmodel.OverlayItem, sceneEnds map[string]int64) []capmodel.OverlayItem {
+	if len(sceneEnds) == 0 || len(items) == 0 {
+		return items
+	}
+	kept := make([]capmodel.OverlayItem, 0, len(items))
+	for _, item := range items {
+		if !isNumericFactItem(item) {
+			kept = append(kept, item)
+			continue
+		}
+		endBound := sceneEnds[strings.TrimSpace(item.SceneID)]
+		start, end := item.StartUSValue(), item.EndUSValue()
+		if endBound <= 0 || end <= endBound {
+			kept = append(kept, item)
+			continue
+		}
+		if start >= endBound || endBound-start < numericCardMinimumHoldUS {
+			continue
+		}
+		setPhraseWindow(&item, start, endBound-start)
+		kept = append(kept, item)
+	}
+	return kept
 }
 
 // dropDuplicatedNumericFacts drops a metric card that repeats a number already
@@ -165,7 +198,7 @@ func serializeMetricsAfterDates(items []capmodel.OverlayItem) {
 
 // trimNumericTailsAtPhraseEntrances keeps a numeric fact at its authored
 // timing when its tail merely touches a phrase's certified speech window: the
-// tail is trimmed to the next phrase start when at least 600 ms stays
+// tail is trimmed to the next phrase start when the remaining hold stays
 // readable. Otherwise the normal priority admission keeps the numeric fact and
 // drops the colliding phrase.
 func trimNumericTailsAtPhraseEntrances(items []capmodel.OverlayItem) {
@@ -259,8 +292,8 @@ func reanchoredOverlapConflicts(items []capmodel.OverlayItem, index int, accepte
 }
 
 // trimLongNumericOverlap preserves two independently grounded numeric cards
-// that cover the same spoken interval when the later card still keeps a
-// readable 600 ms window. It reports whether the pair was handled: the caller
+// that cover the same spoken interval when the later card still keeps the
+// minimum readable hold. It reports whether the pair was handled: the caller
 // then skips the phrase-conflict test for this prior card. The candidate is
 // passed as a copy so a trimmed window still applies to the remaining pairs of
 // the same admission, exactly as the inline pass did.

@@ -392,7 +392,24 @@ type SegmentInsights struct {
 }
 
 // SegmentAssetCandidate is a single candidate found for a segment.
+// ImagePurpose separates the two image contracts that share one discovery
+// engine: a portrait fills an entity card, a contextual still fills a scene
+// overlay. Empty is the legacy/unknown value; consumers must not infer a
+// purpose from the entity label alone.
+type ImagePurpose string
+
+const (
+	ImagePurposeUnknown    ImagePurpose = ""
+	ImagePurposePortrait   ImagePurpose = "portrait"
+	ImagePurposeContextual ImagePurpose = "contextual"
+	ImagePurposeManual     ImagePurpose = "manual"
+)
+
 type SegmentAssetCandidate struct {
+	// Purpose is the lane that requested this candidate. It is metadata only:
+	// the same content-addressed asset can serve both lanes, but a portrait
+	// candidate must never fill a scene slot.
+	Purpose ImagePurpose `json:"purpose,omitempty"`
 	// Provenance is copied onto every discovered, selected and materialized
 	// asset. It is the binding boundary: an asset carrying another segment's
 	// identity must never be accepted by a different segment.

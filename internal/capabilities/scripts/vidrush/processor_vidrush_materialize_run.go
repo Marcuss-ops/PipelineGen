@@ -443,6 +443,23 @@ func (r *vidRushMaterializationRun) finalizeMaterializationCandidate(ctx context
 	// An explicit entity_images.upload_to_drive is an all-or-fail publication
 	// contract: an image that reached the finalizer without a Drive link would
 	// be silently unusable to every Drive-only consumer, so surface it here.
+	//
+	// The archive is intentionally asynchronous (the finalizer commits the
+	// durable outbox intent and returns). Under that contract "after
+	// finalize" is not enough: the media outbox worker may still be uploading.
+	// Wait for the persisted projection, with a bound, before accepting the
+	// candidate. A synchronous finalizer that already returned a link skips
+	// the wait; a finalizer that cannot observe the projection keeps the old
+	// fail-closed error.
+	if item.catalogImage && entityImageDriveRequired(r.plan) && strings.TrimSpace(persisted.DriveLink) == "" {
+		if waiter, ok := r.processor.finalizer.(scriptports.VidRushDriveLinkWaiter); ok {
+			link, waitErr := waiter.AwaitDriveLink(ctx, persisted.AssetID, entityImageDriveLinkWaitTimeout)
+			if waitErr != nil {
+				return scriptpkg.SegmentAssetCandidate{}, fmt.Errorf("entity image publication: %s: %w", persisted.AssetID, waitErr)
+			}
+			persisted.DriveLink = strings.TrimSpace(link)
+		}
+	}
 	if item.catalogImage && entityImageDriveRequired(r.plan) && strings.TrimSpace(persisted.DriveLink) == "" {
 		return scriptpkg.SegmentAssetCandidate{}, fmt.Errorf("entity image publication: %s has no drive_link after finalize", persisted.AssetID)
 	}
@@ -483,6 +500,12 @@ func (r *vidRushMaterializationRun) finalizeMaterializationCandidate(ctx context
 	}
 	return persisted, nil
 }
+
+// entityImageDriveLinkWaitTimeout bounds the asynchronous Drive projection
+// wait. The observed production delay is seconds; the bound is deliberately
+// larger than a normal upload but still finite, so a lost outbox event can
+// never hang a script run.
+const entityImageDriveLinkWaitTimeout = 30 * time.Second
 
 // entityImageDriveRequired reports the caller's explicit Drive publication
 // intent for entity images.
