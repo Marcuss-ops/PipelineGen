@@ -14,6 +14,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 )
 
 func fixtureInventory(t *testing.T) *driveInventoryDoc {
@@ -104,8 +106,9 @@ func TestBuildRehydrateCommitRequestCarriesCanonicalIdentity(t *testing.T) {
 		DriveFileID: "drive-0", StartMs: 0, EndMs: 58000, PolicyVersion: "v1",
 		Name: "Vantaggi e svantaggi", Filename: "yt_JP6BrYSa_yw_0_58_v1_vantaggi.mp4",
 	}
+	facts := assemblyready.VideoFacts{FirstPacketPTSKnown: true, FirstPacketPTSTime: 0}
 	req, err := buildRehydrateCommitRequest(cand, "/data/media/clips/general/yt_JP6BrYSa_yw/clip.mp4",
-		"general", "JP6BrYSa_yw", 58*time.Second, strings.Repeat("a", 64), 12345, true)
+		"general", "JP6BrYSa_yw", 58*time.Second, strings.Repeat("a", 64), 12345, facts, true)
 	if err != nil {
 		t.Fatalf("build: %v", err)
 	}
@@ -124,6 +127,9 @@ func TestBuildRehydrateCommitRequestCarriesCanonicalIdentity(t *testing.T) {
 	}
 	if req.Metadata.Extra["drive_file_id"] != "drive-0" || req.Metadata.Extra["local_path"] == "" {
 		t.Fatalf("metadata extras = %+v", req.Metadata.Extra)
+	}
+	if got := req.Metadata.Extra[assemblyready.MetaVideoFirstPacketPTSKnown]; got != "true" {
+		t.Fatalf("measured video facts missing from the commit: %s = %v", assemblyready.MetaVideoFirstPacketPTSKnown, got)
 	}
 	if !req.EmitIndexEvent {
 		t.Fatal("a restored clip must emit the index event")
@@ -144,13 +150,13 @@ func TestBuildRehydrateCommitRequestFailClosed(t *testing.T) {
 		{"missing hash", base, ""},
 	}
 	for _, tc := range cases {
-		if _, err := buildRehydrateCommitRequest(tc.cand, "/tmp/x.mp4", "general", "x", time.Second, tc.hash, 1, true); err == nil {
+		if _, err := buildRehydrateCommitRequest(tc.cand, "/tmp/x.mp4", "general", "x", time.Second, tc.hash, 1, assemblyready.VideoFacts{}, true); err == nil {
 			t.Fatalf("%s: expected an error", tc.name)
 		}
 	}
 	zero := base
 	zero.EndMs = 0
-	if _, err := buildRehydrateCommitRequest(zero, "/tmp/x.mp4", "general", "x", time.Second, strings.Repeat("a", 64), 1, true); err == nil {
+	if _, err := buildRehydrateCommitRequest(zero, "/tmp/x.mp4", "general", "x", time.Second, strings.Repeat("a", 64), 1, assemblyready.VideoFacts{}, true); err == nil {
 		t.Fatal("zero-length window must fail closed")
 	}
 }
@@ -163,7 +169,7 @@ func TestBuildRehydrateCommitRequestPreservesExternalManifestMetadataAndMeasured
 		ExtraMetadata: map[string]any{"topic": "Inchiesta", "transcript_text": "La procura"},
 	}
 	req, err := buildRehydrateCommitRequest(cand, "/media/saviano.mp4", "general", cand.VideoID,
-		33*time.Second, strings.Repeat("c", 64), 98765, true)
+		33*time.Second, strings.Repeat("c", 64), 98765, assemblyready.VideoFacts{}, true)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -189,7 +195,7 @@ func TestBuildRehydrateCommitRequestPreservesExternalManifestMetadataAndMeasured
 // Drive location (the resolver would trust a link that 404s).
 func TestBuildRehydrateCommitRequestOmitsVanishedDriveCopy(t *testing.T) {
 	cand := rehydrateCandidate{ClipID: "yt_JP6BrYSa_yw_0_58_v1", VideoID: "JP6BrYSa_yw", StartMs: 0, EndMs: 58000, PolicyVersion: "v1", Filename: "x.mp4"}
-	req, err := buildRehydrateCommitRequest(cand, "/data/x.mp4", "general", "JP6BrYSa_yw", 58*time.Second, strings.Repeat("b", 64), 42, false)
+	req, err := buildRehydrateCommitRequest(cand, "/data/x.mp4", "general", "JP6BrYSa_yw", 58*time.Second, strings.Repeat("b", 64), 42, assemblyready.VideoFacts{}, false)
 	if err != nil {
 		t.Fatalf("build: %v", err)
 	}

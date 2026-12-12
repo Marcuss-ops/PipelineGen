@@ -42,6 +42,7 @@ import (
 	capregistry "github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 	"go.uber.org/zap"
 )
 
@@ -153,6 +154,7 @@ func RunRehydrateClip(args []string) error {
 		baseLocalDir = cfg.Storage.FullPath(filepath.Join(cfg.Storage.MediaDir, subdir))
 	}
 
+	ffprobePath := assemblyready.FFprobePath(cfg.External.FfmpegPath)
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Minute)
 	defer cancel()
 
@@ -190,7 +192,7 @@ func RunRehydrateClip(args []string) error {
 		if videoForClip == "" {
 			videoForClip = videoIDValue
 		}
-		if err := rehydrateOneClip(ctx, root, log, cand, localPath, *category, videoForClip, *fromLocal); err != nil {
+		if err := rehydrateOneClip(ctx, root, log, cand, localPath, *category, videoForClip, ffprobePath, *fromLocal); err != nil {
 			failed++
 			fmt.Fprintf(os.Stderr, "rehydrate %s: %v\n", cand.ClipID, err)
 			continue
@@ -213,7 +215,7 @@ func RunRehydrateClip(args []string) error {
 // rehydrateOneClip downloads the published mp4 (or reads the already-cut
 // local file), measures it and commits the canonical asset. The commit is the
 // only write: no Drive call mutates state.
-func rehydrateOneClip(ctx context.Context, root *wiring.ComposeRoot, log *zap.Logger, cand rehydrateCandidate, localPath, category, videoID string, fromLocal bool) error {
+func rehydrateOneClip(ctx context.Context, root *wiring.ComposeRoot, log *zap.Logger, cand rehydrateCandidate, localPath, category, videoID, ffprobePath string, fromLocal bool) error {
 	if err := os.MkdirAll(filepath.Dir(localPath), 0o755); err != nil {
 		return fmt.Errorf("create local directory: %w", err)
 	}
@@ -244,12 +246,19 @@ func rehydrateOneClip(ctx context.Context, root *wiring.ComposeRoot, log *zap.Lo
 	if err != nil || duration <= 0 {
 		return fmt.Errorf("probe clip duration: %v", err)
 	}
+	// Measure the bitstream before the commit. The catalog's assembly gate
+	// (VIDEO_ASSEMBLY_READY) reads these facts from metadata_json; committing
+	// only a duration leaves every restored clip unusable for final assembly.
+	facts, err := assemblyready.ProbeVideo(ctx, ffprobePath, localPath)
+	if err != nil {
+		return fmt.Errorf("audit clip bitstream: %w", err)
+	}
 	hash, err := cli.Sha256File(localPath)
 	if err != nil {
 		return fmt.Errorf("hash clip: %w", err)
 	}
 
-	req, err := buildRehydrateCommitRequest(cand, localPath, category, videoID, duration, hash, info.Size(), !fromLocal)
+	req, err := buildRehydrateCommitRequest(cand, localPath, category, videoID, duration, hash, info.Size(), facts, !fromLocal)
 	if err != nil {
 		return err
 	}
@@ -266,7 +275,7 @@ func rehydrateOneClip(ctx context.Context, root *wiring.ComposeRoot, log *zap.Lo
 
 // buildRehydrateCommitRequest is pure so the identity mapping (the part the
 // YouTube uniqueness index depends on) is unit-testable without Drive.
-func buildRehydrateCommitRequest(cand rehydrateCandidate, localPath, category, videoID string, duration time.Duration, hash string, sizeBytes int64, withDrive bool) (persistence.CommitRequest, error) {
+func buildRehydrateCommitRequest(cand rehydrateCandidate, localPath, category, videoID string, duration time.Duration, hash string, sizeBytes int64, facts assemblyready.VideoFacts, withDrive bool) (persistence.CommitRequest, error) {
 	if strings.TrimSpace(cand.ClipID) == "" {
 		return persistence.CommitRequest{}, fmt.Errorf("clip id is empty")
 	}
@@ -297,6 +306,11 @@ func buildRehydrateCommitRequest(cand rehydrateCandidate, localPath, category, v
 		"end_ms":           cand.EndMs,
 		"duration_source":  "measured",
 		"rehydrated_at":    time.Now().UTC().Format(time.RFC3339),
+	}
+	// The measured bitstream facts travel in the same commit as the hash, so a
+	// visible row always carries a measured video profile.
+	for key, value := range facts.Metadata() {
+		extra[key] = value
 	}
 	for key, value := range cand.ExtraMetadata {
 		extra[key] = value
