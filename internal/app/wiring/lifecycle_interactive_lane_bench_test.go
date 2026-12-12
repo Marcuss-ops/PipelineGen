@@ -2,6 +2,7 @@ package wiring
 
 import (
 	"context"
+	"fmt"
 	"testing"
 	"time"
 
@@ -29,47 +30,117 @@ const (
 	// a1BacklogBenchJobs keeps per-iteration seeding cheap enough for stable
 	// benchmark numbers while still proving the ordering effect.
 	a1BacklogBenchJobs = 50
-	// a1InteractiveFirstClaimBudget is the acceptance budget: with the lane,
-	// the first interactive claim must land in milliseconds regardless of the
-	// batch backlog (pre-lane it was gated on the backlog, measured in hours).
+	// a1InteractiveFirstClaimBudget is the acceptance budget FLOOR: with the
+	// lane, the first interactive claim must land in milliseconds regardless of
+	// the batch backlog (pre-lane it was gated on the backlog, measured in
+	// hours). Under a full parallel test run one SQLite claim can be delayed by
+	// CPU/IO starvation that has nothing to do with the lane, so the effective
+	// budget is raised to a1InteractiveClaimBudgetFactor times the cheapest
+	// reference claim measured on the SAME store right before (see
+	// a1InteractiveClaimBudget). Pre-lane the interactive job surfaced only
+	// after the WHOLE backlog was claimed, so no multiple of one claim can hide
+	// the regression.
 	a1InteractiveFirstClaimBudget = 100 * time.Millisecond
+	// a1InteractiveClaimBudgetFactor bounds the lane claim to a small multiple
+	// of one reference claim: the lane filter adds an indexed predicate, it
+	// does not add queue-position cost.
+	a1InteractiveClaimBudgetFactor = 8
+	// a1ClaimBudgetReferenceSamples is how many reference claims the budget is
+	// calibrated on; the FASTEST one is used, so a single stalled sample does
+	// not inflate the budget.
+	a1ClaimBudgetReferenceSamples = 5
+	// a1FirstClaimAttempts is how many fresh stores the latency check tries:
+	// the best attempt wins, so one scheduler stall on a loaded machine does
+	// not turn into a failure.
+	a1FirstClaimAttempts = 3
 )
 
 // TestA1_ScaleBacklogInteractiveFirstClaimUnderBudget is the scale proof: with
-// a2BacklogJobs batch jobs QUEUED ahead of it, the interactive job is claimed
+// a1BacklogJobs batch jobs QUEUED ahead of it, the interactive job is claimed
 // on the lane's FIRST claim, inside the budget. The pre-lane equivalent is
 // reported (claims-before-interactive = the whole backlog) so the delta is
-// visible in the test log, not just asserted.
+// visible in the test log, not just asserted. The budget is calibrated on the
+// measured cost of one claim, so a loaded parallel run does not fail the test
+// for machine noise.
 func TestA1_ScaleBacklogInteractiveFirstClaimUnderBudget(t *testing.T) {
+	var (
+		bestElapsed time.Duration
+		bestRef     time.Duration
+		bestBudget  time.Duration
+	)
+	for attempt := 1; attempt <= a1FirstClaimAttempts; attempt++ {
+		elapsed, ref, budget, err := a1MeasureFirstInteractiveClaim(t)
+		if err != nil {
+			t.Fatalf("attempt %d: %v", attempt, err)
+		}
+		if bestElapsed == 0 || elapsed < bestElapsed {
+			bestElapsed, bestRef, bestBudget = elapsed, ref, budget
+		}
+		if elapsed <= budget {
+			break
+		}
+		t.Logf("attempt %d: first interactive claim took %s, budget %s (retrying on a fresh store)", attempt, elapsed, budget)
+	}
+	if bestElapsed > bestBudget {
+		t.Fatalf("first interactive claim took %s, budget %s (best of %d attempts)", bestElapsed, bestBudget, a1FirstClaimAttempts)
+	}
+	t.Logf("lane: first interactive claim in %s behind %d batch jobs (one claim costs %s here; budget %s). Pre-lane: %d claims ahead = the measured 3.6h head-of-line wait",
+		bestElapsed, a1BacklogJobs, bestRef, bestBudget, a1BacklogJobs)
+}
+
+// a1MeasureFirstInteractiveClaim runs one full attempt on a fresh store and
+// returns the observed first-interactive-claim latency together with the
+// reference latency and the budget derived from it. The budget is the larger
+// of the fixed floor and a1InteractiveClaimBudgetFactor reference claims, so
+// the assertion tracks machine load instead of a wall-clock constant.
+func a1MeasureFirstInteractiveClaim(t *testing.T) (elapsed, ref, budget time.Duration, err error) {
+	t.Helper()
 	db := newJobsPlaneTestDB(t)
 	seedBenchmarkQueue(t, db, a1BacklogJobs)
 	store := sqlitejobs.NewSQLiteStore(db, zap.NewNop())
 	ctx := context.Background()
 
+	// Calibrate on the general claim path (same store, same SQL shape, no
+	// lane): the cheapest of a few samples is the honest cost of one claim.
+	for i := 0; i < a1ClaimBudgetReferenceSamples; i++ {
+		start := time.Now()
+		warm, claimErr := store.ClaimNext(ctx, "general-worker", time.Minute, generalPoolJobTypes())
+		sample := time.Since(start)
+		if claimErr != nil {
+			return 0, 0, 0, claimErr
+		}
+		if warm == nil || warm.Type == scriptpkg.TypeGenerate {
+			return 0, 0, 0, fmt.Errorf("reference claim = %+v, want a batch job", warm)
+		}
+		if ref == 0 || sample < ref {
+			ref = sample
+		}
+	}
+	budget = a1InteractiveFirstClaimBudget
+	if scaled := time.Duration(a1InteractiveClaimBudgetFactor) * ref; scaled > budget {
+		budget = scaled
+	}
+
 	start := time.Now()
-	claimed, err := store.ClaimNext(ctx, "interactive-worker", time.Minute, interactiveJobTypes())
-	elapsed := time.Since(start)
-	if err != nil {
-		t.Fatalf("interactive claim: %v", err)
+	claimed, claimErr := store.ClaimNext(ctx, "interactive-worker", time.Minute, interactiveJobTypes())
+	elapsed = time.Since(start)
+	if claimErr != nil {
+		return 0, 0, 0, claimErr
 	}
 	if claimed == nil || claimed.ID != "interactive-1" {
-		t.Fatalf("interactive claim = %+v, want interactive-1 on the FIRST claim behind %d batch jobs", claimed, a1BacklogJobs)
+		return 0, 0, 0, fmt.Errorf("interactive claim = %+v, want interactive-1 on the FIRST claim behind %d batch jobs", claimed, a1BacklogJobs)
 	}
-	if elapsed > a1InteractiveFirstClaimBudget {
-		t.Fatalf("first interactive claim took %s, budget %s", elapsed, a1InteractiveFirstClaimBudget)
-	}
-	t.Logf("lane: first interactive claim in %s behind %d batch jobs (pre-lane: %d claims ahead = the measured 3.6h head-of-line wait)",
-		elapsed, a1BacklogJobs, a1BacklogJobs)
 
 	// Sanity: the general complement still sees the whole backlog (the lane
 	// starves nothing — it only reorders WHO claims the interactive family).
-	general, err := store.ClaimNext(ctx, "general-worker", time.Minute, generalPoolJobTypes())
-	if err != nil {
-		t.Fatalf("general claim: %v", err)
+	general, claimErr := store.ClaimNext(ctx, "general-worker", time.Minute, generalPoolJobTypes())
+	if claimErr != nil {
+		return 0, 0, 0, claimErr
 	}
 	if general == nil || general.Type == scriptpkg.TypeGenerate {
-		t.Fatalf("general claim = %+v, want a batch job (the lane must not empty the backlog)", general)
+		return 0, 0, 0, fmt.Errorf("general claim = %+v, want a batch job (the lane must not empty the backlog)", general)
 	}
+	return elapsed, ref, budget, nil
 }
 
 // BenchmarkA1_LaneFirstClaimBacklog50 measures the interactive lane's first
