@@ -53,7 +53,8 @@ func TestOverlaySFXIntentsBindExplicitPinsBySceneAndStartOrder(t *testing.T) {
 		t.Fatalf("intents = %d, want 1 (one pin, one image item)", len(intents))
 	}
 	cue := intents[0]
-	// The earliest image item is the first positional candidate.
+	// The earliest image item is the first positional candidate, and the pin
+	// sits inside that image's 800 ms visible window.
 	if cue.AssetID != "whoosh" || cue.AtMS != 1000 || cue.DurationMS != scriptpkg.MaxEntranceSFXDurationMS || cue.GainDB != -6 {
 		t.Fatalf("cue = %+v, want whoosh at 1000ms with the %dms entrance cap at -6dB", cue, scriptpkg.MaxEntranceSFXDurationMS)
 	}
@@ -126,11 +127,10 @@ func TestOverlaySFXIntentsRandomUsesIndexedPool(t *testing.T) {
 		if _, ok := allowed[intent.AssetID]; !ok {
 			t.Fatalf("intent %d asset %q is not in the supplied indexed pool", i, intent.AssetID)
 		}
-		// The fixture's image windows are 800ms, so the natural default
-		// length is clamped to the visible window rather than truncated to
-		// a fixed 250ms.
-		if intent.DurationMS != 800 || intent.GainDB != overlaySFXCueGainDB {
-			t.Fatalf("intent %d = %+v, want the -10dB cue clamped to the 800ms window", i, intent)
+		// The editorial default is a 0.3s entrance, well inside the fixture's
+		// 800ms image windows.
+		if intent.DurationMS != scriptpkg.MaxEntranceSFXDurationMS || intent.GainDB != overlaySFXCueGainDB {
+			t.Fatalf("intent %d = %+v, want the -10dB 300ms cue", i, intent)
 		}
 	}
 }
@@ -173,6 +173,60 @@ func TestOverlayGroupSFXPoliciesCoverAllOverlayGroupsAndHonorDefaults(t *testing
 		if intent.AtMS == 100 && (intent.GainDB != gain || intent.DurationMS != duration) {
 			t.Errorf("map intent=%+v, want configured gain/duration", intent)
 		}
+	}
+}
+
+func TestOverlayGroupSFXRandomFamilyFallsBackToFlatPoolWhenFamilyUnindexed(t *testing.T) {
+	// The catalog may hold no asset of the requested family yet (whoosh and
+	// impact are declared but not indexed in production). That must not
+	// silence the group: the flat editorial pool is the fallback.
+	req := GenerateRequest{AudioConfig: AudioConfig{OverlayGroupSFX: map[string]scriptpkg.GroupSFXPolicy{
+		"default": {Mode: "none"}, "phrases": {Mode: "random", Family: "whoosh"},
+	}}}
+	plan := &capmodel.OverlayPlan{PlanID: "family-fallback", Items: []capmodel.OverlayItem{{ID: "p", Kind: "text_phrase", StartMs: 10, EndMs: 800}}}
+	intents, err := overlaySFXGroupIntentsForPlan(req, plan, []string{"photo-only"}, map[string][]string{"whoosh": nil, "photo": {"photo-only"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(intents) != 1 || intents[0].AssetID != "photo-only" {
+		t.Fatalf("empty-family fallback=%+v, want photo-only from the flat pool", intents)
+	}
+}
+
+func TestOverlayGroupSFXCollapsesSimultaneousGeneratedCues(t *testing.T) {
+	// An image card and an entity card that become visible on the same frame
+	// used to fire two effects at once. One cue survives; a caller pin is not
+	// collapsed.
+	plan := &capmodel.OverlayPlan{PlanID: "same-frame", Items: []capmodel.OverlayItem{
+		{ID: "img", Kind: "image", StartMs: 2000, EndMs: 3000, AssetRefs: []capmodel.OverlayAssetRef{{AssetID: "img"}}},
+		{ID: "entity", Kind: "entity_card", StartMs: 2000, EndMs: 3000},
+	}}
+	req := GenerateRequest{AudioConfig: AudioConfig{OverlayGroupSFX: map[string]scriptpkg.GroupSFXPolicy{
+		"default": {Mode: "fixed", AssetID: "group-hit"},
+	}}}
+	intents, err := overlaySFXGroupIntentsForPlan(req, plan, nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(intents) != 1 || intents[0].AtMS != 2000 {
+		t.Fatalf("same-frame intents=%+v, want exactly one generated cue", intents)
+	}
+}
+
+func TestOverlayGroupSFXTrimsBuiltInWhooshLeadIn(t *testing.T) {
+	// A built-in whoosh carries ~280 ms of lead-in; the group lane plays its
+	// transient by skipping that silence instead of opening on it.
+	duration := int64(250)
+	req := GenerateRequest{AudioConfig: AudioConfig{OverlayGroupSFX: map[string]scriptpkg.GroupSFXPolicy{
+		"default": {Mode: "fixed", AssetID: "whoosh1", DurationMS: &duration},
+	}}}
+	plan := &capmodel.OverlayPlan{PlanID: "whoosh-trim", Items: []capmodel.OverlayItem{{ID: "p", Kind: "text_phrase", StartMs: 0, EndMs: 3000}}}
+	intents, err := overlaySFXGroupIntentsForPlan(req, plan, nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(intents) != 1 || intents[0].SourceInMS != scriptpkg.DefaultClipStartSFXSourceInMS {
+		t.Fatalf("intents=%+v, want source_in_ms=%d on the built-in whoosh", intents, scriptpkg.DefaultClipStartSFXSourceInMS)
 	}
 }
 
@@ -339,15 +393,18 @@ func TestExtendAudioPlanWithOverlaySFXAddsCuesAndAssets(t *testing.T) {
 	if sfx != 2 || len(starts) != 2 || starts[0] != 1_000_000 || starts[1] != 2_000_000 {
 		t.Fatalf("sfx events = %d at %v, want the two image windows at 1s and 2s", sfx, starts)
 	}
-	// The sealed cue carries the AUDIBLE default (-10dB, not -18dB) and the
-	// natural length clamped to the 800ms window, not the 250ms truncation.
+	// The sealed cue carries the AUDIBLE default (-10dB, not -18dB), the 0.3s
+	// entrance length, and the built-in whoosh lead-in trim.
 	for _, track := range extended.Tracks {
 		if track.Role != capabilityaudio.TrackSFX {
 			continue
 		}
 		for _, event := range track.Events {
-			if event.GainDB != overlaySFXCueGainDB || event.DurationUS != 800_000 {
-				t.Fatalf("sealed cue %+v, want %.1fdB and the 800ms window", event, overlaySFXCueGainDB)
+			if event.GainDB != overlaySFXCueGainDB || event.DurationUS != scriptpkg.MaxEntranceSFXDurationMS*1000 {
+				t.Fatalf("sealed cue %+v, want %.1fdB and a %dms cue", event, overlaySFXCueGainDB, scriptpkg.MaxEntranceSFXDurationMS)
+			}
+			if event.SourceInUS != scriptpkg.DefaultClipStartSFXSourceInMS*1000 {
+				t.Fatalf("sealed cue %+v, want source_in_ms=%d on the built-in whoosh", event, scriptpkg.DefaultClipStartSFXSourceInMS)
 			}
 		}
 	}

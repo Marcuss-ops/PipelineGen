@@ -169,7 +169,9 @@ const (
 	// MaxEntranceSFXDurationMS caps every entrance cue — clip start, overlay
 	// entrance/exit and overlay-group cue. An entrance accent is a short hit
 	// on the cut, not a bed: a longer tail would run under the spoken line and
-	// read as part of the mix instead of the edit.
+	// read as part of the mix instead of the edit. The indexed effects are
+	// 344–1944 ms long, so a cue is always a short slice of the file; the
+	// production policy is that an entrance is heard for 0.3 s and no more.
 	MaxEntranceSFXDurationMS int64 = 300
 )
 

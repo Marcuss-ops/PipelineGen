@@ -201,9 +201,11 @@ func ClipStartGroupSFXIntents(timeline capabilityaudio.CanonicalTimeline, polici
 	}
 	selectionPool := pool
 	if policy.Mode == "random" && strings.TrimSpace(policy.Family) != "" {
-		selectionPool = familyPools[strings.ToLower(strings.TrimSpace(policy.Family))]
-		if len(selectionPool) == 0 {
-			return nil
+		// An unindexed family must not silence the lane: keep the flat
+		// editorial pool, and let RandomSFXID fall back to the built-in
+		// whoosh aliases when even that pool is empty.
+		if familyPool := familyPools[strings.ToLower(strings.TrimSpace(policy.Family))]; len(familyPool) > 0 {
+			selectionPool = familyPool
 		}
 	}
 	excluded := make(map[string]struct{}, len(excludedClipIDs))

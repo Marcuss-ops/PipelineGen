@@ -30,8 +30,8 @@ type OverlayImageAsset struct {
 }
 
 // OverlayImageSoundEffect is the per-image cue declaration. DurationMS is
-// optional: omitted keeps the natural cue length (OverlaySFXCueDurationMS,
-// 900 ms); an explicit value is capped at MaxEntranceSFXDurationMS (300 ms)
+// optional: omitted keeps the editorial cue length (OverlaySFXCueDurationMS,
+// 300 ms); an explicit value is capped at MaxEntranceSFXDurationMS (300 ms)
 // at ingress, and a value longer than the image's visible window is clamped
 // by the projection.
 type OverlayImageSoundEffect struct {

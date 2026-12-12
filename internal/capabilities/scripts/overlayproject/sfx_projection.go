@@ -31,13 +31,13 @@ import (
 )
 
 const (
-	// OverlaySFXCueDurationMS is the default cue length. A 250 ms cue was
-	// inaudible under a voiceover plus the -30 dB BGM bed, and it truncated
-	// the indexed whoosh files (600–1100 ms) to their attack. The default now
-	// keeps the natural length; the runner further clamps it to the resolved
-	// file's own duration and to the item's visible window, and the payload
-	// (overlay_group_sfx / overlay_images.sound_effect) still overrides it.
-	OverlaySFXCueDurationMS = int64(900)
+	// OverlaySFXCueDurationMS is the default cue length: an entrance is heard
+	// for 0.3 s and no more. The indexed effects are 344–1944 ms long, so the
+	// cue is a short slice of the file; the runner further clamps it to the
+	// resolved file's duration and to the item's visible window, and the
+	// payload (overlay_group_sfx / overlay_images.sound_effect) still overrides
+	// it up to MaxEntranceSFXDurationMS.
+	OverlaySFXCueDurationMS = int64(300)
 	// OverlaySFXCueGainDB IS the kernel's canonical SFX level, referenced
 	// instead of restated: one mixer policy, one number, so a change to the
 	// canonical level cannot leave an overlay cue on the old one. -18 dB was
@@ -86,7 +86,7 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 	if len(pool) == 0 {
 		pool = scriptpkg.BuiltInWhooshAliases()
 	}
-	intents := make([]scriptpkg.SoundEffectIntent, 0, len(plan.Items)+len(transitionIntents))
+	candidates := make([]overlaySFXCandidate, 0, len(plan.Items)+len(transitionIntents))
 	for index := range plan.Items {
 		item := &plan.Items[index]
 		group := overlaySFXGroup(*item)
@@ -144,7 +144,13 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 				case "random":
 					selectionPool := pool
 					if family := strings.ToLower(strings.TrimSpace(policy.Family)); family != "" {
-						selectionPool = familyPools[family]
+						// A family the deployment has not indexed yet must not
+						// silence the group: fall back to the flat editorial pool
+						// (the runner warns about it once per run). Only an empty
+						// flat pool falls back to the built-in whoosh aliases.
+						if familyPool := familyPools[family]; len(familyPool) > 0 {
+							selectionPool = familyPool
+						}
 					}
 					assetID = selectOverlayWhoosh(selectionPool, plan, *item, window.startOffsetMS)
 				}
@@ -166,16 +172,29 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 			if durationMS <= 0 {
 				return nil, fmt.Errorf("overlay SFX: item %q has no positive visible window for its cue", item.ID)
 			}
-			intents = append(intents, scriptpkg.SoundEffectIntent{
-				AssetID:    assetID,
-				AtMS:       item.StartMs + window.startOffsetMS,
-				SourceInMS: soundEffectSourceInMS(cue),
-				DurationMS: durationMS,
-				GainDB:     gainDB,
+			sourceInMS := soundEffectSourceInMS(cue)
+			if cue == nil {
+				sourceInMS = overlayGroupSFXSourceInMS(assetID)
+			}
+			candidates = append(candidates, overlaySFXCandidate{
+				intent: scriptpkg.SoundEffectIntent{
+					AssetID:    assetID,
+					AtMS:       item.StartMs + window.startOffsetMS,
+					SourceInMS: sourceInMS,
+					DurationMS: durationMS,
+					GainDB:     gainDB,
+				},
+				// A pin is caller intent; the group/legacy lane is generated
+				// and loses a same-frame collision to a more visible group.
+				priority:  overlaySFXGroupPriority(group),
+				generated: cue == nil,
 			})
 		}
 	}
-	intents = append(intents, transitionIntents...)
+	for _, intent := range transitionIntents {
+		candidates = append(candidates, overlaySFXCandidate{intent: intent})
+	}
+	intents := collapseSimultaneousOverlaySFXCues(candidates)
 	// Chronological order keeps the master plan readable and makes event ids
 	// (overlay-sfx-N) stable for a given plan.
 	sort.SliceStable(intents, func(i, j int) bool {
@@ -185,6 +204,88 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 		return intents[i].AssetID < intents[j].AssetID
 	})
 	return intents, nil
+}
+
+// overlaySFXCandidate is one projected cue plus the information the
+// same-frame collapse needs: whether it is caller intent, and how visible the
+// group it belongs to is.
+type overlaySFXCandidate struct {
+	intent    scriptpkg.SoundEffectIntent
+	priority  int
+	generated bool
+}
+
+// collapseSimultaneousOverlaySFXCues keeps one generated cue per start frame.
+// Two overlays that become visible on the same frame (an image card and an
+// entity card at the same scene offset, for instance) used to fire two
+// effects at once; the more visible group wins, deterministically by asset id
+// on a tie. Explicit pins and transition cues are caller intent and are never
+// collapsed.
+func collapseSimultaneousOverlaySFXCues(candidates []overlaySFXCandidate) []scriptpkg.SoundEffectIntent {
+	winner := make(map[int64]int, len(candidates))
+	for index, candidate := range candidates {
+		if !candidate.generated {
+			continue
+		}
+		chosen, seen := winner[candidate.intent.AtMS]
+		if !seen || overlaySFXCandidateLess(candidate, candidates[chosen]) {
+			winner[candidate.intent.AtMS] = index
+		}
+	}
+	intents := make([]scriptpkg.SoundEffectIntent, 0, len(candidates))
+	for index, candidate := range candidates {
+		if candidate.generated && winner[candidate.intent.AtMS] != index {
+			continue
+		}
+		intents = append(intents, candidate.intent)
+	}
+	return intents
+}
+
+func overlaySFXCandidateLess(a, b overlaySFXCandidate) bool {
+	if a.priority != b.priority {
+		return a.priority < b.priority
+	}
+	return a.intent.AssetID < b.intent.AssetID
+}
+
+// overlaySFXGroupPriority orders cues that start on the same frame: a photo or
+// entity entrance is the visible edit, a spoken phrase the least prominent.
+// Unknown groups sort last so a newly added group never outranks images.
+func overlaySFXGroupPriority(group string) int {
+	switch scriptpkg.SFXGroup(group) {
+	case scriptpkg.SFXGroupImages:
+		return 0
+	case scriptpkg.SFXGroupEntities:
+		return 1
+	case scriptpkg.SFXGroupMaps:
+		return 2
+	case scriptpkg.SFXGroupCharts:
+		return 3
+	case scriptpkg.SFXGroupDates:
+		return 4
+	case scriptpkg.SFXGroupNumbers:
+		return 5
+	case scriptpkg.SFXGroupPhrases:
+		return 6
+	default:
+		return 7
+	}
+}
+
+// overlayGroupSFXSourceInMS is the trim the group/legacy lane applies when it
+// plays a cue from its start. The built-in whooshes carry roughly 280 ms of
+// lead-in before the transient, so an untrimmed 250–900 ms cue would open on
+// silence. An indexed library asset is left untouched: its attack is measured
+// per file, not declared, and a blind trim could cut a real hit.
+func overlayGroupSFXSourceInMS(assetID string) int64 {
+	id := strings.ToLower(strings.TrimSpace(assetID))
+	for _, alias := range scriptpkg.BuiltInWhooshAliases() {
+		if id == alias {
+			return scriptpkg.DefaultClipStartSFXSourceInMS
+		}
+	}
+	return 0
 }
 
 // transitionSFXCues turns the run-level entrance/exit SFX selections into

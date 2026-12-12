@@ -80,21 +80,30 @@ func SFXGroupList() string {
 type SFXFamily string
 
 const (
+	// SFXFamilyWhoosh is the air-cut vocabulary (the built-in whoosh family).
+	SFXFamilyWhoosh SFXFamily = "whoosh"
+	// SFXFamilyTransition is the cut/join vocabulary.
+	SFXFamilyTransition SFXFamily = "transition"
+	// SFXFamilyImpact is the hit/slam vocabulary.
+	SFXFamilyImpact SFXFamily = "impact"
+	// SFXFamilyRiser is the build/tension vocabulary.
+	SFXFamilyRiser SFXFamily = "riser"
 	// SFXFamilyFoley is real-world diegetic action sound.
 	SFXFamilyFoley SFXFamily = "foley"
 	// SFXFamilyPhoto is the photographic/still-image vocabulary.
 	SFXFamilyPhoto SFXFamily = "photo"
-	// SFXFamilyTransition is the cut/join vocabulary.
-	SFXFamilyTransition SFXFamily = "transition"
 	// SFXFamilyUI is interface/whoosh vocabulary.
 	SFXFamilyUI SFXFamily = "ui"
 )
 
 // sfxFamilyOrder is the accepted family vocabulary in its documented order:
 // the payload error message and the per-family pools are both derived from
-// it, so neither can list a family the other does not.
+// it, so neither can list a family the other does not. It matches the
+// editorial families the indexed pool admits (sound_effect_pool.go), so a
+// family the catalog carries is never rejected at ingress.
 var sfxFamilyOrder = []SFXFamily{
-	SFXFamilyFoley, SFXFamilyPhoto, SFXFamilyTransition, SFXFamilyUI,
+	SFXFamilyWhoosh, SFXFamilyTransition, SFXFamilyImpact, SFXFamilyRiser,
+	SFXFamilyFoley, SFXFamilyPhoto, SFXFamilyUI,
 }
 
 // SFXFamilyNames lists the accepted families in their documented order.

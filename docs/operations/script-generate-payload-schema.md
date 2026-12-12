@@ -311,7 +311,7 @@ the most specific choice for that image.
 ```json
 "overlay_style": {
   "transition_in": {"preset": "fade_in", "duration_frames": 12,
-    "sound_effect": {"asset_id": "whoosh1", "gain_db": -10, "duration_ms": 400}},
+    "sound_effect": {"asset_id": "whoosh1", "gain_db": -10, "duration_ms": 300}},
   "transition_out": {"preset": "fade_out", "duration_frames": 8,
     "sound_effect": {"asset_id": "whop1", "gain_db": -12, "duration_ms": 300}}
 }
@@ -1008,8 +1008,9 @@ that clip's start, and may target body, intro, or outro clips; explicit cues
 win over the random lane, which then covers the remaining clips. Omitted
 `gain_db` and `duration_ms` use the editorial `-6 dB` and `250 ms` defaults.
 Every entrance cue — clip start, overlay entrance/exit and `overlay_group_sfx`
-— is capped at **300 ms**; a longer `duration_ms` fails at ingress instead of
-running under the spoken line. A `clip_id` not declared in source, segments,
+— is capped at **300 ms** (0.3 s), the same length as the default overlay cue;
+a longer `duration_ms` fails at ingress instead of running under the spoken
+line. A `clip_id` not declared in source, segments,
 intro, or outro fails at ingress.
 
 ```json
@@ -1053,12 +1054,17 @@ individual `overlay_images[].sound_effect` or `clip_start_sound_effects` pin
 takes precedence over its group policy.
 
 `mode` is `none`, `random`, or `fixed`. Random selection is deterministic and
-may be restricted to `foley`, `photo`, `transition`, or `ui` (the `SFXFamily`
-vocabulary in the same file). Fixed mode requires `asset_id`. `gain_db` and
+may be restricted to `whoosh`, `transition`, `impact`, `riser`, `foley`,
+`photo`, or `ui` (the `SFXFamily` vocabulary in `internal/kernel/script/sfx_vocabulary.go`).
+A family the deployment has not indexed yet does not silence the group: the
+cue falls back to the whole indexed editorial pool (and to the built-in whoosh
+aliases when that pool is empty), and the run logs a warning naming the family.
+Fixed mode requires `asset_id`. `gain_db` and
 `duration_ms` are optional; an overlay cue defaults to the canonical SFX level
-(-10 dB, the kernel's `SoundEffectGainDB`) and to its natural length (900 ms),
-clamped to the item's visible window and to the resolved file's own duration; a
-clip-start cue defaults to -6 dB / 250 ms.
+(-10 dB, the kernel's `SoundEffectGainDB`) and to **300 ms** (the 0.3 s entrance
+policy, capped by `MaxEntranceSFXDurationMS`), clamped to the item's visible
+window and to the resolved file's own duration; a clip-start cue defaults to
+-6 dB / 250 ms.
 
 ```json
 "audio": {

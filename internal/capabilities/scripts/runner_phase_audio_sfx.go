@@ -36,6 +36,7 @@ func (r *Runner) extendAudioPlanWithOverlaySFX(
 		return plan, assets, nil
 	}
 	pool, familyPools := r.soundEffectPools(ctx, runID)
+	r.warnUnindexedSFXFamilies(runID, req.OverlayGroupSFX, familyPools, len(pool))
 	intents, err := overlaySFXGroupIntentsForPlan(req, result.OverlayPlan, pool, familyPools)
 	if err != nil {
 		return plan, assets, err
@@ -144,6 +145,31 @@ func overlaySFXLayer(intent scriptpkg.SoundEffectIntent, naturalDurationUS, time
 		SourceInUS:      sourceInUS,
 		GainDB:          intent.GainDB,
 	}, nil
+}
+
+// warnUnindexedSFXFamilies reports a requested family that has no indexed
+// asset. The projection falls back to the flat editorial pool (and the built-in
+// whoosh aliases when even that is empty), so the run still carries sound; the
+// warning is what tells an operator the payload asked for a family the catalog
+// does not hold yet.
+func (r *Runner) warnUnindexedSFXFamilies(runID string, policies map[string]scriptpkg.GroupSFXPolicy, familyPools map[string][]string, flatPoolSize int) {
+	if r == nil || r.log == nil || len(policies) == 0 {
+		return
+	}
+	for group, policy := range policies {
+		if policy.Mode != "random" {
+			continue
+		}
+		family := strings.ToLower(strings.TrimSpace(policy.Family))
+		if family == "" || len(familyPools[family]) > 0 {
+			continue
+		}
+		r.log.Warn("overlay SFX family has no indexed asset; using the flat SFX pool",
+			zap.String("run_id", runID),
+			zap.String("group", group),
+			zap.String("family", family),
+			zap.Int("flat_pool_size", flatPoolSize))
+	}
 }
 
 // soundEffectPools resolves the indexed one-shots ONCE per run and returns

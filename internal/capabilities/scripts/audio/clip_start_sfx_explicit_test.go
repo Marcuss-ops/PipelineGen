@@ -119,7 +119,16 @@ func TestClipStartGroupSFXNoneOverridesLegacyAndFamilyIsRestricted(t *testing.T)
 			t.Errorf("cue=%+v escaped photo family", cue)
 		}
 	}
-	if got := ClipStartGroupSFXIntents(timeline, policy, false, []string{"transition-only"}, nil, nil); len(got) != 0 {
-		t.Fatalf("missing family pool fell back outside family: %+v", got)
+	// A family the deployment has not indexed must not silence the lane: the
+	// flat editorial pool is the fallback (and the built-in whoosh aliases when
+	// even that is empty).
+	got = ClipStartGroupSFXIntents(timeline, policy, false, []string{"transition-only"}, nil, nil)
+	if len(got) != 3 {
+		t.Fatalf("missing family pool silenced the lane: %+v", got)
+	}
+	for _, cue := range got {
+		if cue.AssetID != "transition-only" {
+			t.Errorf("fallback cue=%+v, want the flat pool asset", cue)
+		}
 	}
 }

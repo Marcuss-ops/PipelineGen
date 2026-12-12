@@ -27,8 +27,8 @@ import (
 )
 
 // overlaySFXGatePlan is one image overlay visible for 1.2s starting at 2s, so
-// the 900ms default cue fits its window unclamped and its post-250ms tail can
-// be measured inside it.
+// the 300ms default cue fits its window unclamped and its end is measurable
+// inside it.
 func overlaySFXGatePlan() *capmodel.OverlayPlan {
 	plan := &capmodel.OverlayPlan{
 		SchemaVersion: capmodel.SchemaVersionPlan, PlanID: "gate-overlay-sfx", VideoID: "video",
@@ -83,8 +83,8 @@ func TestListenGateOverlaySFXAudibleOnMaster(t *testing.T) {
 	assetsDir := t.TempDir()
 	voPath := filepath.Join(assetsDir, "vo_c.wav")
 	generateToneAsset(t, ffmpegPath, voPath, 1000, 2.5)
-	// 2s of 3kHz: longer than the 900ms default, so the tail window proves
-	// the cue was not truncated to the old 250ms.
+	// 2s of 3kHz: longer than the 300ms default cue, so the cue is a slice of
+	// a real file rather than the whole thing.
 	cuePath := filepath.Join(assetsDir, "cue_c.wav")
 	generateToneAsset(t, ffmpegPath, cuePath, 3000, 2)
 	voDur := probeDurationUS(t, ffprobePath, voPath)
@@ -121,8 +121,8 @@ func TestListenGateOverlaySFXAudibleOnMaster(t *testing.T) {
 	// The defaults ARE the acceptance criterion: canonical -10dB and the real
 	// cue length, never -18dB and never the 250ms truncation.
 	defaults := project(contract.GenerateRequest{AudioConfig: contract.AudioConfig{RandomSFXOnImageOverlay: true}})
-	if defaults.AssetID != "cue-c" || defaults.AtMS != 2_000 || defaults.GainDB != -10 || defaults.DurationMS != 900 {
-		t.Fatalf("default overlay cue = %+v, want cue-c at 2000ms, 900ms, -10dB", defaults)
+	if defaults.AssetID != "cue-c" || defaults.AtMS != 2_000 || defaults.GainDB != -10 || defaults.DurationMS != 300 {
+		t.Fatalf("default overlay cue = %+v, want cue-c at 2000ms, 300ms, -10dB", defaults)
 	}
 
 	render := func(label string, cue scriptpkg.SoundEffectIntent) gateRender {
@@ -157,16 +157,14 @@ func TestListenGateOverlaySFXAudibleOnMaster(t *testing.T) {
 	heard := render("C_overlay_sfx", defaults)
 	// The same plan pinned to the canonical level must render identically:
 	// the default IS the canonical level, not a quieter second policy.
-	canonical := project(pinned(-10, 900))
+	canonical := project(pinned(-10, 300))
 	if canonical != defaults {
 		t.Fatalf("default cue %+v differs from the canonical %+v", defaults, canonical)
 	}
-	// The old defaults, for the regression: -18dB and 250ms.
-	legacyQuiet := project(pinned(-18, 900))
-	legacyShort := project(pinned(-10, 250))
+	// The old quiet default, for the regression: -18dB.
+	legacyQuiet := project(pinned(-18, 300))
 
 	quiet := render("C_overlay_sfx_legacy_minus_18", legacyQuiet)
-	short := render("C_overlay_sfx_legacy_250ms", legacyShort)
 
 	// 1. AUDIBLE in the master at its default: the -18dB default sat at the
 	//    band noise floor of the mix, which is what "not heard" looked like.
@@ -180,15 +178,12 @@ func TestListenGateOverlaySFXAudibleOnMaster(t *testing.T) {
 	if louder := present - quietPeak; louder < 4 {
 		t.Fatalf("default cue is only %.2f dB above the -18dB reference; the old default was inaudible", louder)
 	}
-	// 3. Longer than the old 250ms truncation: 0.55s after the cue started
-	//    a 250ms cue is silent, the default cue is not. The render tail
-	//    (limiter/AAC) ends the short cue at ~2.5s, hence the window.
-	tail := bandMaxVolumeDB(t, ffmpegPath, heard.Path, 2.55, 2.8, 2700, 3300)
-	if tail <= -28 {
-		t.Fatalf("overlay cue tail = %.2f dB at [2.55,2.8), want the cue still sounding well past 250ms", tail)
-	}
-	if shortTail := bandMaxVolumeDB(t, ffmpegPath, short.Path, 2.55, 2.8, 2700, 3300); shortTail >= -45 {
-		t.Fatalf("the 250ms cue is still audible at [2.55,2.8) (%.2f dB); the fixture cannot prove the truncation", shortTail)
+	// 3. The cue lasts 0.3s and no more: 0.2s after it ends the band has fallen
+	//    at least 15 dB below the cue's own peak (the limiter/AAC tail is well
+	//    inside that margin).
+	tail := bandMaxVolumeDB(t, ffmpegPath, heard.Path, 2.6, 2.9, 2700, 3300)
+	if tail > present-15 {
+		t.Fatalf("overlay cue tail = %.2f dB at [2.6,2.9) against a %.2f dB peak, want the 300ms cue already over", tail, present)
 	}
 	// 4. Absent after it ends: the cue plays only inside its own window,
 	//    not smeared across the whole timeline. (Before 2s the narration

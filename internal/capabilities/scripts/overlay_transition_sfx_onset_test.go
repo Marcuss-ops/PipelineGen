@@ -141,7 +141,9 @@ func TestOverlayTransitionInCueSkipsMeasuredSlowAttack(t *testing.T) {
 	}
 
 	trim := int64(280)
-	cueDuration := scriptpkg.MaxEntranceSFXDurationMS
+	// The cue is deliberately short so the window lands on the measured body;
+	// the entrance cap is not the subject of this test.
+	cueDuration := int64(300)
 	style := &scriptpkg.OverlayStyleSpec{
 		TransitionIn: &scriptpkg.OverlayTransitionSpec{
 			Preset: "fade_in", DurationFrames: 12,
