@@ -8,7 +8,7 @@
 `internal/kernel/media/exec_types.go`,
 `internal/platform/media/rustexec/protocol.go`,
 `internal/capabilities/mediaexec`
-**Stato:** FIXED (2026-12-12) — il blocco `copyright` viaggia dall'HTTP all'executor Rust (`cut_and_normalize`), è validato in tre punti (handler HTTP, handler del job, transport wire) e forza il re-encode. Deploy fatto (Go + Rust). Provato live: PSNR 43,35 dB contro il riferimento trattato, 14,38 dB contro la clip pulita, energia >4 kHz −48,1 dB contro −37,3 dB. Resta in corso solo la sostituzione in place delle 23 clip su Drive (`reprocessed.tsv`).
+**Stato:** FIXED (2026-12-12) — il blocco `copyright` viaggia dall'HTTP all'executor Rust (`cut_and_normalize`), è validato in tre punti (handler HTTP, handler del job, transport wire) e forza il re-encode. Deploy fatto (Go + Rust). Provato live: PSNR 43,35 dB contro il riferimento trattato, 14,38 dB contro la clip pulita, energia >4 kHz −48,1 dB contro −37,3 dB. Le 23 clip di cronaca sono state sostituite in place su Drive e re-indicizzate: **23/23** (`reprocessed.tsv`).
 
 Due difetti collaterali trovati dalle prove live e corretti nello stesso ticket:
 
@@ -199,20 +199,21 @@ re-indicizza. Lo stato è in `reprocessed.tsv`; rilanciarlo riprende da dove si 
 La clip 01 (`1jViivv7d_AzCvvx85ZOguRJEf5RjnW5e`) è già passata: upload `action=updated`,
 stesso file id, `index-drive-clip` con `duration_source=measured` e CAS scritto.
 
-**Stato del batch: 10/23** (2026-12-12 13:33 UTC). Fatte: `Af91a8G05ZA_clip_01`,
-`Fh1Ug7_8qoo_clip_01..04`, `Fh1Ug7_8qoo_hook_01/02`, `Fh1Ug7_8qoo_micro_01`,
-`GABN929_Xn4_clip_01/02`. Le altre 13 sono in coda ma **bloccate**: alle 13:21 e 13:29
-un'altra sessione ha ricostruito `bin/pipelinegen` senza le modifiche di questo ticket e
-ha riavviato il servizio, quindi il binario live non invia più il blocco `copyright`.
+**Stato del batch: 23/23** (2026-12-12 18:54 UTC). Tutte le clip hanno sha256 in
+`reprocessed.tsv`, sono 1920x1080@24 e il gap audio >4 kHz coincide con il backup trattato
+entro 0,1–0,2 dB (le tre eccezioni trovate sono state rifatte, vedi sotto).
 
-Per impedire che un render non trattato finisse su Drive, `reprocess_copyright.py` esegue
-`scripts/check-media-deploy.sh` **prima di ogni upload** e si ferma se il gate fallisce.
-Riprendere quando il servizio gira di nuovo un binario conforme:
+Due trappole operative, entrambe chiuse nel driver:
 
-```bash
-cd refactored && ./scripts/check-media-deploy.sh          # deve uscire 0
-python3 data/jobs/rossella_izzo_clips_20261212/reprocess_copyright.py
-```
+1. **Riuso dei render.** La prima versione pubblicava un file già su disco se il mtime era
+   posteriore al deploy delle 10:40. Alle 13:40 un'altra sessione ha ricostruito
+   `bin/pipelinegen` senza il fix: i render delle 13:41–14:44 avevano mtime recente ma erano
+   **non trattati**. Il driver ora ignora i file esistenti e taglia sempre da capo; i 16
+   render invalidi sono stati cancellati e le 7 clip già caricate da quelli sono state
+   rifatte.
+2. **Binario live.** `reprocess_copyright.py` esegue `scripts/check-media-deploy.sh`
+   **prima di ogni upload** e rifiuta di pubblicare se il processo non contiene i simboli
+   del trattamento.
 
 **Storico:** (2026-12-12, ripartito dalle 11:30 UTC). Il 11:10 era fermo a
 3/23 perché un'istanza del server avviata fuori da systemd (PID 879271, 10:58) teneva il
@@ -243,9 +244,11 @@ committato; tutti gli altri check sono verdi e il servizio elabora i job.
 - [x] Live: clip `Af91a8G05ZA` 00:08–00:34 rifatta dal server → PSNR **43,35 dB** contro il
       riferimento mirror+zoom, **14,38 dB** contro la stessa clip senza blocco; audio
       >4 kHz **−48,1 dB** contro **−37,3 dB**. `strings` sul processo: Go 3 hit, Rust 2 hit.
-- [ ] Le 23 clip su Drive sono state sostituite in place e re-indicizzate — batch in corso
-      (`reprocessed.tsv` è la fonte di verità). Il driver è ripartibile e salta le righe
-      fatte; `clip_04` va rifatta (timeout di attesa, vedi §4.5).
+- [x] Le 23 clip su Drive sono state sostituite in place e re-indicizzate — **23/23**
+      (`reprocessed.tsv` = nome, Drive file id, sha256). Verifica: sha locale = sha caricato
+      per tutte; formato 1920x1080@24; gap audio >4 kHz uguale al backup trattato entro
+      0,1–0,2 dB su 23/23. `GABN929_Xn4_clip_01/02` e `Fh1Ug7_8qoo_clip_04` avevano un gap
+      da render non trattato: rifatte e ri-verificate.
 
 ## 6. Perché non l'ho chiuso io
 

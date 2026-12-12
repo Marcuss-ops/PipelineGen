@@ -35,7 +35,7 @@ Verifiche: ffprobe 66/66 entro ±0,25 s dal piano; `--verify-md5` su tutti gli u
 | [01](01-lavoro-perso-in-ops-jobs.md) | La cartella di lavoro in `ops/jobs/` si svuota durante il run | **P0** (perdita dati) | APERTO — causa non determinata, piano diagnostico + hardening pronti |
 | [02](02-youtube-video-id-soft-cancella-batch.md) | `youtube_video_id` nel manifest → dedupe sweeper soft-cancella 33 clip su 43 | **P0** | APERTO — causa individuata, fix in `youtube_clip_lister.go` |
 | [03](03-index-drive-clip-azzera-folder-path.md) | `index-drive-clip` azzera `folder_path` a ogni re-index | P1 | APERTO — workaround operativo (`folder-path-backfill`) già documentato |
-| [04](04-copyright-ignorato-in-silenzio.md) | `copyright` nel payload di `/api/clips/process` accettato e **ignorato** (falso verde) | **P1** (contenuto) | FIXED — pass-through fino al Rust, deploy Go+Rust, prove live; sostituzione Drive delle 23 clip: 3/23 fatte, ripartibile |
+| [04](04-copyright-ignorato-in-silenzio.md) | `copyright` nel payload di `/api/clips/process` accettato e **ignorato** (falso verde) | **P1** (contenuto) | FIXED — pass-through fino al Rust, deploy Go+Rust, prove live; sostituzione Drive delle 23 clip: **23/23 fatte e verificate** |
 | [05](05-admin-cwd-cas-doppio.md) | `admin` lanciato dalla job dir crea un `data/cas` nel posto sbagliato | P2 | APERTO — guard + risoluzione assoluta |
 | [06](06-admin-env-servizio-e-token-root.md) | `admin` fallisce senza env del servizio; le run sudo riscrivono `token.json` come root | P2 | APERTO — wrapper unico |
 | [07](07-reindex-blocco-evento-idempotente.md) | Riga ricreata dopo soft-delete resta `DISCOVERED`: evento `asset.index.requested` già terminale | P2 | APERTO — `--force-reindex` / restore handler |
@@ -44,12 +44,12 @@ Verifiche: ffprobe 66/66 entro ±0,25 s dal piano; `--verify-md5` su tutti gli u
 
 ## 3. Cosa resta da fare sul run (non ticket)
 
-- ~~Riprocessare le 23 clip di cronaca **via payload**~~ — **10/23** fatte con
+- ~~Riprocessare le 23 clip di cronaca **via payload**~~ — **23/23** fatte con
   `data/jobs/rossella_izzo_clips_20261212/reprocess_copyright.py` (stato in `reprocessed.tsv`,
-  log in `reprocess.log`). Le 13 restanti sono in coda ma bloccate: un'altra sessione
-  ricostruisce `bin/pipelinegen` senza le modifiche del ticket 04 e riavvia il servizio.
-  Lo script verifica `scripts/check-media-deploy.sh` prima di ogni upload e rifiuta di
-  pubblicare un render non trattato. Riprendere quando il gate esce 0.
+  log in `reprocess.log`, `driver_exit=0`). Ogni render è nuovo e il driver esegue
+  `scripts/check-media-deploy.sh` prima di ogni upload. Il riuso dei file già su disco è
+  stato rimosso: un render del 13:41–14:44 prodotto dal binario ricostruito senza il fix
+  era non trattato pur avendo mtime recente.
 - Piano B se il ticket 01 non si chiude: gli artefatti di lavoro stanno già in
   `data/media/clips/saggezza/rossella-izzo/_job/`; la procedura di ricostruzione è nel
   `README.md` della job.
