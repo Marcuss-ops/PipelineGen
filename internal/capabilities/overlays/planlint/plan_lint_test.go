@@ -34,6 +34,25 @@ func TestLintFlagsSaturatedPositionInEveryScene(t *testing.T) {
 	}
 }
 
+func TestLintAllowsSequentialCenterCardsAcrossScenes(t *testing.T) {
+	var items []capmodel.OverlayItem
+	for scene := 1; scene <= 3; scene++ {
+		for i := 0; i < 3; i++ {
+			start := int64(i * 4000)
+			item := lintItem(sceneID(scene, i), sceneName(scene), start, start+3000)
+			item.Kind = "text_phrase"
+			item.Params = map[string]any{"position": "center"}
+			items = append(items, item)
+		}
+	}
+	issues := LintOverlayPlan(&capmodel.OverlayPlan{Items: items}, LintPolicy{})
+	for _, issue := range issues {
+		if issue.Code == LintPositionSaturated && issue.Severity != lintSeverityWarning {
+			t.Fatalf("sequential center cards must not block the render: %+v", issue)
+		}
+	}
+}
+
 func TestLintKeepsSingleSceneSaturationAsWarning(t *testing.T) {
 	var items []capmodel.OverlayItem
 	for i := 0; i < 4; i++ {

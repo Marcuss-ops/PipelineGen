@@ -272,7 +272,11 @@ func lintPositions(items []capmodel.OverlayItem, policy LintPolicy) []LintIssue 
 			}
 		}
 		severity := lintSeverityWarning
-		if saturatedEverywhere {
+		// A repeated anchor is a layout warning when cards appear one at a
+		// time. Block only when same-class cards at that anchor are actually
+		// visible together; several centered cards across a long video are not
+		// a collision by themselves.
+		if saturatedEverywhere && hasPositionCollision(items, class, modal.position, policy.MaxOverlapShare) {
 			severity = lintSeverityError
 		}
 		issues = append(issues, LintIssue{
@@ -281,6 +285,43 @@ func lintPositions(items []capmodel.OverlayItem, policy LintPolicy) []LintIssue 
 		})
 	}
 	return issues
+}
+
+func hasPositionCollision(items []capmodel.OverlayItem, class, position string, maxOverlapShare float64) bool {
+	type window struct {
+		group      string
+		start, end int64
+	}
+	byScene := make(map[string][]window)
+	for _, item := range items {
+		if itemClass(item) != class || itemPosition(item) != position {
+			continue
+		}
+		start, end := itemWindowMS(item)
+		if end <= start {
+			continue
+		}
+		byScene[item.SceneID] = append(byScene[item.SceneID], window{group: item.GroupID, start: start, end: end})
+	}
+	for _, windows := range byScene {
+		for i := range windows {
+			for j := i + 1; j < len(windows); j++ {
+				a, b := windows[i], windows[j]
+				if a.group != "" && a.group == b.group {
+					continue
+				}
+				overlap := minI64(a.end, b.end) - maxI64(a.start, b.start)
+				if overlap <= 0 {
+					continue
+				}
+				shorter := minI64(a.end-a.start, b.end-b.start)
+				if shorter > 0 && float64(overlap)/float64(shorter) > maxOverlapShare {
+					return true
+				}
+			}
+		}
+	}
+	return false
 }
 
 func lintTimeline(items []capmodel.OverlayItem, policy LintPolicy) []LintIssue {
