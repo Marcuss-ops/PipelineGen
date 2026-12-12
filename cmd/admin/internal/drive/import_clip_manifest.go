@@ -157,7 +157,7 @@ func RunImportClipManifest(args []string) error {
 		for _, candidate := range candidates {
 			localDir := cfg.Storage.FullPath(filepath.Join(cfg.Storage.MediaDir, "clips", "external", manifest.VideoID))
 			localPath := filepath.Join(localDir, candidate.Filename)
-			if err := rehydrateOneClip(ctx, root, log, candidate, localPath, strings.TrimSpace(*category), manifest.VideoID, assemblyready.FFprobePath(cfg.External.FfmpegPath), false); err != nil {
+			if err := rehydrateOneClip(ctx, root, log, candidate, localPath, strings.TrimSpace(*category), manifest.VideoID, assemblyready.FFprobePath(cfg.External.FfmpegPath), false, false); err != nil {
 				return fmt.Errorf("import %s: %w", candidate.ClipID, err)
 			}
 			imported++

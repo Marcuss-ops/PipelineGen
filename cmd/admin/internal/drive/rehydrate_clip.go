@@ -97,6 +97,7 @@ func RunRehydrateClip(args []string) error {
 	limit := fs.Int("limit", 0, "Restore at most N clips (0 = all)")
 	force := fs.Bool("force", false, "Re-download and re-commit clips whose local file already exists")
 	fromLocal := fs.Bool("from-local", false, "Commit the media already present at the canonical local path instead of downloading from Drive (use when the published copy is gone but the clip was re-cut locally)")
+	keepDriveBinding := fs.Bool("keep-drive-binding", false, "With --from-local, keep the asset's existing Drive location in the commit (the published copy still exists; this host cannot download it)")
 	apply := fs.Bool("apply", false, "Download and commit; without this flag the plan is only printed")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -176,6 +177,26 @@ func RunRehydrateClip(args []string) error {
 			fmt.Fprintf(os.Stderr, "rehydrate %s: read catalog: %v\n", cand.ClipID, err)
 			continue
 		}
+		if *keepDriveBinding && cand.DriveFileID == "" && existing != nil {
+			cand.DriveFileID = strings.TrimSpace(existing.DriveFileID())
+			if cand.DriveFileID == "" {
+				// The asset's metadata may already have lost drive_file_id while
+				// the canonical location row still carries the binding.
+				var driveLoc string
+				_ = root.MediaPostgres.QueryRowContext(ctx, `
+					SELECT COALESCE(external_id,'')
+					FROM asset_locations
+					WHERE asset_id=$1 AND location_kind='drive'
+					ORDER BY is_primary DESC, id ASC LIMIT 1
+				`, cand.ClipID).Scan(&driveLoc)
+				cand.DriveFileID = strings.TrimSpace(driveLoc)
+			}
+			if cand.DriveFileID == "" {
+				failed++
+				fmt.Fprintf(os.Stderr, "rehydrate %s: --keep-drive-binding but the catalog row has no Drive file id\n", cand.ClipID)
+				continue
+			}
+		}
 		if existing != nil && !*force {
 			if info, statErr := os.Stat(existing.LocalPath()); statErr == nil && info.Size() > 0 {
 				skipped++
@@ -192,7 +213,7 @@ func RunRehydrateClip(args []string) error {
 		if videoForClip == "" {
 			videoForClip = videoIDValue
 		}
-		if err := rehydrateOneClip(ctx, root, log, cand, localPath, *category, videoForClip, ffprobePath, *fromLocal); err != nil {
+		if err := rehydrateOneClip(ctx, root, log, cand, localPath, *category, videoForClip, ffprobePath, *fromLocal, *keepDriveBinding); err != nil {
 			failed++
 			fmt.Fprintf(os.Stderr, "rehydrate %s: %v\n", cand.ClipID, err)
 			continue
@@ -215,7 +236,7 @@ func RunRehydrateClip(args []string) error {
 // rehydrateOneClip downloads the published mp4 (or reads the already-cut
 // local file), measures it and commits the canonical asset. The commit is the
 // only write: no Drive call mutates state.
-func rehydrateOneClip(ctx context.Context, root *wiring.ComposeRoot, log *zap.Logger, cand rehydrateCandidate, localPath, category, videoID, ffprobePath string, fromLocal bool) error {
+func rehydrateOneClip(ctx context.Context, root *wiring.ComposeRoot, log *zap.Logger, cand rehydrateCandidate, localPath, category, videoID, ffprobePath string, fromLocal, keepDriveBinding bool) error {
 	if err := os.MkdirAll(filepath.Dir(localPath), 0o755); err != nil {
 		return fmt.Errorf("create local directory: %w", err)
 	}
@@ -258,7 +279,8 @@ func rehydrateOneClip(ctx context.Context, root *wiring.ComposeRoot, log *zap.Lo
 		return fmt.Errorf("hash clip: %w", err)
 	}
 
-	req, err := buildRehydrateCommitRequest(cand, localPath, category, videoID, duration, hash, info.Size(), facts, !fromLocal)
+	withDrive := !fromLocal || (keepDriveBinding && strings.TrimSpace(cand.DriveFileID) != "")
+	req, err := buildRehydrateCommitRequest(cand, localPath, category, videoID, duration, hash, info.Size(), facts, withDrive)
 	if err != nil {
 		return err
 	}
