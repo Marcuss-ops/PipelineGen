@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -22,6 +23,19 @@ type fakeAudioAssetSource struct {
 	failOn   string
 	failErr  error
 	requests []string
+	// pool, when set, makes the fake a SoundEffectPoolSource so the overlay
+	// selector receives an explicit selection pool.
+	pool []string
+}
+
+// ListSoundEffectCandidates implements the optional pool listing used by the
+// random overlay lanes.
+func (f *fakeAudioAssetSource) ListSoundEffectCandidates(_ context.Context) ([]scriptaudio.SoundEffectCandidate, error) {
+	out := make([]scriptaudio.SoundEffectCandidate, 0, len(f.pool))
+	for _, id := range f.pool {
+		out = append(out, scriptaudio.SoundEffectCandidate{AssetID: id, Family: "photo", DurationUS: 800_000})
+	}
+	return out, nil
 }
 
 func (f *fakeAudioAssetSource) ResolveAudioAsset(_ context.Context, assetID string) (audio.ResolvedAudioAsset, error) {

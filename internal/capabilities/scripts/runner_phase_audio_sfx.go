@@ -15,6 +15,7 @@ import (
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"go.uber.org/zap"
 )
@@ -57,6 +58,10 @@ func (r *Runner) extendAudioPlanWithOverlaySFX(
 		known[asset.AssetID] = struct{}{}
 	}
 	resolvedByID := make(map[string]struct{}, len(intents))
+	// substituted maps a cue's selected asset onto the pool asset that was
+	// actually materialized when the selected one had no bytes. The mapping is
+	// per run, so the plan and the asset table always agree on the id.
+	substituted := make(map[string]string, len(intents))
 	// naturalDurationUS is the probed length of each resolved cue file. A cue
 	// may never outlive the file it plays, so the layer is clamped to it
 	// instead of reading past the end into silence.
@@ -75,29 +80,32 @@ func (r *Runner) extendAudioPlanWithOverlaySFX(
 		if intent.DurationMS <= 0 {
 			continue
 		}
-		publicID := strings.TrimSpace(intent.AssetID)
+		selectedID := strings.TrimSpace(intent.AssetID)
+		publicID := selectedID
+		if target, ok := substituted[selectedID]; ok {
+			publicID = target
+		}
 		if _, ok := resolvedByID[publicID]; !ok {
-			resolved, err := source.ResolveAudioAsset(ctx, capabilityaudio.CanonicalAssetID(publicID))
+			resolved, resolvedID, err := r.resolveOverlaySFXCue(ctx, source, pool, selectedID, runID)
 			if err != nil {
-				return plan, assets, fmt.Errorf("overlay SFX: resolve audio asset %q: %w", publicID, err)
+				return plan, assets, err
 			}
-			if strings.TrimSpace(resolved.Path) == "" {
-				return plan, assets, fmt.Errorf("overlay SFX: audio asset %q resolved to an empty path", publicID)
+			publicID = resolvedID
+			if publicID != selectedID {
+				substituted[selectedID] = publicID
 			}
-			// The plan references the caller-visible alias, exactly like the
-			// audio intent resolver: the registry identity stays physical.
-			resolved.AssetID = publicID
+			resolvedByID[publicID] = struct{}{}
 			naturalDurationUS[publicID] = resolved.DurationUS
 			if _, exists := known[publicID]; !exists {
 				merged = append(merged, resolved)
 				known[publicID] = struct{}{}
 			}
-			resolvedByID[publicID] = struct{}{}
 		}
 		layer, err := overlaySFXLayer(intent, naturalDurationUS[publicID], timeline.DurationUS-startUS)
 		if err != nil {
 			return plan, assets, err
 		}
+		layer.AssetID = publicID
 		layers = append(layers, layer)
 	}
 	if err := plan.AppendSFXLayers(timeline, layers); err != nil {
@@ -145,6 +153,73 @@ func overlaySFXLayer(intent scriptpkg.SoundEffectIntent, naturalDurationUS, time
 		SourceInUS:      sourceInUS,
 		GainDB:          intent.GainDB,
 	}, nil
+}
+
+// overlaySFXCueCandidateLimit bounds how many pool assets one dead cue probes.
+// Each probe may reach the object store or Drive, so the substitution is
+// deterministic but deliberately short.
+const overlaySFXCueCandidateLimit = 8
+
+// resolveOverlaySFXCue resolves the cue's selected asset and, when that asset
+// cannot be materialized (no local bytes and no Drive source — the catalog and
+// the published files disagree), substitutes the next deterministic candidate
+// from the same selection pool. A run with images or entity cards keeps its
+// accents instead of failing on one missing file; the substitution is logged
+// with both ids so the catalog drift stays visible.
+func (r *Runner) resolveOverlaySFXCue(ctx context.Context, source contract.AudioAssetSource, pool []string, assetID, runID string) (capabilityaudio.ResolvedAudioAsset, string, error) {
+	var lastErr error
+	for index, candidate := range overlaySFXCueCandidates(pool, assetID) {
+		resolved, err := source.ResolveAudioAsset(ctx, capabilityaudio.CanonicalAssetID(candidate))
+		if err == nil && strings.TrimSpace(resolved.Path) != "" {
+			if candidate != assetID && r != nil && r.log != nil {
+				r.log.Warn("overlay SFX asset is not materializable; substituted another pool cue",
+					zap.String("run_id", runID),
+					zap.String("selected_asset_id", assetID),
+					zap.String("substituted_asset_id", candidate),
+					zap.Int("candidate_index", index))
+			}
+			resolved.AssetID = candidate
+			return resolved, candidate, nil
+		}
+		if err != nil {
+			lastErr = err
+			continue
+		}
+		lastErr = fmt.Errorf("audio asset %q resolved to an empty path", candidate)
+	}
+	if lastErr == nil {
+		lastErr = fmt.Errorf("the selection pool is empty")
+	}
+	return capabilityaudio.ResolvedAudioAsset{}, assetID, fmt.Errorf("overlay SFX: no materializable cue for %q: %w", assetID, lastErr)
+}
+
+// overlaySFXCueCandidates lists the ids one dead cue may probe: the selected
+// asset first, then the pool rotated by a digest of its id, so a retry of the
+// same plan substitutes the same cue.
+func overlaySFXCueCandidates(pool []string, assetID string) []string {
+	candidates := make([]string, 0, overlaySFXCueCandidateLimit)
+	seen := make(map[string]struct{}, overlaySFXCueCandidateLimit)
+	add := func(id string) {
+		id = strings.TrimSpace(id)
+		if id == "" || len(candidates) >= overlaySFXCueCandidateLimit {
+			return
+		}
+		if _, ok := seen[id]; ok {
+			return
+		}
+		seen[id] = struct{}{}
+		candidates = append(candidates, id)
+	}
+	add(assetID)
+	if len(pool) == 0 {
+		return candidates
+	}
+	digest := digest.SHA256Sum([]byte(assetID))
+	start := int(digest[0]) % len(pool)
+	for offset := 0; offset < len(pool) && len(candidates) < overlaySFXCueCandidateLimit; offset++ {
+		add(pool[(start+offset)%len(pool)])
+	}
+	return candidates
 }
 
 // warnUnindexedSFXFamilies reports a requested family that has no indexed

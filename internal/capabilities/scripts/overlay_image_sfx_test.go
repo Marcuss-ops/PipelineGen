@@ -355,6 +355,58 @@ func TestOverlaySFXIntentsFailClosed(t *testing.T) {
 // TestExtendAudioPlanWithOverlaySFXAddsCuesAndAssets certifies the wiring: the
 // projected cues become SFX events on the compiled master plan and every
 // referenced alias is present in the merged resolved-asset table.
+func TestExtendAudioPlanSubstitutesUnmaterializableCue(t *testing.T) {
+	// A catalog row can outlive its bytes (no local copy, no Drive source).
+	// The cue must fall back to another pooled asset instead of failing the
+	// whole run, and the sealed plan must reference the substituted id.
+	timeline := capabilityaudio.CanonicalTimeline{
+		Version: capabilityaudio.TimelineVersion, DurationUS: 10_000_000,
+		Segments: []capabilityaudio.TimelineSegment{{
+			ID: "scene_1", Index: 0, TimelineStartUS: 0, DurationUS: 10_000_000,
+		}},
+	}
+	plan, err := capabilityaudio.Compile(timeline, capabilityaudio.DefaultAudioProfile())
+	if err != nil {
+		t.Fatalf("compile fixture plan: %v", err)
+	}
+	source := newFakeAudioAssetSource(map[string]string{"live-cue": "/m/live.m4a"})
+	source.assets["live-cue"] = capabilityaudio.ResolvedAudioAsset{AssetID: "live-cue", Path: "/m/live.m4a", DurationUS: 800_000}
+	source.pool = []string{"live-cue"}
+	req := GenerateRequest{AudioConfig: AudioConfig{OverlayGroupSFX: map[string]scriptpkg.GroupSFXPolicy{
+		"default": {Mode: "fixed", AssetID: "missing-cue"},
+	}}}
+	runner := &Runner{audioAssetSource: source, log: zap.NewNop()}
+	extended, assets, err := runner.extendAudioPlanWithOverlaySFX(
+		context.Background(), "run", req, &GenerateResult{OverlayPlan: imageSFXTestPlan()}, timeline, plan, nil)
+	if err != nil {
+		t.Fatalf("a missing cue asset must not fail the run: %v", err)
+	}
+	sfx := 0
+	for _, track := range extended.Tracks {
+		if track.Role != capabilityaudio.TrackSFX {
+			continue
+		}
+		for _, event := range track.Events {
+			sfx++
+			if event.AssetID != "live-cue" {
+				t.Fatalf("sealed cue %+v, want the substituted live-cue", event)
+			}
+		}
+	}
+	if sfx != 2 {
+		t.Fatalf("sfx events = %d, want one per image window", sfx)
+	}
+	found := false
+	for _, asset := range assets {
+		if asset.AssetID == "live-cue" && asset.Path == "/m/live.m4a" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("merged assets = %+v, want the substituted cue", assets)
+	}
+}
+
 func TestExtendAudioPlanWithOverlaySFXAddsCuesAndAssets(t *testing.T) {
 	timeline := capabilityaudio.CanonicalTimeline{
 		Version: capabilityaudio.TimelineVersion, DurationUS: 10_000_000,
