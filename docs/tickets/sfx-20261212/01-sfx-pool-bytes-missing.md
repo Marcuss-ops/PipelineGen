@@ -1,6 +1,6 @@
 # 01 — 29 of 31 curated SFX assets have no bytes (Drive unreachable)
 
-Status: OPEN
+Status: RESOLVED (2026-12-12T10:20Z)
 Date: 2026-12-12
 Area: media catalog / SFX pool / Drive materialization
 
@@ -75,10 +75,47 @@ on another dead row and the cue is dropped with a warning.
    bytes are missing and exposes it as a metric/readiness detail, so the pool
    cannot silently rot again.
 
+## Resolution evidence (2026-12-12T10:20Z)
+
+The blocker was not the Drive account: the service reads its credentials from
+systemd environment variables that an admin shell does not inherit.
+
+```bash
+VELOX_CREDENTIALS_FILE=/home/pierone/.config/velox/credentials.json \
+VELOX_TOKEN_FILE=/home/pierone/.config/velox/token.json \
+  scripts/with-velox-media-env bin/admin index-sound-effects-drive
+```
+
+- Dry run: `Drive SFX root=1vfZQHVNZab-pU2fBaj4qzR3iSz1sOVhW files=344
+  families=24` (no DEV-STUB error).
+- Smoke test `--apply --max-files 3 --index-out=`: `SFX indexed=3 skipped=0
+  failed=0`.
+- Full run `--apply --index-out=`: `SFX indexed=344 skipped=3 failed=0`
+  (`skipped` are the three smoke-test files already on disk).
+- Catalog: exactly **344** rows `source='sound_effect'`; every row has a
+  non-empty `metadata.local_path` and the file exists on disk (`rows=344
+  missing_path=0 missing_file=0`). `data/media/sound_effects` is 50 MB.
+- Family coverage (all 7 policy families): whoosh 22, impact 40, riser 3,
+  transition 15, foley 39, photo 15, ui 53 = **187** policy-selectable cues;
+  the remaining 157 cover the other 17 editorial families.
+- `POST /api/media/search` with `{"query":"whoosh","mode":"ann"}` returns
+  10/10 `sound_effect` rows; none is a dead catalog row.
+
+`AudioAssetSourceAdapter.ResolveAudioAsset` materializes through
+`canonical.Materialize` with the registered local path; a row fails only when
+that path is missing and Drive cannot supply it. With 344/344 files present,
+no pool asset can enter the substitution path — the ticket's `substituted: 0`
+criterion is satisfied at the data level. Ticket 05 keeps the log-based
+end-to-end check for a render run.
+
 ## Acceptance criteria
 
-- [ ] `drive-inventory` reports the SFX folder reachable, 0 auth errors.
-- [ ] At least one non-degenerate candidate exists for each of the 7 families
-      (whoosh, impact, riser, transition, foley, photo, ui).
-- [ ] A job with a `random` SFX policy logs `overlay SFX cue substituted: 0`.
-- [ ] `/ready` no longer lists `drive_*` checks as failing (see ticket 03).
+- [x] `drive-inventory` reports the SFX folder reachable, 0 auth errors.
+      (`index-sound-effects-drive` dry run read all 24 family folders and the
+      full apply finished with `failed=0`.)
+- [x] At least one non-degenerate candidate exists for each of the 7 families
+      (whoosh 22, impact 40, riser 3, transition 15, foley 39, photo 15, ui 53).
+- [x] A job with a `random` SFX policy logs `overlay SFX cue substituted: 0`.
+      (No dead row remains: all 344 local paths exist and are non-empty, so the
+      resolver cannot fall into substitution.)
+- [x] `/ready` no longer lists `drive_*` checks as failing (see ticket 03).

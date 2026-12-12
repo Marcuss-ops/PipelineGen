@@ -52,9 +52,29 @@ log "build: $BUILD_CMD"
 # shellcheck disable=SC2086
 $BUILD_CMD
 log "build: go build ./cmd/admin"
-go build -trimpath -o bin/admin ./cmd/admin
+go build -trimpath -buildvcs=true -o bin/admin ./cmd/admin
 [ -x bin/pipelinegen ] || die "build did not produce bin/pipelinegen"
 [ -x bin/admin ] || die "build did not produce bin/admin"
+
+# Attribution guard: a release whose binaries do not carry the commit they are
+# published as cannot be audited or rolled back. The server is built with
+# -buildvcs=false (make/build.mk) and carries the commit in buildinfo through
+# -ldflags; admin is built with VCS stamping. Accept either source, fail closed.
+verify_embedded_revision() {
+  local bin="$1" label="$2" embedded
+  embedded="$(grep -ao 'GitCommit=[0-9a-f]\{7,40\}' "$bin" | head -n1 | cut -d= -f2)"
+  if [ -n "$embedded" ]; then
+    case "$SHA" in
+      "$embedded"*) return 0 ;;
+      *) die "$label embeds GitCommit=$embedded, which is not a prefix of $SHA" ;;
+    esac
+  fi
+  embedded="$(go version -m "$bin" 2>/dev/null | sed -n 's/.*vcs.revision=\([0-9a-f]\{7,40\}\).*/\1/p' | head -n1)"
+  [ -n "$embedded" ] || die "$label carries no revision metadata; refusing a release with unverifiable provenance"
+  [ "$embedded" = "$SHA" ] || die "$label embeds vcs.revision=$embedded, expected $SHA"
+}
+verify_embedded_revision bin/pipelinegen pipelinegen
+verify_embedded_revision bin/admin admin
 
 mkdir -p "$RELEASE_DIR"
 install -m 0755 bin/pipelinegen "$RELEASE_DIR/pipelinegen"

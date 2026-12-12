@@ -1,6 +1,6 @@
 # 06 — Concurrent sessions stash/revert uncommitted work in the shared tree
 
-Status: OPEN (process/tooling)
+Status: PARTIALLY FIXED — deploy guard added, process rules remain
 Date: 2026-12-12
 Area: developer workflow
 
@@ -51,8 +51,34 @@ change.
    test before claiming a result; the log evidence from a stale binary is not
    evidence.
 
+## Deploy guard (implemented 2026-12-12)
+
+`scripts/build-release.sh` now verifies, after building, that:
+
+- `bin/pipelinegen` embeds `buildinfo.GitCommit` whose value is a prefix of the
+  release SHA (the Makefile builds with `-buildvcs=false` and injects the
+  commit through `-ldflags`, so `go version -m` alone is not enough);
+- `bin/admin` is built with `-buildvcs=true` and reports
+  `vcs.revision=<full release SHA>`.
+
+It dies instead of writing a release whose binaries cannot be attributed to
+the commit. `scripts/deploy/deploy-release.sh` independently re-checks the
+release dir: `VERSION` must record the requested SHA and the release
+`pipelinegen` must embed a matching `GitCommit`, otherwise it refuses before
+stopping the service.
+
+Note: this host does not deploy through `/opt/pipelinegen/releases`; it runs
+`bin/pipelinegen` from the checkout via `start_server.sh`. Ad-hoc `cp`-style
+deploys bypass the guard, which is exactly how the stale `bin/admin` in this
+ticket happened. Use `scripts/deploy/pipelinegen_deploy_status.sh` after any
+manual copy to compare the running binary SHA-256 with the disk binary.
+
 ## Acceptance criteria
 
 - [ ] Each concurrent session works in its own worktree/branch.
-- [ ] Deploy scripts refuse stale binaries (build revision ≠ tree revision).
+      **Operational rule documented above; not enforceable by the repository.**
+- [x] Deploy scripts refuse stale binaries (build revision ≠ tree revision).
+      **`build-release.sh` verifies embedded revisions; `deploy-release.sh`
+      re-verifies VERSION + embedded `GitCommit` before switching.**
 - [ ] No `git stash` of the whole tree in shared checkouts.
+      **Operational rule documented above; not enforceable by the repository.**

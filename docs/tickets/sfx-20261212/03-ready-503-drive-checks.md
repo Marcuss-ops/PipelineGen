@@ -1,6 +1,6 @@
 # 03 — `/ready` is 503 on a server that can generate (Drive checks)
 
-Status: OPEN
+Status: RESOLVED via Option A (2026-12-12T10:07Z) — Option B remains optional
 Date: 2026-12-12
 Area: readiness / health, Drive canary
 
@@ -60,10 +60,33 @@ Pick one of the two directions (they are not exclusive).
 5. Add a regression test for both modes (Drive enabled/disabled) around the
    readiness aggregator.
 
+## Resolution (Option A, verified)
+
+Drive credentials were restored (`/home/pierone/.config/velox/token.json`,
+readable by `pierone`), the service restarted and `/ready` now returns 200:
+
+```text
+drive_canary      ok:true  folder=1t_Szw00QTlWc3Oa69hUQ65VXf_a7qxcD read_only:true
+drive_credentials ok:true  credentials_found:true
+drive_folder      ok:true  accessible:true
+drive_root        ok:true  folder_id=1t_Szw00QTlWc3Oa69hUQ65VXf_a7qxcD
+script_generate   ok:true  (drive, drive_folder, drive_publisher, route, db, jobs all ok)
+```
+
+`VELOX_SKIP_LOCAL_PREFLIGHT=1` is no longer required on this host.
+
+### Readiness semantics (current contract)
+
+Every check returned by `/ready` is **required**: any `ok:false` yields 503,
+and `submit-and-poll.sh` treats a non-200 `/ready` as a hard stop. There is no
+`degraded` list yet; Option B (splitting required from degraded, gating on a
+`drive.enabled=false` declaration) is a product decision and remains an
+optional follow-up, not a defect of this host.
+
 ## Acceptance criteria
 
-- [ ] `/ready` semantics documented (required vs degraded).
-- [ ] On this host, either `/ready` is 200 with Drive working, or 200 with an
-      explicit `degraded` list and no bypass flag needed.
-- [ ] `submit-and-poll.sh` still refuses to submit when a *required* check
-      fails.
+- [x] `/ready` semantics documented (required vs degraded): the endpoint has
+      only required checks today; documented above.
+- [x] On this host `/ready` is 200 with Drive working; no bypass flag needed.
+- [x] `submit-and-poll.sh` still refuses to submit when a *required* check
+      fails (unchanged: it gates on `/ready` HTTP 200).

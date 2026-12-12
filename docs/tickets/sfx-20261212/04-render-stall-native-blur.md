@@ -1,6 +1,6 @@
 # 04 — `overlay.render` stalls in the software backend (`native-blur` loop)
 
-Status: OPEN
+Status: FIXED IN SOURCE — chronon3d_cli rebuild/deploy pending
 Date: 2026-12-12
 Area: RenderingGen / chronon3d software backend
 
@@ -30,6 +30,41 @@ There is also no public cancel route: `POST /api/script/jobs/<id>/cancel`
 returns `404 page not found`. The render row had to be failed directly in
 `render_jobs` and the child killed by pid.
 
+## Root cause (found 2026-12-12)
+
+`try_native_full_frame_blur`
+(`Chronon3d/src/render_graph/nodes/effect_stack_node_native_filter.cpp`) was
+the only native effect without the canonical capability guard:
+
+```cpp
+if (!ctx.backend || !ctx.backend_stats_api()->supports_native_surfaces() ||
+    !ctx.surface_registry || effect_stack.size() != 1) {
+    return false;
+}
+```
+
+Every sibling (`try_native_full_frame_sdf_bevel`, the `native_detail` glow /
+bloom / halation / shadow routes) already had it. On the software backend the
+blur branch therefore allocated registry handles and called
+`RenderBackendSurfaceApi::create_surface`, which is exactly the method that
+returns `native surfaces are not supported`. The effect stack retried on the
+next frame, so the failure repeated forever while progress stayed at 207/239.
+
+Patch applied to Chronon3d `main` as **`5e6a76405`** (`fix(render): skip native
+blur when the backend has no native surfaces`): the same guard was added to
+`try_native_full_frame_blur`. The software path now degrades to the CPU box
+blur on the first frame, with no per-frame log and no native surface attempt.
+The commit was staged hunk-by-hunk so the other uncommitted changes in that
+file (lazy horizontal scratch allocation) stayed in the working tree.
+
+**Not yet verified at runtime:** this host has no Chronon3d build directory
+(`Chronon3d/build` and `.tmp/chronon-builds` are absent; ccache is empty) and
+the deployed `/usr/local/bin/chronon3d_cli` is a 2.7 GB release artifact. A
+from-scratch rebuild was deliberately not started here (heavy, long job).
+Rebuild with the canonical preset (`Chronon3d/build-fast.sh video-dev`, or the
+release preset used for the deployed artifact) before marking the runtime
+criterion green.
+
 ## Resolution (step by step)
 
 1. Reproduce in isolation with the persisted plan:
@@ -58,9 +93,34 @@ returns `404 page not found`. The render row had to be failed directly in
 6. Add a regression test that renders a short plan containing the radius-12
    blur on the software backend and asserts progress completes or fails fast.
 
+## Cancel route (verified, route was misnamed)
+
+The canonical route already exists in the Jobs module and is mounted under
+`/api/jobs`, not `/api/script/jobs`:
+
+```bash
+curl -sS -X POST http://127.0.0.1:8000/api/jobs/<job_id>/cancel \
+  -H "X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN"
+# {"error":"jobs: transition conflict — current status/lease/revision differs
+#  from expected (CAS-fence mismatch)","ok":false}
+```
+
+`/api/script/jobs/<id>/cancel` is intentionally absent
+(`internal/capabilities/script/handler_jobs.go` mounts only `GET
+/jobs/:id`). The remaining gap is propagation/child-kill semantics: the CAS
+error above is a state conflict (the test job was already terminal), not a
+missing endpoint. Verify propagation on a live run before claiming child-kill.
+
 ## Acceptance criteria
 
 - [ ] The failing plan renders to completion (or fails fast) on `--backend software`.
+      **Source patch applied; runtime proof blocked on the chronon3d_cli rebuild.**
 - [ ] No repeated `native-blur … native surfaces are not supported` loop.
+      **Source patch applied; same rebuild dependency.**
 - [ ] A stalled render is failed by a watchdog within a bounded time.
+      **Not implemented:** `RenderingGen/renderinggen/internal/processor/gpu_progress.go`
+      only logs `note=no_new_frames`; it never fails the render. A bounded
+      stall timeout there is the next code change.
 - [ ] `POST /api/script/jobs/<id>/cancel` exists and stops the render child.
+      **Canonical route is `POST /api/jobs/<id>/cancel` and exists; child-kill
+      propagation is unverified.**

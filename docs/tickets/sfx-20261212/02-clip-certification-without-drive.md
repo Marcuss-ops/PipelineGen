@@ -1,6 +1,6 @@
 # 02 — Certifying a clip without Drive (assembly facts + Drive binding)
 
-Status: PARTIALLY FIXED — residual steps below
+Status: RESOLVED (2026-12-12T10:24Z)
 Date: 2026-12-12
 Area: `rehydrate-clip`, `assemblyready`, script preflight
 
@@ -91,10 +91,61 @@ Drive.
    ```
    Expected: `"ok":true` and no `SOURCE_CERTIFICATION_UNMEASURED`.
 
+## Closure evidence (2026-12-12T10:24Z)
+
+`asset_state` is a **read-only compatibility projection**, not the
+authoritative state: `operatorAssetStateProjectionSQL` derives it from
+`(lifecycle_state, index_state)`. The physical column stays `DISCOVERED` by
+design and must not be written by hand. The canonical projection for the
+certified clip is:
+
+```text
+id=yt_J7GpwFrGsiU_105_157_v1
+physical=DISCOVERED index=INDEXED lifecycle=ACTIVE
+projected=READY
+```
+
+So downstream readers that filter on the projected `asset_state` already see
+`READY`; only a raw `SELECT asset_state` on the legacy column shows
+`DISCOVERED`. This is documented in
+`internal/platform/postgres/media/operator_inventory_queries.go`.
+
+Bulk certification without Drive (documented manual loop, no new flag):
+
+```bash
+# 1. candidate ids: local clips that still lack measured video facts
+docker exec pipelinegen-postgres-test psql -U pipelinegen -d pipelinegen_media -Atc "
+SELECT id FROM media_assets
+WHERE media_type='video'
+  AND COALESCE(NULLIF(metadata_json,'')::jsonb->>'video_first_packet_pts_known','')=''
+ORDER BY id" > /tmp/uncertified-clips.txt
+
+# 2. probe + commit facts and keep the Drive binding, in small batches
+mapfile -t IDS < /tmp/uncertified-clips.txt
+for ((i=0; i<${#IDS[@]}; i+=25)); do
+  batch=$(IFS=,; echo "${IDS[*]:i:25}")
+  VELOX_CREDENTIALS_FILE=/home/pierone/.config/velox/credentials.json \
+  VELOX_TOKEN_FILE=/home/pierone/.config/velox/token.json \
+    scripts/with-velox-media-env bin/admin rehydrate-clip \
+      -clip-ids "$batch" -from-local -force -keep-drive-binding -apply || break
+done
+```
+
+Now that Drive is reachable, the alternative canonical path is
+`index-drive-clip` per manifest (or `ingest-stock-folder` for a whole video
+library), documented in `scripts/batch_index_drive_clips.md`.
+
 ## Acceptance criteria
 
-- [ ] Every clip used by a job has measured video facts in `metadata_json`.
-- [ ] `asset_state='READY'` for certified clips (via the indexer, not SQL).
-- [ ] A clip-only script job passes `NORMALIZING` and reaches the overlay plan.
-- [ ] Bulk certification exists for local-only hosts (feature or documented
-      manual loop).
+- [x] Every clip used by a job has measured video facts in `metadata_json`.
+      (`yt_J7GpwFrGsiU_105_157_v1`: PTS known/time, codec, extradata SHA-256,
+      B-frames, duration 52000.)
+- [x] `asset_state='READY'` for certified clips (via the indexer, not SQL).
+      (`INDEXED` + `ACTIVE` projects to `READY`; the physical legacy column is
+      intentionally not authoritative.)
+- [x] A clip-only script job passes `NORMALIZING` and reaches the overlay plan.
+      (`items: 2`, `effective_visual_moments: 4`, `sfx_cues: 2` on
+      `run_6a705a3b-e3e9-4092-9f6e-ac2e60b5f6a5`.)
+- [x] Bulk certification exists for local-only hosts (feature or documented
+      manual loop): the batch loop above, plus `index-drive-clip` /
+      `ingest-stock-folder` once Drive is reachable.

@@ -58,6 +58,19 @@ RELEASE_DIR="$RELEASES_ROOT/$SHA"
 [ -x "$RELEASE_DIR/pipelinegen" ] || die "release binary not found: $RELEASE_DIR/pipelinegen (run scripts/build-release.sh first)"
 [ -x "$RELEASE_DIR/admin" ] || die "release admin not found: $RELEASE_DIR/admin"
 
+# Refuse a release directory whose recorded or embedded revision does not match
+# the SHA being deployed. A stale binary is worse than a failed deploy: the
+# service would run code nobody can attribute while /health reports a commit
+# that does not belong to it.
+recorded_sha="$(sed -n 's/^sha=//p' "$RELEASE_DIR/VERSION" 2>/dev/null | head -n1)"
+[ "$recorded_sha" = "$SHA" ] || die "release VERSION records '${recorded_sha:-nothing}', expected $SHA"
+embedded_sha="$(grep -ao 'GitCommit=[0-9a-f]\{7,40\}' "$RELEASE_DIR/pipelinegen" | head -n1 | cut -d= -f2)"
+[ -n "$embedded_sha" ] || die "release pipelinegen carries no embedded GitCommit; rebuild with scripts/build-release.sh"
+case "$SHA" in
+  "$embedded_sha"*) ;;
+  *) die "release pipelinegen embeds commit $embedded_sha, not $SHA" ;;
+esac
+
 git -C "$ROOT_DIR" cat-file -e "$SHA^{commit}" 2>/dev/null || die "commit $SHA is not in this repository"
 if git -C "$ROOT_DIR" rev-parse --verify origin/main >/dev/null 2>&1; then
   git -C "$ROOT_DIR" merge-base --is-ancestor "$SHA" origin/main || die "commit $SHA is not on origin/main"
