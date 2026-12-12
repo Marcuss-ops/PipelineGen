@@ -1,0 +1,772 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "rossella-izzo-compilation-20261212-r2",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "rossella-izzo-compilation-20261212-r2",
+      "project": "rossella_izzo_compilation_20261212",
+      "title": "Rossella Izzo — la voce che resta (compilation)",
+      "language": "it",
+      "tone": "commemorativo, sobrio, caldo e concreto",
+      "source": {
+        "type": "text",
+        "topic": "Rossella Izzo: la carriera nel doppiaggio, la regia, la famiglia e l’ultimo saluto",
+        "source_text": "Compilation commemorativa breve con 5 clip d’apertura, 18 momenti indicizzati selezionati e un epilogo visivo. Rossella Izzo è morta il 9 dicembre 2026, a 73 anni."
+      },
+      "script_params": {
+        "target_words": 481,
+        "min_words": 400,
+        "segments": [
+          {
+            "id": "introduzione-breve",
+            "kind": "narration",
+            "topic": "Breve descrizione — la carriera di Rossella Izzo",
+            "source_text": "Rossella Izzo, scomparsa il 9 dicembre 2026 a 73 anni, è stata una delle voci più riconoscibili del doppiaggio italiano. Figlia di Renato Izzo e gemella di Simona, ha dato voce a Meryl Streep, Susan Sarandon e Michelle Pfeiffer, ha diretto fiction di grande successo e ha attraversato una vita intera tra famiglia, sala di doppiaggio e set. In questa compilation, le sue parole e i ricordi di chi le è stato vicino raccontano il percorso.",
+            "target_words": 72,
+            "min_words": 60,
+            "max_words": 90
+          },
+          {
+            "id": "momento-01",
+            "kind": "narration",
+            "topic": "L'esordio tra le braccia di Vittorio De Sica",
+            "source_text": "La carriera nasce a sei anni, in braccio a Vittorio De Sica che cercava una bambina che piangesse davanti al microfono.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-02",
+            "kind": "narration",
+            "topic": "Che cosa fa davvero un doppiatore",
+            "source_text": "Il doppiaggio è una ginnastica invisibile: si corre, si salta e si recita da soli davanti a un microfono, con una cuffia.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-03",
+            "kind": "narration",
+            "topic": "Meryl Streep ne La scelta di Sophie",
+            "source_text": "Alan Pakula la scelse in America per Meryl Streep: arrivarono i complimenti dei critici Kezich e Cosulich.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-04",
+            "kind": "narration",
+            "topic": "Thelma & Louise e il primo Nastro d'argento al doppiaggio",
+            "source_text": "Vinse il Nastro d'argento per Susan Sarandon in Thelma & Louise, uno dei primi assegnati al doppiaggio.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-05",
+            "kind": "narration",
+            "topic": "Come si costruisce l'autorità con la sola voce",
+            "source_text": "Per la Regina degli Insetti la guida è stata Meryl Streep, che l'ha aiutata e diretta nella versione americana.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-06",
+            "kind": "narration",
+            "topic": "Entrare nel ruolo fino a soffrire con il personaggio",
+            "source_text": "Doppiando Affari di cuore soffriva insieme al personaggio tradito: entrare nel ruolo significa diventare quella persona.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-07",
+            "kind": "narration",
+            "topic": "Il set è una comunione",
+            "source_text": "Il set è una comunione con troupe, attori e autori: più entusiasmante della sala di doppiaggio, dove manca quella dinamicità.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-08",
+            "kind": "narration",
+            "topic": "Farlo con gioia: «cose intellettualmente interessanti»",
+            "source_text": "«Lo faccio con una grande gioia»: anche i lavori meno importanti restano intellettualmente interessanti.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-09",
+            "kind": "narration",
+            "topic": "La dinastia Izzo e il Natale da 50 persone",
+            "source_text": "La famiglia Izzo come una dinastia: a Natale erano in cinquanta, tutti seduti a tavola nelle case fuori Roma.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-10",
+            "kind": "narration",
+            "topic": "Una tribù di donne: la famiglia Izzo",
+            "source_text": "Una tribù di donne, mariti, figli e nipoti con il grande papà Renato: oggi un altro pezzo di quella vita se n'è andato.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-11",
+            "kind": "narration",
+            "topic": "«Nessuno ci può separare»",
+            "source_text": "«Io e mia sorella siamo insieme da tutta la vita e nessuno ci può separare».",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-12",
+            "kind": "narration",
+            "topic": "Il fiocco alle scarpe: la piccola che faceva da mamma",
+            "source_text": "Nate in casa, con il padre che per giorni perse la voce: Rossella allacciava le scarpe alla gemella, e lo fa ancora.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-13",
+            "kind": "narration",
+            "topic": "«Nella mia società mi chiamano la Regina de Quince»",
+            "source_text": "L'autorevolezza le appartiene: nella sua società la chiamano «la Regina de Quince».",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-14",
+            "kind": "narration",
+            "topic": "Roma si ferma per l'ultimo saluto",
+            "source_text": "Roma si ferma per l'ultimo saluto a Rossella Izzo, morta a 73 anni: un vuoto profondo nello spettacolo italiano.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-15",
+            "kind": "narration",
+            "topic": "Renato Izzo, 50 anni di carriera e la voce di Meryl Streep",
+            "source_text": "Figlia d'arte di Renato Izzo, cinquant'anni di carriera e voce italiana di riferimento di Meryl Streep.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-16",
+            "kind": "narration",
+            "topic": "«L'unico regalo vero che ho avuto nella vita è stata lei»",
+            "source_text": "Davanti alla chiesa di Santa Maria in Montesanto Simona Izzo saluta la gemella: «l'unico regalo vero che ho avuto nella vita è stata lei».",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-17",
+            "kind": "narration",
+            "topic": "«Le ho dato un bacio in terapia intensiva»",
+            "source_text": "«In terapia intensiva le ho dato un bacio: noi eravamo una cosa sola. Ora sono in stato di grazia perché devo fare le sue veci».",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "momento-18",
+            "kind": "narration",
+            "topic": "«Rossella è una forza della natura»",
+            "source_text": "«Rossella è una forza della natura, una grande maestra»: sul feretro la foto delle due bambine, e la sua qualità più bella era la voglia di vivere.",
+            "target_words": 20,
+            "min_words": 12,
+            "max_words": 28
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo finale — la voce che resta",
+            "source_text": "Il suo ultimo saluto si è tenuto l’11 dicembre alla Chiesa degli Artisti di Roma. Restano le voci che ha prestato, le storie che ha diretto e il legame con Simona e la sua famiglia. Nel cinema italiano, il lavoro di Rossella Izzo continuerà a farsi sentire.",
+            "target_words": 49,
+            "min_words": 40,
+            "max_words": 65
+          }
+        ]
+      },
+      "media_plan": {
+        "intro": {
+          "mode": "manual",
+          "clips": [
+            {
+              "asset_id": "1KNMp3ZoL28_PRez2nCl1NphiLffPfiEt",
+              "start_ms": 1000,
+              "duration_ms": 4000,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "1fhphNFFD6CeTBDrXFshbBM0QAN1SMgYv",
+              "start_ms": 1000,
+              "duration_ms": 4000,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "13RhY-e8_mGwrixcFTWed7mMVF21mOr62",
+              "start_ms": 1000,
+              "duration_ms": 4000,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "1uPqMel9QZlwPeArGzV62HbYEVAYnhLFs",
+              "start_ms": 1000,
+              "duration_ms": 4000,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "12KCeosGeVRDwmGrHhBouVSHXX1efxdjR",
+              "start_ms": 1000,
+              "duration_ms": 4000,
+              "locked": true,
+              "position": 4
+            }
+          ],
+          "max_clips": 5,
+          "goal": "Apertura con cinque estratti d’archivio di 4 secondi ciascuno; sequenza breve, senza fissare la durata complessiva del video."
+        },
+        "post_segments": [
+          {
+            "segment_id": "momento-01",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "12MippBH0oqI7aQYRp7g4XLMepKqcUDGv",
+                "start_ms": 0,
+                "duration_ms": 45000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-02",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "10qOdt24bavQ4dUA7GuZZBMKrOY7r_VkB",
+                "start_ms": 0,
+                "duration_ms": 32000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-03",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1AfA1dthI7IpLcdIyalKEW6ij3tWNi8l4",
+                "start_ms": 0,
+                "duration_ms": 30000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-04",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "19LZ0YStqNiXOtl-Ha-Ob_D4Fm9OB6Bvc",
+                "start_ms": 0,
+                "duration_ms": 60000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-05",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1FbTYmCdFOQZ_rvDZbgzA_eilfrDJEAtu",
+                "start_ms": 0,
+                "duration_ms": 24000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-06",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "10bOQ6ZBxpauhnqrocPr_n0ThechX5wfw",
+                "start_ms": 0,
+                "duration_ms": 50000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-07",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1a15gW_d-AEvUs_qTu3S94qDx7xjgq4qT",
+                "start_ms": 0,
+                "duration_ms": 24000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-08",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1ImAkb1w02eAfGHmjl84S9KXKLdcD4O-Z",
+                "start_ms": 0,
+                "duration_ms": 22000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-09",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1ic8FvTsrlh5cReRhKP2LBskbPHvKPEfH",
+                "start_ms": 0,
+                "duration_ms": 37000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-10",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1QG392H4uSWPRGPDN5uQViVgHfF57pYuY",
+                "start_ms": 0,
+                "duration_ms": 21000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-11",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1j-QxMxmpciLgGE5SIG5ex5JfbQMWj7WJ",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-12",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1JdYK9vqaYdS2Krk2D0czWMs917OLeStH",
+                "start_ms": 0,
+                "duration_ms": 22000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-13",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1ZmR2oLxhGpPYen5OUwNA3xyAc-L2wPmo",
+                "start_ms": 0,
+                "duration_ms": 24000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-14",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1jViivv7d_AzCvvx85ZOguRJEf5RjnW5e",
+                "start_ms": 0,
+                "duration_ms": 26000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-15",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "14jExN_vHJiWBMtvC9uQExMnd-a_3EqYb",
+                "start_ms": 0,
+                "duration_ms": 40000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-16",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1DRHT3v6qXIKkK8-iF2EIO0xVVUaZqpWt",
+                "start_ms": 0,
+                "duration_ms": 16000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-17",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1gYuR2gniMUOe0amn68yjBrbC48auBPbE",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          },
+          {
+            "segment_id": "momento-18",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1bQVosio8wRq92uVpyjTsDUfcNi3mCtf9",
+                "start_ms": 0,
+                "duration_ms": 17000,
+                "locked": true,
+                "position": 0
+              }
+            ],
+            "max_clips": 1,
+            "goal": "Estratto indicizzato alla durata certificata del catalogo, posto dopo la breve descrizione del momento."
+          }
+        ]
+      },
+      "outro": {
+        "clip_ids": [
+          "1BJQuIKdQ9C4gV8VDKAY2zj5PFv2Eo_Qs"
+        ],
+        "title": "Epilogo visivo — l’ultimo applauso",
+        "playback": {
+          "audio_mode": "silence"
+        }
+      },
+      "overlay_categories": {
+        "images": "disabled",
+        "maps": "disabled",
+        "phrases": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "render": {
+          "enabled": true,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": false
+          }
+        },
+        "tts_rate": "0%",
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 0,
+            "segment_id": "introduzione-breve",
+            "asset_id": "1l6EtgOowR9LdopZdKm3V3_fiHAm8lI_8",
+            "name": "Rossella Izzo — stock di raccordo 01",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 1,
+            "segment_id": "momento-01",
+            "asset_id": "1lH4TIv5jhCKH4OIfbrZOm2ePb-N7RVv-",
+            "name": "Rossella Izzo — stock di raccordo 02",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 2,
+            "segment_id": "momento-02",
+            "asset_id": "1c5Iq-_-PsdCVST-OmrjXJj406hO4DwnC",
+            "name": "Rossella Izzo — stock di raccordo 03",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 3,
+            "segment_id": "momento-03",
+            "asset_id": "1h3R2m5aP6oX-qh8cNtDNCgB3N_fhIDiA",
+            "name": "Rossella Izzo — stock di raccordo 04",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 4,
+            "segment_id": "momento-04",
+            "asset_id": "1MCEV4UHMBQAy4AEDl3p36h9wKsXtsVXw",
+            "name": "Rossella Izzo — stock di raccordo 05",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 5,
+            "segment_id": "momento-05",
+            "asset_id": "1tkvMRFwG6itjCmXTsCJWHDPTDm3iw3bu",
+            "name": "Rossella Izzo — stock di raccordo 06",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 6,
+            "segment_id": "momento-06",
+            "asset_id": "1DStAZMx0r68Vv9QD3_WetLJrnnEReVno",
+            "name": "Rossella Izzo — stock di raccordo 07",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 7,
+            "segment_id": "momento-07",
+            "asset_id": "1wUQQEgGb2Wh2jC-86lpqiJNIzeVj6NyE",
+            "name": "Rossella Izzo — stock di raccordo 08",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 8,
+            "segment_id": "momento-08",
+            "asset_id": "1HlcOM3aQqNwrBgnjO8sU1QQynKJjM3aX",
+            "name": "Rossella Izzo — stock di raccordo 09",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 9,
+            "segment_id": "momento-09",
+            "asset_id": "1j9BCr10i7AaIVbbMc4ERYrReclM8iPgY",
+            "name": "Rossella Izzo — stock di raccordo 10",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 10,
+            "segment_id": "momento-10",
+            "asset_id": "18WJi61e94OL5WwbKrs1rTqsl_tztpLDv",
+            "name": "Rossella Izzo — stock di raccordo 11",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 11,
+            "segment_id": "momento-11",
+            "asset_id": "1MsAj3klzxyrkHaz8jgr6twAnf23mkAe5",
+            "name": "Rossella Izzo — stock di raccordo 12",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 12,
+            "segment_id": "momento-12",
+            "asset_id": "13qanTkL2iwLrlS6zSO0wOAgN2ga_kzEJ",
+            "name": "Rossella Izzo — stock di raccordo 13",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 13,
+            "segment_id": "momento-13",
+            "asset_id": "1xfcHmEGxMLMsMI2POHngzv3lplaA68Mz",
+            "name": "Rossella Izzo — stock di raccordo 14",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 14,
+            "segment_id": "momento-14",
+            "asset_id": "1aXcnLbl3xzFE9RgfHcNeyta4bTDvfrm2",
+            "name": "Rossella Izzo — stock di raccordo 15",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 15,
+            "segment_id": "momento-15",
+            "asset_id": "17pC8w7gBMa1vLzNsLHcWybloPhRspVLH",
+            "name": "Rossella Izzo — stock di raccordo 16",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 16,
+            "segment_id": "momento-16",
+            "asset_id": "1lfDd8YDhhC2TX4pZlrPpTAu3g9w1JyfI",
+            "name": "Rossella Izzo — stock di raccordo 17",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 17,
+            "segment_id": "momento-17",
+            "asset_id": "1inAtE79WvSwf8T615k9NDa0ECapjU5eX",
+            "name": "Rossella Izzo — stock di raccordo 18",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 18,
+            "segment_id": "momento-18",
+            "asset_id": "1V7kpUWQR8UhvCoVNuv87hH_9MnndoXxi",
+            "name": "Rossella Izzo — stock di raccordo 19",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 19,
+            "segment_id": "epilogo-finale",
+            "asset_id": "1fM6xFjvLAv0jP4AGcbDICWJxz32Z2O7g",
+            "name": "Rossella Izzo — stock di raccordo 20",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          }
+        ]
+      },
+      "media_mode": "stock_only"
+    }
+  ]
+}

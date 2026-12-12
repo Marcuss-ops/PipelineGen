@@ -1,0 +1,516 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "rossella-izzo-compilation-20261212-r3",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "rossella-izzo-compilation-20261212-r3",
+      "project": "rossella_izzo_compilation_20261212",
+      "title": "Rossella Izzo — la voce che resta (compilation estesa)",
+      "language": "it",
+      "tone": "commemorativo, sobrio, caldo e concreto",
+      "source": {
+        "type": "text",
+        "topic": "Rossella Izzo: la carriera nel doppiaggio, la regia, la famiglia e l’ultimo saluto",
+        "source_text": "Compilation commemorativa estesa: 5 tagli d’apertura, 31 estratti principali, 4 microestratti non sovrapposti, un hook breve e un epilogo finale. Rossella Izzo è morta il 9 dicembre 2026, a 73 anni."
+      },
+      "script_params": {
+        "target_words": 354,
+        "min_words": 294,
+        "segments": [
+          {
+            "id": "capitolo-01",
+            "kind": "narration",
+            "topic": "Gli inizi, i ruoli e il lavoro in sala",
+            "source_text": "La storia professionale di Rossella comincia da bambina, accanto a Vittorio De Sica, e attraversa alcuni dei personaggi più amati del cinema. Questi estratti ricordano il lavoro dietro la voce: la scelta di un ruolo, l’ascolto dell’attrice, la ricerca del tono giusto. Per lei il doppiaggio era un mestiere fisico e pieno di immaginazione, fatto di disciplina ma anche di gioia.",
+            "target_words": 76,
+            "min_words": 64,
+            "max_words": 94
+          },
+          {
+            "id": "capitolo-02",
+            "kind": "narration",
+            "topic": "La voce, i personaggi e la regia",
+            "source_text": "Dal microfono al set, Rossella raccontava il proprio lavoro come un incontro con vite diverse. La voce non era una semplice imitazione: richiedeva corpo, misura e una guida capace di rispettare il personaggio. Anche la regia e il lavoro con una troupe le offrivano una forma diversa di comunità creativa. Le clip raccolgono il suo modo di intendere autorità, interpretazione e responsabilità artistica.",
+            "target_words": 74,
+            "min_words": 62,
+            "max_words": 92
+          },
+          {
+            "id": "capitolo-03",
+            "kind": "narration",
+            "topic": "La famiglia, i legami e le prove della vita",
+            "source_text": "La famiglia torna spesso nei suoi racconti: la grande tavolata degli Izzo, la sorella Simona, la madre e i figli. In un’intervista Myriam Catania ricorda anche l’incidente che le cambiò la vita e la presenza dei suoi cari durante la lunga ripresa. Sono storie diverse, unite dal modo diretto con cui Rossella parlava dell’affetto: come qualcosa che resta e cambia forma.",
+            "target_words": 80,
+            "min_words": 68,
+            "max_words": 98
+          },
+          {
+            "id": "capitolo-04",
+            "kind": "narration",
+            "topic": "L’ultimo saluto e ciò che resta",
+            "source_text": "Dopo la notizia della sua scomparsa, i ricordi si sono intrecciati alle immagini dell’ultimo saluto. La voce di Simona restituisce la profondità di un legame gemellare; colleghi e familiari ricordano una donna energica, una maestra e una presenza decisiva. Il lavoro di Rossella continua a vivere nelle interpretazioni, nei set e nelle persone che ha accompagnato.",
+            "target_words": 72,
+            "min_words": 60,
+            "max_words": 90
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo — la voce che resta",
+            "source_text": "Il suo ultimo saluto si è tenuto l’11 dicembre alla Chiesa degli Artisti di Roma. Restano le voci che ha prestato, le storie che ha diretto e il legame con Simona e la sua famiglia. Nel cinema italiano, il lavoro di Rossella Izzo continuerà a farsi sentire.",
+            "target_words": 52,
+            "min_words": 40,
+            "max_words": 70
+          }
+        ]
+      },
+      "media_plan": {
+        "intro": {
+          "mode": "manual",
+          "clips": [
+            {
+              "asset_id": "1KNMp3ZoL28_PRez2nCl1NphiLffPfiEt",
+              "start_ms": 1000,
+              "duration_ms": 4000,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "1fhphNFFD6CeTBDrXFshbBM0QAN1SMgYv",
+              "start_ms": 1000,
+              "duration_ms": 4000,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "13RhY-e8_mGwrixcFTWed7mMVF21mOr62",
+              "start_ms": 1000,
+              "duration_ms": 4000,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "1uPqMel9QZlwPeArGzV62HbYEVAYnhLFs",
+              "start_ms": 1000,
+              "duration_ms": 4000,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "12KCeosGeVRDwmGrHhBouVSHXX1efxdjR",
+              "start_ms": 1000,
+              "duration_ms": 4000,
+              "locked": true,
+              "position": 4
+            }
+          ],
+          "max_clips": 5,
+          "goal": "Apertura con cinque estratti d’archivio di 4 secondi ciascuno; sequenza breve, senza fissare la durata complessiva del video."
+        },
+        "post_segments": [
+          {
+            "segment_id": "capitolo-01",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "12MippBH0oqI7aQYRp7g4XLMepKqcUDGv",
+                "start_ms": 0,
+                "duration_ms": 45000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "1f8pOV2yqkc5F-Co3qtsRR3Ym1TSVtxRb",
+                "start_ms": 0,
+                "duration_ms": 30000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "1AfA1dthI7IpLcdIyalKEW6ij3tWNi8l4",
+                "start_ms": 0,
+                "duration_ms": 30000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "19LZ0YStqNiXOtl-Ha-Ob_D4Fm9OB6Bvc",
+                "start_ms": 0,
+                "duration_ms": 60000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "10bOQ6ZBxpauhnqrocPr_n0ThechX5wfw",
+                "start_ms": 0,
+                "duration_ms": 50000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "1UmdTad4ljLuUxxMhnhTTB23vKyuwO_kq",
+                "start_ms": 0,
+                "duration_ms": 31000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "1ImAkb1w02eAfGHmjl84S9KXKLdcD4O-Z",
+                "start_ms": 0,
+                "duration_ms": 22000,
+                "locked": true,
+                "position": 6
+              },
+              {
+                "asset_id": "1mwEi2bAfjBxsNnzyVnUtNcbE90DK6PWP",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 7
+              }
+            ],
+            "max_clips": 8,
+            "goal": "Capitolo documentario: breve raccordo narrato seguito da estratti indicizzati distinti, in sequenza editoriale."
+          },
+          {
+            "segment_id": "capitolo-02",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "10qOdt24bavQ4dUA7GuZZBMKrOY7r_VkB",
+                "start_ms": 0,
+                "duration_ms": 32000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "11zSdaZwiXpk4q44eO7B2vlrvXIhq-51h",
+                "start_ms": 0,
+                "duration_ms": 32000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "1a15gW_d-AEvUs_qTu3S94qDx7xjgq4qT",
+                "start_ms": 0,
+                "duration_ms": 24000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "1FbTYmCdFOQZ_rvDZbgzA_eilfrDJEAtu",
+                "start_ms": 0,
+                "duration_ms": 24000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "1ZmR2oLxhGpPYen5OUwNA3xyAc-L2wPmo",
+                "start_ms": 0,
+                "duration_ms": 24000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "1ZyqdXkzY7TL3-Wwmf3WuuZYbn-pC8iVX",
+                "start_ms": 0,
+                "duration_ms": 26000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "1A7whPTojBERQziy1l6rw3ownBn9ooEMj",
+                "start_ms": 0,
+                "duration_ms": 29000,
+                "locked": true,
+                "position": 6
+              },
+              {
+                "asset_id": "1cCKB6807sQ1tj0HIKSgc2oUnTVi93n7v",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 7
+              }
+            ],
+            "max_clips": 8,
+            "goal": "Capitolo documentario: breve raccordo narrato seguito da estratti indicizzati distinti, in sequenza editoriale."
+          },
+          {
+            "segment_id": "capitolo-03",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1ic8FvTsrlh5cReRhKP2LBskbPHvKPEfH",
+                "start_ms": 0,
+                "duration_ms": 37000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "1wmAporHlXCsXYDJvqx4RA9OjFSEGNTW8",
+                "start_ms": 0,
+                "duration_ms": 89000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "1fLj0ovzfSA_Wu_7arVeDl2lleeYtjb57",
+                "start_ms": 0,
+                "duration_ms": 50000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "1byhXFvRzk4-1BeXTGOqtisFcVZAsxysL",
+                "start_ms": 0,
+                "duration_ms": 48000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "1GT-XD7J8mL234Ira7D0NpiuReof0SPUE",
+                "start_ms": 0,
+                "duration_ms": 25000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "1QG392H4uSWPRGPDN5uQViVgHfF57pYuY",
+                "start_ms": 0,
+                "duration_ms": 21000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "1j-QxMxmpciLgGE5SIG5ex5JfbQMWj7WJ",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 6
+              },
+              {
+                "asset_id": "1JdYK9vqaYdS2Krk2D0czWMs917OLeStH",
+                "start_ms": 0,
+                "duration_ms": 22000,
+                "locked": true,
+                "position": 7
+              },
+              {
+                "asset_id": "1rVTPHfha7JdBH79D_jyWqX6txgBtXA0E",
+                "start_ms": 0,
+                "duration_ms": 28000,
+                "locked": true,
+                "position": 8
+              },
+              {
+                "asset_id": "17SaJV7y_wUxZVmGvPAZb51U4oRx5GuT9",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 9
+              },
+              {
+                "asset_id": "1BsPjO4lKLbIgUjzid5_a-Ctt4HOC1ess",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 10
+              }
+            ],
+            "max_clips": 11,
+            "goal": "Capitolo documentario: breve raccordo narrato seguito da estratti indicizzati distinti, in sequenza editoriale."
+          },
+          {
+            "segment_id": "capitolo-04",
+            "mode": "manual",
+            "clips": [
+              {
+                "asset_id": "1ypNbVQlogAdull3Owiglq8GlcB2Bp7CU",
+                "start_ms": 0,
+                "duration_ms": 31000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "14jExN_vHJiWBMtvC9uQExMnd-a_3EqYb",
+                "start_ms": 0,
+                "duration_ms": 40000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "1xDHjuZiKzpf7-URnyTQm_wBr_VdRwnib",
+                "start_ms": 0,
+                "duration_ms": 29000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "1jViivv7d_AzCvvx85ZOguRJEf5RjnW5e",
+                "start_ms": 0,
+                "duration_ms": 26000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "1MuOGwZ2VfUtJeH13ZYxt30Aw9fFRRPlR",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "1DRHT3v6qXIKkK8-iF2EIO0xVVUaZqpWt",
+                "start_ms": 0,
+                "duration_ms": 16000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "1gYuR2gniMUOe0amn68yjBrbC48auBPbE",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 6
+              },
+              {
+                "asset_id": "1bQVosio8wRq92uVpyjTsDUfcNi3mCtf9",
+                "start_ms": 0,
+                "duration_ms": 17000,
+                "locked": true,
+                "position": 7
+              },
+              {
+                "asset_id": "1wQZl8JFyVhjsNQP2IXXNtPLwDQy8Z0xv",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 8
+              }
+            ],
+            "max_clips": 9,
+            "goal": "Capitolo documentario: breve raccordo narrato seguito da estratti indicizzati distinti, in sequenza editoriale."
+          }
+        ]
+      },
+      "outro": {
+        "clip_ids": [
+          "1BJQuIKdQ9C4gV8VDKAY2zj5PFv2Eo_Qs"
+        ],
+        "title": "Epilogo visivo — l’ultimo applauso",
+        "playback": {
+          "audio_mode": "silence"
+        }
+      },
+      "overlay_categories": {
+        "images": "disabled",
+        "maps": "disabled",
+        "phrases": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -30,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -34,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "render": {
+          "enabled": true,
+          "background": {
+            "mode": "none"
+          },
+          "subtitles": {
+            "enabled": false
+          }
+        },
+        "tts_rate": "0%",
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 0,
+            "segment_id": "capitolo-01",
+            "asset_id": "1l6EtgOowR9LdopZdKm3V3_fiHAm8lI_8",
+            "name": "Rossella Izzo — raccordo capitolo 01",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 1,
+            "segment_id": "capitolo-02",
+            "asset_id": "1lH4TIv5jhCKH4OIfbrZOm2ePb-N7RVv-",
+            "name": "Rossella Izzo — raccordo capitolo 02",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 2,
+            "segment_id": "capitolo-03",
+            "asset_id": "1c5Iq-_-PsdCVST-OmrjXJj406hO4DwnC",
+            "name": "Rossella Izzo — raccordo capitolo 03",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 3,
+            "segment_id": "capitolo-04",
+            "asset_id": "1h3R2m5aP6oX-qh8cNtDNCgB3N_fhIDiA",
+            "name": "Rossella Izzo — raccordo capitolo 04",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 4,
+            "segment_id": "epilogo-finale",
+            "asset_id": "1MCEV4UHMBQAy4AEDl3p36h9wKsXtsVXw",
+            "name": "Rossella Izzo — raccordo capitolo 05",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          }
+        ]
+      },
+      "media_mode": "stock_only"
+    }
+  ]
+}
