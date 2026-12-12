@@ -144,3 +144,17 @@ func TestStockBoundContextualImagesSurviveDisabledEntityImageLane(t *testing.T) 
 		t.Fatal("disabled image search must bypass every stock-bound image lane")
 	}
 }
+
+func TestStockBoundEntityImageSearchSupportsEntityScope(t *testing.T) {
+	plan := &scriptpkg.ResolvedGenerationPlan{
+		MediaPlan: mediadomain.MediaPlanSpec{
+			ProviderPolicy: mediadomain.MediaProviderPolicy{InternetImages: mediadomain.MediaToggleEnabled},
+			Extraction: mediadomain.MediaExtractionPolicy{EntityImages: mediadomain.EntityImagePolicy{
+				Enabled: true, EntityTypes: []string{"PERSON"}, Scope: "entity",
+			}},
+		},
+	}
+	if !stockBoundImageOverlaysEnabled(plan) {
+		t.Fatal("stock-bound entity-scope portrait search must stay enabled")
+	}
+}

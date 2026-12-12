@@ -304,7 +304,7 @@ func selectExactVidRushImages(candidates []scriptpkg.SegmentAssetCandidate, targ
 // the entity portrait lane available to identity binding, but prevents them
 // from consuming generic contextual-image slots in explicit_only mode.
 func removeIdentityPortraitsFromContextSelection(candidates []scriptpkg.SegmentAssetCandidate, plan *scriptpkg.ResolvedGenerationPlan, segment scriptpkg.VidRushSegmentResult) []scriptpkg.SegmentAssetCandidate {
-	if plan == nil || !plan.MediaPlan.Extraction.EntityImages.Enabled || !plan.MediaPlan.Extraction.EntityImages.PerScene() {
+	if plan == nil || !plan.MediaPlan.Extraction.EntityImages.Enabled {
 		return candidates
 	}
 	identityQueries := sceneScopedImageQueriesForTypes(segment, plan.MediaPlan.Extraction.EntityImages.EntityTypes)

@@ -371,10 +371,10 @@ func FinalJobEntityImageGate(audit *contract.OverlayAudit, imageRequested bool) 
 }
 
 func FinalJobImagePreflight(items []capmodel.OverlayItem, clipScenes map[string]struct{}, imageRequested bool) error {
-	return finalJobImagePreflightContext(context.Background(), items, clipScenes, imageRequested)
+	return finalJobImagePreflightContext(context.Background(), items, clipScenes, imageRequested, imageRequested)
 }
 
-func finalJobImagePreflightContext(ctx context.Context, items []capmodel.OverlayItem, _ map[string]struct{}, imageRequested bool) error {
+func finalJobImagePreflightContext(ctx context.Context, items []capmodel.OverlayItem, _ map[string]struct{}, imageRequested, imageRequired bool) error {
 	candidates := make([]capmodel.OverlayItem, 0, len(items))
 	for _, item := range items {
 		kind := strings.ToLower(strings.TrimSpace(item.Kind))
@@ -388,7 +388,7 @@ func finalJobImagePreflightContext(ctx context.Context, items []capmodel.Overlay
 	}
 	expected := len(candidates)
 	if expected == 0 {
-		if imageRequested {
+		if imageRequested && imageRequired {
 			return fmt.Errorf("final_job preflight: image overlays were enabled and requested, but the compiled plan contains zero verified image overlays; refusing a silent image-free render")
 		}
 		return nil

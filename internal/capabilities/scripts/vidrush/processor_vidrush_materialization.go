@@ -374,7 +374,7 @@ func stockBoundImageOverlaysEnabled(plan *scriptpkg.ResolvedGenerationPlan) bool
 		plan.MediaPlan.Extraction.ImageSearchMode == mediadomain.ImageSearchModeDisabled {
 		return false
 	}
-	if plan.MediaPlan.Extraction.EntityImages.Enabled && plan.MediaPlan.Extraction.EntityImages.PerScene() {
+	if plan.MediaPlan.Extraction.EntityImages.Enabled {
 		return true
 	}
 	// Generic contextual image retrieval has its own request surface. It must

@@ -34,6 +34,7 @@ func buildVidRushFanoutPlan(plan *scriptpkg.ResolvedGenerationPlan, segment scri
 		return vidRushFanoutPlan{segmentID: segment.SegmentID, textHash: segment.TextHash, text: segment.Text, title: plan.Title, perQueryLimit: 0}
 	}
 	manualImageQueries := ResolveManualSegmentQueries(plan, scriptpkg.CanonicalSegment{ID: segment.SegmentID}, scriptpkg.VidRushProviderInternetImages, mediadomain.SlotSecondaryImage)
+	entityImagesEnabled := plan.MediaPlan.Extraction.EntityImages.Enabled
 	perSceneImages := plan.MediaPlan.Extraction.EntityImages.PerScene()
 	imageSearchMode := plan.MediaPlan.Extraction.ImageSearchMode
 	if !mediadomain.IsValidImageSearchMode(imageSearchMode) {
@@ -52,7 +53,7 @@ func buildVidRushFanoutPlan(plan *scriptpkg.ResolvedGenerationPlan, segment scri
 	case mediadomain.ImageSearchModeDisabled:
 		manualImageExclusive = false
 	}
-	imageSidecarRequested := imageSidecarRequestedForSegment(plan, segment, imageSearchMode, manualImageQueries, perSceneImages)
+	imageSidecarRequested := imageSidecarRequestedForSegment(plan, segment, imageSearchMode, manualImageQueries, entityImagesEnabled)
 	contentType := "video"
 	if imageSidecarRequested {
 		contentType = "image"
@@ -76,7 +77,7 @@ func buildVidRushFanoutPlan(plan *scriptpkg.ResolvedGenerationPlan, segment scri
 	// searches. A courthouse/town query cannot retrieve a verified portrait,
 	// and replacing the identity queries here silently removed every entity
 	// image whenever a caller also supplied contextual image searches.
-	if entityImageLaneRequested(perSceneImages, imageSearchMode != mediadomain.ImageSearchModeDisabled) {
+	if entityImageLaneRequested(entityImagesEnabled, imageSearchMode != mediadomain.ImageSearchModeDisabled) {
 		// Entity-image searches use the canonical person identity. Adding the
 		// scene's opening prose created queries like "Chiara Poggi Presenta ..."
 		// and let collages/news cards bind as identity portraits. Variant
@@ -100,7 +101,7 @@ func buildVidRushFanoutPlan(plan *scriptpkg.ResolvedGenerationPlan, segment scri
 		// (entity_images.enabled + entity_types): when it is on, the identity
 		// queries stay and the manual context searches are appended. Without
 		// it, no inferred query may widen the explicit scope.
-		if entityImageLaneRequested(perSceneImages, imageSearchMode != mediadomain.ImageSearchModeDisabled) {
+		if entityImageLaneRequested(entityImagesEnabled, imageSearchMode != mediadomain.ImageSearchModeDisabled) {
 			imageQueries = appendUniqueImageQueries(imageQueries, manualImageQueries)
 		} else {
 			imageQueries = append([]string(nil), manualImageQueries...)
@@ -159,18 +160,18 @@ func buildVidRushFanoutPlan(plan *scriptpkg.ResolvedGenerationPlan, segment scri
 // canonical-source shortcut in the caller. Disabled means no request at all,
 // and an unknown mode is already normalised to "" (the historical policy)
 // before this predicate runs, so it takes the default branch.
-func imageSidecarRequestedForSegment(plan *scriptpkg.ResolvedGenerationPlan, segment scriptpkg.VidRushSegmentResult, imageSearchMode string, manualImageQueries []string, perSceneImages bool) bool {
+func imageSidecarRequestedForSegment(plan *scriptpkg.ResolvedGenerationPlan, segment scriptpkg.VidRushSegmentResult, imageSearchMode string, manualImageQueries []string, entityImagesEnabled bool) bool {
 	if !plan.MediaPlan.ProviderPolicy.InternetImages.AsBool() ||
 		imageSearchMode == mediadomain.ImageSearchModeDisabled {
 		return false
 	}
 	switch imageSearchMode {
 	case mediadomain.ImageSearchModeExplicitOnly:
-		return len(manualImageQueries) > 0 || perSceneImages
+		return len(manualImageQueries) > 0 || entityImagesEnabled
 	case mediadomain.ImageSearchModeAutomatic:
-		return perSceneImages || len(segment.Insights.ImageQueries) > 0
+		return entityImagesEnabled || len(segment.Insights.ImageQueries) > 0
 	default:
-		return len(manualImageQueries) > 0 || perSceneImages || len(segment.Insights.ImageQueries) > 0
+		return len(manualImageQueries) > 0 || entityImagesEnabled || len(segment.Insights.ImageQueries) > 0
 	}
 }
 
@@ -178,8 +179,8 @@ func imageSidecarRequestedForSegment(plan *scriptpkg.ResolvedGenerationPlan, seg
 // picture: a one-character token (an article such as the Italian "I") and
 // overlay metadata echoed back by the LLM ("Overlay 25 100 1 2"). Both were
 // observed retrieving unrelated stock photos that consumed the scene budget.
-func entityImageLaneRequested(perSceneImages, searchEnabled bool) bool {
-	return perSceneImages && searchEnabled
+func entityImageLaneRequested(entityImagesEnabled, searchEnabled bool) bool {
+	return entityImagesEnabled && searchEnabled
 }
 
 func plausibleSceneImageQueries(queries []string) []string {

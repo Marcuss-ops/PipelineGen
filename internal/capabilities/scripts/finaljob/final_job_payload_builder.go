@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	overlaystatus "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/overlaystatus"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
@@ -695,6 +696,10 @@ func finalJobPreflight(ctx context.Context, runID string, req contract.GenerateR
 			})
 			return "", false, false, err
 		}
+		imageRequired := result.OverlayAudit != nil && result.OverlayAudit.EntityImages != nil && result.OverlayAudit.EntityImages.Required
+		if !imageRequired && !finalJobPlanHasImageItems(result.OverlayPlan) {
+			preflightWarnings = append(preflightWarnings, "entity images are optional; no verified image overlays were found, continuing with text-only cards")
+		}
 	}
 	overlaystatus.Update(runID, func(status *overlaystatus.Status) {
 		status.Stage = "preflight_passed"
@@ -702,6 +707,19 @@ func finalJobPreflight(ctx context.Context, runID string, req contract.GenerateR
 		status.Preflight = &overlaystatus.Preflight{Passed: true, Warnings: preflightWarnings}
 	})
 	return stockPoolFolderID, hasFinalAudio, imageRequested, nil
+}
+
+func finalJobPlanHasImageItems(plan *capmodel.OverlayPlan) bool {
+	if plan == nil {
+		return false
+	}
+	for _, item := range plan.Items {
+		kind := strings.ToLower(strings.TrimSpace(item.Kind))
+		if strings.Contains(kind, "image") || len(item.ImageLayers) > 0 || len(item.AssetRefs) > 0 {
+			return true
+		}
+	}
+	return false
 }
 
 // finalJobFinalizePayload turns the scene plan into the two Master payloads.

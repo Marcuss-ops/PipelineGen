@@ -39,7 +39,8 @@ func FinalJobImagePreflightOnce(ctx context.Context, imageRequested bool, result
 		result.FinalJobPreflight.Passed && result.FinalJobPreflight.PlanDigest == planDigest {
 		return nil
 	}
-	if err := finalJobImagePreflightContext(ctx, result.OverlayPlan.Items, nil, true); err != nil {
+	imageRequired := result.OverlayAudit != nil && result.OverlayAudit.EntityImages != nil && result.OverlayAudit.EntityImages.Required
+	if err := finalJobImagePreflightContext(ctx, result.OverlayPlan.Items, nil, true, imageRequired); err != nil {
 		// A failed verification leaves no marker: a retry must re-check the
 		// bytes instead of inheriting an unproven pass.
 		return err

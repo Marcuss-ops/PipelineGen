@@ -219,8 +219,7 @@ func (r *SemanticAndFanoutResolver) ResolveProviders(ctx context.Context, plan *
 
 func stockBoundEntityImageSearchEnabled(plan *scriptpkg.ResolvedGenerationPlan) bool {
 	return plan != nil && plan.MediaPlan.ProviderPolicy.InternetImages.AsBool() &&
-		plan.MediaPlan.Extraction.EntityImages.Enabled &&
-		plan.MediaPlan.Extraction.EntityImages.PerScene()
+		plan.MediaPlan.Extraction.EntityImages.Enabled
 }
 
 // NewSemanticProviderResolver wires the new resolver. Both ports must be non-nil.

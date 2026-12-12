@@ -218,7 +218,7 @@ func runScopedEntityImageCandidates(segments []scriptpkg.VidRushSegmentResult) [
 	var out []scriptpkg.SegmentAssetCandidate
 	for _, segment := range segments {
 		for _, candidate := range append(append([]scriptpkg.SegmentAssetCandidate(nil), segment.Assets.Candidates...), segment.Assets.SecondaryImages...) {
-			if !strings.EqualFold(strings.TrimSpace(candidate.Provider), scriptpkg.VidRushProviderInternetImages) {
+			if !scriptpkg.IsInternetImageSourceProvider(candidate.Provider) {
 				continue
 			}
 			key := vidRushCandidateIdentity(candidate)
