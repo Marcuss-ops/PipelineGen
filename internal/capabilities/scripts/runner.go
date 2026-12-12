@@ -19,6 +19,7 @@ import (
 	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptrunner "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runner"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticcache"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/vidrush"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
@@ -63,7 +64,7 @@ type Runner struct {
 	vidRushPipeline *VidRushPipeline
 	// semanticCache deduplicates the pure VisualNER and phrase-selection
 	// calls across scenes and retries served by this long-lived Runner.
-	semanticCache     *vidrush.SemanticCache
+	semanticCache     *semanticcache.SemanticCache
 	phraseAligner     contract.PhraseAligner
 	localizedIdentity LocalizedIdentityMatcher
 	finalJobSubmitter FinalJobSubmitter
@@ -253,7 +254,7 @@ func NewRunner(
 		voiceoverGen:             voiceoverGen,
 		recorder:                 noopExecutionRecorder{},
 		vidRushRegistry:          vidrush.NewWiringRegistry(),
-		semanticCache:            vidrush.NewSemanticCache(0, 0),
+		semanticCache:            semanticcache.NewSemanticCache(0, 0),
 		ttsConcurrency:           DefaultTTSConcurrency,
 		nlpConcurrency:           DefaultNLPConcurrency,
 		translationConcurrency:   DefaultTranslationConcurrency,

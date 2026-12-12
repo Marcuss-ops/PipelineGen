@@ -25,6 +25,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediacert"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticcache"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/stockintelligence"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -33,9 +34,10 @@ import (
 // entity backends. Implementations return source-grounded UTF-8 byte spans;
 // the scene enricher owns the single validation/normalization/deduplication
 // path regardless of which backend is selected.
-type NERBackend interface {
-	Extract(ctx context.Context, language string, sourceText string, entityCount int) ([]contract.VisualEntity, error)
-}
+//
+// The declaration lives in scripts/semanticcache (split 2026-12-12), the one
+// package that wraps backends; this alias keeps the domain name local.
+type NERBackend = semanticcache.NERBackend
 
 // VisualNERPort is retained as the domain-specific name used by the scene
 // pipeline; it is the same contract as NERBackend, not a second interface.

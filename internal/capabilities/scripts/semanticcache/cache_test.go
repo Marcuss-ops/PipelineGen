@@ -1,4 +1,4 @@
-package vidrush
+package semanticcache
 
 import (
 	"context"

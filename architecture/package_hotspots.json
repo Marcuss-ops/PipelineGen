@@ -78,10 +78,10 @@
     },
     {
       "path": "internal/capabilities/scripts/vidrush",
-      "max_loc": 12970,
+      "max_loc": 12465,
       "owner": "scripts capability (vidrush)",
       "deadline": "2027-03-31",
-      "note": "2026-12-12 re-ratchet to the measured 12,970 production LOC after the entity linking status projection and the durable image readiness predicate (Drive copy addressed by the content address, or local CAS bytes verified against it) landed. Owner and deadline unchanged; further growth still hard-fails."
+      "note": "2026-12-12 split: the semantic cache (NERBackend + SemanticCache + CacheProbe, 505 production LOC) moved to internal/capabilities/scripts/semanticcache, because the cache wraps the NER/phrase ports and the scripts root is its only caller. The ratchet follows the measured 12,465 production LOC (12,970 - 505) so the budget stays a ratchet and not an exemption. The same day's entity linking status projection and durable image readiness predicate (Drive copy addressed by the content address, or local CAS bytes verified against it) are included in that measure. Owner and deadline unchanged; further growth still hard-fails."
     },
     {
       "path": "internal/capabilities/cliprender",

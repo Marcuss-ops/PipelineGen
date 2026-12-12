@@ -15,7 +15,7 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediacert"
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/vidrush"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticcache"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -369,7 +369,7 @@ func (c *VidRushIncrementalCoordinator) enrichSegment(ctx context.Context, scene
 	// work / max call separate from the run wall time.
 	// The probe is per-scene: it tells the observation whether this scene was
 	// served from the memory/persistent cache, without mixing concurrent scenes.
-	probeCtx, probe := vidrush.WithCacheProbe(ctx)
+	probeCtx, probe := semanticcache.WithCacheProbe(ctx)
 	var out scriptpkg.VidRushSegmentResult
 	if err := kernobs.MeasureOperation(probeCtx, kernobs.OperationInfo{
 		Stage:     StageSceneAnalysis,

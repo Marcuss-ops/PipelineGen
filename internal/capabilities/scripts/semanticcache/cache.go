@@ -1,12 +1,16 @@
-// Package vidrush — semantic_cache.go caches the two pure backend calls that
-// dominate scene_analysis: VisualNER entity extraction and phrase selection.
+// Package semanticcache caches the two pure backend calls that dominate
+// scene_analysis: VisualNER entity extraction and phrase selection.
 //
 // The cache sits on the port boundary, not on the enricher result. That keeps
 // the SceneIR compile, identity fields, policy projection and editorial
 // grounding per scene, while a repeated narration text reuses the expensive
 // Rust work. A hit is a pure function of the same inputs: (language, text,
 // entity count) for NER and the full selection request for phrases.
-package vidrush
+//
+// The package is split out of capabilities/scripts/vidrush (2026-12-12) so the
+// cache grows on its own. vidrush aliases NERBackend to the interface declared
+// here, so the contract has one declaration.
+package semanticcache
 
 import (
 	"context"
@@ -33,6 +37,13 @@ const semanticCacheVersion = "semantic-cache/v2"
 // artifact. The cache is an optimization; a huge payload is not worth a BLOB
 // write on the scene_analysis path.
 const maxSemanticCachePayload = 1 << 20
+
+// NERBackend is the shared extraction contract of the backends this cache
+// wraps. Implementations live outside this package; the cache only needs the
+// call shape. vidrush.NERBackend is an alias of this interface.
+type NERBackend interface {
+	Extract(ctx context.Context, language string, sourceText string, entityCount int) ([]contract.VisualEntity, error)
+}
 
 // SemanticCacheStore persists cache entries across process restarts. It is a
 // rebuildable cache: any error is a miss, never a failed run. The store is
