@@ -27,6 +27,16 @@ accessi esterni e l'ordine di lavoro aggiornato.
 ancora aperto elenca cosa manca, come si chiude e quale prova lo chiude. I
 ticket archiviati non contano come lavoro aperto.
 
+## Aperti il 2026-12-13
+
+- [stock-db-locked-20261213/01](stock-db-locked-20261213/01-database-locked-chunk-publish.md)
+  — `database is locked` su `MarkArtifactPublished` di un chunk stock
+  (`job_1797177606264359454_6901ba8c`): il job fallisce dopo upload riuscito.
+  Fix proposto: retry su `SQLITE_BUSY` o `busy_timeout` più alto.
+- [effects-subs-plate-20261213/00](effects-subs-plate-20261213/00-INDEX.md)
+  — effetti sotto la soglia visibile, `clips/process` senza effetti, plate dei
+  sottotitoli nel fingerprint. Chiusi nel codice e distribuiti il 13/12.
+
 ## Passata del 2026-12-12
 
 **Archiviati oggi: 18 ticket in 6 wave** (file in `<wave>/archive/`, banner
