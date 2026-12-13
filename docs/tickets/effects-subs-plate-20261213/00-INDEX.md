@@ -66,3 +66,29 @@ I payload dei job usano valori molto più bassi.
 Aperto: `/ready` risponde 503 con `ready_blocked_by: dirty_build`, perché il
 tree ha modifiche non committate (queste più quelle di un'altra sessione).
 Serve un commit e un rebuild per tornare `ready`.
+
+## Deploy Chronon3d — build minima (2026-12-13 15:37)
+
+- Build: `./build-fast.sh video-dev` (preset `linux-video-fast-dev`, Debug,
+  Vulkan + CUDA interop + FFmpeg nativo, target `chronon3d_cli`, test e content
+  esclusi). 745 passi, ~22 minuti, binario 2.711.837.824 byte.
+- Binario: sha256 `a789c50edec4bc4ac93ae8a6c5164d1e6b82a6ffe93d318f3b184d57fa3565a2`
+  installato in `/usr/local/bin/chronon3d_cli`; il precedente resta in
+  `/usr/local/bin/chronon3d_cli.bak-20261213` per il rollback.
+- Daemon riavviati a coda vuota: `chronon3d.service` (pid 352442) e
+  `chronon3d-b.service` (pid 353272). Log di avvio: cuda/interop/nvdec/nvenc
+  tutti `true`, 52 composizioni, socket attivo.
+- Render di prova con il motore nuovo: `job_1797176487696448468_3060086b`
+  (`glitch 0.7`), SUCCEEDED, 297 frame, 8.250.829 byte, nessun ERROR.
+- Epoch del renderer: `CHRONON3D_BUILD_SHA256` in
+  `pipelinegen.service.d/chronon-renderer-epoch.conf` va allineato al digest del
+  nuovo binario, altrimenti la fingerprint riusa artefatti del motore vecchio.
+
+## Errore `composition prediction divergence` (RenderingGen 6d0c64e)
+
+Un piano con soli effetti non ha layer autoriali ma il motore applica gli
+effetti nello stadio di composizione: la previsione del worker era sbagliata.
+`planRequiresComposition` ora conta gli effetti del layer; la direzione opposta
+(effetti persi su single-source) resta bloccante. Test
+`TestEffectStackPlanPredictsComposition`. Verificato sul render
+`job_1797172613937319800_a6067476`: nessuna riga di divergenza.
