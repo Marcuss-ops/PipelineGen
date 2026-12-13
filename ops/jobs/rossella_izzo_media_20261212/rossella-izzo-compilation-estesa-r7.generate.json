@@ -1,0 +1,867 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "rossella-izzo-compilation-20261212-r7",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "rossella-izzo-compilation-20261212-r7",
+      "project": "rossella_izzo_compilation_20261212",
+      "title": "Rossella Izzo — la voce che resta (compilation estesa)",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "commemorativo, sobrio, caldo e concreto; italiano parlato, senza tono notarile né ripetizioni",
+      "style": "Compilation documentaristica su Rossella Izzo: doppiaggio, regia, famiglia e ultimo saluto. Alterna un breve raccordo narrato in italiano naturale e caldo, poi il clip originale integrale con audio originale. Mantieni ogni affermazione nei fatti del testo fonte e non inventare citazioni.",
+      "intro": {
+        "clip_ids": [
+          "1fhphNFFD6CeTBDrXFshbBM0QAN1SMgYv",
+          "1KNMp3ZoL28_PRez2nCl1NphiLffPfiEt",
+          "1lr4cG11Zh9o-FXqAvvz3dJOILwetnvdc",
+          "1uPqMel9QZlwPeArGzV62HbYEVAYnhLFs",
+          "12KCeosGeVRDwmGrHhBouVSHXX1efxdjR"
+        ],
+        "title": "Rossella Izzo — cinque voci d’archivio",
+        "playback": {
+          "audio_mode": "original_clip"
+        }
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "Rossella Izzo: la carriera nel doppiaggio, la regia, la famiglia e l’ultimo saluto",
+        "source_text": "Compilation commemorativa: breve presentazione, cinque estratti iniziali già processati, ventiquattro clip d’archivio alternate a raccordi narrati e un epilogo finale. Rossella Izzo è morta il 9 dicembre 2026, a 73 anni.",
+        "clip_ids": [
+          "1wQZl8JFyVhjsNQP2IXXNtPLwDQy8Z0xv"
+        ],
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 400,
+        "min_words": 340,
+        "segments": [
+          {
+            "id": "raccordo-01",
+            "kind": "narration",
+            "topic": "L'esordio tra le braccia di Vittorio De Sica",
+            "source_text": "Rossella Izzo ha attraversato il cinema italiano con la sua voce, dando vita a grandi attrici e dirigendo fiction amate. La sua carriera comincia presto: a sei anni è già davanti a un microfono, accanto a Vittorio De Sica.",
+            "target_words": 33,
+            "min_words": 27,
+            "max_words": 40
+          },
+          {
+            "id": "clip-originale-01",
+            "kind": "clip",
+            "topic": "L'esordio tra le braccia di Vittorio De Sica",
+            "clip_ids": [
+              "12MippBH0oqI7aQYRp7g4XLMepKqcUDGv"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-02",
+            "kind": "narration",
+            "topic": "Indiana Jones e il provino americano",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Indiana Jones e il provino americano. Sintesi: Per Indiana Jones fu scelta in America per doppiare Kate Capshaw: un ruolo che ricorda come una grande soddisfazione.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-02",
+            "kind": "clip",
+            "topic": "Indiana Jones e il provino americano",
+            "clip_ids": [
+              "1f8pOV2yqkc5F-Co3qtsRR3Ym1TSVtxRb"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-03",
+            "kind": "narration",
+            "topic": "Meryl Streep ne La scelta di Sophie",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Meryl Streep ne La scelta di Sophie. Sintesi: Alan Pakula la scelse in America per Meryl Streep: arrivarono i complimenti dei critici Kezich e Cosulich.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-03",
+            "kind": "clip",
+            "topic": "Meryl Streep ne La scelta di Sophie",
+            "clip_ids": [
+              "1AfA1dthI7IpLcdIyalKEW6ij3tWNi8l4"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-04",
+            "kind": "narration",
+            "topic": "Thelma & Louise e il primo Nastro d'argento al doppiaggio",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Thelma & Louise e il primo Nastro d'argento al doppiaggio. Sintesi: Vinse il Nastro d'argento per Susan Sarandon in Thelma & Louise, uno dei primi assegnati al doppiaggio.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-04",
+            "kind": "clip",
+            "topic": "Thelma & Louise e il primo Nastro d'argento al doppiaggio",
+            "clip_ids": [
+              "19LZ0YStqNiXOtl-Ha-Ob_D4Fm9OB6Bvc"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-05",
+            "kind": "narration",
+            "topic": "Entrare nel ruolo fino a soffrire con il personaggio",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Entrare nel ruolo fino a soffrire con il personaggio. Sintesi: Doppiando Affari di cuore soffriva insieme al personaggio tradito: entrare nel ruolo significa diventare quella persona.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-05",
+            "kind": "clip",
+            "topic": "Entrare nel ruolo fino a soffrire con il personaggio",
+            "clip_ids": [
+              "10bOQ6ZBxpauhnqrocPr_n0ThechX5wfw"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-06",
+            "kind": "narration",
+            "topic": "Le Ali della Libertà: il taglio suggerito al produttore",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Le Ali della Libertà: il taglio suggerito al produttore. Sintesi: Aveva letto il libro e suggerì al produttore italiano di tagliare una parte che non tornava: e così fu fatto.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-06",
+            "kind": "clip",
+            "topic": "Le Ali della Libertà: il taglio suggerito al produttore",
+            "clip_ids": [
+              "1UmdTad4ljLuUxxMhnhTTB23vKyuwO_kq"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-07",
+            "kind": "narration",
+            "topic": "Farlo con gioia: «cose intellettualmente interessanti»",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Farlo con gioia: «cose intellettualmente interessanti». Sintesi: «Lo faccio con una grande gioia»: anche i lavori meno importanti restano intellettualmente interessanti.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-07",
+            "kind": "clip",
+            "topic": "Farlo con gioia: «cose intellettualmente interessanti»",
+            "clip_ids": [
+              "1ImAkb1w02eAfGHmjl84S9KXKLdcD4O-Z"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-08",
+            "kind": "narration",
+            "topic": "Nel doppiaggio non c'è pubblico",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Nel doppiaggio non c'è pubblico. Sintesi: Nel doppiaggio non c'è pubblico: restano solo le soddisfazioni verbali o scritte.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-08",
+            "kind": "clip",
+            "topic": "Nel doppiaggio non c'è pubblico",
+            "clip_ids": [
+              "1mwEi2bAfjBxsNnzyVnUtNcbE90DK6PWP"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-09",
+            "kind": "narration",
+            "topic": "Che cosa fa davvero un doppiatore",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Che cosa fa davvero un doppiatore. Sintesi: Il doppiaggio è una ginnastica invisibile: si corre, si salta e si recita da soli davanti a un microfono, con una cuffia.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-09",
+            "kind": "clip",
+            "topic": "Che cosa fa davvero un doppiatore",
+            "clip_ids": [
+              "10qOdt24bavQ4dUA7GuZZBMKrOY7r_VkB"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-10",
+            "kind": "narration",
+            "topic": "Entrare e uscire da un personaggio",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Entrare e uscire da un personaggio. Sintesi: Fare l'attrice permette di entrare in un costume e uscirne: ogni personaggio è una vita diversa da attraversare.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-10",
+            "kind": "clip",
+            "topic": "Entrare e uscire da un personaggio",
+            "clip_ids": [
+              "11zSdaZwiXpk4q44eO7B2vlrvXIhq-51h"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-11",
+            "kind": "narration",
+            "topic": "Il set è una comunione",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Il set è una comunione. Sintesi: Il set è una comunione con troupe, attori e autori: più entusiasmante della sala di doppiaggio, dove manca quella dinamicità.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-11",
+            "kind": "clip",
+            "topic": "Il set è una comunione",
+            "clip_ids": [
+              "1a15gW_d-AEvUs_qTu3S94qDx7xjgq4qT"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-12",
+            "kind": "narration",
+            "topic": "Come si costruisce l'autorità con la sola voce",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Come si costruisce l'autorità con la sola voce. Sintesi: Per la Regina degli Insetti la guida è stata Meryl Streep, che l'ha aiutata e diretta nella versione americana.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-12",
+            "kind": "clip",
+            "topic": "Come si costruisce l'autorità con la sola voce",
+            "clip_ids": [
+              "1FbTYmCdFOQZ_rvDZbgzA_eilfrDJEAtu"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-13",
+            "kind": "narration",
+            "topic": "«Nella mia società mi chiamano la Regina de Quince»",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: «Nella mia società mi chiamano la Regina de Quince». Sintesi: L'autorevolezza le appartiene: nella sua società la chiamano «la Regina de Quince».. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-13",
+            "kind": "clip",
+            "topic": "«Nella mia società mi chiamano la Regina de Quince»",
+            "clip_ids": [
+              "1ZmR2oLxhGpPYen5OUwNA3xyAc-L2wPmo"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-14",
+            "kind": "narration",
+            "topic": "Gli insetti come metafora sociale",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Gli insetti come metafora sociale. Sintesi: Gli insetti sono i più numerosi e i più vulnerabili: una metafora sociale di connessioni e alleanze.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-14",
+            "kind": "clip",
+            "topic": "Gli insetti come metafora sociale",
+            "clip_ids": [
+              "1ZyqdXkzY7TL3-Wwmf3WuuZYbn-pC8iVX"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-15",
+            "kind": "narration",
+            "topic": "La regina è una combattente",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: La regina è una combattente. Sintesi: La regina vuole annientare gli umani: ha una sua logica e una grande coerenza, per questo va fermata.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-15",
+            "kind": "clip",
+            "topic": "La regina è una combattente",
+            "clip_ids": [
+              "1A7whPTojBERQziy1l6rw3ownBn9ooEMj"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-16",
+            "kind": "narration",
+            "topic": "C'è molto della tua personalità",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: C'è molto della tua personalità. Sintesi: Nel doppiaggio d'animazione c'è molto della tua inventiva e della tua personalità.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-16",
+            "kind": "clip",
+            "topic": "C'è molto della tua personalità",
+            "clip_ids": [
+              "1cCKB6807sQ1tj0HIKSgc2oUnTVi93n7v"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-17",
+            "kind": "narration",
+            "topic": "La dinastia Izzo e il Natale da 50 persone",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: La dinastia Izzo e il Natale da 50 persone. Sintesi: La famiglia Izzo come una dinastia: a Natale erano in cinquanta, tutti seduti a tavola nelle case fuori Roma.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-17",
+            "kind": "clip",
+            "topic": "La dinastia Izzo e il Natale da 50 persone",
+            "clip_ids": [
+              "1ic8FvTsrlh5cReRhKP2LBskbPHvKPEfH"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-18",
+            "kind": "narration",
+            "topic": "L'incidente in motorino e il mese di coma",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: L'incidente in motorino e il mese di coma. Sintesi: Dopo l'incidente si è risvegliata un mese dopo, con il viso fratturato: da allora vive quel ricordo come un miracolo.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-18",
+            "kind": "clip",
+            "topic": "L'incidente in motorino e il mese di coma",
+            "clip_ids": [
+              "1wmAporHlXCsXYDJvqx4RA9OjFSEGNTW8"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-19",
+            "kind": "narration",
+            "topic": "Mia madre è la donna della mia vita",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Mia madre è la donna della mia vita. Sintesi: Rossella Izzo piange parlando della madre: la donna della sua vita, la migliore amica che non l'ha mai lasciata sola.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-19",
+            "kind": "clip",
+            "topic": "Mia madre è la donna della mia vita",
+            "clip_ids": [
+              "1fLj0ovzfSA_Wu_7arVeDl2lleeYtjb57"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-20",
+            "kind": "narration",
+            "topic": "Luca Argentero dieci giorni fuori dall'ospedale",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Luca Argentero dieci giorni fuori dall'ospedale. Sintesi: Luca Argentero aspettò dieci giorni fuori dall'ospedale; quando lei lo vide gli disse «mi aspetti?» e lui rispose «per tutta la vita».. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-20",
+            "kind": "clip",
+            "topic": "Luca Argentero dieci giorni fuori dall'ospedale",
+            "clip_ids": [
+              "1byhXFvRzk4-1BeXTGOqtisFcVZAsxysL"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-21",
+            "kind": "narration",
+            "topic": "L'amore non finisce, l'amore cambia",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: L'amore non finisce, l'amore cambia. Sintesi: L'amore non finisce mai: cambia forma, entra in altri circuiti, ma resta.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-21",
+            "kind": "clip",
+            "topic": "L'amore non finisce, l'amore cambia",
+            "clip_ids": [
+              "1GT-XD7J8mL234Ira7D0NpiuReof0SPUE"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-22",
+            "kind": "narration",
+            "topic": "Una tribù di donne: la famiglia Izzo",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Una tribù di donne: la famiglia Izzo. Sintesi: Una tribù di donne, mariti, figli e nipoti con il grande papà Renato: oggi un altro pezzo di quella vita se n'è andato.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-22",
+            "kind": "clip",
+            "topic": "Una tribù di donne: la famiglia Izzo",
+            "clip_ids": [
+              "1QG392H4uSWPRGPDN5uQViVgHfF57pYuY"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-23",
+            "kind": "narration",
+            "topic": "«Nessuno ci può separare»",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: «Nessuno ci può separare». Sintesi: «Io e mia sorella siamo insieme da tutta la vita e nessuno ci può separare».. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-23",
+            "kind": "clip",
+            "topic": "«Nessuno ci può separare»",
+            "clip_ids": [
+              "1j-QxMxmpciLgGE5SIG5ex5JfbQMWj7WJ"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "raccordo-24",
+            "kind": "narration",
+            "topic": "Il fiocco alle scarpe: la piccola che faceva da mamma",
+            "source_text": "Usa soltanto questo contesto verificato per presentare l'estratto. Tema: Il fiocco alle scarpe: la piccola che faceva da mamma. Sintesi: Nate in casa, con il padre che per giorni perse la voce: Rossella allacciava le scarpe alla gemella, e lo fa ancora.. Scrivi un raccordo documentaristico in italiano parlato, caldo e concreto, di circa 12–16 parole. Non inventare citazioni, date o dettagli e non ripetere il titolo; chiudi lasciando spazio alla clip originale.",
+            "target_words": 13,
+            "min_words": 10,
+            "max_words": 18
+          },
+          {
+            "id": "clip-originale-24",
+            "kind": "clip",
+            "topic": "Il fiocco alle scarpe: la piccola che faceva da mamma",
+            "clip_ids": [
+              "1JdYK9vqaYdS2Krk2D0czWMs917OLeStH"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "outro",
+            "topic": "Epilogo — la voce che resta",
+            "source_text": "Chiudi con poche righe sobrie: il saluto dell’11 dicembre alla Chiesa degli Artisti di Roma, le interpretazioni e i personaggi che restano nel lavoro di Rossella Izzo. Distingui il ricordo dai fatti biografici, senza aggiungere dettagli. Scrivi circa 52 parole in italiano naturale, senza teaser o domanda finale.",
+            "target_words": 52,
+            "min_words": 40,
+            "max_words": 65,
+            "clip_ids": []
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -17,
+            "fade_in_ms": 800,
+            "fade_out_ms": 4000,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -24,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 700
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "1.0x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "rossella-izzo-compilation-estesa-r7-20261212",
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style_id": "subs-young"
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.18,
+              "wavelength": 0.025
+            }
+          ],
+          "foreground_scale_percent": 75
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "index": 0,
+            "segment_id": "raccordo-01",
+            "asset_id": "1lH4TIv5jhCKH4OIfbrZOm2ePb-N7RVv-",
+            "name": "Rossella Izzo — stock raccordo-01",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 2,
+            "segment_id": "raccordo-02",
+            "asset_id": "1c5Iq-_-PsdCVST-OmrjXJj406hO4DwnC",
+            "name": "Rossella Izzo — stock raccordo-02",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 4,
+            "segment_id": "raccordo-03",
+            "asset_id": "1h3R2m5aP6oX-qh8cNtDNCgB3N_fhIDiA",
+            "name": "Rossella Izzo — stock raccordo-03",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 6,
+            "segment_id": "raccordo-04",
+            "asset_id": "1MCEV4UHMBQAy4AEDl3p36h9wKsXtsVXw",
+            "name": "Rossella Izzo — stock raccordo-04",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 8,
+            "segment_id": "raccordo-05",
+            "asset_id": "1tkvMRFwG6itjCmXTsCJWHDPTDm3iw3bu",
+            "name": "Rossella Izzo — stock raccordo-05",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 10,
+            "segment_id": "raccordo-06",
+            "asset_id": "1DStAZMx0r68Vv9QD3_WetLJrnnEReVno",
+            "name": "Rossella Izzo — stock raccordo-06",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 12,
+            "segment_id": "raccordo-07",
+            "asset_id": "1wUQQEgGb2Wh2jC-86lpqiJNIzeVj6NyE",
+            "name": "Rossella Izzo — stock raccordo-07",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 14,
+            "segment_id": "raccordo-08",
+            "asset_id": "1HlcOM3aQqNwrBgnjO8sU1QQynKJjM3aX",
+            "name": "Rossella Izzo — stock raccordo-08",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 16,
+            "segment_id": "raccordo-09",
+            "asset_id": "1j9BCr10i7AaIVbbMc4ERYrReclM8iPgY",
+            "name": "Rossella Izzo — stock raccordo-09",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 18,
+            "segment_id": "raccordo-10",
+            "asset_id": "18WJi61e94OL5WwbKrs1rTqsl_tztpLDv",
+            "name": "Rossella Izzo — stock raccordo-10",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 20,
+            "segment_id": "raccordo-11",
+            "asset_id": "1MsAj3klzxyrkHaz8jgr6twAnf23mkAe5",
+            "name": "Rossella Izzo — stock raccordo-11",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 22,
+            "segment_id": "raccordo-12",
+            "asset_id": "13qanTkL2iwLrlS6zSO0wOAgN2ga_kzEJ",
+            "name": "Rossella Izzo — stock raccordo-12",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 24,
+            "segment_id": "raccordo-13",
+            "asset_id": "1xfcHmEGxMLMsMI2POHngzv3lplaA68Mz",
+            "name": "Rossella Izzo — stock raccordo-13",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 26,
+            "segment_id": "raccordo-14",
+            "asset_id": "1aXcnLbl3xzFE9RgfHcNeyta4bTDvfrm2",
+            "name": "Rossella Izzo — stock raccordo-14",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 28,
+            "segment_id": "raccordo-15",
+            "asset_id": "17pC8w7gBMa1vLzNsLHcWybloPhRspVLH",
+            "name": "Rossella Izzo — stock raccordo-15",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 30,
+            "segment_id": "raccordo-16",
+            "asset_id": "1lfDd8YDhhC2TX4pZlrPpTAu3g9w1JyfI",
+            "name": "Rossella Izzo — stock raccordo-16",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 32,
+            "segment_id": "raccordo-17",
+            "asset_id": "1inAtE79WvSwf8T615k9NDa0ECapjU5eX",
+            "name": "Rossella Izzo — stock raccordo-17",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 34,
+            "segment_id": "raccordo-18",
+            "asset_id": "1V7kpUWQR8UhvCoVNuv87hH_9MnndoXxi",
+            "name": "Rossella Izzo — stock raccordo-18",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 36,
+            "segment_id": "raccordo-19",
+            "asset_id": "1fM6xFjvLAv0jP4AGcbDICWJxz32Z2O7g",
+            "name": "Rossella Izzo — stock raccordo-19",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 38,
+            "segment_id": "raccordo-20",
+            "asset_id": "1l6EtgOowR9LdopZdKm3V3_fiHAm8lI_8",
+            "name": "Rossella Izzo — stock raccordo-20",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 40,
+            "segment_id": "raccordo-21",
+            "asset_id": "1lH4TIv5jhCKH4OIfbrZOm2ePb-N7RVv-",
+            "name": "Rossella Izzo — stock raccordo-21",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 42,
+            "segment_id": "raccordo-22",
+            "asset_id": "1c5Iq-_-PsdCVST-OmrjXJj406hO4DwnC",
+            "name": "Rossella Izzo — stock raccordo-22",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 44,
+            "segment_id": "raccordo-23",
+            "asset_id": "1h3R2m5aP6oX-qh8cNtDNCgB3N_fhIDiA",
+            "name": "Rossella Izzo — stock raccordo-23",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 46,
+            "segment_id": "raccordo-24",
+            "asset_id": "1MCEV4UHMBQAy4AEDl3p36h9wKsXtsVXw",
+            "name": "Rossella Izzo — stock raccordo-24",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          },
+          {
+            "index": 48,
+            "segment_id": "epilogo-finale",
+            "asset_id": "1tkvMRFwG6itjCmXTsCJWHDPTDm3iw3bu",
+            "name": "Rossella Izzo — stock epilogo-finale",
+            "source": "stock",
+            "start_ms": 0,
+            "end_ms": 5000
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "outro": {
+        "clip_ids": [
+          "1BJQuIKdQ9C4gV8VDKAY2zj5PFv2Eo_Qs"
+        ],
+        "title": "Epilogo visivo — l’ultimo applauso",
+        "playback": {
+          "audio_mode": "original_clip"
+        }
+      },
+      "media_mode": "mixed"
+    }
+  ],
+  "final_job": true
+}
