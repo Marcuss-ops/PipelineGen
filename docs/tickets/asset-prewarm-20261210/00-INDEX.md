@@ -9,6 +9,12 @@ e senza duplicare l'infrastruttura già presente nel Master.
 **Stato:** codice committato in `6738fb956` (2026-12-11, locale: `main` è 19
 commit avanti a `origin/main`); deploy e verifica live restano nel ticket 06.
 
+> **Aggiornamento 2026-12-12 19:41Z** — `6738fb956` è **nel binario live**
+> (`8317b62b7`, 18:23:55Z): il deploy del Producer non è più il residuo. Resta
+> l'allineamento del checkout `VeloxEditiingg` a `origin/main` (prewarm
+> `a8a3e1dc`/`01a038f9`), il deploy su 51/57 e la certificazione A/B. Dettaglio
+> in [APERTI-20261212-COSA-MANCA.md](../APERTI-20261212-COSA-MANCA.md).
+
 ## Correzione di rotta
 
 La prima proposta di questo lavoro introduceva un nuovo endpoint

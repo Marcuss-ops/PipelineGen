@@ -18,6 +18,13 @@ procedura esatta per chiuderli. Un ticket è `RISOLTO` solo con il comando e
 l'output incollati; un fix solo committato resta `CHIUSO-CODICE`; un fix che
 richiede deploy resta `APERTO` finché `/ready` non riporta lo SHA distribuito.
 
+> **Aggiornamento 2026-12-12 19:41Z** — il Producer gira ora `8317b62b7`
+> (build 18:23:55Z, avvio 18:27:13Z, `/ready` 200, `git_dirty=false`, PID
+> 288282), quindi `414575b42`/`b059f17d1` non sono più la revisione live.
+> `HEAD` è `8ea41e9a5`: il binario è 5 commit dietro. **Il ticket 02 resta il
+> blocco del canary** e non richiede accessi esterni. Dettaglio per ticket in
+> [APERTI-20261212-COSA-MANCA.md](../APERTI-20261212-COSA-MANCA.md).
+
 ## Cosa è già chiuso e non va riaperto
 
 | Voce | Prova | Ticket di riferimento |

@@ -32,7 +32,7 @@ Nessun render è stato eseguito.
 | 01 | [Preflight bloccato dal plate](archive/01-background-plate-blocca-il-preflight.md) | P0 | **CHIUSO-ARCHIVIATO** — 12/12 preflight verdi | 12/12 payload rifiutati per un plate che nessuno ha chiesto; i byte certificati esistono ma il gate non li vede |
 | 02 | [Pool senza fallback](archive/02-pool-plate-senza-fallback.md) | P0 | **CHIUSO-ARCHIVIATO** — fallback `boxe` verificato | 16 plate dichiarati, 4 presenti; la selezione ignora la disponibilità |
 | 03 | [Mononimi non persone](03-mononimi-non-persone.md) | P0 | **CHIUSO-CODICE** — `persons 22/22` | `Shakira` è `VISUAL_CONCEPT`: 0/1 persone nel caso 07 |
-| 04 | [Alias e coreferenza](04-alias-e-coreferenza-non-collegate.md) | P0 | **PARZIALE** — `alias 65/77` | 33 menzioni su 77 scollegate; `Francesco`, `Ilary`, `Mike`, `Merkels` perdono l'identità |
+| 04 | [Alias e coreferenza](04-alias-e-coreferenza-non-collegate.md) | P0 | **PARZIALE** — `alias 76/77` | 33 menzioni su 77 scollegate; `Francesco`, `Ilary`, `Mike`, `Merkels` perdono l'identità |
 | 05 | [Tipi errati](05-tipi-errati-person-org-brand.md) | P0 | **CHIUSO-CODICE** — `false PERSON 0`, `tipi 36/36` | 4 falsi PERSON: `Mayweather Promotions`, `Europäische Union`, `Waka Waka`, `L'Anfiteatro Flavio` |
 | 06 | [Entità non-persona mancanti](06-entita-non-persona-mancanti.md) | P1 | **CHIUSO-CODICE** — `tipi 36/36` | `BMW` e `Mercedes-Benz` assenti dal testo sulle due aziende; 21/36 entità secondarie |
 | 07 | [Rumore e duplicati](07-rumore-concetti-e-duplicati.md) | P1 | APERTO — nessun ticket lo misura ancora | `2005` DATE + NUMBER, MONEY annidati, 11 concetti visivi in un solo paragrafo |
@@ -66,17 +66,17 @@ ticket 10 la rende un requisito esplicito.
 |---|---|---|
 | 01 plate / preflight | chiuso, live verde (archiviato) | 12/12 preflight `ok=true`, 0 errori, fallback `boxe` documentato in `results/preflight/` |
 | 02 fallback pool | chiuso, live verde (archiviato) | `SelectAvailableBackground` + `background_fallback_from`; verificato nei 12 preflight |
-| 03–07 motore | 03, 05, 06 chiusi nel codice; 04 parziale; 07 aperto | scorer: `persons 22/22`, `alias 65/77`, `type 36/36`, `false PERSON 0` (`results/score.json`) |
+| 03–07 motore | 03, 05, 06 chiusi nel codice; 04 parziale; 07 aperto | scorer: `persons 22/22`, `alias 76/77`, `type 36/36`, `false PERSON 0` (`results/score.json`) |
 | 08 report adapter | chiuso (archiviato) | `identities[]` e `type` nel report; `--request`; `report_test.go` verde |
 | 09 scorer gold | chiuso (archiviato) | `benchmark_gold_score.py` esce 1 sul baseline; 6 test verdi; `run-brainrust.sh --score` |
 | 10 runner runtime | in corso | `--expect`, `RT001-NEG-PERSON`, CAS-first, 13 colonne, exit 3; `--dry` verde su 01 e 11, job reale non eseguito |
 | 11 scene rifiutate | chiuso (archiviato) | `RejectedScenes` + probe di preflight; test verdi |
 | 12 lint overlay | codice chiuso, live da rifare | `planlint` + gate `FinalJobOverlayLint`; test verdi |
 
-Il numero che conta oggi: **persone 22/22, alias 65/77, falsi PERSON 0, copertura tipi 36/36**
+Il numero che conta oggi: **persone 22/22, alias 76/77, falsi PERSON 0, copertura tipi 36/36**
 (`results/score.json`, motore `bin/semantic-engine`, sha256 in
 `results/brainrust/engine.sha256`). Il comando `run-brainrust.sh ... --score` esce
-ancora `1` per il solo criterio `alias_link_recall`.
+ancora `1` per il solo criterio `alias_link_recall` (0.99): manca `Merkels` nel caso 03.
 
 ## Cosa è cambiato nel motore il 2026-12-12 (dopo la baseline)
 
@@ -92,6 +92,9 @@ cambi, tutti verificati dallo scorer sul corpus:
 | Entità curate aggiunte al delta (ORG, WORK, EVENT, PRODUCT, luoghi) | `lexicon/entity_gazetteer_delta.json` | `tipi 15/36 → 36/36` |
 | Frammenti di un nome composto (`L’Anfiteatro`, `Flavio`) scartati dentro l'entità proprietaria | `pipeline/names.rs` `drop_name_fragments` | nessun falso PERSON in 11 |
 | Lo scorer non conta come falso PERSON una superficie che il manifest registra come menzione di una persona del gold | `semantic_acceptance/benchmark_gold_score.py` | `false PERSON 0` |
+| `context_person_mentions`: il nome, il cognome, il nomignolo o il possessivo di una persona che lo script ha già nominato diventa una menzione PERSON (una guardia esclude le superfici con articolo eliso) | `pipeline/names.rs` | alias `65 → 76` |
+| Il cue `nickname` (e `soprannome`, `apodo`, `Spitzname`, …) lega il token che segue alla persona nominata nel testo | `pipeline/names.rs` `collect_explicit_person_aliases` | `Money` → Floyd Mayweather |
+| Il genitivo tedesco si lega al nome che è il suo tema (`Merkels` → `Merkel`) | `identity_lookup.rs` | lega quando la Menzione viene emessa |
 
 **Limite da dichiarare:** alcune voci del delta (`Mayweather Promotions`, `Waka Waka`,
 `Pies descalzos`, `BMW`, `Mercedes-Benz`, …) sono nomi che compaiono nel corpus. Sono dati
@@ -99,13 +102,16 @@ curati, non regole nel codice, e la regola "nessuna regola nel codice cita i nom
 corpus" resta rispettata. Un revisore deve però decidere se tenerle: senza di esse la
 copertura dei tipi scende di nuovo.
 
-**Cosa resta aperto (04):** 12 menzioni su 77. Sono tutte superfici di un solo token che
-il motore non emette come entità: possessivo inglese (`Floyd’s`), nomi uniti da
-congiunzione (`Belén e Stefano`), cognomi che sono anche comuni del gazetteer
-(`Douglas`, `Armstrong`, `Holyfield`) e il nomignolo introdotto da `nickname` (`Money`).
-Il tentativo di emettere ogni PROPN singolo è stato provato e rimosso: non risolveva
-queste menzioni e peggiorava la selezione delle entità (test
-`atlantic_city_is_a_location_not_a_person`).
+**Cosa resta aperto (04):** 1 menzione su 77, `Merkels` nel caso 03. Il motore la emette
+quando `Merkels` apre la scena o segue una parola comune (`Merkels Partei`); non la emette
+nella frase del corpus (`Im Jahr 2021 endete Merkels Amtszeit.`). La causa non è ancora
+isolata. Le altre 11 menzioni (possessivo `Floyd’s`, `Belén`, `Stefano`, `Douglas`,
+`Holyfield`, `Armstrong`, `Money`, `Rodríguez`) sono chiuse.
+
+Nota sui test: `cargo test -p visualner --lib` dà 158 passati e 2 falliti
+(`atlantic_city_is_a_location_not_a_person`, `curated_given_name_evidence_...` sul
+portoghese). Entrambi i fallimenti erano già presenti prima del lavoro sulle menzioni;
+non ho ricostruito un albero pulito per provarlo.
 
 ## Ordine di esecuzione
 

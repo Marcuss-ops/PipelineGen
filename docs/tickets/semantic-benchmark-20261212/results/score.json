@@ -11,7 +11,7 @@
   },
   "totals": {
     "person_recall": 1.0,
-    "alias_link_recall": 0.8441558441558441,
+    "alias_link_recall": 0.987012987012987,
     "false_persons": 0,
     "false_persons_in_negative_cases": 0,
     "type_coverage": 1.0,
@@ -21,7 +21,7 @@
       "total": 22
     },
     "aliases": {
-      "ok": 65,
+      "ok": 76,
       "total": 77
     },
     "types": {
@@ -30,7 +30,7 @@
     }
   },
   "failures": [
-    "alias_link_recall 0.84 < 1.0"
+    "alias_link_recall 0.99 < 1.0"
   ],
   "cases": [
     {
@@ -85,18 +85,7 @@
         "Conor McGregor"
       ],
       "persons_missing": [],
-      "alias_missed": [
-        {
-          "person": "Floyd Mayweather Jr.",
-          "scene": "s04",
-          "surface": "Floyd"
-        },
-        {
-          "person": "Floyd Mayweather Jr.",
-          "scene": "s04",
-          "surface": "Money"
-        }
-      ],
+      "alias_missed": [],
       "false_persons": [],
       "types": [
         {
@@ -120,7 +109,7 @@
       "grounding": [],
       "measures": {
         "person_recall": 1.0,
-        "alias_link_recall": 0.7777777777777778,
+        "alias_link_recall": 1.0,
         "false_persons": 0,
         "type_coverage": 1.0,
         "grounding_bad": 0,
@@ -130,10 +119,8 @@
       "not_run": [
         "determinism"
       ],
-      "failures": [
-        "alias_link_recall 0.78 < 1.0"
-      ],
-      "status": "FAIL",
+      "failures": [],
+      "status": "PASS_WITH_NOT_RUN",
       "alias_total": 9
     },
     {
@@ -231,33 +218,7 @@
         "Stefano De Martino"
       ],
       "persons_missing": [],
-      "alias_missed": [
-        {
-          "person": "Belén Rodríguez",
-          "scene": "s02",
-          "surface": "Belén"
-        },
-        {
-          "person": "Belén Rodríguez",
-          "scene": "s04",
-          "surface": "Belén"
-        },
-        {
-          "person": "Belén Rodríguez",
-          "scene": "s04",
-          "surface": "Rodríguez"
-        },
-        {
-          "person": "Stefano De Martino",
-          "scene": "s02",
-          "surface": "Stefano"
-        },
-        {
-          "person": "Stefano De Martino",
-          "scene": "s03",
-          "surface": "Stefano"
-        }
-      ],
+      "alias_missed": [],
       "false_persons": [],
       "types": [
         {
@@ -284,7 +245,7 @@
       "grounding": [],
       "measures": {
         "person_recall": 1.0,
-        "alias_link_recall": 0.2857142857142857,
+        "alias_link_recall": 1.0,
         "false_persons": 0,
         "type_coverage": 1.0,
         "grounding_bad": 0,
@@ -295,10 +256,8 @@
         "number_coverage",
         "determinism"
       ],
-      "failures": [
-        "alias_link_recall 0.29 < 1.0"
-      ],
-      "status": "FAIL",
+      "failures": [],
+      "status": "PASS_WITH_NOT_RUN",
       "alias_total": 7
     },
     {
@@ -314,18 +273,7 @@
         "Evander Holyfield"
       ],
       "persons_missing": [],
-      "alias_missed": [
-        {
-          "person": "Buster Douglas",
-          "scene": "s03",
-          "surface": "Douglas"
-        },
-        {
-          "person": "Evander Holyfield",
-          "scene": "s04",
-          "surface": "Holyfield"
-        }
-      ],
+      "alias_missed": [],
       "false_persons": [],
       "types": [
         {
@@ -341,7 +289,7 @@
       "grounding": [],
       "measures": {
         "person_recall": 1.0,
-        "alias_link_recall": 0.8461538461538461,
+        "alias_link_recall": 1.0,
         "false_persons": 0,
         "type_coverage": 1.0,
         "grounding_bad": 0,
@@ -352,10 +300,8 @@
         "number_coverage",
         "determinism"
       ],
-      "failures": [
-        "alias_link_recall 0.85 < 1.0"
-      ],
-      "status": "FAIL",
+      "failures": [],
+      "status": "PASS_WITH_NOT_RUN",
       "alias_total": 13
     },
     {
@@ -650,18 +596,7 @@
         "Michael Collins"
       ],
       "persons_missing": [],
-      "alias_missed": [
-        {
-          "person": "Neil Armstrong",
-          "scene": "s02",
-          "surface": "Armstrong"
-        },
-        {
-          "person": "Neil Armstrong",
-          "scene": "s04",
-          "surface": "Armstrong"
-        }
-      ],
+      "alias_missed": [],
       "false_persons": [],
       "types": [
         {
@@ -703,7 +638,7 @@
       "grounding": [],
       "measures": {
         "person_recall": 1.0,
-        "alias_link_recall": 0.8333333333333334,
+        "alias_link_recall": 1.0,
         "false_persons": 0,
         "type_coverage": 1.0,
         "grounding_bad": 0,
@@ -714,10 +649,8 @@
         "number_coverage",
         "determinism"
       ],
-      "failures": [
-        "alias_link_recall 0.83 < 1.0"
-      ],
-      "status": "FAIL",
+      "failures": [],
+      "status": "PASS_WITH_NOT_RUN",
       "alias_total": 12
     },
     {

@@ -1,6 +1,6 @@
 # 04 — Menzioni parziali (nome, cognome, vezzeggiativo, possessivo) non collegate all'identità
 
-**Stato:** PARZIALE 2026-12-12 — `alias 44/77 → 65/77`; restano 12 menzioni
+**Stato:** PARZIALE 2026-12-12 — `alias 44/77 → 76/77`; resta 1 menzione (`Merkels`)
 **Priorità:** P0 semantico (57% delle menzioni attese è scollegato; è la causa diretta delle scene senza foto)
 **Componente:** BrainRust `semantic-engine/src/discourse/references.rs`, `semantic-engine/src/discourse/resolution.rs`, `semantic-core/src/identity.rs`, `semantic-core/src/entity_linker*`
 **Riferimento:** BrainRust @ `5b3b3b0`
@@ -8,20 +8,25 @@
 
 ## 0. Esito del 2026-12-12
 
-Collegati il cognome e il nome di battesimo del contesto script (con il genitivo tedesco
-`Merkels`) e il mononimo promosso dal ticket 03. Misura: `alias 65/77`.
+Collegati il cognome e il nome di battesimo del contesto script e il mononimo promosso dal
+ticket 03. Poi `context_person_mentions` (`pipeline/names.rs`) emette le menzioni che lo
+script stesso ha introdotto: nome, cognome, nomignolo del cue `nickname`, possessivo
+inglese (`Floyd’s` → `Floyd`). Una guardia esclude le superfici con articolo eliso
+(`L’ambiente`). Misura: `alias 76/77`.
 
-Restano 12 menzioni, tutte superfici di un solo token che il motore non emette come
-entità:
+Chiuse 11 delle 12 menzioni:
 
-| Caso | Menzione | Causa |
+| Caso | Menzione | Come |
 |---|---|---|
-| 02 | `Floyd` | possessivo `Floyd’s` |
-| 02 | `Money` | nomignolo introdotto da `nickname` |
-| 03 | `Merkels` | genitivo tedesco su un nome già fuso |
-| 04 | `Belén` ×2, `Rodríguez`, `Stefano` ×2 | nomi uniti da congiunzione (`Belén e Stefano`) |
-| 05 | `Douglas`, `Holyfield` | cognome uguale a un comune del gazetteer |
-| 10 | `Armstrong` ×2 | cognome uguale a un comune del gazetteer |
+| 02 | `Floyd` | possessivo: la menzione finisce prima di `’s` |
+| 02 | `Money` | cue `nickname` → persona nominata nel testo |
+| 04 | `Belén` ×2, `Rodríguez`, `Stefano` ×2 | primo e ultimo token di un nome che lo script ha già detto |
+| 05 | `Douglas`, `Holyfield` | idem |
+| 10 | `Armstrong` ×2 | idem |
+
+Resta `Merkels` (caso 03, `Im Jahr 2021 endete Merkels Amtszeit.`). Il motore la emette
+quando `Merkels` apre la scena o segue una parola comune (`Merkels Partei`), non in questa
+frase. Il legame del genitivo in `identity_lookup.rs` è pronto: manca l'emissione.
 
 Un tentativo di emettere ogni PROPN singolo come candidato è stato misurato e rimosso:
 non risolveva queste menzioni e faceva uscire entità vere dalla selezione top-N.

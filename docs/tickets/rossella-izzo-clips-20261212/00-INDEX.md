@@ -32,7 +32,7 @@ Verifiche: ffprobe 66/66 entro ±0,25 s dal piano; `--verify-md5` su tutti gli u
 
 | # | Problema | Gravità | Stato |
 |---|---|---|---|
-| [01](01-lavoro-perso-in-ops-jobs.md) | La cartella di lavoro in `ops/jobs/` si svuota durante il run | **P0** (perdita dati) | APERTO — causa non determinata, piano diagnostico + hardening pronti |
+| [01](01-lavoro-perso-in-ops-jobs.md) | La cartella di lavoro in `ops/jobs/` si svuota durante il run | **P0** (perdita dati) | PARZIALE — **terza occorrenza il 2026-12-13 04:15Z, causa nota**: cron `retention_ops_jobs.sh --apply` (2205 file, tutti in `HEAD`). Le due del 12-12 restano senza causa |
 | [02](02-youtube-video-id-soft-cancella-batch.md) | `youtube_video_id` nel manifest → dedupe sweeper soft-cancella 33 clip su 43 | **P0** | APERTO — causa individuata, fix in `youtube_clip_lister.go` |
 | [03](03-index-drive-clip-azzera-folder-path.md) | `index-drive-clip` azzera `folder_path` a ogni re-index | P1 | APERTO — workaround operativo (`folder-path-backfill`) già documentato |
 | [04](04-copyright-ignorato-in-silenzio.md) | `copyright` nel payload di `/api/clips/process` accettato e **ignorato** (falso verde) | **P1** (contenuto) | FIXED — pass-through fino al Rust, deploy Go+Rust, prove live; sostituzione Drive delle 23 clip: **23/23 fatte e verificate** |
@@ -54,6 +54,12 @@ Verifiche: ffprobe 66/66 entro ±0,25 s dal piano; `--verify-md5` su tutti gli u
   `data/media/clips/saggezza/rossella-izzo/_job/`; la procedura di ricostruzione è nel
   `README.md` della job.
 
+**Nota del 2026-12-13 07:45 UTC:** terza svuotata, questa volta di **8 altre
+directory** di `ops/jobs/` (2205 file tracciati) alle 04:15:03Z. Causa: cron utente
+`15 4 * * * /home/pierone/retention_ops_jobs.sh --apply`, non git-aware. Ripristino:
+`git checkout -- ops/jobs`. Dettaglio in ticket 01 §1.1 e in
+[APERTI-20261213-COSA-MANCA.md](../APERTI-20261213-COSA-MANCA.md) §3.
+
 **Nota del 2026-12-12 09:50 UTC:** la cartella `ops/jobs/rossella_izzo_clips_20261212/` è
 stata cancellata **una seconda volta** (09:45:32, questa volta per intero, `plan.json`
 compreso) mentre questi ticket venivano scritti. La cartella di lavoro è stata spostata in
@@ -64,7 +70,7 @@ manifest, 21 JSON, 66 marker, 66/66 `INDEXED`. Vedi ticket 01 §1 e §5.
 
 | # | Cosa è entrato in HEAD | Test | Resta |
 |---|---|---|---|
-| 01 | lavoro in `data/jobs/`, `snapshot()` in cut/upload/index | — | causa del wipe |
+| 01 | lavoro in `data/jobs/`, `snapshot()` in cut/upload/index | — | il cron retention deve saltare le directory tracciate (terza occorrenza, causa nota) |
 | 02 | predicato finestra nel sweeper + guardia | `folder_path_update_test.go` | prova live `soft_deleted=0` |
 | 03 | update folder conservativo + clear esplicito | `folder_path_update_test.go` | re-index live di 1 clip |
 | 08 | dedupe cue nel path strutturato | `subtitles_parse_test.go` | — |

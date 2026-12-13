@@ -24,6 +24,12 @@ procedura completa di risoluzione, verifica e rollback.
 | 17 | [Evento Drive soppresso dal replay](17-drive-outbox-suppressed-replay.md) | **RISOLTO nel codice**: la chiave content-only dell'outbox Drive sopprimeva il re-delivery verso una folder diversa; ora la chiave include il digest del payload | chiude `drive_pending=20` |
 | 07 | [Sidecar e `write_summary`](07-sidecar-e-write-summary.md) | **RISOLTO (Parte A)** | evita upload orfani; rimuove un flag morto |
 
+> **Aggiornamento 2026-12-12 19:41Z** — il binario live è `8317b62b7`
+> (18:23:55Z) e **contiene `bcf329e9a` e `52320b2ac`**: il ticket 14 non è più
+> «deploy mancante», restano le misure E2E e la cartella stock di test. Il
+> ticket 09/13 (lease renew) resta bloccato sull'accesso a Master 51. Dettaglio
+> in [APERTI-20261212-COSA-MANCA.md](../APERTI-20261212-COSA-MANCA.md).
+
 ## Ordine di esecuzione consigliato
 
 1. Ticket 01–04: già applicati; il prossimo job clip li usa senza altre azioni.

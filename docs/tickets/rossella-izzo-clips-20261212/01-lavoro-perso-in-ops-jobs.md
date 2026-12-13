@@ -5,7 +5,7 @@
 **Osservato durante:** batch `rossella_izzo_clips_20261212`
 **Area:** `ops/jobs/`, `cmd/velox/gc.go`, `pipelinegen-scratch-gc.timer`,
 `pipelinegen-retention.timer`
-**Stato:** PARZIALE — cartella spostata in `data/jobs/` + `snapshot()` nello script (fatto); causa del processo che cancella non ancora identificata; guardia DataDir in `ops/` non fatta (dipende da 05).
+**Stato:** PARZIALE — cartella spostata in `data/jobs/` + `snapshot()` nello script (fatto); **terza occorrenza (2026-12-13 04:15Z) con causa identificata: cron `retention_ops_jobs.sh --apply`** (§1.1); le due occorrenze del 2026-12-12 restano senza causa; guardia DataDir in `ops/` non fatta (dipende da 05).
 
 ---
 
@@ -33,6 +33,54 @@ mtime 09:45:32). Prova che l'evento non tocca il resto del repository: i ticket 
 non ha subito danni: Drive e catalogo contenevano già tutto, e in 2 minuti la cartella di
 lavoro è stata rigenerata da `uploaded.tsv` + `drive-ls` + DB (66 manifest, 21 JSON,
 66 marker).
+
+### 1.1 Terza occorrenza, 2026-12-13 04:15Z — causa trovata
+
+Il 2026-12-13 alle 04:15:03Z sono sparite **8 directory** di `ops/jobs/`,
+**2205 file tracciati** (tutti recuperabili da `HEAD`):
+
+| Directory | File tracciati |
+|---|---:|
+| `saggezza_clips_20261205` | 1304 |
+| `saggezza_clips_backlog_20261205` | 751 |
+| `de_gennaro_contorno_20261204` | 67 |
+| `mafia_saggezza_20261205` | 45 |
+| `produzioni-20261205` | 18 |
+| `gratteri_longform_20261203` | 10 |
+| `bench_whisper4_20261205` | 10 |
+| `cumulative-overlay-debug-10types-20261205` | non tracciata |
+
+**Causa:** cron utente `15 4 * * * /home/pierone/retention_ops_jobs.sh --apply`
+(`crontab -l`, tag `velox-ops-jobs-retention`). Lo script, creato il 2026-12-11
+17:17, cancella con `rm -rf` le directory di `ops/jobs/` il cui file più recente
+è più vecchio di `RETENTION_DAYS=7`, tenendo le `RETENTION_KEEP=10` più recenti.
+Log `/home/pierone/retention_ops_jobs.log`:
+
+```text
+=== 2026-12-13T04:15:03+00:00 ops/jobs retention (APPLY) days=7 keep=10
+    cutoff=2026-12-06T04:15:03+00:00 ===
+removed saggezza_clips_20261205 (20M, newest 2026-12-05)
+removed de_gennaro_contorno_20261204 (1.7M, newest 2026-12-05)
+…
+summary: dirs=105 candidates_removed=8 freed=34 MiB kept_recent=10 kept_young=87
+```
+
+Lo script **non conosce git**: cancella anche file tracciati, e non sa quali
+directory sono citate da un ticket o da un payload. Da qui i 2205 `D` in
+`git status`, che tengono rossi `verify-clean-build` e i gate `git_dirty`.
+
+**Cosa questa causa NON spiega:** le due sparizioni del 2026-12-12 (09:30 e
+09:45Z). Nel log ci sono solo le esecuzioni delle 04:15 (4 rimozioni il 12/12,
+8 il 13/12): alle 09:30 e alle 09:45 non ha girato nulla. Quelle due restano
+senza causa e il piano diagnostico di §4 rimane valido per loro.
+
+**Ripristino:**
+
+```bash
+cd refactored
+git checkout -- ops/jobs
+git status --porcelain ops/jobs | grep -c '^ D'   # atteso: 0
+```
 
 ## 2. Impatto
 
@@ -139,5 +187,10 @@ Separare «artefatti del payload» da «cartella di lavoro»:
 - [ ] `find ops/jobs -newer <payload> -type f` dopo un run elenca **solo** payload e README.
 - [ ] Test di regressione: unit test che costruisce un `ComposeRoot` con DataDir relativo e
       `cwd=ops/jobs/x`, e si aspetta un errore (non un `data/cas` dentro la job).
-- [ ] La causa è documentata con l'output di `inotifywait`/`ausearch` oppure il watch resta
-      attivo e il ticket resta APERTO con quella nota.
+- [ ] La causa è documentata con l'output di `inotifywait`/`ausearch` oppure il watch resta attivo e il ticket resta APERTO con quella nota.
+- [x] La causa della terza occorrenza è documentata: cron `retention_ops_jobs.sh
+      --apply` delle 04:15, con il log di `removed …` (§1.1).
+- [ ] Il cron retention non rimuove file **tracciati**: `git ls-files
+      --error-unmatch <dir> >/dev/null 2>&1 && continue`, oppure lo script è
+      sostituito da `bin/velox gc`. Prova: una esecuzione con
+      `git status --porcelain ops/jobs` vuoto prima e dopo.

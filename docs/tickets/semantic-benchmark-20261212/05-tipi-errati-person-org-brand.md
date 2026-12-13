@@ -19,7 +19,7 @@ Tre cambi in `pipeline/names.rs`, tutti misurati dallo scorer:
 
 ```
 $ bash corpus/run-brainrust.sh ./bin/semantic-engine results/brainrust --score
-TOTAL persons 22/22  alias mentions 65/77  false PERSON 0  type coverage 36/36
+TOTAL persons 22/22  alias mentions 76/77  false PERSON 0  type coverage 36/36
 ```
 
 ## 1. Evidenza

@@ -8,6 +8,17 @@ comando con output) che lo dimostri. Un ticket senza prova resta `APERTO`.
 Gli snapshot (`.r15-build/`, `.pg-fixbuild/`, `.cache/`) non sono fonti:
 contengono copie di ticket e non vanno citati.
 
+**Cosa manca a ogni ticket aperto (2026-12-12 19:41Z):**
+[APERTI-20261212-COSA-MANCA.md](APERTI-20261212-COSA-MANCA.md) — per ogni
+wave: stato, cosa manca esattamente, prova che chiude, e i cinque blocchi
+esterni (SSH 51/57, scope M2M, cartella stock, PostgreSQL media, GPU).
+
+**Aggiornamento del 2026-12-13 07:45Z:**
+[APERTI-20261213-COSA-MANCA.md](APERTI-20261213-COSA-MANCA.md) — differenze
+rispetto al 12-12, **causa della terza svuotata di `ops/jobs`** (cron
+`retention_ops_jobs.sh --apply` delle 04:15), i cinque ticket chiudibili senza
+accessi esterni e l'ordine di lavoro aggiornato.
+
 **Archivio e piano di chiusura:** [CHIUSURA-20261210.md](CHIUSURA-20261210.md)
 — 74 ticket archiviati il 2026-12-10: 56 in quattro wave chiuse
 (`cleanup-2026-11-24`, `refactor-p0-2026-11-26`, `refactor-audit-2026-11-21`,
@@ -71,14 +82,16 @@ ticket le usano come riferimento (regola §5.4 di CHIUSURA). Sono
 | [belen-stefano-postmortem](belen-stefano-postmortem-20261211/00-INDEX.md) | 01–14 CHIUSO-CODICE | push, deploy 51/57, canary 3/3, misure live |
 | [2026-12-11-saucedat-stock](2026-12-11-saucedat-stock/00-INDEX.md) | 01–07 rollout | push `main`, build pulita, `/ready`, preflight e job controllato |
 | [sfx-20261212](sfx-20261212/00-INDEX.md) | 04, 06 | rebuild `chronon3d_cli`; guardia di deploy completa |
-| [rossella-izzo-clips-20261212](rossella-izzo-clips-20261212/00-INDEX.md) | 01–09 | perdita dati in `ops/jobs`, soft-cancel YouTube, `folder_path`, admin env |
+| [rossella-izzo-clips-20261212](rossella-izzo-clips-20261212/00-INDEX.md) | 01–03, 05–09 (04 chiuso) | perdita dati in `ops/jobs` (**terza volta, causa nota**), soft-cancel YouTube, `folder_path`, admin env |
 
-### Stato live al 2026-12-12 11:53Z
+### Stato live al 2026-12-12 19:41Z (misurato)
 
 | Componente | Stato |
 |---|---|
-| Producer 77 | release `b059f17d1`, `/ready` 200, `git_dirty=false`, PID 1041922 |
-| Checkout `refactored` | HEAD `414575b42`, 12 commit avanti a `origin/main`, 103 file sporchi (altre sessioni) |
+| Producer 77 | release **`8317b62b7`**, build 18:23:55Z, avvio 18:27:13Z, PID 288282, `git_dirty=false`, `/ready` **200**, binario `8bb49979c7…` |
+| Checkout `refactored` | HEAD **`8ea41e9a5`** (19:40:19Z), `origin/main` `8e23c8164`: **1 commit di scarto** (0 alle 19:39Z), **14 file sporchi**, tutti in `semantic-benchmark-20261212/` (docs e `results/`) |
+| Fix in produzione | `ec003941c`, `059cb69aa`, `207195c7a`, `e61ad3498`, `bcf329e9a`, `52320b2ac`, `f796185a5`, `d1b758a65`, `cbd857251`, `dea7ff943`, `38df7e741`, `6738fb956`, `d177b02c1`, `f92d4ac3a` sono antenati di `8317b62b7`; **`14e44879f` non lo è** |
+| Deploy | Il Producer è 5 commit dietro `HEAD`: i fix più recenti non sono distribuiti |
 | Job Belén | ultimo run 10:07Z morto al 40% (`ASSET_CONTENT_MISMATCH`, ticket 02); il canary non è ancora ripartito |
 
 **Wave ClipRender stili 2026-12-11:** nuovo indice
@@ -99,6 +112,22 @@ dallo stream video, riconciliazione delle durate all'handoff), `6738fb956`
 `f92d4ac3a` (epoca del renderer nella fingerprint, `execution.force`,
 contatori della maschera nel sidecar). Sono commit locali: `main` è 19 commit
 avanti a `origin/main`. Restano push, deploy, canary e misure live.
+
+**Aggiornamento 2026-12-12 19:41Z:** il push è stato fatto (0 commit di scarto
+fino alle 19:39Z) e il Producer gira `8317b62b7` con quei commit dentro. Restano
+**solo** canary e misure live: dettaglio in
+[APERTI-20261212-COSA-MANCA.md](APERTI-20261212-COSA-MANCA.md).
+
+### Stato live al 2026-12-13 07:45Z (misurato)
+
+| Componente | Stato |
+|---|---|
+| Producer 77 | release **`e308476e5`** = **HEAD**: build 2026-12-12T19:53:15Z, avvio 2026-12-13T07:25:05Z, PID 2912, `git_dirty=false`, `/ready` **200**. **Il debito di deploy del Producer è chiuso.** |
+| Checkout `refactored` | HEAD `e308476e5`, `origin/main` `8e23c8164`: **2 commit di scarto** (`8ea41e9a5`, `e308476e5`). `git status`: 2234 voci = **2205 `D`** (8 directory di `ops/jobs/`), 21 `M` (`docs/tickets/`), 8 `??` (payload rossella) |
+| `ops/jobs` | **8 directory cancellate** dal cron `retention_ops_jobs.sh --apply` delle 04:15 (2205 file tracciati, 34 MiB, tutti recuperabili da `HEAD`). Ripristino: `git checkout -- ops/jobs`. Dettaglio e fix: [APERTI-20261213](APERTI-20261213-COSA-MANCA.md) §3 |
+| Fix in produzione | `14e44879f` (probe TTS pre-fan-out) **non è antenato** di `e308476e5`: `audit-lean-180/02` invariato |
+| Blocchi esterni | B1–B5 **tutti aperti**, nessun cambiamento rispetto al 12-12 |
+| Push | 2 commit non pubblicati: `consolidation-20261211/02` riapre per il Producer |
 
 ## Aree
 

@@ -11,6 +11,12 @@ problemi **incontrati durante l'esecuzione del piano**, con la procedura esatta
 per chiuderli. Un ticket senza prova resta `APERTO`; un ticket con codice e test
 ma senza deploy è `CHIUSO-CODICE`.
 
+> **Aggiornamento 2026-12-12 19:41Z** — `main` era a **0 commit di scarto** da
+> `origin/main` alle 19:39Z (poi 1, un commit nuovo di un'altra sessione): il
+> **ticket 02 è chiuso per il Producer**. Restano i due commit Master non
+> pushati e i ticket 01, 03, 07. Il Producer gira `8317b62b7` con `ec003941c`
+> dentro. Dettaglio in [APERTI-20261212-COSA-MANCA.md](../APERTI-20261212-COSA-MANCA.md).
+
 ## Mappa
 
 | # | Problema | Stato | Prova che chiude |
