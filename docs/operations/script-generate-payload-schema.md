@@ -401,6 +401,41 @@ and `amount` for `halftone`; `intensity` for `banded_grain`; one of
 in px); `angle` for `twirl`; `radius` for `ripple`. A type without it would
 render nothing, so it is rejected rather than shipped as decoration.
 
+**Units are the renderer's, not a 0–1 scale.** A legal value can be invisible,
+so the preflight emits `EFFECT_NEARLY_INVISIBLE` for anything below the floor.
+Read the value in the unit of the last column, and start from the certified
+looks in `internal/capabilities/cliprender/clip_styles/fx-*.v1.json`:
+
+| Effect | Field | Unit | Invisible below | Certified preset |
+|---|---|---|---|---|
+| `chromatic_aberration` | `amount` | **pixels** of channel offset | 2 | `fx-chromatic` 6 |
+| `glitch` | `amount` | 0–1 factor: wave 2.5% of the frame, ±8 px chromatic, 12% noise | 0.35 | `fx-glitch` 0.45 |
+| `bloom` | `radius` / `intensity` | px / factor | 12 / 0.35 | `fx-bloom` 40 / 1.1 |
+| `bloom` | `threshold` | luma gate 0–1 (default 0.8) | — | `fx-bloom` 0.7 |
+| `glow` | `radius` / `intensity` | px / factor | 8 / 0.15 | `fx-glow` 48 / 1.2 |
+| `noise` | `amount` | 0–1 | 0.02 | `fx-noise` 0.35 |
+| `vignette` | `amount` | 0–1 | 0.05 | `fx-vignette` 0.35 |
+| `gaussian_blur` | `radius` | px | 1 | `fx-blur` 14 |
+| `mosaic` | `block_size` | px | 2 | `fx-mosaic` 28 |
+| `scanlines` | `amount` / `wavelength` | factor / fraction of frame height | 0.10 / outside 0.010–0.050 | `fx-scanlines` 0.18 / 0.025 |
+| `sharpen` | `amount` | factor | 0.2 | `fx-sharpen` 1.5 |
+| `halftone` | `size` / `amount` | px / factor | 2 / 0.05 | `fx-halftone` 8 / 0.8 |
+| `lens_distortion` | `curvature` / `scale` | factor / ratio | 0.02 / 0.02 from 1.0 | `fx-fisheye` −0.35 / 1.08 |
+| `black_and_white` | `amount` | 0–1 | 0.1 | `fx-black-white` 1.0 |
+| `banded_grain` | `intensity` | factor | 0.2 | `fx-grain` 0.4 |
+| `retro_tv` | `amount` | 0–1 | 0.15 | `fx-crt` 0.6 |
+| `film_halation` | `intensity` | factor | 0.3 | — (not native) |
+| `anamorphic_streak` | `intensity` | factor | 0.3 | `fx-anamorphic` 1.2 |
+| `radial_blur` | `amount` | factor | 0.2 | `fx-radial-blur` 4 |
+| `bulge` | `amount` | −1..1 | 0.05 | `fx-bulge` 0.35 |
+| `echo` | `amount` | 0–1 | 0.05 | — (not native) |
+| `twirl` | `angle` | degrees | 5 | `fx-twirl` 90 |
+| `ripple` | `amount` | 0–1 | 0.05 | `fx-ripple` 0.3 |
+| `grid` | `opacity` | 0–1 | 0.03 | `grid-lines` 0.18 |
+
+The floors live in `internal/kernel/script/effect_perceptibility.go`; the
+certified presets are tested against them, so a preset never warns.
+
 Scanlines also accept a named `preset` instead of explicit numbers —
 `crt_subtle` (amount 0.12, wavelength 0.020), `crt_visible` (0.18, 0.025) or
 `crt_strong` (0.24, 0.030). The preset is expanded during normalization, so
@@ -560,7 +595,13 @@ The optional
 `background` block paints the classic rounded caption plate behind the text:
 `color` defaults to `#000000`, `opacity` to `0.65`, `radius` to `12` px and
 `padding` to `[14,8]` px. It hugs each subtitle cue (it does not paint a
-full-width bar) and also applies to a text watermark. Invalid effects, grid
+full-width bar) and also applies to a text watermark. `opacity` **is** the
+strength of the plate: `0.35–0.5` is a light plate that keeps the footage
+visible, `0.65` is the default, `0.85–1.0` is a solid plate for maximum
+contrast. A red plate with white text of medium strength is
+`"background": {"color": "#C81E1E", "opacity": 0.5}`. Any plate change is
+render identity on both lanes (`clip.render` and the localized renders), so it
+never reuses bytes drawn with the previous plate. Invalid effects, grid
 geometry or plate values fail closed before rendering. These values participate
 in the render fingerprint, so changed styling cannot reuse stale clip bytes.
 Clip-only card, background, effect, grid and watermark settings are omitted

@@ -162,9 +162,11 @@ func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefr
 	return out
 }
 
-// effectPerceptibilityWarnings surfaces scanline combinations that are inside
-// the contract but invisible at 1080p. It is the check whose absence shipped a
-// 35-minute video with no visible scanlines (ticket 16, P2-7).
+// effectPerceptibilityWarnings surfaces effect and grid combinations that are
+// inside the contract but invisible at 1080p. It is the check whose absence
+// shipped a 35-minute video with no visible scanlines (ticket 16, P2-7) and,
+// later, three Rossella videos with sub-pixel glitch/chromatic/bloom
+// (ticket effects-subs-plate-20261213/02).
 func effectPerceptibilityWarnings(ref string, item *scriptpkg.GenerationItemV2) []string {
 	var out []string
 	for _, effect := range item.Output.Render.Effects {
@@ -177,6 +179,9 @@ func effectPerceptibilityWarnings(ref string, item *scriptpkg.GenerationItemV2) 
 		for _, warning := range scriptpkg.EffectPerceptibilityWarnings(effective) {
 			out = append(out, ref+": "+warning)
 		}
+	}
+	for _, warning := range scriptpkg.GridPerceptibilityWarnings(item.Output.Render.Grid) {
+		out = append(out, ref+": "+warning)
 	}
 	return out
 }

@@ -160,6 +160,23 @@ bin/admin upload-drive-file \
 - `--verify-md5` reads the Drive-side MD5 and fails when it differs from the local one. The JSON output is `{"file_id","name","size_bytes","sha256","md5","web_link","verified","reused"}`.
 - The historical spelling `--input/--folder-id/--filename` still works; `--file/--parent/--name` are aliases.
 
+## Visual treatment: extraction cuts are raw
+
+`POST /api/clips/process` (payload `ExtractRequest`) **cuts only**. Its contract
+has no effects field, and an `effects` key is rejected by the strict decoder.
+The output is a clean cut with the original look.
+
+When a clip needs a look (glitch, chromatic aberration, bloom, grid, plate):
+
+- one existing clip: `POST /api/clips/render` with `{"source_asset_id": "<id>", "style_id": "fx-glitch"}`
+  (catalog: `GET /api/clips/render/styles`);
+- a long-form video: a `script.generate` payload with `output.render.effects`
+  (see `docs/operations/script-generate-payload-schema.md`, section
+  `output.render`). Stock-backed narration renders never receive clip effects.
+
+A job folder produced by extraction therefore shows raw clips in Drive. That is
+the contract, not a failed effect.
+
 ## Endpoint reference
 
 | Task | Endpoint / command | Notes |

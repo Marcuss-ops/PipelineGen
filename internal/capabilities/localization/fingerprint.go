@@ -254,5 +254,31 @@ func visualStyleFingerprint(s *scriptpkg.VideoVisualStyleSpec) string {
 			fmt.Sprintf("%d", s.TransitionIn.DurationMS),
 		}, "\x1e"))
 	}
+	// The optional rounded plate behind a text run is render content: its
+	// colour, strength (opacity), radius and padding change the burned pixels.
+	// Omitting it made a plate-only edit reuse the previous clip bytes, so the
+	// payload's new plate never appeared (ticket 04, 2026-12-13). A nil block
+	// appends nothing, so plate-free plans keep their historical digest.
+	if s.Background != nil {
+		opacity := -1.0
+		if s.Background.Opacity != nil {
+			opacity = *s.Background.Opacity
+		}
+		radius := -1.0
+		if s.Background.Radius != nil {
+			radius = *s.Background.Radius
+		}
+		padding := make([]string, 0, len(s.Background.Padding))
+		for _, value := range s.Background.Padding {
+			padding = append(padding, fmt.Sprintf("%.6f", value))
+		}
+		parts = append(parts, strings.Join([]string{
+			"background",
+			strings.TrimSpace(s.Background.Color),
+			fmt.Sprintf("%.6f", opacity),
+			fmt.Sprintf("%.6f", radius),
+			strings.Join(padding, ","),
+		}, "\x1e"))
+	}
 	return strings.Join(parts, "\x1f")
 }

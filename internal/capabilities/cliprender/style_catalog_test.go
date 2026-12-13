@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"strings"
 	"testing"
+
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 func TestStyleCatalogLoadsTheShippedPresets(t *testing.T) {
@@ -44,6 +46,27 @@ func TestStyleCatalogLoadsTheShippedPresets(t *testing.T) {
 	}
 	if _, err := catalog.Resolve("not-a-style", 0); err == nil {
 		t.Fatal("unknown style id must fail closed")
+	}
+}
+
+// TestStyleCatalogPresetsAreVisible pins the other half of the perceptibility
+// gate: a certified preset must never warn. A warning on a shipped look means
+// its floor in kernel/script is wrong, not that the look is bad
+// (ticket effects-subs-plate-20261213/02).
+func TestStyleCatalogPresetsAreVisible(t *testing.T) {
+	catalog, err := LoadStyleCatalog()
+	if err != nil {
+		t.Fatalf("LoadStyleCatalog: %v", err)
+	}
+	for _, style := range catalog.List() {
+		for _, effect := range style.Output.Effects {
+			if warnings := scriptpkg.EffectPerceptibilityWarnings(effect); len(warnings) > 0 {
+				t.Errorf("%s: effect %+v warns: %v", style.ID, effect, warnings)
+			}
+		}
+		if warnings := scriptpkg.GridPerceptibilityWarnings(style.Output.Grid); len(warnings) > 0 {
+			t.Errorf("%s: grid warns: %v", style.ID, warnings)
+		}
 	}
 }
 

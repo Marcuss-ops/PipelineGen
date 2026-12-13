@@ -47,3 +47,18 @@ cd refactored
 
 ./scripts/with-velox-auth bash -c './bin/admin drive-ls -json -folder 1K3HmRnoF003r7vN4NawoElsyca_bDZ-w'
 ```
+
+## Output grezzo (nessun effetto)
+
+`POST /api/clips/process` taglia e basta: `ExtractRequest` non ha un campo
+effetti, e un `effects` aggiunto viene rifiutato dal decode stretto. Le clip in
+questo job sono quindi pulite, senza glitch, chromatic aberration, bloom o
+griglia. Non è un effetto perso: è il contratto dell'endpoint.
+
+Per un trattamento visivo serve un passaggio separato:
+
+- singola clip: `POST /api/clips/render` con `{"source_asset_id": "<id>", "style_id": "fx-glitch"}`;
+- video lungo: payload `script.generate` con `output.render.effects`
+  (`docs/operations/script-generate-payload-schema.md`).
+
+Dettaglio: `docs/tickets/effects-subs-plate-20261213/03-clips-process-senza-effetti.md`.

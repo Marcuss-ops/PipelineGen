@@ -49,6 +49,17 @@ func lintDirWithOptions(dir string, strict bool, mode string) (lintReport, error
 			return report, fmt.Errorf("read %s: %w", path, err)
 		}
 		if !looksLikeEnvelope(raw) {
+			// A POST /api/clips/process payload is checked for the one field the
+			// endpoint would refuse, then skipped: it is not a script envelope
+			// and must never enter the script contract gate.
+			if looksLikeExtractRequest(raw) {
+				report.Checked++
+				if problems := extractRequestProblems(raw); len(problems) > 0 {
+					report.Failed++
+					report.Payloads = append(report.Payloads, payloadIssue{File: path, Errors: problems})
+				}
+				continue
+			}
 			report.Skipped++
 			continue
 		}
@@ -78,6 +89,44 @@ func looksLikeEnvelope(raw []byte) bool {
 	_, hasVersion := fields["version"]
 	_, hasItems := fields["items"]
 	return hasVersion && hasItems
+}
+
+// looksLikeExtractRequest recognises an extraction payload
+// (POST /api/clips/process, ExtractRequest): a non-empty `url` plus a
+// `segments` array. Job dumps and poll responses never carry that pair at the
+// top level, so the recogniser stays narrow.
+func looksLikeExtractRequest(raw []byte) bool {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return false
+	}
+	url, hasURL := fields["url"]
+	segments, hasSegments := fields["segments"]
+	if !hasURL || !hasSegments {
+		return false
+	}
+	var value string
+	if err := json.Unmarshal(url, &value); err != nil || strings.TrimSpace(value) == "" {
+		return false
+	}
+	var list []json.RawMessage
+	return json.Unmarshal(segments, &list) == nil
+}
+
+// extractRequestProblems reports the one key that makes an extraction payload
+// different from what the operator expects. ExtractRequest has no effects
+// field and the endpoint decodes with DisallowUnknownFields, so `effects` is
+// rejected with a bare `unknown field`; this check names the reason and the
+// path that does add a look (ticket effects-subs-plate-20261213/03).
+func extractRequestProblems(raw []byte) []string {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return nil
+	}
+	if _, ok := fields["effects"]; !ok {
+		return nil
+	}
+	return []string{"EXTRACTION_HAS_NO_EFFECTS: /api/clips/process cuts only and ExtractRequest has no effects field; enqueue POST /api/clips/render with a style_id after extraction, or use output.render.effects in a script.generate payload"}
 }
 
 func checkEnvelope(raw []byte, mode string) (problems, warnings []string) {

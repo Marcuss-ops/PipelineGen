@@ -174,6 +174,66 @@ func TestFingerprint_IgnoresIdentityAndEditorialFields(t *testing.T) {
 	}
 }
 
+// TestFingerprint_SubtitlePlateChangesDigest pins the plate fix of
+// 2026-12-13: the rounded plate behind a text run is render content. Changing
+// only the plate used to leave the digest untouched, so a plate-only edit
+// reused the previous clip bytes and the payload's new plate never appeared.
+func TestFingerprint_SubtitlePlateChangesDigest(t *testing.T) {
+	plate := func(color string, opacity, radius float64, padding []float64) *scriptpkg.VideoTextBackgroundSpec {
+		return &scriptpkg.VideoTextBackgroundSpec{
+			Color: color, Opacity: &opacity, Radius: &radius, Padding: padding,
+		}
+	}
+	base := basePlan()
+	base.SubtitlesStyle = &scriptpkg.VideoVisualStyleSpec{
+		Color: "#FFFFFF", FontSizePX: 54,
+		Background: plate("#C81E1E", 0.5, 14, []float64{18, 10}),
+	}
+	ref := Fingerprint(base)
+
+	cases := []struct {
+		name   string
+		mutate func(*scriptpkg.VideoTextBackgroundSpec)
+	}{
+		{"plate color", func(b *scriptpkg.VideoTextBackgroundSpec) { b.Color = "#000000" }},
+		{"plate strength", func(b *scriptpkg.VideoTextBackgroundSpec) { *b.Opacity = 0.65 }},
+		{"plate radius", func(b *scriptpkg.VideoTextBackgroundSpec) { *b.Radius = 4 }},
+		{"plate padding", func(b *scriptpkg.VideoTextBackgroundSpec) { b.Padding = []float64{8, 4} }},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			p := base
+			style := *base.SubtitlesStyle
+			background := *base.SubtitlesStyle.Background
+			opacity, radius := *background.Opacity, *background.Radius
+			background.Opacity, background.Radius = &opacity, &radius
+			style.Background = &background
+			p.SubtitlesStyle = &style
+			tc.mutate(p.SubtitlesStyle.Background)
+			if got := Fingerprint(p); got == ref {
+				t.Fatalf("changing %s must change the fingerprint (both %q)", tc.name, got)
+			}
+		})
+	}
+
+	// Removing the plate entirely is also a different render.
+	p := base
+	style := *base.SubtitlesStyle
+	style.Background = nil
+	p.SubtitlesStyle = &style
+	if got := Fingerprint(p); got == ref {
+		t.Fatalf("removing the subtitle plate must change the fingerprint (both %q)", got)
+	}
+
+	// A plate-free plan appends no plate part, so its digest is unchanged by
+	// the projection and no existing plate-free cache entry is invalidated.
+	plain := basePlan()
+	plain.SubtitlesStyle = &scriptpkg.VideoVisualStyleSpec{Color: "#FFFFFF", FontSizePX: 54}
+	if Fingerprint(plain) == ref {
+		t.Fatal("a plate and no plate must not share one fingerprint")
+	}
+}
+
 // TestFingerprint_ChangesWithDuration pins Ticket 02's cache identity: a
 // narration-bounded window and a full-length render of the same source must
 // never share a fingerprint (and therefore a plan revision / cached artifact).
