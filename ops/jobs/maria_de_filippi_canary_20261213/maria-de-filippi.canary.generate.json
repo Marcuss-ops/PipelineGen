@@ -1,13 +1,13 @@
 {
   "version": 3,
   "preset": "custom",
-  "correlation_id": "maria-de-filippi-canary-20261213",
+  "correlation_id": "maria-de-filippi-canary-r2-20261213",
   "force_refresh": true,
   "final_job": false,
   "items": [
     {
-      "id": "maria-de-filippi-canary-20261213",
-      "project": "semantic-image-canary-20261213",
+      "id": "maria-de-filippi-canary-r2-20261213",
+      "project": "semantic-image-canary-r2-20261213",
       "title": "Maria De Filippi: una carriera televisiva",
       "language": "it",
       "model": "gemma4:e4b",
@@ -27,28 +27,32 @@
             "kind": "narration",
             "topic": "Gli esordi e l'ingresso in televisione",
             "source_text": "Presenta il percorso che porta Maria De Filippi dagli studi universitari ai primi passi nel mondo televisivo. Spiega come si costruisce la sua presenza pubblica, senza inventare aneddoti o attribuirle motivazioni non documentate. Mantieni il racconto concentrato sulla sua attività pubblica, inserendo soltanto i riferimenti necessari per spiegare il contesto televisivo e la trasformazione dei programmi nel tempo.",
-            "target_words": 90
+            "target_words": 90,
+            "duration_ms": 45000
           },
           {
             "id": "scene-02-format",
             "kind": "narration",
             "topic": "I programmi e il rapporto con il pubblico",
             "source_text": "Racconta l'affermazione dei format televisivi legati alla sua carriera e il modo in cui talent, incontri e storie personali diventano programmi riconoscibili. Nomina soltanto i programmi e le persone che sono pertinenti e verificabili. Mantieni il racconto concentrato sulla sua attività pubblica, inserendo soltanto i riferimenti necessari per spiegare il contesto televisivo e la trasformazione dei programmi nel tempo.",
-            "target_words": 90
+            "target_words": 90,
+            "duration_ms": 45000
           },
           {
             "id": "scene-03-produzione",
             "kind": "narration",
             "topic": "La conduzione e il lavoro editoriale",
             "source_text": "Descrivi il passaggio dalla conduzione al più ampio lavoro editoriale e produttivo, distinguendo Maria De Filippi dalle reti, dalle società e dai singoli programmi. Spiega in che modo il suo metodo televisivo si è evoluto nel tempo usando esempi pubblici verificabili. Mantieni il racconto concentrato sulla sua attività pubblica, inserendo soltanto i riferimenti necessari per spiegare il contesto televisivo e la trasformazione dei programmi nel tempo.",
-            "target_words": 90
+            "target_words": 90,
+            "duration_ms": 45000
           },
           {
             "id": "scene-04-eredita",
             "kind": "narration",
             "topic": "L'eredità nella televisione italiana",
             "source_text": "Concludi raccontando la continuità e l'influenza dei format nel panorama televisivo italiano. Mantieni separate la persona, i programmi, l'emittente e gli eventuali ospiti; non trasformare la popolarità in affermazioni non misurate. Mantieni il racconto concentrato sulla sua attività pubblica, inserendo soltanto i riferimenti necessari per spiegare il contesto televisivo e la trasformazione dei programmi nel tempo.",
-            "target_words": 90
+            "target_words": 90,
+            "duration_ms": 45000
           }
         ]
       },
