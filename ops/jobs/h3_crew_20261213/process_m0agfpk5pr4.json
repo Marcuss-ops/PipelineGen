@@ -1,0 +1,481 @@
+{
+  "url": "https://www.youtube.com/watch?v=m0AgFpK5pr4",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1UU_1Zh2C5TJT5-scqBQWp2Xf3uOkfOME",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:35",
+      "end": "02:53",
+      "name": "Il ritorno in diretta su H3: la battuta sull'ukulele, l'ammissione del tradimento e il divorzio",
+      "category": "news_clip",
+      "source_title": "Ethan Klein RETURNS to h3...(he just leaked everything)",
+      "source_channel": "Tea Spill",
+      "summary": "Tea Spill riassume il ritorno live di Ethan Klein, aperto da un riferimento all'ukulele di Colleen Ballinger e seguito dall'ammissione esplicita di aver tradito Hila, perdendo matrimonio, casa e collaboratori.",
+      "topics": [
+        "Tea Spill riassume il ritorno live di Ethan Klein, aperto da un riferimento all'ukulele di Colleen Ballinger e seguito dall'ammissione esplicita di aver tradito Hila, perdendo matrimonio, casa e collaboratori."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "hook": "Tea Spill riassume il ritorno live di Ethan Klein, aperto da un riferimento all'ukulele di Colleen Ballinger e seguito dall'ammissione esplicita di aver tradito Hila, perdendo matrimonio, casa e collaboratori.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il ritorno in diretta su H3: la battuta sull'ukulele, l'ammissione del tradimento e il divorzio",
+          "summary": "Tea Spill riassume il ritorno live di Ethan Klein, aperto da un riferimento all'ukulele di Colleen Ballinger e seguito dall'ammissione esplicita di aver tradito Hila, perdendo matrimonio, casa e collaboratori.",
+          "description": "Tea Spill riassume il ritorno live di Ethan Klein, aperto da un riferimento all'ukulele di Colleen Ballinger e seguito dall'ammissione esplicita di aver tradito Hila, perdendo matrimonio, casa e collaboratori."
+        }
+      ]
+    },
+    {
+      "start": "03:05",
+      "end": "04:46",
+      "name": "Le frecciate contro Ned Fulmer e la battuta fuori luogo sulla sclerosi multipla",
+      "category": "news_clip",
+      "source_title": "Ethan Klein RETURNS to h3...(he just leaked everything)",
+      "source_channel": "Tea Spill",
+      "summary": "Invece di concentrarsi sulle scuse, Ethan attacca Ned Fulmer (ex Try Guys, protagonista di uno scandalo analogo) arrivando a fare una battuta infelice sulla sclerosi multipla di quest'ultimo.",
+      "topics": [
+        "Invece di concentrarsi sulle scuse, Ethan attacca Ned Fulmer (ex Try Guys, protagonista di uno scandalo analogo) arrivando a fare una battuta infelice sulla sclerosi multipla di quest'ultimo."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "hook": "Invece di concentrarsi sulle scuse, Ethan attacca Ned Fulmer (ex Try Guys, protagonista di uno scandalo analogo) arrivando a fare una battuta infelice sulla sclerosi multipla di quest'ultimo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Le frecciate contro Ned Fulmer e la battuta fuori luogo sulla sclerosi multipla",
+          "summary": "Invece di concentrarsi sulle scuse, Ethan attacca Ned Fulmer (ex Try Guys, protagonista di uno scandalo analogo) arrivando a fare una battuta infelice sulla sclerosi multipla di quest'ultimo.",
+          "description": "Invece di concentrarsi sulle scuse, Ethan attacca Ned Fulmer (ex Try Guys, protagonista di uno scandalo analogo) arrivando a fare una battuta infelice sulla sclerosi multipla di quest'ultimo."
+        }
+      ]
+    },
+    {
+      "start": "04:47",
+      "end": "08:55",
+      "name": "Assunzione di colpa verso Tamara e commenti sarcastici sul fallimento della ex crew",
+      "category": "news_clip",
+      "source_title": "Ethan Klein RETURNS to h3...(he just leaked everything)",
+      "source_channel": "Tea Spill",
+      "summary": "Pur dichiarandosi unico responsabile per lo squilibrio di potere con la dipendente Tamara, Ethan punzecchia gli ex membri della crew affermando che il loro tentativo di portare avanti uno show senza di lui e fallito perche 'piu incasinati' di lui.",
+      "topics": [
+        "Pur dichiarandosi unico responsabile per lo squilibrio di potere con la dipendente Tamara, Ethan punzecchia gli ex membri della crew affermando che il loro tentativo di portare avanti uno show senza di lui e fallito perche 'piu incasinati' di lui."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "hook": "Pur dichiarandosi unico responsabile per lo squilibrio di potere con la dipendente Tamara, Ethan punzecchia gli ex membri della crew affermando che il loro tentativo di portare avanti uno show senza di lui e fallito perche 'piu incasinati' di lui.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Assunzione di colpa verso Tamara e commenti sarcastici sul fallimento della ex crew",
+          "summary": "Pur dichiarandosi unico responsabile per lo squilibrio di potere con la dipendente Tamara, Ethan punzecchia gli ex membri della crew affermando che il loro tentativo di portare avanti uno show senza di lui e fallito perche 'piu incasinati' di lui.",
+          "description": "Pur dichiarandosi unico responsabile per lo squilibrio di potere con la dipendente Tamara, Ethan punzecchia gli ex membri della crew affermando che il loro tentativo di portare avanti uno show senza di lui e fallito perche 'piu incasinati' di lui."
+        }
+      ]
+    },
+    {
+      "start": "11:43",
+      "end": "15:48",
+      "name": "Il leak dello schermo su Google Drive: i messaggi di Tamara e la richiesta di 1 milione di dollari",
+      "category": "news_clip",
+      "source_title": "Ethan Klein RETURNS to h3...(he just leaked everything)",
+      "source_channel": "Tea Spill",
+      "summary": "Durante la condivisione schermo, Ethan mostra per errore documenti e chat private con Tamara in cui si parla di minacce di rivelare tutto alla crew e di una richiesta da un milione di dollari per mantenere il segreto; Tea Spill ipotizza che il leak possa essere stato intenzionale.",
+      "topics": [
+        "Durante la condivisione schermo, Ethan mostra per errore documenti e chat private con Tamara in cui si parla di minacce di rivelare tutto alla crew e di una richiesta da un milione di dollari per mantenere il segreto; Tea Spill ipotizza che il leak possa essere stato intenzionale."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "hook": "Durante la condivisione schermo, Ethan mostra per errore documenti e chat private con Tamara in cui si parla di minacce di rivelare tutto alla crew e di una richiesta da un milione di dollari per mantenere il segreto; Tea Spill ipotizza che il leak possa essere stato intenzionale.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il leak dello schermo su Google Drive: i messaggi di Tamara e la richiesta di 1 milione di dollari",
+          "summary": "Durante la condivisione schermo, Ethan mostra per errore documenti e chat private con Tamara in cui si parla di minacce di rivelare tutto alla crew e di una richiesta da un milione di dollari per mantenere il segreto; Tea Spill ipotizza che il leak possa essere stato intenzionale.",
+          "description": "Durante la condivisione schermo, Ethan mostra per errore documenti e chat private con Tamara in cui si parla di minacce di rivelare tutto alla crew e di una richiesta da un milione di dollari per mantenere il segreto; Tea Spill ipotizza che il leak possa essere stato intenzionale."
+        }
+      ]
+    },
+    {
+      "start": "00:44",
+      "end": "00:58",
+      "name": "Hook: battuta sull'ukulele",
+      "category": "news_hook",
+      "source_title": "Ethan Klein RETURNS to h3...(he just leaked everything)",
+      "source_channel": "Tea Spill",
+      "summary": "Ethan Klein apre la diretta con un ukulele in mano: non credo che mi servira questo, mettetelo via, scusate, era una battuta stupida.",
+      "topics": [
+        "Ethan Klein apre la diretta con un ukulele in mano: non credo che mi servira questo, mettetelo via, scusate, era una battuta stupida."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "hook": "Ethan Klein apre la diretta con un ukulele in mano: non credo che mi servira questo, mettetelo via, scusate, era una battuta stupida.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: battuta sull'ukulele",
+          "summary": "Ethan Klein apre la diretta con un ukulele in mano: non credo che mi servira questo, mettetelo via, scusate, era una battuta stupida.",
+          "description": "Ethan Klein apre la diretta con un ukulele in mano: non credo che mi servira questo, mettetelo via, scusate, era una battuta stupida."
+        }
+      ]
+    },
+    {
+      "start": "03:56",
+      "end": "04:08",
+      "name": "Hook: frecciata a Ned Fulmer",
+      "category": "news_hook",
+      "source_title": "Ethan Klein RETURNS to h3...(he just leaked everything)",
+      "source_channel": "Tea Spill",
+      "summary": "Parlando di Ned Fulmer, Ethan lancia una frecciata shock: almeno io non ho la sclerosi multipla, amico.",
+      "topics": [
+        "Parlando di Ned Fulmer, Ethan lancia una frecciata shock: almeno io non ho la sclerosi multipla, amico."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "hook": "Parlando di Ned Fulmer, Ethan lancia una frecciata shock: almeno io non ho la sclerosi multipla, amico.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: frecciata a Ned Fulmer",
+          "summary": "Parlando di Ned Fulmer, Ethan lancia una frecciata shock: almeno io non ho la sclerosi multipla, amico.",
+          "description": "Parlando di Ned Fulmer, Ethan lancia una frecciata shock: almeno io non ho la sclerosi multipla, amico."
+        }
+      ]
+    },
+    {
+      "start": "06:41",
+      "end": "06:56",
+      "name": "Hook: piu incasinati di me",
+      "category": "news_hook",
+      "source_title": "Ethan Klein RETURNS to h3...(he just leaked everything)",
+      "source_channel": "Tea Spill",
+      "summary": "Pensavano: Ethan se n'e andato, niente piu drama, finalmente facciamo lo show. E invece si sono rivelati piu incasinati di me.",
+      "topics": [
+        "Pensavano: Ethan se n'e andato, niente piu drama, finalmente facciamo lo show. E invece si sono rivelati piu incasinati di me."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "hook": "Pensavano: Ethan se n'e andato, niente piu drama, finalmente facciamo lo show. E invece si sono rivelati piu incasinati di me.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: piu incasinati di me",
+          "summary": "Pensavano: Ethan se n'e andato, niente piu drama, finalmente facciamo lo show. E invece si sono rivelati piu incasinati di me.",
+          "description": "Pensavano: Ethan se n'e andato, niente piu drama, finalmente facciamo lo show. E invece si sono rivelati piu incasinati di me."
+        }
+      ]
+    },
+    {
+      "start": "13:28",
+      "end": "13:41",
+      "name": "Hook: voglio un milione",
+      "category": "news_hook",
+      "source_title": "Ethan Klein RETURNS to h3...(he just leaked everything)",
+      "source_channel": "Tea Spill",
+      "summary": "Dagli screenshot mostrati in diretta: se vuole davvero che resti un segreto assoluto, allora voglio un milione.",
+      "topics": [
+        "Dagli screenshot mostrati in diretta: se vuole davvero che resti un segreto assoluto, allora voglio un milione."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "hook": "Dagli screenshot mostrati in diretta: se vuole davvero che resti un segreto assoluto, allora voglio un milione.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: voglio un milione",
+          "summary": "Dagli screenshot mostrati in diretta: se vuole davvero che resti un segreto assoluto, allora voglio un milione.",
+          "description": "Dagli screenshot mostrati in diretta: se vuole davvero che resti un segreto assoluto, allora voglio un milione."
+        }
+      ]
+    },
+    {
+      "start": "01:28",
+      "end": "01:42",
+      "name": "Micro: Si, ho tradito Hila e questo ha avuto conseguenze terribili:",
+      "category": "news_micro",
+      "source_title": "Ethan Klein RETURNS to h3...(he just leaked everything)",
+      "source_channel": "Tea Spill",
+      "summary": "Si, ho tradito Hila e questo ha avuto conseguenze terribili: e stata una decisione autodistruttiva che mi ha devastato la vita.",
+      "topics": [
+        "Si, ho tradito Hila e questo ha avuto conseguenze terribili: e stata una decisione autodistruttiva che mi ha devastato la vita."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "hook": "Si, ho tradito Hila e questo ha avuto conseguenze terribili: e stata una decisione autodistruttiva che mi ha devastato la vita.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Si, ho tradito Hila e questo ha avuto conseguenze terribili:",
+          "summary": "Si, ho tradito Hila e questo ha avuto conseguenze terribili: e stata una decisione autodistruttiva che mi ha devastato la vita.",
+          "description": "Si, ho tradito Hila e questo ha avuto conseguenze terribili: e stata una decisione autodistruttiva che mi ha devastato la vita."
+        }
+      ]
+    },
+    {
+      "start": "08:21",
+      "end": "08:30",
+      "name": "Micro: Se un tuo amico avesse una relazione extraconiugale, restere",
+      "category": "news_micro",
+      "source_title": "Ethan Klein RETURNS to h3...(he just leaked everything)",
+      "source_channel": "Tea Spill",
+      "summary": "Se un tuo amico avesse una relazione extraconiugale, resteresti comunque suo amico, no? Non e mica che ha ucciso qualcuno.",
+      "topics": [
+        "Se un tuo amico avesse una relazione extraconiugale, resteresti comunque suo amico, no? Non e mica che ha ucciso qualcuno."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "hook": "Se un tuo amico avesse una relazione extraconiugale, resteresti comunque suo amico, no? Non e mica che ha ucciso qualcuno.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Se un tuo amico avesse una relazione extraconiugale, restere",
+          "summary": "Se un tuo amico avesse una relazione extraconiugale, resteresti comunque suo amico, no? Non e mica che ha ucciso qualcuno.",
+          "description": "Se un tuo amico avesse una relazione extraconiugale, resteresti comunque suo amico, no? Non e mica che ha ucciso qualcuno."
+        }
+      ]
+    },
+    {
+      "start": "11:15",
+      "end": "11:26",
+      "name": "Micro: Fanno una standing ovation a un CEO che ha avuto una relazio",
+      "category": "news_micro",
+      "source_title": "Ethan Klein RETURNS to h3...(he just leaked everything)",
+      "source_channel": "Tea Spill",
+      "summary": "Fanno una standing ovation a un CEO che ha avuto una relazione con una spia cinese, e a me niente? Dove e la mia standing ovation?",
+      "topics": [
+        "Fanno una standing ovation a un CEO che ha avuto una relazione con una spia cinese, e a me niente? Dove e la mia standing ovation?"
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "hook": "Fanno una standing ovation a un CEO che ha avuto una relazione con una spia cinese, e a me niente? Dove e la mia standing ovation?",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Fanno una standing ovation a un CEO che ha avuto una relazio",
+          "summary": "Fanno una standing ovation a un CEO che ha avuto una relazione con una spia cinese, e a me niente? Dove e la mia standing ovation?",
+          "description": "Fanno una standing ovation a un CEO che ha avuto una relazione con una spia cinese, e a me niente? Dove e la mia standing ovation?"
+        }
+      ]
+    },
+    {
+      "start": "15:11",
+      "end": "15:26",
+      "name": "Micro: Se mi seguite sapete che in diretta da solo sono un disastro",
+      "category": "news_micro",
+      "source_title": "Ethan Klein RETURNS to h3...(he just leaked everything)",
+      "source_channel": "Tea Spill",
+      "summary": "Se mi seguite sapete che in diretta da solo sono un disastro: ho gia mostrato il mio numero di telefono e la mia carta di credito, e ora non ho nemmeno il pulsante di taglio.",
+      "topics": [
+        "Se mi seguite sapete che in diretta da solo sono un disastro: ho gia mostrato il mio numero di telefono e la mia carta di credito, e ora non ho nemmeno il pulsante di taglio."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Ned Fulmer"
+      ],
+      "hook": "Se mi seguite sapete che in diretta da solo sono un disastro: ho gia mostrato il mio numero di telefono e la mia carta di credito, e ora non ho nemmeno il pulsante di taglio.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Se mi seguite sapete che in diretta da solo sono un disastro",
+          "summary": "Se mi seguite sapete che in diretta da solo sono un disastro: ho gia mostrato il mio numero di telefono e la mia carta di credito, e ora non ho nemmeno il pulsante di taglio.",
+          "description": "Se mi seguite sapete che in diretta da solo sono un disastro: ho gia mostrato il mio numero di telefono e la mia carta di credito, e ora non ho nemmeno il pulsante di taglio."
+        }
+      ]
+    }
+  ]
+}

@@ -72,4 +72,9 @@ regexes = [
   "saviano-reagisce-contorno-de-gennaro-20261204-v2",  # ops/jobs/de_gennaro_contorno_20261204/saviano-reazione-20261204/jobs.json:17 — deterministic job idempotency key recorded by the submit script, not a credential
   "saviano-reagisce-contorno-de-gennaro-20261204-v1",  # ops/jobs/de_gennaro_contorno_20261204/saviano-reazione-20261204/jobs.json:36 — deterministic job idempotency key recorded by the submit script, not a credential
   "ml9-final-materialize-20261211",  # ops/jobs/cliprender-multilingual-9lang-20261211/materialize-subtitles-source.json:21 — deterministic job idempotency key recorded by the submit script, not a credential
+  "at-e4uje8xbrus-20261213",  # ops/jobs/andrew_tate_coffeezilla_20261213/README.md:12 — deterministic job idempotency key, not a credential
+  "at-iix6mio-jvk-20261213",  # ops/jobs/andrew_tate_coffeezilla_20261213/README.md:12 — deterministic job idempotency key, not a credential
+  "h3-idbhyqublpu-20261213",  # ops/jobs/h3_crew_20261213/README.md:14 — deterministic job idempotency key, not a credential
+  "h3-qxhg2zmctcg-20261213",  # ops/jobs/h3_crew_20261213/README.md:14 — deterministic job idempotency key, not a credential
+  "ka-r1d4qr1ge2y-20261213",  # ops/jobs/king_azoulay_20261213/README.md:47 — deterministic job idempotency key, not a credential
 ]

@@ -1,0 +1,121 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "maria-de-filippi-canary-20261213",
+  "force_refresh": true,
+  "final_job": false,
+  "items": [
+    {
+      "id": "maria-de-filippi-canary-20261213",
+      "project": "semantic-image-canary-20261213",
+      "title": "Maria De Filippi: una carriera televisiva",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentario televisivo sobrio, informativo e rispettoso",
+      "style": "Scrivi un breve profilo narrativo in italiano, diviso nei segmenti forniti. Ricostruisci la carriera pubblica e il ruolo della protagonista nella televisione italiana, con attenzione ai passaggi professionali e ai format che hanno segnato il suo percorso. Usa solo fatti verificabili e non inventare citazioni, date, ospiti o retroscena. Lascia che i nomi di persone, programmi, reti e organizzazioni pertinenti emergano naturalmente dal racconto; non aggiungere elenchi di entità. Distingui la protagonista dalle trasmissioni e dalle organizzazioni. Non introdurre immagini o materiali manuali.",
+      "source": {
+        "type": "text",
+        "topic": "La carriera televisiva di Maria De Filippi e l'evoluzione dei programmi che l'hanno resa una delle conduttrici più riconoscibili della televisione italiana.",
+        "source_text": "Breve documentario sulla carriera pubblica di Maria De Filippi: dagli esordi televisivi alla conduzione e produzione di programmi di lunga durata, fino al suo ruolo attuale nel panorama televisivo italiano. Raccontare l'evoluzione del suo stile e dei format nel tempo, distinguendo la persona dai programmi e dalle aziende che li producono. Limitarsi ai fatti pubblici verificabili.",
+        "guidelines": "Non presentare ipotesi come fatti. Non inventare relazioni, citazioni o dettagli privati. Il testo deve contenere quattro scene distinte e fornire contesto sufficiente a riconoscere autonomamente persone, programmi e organizzazioni citati."
+      },
+      "script_params": {
+        "target_words": 360,
+        "segments": [
+          {
+            "id": "scene-01-esordi",
+            "kind": "narration",
+            "topic": "Gli esordi e l'ingresso in televisione",
+            "source_text": "Presenta il percorso che porta Maria De Filippi dagli studi universitari ai primi passi nel mondo televisivo. Spiega come si costruisce la sua presenza pubblica, senza inventare aneddoti o attribuirle motivazioni non documentate. Mantieni il racconto concentrato sulla sua attività pubblica, inserendo soltanto i riferimenti necessari per spiegare il contesto televisivo e la trasformazione dei programmi nel tempo.",
+            "target_words": 90
+          },
+          {
+            "id": "scene-02-format",
+            "kind": "narration",
+            "topic": "I programmi e il rapporto con il pubblico",
+            "source_text": "Racconta l'affermazione dei format televisivi legati alla sua carriera e il modo in cui talent, incontri e storie personali diventano programmi riconoscibili. Nomina soltanto i programmi e le persone che sono pertinenti e verificabili. Mantieni il racconto concentrato sulla sua attività pubblica, inserendo soltanto i riferimenti necessari per spiegare il contesto televisivo e la trasformazione dei programmi nel tempo.",
+            "target_words": 90
+          },
+          {
+            "id": "scene-03-produzione",
+            "kind": "narration",
+            "topic": "La conduzione e il lavoro editoriale",
+            "source_text": "Descrivi il passaggio dalla conduzione al più ampio lavoro editoriale e produttivo, distinguendo Maria De Filippi dalle reti, dalle società e dai singoli programmi. Spiega in che modo il suo metodo televisivo si è evoluto nel tempo usando esempi pubblici verificabili. Mantieni il racconto concentrato sulla sua attività pubblica, inserendo soltanto i riferimenti necessari per spiegare il contesto televisivo e la trasformazione dei programmi nel tempo.",
+            "target_words": 90
+          },
+          {
+            "id": "scene-04-eredita",
+            "kind": "narration",
+            "topic": "L'eredità nella televisione italiana",
+            "source_text": "Concludi raccontando la continuità e l'influenza dei format nel panorama televisivo italiano. Mantieni separate la persona, i programmi, l'emittente e gli eventuali ospiti; non trasformare la popolarità in affermazioni non misurate. Mantieni il racconto concentrato sulla sua attività pubblica, inserendo soltanto i riferimenti necessari per spiegare il contesto televisivo e la trasformazione dei programmi nel tempo.",
+            "target_words": 90
+          }
+        ]
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "phrases": "enabled",
+        "maps": "disabled",
+        "numbers": "enabled",
+        "quotes": "disabled"
+      },
+      "max_overlays_per_scene": 8,
+      "max_phrase_overlays": 12,
+      "max_phrases_per_scene": 3,
+      "max_image_overlays": 12,
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "enabled",
+        "voiceover_enabled": "disabled",
+        "stock_enabled": "disabled",
+        "render": {
+          "enabled": false
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "enabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": false,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 6,
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 2,
+            "upload_to_drive": false,
+            "scope": "per_scene"
+          },
+          "image_search_mode": "automatic"
+        },
+        "planner": {
+          "candidate_limit": 24,
+          "max_images_per_scene": 2
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

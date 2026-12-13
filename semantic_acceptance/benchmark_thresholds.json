@@ -1,8 +1,8 @@
 {
   "primary_person_recall": 1.0,
   "ner_precision": 0.95,
-  "ner_recall": 0.90,
+  "ner_recall": 0.9,
   "alias_link_recall": 1.0,
   "critical_false_person": 0,
-  "type_coverage": 0.89
+  "type_coverage": 1.0
 }
