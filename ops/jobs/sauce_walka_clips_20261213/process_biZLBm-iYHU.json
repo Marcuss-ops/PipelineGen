@@ -1,0 +1,502 @@
+{
+  "url": "https://www.youtube.com/watch?v=biZLBm-iYHU",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1s5dNl6a5PvmtoKcWxtYqeorneTFGzJ6l",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:07",
+      "end": "01:04",
+      "name": "La scena rap di St. Louis: Nelly, Chingy e Sexyy Red",
+      "category": "main",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "607Unc analizza gli artisti emersi da St. Louis, sostenendo che Chingy sia l'unico vero rapper di strada della citta rispetto a Nelly, originario di University City.",
+      "topics": [
+        "607Unc",
+        "St. Louis",
+        "Nelly",
+        "Chingy",
+        "Sexyy Red",
+        "scena rap",
+        "University City"
+      ],
+      "tags": [
+        "607Unc",
+        "St. Louis",
+        "Nelly",
+        "Chingy",
+        "Sexyy Red",
+        "scena rap",
+        "University City"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "01:04",
+      "end": "01:54",
+      "name": "Il declino di Chingy e le voci su Sidney Starr",
+      "category": "main",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "Viene discusso come le voci legate a Sidney Starr abbiano affossato la carriera di Chingy perche la citta di St. Louis tende a credere ai rumor e a voltare le spalle ai propri artisti.",
+      "topics": [
+        "607Unc",
+        "Chingy",
+        "Sidney Starr",
+        "St. Louis",
+        "pettegolezzi",
+        "hip hop"
+      ],
+      "tags": [
+        "607Unc",
+        "Chingy",
+        "Sidney Starr",
+        "St. Louis",
+        "pettegolezzi",
+        "hip hop"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "02:16",
+      "end": "03:07",
+      "name": "Il rispetto di Nelly in strada e la violenza contro i rapper emergenti",
+      "category": "main",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "607Unc afferma che Nelly non ha rispetto nei quartieri popolari di St. Louis e spiega perche gli artisti locali non emergono: vengono uccisi subito dopo aver pubblicato brani diss.",
+      "topics": [
+        "607Unc",
+        "Nelly",
+        "Ashanti",
+        "St. Louis",
+        "Chicago",
+        "diss song",
+        "rapper emergenti"
+      ],
+      "tags": [
+        "607Unc",
+        "Nelly",
+        "Ashanti",
+        "St. Louis",
+        "Chicago",
+        "diss song",
+        "rapper emergenti"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "03:26",
+      "end": "04:17",
+      "name": "La reazione all'arresto di Sauce Walka per traffico di esseri umani",
+      "category": "main",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "607Unc esprime soddisfazione per l'arresto di Sauce Walka, condannando duramente lo sfruttamento delle donne e sostenendo che nessuno dovrebbe supportarlo.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "607Unc",
+        "arresto",
+        "sfruttamento"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "607Unc",
+        "arresto",
+        "sfruttamento"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "04:24",
+      "end": "05:19",
+      "name": "Le vanterie sugli stream e la previsione dell'ergastolo",
+      "category": "main",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "Viene sottolineato come Sauce Walka si sia incriminato da solo vantandosi in diretta su Ray J, ipotizzando una condanna all'ergastolo simile al caso del rapper Cash Out.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Ray J",
+        "stream",
+        "ergastolo",
+        "Cash Out"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Ray J",
+        "stream",
+        "ergastolo",
+        "Cash Out"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "05:32",
+      "end": "06:26",
+      "name": "Il bisogno di approvazione e il confronto finanziario con Ray J",
+      "category": "main",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "L'intervistatore e 607Unc analizzano l'insicurezza di Sauce Walka, che ha cercato di ostentare ricchezza accanto a Ray J fino a rovinarsi con le sue stesse dichiarazioni.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Ray J",
+        "Brandy",
+        "ricchezza",
+        "ostentazione",
+        "autenticita"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Ray J",
+        "Brandy",
+        "ricchezza",
+        "ostentazione",
+        "autenticita"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "06:54",
+      "end": "07:57",
+      "name": "L'accusa sull'omicidio di Sayso P e l'imboscata in Texas",
+      "category": "main",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "607Unc accusa Sauce Walka di aver orchestrato l'omicidio del suo artista Sayso P, raccontando di essere stato poi attirato in un club vuoto in Texas per averne parlato pubblicamente.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Sayso P",
+        "omicidio",
+        "Texas",
+        "imboscata",
+        "club"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Sayso P",
+        "omicidio",
+        "Texas",
+        "imboscata",
+        "club"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "03:26",
+      "end": "03:40",
+      "name": "Hook: la reazione all'arresto",
+      "category": "hook",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "Apertura esplosiva in cui 607Unc dichiara di essere felice per l'arresto di Sauce Walka per traffico di esseri umani.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "607Unc",
+        "arresto",
+        "carcere"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "607Unc",
+        "arresto",
+        "carcere"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "04:47",
+      "end": "05:00",
+      "name": "Hook: un crimine peggiore dell'omicidio",
+      "category": "hook",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "Dichiarazione forte sul perche nessuno chiede la liberazione di Sauce Walka, accusato di aver commesso qualcosa di peggiore dell'omicidio.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "sfruttamento",
+        "omicidio",
+        "carcere"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "sfruttamento",
+        "omicidio",
+        "carcere"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "07:04",
+      "end": "07:19",
+      "name": "Hook: l'accusa di aver fatto uccidere il proprio artista",
+      "category": "hook",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "Hook ad alta tensione in cui 607Unc sostiene di aver accusato pubblicamente Sauce Walka di aver venduto il proprio artista.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "artista ucciso",
+        "Texas",
+        "accusa"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "artista ucciso",
+        "Texas",
+        "accusa"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "02:55",
+      "end": "03:07",
+      "name": "Hook: perche i rapper di St. Louis non sfondano",
+      "category": "hook",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "Confronto crudo tra la scena di Chicago e quella di St. Louis, dove gli artisti vengono uccisi prima di poter avere successo.",
+      "topics": [
+        "St. Louis",
+        "Chicago",
+        "diss song",
+        "violenza",
+        "rapper"
+      ],
+      "tags": [
+        "St. Louis",
+        "Chicago",
+        "diss song",
+        "violenza",
+        "rapper"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "02:26",
+      "end": "02:36",
+      "name": "L'avvertimento di Nelly ad Ashanti",
+      "category": "micro",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "607Unc sostiene che Nelly abbia proibito ad Ashanti di andare da sola nei quartieri popolari di St. Louis per mancanza di rispetto in strada.",
+      "topics": [
+        "Nelly",
+        "Ashanti",
+        "St. Louis",
+        "quartieri"
+      ],
+      "tags": [
+        "Nelly",
+        "Ashanti",
+        "St. Louis",
+        "quartieri"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "03:54",
+      "end": "04:08",
+      "name": "La dichiarazione contro il codice del silenzio",
+      "category": "micro",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "Pur dichiarando di non fare mai la spia, 607Unc afferma che avrebbe chiamato personalmente la polizia per far arrestare Sauce Walka.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "607Unc",
+        "polizia",
+        "sfruttamento"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "607Unc",
+        "polizia",
+        "sfruttamento"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "05:58",
+      "end": "06:12",
+      "name": "Il confronto sui soldi tra Sauce Walka e Ray J",
+      "category": "micro",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "Osservazione tagliente sull'assurdita di ostentare denaro accanto a Ray J, fratello di Brandy, che dispone di ricchezze milionarie.",
+      "topics": [
+        "Ray J",
+        "Brandy",
+        "soldi",
+        "Sauce Walka"
+      ],
+      "tags": [
+        "Ray J",
+        "Brandy",
+        "soldi",
+        "Sauce Walka"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "07:32",
+      "end": "07:42",
+      "name": "Il dettaglio sospetto dei soldi dopo la sparatoria",
+      "category": "micro",
+      "source_title": "607Unc is HAPPY Sauce Walka is in jail... he's a fake axx pimp, he did something worse than murder",
+      "summary": "607Unc evidenzia come Sauce Walka abbia mostrato in un video la stessa mazzetta di banconote appartenuta all'artista ucciso il giorno prima.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "mazzetta",
+        "video",
+        "omicidio",
+        "Sayso P"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "mazzetta",
+        "video",
+        "omicidio",
+        "Sayso P"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    }
+  ]
+}

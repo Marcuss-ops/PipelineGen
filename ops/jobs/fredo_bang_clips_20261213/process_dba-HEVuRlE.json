@@ -1,0 +1,462 @@
+{
+  "url": "https://www.youtube.com/watch?v=dba-HEVuRlE",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:05",
+      "end": "01:22",
+      "name": "Il metodo di registrazione di YNW Melly: tre freestyle e taglio delle parti migliori",
+      "category": "main",
+      "source_title": "Fredo Bang on Detectives Harassing Him to Testify in YNW Melly Murder Trial (Part 6)",
+      "source_channel": "djvlad",
+      "summary": "Fredo Bang racconta di aver appreso un metodo creativo osservando YNW Melly in studio: registrare tre diverse versioni freestyle della stessa strofa per poi tagliare e assemblare le parti migliori.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "registrazione",
+        "studio",
+        "freestyle",
+        "12 bar",
+        "Lil Shimmie"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "registrazione",
+        "studio",
+        "freestyle",
+        "12 bar",
+        "Lil Shimmie"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    },
+    {
+      "start": "01:25",
+      "end": "03:06",
+      "name": "Il processo a YNW Melly, il nuovo dibattimento del 6 gennaio e le pressioni dei detective",
+      "category": "main",
+      "source_title": "Fredo Bang on Detectives Harassing Him to Testify in YNW Melly Murder Trial (Part 6)",
+      "source_channel": "djvlad",
+      "summary": "Commentando l'annullamento del primo processo per giuria in stallo, Fredo Bang sostiene che Melly avrebbe dovuto essere assolto in base alle prove e denuncia le continue pressioni dei detective che cercano di coinvolgerlo senza mai averlo citato in giudizio.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "processo",
+        "giuria in stallo",
+        "6 gennaio",
+        "detective",
+        "citazione"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "processo",
+        "giuria in stallo",
+        "6 gennaio",
+        "detective",
+        "citazione"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    },
+    {
+      "start": "03:08",
+      "end": "05:06",
+      "name": "Sette anni di custodia cautelare senza telefono e la trappola dei patteggiamenti",
+      "category": "main",
+      "source_title": "Fredo Bang on Detectives Harassing Him to Testify in YNW Melly Murder Trial (Part 6)",
+      "source_channel": "djvlad",
+      "summary": "Fredo Bang spiega come anni di detenzione preventiva spingano anche gli innocenti a patteggiare pur di uscire prima, rivelando che Melly e privo di privilegi telefonici da circa cinque anni.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "custodia cautelare",
+        "patteggiamento",
+        "telefono",
+        "isolamento"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "custodia cautelare",
+        "patteggiamento",
+        "telefono",
+        "isolamento"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    },
+    {
+      "start": "05:08",
+      "end": "09:01",
+      "name": "L'isolamento, il carcere di Angola e il confronto con le prigioni europee",
+      "category": "main",
+      "source_title": "Fredo Bang on Detectives Harassing Him to Testify in YNW Melly Murder Trial (Part 6)",
+      "source_channel": "djvlad",
+      "summary": "Partendo dalla propria esperienza di 12 giorni in isolamento, Fredo Bang e DJ Vlad discutono i traumi mentali del carcere, citando un episodio estremo raccontato da Lil Diesel ad Angola, e criticano il sistema penitenziario americano confrontandolo con quello riabilitativo di Svizzera e Svezia.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "isolamento",
+        "Angola",
+        "Lil Diesel",
+        "Terrance Gangsta Williams",
+        "Svizzera",
+        "Svezia"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "isolamento",
+        "Angola",
+        "Lil Diesel",
+        "Terrance Gangsta Williams",
+        "Svizzera",
+        "Svezia"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    },
+    {
+      "start": "01:46",
+      "end": "01:58",
+      "name": "Hook: Avrebbe dovuto essere dichiarato non colpevole",
+      "category": "hook",
+      "source_title": "Fredo Bang on Detectives Harassing Him to Testify in YNW Melly Murder Trial (Part 6)",
+      "source_channel": "djvlad",
+      "summary": "Fredo Bang, sul caso YNW Melly: credo davvero che avrebbe dovuto essere dichiarato non colpevole in base alle prove che hanno mostrato.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "assoluzione",
+        "prove",
+        "processo"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "assoluzione",
+        "prove",
+        "processo"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ],
+      "hook": "Credo davvero che avrebbe dovuto essere dichiarato non colpevole in base alle prove che hanno mostrato."
+    },
+    {
+      "start": "03:24",
+      "end": "03:38",
+      "name": "Hook: Il tasso di condanne e chi ha regalato sette anni al sistema",
+      "category": "hook",
+      "source_title": "Fredo Bang on Detectives Harassing Him to Testify in YNW Melly Murder Trial (Part 6)",
+      "source_channel": "djvlad",
+      "summary": "Ecco perche il tasso di condanne e cosi alto: immagina di essere completamente innocente ma di aver gia regalato sette anni della tua vita al sistema.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "tasso di condanne",
+        "innocenza",
+        "sistema"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "tasso di condanne",
+        "innocenza",
+        "sistema"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ],
+      "hook": "Ecco perche il tasso di condanne e cosi alto: immagina di essere completamente innocente ma di aver gia regalato sette anni della tua vita al sistema."
+    },
+    {
+      "start": "04:50",
+      "end": "05:03",
+      "name": "Hook: Melly senza telefono da cinque anni",
+      "category": "hook",
+      "source_title": "Fredo Bang on Detectives Harassing Him to Testify in YNW Melly Murder Trial (Part 6)",
+      "source_channel": "djvlad",
+      "summary": "Per quanto ne so, Melly non ha il permesso di usare il telefono da almeno cinque anni: immagina vivere in quell'isolamento cosi a lungo.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "telefono",
+        "isolamento",
+        "carcere"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "telefono",
+        "isolamento",
+        "carcere"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ],
+      "hook": "Per quanto ne so, Melly non ha il permesso di usare il telefono da almeno cinque anni: immagina vivere in quell'isolamento cosi a lungo."
+    },
+    {
+      "start": "06:05",
+      "end": "06:18",
+      "name": "Hook: Dodici giorni in isolamento senza capire se sognava",
+      "category": "hook",
+      "source_title": "Fredo Bang on Detectives Harassing Him to Testify in YNW Melly Murder Trial (Part 6)",
+      "source_channel": "djvlad",
+      "summary": "Sono stato in cella d'isolamento per 12 giorni e non riuscivo piu a capire se stessi sognando o fossi sveglio.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "cella d'isolamento",
+        "salute mentale"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "cella d'isolamento",
+        "salute mentale"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ],
+      "hook": "Sono stato in cella d'isolamento per 12 giorni e non riuscivo piu a capire se stessi sognando o fossi sveglio."
+    },
+    {
+      "start": "02:38",
+      "end": "02:50",
+      "name": "Nessuna notifica per la testimonianza",
+      "category": "micro",
+      "source_title": "Fredo Bang on Detectives Harassing Him to Testify in YNW Melly Murder Trial (Part 6)",
+      "source_channel": "djvlad",
+      "summary": "Non sei mai stato citato in giudizio ne hai collaborato; hanno provato a metterti sul banco dei testimoni all'ultimo processo ma non sono riusciti a notificarti nulla.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "citazione",
+        "testimone",
+        "processo"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "citazione",
+        "testimone",
+        "processo"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    },
+    {
+      "start": "04:01",
+      "end": "04:15",
+      "name": "Il patteggiamento a dieci anni per uscire",
+      "category": "micro",
+      "source_title": "Fredo Bang on Detectives Harassing Him to Testify in YNW Melly Murder Trial (Part 6)",
+      "source_channel": "djvlad",
+      "summary": "Hai gia scontato sette anni e ti dicono: dichiarati colpevole a dieci ed esci subito in liberta vigilata. Sei innocente, ti rovini la fedina penale, ma vuoi solo uscire.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "patteggiamento",
+        "liberta vigilata",
+        "fedina penale"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "patteggiamento",
+        "liberta vigilata",
+        "fedina penale"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    },
+    {
+      "start": "08:43",
+      "end": "09:01",
+      "name": "Le prigioni europee riabilitano, le americane no",
+      "category": "micro",
+      "source_title": "Fredo Bang on Detectives Harassing Him to Testify in YNW Melly Murder Trial (Part 6)",
+      "source_channel": "djvlad",
+      "summary": "In Svizzera o Svezia le prigioni sono fatte per riabilitare e reinserire nella societa; le nostre carceri sono costruite per gli animali.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Svizzera",
+        "Svezia",
+        "riabilitazione",
+        "careceri"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Svizzera",
+        "Svezia",
+        "riabilitazione",
+        "careceri"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    }
+  ]
+}

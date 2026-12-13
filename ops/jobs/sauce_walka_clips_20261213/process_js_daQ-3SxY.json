@@ -1,0 +1,1179 @@
+{
+  "url": "https://www.youtube.com/watch?v=js_daQ-3SxY",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1s5dNl6a5PvmtoKcWxtYqeorneTFGzJ6l",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "00:54",
+      "name": "L'affidavit FBI e la foto Instagram dei contanti",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Una foto pubblicata su Instagram che ritrae Sauce Walka ricevere una mazzetta di contanti e diventata una prova chiave nell'affidavit dell'FBI per traffico sessuale. La vittima ha dichiarato di avergli consegnato i guadagni di uno strip club a Tampa prima di subire gravi aggressioni nella sua Escalade.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "FBI",
+        "affidavit",
+        "Instagram",
+        "contanti",
+        "Austin",
+        "Tampa",
+        "strip club",
+        "Escalade",
+        "iPad"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "FBI",
+        "affidavit",
+        "Instagram",
+        "contanti",
+        "Austin",
+        "Tampa",
+        "strip club",
+        "Escalade",
+        "iPad"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "02:01",
+      "end": "02:59",
+      "name": "L'auto-incriminazione in diretta su Kick",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "L'affidavit federale cita direttamente le dirette streaming su Kick di Sauce Walka, dove il rapper ammette apertamente di far lavorare donne negli strip club e di gestirle come fonte di guadagno prima ancora della carriera musicale.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Kick",
+        "livestream",
+        "auto-incriminazione",
+        "strip club",
+        "controllo finanziario"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Kick",
+        "livestream",
+        "auto-incriminazione",
+        "strip club",
+        "controllo finanziario"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "03:47",
+      "end": "04:33",
+      "name": "La Maybach pagata dai giocatori NBA",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "In un altro estratto video usato dagli inquirenti, Sauce Walka ostenta le chiavi di una Maybach da 320.000 dollari, affermando di averla acquistata grazie ai proventi derivanti da donne vendute a facoltosi giocatori NBA.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Maybach",
+        "320.000 dollari",
+        "giocatori NBA",
+        "prostituzione",
+        "OnlyFans",
+        "prove federali"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Maybach",
+        "320.000 dollari",
+        "giocatori NBA",
+        "prostituzione",
+        "OnlyFans",
+        "prove federali"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "05:15",
+      "end": "06:15",
+      "name": "L'infanzia traumatica tra Chicago e Houston",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Sauce Walka racconta le sue origini difficili tra Houston e Chicago, cresciuto aspettando la madre spogliarellista fuori dai locali notturni e osservando lo zio gestire giri di prostituzione.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "infanzia",
+        "trauma",
+        "Chicago",
+        "Houston",
+        "spogliarellista",
+        "eroina",
+        "crack",
+        "pimp"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "infanzia",
+        "trauma",
+        "Chicago",
+        "Houston",
+        "spogliarellista",
+        "eroina",
+        "crack",
+        "pimp"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "11:10",
+      "end": "12:10",
+      "name": "L'origine del dissing con Drake per Too Legit to Quit It",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Viene ricostruita la nascita dell'astio tra Sauce Walka e Drake nel 2014, quando Drake promise di partecipare al remix della hit locale Too Legit to Quit It per poi tirarsi indietro all'ultimo momento.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Drake",
+        "remix",
+        "Too Legit to Quit It",
+        "faida",
+        "2014"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Drake",
+        "remix",
+        "Too Legit to Quit It",
+        "faida",
+        "2014"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "14:37",
+      "end": "15:33",
+      "name": "Il caso di Sauce Lean e la fuga della diciassettenne",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Nel Giorno del Ringraziamento del 2017, una ragazza di 17 anni chiamo la polizia da un motel di Houston chiedendo di farsi arrestare per fuggire da un giro di sfruttamento legato a Sauce Lean, artista dell'etichetta The Sauce Factory.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Sauce Lean",
+        "The Sauce Factory",
+        "traffico di minori",
+        "Ringraziamento 2017",
+        "motel",
+        "Houston"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Sauce Lean",
+        "The Sauce Factory",
+        "traffico di minori",
+        "Ringraziamento 2017",
+        "motel",
+        "Houston"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "19:30",
+      "end": "20:30",
+      "name": "Il servizio televisivo su The Sauce Factory come gang",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Un'inchiesta televisiva di Channel 2 documenta come le autorita federali e statali classifichino l'etichetta discografica The Sauce Factory non solo come un'impresa musicale, ma come una vera e propria gang criminale.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Channel 2 Investigates",
+        "Robert Arnold",
+        "The Sauce Factory",
+        "gang",
+        "Houston"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Channel 2 Investigates",
+        "Robert Arnold",
+        "The Sauce Factory",
+        "gang",
+        "Houston"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "23:47",
+      "end": "24:46",
+      "name": "La frecciatina di Drake in Walk It Like I Talk It",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Nel brano del 2018 Walk It Like I Talk It, Drake inserisce una rima criptica rivolta a Sauce Walka, prendendo in giro il contrasto tra la sua lussuosa villa a Houston e le case fatiscenti circostanti visibili su Google Maps.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Drake",
+        "Walk It Like I Talk It",
+        "dissing",
+        "The Mansion",
+        "Google Maps"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Drake",
+        "Walk It Like I Talk It",
+        "dissing",
+        "The Mansion",
+        "Google Maps"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "27:40",
+      "end": "28:34",
+      "name": "L'agguato mortale a Memphis e la morte di Sayso P",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Il 22 marzo 2025, fuori dal Westin Hotel nel centro di Memphis, un commando armato sceso da una Dodge Charger bianca apre il fuoco contro Sauce Walka e il rapper Sayso P, uccidendo quest'ultimo.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Memphis",
+        "Westin Hotel",
+        "22 marzo 2025",
+        "sparatoria",
+        "Sayso P",
+        "Dodge Charger"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Memphis",
+        "Westin Hotel",
+        "22 marzo 2025",
+        "sparatoria",
+        "Sayso P",
+        "Dodge Charger"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "31:07",
+      "end": "32:07",
+      "name": "Il sospettato dell'agguato trovato morto a Houston",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Quattro giorni dopo la sparatoria di Memphis, uno dei due principali sospettati, Jayden Dandridge, viene rinvenuto morto per colpi d'arma da fuoco in un centro commerciale abbandonato a Houston, citta natale di Sauce Walka.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Jayden Dandridge",
+        "Memphis",
+        "Greenspoint Mall",
+        "Houston",
+        "ritorsione"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Jayden Dandridge",
+        "Memphis",
+        "Greenspoint Mall",
+        "Houston",
+        "ritorsione"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "37:45",
+      "end": "38:31",
+      "name": "La confessione sulla manipolazione sentimentale delle donne",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "In una diretta recente, Sauce Walka definisce se stesso un truffatore emotivo, spiegando di aver persino tatuato il nome di una donna sul viso per fingere una relazione ed evitare di pagarle lo stipendio da assistente.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "manipolazione emotiva",
+        "truffa sentimentale",
+        "tatuaggio",
+        "assistente",
+        "sfruttamento economico"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "manipolazione emotiva",
+        "truffa sentimentale",
+        "tatuaggio",
+        "assistente",
+        "sfruttamento economico"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "38:39",
+      "end": "39:35",
+      "name": "La lite in diretta con la minaccia di arresto",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Durante una trasmissione dal vivo, una donna minaccia di chiamare la polizia e farlo arrestare per traffico sessuale, scatenando una reazione rabbiosa in cui Sauce Walka la sfida a procedere.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "livestream",
+        "lite",
+        "denuncia",
+        "polizia",
+        "traffico sessuale"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "livestream",
+        "lite",
+        "denuncia",
+        "polizia",
+        "traffico sessuale"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "40:27",
+      "end": "41:23",
+      "name": "La testimonianza dell'ex compagna a No Jumper su OnlyFans",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Intervistata da Adam22 su No Jumper, la madre del figlio di Sauce Walka racconta di averlo conosciuto a soli 18 anni e di essere stata spinta ad aprire OnlyFans, cedendogli il 100 per cento dei guadagni.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "No Jumper",
+        "Adam22",
+        "ex compagna",
+        "18 anni",
+        "OnlyFans",
+        "controllo finanziario"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "No Jumper",
+        "Adam22",
+        "ex compagna",
+        "18 anni",
+        "OnlyFans",
+        "controllo finanziario"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "43:21",
+      "end": "44:18",
+      "name": "Gli abusi fisici durante la disintossicazione dalla codeina",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "L'ex compagna descrive l'inizio delle violenze fisiche, raccontando di essere stata aggredita e strangolata contro un muro mentre lo assisteva durante una crisi d'astinenza da lean.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "violenza domestica",
+        "strangolamento",
+        "disintossicazione",
+        "lean",
+        "codeina"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "violenza domestica",
+        "strangolamento",
+        "disintossicazione",
+        "lean",
+        "codeina"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "48:40",
+      "end": "49:31",
+      "name": "L'audio trapelato con le minacce di morte a Drake",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "In una telefonata registrata e diffusa sui social dopo l'uscita di un brano di Drake, Sauce Walka minaccia violentemente la madre di suo figlio e giura di voler far sparare all'auto di Drake.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "audio trapelato",
+        "Instagram",
+        "minacce di morte",
+        "Drake",
+        "gelosia"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "audio trapelato",
+        "Instagram",
+        "minacce di morte",
+        "Drake",
+        "gelosia"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "50:34",
+      "end": "51:30",
+      "name": "I messaggi Facebook in cui ammette di fare il pimp",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Nel giugno 2026, Sauce Walka pubblica su Facebook screenshot di chat private in cui scrive esplicitamente di sfruttare una donna che gli ha consegnato 16.000 dollari, fornendo prove schiaccianti agli inquirenti.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Facebook",
+        "giugno 2026",
+        "ammissione",
+        "16.000 dollari",
+        "40.000 dollari",
+        "indagine federale"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Facebook",
+        "giugno 2026",
+        "ammissione",
+        "16.000 dollari",
+        "40.000 dollari",
+        "indagine federale"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "51:37",
+      "end": "52:33",
+      "name": "Il conto bancario quasi vuoto e il pignoramento dell'auto",
+      "category": "main",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "L'ex compagna pubblica online gli estratti conto di Sauce Walka che mostrano un saldo di appena 3.300 dollari sul conto corrente, insieme alle prove del pignoramento del suo veicolo.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "estratto conto",
+        "3.300 dollari",
+        "pignoramento",
+        "crisi finanziaria"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "estratto conto",
+        "3.300 dollari",
+        "pignoramento",
+        "crisi finanziaria"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "00:00",
+      "end": "00:14",
+      "name": "Hook: la foto con 50.000 like finita nell'indagine FBI",
+      "category": "hook",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Una foto virale su Instagram con 50.000 like diventa la prova numero uno dell'FBI contro Sauce Walka.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Instagram",
+        "50.000 like",
+        "contanti",
+        "affidavit FBI"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Instagram",
+        "50.000 like",
+        "contanti",
+        "affidavit FBI"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "02:07",
+      "end": "02:20",
+      "name": "Hook: la confessione diretta in streaming",
+      "category": "hook",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Sauce Walka confessa in diretta streaming di aver messo donne negli strip club per farsi comprare beni di lusso.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Kick",
+        "confessione",
+        "strip club",
+        "auto-incriminazione"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Kick",
+        "confessione",
+        "strip club",
+        "auto-incriminazione"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "04:08",
+      "end": "04:22",
+      "name": "Hook: la Maybach pagata dai giocatori NBA",
+      "category": "hook",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Mostrando le chiavi di una Maybach da 320.000 dollari, il rapper rivela chi ha realmente finanziato l'auto.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Maybach",
+        "320.000 dollari",
+        "giocatori NBA",
+        "ostentazione"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Maybach",
+        "320.000 dollari",
+        "giocatori NBA",
+        "ostentazione"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "14:50",
+      "end": "15:05",
+      "name": "Hook: la chiamata al 911 per farsi arrestare",
+      "category": "hook",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Una ragazza di 17 anni chiama la polizia da un motel supplicando gli agenti di fingere di arrestarla per salvarsi.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "17 anni",
+        "911",
+        "motel",
+        "traffico di minori",
+        "Ringraziamento"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "17 anni",
+        "911",
+        "motel",
+        "traffico di minori",
+        "Ringraziamento"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "28:05",
+      "end": "28:18",
+      "name": "Hook: l'agguato ripreso dalle telecamere a Memphis",
+      "category": "hook",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Le telecamere di sorveglianza riprendono l'istante esatto in cui un commando apre il fuoco contro Sauce Walka.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Memphis",
+        "sparatoria",
+        "telecamere",
+        "Dodge Charger"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Memphis",
+        "sparatoria",
+        "telecamere",
+        "Dodge Charger"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "38:10",
+      "end": "38:24",
+      "name": "Hook: perche si e tatuato il nome di una donna in faccia",
+      "category": "hook",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Sauce Walka svela il motivo cinico dietro il tatuaggio sul volto dedicato alla sua assistente.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "tatuaggio",
+        "truffa sentimentale",
+        "assistente"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "tatuaggio",
+        "truffa sentimentale",
+        "assistente"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "49:16",
+      "end": "49:30",
+      "name": "Hook: la minaccia di far sparare a Drake",
+      "category": "hook",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "In un audio registrato di nascosto, Sauce Walka perde il controllo e minaccia di far sparare all'auto di Drake.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "audio trapelato",
+        "minaccia",
+        "Drake"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "audio trapelato",
+        "minaccia",
+        "Drake"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "50:52",
+      "end": "51:06",
+      "name": "Hook: il post Facebook in cui si dichiara pimp",
+      "category": "hook",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Un post pubblico su Facebook scritto in stampatello inchioda Sauce Walka alle sue responsabilita.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Facebook",
+        "ammissione",
+        "pimp",
+        "16.000 dollari"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Facebook",
+        "ammissione",
+        "pimp",
+        "16.000 dollari"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "02:52",
+      "end": "03:04",
+      "name": "La filosofia utilitaristica sulle relazioni",
+      "category": "micro",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Afferma di non frequentare donne per divertimento, sostenendo che chiunque gli stia intorno debba avere uno scopo economico.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "scopo",
+        "transazione",
+        "cinismo"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "scopo",
+        "transazione",
+        "cinismo"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "05:37",
+      "end": "05:46",
+      "name": "Il contrasto tra la sua infanzia e quella dei coetanei",
+      "category": "micro",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Racconta che mentre le altre madri portavano i figli agli allenamenti di football, la sua lo portava nei negozi per adulti a comprare tacchi per il locale.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "infanzia",
+        "football",
+        "tacchi a spillo",
+        "trauma"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "infanzia",
+        "football",
+        "tacchi a spillo",
+        "trauma"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "25:15",
+      "end": "25:25",
+      "name": "La villa nel ghetto",
+      "category": "micro",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Rivendica con orgoglio il fatto di aver costruito una villa milionaria esattamente nel mezzo di un quartiere degradato.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "The Mansion",
+        "ghetto",
+        "Houston",
+        "Google Maps"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "The Mansion",
+        "ghetto",
+        "Houston",
+        "Google Maps"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "33:13",
+      "end": "33:20",
+      "name": "La reazione dopo l'agguato a Memphis",
+      "category": "micro",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Esulta per essere tornato vivo a Houston dopo la sparatoria di Memphis in cui e morto il suo amico.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Memphis",
+        "Houston",
+        "Sayso P",
+        "sopravvissuto"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "Memphis",
+        "Houston",
+        "Sayso P",
+        "sopravvissuto"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "38:56",
+      "end": "39:05",
+      "name": "La sfida alle forze dell'ordine in livestream",
+      "category": "micro",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "Urla contro la donna in diretta sfidandola a chiamare subito la polizia per farlo portare in prigione.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "livestream",
+        "arresto",
+        "polizia"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "livestream",
+        "arresto",
+        "polizia"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "45:16",
+      "end": "45:24",
+      "name": "La percezione di possesso secondo l'ex compagna",
+      "category": "micro",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "L'ex compagna dichiara che Sauce Walka la considera ancora una sua proprieta nonostante si siano lasciati durante la gravidanza.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "possesso",
+        "gravidanza",
+        "controllo psicologico"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "possesso",
+        "gravidanza",
+        "controllo psicologico"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    },
+    {
+      "start": "52:46",
+      "end": "52:58",
+      "name": "La realta finanziaria dietro l'ostentazione",
+      "category": "micro",
+      "source_title": "Sauce Walka Case Just Got Darker..",
+      "summary": "In un messaggio privato confessa di essere completamente al verde in attesa di ricevere 200.000 dollari da una donna mercoledi.",
+      "topics": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "al verde",
+        "200.000 dollari",
+        "dipendenza economica"
+      ],
+      "tags": [
+        "Sauce Walka",
+        "Albert Walker Mondane",
+        "Houston",
+        "traffico di esseri umani",
+        "al verde",
+        "200.000 dollari",
+        "dipendenza economica"
+      ],
+      "mentioned_people": [
+        "Sauce Walka",
+        "Drake",
+        "Bradford Cohen",
+        "Ray J",
+        "607Unc"
+      ]
+    }
+  ]
+}

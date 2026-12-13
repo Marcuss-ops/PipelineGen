@@ -1,13 +1,13 @@
 {
   "version": 3,
   "preset": "custom",
-  "correlation_id": "maria-de-filippi-canary-r2-20261213",
+  "correlation_id": "maria-de-filippi-canary-cold-20261213",
   "force_refresh": true,
   "final_job": false,
   "items": [
     {
-      "id": "maria-de-filippi-canary-r2-20261213",
-      "project": "semantic-image-canary-r2-20261213",
+      "id": "maria-de-filippi-canary-cold-20261213",
+      "project": "semantic-image-canary-cold-20261213",
       "title": "Maria De Filippi: una carriera televisiva",
       "language": "it",
       "model": "gemma4:e4b",
@@ -118,7 +118,8 @@
           "candidate_limit": 24,
           "max_images_per_scene": 2
         },
-        "include_trace": true
+        "include_trace": true,
+        "force_refresh_assets": true
       }
     }
   ]

@@ -1,0 +1,432 @@
+{
+  "url": "https://www.youtube.com/watch?v=Z18GZtnnINM",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:05",
+      "end": "00:49",
+      "name": "Quattro album nella Top 10 di Apple Music e i dischi d'oro",
+      "category": "main",
+      "source_title": "Fredo Bang: I Handle My Own Business, Boosie Needs a Manager (Part 5)",
+      "source_channel": "djvlad",
+      "summary": "DJ Vlad elenca i quattro progetti di Fredo Bang entrati nella Top 10 di Apple Music, mentre il rapper rivendica i suoi recenti dischi d'oro lanciando una frecciata a Boosie.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Eight Legged Gorilla",
+        "The Big Bang",
+        "Creature Music",
+        "Laugh Now Cry Later",
+        "Apple Music",
+        "Baseball",
+        "Say Please remix"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Eight Legged Gorilla",
+        "The Big Bang",
+        "Creature Music",
+        "Laugh Now Cry Later",
+        "Apple Music",
+        "Baseball",
+        "Say Please remix"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    },
+    {
+      "start": "00:50",
+      "end": "02:20",
+      "name": "L'uscita anticipata da Def Jam prima della fusione e l'accordo con EMPIRE",
+      "category": "main",
+      "source_title": "Fredo Bang: I Handle My Own Business, Boosie Needs a Manager (Part 5)",
+      "source_channel": "djvlad",
+      "summary": "Fredo Bang spiega di aver chiesto e ottenuto la rescissione da Def Jam avendo intuito in anticipo i rischi della fusione societaria, passando poi a collaborare con EMPIRE.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Def Jam",
+        "fusione",
+        "Tunji Balogun",
+        "EMPIRE",
+        "Ghazi",
+        "major",
+        "artista indipendente"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Def Jam",
+        "fusione",
+        "Tunji Balogun",
+        "EMPIRE",
+        "Ghazi",
+        "major",
+        "artista indipendente"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    },
+    {
+      "start": "02:22",
+      "end": "04:03",
+      "name": "Perche Fredo Bang non ha mai avuto un manager tradizionale",
+      "category": "main",
+      "source_title": "Fredo Bang: I Handle My Own Business, Boosie Needs a Manager (Part 5)",
+      "source_channel": "djvlad",
+      "summary": "Il rapper spiega di gestire personalmente viaggi, contratti e concerti con l'aiuto di un assistente, dichiarando di essere disposto ad assumere un manager solo se capace di portargli grandi sponsorizzazioni aziendali senza intaccare i guadagni gia generati.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "management",
+        "sponsorizzazioni",
+        "Walmart",
+        "booking",
+        "profitti"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "management",
+        "sponsorizzazioni",
+        "Walmart",
+        "booking",
+        "profitti"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    },
+    {
+      "start": "04:04",
+      "end": "05:40",
+      "name": "Il confronto con Boosie Badazz e il bisogno di un filtro",
+      "category": "main",
+      "source_title": "Fredo Bang: I Handle My Own Business, Boosie Needs a Manager (Part 5)",
+      "source_channel": "djvlad",
+      "summary": "DJ Vlad racconta le difficolta nel contattare direttamente Boosie Badazz, contrapponendo la sua disorganizzazione alla puntualita e alla gestione diretta degli affari di Fredo Bang.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Boosie Badazz",
+        "professionalita",
+        "interviste",
+        "booking"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Boosie Badazz",
+        "professionalita",
+        "interviste",
+        "booking"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    },
+    {
+      "start": "00:34",
+      "end": "00:48",
+      "name": "Hook: Baseball e Say Please diventano dischi d'oro",
+      "category": "hook",
+      "source_title": "Fredo Bang: I Handle My Own Business, Boosie Needs a Manager (Part 5)",
+      "source_channel": "djvlad",
+      "summary": "Baseball sta per diventare disco d'oro e anche il remix di Say Please e oro: lo dico perche so che Boosie quest'anno non ha preso nessuna targa.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Baseball",
+        "Say Please",
+        "disco d'oro",
+        "Boosie"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Baseball",
+        "Say Please",
+        "disco d'oro",
+        "Boosie"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ],
+      "hook": "Baseball sta per diventare disco d'oro e anche il remix di Say Please e oro: lo dico perche so che Boosie quest'anno non ha preso nessuna targa."
+    },
+    {
+      "start": "01:22",
+      "end": "01:36",
+      "name": "Hook: La fusione di Def Jam vista in anticipo",
+      "category": "hook",
+      "source_title": "Fredo Bang: I Handle My Own Business, Boosie Needs a Manager (Part 5)",
+      "source_channel": "djvlad",
+      "summary": "Ho visto arrivare la fusione di Def Jam e ho capito subito che sarebbe finita male: quando una major finisce sotto un'altra, scoppiano conflitti d'interesse.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Def Jam",
+        "fusione",
+        "major",
+        "conflitto d'interesse"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Def Jam",
+        "fusione",
+        "major",
+        "conflitto d'interesse"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ],
+      "hook": "Ho visto arrivare la fusione di Def Jam e ho capito subito che sarebbe finita male: quando una major finisce sotto un'altra, scoppiano conflitti d'interesse."
+    },
+    {
+      "start": "03:52",
+      "end": "04:03",
+      "name": "Hook: Devi mangiare cio che cacci",
+      "category": "hook",
+      "source_title": "Fredo Bang: I Handle My Own Business, Boosie Needs a Manager (Part 5)",
+      "source_channel": "djvlad",
+      "summary": "Devi mangiare cio che cacci: non faccio entrare nessuno nel team solo per fargli prendere una fetta di cio che ho gia costruito da solo.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "manager",
+        "team",
+        "profitti"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "manager",
+        "team",
+        "profitti"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ],
+      "hook": "Devi mangiare cio che cacci: non faccio entrare nessuno nel team solo per fargli prendere una fetta di cio che ho gia costruito da solo."
+    },
+    {
+      "start": "01:55",
+      "end": "02:06",
+      "name": "Un artista redditizio che spende poco",
+      "category": "micro",
+      "source_title": "Fredo Bang: I Handle My Own Business, Boosie Needs a Manager (Part 5)",
+      "source_channel": "djvlad",
+      "summary": "Mi ha lasciato andare, cosa che nessun altro avrebbe fatto: sono un artista molto redditizio e spendo pochissimo per generare profitti.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Def Jam",
+        "profitti",
+        "costi"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "Def Jam",
+        "profitti",
+        "costi"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    },
+    {
+      "start": "02:39",
+      "end": "02:52",
+      "name": "I manager vogliono subito la percentuale",
+      "category": "micro",
+      "source_title": "Fredo Bang: I Handle My Own Business, Boosie Needs a Manager (Part 5)",
+      "source_channel": "djvlad",
+      "summary": "Molti manager vogliono subito la percentuale su tutto cio che trovano; a me serve qualcuno che mi porti sponsorizzazioni che non ho ancora.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "manager",
+        "percentuale",
+        "sponsorizzazioni"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "manager",
+        "percentuale",
+        "sponsorizzazioni"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    },
+    {
+      "start": "05:22",
+      "end": "05:34",
+      "name": "Chi sa gestire la propria vita non ha bisogno di un manager",
+      "category": "micro",
+      "source_title": "Fredo Bang: I Handle My Own Business, Boosie Needs a Manager (Part 5)",
+      "source_channel": "djvlad",
+      "summary": "Quando scrivo a te mi rispondi subito e organizziamo tutto senza storie: c'e chi sa gestire la propria vita e chi ha bisogno di un manager.",
+      "topics": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "manager",
+        "organizzazione",
+        "Boosie"
+      ],
+      "tags": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "djvlad",
+        "YNW Melly",
+        "Boosie Badazz",
+        "manager",
+        "organizzazione",
+        "Boosie"
+      ],
+      "speakers": [
+        "Fredo Bang",
+        "DJ Vlad"
+      ],
+      "mentioned_people": [
+        "Fredo Bang",
+        "DJ Vlad",
+        "YNW Melly",
+        "Boosie Badazz"
+      ]
+    }
+  ]
+}
