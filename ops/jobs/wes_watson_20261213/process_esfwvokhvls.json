@@ -1,0 +1,363 @@
+{
+  "url": "https://www.youtube.com/watch?v=EsfwvoKhVls",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1Ox8UA8yveAtXOaZLd89zASQGRsJ9264a",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "04:20",
+      "end": "08:37",
+      "name": "Registrazioni trapelate delle call di coaching: insulti e cancellazioni",
+      "category": "news_clip",
+      "source_title": "I Investigated How Wes Watson REALLY Made His MILLIONS & I Can't Believe What I Found...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo mostra registrazioni inedite delle call private di coaching in cui Watson insulta pesantemente i clienti paganti (tra cui un uomo di 48 anni) e li espelle dal programma.",
+      "topics": [
+        "Jon Bravo mostra registrazioni inedite delle call private di coaching in cui Watson insulta pesantemente i clienti paganti (tra cui un uomo di 48 anni) e li espelle dal programma."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo mostra registrazioni inedite delle call private di coaching in cui Watson insulta pesantemente i clienti paganti (tra cui un uomo di 48 anni) e li espelle dal programma.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Registrazioni trapelate delle call di coaching: insulti e cancellazioni",
+          "summary": "Jon Bravo mostra registrazioni inedite delle call private di coaching in cui Watson insulta pesantemente i clienti paganti (tra cui un uomo di 48 anni) e li espelle dal programma.",
+          "description": "Jon Bravo mostra registrazioni inedite delle call private di coaching in cui Watson insulta pesantemente i clienti paganti (tra cui un uomo di 48 anni) e li espelle dal programma."
+        }
+      ]
+    },
+    {
+      "start": "08:45",
+      "end": "11:57",
+      "name": "Il sistema degli abbonamenti da 47 dollari e i rinnovi forzati",
+      "category": "news_clip",
+      "source_title": "I Investigated How Wes Watson REALLY Made His MILLIONS & I Can't Believe What I Found...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Analizzando le testimonianze di ex collaboratori e clienti, emerge come gran parte degli incassi derivasse da abbonamenti ricorrenti mai disdetti su richiesta degli utenti e addebitati per mesi.",
+      "topics": [
+        "Analizzando le testimonianze di ex collaboratori e clienti, emerge come gran parte degli incassi derivasse da abbonamenti ricorrenti mai disdetti su richiesta degli utenti e addebitati per mesi."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Analizzando le testimonianze di ex collaboratori e clienti, emerge come gran parte degli incassi derivasse da abbonamenti ricorrenti mai disdetti su richiesta degli utenti e addebitati per mesi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il sistema degli abbonamenti da 47 dollari e i rinnovi forzati",
+          "summary": "Analizzando le testimonianze di ex collaboratori e clienti, emerge come gran parte degli incassi derivasse da abbonamenti ricorrenti mai disdetti su richiesta degli utenti e addebitati per mesi.",
+          "description": "Analizzando le testimonianze di ex collaboratori e clienti, emerge come gran parte degli incassi derivasse da abbonamenti ricorrenti mai disdetti su richiesta degli utenti e addebitati per mesi."
+        }
+      ]
+    },
+    {
+      "start": "12:00",
+      "end": "14:43",
+      "name": "Gli addebiti su vecchie carte e la modifica dei descrittori bancari",
+      "category": "news_clip",
+      "source_title": "I Investigated How Wes Watson REALLY Made His MILLIONS & I Can't Believe What I Found...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Fonti interne sostengono che Watson abbia addebitato somme su carte di ex clienti mascherando il nome dell'esercente come Macy's, Costco o Walmart per evitare contestazioni e raccogliere contanti.",
+      "topics": [
+        "Fonti interne sostengono che Watson abbia addebitato somme su carte di ex clienti mascherando il nome dell'esercente come Macy's, Costco o Walmart per evitare contestazioni e raccogliere contanti."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Fonti interne sostengono che Watson abbia addebitato somme su carte di ex clienti mascherando il nome dell'esercente come Macy's, Costco o Walmart per evitare contestazioni e raccogliere contanti.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Gli addebiti su vecchie carte e la modifica dei descrittori bancari",
+          "summary": "Fonti interne sostengono che Watson abbia addebitato somme su carte di ex clienti mascherando il nome dell'esercente come Macy's, Costco o Walmart per evitare contestazioni e raccogliere contanti.",
+          "description": "Fonti interne sostengono che Watson abbia addebitato somme su carte di ex clienti mascherando il nome dell'esercente come Macy's, Costco o Walmart per evitare contestazioni e raccogliere contanti."
+        }
+      ]
+    },
+    {
+      "start": "00:00",
+      "end": "00:14",
+      "name": "Hook: indaghero su come hai fatto i soldi",
+      "category": "news_hook",
+      "source_title": "I Investigated How Wes Watson REALLY Made His MILLIONS & I Can't Believe What I Found...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Gli avevo detto: se non la smetti di darmi fastidio, indaghero su come hai fatto davvero tutti quei soldi. Non si e fermato, e cio che ho scoperto non gli piacera.",
+      "topics": [
+        "Gli avevo detto: se non la smetti di darmi fastidio, indaghero su come hai fatto davvero tutti quei soldi. Non si e fermato, e cio che ho scoperto non gli piacera."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Gli avevo detto: se non la smetti di darmi fastidio, indaghero su come hai fatto davvero tutti quei soldi. Non si e fermato, e cio che ho scoperto non gli piacera.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: indaghero su come hai fatto i soldi",
+          "summary": "Gli avevo detto: se non la smetti di darmi fastidio, indaghero su come hai fatto davvero tutti quei soldi. Non si e fermato, e cio che ho scoperto non gli piacera.",
+          "description": "Gli avevo detto: se non la smetti di darmi fastidio, indaghero su come hai fatto davvero tutti quei soldi. Non si e fermato, e cio che ho scoperto non gli piacera."
+        }
+      ]
+    },
+    {
+      "start": "07:08",
+      "end": "07:22",
+      "name": "Hook: hai 48 anni, levati dai piedi",
+      "category": "news_hook",
+      "source_title": "I Investigated How Wes Watson REALLY Made His MILLIONS & I Can't Believe What I Found...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Wes Watson in call a un cliente: hai 48 anni, risolvitelo da solo o levati dai piedi dal mio programma!",
+      "topics": [
+        "Wes Watson in call a un cliente: hai 48 anni, risolvitelo da solo o levati dai piedi dal mio programma!"
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Wes Watson in call a un cliente: hai 48 anni, risolvitelo da solo o levati dai piedi dal mio programma!",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: hai 48 anni, levati dai piedi",
+          "summary": "Wes Watson in call a un cliente: hai 48 anni, risolvitelo da solo o levati dai piedi dal mio programma!",
+          "description": "Wes Watson in call a un cliente: hai 48 anni, risolvitelo da solo o levati dai piedi dal mio programma!"
+        }
+      ]
+    },
+    {
+      "start": "11:15",
+      "end": "11:29",
+      "name": "Hook: 1.500 dollari di rinnovi forzati",
+      "category": "news_hook",
+      "source_title": "I Investigated How Wes Watson REALLY Made His MILLIONS & I Can't Believe What I Found...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Testimonianza di un cliente: ero sul piano trimestrale ma continuava a rinnovarlo senza permesso, mi ha spillato 1.500 dollari in totale.",
+      "topics": [
+        "Testimonianza di un cliente: ero sul piano trimestrale ma continuava a rinnovarlo senza permesso, mi ha spillato 1.500 dollari in totale."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Testimonianza di un cliente: ero sul piano trimestrale ma continuava a rinnovarlo senza permesso, mi ha spillato 1.500 dollari in totale.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: 1.500 dollari di rinnovi forzati",
+          "summary": "Testimonianza di un cliente: ero sul piano trimestrale ma continuava a rinnovarlo senza permesso, mi ha spillato 1.500 dollari in totale.",
+          "description": "Testimonianza di un cliente: ero sul piano trimestrale ma continuava a rinnovarlo senza permesso, mi ha spillato 1.500 dollari in totale."
+        }
+      ]
+    },
+    {
+      "start": "13:02",
+      "end": "13:17",
+      "name": "Hook: addebiti mascherati da Macy's e Walmart",
+      "category": "news_hook",
+      "source_title": "I Investigated How Wes Watson REALLY Made His MILLIONS & I Can't Believe What I Found...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Nel campo descrittore del pagamento, invece di far uscire Wes Watson Fit, lo modificava facendolo apparire come Macy's, Costco o Walmart.",
+      "topics": [
+        "Nel campo descrittore del pagamento, invece di far uscire Wes Watson Fit, lo modificava facendolo apparire come Macy's, Costco o Walmart."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Nel campo descrittore del pagamento, invece di far uscire Wes Watson Fit, lo modificava facendolo apparire come Macy's, Costco o Walmart.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: addebiti mascherati da Macy's e Walmart",
+          "summary": "Nel campo descrittore del pagamento, invece di far uscire Wes Watson Fit, lo modificava facendolo apparire come Macy's, Costco o Walmart.",
+          "description": "Nel campo descrittore del pagamento, invece di far uscire Wes Watson Fit, lo modificava facendolo apparire come Macy's, Costco o Walmart."
+        }
+      ]
+    },
+    {
+      "start": "06:04",
+      "end": "06:16",
+      "name": "Micro: Ci hai messo tutto questo tempo per dire che vuoi fare soldi",
+      "category": "news_micro",
+      "source_title": "I Investigated How Wes Watson REALLY Made His MILLIONS & I Can't Believe What I Found...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Ci hai messo tutto questo tempo per dire che vuoi fare soldi online? La prossima volta dillo subito, idiota.",
+      "topics": [
+        "Ci hai messo tutto questo tempo per dire che vuoi fare soldi online? La prossima volta dillo subito, idiota."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Ci hai messo tutto questo tempo per dire che vuoi fare soldi online? La prossima volta dillo subito, idiota.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Ci hai messo tutto questo tempo per dire che vuoi fare soldi",
+          "summary": "Ci hai messo tutto questo tempo per dire che vuoi fare soldi online? La prossima volta dillo subito, idiota.",
+          "description": "Ci hai messo tutto questo tempo per dire che vuoi fare soldi online? La prossima volta dillo subito, idiota."
+        }
+      ]
+    },
+    {
+      "start": "09:57",
+      "end": "10:11",
+      "name": "Micro: Il motivo per cui i numeri dei suoi iscritti erano cosi alti",
+      "category": "news_micro",
+      "source_title": "I Investigated How Wes Watson REALLY Made His MILLIONS & I Can't Believe What I Found...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Il motivo per cui i numeri dei suoi iscritti erano cosi alti e che tantissime persone non si accorgevano di continuare a essere addebitate.",
+      "topics": [
+        "Il motivo per cui i numeri dei suoi iscritti erano cosi alti e che tantissime persone non si accorgevano di continuare a essere addebitate."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Il motivo per cui i numeri dei suoi iscritti erano cosi alti e che tantissime persone non si accorgevano di continuare a essere addebitate.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Il motivo per cui i numeri dei suoi iscritti erano cosi alti",
+          "summary": "Il motivo per cui i numeri dei suoi iscritti erano cosi alti e che tantissime persone non si accorgevano di continuare a essere addebitate.",
+          "description": "Il motivo per cui i numeri dei suoi iscritti erano cosi alti e che tantissime persone non si accorgevano di continuare a essere addebitate."
+        }
+      ]
+    },
+    {
+      "start": "14:22",
+      "end": "14:38",
+      "name": "Micro: Voleva prelevare e spendere piu contanti possibili perche sa",
+      "category": "news_micro",
+      "source_title": "I Investigated How Wes Watson REALLY Made His MILLIONS & I Can't Believe What I Found...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Voleva prelevare e spendere piu contanti possibili perche sapeva che tra l'ex e le cause in corso stavano arrivando tutti a prendergli i soldi.",
+      "topics": [
+        "Voleva prelevare e spendere piu contanti possibili perche sapeva che tra l'ex e le cause in corso stavano arrivando tutti a prendergli i soldi."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Voleva prelevare e spendere piu contanti possibili perche sapeva che tra l'ex e le cause in corso stavano arrivando tutti a prendergli i soldi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Voleva prelevare e spendere piu contanti possibili perche sa",
+          "summary": "Voleva prelevare e spendere piu contanti possibili perche sapeva che tra l'ex e le cause in corso stavano arrivando tutti a prendergli i soldi.",
+          "description": "Voleva prelevare e spendere piu contanti possibili perche sapeva che tra l'ex e le cause in corso stavano arrivando tutti a prendergli i soldi."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,457 @@
+{
+  "url": "https://www.youtube.com/watch?v=QXHG2Zmctcg",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1UU_1Zh2C5TJT5-scqBQWp2Xf3uOkfOME",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:43",
+      "end": "02:05",
+      "name": "Il comunicato di Hila Klein: la scoperta della relazione durata oltre 6 mesi",
+      "category": "news_clip",
+      "source_title": "H3 Cheating Situation",
+      "source_channel": "penguinz0",
+      "summary": "MoistCr1TiKaL legge la dichiarazione ufficiale con cui Hila Klein annuncia la fine del matrimonio ventennale dopo aver scoperto che il marito Ethan ha portato avanti una relazione extraconiugale per oltre sei mesi.",
+      "topics": [
+        "MoistCr1TiKaL legge la dichiarazione ufficiale con cui Hila Klein annuncia la fine del matrimonio ventennale dopo aver scoperto che il marito Ethan ha portato avanti una relazione extraconiugale per oltre sei mesi."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "hook": "MoistCr1TiKaL legge la dichiarazione ufficiale con cui Hila Klein annuncia la fine del matrimonio ventennale dopo aver scoperto che il marito Ethan ha portato avanti una relazione extraconiugale per oltre sei mesi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il comunicato di Hila Klein: la scoperta della relazione durata oltre 6 mesi",
+          "summary": "MoistCr1TiKaL legge la dichiarazione ufficiale con cui Hila Klein annuncia la fine del matrimonio ventennale dopo aver scoperto che il marito Ethan ha portato avanti una relazione extraconiugale per oltre sei mesi.",
+          "description": "MoistCr1TiKaL legge la dichiarazione ufficiale con cui Hila Klein annuncia la fine del matrimonio ventennale dopo aver scoperto che il marito Ethan ha portato avanti una relazione extraconiugale per oltre sei mesi."
+        }
+      ]
+    },
+    {
+      "start": "02:47",
+      "end": "04:33",
+      "name": "L'ipocrisia di Ethan Klein: vecchie clip contro i traditori e le relazioni coi dipendenti",
+      "category": "news_clip",
+      "source_title": "H3 Cheating Situation",
+      "source_channel": "penguinz0",
+      "summary": "Vengono riproposti spezzoni d'archivio in cui lo stesso Ethan Klein condannava duramente gli uomini sposati con figli che tradiscono le mogli e definiva doppiamente immorale avere relazioni con una propria dipendente.",
+      "topics": [
+        "Vengono riproposti spezzoni d'archivio in cui lo stesso Ethan Klein condannava duramente gli uomini sposati con figli che tradiscono le mogli e definiva doppiamente immorale avere relazioni con una propria dipendente."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "hook": "Vengono riproposti spezzoni d'archivio in cui lo stesso Ethan Klein condannava duramente gli uomini sposati con figli che tradiscono le mogli e definiva doppiamente immorale avere relazioni con una propria dipendente.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "L'ipocrisia di Ethan Klein: vecchie clip contro i traditori e le relazioni coi dipendenti",
+          "summary": "Vengono riproposti spezzoni d'archivio in cui lo stesso Ethan Klein condannava duramente gli uomini sposati con figli che tradiscono le mogli e definiva doppiamente immorale avere relazioni con una propria dipendente.",
+          "description": "Vengono riproposti spezzoni d'archivio in cui lo stesso Ethan Klein condannava duramente gli uomini sposati con figli che tradiscono le mogli e definiva doppiamente immorale avere relazioni con una propria dipendente."
+        }
+      ]
+    },
+    {
+      "start": "05:34",
+      "end": "06:45",
+      "name": "La risposta di Ethan: richiesta di privacy e rinuncia alle quote di H3 e Teddy Fresh",
+      "category": "news_clip",
+      "source_title": "H3 Cheating Situation",
+      "source_channel": "penguinz0",
+      "summary": "Ethan Klein pubblica due comunicati in cui chiede di rispettare la privacy della famiglia e annuncia di voler cedere tutte le sue quote e partecipazioni finanziarie nel podcast, in Teddy Fresh e Teddy Glow a favore di Hila e della crew.",
+      "topics": [
+        "Ethan Klein pubblica due comunicati in cui chiede di rispettare la privacy della famiglia e annuncia di voler cedere tutte le sue quote e partecipazioni finanziarie nel podcast, in Teddy Fresh e Teddy Glow a favore di Hila e della crew."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "hook": "Ethan Klein pubblica due comunicati in cui chiede di rispettare la privacy della famiglia e annuncia di voler cedere tutte le sue quote e partecipazioni finanziarie nel podcast, in Teddy Fresh e Teddy Glow a favore di Hila e della crew.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La risposta di Ethan: richiesta di privacy e rinuncia alle quote di H3 e Teddy Fresh",
+          "summary": "Ethan Klein pubblica due comunicati in cui chiede di rispettare la privacy della famiglia e annuncia di voler cedere tutte le sue quote e partecipazioni finanziarie nel podcast, in Teddy Fresh e Teddy Glow a favore di Hila e della crew.",
+          "description": "Ethan Klein pubblica due comunicati in cui chiede di rispettare la privacy della famiglia e annuncia di voler cedere tutte le sue quote e partecipazioni finanziarie nel podcast, in Teddy Fresh e Teddy Glow a favore di Hila e della crew."
+        }
+      ]
+    },
+    {
+      "start": "08:35",
+      "end": "09:15",
+      "name": "L'ammutinamento della crew e la sospensione a tempo indeterminato dell'H3 Podcast",
+      "category": "news_clip",
+      "source_title": "H3 Cheating Situation",
+      "source_channel": "penguinz0",
+      "summary": "I membri dello staff dell'H3 Podcast prendono ufficialmente le distanze da Ethan Klein rifiutandosi di continuare a lavorare con lui, decretando la sospensione a tempo indeterminato dello show.",
+      "topics": [
+        "I membri dello staff dell'H3 Podcast prendono ufficialmente le distanze da Ethan Klein rifiutandosi di continuare a lavorare con lui, decretando la sospensione a tempo indeterminato dello show."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "hook": "I membri dello staff dell'H3 Podcast prendono ufficialmente le distanze da Ethan Klein rifiutandosi di continuare a lavorare con lui, decretando la sospensione a tempo indeterminato dello show.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "L'ammutinamento della crew e la sospensione a tempo indeterminato dell'H3 Podcast",
+          "summary": "I membri dello staff dell'H3 Podcast prendono ufficialmente le distanze da Ethan Klein rifiutandosi di continuare a lavorare con lui, decretando la sospensione a tempo indeterminato dello show.",
+          "description": "I membri dello staff dell'H3 Podcast prendono ufficialmente le distanze da Ethan Klein rifiutandosi di continuare a lavorare con lui, decretando la sospensione a tempo indeterminato dello show."
+        }
+      ]
+    },
+    {
+      "start": "00:47",
+      "end": "01:01",
+      "name": "Hook: incubo di Hila Klein",
+      "category": "news_hook",
+      "source_title": "H3 Cheating Situation",
+      "source_channel": "penguinz0",
+      "summary": "Dal comunicato di Hila Klein: sto vivendo un incubo da cui non riesco a svegliarmi, mio marito ha una relazione e mi ha mentito per mesi.",
+      "topics": [
+        "Dal comunicato di Hila Klein: sto vivendo un incubo da cui non riesco a svegliarmi, mio marito ha una relazione e mi ha mentito per mesi."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "hook": "Dal comunicato di Hila Klein: sto vivendo un incubo da cui non riesco a svegliarmi, mio marito ha una relazione e mi ha mentito per mesi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: incubo di Hila Klein",
+          "summary": "Dal comunicato di Hila Klein: sto vivendo un incubo da cui non riesco a svegliarmi, mio marito ha una relazione e mi ha mentito per mesi.",
+          "description": "Dal comunicato di Hila Klein: sto vivendo un incubo da cui non riesco a svegliarmi, mio marito ha una relazione e mi ha mentito per mesi."
+        }
+      ]
+    },
+    {
+      "start": "01:19",
+      "end": "01:33",
+      "name": "Hook: da bacio a sei mesi",
+      "category": "news_hook",
+      "source_title": "H3 Cheating Situation",
+      "source_channel": "penguinz0",
+      "summary": "Prima era 'solo un bacio', poi un 'tradimento emotivo', finche ha ammesso una relazione durata oltre sei mesi: vent'anni di fiducia svaniti in una notte.",
+      "topics": [
+        "Prima era 'solo un bacio', poi un 'tradimento emotivo', finche ha ammesso una relazione durata oltre sei mesi: vent'anni di fiducia svaniti in una notte."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "hook": "Prima era 'solo un bacio', poi un 'tradimento emotivo', finche ha ammesso una relazione durata oltre sei mesi: vent'anni di fiducia svaniti in una notte.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: da bacio a sei mesi",
+          "summary": "Prima era 'solo un bacio', poi un 'tradimento emotivo', finche ha ammesso una relazione durata oltre sei mesi: vent'anni di fiducia svaniti in una notte.",
+          "description": "Prima era 'solo un bacio', poi un 'tradimento emotivo', finche ha ammesso una relazione durata oltre sei mesi: vent'anni di fiducia svaniti in una notte."
+        }
+      ]
+    },
+    {
+      "start": "04:17",
+      "end": "04:30",
+      "name": "Hook: doppio colpo basso etico",
+      "category": "news_hook",
+      "source_title": "H3 Cheating Situation",
+      "source_channel": "penguinz0",
+      "summary": "Ethan Klein in una vecchia clip: la persona con cui ha tradito la moglie era una sua dipendente, e un doppio colpo basso etico, chi fa cose del genere?",
+      "topics": [
+        "Ethan Klein in una vecchia clip: la persona con cui ha tradito la moglie era una sua dipendente, e un doppio colpo basso etico, chi fa cose del genere?"
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "hook": "Ethan Klein in una vecchia clip: la persona con cui ha tradito la moglie era una sua dipendente, e un doppio colpo basso etico, chi fa cose del genere?",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: doppio colpo basso etico",
+          "summary": "Ethan Klein in una vecchia clip: la persona con cui ha tradito la moglie era una sua dipendente, e un doppio colpo basso etico, chi fa cose del genere?",
+          "description": "Ethan Klein in una vecchia clip: la persona con cui ha tradito la moglie era una sua dipendente, e un doppio colpo basso etico, chi fa cose del genere?"
+        }
+      ]
+    },
+    {
+      "start": "06:01",
+      "end": "06:15",
+      "name": "Hook: rimuovo le mie quote",
+      "category": "news_hook",
+      "source_title": "H3 Cheating Situation",
+      "source_channel": "penguinz0",
+      "summary": "Sto lavorando con Hila per rimuovere con urgenza ogni mia proprieta e quota finanziaria dal podcast, da Teddy Fresh e Teddy Glow.",
+      "topics": [
+        "Sto lavorando con Hila per rimuovere con urgenza ogni mia proprieta e quota finanziaria dal podcast, da Teddy Fresh e Teddy Glow."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "hook": "Sto lavorando con Hila per rimuovere con urgenza ogni mia proprieta e quota finanziaria dal podcast, da Teddy Fresh e Teddy Glow.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: rimuovo le mie quote",
+          "summary": "Sto lavorando con Hila per rimuovere con urgenza ogni mia proprieta e quota finanziaria dal podcast, da Teddy Fresh e Teddy Glow.",
+          "description": "Sto lavorando con Hila per rimuovere con urgenza ogni mia proprieta e quota finanziaria dal podcast, da Teddy Fresh e Teddy Glow."
+        }
+      ]
+    },
+    {
+      "start": "02:49",
+      "end": "03:05",
+      "name": "Micro: Ethan Klein in passato: odio gli uomini che fanno affrontare",
+      "category": "news_micro",
+      "source_title": "H3 Cheating Situation",
+      "source_channel": "penguinz0",
+      "summary": "Ethan Klein in passato: odio gli uomini che fanno affrontare il parto alle proprie mogli per avere due splendidi figli e poi vanno a tradirle.",
+      "topics": [
+        "Ethan Klein in passato: odio gli uomini che fanno affrontare il parto alle proprie mogli per avere due splendidi figli e poi vanno a tradirle."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "hook": "Ethan Klein in passato: odio gli uomini che fanno affrontare il parto alle proprie mogli per avere due splendidi figli e poi vanno a tradirle.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Ethan Klein in passato: odio gli uomini che fanno affrontare",
+          "summary": "Ethan Klein in passato: odio gli uomini che fanno affrontare il parto alle proprie mogli per avere due splendidi figli e poi vanno a tradirle.",
+          "description": "Ethan Klein in passato: odio gli uomini che fanno affrontare il parto alle proprie mogli per avere due splendidi figli e poi vanno a tradirle."
+        }
+      ]
+    },
+    {
+      "start": "03:47",
+      "end": "03:58",
+      "name": "Micro: Non fidatevi mai di chi ostenta una relazione perfetta: divo",
+      "category": "news_micro",
+      "source_title": "H3 Cheating Situation",
+      "source_channel": "penguinz0",
+      "summary": "Non fidatevi mai di chi ostenta una relazione perfetta: divorzieranno di sicuro, uno dei due sta gia andando con qualcun altro.",
+      "topics": [
+        "Non fidatevi mai di chi ostenta una relazione perfetta: divorzieranno di sicuro, uno dei due sta gia andando con qualcun altro."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "hook": "Non fidatevi mai di chi ostenta una relazione perfetta: divorzieranno di sicuro, uno dei due sta gia andando con qualcun altro.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Non fidatevi mai di chi ostenta una relazione perfetta: divo",
+          "summary": "Non fidatevi mai di chi ostenta una relazione perfetta: divorzieranno di sicuro, uno dei due sta gia andando con qualcun altro.",
+          "description": "Non fidatevi mai di chi ostenta una relazione perfetta: divorzieranno di sicuro, uno dei due sta gia andando con qualcun altro."
+        }
+      ]
+    },
+    {
+      "start": "08:06",
+      "end": "08:20",
+      "name": "Micro: Avere una relazione per sei mesi non e un errore impulsivo:",
+      "category": "news_micro",
+      "source_title": "H3 Cheating Situation",
+      "source_channel": "penguinz0",
+      "summary": "Avere una relazione per sei mesi non e un errore impulsivo: e un tradimento ripetuto e sistematico di un legame lungo vent'anni.",
+      "topics": [
+        "Avere una relazione per sei mesi non e un errore impulsivo: e un tradimento ripetuto e sistematico di un legame lungo vent'anni."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "hook": "Avere una relazione per sei mesi non e un errore impulsivo: e un tradimento ripetuto e sistematico di un legame lungo vent'anni.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Avere una relazione per sei mesi non e un errore impulsivo:",
+          "summary": "Avere una relazione per sei mesi non e un errore impulsivo: e un tradimento ripetuto e sistematico di un legame lungo vent'anni.",
+          "description": "Avere una relazione per sei mesi non e un errore impulsivo: e un tradimento ripetuto e sistematico di un legame lungo vent'anni."
+        }
+      ]
+    },
+    {
+      "start": "08:40",
+      "end": "08:54",
+      "name": "Micro: I dipendenti dell'H3 Podcast hanno dichiarato che non lo sos",
+      "category": "news_micro",
+      "source_title": "H3 Cheating Situation",
+      "source_channel": "penguinz0",
+      "summary": "I dipendenti dell'H3 Podcast hanno dichiarato che non lo sosterranno, non lavoreranno piu con lui e che lo show e sospeso a tempo indeterminato.",
+      "topics": [
+        "I dipendenti dell'H3 Podcast hanno dichiarato che non lo sosterranno, non lavoreranno piu con lui e che lo show e sospeso a tempo indeterminato."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "MoistCr1TiKaL"
+      ],
+      "hook": "I dipendenti dell'H3 Podcast hanno dichiarato che non lo sosterranno, non lavoreranno piu con lui e che lo show e sospeso a tempo indeterminato.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: I dipendenti dell'H3 Podcast hanno dichiarato che non lo sos",
+          "summary": "I dipendenti dell'H3 Podcast hanno dichiarato che non lo sosterranno, non lavoreranno piu con lui e che lo show e sospeso a tempo indeterminato.",
+          "description": "I dipendenti dell'H3 Podcast hanno dichiarato che non lo sosterranno, non lavoreranno piu con lui e che lo show e sospeso a tempo indeterminato."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,874 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "rossella-izzo-compilation-20261213-r26-v4-clip-body-voiceover-ending",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "rossella-izzo-compilation-20261213-r26-v4-clip-body-voiceover-ending",
+      "project": "rossella_izzo_compilation_20261213",
+      "title": "La famiglia Izzo: le storie, le tradizioni e gli affetti",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "documentaristico, caldo e concreto; italiano parlato, senza tono notarile, senza enfasi inventata né ripetizioni",
+      "style": "Struttura obbligatoria: 3 clip hook integrali senza voiceover; poi 20 coppie in ordine, ciascuna con una breve descrizione narrata immediatamente seguita dalla relativa clip integrale; infine un epilogo conclusivo di solo voiceover, suddiviso in passaggi consecutivi senza altre clip d’archivio dopo l’inizio dell’epilogo. Il corpo deve durare 14–20 minuti e l’epilogo autonomo 8–15 minuti. Usa solo fatti e ricordi presenti nei materiali, non inventare citazioni o retroscena, completa le frasi.",
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "source": {
+        "type": "clips",
+        "topic": "La famiglia Izzo: le storie, le tradizioni e gli affetti",
+        "source_text": "Compilation su La famiglia Izzo: le storie, le tradizioni e gli affetti. Sequenza: 3 hook clip integrali senza voce; 20 descrizioni brevi alternate alle 20 clip originali integrali; quindi epilogo finale in solo voiceover, senza clip d’archivio successive. Corpo 14–20 minuti; epilogo 8–15 minuti. Angolo narrativo: La famiglia Izzo: le storie, le tradizioni e gli affetti. Testo documentario basato esclusivamente sui ricordi e dettagli disponibili.",
+        "clip_ids": [
+          "1lr4cG11Zh9o-FXqAvvz3dJOILwetnvdc"
+        ],
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 4160,
+        "min_words": 3560,
+        "segments": [
+          {
+            "id": "intro-hook-01",
+            "kind": "clip",
+            "topic": "La tavolata di Natale",
+            "clip_ids": [
+              "1lr4cG11Zh9o-FXqAvvz3dJOILwetnvdc"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "intro-hook-02",
+            "kind": "clip",
+            "topic": "La madre, la migliore amica",
+            "clip_ids": [
+              "1BufgCmabRbgXnq_ksNLxm21Sc9Q95m7_"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "intro-hook-03",
+            "kind": "clip",
+            "topic": "Una mamma in più",
+            "clip_ids": [
+              "1FjWTve4g5VMzh9HYrBgFaxOutC7qtXWL"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-01",
+            "kind": "narration",
+            "topic": "L’incidente in motorino",
+            "source_text": "Dopo l'incidente si è risvegliata un mese dopo, con il viso fratturato: da allora vive quel ricordo come un miracolo. Fai emergere il contesto umano e professionale senza attribuire pensieri o parole non presenti nel materiale. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-01",
+            "kind": "clip",
+            "topic": "L’incidente in motorino",
+            "clip_ids": [
+              "1wmAporHlXCsXYDJvqx4RA9OjFSEGNTW8"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-02",
+            "kind": "narration",
+            "topic": "Luca Argentero e l’attesa",
+            "source_text": "Luca Argentero aspettò dieci giorni fuori dall'ospedale; quando lei lo vide gli disse «mi aspetti?» e lui rispose «per tutta la vita». Il raccordo prepara l’ascolto e si chiude prima che inizi la clip, senza riassumerne ogni frase. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-02",
+            "kind": "clip",
+            "topic": "Luca Argentero e l’attesa",
+            "clip_ids": [
+              "1byhXFvRzk4-1BeXTGOqtisFcVZAsxysL"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-03",
+            "kind": "narration",
+            "topic": "La camera ardente nello studio di doppiaggio",
+            "source_text": "La camera ardente allestita nello studio di doppiaggio, il luogo dove Rossella passava le giornate felici. Il corpo del video deve raccontare un momento preciso e poi lasciare che sia l’estratto completo a svilupparlo. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-03",
+            "kind": "clip",
+            "topic": "La camera ardente nello studio di doppiaggio",
+            "clip_ids": [
+              "1xDHjuZiKzpf7-URnyTQm_wBr_VdRwnib"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-04",
+            "kind": "narration",
+            "topic": "L’ultimo applauso",
+            "source_text": "Si chiamavano «fratello»: l'ultimo applauso ha rotto il silenzio di una piazza triste. Nel percorso editoriale questo ricordo aggiunge un punto di vista diverso; non ripete la tesi del segmento precedente. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-04",
+            "kind": "clip",
+            "topic": "L’ultimo applauso",
+            "clip_ids": [
+              "1BJQuIKdQ9C4gV8VDKAY2zj5PFv2Eo_Qs"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-05",
+            "kind": "narration",
+            "topic": "La forza di Rossella",
+            "source_text": "«Rossella è una forza della natura, una grande maestra»: sul feretro la foto delle due bambine, e la sua qualità più bella era la voglia di vivere. Collega il dettaglio alla fase del racconto, distinguendo il ricordo diretto dall’informazione riferita. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-05",
+            "kind": "clip",
+            "topic": "La forza di Rossella",
+            "clip_ids": [
+              "1bQVosio8wRq92uVpyjTsDUfcNi3mCtf9"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-06",
+            "kind": "narration",
+            "topic": "L’esordio con Vittorio De Sica",
+            "source_text": "La carriera nasce a sei anni, in braccio a Vittorio De Sica che cercava una bambina che piangesse davanti al microfono. Fai emergere il contesto umano e professionale senza attribuire pensieri o parole non presenti nel materiale. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-06",
+            "kind": "clip",
+            "topic": "L’esordio con Vittorio De Sica",
+            "clip_ids": [
+              "12MippBH0oqI7aQYRp7g4XLMepKqcUDGv"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-07",
+            "kind": "narration",
+            "topic": "Epilogo — Susan Sarandon in Thelma & Louise",
+            "source_text": "Vinse il Nastro d'argento per Susan Sarandon in Thelma & Louise, uno dei primi assegnati al doppiaggio. Nel capitolo finale il ritmo si apre e la clip resta integrale, con la sua voce e il suo contesto. Il taglio dell’epilogo è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Sviluppa il contesto del ricordo senza ripetere le parole che la clip dirà. Scrivi un raccordo conclusivo di circa 120 parole, rispettoso e documentario; ogni affermazione deve derivare dal riepilogo o dal tema dichiarato. Poi inserisci la clip originale integrale. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-07",
+            "kind": "clip",
+            "topic": "Epilogo — Susan Sarandon in Thelma & Louise",
+            "clip_ids": [
+              "19LZ0YStqNiXOtl-Ha-Ob_D4Fm9OB6Bvc"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-08",
+            "kind": "narration",
+            "topic": "Epilogo — Affari di cuore e l’empatia",
+            "source_text": "Doppiando Affari di cuore soffriva insieme al personaggio tradito: entrare nel ruolo significa diventare quella persona. Questo ricordo aggiunge una prospettiva al finale, senza trasformare una testimonianza singola in una conclusione generale. Il taglio dell’epilogo è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Sviluppa il contesto del ricordo senza ripetere le parole che la clip dirà. Scrivi un raccordo conclusivo di circa 120 parole, rispettoso e documentario; ogni affermazione deve derivare dal riepilogo o dal tema dichiarato. Poi inserisci la clip originale integrale. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-08",
+            "kind": "clip",
+            "topic": "Epilogo — Affari di cuore e l’empatia",
+            "clip_ids": [
+              "10bOQ6ZBxpauhnqrocPr_n0ThechX5wfw"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-09",
+            "kind": "narration",
+            "topic": "Epilogo — La proposta di montaggio per Le Ali della Libertà",
+            "source_text": "Aveva letto il libro e suggerì al produttore italiano di tagliare una parte che non tornava: e così fu fatto. La chiusa torna alle persone, ai gesti e al lavoro citati nell’archivio, mantenendo la distinzione tra ricordo e fatto riferito. Il taglio dell’epilogo è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Sviluppa il contesto del ricordo senza ripetere le parole che la clip dirà. Scrivi un raccordo conclusivo di circa 120 parole, rispettoso e documentario; ogni affermazione deve derivare dal riepilogo o dal tema dichiarato. Poi inserisci la clip originale integrale. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-09",
+            "kind": "clip",
+            "topic": "Epilogo — La proposta di montaggio per Le Ali della Libertà",
+            "clip_ids": [
+              "1UmdTad4ljLuUxxMhnhTTB23vKyuwO_kq"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-10",
+            "kind": "narration",
+            "topic": "Epilogo — La ginnastica invisibile del doppiaggio",
+            "source_text": "Il doppiaggio è una ginnastica invisibile: si corre, si salta e si recita da soli davanti a un microfono, con una cuffia. Lascia che sia la testimonianza a sostenere il finale; non aggiungere retroscena, cause o citazioni nuove. Il taglio dell’epilogo è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Sviluppa il contesto del ricordo senza ripetere le parole che la clip dirà. Scrivi un raccordo conclusivo di circa 120 parole, rispettoso e documentario; ogni affermazione deve derivare dal riepilogo o dal tema dichiarato. Poi inserisci la clip originale integrale. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-10",
+            "kind": "clip",
+            "topic": "Epilogo — La ginnastica invisibile del doppiaggio",
+            "clip_ids": [
+              "10qOdt24bavQ4dUA7GuZZBMKrOY7r_VkB"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-11",
+            "kind": "narration",
+            "topic": "Epilogo — Attrice: entrare e uscire da un ruolo",
+            "source_text": "Fare l'attrice permette di entrare in un costume e uscirne: ogni personaggio è una vita diversa da attraversare. Nel capitolo finale il ritmo si apre e la clip resta integrale, con la sua voce e il suo contesto. Il taglio dell’epilogo è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Sviluppa il contesto del ricordo senza ripetere le parole che la clip dirà. Scrivi un raccordo conclusivo di circa 120 parole, rispettoso e documentario; ogni affermazione deve derivare dal riepilogo o dal tema dichiarato. Poi inserisci la clip originale integrale. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-11",
+            "kind": "clip",
+            "topic": "Epilogo — Attrice: entrare e uscire da un ruolo",
+            "clip_ids": [
+              "11zSdaZwiXpk4q44eO7B2vlrvXIhq-51h"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-12",
+            "kind": "narration",
+            "topic": "La famiglia Izzo a Natale",
+            "source_text": "La famiglia Izzo come una dinastia: a Natale erano in cinquanta, tutti seduti a tavola nelle case fuori Roma. Il raccordo prepara l’ascolto e si chiude prima che inizi la clip, senza riassumerne ogni frase. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-12",
+            "kind": "clip",
+            "topic": "La famiglia Izzo a Natale",
+            "clip_ids": [
+              "1ic8FvTsrlh5cReRhKP2LBskbPHvKPEfH"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-13",
+            "kind": "narration",
+            "topic": "Il ricordo della madre",
+            "source_text": "Rossella Izzo piange parlando della madre: la donna della sua vita, la migliore amica che non l'ha mai lasciata sola. Il corpo del video deve raccontare un momento preciso e poi lasciare che sia l’estratto completo a svilupparlo. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-13",
+            "kind": "clip",
+            "topic": "Il ricordo della madre",
+            "clip_ids": [
+              "1fLj0ovzfSA_Wu_7arVeDl2lleeYtjb57"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-14",
+            "kind": "narration",
+            "topic": "Il fiocco alle scarpe",
+            "source_text": "Nate in casa, con il padre che per giorni perse la voce: Rossella allacciava le scarpe alla gemella, e lo fa ancora. Nel percorso editoriale questo ricordo aggiunge un punto di vista diverso; non ripete la tesi del segmento precedente. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-14",
+            "kind": "clip",
+            "topic": "Il fiocco alle scarpe",
+            "clip_ids": [
+              "1JdYK9vqaYdS2Krk2D0czWMs917OLeStH"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-15",
+            "kind": "narration",
+            "topic": "La tribù della famiglia Izzo",
+            "source_text": "Una tribù di donne, mariti, figli e nipoti con il grande papà Renato: oggi un altro pezzo di quella vita se n'è andato. Collega il dettaglio alla fase del racconto, distinguendo il ricordo diretto dall’informazione riferita. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-15",
+            "kind": "clip",
+            "topic": "La tribù della famiglia Izzo",
+            "clip_ids": [
+              "1QG392H4uSWPRGPDN5uQViVgHfF57pYuY"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-16",
+            "kind": "narration",
+            "topic": "Il Natale dopo la scomparsa",
+            "source_text": "Rossella è mancata pochi giorni prima del pranzo di Natale: «questa volta siamo solo 45», e resta la palla di Natale fatta da lei. Fai emergere il contesto umano e professionale senza attribuire pensieri o parole non presenti nel materiale. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-16",
+            "kind": "clip",
+            "topic": "Il Natale dopo la scomparsa",
+            "clip_ids": [
+              "1rVTPHfha7JdBH79D_jyWqX6txgBtXA0E"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-17",
+            "kind": "narration",
+            "topic": "Il bacio in terapia intensiva",
+            "source_text": "«In terapia intensiva le ho dato un bacio: noi eravamo una cosa sola. Ora sono in stato di grazia perché devo fare le sue veci». Il raccordo prepara l’ascolto e si chiude prima che inizi la clip, senza riassumerne ogni frase. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-17",
+            "kind": "clip",
+            "topic": "Il bacio in terapia intensiva",
+            "clip_ids": [
+              "1gYuR2gniMUOe0amn68yjBrbC48auBPbE"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-18",
+            "kind": "narration",
+            "topic": "Il saluto di Simona davanti alla chiesa",
+            "source_text": "Davanti alla chiesa di Santa Maria in Montesanto Simona Izzo saluta la gemella: «l'unico regalo vero che ho avuto nella vita è stata lei». Il corpo del video deve raccontare un momento preciso e poi lasciare che sia l’estratto completo a svilupparlo. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-18",
+            "kind": "clip",
+            "topic": "Il saluto di Simona davanti alla chiesa",
+            "clip_ids": [
+              "1DRHT3v6qXIKkK8-iF2EIO0xVVUaZqpWt"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-19",
+            "kind": "narration",
+            "topic": "Sorelle da tutta la vita",
+            "source_text": "«Io e mia sorella siamo insieme da tutta la vita e nessuno ci può separare». Nel percorso editoriale questo ricordo aggiunge un punto di vista diverso; non ripete la tesi del segmento precedente. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-19",
+            "kind": "clip",
+            "topic": "Sorelle da tutta la vita",
+            "clip_ids": [
+              "1j-QxMxmpciLgGE5SIG5ex5JfbQMWj7WJ"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "corpo-descrizione-20",
+            "kind": "narration",
+            "topic": "L’amore che cambia forma",
+            "source_text": "L'amore non finisce mai: cambia forma, entra in altri circuiti, ma resta. Collega il dettaglio alla fase del racconto, distinguendo il ricordo diretto dall’informazione riferita. Il filo del video è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Scrivi un raccordo narrato di circa 80 parole in italiano naturale. Mantieni il dettaglio aderente alla testimonianza e non anticipare o riassumere tutta la clip: l’estratto originale integrale segue questo testo. Scrivi una descrizione breve di circa 80 parole, in italiano naturale. Introduci questo estratto e il suo contesto senza anticipare il contenuto frase per frase. Non inventare citazioni o dettagli.",
+            "target_words": 80
+          },
+          {
+            "id": "corpo-clip-20",
+            "kind": "clip",
+            "topic": "L’amore che cambia forma",
+            "clip_ids": [
+              "1GT-XD7J8mL234Ira7D0NpiuReof0SPUE"
+            ],
+            "target_words": 0,
+            "no_voiceover": true
+          },
+          {
+            "id": "epilogo-voce-01",
+            "kind": "narration",
+            "topic": "Epilogo — Susan Sarandon in Thelma & Louise",
+            "source_text": "Epilogo finale in solo voiceover, senza inserire altre clip d’archivio dopo questo punto. Sviluppa con calma questo tema: Vinse il Nastro d'argento per Susan Sarandon in Thelma & Louise, uno dei primi assegnati al doppiaggio. Nel capitolo finale il ritmo si apre e la clip resta integrale, con la sua voce e il suo contesto. Il taglio dell’epilogo è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Sviluppa il contesto del ricordo senza ripetere le parole che la clip dirà. Scrivi un raccordo conclusivo di circa 120 parole, rispettoso e documentario; ogni affermazione deve derivare dal riepilogo o dal tema dichiarato. Poi inserisci la clip originale integrale. Riprendi i passaggi pertinenti del racconto La famiglia Izzo: le storie, le tradizioni e gli affetti e costruisci una riflessione concreta, rispettosa e documentaria, senza ripetere le frasi già usate e senza aggiungere fatti non presenti nelle testimonianze. Scrivi un passaggio completo di circa 320 parole in italiano parlato, con apertura e chiusura proprie.",
+            "target_words": 320
+          },
+          {
+            "id": "epilogo-voce-02",
+            "kind": "narration",
+            "topic": "Epilogo — Affari di cuore e l’empatia",
+            "source_text": "Epilogo finale in solo voiceover, senza inserire altre clip d’archivio dopo questo punto. Sviluppa con calma questo tema: Doppiando Affari di cuore soffriva insieme al personaggio tradito: entrare nel ruolo significa diventare quella persona. Questo ricordo aggiunge una prospettiva al finale, senza trasformare una testimonianza singola in una conclusione generale. Il taglio dell’epilogo è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Sviluppa il contesto del ricordo senza ripetere le parole che la clip dirà. Scrivi un raccordo conclusivo di circa 120 parole, rispettoso e documentario; ogni affermazione deve derivare dal riepilogo o dal tema dichiarato. Poi inserisci la clip originale integrale. Riprendi i passaggi pertinenti del racconto La famiglia Izzo: le storie, le tradizioni e gli affetti e costruisci una riflessione concreta, rispettosa e documentaria, senza ripetere le frasi già usate e senza aggiungere fatti non presenti nelle testimonianze. Scrivi un passaggio completo di circa 320 parole in italiano parlato, con apertura e chiusura proprie.",
+            "target_words": 320
+          },
+          {
+            "id": "epilogo-voce-03",
+            "kind": "narration",
+            "topic": "Epilogo — La proposta di montaggio per Le Ali della Libertà",
+            "source_text": "Epilogo finale in solo voiceover, senza inserire altre clip d’archivio dopo questo punto. Sviluppa con calma questo tema: Aveva letto il libro e suggerì al produttore italiano di tagliare una parte che non tornava: e così fu fatto. La chiusa torna alle persone, ai gesti e al lavoro citati nell’archivio, mantenendo la distinzione tra ricordo e fatto riferito. Il taglio dell’epilogo è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Sviluppa il contesto del ricordo senza ripetere le parole che la clip dirà. Scrivi un raccordo conclusivo di circa 120 parole, rispettoso e documentario; ogni affermazione deve derivare dal riepilogo o dal tema dichiarato. Poi inserisci la clip originale integrale. Riprendi i passaggi pertinenti del racconto La famiglia Izzo: le storie, le tradizioni e gli affetti e costruisci una riflessione concreta, rispettosa e documentaria, senza ripetere le frasi già usate e senza aggiungere fatti non presenti nelle testimonianze. Scrivi un passaggio completo di circa 320 parole in italiano parlato, con apertura e chiusura proprie.",
+            "target_words": 320
+          },
+          {
+            "id": "epilogo-voce-04",
+            "kind": "narration",
+            "topic": "Epilogo — La ginnastica invisibile del doppiaggio",
+            "source_text": "Epilogo finale in solo voiceover, senza inserire altre clip d’archivio dopo questo punto. Sviluppa con calma questo tema: Il doppiaggio è una ginnastica invisibile: si corre, si salta e si recita da soli davanti a un microfono, con una cuffia. Lascia che sia la testimonianza a sostenere il finale; non aggiungere retroscena, cause o citazioni nuove. Il taglio dell’epilogo è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Sviluppa il contesto del ricordo senza ripetere le parole che la clip dirà. Scrivi un raccordo conclusivo di circa 120 parole, rispettoso e documentario; ogni affermazione deve derivare dal riepilogo o dal tema dichiarato. Poi inserisci la clip originale integrale. Riprendi i passaggi pertinenti del racconto La famiglia Izzo: le storie, le tradizioni e gli affetti e costruisci una riflessione concreta, rispettosa e documentaria, senza ripetere le frasi già usate e senza aggiungere fatti non presenti nelle testimonianze. Scrivi un passaggio completo di circa 320 parole in italiano parlato, con apertura e chiusura proprie.",
+            "target_words": 320
+          },
+          {
+            "id": "epilogo-voce-05",
+            "kind": "narration",
+            "topic": "Epilogo — Attrice: entrare e uscire da un ruolo",
+            "source_text": "Epilogo finale in solo voiceover, senza inserire altre clip d’archivio dopo questo punto. Sviluppa con calma questo tema: Fare l'attrice permette di entrare in un costume e uscirne: ogni personaggio è una vita diversa da attraversare. Nel capitolo finale il ritmo si apre e la clip resta integrale, con la sua voce e il suo contesto. Il taglio dell’epilogo è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Sviluppa il contesto del ricordo senza ripetere le parole che la clip dirà. Scrivi un raccordo conclusivo di circa 120 parole, rispettoso e documentario; ogni affermazione deve derivare dal riepilogo o dal tema dichiarato. Poi inserisci la clip originale integrale. Riprendi i passaggi pertinenti del racconto La famiglia Izzo: le storie, le tradizioni e gli affetti e costruisci una riflessione concreta, rispettosa e documentaria, senza ripetere le frasi già usate e senza aggiungere fatti non presenti nelle testimonianze. Scrivi un passaggio completo di circa 320 parole in italiano parlato, con apertura e chiusura proprie.",
+            "target_words": 320
+          },
+          {
+            "id": "epilogo-voce-06",
+            "kind": "narration",
+            "topic": "Epilogo — Il set come comunione",
+            "source_text": "Epilogo finale in solo voiceover, senza inserire altre clip d’archivio dopo questo punto. Sviluppa con calma questo tema: Il set è una comunione con troupe, attori e autori: più entusiasmante della sala di doppiaggio, dove manca quella dinamicità. Questo ricordo aggiunge una prospettiva al finale, senza trasformare una testimonianza singola in una conclusione generale. Il taglio dell’epilogo è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Sviluppa il contesto del ricordo senza ripetere le parole che la clip dirà. Scrivi un raccordo conclusivo di circa 120 parole, rispettoso e documentario; ogni affermazione deve derivare dal riepilogo o dal tema dichiarato. Poi inserisci la clip originale integrale. Riprendi i passaggi pertinenti del racconto La famiglia Izzo: le storie, le tradizioni e gli affetti e costruisci una riflessione concreta, rispettosa e documentaria, senza ripetere le frasi già usate e senza aggiungere fatti non presenti nelle testimonianze. Scrivi un passaggio completo di circa 320 parole in italiano parlato, con apertura e chiusura proprie.",
+            "target_words": 320
+          },
+          {
+            "id": "epilogo-voce-07",
+            "kind": "narration",
+            "topic": "Epilogo — Il lavoro fatto con gioia",
+            "source_text": "Epilogo finale in solo voiceover, senza inserire altre clip d’archivio dopo questo punto. Sviluppa con calma questo tema: «Lo faccio con una grande gioia»: anche i lavori meno importanti restano intellettualmente interessanti. La chiusa torna alle persone, ai gesti e al lavoro citati nell’archivio, mantenendo la distinzione tra ricordo e fatto riferito. Il taglio dell’epilogo è: la tavola di Natale, le sorelle, i genitori e i ricordi che attraversano più generazioni. Sviluppa il contesto del ricordo senza ripetere le parole che la clip dirà. Scrivi un raccordo conclusivo di circa 120 parole, rispettoso e documentario; ogni affermazione deve derivare dal riepilogo o dal tema dichiarato. Poi inserisci la clip originale integrale. Riprendi i passaggi pertinenti del racconto La famiglia Izzo: le storie, le tradizioni e gli affetti e costruisci una riflessione concreta, rispettosa e documentaria, senza ripetere le frasi già usate e senza aggiungere fatti non presenti nelle testimonianze. Scrivi un passaggio completo di circa 320 parole in italiano parlato, con apertura e chiusura proprie.",
+            "target_words": 320
+          },
+          {
+            "id": "epilogo-voce-08-finale",
+            "kind": "narration",
+            "topic": "Epilogo finale — La famiglia Izzo: le storie, le tradizioni e gli affetti",
+            "source_text": "Conclusione dell’epilogo in solo voiceover, senza clip d’archivio. La famiglia Izzo attraversa questi ricordi con le sue tavolate, i gesti tra sorelle e le storie sui genitori. Il finale allarga lo sguardo alla vita professionale che stava accanto a quella domestica. Le testimonianze non sono una ricostruzione unica: sono episodi distinti, raccontati da persone diverse. Insieme restituiscono una memoria fatta di lavoro, affetti e momenti ordinari che hanno acquistato un significato nuovo. Riannoda con misura i temi emersi, lasciando un’ultima immagine verbale e un saluto sobrio. Scrivi circa 320 parole, complete e naturali, senza inventare citazioni o dettagli.",
+            "target_words": 320
+          }
+        ],
+        "auto_beats": true
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -17,
+            "fade_in_ms": 800,
+            "fade_out_ms": 4000,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -24,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 700
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "1.1x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "rossella-izzo-final-v4-26-20261213",
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 28,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "Poppins",
+              "position": "bottom_center",
+              "color": "#FF0000",
+              "font_size_px": 54,
+              "stroke": {
+                "color": "#000000",
+                "width": 4
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 8,
+                "offset_y": 3
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "bloom",
+              "radius": 18,
+              "intensity": 0.28
+            }
+          ],
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "dots",
+            "spacing_px": 96,
+            "color": "#FFD27F",
+            "opacity": 0.12,
+            "dot_radius_px": 2
+          },
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "shadow": {
+              "color": "#101820",
+              "opacity": 0.65,
+              "blur_px": 18,
+              "offset_y_px": 8
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "segment_id": "corpo-descrizione-01",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-01"
+          },
+          {
+            "segment_id": "corpo-descrizione-02",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-02"
+          },
+          {
+            "segment_id": "corpo-descrizione-03",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-03"
+          },
+          {
+            "segment_id": "corpo-descrizione-04",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-04"
+          },
+          {
+            "segment_id": "corpo-descrizione-05",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-05"
+          },
+          {
+            "segment_id": "corpo-descrizione-06",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-06"
+          },
+          {
+            "segment_id": "corpo-descrizione-07",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-07"
+          },
+          {
+            "segment_id": "corpo-descrizione-08",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-08"
+          },
+          {
+            "segment_id": "corpo-descrizione-09",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-09"
+          },
+          {
+            "segment_id": "corpo-descrizione-10",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-10"
+          },
+          {
+            "segment_id": "corpo-descrizione-11",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-11"
+          },
+          {
+            "segment_id": "corpo-descrizione-12",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-12"
+          },
+          {
+            "segment_id": "corpo-descrizione-13",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-13"
+          },
+          {
+            "segment_id": "corpo-descrizione-14",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-14"
+          },
+          {
+            "segment_id": "corpo-descrizione-15",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-15"
+          },
+          {
+            "segment_id": "corpo-descrizione-16",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-16"
+          },
+          {
+            "segment_id": "corpo-descrizione-17",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-17"
+          },
+          {
+            "segment_id": "corpo-descrizione-18",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-18"
+          },
+          {
+            "segment_id": "corpo-descrizione-19",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-19"
+          },
+          {
+            "segment_id": "corpo-descrizione-20",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — corpo-descrizione-20"
+          },
+          {
+            "segment_id": "epilogo-voce-01",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — epilogo-voce-01"
+          },
+          {
+            "segment_id": "epilogo-voce-02",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — epilogo-voce-02"
+          },
+          {
+            "segment_id": "epilogo-voce-03",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — epilogo-voce-03"
+          },
+          {
+            "segment_id": "epilogo-voce-04",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — epilogo-voce-04"
+          },
+          {
+            "segment_id": "epilogo-voce-05",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — epilogo-voce-05"
+          },
+          {
+            "segment_id": "epilogo-voce-06",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — epilogo-voce-06"
+          },
+          {
+            "segment_id": "epilogo-voce-07",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — epilogo-voce-07"
+          },
+          {
+            "segment_id": "epilogo-voce-08-finale",
+            "folder_id": "1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "folder_link": "https://drive.google.com/drive/folders/1Psdg7qTRWmJFJAAXpCzQ_GG8nZhIp5Dr",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "name": "Rossella stock — epilogo-voce-08-finale"
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ],
+  "final_job": true
+}

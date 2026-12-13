@@ -1,0 +1,433 @@
+{
+  "url": "https://www.youtube.com/watch?v=L4PS-Im9Dfc",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1Ox8UA8yveAtXOaZLd89zASQGRsJ9264a",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "01:36",
+      "end": "04:15",
+      "name": "La situazione legale di Wes Watson e le liti in diretta con l'ex Angie",
+      "category": "news_clip",
+      "source_title": "NEW LEAKED FOOTAGE OF WES WATSON GOING INSANE ON GIRLFRIEND!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo riassume i guai giudiziari di Wes Watson in carcere a Broward County e mostra vecchie dirette in cui Wes e l'ex compagna Angie litigavano furiosamente per la mancanza di attenzioni.",
+      "topics": [
+        "Jon Bravo riassume i guai giudiziari di Wes Watson in carcere a Broward County e mostra vecchie dirette in cui Wes e l'ex compagna Angie litigavano furiosamente per la mancanza di attenzioni."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo riassume i guai giudiziari di Wes Watson in carcere a Broward County e mostra vecchie dirette in cui Wes e l'ex compagna Angie litigavano furiosamente per la mancanza di attenzioni.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La situazione legale di Wes Watson e le liti in diretta con l'ex Angie",
+          "summary": "Jon Bravo riassume i guai giudiziari di Wes Watson in carcere a Broward County e mostra vecchie dirette in cui Wes e l'ex compagna Angie litigavano furiosamente per la mancanza di attenzioni.",
+          "description": "Jon Bravo riassume i guai giudiziari di Wes Watson in carcere a Broward County e mostra vecchie dirette in cui Wes e l'ex compagna Angie litigavano furiosamente per la mancanza di attenzioni."
+        }
+      ]
+    },
+    {
+      "start": "06:30",
+      "end": "08:53",
+      "name": "Il filmato trapelato: la lite sull'anello e lo sfratto con i sacchi",
+      "category": "news_clip",
+      "source_title": "NEW LEAKED FOOTAGE OF WES WATSON GOING INSANE ON GIRLFRIEND!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Nel video registrato dal telefono di Angie, Wes la accusa di avergli rubato un anello e un orologio, mentre lei lo inchioda per averla cacciata di casa con le sue figlie e i vestiti nei sacchi dell'immondizia.",
+      "topics": [
+        "Nel video registrato dal telefono di Angie, Wes la accusa di avergli rubato un anello e un orologio, mentre lei lo inchioda per averla cacciata di casa con le sue figlie e i vestiti nei sacchi dell'immondizia."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Nel video registrato dal telefono di Angie, Wes la accusa di avergli rubato un anello e un orologio, mentre lei lo inchioda per averla cacciata di casa con le sue figlie e i vestiti nei sacchi dell'immondizia.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il filmato trapelato: la lite sull'anello e lo sfratto con i sacchi",
+          "summary": "Nel video registrato dal telefono di Angie, Wes la accusa di avergli rubato un anello e un orologio, mentre lei lo inchioda per averla cacciata di casa con le sue figlie e i vestiti nei sacchi dell'immondizia.",
+          "description": "Nel video registrato dal telefono di Angie, Wes la accusa di avergli rubato un anello e un orologio, mentre lei lo inchioda per averla cacciata di casa con le sue figlie e i vestiti nei sacchi dell'immondizia."
+        }
+      ]
+    },
+    {
+      "start": "09:04",
+      "end": "10:48",
+      "name": "Il cambio di versione davanti alla telecamera e la lite sulla borsa",
+      "category": "news_clip",
+      "source_title": "NEW LEAKED FOOTAGE OF WES WATSON GOING INSANE ON GIRLFRIEND!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Accorgendosi di essere ripreso, Wes cambia tono sostenendo di non averle mai cacciate, mentre Angie ribatte che le ha persino ripreso una borsa che le aveva regalato.",
+      "topics": [
+        "Accorgendosi di essere ripreso, Wes cambia tono sostenendo di non averle mai cacciate, mentre Angie ribatte che le ha persino ripreso una borsa che le aveva regalato."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Accorgendosi di essere ripreso, Wes cambia tono sostenendo di non averle mai cacciate, mentre Angie ribatte che le ha persino ripreso una borsa che le aveva regalato.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il cambio di versione davanti alla telecamera e la lite sulla borsa",
+          "summary": "Accorgendosi di essere ripreso, Wes cambia tono sostenendo di non averle mai cacciate, mentre Angie ribatte che le ha persino ripreso una borsa che le aveva regalato.",
+          "description": "Accorgendosi di essere ripreso, Wes cambia tono sostenendo di non averle mai cacciate, mentre Angie ribatte che le ha persino ripreso una borsa che le aveva regalato."
+        }
+      ]
+    },
+    {
+      "start": "10:54",
+      "end": "12:51",
+      "name": "Il colpo al telefono, gli insulti alla bambina e l'ultimatum",
+      "category": "news_clip",
+      "source_title": "NEW LEAKED FOOTAGE OF WES WATSON GOING INSANE ON GIRLFRIEND!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Mentre carica i sacchi in auto, Wes sembra tentare di farle cadere il telefono e zittisce bruscamente una delle bambine, scatenando la reazione furiosa di Angie.",
+      "topics": [
+        "Mentre carica i sacchi in auto, Wes sembra tentare di farle cadere il telefono e zittisce bruscamente una delle bambine, scatenando la reazione furiosa di Angie."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Mentre carica i sacchi in auto, Wes sembra tentare di farle cadere il telefono e zittisce bruscamente una delle bambine, scatenando la reazione furiosa di Angie.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il colpo al telefono, gli insulti alla bambina e l'ultimatum",
+          "summary": "Mentre carica i sacchi in auto, Wes sembra tentare di farle cadere il telefono e zittisce bruscamente una delle bambine, scatenando la reazione furiosa di Angie.",
+          "description": "Mentre carica i sacchi in auto, Wes sembra tentare di farle cadere il telefono e zittisce bruscamente una delle bambine, scatenando la reazione furiosa di Angie."
+        }
+      ]
+    },
+    {
+      "start": "00:00",
+      "end": "00:12",
+      "name": "Hook: mi hai cacciata di casa",
+      "category": "news_hook",
+      "source_title": "NEW LEAKED FOOTAGE OF WES WATSON GOING INSANE ON GIRLFRIEND!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Mi hai cacciata di casa quando la mia bambina non ha nemmeno dormito, e ora dici che ho rubato un anello che non ho mai preso!",
+      "topics": [
+        "Mi hai cacciata di casa quando la mia bambina non ha nemmeno dormito, e ora dici che ho rubato un anello che non ho mai preso!"
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Mi hai cacciata di casa quando la mia bambina non ha nemmeno dormito, e ora dici che ho rubato un anello che non ho mai preso!",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: mi hai cacciata di casa",
+          "summary": "Mi hai cacciata di casa quando la mia bambina non ha nemmeno dormito, e ora dici che ho rubato un anello che non ho mai preso!",
+          "description": "Mi hai cacciata di casa quando la mia bambina non ha nemmeno dormito, e ora dici che ho rubato un anello che non ho mai preso!"
+        }
+      ]
+    },
+    {
+      "start": "02:34",
+      "end": "02:48",
+      "name": "Hook: mi chiudo a chiave in camera",
+      "category": "news_hook",
+      "source_title": "NEW LEAKED FOOTAGE OF WES WATSON GOING INSANE ON GIRLFRIEND!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Non riesci nemmeno a darmi un bacio o salutarmi quando entro: devo chiudermi a chiave in camera altrimenti cerca di sfondare la porta.",
+      "topics": [
+        "Non riesci nemmeno a darmi un bacio o salutarmi quando entro: devo chiudermi a chiave in camera altrimenti cerca di sfondare la porta."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Non riesci nemmeno a darmi un bacio o salutarmi quando entro: devo chiudermi a chiave in camera altrimenti cerca di sfondare la porta.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: mi chiudo a chiave in camera",
+          "summary": "Non riesci nemmeno a darmi un bacio o salutarmi quando entro: devo chiudermi a chiave in camera altrimenti cerca di sfondare la porta.",
+          "description": "Non riesci nemmeno a darmi un bacio o salutarmi quando entro: devo chiudermi a chiave in camera altrimenti cerca di sfondare la porta."
+        }
+      ]
+    },
+    {
+      "start": "07:14",
+      "end": "07:28",
+      "name": "Hook: via con i sacchi della spazzatura",
+      "category": "news_hook",
+      "source_title": "NEW LEAKED FOOTAGE OF WES WATSON GOING INSANE ON GIRLFRIEND!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Mi hai cacciata fuori con le mie figlie accusandomi di averti derubato: sto letteralmente andando via con i sacchi della spazzatura.",
+      "topics": [
+        "Mi hai cacciata fuori con le mie figlie accusandomi di averti derubato: sto letteralmente andando via con i sacchi della spazzatura."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Mi hai cacciata fuori con le mie figlie accusandomi di averti derubato: sto letteralmente andando via con i sacchi della spazzatura.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: via con i sacchi della spazzatura",
+          "summary": "Mi hai cacciata fuori con le mie figlie accusandomi di averti derubato: sto letteralmente andando via con i sacchi della spazzatura.",
+          "description": "Mi hai cacciata fuori con le mie figlie accusandomi di averti derubato: sto letteralmente andando via con i sacchi della spazzatura."
+        }
+      ]
+    },
+    {
+      "start": "11:13",
+      "end": "11:27",
+      "name": "Hook: smettila di parlare cosi a mia figlia",
+      "category": "news_hook",
+      "source_title": "NEW LEAKED FOOTAGE OF WES WATSON GOING INSANE ON GIRLFRIEND!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Wes zittisce la bambina in auto e Angie esplode: smettila di parlare cosi a mia figlia, l'hai gia mancata di rispetto troppe volte!",
+      "topics": [
+        "Wes zittisce la bambina in auto e Angie esplode: smettila di parlare cosi a mia figlia, l'hai gia mancata di rispetto troppe volte!"
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Wes zittisce la bambina in auto e Angie esplode: smettila di parlare cosi a mia figlia, l'hai gia mancata di rispetto troppe volte!",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: smettila di parlare cosi a mia figlia",
+          "summary": "Wes zittisce la bambina in auto e Angie esplode: smettila di parlare cosi a mia figlia, l'hai gia mancata di rispetto troppe volte!",
+          "description": "Wes zittisce la bambina in auto e Angie esplode: smettila di parlare cosi a mia figlia, l'hai gia mancata di rispetto troppe volte!"
+        }
+      ]
+    },
+    {
+      "start": "03:49",
+      "end": "03:54",
+      "name": "Micro: Digli che lo ami subito! Ti amo, Wes. Guarda con che tono lo",
+      "category": "news_micro",
+      "source_title": "NEW LEAKED FOOTAGE OF WES WATSON GOING INSANE ON GIRLFRIEND!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Digli che lo ami subito! Ti amo, Wes. Guarda con che tono lo hai detto, sembrava sarcastico.",
+      "topics": [
+        "Digli che lo ami subito! Ti amo, Wes. Guarda con che tono lo hai detto, sembrava sarcastico."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Digli che lo ami subito! Ti amo, Wes. Guarda con che tono lo hai detto, sembrava sarcastico.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Digli che lo ami subito! Ti amo, Wes. Guarda con che tono lo",
+          "summary": "Digli che lo ami subito! Ti amo, Wes. Guarda con che tono lo hai detto, sembrava sarcastico.",
+          "description": "Digli che lo ami subito! Ti amo, Wes. Guarda con che tono lo hai detto, sembrava sarcastico."
+        }
+      ]
+    },
+    {
+      "start": "08:27",
+      "end": "08:35",
+      "name": "Micro: Hai appena detto che chiamerai un'altra ragazza tra 20 minut",
+      "category": "news_micro",
+      "source_title": "NEW LEAKED FOOTAGE OF WES WATSON GOING INSANE ON GIRLFRIEND!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Hai appena detto che chiamerai un'altra ragazza tra 20 minuti, e ora che riprendo non vuoi piu dire niente?",
+      "topics": [
+        "Hai appena detto che chiamerai un'altra ragazza tra 20 minuti, e ora che riprendo non vuoi piu dire niente?"
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Hai appena detto che chiamerai un'altra ragazza tra 20 minuti, e ora che riprendo non vuoi piu dire niente?",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Hai appena detto che chiamerai un'altra ragazza tra 20 minut",
+          "summary": "Hai appena detto che chiamerai un'altra ragazza tra 20 minuti, e ora che riprendo non vuoi piu dire niente?",
+          "description": "Hai appena detto che chiamerai un'altra ragazza tra 20 minuti, e ora che riprendo non vuoi piu dire niente?"
+        }
+      ]
+    },
+    {
+      "start": "10:15",
+      "end": "10:28",
+      "name": "Micro: Mi hai regalato una borsa, me l'hai ripresa, mi hai cacciata",
+      "category": "news_micro",
+      "source_title": "NEW LEAKED FOOTAGE OF WES WATSON GOING INSANE ON GIRLFRIEND!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Mi hai regalato una borsa, me l'hai ripresa, mi hai cacciata con i miei figli di venerdi sera e ora fai finta di pregarmi in ginocchio.",
+      "topics": [
+        "Mi hai regalato una borsa, me l'hai ripresa, mi hai cacciata con i miei figli di venerdi sera e ora fai finta di pregarmi in ginocchio."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Mi hai regalato una borsa, me l'hai ripresa, mi hai cacciata con i miei figli di venerdi sera e ora fai finta di pregarmi in ginocchio.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Mi hai regalato una borsa, me l'hai ripresa, mi hai cacciata",
+          "summary": "Mi hai regalato una borsa, me l'hai ripresa, mi hai cacciata con i miei figli di venerdi sera e ora fai finta di pregarmi in ginocchio.",
+          "description": "Mi hai regalato una borsa, me l'hai ripresa, mi hai cacciata con i miei figli di venerdi sera e ora fai finta di pregarmi in ginocchio."
+        }
+      ]
+    },
+    {
+      "start": "12:36",
+      "end": "12:48",
+      "name": "Micro: Devo essere accolto in un certo modo, altrimenti lo cerchero",
+      "category": "news_micro",
+      "source_title": "NEW LEAKED FOOTAGE OF WES WATSON GOING INSANE ON GIRLFRIEND!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Devo essere accolto in un certo modo, altrimenti lo cerchero da altre donne: o me lo dai tu, o me lo dara qualcun'altra.",
+      "topics": [
+        "Devo essere accolto in un certo modo, altrimenti lo cerchero da altre donne: o me lo dai tu, o me lo dara qualcun'altra."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Devo essere accolto in un certo modo, altrimenti lo cerchero da altre donne: o me lo dai tu, o me lo dara qualcun'altra.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Devo essere accolto in un certo modo, altrimenti lo cerchero",
+          "summary": "Devo essere accolto in un certo modo, altrimenti lo cerchero da altre donne: o me lo dai tu, o me lo dara qualcun'altra.",
+          "description": "Devo essere accolto in un certo modo, altrimenti lo cerchero da altre donne: o me lo dai tu, o me lo dara qualcun'altra."
+        }
+      ]
+    }
+  ]
+}

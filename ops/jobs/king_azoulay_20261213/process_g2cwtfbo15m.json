@@ -1,0 +1,545 @@
+{
+  "url": "https://www.youtube.com/watch?v=G2cwTFbO15M",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1RQRsDSOjyn1s1z5g8hTFBy1FOsgCOP38",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:01",
+      "end": "01:44",
+      "name": "Le minacce criptiche di King Azoulay prima della chiusura dei canali",
+      "category": "news_clip",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Il video si apre con un montaggio delle dichiarazioni minacciose di Azoulay, che promette di sistemare Jon Bravo dietro le quinte con qualcosa che bussera alla sua porta.",
+      "topics": [
+        "Il video si apre con un montaggio delle dichiarazioni minacciose di Azoulay, che promette di sistemare Jon Bravo dietro le quinte con qualcosa che bussera alla sua porta."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "Il video si apre con un montaggio delle dichiarazioni minacciose di Azoulay, che promette di sistemare Jon Bravo dietro le quinte con qualcosa che bussera alla sua porta.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Le minacce criptiche di King Azoulay prima della chiusura dei canali",
+          "summary": "Il video si apre con un montaggio delle dichiarazioni minacciose di Azoulay, che promette di sistemare Jon Bravo dietro le quinte con qualcosa che bussera alla sua porta.",
+          "description": "Il video si apre con un montaggio delle dichiarazioni minacciose di Azoulay, che promette di sistemare Jon Bravo dietro le quinte con qualcosa che bussera alla sua porta."
+        }
+      ]
+    },
+    {
+      "start": "04:37",
+      "end": "07:40",
+      "name": "La chiusura dei canali YouTube di Dani e Jon Bravo e i festeggiamenti",
+      "category": "news_clip",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo ricostruisce la chiusura improvvisa a distanza di quattro giorni dei canali suo e della creator Dani, mostrando le storie Instagram in cui Azoulay festeggiava subito dopo.",
+      "topics": [
+        "Jon Bravo ricostruisce la chiusura improvvisa a distanza di quattro giorni dei canali suo e della creator Dani, mostrando le storie Instagram in cui Azoulay festeggiava subito dopo."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "Jon Bravo ricostruisce la chiusura improvvisa a distanza di quattro giorni dei canali suo e della creator Dani, mostrando le storie Instagram in cui Azoulay festeggiava subito dopo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La chiusura dei canali YouTube di Dani e Jon Bravo e i festeggiamenti su Instagram",
+          "summary": "Jon Bravo ricostruisce la chiusura improvvisa a distanza di quattro giorni dei canali suo e della creator Dani, mostrando le storie Instagram in cui Azoulay festeggiava subito dopo.",
+          "description": "Jon Bravo ricostruisce la chiusura improvvisa a distanza di quattro giorni dei canali suo e della creator Dani, mostrando le storie Instagram in cui Azoulay festeggiava subito dopo."
+        }
+      ]
+    },
+    {
+      "start": "07:45",
+      "end": "10:45",
+      "name": "L'intermediario confessa e mostra le chat e i pagamenti da 15.000 dollari",
+      "category": "news_clip",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "L'intermediario assoldato per far bannare i canali si tradisce inviando screen a Dani e conferma a Jon Bravo di aver ricevuto 15.000 dollari da Azoulay per far chiudere il suo canale.",
+      "topics": [
+        "L'intermediario assoldato per far bannare i canali si tradisce inviando screen a Dani e conferma a Jon Bravo di aver ricevuto 15.000 dollari da Azoulay per far chiudere il suo canale."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "L'intermediario assoldato per far bannare i canali si tradisce inviando screen a Dani e conferma a Jon Bravo di aver ricevuto 15.000 dollari da Azoulay per far chiudere il suo canale.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "L'intermediario confessa e mostra le chat e i pagamenti da 15.000 dollari",
+          "summary": "L'intermediario assoldato per far bannare i canali si tradisce inviando screen a Dani e conferma a Jon Bravo di aver ricevuto 15.000 dollari da Azoulay per far chiudere il suo canale.",
+          "description": "L'intermediario assoldato per far bannare i canali si tradisce inviando screen a Dani e conferma a Jon Bravo di aver ricevuto 15.000 dollari da Azoulay per far chiudere il suo canale."
+        }
+      ]
+    },
+    {
+      "start": "11:00",
+      "end": "12:40",
+      "name": "La mobilitazione di 100.000 utenti e il ripristino del canale",
+      "category": "news_clip",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Dopo 48 ore in cui oltre 100.000 utenti hanno taggato TeamYouTube per denunciare l'abuso, Jon Bravo ottiene un contatto diretto con la piattaforma e recupera il canale.",
+      "topics": [
+        "Dopo 48 ore in cui oltre 100.000 utenti hanno taggato TeamYouTube per denunciare l'abuso, Jon Bravo ottiene un contatto diretto con la piattaforma e recupera il canale."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "Dopo 48 ore in cui oltre 100.000 utenti hanno taggato TeamYouTube per denunciare l'abuso, Jon Bravo ottiene un contatto diretto con la piattaforma e recupera il canale.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La mobilitazione di 100.000 utenti e il ripristino del canale YouTube",
+          "summary": "Dopo 48 ore in cui oltre 100.000 utenti hanno taggato TeamYouTube per denunciare l'abuso, Jon Bravo ottiene un contatto diretto con la piattaforma e recupera il canale.",
+          "description": "Dopo 48 ore in cui oltre 100.000 utenti hanno taggato TeamYouTube per denunciare l'abuso, Jon Bravo ottiene un contatto diretto con la piattaforma e recupera il canale."
+        }
+      ]
+    },
+    {
+      "start": "14:21",
+      "end": "17:25",
+      "name": "La lettera dell'avvocato: risarcimento ed elenco dei pagamenti",
+      "category": "news_clip",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo legge la lettera formale del suo avvocato inviata ad Azoulay: intima di cessare ogni attacco, di rivelare entro 7 giorni tutti i pagamenti per i ban e di risarcire i danni pena una causa civile.",
+      "topics": [
+        "Jon Bravo legge la lettera formale del suo avvocato inviata ad Azoulay: intima di cessare ogni attacco, di rivelare entro 7 giorni tutti i pagamenti per i ban e di risarcire i danni pena una causa civile."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "Jon Bravo legge la lettera formale del suo avvocato inviata ad Azoulay: intima di cessare ogni attacco, di rivelare entro 7 giorni tutti i pagamenti per i ban e di risarcire i danni pena una causa civile.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La lettera di diffida dell'avvocato: richiesta di risarcimento ed elenco dei pagamenti",
+          "summary": "Jon Bravo legge la lettera formale del suo avvocato inviata ad Azoulay: intima di cessare ogni attacco, di rivelare entro 7 giorni tutti i pagamenti per i ban e di risarcire i danni pena una causa civile.",
+          "description": "Jon Bravo legge la lettera formale del suo avvocato inviata ad Azoulay: intima di cessare ogni attacco, di rivelare entro 7 giorni tutti i pagamenti per i ban e di risarcire i danni pena una causa civile."
+        }
+      ]
+    },
+    {
+      "start": "01:26",
+      "end": "01:39",
+      "name": "Hook: quando bussera alla sua porta",
+      "category": "news_hook",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "E tutto dietro le quinte, ma quando bussera alla sua porta sara l'ultimo colpo che sentira. Posso ottenere tutto cio che voglio.",
+      "topics": [
+        "E tutto dietro le quinte, ma quando bussera alla sua porta sara l'ultimo colpo che sentira. Posso ottenere tutto cio che voglio."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "E tutto dietro le quinte, ma quando bussera alla sua porta sara l'ultimo colpo che sentira. Posso ottenere tutto cio che voglio.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: quando bussera alla sua porta",
+          "summary": "E tutto dietro le quinte, ma quando bussera alla sua porta sara l'ultimo colpo che sentira. Posso ottenere tutto cio che voglio.",
+          "description": "E tutto dietro le quinte, ma quando bussera alla sua porta sara l'ultimo colpo che sentira. Posso ottenere tutto cio che voglio."
+        }
+      ]
+    },
+    {
+      "start": "07:57",
+      "end": "08:11",
+      "name": "Hook: mi ha pagato King Azoulay",
+      "category": "news_hook",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "L'hacker confessa alla vittima su Instagram: non sono un tuo fan, sono quello che ti ha fatto bannare. Mi ha pagato King Azoulay.",
+      "topics": [
+        "L'hacker confessa alla vittima su Instagram: non sono un tuo fan, sono quello che ti ha fatto bannare. Mi ha pagato King Azoulay."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "L'hacker confessa alla vittima su Instagram: non sono un tuo fan, sono quello che ti ha fatto bannare. Mi ha pagato King Azoulay.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: mi ha pagato King Azoulay",
+          "summary": "L'hacker confessa alla vittima su Instagram: non sono un tuo fan, sono quello che ti ha fatto bannare. Mi ha pagato King Azoulay.",
+          "description": "L'hacker confessa alla vittima su Instagram: non sono un tuo fan, sono quello che ti ha fatto bannare. Mi ha pagato King Azoulay."
+        }
+      ]
+    },
+    {
+      "start": "10:12",
+      "end": "10:24",
+      "name": "Hook: 15.000 dollari per il ban",
+      "category": "news_hook",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "L'intermediario ammette il prezzo del sabotaggio: mi ha pagato lui, e non 5.000 dollari: gli ho chiesto 15.000 dollari.",
+      "topics": [
+        "L'intermediario ammette il prezzo del sabotaggio: mi ha pagato lui, e non 5.000 dollari: gli ho chiesto 15.000 dollari."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "L'intermediario ammette il prezzo del sabotaggio: mi ha pagato lui, e non 5.000 dollari: gli ho chiesto 15.000 dollari.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: 15.000 dollari per il ban",
+          "summary": "L'intermediario ammette il prezzo del sabotaggio: mi ha pagato lui, e non 5.000 dollari: gli ho chiesto 15.000 dollari.",
+          "description": "L'intermediario ammette il prezzo del sabotaggio: mi ha pagato lui, e non 5.000 dollari: gli ho chiesto 15.000 dollari."
+        }
+      ]
+    },
+    {
+      "start": "16:28",
+      "end": "16:40",
+      "name": "Hook: la lettera chiede l'elenco dei pagamenti",
+      "category": "news_hook",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Dalla lettera dell'avvocato: se il totale pagato e 15.000 dollari, capiro se preferisci non scriverlo. Scrivilo comunque.",
+      "topics": [
+        "Dalla lettera dell'avvocato: se il totale pagato e 15.000 dollari, capiro se preferisci non scriverlo. Scrivilo comunque."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "Dalla lettera dell'avvocato: se il totale pagato e 15.000 dollari, capiro se preferisci non scriverlo. Scrivilo comunque.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: la lettera chiede l'elenco dei pagamenti",
+          "summary": "Dalla lettera dell'avvocato: se il totale pagato e 15.000 dollari, capiro se preferisci non scriverlo. Scrivilo comunque.",
+          "description": "Dalla lettera dell'avvocato: se il totale pagato e 15.000 dollari, capiro se preferisci non scriverlo. Scrivilo comunque."
+        }
+      ]
+    },
+    {
+      "start": "00:01",
+      "end": "00:05",
+      "name": "Micro: Non possiedo nulla, ma controllo ogni singola stanza in cui",
+      "category": "news_micro",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Non possiedo nulla, ma controllo ogni singola stanza in cui entro.",
+      "topics": [
+        "Non possiedo nulla, ma controllo ogni singola stanza in cui entro."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "Non possiedo nulla, ma controllo ogni singola stanza in cui entro.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Non possiedo nulla, ma controllo ogni singola stanza in cui",
+          "summary": "Non possiedo nulla, ma controllo ogni singola stanza in cui entro.",
+          "description": "Non possiedo nulla, ma controllo ogni singola stanza in cui entro."
+        }
+      ]
+    },
+    {
+      "start": "01:08",
+      "end": "01:17",
+      "name": "Micro: Quello che sto cucinando per lui e il piu grande regalo che",
+      "category": "news_micro",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Quello che sto cucinando per lui e il piu grande regalo che un uomo possa fare a Internet.",
+      "topics": [
+        "Quello che sto cucinando per lui e il piu grande regalo che un uomo possa fare a Internet."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "Quello che sto cucinando per lui e il piu grande regalo che un uomo possa fare a Internet.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Quello che sto cucinando per lui e il piu grande regalo che",
+          "summary": "Quello che sto cucinando per lui e il piu grande regalo che un uomo possa fare a Internet.",
+          "description": "Quello che sto cucinando per lui e il piu grande regalo che un uomo possa fare a Internet."
+        }
+      ]
+    },
+    {
+      "start": "06:42",
+      "end": "06:54",
+      "name": "Micro: Ragazzi, non sentite qualcosa di diverso nell'aria oggi? Son",
+      "category": "news_micro",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Ragazzi, non sentite qualcosa di diverso nell'aria oggi? Sono estremamente felice e non so nemmeno perche.",
+      "topics": [
+        "Ragazzi, non sentite qualcosa di diverso nell'aria oggi? Sono estremamente felice e non so nemmeno perche."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "Ragazzi, non sentite qualcosa di diverso nell'aria oggi? Sono estremamente felice e non so nemmeno perche.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Ragazzi, non sentite qualcosa di diverso nell'aria oggi? Son",
+          "summary": "Ragazzi, non sentite qualcosa di diverso nell'aria oggi? Sono estremamente felice e non so nemmeno perche.",
+          "description": "Ragazzi, non sentite qualcosa di diverso nell'aria oggi? Sono estremamente felice e non so nemmeno perche."
+        }
+      ]
+    },
+    {
+      "start": "08:28",
+      "end": "08:33",
+      "name": "Micro: Hai appena fatto la spia sul tuo stesso cliente, ma che diav",
+      "category": "news_micro",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Hai appena fatto la spia sul tuo stesso cliente, ma che diavolo dici?",
+      "topics": [
+        "Hai appena fatto la spia sul tuo stesso cliente, ma che diavolo dici?"
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "Hai appena fatto la spia sul tuo stesso cliente, ma che diavolo dici?",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Hai appena fatto la spia sul tuo stesso cliente, ma che diav",
+          "summary": "Hai appena fatto la spia sul tuo stesso cliente, ma che diavolo dici?",
+          "description": "Hai appena fatto la spia sul tuo stesso cliente, ma che diavolo dici?"
+        }
+      ]
+    },
+    {
+      "start": "16:51",
+      "end": "17:03",
+      "name": "Micro: La cifra che chiediamo e inferiore a quanto hai pagato il tu",
+      "category": "news_micro",
+      "source_title": "King Azoulay In Serious Trouble With the Law...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "La cifra che chiediamo e inferiore a quanto hai pagato il tuo sicario informatico, il che la dice lunga sul valore dei tuoi due investimenti.",
+      "topics": [
+        "La cifra che chiediamo e inferiore a quanto hai pagato il tuo sicario informatico, il che la dice lunga sul valore dei tuoi due investimenti."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Dani"
+      ],
+      "hook": "La cifra che chiediamo e inferiore a quanto hai pagato il tuo sicario informatico, il che la dice lunga sul valore dei tuoi due investimenti.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: La cifra che chiediamo e inferiore a quanto hai pagato il tu",
+          "summary": "La cifra che chiediamo e inferiore a quanto hai pagato il tuo sicario informatico, il che la dice lunga sul valore dei tuoi due investimenti.",
+          "description": "La cifra che chiediamo e inferiore a quanto hai pagato il tuo sicario informatico, il che la dice lunga sul valore dei tuoi due investimenti."
+        }
+      ]
+    }
+  ]
+}

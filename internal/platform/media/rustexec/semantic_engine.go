@@ -285,24 +285,17 @@ func (a *SemanticEngineAdapter) executeSemanticEngineRequest(ctx context.Context
 	return manifest, nil
 }
 
-// stableLocalCanonicalID keeps an unlinked identity stable across scenes.
-// The worker fingerprints each analysed scene separately, so the historic
-// `local:<scene-fingerprint>:<scene-local-id>` fallback minted one canonical
-// identity per scene for the same PERSON. The canonical surface and type are
-// script-scoped, so they are the stable local key; the fingerprint is only
-// the last-resort fallback when the worker supplied no surface at all.
+// stableLocalCanonicalID keeps an unlinked identity stable within one document
+// without turning its surface into a cross-document catalog identity.
 func stableLocalCanonicalID(bundleFingerprint string, entity semantic.SemanticEntityCandidate, identity semantic.SemanticIdentity) string {
-	surface := strings.TrimSpace(identity.CanonicalSurface)
-	if surface == "" {
-		surface = strings.TrimSpace(identity.CanonicalName)
+	localID := strings.TrimSpace(identity.ID)
+	if localID == "" {
+		localID = strings.TrimSpace(entity.IdentityID)
 	}
-	if surface == "" {
-		surface = strings.TrimSpace(entity.Text)
+	if localID == "" {
+		localID = capentity.CanonicalEntityID(entity.Kind, strings.TrimSpace(entity.Text))
 	}
-	if canonical := capentity.CanonicalEntityID(entity.Kind, surface); canonical != "" {
-		return "local:" + canonical
-	}
-	return "local:" + bundleFingerprint + ":" + entity.IdentityID
+	return "local:" + strings.TrimSpace(bundleFingerprint) + ":" + localID
 }
 
 // linkedCanonicalEntityID projects a linked identity onto the entity id

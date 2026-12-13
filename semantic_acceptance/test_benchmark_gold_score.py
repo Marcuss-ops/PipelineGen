@@ -118,6 +118,18 @@ class ScorerTest(unittest.TestCase):
             self.assertEqual(code, 1, output)
             self.assertTrue(any("type_coverage" in failure for failure in report["failures"]))
 
+    def test_containing_event_does_not_satisfy_place_type_expectation(self):
+        with tempfile.TemporaryDirectory() as root:
+            result = manifest()
+            result["scenes"][0]["entities"] = [
+                result["scenes"][0]["entities"][0],
+                {"id": "event_02", "text": "Grande Prêmio de Roma", "type": "AWARD", "start_byte": 0, "end_byte": 20},
+            ]
+            write_case(root, gold({"types": {"Roma": ["LOCATION", "GPE"]}}), result)
+            code, report, output = self.run_scorer(root)
+            self.assertEqual(code, 1, output)
+            self.assertEqual(report["cases"][0]["types"][0]["actual"], "MISSING")
+
     def test_missing_manifest_is_not_run_and_never_green(self):
         with tempfile.TemporaryDirectory() as root:
             write_case(root, gold(), None)

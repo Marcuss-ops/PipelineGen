@@ -35,6 +35,9 @@ func resolveImageIntent(segment scriptpkg.VidRushSegmentResult, entity scriptpkg
 	if surface == "" {
 		return imageIntent{Purpose: imageIntentNone, Reason: "empty surface"}
 	}
+	if entity.EditorialDecision && (entity.PromptEcho || !entity.VisualAdmission) {
+		return imageIntent{Purpose: imageIntentNone, EntityType: normalizeAnnotationType(entity.EditorialType), Reason: "rejected by semantic editorial policy"}
+	}
 	canonicalID := canonicalImageEntityIDForSurface(segment, surface)
 	if canonicalID == "" {
 		canonicalID = strings.TrimSpace(entity.CanonicalID)
@@ -43,21 +46,24 @@ func resolveImageIntent(segment scriptpkg.VidRushSegmentResult, entity scriptpkg
 	if canonicalName == "" {
 		canonicalName = surface
 	}
-	kind := canonicalImageEntityKindFromID(canonicalID)
+	// BrainRust's editorial type is the resolved semantic decision. A `wd:`
+	// prefix says only that linking succeeded; it never determines the type.
+	kind := ""
+	if entity.EditorialDecision {
+		kind = normalizeAnnotationType(entity.EditorialType)
+	}
+	if kind == "" {
+		kind = canonicalImageEntityKindFromID(canonicalID)
+	}
 	if kind == "WD" {
-		// A Wikidata id proves that an identity was linked; the NER/manifest
-		// still has to classify the surface as a person.
-		if strings.EqualFold(normalizeAnnotationType(entity.Type), "PERSON") {
-			kind = "PERSON"
-		} else {
-			kind = ""
-		}
+		kind = ""
 	}
 	if kind == "" {
 		// Without a canonical type only non-person types may keep their NER
 		// classification. A PERSON claim without linking is exactly the
 		// ambiguous surface that must not become a portrait.
-		if fallback := normalizeAnnotationType(entity.Type); fallback != "PERSON" && fallback != "CONCEPT" {
+		fallback := normalizeAnnotationType(entity.Type)
+		if !entity.EditorialDecision && fallback != "PERSON" && fallback != "CONCEPT" {
 			kind = fallback
 		}
 	}
@@ -79,9 +85,6 @@ func resolveImageIntent(segment scriptpkg.VidRushSegmentResult, entity scriptpkg
 		}
 	case "ORG", "PLACE", "GPE", "LOC", "LOCATION", "CITY", "LANDMARK", "WORK_OF_ART", "WORK", "EVENT", "BRAND", "LOGO":
 		query := firstImageIntentQuery(entity.SearchIntents)
-		if query == "" {
-			query = contextualEntityLabel(canonicalName, kind)
-		}
 		return imageIntent{
 			Purpose:     imageIntentContextual,
 			Query:       query,
@@ -89,7 +92,7 @@ func resolveImageIntent(segment scriptpkg.VidRushSegmentResult, entity scriptpkg
 			EntityType:  kind,
 		}
 	default:
-		if strings.EqualFold(normalizeAnnotationType(entity.Type), "PERSON") {
+		if strings.EqualFold(resolvedImageEntityType(entity), "PERSON") {
 			// An unlinked person surface is fail-closed for portraits. A
 			// caller-supplied contextual intent may still describe the scene,
 			// but it is never a portrait.
@@ -104,6 +107,13 @@ func resolveImageIntent(segment scriptpkg.VidRushSegmentResult, entity scriptpkg
 		}
 		return imageIntent{Purpose: imageIntentContextual, Query: query, CanonicalID: canonicalID, Reason: "untyped contextual intent"}
 	}
+}
+
+func resolvedImageEntityType(entity scriptpkg.ExtractedEntity) string {
+	if entity.EditorialDecision && strings.TrimSpace(entity.EditorialType) != "" {
+		return normalizeAnnotationType(entity.EditorialType)
+	}
+	return normalizeAnnotationType(entity.Type)
 }
 
 // canonicalImageEntityIDForSurface resolves a surface through the canonical
@@ -151,23 +161,28 @@ func canonicalImageEntityKindFromID(canonicalID string) string {
 	}
 }
 
-// canonicalImageEntityKindForSurface is the binder-side guard: when linking
-// has assigned a non-person identity, a PERSON-labelled NER surface must not
-// bind a portrait. An unlinked surface returns "" and keeps the legacy
-// fail-open path until the explicit opt-in is introduced.
-func canonicalImageEntityKindForSurface(segment scriptpkg.VidRushSegmentResult, surface, fallbackID, entityType string) string {
+// canonicalImageEntityKindForSurface is the binder-side guard. It consumes
+// BrainRust's editorial type or a typed canonical identity; NER labels and a
+// bare Wikidata prefix do not decide whether a binding is a portrait.
+func canonicalImageEntityKindForSurface(segment scriptpkg.VidRushSegmentResult, surface, fallbackID, editorialType string, editorialDecision bool) string {
 	canonicalID := canonicalImageEntityIDForSurface(segment, surface)
 	if canonicalID == "" {
 		canonicalID = strings.TrimSpace(fallbackID)
 	}
 	kind := canonicalImageEntityKindFromID(canonicalID)
 	if kind == "WD" {
-		if strings.EqualFold(normalizeAnnotationType(entityType), "PERSON") {
-			return "PERSON"
+		if editorialDecision {
+			return normalizeAnnotationType(editorialType)
 		}
 		return ""
 	}
-	return kind
+	if kind != "" {
+		return kind
+	}
+	if editorialDecision {
+		return normalizeAnnotationType(editorialType)
+	}
+	return ""
 }
 
 func firstImageIntentQuery(intents []string) string {
@@ -177,25 +192,4 @@ func firstImageIntentQuery(intents []string) string {
 		}
 	}
 	return ""
-}
-
-func contextualEntityLabel(name, kind string) string {
-	label := map[string]string{
-		"WORK":        "programma televisivo",
-		"WORK_OF_ART": "opera",
-		"ORG":         "organizzazione",
-		"PLACE":       "luogo",
-		"GPE":         "luogo",
-		"LOC":         "luogo",
-		"LOCATION":    "luogo",
-		"CITY":        "città",
-		"LANDMARK":    "monumento",
-		"EVENT":       "evento",
-		"BRAND":       "marchio",
-		"LOGO":        "marchio",
-	}[strings.ToUpper(strings.TrimSpace(kind))]
-	if label == "" {
-		return name
-	}
-	return name + " " + label
 }

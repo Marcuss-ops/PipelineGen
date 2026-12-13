@@ -1,0 +1,328 @@
+{
+  "url": "https://www.youtube.com/watch?v=Md4N_ZWT5mI",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1Ox8UA8yveAtXOaZLd89zASQGRsJ9264a",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "01:05",
+      "name": "Le accuse e l'impatto del patteggiamento sulla causa civile",
+      "category": "news_clip",
+      "source_title": "Wes Watson BREAKS DOWN in COURT after Being CONVICTED!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Il servizio ricostruisce l'aggressione avvenuta a dicembre in una palestra di Miami-Dade, dove Wes Watson ha colpito un uomo con la cintura da sollevamento pesi, e anticipa l'effetto sulla causa civile.",
+      "topics": [
+        "Il servizio ricostruisce l'aggressione avvenuta a dicembre in una palestra di Miami-Dade, dove Wes Watson ha colpito un uomo con la cintura da sollevamento pesi, e anticipa l'effetto sulla causa civile."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Il servizio ricostruisce l'aggressione avvenuta a dicembre in una palestra di Miami-Dade, dove Wes Watson ha colpito un uomo con la cintura da sollevamento pesi, e anticipa l'effetto sulla causa civile.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Le accuse e l'impatto del patteggiamento sulla causa civile",
+          "summary": "Il servizio ricostruisce l'aggressione avvenuta a dicembre in una palestra di Miami-Dade, dove Wes Watson ha colpito un uomo con la cintura da sollevamento pesi, e anticipa l'effetto sulla causa civile.",
+          "description": "Il servizio ricostruisce l'aggressione avvenuta a dicembre in una palestra di Miami-Dade, dove Wes Watson ha colpito un uomo con la cintura da sollevamento pesi, e anticipa l'effetto sulla causa civile."
+        }
+      ]
+    },
+    {
+      "start": "02:18",
+      "end": "03:33",
+      "name": "I dettagli dell'accordo: 21 mesi di carcere e 7 anni di libertà vigilata",
+      "category": "news_clip",
+      "source_title": "Wes Watson BREAKS DOWN in COURT after Being CONVICTED!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "In aula a Miami-Dade, Watson si dichiara colpevole accettando 21 mesi di carcere (incluso il tempo gia scontato), 7 anni di liberta vigilata e un percorso di salute mentale, evitando una pena di 3-5 anni.",
+      "topics": [
+        "In aula a Miami-Dade, Watson si dichiara colpevole accettando 21 mesi di carcere (incluso il tempo gia scontato), 7 anni di liberta vigilata e un percorso di salute mentale, evitando una pena di 3-5 anni."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "In aula a Miami-Dade, Watson si dichiara colpevole accettando 21 mesi di carcere (incluso il tempo gia scontato), 7 anni di liberta vigilata e un percorso di salute mentale, evitando una pena di 3-5 anni.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "I dettagli dell'accordo: 21 mesi di carcere e 7 anni di libertà vigilata",
+          "summary": "In aula a Miami-Dade, Watson si dichiara colpevole accettando 21 mesi di carcere (incluso il tempo gia scontato), 7 anni di liberta vigilata e un percorso di salute mentale, evitando una pena di 3-5 anni.",
+          "description": "In aula a Miami-Dade, Watson si dichiara colpevole accettando 21 mesi di carcere (incluso il tempo gia scontato), 7 anni di liberta vigilata e un percorso di salute mentale, evitando una pena di 3-5 anni."
+        }
+      ]
+    },
+    {
+      "start": "03:34",
+      "end": "05:16",
+      "name": "La difesa sull'agguato in palestra e i procedimenti a Broward County",
+      "category": "news_clip",
+      "source_title": "Wes Watson BREAKS DOWN in COURT after Being CONVICTED!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "L'avvocato difensore sostiene che la vittima sia arrivata dal New Jersey per provocare Watson, mentre emergono gli altri capi d'accusa pendenti a Broward County, inclusa la violenza domestica contro l'ex Megan.",
+      "topics": [
+        "L'avvocato difensore sostiene che la vittima sia arrivata dal New Jersey per provocare Watson, mentre emergono gli altri capi d'accusa pendenti a Broward County, inclusa la violenza domestica contro l'ex Megan."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "L'avvocato difensore sostiene che la vittima sia arrivata dal New Jersey per provocare Watson, mentre emergono gli altri capi d'accusa pendenti a Broward County, inclusa la violenza domestica contro l'ex Megan.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La difesa sull'agguato in palestra e i procedimenti a Broward County",
+          "summary": "L'avvocato difensore sostiene che la vittima sia arrivata dal New Jersey per provocare Watson, mentre emergono gli altri capi d'accusa pendenti a Broward County, inclusa la violenza domestica contro l'ex Megan.",
+          "description": "L'avvocato difensore sostiene che la vittima sia arrivata dal New Jersey per provocare Watson, mentre emergono gli altri capi d'accusa pendenti a Broward County, inclusa la violenza domestica contro l'ex Megan."
+        }
+      ]
+    },
+    {
+      "start": "00:13",
+      "end": "00:25",
+      "name": "Hook: colpito con la cintura da palestra",
+      "category": "news_hook",
+      "source_title": "Wes Watson BREAKS DOWN in COURT after Being CONVICTED!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "I documenti riferiscono che Watson e stato ripreso dalle telecamere mentre colpiva la vittima con la sua cintura da sollevamento pesi.",
+      "topics": [
+        "I documenti riferiscono che Watson e stato ripreso dalle telecamere mentre colpiva la vittima con la sua cintura da sollevamento pesi."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "I documenti riferiscono che Watson e stato ripreso dalle telecamere mentre colpiva la vittima con la sua cintura da sollevamento pesi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: colpito con la cintura da palestra",
+          "summary": "I documenti riferiscono che Watson e stato ripreso dalle telecamere mentre colpiva la vittima con la sua cintura da sollevamento pesi.",
+          "description": "I documenti riferiscono che Watson e stato ripreso dalle telecamere mentre colpiva la vittima con la sua cintura da sollevamento pesi."
+        }
+      ]
+    },
+    {
+      "start": "02:49",
+      "end": "03:03",
+      "name": "Hook: 21 mesi e 7 anni di liberta vigilata",
+      "category": "news_hook",
+      "source_title": "Wes Watson BREAKS DOWN in COURT after Being CONVICTED!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Come parte dell'accordo, i procuratori hanno offerto a Watson 21 mesi di carcere seguiti da 7 anni di liberta vigilata e cure psichiatriche.",
+      "topics": [
+        "Come parte dell'accordo, i procuratori hanno offerto a Watson 21 mesi di carcere seguiti da 7 anni di liberta vigilata e cure psichiatriche."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Come parte dell'accordo, i procuratori hanno offerto a Watson 21 mesi di carcere seguiti da 7 anni di liberta vigilata e cure psichiatriche.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: 21 mesi e 7 anni di liberta vigilata",
+          "summary": "Come parte dell'accordo, i procuratori hanno offerto a Watson 21 mesi di carcere seguiti da 7 anni di liberta vigilata e cure psichiatriche.",
+          "description": "Come parte dell'accordo, i procuratori hanno offerto a Watson 21 mesi di carcere seguiti da 7 anni di liberta vigilata e cure psichiatriche."
+        }
+      ]
+    },
+    {
+      "start": "03:46",
+      "end": "04:00",
+      "name": "Hook: il biglietto aereo dal New Jersey",
+      "category": "news_hook",
+      "source_title": "Wes Watson BREAKS DOWN in COURT after Being CONVICTED!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "La difesa in aula: questo ragazzo ha comprato un biglietto aereo dal New Jersey ed e arrivato in palestra al solo scopo di affrontare il signor Watson.",
+      "topics": [
+        "La difesa in aula: questo ragazzo ha comprato un biglietto aereo dal New Jersey ed e arrivato in palestra al solo scopo di affrontare il signor Watson."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "La difesa in aula: questo ragazzo ha comprato un biglietto aereo dal New Jersey ed e arrivato in palestra al solo scopo di affrontare il signor Watson.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: il biglietto aereo dal New Jersey",
+          "summary": "La difesa in aula: questo ragazzo ha comprato un biglietto aereo dal New Jersey ed e arrivato in palestra al solo scopo di affrontare il signor Watson.",
+          "description": "La difesa in aula: questo ragazzo ha comprato un biglietto aereo dal New Jersey ed e arrivato in palestra al solo scopo di affrontare il signor Watson."
+        }
+      ]
+    },
+    {
+      "start": "01:56",
+      "end": "02:09",
+      "name": "Micro: La scorsa settimana lo hanno beccato al telefono del carcere",
+      "category": "news_micro",
+      "source_title": "Wes Watson BREAKS DOWN in COURT after Being CONVICTED!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "La scorsa settimana lo hanno beccato al telefono del carcere mentre si auto-incriminava di nuovo: ha capito di essere nei guai e ha patteggiato.",
+      "topics": [
+        "La scorsa settimana lo hanno beccato al telefono del carcere mentre si auto-incriminava di nuovo: ha capito di essere nei guai e ha patteggiato."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "La scorsa settimana lo hanno beccato al telefono del carcere mentre si auto-incriminava di nuovo: ha capito di essere nei guai e ha patteggiato.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: La scorsa settimana lo hanno beccato al telefono del carcere",
+          "summary": "La scorsa settimana lo hanno beccato al telefono del carcere mentre si auto-incriminava di nuovo: ha capito di essere nei guai e ha patteggiato.",
+          "description": "La scorsa settimana lo hanno beccato al telefono del carcere mentre si auto-incriminava di nuovo: ha capito di essere nei guai e ha patteggiato."
+        }
+      ]
+    },
+    {
+      "start": "04:01",
+      "end": "04:15",
+      "name": "Micro: Watson e gia un pregiudicato e affronta altre accuse gravi a",
+      "category": "news_micro",
+      "source_title": "Wes Watson BREAKS DOWN in COURT after Being CONVICTED!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Watson e gia un pregiudicato e affronta altre accuse gravi a Broward County, tra cui manomissione di testimoni e violenza domestica.",
+      "topics": [
+        "Watson e gia un pregiudicato e affronta altre accuse gravi a Broward County, tra cui manomissione di testimoni e violenza domestica."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Watson e gia un pregiudicato e affronta altre accuse gravi a Broward County, tra cui manomissione di testimoni e violenza domestica.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Watson e gia un pregiudicato e affronta altre accuse gravi a",
+          "summary": "Watson e gia un pregiudicato e affronta altre accuse gravi a Broward County, tra cui manomissione di testimoni e violenza domestica.",
+          "description": "Watson e gia un pregiudicato e affronta altre accuse gravi a Broward County, tra cui manomissione di testimoni e violenza domestica."
+        }
+      ]
+    },
+    {
+      "start": "04:58",
+      "end": "05:06",
+      "name": "Micro: La vittima gli ha fatto causa civile, e quando ti dichiari c",
+      "category": "news_micro",
+      "source_title": "Wes Watson BREAKS DOWN in COURT after Being CONVICTED!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "La vittima gli ha fatto causa civile, e quando ti dichiari colpevole nel penale, questo travolge direttamente anche il processo civile.",
+      "topics": [
+        "La vittima gli ha fatto causa civile, e quando ti dichiari colpevole nel penale, questo travolge direttamente anche il processo civile."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "La vittima gli ha fatto causa civile, e quando ti dichiari colpevole nel penale, questo travolge direttamente anche il processo civile.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: La vittima gli ha fatto causa civile, e quando ti dichiari c",
+          "summary": "La vittima gli ha fatto causa civile, e quando ti dichiari colpevole nel penale, questo travolge direttamente anche il processo civile.",
+          "description": "La vittima gli ha fatto causa civile, e quando ti dichiari colpevole nel penale, questo travolge direttamente anche il processo civile."
+        }
+      ]
+    }
+  ]
+}

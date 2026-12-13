@@ -249,6 +249,13 @@ func AnnotationEntityKinds() []string {
 	return append([]string(nil), annotationEntityKinds...)
 }
 
+// ImageSearchEntityKinds includes primary annotation kinds plus semantic
+// categories that can use contextual imagery without becoming entity cards.
+func ImageSearchEntityKinds() []string {
+	kinds := AnnotationEntityKinds()
+	return append(kinds, "WORK_OF_ART", "EVENT")
+}
+
 // IsAnnotationEntityKind reports whether a normalized annotation kind is a
 // primary entity-card / media kind: PERSON / ORG / GPE / PRODUCT / LOGO.
 // It is the legacy v2 classification; v3 consumers must use the Rust role.
@@ -659,17 +666,11 @@ func (s VidRushSegmentResult) ResolverCanonicalID(canonical, value string) strin
 	return ""
 }
 
-// GlobalPersonCanonicalID upgrades the script-local projection of a named
-// person ("local:person:al-bano") to the catalog join key ("person:al-bano").
-// The local: prefix is a transport scope, not part of the identity, and keeping
-// it made the catalog refuse the row and mint one pool per scene. Other local
-// concepts (places, unlinked objects) keep their document-scoped id.
+// GlobalPersonCanonicalID preserves the semantic linker identity. A local
+// person id is scoped to its document and must never be promoted to a global
+// catalog key merely because its surface is a person's name.
 func GlobalPersonCanonicalID(canonicalID string) string {
-	id := strings.TrimSpace(canonicalID)
-	if len(id) > len("local:person:") && strings.EqualFold(id[:len("local:person:")], "local:person:") {
-		return "person:" + id[len("local:person:"):]
-	}
-	return id
+	return strings.TrimSpace(canonicalID)
 }
 
 func weightedKeywordsFromStrings(values []string) []WeightedKeyword {

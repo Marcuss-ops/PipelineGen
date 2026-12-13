@@ -168,12 +168,10 @@ def score_case(gold: dict, manifest: dict, scene_text: dict, thresholds: dict) -
     types = expectations.get("types") or {}
     type_rows, type_ok = [], 0
     for name, allowed in types.items():
-        # An exact surface wins over a containing one: the entity "Mayweather"
-        # is inside "Mayweather Promotions", so containment alone would score
-        # the organization row against the boxer.
+        # Type expectations are mention surfaces. A containing phrase is not
+        # evidence that the expected mention was extracted: "Mônaco" inside
+        # "Grande Prêmio de Mônaco" must not let an AWARD satisfy LOCATION.
         hit = next(((sid, e) for sid, e in entities if norm(e.get("text", "")) == norm(name)), None)
-        if hit is None:
-            hit = next(((sid, e) for sid, e in entities if same_name(e.get("text", ""), name)), None)
         actual = hit[1].get("type", "") if hit else "MISSING"
         ok = bool(hit) and actual.upper() in {a.upper() for a in allowed}
         if ok:

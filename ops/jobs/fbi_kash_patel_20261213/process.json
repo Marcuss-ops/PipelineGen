@@ -1,0 +1,122 @@
+{
+  "url": "https://www.youtube.com/watch?v=SjyNZ_2vPwM",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1PrX7_8fWV3h6UpeGtOEO9YiAiha8WK01",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:07:15",
+      "end": "00:07:29",
+      "name": "Hook: il tesoro sequestrato tra Mercedes e moto da 55 milioni",
+      "category": "news_hook",
+      "source_title": "FBI Director Kash Patel holds news conference",
+      "source_channel": "FBI",
+      "summary": "Dettaglio visivo sul lusso criminale: sequestrate una Mercedes-Benz stimata oltre 15 milioni di dollari e motociclette per 40 milioni.",
+      "topics": [
+        "seized Mercedes-Benz 15 million motorcycles 40 million artwork jewelry Ryan Wedding",
+        "FBI sequestro beni di lusso Mercedes-Benz moto 55 milioni dollari arte gioielli Ryan Wedding",
+        "hook apertura short lusso criminale beni sequestrati narcotraffico"
+      ],
+      "tags": [
+        "FBI",
+        "Kash Patel",
+        "Ryan Wedding",
+        "sequestro",
+        "news_hook"
+      ],
+      "speakers": [
+        "Kash Patel"
+      ],
+      "mentioned_people": [
+        "Kash Patel",
+        "Ryan Wedding"
+      ],
+      "hook": "Una Mercedes-Benz da oltre 15 milioni e moto per 40 milioni: il tesoro sequestrato.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "FBI: il tesoro di lusso sequestrato a Ryan Wedding",
+          "summary": "Mercedes-Benz da oltre 15 milioni di dollari e motociclette per 40 milioni tra i beni sequestrati.",
+          "description": "Conferenza stampa del direttore dell'FBI Kash Patel: tra i beni sequestrati figurano una Mercedes-Benz stimata oltre 15 milioni di dollari, motociclette per 40 milioni, opere d'arte e gioielli."
+        }
+      ]
+    },
+    {
+      "start": "00:02:58",
+      "end": "00:03:07",
+      "name": "Hook: fentanyl per uccidere 150 milioni di americani",
+      "category": "news_hook",
+      "source_title": "FBI Director Kash Patel holds news conference",
+      "source_channel": "FBI",
+      "summary": "Dato choc sui sequestri dell'FBI: intercettato abbastanza fentanyl da uccidere 150 milioni di cittadini americani.",
+      "topics": [
+        "FBI seized fentanyl kill 150 million Americans 31 percent increase",
+        "FBI sequestro fentanyl 150 milioni di americani dosi letali aumento del 31 per cento",
+        "hook apertura short droga fentanyl narcotraffico dati sequestri"
+      ],
+      "tags": [
+        "FBI",
+        "Kash Patel",
+        "fentanyl",
+        "sequestro",
+        "news_hook"
+      ],
+      "speakers": [
+        "Kash Patel"
+      ],
+      "mentioned_people": [
+        "Kash Patel"
+      ],
+      "hook": "Abbastanza fentanyl da uccidere 150 milioni di americani.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "FBI: fentanyl sequestrato per 150 milioni di vittime",
+          "summary": "L'FBI ha intercettato una quantità di fentanyl sufficiente a uccidere 150 milioni di americani.",
+          "description": "Conferenza stampa del direttore dell'FBI Kash Patel: il fentanyl sequestrato basterebbe a uccidere 150 milioni di cittadini americani, con un aumento del 31 per cento."
+        }
+      ]
+    },
+    {
+      "start": "00:07:53",
+      "end": "00:08:09",
+      "name": "Hook: taglia da 2 milioni e canali criptati per le soffiate",
+      "category": "news_hook",
+      "source_title": "FBI Director Kash Patel holds news conference",
+      "source_channel": "FBI",
+      "summary": "Appello operativo diretto al pubblico con taglia da 2 milioni di dollari e canali criptati per le soffiate.",
+      "topics": [
+        "State Department 2 million reward WhatsApp Signal Telegram FBI tip line",
+        "Dipartimento di Stato taglia 2 milioni di dollari WhatsApp Signal Telegram segnalazioni FBI",
+        "hook apertura short appello pubblico taglia canali criptati arresti"
+      ],
+      "tags": [
+        "FBI",
+        "Dipartimento di Stato",
+        "taglia",
+        "WhatsApp",
+        "news_hook"
+      ],
+      "speakers": [
+        "Kash Patel"
+      ],
+      "mentioned_people": [
+        "Kash Patel"
+      ],
+      "hook": "The State Department is still offering a $2 million reward for information leading to additional arrests. I ask anyone with information to contact us... via WhatsApp, Signal, or Telegram.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "FBI: taglia da 2 milioni e soffiate via WhatsApp, Signal, Telegram",
+          "summary": "Il Dipartimento di Stato offre 2 milioni di dollari per informazioni che portino ad altri arresti.",
+          "description": "Appello del direttore dell'FBI Kash Patel: il Dipartimento di Stato offre ancora 2 milioni di dollari per informazioni che portino ad altri arresti; le segnalazioni si inviano via WhatsApp, Signal o Telegram."
+        }
+      ]
+    }
+  ]
+}

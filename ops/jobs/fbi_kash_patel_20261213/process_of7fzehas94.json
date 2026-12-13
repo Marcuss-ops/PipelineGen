@@ -1,0 +1,55 @@
+{
+  "url": "https://www.youtube.com/watch?v=OF7FzeHAs94",
+  "strategy": "verify",
+  "concurrency": 2,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1PrX7_8fWV3h6UpeGtOEO9YiAiha8WK01",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:02:32",
+      "end": "00:02:38",
+      "name": "Micro: l'imputato che estorceva mentre era in custodia ICE",
+      "category": "news_micro",
+      "summary": "Uno degli imputati ha persino tentato di estorcere vittime mentre si trovava già in custodia dell'ICE.",
+      "topics": [
+        "imputato estorsione vittime in custodia ICE detenuto estorceva",
+        "micro clip breve impatto estorsione custodia ICE gang narcotraffico"
+      ],
+      "tags": ["FBI", "ICE", "estorsione", "news_micro"],
+      "hook": "Uno degli imputati ha persino tentato di estorcere vittime mentre si trovava già in custodia dell'ICE.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: estorsioni anche dal carcere ICE",
+          "summary": "Un imputato tentava di estorcere vittime mentre era già in custodia dell'ICE.",
+          "description": "Micro clip di 6 secondi: uno degli imputati ha tentato di estorcere vittime mentre era già in custodia dell'ICE."
+        }
+      ]
+    },
+    {
+      "start": "00:23:57",
+      "end": "00:24:04",
+      "name": "Micro: rubavano carichi di droga ad altri gangster e cartelli",
+      "category": "news_micro",
+      "summary": "Rubavano carichi di droga direttamente ad altri gangster e cartelli: per loro nessuno era intoccabile.",
+      "topics": [
+        "rubavano carichi di droga ad altri gangster e cartelli nessuno intoccabile",
+        "micro clip breve impatto furto droga cartelli gangster narcotraffico"
+      ],
+      "tags": ["FBI", "cartelli", "droga", "news_micro"],
+      "hook": "Rubavano carichi di droga direttamente ad altri gangster e cartelli: per loro nessuno era intoccabile.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: furti di droga ai cartelli",
+          "summary": "Rubavano carichi di droga ad altri gangster e cartelli: nessuno era intoccabile.",
+          "description": "Micro clip di 7 secondi: la banda rubava carichi di droga direttamente ad altri gangster e cartelli."
+        }
+      ]
+    }
+  ]
+}

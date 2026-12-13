@@ -1,0 +1,373 @@
+{
+  "url": "https://www.youtube.com/watch?v=AIvF2pSJ2Ak",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1K3HmRnoF003r7vN4NawoElsyca_bDZ-w",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "02:47",
+      "end": "04:29",
+      "name": "Il sequestro della Rolls-Royce Phantom e la causa di American Express",
+      "category": "news_clip",
+      "source_title": "Leaked Bank Records Prove This \"Fake\" Alpha Male Is Completely Broke...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Fisher spiega la perdita della sua Rolls-Royce Phantom da 400.000 dollari e minimizza la causa da 50.000 dollari intentata da American Express per una carta aziendale non pagata.",
+      "topics": [
+        "Fisher spiega la perdita della sua Rolls-Royce Phantom da 400.000 dollari e minimizza la causa da 50.000 dollari intentata da American Express per una carta aziendale non pagata."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_clip"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Fisher spiega la perdita della sua Rolls-Royce Phantom da 400.000 dollari e minimizza la causa da 50.000 dollari intentata da American Express per una carta aziendale non pagata.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il sequestro della Rolls-Royce Phantom e la causa di American Express",
+          "summary": "Fisher spiega la perdita della sua Rolls-Royce Phantom da 400.000 dollari e minimizza la causa da 50.000 dollari intentata da American Express per una carta aziendale non pagata.",
+          "description": "Fisher spiega la perdita della sua Rolls-Royce Phantom da 400.000 dollari e minimizza la causa da 50.000 dollari intentata da American Express per una carta aziendale non pagata."
+        }
+      ]
+    },
+    {
+      "start": "05:20",
+      "end": "08:22",
+      "name": "Estratti conto Wells Fargo: conto chiuso per prevenzione perdite",
+      "category": "news_clip",
+      "source_title": "Leaked Bank Records Prove This \"Fake\" Alpha Male Is Completely Broke...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo mostra un estratto conto Wells Fargo del settembre 2026: il conto non e stato congelato dall'IRS, ma chiuso dalla banca per sospetta frode con un saldo residuo di 10.866 dollari.",
+      "topics": [
+        "Jon Bravo mostra un estratto conto Wells Fargo del settembre 2026: il conto non e stato congelato dall'IRS, ma chiuso dalla banca per sospetta frode con un saldo residuo di 10.866 dollari."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_clip"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo mostra un estratto conto Wells Fargo del settembre 2026: il conto non e stato congelato dall'IRS, ma chiuso dalla banca per sospetta frode con un saldo residuo di 10.866 dollari.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Estratti conto Wells Fargo: conto chiuso per prevenzione perdite",
+          "summary": "Jon Bravo mostra un estratto conto Wells Fargo del settembre 2026: il conto non e stato congelato dall'IRS, ma chiuso dalla banca per sospetta frode con un saldo residuo di 10.866 dollari.",
+          "description": "Jon Bravo mostra un estratto conto Wells Fargo del settembre 2026: il conto non e stato congelato dall'IRS, ma chiuso dalla banca per sospetta frode con un saldo residuo di 10.866 dollari."
+        }
+      ]
+    },
+    {
+      "start": "08:25",
+      "end": "10:45",
+      "name": "La chiusura della LLC in Florida e il passaggio alle assicurazioni",
+      "category": "news_clip",
+      "source_title": "Leaked Bank Records Prove This \"Fake\" Alpha Male Is Completely Broke...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Viene ricostruito come la revoca della societa in Florida e i debiti abbiano spinto Fisher a trasferirsi in Thailandia e a prendere la licenza per vendere polizze assicurative.",
+      "topics": [
+        "Viene ricostruito come la revoca della societa in Florida e i debiti abbiano spinto Fisher a trasferirsi in Thailandia e a prendere la licenza per vendere polizze assicurative."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_clip"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Viene ricostruito come la revoca della societa in Florida e i debiti abbiano spinto Fisher a trasferirsi in Thailandia e a prendere la licenza per vendere polizze assicurative.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La chiusura della LLC in Florida e il passaggio alle assicurazioni",
+          "summary": "Viene ricostruito come la revoca della societa in Florida e i debiti abbiano spinto Fisher a trasferirsi in Thailandia e a prendere la licenza per vendere polizze assicurative.",
+          "description": "Viene ricostruito come la revoca della societa in Florida e i debiti abbiano spinto Fisher a trasferirsi in Thailandia e a prendere la licenza per vendere polizze assicurative."
+        }
+      ]
+    },
+    {
+      "start": "00:00",
+      "end": "00:14",
+      "name": "Hook: chiusura per prevenzione perdite",
+      "category": "news_hook",
+      "source_title": "Leaked Bank Records Prove This \"Fake\" Alpha Male Is Completely Broke...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Guardate l'ultima voce di questo estratto conto: chiusura per prevenzione perdite. Significa che Wells Fargo ha chiuso il conto per sospetta frode.",
+      "topics": [
+        "Guardate l'ultima voce di questo estratto conto: chiusura per prevenzione perdite. Significa che Wells Fargo ha chiuso il conto per sospetta frode."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_hook"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Guardate l'ultima voce di questo estratto conto: chiusura per prevenzione perdite. Significa che Wells Fargo ha chiuso il conto per sospetta frode.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: chiusura per prevenzione perdite",
+          "summary": "Guardate l'ultima voce di questo estratto conto: chiusura per prevenzione perdite. Significa che Wells Fargo ha chiuso il conto per sospetta frode.",
+          "description": "Guardate l'ultima voce di questo estratto conto: chiusura per prevenzione perdite. Significa che Wells Fargo ha chiuso il conto per sospetta frode."
+        }
+      ]
+    },
+    {
+      "start": "02:47",
+      "end": "03:00",
+      "name": "Hook: la Phantom da 400.000 dollari",
+      "category": "news_hook",
+      "source_title": "Leaked Bank Records Prove This \"Fake\" Alpha Male Is Completely Broke...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Sapete cos'e successo alla mia Phantom in cui avevo messo 400.000 dollari? L'hanno ripresa e hanno bloccato la vendita, senza farmela riscattare.",
+      "topics": [
+        "Sapete cos'e successo alla mia Phantom in cui avevo messo 400.000 dollari? L'hanno ripresa e hanno bloccato la vendita, senza farmela riscattare."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_hook"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Sapete cos'e successo alla mia Phantom in cui avevo messo 400.000 dollari? L'hanno ripresa e hanno bloccato la vendita, senza farmela riscattare.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: la Phantom da 400.000 dollari",
+          "summary": "Sapete cos'e successo alla mia Phantom in cui avevo messo 400.000 dollari? L'hanno ripresa e hanno bloccato la vendita, senza farmela riscattare.",
+          "description": "Sapete cos'e successo alla mia Phantom in cui avevo messo 400.000 dollari? L'hanno ripresa e hanno bloccato la vendita, senza farmela riscattare."
+        }
+      ]
+    },
+    {
+      "start": "07:20",
+      "end": "07:34",
+      "name": "Hook: 10.866 dollari sul conto",
+      "category": "news_hook",
+      "source_title": "Leaked Bank Records Prove This \"Fake\" Alpha Male Is Completely Broke...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Guardate l'importo a destra: 10.866 dollari. Era tutto cio che restava nel conto aziendale prima che Wells Fargo lo chiudesse.",
+      "topics": [
+        "Guardate l'importo a destra: 10.866 dollari. Era tutto cio che restava nel conto aziendale prima che Wells Fargo lo chiudesse."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_hook"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Guardate l'importo a destra: 10.866 dollari. Era tutto cio che restava nel conto aziendale prima che Wells Fargo lo chiudesse.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: 10.866 dollari sul conto",
+          "summary": "Guardate l'importo a destra: 10.866 dollari. Era tutto cio che restava nel conto aziendale prima che Wells Fargo lo chiudesse.",
+          "description": "Guardate l'importo a destra: 10.866 dollari. Era tutto cio che restava nel conto aziendale prima che Wells Fargo lo chiudesse."
+        }
+      ]
+    },
+    {
+      "start": "10:25",
+      "end": "10:37",
+      "name": "Hook: la piu grande agenzia di assicurazioni",
+      "category": "news_hook",
+      "source_title": "Leaked Bank Records Prove This \"Fake\" Alpha Male Is Completely Broke...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Dopo due giorni di studio ho superato l'esame e sto per avviare la piu grande agenzia di assicurazioni sulla vita del pianeta.",
+      "topics": [
+        "Dopo due giorni di studio ho superato l'esame e sto per avviare la piu grande agenzia di assicurazioni sulla vita del pianeta."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_hook"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Dopo due giorni di studio ho superato l'esame e sto per avviare la piu grande agenzia di assicurazioni sulla vita del pianeta.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: la piu grande agenzia di assicurazioni",
+          "summary": "Dopo due giorni di studio ho superato l'esame e sto per avviare la piu grande agenzia di assicurazioni sulla vita del pianeta.",
+          "description": "Dopo due giorni di studio ho superato l'esame e sto per avviare la piu grande agenzia di assicurazioni sulla vita del pianeta."
+        }
+      ]
+    },
+    {
+      "start": "01:44",
+      "end": "01:55",
+      "name": "Micro: Ho appena compiuto 23 anni, ho altri 30 o 40 anni per fare c",
+      "category": "news_micro",
+      "source_title": "Leaked Bank Records Prove This \"Fake\" Alpha Male Is Completely Broke...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Ho appena compiuto 23 anni, ho altri 30 o 40 anni per fare cazzate; voi no.",
+      "topics": [
+        "Ho appena compiuto 23 anni, ho altri 30 o 40 anni per fare cazzate; voi no."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_micro"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Ho appena compiuto 23 anni, ho altri 30 o 40 anni per fare cazzate; voi no.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Ho appena compiuto 23 anni, ho altri 30 o 40 anni per fare c",
+          "summary": "Ho appena compiuto 23 anni, ho altri 30 o 40 anni per fare cazzate; voi no.",
+          "description": "Ho appena compiuto 23 anni, ho altri 30 o 40 anni per fare cazzate; voi no."
+        }
+      ]
+    },
+    {
+      "start": "03:58",
+      "end": "04:08",
+      "name": "Micro: Ho chiamato il mio avvocato chiedendo perche mi stessero fac",
+      "category": "news_micro",
+      "source_title": "Leaked Bank Records Prove This \"Fake\" Alpha Male Is Completely Broke...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Ho chiamato il mio avvocato chiedendo perche mi stessero facendo causa: oh Vince, hai dimenticato di pagare una vecchia carta aziendale.",
+      "topics": [
+        "Ho chiamato il mio avvocato chiedendo perche mi stessero facendo causa: oh Vince, hai dimenticato di pagare una vecchia carta aziendale."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_micro"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Ho chiamato il mio avvocato chiedendo perche mi stessero facendo causa: oh Vince, hai dimenticato di pagare una vecchia carta aziendale.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Ho chiamato il mio avvocato chiedendo perche mi stessero fac",
+          "summary": "Ho chiamato il mio avvocato chiedendo perche mi stessero facendo causa: oh Vince, hai dimenticato di pagare una vecchia carta aziendale.",
+          "description": "Ho chiamato il mio avvocato chiedendo perche mi stessero facendo causa: oh Vince, hai dimenticato di pagare una vecchia carta aziendale."
+        }
+      ]
+    },
+    {
+      "start": "11:46",
+      "end": "12:02",
+      "name": "Micro: Quando hai una Phantom, una SVJ e un attico su due piani per",
+      "category": "news_micro",
+      "source_title": "Leaked Bank Records Prove This \"Fake\" Alpha Male Is Completely Broke...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Quando hai una Phantom, una SVJ e un attico su due piani per cosi tanto tempo, forse non stai fingendo: forse sei davvero ricco.",
+      "topics": [
+        "Quando hai una Phantom, una SVJ e un attico su due piani per cosi tanto tempo, forse non stai fingendo: forse sei davvero ricco."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_micro"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Quando hai una Phantom, una SVJ e un attico su due piani per cosi tanto tempo, forse non stai fingendo: forse sei davvero ricco.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Quando hai una Phantom, una SVJ e un attico su due piani per",
+          "summary": "Quando hai una Phantom, una SVJ e un attico su due piani per cosi tanto tempo, forse non stai fingendo: forse sei davvero ricco.",
+          "description": "Quando hai una Phantom, una SVJ e un attico su due piani per cosi tanto tempo, forse non stai fingendo: forse sei davvero ricco."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "url": "https://www.youtube.com/watch?v=p7gH7sZDaFg",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1K3HmRnoF003r7vN4NawoElsyca_bDZ-w",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "01:58",
+      "end": "03:45",
+      "name": "La reazione alle critiche e il ban del profilo Instagram",
+      "category": "news_clip",
+      "source_title": "THIS \"Fake\" ALPHA Male FLED THE COUNTRY TO ESCAPE THE FEDS!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Fisher liquida i video critici su YouTube come comportamenti infantili e racconta la perdita del suo profilo Instagram principale, che costituiva il suo canale primario di vendita.",
+      "topics": [
+        "Fisher liquida i video critici su YouTube come comportamenti infantili e racconta la perdita del suo profilo Instagram principale, che costituiva il suo canale primario di vendita."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_clip"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Fisher liquida i video critici su YouTube come comportamenti infantili e racconta la perdita del suo profilo Instagram principale, che costituiva il suo canale primario di vendita.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La reazione alle critiche e il ban del profilo Instagram",
+          "summary": "Fisher liquida i video critici su YouTube come comportamenti infantili e racconta la perdita del suo profilo Instagram principale, che costituiva il suo canale primario di vendita.",
+          "description": "Fisher liquida i video critici su YouTube come comportamenti infantili e racconta la perdita del suo profilo Instagram principale, che costituiva il suo canale primario di vendita."
+        }
+      ]
+    },
+    {
+      "start": "03:50",
+      "end": "06:40",
+      "name": "I contratti di leasing: le due Lamborghini mai possedute",
+      "category": "news_clip",
+      "source_title": "THIS \"Fake\" ALPHA Male FLED THE COUNTRY TO ESCAPE THE FEDS!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo mostra i contratti di leasing originali: le Lamborghini sfoggiate da Fisher non erano di sua proprieta e gli sono state ritirate per mancato pagamento delle rate.",
+      "topics": [
+        "Jon Bravo mostra i contratti di leasing originali: le Lamborghini sfoggiate da Fisher non erano di sua proprieta e gli sono state ritirate per mancato pagamento delle rate."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_clip"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo mostra i contratti di leasing originali: le Lamborghini sfoggiate da Fisher non erano di sua proprieta e gli sono state ritirate per mancato pagamento delle rate.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "I contratti di leasing: le due Lamborghini mai possedute",
+          "summary": "Jon Bravo mostra i contratti di leasing originali: le Lamborghini sfoggiate da Fisher non erano di sua proprieta e gli sono state ritirate per mancato pagamento delle rate.",
+          "description": "Jon Bravo mostra i contratti di leasing originali: le Lamborghini sfoggiate da Fisher non erano di sua proprieta e gli sono state ritirate per mancato pagamento delle rate."
+        }
+      ]
+    },
+    {
+      "start": "06:45",
+      "end": "09:45",
+      "name": "La causa American Express, la chiusura in Florida e i conti congelati",
+      "category": "news_clip",
+      "source_title": "THIS \"Fake\" ALPHA Male FLED THE COUNTRY TO ESCAPE THE FEDS!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Vengono presentati gli atti della causa da 50.000 dollari di American Express e lo scioglimento della societa in Florida, seguiti dalla telefonata in cui Fisher scopre i fondi Wells Fargo bloccati.",
+      "topics": [
+        "Vengono presentati gli atti della causa da 50.000 dollari di American Express e lo scioglimento della societa in Florida, seguiti dalla telefonata in cui Fisher scopre i fondi Wells Fargo bloccati."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_clip"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Vengono presentati gli atti della causa da 50.000 dollari di American Express e lo scioglimento della societa in Florida, seguiti dalla telefonata in cui Fisher scopre i fondi Wells Fargo bloccati.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La causa American Express, la chiusura in Florida e i conti congelati",
+          "summary": "Vengono presentati gli atti della causa da 50.000 dollari di American Express e lo scioglimento della societa in Florida, seguiti dalla telefonata in cui Fisher scopre i fondi Wells Fargo bloccati.",
+          "description": "Vengono presentati gli atti della causa da 50.000 dollari di American Express e lo scioglimento della societa in Florida, seguiti dalla telefonata in cui Fisher scopre i fondi Wells Fargo bloccati."
+        }
+      ]
+    },
+    {
+      "start": "10:15",
+      "end": "12:28",
+      "name": "Il trasferimento in Thailandia per abbattere i costi e sfuggire ai creditori",
+      "category": "news_clip",
+      "source_title": "THIS \"Fake\" ALPHA Male FLED THE COUNTRY TO ESCAPE THE FEDS!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Fisher elogia il basso costo della vita in Thailandia dove 300 dollari equivalgono a una fortuna, mentre Jon Bravo lo mette in guardia ricordando la fine di altri influencer nel Paese.",
+      "topics": [
+        "Fisher elogia il basso costo della vita in Thailandia dove 300 dollari equivalgono a una fortuna, mentre Jon Bravo lo mette in guardia ricordando la fine di altri influencer nel Paese."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_clip"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Fisher elogia il basso costo della vita in Thailandia dove 300 dollari equivalgono a una fortuna, mentre Jon Bravo lo mette in guardia ricordando la fine di altri influencer nel Paese.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il trasferimento in Thailandia per abbattere i costi e sfuggire ai creditori",
+          "summary": "Fisher elogia il basso costo della vita in Thailandia dove 300 dollari equivalgono a una fortuna, mentre Jon Bravo lo mette in guardia ricordando la fine di altri influencer nel Paese.",
+          "description": "Fisher elogia il basso costo della vita in Thailandia dove 300 dollari equivalgono a una fortuna, mentre Jon Bravo lo mette in guardia ricordando la fine di altri influencer nel Paese."
+        }
+      ]
+    },
+    {
+      "start": "00:05",
+      "end": "00:18",
+      "name": "Hook: tutti i soldi congelati",
+      "category": "news_hook",
+      "source_title": "THIS \"Fake\" ALPHA Male FLED THE COUNTRY TO ESCAPE THE FEDS!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Apro l'app della banca un'ora dopo e vedo che tutti i miei soldi sono congelati e rimossi completamente dal conto.",
+      "topics": [
+        "Apro l'app della banca un'ora dopo e vedo che tutti i miei soldi sono congelati e rimossi completamente dal conto."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_hook"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Apro l'app della banca un'ora dopo e vedo che tutti i miei soldi sono congelati e rimossi completamente dal conto.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: tutti i soldi congelati",
+          "summary": "Apro l'app della banca un'ora dopo e vedo che tutti i miei soldi sono congelati e rimossi completamente dal conto.",
+          "description": "Apro l'app della banca un'ora dopo e vedo che tutti i miei soldi sono congelati e rimossi completamente dal conto."
+        }
+      ]
+    },
+    {
+      "start": "05:20",
+      "end": "05:34",
+      "name": "Hook: 400.000 dollari di anticipo per un leasing",
+      "category": "news_hook",
+      "source_title": "THIS \"Fake\" ALPHA Male FLED THE COUNTRY TO ESCAPE THE FEDS!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Guardate qui: contratto di leasing, non di vendita. Ha versato 400.000 dollari di anticipo per una Lamborghini presa in affitto.",
+      "topics": [
+        "Guardate qui: contratto di leasing, non di vendita. Ha versato 400.000 dollari di anticipo per una Lamborghini presa in affitto."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_hook"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Guardate qui: contratto di leasing, non di vendita. Ha versato 400.000 dollari di anticipo per una Lamborghini presa in affitto.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: 400.000 dollari di anticipo per un leasing",
+          "summary": "Guardate qui: contratto di leasing, non di vendita. Ha versato 400.000 dollari di anticipo per una Lamborghini presa in affitto.",
+          "description": "Guardate qui: contratto di leasing, non di vendita. Ha versato 400.000 dollari di anticipo per una Lamborghini presa in affitto."
+        }
+      ]
+    },
+    {
+      "start": "07:03",
+      "end": "07:17",
+      "name": "Hook: la causa da 50.000 dollari",
+      "category": "news_hook",
+      "source_title": "THIS \"Fake\" ALPHA Male FLED THE COUNTRY TO ESCAPE THE FEDS!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Gli imputati Vincent Fisher e Six Figure Fitness hanno violato l'accordo non pagando American Express per un danno di 50.000 dollari.",
+      "topics": [
+        "Gli imputati Vincent Fisher e Six Figure Fitness hanno violato l'accordo non pagando American Express per un danno di 50.000 dollari."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_hook"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Gli imputati Vincent Fisher e Six Figure Fitness hanno violato l'accordo non pagando American Express per un danno di 50.000 dollari.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: la causa da 50.000 dollari",
+          "summary": "Gli imputati Vincent Fisher e Six Figure Fitness hanno violato l'accordo non pagando American Express per un danno di 50.000 dollari.",
+          "description": "Gli imputati Vincent Fisher e Six Figure Fitness hanno violato l'accordo non pagando American Express per un danno di 50.000 dollari."
+        }
+      ]
+    },
+    {
+      "start": "11:15",
+      "end": "11:27",
+      "name": "Hook: in Thailandia 300 dollari valgono 10.000",
+      "category": "news_hook",
+      "source_title": "THIS \"Fake\" ALPHA Male FLED THE COUNTRY TO ESCAPE THE FEDS!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "I miei conti sono gia congelati, ma qui 300 dollari americani valgono come 10.000 e la gente non prova invidia.",
+      "topics": [
+        "I miei conti sono gia congelati, ma qui 300 dollari americani valgono come 10.000 e la gente non prova invidia."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_hook"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "I miei conti sono gia congelati, ma qui 300 dollari americani valgono come 10.000 e la gente non prova invidia.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: in Thailandia 300 dollari valgono 10.000",
+          "summary": "I miei conti sono gia congelati, ma qui 300 dollari americani valgono come 10.000 e la gente non prova invidia.",
+          "description": "I miei conti sono gia congelati, ma qui 300 dollari americani valgono come 10.000 e la gente non prova invidia."
+        }
+      ]
+    },
+    {
+      "start": "02:44",
+      "end": "02:53",
+      "name": "Micro: Se uno ha 40 anni e monetizza su YouTube per fare 2.000 doll",
+      "category": "news_micro",
+      "source_title": "THIS \"Fake\" ALPHA Male FLED THE COUNTRY TO ESCAPE THE FEDS!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Se uno ha 40 anni e monetizza su YouTube per fare 2.000 dollari al mese, non mi interessa minimamente.",
+      "topics": [
+        "Se uno ha 40 anni e monetizza su YouTube per fare 2.000 dollari al mese, non mi interessa minimamente."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_micro"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Se uno ha 40 anni e monetizza su YouTube per fare 2.000 dollari al mese, non mi interessa minimamente.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Se uno ha 40 anni e monetizza su YouTube per fare 2.000 doll",
+          "summary": "Se uno ha 40 anni e monetizza su YouTube per fare 2.000 dollari al mese, non mi interessa minimamente.",
+          "description": "Se uno ha 40 anni e monetizza su YouTube per fare 2.000 dollari al mese, non mi interessa minimamente."
+        }
+      ]
+    },
+    {
+      "start": "04:08",
+      "end": "04:19",
+      "name": "Micro: Immagina di scoprire dall'oggi al domani che tutto cio che p",
+      "category": "news_micro",
+      "source_title": "THIS \"Fake\" ALPHA Male FLED THE COUNTRY TO ESCAPE THE FEDS!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Immagina di scoprire dall'oggi al domani che tutto cio che pensavi di possedere e in cui versavi 70.000 dollari al mese stava andando nel nulla.",
+      "topics": [
+        "Immagina di scoprire dall'oggi al domani che tutto cio che pensavi di possedere e in cui versavi 70.000 dollari al mese stava andando nel nulla."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_micro"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Immagina di scoprire dall'oggi al domani che tutto cio che pensavi di possedere e in cui versavi 70.000 dollari al mese stava andando nel nulla.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Immagina di scoprire dall'oggi al domani che tutto cio che p",
+          "summary": "Immagina di scoprire dall'oggi al domani che tutto cio che pensavi di possedere e in cui versavi 70.000 dollari al mese stava andando nel nulla.",
+          "description": "Immagina di scoprire dall'oggi al domani che tutto cio che pensavi di possedere e in cui versavi 70.000 dollari al mese stava andando nel nulla."
+        }
+      ]
+    },
+    {
+      "start": "11:34",
+      "end": "11:45",
+      "name": "Micro: All'estero la gente si inchina e ti porta il cibo dicendo gr",
+      "category": "news_micro",
+      "source_title": "THIS \"Fake\" ALPHA Male FLED THE COUNTRY TO ESCAPE THE FEDS!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "All'estero la gente si inchina e ti porta il cibo dicendo grazie signore: e su un altro livello.",
+      "topics": [
+        "All'estero la gente si inchina e ti porta il cibo dicendo grazie signore: e su un altro livello."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_micro"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "All'estero la gente si inchina e ti porta il cibo dicendo grazie signore: e su un altro livello.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: All'estero la gente si inchina e ti porta il cibo dicendo gr",
+          "summary": "All'estero la gente si inchina e ti porta il cibo dicendo grazie signore: e su un altro livello.",
+          "description": "All'estero la gente si inchina e ti porta il cibo dicendo grazie signore: e su un altro livello."
+        }
+      ]
+    },
+    {
+      "start": "12:30",
+      "end": "12:43",
+      "name": "Micro: A volte Dio ti toglie tutto per mostrarti chi sei davvero se",
+      "category": "news_micro",
+      "source_title": "THIS \"Fake\" ALPHA Male FLED THE COUNTRY TO ESCAPE THE FEDS!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "A volte Dio ti toglie tutto per mostrarti chi sei davvero senza le cose materiali.",
+      "topics": [
+        "A volte Dio ti toglie tutto per mostrarti chi sei davvero senza le cose materiali."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_micro"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "A volte Dio ti toglie tutto per mostrarti chi sei davvero senza le cose materiali.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: A volte Dio ti toglie tutto per mostrarti chi sei davvero se",
+          "summary": "A volte Dio ti toglie tutto per mostrarti chi sei davvero senza le cose materiali.",
+          "description": "A volte Dio ti toglie tutto per mostrarti chi sei davvero senza le cose materiali."
+        }
+      ]
+    }
+  ]
+}

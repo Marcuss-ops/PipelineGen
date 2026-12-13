@@ -1,0 +1,34 @@
+{
+  "url": "https://www.youtube.com/watch?v=SmOln91Argg",
+  "strategy": "verify",
+  "concurrency": 1,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1PrX7_8fWV3h6UpeGtOEO9YiAiha8WK01",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:02:42",
+      "end": "00:02:56",
+      "name": "Hook: decine di milioni in frodi e furti",
+      "category": "news_hook",
+      "summary": "Non migliaia o milioni, ma decine di milioni di dollari in frodi e furti: la scala economica della banda.",
+      "topics": [
+        "decine di milioni di dollari in frodi e furti non migliaia o milioni",
+        "hook apertura short frodi furti decine di milioni dollari banda"
+      ],
+      "tags": ["FBI", "frodi", "furti", "news_hook"],
+      "hook": "Non parliamo di migliaia o milioni di dollari: parliamo di decine di milioni di dollari in frodi e furti.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: decine di milioni tra frodi e furti",
+          "summary": "La scala della banda: decine di milioni di dollari in frodi e furti.",
+          "description": "Hook di 14 secondi: non migliaia o milioni, ma decine di milioni di dollari in frodi e furti."
+        }
+      ]
+    }
+  ]
+}

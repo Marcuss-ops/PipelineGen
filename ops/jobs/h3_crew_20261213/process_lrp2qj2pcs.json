@@ -1,0 +1,546 @@
+{
+  "url": "https://www.youtube.com/watch?v=LrP2qj2-pcs",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1UU_1Zh2C5TJT5-scqBQWp2Xf3uOkfOME",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "01:35",
+      "name": "Il disastroso ritorno in streaming di Ethan Klein e la battuta sull'ukulele",
+      "category": "news_clip",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "Atozy analizza il ritorno in diretta di Ethan Klein dopo sei settimane di silenzio, criticando la scelta di aprire il video con una battuta fuori luogo sull'ukulele in stile Colleen Ballinger mentre affronta il divorzio da Hila.",
+      "topics": [
+        "Atozy analizza il ritorno in diretta di Ethan Klein dopo sei settimane di silenzio, criticando la scelta di aprire il video con una battuta fuori luogo sull'ukulele in stile Colleen Ballinger mentre affronta il divorzio da Hila."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "Atozy analizza il ritorno in diretta di Ethan Klein dopo sei settimane di silenzio, criticando la scelta di aprire il video con una battuta fuori luogo sull'ukulele in stile Colleen Ballinger mentre affronta il divorzio da Hila.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il disastroso ritorno in streaming di Ethan Klein e la battuta sull'ukulele",
+          "summary": "Atozy analizza il ritorno in diretta di Ethan Klein dopo sei settimane di silenzio, criticando la scelta di aprire il video con una battuta fuori luogo sull'ukulele in stile Colleen Ballinger mentre affronta il divorzio da Hila.",
+          "description": "Atozy analizza il ritorno in diretta di Ethan Klein dopo sei settimane di silenzio, criticando la scelta di aprire il video con una battuta fuori luogo sull'ukulele in stile Colleen Ballinger mentre affronta il divorzio da Hila."
+        }
+      ]
+    },
+    {
+      "start": "01:51",
+      "end": "03:05",
+      "name": "Il paragone fuori luogo con il CEO di Nvidia Jensen Huang",
+      "category": "news_clip",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "Durante la diretta, Ethan guarda un video del ritorno in ufficio del CEO di Nvidia Jensen Huang, accolto con fiori e applausi nonostante uno scandalo personale, paragonando surreamente la propria situazione a quella del magnate.",
+      "topics": [
+        "Durante la diretta, Ethan guarda un video del ritorno in ufficio del CEO di Nvidia Jensen Huang, accolto con fiori e applausi nonostante uno scandalo personale, paragonando surreamente la propria situazione a quella del magnate."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "Durante la diretta, Ethan guarda un video del ritorno in ufficio del CEO di Nvidia Jensen Huang, accolto con fiori e applausi nonostante uno scandalo personale, paragonando surreamente la propria situazione a quella del magnate.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il paragone fuori luogo con il CEO di Nvidia Jensen Huang",
+          "summary": "Durante la diretta, Ethan guarda un video del ritorno in ufficio del CEO di Nvidia Jensen Huang, accolto con fiori e applausi nonostante uno scandalo personale, paragonando surreamente la propria situazione a quella del magnate.",
+          "description": "Durante la diretta, Ethan guarda un video del ritorno in ufficio del CEO di Nvidia Jensen Huang, accolto con fiori e applausi nonostante uno scandalo personale, paragonando surreamente la propria situazione a quella del magnate."
+        }
+      ]
+    },
+    {
+      "start": "07:30",
+      "end": "09:45",
+      "name": "L'assunzione di responsabilita e le frecciate all'ex crew dell'H3 Podcast",
+      "category": "news_clip",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "Pur dichiarandosi unico responsabile per aver oltrepassato i limiti da capo e marito, Ethan punzecchia la sua ex crew sostenendo che, dopo averlo cacciato per evitare drammi, si siano rivelati ancora piu caotici di lui.",
+      "topics": [
+        "Pur dichiarandosi unico responsabile per aver oltrepassato i limiti da capo e marito, Ethan punzecchia la sua ex crew sostenendo che, dopo averlo cacciato per evitare drammi, si siano rivelati ancora piu caotici di lui."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "Pur dichiarandosi unico responsabile per aver oltrepassato i limiti da capo e marito, Ethan punzecchia la sua ex crew sostenendo che, dopo averlo cacciato per evitare drammi, si siano rivelati ancora piu caotici di lui.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "L'assunzione di responsabilita e le frecciate all'ex crew dell'H3 Podcast",
+          "summary": "Pur dichiarandosi unico responsabile per aver oltrepassato i limiti da capo e marito, Ethan punzecchia la sua ex crew sostenendo che, dopo averlo cacciato per evitare drammi, si siano rivelati ancora piu caotici di lui.",
+          "description": "Pur dichiarandosi unico responsabile per aver oltrepassato i limiti da capo e marito, Ethan punzecchia la sua ex crew sostenendo che, dopo averlo cacciato per evitare drammi, si siano rivelati ancora piu caotici di lui."
+        }
+      ]
+    },
+    {
+      "start": "15:13",
+      "end": "18:05",
+      "name": "Analisi dettagliata degli screenshot trapelati: il ricatto da 1 milione e la reazione di Hila",
+      "category": "news_clip",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "Atozy ingrandisce e legge gli screenshot trapelati prima che Ethan tagliasse il VOD: emergono la richiesta di un milione di dollari per il silenzio, la risposta categorica di Hila ('sul mio cadavere') e le minacce di informare l'intero staff.",
+      "topics": [
+        "Atozy ingrandisce e legge gli screenshot trapelati prima che Ethan tagliasse il VOD: emergono la richiesta di un milione di dollari per il silenzio, la risposta categorica di Hila ('sul mio cadavere') e le minacce di informare l'intero staff."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "Atozy ingrandisce e legge gli screenshot trapelati prima che Ethan tagliasse il VOD: emergono la richiesta di un milione di dollari per il silenzio, la risposta categorica di Hila ('sul mio cadavere') e le minacce di informare l'intero staff.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Analisi dettagliata degli screenshot trapelati: il ricatto da 1 milione e la reazione di Hila",
+          "summary": "Atozy ingrandisce e legge gli screenshot trapelati prima che Ethan tagliasse il VOD: emergono la richiesta di un milione di dollari per il silenzio, la risposta categorica di Hila ('sul mio cadavere') e le minacce di informare l'intero staff.",
+          "description": "Atozy ingrandisce e legge gli screenshot trapelati prima che Ethan tagliasse il VOD: emergono la richiesta di un milione di dollari per il silenzio, la risposta categorica di Hila ('sul mio cadavere') e le minacce di informare l'intero staff."
+        }
+      ]
+    },
+    {
+      "start": "18:30",
+      "end": "21:05",
+      "name": "La scaletta segreta su Google Drive: le battute contro la crew e Jensen Huang erano preparate",
+      "category": "news_clip",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "Dallo stesso errore su OBS emerge anche il documento con la scaletta scritta da Ethan prima della diretta, dimostrando che sia le frecciate contro gli ex dipendenti sia il paragone con Jensen Huang erano stati pianificati a tavolino.",
+      "topics": [
+        "Dallo stesso errore su OBS emerge anche il documento con la scaletta scritta da Ethan prima della diretta, dimostrando che sia le frecciate contro gli ex dipendenti sia il paragone con Jensen Huang erano stati pianificati a tavolino."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "Dallo stesso errore su OBS emerge anche il documento con la scaletta scritta da Ethan prima della diretta, dimostrando che sia le frecciate contro gli ex dipendenti sia il paragone con Jensen Huang erano stati pianificati a tavolino.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La scaletta segreta su Google Drive: le battute contro la crew e Jensen Huang erano preparate",
+          "summary": "Dallo stesso errore su OBS emerge anche il documento con la scaletta scritta da Ethan prima della diretta, dimostrando che sia le frecciate contro gli ex dipendenti sia il paragone con Jensen Huang erano stati pianificati a tavolino.",
+          "description": "Dallo stesso errore su OBS emerge anche il documento con la scaletta scritta da Ethan prima della diretta, dimostrando che sia le frecciate contro gli ex dipendenti sia il paragone con Jensen Huang erano stati pianificati a tavolino."
+        }
+      ]
+    },
+    {
+      "start": "00:09",
+      "end": "00:23",
+      "name": "Hook: screenshot mostrati per sbaglio",
+      "category": "news_hook",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "E andato in diretta e ha mostrato per sbaglio gli screenshot principali del tradimento, incluso il motivo per cui Hila ha reso tutto pubblico.",
+      "topics": [
+        "E andato in diretta e ha mostrato per sbaglio gli screenshot principali del tradimento, incluso il motivo per cui Hila ha reso tutto pubblico."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "E andato in diretta e ha mostrato per sbaglio gli screenshot principali del tradimento, incluso il motivo per cui Hila ha reso tutto pubblico.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: screenshot mostrati per sbaglio",
+          "summary": "E andato in diretta e ha mostrato per sbaglio gli screenshot principali del tradimento, incluso il motivo per cui Hila ha reso tutto pubblico.",
+          "description": "E andato in diretta e ha mostrato per sbaglio gli screenshot principali del tradimento, incluso il motivo per cui Hila ha reso tutto pubblico."
+        }
+      ]
+    },
+    {
+      "start": "03:30",
+      "end": "03:43",
+      "name": "Hook: battuta sull'ukulele",
+      "category": "news_hook",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "Ethan Klein in apertura di live con un ukulele in mano: non credo che mi servira questo, scusate, era una battuta stupida, l'ho comprato apposta.",
+      "topics": [
+        "Ethan Klein in apertura di live con un ukulele in mano: non credo che mi servira questo, scusate, era una battuta stupida, l'ho comprato apposta."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "Ethan Klein in apertura di live con un ukulele in mano: non credo che mi servira questo, scusate, era una battuta stupida, l'ho comprato apposta.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: battuta sull'ukulele",
+          "summary": "Ethan Klein in apertura di live con un ukulele in mano: non credo che mi servira questo, scusate, era una battuta stupida, l'ho comprato apposta.",
+          "description": "Ethan Klein in apertura di live con un ukulele in mano: non credo che mi servira questo, scusate, era una battuta stupida, l'ho comprato apposta."
+        }
+      ]
+    },
+    {
+      "start": "15:52",
+      "end": "16:05",
+      "name": "Hook: voglio un milione per il segreto",
+      "category": "news_hook",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "Dagli screenshot trapelati: se lo dici alla crew e un rischio; se lei vuole davvero che resti un segreto, allora voglio un milione.",
+      "topics": [
+        "Dagli screenshot trapelati: se lo dici alla crew e un rischio; se lei vuole davvero che resti un segreto, allora voglio un milione."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "Dagli screenshot trapelati: se lo dici alla crew e un rischio; se lei vuole davvero che resti un segreto, allora voglio un milione.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: voglio un milione per il segreto",
+          "summary": "Dagli screenshot trapelati: se lo dici alla crew e un rischio; se lei vuole davvero che resti un segreto, allora voglio un milione.",
+          "description": "Dagli screenshot trapelati: se lo dici alla crew e un rischio; se lei vuole davvero che resti un segreto, allora voglio un milione."
+        }
+      ]
+    },
+    {
+      "start": "19:32",
+      "end": "19:46",
+      "name": "Hook: piu incasinati di me",
+      "category": "news_hook",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "Nel copione scritto da Ethan prima della live: pensavano di eliminare il drama licenziandomi, ma si sono rivelati piu incasinati di me.",
+      "topics": [
+        "Nel copione scritto da Ethan prima della live: pensavano di eliminare il drama licenziandomi, ma si sono rivelati piu incasinati di me."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "Nel copione scritto da Ethan prima della live: pensavano di eliminare il drama licenziandomi, ma si sono rivelati piu incasinati di me.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: piu incasinati di me",
+          "summary": "Nel copione scritto da Ethan prima della live: pensavano di eliminare il drama licenziandomi, ma si sono rivelati piu incasinati di me.",
+          "description": "Nel copione scritto da Ethan prima della live: pensavano di eliminare il drama licenziandomi, ma si sono rivelati piu incasinati di me."
+        }
+      ]
+    },
+    {
+      "start": "02:11",
+      "end": "02:23",
+      "name": "Micro: Immagina di guardare un video mentre la tua vita va a rotoli",
+      "category": "news_micro",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "Immagina di guardare un video mentre la tua vita va a rotoli e dire: cavolo, avrei dovuto fare esattamente come ha fatto lui.",
+      "topics": [
+        "Immagina di guardare un video mentre la tua vita va a rotoli e dire: cavolo, avrei dovuto fare esattamente come ha fatto lui."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "Immagina di guardare un video mentre la tua vita va a rotoli e dire: cavolo, avrei dovuto fare esattamente come ha fatto lui.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Immagina di guardare un video mentre la tua vita va a rotoli",
+          "summary": "Immagina di guardare un video mentre la tua vita va a rotoli e dire: cavolo, avrei dovuto fare esattamente come ha fatto lui.",
+          "description": "Immagina di guardare un video mentre la tua vita va a rotoli e dire: cavolo, avrei dovuto fare esattamente come ha fatto lui."
+        }
+      ]
+    },
+    {
+      "start": "16:46",
+      "end": "17:00",
+      "name": "Micro: Ho coinvolto l'avvocato, ma quando e stato presentato il pia",
+      "category": "news_micro",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "Ho coinvolto l'avvocato, ma quando e stato presentato il piano lei ha risposto praticamente: sul mio cadavere.",
+      "topics": [
+        "Ho coinvolto l'avvocato, ma quando e stato presentato il piano lei ha risposto praticamente: sul mio cadavere."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "Ho coinvolto l'avvocato, ma quando e stato presentato il piano lei ha risposto praticamente: sul mio cadavere.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Ho coinvolto l'avvocato, ma quando e stato presentato il pia",
+          "summary": "Ho coinvolto l'avvocato, ma quando e stato presentato il piano lei ha risposto praticamente: sul mio cadavere.",
+          "description": "Ho coinvolto l'avvocato, ma quando e stato presentato il piano lei ha risposto praticamente: sul mio cadavere."
+        }
+      ]
+    },
+    {
+      "start": "18:40",
+      "end": "18:54",
+      "name": "Micro: Ethan ha cliccato per sbaglio sul suo Google Drive in dirett",
+      "category": "news_micro",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "Ethan ha cliccato per sbaglio sul suo Google Drive in diretta, mostrando note, cartelle e screenshot compromettenti per colpa di OBS.",
+      "topics": [
+        "Ethan ha cliccato per sbaglio sul suo Google Drive in diretta, mostrando note, cartelle e screenshot compromettenti per colpa di OBS."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "Ethan ha cliccato per sbaglio sul suo Google Drive in diretta, mostrando note, cartelle e screenshot compromettenti per colpa di OBS.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Ethan ha cliccato per sbaglio sul suo Google Drive in dirett",
+          "summary": "Ethan ha cliccato per sbaglio sul suo Google Drive in diretta, mostrando note, cartelle e screenshot compromettenti per colpa di OBS.",
+          "description": "Ethan ha cliccato per sbaglio sul suo Google Drive in diretta, mostrando note, cartelle e screenshot compromettenti per colpa di OBS."
+        }
+      ]
+    },
+    {
+      "start": "20:53",
+      "end": "21:04",
+      "name": "Micro: Non e Jensen Huang, non ha fondato un'azienda da mille milia",
+      "category": "news_micro",
+      "source_title": "Ethan Klein Just Made The Worst Mistake of His Life",
+      "source_channel": "Atozy",
+      "summary": "Non e Jensen Huang, non ha fondato un'azienda da mille miliardi di dollari, e la moglie di Jensen e ancora con lui.",
+      "topics": [
+        "Non e Jensen Huang, non ha fondato un'azienda da mille miliardi di dollari, e la moglie di Jensen e ancora con lui."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara",
+        "Jensen Huang",
+        "Atozy"
+      ],
+      "hook": "Non e Jensen Huang, non ha fondato un'azienda da mille miliardi di dollari, e la moglie di Jensen e ancora con lui.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Non e Jensen Huang, non ha fondato un'azienda da mille milia",
+          "summary": "Non e Jensen Huang, non ha fondato un'azienda da mille miliardi di dollari, e la moglie di Jensen e ancora con lui.",
+          "description": "Non e Jensen Huang, non ha fondato un'azienda da mille miliardi di dollari, e la moglie di Jensen e ancora con lui."
+        }
+      ]
+    }
+  ]
+}

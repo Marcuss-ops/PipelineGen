@@ -125,7 +125,7 @@ func projectEntityImageBindingsForRun(spec scriptpkg.SpecSceneOutput, segments [
 			// upgrade: canonicalizeScriptPersonAlias must not turn a linked
 			// work ("Domenica In") into a local person just because NER called
 			// the surface PERSON.
-			if kind := canonicalImageEntityKindForSurface(*seg, surface, entity.CanonicalEntityID, entity.Type); kind != "" && kind != "PERSON" && kind != "WD" {
+			if kind := canonicalImageEntityKindForSurface(*seg, surface, entity.CanonicalEntityID, entity.EditorialType, entity.EditorialDecision); kind != "" && kind != "PERSON" && kind != "WD" {
 				entity.Image = missingEntityImageBinding(previousImage, "IDENTITY_TYPE_MISMATCH", entityImageSearchQuery(*entity, *seg, personNames...))
 				return
 			}
@@ -292,7 +292,7 @@ func entityImageSearchQuery(entity scriptpkg.AnnotatedEntity, seg scriptpkg.VidR
 	// A canonical non-person identity is not a portrait, regardless of the
 	// NER type. The fan-out uses the same rule; this guard keeps provenance
 	// and failure reasons from reintroducing a portrait query for a work.
-	if kind := canonicalImageEntityKindForSurface(seg, surface, entity.CanonicalEntityID, entity.Type); kind != "" && kind != "PERSON" {
+	if kind := canonicalImageEntityKindForSurface(seg, surface, entity.CanonicalEntityID, entity.EditorialType, entity.EditorialDecision); kind != "" && kind != "PERSON" {
 		return ""
 	}
 	want := normalizeEntityMatch(entity.CanonicalName)

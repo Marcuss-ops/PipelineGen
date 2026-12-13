@@ -1,0 +1,507 @@
+{
+  "url": "https://www.youtube.com/watch?v=R1D4qr1ge2Y",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1RQRsDSOjyn1s1z5g8hTFBy1FOsgCOP38",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "01:57",
+      "end": "03:55",
+      "name": "Natan Marcon provoca King Azoulay chiamandolo Benjamin",
+      "category": "news_clip",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Durante una diretta pre-incontro, Natan Marcon stuzzica King Azoulay chiamandolo ripetutamente con il suo vero nome 'Benjamin', ironizzando sulla sua eta e chiamandolo 'Benjamin Netanyahu'.",
+      "topics": [
+        "Durante una diretta pre-incontro, Natan Marcon stuzzica King Azoulay chiamandolo ripetutamente con il suo vero nome 'Benjamin', ironizzando sulla sua eta e chiamandolo 'Benjamin Netanyahu'."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Durante una diretta pre-incontro, Natan Marcon stuzzica King Azoulay chiamandolo ripetutamente con il suo vero nome 'Benjamin', ironizzando sulla sua eta e chiamandolo 'Benjamin Netanyahu'.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Natan Marcon provoca King Azoulay chiamandolo col suo vero nome Benjamin",
+          "summary": "Durante una diretta pre-incontro, Natan Marcon stuzzica King Azoulay chiamandolo ripetutamente con il suo vero nome 'Benjamin', ironizzando sulla sua eta e chiamandolo 'Benjamin Netanyahu'.",
+          "description": "Durante una diretta pre-incontro, Natan Marcon stuzzica King Azoulay chiamandolo ripetutamente con il suo vero nome 'Benjamin', ironizzando sulla sua eta e chiamandolo 'Benjamin Netanyahu'."
+        }
+      ]
+    },
+    {
+      "start": "03:56",
+      "end": "05:15",
+      "name": "Marcon minaccia di svelare la verita sul passato di Azoulay",
+      "category": "news_clip",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Marcon afferma che i video di critica contro Azoulay sono falsi solo perche la vera storia sul suo passato e molto piu spaventosa, promettendo di rivelare tutto in diretta alla conferenza stampa.",
+      "topics": [
+        "Marcon afferma che i video di critica contro Azoulay sono falsi solo perche la vera storia sul suo passato e molto piu spaventosa, promettendo di rivelare tutto in diretta alla conferenza stampa."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Marcon afferma che i video di critica contro Azoulay sono falsi solo perche la vera storia sul suo passato e molto piu spaventosa, promettendo di rivelare tutto in diretta alla conferenza stampa.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Marcon minaccia di svelare la verita sul passato di Azoulay alla conferenza stampa",
+          "summary": "Marcon afferma che i video di critica contro Azoulay sono falsi solo perche la vera storia sul suo passato e molto piu spaventosa, promettendo di rivelare tutto in diretta alla conferenza stampa.",
+          "description": "Marcon afferma che i video di critica contro Azoulay sono falsi solo perche la vera storia sul suo passato e molto piu spaventosa, promettendo di rivelare tutto in diretta alla conferenza stampa."
+        }
+      ]
+    },
+    {
+      "start": "06:45",
+      "end": "08:50",
+      "name": "Scontro sull'unghia del mignolo e accuse di violenza sulle donne",
+      "category": "news_clip",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Marcon prende in giro Azoulay per l'unghia lunga del mignolo destro; quando Azoulay minaccia di colpirlo forte, Marcon ribatte alludendo alle accuse di violenza domestica.",
+      "topics": [
+        "Marcon prende in giro Azoulay per l'unghia lunga del mignolo destro; quando Azoulay minaccia di colpirlo forte, Marcon ribatte alludendo alle accuse di violenza domestica."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Marcon prende in giro Azoulay per l'unghia lunga del mignolo destro; quando Azoulay minaccia di colpirlo forte, Marcon ribatte alludendo alle accuse di violenza domestica.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Scontro sull'unghia lunga del mignolo e accuse di violenza contro le donne",
+          "summary": "Marcon prende in giro Azoulay per l'unghia lunga del mignolo destro; quando Azoulay minaccia di colpirlo forte, Marcon ribatte alludendo alle accuse di violenza domestica.",
+          "description": "Marcon prende in giro Azoulay per l'unghia lunga del mignolo destro; quando Azoulay minaccia di colpirlo forte, Marcon ribatte alludendo alle accuse di violenza domestica."
+        }
+      ]
+    },
+    {
+      "start": "09:25",
+      "end": "10:40",
+      "name": "Marcon imita la postura di combattimento di Azoulay",
+      "category": "news_clip",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "In risposta alle critiche sul suo stile di boxe, Marcon si alza e si piega sulla sedia imitando la posizione assunta da Azoulay nel suo precedente incontro perso contro Gypsy.",
+      "topics": [
+        "In risposta alle critiche sul suo stile di boxe, Marcon si alza e si piega sulla sedia imitando la posizione assunta da Azoulay nel suo precedente incontro perso contro Gypsy."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "In risposta alle critiche sul suo stile di boxe, Marcon si alza e si piega sulla sedia imitando la posizione assunta da Azoulay nel suo precedente incontro perso contro Gypsy.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Marcon imita la postura di combattimento di Azoulay piegandosi sulla sedia",
+          "summary": "In risposta alle critiche sul suo stile di boxe, Marcon si alza e si piega sulla sedia imitando la posizione assunta da Azoulay nel suo precedente incontro perso contro Gypsy.",
+          "description": "In risposta alle critiche sul suo stile di boxe, Marcon si alza e si piega sulla sedia imitando la posizione assunta da Azoulay nel suo precedente incontro perso contro Gypsy."
+        }
+      ]
+    },
+    {
+      "start": "10:41",
+      "end": "12:25",
+      "name": "Retroscena sulla collaborazione tra Jon Bravo e Natan Marcon",
+      "category": "news_clip",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo rivela di essere in contatto con Natan Marcon, il quale ha visto i suoi video d'inchiesta e intende smascherare Azoulay in diretta durante la conferenza stampa.",
+      "topics": [
+        "Jon Bravo rivela di essere in contatto con Natan Marcon, il quale ha visto i suoi video d'inchiesta e intende smascherare Azoulay in diretta durante la conferenza stampa."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo rivela di essere in contatto con Natan Marcon, il quale ha visto i suoi video d'inchiesta e intende smascherare Azoulay in diretta durante la conferenza stampa.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Retroscena sulla collaborazione tra Jon Bravo e Natan Marcon",
+          "summary": "Jon Bravo rivela di essere in contatto con Natan Marcon, il quale ha visto i suoi video d'inchiesta e intende smascherare Azoulay in diretta durante la conferenza stampa.",
+          "description": "Jon Bravo rivela di essere in contatto con Natan Marcon, il quale ha visto i suoi video d'inchiesta e intende smascherare Azoulay in diretta durante la conferenza stampa."
+        }
+      ]
+    },
+    {
+      "start": "02:32",
+      "end": "02:46",
+      "name": "Hook: Marcon lo chiama Benjamin dal primo istante",
+      "category": "news_hook",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Marcon chiede a King Azoulay il suo vero nome e inizia a chiamarlo 'Benjamin' per innervosirlo fin dal primo istante.",
+      "topics": [
+        "Marcon chiede a King Azoulay il suo vero nome e inizia a chiamarlo 'Benjamin' per innervosirlo fin dal primo istante."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Marcon chiede a King Azoulay il suo vero nome e inizia a chiamarlo 'Benjamin' per innervosirlo fin dal primo istante.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Marcon lo chiama Benjamin dal primo istante",
+          "summary": "Marcon chiede a King Azoulay il suo vero nome e inizia a chiamarlo 'Benjamin' per innervosirlo fin dal primo istante.",
+          "description": "Marcon chiede a King Azoulay il suo vero nome e inizia a chiamarlo 'Benjamin' per innervosirlo fin dal primo istante."
+        }
+      ]
+    },
+    {
+      "start": "04:26",
+      "end": "04:40",
+      "name": "Hook: la verita e molto piu spaventosa",
+      "category": "news_hook",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Questo video su di te e falso, perche la verita e molto piu spaventosa di quanto tu e la gente possiate pensare.",
+      "topics": [
+        "Questo video su di te e falso, perche la verita e molto piu spaventosa di quanto tu e la gente possiate pensare."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Questo video su di te e falso, perche la verita e molto piu spaventosa di quanto tu e la gente possiate pensare.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: la verita e molto piu spaventosa",
+          "summary": "Questo video su di te e falso, perche la verita e molto piu spaventosa di quanto tu e la gente possiate pensare.",
+          "description": "Questo video su di te e falso, perche la verita e molto piu spaventosa di quanto tu e la gente possiate pensare."
+        }
+      ]
+    },
+    {
+      "start": "08:03",
+      "end": "08:15",
+      "name": "Hook: quanto forte fai male alle donne",
+      "category": "news_hook",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Alla minaccia di un pugno, Marcon gela Azoulay in diretta: so bene quanto forte fai male alle donne con quella mano.",
+      "topics": [
+        "Alla minaccia di un pugno, Marcon gela Azoulay in diretta: so bene quanto forte fai male alle donne con quella mano."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Alla minaccia di un pugno, Marcon gela Azoulay in diretta: so bene quanto forte fai male alle donne con quella mano.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: quanto forte fai male alle donne",
+          "summary": "Alla minaccia di un pugno, Marcon gela Azoulay in diretta: so bene quanto forte fai male alle donne con quella mano.",
+          "description": "Alla minaccia di un pugno, Marcon gela Azoulay in diretta: so bene quanto forte fai male alle donne con quella mano."
+        }
+      ]
+    },
+    {
+      "start": "09:35",
+      "end": "09:48",
+      "name": "Hook: Marcon imita la sua postura",
+      "category": "news_hook",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Marcon si alza dalla sedia e si piega in avanti mimando il modo in cui Azoulay ha combattuto nel suo ultimo match.",
+      "topics": [
+        "Marcon si alza dalla sedia e si piega in avanti mimando il modo in cui Azoulay ha combattuto nel suo ultimo match."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Marcon si alza dalla sedia e si piega in avanti mimando il modo in cui Azoulay ha combattuto nel suo ultimo match.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Marcon imita la sua postura",
+          "summary": "Marcon si alza dalla sedia e si piega in avanti mimando il modo in cui Azoulay ha combattuto nel suo ultimo match.",
+          "description": "Marcon si alza dalla sedia e si piega in avanti mimando il modo in cui Azoulay ha combattuto nel suo ultimo match."
+        }
+      ]
+    },
+    {
+      "start": "03:40",
+      "end": "03:46",
+      "name": "Micro: Grazie mille Benjamin Netanyahu, per me e fantastico poter c",
+      "category": "news_micro",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Grazie mille Benjamin Netanyahu, per me e fantastico poter combattere contro di te.",
+      "topics": [
+        "Grazie mille Benjamin Netanyahu, per me e fantastico poter combattere contro di te."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Grazie mille Benjamin Netanyahu, per me e fantastico poter combattere contro di te.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Grazie mille Benjamin Netanyahu, per me e fantastico poter c",
+          "summary": "Grazie mille Benjamin Netanyahu, per me e fantastico poter combattere contro di te.",
+          "description": "Grazie mille Benjamin Netanyahu, per me e fantastico poter combattere contro di te."
+        }
+      ]
+    },
+    {
+      "start": "04:47",
+      "end": "04:55",
+      "name": "Micro: Aspetta la diretta prima della conferenza stampa: li non pot",
+      "category": "news_micro",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Aspetta la diretta prima della conferenza stampa: li non potrai tagliare nulla e diro tutta la verita su di te.",
+      "topics": [
+        "Aspetta la diretta prima della conferenza stampa: li non potrai tagliare nulla e diro tutta la verita su di te."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Aspetta la diretta prima della conferenza stampa: li non potrai tagliare nulla e diro tutta la verita su di te.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Aspetta la diretta prima della conferenza stampa: li non pot",
+          "summary": "Aspetta la diretta prima della conferenza stampa: li non potrai tagliare nulla e diro tutta la verita su di te.",
+          "description": "Aspetta la diretta prima della conferenza stampa: li non potrai tagliare nulla e diro tutta la verita su di te."
+        }
+      ]
+    },
+    {
+      "start": "07:25",
+      "end": "07:35",
+      "name": "Micro: Non conosco queste regole, so solo che se ti infili quell'un",
+      "category": "news_micro",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Non conosco queste regole, so solo che se ti infili quell'unghia li dietro potresti farti male, quindi fai attenzione.",
+      "topics": [
+        "Non conosco queste regole, so solo che se ti infili quell'unghia li dietro potresti farti male, quindi fai attenzione."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Non conosco queste regole, so solo che se ti infili quell'unghia li dietro potresti farti male, quindi fai attenzione.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Non conosco queste regole, so solo che se ti infili quell'un",
+          "summary": "Non conosco queste regole, so solo che se ti infili quell'unghia li dietro potresti farti male, quindi fai attenzione.",
+          "description": "Non conosco queste regole, so solo che se ti infili quell'unghia li dietro potresti farti male, quindi fai attenzione."
+        }
+      ]
+    },
+    {
+      "start": "11:51",
+      "end": "12:04",
+      "name": "Micro: Sei una vergogna per tuo padre e per tutto il tuo albero gen",
+      "category": "news_micro",
+      "source_title": "King Azoulay CONFRONTED & HUMILIATED In PERSON!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Sei una vergogna per tuo padre e per tutto il tuo albero genealogico: tutti sanno chi ti ha dato quella Rolls Royce.",
+      "topics": [
+        "Sei una vergogna per tuo padre e per tutto il tuo albero genealogico: tutti sanno chi ti ha dato quella Rolls Royce."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Sei una vergogna per tuo padre e per tutto il tuo albero genealogico: tutti sanno chi ti ha dato quella Rolls Royce.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Sei una vergogna per tuo padre e per tutto il tuo albero gen",
+          "summary": "Sei una vergogna per tuo padre e per tutto il tuo albero genealogico: tutti sanno chi ti ha dato quella Rolls Royce.",
+          "description": "Sei una vergogna per tuo padre e per tutto il tuo albero genealogico: tutti sanno chi ti ha dato quella Rolls Royce."
+        }
+      ]
+    }
+  ]
+}

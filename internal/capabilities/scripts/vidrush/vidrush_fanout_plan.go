@@ -229,28 +229,34 @@ func sceneScopedImageQueriesForTypes(segment scriptpkg.VidRushSegmentResult, ent
 	if len(allowed) == 0 {
 		// An empty policy means the canonical imageable set, not PERSON-only:
 		// GPE/ORG entities are legitimate entity cards and must be searched.
-		for _, kind := range scriptpkg.AnnotationEntityKinds() {
+		for _, kind := range scriptpkg.ImageSearchEntityKinds() {
 			allowed[normalizeAnnotationType(kind)] = struct{}{}
 		}
 	}
 	queries := make([]string, 0, len(segment.Insights.Entities))
 	for _, entity := range segment.Insights.Entities {
-		kind := normalizeAnnotationType(entity.Type)
+		intent := resolveImageIntent(segment, entity)
+		kind := normalizeAnnotationType(intent.EntityType)
+		if kind == "" {
+			kind = normalizeAnnotationType(entity.Type)
+		}
 		if _, ok := allowed[kind]; !ok {
 			continue
 		}
-		if kind == "PERSON" {
-			// The NER PERSON claim is not an identity. Only a linked canonical
-			// person may produce a portrait query; a work/organisation surface
-			// that NER mislabelled as PERSON must stay contextual (ticket 07).
-			intent := resolveImageIntent(segment, entity)
-			if intent.Purpose != imageIntentPortrait {
-				continue
-			}
+		// The canonical linker type wins over the surface NER type. This lets a
+		// linked person mention recover from a GPE/LOCATION NER error, while a
+		// PERSON-labelled work still remains contextual (ticket 07).
+		if intent.Purpose == imageIntentPortrait {
 			queries = appendUniqueImageQueries(queries, []string{intent.Query})
 			continue
 		}
-		queries = appendUniqueImageQueries(queries, entity.SearchIntents)
+		if intent.Purpose == imageIntentContextual && kind != "PERSON" {
+			if strings.TrimSpace(intent.Query) != "" {
+				queries = appendUniqueImageQueries(queries, []string{intent.Query})
+			} else {
+				queries = appendUniqueImageQueries(queries, entity.SearchIntents)
+			}
+		}
 	}
 	return plausibleSceneImageQueries(queries)
 }

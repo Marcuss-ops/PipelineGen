@@ -1,0 +1,508 @@
+{
+  "url": "https://www.youtube.com/watch?v=idBHYQubLpU",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1UU_1Zh2C5TJT5-scqBQWp2Xf3uOkfOME",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:25",
+      "end": "03:20",
+      "name": "Il licenziamento di Lena incinta e il mistero dello spot di Olivia per Teddy Glow",
+      "category": "news_clip",
+      "source_title": "H3 crew got EXPOSED...(tamara speaking out soon)",
+      "source_channel": "H3 crew got EXPOSED",
+      "summary": "Si discute del licenziamento di Lena (incinta) dal suo nuovo ruolo marketing subito prima del crollo dello show e dell'apparizione di Olivia in un TikTok di Teddy Glow, probabilmente legato a una sponsorizzazione preregistrata con Netflix.",
+      "topics": [
+        "Si discute del licenziamento di Lena (incinta) dal suo nuovo ruolo marketing subito prima del crollo dello show e dell'apparizione di Olivia in un TikTok di Teddy Glow, probabilmente legato a una sponsorizzazione preregistrata con Netflix."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "hook": "Si discute del licenziamento di Lena (incinta) dal suo nuovo ruolo marketing subito prima del crollo dello show e dell'apparizione di Olivia in un TikTok di Teddy Glow, probabilmente legato a una sponsorizzazione preregistrata con Netflix.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il licenziamento di Lena incinta e il mistero dello spot di Olivia per Teddy Glow",
+          "summary": "Si discute del licenziamento di Lena (incinta) dal suo nuovo ruolo marketing subito prima del crollo dello show e dell'apparizione di Olivia in un TikTok di Teddy Glow, probabilmente legato a una sponsorizzazione preregistrata con Netflix.",
+          "description": "Si discute del licenziamento di Lena (incinta) dal suo nuovo ruolo marketing subito prima del crollo dello show e dell'apparizione di Olivia in un TikTok di Teddy Glow, probabilmente legato a una sponsorizzazione preregistrata con Netflix."
+        }
+      ]
+    },
+    {
+      "start": "04:14",
+      "end": "06:46",
+      "name": "Le rivelazioni di Harley: chi sapeva della relazione e l'indagine HR su Ethan Klein",
+      "category": "news_clip",
+      "source_title": "H3 crew got EXPOSED...(tamara speaking out soon)",
+      "source_channel": "H3 crew got EXPOSED",
+      "summary": "L'ex membro della crew Harley conferma che Love (e forse altri due) sapevano della relazione prima di Hila, spiegando di aver cambiato idea su Tamara solo dopo aver visto i messaggi dell'indagine HR e lo squilibrio di potere con Ethan.",
+      "topics": [
+        "L'ex membro della crew Harley conferma che Love (e forse altri due) sapevano della relazione prima di Hila, spiegando di aver cambiato idea su Tamara solo dopo aver visto i messaggi dell'indagine HR e lo squilibrio di potere con Ethan."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "hook": "L'ex membro della crew Harley conferma che Love (e forse altri due) sapevano della relazione prima di Hila, spiegando di aver cambiato idea su Tamara solo dopo aver visto i messaggi dell'indagine HR e lo squilibrio di potere con Ethan.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Le rivelazioni di Harley: chi sapeva della relazione e l'indagine HR su Ethan Klein",
+          "summary": "L'ex membro della crew Harley conferma che Love (e forse altri due) sapevano della relazione prima di Hila, spiegando di aver cambiato idea su Tamara solo dopo aver visto i messaggi dell'indagine HR e lo squilibrio di potere con Ethan.",
+          "description": "L'ex membro della crew Harley conferma che Love (e forse altri due) sapevano della relazione prima di Hila, spiegando di aver cambiato idea su Tamara solo dopo aver visto i messaggi dell'indagine HR e lo squilibrio di potere con Ethan."
+        }
+      ]
+    },
+    {
+      "start": "06:47",
+      "end": "08:28",
+      "name": "Voci su un'intervista di Tamara con Andrew Callaghan e i contatti con la crew",
+      "category": "news_clip",
+      "source_title": "H3 crew got EXPOSED...(tamara speaking out soon)",
+      "source_channel": "H3 crew got EXPOSED",
+      "summary": "Circolano voci secondo cui Tamara avrebbe registrato un'intervista-verita a Los Angeles con Andrew Callaghan di Channel 5, mentre emerge che ha gia contattato privatamente sia Girl with a Microphone che Harley.",
+      "topics": [
+        "Circolano voci secondo cui Tamara avrebbe registrato un'intervista-verita a Los Angeles con Andrew Callaghan di Channel 5, mentre emerge che ha gia contattato privatamente sia Girl with a Microphone che Harley."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "hook": "Circolano voci secondo cui Tamara avrebbe registrato un'intervista-verita a Los Angeles con Andrew Callaghan di Channel 5, mentre emerge che ha gia contattato privatamente sia Girl with a Microphone che Harley.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Voci su un'intervista di Tamara con Andrew Callaghan e i contatti con la crew",
+          "summary": "Circolano voci secondo cui Tamara avrebbe registrato un'intervista-verita a Los Angeles con Andrew Callaghan di Channel 5, mentre emerge che ha gia contattato privatamente sia Girl with a Microphone che Harley.",
+          "description": "Circolano voci secondo cui Tamara avrebbe registrato un'intervista-verita a Los Angeles con Andrew Callaghan di Channel 5, mentre emerge che ha gia contattato privatamente sia Girl with a Microphone che Harley."
+        }
+      ]
+    },
+    {
+      "start": "08:29",
+      "end": "10:25",
+      "name": "AB chiama Tamara per errore in diretta e la verita sull'ultimo episodio H3",
+      "category": "news_clip",
+      "source_title": "H3 crew got EXPOSED...(tamara speaking out soon)",
+      "source_channel": "H3 crew got EXPOSED",
+      "summary": "Mentre legge un messaggio provocatorio in diretta, AB fa partire per errore una telefonata a Tamara; infine Harley smentisce che nell'ultima puntata stessero leggendo notizie sullo scandalo, chiarendo che si trattava di un Amber Alert.",
+      "topics": [
+        "Mentre legge un messaggio provocatorio in diretta, AB fa partire per errore una telefonata a Tamara; infine Harley smentisce che nell'ultima puntata stessero leggendo notizie sullo scandalo, chiarendo che si trattava di un Amber Alert."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "hook": "Mentre legge un messaggio provocatorio in diretta, AB fa partire per errore una telefonata a Tamara; infine Harley smentisce che nell'ultima puntata stessero leggendo notizie sullo scandalo, chiarendo che si trattava di un Amber Alert.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "AB chiama Tamara per errore in diretta e la verita sull'ultimo episodio H3",
+          "summary": "Mentre legge un messaggio provocatorio in diretta, AB fa partire per errore una telefonata a Tamara; infine Harley smentisce che nell'ultima puntata stessero leggendo notizie sullo scandalo, chiarendo che si trattava di un Amber Alert.",
+          "description": "Mentre legge un messaggio provocatorio in diretta, AB fa partire per errore una telefonata a Tamara; infine Harley smentisce che nell'ultima puntata stessero leggendo notizie sullo scandalo, chiarendo che si trattava di un Amber Alert."
+        }
+      ]
+    },
+    {
+      "start": "00:38",
+      "end": "00:52",
+      "name": "Hook: Lena assume prima del crollo",
+      "category": "news_hook",
+      "source_title": "H3 crew got EXPOSED...(tamara speaking out soon)",
+      "source_channel": "H3 crew got EXPOSED",
+      "summary": "Solo un giorno prima che tutto crollasse, Lena aveva appena iniziato un nuovo ruolo marketing a Teddy Fresh e Teddy Glow, ed era entusiasta.",
+      "topics": [
+        "Solo un giorno prima che tutto crollasse, Lena aveva appena iniziato un nuovo ruolo marketing a Teddy Fresh e Teddy Glow, ed era entusiasta."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "hook": "Solo un giorno prima che tutto crollasse, Lena aveva appena iniziato un nuovo ruolo marketing a Teddy Fresh e Teddy Glow, ed era entusiasta.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Lena assume prima del crollo",
+          "summary": "Solo un giorno prima che tutto crollasse, Lena aveva appena iniziato un nuovo ruolo marketing a Teddy Fresh e Teddy Glow, ed era entusiasta.",
+          "description": "Solo un giorno prima che tutto crollasse, Lena aveva appena iniziato un nuovo ruolo marketing a Teddy Fresh e Teddy Glow, ed era entusiasta."
+        }
+      ]
+    },
+    {
+      "start": "04:46",
+      "end": "05:00",
+      "name": "Hook: lo sapevano altre due persone",
+      "category": "news_hook",
+      "source_title": "H3 crew got EXPOSED...(tamara speaking out soon)",
+      "source_channel": "H3 crew got EXPOSED",
+      "summary": "Harley confessa: si, glielo aveva detto lei, e credo lo sapessero anche altre due persone. Abbiamo fatto un'intera riunione su questo.",
+      "topics": [
+        "Harley confessa: si, glielo aveva detto lei, e credo lo sapessero anche altre due persone. Abbiamo fatto un'intera riunione su questo."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "hook": "Harley confessa: si, glielo aveva detto lei, e credo lo sapessero anche altre due persone. Abbiamo fatto un'intera riunione su questo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: lo sapevano altre due persone",
+          "summary": "Harley confessa: si, glielo aveva detto lei, e credo lo sapessero anche altre due persone. Abbiamo fatto un'intera riunione su questo.",
+          "description": "Harley confessa: si, glielo aveva detto lei, e credo lo sapessero anche altre due persone. Abbiamo fatto un'intera riunione su questo."
+        }
+      ]
+    },
+    {
+      "start": "06:22",
+      "end": "06:35",
+      "name": "Hook: pensavo innamorati, e una vittima",
+      "category": "news_hook",
+      "source_title": "H3 crew got EXPOSED...(tamara speaking out soon)",
+      "source_channel": "H3 crew got EXPOSED",
+      "summary": "Quando finalmente ho visto come parla davvero lui e ho letto quei messaggi, ho capito: pensavo fossero innamorati, invece lei e una vittima.",
+      "topics": [
+        "Quando finalmente ho visto come parla davvero lui e ho letto quei messaggi, ho capito: pensavo fossero innamorati, invece lei e una vittima."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "hook": "Quando finalmente ho visto come parla davvero lui e ho letto quei messaggi, ho capito: pensavo fossero innamorati, invece lei e una vittima.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: pensavo innamorati, e una vittima",
+          "summary": "Quando finalmente ho visto come parla davvero lui e ho letto quei messaggi, ho capito: pensavo fossero innamorati, invece lei e una vittima.",
+          "description": "Quando finalmente ho visto come parla davvero lui e ho letto quei messaggi, ho capito: pensavo fossero innamorati, invece lei e una vittima."
+        }
+      ]
+    },
+    {
+      "start": "09:07",
+      "end": "09:16",
+      "name": "Hook: chiamata per sbaglio a Tamara",
+      "category": "news_hook",
+      "source_title": "H3 crew got EXPOSED...(tamara speaking out soon)",
+      "source_channel": "H3 crew got EXPOSED",
+      "summary": "Panico in diretta per AB: ho appena fatto partire per sbaglio una chiamata a Tamara! Ho riattaccato subito, come diavolo e successo?",
+      "topics": [
+        "Panico in diretta per AB: ho appena fatto partire per sbaglio una chiamata a Tamara! Ho riattaccato subito, come diavolo e successo?"
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "hook": "Panico in diretta per AB: ho appena fatto partire per sbaglio una chiamata a Tamara! Ho riattaccato subito, come diavolo e successo?",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: chiamata per sbaglio a Tamara",
+          "summary": "Panico in diretta per AB: ho appena fatto partire per sbaglio una chiamata a Tamara! Ho riattaccato subito, come diavolo e successo?",
+          "description": "Panico in diretta per AB: ho appena fatto partire per sbaglio una chiamata a Tamara! Ho riattaccato subito, come diavolo e successo?"
+        }
+      ]
+    },
+    {
+      "start": "03:34",
+      "end": "03:42",
+      "name": "Micro: Fare uno shooting fotografico con le mie dipendenti pochi gi",
+      "category": "news_micro",
+      "source_title": "H3 crew got EXPOSED...(tamara speaking out soon)",
+      "source_channel": "H3 crew got EXPOSED",
+      "summary": "Fare uno shooting fotografico con le mie dipendenti pochi giorni prima di licenziarle: che vera 'girl boss'.",
+      "topics": [
+        "Fare uno shooting fotografico con le mie dipendenti pochi giorni prima di licenziarle: che vera 'girl boss'."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "hook": "Fare uno shooting fotografico con le mie dipendenti pochi giorni prima di licenziarle: che vera 'girl boss'.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Fare uno shooting fotografico con le mie dipendenti pochi gi",
+          "summary": "Fare uno shooting fotografico con le mie dipendenti pochi giorni prima di licenziarle: che vera 'girl boss'.",
+          "description": "Fare uno shooting fotografico con le mie dipendenti pochi giorni prima di licenziarle: che vera 'girl boss'."
+        }
+      ]
+    },
+    {
+      "start": "06:36",
+      "end": "06:45",
+      "name": "Micro: Non era solo un capo: era un milionario che lei idolatrava e",
+      "category": "news_micro",
+      "source_title": "H3 crew got EXPOSED...(tamara speaking out soon)",
+      "source_channel": "H3 crew got EXPOSED",
+      "summary": "Non era solo un capo: era un milionario che lei idolatrava e lui lo sapeva. C'e un'indagine delle risorse umane, nessuna scusa.",
+      "topics": [
+        "Non era solo un capo: era un milionario che lei idolatrava e lui lo sapeva. C'e un'indagine delle risorse umane, nessuna scusa."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "hook": "Non era solo un capo: era un milionario che lei idolatrava e lui lo sapeva. C'e un'indagine delle risorse umane, nessuna scusa.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Non era solo un capo: era un milionario che lei idolatrava e",
+          "summary": "Non era solo un capo: era un milionario che lei idolatrava e lui lo sapeva. C'e un'indagine delle risorse umane, nessuna scusa.",
+          "description": "Non era solo un capo: era un milionario che lei idolatrava e lui lo sapeva. C'e un'indagine delle risorse umane, nessuna scusa."
+        }
+      ]
+    },
+    {
+      "start": "09:49",
+      "end": "10:01",
+      "name": "Micro: Volete sapere perche guardavamo tutti il telefono nell'ultim",
+      "category": "news_micro",
+      "source_title": "H3 crew got EXPOSED...(tamara speaking out soon)",
+      "source_channel": "H3 crew got EXPOSED",
+      "summary": "Volete sapere perche guardavamo tutti il telefono nell'ultima puntata di H3? Era solo un Amber Alert.",
+      "topics": [
+        "Volete sapere perche guardavamo tutti il telefono nell'ultima puntata di H3? Era solo un Amber Alert."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "AB",
+        "Harley",
+        "Tamara",
+        "Lena",
+        "Olivia"
+      ],
+      "hook": "Volete sapere perche guardavamo tutti il telefono nell'ultima puntata di H3? Era solo un Amber Alert.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Volete sapere perche guardavamo tutti il telefono nell'ultim",
+          "summary": "Volete sapere perche guardavamo tutti il telefono nell'ultima puntata di H3? Era solo un Amber Alert.",
+          "description": "Volete sapere perche guardavamo tutti il telefono nell'ultima puntata di H3? Era solo un Amber Alert."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "url": "https://www.youtube.com/watch?v=j7kHomnY-sc",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1RQRsDSOjyn1s1z5g8hTFBy1FOsgCOP38",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "01:35",
+      "end": "02:55",
+      "name": "I vanti narcisistici di Azoulay e la reazione alla diffida legale",
+      "category": "news_clip",
+      "source_title": "King Azoulay Goes PSYCHO as His Legal Situation Gets WORSE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo mostra una clip in cui Azoulay si definisce multimilionario, l'uomo piu sexy e saggio del pianeta, per poi collegare il suo crollo emotivo sui social alla lettera legale ricevuta.",
+      "topics": [
+        "Jon Bravo mostra una clip in cui Azoulay si definisce multimilionario, l'uomo piu sexy e saggio del pianeta, per poi collegare il suo crollo emotivo sui social alla lettera legale ricevuta."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo mostra una clip in cui Azoulay si definisce multimilionario, l'uomo piu sexy e saggio del pianeta, per poi collegare il suo crollo emotivo sui social alla lettera legale ricevuta.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "I vanti narcisistici di Azoulay e la reazione alla diffida legale",
+          "summary": "Jon Bravo mostra una clip in cui Azoulay si definisce multimilionario, l'uomo piu sexy e saggio del pianeta, per poi collegare il suo crollo emotivo sui social alla lettera legale ricevuta.",
+          "description": "Jon Bravo mostra una clip in cui Azoulay si definisce multimilionario, l'uomo piu sexy e saggio del pianeta, per poi collegare il suo crollo emotivo sui social alla lettera legale ricevuta."
+        }
+      ]
+    },
+    {
+      "start": "02:59",
+      "end": "03:49",
+      "name": "Sono un figlio di Dio e uno squalo sulla terraferma",
+      "category": "news_clip",
+      "source_title": "King Azoulay Goes PSYCHO as His Legal Situation Gets WORSE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Azoulay sostiene di essere intoccabile perche figlio di Dio e si paragona a uno squalo necessario per mantenere vivo l'ecosistema e spingere gli altri uomini a migliorarsi.",
+      "topics": [
+        "Azoulay sostiene di essere intoccabile perche figlio di Dio e si paragona a uno squalo necessario per mantenere vivo l'ecosistema e spingere gli altri uomini a migliorarsi."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Azoulay sostiene di essere intoccabile perche figlio di Dio e si paragona a uno squalo necessario per mantenere vivo l'ecosistema e spingere gli altri uomini a migliorarsi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il monologo di Azoulay: sono un figlio di Dio e uno squalo sulla terraferma",
+          "summary": "Azoulay sostiene di essere intoccabile perche figlio di Dio e si paragona a uno squalo necessario per mantenere vivo l'ecosistema e spingere gli altri uomini a migliorarsi.",
+          "description": "Azoulay sostiene di essere intoccabile perche figlio di Dio e si paragona a uno squalo necessario per mantenere vivo l'ecosistema e spingere gli altri uomini a migliorarsi."
+        }
+      ]
+    },
+    {
+      "start": "06:39",
+      "end": "07:45",
+      "name": "Lo sfogo contro i follower e la minaccia di ritirarsi dai social",
+      "category": "news_clip",
+      "source_title": "King Azoulay Goes PSYCHO as His Legal Situation Gets WORSE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Visibilmente frustrato, Azoulay rimprovera i suoi follower di non difenderlo nei commenti e minaccia di abbandonare Internet per tornare a godersi la pensione in spiaggia.",
+      "topics": [
+        "Visibilmente frustrato, Azoulay rimprovera i suoi follower di non difenderlo nei commenti e minaccia di abbandonare Internet per tornare a godersi la pensione in spiaggia."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Visibilmente frustrato, Azoulay rimprovera i suoi follower di non difenderlo nei commenti e minaccia di abbandonare Internet per tornare a godersi la pensione in spiaggia.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Lo sfogo contro i follower e la minaccia di ritirarsi dai social",
+          "summary": "Visibilmente frustrato, Azoulay rimprovera i suoi follower di non difenderlo nei commenti e minaccia di abbandonare Internet per tornare a godersi la pensione in spiaggia.",
+          "description": "Visibilmente frustrato, Azoulay rimprovera i suoi follower di non difenderlo nei commenti e minaccia di abbandonare Internet per tornare a godersi la pensione in spiaggia."
+        }
+      ]
+    },
+    {
+      "start": "07:53",
+      "end": "08:53",
+      "name": "Azoulay denuncia persecuzioni, segnalazioni all'FBI e pacchi intimidatori",
+      "category": "news_clip",
+      "source_title": "King Azoulay Goes PSYCHO as His Legal Situation Gets WORSE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Azoulay afferma che lui, la sua famiglia e la sua ex ricevono minacce di morte, recensioni negative sulle aziende, segnalazioni all'FBI e pacchi minatori davanti alle sue proprieta.",
+      "topics": [
+        "Azoulay afferma che lui, la sua famiglia e la sua ex ricevono minacce di morte, recensioni negative sulle aziende, segnalazioni all'FBI e pacchi minatori davanti alle sue proprieta."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Azoulay afferma che lui, la sua famiglia e la sua ex ricevono minacce di morte, recensioni negative sulle aziende, segnalazioni all'FBI e pacchi minatori davanti alle sue proprieta.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Azoulay denuncia persecuzioni, segnalazioni all'FBI e pacchi intimidatori",
+          "summary": "Azoulay afferma che lui, la sua famiglia e la sua ex ricevono minacce di morte, recensioni negative sulle aziende, segnalazioni all'FBI e pacchi minatori davanti alle sue proprieta.",
+          "description": "Azoulay afferma che lui, la sua famiglia e la sua ex ricevono minacce di morte, recensioni negative sulle aziende, segnalazioni all'FBI e pacchi minatori davanti alle sue proprieta."
+        }
+      ]
+    },
+    {
+      "start": "10:10",
+      "end": "11:18",
+      "name": "Un primo matrimonio segreto nel 2012 e le cifre patrimoniali",
+      "category": "news_clip",
+      "source_title": "King Azoulay Goes PSYCHO as His Legal Situation Gets WORSE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo svela che Azoulay ha avuto un primo matrimonio finito col divorzio nel 2012 con una donna costretta a lasciare il Paese, chiudendo con una clip in cui Azoulay sostiene di valere oltre 100 milioni di dollari.",
+      "topics": [
+        "Jon Bravo svela che Azoulay ha avuto un primo matrimonio finito col divorzio nel 2012 con una donna costretta a lasciare il Paese, chiudendo con una clip in cui Azoulay sostiene di valere oltre 100 milioni di dollari."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo svela che Azoulay ha avuto un primo matrimonio finito col divorzio nel 2012 con una donna costretta a lasciare il Paese, chiudendo con una clip in cui Azoulay sostiene di valere oltre 100 milioni di dollari.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La rivelazione di un primo matrimonio segreto nel 2012 e le cifre patrimoniali",
+          "summary": "Jon Bravo svela che Azoulay ha avuto un primo matrimonio finito col divorzio nel 2012 con una donna costretta a lasciare il Paese, chiudendo con una clip in cui Azoulay sostiene di valere oltre 100 milioni di dollari.",
+          "description": "Jon Bravo svela che Azoulay ha avuto un primo matrimonio finito col divorzio nel 2012 con una donna costretta a lasciare il Paese, chiudendo con una clip in cui Azoulay sostiene di valere oltre 100 milioni di dollari."
+        }
+      ]
+    },
+    {
+      "start": "01:41",
+      "end": "01:55",
+      "name": "Hook: multimilionario e 4.000 donne",
+      "category": "news_hook",
+      "source_title": "King Azoulay Goes PSYCHO as His Legal Situation Gets WORSE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Sono alto, ho il 6 per cento di grasso corporeo, sono multimilionario e sono stato con oltre 4.000 donne nella mia vita.",
+      "topics": [
+        "Sono alto, ho il 6 per cento di grasso corporeo, sono multimilionario e sono stato con oltre 4.000 donne nella mia vita."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Sono alto, ho il 6 per cento di grasso corporeo, sono multimilionario e sono stato con oltre 4.000 donne nella mia vita.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: multimilionario e 4.000 donne",
+          "summary": "Sono alto, ho il 6 per cento di grasso corporeo, sono multimilionario e sono stato con oltre 4.000 donne nella mia vita.",
+          "description": "Sono alto, ho il 6 per cento di grasso corporeo, sono multimilionario e sono stato con oltre 4.000 donne nella mia vita."
+        }
+      ]
+    },
+    {
+      "start": "03:20",
+      "end": "03:33",
+      "name": "Hook: servono squali come me sulla terraferma",
+      "category": "news_hook",
+      "source_title": "King Azoulay Goes PSYCHO as His Legal Situation Gets WORSE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Sono come uno squalo: se togli tutti gli squali dall'oceano, l'oceano muore. Servono squali come me sulla terraferma.",
+      "topics": [
+        "Sono come uno squalo: se togli tutti gli squali dall'oceano, l'oceano muore. Servono squali come me sulla terraferma."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Sono come uno squalo: se togli tutti gli squali dall'oceano, l'oceano muore. Servono squali come me sulla terraferma.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: servono squali come me sulla terraferma",
+          "summary": "Sono come uno squalo: se togli tutti gli squali dall'oceano, l'oceano muore. Servono squali come me sulla terraferma.",
+          "description": "Sono come uno squalo: se togli tutti gli squali dall'oceano, l'oceano muore. Servono squali come me sulla terraferma."
+        }
+      ]
+    },
+    {
+      "start": "08:28",
+      "end": "08:42",
+      "name": "Hook: hanno chiamato l'FBI per me",
+      "category": "news_hook",
+      "source_title": "King Azoulay Goes PSYCHO as His Legal Situation Gets WORSE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Hanno chiamato l'FBI per farmi arrestare e hanno lasciato pacchi davanti alle mie proprieta dicendo che verranno a prendermi.",
+      "topics": [
+        "Hanno chiamato l'FBI per farmi arrestare e hanno lasciato pacchi davanti alle mie proprieta dicendo che verranno a prendermi."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Hanno chiamato l'FBI per farmi arrestare e hanno lasciato pacchi davanti alle mie proprieta dicendo che verranno a prendermi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: hanno chiamato l'FBI per me",
+          "summary": "Hanno chiamato l'FBI per farmi arrestare e hanno lasciato pacchi davanti alle mie proprieta dicendo che verranno a prendermi.",
+          "description": "Hanno chiamato l'FBI per farmi arrestare e hanno lasciato pacchi davanti alle mie proprieta dicendo che verranno a prendermi."
+        }
+      ]
+    },
+    {
+      "start": "10:19",
+      "end": "10:33",
+      "name": "Hook: il primo matrimonio segreto del 2012",
+      "category": "news_hook",
+      "source_title": "King Azoulay Goes PSYCHO as His Legal Situation Gets WORSE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo sgancia una bomba: ti sei sposato e hai divorziato una prima volta nel 2012 con una ragazza che e dovuta fuggire dal Paese.",
+      "topics": [
+        "Jon Bravo sgancia una bomba: ti sei sposato e hai divorziato una prima volta nel 2012 con una ragazza che e dovuta fuggire dal Paese."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo sgancia una bomba: ti sei sposato e hai divorziato una prima volta nel 2012 con una ragazza che e dovuta fuggire dal Paese.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: il primo matrimonio segreto del 2012",
+          "summary": "Jon Bravo sgancia una bomba: ti sei sposato e hai divorziato una prima volta nel 2012 con una ragazza che e dovuta fuggire dal Paese.",
+          "description": "Jon Bravo sgancia una bomba: ti sei sposato e hai divorziato una prima volta nel 2012 con una ragazza che e dovuta fuggire dal Paese."
+        }
+      ]
+    },
+    {
+      "start": "01:56",
+      "end": "02:03",
+      "name": "Micro: Ogni ragazza mi vuole, sono l'uomo piu famoso del pianeta, i",
+      "category": "news_micro",
+      "source_title": "King Azoulay Goes PSYCHO as His Legal Situation Gets WORSE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Ogni ragazza mi vuole, sono l'uomo piu famoso del pianeta, il piu sexy e il piu saggio: sto solo dicendo i fatti.",
+      "topics": [
+        "Ogni ragazza mi vuole, sono l'uomo piu famoso del pianeta, il piu sexy e il piu saggio: sto solo dicendo i fatti."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Ogni ragazza mi vuole, sono l'uomo piu famoso del pianeta, il piu sexy e il piu saggio: sto solo dicendo i fatti.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Ogni ragazza mi vuole, sono l'uomo piu famoso del pianeta, i",
+          "summary": "Ogni ragazza mi vuole, sono l'uomo piu famoso del pianeta, il piu sexy e il piu saggio: sto solo dicendo i fatti.",
+          "description": "Ogni ragazza mi vuole, sono l'uomo piu famoso del pianeta, il piu sexy e il piu saggio: sto solo dicendo i fatti."
+        }
+      ]
+    },
+    {
+      "start": "07:07",
+      "end": "07:17",
+      "name": "Micro: Sono arrivato al punto di capire che ognuno pensa per se, e",
+      "category": "news_micro",
+      "source_title": "King Azoulay Goes PSYCHO as His Legal Situation Gets WORSE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Sono arrivato al punto di capire che ognuno pensa per se, e sono a un passo dal mollare tutto.",
+      "topics": [
+        "Sono arrivato al punto di capire che ognuno pensa per se, e sono a un passo dal mollare tutto."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Sono arrivato al punto di capire che ognuno pensa per se, e sono a un passo dal mollare tutto.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Sono arrivato al punto di capire che ognuno pensa per se, e",
+          "summary": "Sono arrivato al punto di capire che ognuno pensa per se, e sono a un passo dal mollare tutto.",
+          "description": "Sono arrivato al punto di capire che ognuno pensa per se, e sono a un passo dal mollare tutto."
+        }
+      ]
+    },
+    {
+      "start": "10:59",
+      "end": "11:14",
+      "name": "Micro: Valgo oltre 100 milioni di dollari, ho 2 milioni in auto, 80",
+      "category": "news_micro",
+      "source_title": "King Azoulay Goes PSYCHO as His Legal Situation Gets WORSE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Valgo oltre 100 milioni di dollari, ho 2 milioni in auto, 80 case e una villa da 12 milioni: pensi che i social possano ferirmi?",
+      "topics": [
+        "Valgo oltre 100 milioni di dollari, ho 2 milioni in auto, 80 case e una villa da 12 milioni: pensi che i social possano ferirmi?"
+      ],
+      "tags": [
+        "King Azoulay",
+        "Jon Bravo",
+        "Natan Marcon",
+        "Misfits",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Valgo oltre 100 milioni di dollari, ho 2 milioni in auto, 80 case e una villa da 12 milioni: pensi che i social possano ferirmi?",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Valgo oltre 100 milioni di dollari, ho 2 milioni in auto, 80",
+          "summary": "Valgo oltre 100 milioni di dollari, ho 2 milioni in auto, 80 case e una villa da 12 milioni: pensi che i social possano ferirmi?",
+          "description": "Valgo oltre 100 milioni di dollari, ho 2 milioni in auto, 80 case e una villa da 12 milioni: pensi che i social possano ferirmi?"
+        }
+      ]
+    }
+  ]
+}

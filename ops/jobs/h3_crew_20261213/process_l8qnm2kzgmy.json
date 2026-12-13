@@ -1,0 +1,346 @@
+{
+  "url": "https://www.youtube.com/watch?v=l8QnM2KzGMY",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1UU_1Zh2C5TJT5-scqBQWp2Xf3uOkfOME",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "01:02",
+      "name": "Il ritorno in diretta di Ethan Klein: ammissione del tradimento, divorzio e futuro dello show",
+      "category": "news_clip",
+      "source_title": "He just leaked everything..",
+      "source_channel": "Asmongold Clips",
+      "summary": "Ethan Klein torna in diretta da solo dopo lo scandalo ammettendo di aver tradito Hila, di essere divorziato e di voler ripartire quasi in solitaria dopo che l'intera crew ha lasciato lo show.",
+      "topics": [
+        "Ethan Klein torna in diretta da solo dopo lo scandalo ammettendo di aver tradito Hila, di essere divorziato e di voler ripartire quasi in solitaria dopo che l'intera crew ha lasciato lo show."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "hook": "Ethan Klein torna in diretta da solo dopo lo scandalo ammettendo di aver tradito Hila, di essere divorziato e di voler ripartire quasi in solitaria dopo che l'intera crew ha lasciato lo show.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il ritorno in diretta di Ethan Klein: ammissione del tradimento, divorzio e futuro dello show",
+          "summary": "Ethan Klein torna in diretta da solo dopo lo scandalo ammettendo di aver tradito Hila, di essere divorziato e di voler ripartire quasi in solitaria dopo che l'intera crew ha lasciato lo show.",
+          "description": "Ethan Klein torna in diretta da solo dopo lo scandalo ammettendo di aver tradito Hila, di essere divorziato e di voler ripartire quasi in solitaria dopo che l'intera crew ha lasciato lo show."
+        }
+      ]
+    },
+    {
+      "start": "01:03",
+      "end": "01:45",
+      "name": "Le critiche alla crew per le dichiarazioni pubbliche e il leak accidentale su Google Drive",
+      "category": "news_clip",
+      "source_title": "He just leaked everything..",
+      "source_channel": "Asmongold Clips",
+      "summary": "Ethan accusa alcuni membri della crew di aver alimentato il caos mediatico come fossero in 'Game of Thrones', prima di mostrare per errore sul proprio schermo una cartella di Google Drive piena di prove e chat private.",
+      "topics": [
+        "Ethan accusa alcuni membri della crew di aver alimentato il caos mediatico come fossero in 'Game of Thrones', prima di mostrare per errore sul proprio schermo una cartella di Google Drive piena di prove e chat private."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "hook": "Ethan accusa alcuni membri della crew di aver alimentato il caos mediatico come fossero in 'Game of Thrones', prima di mostrare per errore sul proprio schermo una cartella di Google Drive piena di prove e chat private.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Le critiche alla crew per le dichiarazioni pubbliche e il leak accidentale su Google Drive",
+          "summary": "Ethan accusa alcuni membri della crew di aver alimentato il caos mediatico come fossero in 'Game of Thrones', prima di mostrare per errore sul proprio schermo una cartella di Google Drive piena di prove e chat private.",
+          "description": "Ethan accusa alcuni membri della crew di aver alimentato il caos mediatico come fossero in 'Game of Thrones', prima di mostrare per errore sul proprio schermo una cartella di Google Drive piena di prove e chat private."
+        }
+      ]
+    },
+    {
+      "start": "01:46",
+      "end": "03:05",
+      "name": "Il contenuto degli screenshot trapelati: la richiesta di 1 milione di dollari e le minacce",
+      "category": "news_clip",
+      "source_title": "He just leaked everything..",
+      "source_channel": "Asmongold Clips",
+      "summary": "Asmongold legge i messaggi mostrati per sbaglio da Ethan: emergono chat con Tamara in cui si parla di un presunto tentativo di bacio, della minaccia di rivelare tutto alla crew in caso di licenziamento e della richiesta di un milione di dollari per mantenere il segreto.",
+      "topics": [
+        "Asmongold legge i messaggi mostrati per sbaglio da Ethan: emergono chat con Tamara in cui si parla di un presunto tentativo di bacio, della minaccia di rivelare tutto alla crew in caso di licenziamento e della richiesta di un milione di dollari per mantenere il segreto."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_clip"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "hook": "Asmongold legge i messaggi mostrati per sbaglio da Ethan: emergono chat con Tamara in cui si parla di un presunto tentativo di bacio, della minaccia di rivelare tutto alla crew in caso di licenziamento e della richiesta di un milione di dollari per mantenere il segreto.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il contenuto degli screenshot trapelati: la richiesta di 1 milione di dollari e le minacce",
+          "summary": "Asmongold legge i messaggi mostrati per sbaglio da Ethan: emergono chat con Tamara in cui si parla di un presunto tentativo di bacio, della minaccia di rivelare tutto alla crew in caso di licenziamento e della richiesta di un milione di dollari per mantenere il segreto.",
+          "description": "Asmongold legge i messaggi mostrati per sbaglio da Ethan: emergono chat con Tamara in cui si parla di un presunto tentativo di bacio, della minaccia di rivelare tutto alla crew in caso di licenziamento e della richiesta di un milione di dollari per mantenere il segreto."
+        }
+      ]
+    },
+    {
+      "start": "00:00",
+      "end": "00:13",
+      "name": "Hook: ho perso praticamente tutto",
+      "category": "news_hook",
+      "source_title": "He just leaked everything..",
+      "source_channel": "Asmongold Clips",
+      "summary": "Ethan Klein in diretta: ho tradito Hila e questo ha avuto conseguenze terribili: ho perso praticamente tutto, la crew se n'e andata e sto divorziando.",
+      "topics": [
+        "Ethan Klein in diretta: ho tradito Hila e questo ha avuto conseguenze terribili: ho perso praticamente tutto, la crew se n'e andata e sto divorziando."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "hook": "Ethan Klein in diretta: ho tradito Hila e questo ha avuto conseguenze terribili: ho perso praticamente tutto, la crew se n'e andata e sto divorziando.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: ho perso praticamente tutto",
+          "summary": "Ethan Klein in diretta: ho tradito Hila e questo ha avuto conseguenze terribili: ho perso praticamente tutto, la crew se n'e andata e sto divorziando.",
+          "description": "Ethan Klein in diretta: ho tradito Hila e questo ha avuto conseguenze terribili: ho perso praticamente tutto, la crew se n'e andata e sto divorziando."
+        }
+      ]
+    },
+    {
+      "start": "01:21",
+      "end": "01:35",
+      "name": "Hook: scritturati per Game of Thrones",
+      "category": "news_hook",
+      "source_title": "He just leaked everything..",
+      "source_channel": "Asmongold Clips",
+      "summary": "Alcuni membri della crew pensavano di essere stati scritturati per Game of Thrones invece che per un podcast comico, diffondendo informazioni private.",
+      "topics": [
+        "Alcuni membri della crew pensavano di essere stati scritturati per Game of Thrones invece che per un podcast comico, diffondendo informazioni private."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "hook": "Alcuni membri della crew pensavano di essere stati scritturati per Game of Thrones invece che per un podcast comico, diffondendo informazioni private.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: scritturati per Game of Thrones",
+          "summary": "Alcuni membri della crew pensavano di essere stati scritturati per Game of Thrones invece che per un podcast comico, diffondendo informazioni private.",
+          "description": "Alcuni membri della crew pensavano di essere stati scritturati per Game of Thrones invece che per un podcast comico, diffondendo informazioni private."
+        }
+      ]
+    },
+    {
+      "start": "02:43",
+      "end": "02:56",
+      "name": "Hook: voglio un milione",
+      "category": "news_hook",
+      "source_title": "He just leaked everything..",
+      "source_channel": "Asmongold Clips",
+      "summary": "Dai messaggi trapelati sullo schermo di Ethan: se vuole davvero che resti un segreto, allora voglio un milione.",
+      "topics": [
+        "Dai messaggi trapelati sullo schermo di Ethan: se vuole davvero che resti un segreto, allora voglio un milione."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_hook"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "hook": "Dai messaggi trapelati sullo schermo di Ethan: se vuole davvero che resti un segreto, allora voglio un milione.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: voglio un milione",
+          "summary": "Dai messaggi trapelati sullo schermo di Ethan: se vuole davvero che resti un segreto, allora voglio un milione.",
+          "description": "Dai messaggi trapelati sullo schermo di Ethan: se vuole davvero che resti un segreto, allora voglio un milione."
+        }
+      ]
+    },
+    {
+      "start": "00:26",
+      "end": "00:34",
+      "name": "Micro: Nessuno di loro voleva piu lavorare con me, comprensibilment",
+      "category": "news_micro",
+      "source_title": "He just leaked everything..",
+      "source_channel": "Asmongold Clips",
+      "summary": "Nessuno di loro voleva piu lavorare con me, comprensibilmente: in pratica sono stato licenziato dalla mia stessa azienda.",
+      "topics": [
+        "Nessuno di loro voleva piu lavorare con me, comprensibilmente: in pratica sono stato licenziato dalla mia stessa azienda."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "hook": "Nessuno di loro voleva piu lavorare con me, comprensibilmente: in pratica sono stato licenziato dalla mia stessa azienda.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Nessuno di loro voleva piu lavorare con me, comprensibilment",
+          "summary": "Nessuno di loro voleva piu lavorare con me, comprensibilmente: in pratica sono stato licenziato dalla mia stessa azienda.",
+          "description": "Nessuno di loro voleva piu lavorare con me, comprensibilmente: in pratica sono stato licenziato dalla mia stessa azienda."
+        }
+      ]
+    },
+    {
+      "start": "02:33",
+      "end": "02:42",
+      "name": "Micro: Spero davvero che tu non gli abbia detto che ho provato a ba",
+      "category": "news_micro",
+      "source_title": "He just leaked everything..",
+      "source_channel": "Asmongold Clips",
+      "summary": "Spero davvero che tu non gli abbia detto che ho provato a baciarti e poi ti ho licenziata. Ti odio, non licenziarmi per favore, amo il mio lavoro.",
+      "topics": [
+        "Spero davvero che tu non gli abbia detto che ho provato a baciarti e poi ti ho licenziata. Ti odio, non licenziarmi per favore, amo il mio lavoro."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "hook": "Spero davvero che tu non gli abbia detto che ho provato a baciarti e poi ti ho licenziata. Ti odio, non licenziarmi per favore, amo il mio lavoro.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Spero davvero che tu non gli abbia detto che ho provato a ba",
+          "summary": "Spero davvero che tu non gli abbia detto che ho provato a baciarti e poi ti ho licenziata. Ti odio, non licenziarmi per favore, amo il mio lavoro.",
+          "description": "Spero davvero che tu non gli abbia detto che ho provato a baciarti e poi ti ho licenziata. Ti odio, non licenziarmi per favore, amo il mio lavoro."
+        }
+      ]
+    },
+    {
+      "start": "03:06",
+      "end": "03:20",
+      "name": "Micro: Ethan si accorge del disastro in diretta: ora sono senza fre",
+      "category": "news_micro",
+      "source_title": "He just leaked everything..",
+      "source_channel": "Asmongold Clips",
+      "summary": "Ethan si accorge del disastro in diretta: ora sono senza freni, non crederete a quello che ho in programma per voi.",
+      "topics": [
+        "Ethan si accorge del disastro in diretta: ora sono senza freni, non crederete a quello che ho in programma per voi."
+      ],
+      "tags": [
+        "H3",
+        "Ethan Klein",
+        "Hila Klein",
+        "news_micro"
+      ],
+      "speakers": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "mentioned_people": [
+        "Ethan Klein",
+        "Hila Klein",
+        "Tamara"
+      ],
+      "hook": "Ethan si accorge del disastro in diretta: ora sono senza freni, non crederete a quello che ho in programma per voi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Ethan si accorge del disastro in diretta: ora sono senza fre",
+          "summary": "Ethan si accorge del disastro in diretta: ora sono senza freni, non crederete a quello che ho in programma per voi.",
+          "description": "Ethan si accorge del disastro in diretta: ora sono senza freni, non crederete a quello che ho in programma per voi."
+        }
+      ]
+    }
+  ]
+}

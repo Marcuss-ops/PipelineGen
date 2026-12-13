@@ -1,0 +1,445 @@
+{
+  "url": "https://www.youtube.com/watch?v=bK_ZnZnRAIk",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1K3HmRnoF003r7vN4NawoElsyca_bDZ-w",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "02:08",
+      "end": "03:54",
+      "name": "Il crollo di Vincent Fisher sui social e il sostegno di Wes Watson",
+      "category": "news_clip",
+      "source_title": "“Fake” Alpha Male CRASHES OUT Over LOSING EVERYTHING!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo commenta la reazione di Vincent Fisher dopo gli ultimi video d'inchiesta suoi e di MoistCr1TiKaL, mostrando come Wes Watson sia intervenuto nei commenti per difenderlo.",
+      "topics": [
+        "Jon Bravo commenta la reazione di Vincent Fisher dopo gli ultimi video d'inchiesta suoi e di MoistCr1TiKaL, mostrando come Wes Watson sia intervenuto nei commenti per difenderlo."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_clip"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo commenta la reazione di Vincent Fisher dopo gli ultimi video d'inchiesta suoi e di MoistCr1TiKaL, mostrando come Wes Watson sia intervenuto nei commenti per difenderlo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il crollo di Vincent Fisher sui social e il sostegno di Wes Watson",
+          "summary": "Jon Bravo commenta la reazione di Vincent Fisher dopo gli ultimi video d'inchiesta suoi e di MoistCr1TiKaL, mostrando come Wes Watson sia intervenuto nei commenti per difenderlo.",
+          "description": "Jon Bravo commenta la reazione di Vincent Fisher dopo gli ultimi video d'inchiesta suoi e di MoistCr1TiKaL, mostrando come Wes Watson sia intervenuto nei commenti per difenderlo."
+        }
+      ]
+    },
+    {
+      "start": "06:00",
+      "end": "08:30",
+      "name": "Indagini federali, viaggio in Thailandia e precedenti penali in Arizona",
+      "category": "news_clip",
+      "source_title": "“Fake” Alpha Male CRASHES OUT Over LOSING EVERYTHING!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Fisher nega di essere indagato dai federali e di avere precedenti penali, ma Jon Bravo mostra il verbale di un suo arresto in Arizona per eccesso di velocita smentendolo.",
+      "topics": [
+        "Fisher nega di essere indagato dai federali e di avere precedenti penali, ma Jon Bravo mostra il verbale di un suo arresto in Arizona per eccesso di velocita smentendolo."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_clip"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Fisher nega di essere indagato dai federali e di avere precedenti penali, ma Jon Bravo mostra il verbale di un suo arresto in Arizona per eccesso di velocita smentendolo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Indagini federali, viaggio in Thailandia e precedenti penali in Arizona",
+          "summary": "Fisher nega di essere indagato dai federali e di avere precedenti penali, ma Jon Bravo mostra il verbale di un suo arresto in Arizona per eccesso di velocita smentendolo.",
+          "description": "Fisher nega di essere indagato dai federali e di avere precedenti penali, ma Jon Bravo mostra il verbale di un suo arresto in Arizona per eccesso di velocita smentendolo."
+        }
+      ]
+    },
+    {
+      "start": "08:31",
+      "end": "11:34",
+      "name": "Il ritorno a Miami in Airbnb e PT Cruiser prima della nascita del figlio",
+      "category": "news_clip",
+      "source_title": "“Fake” Alpha Male CRASHES OUT Over LOSING EVERYTHING!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo sostiene che Fisher sia tornato dalla Thailandia a Miami solo per far nascere il figlio negli USA, evidenziando il suo ridimensionamento economico tra Airbnb e una PT Cruiser.",
+      "topics": [
+        "Jon Bravo sostiene che Fisher sia tornato dalla Thailandia a Miami solo per far nascere il figlio negli USA, evidenziando il suo ridimensionamento economico tra Airbnb e una PT Cruiser."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_clip"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo sostiene che Fisher sia tornato dalla Thailandia a Miami solo per far nascere il figlio negli USA, evidenziando il suo ridimensionamento economico tra Airbnb e una PT Cruiser.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il ritorno a Miami in Airbnb e PT Cruiser prima della nascita del figlio",
+          "summary": "Jon Bravo sostiene che Fisher sia tornato dalla Thailandia a Miami solo per far nascere il figlio negli USA, evidenziando il suo ridimensionamento economico tra Airbnb e una PT Cruiser.",
+          "description": "Jon Bravo sostiene che Fisher sia tornato dalla Thailandia a Miami solo per far nascere il figlio negli USA, evidenziando il suo ridimensionamento economico tra Airbnb e una PT Cruiser."
+        }
+      ]
+    },
+    {
+      "start": "11:35",
+      "end": "12:52",
+      "name": "La nuova attivita di vendita porta a porta di polizze vita",
+      "category": "news_clip",
+      "source_title": "“Fake” Alpha Male CRASHES OUT Over LOSING EVERYTHING!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Dopo il fallimento dei suoi corsi online sul fitness e sul guadagno, Fisher annuncia di aver avviato un'agenzia di reclutamento per la vendita di assicurazioni sulla vita.",
+      "topics": [
+        "Dopo il fallimento dei suoi corsi online sul fitness e sul guadagno, Fisher annuncia di aver avviato un'agenzia di reclutamento per la vendita di assicurazioni sulla vita."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_clip"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Dopo il fallimento dei suoi corsi online sul fitness e sul guadagno, Fisher annuncia di aver avviato un'agenzia di reclutamento per la vendita di assicurazioni sulla vita.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La nuova attivita di vendita porta a porta di polizze vita",
+          "summary": "Dopo il fallimento dei suoi corsi online sul fitness e sul guadagno, Fisher annuncia di aver avviato un'agenzia di reclutamento per la vendita di assicurazioni sulla vita.",
+          "description": "Dopo il fallimento dei suoi corsi online sul fitness e sul guadagno, Fisher annuncia di aver avviato un'agenzia di reclutamento per la vendita di assicurazioni sulla vita."
+        }
+      ]
+    },
+    {
+      "start": "01:24",
+      "end": "01:38",
+      "name": "Hook: la diffida legale e i beni che non hai",
+      "category": "news_hook",
+      "source_title": "“Fake” Alpha Male CRASHES OUT Over LOSING EVERYTHING!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Mi ha mandato una diffida legale? Mi ci sono pulito. Un amico gli ha consigliato di creare un trust per proteggere i beni, ma non hai niente da proteggere.",
+      "topics": [
+        "Mi ha mandato una diffida legale? Mi ci sono pulito. Un amico gli ha consigliato di creare un trust per proteggere i beni, ma non hai niente da proteggere."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_hook"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Mi ha mandato una diffida legale? Mi ci sono pulito. Un amico gli ha consigliato di creare un trust per proteggere i beni, ma non hai niente da proteggere.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: la diffida legale e i beni che non hai",
+          "summary": "Mi ha mandato una diffida legale? Mi ci sono pulito. Un amico gli ha consigliato di creare un trust per proteggere i beni, ma non hai niente da proteggere.",
+          "description": "Mi ha mandato una diffida legale? Mi ci sono pulito. Un amico gli ha consigliato di creare un trust per proteggere i beni, ma non hai niente da proteggere."
+        }
+      ]
+    },
+    {
+      "start": "06:33",
+      "end": "06:47",
+      "name": "Hook: Matrix, banche e IRS ti danno la caccia",
+      "category": "news_hook",
+      "source_title": "“Fake” Alpha Male CRASHES OUT Over LOSING EVERYTHING!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Sei stato tu a pubblicare un video dicendo che Matrix, le banche e l'IRS ti danno la caccia e che ti saresti trasferito in Thailandia.",
+      "topics": [
+        "Sei stato tu a pubblicare un video dicendo che Matrix, le banche e l'IRS ti danno la caccia e che ti saresti trasferito in Thailandia."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_hook"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Sei stato tu a pubblicare un video dicendo che Matrix, le banche e l'IRS ti danno la caccia e che ti saresti trasferito in Thailandia.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Matrix, banche e IRS ti danno la caccia",
+          "summary": "Sei stato tu a pubblicare un video dicendo che Matrix, le banche e l'IRS ti danno la caccia e che ti saresti trasferito in Thailandia.",
+          "description": "Sei stato tu a pubblicare un video dicendo che Matrix, le banche e l'IRS ti danno la caccia e che ti saresti trasferito in Thailandia."
+        }
+      ]
+    },
+    {
+      "start": "10:42",
+      "end": "10:55",
+      "name": "Hook: vivi in un Airbnb e giri con una PT Cruiser",
+      "category": "news_hook",
+      "source_title": "“Fake” Alpha Male CRASHES OUT Over LOSING EVERYTHING!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Ora sei a Miami per la nascita di tuo figlio, ma vivi in un Airbnb e giri con una PT Cruiser.",
+      "topics": [
+        "Ora sei a Miami per la nascita di tuo figlio, ma vivi in un Airbnb e giri con una PT Cruiser."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_hook"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Ora sei a Miami per la nascita di tuo figlio, ma vivi in un Airbnb e giri con una PT Cruiser.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: vivi in un Airbnb e giri con una PT Cruiser",
+          "summary": "Ora sei a Miami per la nascita di tuo figlio, ma vivi in un Airbnb e giri con una PT Cruiser.",
+          "description": "Ora sei a Miami per la nascita di tuo figlio, ma vivi in un Airbnb e giri con una PT Cruiser."
+        }
+      ]
+    },
+    {
+      "start": "12:19",
+      "end": "12:33",
+      "name": "Hook: la truffa piramidale dei corsi",
+      "category": "news_hook",
+      "source_title": "“Fake” Alpha Male CRASHES OUT Over LOSING EVERYTHING!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Vendevi programmi ai ragazzini prendendo i loro soldi per insegnargli come vendere altri programmi: una truffa piramidale che ti ha lasciato al verde.",
+      "topics": [
+        "Vendevi programmi ai ragazzini prendendo i loro soldi per insegnargli come vendere altri programmi: una truffa piramidale che ti ha lasciato al verde."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_hook"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Vendevi programmi ai ragazzini prendendo i loro soldi per insegnargli come vendere altri programmi: una truffa piramidale che ti ha lasciato al verde.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: la truffa piramidale dei corsi",
+          "summary": "Vendevi programmi ai ragazzini prendendo i loro soldi per insegnargli come vendere altri programmi: una truffa piramidale che ti ha lasciato al verde.",
+          "description": "Vendevi programmi ai ragazzini prendendo i loro soldi per insegnargli come vendere altri programmi: una truffa piramidale che ti ha lasciato al verde."
+        }
+      ]
+    },
+    {
+      "start": "01:57",
+      "end": "02:06",
+      "name": "Micro: Non conosco nessuno che sia passato alla storia per aver fat",
+      "category": "news_micro",
+      "source_title": "“Fake” Alpha Male CRASHES OUT Over LOSING EVERYTHING!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Non conosco nessuno che sia passato alla storia per aver fatto gossip, ne qualcuno che venga ammirato per aver odiato.",
+      "topics": [
+        "Non conosco nessuno che sia passato alla storia per aver fatto gossip, ne qualcuno che venga ammirato per aver odiato."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_micro"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Non conosco nessuno che sia passato alla storia per aver fatto gossip, ne qualcuno che venga ammirato per aver odiato.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Non conosco nessuno che sia passato alla storia per aver fat",
+          "summary": "Non conosco nessuno che sia passato alla storia per aver fatto gossip, ne qualcuno che venga ammirato per aver odiato.",
+          "description": "Non conosco nessuno che sia passato alla storia per aver fatto gossip, ne qualcuno che venga ammirato per aver odiato."
+        }
+      ]
+    },
+    {
+      "start": "06:51",
+      "end": "07:03",
+      "name": "Micro: Guarda le mie statistiche: zero precedenti penali, 23 anni,",
+      "category": "news_micro",
+      "source_title": "“Fake” Alpha Male CRASHES OUT Over LOSING EVERYTHING!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Guarda le mie statistiche: zero precedenti penali, 23 anni, famiglia a cui bado, eppure online sembro Osama bin Laden.",
+      "topics": [
+        "Guarda le mie statistiche: zero precedenti penali, 23 anni, famiglia a cui bado, eppure online sembro Osama bin Laden."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_micro"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Guarda le mie statistiche: zero precedenti penali, 23 anni, famiglia a cui bado, eppure online sembro Osama bin Laden.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Guarda le mie statistiche: zero precedenti penali, 23 anni,",
+          "summary": "Guarda le mie statistiche: zero precedenti penali, 23 anni, famiglia a cui bado, eppure online sembro Osama bin Laden.",
+          "description": "Guarda le mie statistiche: zero precedenti penali, 23 anni, famiglia a cui bado, eppure online sembro Osama bin Laden."
+        }
+      ]
+    },
+    {
+      "start": "10:56",
+      "end": "11:04",
+      "name": "Micro: Qualcuno ha detto che guido una Toyota Corolla: e una PT Cru",
+      "category": "news_micro",
+      "source_title": "“Fake” Alpha Male CRASHES OUT Over LOSING EVERYTHING!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Qualcuno ha detto che guido una Toyota Corolla: e una PT Cruiser, almeno ditelo giusto!",
+      "topics": [
+        "Qualcuno ha detto che guido una Toyota Corolla: e una PT Cruiser, almeno ditelo giusto!"
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_micro"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Qualcuno ha detto che guido una Toyota Corolla: e una PT Cruiser, almeno ditelo giusto!",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Qualcuno ha detto che guido una Toyota Corolla: e una PT Cru",
+          "summary": "Qualcuno ha detto che guido una Toyota Corolla: e una PT Cruiser, almeno ditelo giusto!",
+          "description": "Qualcuno ha detto che guido una Toyota Corolla: e una PT Cruiser, almeno ditelo giusto!"
+        }
+      ]
+    },
+    {
+      "start": "12:53",
+      "end": "13:07",
+      "name": "Micro: Nella vita le avversita sono inevitabili, ma il modo in cui",
+      "category": "news_micro",
+      "source_title": "“Fake” Alpha Male CRASHES OUT Over LOSING EVERYTHING!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Nella vita le avversita sono inevitabili, ma il modo in cui reagisci e una scelta.",
+      "topics": [
+        "Nella vita le avversita sono inevitabili, ma il modo in cui reagisci e una scelta."
+      ],
+      "tags": [
+        "Vincent Fisher",
+        "Jon Bravo",
+        "fake alpha male",
+        "Six Figure Fitness",
+        "news_micro"
+      ],
+      "speakers": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Vincent Fisher",
+        "Jon Bravo"
+      ],
+      "hook": "Nella vita le avversita sono inevitabili, ma il modo in cui reagisci e una scelta.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Nella vita le avversita sono inevitabili, ma il modo in cui",
+          "summary": "Nella vita le avversita sono inevitabili, ma il modo in cui reagisci e una scelta.",
+          "description": "Nella vita le avversita sono inevitabili, ma il modo in cui reagisci e una scelta."
+        }
+      ]
+    }
+  ]
+}

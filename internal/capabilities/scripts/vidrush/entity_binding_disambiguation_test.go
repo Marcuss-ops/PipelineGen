@@ -93,9 +93,9 @@ func TestCanonicalizeScriptPersonAliasKeepsExplicitlyUnlinkedEntityLocal(t *test
 	}
 }
 
-func TestGlobalPersonCanonicalIDStripsOnlyTheLocalScope(t *testing.T) {
-	if got := scriptpkg.GlobalPersonCanonicalID("local:person:al-bano"); got != "person:al-bano" {
-		t.Fatalf("global id = %q, want person:al-bano", got)
+func TestGlobalPersonCanonicalIDPreservesDocumentLocalIdentity(t *testing.T) {
+	if got := scriptpkg.GlobalPersonCanonicalID("local:person:al-bano"); got != "local:person:al-bano" {
+		t.Fatalf("local id = %q, want it preserved", got)
 	}
 	if got := scriptpkg.GlobalPersonCanonicalID("local:fingerprint:person_01"); got != "local:fingerprint:person_01" {
 		t.Fatalf("scene-local object id must stay untouched, got %q", got)

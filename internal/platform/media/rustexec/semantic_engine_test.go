@@ -614,7 +614,7 @@ func TestLinkedPersonCanonicalIDUsesCatalogJoinKeyAcrossAliases(t *testing.T) {
 	}
 }
 
-func TestStableLocalCanonicalIDDoesNotDependOnSceneFingerprint(t *testing.T) {
+func TestStableLocalCanonicalIDIsDocumentScoped(t *testing.T) {
 	entity := semantic.SemanticEntityCandidate{
 		SemanticTextCandidate: semantic.SemanticTextCandidate{Text: "Al Bano", Kind: "PERSON"},
 		IdentityID:            "person_01",
@@ -626,10 +626,10 @@ func TestStableLocalCanonicalIDDoesNotDependOnSceneFingerprint(t *testing.T) {
 	}
 	first := stableLocalCanonicalID("scene-fingerprint-a", entity, identity)
 	second := stableLocalCanonicalID("scene-fingerprint-b", entity, identity)
-	if first != second {
-		t.Fatalf("same unlinked person must keep one canonical id across scenes: %q != %q", first, second)
+	if first == second {
+		t.Fatalf("unlinked same-surface mentions in different documents must stay local: %q", first)
 	}
-	if first != "local:person:al-bano" {
-		t.Fatalf("local canonical id must be derived from type and surface, got %q", first)
+	if first != "local:scene-fingerprint-a:person_01" {
+		t.Fatalf("local canonical id must use the document and identity scope, got %q", first)
 	}
 }

@@ -1,0 +1,494 @@
+{
+  "url": "https://www.youtube.com/watch?v=e4UJE8XbrUs",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1ER4nVLS2Pp23bgLFpKSt6LHT44uFj1i7",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "01:36",
+      "name": "Il cambio di rotta di Andrew Tate: dalle critiche alle crypto ai propri token",
+      "category": "news_clip",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Coffeezilla mostra come Andrew Tate, un tempo suo estimatore e feroce critico delle criptovalute definite un modo per arricchire senza alcun beneficio per la societa, abbia cambiato idea iniziando a promuovere diversi token.",
+      "topics": [
+        "Coffeezilla mostra come Andrew Tate, un tempo suo estimatore e feroce critico delle criptovalute definite un modo per arricchire senza alcun beneficio per la societa, abbia cambiato idea iniziando a promuovere diversi token."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_clip"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Coffeezilla mostra come Andrew Tate, un tempo suo estimatore e feroce critico delle criptovalute definite un modo per arricchire senza alcun beneficio per la societa, abbia cambiato idea iniziando a promuovere diversi token.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il cambio di rotta di Andrew Tate: dalle critiche alle crypto ai propri token",
+          "summary": "Coffeezilla mostra come Andrew Tate, un tempo suo estimatore e feroce critico delle criptovalute definite un modo per arricchire senza alcun beneficio per la societa, abbia cambiato idea iniziando a promuovere diversi token.",
+          "description": "Coffeezilla mostra come Andrew Tate, un tempo suo estimatore e feroce critico delle criptovalute definite un modo per arricchire senza alcun beneficio per la societa, abbia cambiato idea iniziando a promuovere diversi token."
+        }
+      ]
+    },
+    {
+      "start": "01:42",
+      "end": "04:01",
+      "name": "Dal business delle webcam alle accuse di traffico di esseri umani e il 'Rebrand'",
+      "category": "news_clip",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Viene ripercorsa l'evoluzione economica dei fratelli Tate, dai guadagni con le webcam all'accusa di traffico di esseri umani in Romania, fino alla strategia del 'Rebrand' con cui oggi condannano proprio la pornografia che li ha arricchiti.",
+      "topics": [
+        "Viene ripercorsa l'evoluzione economica dei fratelli Tate, dai guadagni con le webcam all'accusa di traffico di esseri umani in Romania, fino alla strategia del 'Rebrand' con cui oggi condannano proprio la pornografia che li ha arricchiti."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_clip"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Viene ripercorsa l'evoluzione economica dei fratelli Tate, dai guadagni con le webcam all'accusa di traffico di esseri umani in Romania, fino alla strategia del 'Rebrand' con cui oggi condannano proprio la pornografia che li ha arricchiti.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Dal business delle webcam alle accuse di traffico di esseri umani e il 'Rebrand'",
+          "summary": "Viene ripercorsa l'evoluzione economica dei fratelli Tate, dai guadagni con le webcam all'accusa di traffico di esseri umani in Romania, fino alla strategia del 'Rebrand' con cui oggi condannano proprio la pornografia che li ha arricchiti.",
+          "description": "Viene ripercorsa l'evoluzione economica dei fratelli Tate, dai guadagni con le webcam all'accusa di traffico di esseri umani in Romania, fino alla strategia del 'Rebrand' con cui oggi condannano proprio la pornografia che li ha arricchiti."
+        }
+      ]
+    },
+    {
+      "start": "05:06",
+      "end": "06:55",
+      "name": "I token promossi dai Tate crollati del 90%: Roost, Venom, F Madonna e Daddy",
+      "category": "news_clip",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Coffeezilla analizza i progetti crypto sponsorizzati dai fratelli Tate, tra cui Roost, Venom e Daddy, evidenziando crolli superiori al 90%, presunti accordi per gonfiare i prezzi e portafogli violati.",
+      "topics": [
+        "Coffeezilla analizza i progetti crypto sponsorizzati dai fratelli Tate, tra cui Roost, Venom e Daddy, evidenziando crolli superiori al 90%, presunti accordi per gonfiare i prezzi e portafogli violati."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_clip"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Coffeezilla analizza i progetti crypto sponsorizzati dai fratelli Tate, tra cui Roost, Venom e Daddy, evidenziando crolli superiori al 90%, presunti accordi per gonfiare i prezzi e portafogli violati.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "I token promossi dai Tate crollati del 90%: Roost, Venom, F Madonna e Daddy",
+          "summary": "Coffeezilla analizza i progetti crypto sponsorizzati dai fratelli Tate, tra cui Roost, Venom e Daddy, evidenziando crolli superiori al 90%, presunti accordi per gonfiare i prezzi e portafogli violati.",
+          "description": "Coffeezilla analizza i progetti crypto sponsorizzati dai fratelli Tate, tra cui Roost, Venom e Daddy, evidenziando crolli superiori al 90%, presunti accordi per gonfiare i prezzi e portafogli violati."
+        }
+      ]
+    },
+    {
+      "start": "06:56",
+      "end": "09:24",
+      "name": "Il Real World Token, i Power Points e la struttura piramidale con la SEC",
+      "category": "news_clip",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Tate lega il lancio del suo token ufficiale 'Real World' alla permanenza nell'abbonamento mensile da 49 dollari tramite un sistema a punti, sostenendo di collaborare con la SEC ma dichiarando altrove di essere intoccabile in Romania.",
+      "topics": [
+        "Tate lega il lancio del suo token ufficiale 'Real World' alla permanenza nell'abbonamento mensile da 49 dollari tramite un sistema a punti, sostenendo di collaborare con la SEC ma dichiarando altrove di essere intoccabile in Romania."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_clip"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Tate lega il lancio del suo token ufficiale 'Real World' alla permanenza nell'abbonamento mensile da 49 dollari tramite un sistema a punti, sostenendo di collaborare con la SEC ma dichiarando altrove di essere intoccabile in Romania.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il Real World Token, i Power Points e la struttura piramidale con la SEC",
+          "summary": "Tate lega il lancio del suo token ufficiale 'Real World' alla permanenza nell'abbonamento mensile da 49 dollari tramite un sistema a punti, sostenendo di collaborare con la SEC ma dichiarando altrove di essere intoccabile in Romania.",
+          "description": "Tate lega il lancio del suo token ufficiale 'Real World' alla permanenza nell'abbonamento mensile da 49 dollari tramite un sistema a punti, sostenendo di collaborare con la SEC ma dichiarando altrove di essere intoccabile in Romania."
+        }
+      ]
+    },
+    {
+      "start": "09:25",
+      "end": "12:38",
+      "name": "La fuga dell'email di Coffeezilla, gli attacchi della War Room e l'ironia sugli scacchi",
+      "category": "news_clip",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Invece di rispondere alle domande giornalistiche, Tate pubblica l'email di Coffeezilla promettendo di comprare Daddy coin a chi lo insulta; Coffeezilla ribatte smascherando la natura 'nerd' della gerarchia a scacchi del loro gruppo.",
+      "topics": [
+        "Invece di rispondere alle domande giornalistiche, Tate pubblica l'email di Coffeezilla promettendo di comprare Daddy coin a chi lo insulta; Coffeezilla ribatte smascherando la natura 'nerd' della gerarchia a scacchi del loro gruppo."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_clip"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Invece di rispondere alle domande giornalistiche, Tate pubblica l'email di Coffeezilla promettendo di comprare Daddy coin a chi lo insulta; Coffeezilla ribatte smascherando la natura 'nerd' della gerarchia a scacchi del loro gruppo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La fuga dell'email di Coffeezilla, gli attacchi della War Room e l'ironia sugli scacchi",
+          "summary": "Invece di rispondere alle domande giornalistiche, Tate pubblica l'email di Coffeezilla promettendo di comprare Daddy coin a chi lo insulta; Coffeezilla ribatte smascherando la natura 'nerd' della gerarchia a scacchi del loro gruppo.",
+          "description": "Invece di rispondere alle domande giornalistiche, Tate pubblica l'email di Coffeezilla promettendo di comprare Daddy coin a chi lo insulta; Coffeezilla ribatte smascherando la natura 'nerd' della gerarchia a scacchi del loro gruppo."
+        }
+      ]
+    },
+    {
+      "start": "01:09",
+      "end": "01:22",
+      "name": "Hook: zero benefici alla societa",
+      "category": "news_hook",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Andrew Tate in passato: le crypto sono l'unico scenario in cui puoi fare un sacco di soldi portando zero benefici alla societa.",
+      "topics": [
+        "Andrew Tate in passato: le crypto sono l'unico scenario in cui puoi fare un sacco di soldi portando zero benefici alla societa."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_hook"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Andrew Tate in passato: le crypto sono l'unico scenario in cui puoi fare un sacco di soldi portando zero benefici alla societa.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: zero benefici alla societa",
+          "summary": "Andrew Tate in passato: le crypto sono l'unico scenario in cui puoi fare un sacco di soldi portando zero benefici alla societa.",
+          "description": "Andrew Tate in passato: le crypto sono l'unico scenario in cui puoi fare un sacco di soldi portando zero benefici alla societa."
+        }
+      ]
+    },
+    {
+      "start": "05:25",
+      "end": "05:38",
+      "name": "Hook: Roost crollata del 90%",
+      "category": "news_hook",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Finita la promozione, Roost e crollata di oltre il 90%, e il portafoglio della tesoreria e stato hackerato: la community e stata truffata.",
+      "topics": [
+        "Finita la promozione, Roost e crollata di oltre il 90%, e il portafoglio della tesoreria e stato hackerato: la community e stata truffata."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_hook"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Finita la promozione, Roost e crollata di oltre il 90%, e il portafoglio della tesoreria e stato hackerato: la community e stata truffata.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Roost crollata del 90%",
+          "summary": "Finita la promozione, Roost e crollata di oltre il 90%, e il portafoglio della tesoreria e stato hackerato: la community e stata truffata.",
+          "description": "Finita la promozione, Roost e crollata di oltre il 90%, e il portafoglio della tesoreria e stato hackerato: la community e stata truffata."
+        }
+      ]
+    },
+    {
+      "start": "09:11",
+      "end": "09:21",
+      "name": "Hook: nessuna SEC in Romania",
+      "category": "news_hook",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Tate in diretta: la SEC puo venirmi a prendere? Sono in Romania, non c'e nessuna SEC qui: gonfiero una moneta, faro 10 milioni e incassero.",
+      "topics": [
+        "Tate in diretta: la SEC puo venirmi a prendere? Sono in Romania, non c'e nessuna SEC qui: gonfiero una moneta, faro 10 milioni e incassero."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_hook"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Tate in diretta: la SEC puo venirmi a prendere? Sono in Romania, non c'e nessuna SEC qui: gonfiero una moneta, faro 10 milioni e incassero.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: nessuna SEC in Romania",
+          "summary": "Tate in diretta: la SEC puo venirmi a prendere? Sono in Romania, non c'e nessuna SEC qui: gonfiero una moneta, faro 10 milioni e incassero.",
+          "description": "Tate in diretta: la SEC puo venirmi a prendere? Sono in Romania, non c'e nessuna SEC qui: gonfiero una moneta, faro 10 milioni e incassero."
+        }
+      ]
+    },
+    {
+      "start": "09:53",
+      "end": "10:04",
+      "name": "Hook: compro Daddy per ogni insulto",
+      "category": "news_hook",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Per ogni singola persona che dimostrera di aver scritto un'email a Coffeezilla dandogli del gay, io comproero Daddy coin.",
+      "topics": [
+        "Per ogni singola persona che dimostrera di aver scritto un'email a Coffeezilla dandogli del gay, io comproero Daddy coin."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_hook"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Per ogni singola persona che dimostrera di aver scritto un'email a Coffeezilla dandogli del gay, io comproero Daddy coin.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: compro Daddy per ogni insulto",
+          "summary": "Per ogni singola persona che dimostrera di aver scritto un'email a Coffeezilla dandogli del gay, io comproero Daddy coin.",
+          "description": "Per ogni singola persona che dimostrera di aver scritto un'email a Coffeezilla dandogli del gay, io comproero Daddy coin."
+        }
+      ]
+    },
+    {
+      "start": "00:13",
+      "end": "00:25",
+      "name": "Micro: Questa e la mia dichiarazione per te, Coffeezilla: nessuno h",
+      "category": "news_micro",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Questa e la mia dichiarazione per te, Coffeezilla: nessuno ha paura della tua indagine, non me ne frega niente del tuo video.",
+      "topics": [
+        "Questa e la mia dichiarazione per te, Coffeezilla: nessuno ha paura della tua indagine, non me ne frega niente del tuo video."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_micro"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Questa e la mia dichiarazione per te, Coffeezilla: nessuno ha paura della tua indagine, non me ne frega niente del tuo video.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Questa e la mia dichiarazione per te, Coffeezilla: nessuno h",
+          "summary": "Questa e la mia dichiarazione per te, Coffeezilla: nessuno ha paura della tua indagine, non me ne frega niente del tuo video.",
+          "description": "Questa e la mia dichiarazione per te, Coffeezilla: nessuno ha paura della tua indagine, non me ne frega niente del tuo video."
+        }
+      ]
+    },
+    {
+      "start": "10:29",
+      "end": "10:41",
+      "name": "Micro: Da un'email ricevuta da Coffeezilla: niente di personale, ma",
+      "category": "news_micro",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Da un'email ricevuta da Coffeezilla: niente di personale, ma ho comprato un sacco di Daddy coin e devo farlo per farne salire il prezzo, perdonami.",
+      "topics": [
+        "Da un'email ricevuta da Coffeezilla: niente di personale, ma ho comprato un sacco di Daddy coin e devo farlo per farne salire il prezzo, perdonami."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_micro"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Da un'email ricevuta da Coffeezilla: niente di personale, ma ho comprato un sacco di Daddy coin e devo farlo per farne salire il prezzo, perdonami.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Da un'email ricevuta da Coffeezilla: niente di personale, ma",
+          "summary": "Da un'email ricevuta da Coffeezilla: niente di personale, ma ho comprato un sacco di Daddy coin e devo farlo per farne salire il prezzo, perdonami.",
+          "description": "Da un'email ricevuta da Coffeezilla: niente di personale, ma ho comprato un sacco di Daddy coin e devo farlo per farne salire il prezzo, perdonami."
+        }
+      ]
+    },
+    {
+      "start": "12:07",
+      "end": "12:18",
+      "name": "Micro: Chiunque abbia un consiglio segreto e dia alle persone titol",
+      "category": "news_micro",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Chiunque abbia un consiglio segreto e dia alle persone titoli come Alfieri, Torri e Cavalli perde il diritto di dare del nerd agli altri.",
+      "topics": [
+        "Chiunque abbia un consiglio segreto e dia alle persone titoli come Alfieri, Torri e Cavalli perde il diritto di dare del nerd agli altri."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_micro"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Chiunque abbia un consiglio segreto e dia alle persone titoli come Alfieri, Torri e Cavalli perde il diritto di dare del nerd agli altri.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Chiunque abbia un consiglio segreto e dia alle persone titol",
+          "summary": "Chiunque abbia un consiglio segreto e dia alle persone titoli come Alfieri, Torri e Cavalli perde il diritto di dare del nerd agli altri.",
+          "description": "Chiunque abbia un consiglio segreto e dia alle persone titoli come Alfieri, Torri e Cavalli perde il diritto di dare del nerd agli altri."
+        }
+      ]
+    },
+    {
+      "start": "12:48",
+      "end": "13:04",
+      "name": "Micro: Tate contro se stesso: non esistono soldi gratis, compri a 1",
+      "category": "news_micro",
+      "source_title": "Exposing Andrew Tate's Crypto Grift",
+      "source_channel": "Coffeezilla",
+      "summary": "Tate contro se stesso: non esistono soldi gratis, compri a 1 dollaro e vendi a 10, ma chi compra a 10 perde tutto quando crolla.",
+      "topics": [
+        "Tate contro se stesso: non esistono soldi gratis, compri a 1 dollaro e vendi a 10, ma chi compra a 10 perde tutto quando crolla."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_micro"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Tate contro se stesso: non esistono soldi gratis, compri a 1 dollaro e vendi a 10, ma chi compra a 10 perde tutto quando crolla.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Tate contro se stesso: non esistono soldi gratis, compri a 1",
+          "summary": "Tate contro se stesso: non esistono soldi gratis, compri a 1 dollaro e vendi a 10, ma chi compra a 10 perde tutto quando crolla.",
+          "description": "Tate contro se stesso: non esistono soldi gratis, compri a 1 dollaro e vendi a 10, ma chi compra a 10 perde tutto quando crolla."
+        }
+      ]
+    }
+  ]
+}

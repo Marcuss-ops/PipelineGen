@@ -1,0 +1,346 @@
+{
+  "url": "https://www.youtube.com/watch?v=IIx6mio-Jvk",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1ER4nVLS2Pp23bgLFpKSt6LHT44uFj1i7",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:00",
+      "end": "01:24",
+      "name": "Il diritto di replica prima dell'inchiesta e l'esplosione di rabbia di Tate",
+      "category": "news_clip",
+      "source_title": "andrew tate is having a meltdown (and it's my fault)",
+      "source_channel": "Coffeezilla",
+      "summary": "Coffeezilla spiega di non aver ancora pubblicato la sua inchiesta, ma di aver semplicemente inviato ad Andrew Tate alcune domande preliminari sui token crollati del 90% per raccogliere la sua versione dei fatti.",
+      "topics": [
+        "Coffeezilla spiega di non aver ancora pubblicato la sua inchiesta, ma di aver semplicemente inviato ad Andrew Tate alcune domande preliminari sui token crollati del 90% per raccogliere la sua versione dei fatti."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_clip"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Coffeezilla spiega di non aver ancora pubblicato la sua inchiesta, ma di aver semplicemente inviato ad Andrew Tate alcune domande preliminari sui token crollati del 90% per raccogliere la sua versione dei fatti.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Il diritto di replica prima dell'inchiesta e l'esplosione di rabbia di Tate",
+          "summary": "Coffeezilla spiega di non aver ancora pubblicato la sua inchiesta, ma di aver semplicemente inviato ad Andrew Tate alcune domande preliminari sui token crollati del 90% per raccogliere la sua versione dei fatti.",
+          "description": "Coffeezilla spiega di non aver ancora pubblicato la sua inchiesta, ma di aver semplicemente inviato ad Andrew Tate alcune domande preliminari sui token crollati del 90% per raccogliere la sua versione dei fatti."
+        }
+      ]
+    },
+    {
+      "start": "01:25",
+      "end": "02:49",
+      "name": "La diffusione dell'email e la promessa di comprare Daddy coin in cambio di insulti",
+      "category": "news_clip",
+      "source_title": "andrew tate is having a meltdown (and it's my fault)",
+      "source_channel": "Coffeezilla",
+      "summary": "Nel video-sfogo di due minuti, Tate ammette di aver 'accidentalmente' diffuso l'email del giornalista e promette ai suoi seguaci di acquistare il token Daddy per ogni insulto inviato e per ogni 'non mi piace' al futuro video.",
+      "topics": [
+        "Nel video-sfogo di due minuti, Tate ammette di aver 'accidentalmente' diffuso l'email del giornalista e promette ai suoi seguaci di acquistare il token Daddy per ogni insulto inviato e per ogni 'non mi piace' al futuro video."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_clip"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Nel video-sfogo di due minuti, Tate ammette di aver 'accidentalmente' diffuso l'email del giornalista e promette ai suoi seguaci di acquistare il token Daddy per ogni insulto inviato e per ogni 'non mi piace' al futuro video.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La diffusione dell'email e la promessa di comprare Daddy coin in cambio di insulti",
+          "summary": "Nel video-sfogo di due minuti, Tate ammette di aver 'accidentalmente' diffuso l'email del giornalista e promette ai suoi seguaci di acquistare il token Daddy per ogni insulto inviato e per ogni 'non mi piace' al futuro video.",
+          "description": "Nel video-sfogo di due minuti, Tate ammette di aver 'accidentalmente' diffuso l'email del giornalista e promette ai suoi seguaci di acquistare il token Daddy per ogni insulto inviato e per ogni 'non mi piace' al futuro video."
+        }
+      ]
+    },
+    {
+      "start": "02:50",
+      "end": "04:15",
+      "name": "Centinaia di email d'odio dalla War Room e l'intervento di Tristan Tate",
+      "category": "news_clip",
+      "source_title": "andrew tate is having a meltdown (and it's my fault)",
+      "source_channel": "Coffeezilla",
+      "summary": "Coffeezilla mostra la casella di posta invasa da centinaia di insulti inviati dai membri della 'War Room' per compiacere Tate, ironizzando sul fatto che anche Tristan Tate si sia unito agli attacchi invece di rispondere nel merito.",
+      "topics": [
+        "Coffeezilla mostra la casella di posta invasa da centinaia di insulti inviati dai membri della 'War Room' per compiacere Tate, ironizzando sul fatto che anche Tristan Tate si sia unito agli attacchi invece di rispondere nel merito."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_clip"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Coffeezilla mostra la casella di posta invasa da centinaia di insulti inviati dai membri della 'War Room' per compiacere Tate, ironizzando sul fatto che anche Tristan Tate si sia unito agli attacchi invece di rispondere nel merito.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Centinaia di email d'odio dalla War Room e l'intervento di Tristan Tate",
+          "summary": "Coffeezilla mostra la casella di posta invasa da centinaia di insulti inviati dai membri della 'War Room' per compiacere Tate, ironizzando sul fatto che anche Tristan Tate si sia unito agli attacchi invece di rispondere nel merito.",
+          "description": "Coffeezilla mostra la casella di posta invasa da centinaia di insulti inviati dai membri della 'War Room' per compiacere Tate, ironizzando sul fatto che anche Tristan Tate si sia unito agli attacchi invece di rispondere nel merito."
+        }
+      ]
+    },
+    {
+      "start": "00:00",
+      "end": "00:12",
+      "name": "Hook: la War Room mi da la caccia",
+      "category": "news_hook",
+      "source_title": "andrew tate is having a meltdown (and it's my fault)",
+      "source_channel": "Coffeezilla",
+      "summary": "Sono nei guai: Andrew Tate e la sua War Room mi stanno dando la caccia dopo che ho iniziato a indagare su di lui.",
+      "topics": [
+        "Sono nei guai: Andrew Tate e la sua War Room mi stanno dando la caccia dopo che ho iniziato a indagare su di lui."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_hook"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Sono nei guai: Andrew Tate e la sua War Room mi stanno dando la caccia dopo che ho iniziato a indagare su di lui.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: la War Room mi da la caccia",
+          "summary": "Sono nei guai: Andrew Tate e la sua War Room mi stanno dando la caccia dopo che ho iniziato a indagare su di lui.",
+          "description": "Sono nei guai: Andrew Tate e la sua War Room mi stanno dando la caccia dopo che ho iniziato a indagare su di lui."
+        }
+      ]
+    },
+    {
+      "start": "02:21",
+      "end": "02:35",
+      "name": "Hook: ho diffuso la tua email",
+      "category": "news_hook",
+      "source_title": "andrew tate is having a meltdown (and it's my fault)",
+      "source_channel": "Coffeezilla",
+      "summary": "Tate: ho diffuso per sbaglio il tuo indirizzo email e ora tutti ti chiamano gay, non mi pento di nulla, portero Daddy sulla luna!",
+      "topics": [
+        "Tate: ho diffuso per sbaglio il tuo indirizzo email e ora tutti ti chiamano gay, non mi pento di nulla, portero Daddy sulla luna!"
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_hook"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Tate: ho diffuso per sbaglio il tuo indirizzo email e ora tutti ti chiamano gay, non mi pento di nulla, portero Daddy sulla luna!",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: ho diffuso la tua email",
+          "summary": "Tate: ho diffuso per sbaglio il tuo indirizzo email e ora tutti ti chiamano gay, non mi pento di nulla, portero Daddy sulla luna!",
+          "description": "Tate: ho diffuso per sbaglio il tuo indirizzo email e ora tutti ti chiamano gay, non mi pento di nulla, portero Daddy sulla luna!"
+        }
+      ]
+    },
+    {
+      "start": "02:36",
+      "end": "02:49",
+      "name": "Hook: compro Daddy per ogni dislike",
+      "category": "news_hook",
+      "source_title": "andrew tate is having a meltdown (and it's my fault)",
+      "source_channel": "Coffeezilla",
+      "summary": "Per ogni singolo dislike al suo prossimo video d'inchiesta, comproero ancora piu Daddy coin.",
+      "topics": [
+        "Per ogni singolo dislike al suo prossimo video d'inchiesta, comproero ancora piu Daddy coin."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_hook"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Per ogni singolo dislike al suo prossimo video d'inchiesta, comproero ancora piu Daddy coin.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: compro Daddy per ogni dislike",
+          "summary": "Per ogni singolo dislike al suo prossimo video d'inchiesta, comproero ancora piu Daddy coin.",
+          "description": "Per ogni singolo dislike al suo prossimo video d'inchiesta, comproero ancora piu Daddy coin."
+        }
+      ]
+    },
+    {
+      "start": "00:16",
+      "end": "00:26",
+      "name": "Micro: Coffeezilla, che prima rispettavo e pensavo avesse un cervel",
+      "category": "news_micro",
+      "source_title": "andrew tate is having a meltdown (and it's my fault)",
+      "source_channel": "Coffeezilla",
+      "summary": "Coffeezilla, che prima rispettavo e pensavo avesse un cervello, ora non rispetto piu il tuo giornalismo.",
+      "topics": [
+        "Coffeezilla, che prima rispettavo e pensavo avesse un cervello, ora non rispetto piu il tuo giornalismo."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_micro"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Coffeezilla, che prima rispettavo e pensavo avesse un cervello, ora non rispetto piu il tuo giornalismo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Coffeezilla, che prima rispettavo e pensavo avesse un cervel",
+          "summary": "Coffeezilla, che prima rispettavo e pensavo avesse un cervello, ora non rispetto piu il tuo giornalismo.",
+          "description": "Coffeezilla, che prima rispettavo e pensavo avesse un cervello, ora non rispetto piu il tuo giornalismo."
+        }
+      ]
+    },
+    {
+      "start": "03:27",
+      "end": "03:36",
+      "name": "Micro: Immagina quanto sia imbarazzante seguire un tizio che chiami",
+      "category": "news_micro",
+      "source_title": "andrew tate is having a meltdown (and it's my fault)",
+      "source_channel": "Coffeezilla",
+      "summary": "Immagina quanto sia imbarazzante seguire un tizio che chiami 'Daddy' e a cui stai pure dando dei soldi.",
+      "topics": [
+        "Immagina quanto sia imbarazzante seguire un tizio che chiami 'Daddy' e a cui stai pure dando dei soldi."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_micro"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Immagina quanto sia imbarazzante seguire un tizio che chiami 'Daddy' e a cui stai pure dando dei soldi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Immagina quanto sia imbarazzante seguire un tizio che chiami",
+          "summary": "Immagina quanto sia imbarazzante seguire un tizio che chiami 'Daddy' e a cui stai pure dando dei soldi.",
+          "description": "Immagina quanto sia imbarazzante seguire un tizio che chiami 'Daddy' e a cui stai pure dando dei soldi."
+        }
+      ]
+    },
+    {
+      "start": "04:09",
+      "end": "04:16",
+      "name": "Micro: Apprezzerei davvero una risposta alle mie domande: dopotutto",
+      "category": "news_micro",
+      "source_title": "andrew tate is having a meltdown (and it's my fault)",
+      "source_channel": "Coffeezilla",
+      "summary": "Apprezzerei davvero una risposta alle mie domande: dopotutto, ora avete il mio indirizzo email.",
+      "topics": [
+        "Apprezzerei davvero una risposta alle mie domande: dopotutto, ora avete il mio indirizzo email."
+      ],
+      "tags": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "crypto",
+        "news_micro"
+      ],
+      "speakers": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "mentioned_people": [
+        "Andrew Tate",
+        "Coffeezilla",
+        "Tristan Tate"
+      ],
+      "hook": "Apprezzerei davvero una risposta alle mie domande: dopotutto, ora avete il mio indirizzo email.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Apprezzerei davvero una risposta alle mie domande: dopotutto",
+          "summary": "Apprezzerei davvero una risposta alle mie domande: dopotutto, ora avete il mio indirizzo email.",
+          "description": "Apprezzerei davvero una risposta alle mie domande: dopotutto, ora avete il mio indirizzo email."
+        }
+      ]
+    }
+  ]
+}

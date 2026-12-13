@@ -340,9 +340,6 @@
           "entity_images": {
             "enabled": true,
             "required": false,
-            "entity_types": [
-              "PERSON"
-            ],
             "max_per_entity": 5,
             "upload_to_drive": false,
             "scope": "per_scene"

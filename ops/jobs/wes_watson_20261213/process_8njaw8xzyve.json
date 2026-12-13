@@ -1,0 +1,398 @@
+{
+  "url": "https://www.youtube.com/watch?v=8njAW8xzyVE",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1Ox8UA8yveAtXOaZLd89zASQGRsJ9264a",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "01:40",
+      "end": "03:33",
+      "name": "L'accusa di complotto dal carcere e la spiegazione dei 20 mesi",
+      "category": "news_clip",
+      "source_title": "Wes Watson ACCUSES Me IN COURT Of Putting Him In JAIL...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo rivela che Wes Watson, dal carcere, lo accusa di aver orchestrato l'arrivo della vittima (Hakeem) in palestra; segue un audio in cui Wes spiega di aver firmato per 20 mesi per evitare 20 anni.",
+      "topics": [
+        "Jon Bravo rivela che Wes Watson, dal carcere, lo accusa di aver orchestrato l'arrivo della vittima (Hakeem) in palestra; segue un audio in cui Wes spiega di aver firmato per 20 mesi per evitare 20 anni."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo rivela che Wes Watson, dal carcere, lo accusa di aver orchestrato l'arrivo della vittima (Hakeem) in palestra; segue un audio in cui Wes spiega di aver firmato per 20 mesi per evitare 20 anni.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "L'accusa di complotto dal carcere e la spiegazione dei 20 mesi",
+          "summary": "Jon Bravo rivela che Wes Watson, dal carcere, lo accusa di aver orchestrato l'arrivo della vittima (Hakeem) in palestra; segue un audio in cui Wes spiega di aver firmato per 20 mesi per evitare 20 anni.",
+          "description": "Jon Bravo rivela che Wes Watson, dal carcere, lo accusa di aver orchestrato l'arrivo della vittima (Hakeem) in palestra; segue un audio in cui Wes spiega di aver firmato per 20 mesi per evitare 20 anni."
+        }
+      ]
+    },
+    {
+      "start": "04:34",
+      "end": "06:38",
+      "name": "La richiesta legale nella causa civile e la deposizione della vittima",
+      "category": "news_clip",
+      "source_title": "Wes Watson ACCUSES Me IN COURT Of Putting Him In JAIL...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Nella causa civile, gli avvocati di Watson depositano un'istanza per ottenere tutti i messaggi tra Jon Bravo e Hakeem dal 2024 al 2026, dopo che Hakeem ha confermato in deposizione di avergli inviato il video.",
+      "topics": [
+        "Nella causa civile, gli avvocati di Watson depositano un'istanza per ottenere tutti i messaggi tra Jon Bravo e Hakeem dal 2024 al 2026, dopo che Hakeem ha confermato in deposizione di avergli inviato il video."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Nella causa civile, gli avvocati di Watson depositano un'istanza per ottenere tutti i messaggi tra Jon Bravo e Hakeem dal 2024 al 2026, dopo che Hakeem ha confermato in deposizione di avergli inviato il video.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La richiesta legale nella causa civile e la deposizione della vittima",
+          "summary": "Nella causa civile, gli avvocati di Watson depositano un'istanza per ottenere tutti i messaggi tra Jon Bravo e Hakeem dal 2024 al 2026, dopo che Hakeem ha confermato in deposizione di avergli inviato il video.",
+          "description": "Nella causa civile, gli avvocati di Watson depositano un'istanza per ottenere tutti i messaggi tra Jon Bravo e Hakeem dal 2024 al 2026, dopo che Hakeem ha confermato in deposizione di avergli inviato il video."
+        }
+      ]
+    },
+    {
+      "start": "07:45",
+      "end": "10:33",
+      "name": "Jon Bravo mostra il primo messaggio del gennaio 2025 per scagionarsi",
+      "category": "news_clip",
+      "source_title": "Wes Watson ACCUSES Me IN COURT Of Putting Him In JAIL...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Dopo essere stato contattato su Instagram dai legali di Watson, Jon Bravo invia lo screenshot del primo contatto con Hakeem (1 gennaio 2025, dopo la rissa) per dimostrare la propria estraneita.",
+      "topics": [
+        "Dopo essere stato contattato su Instagram dai legali di Watson, Jon Bravo invia lo screenshot del primo contatto con Hakeem (1 gennaio 2025, dopo la rissa) per dimostrare la propria estraneita."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Dopo essere stato contattato su Instagram dai legali di Watson, Jon Bravo invia lo screenshot del primo contatto con Hakeem (1 gennaio 2025, dopo la rissa) per dimostrare la propria estraneita.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Jon Bravo mostra il primo messaggio del gennaio 2025 per scagionarsi",
+          "summary": "Dopo essere stato contattato su Instagram dai legali di Watson, Jon Bravo invia lo screenshot del primo contatto con Hakeem (1 gennaio 2025, dopo la rissa) per dimostrare la propria estraneita.",
+          "description": "Dopo essere stato contattato su Instagram dai legali di Watson, Jon Bravo invia lo screenshot del primo contatto con Hakeem (1 gennaio 2025, dopo la rissa) per dimostrare la propria estraneita."
+        }
+      ]
+    },
+    {
+      "start": "10:36",
+      "end": "12:15",
+      "name": "La strategia difensiva dietro la richiesta dei messaggi",
+      "category": "news_clip",
+      "source_title": "Wes Watson ACCUSES Me IN COURT Of Putting Him In JAIL...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Viene analizzato l'obiettivo degli avvocati di Watson: cercare contraddizioni nelle dichiarazioni di Hakeem per sostenere che abbia viaggiato a Miami con l'intento di provocare lo scontro fisico.",
+      "topics": [
+        "Viene analizzato l'obiettivo degli avvocati di Watson: cercare contraddizioni nelle dichiarazioni di Hakeem per sostenere che abbia viaggiato a Miami con l'intento di provocare lo scontro fisico."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_clip"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Viene analizzato l'obiettivo degli avvocati di Watson: cercare contraddizioni nelle dichiarazioni di Hakeem per sostenere che abbia viaggiato a Miami con l'intento di provocare lo scontro fisico.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "La strategia difensiva dietro la richiesta dei messaggi",
+          "summary": "Viene analizzato l'obiettivo degli avvocati di Watson: cercare contraddizioni nelle dichiarazioni di Hakeem per sostenere che abbia viaggiato a Miami con l'intento di provocare lo scontro fisico.",
+          "description": "Viene analizzato l'obiettivo degli avvocati di Watson: cercare contraddizioni nelle dichiarazioni di Hakeem per sostenere che abbia viaggiato a Miami con l'intento di provocare lo scontro fisico."
+        }
+      ]
+    },
+    {
+      "start": "01:36",
+      "end": "01:49",
+      "name": "Hook: la colpa e mia se e in galera",
+      "category": "news_hook",
+      "source_title": "Wes Watson ACCUSES Me IN COURT Of Putting Him In JAIL...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Sta cercando di dare la colpa a me per averlo mandato in galera: vogliono sapere se ho convinto io Hakeem ad andare a Miami.",
+      "topics": [
+        "Sta cercando di dare la colpa a me per averlo mandato in galera: vogliono sapere se ho convinto io Hakeem ad andare a Miami."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Sta cercando di dare la colpa a me per averlo mandato in galera: vogliono sapere se ho convinto io Hakeem ad andare a Miami.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: la colpa e mia se e in galera",
+          "summary": "Sta cercando di dare la colpa a me per averlo mandato in galera: vogliono sapere se ho convinto io Hakeem ad andare a Miami.",
+          "description": "Sta cercando di dare la colpa a me per averlo mandato in galera: vogliono sapere se ho convinto io Hakeem ad andare a Miami."
+        }
+      ]
+    },
+    {
+      "start": "03:07",
+      "end": "03:21",
+      "name": "Hook: 20 anni o 20 mesi",
+      "category": "news_hook",
+      "source_title": "Wes Watson ACCUSES Me IN COURT Of Putting Him In JAIL...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Wes dal carcere: il mio avvocato mi ha detto puoi vincere o perdere, vuoi rischiare 20 anni o firmare per 20 mesi? E ho firmato per 20 mesi.",
+      "topics": [
+        "Wes dal carcere: il mio avvocato mi ha detto puoi vincere o perdere, vuoi rischiare 20 anni o firmare per 20 mesi? E ho firmato per 20 mesi."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Wes dal carcere: il mio avvocato mi ha detto puoi vincere o perdere, vuoi rischiare 20 anni o firmare per 20 mesi? E ho firmato per 20 mesi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: 20 anni o 20 mesi",
+          "summary": "Wes dal carcere: il mio avvocato mi ha detto puoi vincere o perdere, vuoi rischiare 20 anni o firmare per 20 mesi? E ho firmato per 20 mesi.",
+          "description": "Wes dal carcere: il mio avvocato mi ha detto puoi vincere o perdere, vuoi rischiare 20 anni o firmare per 20 mesi? E ho firmato per 20 mesi."
+        }
+      ]
+    },
+    {
+      "start": "04:42",
+      "end": "04:55",
+      "name": "Hook: vogliono i miei messaggi",
+      "category": "news_hook",
+      "source_title": "Wes Watson ACCUSES Me IN COURT Of Putting Him In JAIL...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Nella causa civile i suoi avvocati hanno appena depositato una richiesta per ottenere tutte le comunicazioni tra me e il gigante di due metri.",
+      "topics": [
+        "Nella causa civile i suoi avvocati hanno appena depositato una richiesta per ottenere tutte le comunicazioni tra me e il gigante di due metri."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Nella causa civile i suoi avvocati hanno appena depositato una richiesta per ottenere tutte le comunicazioni tra me e il gigante di due metri.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: vogliono i miei messaggi",
+          "summary": "Nella causa civile i suoi avvocati hanno appena depositato una richiesta per ottenere tutte le comunicazioni tra me e il gigante di due metri.",
+          "description": "Nella causa civile i suoi avvocati hanno appena depositato una richiesta per ottenere tutte le comunicazioni tra me e il gigante di due metri."
+        }
+      ]
+    },
+    {
+      "start": "08:30",
+      "end": "08:43",
+      "name": "Hook: l'ho contattato solo dopo",
+      "category": "news_hook",
+      "source_title": "Wes Watson ACCUSES Me IN COURT Of Putting Him In JAIL...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Ho mostrato loro i messaggi per provare che l'unica volta che ho contattato quel ragazzo e stato dopo l'accaduto: prima non sapevo nemmeno chi fosse.",
+      "topics": [
+        "Ho mostrato loro i messaggi per provare che l'unica volta che ho contattato quel ragazzo e stato dopo l'accaduto: prima non sapevo nemmeno chi fosse."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_hook"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Ho mostrato loro i messaggi per provare che l'unica volta che ho contattato quel ragazzo e stato dopo l'accaduto: prima non sapevo nemmeno chi fosse.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: l'ho contattato solo dopo",
+          "summary": "Ho mostrato loro i messaggi per provare che l'unica volta che ho contattato quel ragazzo e stato dopo l'accaduto: prima non sapevo nemmeno chi fosse.",
+          "description": "Ho mostrato loro i messaggi per provare che l'unica volta che ho contattato quel ragazzo e stato dopo l'accaduto: prima non sapevo nemmeno chi fosse."
+        }
+      ]
+    },
+    {
+      "start": "00:00",
+      "end": "00:13",
+      "name": "Micro: Johnny Boy, finirai in galera, non so che dirti. Ma cosa int",
+      "category": "news_micro",
+      "source_title": "Wes Watson ACCUSES Me IN COURT Of Putting Him In JAIL...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Johnny Boy, finirai in galera, non so che dirti. Ma cosa intende con finiro in galera? Sta inventando tutto per scaricare su di me i suoi guai.",
+      "topics": [
+        "Johnny Boy, finirai in galera, non so che dirti. Ma cosa intende con finiro in galera? Sta inventando tutto per scaricare su di me i suoi guai."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Johnny Boy, finirai in galera, non so che dirti. Ma cosa intende con finiro in galera? Sta inventando tutto per scaricare su di me i suoi guai.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Johnny Boy, finirai in galera, non so che dirti. Ma cosa int",
+          "summary": "Johnny Boy, finirai in galera, non so che dirti. Ma cosa intende con finiro in galera? Sta inventando tutto per scaricare su di me i suoi guai.",
+          "description": "Johnny Boy, finirai in galera, non so che dirti. Ma cosa intende con finiro in galera? Sta inventando tutto per scaricare su di me i suoi guai."
+        }
+      ]
+    },
+    {
+      "start": "06:14",
+      "end": "06:24",
+      "name": "Micro: Dalla deposizione: chi e Johnny Bravo? Un personaggio dei me",
+      "category": "news_micro",
+      "source_title": "Wes Watson ACCUSES Me IN COURT Of Putting Him In JAIL...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Dalla deposizione: chi e Johnny Bravo? Un personaggio dei media online. Hai condiviso il video con lui? Si, signore.",
+      "topics": [
+        "Dalla deposizione: chi e Johnny Bravo? Un personaggio dei media online. Hai condiviso il video con lui? Si, signore."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Dalla deposizione: chi e Johnny Bravo? Un personaggio dei media online. Hai condiviso il video con lui? Si, signore.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Dalla deposizione: chi e Johnny Bravo? Un personaggio dei me",
+          "summary": "Dalla deposizione: chi e Johnny Bravo? Un personaggio dei media online. Hai condiviso il video con lui? Si, signore.",
+          "description": "Dalla deposizione: chi e Johnny Bravo? Un personaggio dei media online. Hai condiviso il video con lui? Si, signore."
+        }
+      ]
+    },
+    {
+      "start": "11:04",
+      "end": "11:18",
+      "name": "Micro: Se i messaggi dimostrassero che hanno pianificato uno scontr",
+      "category": "news_micro",
+      "source_title": "Wes Watson ACCUSES Me IN COURT Of Putting Him In JAIL...",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Se i messaggi dimostrassero che hanno pianificato uno scontro fisico, la difesa potrebbe sostenere che non era una vittima ignara.",
+      "topics": [
+        "Se i messaggi dimostrassero che hanno pianificato uno scontro fisico, la difesa potrebbe sostenere che non era una vittima ignara."
+      ],
+      "tags": [
+        "Wes Watson",
+        "Jon Bravo",
+        "Wes Watson Fit",
+        "news_micro"
+      ],
+      "speakers": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "Wes Watson",
+        "Jon Bravo"
+      ],
+      "hook": "Se i messaggi dimostrassero che hanno pianificato uno scontro fisico, la difesa potrebbe sostenere che non era una vittima ignara.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Se i messaggi dimostrassero che hanno pianificato uno scontr",
+          "summary": "Se i messaggi dimostrassero che hanno pianificato uno scontro fisico, la difesa potrebbe sostenere che non era una vittima ignara.",
+          "description": "Se i messaggi dimostrassero che hanno pianificato uno scontro fisico, la difesa potrebbe sostenere che non era una vittima ignara."
+        }
+      ]
+    }
+  ]
+}
