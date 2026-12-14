@@ -6,7 +6,8 @@ già corta)
 **Area:** `internal/capabilities/cliprender/request.go`,
 `internal/capabilities/cliprender/plan.go`,
 `RenderingGen/renderinggen/internal/overlay/semantic_contract_types.go`
-**Stato:** APERTO.
+**Stato:** RISOLTO (2026-12-13) — il trim è nel payload: vedi
+[cliprender-styles/04](../../cliprender-styles-20261211/04-TRIM-NEL-PAYLOAD.md).
 
 ---
 
@@ -89,3 +90,26 @@ extraction) e passare quello.
 9. **Criterio di accettazione**: un payload con `source_trim` produce un
    asset con durata `EndMS-StartMS` (±1 frame), sottotitoli allineati, e il
    piano sigillato riporta la finestra.
+
+## 5. Esito (2026-12-13)
+
+**Stato:** RISOLTO. Il ticket è superato da
+[cliprender-styles/04](../../cliprender-styles-20261211/04-TRIM-NEL-PAYLOAD.md),
+che ha implementato il taglio con un nome diverso da quello proposto qui:
+
+```json
+{"source_asset_id": "clip:albano-romina", "trim": {"start_ms": 12500, "end_ms": 22500}}
+```
+
+- campo `Trim *TrimSpec` in `internal/capabilities/cliprender/request.go`;
+- `internal/capabilities/cliprender/trim.go::applyTrim` valida la finestra,
+  taglia la sorgente, aggiorna hash/durata e sposta i cue;
+- `end_ms` oltre la durata sorgente è un errore, non un clamp;
+- il piano porta `trim: {start_ms, end_ms}`: il renderer non ricalcola nulla.
+
+Prova rieseguita il 2026-12-13:
+
+```bash
+cd refactored
+go test ./internal/capabilities/cliprender/ -count=1   # ok
+```

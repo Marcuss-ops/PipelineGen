@@ -5,7 +5,7 @@
 **Osservato durante:** estrazione dei momenti salienti dai 7 video
 **Area:** `internal/capabilities/youtube` (provider transcript),
 `internal/platform/httpserver` (route `/api/clips/transcript`)
-**Stato:** FIXED nel codice (2026-12-12) — `ParseVTTEntries` ora usa `dedupeRollingCues` + `trimCueOverlaps` come il path testuale; test in `subtitles_parse_test.go`.
+**Stato:** CHIUSO-CODICE (2026-12-13) — `ParseVTTEntries` ora usa `dedupeRollingCues` + `trimCueOverlaps` come il path testuale; test in `subtitles_parse_test.go`.
 
 ---
 
@@ -94,3 +94,17 @@ Salvare 200 righe di trascrizione vera (una delle 7 del batch) come fixture in
 - [ ] `selection.mode="important"` sullo stesso video consuma ~metà dei token di prima.
 - [ ] Il `dedupe_cues.py` del job Rossella diventa inutile (lo lascio nel job come prova,
       non come passaggio obbligatorio).
+
+## 6. Esito (2026-12-13)
+
+**Stato:** CHIUSO-CODICE in `f6900628d`, antenato di `HEAD` (`61fdbe67a`).
+
+```bash
+cd refactored
+go test ./internal/platform/youtube/ -run TestParseVTT -count=1 -v   # 18 test, ok
+```
+
+Il dedupe è nel parser (`ParseVTTEntries` → `dedupeRollingCues` +
+`trimCueOverlaps`), quindi vale sia per `/api/clips/transcript`, sia per il path
+testuale. La prova live sull'endpoint (le quattro voci di §5) non è stata
+rieseguita il 2026-12-13: il server non è stato interrogato in questa passata.

@@ -8,7 +8,7 @@
 `internal/kernel/media/exec_types.go`,
 `internal/platform/media/rustexec/protocol.go`,
 `internal/capabilities/mediaexec`
-**Stato:** FIXED (2026-12-12) — il blocco `copyright` viaggia dall'HTTP all'executor Rust (`cut_and_normalize`), è validato in tre punti (handler HTTP, handler del job, transport wire) e forza il re-encode. Deploy fatto (Go + Rust). Provato live: PSNR 43,35 dB contro il riferimento trattato, 14,38 dB contro la clip pulita, energia >4 kHz −48,1 dB contro −37,3 dB. Le 23 clip di cronaca sono state sostituite in place su Drive e re-indicizzate: **23/23** (`reprocessed.tsv`).
+**Stato:** CHIUSO (2026-12-13) — il blocco `copyright` viaggia dall'HTTP all'executor Rust (`cut_and_normalize`), è validato in tre punti (handler HTTP, handler del job, transport wire) e forza il re-encode. Deploy fatto (Go + Rust). Provato live: PSNR 43,35 dB contro il riferimento trattato, 14,38 dB contro la clip pulita, energia >4 kHz −48,1 dB contro −37,3 dB. Le 23 clip di cronaca sono state sostituite in place su Drive e re-indicizzate: **23/23** (`reprocessed.tsv`).
 
 Due difetti collaterali trovati dalle prove live e corretti nello stesso ticket:
 
@@ -254,3 +254,22 @@ committato; tutti gli altri check sono verdi e il servizio elabora i job.
 
 Serve un deploy: ricompilare e riavviare `pipelinegen.service` è un'azione che cambia il
 servizio live. È pronta in §4.4, da eseguire su richiesta esplicita.
+
+## 7. Esito (2026-12-13)
+
+**Stato:** CHIUSO. Il deploy è stato fatto il 2026-12-12 (Go e Rust); il codice
+è in `HEAD` (`61fdbe67a`) e non ha modifiche nel working tree.
+
+Prova rieseguita il 2026-12-13:
+
+```bash
+cd refactored
+git log -1 --format='%h %s' -- internal/platform/media/rustexec/protocol.go
+# f6900628d feat(preflight): memoize background availability and share it with the asset policy
+test -s data/jobs/rossella_izzo_clips_20261212/reprocessed.tsv \
+  && wc -l < data/jobs/rossella_izzo_clips_20261212/reprocessed.tsv   # 23
+go test ./internal/platform/media/rustexec/ -run 'Copyright|CutAndNormalize' -count=1   # ok
+```
+
+Il file `reprocessed.tsv` ha 23 righe (nome, Drive file id, sha256): è la
+sostituzione in place delle 23 clip di cronaca, già verificata il 2026-12-12.

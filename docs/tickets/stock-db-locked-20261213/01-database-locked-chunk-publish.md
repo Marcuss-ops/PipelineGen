@@ -1,6 +1,6 @@
 # 01 — `database is locked` during a stock chunk publish
 
-Stato: **APERTO** (diagnosi fatta, fix da scegliere)
+Stato: **CHIUSO nel codice** (fix A+B, 2026-12-13; verifica su un job reale da fare)
 Osservato: 2026-12-13 16:05:59 UTC
 Job: `job_1797177606264359454_6901ba8c` (`media.stock`, batch con molti chunk)
 
@@ -77,3 +77,92 @@ scripts/with-velox-auth bash -c \
   'curl -sS "http://127.0.0.1:8000/api/jobs/<id>" -H "X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN"'
 # atteso: status SUCCEEDED e nessun "database is locked" in current_error
 ```
+
+---
+
+## Procedura di risoluzione (verificata su HEAD `61fdbe67a`)
+
+### Fatti verificati
+
+- Il punto di scrittura è `uploadOneClip` in
+  `internal/capabilities/assets/providers/stock/stockpipeline/extract/step_extract_clips_upload.go:120-131`;
+  l'errore di `MarkArtifactPublished` è già avvolto in
+  `core.ErrStockPublishArtifactFailed`.
+- `internal/platform/sqlite/stockbatches/repository.go`, `MarkArtifactPublished`:
+  `UPDATE ... WHERE id = ? AND status IN ('EXTRACTED','PUBLISHED')`. La chiamata è
+  **idempotente**: un retry non duplica la riga e non richiede compensazioni.
+- DSN: `internal/platform/sqlite/sqlite.go:48`
+  (`_busy_timeout=5000&_txlock=immediate`), `SetMaxOpenConns(1)` alla riga 58.
+- Un retry su busy esiste già: `internal/platform/sqlite/retention.go:282`
+  (`execRetentionWithRetry`) con il predicato `isRetentionBusy` (riga 311).
+  Conviene promuoverlo a helper condiviso, non scriverne un secondo.
+
+### Passi (fix A + B insieme)
+
+1. Nuovo file `internal/platform/sqlite/busy.go`:
+
+   ```go
+   // IsBusy reports whether the driver refused because another writer held the lock.
+   func IsBusy(err error) bool
+
+   // RetryOnBusy runs fn until it stops returning a busy error, the attempts are
+   // spent, or the context ends.
+   func RetryOnBusy(ctx context.Context, attempts int, backoff []time.Duration, fn func() error) error
+   ```
+
+   `execRetentionWithRetry` lo usa al posto del proprio loop, così il predicato
+   resta uno solo.
+
+2. `stockbatches/repository.go`, `MarkArtifactPublished`: avvolgere
+   `r.db.ExecContext` in `sqlite.RetryOnBusy(ctx, 3,
+   []time.Duration{100 * time.Millisecond, 300 * time.Millisecond, 900 * time.Millisecond}, ...)`.
+3. Se anche l'ultimo tentativo è busy, restituire l'errore avvolto in
+   `&retry.TransientInfrastructureError{Err: err}`: `runner_lifecycle.go:330`
+   imposta `NextRetryAt` e il job va in `WAIT` invece di `FAILED`, senza perdere
+   l'upload già fatto.
+4. Metrica `stock_artifact_publish_busy_retries` (contatore, in
+   `internal/platform/observability`), incrementata a ogni retry. Se resta a zero
+   per giorni, l'ipotesi del lock era sbagliata.
+5. Per confermare l'ipotesi 1 del ticket: loggare durata del checkpoint e
+   dimensione del WAL (`jobs.db.sqlite-wal`) quando una scrittura attende più di 1 s.
+
+### Test
+
+In `internal/platform/sqlite/stockbatches/repository_test.go`:
+
+1. Aprire un secondo handle sul file di test e tenere aperta una transazione
+   `BEGIN IMMEDIATE`.
+2. Chiamare `MarkArtifactPublished`: il primo tentativo prende `SQLITE_BUSY`, il
+   retry riesce dopo il commit dell'altro handle.
+3. Verificare che la riga sia una sola e che `status = 'PUBLISHED'`.
+
+Più un test del predicato: `IsBusy(errors.New("database is locked")) == true`,
+`IsBusy(errors.New("no such table")) == false`.
+
+### Verifica
+
+```bash
+cd refactored
+go test ./internal/platform/sqlite/... -run 'Busy|Publish' -count=1
+go build ./...
+```
+
+Poi un job `media.stock` con almeno 8 chunk: `SUCCEEDED` e nessun
+`database is locked` in `jobs.error`.
+
+### Criterio di chiusura
+
+Lo SHA del commit, il test del lock che riesce al secondo tentativo, e un job
+reale con 8+ chunk `SUCCEEDED`. Se il retry non basta, la diagnosi passa
+all'ipotesi 3 (transazione lunga) con i dati del log del passo 5.
+
+### Esito (2026-12-13)
+
+Aggiunti `internal/platform/sqlite/busy.go` (`IsBusy`, `RetryOnBusy`), usato da
+`execRetentionWithRetry` e da `MarkArtifactPublished` (3 tentativi, 100/300/900
+ms). Se resta busy, l'errore è `TransientInfrastructureError`, quindi il job va
+in `WAIT` invece di `FAILED`. Contatore
+`stock_artifact_publish_busy_retries_total` in `observability`. Test:
+`TestRepository_MarkArtifactPublishedRetriesBusy` (secondo handle con lock,
+publish riuscito al secondo tentativo, una sola riga `PUBLISHED`) e
+`TestIsBusyPredicate`. Manca solo la prova su un job reale con 8+ chunk.

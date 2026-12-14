@@ -1,6 +1,6 @@
 # 03 — I job `/api/clips/process` non applicano effetti
 
-**Stato:** APERTO (documentazione + guardrail)
+**Stato:** RISOLTO in `2fcfeb105` (documenti + guardrail `EXTRACTION_HAS_NO_EFFECTS`)
 **Priorità:** P2
 **Impatto:** sei famiglie di job del 2026-12-13 consegnano clip tagliate e
 pulite, mentre l'operatore si aspetta glitch/chromatic/bloom.
@@ -115,3 +115,16 @@ Nessun falso positivo sui payload reali: non contengono `effects`.
 L'endpoint HTTP non è stato toccato: il rifiuto con `unknown field` resta, e il
 percorso pulito è il preflight. Se serve un messaggio anche dall'API, si cambia
 il decode nell'handler di estrazione, non il contratto.
+
+### Chiusura (2026-12-13)
+
+`git log -1 -- cmd/payloadlint/extraction_test.go` = `2fcfeb105`, antenato di
+`HEAD` (`61fdbe67a`). Le prove del ticket sono state rieseguite:
+
+```bash
+go test ./cmd/payloadlint/ -count=1          # ok
+go run ./cmd/payloadlint -dir ops/jobs/h3_crew_20261213
+# payloadlint: ok — 6 envelope(s) checked
+go run ./cmd/payloadlint -dir ops/jobs/fbi_kash_patel_20261213
+# payloadlint: ok — 3 envelope(s) checked
+```

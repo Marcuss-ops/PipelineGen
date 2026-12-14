@@ -4,7 +4,7 @@
 **Priorità:** P2 (spazio disco e file nel posto sbagliato, nessun dato corrotto)
 **Osservato durante:** primi `index-drive-clip` lanciati da `ops/jobs/<job>/`
 **Area:** `cmd/admin/`, `internal/platform/config`, `cmd/admin/internal/drive/index_drive_clip.go`
-**Stato:** FIXED nel codice (2026-12-12) — `resolveDefaultConfigPath` trova `config.yaml` anche fuori dalla cwd (bin/../config.yaml), `anchorDataDirToConfigFile` àncora un `data_dir` relativo alla directory del config, `guardCASPath` rifiuta comunque CAS relativo o dentro `ops/jobs`. Test: `data_dir_anchor_test.go`, `cas_guard_test.go`; suite `internal/platform/config` verde.
+**Stato:** CHIUSO-CODICE (2026-12-13) — `resolveDefaultConfigPath` trova `config.yaml` anche fuori dalla cwd (bin/../config.yaml), `anchorDataDirToConfigFile` àncora un `data_dir` relativo alla directory del config, `guardCASPath` rifiuta comunque CAS relativo o dentro `ops/jobs`. Test: `data_dir_anchor_test.go`, `cas_guard_test.go`; suite `internal/platform/config` verde.
 
 ---
 
@@ -102,3 +102,28 @@ find ops/jobs -type d -name cas -path '*/ops/jobs/*'
 - [ ] Live: `cd ops/jobs/<job> && ../../bin/admin index-drive-clip --manifest ...` scrive il
       CAS in `refactored/data/cas/sha256/` o fallisce; non crea nulla nella job dir.
 - [ ] `find ops/jobs -name cas -type d` → vuoto.
+
+## 6. Esito (2026-12-13)
+
+**Stato:** CHIUSO-CODICE in `f6900628d`, antenato di `HEAD` (`61fdbe67a`).
+
+I due test richiesti esistono e passano (percorsi corretti):
+
+```bash
+cd refactored
+go test ./internal/platform/config/ -run 'DataDir|ResolveDefaultConfigPath' -count=1
+go test ./cmd/admin/internal/drive/ -run TestGuardCASPath -count=1
+```
+
+- `internal/platform/config/data_dir_anchor_test.go`:
+  `TestGetFromPathAnchorsRelativeDataDir`, `TestGetFromPathKeepsAbsoluteDataDir`,
+  `TestResolveDefaultConfigPathPrefersCwd`;
+- `cmd/admin/internal/drive/cas_guard_test.go`:
+  `TestGuardCASPathRejectsOpsJobs`, `TestGuardCASPathRejectsRelative`,
+  `TestGuardCASPathAcceptsCanonical`.
+
+Nota: il ticket indicava `cas_guard_test.go` senza percorso; il file sta in
+`cmd/admin/internal/drive`, accanto a `guardCASPath`.
+
+Restano non fatte le due voci live della lista sopra (`find ops/jobs -name cas`
+su una run nuova): sono misure sull'host, non un blocco per il codice.

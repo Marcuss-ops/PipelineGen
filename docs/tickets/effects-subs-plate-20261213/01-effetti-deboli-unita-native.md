@@ -1,6 +1,6 @@
 # 01 — Effetti legali ma troppo deboli: valori sub-pixel
 
-**Stato:** APERTO
+**Stato:** CHIUSO-CODICE in `2fcfeb105` (unità documentate, prova SSIM + asset identico)
 **Priorità:** P1
 **Impatto:** render lunghi e costosi prodotti con effetti che il pubblico non
 vede.
@@ -132,3 +132,19 @@ payload R24–R26 è provato equivalente a nessun effetto.
 Per `glitch` e `bloom` la prova visiva dedicata non è stata fatta: la prova
 copre `chromatic_aberration`, che è l'effetto con l'errore di unità. La soglia
 del ticket 02 li segnala comunque prima del render.
+
+### Chiusura (2026-12-13)
+
+Il codice è in `2fcfeb105`, antenato di `HEAD` (`61fdbe67a`). Le prove sono
+state rieseguite il 2026-12-13:
+
+```bash
+go test ./internal/kernel/script/ ./internal/capabilities/scripts/payloadcheck/ \
+        ./internal/capabilities/cliprender/ ./internal/capabilities/localization/ \
+        ./cmd/payloadlint/ -count=1     # 5/5 ok
+```
+
+La suite `cliprender` era rossa per tre attese scritte sulla vecchia tabella
+(`halftone` senza `angle`, `glow`/`bloom` con un solo campo,
+`lens_distortion` senza `curvature`). Il test è stato allineato al contratto
+del renderer in `2fcfeb105`; nessuna soglia è stata allentata.

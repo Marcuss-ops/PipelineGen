@@ -128,6 +128,20 @@ git status --porcelain | grep -c '^??'            # atteso: 8 (payload untracked
 Nessuno di questi cinque richiede SSH, scope M2M, PostgreSQL o GPU: sono i soli
 che si possono portare a `RISOLTO` restando su questa macchina.
 
+**Aggiornamento 2026-12-13: chiusi tutti e cinque.**
+
+| Ticket | Esito |
+|---|---|
+| `rossella/04` | **CHIUSO** — `reprocessed.tsv` 23 righe; `go test ./internal/platform/media/rustexec/ -run 'Copyright\|CutAndNormalize'` ok |
+| `rossella/08` | **CHIUSO-CODICE** `f6900628d` — `go test ./internal/platform/youtube/ -run TestParseVTT` (18 test) ok |
+| `rossella/05` | **CHIUSO-CODICE** `f6900628d` — `data_dir_anchor_test.go` + `cmd/admin/internal/drive/cas_guard_test.go` verdi |
+| `cliprender-demo/04` | **RISOLTO** — superato da `cliprender-styles/04` (campo `trim`); pacchetto `cliprender` verde |
+| `consolidation/09` | **RISOLTO** `ec003941c` — `TestEstimateAppliesThePayloadRateMultiplier` verde |
+
+I ticket `effects-subs-plate` 01–04 sono anch'essi `RISOLTO` in `2fcfeb105`; il
+dettaglio delle prove è in [00-INDEX](00-INDEX.md), sezione "Chiusure del
+2026-12-13".
+
 ## 5. Blocchi esterni
 
 B1 (SSH 51/57), B2 (scope `social.channels.read`), B3 (cartella stock di test),

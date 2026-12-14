@@ -1,6 +1,6 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-12
+**Aggiornato:** 2026-12-13
 **Fonte di verità:** questo file per lo stato; il ticket per l'evidenza.
 **Regola di chiusura:** un ticket `RISOLTO` deve contenere uno SHA (o un
 comando con output) che lo dimostri. Un ticket senza prova resta `APERTO`.
@@ -27,15 +27,48 @@ accessi esterni e l'ordine di lavoro aggiornato.
 ancora aperto elenca cosa manca, come si chiude e quale prova lo chiude. I
 ticket archiviati non contano come lavoro aperto.
 
-## Aperti il 2026-12-13
+## Ticket del 2026-12-13
 
+Tutti chiusi nel codice il 2026-12-13; restano solo le verifiche su job reali.
+
+- [sauce-walka-series-20261213/00](sauce-walka-series-20261213/00-INDEX.md)
+  — nove ticket dai blocchi della serie Sauce Walka: `index` di
+  `stock_bindings` incoerente fra preflight e runtime, binding ambiguo
+  asset+cartella, minimo parole che chiude il job per una parola, generazione
+  segmento vuota, `vignette` accettata da Script e rifiutata dal renderer,
+  clip con tracce `READY` e zero cue (questi sei **CHIUSI nel codice**), più
+  tre aperti: tetto di 50 segmenti che impedisce di allungare il video,
+  submit rifiutato con "server non pronto" mentre `/ready` risponde 200, e
+  stima di durata del builder che sbaglia di 2-5 minuti (3 su 4 cut consegnati
+  sotto il minimo di 35 minuti).
 - [stock-db-locked-20261213/01](stock-db-locked-20261213/01-database-locked-chunk-publish.md)
   — `database is locked` su `MarkArtifactPublished` di un chunk stock
   (`job_1797177606264359454_6901ba8c`): il job fallisce dopo upload riuscito.
-  Fix proposto: retry su `SQLITE_BUSY` o `busy_timeout` più alto.
+  **CHIUSO nel codice**: retry su `SQLITE_BUSY` (`internal/platform/sqlite/busy.go`).
 - [effects-subs-plate-20261213/00](effects-subs-plate-20261213/00-INDEX.md)
   — effetti sotto la soglia visibile, `clips/process` senza effetti, plate dei
-  sottotitoli nel fingerprint. Chiusi nel codice e distribuiti il 13/12.
+  sottotitoli nel fingerprint. **Tutti RISOLTO in `2fcfeb105`**: test e
+  `payloadlint` rieseguiti il 13/12 (dettaglio in §"Chiusure del 2026-12-13").
+
+### Chiusure del 2026-12-13
+
+Verificate in questa passata su `HEAD` `61fdbe67a`; il codice di ogni chiusura è
+un antenato di `HEAD`.
+
+| Wave | Ticket | Commit | Prova rieseguita il 13/12 |
+|---|---|---|---|
+| effects-subs-plate | 01, 02, 03, 04 | `2fcfeb105` | `go test` su `kernel/script`, `payloadcheck`, `cliprender`, `localization`, `cmd/payloadlint` (5/5 ok); `payloadlint` su R24/R25/R26 → 6 warning `EFFECT_NEARLY_INVISIBLE` |
+| rossella-izzo-clips | 04 copyright | `f6900628d` | `reprocessed.tsv` 23 righe; `go test ./internal/platform/media/rustexec/ -run 'Copyright\|CutAndNormalize'` ok |
+| rossella-izzo-clips | 05 admin cwd/CAS | `f6900628d` | `go test ./internal/platform/config/ -run 'DataDir\|ResolveDefaultConfigPath'` + `go test ./cmd/admin/internal/drive/ -run TestGuardCASPath` ok |
+| rossella-izzo-clips | 08 cue duplicati | `f6900628d` | `go test ./internal/platform/youtube/ -run TestParseVTT` → 18 test ok |
+| cliprender-demo | 04 trim | `8f75ef013` | superato da `cliprender-styles/04` (`trim` in `request.go`, `trim.go`); `go test ./internal/capabilities/cliprender/` ok |
+| consolidation | 09 `1.1x` | `ec003941c` | `go test ./internal/capabilities/scripts/ -run TestEstimateAppliesThePayloadRateMultiplier` ok |
+
+Correzione trovata in questa passata: `go test ./internal/capabilities/cliprender/`
+era **rosso** in `HEAD`. `effects_test.go` pinna la vecchia tabella dei campi
+obbligatori (`halftone` senza `angle`, `glow`/`bloom` con un solo campo,
+`lens_distortion` senza `curvature`). Il test è stato allineato al contratto del
+renderer; nessuna soglia è stata allentata.
 
 ## Passata del 2026-12-12
 
@@ -92,7 +125,7 @@ ticket le usano come riferimento (regola §5.4 di CHIUSURA). Sono
 | [belen-stefano-postmortem](belen-stefano-postmortem-20261211/00-INDEX.md) | 01–14 CHIUSO-CODICE | push, deploy 51/57, canary 3/3, misure live |
 | [2026-12-11-saucedat-stock](2026-12-11-saucedat-stock/00-INDEX.md) | 01–07 rollout | push `main`, build pulita, `/ready`, preflight e job controllato |
 | [sfx-20261212](sfx-20261212/00-INDEX.md) | 04, 06 | rebuild `chronon3d_cli`; guardia di deploy completa |
-| [rossella-izzo-clips-20261212](rossella-izzo-clips-20261212/00-INDEX.md) | 01–03, 05–09 (04 chiuso) | perdita dati in `ops/jobs` (**terza volta, causa nota**), soft-cancel YouTube, `folder_path`, admin env |
+| [rossella-izzo-clips-20261212](rossella-izzo-clips-20261212/00-INDEX.md) | 01–03, 06, 07, 09 (04, 05, 08 chiusi il 2026-12-13) | perdita dati in `ops/jobs` (**terza volta, causa nota**), soft-cancel YouTube, `folder_path`, admin env |
 | [effects-subs-plate-20261213](effects-subs-plate-20261213/00-INDEX.md) | tutti risolti (01–04) | soglie di percettibilità per ogni tipo, guardrail `EXTRACTION_HAS_NO_EFFECTS`, plate nel fingerprint; SSIM 0.9112 vs 1.0000 |
 
 ### Stato live al 2026-12-12 19:41Z (misurato)
@@ -162,8 +195,8 @@ fino alle 19:39Z) e il Producer gira `8317b62b7` con quei commit dentro. Restano
 | Entity-image runtime 2026-12-11 (12 ticket) | [entity-image-runtime-20261211/00-INDEX.md](entity-image-runtime-20261211/00-INDEX.md) | **wave 1 (01–05)**: **01** cache vuota che azzerava le entità (fix + 3 test); **02** cascata PERSON Commons/SearXNG; **03** filtro di riuso allineato e **3 falsi positivi Belén ritirati** (backup 521 MB, `integrity ok`); **04** decisione registrata, 312 non eseguita; **05** payload applicato. **wave 2 (06–12, analisi del 2026-12-11)**: **06 CHIUSO** (`207195c7a`), **07** linking prima del ritratto (niente `Domenica In portrait`), **08 CHIUSO** (`e61ad3498`, ritratti per scena + `runSeed`), **09 CHIUSO** (`059cb69aa`, CAS immutabile), **10** due finalità ritratto/contestuale, **11** gate di copertura e contatori, **12** runbook canary. Preflight ancora bloccato dai **21 errori PTS** dei clip stock: restano deploy, normalizzazione stock e canary |
 | Semantic benchmark 2026-12-12 (12 ticket) | [semantic-benchmark-20261212/00-INDEX.md](semantic-benchmark-20261212/00-INDEX.md) | **05/12 archiviati**: 01 preflight plate (12/12 verdi), 02 fallback pool, 08 report adapter, 09 scorer gold, 11 scene rifiutate. Motore 12/12 sul contratto, ma **persons 21/22, alias 44/77, falsi PERSON 4**; restano 03–07 sul motore BrainRust, 10 runner (job reale non eseguito) e 12 lint (codice chiuso, live da rifare). Verificate chiuse su `059cb69aa`: `required:false`, seed delle foto, immutabilità CAS |
 | SFX overlay 2026-12-12 | [sfx-20261212/00-INDEX.md](sfx-20261212/00-INDEX.md) | **01/02/03/05 archiviati**: 344/344 SFX con path locali, proiezione `READY`, `/ready` 200. Restano 04 (fix in Chronon3d, rebuild `chronon3d_cli` mancante) e 06 (stash di sessione, guardia di deploy parziale) |
-| Rossella Izzo clip 2026-12-12 | [rossella-izzo-clips-20261212/00-INDEX.md](rossella-izzo-clips-20261212/00-INDEX.md) | 9 ticket aperti: perdita dati in `ops/jobs` (P0), `youtube_video_id` soft-cancella 33/43 clip (P0), `folder_path` azzerato, cwd/env di `admin`, reindex, cue duplicati, errori transitori |
-| Effetti clip e plate sottotitoli 2026-12-13 | [effects-subs-plate-20261213/00-INDEX.md](effects-subs-plate-20261213/00-INDEX.md) | **tutti e 4 risolti nel codice**: **04** plate nel fingerprint di localizzazione (`internal/capabilities/localization/fingerprint.go`); **02** soglie `EFFECT_NEARLY_INVISIBLE` per ogni tipo + grid, con warning sui payload reali R24/R25/R26; **01** unità documentate e provate (SSIM 0.9112 con `fx-chromatic` amount 6; `amount 0.18` produce lo **stesso** asset del render senza effetto, `cliprender_89c1fd8afd31a539e5077b8c`); **03** confine `clips/process` documentato nei 6 README + guardrail `EXTRACTION_HAS_NO_EFFECTS` in `cmd/payloadlint`. Restano solo push e deploy del binario |
+| Rossella Izzo clip 2026-12-12 | [rossella-izzo-clips-20261212/00-INDEX.md](rossella-izzo-clips-20261212/00-INDEX.md) | 6 ticket aperti: perdita dati in `ops/jobs` (P0), `youtube_video_id` soft-cancella 33/43 clip (P0), `folder_path` azzerato, cwd/env di `admin`, reindex, errori transitori. **04** (`copyright`), **05** (`admin` cwd/CAS) e **08** (cue duplicati) chiusi il 2026-12-13 con test verdi |
+| Effetti clip e plate sottotitoli 2026-12-13 | [effects-subs-plate-20261213/00-INDEX.md](effects-subs-plate-20261213/00-INDEX.md) | **tutti e 4 risolti nel codice**: **04** plate nel fingerprint di localizzazione (`internal/capabilities/localization/fingerprint.go`); **02** soglie `EFFECT_NEARLY_INVISIBLE` per ogni tipo + grid, con warning sui payload reali R24/R25/R26; **01** unità documentate e provate (SSIM 0.9112 con `fx-chromatic` amount 6; `amount 0.18` produce lo **stesso** asset del render senza effetto, `cliprender_89c1fd8afd31a539e5077b8c`); **03** confine `clips/process` documentato nei 6 README + guardrail `EXTRACTION_HAS_NO_EFFECTS` in `cmd/payloadlint`. Test rieseguiti il 2026-12-13 (5/5 ok). Restano le misure live sugli host: il deploy è registrato nella wave |
 | Stock SauceDatTV 2026-12-11 | [2026-12-11-saucedat-stock/00-INDEX.md](2026-12-11-saucedat-stock/00-INDEX.md) | 90 clip su Drive, 01–07 `CHIUSO-CODICE/TEST`; rollout aperto: push `main`, build pulita, `/ready`, preflight e job controllato |
 | Incidente 2026-12-10 | [incident-2026-12-10/00-INDEX.md](incident-2026-12-10/00-INDEX.md) | 01 e 02 chiusi; 03 aperto: il Worker 57 cancella i remote job in `asset_preparation` |
 | Belén live 2026-12-12 (6 ticket) | [belen-live-20261212/00-INDEX.md](belen-live-20261212/00-INDEX.md) | **01 RISOLTO e archiviato**: deploy `b059f17d1` alle 11:53Z, `/ready` 200, `git_dirty=false`, preflight exit 0. L'ultimo job Belén (10:07Z) è morto a 40% per `ASSET_CONTENT_MISMATCH` su un'immagine entità con Drive ID stantio (`d21f7ff…`: materializzazione `1I9G…`, prefetch `1Iu-b…`) → ticket 02; restano calibrazione parole/durata (03), guardrail intro (04), fixture negative del planlint dai 5 video reali (05) e prova SFX overlay sul canary (06). Non riapre CAS (`059cb69aa`), scope (`207195c7a`), ritratti per scena (`e61ad3498`) né il motion delle card-anno (`38df7e741`) |

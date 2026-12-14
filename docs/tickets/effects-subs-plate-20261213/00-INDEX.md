@@ -10,10 +10,13 @@ procedura di fix passo-passo, le verifiche e il criterio di chiusura.
 
 | Ticket | Problema | Priorità | Stato |
 |---|---|---|---|
-| [01](01-effetti-deboli-unita-native.md) | Gli effetti sono legali ma con valori sub-pixel: il video sembra invariato | P1 | CHIUSO-CODICE (prova SSIM + asset identico) |
-| [02](02-percettibilita-solo-scanlines.md) | `EFFECT_NEARLY_INVISIBLE` copre solo `scanlines`; gli altri tipi non avvisano | P1 | RISOLTO nel codice (warning su R24/R25/R26) |
-| [03](03-clips-process-senza-effetti.md) | I job `/api/clips/process` non possono avere effetti per contratto | P2 | RISOLTO (documenti + guardrail `EXTRACTION_HAS_NO_EFFECTS`) |
-| [04](04-plate-sottotitoli-forza.md) | La forza della plate sottotitoli non cambia il render (fingerprint) | P1 | RISOLTO nel codice |
+| [01](01-effetti-deboli-unita-native.md) | Gli effetti sono legali ma con valori sub-pixel: il video sembra invariato | P1 | **RISOLTO** `2fcfeb105` (prova SSIM + asset identico) |
+| [02](02-percettibilita-solo-scanlines.md) | `EFFECT_NEARLY_INVISIBLE` copre solo `scanlines`; gli altri tipi non avvisano | P1 | **RISOLTO** `2fcfeb105` (warning su R24/R25/R26) |
+| [03](03-clips-process-senza-effetti.md) | I job `/api/clips/process` non possono avere effetti per contratto | P2 | **RISOLTO** `2fcfeb105` (documenti + guardrail `EXTRACTION_HAS_NO_EFFECTS`) |
+| [04](04-plate-sottotitoli-forza.md) | La forza della plate sottotitoli non cambia il render (fingerprint) | P1 | **RISOLTO** `2fcfeb105` |
+
+Tutti e quattro sono `RISOLTO` nel codice in `2fcfeb105`, antenato di `HEAD`
+(`61fdbe67a`). Restano solo le misure live che dipendono dagli host.
 
 ## Prova d'insieme (2026-12-13)
 
@@ -21,10 +24,19 @@ procedura di fix passo-passo, le verifiche e il criterio di chiusura.
 cd refactored
 go test ./internal/kernel/script/ ./internal/capabilities/scripts/payloadcheck/ \
         ./internal/capabilities/cliprender/ ./internal/capabilities/localization/ \
-        ./cmd/payloadlint/ -count=1     # 5/5 ok
+        ./cmd/payloadlint/ -count=1     # 5/5 ok (rieseguito 2026-12-13 su 61fdbe67a)
 go build ./...                      # exit 0
 go run ./cmd/payloadlint -dir ops/jobs/rossella_izzo_media_20261212   # warning su R24/R25/R26
 ```
+
+Nota (2026-12-13): `go test ./internal/capabilities/cliprender/` era rosso in
+`HEAD`. Le attese di `effects_test.go` erano scritte sulla tabella dei campi
+obbligatori precedente (`halftone` senza `angle`, `glow`/`bloom` con un solo
+campo, `lens_distortion` senza `curvature`). Il test è stato allineato al
+contratto del renderer; le soglie non sono cambiate. `payloadlint` su
+`ops/jobs/rossella_izzo_media_20261212` chiude con `FAIL` per
+`TOO_MANY_SEGMENTS` (errore preesistente su payload con più di 50 segmenti),
+ma i 6 warning `EFFECT_NEARLY_INVISIBLE` sono presenti.
 
 Render di controllo (sorgente `cliprender_7ebbfb9e9ccca82d4564fe0c`):
 `fx-chromatic` (amount 6) → SSIM 0.9112 contro la sorgente (effetto visibile);

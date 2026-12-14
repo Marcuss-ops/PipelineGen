@@ -40,7 +40,7 @@ MD5 `59763e8244b46b4052c363fc56f7391b`, Drive
 | 01 | [GRID-FOREGROUND-VS-FULL-CANVAS](01-GRID-FOREGROUND-VS-FULL-CANVAS.md) | Risolto nel payload demo; default di prodotto ancora da decidere | P2 |
 | 02 | [AUDIO-MONO-VS-CONTRACT-STEREO](02-AUDIO-MONO-VS-CONTRACT-STEREO.md) | Workaround di produzione attivo; fix definitivo aperto | P1 |
 | 03 | [DELIVERY-DRIVE-NON-AUTOMATICA](03-DELIVERY-DRIVE-NON-AUTOMATICA.md) | Upload manuale eseguito; modalità automatica aperta | P2 |
-| 04 | [NESSUN-TRIM-NEL-PAYLOAD](04-NESSUN-TRIM-NEL-PAYLOAD.md) | Aperto (limitazione di contratto) | P2 |
+| 04 | [NESSUN-TRIM-NEL-PAYLOAD](04-NESSUN-TRIM-NEL-PAYLOAD.md) | **Risolto** (2026-12-13): superato da `cliprender-styles/04`, campo `trim` | P2 |
 | 05 | [BOUNDED-BOX-STROKE](05-BOUNDED-BOX-STROKE.md) | Risolto nel payload demo (stroke rimosso) | P3 |
 | 06 | [CARD-SENAPE-VS-WHITE-FRAME](06-CARD-SENAPE-VS-WHITE-FRAME.md) | Superato: il bordo è stato rimosso, la clip è tagliata con `clip_radius_px` | P3 |
 | 07 | [ROUNDED-CLIP-MASK-DROPPED-ON-GPU-NATIVE](07-ROUNDED-CLIP-MASK-DROPPED-ON-GPU-NATIVE.md) | **Risolto**: maschera applicata sul device (`mask_rounded_rect_surface`), fail-closed, 0 readback | P1 |

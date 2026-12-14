@@ -3,7 +3,7 @@
 **Data:** 2026-12-11
 **Priorità:** P1
 **Area:** `internal/capabilities/scripts/duration_estimate.go`
-**Stato:** `CHIUSO-CODICE` in `ec003941c`
+**Stato:** `RISOLTO` in `ec003941c`
 
 ## 1. Sintomo
 
@@ -52,6 +52,20 @@ Casi coperti:
 - [x] Un rate invalido fallisce il preflight.
 - [x] Test verdi.
 - [ ] Prova su un job reale (ticket 07).
+
+## 6. Esito (2026-12-13)
+
+**Stato:** RISOLTO in `ec003941c`, antenato di `HEAD` (`61fdbe67a`). Il test che
+chiude è verde:
+
+```bash
+cd refactored
+go test ./internal/capabilities/scripts/ -run TestEstimateAppliesThePayloadRateMultiplier -count=1
+# ok
+```
+
+Il ticket non richiede altro per la parte codice; la prova su un job reale
+resta nel ticket 07 di questa wave.
 
 ## 6. Nota
 

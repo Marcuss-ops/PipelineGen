@@ -1,6 +1,6 @@
 # 02 — Avviso di percettibilità solo per `scanlines`
 
-**Stato:** APERTO
+**Stato:** RISOLTO in `2fcfeb105`
 **Priorità:** P1
 **Impatto:** payload con effetti invisibili passano il preflight senza avviso.
 
@@ -90,7 +90,7 @@ VELOX_PREFLIGHT_ONLY=1 ./scripts/submit-and-poll.sh ops/jobs/rossella_izzo_media
 
 ## Esito (2026-12-13)
 
-**Stato:** RISOLTO nel codice.
+**Stato:** RISOLTO in `2fcfeb105`.
 
 ### Fatto
 
@@ -138,3 +138,12 @@ da questo ticket e non è stato toccato.
 go test ./internal/kernel/script/ ./internal/capabilities/scripts/payloadcheck/ \
         ./internal/capabilities/cliprender/ -count=1   # tutti ok
 ```
+
+### Chiusura (2026-12-13)
+
+Rieseguita la prova sopra su `HEAD` (`61fdbe67a`, con `2fcfeb105` dentro): 3/3
+pacchetti ok. `go run ./cmd/payloadlint -dir ops/jobs/rossella_izzo_media_20261212`
+stampa 6 warning `EFFECT_NEARLY_INVISIBLE` (r24 `glitch 0.220`, r25
+`chromatic_aberration 0.180`, r26 `bloom intensity 0.280`, più le varianti v3).
+Il comando chiude con `FAIL` per `TOO_MANY_SEGMENTS`, errore preesistente e non
+correlato: i warning sono su stdout e sono la prova del ticket.

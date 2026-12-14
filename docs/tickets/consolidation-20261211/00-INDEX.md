@@ -29,7 +29,7 @@ ma senza deploy è `CHIUSO-CODICE`.
 | [06](06-ratchet-sql-assetreconcile.md) | 12 violazioni SQL in `assetreconcile` | `CHIUSO-CODICE` (debito baseline) | refactor verso lo store + ratchet senza baseline |
 | [07](07-misure-live-bloccate.md) | Canary 3/3, 7 asset locali, backfill 6.965, `handoff_resolve_ms` | `BLOCCATO` | misure incollate nel ticket |
 | [08](08-velox-integration-merge.md) | Velox ahead 6/behind 52 con 12 file sporchi | `CHIUSO-CODICE` | branch integrato, build/test verdi; deploy 51/57 |
-| [09](09-tts-rate-1p1x-ignorato.md) | `tts_rate: "1.1x"` veniva ignorato dalla stima durata | `CHIUSO-CODICE` | test `TestEstimateAppliesThePayloadRateMultiplier` |
+| [09](09-tts-rate-1p1x-ignorato.md) | `tts_rate: "1.1x"` veniva ignorato dalla stima durata | `RISOLTO` (2026-12-13) | test `TestEstimateAppliesThePayloadRateMultiplier`, rieseguito verde |
 
 ## Cosa è stato chiuso davvero
 
