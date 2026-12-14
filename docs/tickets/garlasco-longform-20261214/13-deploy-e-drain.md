@@ -1,6 +1,6 @@
 # Readiness, drift e riavvii che interrompono job
 
-**Stato** — APERTO — verifica operativa del deploy già tracciato  
+**Stato** — PARZIALE — binario aggiornato e readiness verde; smoke del payload bloccato da overlap editoriale
 **Priorità** — P1
 
 ## Evidenza
@@ -16,3 +16,26 @@ Il runtime riportato esponeva `/health` 200 e `/ready` 503 con `dirty_build`. Pe
 ## Prova di chiusura
 
 Canarino dimostra il rifiuto del restart con un job attivo, consegna durante il drain e deploy verde a lane libera. Simulazione di shutdown non pianificato dimostra ripresa da checkpoint senza perdita o duplicazione di consegna. Collegamento [incident drift e disco](../incident-2026-12-09/08-release-tree-drift-ready-disco.md).
+
+## Deploy verificato — 2026-12-14 19:08 UTC
+
+- Build pulito dal commit `77f41c1277e69c00267df459fad05d44d487357b` in
+  `/var/tmp/pipelinegen-clean-77f41c1`; binari Go `pipelinegen`, `admin` e
+  `velox` installati nei path del checkout attivo. Il worktree temporaneo è
+  stato rimosso dopo l'installazione.
+- `scripts/deploy/pipelinegen_deploy.sh --skip-build`: PASS. Drain di 15 s;
+  `pipelinegenctl` ha verificato zero job RUNNING prima del restart. MainPID
+  `221353`; SHA-256 del binario su disco e di `/proc/221353/exe`:
+  `faff1d8c4994cfcce3e6334c2daa5466accf9aa202be8ec35e14b8ca709b11ed`.
+- `/health` HTTP 200, `git_dirty=false`; `/ready` HTTP 200. Checkout e runtime
+  `77f41c127` MATCH; BrainRust HEAD e manifest `3884343f8fdf` MATCH.
+- Il gate disco ha richiesto la pulizia prevista: `velox gc --older-than 24h
+  --apply` ha rimosso solo scratch scaduto (429 frammenti final-job, un file
+  final-audio e un file final temporaneo), senza includere `data/cas`.
+- Preflight-only sul payload impronta-33 non ha inviato job, ma è stato
+  respinto da `SCRIPT_DUPLICATE_OVERLAP` (95% con episodio 348); ha inoltre
+  segnalato il riuso di una cartella Drive già associata a un job SUCCEEDED.
+  Questo resta da correggere prima del canarino editoriale.
+
+La prova dimostra il deploy pulito e la readiness verde. Il canarino di
+consegna e la ripresa da checkpoint restano aperti.

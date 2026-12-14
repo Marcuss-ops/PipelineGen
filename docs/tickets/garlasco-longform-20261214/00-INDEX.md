@@ -16,7 +16,7 @@ I ticket partono dai job persistiti, dai log di submit, dai payload operativi e 
 | [10 · Retry dello stesso episodio bloccato dallo script del tentativo fallito](10-overlap-e-retry.md) | P1 | APERTO — il caso legacy richiede tracciamento |
 | [11 · Misurare riuso di render, TTS e assenza di generazione Gemma](11-riuso-e-verbatim.md) | P1 | APERTO — evidenza parziale e misure da separare |
 | [12 · Parità fra preflight, decoder e piano finale](12-preflight-runtime.md) | P0 | APERTO — guardie anticipabili e conferma del fix sul decoder |
-| [13 · Readiness, drift e riavvii che interrompono job](13-deploy-e-drain.md) | P1 | APERTO — verifica operativa del deploy già tracciato |
+| [13 · Readiness, drift e riavvii che interrompono job](13-deploy-e-drain.md) | P1 | PARZIALE — deploy verde; canarino di consegna/ripresa ancora aperto |
 | [14 · Ripresa della sequenza e verifica della consegna Drive](14-orchestrazione-e-status.md) | P1 | APERTO — fallimento di supervisione osservato |
 
 ## Ordine di esecuzione

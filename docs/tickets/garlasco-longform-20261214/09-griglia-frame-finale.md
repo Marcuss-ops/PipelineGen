@@ -16,6 +16,10 @@ Nota del 2026-12-14: il repository non contiene ancora il piano di r10 né i suo
 3. Se resta davvero coda audio utile, allocare copertura verificata durante la pianificazione. Per materiale rigido, aggiungere una coda renderizzabile esplicita solo se il contratto la ammette. Se invece lo scarto è solo padding del codec, risolverlo con la durata riproducibile concordata fra produttore e Master. Evitare aumenti ciechi della tolleranza.
 4. Validare binding e copertura prima dell’handoff e usare il piano risultante nel Master. Nel caso 650/67 restituire un errore del binding e correggere selezione o suddivisione del placement.
 
+## Diagnostica aggiunta
+
+Il compilatore ora include nell’errore di copertura i frame richiesti e disponibili, gli estremi sorgente, la durata misurata dell’asset e il frame rate razionale. Questo rende riproducibili i casi 2–3 frame e 650/67 quando si verifica un nuovo fallimento. Il dato aggiuntivo individua il confine da correggere e non modifica la tolleranza o il piano. `go test ./internal/capabilities/scripts/finaljob/... -count=1` e `make verify-agent` passano. La riproduzione live con il nuovo messaggio resta da eseguire.
+
 ## Prova di chiusura
 
 Riprodurre 0, 1, 2 e 3 frame di residuo a 25 fps e a frame rate razionale, con sorgente esaurita e con margine. Includere stock vincolato, fixed clip e il caso 650/67. Controllare ordine e sincronizzazione di audio, video e overlay sul file consegnato. Vedi [ticket precedente sulla coda fuori griglia](../produzioni-20261206/27-final-job-coda-post-scena-non-allineata-alla-griglia-frame.md).
