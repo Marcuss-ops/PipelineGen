@@ -13,6 +13,12 @@ import (
 var (
 	ErrImageTooLarge = errors.New("vidrush image exceeds download limit")
 	ErrImageInvalid  = errors.New("vidrush image is not a valid supported image")
+	// ErrImageTooSmall names the dimension rejection. A real Wikipedia portrait
+	// of 180x240 bytes-decoded fine and was reported as "not a valid supported
+	// image", which reads as a corrupt download; the photo was neither corrupt
+	// nor usable at that size. It wraps ErrImageInvalid so every existing
+	// soft-reject branch keeps treating it as unverified.
+	ErrImageTooSmall = fmt.Errorf("%w: dimensions below the minimum for video", ErrImageInvalid)
 	// ErrImageCollage marks a contact sheet, montage or triptych. It wraps
 	// ErrImageInvalid so every soft-reject path keeps working, while the
 	// reason stays precise: one "photo" that shows several pictures reads to
@@ -41,7 +47,7 @@ func VerifyBytes(candidate scriptpkg.SegmentAssetCandidate, data []byte, mime st
 		return scriptpkg.VerifiedArtifact{}, ErrImageInvalid
 	}
 	if !policy.AcceptsDimensions(config.Width, config.Height) {
-		return scriptpkg.VerifiedArtifact{}, ErrImageInvalid
+		return scriptpkg.VerifiedArtifact{}, ErrImageTooSmall
 	}
 	img, _, err := digest.DecodeImageBounded(data, policy.MaxPixels)
 	if err != nil {

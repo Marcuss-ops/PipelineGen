@@ -668,12 +668,27 @@ if command -v sqlite3 >/dev/null 2>&1 && [[ -r "$CATALOG_DB" ]]; then
         done <<<"$RUN_SHAS"
         RUN_SQL_LIST=${RUN_SQL_LIST%,}
         RUN_MATCHED=0
+        # Drive identity is only a contract when the case ASKS for Drive. With
+        # upload_to_drive=false the materialization can never carry a drive_link
+        # or drive_file_id, so demanding them turned a correct CAS-first run
+        # into a FAIL for a promise the payload never made.
+        if [[ "$EXPECT_DRIVE_REQUIRED" != "true" ]]; then
+            RT003_SQL_STATUS=NOT_RUN
+            RT003_SQL_RECORDED=1
+            RT003_SQL_OBSERVED="drive non richiesto (expect.images.drive_required=false): run_images non certificabili su Drive"
+            record RT003-SQL "Catalog Drive identity" NOT_RUN "$RT003_SQL_OBSERVED" "cas-first case"
+            RUN_SQL_LIST=""
+        fi
         if [[ -n "$RUN_SQL_LIST" ]]; then
             RUN_MATCHED=$(sqlite3 -readonly "$CATALOG_DB" "SELECT COUNT(DISTINCT m.content_sha256) FROM entity_image_catalog_materializations m WHERE lower(m.content_sha256) IN (${RUN_SQL_LIST}) AND m.asset_id <> '' AND m.drive_link <> '' AND m.drive_file_id <> '';" 2>/dev/null || printf '0')
             RUN_MATCHED=${RUN_MATCHED:-0}
         fi
-        RT003_SQL_OBSERVED="run_images=$RUN_MATCHED/$RUN_IMAGE_COUNT global_total=$AUDIT_TOTAL link=$AUDIT_LINK file_id=$AUDIT_FILEID no_drive=$AUDIT_NODRIVE"
-        if (( RUN_IMAGE_COUNT == 0 )); then
+        if [[ "$RT003_SQL_STATUS" != "NOT_RUN" ]]; then
+            RT003_SQL_OBSERVED="run_images=$RUN_MATCHED/$RUN_IMAGE_COUNT global_total=$AUDIT_TOTAL link=$AUDIT_LINK file_id=$AUDIT_FILEID no_drive=$AUDIT_NODRIVE"
+        fi
+        if [[ "$EXPECT_DRIVE_REQUIRED" != "true" ]]; then
+            : # verdict already recorded above
+        elif (( RUN_IMAGE_COUNT == 0 )); then
             notrun RT003-SQL "nessuna immagine nel run da certificare"
             record RT003-SQL "Catalog Drive identity" NOT_RUN "$RT003_SQL_OBSERVED" "read-only $CATALOG_DB"
         elif (( RUN_MATCHED == RUN_IMAGE_COUNT )); then
@@ -687,7 +702,7 @@ if command -v sqlite3 >/dev/null 2>&1 && [[ -r "$CATALOG_DB" ]]; then
         fi
     fi
 fi
-if [[ "$RT003_SQL_STATUS" == "NOT_RUN" ]]; then
+if [[ "$RT003_SQL_STATUS" == "NOT_RUN" && "${RT003_SQL_RECORDED:-0}" != "1" ]]; then
     notrun RT003-SQL "$RT003_SQL_OBSERVED"
     record RT003-SQL "Catalog Drive identity" NOT_RUN "$CATALOG_AUDIT" "$RT003_SQL_OBSERVED"
 fi
