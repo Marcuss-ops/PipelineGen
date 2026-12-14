@@ -480,8 +480,9 @@ func TestFilesystemStager_Release_DoubleRelease_ReturnsInvalidToken(t *testing.T
 
 func TestFilesystemStager_Prepare_FetchFails_ReturnsPrepareFailed(t *testing.T) {
 	root := t.TempDir()
+	underlying := context.DeadlineExceeded
 	failingFetch := func(_ context.Context, _ appacq.PrepareRequest, _ string, _ func(FetchResult)) error {
-		return errors.New("fetch closed with error: simulated network failure")
+		return underlying
 	}
 	stager, _ := NewFilesystemStager(Options{StagingRoot: root, Fetch: failingFetch})
 
@@ -491,6 +492,7 @@ func TestFilesystemStager_Prepare_FetchFails_ReturnsPrepareFailed(t *testing.T) 
 	})
 	require.Error(t, err)
 	assert.True(t, errors.Is(err, appacq.ErrAcquisitionPrepareFailed), "Fetch error surfaces as appacq.ErrAcquisitionPrepareFailed")
+	assert.ErrorIs(t, err, context.DeadlineExceeded, "the underlying typed cause remains available to retry policy")
 }
 
 // ── Prepare validation gate (acquire-side Validate) ────────────────

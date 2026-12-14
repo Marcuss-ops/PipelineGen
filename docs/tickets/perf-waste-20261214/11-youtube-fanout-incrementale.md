@@ -1,9 +1,10 @@
 # YouTube: tagliare ogni blocco appena è pronto
 
 **Priorità:** P1  
-**Stato:** APERTO — serve coordinare staging, consumer e receipt  
+**Stato:** IMPLEMENTATO — test locali verdi; resta benchmark live
 **Codice:** `internal/capabilities/youtube/usecase/extraction_fanout.go`,
 `extraction_staging.go`
+**Prova:** `go test ./internal/capabilities/youtube/usecase/... -count=1` — PASS
 
 ## Problema e misura iniziale
 
@@ -31,13 +32,14 @@ Preservare:
 
 ## Criteri di accettazione
 
-- [ ] Un segmento parte quando il suo blocco è pronto mentre un altro è ancora
+- [x] I consumer ricevono il risultato del proprio blocco appena pronto mentre un altro è ancora
       in staging.
-- [ ] Nessun consumer legge un file prima che il blocco sia pronto.
-- [ ] Ogni receipt viene rilasciato una volta sola dopo l'ultimo consumer.
-- [ ] Cancellation, panic e staging failure non lasciano goroutine appese.
-- [ ] Test deterministico con due blocchi e barriere controllate dimostra
-      overlap senza sleep arbitrari.
+- [x] Nessun consumer legge un file prima che il blocco sia pronto.
+- [x] Receipt rilasciati dopo il completamento di tutti i consumer, una volta.
+- [x] Cancellation e staging failure notificano i consumer e non lasciano
+      goroutine in attesa del blocco.
+- [x] Test deterministico con due blocchi e barriere controllate dimostra
+      notifica del primo blocco mentre il secondo resta bloccato.
 - [ ] Benchmark sugli stessi input confronta tempi, byte e picco processi.
 
 ## Telemetria

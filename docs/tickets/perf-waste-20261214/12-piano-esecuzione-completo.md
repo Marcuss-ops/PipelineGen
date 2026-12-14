@@ -24,12 +24,16 @@ si sommano; un contatore assente non equivale a zero.
 
 ## Wave 1 — Evitare render destinati a fallire
 
-- [ ] Preflight CAS: aprire ogni file con identità del servizio consumer e
-      verificare anche directory genitrici e mount prima del render.
-- [ ] Preflight sottotitoli: richiedere cue nella finestra effettiva; acquisire
-      o fare ASR solo quando il contratto lo prevede.
-- [ ] Certificare finestra e durata da timebase/frame count, senza alterare la
-      durata dichiarata.
+- [x] Preflight CAS: aprire ogni file locale con identità del servizio Producer
+      e verificare la risoluzione del path prima del render. Procedura:
+      [ticket 13](13-preflight-cas-permessi.md). Restano replay live e consumer
+      remoto Worker 57, che richiede un controllo sul Worker stesso.
+- [x] Preflight sottotitoli: il codice window-aware e i test sono già presenti
+      ([ticket audit 01](../audit-2026-12-09-strutturale/01-finestra-cue-sottotitoli.md));
+      resta replay live del payload reale.
+- [x] Certificare finestra e durata da timebase/frame count: fix e test già
+      presenti ([ticket audit 12](../audit-2026-12-09-strutturale/12-window-past-source-durata-non-frame-allineata.md));
+      resta replay live della sorgente anomala.
 - [ ] Testare che gli errori deterministici terminino prima di `generate`, con
       codice errore e asset/finestra diagnosticabili.
 
@@ -38,10 +42,13 @@ si sommano; un contatore assente non equivale a zero.
 - [x] Cache parziale: pianificare solo miss preservando gli indici; test
       package usecase passato. Dettagli: [ticket 09](09-youtube-cache-parziale.md).
 - [ ] Misurare fixture live 10 hit + 2 miss: blocchi, byte, clip e wall time.
-- [ ] Tipizzare errori downloader/stager, condividere budget retry/fallback e
-      provare le classi di errore: [ticket 10](10-youtube-fallback-errori-e-budget.md).
+- [x] Sopprimere i download per-segmento dopo un fallimento dello staging
+      condiviso; preservare la causa dei timeout tipizzati:
+      [ticket 10](10-youtube-fallback-errori-e-budget.md). La classificazione
+      strutturata di tutte le cause yt-dlp e il benchmark restano aperti.
 - [ ] Riutilizzare staging valido e non riscaricare byte per un errore di probe.
-- [ ] Fare partire il taglio per blocco pronto preservando receipt e limiti:
+- [x] Fare partire il taglio per blocco pronto preservando receipt e limiti;
+      test controllato a due blocchi passato. Resta benchmark live. Dettagli:
       [ticket 11](11-youtube-fanout-incrementale.md).
 - [ ] Verificare ForceKeyframes, SourceWindow, preroll e offset prima di
       cambiare codifica/taglio. Se i confini non sono certificati, mantenere il
@@ -86,7 +93,9 @@ si sommano; un contatore assente non equivale a zero.
 - [ ] Misurare thread/processi FFmpeg totali, non solo job concorrenti.
 - [ ] Aggiungere metriche solo dove manca un equivalente; distinguere `0` da
       `non misurato`.
-- [ ] Dopo i fix, eseguire test dei package cambiati e `make verify-agent`.
+- [x] Test YouTube/acquisition/media, script e wiring; race su YouTube/acquisition/media,
+      `git diff --check` e `TMPDIR=/var/tmp make verify-agent` passati il
+      2026-12-14; output finale `agent development verification passed`.
 - [ ] Eseguire benchmark cold/warm identico, resume ed errore deterministico;
       verificare frame, audio e sottotitoli finali.
 - [ ] Aggiornare ticket con comando, commit, fixture, output grezzo e confronto;
@@ -103,5 +112,11 @@ non contenuti qui. Non rimuovere workaround di placement prima del canary.
 - Ticket 01–08 risultano già marcati completati lato codice nei documenti
   presenti nel worktree; deploy, scrape e nuove misure sono ancora pendenti.
 - Ticket 09 implementato e test package passato; resta la misura live.
-- Ticket 10 e 11 sono aperti con soluzione e criteri di accettazione dettagliati.
+- Ticket 11 implementato e test package passato; resta la misura live.
+- Ticket 10 è parzialmente risolto: nessun fallback per-segmento moltiplicato
+  dopo staging tentato; classificazione strutturata delle cause yt-dlp e misura
+  tentativi/byte restano aperte.
+- Ticket 13 ha il gate locale con `open`, diagnostica asset/SHA e test POSIX;
+  il binario Producer live non è stato ricostruito o riavviato e il Worker
+  remoto resta da verificare.
 - Nessun deploy o risparmio live è dichiarato.

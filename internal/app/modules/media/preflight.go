@@ -405,6 +405,38 @@ func cueCoverage(cues []detail.TimedCue) string {
 
 var _ scriptgen.ClipPreflighter = (*assetServiceClipProber)(nil)
 
+// CreatorLocalSourcePreflightError reports that a local asset cannot be read
+// by the Producer that will consume it. The asset's location/permissions must
+// be repaired before retrying the same job, so this failure is terminal.
+type CreatorLocalSourcePreflightError struct {
+	ClipID  string
+	AssetID string
+	SHA256  string
+	Path    string
+	Cause   error
+}
+
+func (e *CreatorLocalSourcePreflightError) Error() string {
+	if e == nil {
+		return "creator-local source preflight failed"
+	}
+	return fmt.Sprintf("creator_local_source_unreadable: clip=%q asset=%q sha256=%q path=%q consumer=Producer service: %v",
+		e.ClipID, e.AssetID, e.SHA256, e.Path, e.Cause)
+}
+
+func (e *CreatorLocalSourcePreflightError) Unwrap() error {
+	if e == nil {
+		return nil
+	}
+	return e.Cause
+}
+
+func (*CreatorLocalSourcePreflightError) PreflightCode() string {
+	return "creator_local_source_unreadable"
+}
+
+func (*CreatorLocalSourcePreflightError) IsRetryable() bool { return false }
+
 func (p *assetServiceClipProber) ProbeClip(ctx context.Context, clipID string) error {
 	if p == nil || p.assets == nil {
 		return fmt.Errorf("clip prober not wired — cannot verify clip %q existence", clipID)
@@ -417,7 +449,15 @@ func (p *assetServiceClipProber) ProbeClip(ctx context.Context, clipID string) e
 		return fmt.Errorf("clip %q not found in registry", clipID)
 	}
 	if err := probeLocalLocation(details); err != nil {
-		return fmt.Errorf("clip %q: %w", clipID, err)
+		location := details.LocalLocation()
+		path := ""
+		if location != nil {
+			path = location.URI
+		}
+		return &CreatorLocalSourcePreflightError{
+			ClipID: clipID, AssetID: details.Asset.ID, SHA256: details.Asset.BinarySHA256(),
+			Path: path, Cause: err,
+		}
 	}
 	return nil
 }
@@ -452,12 +492,30 @@ func probeLocalLocation(details *asset.Details) error {
 		// s3://, gs://, https://: not a filesystem path.
 		return nil
 	}
+	// Reject directories and special files before opening: opening a FIFO for
+	// reading could block preflight indefinitely. Then match the consumer's
+	// actual operation and identity: stat alone succeeds for an existing file
+	// even when the Producer cannot open its bytes. The render/materializer runs
+	// under this same service UID, so open catches file permissions and
+	// inaccessible parent directories before expensive generation/render.
 	info, err := os.Stat(path)
 	if err != nil {
-		return fmt.Errorf("creator-local source %q unavailable: %w", path, err)
+		return fmt.Errorf("creator-local source %q not readable by the Producer service: %w", path, err)
 	}
-	if info.IsDir() {
-		return fmt.Errorf("creator-local source %q is a directory, not a file", path)
+	if !info.Mode().IsRegular() {
+		return fmt.Errorf("creator-local source %q is not a regular file", path)
+	}
+	file, err := os.Open(path)
+	if err != nil {
+		return fmt.Errorf("creator-local source %q not readable by the Producer service: %w", path, err)
+	}
+	defer file.Close()
+	info, err = file.Stat()
+	if err != nil {
+		return fmt.Errorf("creator-local source %q cannot be inspected after open: %w", path, err)
+	}
+	if !info.Mode().IsRegular() {
+		return fmt.Errorf("creator-local source %q is no longer a regular file after open", path)
 	}
 	return nil
 }

@@ -332,6 +332,12 @@ func ytdlpStockFetch(ytdlp *downloader.YTDLPDownloader) infacq.FetchFn {
 		}
 		sourceWindow, err := ytdlp.DownloadWithSourceWindow(ctx, dlReq)
 		if err != nil {
+			// Preserve the typed context cause for the acquisition stager and the
+			// extraction retry classifier. yt-dlp's subprocess error alone does
+			// not distinguish a deadline from a permanent source rejection.
+			if ctxErr := ctx.Err(); ctxErr != nil {
+				return fmt.Errorf("yt-dlp source fetch interrupted: %w (downloader: %v)", ctxErr, err)
+			}
 			return err
 		}
 		// yt-dlp writes to OutputPath.%(ext)s; resolve the actual file and

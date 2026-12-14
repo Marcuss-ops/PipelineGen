@@ -19,6 +19,7 @@ package scriptgeneration
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -46,6 +47,10 @@ type VidRushProviderAvailabilityPreflight = scriptrunner.VidRushProviderAvailabi
 // ClipPreflighter verifies a clip ID is reachable (fast probe).
 type ClipPreflighter interface {
 	ProbeClip(ctx context.Context, clipID string) error
+}
+
+type clipPreflightCoder interface {
+	PreflightCode() string
 }
 
 // ClipSubtitleProber verifies that a clip can produce timed subtitles in the
@@ -295,8 +300,13 @@ func probeClipExistence(ctx context.Context, in MediaPreflightInput, collector *
 		}
 		collector.goRun(func() {
 			if err := in.ClipProber.ProbeClip(ctx, id); err != nil {
+				category := "clip"
+				var coded clipPreflightCoder
+				if errors.As(err, &coded) && strings.TrimSpace(coded.PreflightCode()) != "" {
+					category = strings.TrimSpace(coded.PreflightCode())
+				}
 				collector.fail(PreflightFailure{
-					Category: "clip", AssetID: id,
+					Category: category, AssetID: id,
 					Detail: fmt.Sprintf("clip not reachable: %v", err),
 				})
 			}

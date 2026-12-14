@@ -43,11 +43,13 @@ import (
 // the fail-soft contract. Prepare is called from concurrent goroutines, so
 // every access is mutex-guarded.
 type sectionStager struct {
-	mu           sync.Mutex
-	prepares     []acquisition.PrepareRequest
-	released     []string
-	failSections map[string]bool
-	failAll      bool
+	mu             sync.Mutex
+	prepares       []acquisition.PrepareRequest
+	released       []string
+	failSections   map[string]bool
+	prepareStarted chan string
+	prepareGates   map[string]<-chan struct{}
+	failAll        bool
 	// emptyPath makes Prepare succeed with a receipt carrying no local path,
 	// the shape a misbehaving stager would return.
 	emptyPath bool
@@ -61,6 +63,12 @@ func (s *sectionStager) Prepare(_ context.Context, req acquisition.PrepareReques
 	s.mu.Lock()
 	s.prepares = append(s.prepares, req)
 	s.mu.Unlock()
+	if s.prepareStarted != nil {
+		s.prepareStarted <- req.Source.DownloadSection
+	}
+	if gate := s.prepareGates[req.Source.DownloadSection]; gate != nil {
+		<-gate
+	}
 
 	if s.failAll || s.failSections[req.Source.DownloadSection] {
 		return nil, errors.New("cdn refused")
@@ -421,23 +429,97 @@ func TestStageSectionBlocks_StagesOneDownloadPerBlockWithExactOffsets(t *testing
 }
 
 // TestStageSectionBlocks_DropsOnlyTheFailedBlock pins the fail-soft contract:
-// a block the stager refuses must disappear from the result so its segments
-// take the per-segment path, while the blocks that DID stage stay usable.
+// successful blocks remain usable, while a failed attempted block is reported
+// distinctly so fanout fails those windows without starting one download per
+// segment.
 func TestStageSectionBlocks_DropsOnlyTheFailedBlock(t *testing.T) {
 	stager := &sectionStager{failSections: map[string]bool{"*00:10:00-00:10:30": true}}
 	svc := newStagingTestService(stager)
 	segments := []youtubetypes.Segment{segment(0, 20), segment(600, 630)}
-
-	staged := svc.stageSectionBlocks(context.Background(), stagingRequest(), "vid123", sectionBlocksForSegments(segments))
+	outcomes := make(map[int]stagedBlockOutcome, len(segments))
+	var outcomesMu sync.Mutex
+	staged := svc.stageSectionBlocksStreaming(context.Background(), stagingRequest(), "vid123", sectionBlocksForSegments(segments),
+		func(block sectionBlock, outcome stagedBlockOutcome) {
+			outcomesMu.Lock()
+			defer outcomesMu.Unlock()
+			for _, index := range block.SegmentIndexes {
+				outcomes[index] = outcome
+			}
+		})
 	if len(staged) != 1 {
 		t.Fatalf("staged sections = %d, want the surviving block only", len(staged))
 	}
-	sources := segmentSourcesFromStaged(len(segments), staged)
-	if sources[0].Path == "" {
+	if outcomes[0].Section == nil || outcomes[0].Err != nil {
 		t.Fatal("the segment of the surviving block must keep its staged file")
 	}
-	if sources[1].Path != "" || sources[1].OffsetSec != 0 {
-		t.Fatalf("the segment of the failed block must fall back (zero source), got path=%q offset=%v", sources[1].Path, sources[1].OffsetSec)
+	if !outcomes[1].Attempted || outcomes[1].Err == nil || outcomes[1].Section != nil {
+		t.Fatalf("the failed block must report an attempted failure, got %+v", outcomes[1])
+	}
+}
+
+func TestStageSectionBlocksStreaming_NotifiesReadyBlockBeforeSlowSibling(t *testing.T) {
+	slowGate := make(chan struct{})
+	stager := &sectionStager{
+		prepareStarted: make(chan string, 2),
+		prepareGates: map[string]<-chan struct{}{
+			"*00:10:00-00:10:10": slowGate,
+		},
+	}
+	svc := newStagingTestService(stager)
+	blocks := sectionBlocksForSegments([]youtubetypes.Segment{segment(0, 10), segment(600, 610)})
+	if len(blocks) != 2 {
+		t.Fatalf("blocks = %d, want 2", len(blocks))
+	}
+	ready := make(chan int, 2)
+	done := make(chan []stagedSection, 1)
+	go func() {
+		done <- svc.stageSectionBlocksStreaming(context.Background(), stagingRequest(), "vid123", blocks,
+			func(block sectionBlock, outcome stagedBlockOutcome) {
+				if outcome.Section != nil {
+					ready <- int(block.StartSec)
+				} else {
+					ready <- -int(block.StartSec) - 1
+				}
+			})
+	}()
+	<-stager.prepareStarted
+	<-stager.prepareStarted
+	if got := <-ready; got != 0 {
+		t.Fatalf("first ready block starts at %d, want the unblocked block at 0", got)
+	}
+	select {
+	case got := <-ready:
+		t.Fatalf("slow sibling at 600 reported ready before its gate opened: %d", got)
+	default:
+	}
+	close(slowGate)
+	if got := <-ready; got != 600 {
+		t.Fatalf("second ready block starts at %d, want 600", got)
+	}
+	if staged := <-done; len(staged) != 2 {
+		t.Fatalf("staged blocks = %d, want 2", len(staged))
+	}
+}
+
+func TestStageSectionBlocksStreaming_ReportsAttemptedFailureWithoutFallbackPermission(t *testing.T) {
+	stager := &sectionStager{failAll: true}
+	svc := newStagingTestService(stager)
+	blocks := sectionBlocksForSegments([]youtubetypes.Segment{segment(0, 10)})
+	outcomes := make(chan stagedBlockOutcome, 1)
+	staged := svc.stageSectionBlocksStreaming(context.Background(), stagingRequest(), "vid123", blocks,
+		func(_ sectionBlock, outcome stagedBlockOutcome) { outcomes <- outcome })
+	if len(staged) != 0 {
+		t.Fatalf("staged blocks = %d, want none", len(staged))
+	}
+	outcome := <-outcomes
+	if !outcome.Attempted || outcome.Err == nil {
+		t.Fatalf("failed shared prepare outcome = %+v, want attempted failure", outcome)
+	}
+	if sectionStagingRetryable(outcome.Err) {
+		t.Fatal("an untyped permanent staging error must not trigger a job retry")
+	}
+	if !sectionStagingRetryable(context.DeadlineExceeded) {
+		t.Fatal("a typed deadline must remain retryable")
 	}
 }
 

@@ -116,6 +116,13 @@ const (
 	// instead of writing a wrong primary key.
 	// Identity unification (2026-09-17).
 	FailureCodeClipIdentityInvalid FailureCode = "clip_identity_invalid"
+
+	// FailureCodeSectionStagingFailed marks a shared section download that was
+	// attempted and failed. Fanout must not turn one failed shared request into
+	// one new yt-dlp request per covered segment. Only typed timeout/network
+	// causes are retryable at the job boundary; unknown downloader failures are
+	// terminal until the downloader can classify them without parsing text.
+	FailureCodeSectionStagingFailed FailureCode = "section_staging_failed"
 )
 
 // ExtractionError is the typed error the canonical use case returns

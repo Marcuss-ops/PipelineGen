@@ -51,32 +51,74 @@ func (s *ExtractionService) extractFanOut(
 	// contract — the shared ExtractionService must not hold per-request staging
 	// state): the deferred release fires when this Extract() call completes, never
 	// for a sibling request. A block that failed to stage simply leaves its
-	// segments with the zero segmentSource, i.e. the per-segment yt-dlp path.
+	// segments keep a typed failure; they must not fan out N new yt-dlp calls
+	// after one shared block request has already failed. Per-segment download
+	// remains available only when shared staging was not applicable/wired.
 	keepAudio := resolveKeepAudio(req)
 	// A fully cached re-run has every clip binary already on disk/Drive, so
 	// staging the source sections would download a file the fan-out is about
 	// to skip. Check the same authoritative cache the per-segment pipeline
 	// uses before paying the network cost.
 	missingIndexes := make([]int, 0, len(segments))
+	cachedSegments := make([]bool, len(segments))
 	cacheHits := 0
 	for i, seg := range segments {
 		cmd := buildSegmentCommand(req, seg, i, videoID, outDir, driveFolderID, driveFolderPath, subtitleFolderID, keepAudio, batch)
 		if s.processSeg.SegmentCacheHit(ctx, cmd) {
+			cachedSegments[i] = true
 			cacheHits++
 			continue
 		}
 		missingIndexes = append(missingIndexes, i)
 	}
-	var stagedSections []stagedSection
+	blocks := sectionBlocksForSegmentIndexes(segments, missingIndexes)
+	segmentReady := make([]chan stagedBlockOutcome, len(segments))
+	covered := make([]bool, len(segments))
+	for i := range segmentReady {
+		segmentReady[i] = make(chan stagedBlockOutcome, 1)
+	}
+	for _, block := range blocks {
+		for _, index := range block.SegmentIndexes {
+			if index >= 0 && index < len(covered) {
+				covered[index] = true
+			}
+		}
+	}
+	for i := range segmentReady {
+		if cachedSegments[i] || !covered[i] {
+			close(segmentReady[i])
+		}
+	}
+	blockReady := func(block sectionBlock, outcome stagedBlockOutcome) {
+		if section := outcome.Section; section != nil {
+			offset := block.StartSec
+			if section.WholeSource {
+				offset = 0
+			}
+			outcome.Source = segmentSource{Path: section.Path, OffsetSec: offset, Facts: section.Facts}
+		}
+		for _, index := range block.SegmentIndexes {
+			if index < 0 || index >= len(segmentReady) || cachedSegments[index] {
+				continue
+			}
+			segmentReady[index] <- outcome
+			close(segmentReady[index])
+		}
+	}
+	stagingDone := make(chan []stagedSection, 1)
 	if len(missingIndexes) > 0 {
-		blocks := sectionBlocksForSegmentIndexes(segments, missingIndexes)
-		_ = kernobs.MeasureStage(ctx, kernobs.StageYouTubeSectionStaging, func(stageCtx context.Context) error {
-			stagedSections = s.stageSectionBlocks(stageCtx, req, videoID, blocks)
-			return nil
-		})
+		go func() {
+			var staged []stagedSection
+			_, _ = kernobs.MeasureIndependentStageReport(ctx, kernobs.StageYouTubeSectionStaging, func(stageCtx context.Context) error {
+				staged = s.stageSectionBlocksStreaming(stageCtx, req, videoID, blocks, blockReady)
+				return nil
+			})
+			stagingDone <- staged
+		}()
 	} else {
 		s.log.Info("youtube section staging skipped: every segment is already cached",
 			zap.String("video_id", videoID), zap.Int("segments", len(segments)))
+		stagingDone <- nil
 	}
 	if cacheHits > 0 && len(missingIndexes) > 0 {
 		s.log.Info("youtube section staging excludes cached segments",
@@ -84,20 +126,13 @@ func (s *ExtractionService) extractFanOut(
 			zap.Int("cache_hits", cacheHits),
 			zap.Int("segments_to_stage", len(missingIndexes)))
 	}
-	segmentSources := segmentSourcesFromStaged(len(segments), stagedSections)
-	if len(stagedSections) > 0 {
-		if stager := s.processSeg.FullSourceStager(); stager != nil {
-			defer s.releaseStagedSections(ctx, stager, stagedSections)
-		}
-	}
-
 	resp := buildInitialResponse(req, segments, videoID, driveFolderID, driveFolderPath)
 	var (
 		sem     chan struct{}
 		results []youtubetypes.ProcessSegmentResult
 		wg      sync.WaitGroup
 	)
-	_ = kernobs.MeasureStage(ctx, kernobs.StageYouTubeFanout, func(fanoutCtx context.Context) error {
+	_, _ = kernobs.MeasureIndependentStageReport(ctx, kernobs.StageYouTubeFanout, func(fanoutCtx context.Context) error {
 		sem = make(chan struct{}, s.fanOutConcurrency(req))
 		results = make([]youtubetypes.ProcessSegmentResult, len(segments))
 		// Progress counter for the segments this fan-out actually finishes
@@ -124,16 +159,26 @@ func (s *ExtractionService) extractFanOut(
 							zap.Any("recover", r))
 					}
 				}()
+				outcome := <-segmentReady[i]
+				if outcome.Err != nil && (outcome.Attempted || errors.Is(outcome.Err, context.Canceled) || errors.Is(outcome.Err, context.DeadlineExceeded)) {
+					err := NewExtractionError(
+						FailureCodeSectionStagingFailed,
+						sectionStagingRetryable(outcome.Err),
+						"shared section stage failed; per-segment download suppressed to avoid multiplying source requests",
+						outcome.Err,
+					)
+					results[i] = failedFanOutResult(youtubetypes.ProcessSegmentResult{}, seg, i, driveFolderID, driveFolderPath, err)
+					return
+				}
 				sem <- struct{}{}
 				defer func() { <-sem }()
 				cmd := buildSegmentCommand(req, seg, i, videoID, outDir, driveFolderID, driveFolderPath, subtitleFolderID, keepAudio, batch)
 				// Both fields come from the SAME staged block, so the seek the pipeline
 				// performs (segment start - block start) always refers to the file it
 				// was cut from. Facts were probed once per block, never per segment.
-				src := segmentSources[i]
-				cmd.PreDownloadedPath = src.Path
-				cmd.PreDownloadedOffsetSec = src.OffsetSec
-				cmd.SourceFacts = src.Facts
+				cmd.PreDownloadedPath = outcome.Source.Path
+				cmd.PreDownloadedOffsetSec = outcome.Source.OffsetSec
+				cmd.SourceFacts = outcome.Source.Facts
 				res, execErr := s.processSeg.Execute(fanoutCtx, cmd)
 				if execErr != nil {
 					res = failedFanOutResult(res, seg, i, driveFolderID, driveFolderPath, execErr)
@@ -144,6 +189,12 @@ func (s *ExtractionService) extractFanOut(
 		wg.Wait()
 		return nil
 	})
+	stagedSections := <-stagingDone
+	if len(stagedSections) > 0 {
+		if stager := s.processSeg.FullSourceStager(); stager != nil {
+			s.releaseStagedSections(ctx, stager, stagedSections)
+		}
+	}
 	// Every segment has reached terminal status: only clips that actually
 	// committed reached the collector, so the flush can never schedule work
 	// for an unpersisted asset. The collector detaches from a canceled

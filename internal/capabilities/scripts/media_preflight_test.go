@@ -14,6 +14,15 @@ type probeStub struct {
 	ok map[string]bool
 }
 
+type codedClipProbeError struct{}
+
+func (codedClipProbeError) Error() string         { return "local source cannot be opened" }
+func (codedClipProbeError) PreflightCode() string { return "creator_local_source_unreadable" }
+
+type codedClipProbeStub struct{}
+
+func (codedClipProbeStub) ProbeClip(context.Context, string) error { return codedClipProbeError{} }
+
 type countingProbeStub struct {
 	mu    sync.Mutex
 	calls map[string]int
@@ -78,6 +87,22 @@ func TestRunMediaPreflightDeduplicatedClipFailureRemainsFailClosed(t *testing.T)
 	}
 	if calls := probe.callCounts()["clip-a"]; calls != 1 {
 		t.Fatalf("probe calls for duplicate failing clip = %d, want 1", calls)
+	}
+}
+
+func TestRunMediaPreflightPreservesTypedClipFailureCode(t *testing.T) {
+	result := RunMediaPreflight(context.Background(), MediaPreflightInput{
+		ClipIDs:    []string{"clip-cas"},
+		ClipProber: codedClipProbeStub{},
+	})
+	if len(result.Failures) != 1 {
+		t.Fatalf("preflight failures = %#v, want one clip failure", result.Failures)
+	}
+	if got := result.Failures[0].Category; got != "creator_local_source_unreadable" {
+		t.Fatalf("failure category = %q, want stable preflight code", got)
+	}
+	if got := result.Failures[0].AssetID; got != "clip-cas" {
+		t.Fatalf("failure asset id = %q, want clip-cas", got)
 	}
 }
 

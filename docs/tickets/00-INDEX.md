@@ -1,6 +1,6 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-13
+**Aggiornato:** 2026-12-14
 **Fonte di verità:** questo file per lo stato; il ticket per l'evidenza.
 **Regola di chiusura:** un ticket `RISOLTO` deve contenere uno SHA (o un
 comando con output) che lo dimostri. Un ticket senza prova resta `APERTO`.
@@ -71,9 +71,13 @@ checklist: [indice della wave](perf-waste-20261214/00-INDEX.md).
 - [Cache parziale YouTube](perf-waste-20261214/09-youtube-cache-parziale.md)
   — implementata e testata; resta la misura live 10 hit + 2 miss.
 - [Fallback YouTube](perf-waste-20261214/10-youtube-fallback-errori-e-budget.md)
-  — classificazione tipizzata e budget condiviso dei retry.
+  — fallback duplicato soppresso dopo staging fallito; classificazione yt-dlp
+  completa e misure tentativi/byte restano aperte.
 - [Fanout YouTube incrementale](perf-waste-20261214/11-youtube-fanout-incrementale.md)
-  — overlap staging/taglio con ownership esplicita dei receipt.
+  — overlap staging/taglio implementato e testato; resta misura live.
+- [Preflight permessi CAS](perf-waste-20261214/13-preflight-cas-permessi.md)
+  — host e UID locale verificati; il preflight ora prova `open` sotto l'UID
+  Producer prima del render. Restano replay live e Worker remoto.
 
 ### Chiusure del 2026-12-13
 

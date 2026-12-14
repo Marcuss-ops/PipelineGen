@@ -96,7 +96,7 @@ func (f *FilesystemStager) Prepare(ctx context.Context, req appacq.PrepareReques
 	})
 	if err != nil {
 		_ = os.RemoveAll(partialPath)
-		return nil, appacq.Wrap(appacq.ErrAcquisitionPrepareFailed, fmt.Sprintf("fetch closed with error: %v", err))
+		return nil, fmt.Errorf("%w: fetch closed with error: %w", appacq.ErrAcquisitionPrepareFailed, err)
 	}
 
 	// Verify / compute the SHA256 — `observedSHA` (if set) overrides

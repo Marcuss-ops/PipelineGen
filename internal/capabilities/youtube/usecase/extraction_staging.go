@@ -39,7 +39,9 @@ package usecase
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"net"
 	"sort"
 	"strings"
 	"sync"
@@ -107,6 +109,29 @@ type stagedSection struct {
 	// video, so the offset every consumer uses is derived from this flag and
 	// nowhere else.
 	WholeSource bool
+}
+
+// stagedBlockOutcome distinguishes a block for which shared acquisition was
+// attempted and failed from a block that could not be staged at all (for
+// example, because no stager is configured). Only the latter may use the
+// legacy per-segment downloader: retrying every segment after one shared
+// failure multiplies requests to the same source.
+type stagedBlockOutcome struct {
+	Section   *stagedSection
+	Source    segmentSource
+	Err       error
+	Attempted bool
+}
+
+func sectionStagingRetryable(err error) bool {
+	if err == nil {
+		return false
+	}
+	if errors.Is(err, context.DeadlineExceeded) {
+		return true
+	}
+	var timeout net.Error
+	return errors.As(err, &timeout) && timeout.Timeout()
 }
 
 // segmentSource is the per-segment resolution of stagedSection: the file the
@@ -242,16 +267,38 @@ func sectionDownloadString(start, end float64) string {
 // each, in parallel (bounded by sectionStageConcurrency).
 //
 // Fail-soft by design (godlike/07 honest degradation, not fake availability):
-// a block whose Prepare or probe fails is DROPPED from the result, and the
-// segments it covered then carry no staged source and take the pre-existing
-// per-segment yt-dlp path. A staging failure must never fail the extraction,
-// and it must never be silently reported as "staged".
+// a block whose Prepare fails is reported as an attempted failure, so only
+// its windows fail and the request does not multiply one shared failure into
+// per-segment downloads. If staging is not applicable or wired, the zero
+// outcome preserves the pre-existing per-segment path. A staging failure is
+// never silently reported as "staged".
 //
 // Returns nil when staging is not applicable at all: nil service/request, no
 // blocks, or no stager wired. Nothing is stored on the shared service — the
 // receipts belong to the caller's stack (concurrency contract).
 func (s *ExtractionService) stageSectionBlocks(ctx context.Context, req *youtubetypes.ExtractRequest, videoID string, blocks []sectionBlock) []stagedSection {
+	return s.stageSectionBlocksStreaming(ctx, req, videoID, blocks, nil)
+}
+
+// stageSectionBlocksStreaming reports each block as soon as it succeeds or
+// fails, allowing dependent cuts to begin while other blocks are downloading.
+// Receipts remain returned to and owned by the caller's Extract invocation.
+func (s *ExtractionService) stageSectionBlocksStreaming(
+	ctx context.Context,
+	req *youtubetypes.ExtractRequest,
+	videoID string,
+	blocks []sectionBlock,
+	onReady func(sectionBlock, stagedBlockOutcome),
+) []stagedSection {
+	notify := func(block sectionBlock, outcome stagedBlockOutcome) {
+		if onReady != nil {
+			onReady(block, outcome)
+		}
+	}
 	if s == nil || req == nil || s.processSeg == nil || len(blocks) == 0 {
+		for _, block := range blocks {
+			notify(block, stagedBlockOutcome{})
+		}
 		return nil
 	}
 	stager := s.processSeg.FullSourceStager()
@@ -260,10 +307,16 @@ func (s *ExtractionService) stageSectionBlocks(ctx context.Context, req *youtube
 			s.log.Debug("youtube section staging skipped: SourceStager not wired; segments use per-segment yt-dlp",
 				zap.String("video_id", videoID))
 		}
+		for _, block := range blocks {
+			notify(block, stagedBlockOutcome{})
+		}
 		return nil
 	}
 	url := strings.TrimSpace(req.URL)
 	if url == "" {
+		for _, block := range blocks {
+			notify(block, stagedBlockOutcome{})
+		}
 		return nil
 	}
 
@@ -297,6 +350,7 @@ func (s *ExtractionService) stageSectionBlocks(ctx context.Context, req *youtube
 			select {
 			case sem <- struct{}{}:
 			case <-ctx.Done():
+				notify(block, stagedBlockOutcome{Err: ctx.Err()})
 				return
 			}
 			defer func() { <-sem }()
@@ -330,9 +384,11 @@ func (s *ExtractionService) stageSectionBlocks(ctx context.Context, req *youtube
 						zap.String("section", section),
 						zap.Error(err))
 				}
+				notify(block, stagedBlockOutcome{Err: err, Attempted: true})
 				return
 			}
 			if prepareCtx == nil || prepareCtx.LocalPath == "" {
+				notify(block, stagedBlockOutcome{Err: errors.New("source stager returned no local path"), Attempted: true})
 				return
 			}
 			var facts *mediaexec.MediaFacts
@@ -349,13 +405,15 @@ func (s *ExtractionService) stageSectionBlocks(ctx context.Context, req *youtube
 			// The acquisition layer certifies a SourceWindow ONLY when the staged
 			// bytes are the whole source (mirror hit). Without it the file starts at
 			// the block, and consumers must seek block-relative instead.
-			staged[i] = &stagedSection{
+			ready := &stagedSection{
 				Block:        block,
 				Path:         prepareCtx.LocalPath,
 				Facts:        facts,
 				CleanupToken: prepareCtx.CleanupToken,
 				WholeSource:  prepareCtx.SourceWindow != nil,
 			}
+			staged[i] = ready
+			notify(block, stagedBlockOutcome{Section: ready, Attempted: true})
 			if s.log != nil {
 				s.log.Info("youtube section staged",
 					zap.String("video_id", videoID),
