@@ -1,0 +1,851 @@
+{
+ "url": "https://www.youtube.com/watch?v=QKwrrUQyyso",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1BdO0lNlU0zp2AhIGLbihs0OeTt90FHII",
+  "subfolder_name": "20261213-interviste-QKwrrUQyyso",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:20",
+   "end": "00:58",
+   "name": "«Gli occhi servono per vedere le opportunità»",
+   "category": "celebrity_interview",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Briatore dice che molti usano gli occhi solo per non sbattere contro i pali. Lui ha passato 20 anni in Formula 1, 10 negli Stati Uniti e 17 in Inghilterra, prendendo nota di tutto: le opportunità ci sono, bisogna vederle.",
+   "topics": [
+    "Gli occhi servono per vedere le opportunità",
+    "osservare",
+    "opportunità",
+    "nicchie",
+    "mercato",
+    "viaggi",
+    "Formula",
+    "Stati",
+    "Uniti",
+    "Inghilterra",
+    "prendere",
+    "appunti",
+    "vedere",
+    "cose",
+    "altri",
+    "vedono"
+   ],
+   "tags": [
+    "osservare",
+    "opportunità",
+    "nicchie",
+    "mercato",
+    "viaggi",
+    "Formula",
+    "Stati",
+    "Uniti",
+    "Inghilterra",
+    "prendere",
+    "appunti",
+    "vedere",
+    "cose",
+    "altri",
+    "vedono"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "01:24",
+   "end": "02:01",
+   "name": "I motori Renault: capire il mercato due anni prima",
+   "category": "celebrity_interview",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Uscito dalla Benetton, Briatore rilevò l'azienda Renault che faceva motori di Formula 1 mentre Honda e Ford si ritiravano. Due anni dopo forniva cinque team e faceva lui il prezzo, perché era l'unico fornitore.",
+   "topics": [
+    "I motori Renault: capire il mercato due anni prima",
+    "motori",
+    "Formula",
+    "Renault",
+    "Honda",
+    "Ford",
+    "fornitura",
+    "cinque",
+    "team",
+    "Williams",
+    "BAR",
+    "Benetton",
+    "prezzo",
+    "unico",
+    "fornitore",
+    "intuizione",
+    "mercato"
+   ],
+   "tags": [
+    "motori",
+    "Formula",
+    "Renault",
+    "Honda",
+    "Ford",
+    "fornitura",
+    "cinque",
+    "team",
+    "Williams",
+    "BAR",
+    "Benetton",
+    "prezzo",
+    "unico",
+    "fornitore",
+    "intuizione",
+    "mercato"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "03:00",
+   "end": "03:37",
+   "name": "La bottiglia da 1000 euro: vendere cari perché crei valore",
+   "category": "celebrity_interview",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "La stessa bottiglia di champagne al Billionaire costa 1000 euro, a 300 metri 600. Briatore dice di venderne sei volte tanto rispetto al concorrente, perché il prezzo alto accompagna un servizio in più.",
+   "topics": [
+    "La bottiglia da 1000 euro: vendere cari perché crei valore",
+    "champagne",
+    "Billionaire",
+    "prezzo",
+    "valore",
+    "aggiunto",
+    "servizio",
+    "concorrenza",
+    "sconto",
+    "posizionamento",
+    "lusso",
+    "sei",
+    "volte",
+    "fatturato"
+   ],
+   "tags": [
+    "champagne",
+    "Billionaire",
+    "prezzo",
+    "valore",
+    "aggiunto",
+    "servizio",
+    "concorrenza",
+    "sconto",
+    "posizionamento",
+    "lusso",
+    "sei",
+    "volte",
+    "fatturato"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "05:45",
+   "end": "06:25",
+   "name": "«Il successo non sono i soldi»: è dare lavoro",
+   "category": "celebrity_interview",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Per Briatore il successo non è il denaro ma la riconoscenza del lavoro: vedere gente che può comprarsi casa e pagare i mutui grazie alle sue idee. Il denaro è un risultato, non il premio.",
+   "topics": [
+    "Il successo non sono i soldi»: è dare lavoro",
+    "successo",
+    "soldi",
+    "posti",
+    "lavoro",
+    "dignità",
+    "stipendio",
+    "idee",
+    "tenacia",
+    "riconoscenza",
+    "imprenditore",
+    "dipendenti"
+   ],
+   "tags": [
+    "successo",
+    "soldi",
+    "posti",
+    "lavoro",
+    "dignità",
+    "stipendio",
+    "idee",
+    "tenacia",
+    "riconoscenza",
+    "imprenditore",
+    "dipendenti"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "06:25",
+   "end": "07:06",
+   "name": "Quarantacinquemila persone al Natale delle aziende",
+   "category": "celebrity_interview",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Briatore racconta il Natale nelle aziende, quando arrivano le famiglie dei dipendenti. Dice che chi si impegna nel lavoro non deve avere il problema di pagare il mutuo o la scuola dei figli.",
+   "topics": [
+    "Quarantacinquemila persone al Natale delle aziende",
+    "Natale",
+    "aziende",
+    "famiglie",
+    "dipendenti",
+    "quarantacinquemila",
+    "persone",
+    "mutuo",
+    "rata",
+    "lavoro",
+    "problemi",
+    "concreti",
+    "imprenditore",
+    "responsabilità"
+   ],
+   "tags": [
+    "Natale",
+    "aziende",
+    "famiglie",
+    "dipendenti",
+    "quarantacinquemila",
+    "persone",
+    "mutuo",
+    "rata",
+    "lavoro",
+    "problemi",
+    "concreti",
+    "imprenditore",
+    "responsabilità"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "08:15",
+   "end": "08:54",
+   "name": "La comparsa nel film di Tognazzi: «voglio stare davanti»",
+   "category": "celebrity_interview",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Da ragazzo vide girare un film con Tognazzi nel suo paese e capì che le comparse erano l'ultimo gradino. Decise che nella vita voleva stare davanti, non dietro: è la radice della sua ambizione.",
+   "topics": [
+    "La comparsa nel film di Tognazzi: «voglio stare davanti",
+    "comparse",
+    "film",
+    "Tognazzi",
+    "paese",
+    "Cuneo",
+    "set",
+    "cinematografico",
+    "protagonista",
+    "ambizione",
+    "fame",
+    "carriera",
+    "geometra"
+   ],
+   "tags": [
+    "comparse",
+    "film",
+    "Tognazzi",
+    "paese",
+    "Cuneo",
+    "set",
+    "cinematografico",
+    "protagonista",
+    "ambizione",
+    "fame",
+    "carriera",
+    "geometra"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "09:49",
+   "end": "10:28",
+   "name": "La rabbia come carburante: «perché non sono nato a New York?»",
+   "category": "celebrity_interview",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Briatore spiega la sua rabbia: essere incazzato con te stesso perché non sei nato a New York o a Milano centro. Quella rabbia, dice, ti dà la forza di lavorare e pensare di più, e va usata.",
+   "topics": [
+    "La rabbia come carburante: «perché non sono nato a New York?",
+    "rabbia",
+    "rivalsa",
+    "provincia",
+    "Cuneo",
+    "Milano",
+    "New",
+    "York",
+    "handicap",
+    "partenza",
+    "forza",
+    "lavoro",
+    "ambizione",
+    "riscatto"
+   ],
+   "tags": [
+    "rabbia",
+    "rivalsa",
+    "provincia",
+    "Cuneo",
+    "Milano",
+    "New",
+    "York",
+    "handicap",
+    "partenza",
+    "forza",
+    "lavoro",
+    "ambizione",
+    "riscatto"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "11:08",
+   "end": "11:46",
+   "name": "Al figlio lascio il minimo: «se è bravo avrà accesso»",
+   "category": "celebrity_interview",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Briatore dice che a suo figlio lascerà il minimo per stare bene: se è bravo avrà accesso a quello che ha costruito, se non lo è meglio che prenda uno stipendio fuori.",
+   "topics": [
+    "Al figlio lascio il minimo: «se è bravo avrà accesso",
+    "figlio",
+    "eredità",
+    "differenza",
+    "età",
+    "anni",
+    "merito",
+    "manager",
+    "figli",
+    "gente",
+    "famosa",
+    "lasciare",
+    "minimo",
+    "stipendio"
+   ],
+   "tags": [
+    "figlio",
+    "eredità",
+    "differenza",
+    "età",
+    "anni",
+    "merito",
+    "manager",
+    "figli",
+    "gente",
+    "famosa",
+    "lasciare",
+    "minimo",
+    "stipendio"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "12:00",
+   "end": "12:38",
+   "name": "Il trattore di Natale al fratello contadino",
+   "category": "celebrity_interview",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Per il matrimonio del fratello contadino Briatore chiamò il presidente della Ford Europa per un trattore. Il mezzo era così grande che non passava per la strada: è rimasto in piazza e la domenica il prete aveva più fedeli.",
+   "topics": [
+    "Il trattore di Natale al fratello contadino",
+    "fratello",
+    "contadino",
+    "regalo",
+    "trattore",
+    "Ford",
+    "piazza",
+    "paese",
+    "prete",
+    "troppo",
+    "grande",
+    "strada",
+    "aneddoto",
+    "famiglia"
+   ],
+   "tags": [
+    "fratello",
+    "contadino",
+    "regalo",
+    "trattore",
+    "Ford",
+    "piazza",
+    "paese",
+    "prete",
+    "troppo",
+    "grande",
+    "strada",
+    "aneddoto",
+    "famiglia"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "16:41",
+   "end": "17:18",
+   "name": "«Dico quello che penso: questa è la vera libertà»",
+   "category": "celebrity_interview",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Briatore dice di non avere niente da nascondere e di dire sempre quello che pensa, anche a costo di far arrabbiare la gente. Per lui poter dire quello che pensi è il vero privilegio.",
+   "topics": [
+    "Dico quello che penso: questa è la vera libertà",
+    "libertà",
+    "parola",
+    "dire",
+    "quello",
+    "pensa",
+    "politici",
+    "collage",
+    "linguaggio",
+    "Europa",
+    "privilegio",
+    "scontri",
+    "Formula"
+   ],
+   "tags": [
+    "libertà",
+    "parola",
+    "dire",
+    "quello",
+    "pensa",
+    "politici",
+    "collage",
+    "linguaggio",
+    "Europa",
+    "privilegio",
+    "scontri",
+    "Formula"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "20:12",
+   "end": "20:52",
+   "name": "Il 50% del Billionaire venduto per entrare in Cina",
+   "category": "celebrity_interview",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Briatore spiega perché ha venduto il 50% del Billionaire a una holding di Singapore: i partner hanno migliaia di ristoranti in India e gli aprono il mercato cinese. L'obiettivo dichiarato è raddoppiare i locali e i posti di lavoro.",
+   "topics": [
+    "Il 50% del Billionaire venduto per entrare in Cina",
+    "Billionaire",
+    "holding",
+    "Singapore",
+    "Cina",
+    "McDonald",
+    "India",
+    "ottomila",
+    "negozi",
+    "brand",
+    "nightlife",
+    "sviluppo",
+    "locale",
+    "utili",
+    "posti",
+    "lavoro"
+   ],
+   "tags": [
+    "Billionaire",
+    "holding",
+    "Singapore",
+    "Cina",
+    "McDonald",
+    "India",
+    "ottomila",
+    "negozi",
+    "brand",
+    "nightlife",
+    "sviluppo",
+    "locale",
+    "utili",
+    "posti",
+    "lavoro"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "00:41",
+   "end": "00:51",
+   "name": "«Gli occhi servono per non sbattere contro i pali»",
+   "category": "celebrity_hook",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "La battuta con cui Briatore spiega perché la maggior parte delle persone non vede le occasioni.",
+   "topics": [
+    "Gli occhi servono per non sbattere contro i pali",
+    "osservare",
+    "opportunità",
+    "occhi",
+    "pali",
+    "metafora",
+    "Briatore"
+   ],
+   "tags": [
+    "osservare",
+    "opportunità",
+    "occhi",
+    "pali",
+    "metafora",
+    "Briatore"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "03:15",
+   "end": "03:28",
+   "name": "1000 euro contro 600 a 300 metri",
+   "category": "celebrity_hook",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "La stessa bottiglia costa il doppio al Billionaire: il motivo è il servizio, non il vino.",
+   "topics": [
+    "1000 euro contro 600 a 300 metri",
+    "champagne",
+    "prezzo",
+    "Billionaire",
+    "concorrente",
+    "valore",
+    "aggiunto"
+   ],
+   "tags": [
+    "champagne",
+    "prezzo",
+    "Billionaire",
+    "concorrente",
+    "valore",
+    "aggiunto"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "10:09",
+   "end": "10:23",
+   "name": "«Perché non sono nato a New York?»",
+   "category": "celebrity_hook",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "La rabbia di partenza: essere nato nel posto sbagliato e usarlo come motore.",
+   "topics": [
+    "Perché non sono nato a New York?",
+    "rabbia",
+    "provincia",
+    "handicap",
+    "rivalsa",
+    "ambizione",
+    "Briatore"
+   ],
+   "tags": [
+    "rabbia",
+    "provincia",
+    "handicap",
+    "rivalsa",
+    "ambizione",
+    "Briatore"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "11:30",
+   "end": "11:44",
+   "name": "«A mio figlio lascio il minimo»",
+   "category": "celebrity_hook",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Briatore sull'eredità: soldi solo se il figlio dimostra di saperli gestire.",
+   "topics": [
+    "A mio figlio lascio il minimo",
+    "figlio",
+    "eredità",
+    "merito",
+    "lasciare",
+    "minimo",
+    "stipendio"
+   ],
+   "tags": [
+    "figlio",
+    "eredità",
+    "merito",
+    "lasciare",
+    "minimo",
+    "stipendio"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "18:36",
+   "end": "18:49",
+   "name": "«Io non mi diverto a lavorare»",
+   "category": "celebrity_hook",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Briatore nega di divertirsi lavorando: si diverte solo con gli amici.",
+   "topics": [
+    "Io non mi diverto a lavorare",
+    "lavoro",
+    "serio",
+    "divertimento",
+    "soddisfazione",
+    "risultato",
+    "imprenditore"
+   ],
+   "tags": [
+    "lavoro",
+    "serio",
+    "divertimento",
+    "soddisfazione",
+    "risultato",
+    "imprenditore"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "02:19",
+   "end": "02:32",
+   "name": "«Il prezzo l'ho fatto io»",
+   "category": "celebrity_micro",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Quando era l'unico fornitore di motori, il prezzo lo decideva lui.",
+   "topics": [
+    "Il prezzo l'ho fatto io",
+    "unico",
+    "fornitore",
+    "prezzo",
+    "motori",
+    "Formula",
+    "mercato"
+   ],
+   "tags": [
+    "unico",
+    "fornitore",
+    "prezzo",
+    "motori",
+    "Formula",
+    "mercato"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "03:57",
+   "end": "04:12",
+   "name": "«Un talento è un talento»",
+   "category": "celebrity_micro",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Briatore distingue talento e campione: il primo ce l'hai, il secondo si costruisce.",
+   "topics": [
+    "Un talento è un talento",
+    "talento",
+    "campione",
+    "piloti",
+    "Schumacher",
+    "Alonso",
+    "gestione"
+   ],
+   "tags": [
+    "talento",
+    "campione",
+    "piloti",
+    "Schumacher",
+    "Alonso",
+    "gestione"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "14:14",
+   "end": "14:28",
+   "name": "«L'unità è fondamentale»",
+   "category": "celebrity_micro",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Per Briatore l'unità con i dipendenti è alla base del successo.",
+   "topics": [
+    "L'unità è fondamentale",
+    "unità",
+    "squadra",
+    "dipendenti",
+    "collaboratori",
+    "successo",
+    "rispetto"
+   ],
+   "tags": [
+    "unità",
+    "squadra",
+    "dipendenti",
+    "collaboratori",
+    "successo",
+    "rispetto"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "16:58",
+   "end": "17:11",
+   "name": "«Io dico quello che penso»",
+   "category": "celebrity_micro",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "Dire quello che pensi, per Briatore, è un privilegio.",
+   "topics": [
+    "Io dico quello che penso",
+    "sincerità",
+    "libertà",
+    "parola",
+    "privilegio",
+    "critiche"
+   ],
+   "tags": [
+    "sincerità",
+    "libertà",
+    "parola",
+    "privilegio",
+    "critiche"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "20:30",
+   "end": "20:43",
+   "name": "«Se non hai partner forti non entri»",
+   "category": "celebrity_micro",
+   "source_title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+   "source_channel": "Roberto Re",
+   "summary": "La ragione della vendita: senza partner locali forti non entri in Cina.",
+   "topics": [
+    "Se non hai partner forti non entri",
+    "partner",
+    "forti",
+    "Cina",
+    "espansione",
+    "business",
+    "nightlife",
+    "mercato"
+   ],
+   "tags": [
+    "partner",
+    "forti",
+    "Cina",
+    "espansione",
+    "business",
+    "nightlife",
+    "mercato"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  }
+ ]
+}

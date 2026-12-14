@@ -1,0 +1,831 @@
+{
+ "url": "https://www.youtube.com/watch?v=JbDKRsQLUFA",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1PcTxyVgtbZXA6yqDkKMx14JsaTQSN3Aq",
+  "subfolder_name": "20261213-interviste-JbDKRsQLUFA",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:33",
+   "name": "«Mi ha colpito la compostezza degli italiani»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi dice che lo ha colpito la compostezza degli italiani durante l'emergenza. Un paese di 60 milioni di persone si è fermato e ha rispettato le regole con disciplina.",
+   "topics": [
+    "Mi ha colpito la compostezza degli italiani",
+    "italiani",
+    "compostezza",
+    "emergenza",
+    "coronavirus",
+    "disciplina",
+    "paese",
+    "fermo",
+    "orgoglio"
+   ],
+   "tags": [
+    "italiani",
+    "compostezza",
+    "emergenza",
+    "coronavirus",
+    "disciplina",
+    "paese",
+    "fermo",
+    "orgoglio"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "00:51",
+   "end": "01:21",
+   "name": "«Gli italiani danno il meglio nei momenti difficili»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi ringrazia medici, infermieri, forze dell'ordine e chi lavora nei supermercati e nelle farmacie. Dice che lavori normali sono diventati atti di coraggio.",
+   "topics": [
+    "Gli italiani danno il meglio nei momenti difficili",
+    "medici",
+    "infermieri",
+    "personale",
+    "sanitario",
+    "forze",
+    "dell'ordine",
+    "supermercati",
+    "farmacie",
+    "coraggio"
+   ],
+   "tags": [
+    "medici",
+    "infermieri",
+    "personale",
+    "sanitario",
+    "forze",
+    "dell'ordine",
+    "supermercati",
+    "farmacie",
+    "coraggio"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "01:39",
+   "end": "02:11",
+   "name": "«Le mascherine dovrebbero essere obbligatorie»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi spiega che le mascherine servono a non contagiare e a non essere contagiati. Dice che dovrebbero essere obbligatorie nei luoghi pubblici, sui mezzi e nei negozi.",
+   "topics": [
+    "Le mascherine dovrebbero essere obbligatorie",
+    "mascherine",
+    "chirurgiche",
+    "obbligo",
+    "luoghi",
+    "pubblici",
+    "trasporti",
+    "esercizi",
+    "commerciali",
+    "contagio"
+   ],
+   "tags": [
+    "mascherine",
+    "chirurgiche",
+    "obbligo",
+    "luoghi",
+    "pubblici",
+    "trasporti",
+    "esercizi",
+    "commerciali",
+    "contagio"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:43",
+   "name": "«Mascherine introvabili e il governo non è intervenuto»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi dice che le mascherine dovrebbero costare zero o quasi, ma in molti comuni sono introvabili. Il governo, secondo lui, non ha saputo attivare le imprese del tessile per produrle.",
+   "topics": [
+    "Mascherine introvabili e il governo non è intervenuto",
+    "mascherine",
+    "costo",
+    "zero",
+    "introvabili",
+    "comuni",
+    "governo",
+    "imprese",
+    "tessile",
+    "produzione",
+    "incentivi"
+   ],
+   "tags": [
+    "mascherine",
+    "costo",
+    "zero",
+    "introvabili",
+    "comuni",
+    "governo",
+    "imprese",
+    "tessile",
+    "produzione",
+    "incentivi"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "02:55",
+   "end": "03:30",
+   "name": "«Chi viveva di lavoro nero è alla fame»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi dice che per una parte degli italiani la crisi è un dramma: chi non ha uno stipendio fisso, chi ha perso il lavoro, chi viveva di lavoro nero è rimasto senza reddito.",
+   "topics": [
+    "Chi viveva di lavoro nero è alla fame",
+    "stipendi",
+    "lavoro",
+    "nero",
+    "disoccupazione",
+    "reddito",
+    "fame",
+    "mezzogiorno",
+    "disagi",
+    "economici"
+   ],
+   "tags": [
+    "stipendi",
+    "lavoro",
+    "nero",
+    "disoccupazione",
+    "reddito",
+    "fame",
+    "mezzogiorno",
+    "disagi",
+    "economici"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "03:30",
+   "end": "04:03",
+   "name": "«Il governo è in ritardo sui ristori»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi dice che il governo ha stanziato una cifra inadeguata e non è chiaro come verrà distribuita. Ricorda la social card del suo governo per i beni di prima necessità.",
+   "topics": [
+    "Il governo è in ritardo sui ristori",
+    "governo",
+    "ristori",
+    "cifra",
+    "inadeguata",
+    "distribuzione",
+    "burocrazia",
+    "social",
+    "card",
+    "prima",
+    "necessità"
+   ],
+   "tags": [
+    "governo",
+    "ristori",
+    "cifra",
+    "inadeguata",
+    "distribuzione",
+    "burocrazia",
+    "social",
+    "card",
+    "prima",
+    "necessità"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "04:33",
+   "end": "05:05",
+   "name": "«Dobbiamo salvare le aziende e le partite IVA»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi dice che bisogna dare soccorso immediato a chi è in difficoltà e salvare le aziende ferme, dagli artigiani ai commercianti, insieme ai lavoratori autonomi rimasti senza reddito.",
+   "topics": [
+    "Dobbiamo salvare le aziende e le partite IVA",
+    "soccorso",
+    "aziende",
+    "artigiani",
+    "commercianti",
+    "lavoratori",
+    "autonomi",
+    "partite",
+    "iva",
+    "sistema",
+    "produttivo"
+   ],
+   "tags": [
+    "soccorso",
+    "aziende",
+    "artigiani",
+    "commercianti",
+    "lavoratori",
+    "autonomi",
+    "partite",
+    "iva",
+    "sistema",
+    "produttivo"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "05:24",
+   "end": "05:56",
+   "name": "«Servono almeno 100 miliardi»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi dice che i 25 miliardi stanziati non bastano e che presenterà un piano da almeno 100 miliardi. Lo Stato deve garantire alle banche i prestiti alle imprese.",
+   "topics": [
+    "Servono almeno 100 miliardi",
+    "100",
+    "miliardi",
+    "risorse",
+    "sanità",
+    "spesa",
+    "sociale",
+    "imprese",
+    "liquidità",
+    "garanzia",
+    "banche",
+    "prestiti"
+   ],
+   "tags": [
+    "100",
+    "miliardi",
+    "risorse",
+    "sanità",
+    "spesa",
+    "sociale",
+    "imprese",
+    "liquidità",
+    "garanzia",
+    "banche",
+    "prestiti"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "06:47",
+   "end": "07:18",
+   "name": "«Non aprire troppo presto»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi dice che nessuno può fare previsioni attendibili. Aprire troppo presto costerebbe più caro, in vite umane e in danni economici: bisogna preparare la riapertura.",
+   "topics": [
+    "Non aprire troppo presto",
+    "riapertura",
+    "epidemia",
+    "vite",
+    "umane",
+    "danni",
+    "economici",
+    "responsabilità",
+    "fabbriche",
+    "cantieri"
+   ],
+   "tags": [
+    "riapertura",
+    "epidemia",
+    "vite",
+    "umane",
+    "danni",
+    "economici",
+    "responsabilità",
+    "fabbriche",
+    "cantieri"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "07:51",
+   "end": "08:23",
+   "name": "«Un grande piano infrastrutture e un piano casa»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi propone un grande piano infrastrutture e un piano casa per rimettere in moto i settori. Chiede di rimuovere gli ostacoli burocratici che bloccano i cantieri.",
+   "topics": [
+    "Un grande piano infrastrutture e un piano casa",
+    "infrastrutture",
+    "Francia",
+    "Spagna",
+    "Germania",
+    "piano",
+    "casa",
+    "burocrazia",
+    "licenze",
+    "autorizzazioni",
+    "cantieri"
+   ],
+   "tags": [
+    "infrastrutture",
+    "Francia",
+    "Spagna",
+    "Germania",
+    "piano",
+    "casa",
+    "burocrazia",
+    "licenze",
+    "autorizzazioni",
+    "cantieri"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "08:38",
+   "end": "09:11",
+   "name": "«Uno shock fiscale: flat tax al 15%»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi propone uno shock fiscale con la flat tax al 15 per cento, uguale per persone, famiglie e imprese, per far tornare in attivo le aziende.",
+   "topics": [
+    "Uno shock fiscale: flat tax al 15%",
+    "flat",
+    "tax",
+    "cento",
+    "persone",
+    "famiglie",
+    "imprese",
+    "shock",
+    "fiscale",
+    "turismo",
+    "moda",
+    "cultura"
+   ],
+   "tags": [
+    "flat",
+    "tax",
+    "cento",
+    "persone",
+    "famiglie",
+    "imprese",
+    "shock",
+    "fiscale",
+    "turismo",
+    "moda",
+    "cultura"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "09:11",
+   "end": "09:42",
+   "name": "«Niente patrimoniale: siamo in guerra»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi risponde a chi parla di patrimoniale con le parole di Mario Draghi: siamo in guerra e in nessuna guerra i paesi finanziano lo sforzo bellico aumentando le tasse.",
+   "topics": [
+    "Niente patrimoniale: siamo in guerra",
+    "patrimoniale",
+    "tasse",
+    "Draghi",
+    "guerra",
+    "sforzo",
+    "bellico",
+    "aumento"
+   ],
+   "tags": [
+    "patrimoniale",
+    "tasse",
+    "Draghi",
+    "guerra",
+    "sforzo",
+    "bellico",
+    "aumento"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "09:57",
+   "end": "10:29",
+   "name": "«L'Europa deve aiutare se stessa»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi ringrazia l'Albania per il gesto verso l'Italia. Dice che l'Europa non deve aiutare solo l'Italia: deve aiutare se stessa, con uno sforzo collettivo e coordinato.",
+   "topics": [
+    "L'Europa deve aiutare se stessa",
+    "Albania",
+    "premier",
+    "albanese",
+    "Tirana",
+    "Europa",
+    "aiuto",
+    "pandemia",
+    "crisi",
+    "sforzo",
+    "collettivo"
+   ],
+   "tags": [
+    "Albania",
+    "premier",
+    "albanese",
+    "Tirana",
+    "Europa",
+    "aiuto",
+    "pandemia",
+    "crisi",
+    "sforzo",
+    "collettivo"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "10:47",
+   "end": "11:20",
+   "name": "«Gli eurobond sono una prova decisiva»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi critica il rifiuto dei paesi del nord Europa sugli eurobond. Per lui l'Europa deve dimostrare di essere una comunità di popoli con interessi e valori comuni.",
+   "topics": [
+    "Gli eurobond sono una prova decisiva",
+    "eurobond",
+    "paesi",
+    "nord",
+    "Europa",
+    "comunità",
+    "popoli",
+    "valori",
+    "civiltà",
+    "occidentale",
+    "solidarietà"
+   ],
+   "tags": [
+    "eurobond",
+    "paesi",
+    "nord",
+    "Europa",
+    "comunità",
+    "popoli",
+    "valori",
+    "civiltà",
+    "occidentale",
+    "solidarietà"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "11:38",
+   "end": "12:11",
+   "name": "«Un abbraccio a chi ha perso una persona cara»",
+   "category": "celebrity_interview",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Berlusconi chiude l'intervista con un saluto affettuoso a chi ha perso il papà, la mamma o una persona cara, e un augurio a tutti gli ammalati.",
+   "topics": [
+    "Un abbraccio a chi ha perso una persona cara",
+    "saluto",
+    "abbraccio",
+    "persone",
+    "care",
+    "ammalati",
+    "ospedali",
+    "auguri",
+    "ringraziamenti"
+   ],
+   "tags": [
+    "saluto",
+    "abbraccio",
+    "persone",
+    "care",
+    "ammalati",
+    "ospedali",
+    "auguri",
+    "ringraziamenti"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "01:39",
+   "end": "01:53",
+   "name": "«Le mascherine dovrebbero essere obbligatorie»",
+   "category": "celebrity_hook",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "La proposta sulle mascherine nei luoghi pubblici.",
+   "topics": [
+    "Le mascherine dovrebbero essere obbligatorie",
+    "mascherine",
+    "obbligo",
+    "luoghi",
+    "pubblici",
+    "contagio"
+   ],
+   "tags": [
+    "mascherine",
+    "obbligo",
+    "luoghi",
+    "pubblici",
+    "contagio"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "03:13",
+   "end": "03:24",
+   "name": "«Si è trovato alla fame, nel senso letterale»",
+   "category": "celebrity_hook",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "La frase sui lavoratori senza reddito.",
+   "topics": [
+    "Si è trovato alla fame, nel senso letterale",
+    "fame",
+    "lavoro",
+    "nero",
+    "reddito",
+    "crisi"
+   ],
+   "tags": [
+    "fame",
+    "lavoro",
+    "nero",
+    "reddito",
+    "crisi"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "08:54",
+   "end": "09:08",
+   "name": "«Uno shock fiscale con la flat tax al 15%»",
+   "category": "celebrity_hook",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "La proposta fiscale.",
+   "topics": [
+    "Uno shock fiscale con la flat tax al 15%",
+    "flat",
+    "tax",
+    "shock",
+    "fiscale",
+    "imprese"
+   ],
+   "tags": [
+    "flat",
+    "tax",
+    "shock",
+    "fiscale",
+    "imprese"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "10:47",
+   "end": "10:58",
+   "name": "«Gli eurobond sono una prova decisiva»",
+   "category": "celebrity_hook",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "La posizione sugli eurobond.",
+   "topics": [
+    "Gli eurobond sono una prova decisiva",
+    "eurobond",
+    "Europa",
+    "nord"
+   ],
+   "tags": [
+    "eurobond",
+    "Europa",
+    "nord"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "00:17",
+   "end": "00:27",
+   "name": "«Gli italiani hanno capito la gravità»",
+   "category": "celebrity_micro",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "La reazione degli italiani alla chiusura.",
+   "topics": [
+    "Gli italiani hanno capito la gravità",
+    "italiani",
+    "gravità",
+    "emergenza",
+    "reazione"
+   ],
+   "tags": [
+    "italiani",
+    "gravità",
+    "emergenza",
+    "reazione"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "06:31",
+   "end": "06:42",
+   "name": "«Nessuno può fare previsioni attendibili»",
+   "category": "celebrity_micro",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "La risposta su quanto durerà l'emergenza.",
+   "topics": [
+    "Nessuno può fare previsioni attendibili",
+    "previsioni",
+    "durata",
+    "emergenza",
+    "impresa",
+    "politica"
+   ],
+   "tags": [
+    "previsioni",
+    "durata",
+    "emergenza",
+    "impresa",
+    "politica"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "09:26",
+   "end": "09:37",
+   "name": "«In nessuna guerra si aumentano le tasse»",
+   "category": "celebrity_micro",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "La citazione di Draghi contro la patrimoniale.",
+   "topics": [
+    "In nessuna guerra si aumentano le tasse",
+    "guerra",
+    "tasse",
+    "Draghi",
+    "patrimoniale"
+   ],
+   "tags": [
+    "guerra",
+    "tasse",
+    "Draghi",
+    "patrimoniale"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "11:56",
+   "end": "12:06",
+   "name": "«Un abbraccio a chi ha perso una persona cara»",
+   "category": "celebrity_micro",
+   "source_title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+   "source_channel": "Radio 105",
+   "summary": "Il saluto finale agli italiani.",
+   "topics": [
+    "Un abbraccio a chi ha perso una persona cara",
+    "abbraccio",
+    "lutto",
+    "ammalati",
+    "auguri"
+   ],
+   "tags": [
+    "abbraccio",
+    "lutto",
+    "ammalati",
+    "auguri"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  }
+ ]
+}

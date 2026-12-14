@@ -1,0 +1,139 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=NiJo48DYxK0",
+ "title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+ "celebrity": "Elisabetta Canalis",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:36",
+   "topic": "«In un uomo guardo prima il collo»",
+   "vector_description": "collo spalle uomo taurino strutturato viso prima cosa",
+   "summary": "Elisabetta dice che in un uomo guarda prima il collo e le spalle. Le piace un uomo strutturato, taurino: non le piacciono i colli troppo sottili."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:36",
+   "end": "01:10",
+   "topic": "«I bravi ragazzi non mi interessano»",
+   "vector_description": "bravi ragazzi stronzi switch trent'anni persona equilibrata indifferenza",
+   "summary": "Elisabetta dice che da giovane pensava di essere condannata a stare con gli stronzi. A 30 anni ha conosciuto una persona equilibrata che l'ha guarita, ma prima confondeva l'indifferenza con l'amore."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:10",
+   "end": "01:42",
+   "topic": "«L'amore più grande è quello che vivo adesso»",
+   "vector_description": "amore più grande relazione nuova completa sudato cambiamenti felice",
+   "summary": "Elisabetta dice che l'amore più grande della sua vita è quello che sta vivendo adesso: una relazione nuova e completa, che si è guadagnata con i cambiamenti della sua vita."
+  },
+  {
+   "clip_id": 4,
+   "start": "01:42",
+   "end": "02:13",
+   "topic": "«Con Bobo ero gelosa e lui mi tradiva»",
+   "vector_description": "Bobo Vieri calzini gelosia tradimento gioventù amore importante",
+   "summary": "Elisabetta racconta del suo amore di gioventù con Bobo Vieri: gli lavava anche i calzini, era gelosissima e lui la tradiva tantissimo."
+  },
+  {
+   "clip_id": 5,
+   "start": "02:13",
+   "end": "02:43",
+   "topic": "«Mi ha inseguito per strada»",
+   "vector_description": "inseguimento strada bar separati litigio oggetti lanciati",
+   "summary": "Elisabetta racconta che lui l'ha inseguita per strada e si sono quasi picchiati in un bar: li hanno separati. Dice di aver tirato oggetti in tutta la sua vita."
+  },
+  {
+   "clip_id": 6,
+   "start": "02:43",
+   "end": "03:16",
+   "topic": "«Con lui ho toccato il fondo»",
+   "vector_description": "dolore toccato il fondo amore distrutto ventuno anni",
+   "summary": "Elisabetta dice di aver provato molto dolore con Bobo e di aver toccato il fondo. Con lui, però, ha capito cos'è l'amore: aveva 21 anni."
+  },
+  {
+   "clip_id": 7,
+   "start": "03:16",
+   "end": "03:48",
+   "topic": "«Non c'era fedeltà e non mi stava vicino»",
+   "vector_description": "fedeltà relazione tormentata vicinanza dinamiche tossiche segnata",
+   "summary": "Elisabetta dice che in quella relazione non c'era molta fedeltà da parte sua e non c'era quando doveva starle vicino. Dice che l'ha segnata molto."
+  },
+  {
+   "clip_id": 8,
+   "start": "03:48",
+   "end": "04:19",
+   "topic": "«Le dinamiche tossiche rovinano quelle dopo»",
+   "vector_description": "dinamiche tossiche non paritarie traumatizzanti relazioni future pagare il conto",
+   "summary": "Elisabetta spiega che le dinamiche tossiche e non paritarie traumatizzano e rovinano i rapporti che vengono dopo. Chi arriva dopo paga il conto di quello che è successo prima."
+  },
+  {
+   "clip_id": 9,
+   "start": "04:19",
+   "end": "04:50",
+   "topic": "«Si è fidanzato subito con Melissa Satta»",
+   "vector_description": "Melissa Satta fidanzato caratteristiche sarda velina donna della vita",
+   "summary": "Elisabetta racconta che lui si è fidanzato subito dopo con Melissa Satta, che aveva caratteristiche che ricordavano lei. Dice di essersi stupita."
+  },
+  {
+   "clip_id": 10,
+   "start": "04:50",
+   "end": "05:05",
+   "topic": "«Venne a pranzo e mi chiese di decidere»",
+   "vector_description": "pranzo madre frequentazione decisione relazione ragazza amico",
+   "summary": "Elisabetta racconta che lui veniva a pranzo come amico, perché era affezionato a sua madre. Un giorno le disse che stava frequentando una ragazza e che se lei voleva stare con lui doveva dirglielo."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:36",
+   "end": "00:47",
+   "topic": "«Sono condannata a stare con gli stronzi»",
+   "vector_description": "bravi ragazzi stronzi condanna",
+   "summary": "La frase che disse anni fa sui suoi rapporti."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:00",
+   "end": "03:11",
+   "topic": "«Con lui ho toccato il fondo»",
+   "vector_description": "toccato il fondo dolore Bobo",
+   "summary": "Il bilancio della storia con Vieri."
+  },
+  {
+   "hook_id": 3,
+   "start": "04:37",
+   "end": "04:49",
+   "topic": "«Venne a pranzo con mia madre»",
+   "vector_description": "pranzo madre decisione relazione",
+   "summary": "Il giorno in cui lui le ha chiesto di scegliere."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:19",
+   "end": "00:33",
+   "topic": "«Mi piace il collo taurino»",
+   "vector_description": "collo taurino uomo strutturato",
+   "summary": "Il dettaglio fisico che guarda per primo."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:58",
+   "end": "02:10",
+   "topic": "«I calzini li ho lavati a tutti»",
+   "vector_description": "calzini lavatrice tutti privilegiato",
+   "summary": "La battuta sui calzini di Vieri."
+  },
+  {
+   "micro_id": 3,
+   "start": "03:32",
+   "end": "03:44",
+   "topic": "«Dinamiche tossiche e non paritarie»",
+   "vector_description": "dinamiche tossiche paritarie relazione",
+   "summary": "Come definisce quella relazione."
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=eSQqa7xVBQc",
+ "title": "*DOMANDE A NASTRO* A FEDEZ!",
+ "celebrity": "Fedez / Chiara Ferragni",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:43",
+   "end": "02:19",
+   "topic": "«Sto lottando per vedere i miei figli»",
+   "vector_description": "figli affido impegni lavorativi tre volte a settimana genitorialità conflitto famiglia Fedez",
+   "summary": "Alla domanda su quanto vede i figli, Fedez risponde che dipende dal lavoro ma che cerca di vederli almeno tre volte a settimana. Poi ammette che è un argomento complicato: «sto lottando per vederli il più possibile»."
+  },
+  {
+   "clip_id": 2,
+   "start": "05:13",
+   "end": "05:35",
+   "topic": "Tre Ferrari e due van: la lista delle macchine",
+   "vector_description": "auto Ferrari van collezione Lamborghini venduta patrimonio beni lusso ostentazione",
+   "summary": "Fedez elenca le sue auto: tre Ferrari e due van, più una Lamborghini che ha venduto. Dice che forse venderà anche un van e non ricorda nemmeno i nomi dei modelli."
+  },
+  {
+   "clip_id": 3,
+   "start": "05:37",
+   "end": "06:13",
+   "topic": "«Non ho paura della morte, ed è un problema»",
+   "vector_description": "paura della morte accettazione malattia mortalità psicologia tumore ospedale elaborazione",
+   "summary": "Fedez dice che oggi non ha paura della morte e che questo, secondo lui, non è sano. Spiega che ci è arrivato perché ha dovuto affrontare l'ipotesi di morire."
+  },
+  {
+   "clip_id": 4,
+   "start": "06:13",
+   "end": "06:51",
+   "topic": "«Mi hanno detto che avevo un tumore al pancreas»",
+   "vector_description": "tumore pancreas prognosi 35 per cento sopravvivenza ottobre sangue trasfusioni morte malattia",
+   "summary": "Racconta il momento in cui i medici gli hanno parlato di un tumore al pancreas con il 35% di probabilità di sopravvivere. A ottobre ha perso metà del sangue del corpo e stava morendo anche per quello."
+  },
+  {
+   "clip_id": 5,
+   "start": "06:51",
+   "end": "07:27",
+   "topic": "«Lascia i videomessaggi ai tuoi figli»: i conti con la morte",
+   "vector_description": "psicologo videomessaggi figli testamento emotivo elaborazione lutto paura morte malattia",
+   "summary": "Il suo psicologo gli ha detto di registrare videomessaggi per i figli nel caso fosse morto. Fedez dice che da lì hai per forza fare i conti con la morte, e che non averne paura non è un vanto."
+  },
+  {
+   "clip_id": 6,
+   "start": "08:04",
+   "end": "08:41",
+   "topic": "«Litigo con tutti»: il prezzo di dire quello che pensa",
+   "vector_description": "conflitti dire la verità industria musicale politically correct ipocrisia saluti rapporti colleghi Fedez",
+   "summary": "Fedez dice di litigare con tutti e di non riuscire a nascondere chi gli sta antipatico. Ammette che non è un pregio, ma nel mondo della musica è più conveniente tacere che dire in faccia quello che pensi."
+  },
+  {
+   "clip_id": 7,
+   "start": "10:04",
+   "end": "10:24",
+   "topic": "Fabrizio Corona: «intelligente, troppo autodistruttivo»",
+   "vector_description": "Fabrizio Corona autodistruzione intelligenza carcere gossip giudizio pubblico",
+   "summary": "Alla domanda su Corona, Fedez risponde con una frase secca: molto intelligente, troppo autodistruttivo per sé stesso. Poi dice di essere d'accordo con quella definizione."
+  },
+  {
+   "clip_id": 8,
+   "start": "13:38",
+   "end": "14:18",
+   "topic": "Lo schiaffo a Diego Nasca: «se toccano i miei figli non perdo il controllo»",
+   "vector_description": "schiaffo Diego Nasca post offensivo moglie figli papà rissa giustificazione controllo provocazione",
+   "summary": "Fedez spiega lo schiaffo a Diego Nasca: un amico aveva scritto un post in cui diceva di andare a letto con sua moglie e che i figli dovevano chiamarlo papà. Nasca ha commentato ridendo e non ha chiesto scusa: da lì è partito lo schiaffo."
+  },
+  {
+   "clip_id": 9,
+   "start": "15:12",
+   "end": "15:51",
+   "topic": "Muschio Selvaggio: «ci ha distrutto quattro anni di lavoro»",
+   "vector_description": "Muschio Selvaggio Luis Sal separazione podcast proprietà marchio lavoro tradimento progetto",
+   "summary": "Fedez dice che la proposta milionaria per il tappo di Muschio Selvaggio ha distrutto il progetto: per lui sono quattro anni di lavoro persi. Aggiunge che domani lui e Marra spiegheranno il futuro del podcast."
+  },
+  {
+   "clip_id": 10,
+   "start": "11:23",
+   "end": "12:01",
+   "topic": "Sanremo 2025: «finalmente libero di fare il cazzo che voglio»",
+   "vector_description": "Sanremo 2025 Amadeus libertà artistica Maneskin vittoria Michelin duetto Festival",
+   "summary": "Fedez racconta cosa significherebbe tornare a Sanremo con l'idea giusta: la libertà di fare quello che vuole. Poi chiarisce che la libertà non dipende da Amadeus, che ne lasciava già molta."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "02:03",
+   "end": "02:15",
+   "topic": "«Sto lottando per vederli»",
+   "vector_description": "figli affido battaglia genitore separazione conflitto",
+   "summary": "Fedez ammette che vedere i figli è una lotta, non una routine."
+  },
+  {
+   "hook_id": 2,
+   "start": "05:55",
+   "end": "06:10",
+   "topic": "«Non ho paura della morte, ed è un problema»",
+   "vector_description": "paura morte accettazione malattia disagio psicologico",
+   "summary": "Fedez dice che la sua mancanza di paura della morte è un sintomo, non un superpotere."
+  },
+  {
+   "hook_id": 3,
+   "start": "06:31",
+   "end": "06:45",
+   "topic": "«Il 35% di probabilità di sopravvivere»",
+   "vector_description": "tumore pancreas prognosi 35 per cento morte diagnosi",
+   "summary": "La frase con cui i medici gli hanno comunicato la diagnosi."
+  },
+  {
+   "hook_id": 4,
+   "start": "13:43",
+   "end": "13:59",
+   "topic": "«Hanno tirato in mezzo i miei figli»",
+   "vector_description": "post offensivo figli moglie provocazione schiaffo Nasca",
+   "summary": "La spiegazione secca dello schiaffo: un post volgare che coinvolgeva i figli."
+  },
+  {
+   "hook_id": 5,
+   "start": "15:47",
+   "end": "16:01",
+   "topic": "«Per me sono quattro anni di lavoro»",
+   "vector_description": "Muschio Selvaggio progetto distrutto quattro anni lavoro podcast",
+   "summary": "Fedez dice che la trattativa su Muschio Selvaggio ha cancellato quattro anni di lavoro."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "03:02",
+   "end": "03:11",
+   "topic": "«La Lamborghini l'ho venduta»",
+   "vector_description": "Lamborghini vendita auto patrimonio scelta",
+   "summary": "Fedez conferma di aver venduto la Lamborghini."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:02",
+   "end": "03:12",
+   "topic": "«Di Conte al Napoli non me ne frega un cazzo»",
+   "vector_description": "calcio Napoli Antonio Conte disinteresse tifo",
+   "summary": "Risposta secca sul calcio: non gli interessa."
+  },
+  {
+   "micro_id": 3,
+   "start": "10:13",
+   "end": "10:24",
+   "topic": "«Troppo autodistruttivo»",
+   "vector_description": "Corona autodistruzione giudizio intelligenza",
+   "summary": "La definizione di Corona in una frase."
+  },
+  {
+   "micro_id": 4,
+   "start": "14:34",
+   "end": "14:46",
+   "topic": "«Non sto dicendo che sia giusto»",
+   "vector_description": "amissione colpa schiaffo giustificazione limiti personali figli",
+   "summary": "Fedez dice che non sostiene di avere ragione: dice solo come reagisce lui."
+  },
+  {
+   "micro_id": 5,
+   "start": "12:01",
+   "end": "12:16",
+   "topic": "«Ho steccato una nota»",
+   "vector_description": "Sanremo giovani steccare nota esibizione passato",
+   "summary": "Ricorda il suo Sanremo Giovani e la nota sbagliata."
+  },
+  {
+   "micro_id": 6,
+   "start": "17:14",
+   "end": "17:24",
+   "topic": "«È la donna della mia vita»",
+   "vector_description": "Annalisa ammirazione estetica dichiarazione leggerezza",
+   "summary": "Fedez scherza su Annalisa: la ammira da quando aveva 15 anni."
+  }
+ ]
+}

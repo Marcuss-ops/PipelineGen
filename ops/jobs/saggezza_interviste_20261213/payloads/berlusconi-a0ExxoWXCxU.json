@@ -1,0 +1,1091 @@
+{
+ "url": "https://www.youtube.com/watch?v=a0ExxoWXCxU",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1PcTxyVgtbZXA6yqDkKMx14JsaTQSN3Aq",
+  "subfolder_name": "20261213-interviste-a0ExxoWXCxU",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:00",
+   "end": "00:39",
+   "name": "«Otto inchieste giudiziarie» sui primi passi",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Berlusconi racconta l'inizio: laureato, cercava un'attività promettente e scelse l'edilizia durante il boom di Milano. Suo padre, direttore generale della Banca Rasini, gli presentò il costruttore Pietro Canali.",
+   "topics": [
+    "Otto inchieste giudiziarie» sui primi passi",
+    "inchieste",
+    "giudiziarie",
+    "primi",
+    "passi",
+    "imprenditore",
+    "laurea",
+    "boom",
+    "edilizio",
+    "Milano",
+    "Banca",
+    "Rasini",
+    "padre",
+    "direttore",
+    "generale",
+    "Pietro",
+    "Canali",
+    "costruttore"
+   ],
+   "tags": [
+    "inchieste",
+    "giudiziarie",
+    "primi",
+    "passi",
+    "imprenditore",
+    "laurea",
+    "boom",
+    "edilizio",
+    "Milano",
+    "Banca",
+    "Rasini",
+    "padre",
+    "direttore",
+    "generale",
+    "Pietro",
+    "Canali",
+    "costruttore"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "01:21",
+   "end": "01:58",
+   "name": "«50 a lei e 50 a me»: la proposta al costruttore",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Berlusconi trovò un terreno con piano urbanistico approvato e verificò i mutui con la Banca Nazionale del Lavoro. Propose a Canali di costruire in proprio e, alla domanda sulla sua quota, rispose: «50 a lei e 50 a me».",
+   "topics": [
+    "50 a lei e 50 a me»: la proposta al costruttore",
+    "terreno",
+    "piano",
+    "urbanistico",
+    "mutui",
+    "Banca",
+    "Nazionale",
+    "Lavoro",
+    "quattro",
+    "case",
+    "società",
+    "proposta",
+    "cinquanta",
+    "cento",
+    "amministratore",
+    "delegato"
+   ],
+   "tags": [
+    "terreno",
+    "piano",
+    "urbanistico",
+    "mutui",
+    "Banca",
+    "Nazionale",
+    "Lavoro",
+    "quattro",
+    "case",
+    "società",
+    "proposta",
+    "cinquanta",
+    "cento",
+    "amministratore",
+    "delegato"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "02:32",
+   "end": "03:09",
+   "name": "«Ti che te set un fiulet»: la risposta in milanese",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Canali gli rispose in milanese che era un ragazzino appena uscito da scuola, con solo le pulci sulla schiena. Poi accettò, perché chiedere il 50% significava avere numeri.",
+   "topics": [
+    "Ti che te set un fiulet»: la risposta in milanese",
+    "dialetto",
+    "milanese",
+    "fié",
+    "pulci",
+    "schiena",
+    "pensione",
+    "padre",
+    "coraggio",
+    "Cantieri",
+    "Riuniti",
+    "Milanesi",
+    "società",
+    "numeri"
+   ],
+   "tags": [
+    "dialetto",
+    "milanese",
+    "fié",
+    "pulci",
+    "schiena",
+    "pensione",
+    "padre",
+    "coraggio",
+    "Cantieri",
+    "Riuniti",
+    "Milanesi",
+    "società",
+    "numeri"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "03:24",
+   "end": "04:05",
+   "name": "La segretaria e i «à telefonato»",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "La prima segretaria era la figlia del portiere dello stabile. Lui le disse di annotare le telefonate su un quaderno e il giorno dopo lo trovò pieno di «à telefonato», con l'accento al posto della h.",
+   "topics": [
+    "La segretaria e i «à telefonato",
+    "segretaria",
+    "figlia",
+    "portiere",
+    "quaderno",
+    "telefonate",
+    "errori",
+    "ortografici",
+    "inizi",
+    "modesti",
+    "ufficio",
+    "Cantieri",
+    "Riuniti",
+    "Milanesi"
+   ],
+   "tags": [
+    "segretaria",
+    "figlia",
+    "portiere",
+    "quaderno",
+    "telefonate",
+    "errori",
+    "ortografici",
+    "inizi",
+    "modesti",
+    "ufficio",
+    "Cantieri",
+    "Riuniti",
+    "Milanesi"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "04:14",
+   "end": "04:49",
+   "name": "Trenta milioni: tutta la liquidazione del padre",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Per il terreno servivano 190 milioni e la caparra era di 30, l'intera liquidazione del padre, che andava in pensione dopo pochi mesi. Berlusconi racconta che il padre si svegliava di notte e che dovettero fermarsi in tre bar per il rogito.",
+   "topics": [
+    "Trenta milioni: tutta la liquidazione del padre",
+    "trenta",
+    "milioni",
+    "lire",
+    "liquidazione",
+    "pensione",
+    "padre",
+    "rogito",
+    "centonovanta",
+    "caparra",
+    "tre",
+    "bar",
+    "pipì",
+    "notti",
+    "insonni",
+    "rischio",
+    "famiglia"
+   ],
+   "tags": [
+    "trenta",
+    "milioni",
+    "lire",
+    "liquidazione",
+    "pensione",
+    "padre",
+    "rogito",
+    "centonovanta",
+    "caparra",
+    "tre",
+    "bar",
+    "pipì",
+    "notti",
+    "insonni",
+    "rischio",
+    "famiglia"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "05:11",
+   "end": "05:49",
+   "name": "Gli appartamenti campione con i mobili e le foto di famiglia",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Berlusconi inventò gli appartamenti campione: arredò i primi piani con mobili in esposizione e le foto di casa sua e delle zie, per far vedere ai clienti come sarebbe stata la casa finita.",
+   "topics": [
+    "Gli appartamenti campione con i mobili e le foto di famiglia",
+    "appartamenti",
+    "campione",
+    "arredamento",
+    "mobilieri",
+    "foto",
+    "famiglia",
+    "zie",
+    "asciugatoi",
+    "vendita",
+    "immobiliare",
+    "secondo",
+    "piano",
+    "impermeabilizzato"
+   ],
+   "tags": [
+    "appartamenti",
+    "campione",
+    "arredamento",
+    "mobilieri",
+    "foto",
+    "famiglia",
+    "zie",
+    "asciugatoi",
+    "vendita",
+    "immobiliare",
+    "secondo",
+    "piano",
+    "impermeabilizzato"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "06:30",
+   "end": "07:06",
+   "name": "Tinteggiatura a torso nudo e «era un mio cugino»",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Mentre tinteggiava l'ufficio vendite a torso nudo arrivò la prima coppia di clienti. Si infilò camicia e cravatta, si presentò come amministratore delegato e poi spiegò che l'uomo col pennello era «un suo cugino».",
+   "topics": [
+    "Tinteggiatura a torso nudo e «era un mio cugino",
+    "ufficio",
+    "vendite",
+    "baracca",
+    "cantiere",
+    "moquette",
+    "stampe",
+    "tinteggiare",
+    "torso",
+    "nudo",
+    "clienti",
+    "cravatta",
+    "cugino",
+    "balbuziente"
+   ],
+   "tags": [
+    "ufficio",
+    "vendite",
+    "baracca",
+    "cantiere",
+    "moquette",
+    "stampe",
+    "tinteggiare",
+    "torso",
+    "nudo",
+    "clienti",
+    "cravatta",
+    "cugino",
+    "balbuziente"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "08:50",
+   "end": "09:28",
+   "name": "Il socio che spaventa il primo cliente",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Mentre il primo cliente stava firmando, il commendator Botta si affacciò e chiese quanti appartamenti sarebbero stati occupati: dieci, dodici? Il cliente si spaventò. «Questo era l'appoggio che mi davano i miei soci».",
+   "topics": [
+    "Il socio che spaventa il primo cliente",
+    "commendator",
+    "Botta",
+    "soci",
+    "costruttori",
+    "Milano",
+    "primo",
+    "cliente",
+    "copia",
+    "commissioni",
+    "finestra",
+    "coraggio",
+    "appartamenti",
+    "occupati"
+   ],
+   "tags": [
+    "commendator",
+    "Botta",
+    "soci",
+    "costruttori",
+    "Milano",
+    "primo",
+    "cliente",
+    "copia",
+    "commissioni",
+    "finestra",
+    "coraggio",
+    "appartamenti",
+    "occupati"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "12:16",
+   "end": "12:54",
+   "name": "Due mesi di lavoro in un mese per i consiglieri",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Per anticipare la visita dei consiglieri di un ente, Berlusconi trasformò il cantiere in una città finita: campo di calcio al posto del cantiere, giardino, fiori e alberi dall'Olanda, portiere in livrea. Dormì due ore per notte.",
+   "topics": [
+    "Due mesi di lavoro in un mese per i consiglieri",
+    "consiglieri",
+    "ente",
+    "pensioni",
+    "visita",
+    "anticipata",
+    "cantiere",
+    "due",
+    "ore",
+    "sonno",
+    "architetti",
+    "amici",
+    "parenti",
+    "portiere",
+    "conte",
+    "fiorentino",
+    "giardino",
+    "fiori",
+    "Olanda",
+    "fontana"
+   ],
+   "tags": [
+    "consiglieri",
+    "ente",
+    "pensioni",
+    "visita",
+    "anticipata",
+    "cantiere",
+    "due",
+    "ore",
+    "sonno",
+    "architetti",
+    "amici",
+    "parenti",
+    "portiere",
+    "conte",
+    "fiorentino",
+    "giardino",
+    "fiori",
+    "Olanda",
+    "fontana"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "13:51",
+   "end": "14:27",
+   "name": "Il «sistema Berlusconi»: 30.000 abitanti in cinque mesi",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Berlusconi racconta di aver applicato in Abruzzo il metodo nato a Milano: tre turni da otto ore, sabato e domenica compresi, per costruire case per 30.000 abitanti in meno di cinque mesi.",
+   "topics": [
+    "Il «sistema Berlusconi»: 30.000 abitanti in cinque mesi",
+    "sistema",
+    "Berlusconi",
+    "tre",
+    "turni",
+    "otto",
+    "ore",
+    "sabato",
+    "domenica",
+    "Abruzzo",
+    "trentamila",
+    "abitanti",
+    "cinque",
+    "mesi",
+    "edificazione",
+    "rapida"
+   ],
+   "tags": [
+    "sistema",
+    "Berlusconi",
+    "tre",
+    "turni",
+    "otto",
+    "ore",
+    "sabato",
+    "domenica",
+    "Abruzzo",
+    "trentamila",
+    "abitanti",
+    "cinque",
+    "mesi",
+    "edificazione",
+    "rapida"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "14:46",
+   "end": "15:20",
+   "name": "La cugina «matta» e i clienti-parenti",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Per far vedere ai consiglieri un mercato attivo, chiamò parenti e amici a visitare gli appartamenti. Una cugina che non aveva avvisato arrivò e baciò tutti: il vicepresidente chiese perché quella clientela sembrava un matrimonio.",
+   "topics": [
+    "La cugina «matta» e i clienti-parenti",
+    "parenti",
+    "amici",
+    "sabato",
+    "visita",
+    "appartamenti",
+    "cugina",
+    "pubblicità",
+    "ingannevole",
+    "clientela",
+    "finta",
+    "tabaccaio",
+    "sigarette",
+    "Astor",
+    "barzelletta"
+   ],
+   "tags": [
+    "parenti",
+    "amici",
+    "sabato",
+    "visita",
+    "appartamenti",
+    "cugina",
+    "pubblicità",
+    "ingannevole",
+    "clientela",
+    "finta",
+    "tabaccaio",
+    "sigarette",
+    "Astor",
+    "barzelletta"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "17:32",
+   "end": "18:09",
+   "name": "Milano 2 e la televisione come servizio per le mamme",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Milano 2 nasce con tre tipi di strade separate, così i bambini possono andare a scuola da soli. La televisione via cavo nacque come servizio per i residenti: le mamme potevano seguire i figli al campo gioco o la messa.",
+   "topics": [
+    "Milano 2 e la televisione come servizio per le mamme",
+    "Milano",
+    "città",
+    "modello",
+    "sviluppo",
+    "orizzontale",
+    "strade",
+    "pedoni",
+    "biciclette",
+    "auto",
+    "bambini",
+    "scuola",
+    "televisione",
+    "via",
+    "cavo",
+    "mamme",
+    "campo",
+    "gioco",
+    "messa"
+   ],
+   "tags": [
+    "Milano",
+    "città",
+    "modello",
+    "sviluppo",
+    "orizzontale",
+    "strade",
+    "pedoni",
+    "biciclette",
+    "auto",
+    "bambini",
+    "scuola",
+    "televisione",
+    "via",
+    "cavo",
+    "mamme",
+    "campo",
+    "gioco",
+    "messa"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "18:56",
+   "end": "19:32",
+   "name": "La RAI come monopolio e il limite della pubblicità",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Berlusconi dice che la RAI era un monopolio usato dalla politica e che la pubblicità, limitata al Carosello, non permetteva alle imprese di crescere. In America c'erano sei spot ogni venti minuti: da lì nacque la sua intuizione.",
+   "topics": [
+    "La RAI come monopolio e il limite della pubblicità",
+    "RAI",
+    "monopolio",
+    "politico",
+    "Carosello",
+    "pubblicità",
+    "imprese",
+    "crescita",
+    "economica",
+    "generale",
+    "pensione",
+    "grandi",
+    "aziende",
+    "spot"
+   ],
+   "tags": [
+    "RAI",
+    "monopolio",
+    "politico",
+    "Carosello",
+    "pubblicità",
+    "imprese",
+    "crescita",
+    "economica",
+    "generale",
+    "pensione",
+    "grandi",
+    "aziende",
+    "spot"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "20:37",
+   "end": "21:16",
+   "name": "Il «master» e la finta diretta per vendere la pubblicità",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Per vendere spot alla Coca-Cola serviva la prova di un ascolto nazionale simultaneo. Berlusconi inventò il «master»: registrava il giovedì e mandava in onda la domenica in tutta Italia, con la scritta «ricordatevi che oggi è domenica».",
+   "topics": [
+    "Il «master» e la finta diretta per vendere la pubblicità",
+    "editori",
+    "falliti",
+    "Rusconi",
+    "Mondadori",
+    "Rizzoli",
+    "master",
+    "finta",
+    "diretta",
+    "Coca-Cola",
+    "verifica",
+    "ascolti",
+    "giovedì",
+    "domenica",
+    "abito",
+    "festa"
+   ],
+   "tags": [
+    "editori",
+    "falliti",
+    "Rusconi",
+    "Mondadori",
+    "Rizzoli",
+    "master",
+    "finta",
+    "diretta",
+    "Coca-Cola",
+    "verifica",
+    "ascolti",
+    "giovedì",
+    "domenica",
+    "abito",
+    "festa"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "22:44",
+   "end": "23:24",
+   "name": "Da 12 a 520 miliardi: la pubblicità decolla",
+   "category": "celebrity_interview",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Con il sistema dei master la raccolta pubblicitaria passò da 12 a 120 e poi a 520 miliardi di lire in tre anni. Il Parlamento votò la diretta per le tv private e gli inserzionisti passarono da una trentina a più di mille.",
+   "topics": [
+    "Da 12 a 520 miliardi: la pubblicità decolla",
+    "pubblicità",
+    "decollo",
+    "dodici",
+    "miliardi",
+    "centoventi",
+    "cinquecentoventi",
+    "Parlamento",
+    "diretta",
+    "private",
+    "inserzionisti",
+    "RAI",
+    "trenta",
+    "Publitalia",
+    "Dell'Utri",
+    "Galliani",
+    "antenne"
+   ],
+   "tags": [
+    "pubblicità",
+    "decollo",
+    "dodici",
+    "miliardi",
+    "centoventi",
+    "cinquecentoventi",
+    "Parlamento",
+    "diretta",
+    "private",
+    "inserzionisti",
+    "RAI",
+    "trenta",
+    "Publitalia",
+    "Dell'Utri",
+    "Galliani",
+    "antenne"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "00:12",
+   "end": "00:25",
+   "name": "«Otto inchieste giudiziarie»",
+   "category": "celebrity_hook",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Il numero di indagini sui suoi inizi, ricordato da Sallusti.",
+   "topics": [
+    "Otto inchieste giudiziarie",
+    "inchieste",
+    "giudiziarie",
+    "primi",
+    "passi",
+    "imprenditore",
+    "leggende",
+    "metropolitane"
+   ],
+   "tags": [
+    "inchieste",
+    "giudiziarie",
+    "primi",
+    "passi",
+    "imprenditore",
+    "leggende",
+    "metropolitane"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "02:18",
+   "end": "02:32",
+   "name": "«50 a lei e 50 a me»",
+   "category": "celebrity_hook",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "La richiesta che nessuno si aspettava da un ragazzo appena laureato.",
+   "topics": [
+    "50 a lei e 50 a me",
+    "proposta",
+    "società",
+    "cinquanta",
+    "cento",
+    "costruttore",
+    "Canali"
+   ],
+   "tags": [
+    "proposta",
+    "società",
+    "cinquanta",
+    "cento",
+    "costruttore",
+    "Canali"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "04:19",
+   "end": "04:28",
+   "name": "«Trenta milioni: la liquidazione di mio padre»",
+   "category": "celebrity_hook",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Il padre rischiò tutta la liquidazione della pensione sul figlio.",
+   "topics": [
+    "Trenta milioni: la liquidazione di mio padre",
+    "liquidazione",
+    "pensione",
+    "padre",
+    "caparra",
+    "terreno",
+    "rischio",
+    "famiglia"
+   ],
+   "tags": [
+    "liquidazione",
+    "pensione",
+    "padre",
+    "caparra",
+    "terreno",
+    "rischio",
+    "famiglia"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "08:57",
+   "end": "09:07",
+   "name": "«Quanti appartamenti avremo? Dieci?»",
+   "category": "celebrity_hook",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Il socio che con una frase fece scappare il primo cliente.",
+   "topics": [
+    "Quanti appartamenti avremo? Dieci?",
+    "socio",
+    "Botta",
+    "primo",
+    "cliente",
+    "spaventato",
+    "appartamenti",
+    "occupati"
+   ],
+   "tags": [
+    "socio",
+    "Botta",
+    "primo",
+    "cliente",
+    "spaventato",
+    "appartamenti",
+    "occupati"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "22:56",
+   "end": "23:08",
+   "name": "«12, poi 120, poi 520 miliardi»",
+   "category": "celebrity_hook",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "La curva della pubblicità che ha finanziato le televisioni commerciali.",
+   "topics": [
+    "12, poi 120, poi 520 miliardi",
+    "raccolta",
+    "pubblicitaria",
+    "crescita",
+    "miliardi",
+    "private"
+   ],
+   "tags": [
+    "raccolta",
+    "pubblicitaria",
+    "crescita",
+    "miliardi",
+    "private"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "02:57",
+   "end": "03:09",
+   "name": "«Solo le pulci sulla schiena»",
+   "category": "celebrity_micro",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "L'insulto affettuoso del costruttore al ragazzo senza sostanza.",
+   "topics": [
+    "Solo le pulci sulla schiena",
+    "milanese",
+    "fié",
+    "pulci",
+    "sostanza",
+    "Canali",
+    "giovane"
+   ],
+   "tags": [
+    "milanese",
+    "fié",
+    "pulci",
+    "sostanza",
+    "Canali",
+    "giovane"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "03:47",
+   "end": "03:59",
+   "name": "«à telefonato»",
+   "category": "celebrity_micro",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "L'aneddoto che misura la modestia degli inizi.",
+   "topics": [
+    "à telefonato",
+    "segretaria",
+    "quaderno",
+    "telefonate",
+    "accento",
+    "ortografia",
+    "inizi"
+   ],
+   "tags": [
+    "segretaria",
+    "quaderno",
+    "telefonate",
+    "accento",
+    "ortografia",
+    "inizi"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "10:05",
+   "end": "10:15",
+   "name": "«Quando a Milano piove c'è il sole»",
+   "category": "celebrity_micro",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Lo slogan inventato per vendere le case di Edilnord.",
+   "topics": [
+    "Quando a Milano piove c'è il sole",
+    "slogan",
+    "pubblicità",
+    "Centro",
+    "Edilnord",
+    "marchio",
+    "volantini"
+   ],
+   "tags": [
+    "slogan",
+    "pubblicità",
+    "Centro",
+    "Edilnord",
+    "marchio",
+    "volantini"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "17:11",
+   "end": "17:20",
+   "name": "«Confessai che avevo chiamato i parenti»",
+   "category": "celebrity_micro",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "Berlusconi ammette la messa in scena della clientela.",
+   "topics": [
+    "Confessai che avevo chiamato i parenti",
+    "confessione",
+    "parenti",
+    "clienti",
+    "finta",
+    "clientela",
+    "visita",
+    "consiglieri"
+   ],
+   "tags": [
+    "confessione",
+    "parenti",
+    "clienti",
+    "finta",
+    "clientela",
+    "visita",
+    "consiglieri"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "23:57",
+   "end": "24:09",
+   "name": "«Andavamo dalle aziende, non dalle agenzie»",
+   "category": "celebrity_micro",
+   "source_title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+   "source_channel": "Raro",
+   "summary": "L'altra invenzione: vendere la pubblicità direttamente alle imprese.",
+   "topics": [
+    "Andavamo dalle aziende, non dalle agenzie",
+    "Publitalia",
+    "agenzie",
+    "pubblicità",
+    "vendita",
+    "diretta",
+    "aziende"
+   ],
+   "tags": [
+    "Publitalia",
+    "agenzie",
+    "pubblicità",
+    "vendita",
+    "diretta",
+    "aziende"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  }
+ ]
+}

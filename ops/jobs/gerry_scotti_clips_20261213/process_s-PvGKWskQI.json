@@ -1,0 +1,21 @@
+{
+  "url": "https://www.youtube.com/watch?v=s-PvGKWskQI",
+  "strategy": "verify",
+  "concurrency": 2,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1VdNvTotwE6QqjzI54IIZSgDWDzXbGHwE",
+    "create_subfolder": false
+  },
+  "copyright": {
+    "zoom_percent": 5,
+    "mirror": true,
+    "old_tv_audio": true
+  },
+  "selection": {
+    "mode": "important",
+    "language": "it",
+    "max_segments": 6
+  }
+}

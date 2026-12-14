@@ -1,0 +1,777 @@
+{
+ "url": "https://www.youtube.com/watch?v=eSQqa7xVBQc",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1RdI5-zd9KDVsGaiKPfKBRwDAVPAqML0q",
+  "subfolder_name": "20261213-interviste-eSQqa7xVBQc",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:43",
+   "end": "02:19",
+   "name": "«Sto lottando per vedere i miei figli»",
+   "category": "celebrity_interview",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Alla domanda su quanto vede i figli, Fedez risponde che dipende dal lavoro ma che cerca di vederli almeno tre volte a settimana. Poi ammette che è un argomento complicato: «sto lottando per vederli il più possibile».",
+   "topics": [
+    "Sto lottando per vedere i miei figli",
+    "figli",
+    "affido",
+    "impegni",
+    "lavorativi",
+    "tre",
+    "volte",
+    "settimana",
+    "genitorialità",
+    "conflitto",
+    "famiglia",
+    "Fedez"
+   ],
+   "tags": [
+    "figli",
+    "affido",
+    "impegni",
+    "lavorativi",
+    "tre",
+    "volte",
+    "settimana",
+    "genitorialità",
+    "conflitto",
+    "famiglia",
+    "Fedez"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "05:13",
+   "end": "05:35",
+   "name": "Tre Ferrari e due van: la lista delle macchine",
+   "category": "celebrity_interview",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Fedez elenca le sue auto: tre Ferrari e due van, più una Lamborghini che ha venduto. Dice che forse venderà anche un van e non ricorda nemmeno i nomi dei modelli.",
+   "topics": [
+    "Tre Ferrari e due van: la lista delle macchine",
+    "auto",
+    "Ferrari",
+    "van",
+    "collezione",
+    "Lamborghini",
+    "venduta",
+    "patrimonio",
+    "beni",
+    "lusso",
+    "ostentazione"
+   ],
+   "tags": [
+    "auto",
+    "Ferrari",
+    "van",
+    "collezione",
+    "Lamborghini",
+    "venduta",
+    "patrimonio",
+    "beni",
+    "lusso",
+    "ostentazione"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "05:37",
+   "end": "06:13",
+   "name": "«Non ho paura della morte, ed è un problema»",
+   "category": "celebrity_interview",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Fedez dice che oggi non ha paura della morte e che questo, secondo lui, non è sano. Spiega che ci è arrivato perché ha dovuto affrontare l'ipotesi di morire.",
+   "topics": [
+    "Non ho paura della morte, ed è un problema",
+    "paura",
+    "morte",
+    "accettazione",
+    "malattia",
+    "mortalità",
+    "psicologia",
+    "tumore",
+    "ospedale",
+    "elaborazione"
+   ],
+   "tags": [
+    "paura",
+    "morte",
+    "accettazione",
+    "malattia",
+    "mortalità",
+    "psicologia",
+    "tumore",
+    "ospedale",
+    "elaborazione"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "06:13",
+   "end": "06:51",
+   "name": "«Mi hanno detto che avevo un tumore al pancreas»",
+   "category": "celebrity_interview",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Racconta il momento in cui i medici gli hanno parlato di un tumore al pancreas con il 35% di probabilità di sopravvivere. A ottobre ha perso metà del sangue del corpo e stava morendo anche per quello.",
+   "topics": [
+    "Mi hanno detto che avevo un tumore al pancreas",
+    "tumore",
+    "pancreas",
+    "prognosi",
+    "cento",
+    "sopravvivenza",
+    "ottobre",
+    "sangue",
+    "trasfusioni",
+    "morte",
+    "malattia"
+   ],
+   "tags": [
+    "tumore",
+    "pancreas",
+    "prognosi",
+    "cento",
+    "sopravvivenza",
+    "ottobre",
+    "sangue",
+    "trasfusioni",
+    "morte",
+    "malattia"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "06:51",
+   "end": "07:27",
+   "name": "«Lascia i videomessaggi ai tuoi figli»: i conti con la morte",
+   "category": "celebrity_interview",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Il suo psicologo gli ha detto di registrare videomessaggi per i figli nel caso fosse morto. Fedez dice che da lì hai per forza fare i conti con la morte, e che non averne paura non è un vanto.",
+   "topics": [
+    "Lascia i videomessaggi ai tuoi figli»: i conti con la morte",
+    "psicologo",
+    "videomessaggi",
+    "figli",
+    "testamento",
+    "emotivo",
+    "elaborazione",
+    "lutto",
+    "paura",
+    "morte",
+    "malattia"
+   ],
+   "tags": [
+    "psicologo",
+    "videomessaggi",
+    "figli",
+    "testamento",
+    "emotivo",
+    "elaborazione",
+    "lutto",
+    "paura",
+    "morte",
+    "malattia"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "08:04",
+   "end": "08:41",
+   "name": "«Litigo con tutti»: il prezzo di dire quello che pensa",
+   "category": "celebrity_interview",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Fedez dice di litigare con tutti e di non riuscire a nascondere chi gli sta antipatico. Ammette che non è un pregio, ma nel mondo della musica è più conveniente tacere che dire in faccia quello che pensi.",
+   "topics": [
+    "Litigo con tutti»: il prezzo di dire quello che pensa",
+    "conflitti",
+    "dire",
+    "verità",
+    "industria",
+    "musicale",
+    "politically",
+    "correct",
+    "ipocrisia",
+    "saluti",
+    "rapporti",
+    "colleghi",
+    "Fedez"
+   ],
+   "tags": [
+    "conflitti",
+    "dire",
+    "verità",
+    "industria",
+    "musicale",
+    "politically",
+    "correct",
+    "ipocrisia",
+    "saluti",
+    "rapporti",
+    "colleghi",
+    "Fedez"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "10:04",
+   "end": "10:24",
+   "name": "Fabrizio Corona: «intelligente, troppo autodistruttivo»",
+   "category": "celebrity_interview",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Alla domanda su Corona, Fedez risponde con una frase secca: molto intelligente, troppo autodistruttivo per sé stesso. Poi dice di essere d'accordo con quella definizione.",
+   "topics": [
+    "Fabrizio Corona: «intelligente, troppo autodistruttivo",
+    "Fabrizio",
+    "Corona",
+    "autodistruzione",
+    "intelligenza",
+    "carcere",
+    "gossip",
+    "giudizio",
+    "pubblico"
+   ],
+   "tags": [
+    "Fabrizio",
+    "Corona",
+    "autodistruzione",
+    "intelligenza",
+    "carcere",
+    "gossip",
+    "giudizio",
+    "pubblico"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "13:38",
+   "end": "14:18",
+   "name": "Lo schiaffo a Diego Nasca: «se toccano i miei figli non perdo il controllo»",
+   "category": "celebrity_interview",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Fedez spiega lo schiaffo a Diego Nasca: un amico aveva scritto un post in cui diceva di andare a letto con sua moglie e che i figli dovevano chiamarlo papà. Nasca ha commentato ridendo e non ha chiesto scusa: da lì è partito lo schiaffo.",
+   "topics": [
+    "Lo schiaffo a Diego Nasca: «se toccano i miei figli non perdo il controllo",
+    "schiaffo",
+    "Diego",
+    "Nasca",
+    "post",
+    "offensivo",
+    "moglie",
+    "figli",
+    "papà",
+    "rissa",
+    "giustificazione",
+    "controllo",
+    "provocazione"
+   ],
+   "tags": [
+    "schiaffo",
+    "Diego",
+    "Nasca",
+    "post",
+    "offensivo",
+    "moglie",
+    "figli",
+    "papà",
+    "rissa",
+    "giustificazione",
+    "controllo",
+    "provocazione"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "15:12",
+   "end": "15:51",
+   "name": "Muschio Selvaggio: «ci ha distrutto quattro anni di lavoro»",
+   "category": "celebrity_interview",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Fedez dice che la proposta milionaria per il tappo di Muschio Selvaggio ha distrutto il progetto: per lui sono quattro anni di lavoro persi. Aggiunge che domani lui e Marra spiegheranno il futuro del podcast.",
+   "topics": [
+    "Muschio Selvaggio: «ci ha distrutto quattro anni di lavoro",
+    "Muschio",
+    "Selvaggio",
+    "Luis",
+    "Sal",
+    "separazione",
+    "podcast",
+    "proprietà",
+    "marchio",
+    "lavoro",
+    "tradimento",
+    "progetto"
+   ],
+   "tags": [
+    "Muschio",
+    "Selvaggio",
+    "Luis",
+    "Sal",
+    "separazione",
+    "podcast",
+    "proprietà",
+    "marchio",
+    "lavoro",
+    "tradimento",
+    "progetto"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "11:23",
+   "end": "12:01",
+   "name": "Sanremo 2025: «finalmente libero di fare il cazzo che voglio»",
+   "category": "celebrity_interview",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Fedez racconta cosa significherebbe tornare a Sanremo con l'idea giusta: la libertà di fare quello che vuole. Poi chiarisce che la libertà non dipende da Amadeus, che ne lasciava già molta.",
+   "topics": [
+    "Sanremo 2025: «finalmente libero di fare il cazzo che voglio",
+    "Sanremo",
+    "2025",
+    "Amadeus",
+    "libertà",
+    "artistica",
+    "Maneskin",
+    "vittoria",
+    "Michelin",
+    "duetto",
+    "Festival"
+   ],
+   "tags": [
+    "Sanremo",
+    "2025",
+    "Amadeus",
+    "libertà",
+    "artistica",
+    "Maneskin",
+    "vittoria",
+    "Michelin",
+    "duetto",
+    "Festival"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "02:03",
+   "end": "02:15",
+   "name": "«Sto lottando per vederli»",
+   "category": "celebrity_hook",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Fedez ammette che vedere i figli è una lotta, non una routine.",
+   "topics": [
+    "Sto lottando per vederli",
+    "figli",
+    "affido",
+    "battaglia",
+    "genitore",
+    "separazione",
+    "conflitto"
+   ],
+   "tags": [
+    "figli",
+    "affido",
+    "battaglia",
+    "genitore",
+    "separazione",
+    "conflitto"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "05:55",
+   "end": "06:10",
+   "name": "«Non ho paura della morte, ed è un problema»",
+   "category": "celebrity_hook",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Fedez dice che la sua mancanza di paura della morte è un sintomo, non un superpotere.",
+   "topics": [
+    "Non ho paura della morte, ed è un problema",
+    "paura",
+    "morte",
+    "accettazione",
+    "malattia",
+    "disagio",
+    "psicologico"
+   ],
+   "tags": [
+    "paura",
+    "morte",
+    "accettazione",
+    "malattia",
+    "disagio",
+    "psicologico"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "06:31",
+   "end": "06:45",
+   "name": "«Il 35% di probabilità di sopravvivere»",
+   "category": "celebrity_hook",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "La frase con cui i medici gli hanno comunicato la diagnosi.",
+   "topics": [
+    "Il 35% di probabilità di sopravvivere",
+    "tumore",
+    "pancreas",
+    "prognosi",
+    "cento",
+    "morte",
+    "diagnosi"
+   ],
+   "tags": [
+    "tumore",
+    "pancreas",
+    "prognosi",
+    "cento",
+    "morte",
+    "diagnosi"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "13:43",
+   "end": "13:59",
+   "name": "«Hanno tirato in mezzo i miei figli»",
+   "category": "celebrity_hook",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "La spiegazione secca dello schiaffo: un post volgare che coinvolgeva i figli.",
+   "topics": [
+    "Hanno tirato in mezzo i miei figli",
+    "post",
+    "offensivo",
+    "figli",
+    "moglie",
+    "provocazione",
+    "schiaffo",
+    "Nasca"
+   ],
+   "tags": [
+    "post",
+    "offensivo",
+    "figli",
+    "moglie",
+    "provocazione",
+    "schiaffo",
+    "Nasca"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "15:47",
+   "end": "16:01",
+   "name": "«Per me sono quattro anni di lavoro»",
+   "category": "celebrity_hook",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Fedez dice che la trattativa su Muschio Selvaggio ha cancellato quattro anni di lavoro.",
+   "topics": [
+    "Per me sono quattro anni di lavoro",
+    "Muschio",
+    "Selvaggio",
+    "progetto",
+    "distrutto",
+    "quattro",
+    "anni",
+    "lavoro",
+    "podcast"
+   ],
+   "tags": [
+    "Muschio",
+    "Selvaggio",
+    "progetto",
+    "distrutto",
+    "quattro",
+    "anni",
+    "lavoro",
+    "podcast"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "03:02",
+   "end": "03:11",
+   "name": "«La Lamborghini l'ho venduta»",
+   "category": "celebrity_micro",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Fedez conferma di aver venduto la Lamborghini.",
+   "topics": [
+    "La Lamborghini l'ho venduta",
+    "Lamborghini",
+    "vendita",
+    "auto",
+    "patrimonio",
+    "scelta"
+   ],
+   "tags": [
+    "Lamborghini",
+    "vendita",
+    "auto",
+    "patrimonio",
+    "scelta"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "03:02",
+   "end": "03:12",
+   "name": "«Di Conte al Napoli non me ne frega un cazzo»",
+   "category": "celebrity_micro",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Risposta secca sul calcio: non gli interessa.",
+   "topics": [
+    "Di Conte al Napoli non me ne frega un cazzo",
+    "calcio",
+    "Napoli",
+    "Antonio",
+    "Conte",
+    "disinteresse",
+    "tifo"
+   ],
+   "tags": [
+    "calcio",
+    "Napoli",
+    "Antonio",
+    "Conte",
+    "disinteresse",
+    "tifo"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "10:13",
+   "end": "10:24",
+   "name": "«Troppo autodistruttivo»",
+   "category": "celebrity_micro",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "La definizione di Corona in una frase.",
+   "topics": [
+    "Troppo autodistruttivo",
+    "Corona",
+    "autodistruzione",
+    "giudizio",
+    "intelligenza"
+   ],
+   "tags": [
+    "Corona",
+    "autodistruzione",
+    "giudizio",
+    "intelligenza"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "14:34",
+   "end": "14:46",
+   "name": "«Non sto dicendo che sia giusto»",
+   "category": "celebrity_micro",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Fedez dice che non sostiene di avere ragione: dice solo come reagisce lui.",
+   "topics": [
+    "Non sto dicendo che sia giusto",
+    "amissione",
+    "colpa",
+    "schiaffo",
+    "giustificazione",
+    "limiti",
+    "personali",
+    "figli"
+   ],
+   "tags": [
+    "amissione",
+    "colpa",
+    "schiaffo",
+    "giustificazione",
+    "limiti",
+    "personali",
+    "figli"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "12:01",
+   "end": "12:16",
+   "name": "«Ho steccato una nota»",
+   "category": "celebrity_micro",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Ricorda il suo Sanremo Giovani e la nota sbagliata.",
+   "topics": [
+    "Ho steccato una nota",
+    "Sanremo",
+    "giovani",
+    "steccare",
+    "nota",
+    "esibizione",
+    "passato"
+   ],
+   "tags": [
+    "Sanremo",
+    "giovani",
+    "steccare",
+    "nota",
+    "esibizione",
+    "passato"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "17:14",
+   "end": "17:24",
+   "name": "«È la donna della mia vita»",
+   "category": "celebrity_micro",
+   "source_title": "*DOMANDE A NASTRO* A FEDEZ!",
+   "source_channel": "FedeZ",
+   "summary": "Fedez scherza su Annalisa: la ammira da quando aveva 15 anni.",
+   "topics": [
+    "È la donna della mia vita",
+    "Annalisa",
+    "ammirazione",
+    "estetica",
+    "dichiarazione",
+    "leggerezza"
+   ],
+   "tags": [
+    "Annalisa",
+    "ammirazione",
+    "estetica",
+    "dichiarazione",
+    "leggerezza"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  }
+ ]
+}

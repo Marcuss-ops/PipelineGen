@@ -1,0 +1,823 @@
+{
+ "url": "https://www.youtube.com/watch?v=_CUbxC34vj4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VdNvTotwE6QqjzI54IIZSgDWDzXbGHwE",
+  "subfolder_name": "20261213-interviste-_CUbxC34vj4",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:06",
+   "end": "02:41",
+   "name": "«Sono arrivato alla radio per mantenermi agli studi»",
+   "category": "celebrity_interview",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Scotti racconta di essere arrivato in una piccola radio dell'interland milanese per pagarsi l'università. Il suo lavoro era rimettere a posto i dischi lasciati in giro dagli altri.",
+   "topics": [
+    "Sono arrivato alla radio per mantenermi agli studi",
+    "radio",
+    "1976",
+    "universitá",
+    "giurisprudenza",
+    "mantenersi",
+    "studi",
+    "archivista",
+    "Milano",
+    "interland",
+    "dischi"
+   ],
+   "tags": [
+    "radio",
+    "1976",
+    "universitá",
+    "giurisprudenza",
+    "mantenersi",
+    "studi",
+    "archivista",
+    "Milano",
+    "interland",
+    "dischi"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "02:41",
+   "end": "03:18",
+   "name": "«Chi sei? Sei quello che fa giurisprudenza?»",
+   "category": "celebrity_interview",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Una mattina chi doveva andare in onda non arrivò e il proprietario della radio lo chiamò. Gli chiese chi fosse e cosa studiasse, poi lo mise davanti al microfono.",
+   "topics": [
+    "Chi sei? Sei quello che fa giurisprudenza?",
+    "proprietario",
+    "radio",
+    "telefonata",
+    "conduttore",
+    "assente",
+    "primi",
+    "passi",
+    "microfono",
+    "paura",
+    "dilettante"
+   ],
+   "tags": [
+    "proprietario",
+    "radio",
+    "telefonata",
+    "conduttore",
+    "assente",
+    "primi",
+    "passi",
+    "microfono",
+    "paura",
+    "dilettante"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "03:18",
+   "end": "03:54",
+   "name": "«Schiaccia il tasto rosso»: la prima volta in onda",
+   "category": "celebrity_interview",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Scotti racconta la sua prima diretta: il proprietario gli disse di schiacciare il tasto rosso e mettere un disco. Partì «Wake up everybody», e da quel momento la radio è stata la sua idea di lavoro.",
+   "topics": [
+    "Schiaccia il tasto rosso»: la prima volta in onda",
+    "primo",
+    "microfono",
+    "tasto",
+    "rosso",
+    "disco",
+    "puntina",
+    "welcome",
+    "wake",
+    "everybody",
+    "Arold",
+    "Melvin",
+    "Blue",
+    "Notes",
+    "esordio"
+   ],
+   "tags": [
+    "primo",
+    "microfono",
+    "tasto",
+    "rosso",
+    "disco",
+    "puntina",
+    "welcome",
+    "wake",
+    "everybody",
+    "Arold",
+    "Melvin",
+    "Blue",
+    "Notes",
+    "esordio"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "04:12",
+   "end": "04:48",
+   "name": "«Dalla Pro Sesto al Real Madrid» della radio",
+   "category": "celebrity_interview",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Scotti ricorda il passaggio a Radio Milano International, la prima radio nata in Italia. Dice di aver fatto nascere suo figlio il 10 marzo, giorno dell'anniversario della radio.",
+   "topics": [
+    "Dalla Pro Sesto al Real Madrid» della radio",
+    "Radio",
+    "Milano",
+    "International",
+    "prima",
+    "italiana",
+    "anniversario",
+    "figlio",
+    "nato",
+    "dieci",
+    "marzo",
+    "riconoscenza",
+    "carriera"
+   ],
+   "tags": [
+    "Radio",
+    "Milano",
+    "International",
+    "prima",
+    "italiana",
+    "anniversario",
+    "figlio",
+    "nato",
+    "dieci",
+    "marzo",
+    "riconoscenza",
+    "carriera"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "06:15",
+   "end": "06:45",
+   "name": "«Ci chiamavamo radio liberi»",
+   "category": "celebrity_interview",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Scotti dice che la sua generazione si chiamava «radio liberi» perché poteva scegliere musica e parole. Per lui i social sono lo sviluppo di quella stessa libertà.",
+   "topics": [
+    "Ci chiamavamo radio liberi",
+    "radio",
+    "libere",
+    "anni",
+    "settanta",
+    "libertá",
+    "musica",
+    "scelta",
+    "conducenti",
+    "social",
+    "paragone",
+    "generazioni"
+   ],
+   "tags": [
+    "radio",
+    "libere",
+    "anni",
+    "settanta",
+    "libertá",
+    "musica",
+    "scelta",
+    "conducenti",
+    "social",
+    "paragone",
+    "generazioni"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "07:04",
+   "end": "07:37",
+   "name": "«La radio ha preso i difetti della televisione»",
+   "category": "celebrity_interview",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Scotti critica la radio di oggi: programmazione rigida, computer che decidono tutto, radio tutte uguali. Dice che ha preso i difetti che prima erano solo della televisione.",
+   "topics": [
+    "La radio ha preso i difetti della televisione",
+    "radio",
+    "omologazione",
+    "programmazione",
+    "rigida",
+    "computer",
+    "playlist",
+    "dischi",
+    "voci",
+    "critica",
+    "editori"
+   ],
+   "tags": [
+    "radio",
+    "omologazione",
+    "programmazione",
+    "rigida",
+    "computer",
+    "playlist",
+    "dischi",
+    "voci",
+    "critica",
+    "editori"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "08:59",
+   "end": "09:31",
+   "name": "«Ai social manca chi dice: non esagerare»",
+   "category": "celebrity_interview",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Scotti dice che i suoi editori gli dicevano quando stava esagerando. Secondo lui ai social manca qualcuno che dica loro quando fermarsi.",
+   "topics": [
+    "Ai social manca chi dice: non esagerare",
+    "social",
+    "creativitá",
+    "imprenditori",
+    "radio",
+    "limiti",
+    "editori",
+    "padri",
+    "Cecchetto",
+    "libertá",
+    "senza",
+    "regole"
+   ],
+   "tags": [
+    "social",
+    "creativitá",
+    "imprenditori",
+    "radio",
+    "limiti",
+    "editori",
+    "padri",
+    "Cecchetto",
+    "libertá",
+    "senza",
+    "regole"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "11:06",
+   "end": "11:40",
+   "name": "«Chi fa radio va pagato di più»",
+   "category": "celebrity_interview",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Davanti al pubblico Scotti chiede ai editori di pagare meglio chi fa radio. Racconta che prima si riconosceva chi era bravo e si faceva di tutto per tenerlo.",
+   "topics": [
+    "Chi fa radio va pagato di più",
+    "stipendi",
+    "radiofonici",
+    "editori",
+    "crisi",
+    "corsa",
+    "ribasso",
+    "talento",
+    "pagare",
+    "conduttori",
+    "giovani"
+   ],
+   "tags": [
+    "stipendi",
+    "radiofonici",
+    "editori",
+    "crisi",
+    "corsa",
+    "ribasso",
+    "talento",
+    "pagare",
+    "conduttori",
+    "giovani"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "12:05",
+   "end": "12:33",
+   "name": "«Cinque anni da deputato: gli anni spesi peggio»",
+   "category": "celebrity_interview",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Scotti dice che i cinque anni da deputato sono stati gli anni spesi peggio della sua vita. Poi torna al suo mestiere: libertà e contratti migliori per chi lavora in radio.",
+   "topics": [
+    "Cinque anni da deputato: gli anni spesi peggio",
+    "Parlamento",
+    "deputato",
+    "politica",
+    "anni",
+    "peggiori",
+    "carriera",
+    "televisione",
+    "radio",
+    "scelta"
+   ],
+   "tags": [
+    "Parlamento",
+    "deputato",
+    "politica",
+    "anni",
+    "peggiori",
+    "carriera",
+    "televisione",
+    "radio",
+    "scelta"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "13:00",
+   "end": "13:36",
+   "name": "«L'unico modo è imparare a perdere»",
+   "category": "celebrity_interview",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Alla domanda su come gestisce le critiche, Scotti risponde che non esiste un modo per imparare a vincere. L'unico modo è imparare a perdere, e non tutti i suoi colleghi ci sono riusciti.",
+   "topics": [
+    "L'unico modo è imparare a perdere",
+    "vincere",
+    "perdere",
+    "ascolti",
+    "auditel",
+    "critiche",
+    "colleghi",
+    "carriera",
+    "umiltá",
+    "consiglio"
+   ],
+   "tags": [
+    "vincere",
+    "perdere",
+    "ascolti",
+    "auditel",
+    "critiche",
+    "colleghi",
+    "carriera",
+    "umiltá",
+    "consiglio"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "14:17",
+   "end": "14:49",
+   "name": "Cosa direbbe al Scotti ventenne",
+   "category": "celebrity_interview",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Scotti direbbe a sé stesso ventenne di divertirsi, studiare e finire il corso da geometra. Dice che la radio è riuscita bene a quella generazione perché avevano tutti un piano B.",
+   "topics": [
+    "Cosa direbbe al Scotti ventenne",
+    "consiglio",
+    "giovane",
+    "carriera",
+    "studi",
+    "geometra",
+    "piano",
+    "divertirsi",
+    "errori",
+    "congiunzioni",
+    "verbi"
+   ],
+   "tags": [
+    "consiglio",
+    "giovane",
+    "carriera",
+    "studi",
+    "geometra",
+    "piano",
+    "divertirsi",
+    "errori",
+    "congiunzioni",
+    "verbi"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "15:55",
+   "end": "16:22",
+   "name": "«La storia della radio è una storia d'amore»",
+   "category": "celebrity_interview",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Scotti chiude dicendo che la storia di tutte le radio è una storia d'amore. I suoi amici di oggi sono le stesse persone con cui faceva radio cinquant'anni fa.",
+   "topics": [
+    "La storia della radio è una storia d'amore",
+    "radio",
+    "storia",
+    "amore",
+    "amicizia",
+    "cinquant",
+    "anni",
+    "colleghi",
+    "pubblico",
+    "chiusura",
+    "discorso"
+   ],
+   "tags": [
+    "radio",
+    "storia",
+    "amore",
+    "amicizia",
+    "cinquant",
+    "anni",
+    "colleghi",
+    "pubblico",
+    "chiusura",
+    "discorso"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "03:18",
+   "end": "03:32",
+   "name": "«Schiaccia il tasto rosso»",
+   "category": "celebrity_hook",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "L'istruzione che ha cambiato la sua vita.",
+   "topics": [
+    "Schiaccia il tasto rosso",
+    "primo",
+    "microfono",
+    "tasto",
+    "rosso",
+    "esordio",
+    "radio"
+   ],
+   "tags": [
+    "primo",
+    "microfono",
+    "tasto",
+    "rosso",
+    "esordio",
+    "radio"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "07:04",
+   "end": "07:18",
+   "name": "«La radio ha preso i difetti della tv»",
+   "category": "celebrity_hook",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "L'accusa diretta al pubblico dei radiofonici.",
+   "topics": [
+    "La radio ha preso i difetti della tv",
+    "radio",
+    "omologazione",
+    "televisione",
+    "difetti",
+    "critica"
+   ],
+   "tags": [
+    "radio",
+    "omologazione",
+    "televisione",
+    "difetti",
+    "critica"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "08:59",
+   "end": "09:13",
+   "name": "«Ai social manca nessuno che dica basta»",
+   "category": "celebrity_hook",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Il paragone tra editori di ieri e piattaforme di oggi.",
+   "topics": [
+    "Ai social manca nessuno che dica basta",
+    "social",
+    "limiti",
+    "esagerare",
+    "confronto",
+    "radio"
+   ],
+   "tags": [
+    "social",
+    "limiti",
+    "esagerare",
+    "confronto",
+    "radio"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "12:05",
+   "end": "12:19",
+   "name": "«Gli anni spesi peggio della mia vita»",
+   "category": "celebrity_hook",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Il giudizio secco sui cinque anni in Parlamento.",
+   "topics": [
+    "Gli anni spesi peggio della mia vita",
+    "deputato",
+    "Parlamento",
+    "politica",
+    "anni",
+    "peggiori"
+   ],
+   "tags": [
+    "deputato",
+    "Parlamento",
+    "politica",
+    "anni",
+    "peggiori"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "13:00",
+   "end": "13:14",
+   "name": "«L'unico modo è imparare a perdere»",
+   "category": "celebrity_hook",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "La regola che usa per gestire critiche e numeri.",
+   "topics": [
+    "L'unico modo è imparare a perdere",
+    "vincere",
+    "perdere",
+    "ascolti",
+    "lezione",
+    "carriera"
+   ],
+   "tags": [
+    "vincere",
+    "perdere",
+    "ascolti",
+    "lezione",
+    "carriera"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "02:29",
+   "end": "02:41",
+   "name": "«I Pink Floyd dentro Mino Reitano»",
+   "category": "celebrity_micro",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Il lavoro di archivista raccontato in una battuta.",
+   "topics": [
+    "I Pink Floyd dentro Mino Reitano",
+    "dischi",
+    "archivio",
+    "copertine",
+    "scambiate",
+    "radio",
+    "magazzino"
+   ],
+   "tags": [
+    "dischi",
+    "archivio",
+    "copertine",
+    "scambiate",
+    "radio",
+    "magazzino"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "06:38",
+   "end": "06:52",
+   "name": "«Liberi di dire le cose che volevamo»",
+   "category": "celebrity_micro",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Il senso del nome «radio libere».",
+   "topics": [
+    "Liberi di dire le cose che volevamo",
+    "radio",
+    "libere",
+    "libertá",
+    "parole",
+    "musica",
+    "scelta"
+   ],
+   "tags": [
+    "radio",
+    "libere",
+    "libertá",
+    "parole",
+    "musica",
+    "scelta"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "11:40",
+   "end": "11:54",
+   "name": "«Non voglio andare in onda? Ne metto un altro»",
+   "category": "celebrity_micro",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "La risposta che riceve chi chiede più soldi.",
+   "topics": [
+    "Non voglio andare in onda? Ne metto un altro",
+    "editori",
+    "ricambio",
+    "conduttori",
+    "corsa",
+    "ribasso",
+    "contratti"
+   ],
+   "tags": [
+    "editori",
+    "ricambio",
+    "conduttori",
+    "corsa",
+    "ribasso",
+    "contratti"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "13:53",
+   "end": "14:05",
+   "name": "«Troppo attaccati ai numeri»",
+   "category": "celebrity_micro",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "Il difetto che la radio ha copiato dalla tv.",
+   "topics": [
+    "Troppo attaccati ai numeri",
+    "numeri",
+    "pubblicitá",
+    "investitori",
+    "qualitá",
+    "radio",
+    "televisione"
+   ],
+   "tags": [
+    "numeri",
+    "pubblicitá",
+    "investitori",
+    "qualitá",
+    "radio",
+    "televisione"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "15:33",
+   "end": "15:45",
+   "name": "«Rubavi? Truffe e vecchietti»",
+   "category": "celebrity_micro",
+   "source_title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+   "source_channel": "Radio Speaker",
+   "summary": "La battuta con il regista storico in platea.",
+   "topics": [
+    "Rubavi? Truffe e vecchietti",
+    "battuta",
+    "giovani",
+    "radio",
+    "anni",
+    "settanta",
+    "scherzo"
+   ],
+   "tags": [
+    "battuta",
+    "giovani",
+    "radio",
+    "anni",
+    "settanta",
+    "scherzo"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  }
+ ]
+}

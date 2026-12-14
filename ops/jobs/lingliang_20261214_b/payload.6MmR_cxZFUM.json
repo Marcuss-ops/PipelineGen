@@ -1,0 +1,120 @@
+{
+  "url": "https://www.youtube.com/watch?v=6MmR_cxZFUM",
+  "segments": [
+    {
+      "start": "00:00:00",
+      "end": "00:00:34",
+      "name": "Veglia a lume di candela alla stazione di Fort Hamilton Parkway",
+      "category": "crime",
+      "source_title": "Jacky Liang's family attends vigil at Brooklyn subway station",
+      "summary": "Centinaia di persone si uniscono alla famiglia di Jacky Liang fuori dalla stazione della metropolitana di Fort Hamilton Parkway a Brooklyn per una veglia in sua memoria.",
+      "topics": [
+        "Veglia a lume di candela alla stazione di Fort Hamilton Parkway"
+      ]
+    },
+    {
+      "start": "00:00:53",
+      "end": "00:01:27",
+      "name": "National Jacky Liang Day e cerimonia sulla banchina",
+      "category": "crime",
+      "source_title": "Jacky Liang's family attends vigil at Brooklyn subway station",
+      "summary": "Nel giorno proclamato National Jacky Liang Day, i familiari arrivati con visti accelerati svolgono un rito tradizionale sulla banchina dove è avvenuta l'aggressione.",
+      "topics": [
+        "National Jacky Liang Day e cerimonia sulla banchina"
+      ]
+    },
+    {
+      "start": "00:01:33",
+      "end": "00:02:06",
+      "name": "La metafora delle bacchette del cugino per invocare unità",
+      "category": "crime",
+      "source_title": "Jacky Liang's family attends vigil at Brooklyn subway station",
+      "summary": "Il cugino di Jacky, ricordando la sua professione di cuoco, usa l'immagine delle bacchette — facili da spezzare da sole ma indistruttibili insieme — per chiedere unità.",
+      "topics": [
+        "La metafora delle bacchette del cugino per invocare unità"
+      ]
+    },
+    {
+      "start": "00:02:53",
+      "end": "00:03:28",
+      "name": "Proposta di legge dell'onorevole Lester Chang per aggravare le pene",
+      "category": "crime",
+      "source_title": "Jacky Liang's family attends vigil at Brooklyn subway station",
+      "summary": "Il deputato statale Lester Chang annuncia di voler intitolare a Jacky Liang una proposta di legge che inasprisce le pene per i crimini violenti commessi sui mezzi pubblici, anche da minorenni.",
+      "topics": [
+        "Proposta di legge dell'onorevole Lester Chang per aggravare le pene"
+      ]
+    },
+    {
+      "start": "00:00:16",
+      "end": "00:00:24",
+      "name": "Hook: Un nuovo piano per inasprire le pene nella metropolitana",
+      "category": "crime",
+      "source_title": "Jacky Liang's family attends vigil at Brooklyn subway station",
+      "summary": "L'annuncio di una proposta legislativa dedicata a Liang per aumentare le condanne per chi aggredisce nei trasporti.",
+      "topics": [
+        "Hook: Un nuovo piano per inasprire le pene nella metropolitana"
+      ]
+    },
+    {
+      "start": "00:01:00",
+      "end": "00:01:11",
+      "name": "Hook: Ci sentiamo invisibili come asiatici in questa comunità",
+      "category": "crime",
+      "source_title": "Jacky Liang's family attends vigil at Brooklyn subway station",
+      "summary": "Lo sfogo emotivo di una partecipante alla veglia sul senso di invisibilità vissuto dalla comunità asiatica.",
+      "topics": [
+        "Hook: Ci sentiamo invisibili come asiatici in questa comunità"
+      ]
+    },
+    {
+      "start": "00:01:40",
+      "end": "00:01:50",
+      "name": "Hook: Una bacchetta si spezza subito, venti insieme non si spezzano",
+      "category": "crime",
+      "source_title": "Jacky Liang's family attends vigil at Brooklyn subway station",
+      "summary": "La metafora delle bacchette pronunciata dal cugino per trasformare il lutto in coesione sociale.",
+      "topics": [
+        "Hook: Una bacchetta si spezza subito, venti insieme non si spezzano"
+      ]
+    },
+    {
+      "start": "00:00:53",
+      "end": "00:01:05",
+      "name": "MicroClip: Piangevo per la rabbia e per sentirci così invisibili",
+      "category": "crime",
+      "source_title": "Jacky Liang's family attends vigil at Brooklyn subway station",
+      "summary": "La testimonianza diretta della frustrazione provata dai manifestanti durante la veglia.",
+      "topics": [
+        "MicroClip: Piangevo per la rabbia e per sentirci così invisibili"
+      ]
+    },
+    {
+      "start": "00:01:40",
+      "end": "00:01:50",
+      "name": "MicroClip: La forza delle bacchette unite",
+      "category": "crime",
+      "source_title": "Jacky Liang's family attends vigil at Brooklyn subway station",
+      "summary": "Il messaggio simbolo della veglia: solo restando uniti si diventa impossibili da spezzare.",
+      "topics": [
+        "MicroClip: La forza delle bacchette unite"
+      ]
+    },
+    {
+      "start": "00:02:37",
+      "end": "00:02:53",
+      "name": "MicroClip: Spero che la prossima tendenza mondiale sia l'empatia",
+      "category": "crime",
+      "source_title": "Jacky Liang's family attends vigil at Brooklyn subway station",
+      "summary": "Il messaggio scritto su uno dei cartelli lasciati al memoriale fuori dalla stazione.",
+      "topics": [
+        "MicroClip: Spero che la prossima tendenza mondiale sia l'empatia"
+      ]
+    }
+  ],
+  "force_keyframes": true,
+  "concurrency": 4,
+  "destination": {
+    "folder_id": "1Sw7tgS5hMwqPo5G6ukwBclHddCQ_-qUR"
+  }
+}

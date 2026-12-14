@@ -1,0 +1,1036 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "sauce-walka-raid-traphouse-life-20261213",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "sauce-walka-raid-traphouse-life-20261213",
+      "project": "sauce_walka_raid_traphouse_life_20261213",
+      "title": "Massive Raid To Sauce Walka TrapHouse! 100+ Arrested and Sentenced to Life!",
+      "language": "en",
+      "model": "gemma4:e4b",
+      "tone": "Calm, factual, direct; no verdict.",
+      "style": "English longform, about 38-42 minutes, chill pace. Open with five consecutive micro-clips without intro narration, each followed by one short comment. The body alternates thirteen short narrated chapters with thirteen full clips that keep their original audio, and no duplicate description after the clip. Close with thirteen reflective passages, one per story clip, at least twelve minutes in total, without a verdict. Thread: raid and sentence. Keep the 2022 raid (200-plus agents, 14 arrests) separate from the 2026 indictment and from the life sentence of Sauce Lean. Attribute every accusation to the complaint, the prosecutors or the commentator who says it; never present it as an established fact. No private details beyond the public record, no minors' names, no invented reconstruction.",
+      "media_mode": "mixed",
+      "source": {
+        "type": "clips",
+        "topic": "The raid on the Sauce Walka base, the sentences around the label and the federal trafficking case that could end in life in prison.",
+        "source_text": "Factual brief. In December 2022 a raid by more than 200 federal and local agents on a Sauce Factory property led to 14 arrests, not 100-plus. A Channel 2 investigation reports that federal and state authorities classify The Sauce Factory (TSF) as a criminal street gang. Sauce Lean, an artist signed to the label, was already sentenced to life, and the video treats that as the precedent for the current charges. In December 2026 federal prosecutors unsealed a sex-trafficking indictment against Sauce Walka, born Albert Walker Mondane, a Houston rapper and the founder of TSF; reporting says the charges carry a minimum of 15 years and a possible life sentence. He was arrested by US Marshals in Wichita Falls after a joint FBI Houston and Texas DPS investigation. The title's 100-plus arrested and sentenced to life mixes the 2022 raid with later sentencings; keep the two apart. Every allegation is attributed to the complaint or the commentator; nothing is proven in court.",
+        "clip_ids": [
+          "yt_js_daQ-3SxY_2956_2970_v1",
+          "yt_4C6p1AY95yg_632_639_v1",
+          "yt_js_daQ-3SxY_1685_1698_v1",
+          "yt_mN1XTeDQgmE_105_120_v1",
+          "yt_4C6p1AY95yg_1490_1507_v1",
+          "yt_js_daQ-3SxY_1170_1230_v1",
+          "yt_4C6p1AY95yg_128_183_v1",
+          "yt_js_daQ-3SxY_877_933_v1",
+          "yt_4C6p1AY95yg_0_50_v1",
+          "yt_4C6p1AY95yg_1515_1537_v1",
+          "yt_4C6p1AY95yg_376_471_v1",
+          "yt_4C6p1AY95yg_545_573_v1",
+          "yt_4C6p1AY95yg_846_895_v1",
+          "yt_js_daQ-3SxY_2601_2658_v1",
+          "yt_4C6p1AY95yg_1104_1158_v1",
+          "yt_4C6p1AY95yg_916_978_v1",
+          "yt_js_daQ-3SxY_1867_1927_v1",
+          "yt_4C6p1AY95yg_300_362_v1"
+        ],
+        "num_clips": 18,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 4580,
+        "min_words": 3664,
+        "segment_words": 160,
+        "concurrency": 3,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "The recorded threat",
+            "clip_ids": [
+              "yt_js_daQ-3SxY_2956_2970_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-01",
+            "kind": "narration",
+            "topic": "The recorded threat",
+            "source_text": "Write a 45-word English comment on the clip just shown. What the clip shows: In a secretly recorded audio the rapper loses control and threatens to have Drake's car shot up. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_js_daQ-3SxY_2956_2970_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "Hurt people hurt people",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_632_639_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 7000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-02",
+            "kind": "narration",
+            "topic": "Hurt people hurt people",
+            "source_text": "Write a 45-word English comment on the clip just shown. What the clip shows: A line from the commentary: hurt people hurt people. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_632_639_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "The Memphis shooting",
+            "clip_ids": [
+              "yt_js_daQ-3SxY_1685_1698_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-03",
+            "kind": "narration",
+            "topic": "The Memphis shooting",
+            "source_text": "Write a 45-word English comment on the clip just shown. What the clip shows: Surveillance cameras record the moment a commando opens fire outside a Memphis hotel in March 2025. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_js_daQ-3SxY_1685_1698_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "The defender's nightmare",
+            "clip_ids": [
+              "yt_mN1XTeDQgmE_105_120_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-04",
+            "kind": "narration",
+            "topic": "The defender's nightmare",
+            "source_text": "Write a 45-word English comment on the clip just shown. What the clip shows: Defence lawyer Bradford Cohen calls jail calls from a federal trafficking defendant every defender's nightmare. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_mN1XTeDQgmE_105_120_v1"
+            ]
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "Smiling in jail",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1490_1507_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 17000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-comment-05",
+            "kind": "narration",
+            "topic": "Smiling in jail",
+            "source_text": "Write a 45-word English comment on the clip just shown. What the clip shows: The commentary says the rapper got caught up in his own game and should not be smiling in jail. Describe only what is seen and heard; no added accusations, no verdict. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1490_1507_v1"
+            ]
+          },
+          {
+            "id": "chapter-01",
+            "kind": "narration",
+            "topic": "The raid and the label",
+            "source_text": "Write a 160-word English chapter about The raid and the label. The clip's catalog summary says: A local TV investigation reports that federal and state authorities classify The Sauce Factory label as a criminal street gang, not only a music company. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Sauce Walka Case Just Got Darker..'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_js_daQ-3SxY_1170_1230_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-01",
+            "kind": "clip",
+            "topic": "The raid and the label",
+            "clip_ids": [
+              "yt_js_daQ-3SxY_1170_1230_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-02",
+            "kind": "narration",
+            "topic": "The joint investigation",
+            "source_text": "Write a 160-word English chapter about The joint investigation. The clip's catalog summary says: Special agent Briana Reese walks through the joint investigation with Houston police and describes how the case was built. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_128_183_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-02",
+            "kind": "clip",
+            "topic": "The joint investigation",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_128_183_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-03",
+            "kind": "narration",
+            "topic": "The 2017 motel call",
+            "source_text": "Write a 160-word English chapter about The 2017 motel call. The clip's catalog summary says: On Thanksgiving 2017 a 17-year-old girl called Houston police from a motel asking to be arrested to escape an exploitation ring tied to Sauce Lean. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Sauce Walka Case Just Got Darker..'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_js_daQ-3SxY_877_933_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-03",
+            "kind": "clip",
+            "topic": "The 2017 motel call",
+            "clip_ids": [
+              "yt_js_daQ-3SxY_877_933_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-04",
+            "kind": "narration",
+            "topic": "The 2026 complaint",
+            "source_text": "Write a 160-word English chapter about The 2026 complaint. The clip's catalog summary says: Federal prosecutors unseal the complaint against the rapper, who faces life in prison for the alleged exploitation of a woman. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_0_50_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-04",
+            "kind": "clip",
+            "topic": "The 2026 complaint",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_0_50_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 50000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-05",
+            "kind": "narration",
+            "topic": "Sauce Lean's life sentence",
+            "source_text": "Write a 160-word English chapter about Sauce Lean's life sentence. The clip's catalog summary says: The video recalls Sauce Lean, an artist signed to the label, who was already sentenced to life. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1515_1537_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-05",
+            "kind": "clip",
+            "topic": "Sauce Lean's life sentence",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1515_1537_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 22000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-06",
+            "kind": "narration",
+            "topic": "Surgery as an investment",
+            "source_text": "Write a 160-word English chapter about Surgery as an investment. The clip's catalog summary says: According to the documents, the rapper paid for the woman's cosmetic surgery as an investment and then took her earnings. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_376_471_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-06",
+            "kind": "clip",
+            "topic": "Surgery as an investment",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_376_471_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 95000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-07",
+            "kind": "narration",
+            "topic": "The SUV beating",
+            "source_text": "Write a 160-word English chapter about The SUV beating. The clip's catalog summary says: The complaint details a violent beating inside an SUV in Tampa, Florida. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_545_573_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-07",
+            "kind": "clip",
+            "topic": "The SUV beating",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_545_573_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 28000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-08",
+            "kind": "narration",
+            "topic": "He filmed the beating",
+            "source_text": "Write a 160-word English chapter about He filmed the beating. The clip's catalog summary says: In screenshots published by the woman, the rapper admits he had her beaten while he filmed it. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_846_895_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-08",
+            "kind": "clip",
+            "topic": "He filmed the beating",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_846_895_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 49000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-09",
+            "kind": "narration",
+            "topic": "Violence during withdrawal",
+            "source_text": "Write a 160-word English chapter about Violence during withdrawal. The clip's catalog summary says: The ex-partner describes the start of the physical violence while she helped him through a lean withdrawal. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Sauce Walka Case Just Got Darker..'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_js_daQ-3SxY_2601_2658_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-09",
+            "kind": "clip",
+            "topic": "Violence during withdrawal",
+            "clip_ids": [
+              "yt_js_daQ-3SxY_2601_2658_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-10",
+            "kind": "narration",
+            "topic": "Lured and beaten",
+            "source_text": "Write a 160-word English chapter about Lured and beaten. The clip's catalog summary says: The woman describes being lured by his cousin and beaten by two women while he was present. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1104_1158_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-10",
+            "kind": "clip",
+            "topic": "Lured and beaten",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1104_1158_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-11",
+            "kind": "narration",
+            "topic": "The FBI witness",
+            "source_text": "Write a 160-word English chapter about The FBI witness. The clip's catalog summary says: DJ Akademiks and former federal agent Myron Gaines explain why the FBI has an unusually strong witness. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_916_978_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-11",
+            "kind": "clip",
+            "topic": "The FBI witness",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_916_978_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 62000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-12",
+            "kind": "narration",
+            "topic": "Suspect found dead",
+            "source_text": "Write a 160-word English chapter about Suspect found dead. The clip's catalog summary says: Four days after the Memphis shooting, one of the main suspects is found shot dead in an abandoned Houston mall. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Sauce Walka Case Just Got Darker..'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_js_daQ-3SxY_1867_1927_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-12",
+            "kind": "clip",
+            "topic": "Suspect found dead",
+            "clip_ids": [
+              "yt_js_daQ-3SxY_1867_1927_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "chapter-13",
+            "kind": "narration",
+            "topic": "Rules of the house",
+            "source_text": "Write a 160-word English chapter about Rules of the house. The clip's catalog summary says: The indictment describes strict rules, including walking with your head down, and brutal beatings, including a knife threat. Attribute every claim to the reporting or the commentator who says it; do not present allegations as proven. Do not invent dates, names or details. The clip that follows comes from the coverage titled 'Feds EXPOSE Sauce Walka PIMPED His BabyMomma For 1 Million Dollars'. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 160,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_300_362_v1"
+            ]
+          },
+          {
+            "id": "chapter-clip-13",
+            "kind": "clip",
+            "topic": "Rules of the house",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_300_362_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 62000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogue-01",
+            "kind": "narration",
+            "topic": "Raid and indictment",
+            "source_text": "Write a 175-word English closing note on Raid and indictment. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          },
+          {
+            "id": "epilogue-02",
+            "kind": "narration",
+            "topic": "The paper trail",
+            "source_text": "Write a 175-word English closing note on The paper trail. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          },
+          {
+            "id": "epilogue-03",
+            "kind": "narration",
+            "topic": "Earlier cases",
+            "source_text": "Write a 175-word English closing note on Earlier cases. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          },
+          {
+            "id": "epilogue-04",
+            "kind": "narration",
+            "topic": "The complaint",
+            "source_text": "Write a 175-word English closing note on The complaint. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          },
+          {
+            "id": "epilogue-05",
+            "kind": "narration",
+            "topic": "One sentence already",
+            "source_text": "Write a 175-word English closing note on One sentence already. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          },
+          {
+            "id": "epilogue-06",
+            "kind": "narration",
+            "topic": "The investment",
+            "source_text": "Write a 175-word English closing note on The investment. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          },
+          {
+            "id": "epilogue-07",
+            "kind": "narration",
+            "topic": "Inside the car",
+            "source_text": "Write a 175-word English closing note on Inside the car. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          },
+          {
+            "id": "epilogue-08",
+            "kind": "narration",
+            "topic": "Filmed violence",
+            "source_text": "Write a 175-word English closing note on Filmed violence. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          },
+          {
+            "id": "epilogue-09",
+            "kind": "narration",
+            "topic": "The pattern",
+            "source_text": "Write a 175-word English closing note on The pattern. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          },
+          {
+            "id": "epilogue-10",
+            "kind": "narration",
+            "topic": "The trap",
+            "source_text": "Write a 175-word English closing note on The trap. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          },
+          {
+            "id": "epilogue-11",
+            "kind": "narration",
+            "topic": "The witness",
+            "source_text": "Write a 175-word English closing note on The witness. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          },
+          {
+            "id": "epilogue-12",
+            "kind": "narration",
+            "topic": "The second death",
+            "source_text": "Write a 175-word English closing note on The second death. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          },
+          {
+            "id": "epilogue-13",
+            "kind": "narration",
+            "topic": "The rules",
+            "source_text": "Write a 175-word English closing note on The rules. Refer to the subject only as 'the rapper' where possible; no new facts; calm, no verdict; do not repeat the chapter's facts verbatim. Develop two concrete points: what the clip showed and what is still unproven. Three short paragraphs. Name rules: write 'Sauce Walka' exactly (never 'Sauce Walker'), 'Sauce Lean' (never 'Saul Sleen'), 'The Sauce Factory' (never 'Saul's Factory'), 'Albert Walker Mondane' the first time and then 'the rapper', 'The Sauce Factory' or 'TSF', and 'sex trafficking' (never 'S-trafficking').",
+            "target_words": 175
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0.02,
+          0.02,
+          0.04,
+          1
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm4",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -26,
+            "fade_in_ms": 1200,
+            "fade_out_ms": 2000,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 150,
+            "duck_release_ms": 600
+          }
+        ]
+      },
+      "output": {
+        "languages": [
+          "en"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "epilogue-01",
+            "segment_id": "epilogue-01",
+            "asset_id": "planner:3030316537663739:3",
+            "name": "clip_070__0YQ9CHAxiO8.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogue-02",
+            "segment_id": "epilogue-02",
+            "asset_id": "planner:3036306337393538:3",
+            "name": "clip_040__KIFfK5Kny34.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogue-03",
+            "segment_id": "epilogue-03",
+            "asset_id": "planner:3263373738343361:2",
+            "name": "clip_075__UgSHw1eHMSA.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogue-04",
+            "segment_id": "epilogue-04",
+            "asset_id": "planner:3334353136336632:1",
+            "name": "clip_080__McRvA8eL530.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogue-05",
+            "segment_id": "epilogue-05",
+            "asset_id": "planner:3530656264623436:5",
+            "name": "clip_036__su4Rp7iW_GA.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogue-06",
+            "segment_id": "epilogue-06",
+            "asset_id": "planner:3630633830386262:5",
+            "name": "clip_018__fhoL0zrR0Ts.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogue-07",
+            "segment_id": "epilogue-07",
+            "asset_id": "planner:3830636339666339:4",
+            "name": "clip_011__Ef46ipEzFJY.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogue-08",
+            "segment_id": "epilogue-08",
+            "asset_id": "planner:3963313231343365:1",
+            "name": "clip_086__2uo65nStKpA.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogue-09",
+            "segment_id": "epilogue-09",
+            "asset_id": "planner:6232353935656233:5",
+            "name": "clip_012__Ef46ipEzFJY.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogue-10",
+            "segment_id": "epilogue-10",
+            "asset_id": "planner:6263386137616561:0",
+            "name": "clip_067__0YQ9CHAxiO8.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogue-11",
+            "segment_id": "epilogue-11",
+            "asset_id": "planner:6365613635323363:3",
+            "name": "clip_022__mtUanBtwiSo.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogue-12",
+            "segment_id": "epilogue-12",
+            "asset_id": "planner:6437336265643931:2",
+            "name": "clip_069__0YQ9CHAxiO8.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogue-13",
+            "segment_id": "epilogue-13",
+            "asset_id": "planner:6564326439306561:1",
+            "name": "clip_050__O7rx0e_bV5c.mp4",
+            "source": "drive",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ],
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "sauce-walka-raid-traphouse-life-20261213",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 30,
+            "zoom": 1.1
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#5B2BD9",
+                "width": 3
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.8,
+                "blur_px": 6,
+                "offset_x": 0,
+                "offset_y": 3
+              }
+            }
+          },
+          "foreground_scale_percent": 72,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#9B8CD8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.07
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.18,
+              "wavelength": 0.025
+            },
+            {
+              "type": "sharpen",
+              "amount": 1.5
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ]
+}

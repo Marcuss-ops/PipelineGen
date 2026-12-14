@@ -1,0 +1,739 @@
+{
+ "url": "https://www.youtube.com/watch?v=7K6uEuGWU0c",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1PcTxyVgtbZXA6yqDkKMx14JsaTQSN3Aq",
+  "subfolder_name": "20261213-interviste-7K6uEuGWU0c",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:34",
+   "end": "02:12",
+   "name": "Grillo: «straordinario attore comico» che recita un copione",
+   "category": "celebrity_interview",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Berlusconi dice di avere grande stima di Grillo come attore comico, ma sostiene che in politica stia facendo lo stesso mestiere: qualcuno gli scrive il copione e lui lo recita.",
+   "topics": [
+    "Grillo: «straordinario attore comico» che recita un copione",
+    "Beppe",
+    "Grillo",
+    "attore",
+    "comico",
+    "copione",
+    "recita",
+    "televisione",
+    "politica",
+    "stima",
+    "mestiere"
+   ],
+   "tags": [
+    "Beppe",
+    "Grillo",
+    "attore",
+    "comico",
+    "copione",
+    "recita",
+    "televisione",
+    "politica",
+    "stima",
+    "mestiere"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "02:37",
+   "end": "03:16",
+   "name": "Le stesse battute a Gorizia, Verona e Palermo",
+   "category": "celebrity_interview",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Berlusconi racconta di aver visto tre comizi di Grillo e di aver sentito le stesse battute. Dice che ai candidati porge sempre lo stesso foglietto spiegazzato.",
+   "topics": [
+    "Le stesse battute a Gorizia, Verona e Palermo",
+    "battute",
+    "identiche",
+    "comizi",
+    "Gorizia",
+    "Verona",
+    "Palermo",
+    "foglietto",
+    "candidati",
+    "improvvisazione"
+   ],
+   "tags": [
+    "battute",
+    "identiche",
+    "comizi",
+    "Gorizia",
+    "Verona",
+    "Palermo",
+    "foglietto",
+    "candidati",
+    "improvvisazione"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "03:36",
+   "end": "04:15",
+   "name": "«Non sa corrompere, non sa mentire»: l'abbraccio ai candidati",
+   "category": "celebrity_interview",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Berlusconi cita la frase con cui Grillo presenta i suoi candidati: non sanno leggere, quindi non sanno corrompere né mentire. Poi porta l'esempio di Parma, dove secondo lui amministrare è stato un disastro.",
+   "topics": [
+    "Non sa corrompere, non sa mentire»: l'abbraccio ai candidati",
+    "abbraccio",
+    "candidati",
+    "illeggibile",
+    "foglietto",
+    "Parma",
+    "disastro",
+    "amministrare",
+    "improvvisazione",
+    "comuni"
+   ],
+   "tags": [
+    "abbraccio",
+    "candidati",
+    "illeggibile",
+    "foglietto",
+    "Parma",
+    "disastro",
+    "amministrare",
+    "improvvisazione",
+    "comuni"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "06:30",
+   "end": "07:09",
+   "name": "La Costituzione del '46 e un premier senza poteri",
+   "category": "celebrity_interview",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Berlusconi sostiene che i costituenti, per paura di un nuovo regime, hanno dato il potere alle assemblee e non al governo. Il presidente del consiglio, dice, non può revocare un ministro.",
+   "topics": [
+    "La Costituzione del '46 e un premier senza poteri",
+    "Costituzione",
+    "1946",
+    "costituenti",
+    "fascismo",
+    "presidente",
+    "consiglio",
+    "ministri",
+    "autorità",
+    "decreto",
+    "legge"
+   ],
+   "tags": [
+    "Costituzione",
+    "1946",
+    "costituenti",
+    "fascismo",
+    "presidente",
+    "consiglio",
+    "ministri",
+    "autorità",
+    "decreto",
+    "legge"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "09:45",
+   "end": "10:21",
+   "name": "La riforma della giustizia ferma nel cassetto di Fini",
+   "category": "celebrity_interview",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Berlusconi racconta che la riforma della giustizia del suo governo è rimasta per mesi nel cassetto del presidente della Camera. Poi in commissione sono state sentite decine di esperti, guadagnando tempo.",
+   "topics": [
+    "La riforma della giustizia ferma nel cassetto di Fini",
+    "riforma",
+    "giustizia",
+    "cassetto",
+    "presidente",
+    "Camera",
+    "Fini",
+    "magistratura",
+    "commissione",
+    "Buongiorno",
+    "ostruzionismo"
+   ],
+   "tags": [
+    "riforma",
+    "giustizia",
+    "cassetto",
+    "presidente",
+    "Camera",
+    "Fini",
+    "magistratura",
+    "commissione",
+    "Buongiorno",
+    "ostruzionismo"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "11:38",
+   "end": "12:18",
+   "name": "La «navetta» e il nobile destriero diventato ippopotamo",
+   "category": "celebrity_interview",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Berlusconi descrive il percorso di una legge tra Camera e Senato: 500-600 giorni e un testo irriconoscibile. Usa l'immagine del purosangue che esce dal Parlamento come ippopotamo.",
+   "topics": [
+    "La «navetta» e il nobile destriero diventato ippopotamo",
+    "navetta",
+    "Parlamento",
+    "Camera",
+    "Senato",
+    "emendamenti",
+    "cinquecento",
+    "giorni",
+    "destriero",
+    "ippopotamo",
+    "metafora",
+    "legge"
+   ],
+   "tags": [
+    "navetta",
+    "Parlamento",
+    "Camera",
+    "Senato",
+    "emendamenti",
+    "cinquecento",
+    "giorni",
+    "destriero",
+    "ippopotamo",
+    "metafora",
+    "legge"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "12:38",
+   "end": "13:16",
+   "name": "I «profili di incostituzionalità» al Quirinale",
+   "category": "celebrity_interview",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Berlusconi racconta il passaggio al Quirinale, dove i collaboratori del presidente esaminano ogni parola della legge alla ricerca di profili di incostituzionalità. Il Parlamento deve poi correggere.",
+   "topics": [
+    "I «profili di incostituzionalità» al Quirinale",
+    "Quirinale",
+    "collaboratori",
+    "presidente",
+    "lenti",
+    "ingrandimento",
+    "profili",
+    "incostituzionalità",
+    "articoli",
+    "legge",
+    "modifiche"
+   ],
+   "tags": [
+    "Quirinale",
+    "collaboratori",
+    "presidente",
+    "lenti",
+    "ingrandimento",
+    "profili",
+    "incostituzionalità",
+    "articoli",
+    "legge",
+    "modifiche"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "14:15",
+   "end": "14:54",
+   "name": "«La Consulta è 11 a 4»",
+   "category": "celebrity_interview",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Berlusconi sostiene che la Corte costituzionale è sbilanciata: 11 membri d'area di sinistra e 4 di centrodestra. Per lui non è più un organo di garanzia sopra le parti.",
+   "topics": [
+    "La Consulta è 11 a 4",
+    "Corte",
+    "costituzionale",
+    "undici",
+    "membri",
+    "sinistra",
+    "quattro",
+    "centrodestra",
+    "nomine",
+    "presidenti",
+    "Repubblica",
+    "equilibri"
+   ],
+   "tags": [
+    "Corte",
+    "costituzionale",
+    "undici",
+    "membri",
+    "sinistra",
+    "quattro",
+    "centrodestra",
+    "nomine",
+    "presidenti",
+    "Repubblica",
+    "equilibri"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "16:29",
+   "end": "17:09",
+   "name": "«Bisogna cambiare la Costituzione»: serve un partito solo",
+   "category": "celebrity_interview",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Per Berlusconi senza una maggioranza di un singolo partito non si cambia nulla. Chiede un premier che nomini e revochi i ministri e che decida lui l'urgenza del decreto legge.",
+   "topics": [
+    "Bisogna cambiare la Costituzione»: serve un partito solo",
+    "riforma",
+    "costituzionale",
+    "maggioranza",
+    "partito",
+    "unico",
+    "premier",
+    "nomina",
+    "revoca",
+    "ministri",
+    "decreto",
+    "legge",
+    "urgenza"
+   ],
+   "tags": [
+    "riforma",
+    "costituzionale",
+    "maggioranza",
+    "partito",
+    "unico",
+    "premier",
+    "nomina",
+    "revoca",
+    "ministri",
+    "decreto",
+    "legge",
+    "urgenza"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "17:09",
+   "end": "17:48",
+   "name": "«Alla Camera lavorano 50-70 persone»",
+   "category": "celebrity_interview",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Berlusconi vuole dimezzare i parlamentari: alla Camera, dice, lavorano solo 50-70 persone e gli altri votano seguendo il capogruppo. Racconta di sedute con 200 emendamenti in un giorno.",
+   "topics": [
+    "Alla Camera lavorano 50-70 persone",
+    "Camera",
+    "deputati",
+    "dimezzare",
+    "numero",
+    "componenti",
+    "emendamenti",
+    "capigruppo",
+    "voti",
+    "gossip",
+    "Parlamento",
+    "riforma"
+   ],
+   "tags": [
+    "Camera",
+    "deputati",
+    "dimezzare",
+    "numero",
+    "componenti",
+    "emendamenti",
+    "capigruppo",
+    "voti",
+    "gossip",
+    "Parlamento",
+    "riforma"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "01:53",
+   "end": "02:06",
+   "name": "«È uno straordinario attore comico»",
+   "category": "celebrity_hook",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "L'apertura del giudizio su Grillo.",
+   "topics": [
+    "È uno straordinario attore comico",
+    "Grillo",
+    "attore",
+    "comico",
+    "stima",
+    "giudizio"
+   ],
+   "tags": [
+    "Grillo",
+    "attore",
+    "comico",
+    "stima",
+    "giudizio"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "11:58",
+   "end": "12:12",
+   "name": "«Un purosangue che esce ippopotamo»",
+   "category": "celebrity_hook",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "L'immagine con cui descrive cosa succede a una legge in Parlamento.",
+   "topics": [
+    "Un purosangue che esce ippopotamo",
+    "metafora",
+    "destriero",
+    "ippopotamo",
+    "legge",
+    "Parlamento"
+   ],
+   "tags": [
+    "metafora",
+    "destriero",
+    "ippopotamo",
+    "legge",
+    "Parlamento"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "13:54",
+   "end": "14:08",
+   "name": "«Abemus legem»",
+   "category": "celebrity_hook",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "L'ironia sulla fine del percorso di una legge.",
+   "topics": [
+    "Abemus legem",
+    "Gazzetta",
+    "Ufficiale",
+    "legge",
+    "approvata",
+    "ironia",
+    "latino"
+   ],
+   "tags": [
+    "Gazzetta",
+    "Ufficiale",
+    "legge",
+    "approvata",
+    "ironia",
+    "latino"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "14:35",
+   "end": "14:48",
+   "name": "«11 di sinistra e 4 di centrodestra»",
+   "category": "celebrity_hook",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Il numero su cui basa la sua accusa alla Consulta.",
+   "topics": [
+    "11 di sinistra e 4 di centrodestra",
+    "Corte",
+    "costituzionale",
+    "composizione",
+    "equilibri",
+    "nomine"
+   ],
+   "tags": [
+    "Corte",
+    "costituzionale",
+    "composizione",
+    "equilibri",
+    "nomine"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "03:36",
+   "end": "03:49",
+   "name": "«Non sa corrompere, non sa mentire»",
+   "category": "celebrity_hook",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "La frase di Grillo che Berlusconi usa contro di lui.",
+   "topics": [
+    "Non sa corrompere, non sa mentire",
+    "Grillo",
+    "candidati",
+    "frase",
+    "abbraccio",
+    "slogan"
+   ],
+   "tags": [
+    "Grillo",
+    "candidati",
+    "frase",
+    "abbraccio",
+    "slogan"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "02:16",
+   "end": "02:26",
+   "name": "«Qualcuno che gli scrive il copione»",
+   "category": "celebrity_micro",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Il punto centrale dell'accusa a Grillo.",
+   "topics": [
+    "Qualcuno che gli scrive il copione",
+    "copione",
+    "autore",
+    "comico",
+    "politica",
+    "recita"
+   ],
+   "tags": [
+    "copione",
+    "autore",
+    "comico",
+    "politica",
+    "recita"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "04:19",
+   "end": "04:29",
+   "name": "«Guardate cosa succede a Parma»",
+   "category": "celebrity_micro",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "L'esempio che porta contro i grillini al governo delle città.",
+   "topics": [
+    "Guardate cosa succede a Parma",
+    "Parma",
+    "amministrazione",
+    "grillina",
+    "disastro",
+    "esempio"
+   ],
+   "tags": [
+    "Parma",
+    "amministrazione",
+    "grillina",
+    "disastro",
+    "esempio"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "13:35",
+   "end": "13:48",
+   "name": "«Weekend operosi al Quirinale»",
+   "category": "celebrity_micro",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "L'ironia sui tempi della firma presidenziale.",
+   "topics": [
+    "Weekend operosi al Quirinale",
+    "Quirinale",
+    "firma",
+    "legge",
+    "tempi",
+    "ironia",
+    "weekend"
+   ],
+   "tags": [
+    "Quirinale",
+    "firma",
+    "legge",
+    "tempi",
+    "ironia",
+    "weekend"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "09:24",
+   "end": "09:34",
+   "name": "«Ho trattato due anni, non ci sono riuscito»",
+   "category": "celebrity_micro",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "Il tentativo di riforma fallito per i veti dei piccoli partiti.",
+   "topics": [
+    "Ho trattato due anni, non ci sono riuscito",
+    "riforma",
+    "giustizia",
+    "trattativa",
+    "Casini",
+    "Fini",
+    "Follini",
+    "accordo"
+   ],
+   "tags": [
+    "riforma",
+    "giustizia",
+    "trattativa",
+    "Casini",
+    "Fini",
+    "Follini",
+    "accordo"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "16:09",
+   "end": "16:21",
+   "name": "«Una legge giusta e civile abrogata»",
+   "category": "celebrity_micro",
+   "source_title": "Berlusconi parla a Il Giornale",
+   "source_channel": "Il Giornale",
+   "summary": "La legge che secondo lui la Consulta ha cancellato.",
+   "topics": [
+    "Una legge giusta e civile abrogata",
+    "assoluzione",
+    "primo",
+    "grado",
+    "appello",
+    "Corte",
+    "costituzionale",
+    "legge",
+    "abrogata"
+   ],
+   "tags": [
+    "assoluzione",
+    "primo",
+    "grado",
+    "appello",
+    "Corte",
+    "costituzionale",
+    "legge",
+    "abrogata"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  }
+ ]
+}

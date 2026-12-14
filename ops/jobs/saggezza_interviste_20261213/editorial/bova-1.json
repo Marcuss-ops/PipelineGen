@@ -1,0 +1,158 @@
+{
+ "group": "bova-1",
+ "celebrity": "Rocío Muñoz Morales",
+ "video_url": "https://www.youtube.com/watch?v=iBrrcSHAtpw",
+ "title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+ "channel": "Domenica In",
+ "folder_id": "1Gse1Jjpn49z35j3yDGoB8_wDlrd8HsTf",
+ "clips": [
+  {
+   "clip_id": "C01",
+   "start": "00:06",
+   "end": "00:46",
+   "topic": "«L'uomo della mia vita»",
+   "vector_description": "rosa amore uomo della vita Raoul compagno di vita",
+   "summary": "Rocío riceve una rosa e dice che Raoul è l'uomo della sua vita: un amore molto forte, il suo compagno di vita."
+  },
+  {
+   "clip_id": "C02",
+   "start": "00:46",
+   "end": "01:22",
+   "topic": "«È un amore privilegiato»",
+   "vector_description": "amore privilegiato compagno di vita gamba tango coppia",
+   "summary": "Rocío definisce il suo un amore privilegiato. Dice che Raoul è il compagno di vita, la gamba su cui appoggiarsi."
+  },
+  {
+   "clip_id": "C03",
+   "start": "01:32",
+   "end": "02:08",
+   "topic": "«Quando senti la mano stretta»",
+   "vector_description": "persona speciale cuore mano stretta giorni belli brutti",
+   "summary": "Per Rocío non c'è un momento preciso in cui capisci che è la persona speciale: è quando senti la mano stretta a qualcuno, al di là dei giorni belli e dei giorni brutti."
+  },
+  {
+   "clip_id": "C04",
+   "start": "02:08",
+   "end": "02:38",
+   "topic": "«Sai che non sei più solo»",
+   "vector_description": "non sei solo complicazioni esserci scelta pancia amore potente",
+   "summary": "Rocío dice che quando senti quella mano sai che non sei più solo, anche quando le cose sono complicate. Vuoi esserci per quella persona: non è una scelta, è una cosa che nasce."
+  },
+  {
+   "clip_id": "C05",
+   "start": "02:38",
+   "end": "03:08",
+   "topic": "«Siamo simili, amiamo le stesse cose»",
+   "vector_description": "simili carattere sensibilità volontariato altri unione completa",
+   "summary": "Rocío dice che lei e Raoul sono simili di carattere e sensibilità, si occupano degli altri e fanno volontariato. La loro unione si completa anche per questo."
+  },
+  {
+   "clip_id": "C06",
+   "start": "03:08",
+   "end": "03:41",
+   "topic": "«La stima è la cosa più bella»",
+   "vector_description": "stima fiera persona amata sentimento puro crisi difficoltà",
+   "summary": "Rocío dice che quando hai stima della persona che ami e sei fiera di lei, è la cosa più bella del mondo. È un sentimento puro, anche se poi arrivano le crisi."
+  },
+  {
+   "clip_id": "C07",
+   "start": "03:41",
+   "end": "04:13",
+   "topic": "«Meglio non condividere troppo il lavoro»",
+   "vector_description": "lavoro carriere separate percorsi diversi condividere troppo",
+   "summary": "Rocío dice che è giusto che ognuno pensi alla propria carriera: lei e Raoul fanno poche cose insieme, hanno percorsi e momenti diversi. Condividere troppo, dice, non fa bene."
+  },
+  {
+   "clip_id": "C08",
+   "start": "04:13",
+   "end": "04:44",
+   "topic": "«La lontananza ti fa desiderare»",
+   "vector_description": "lontananza Spagna prima serata desiderare famiglia non dare per scontato",
+   "summary": "Rocío dice che la lontananza è difficile, ma ti fa desiderare l'altro e ti fa capire che il sentimento è ancora vivo. Non si dà per scontata la bellezza di un rapporto."
+  },
+  {
+   "clip_id": "C09",
+   "start": "04:44",
+   "end": "05:14",
+   "topic": "«Raoul è stato fantastico con le bambine»",
+   "vector_description": "Spagna lavoro estero compiti genitori bambine Luna Alma supporto",
+   "summary": "Rocío racconta che quando è stata fuori quasi tre mesi per lavoro, Raoul è stato fantastico con le bambine: l'ha supportata e ha fatto sentire meno la sua mancanza."
+  },
+  {
+   "clip_id": "C10",
+   "start": "05:14",
+   "end": "05:48",
+   "topic": "«Conta la qualità del tempo»",
+   "vector_description": "qualità tempo attaccamento figlie mamme videochiamate",
+   "summary": "Rocío dice che non conta solo il tempo, conta la qualità. Lei è molto attaccata alle figlie: per lei sono il suo tutto."
+  },
+  {
+   "clip_id": "C11",
+   "start": "05:48",
+   "end": "06:17",
+   "topic": "«Le videochiamate fanno ancora più male»",
+   "vector_description": "videochiamate lontananza nipotino struggenti telefonata",
+   "summary": "Rocío dice che le videochiamate con le figlie sono ancora più struggenti, perché le vedi da lontano e non le puoi abbracciare."
+  },
+  {
+   "clip_id": "C12",
+   "start": "06:17",
+   "end": "06:31",
+   "topic": "«Faccio i compiti con le bambine mentre mi trucco»",
+   "vector_description": "teatro compiti trucco figlie prepararsi scena",
+   "summary": "Rocío racconta che prima di andare in scena, alle 6 o alle 7, fa i compiti con le bambine mentre si trucca."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": "H01",
+   "start": "00:46",
+   "end": "00:58",
+   "topic": "«È un amore privilegiato»",
+   "vector_description": "amore privilegiato compagno di vita",
+   "summary": "Come definisce il rapporto con Raoul."
+  },
+  {
+   "hook_id": "H02",
+   "start": "02:22",
+   "end": "02:34",
+   "topic": "«Non è una scelta, è una cosa che nasce»",
+   "vector_description": "esserci scelta pancia amore",
+   "summary": "La frase su cosa vuol dire amare."
+  },
+  {
+   "hook_id": "H03",
+   "start": "05:48",
+   "end": "06:00",
+   "topic": "«Le videochiamate fanno più male»",
+   "vector_description": "videochiamate lontananza figlie",
+   "summary": "Il prezzo della lontananza."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": "M01",
+   "start": "01:51",
+   "end": "02:03",
+   "topic": "«La mano stretta a quella persona»",
+   "vector_description": "mano stretta persona speciale",
+   "summary": "Il segnale che è la persona giusta."
+  },
+  {
+   "micro_id": "M02",
+   "start": "04:28",
+   "end": "04:40",
+   "topic": "«Quando uno manca, il sentimento è vivo»",
+   "vector_description": "mancanza sentimento vivo rapporto",
+   "summary": "Cosa insegna la distanza."
+  },
+  {
+   "micro_id": "M03",
+   "start": "05:14",
+   "end": "05:26",
+   "topic": "«Conta la qualità, non il tempo»",
+   "vector_description": "qualità tempo figlie lavoro",
+   "summary": "La sua regola da madre che lavora."
+  }
+ ]
+}

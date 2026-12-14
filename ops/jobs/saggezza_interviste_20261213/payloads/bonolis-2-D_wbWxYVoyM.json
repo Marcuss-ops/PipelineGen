@@ -1,0 +1,767 @@
+{
+ "url": "https://www.youtube.com/watch?v=D_wbWxYVoyM",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1YCpjQkr2NK6fVPW2qqxgkOZSD8lLvurs",
+  "subfolder_name": "20261213-interviste-D_wbWxYVoyM",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "03:30",
+   "end": "04:07",
+   "name": "Il primo attacco di panico a New York",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Bruganelli racconta il primo attacco di panico, arrivato a New York. È iniziato come una sensazione di svenimento che è diventata più grande di tutte quelle provate prima.",
+   "topics": [
+    "Il primo attacco di panico a New York",
+    "attacco",
+    "panico",
+    "New",
+    "York",
+    "svenimento",
+    "malessere",
+    "affanno",
+    "perdita",
+    "coscienza",
+    "ansia"
+   ],
+   "tags": [
+    "attacco",
+    "panico",
+    "New",
+    "York",
+    "svenimento",
+    "malessere",
+    "affanno",
+    "perdita",
+    "coscienza",
+    "ansia"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "04:07",
+   "end": "04:46",
+   "name": "«Una morte che non avviene mai»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Descrive l'attacco come una morte che non arriva: il corpo si spegne, la testa resta accesa e assiste a tutto. Dice che chi non l'ha provato non riesce a capirlo.",
+   "topics": [
+    "Una morte che non avviene mai",
+    "attacco",
+    "panico",
+    "corpo",
+    "spento",
+    "testa",
+    "accesa",
+    "gambe",
+    "respirare",
+    "percezione",
+    "morte",
+    "controllo"
+   ],
+   "tags": [
+    "attacco",
+    "panico",
+    "corpo",
+    "spento",
+    "testa",
+    "accesa",
+    "gambe",
+    "respirare",
+    "percezione",
+    "morte",
+    "controllo"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "04:46",
+   "end": "05:23",
+   "name": "Quattro anni di attacchi e la paura che li moltiplica",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Dal primo attacco alla depressione sono passati quattro anni, con attacchi sempre più ravvicinati. La paura di riviverli li faceva moltiplicare.",
+   "topics": [
+    "Quattro anni di attacchi e la paura che li moltiplica",
+    "quattro",
+    "anni",
+    "depressione",
+    "paura",
+    "riviverli",
+    "moltiplicazione",
+    "attacchi",
+    "panico",
+    "percorso",
+    "psicologico"
+   ],
+   "tags": [
+    "quattro",
+    "anni",
+    "depressione",
+    "paura",
+    "riviverli",
+    "moltiplicazione",
+    "attacchi",
+    "panico",
+    "percorso",
+    "psicologico"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "05:23",
+   "end": "05:57",
+   "name": "«Inizi a fare meno cose»: la vita che si restringe",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Chi soffre di attacchi vive in allerta continua, perché non sa quando arriverà il prossimo. La reazione è proteggersi e fare sempre meno cose.",
+   "topics": [
+    "Inizi a fare meno cose»: la vita che si restringe",
+    "allerta",
+    "paura",
+    "costante",
+    "evitamento",
+    "luoghi",
+    "sicuri",
+    "restringere",
+    "vita",
+    "ansia"
+   ],
+   "tags": [
+    "allerta",
+    "paura",
+    "costante",
+    "evitamento",
+    "luoghi",
+    "sicuri",
+    "restringere",
+    "vita",
+    "ansia"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "06:04",
+   "end": "06:42",
+   "name": "Libri e analisi: «dentro di me c'erano cose non risolte»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "I libri l'hanno aiutata quando ha accettato di avere un problema. Dice di aver capito che dentro di sé c'erano cose non risolte e ha iniziato l'analisi.",
+   "topics": [
+    "Libri e analisi: «dentro di me c'erano cose non risolte",
+    "libri",
+    "analisi",
+    "terapia",
+    "accettazione",
+    "problema",
+    "domande",
+    "irrisolte",
+    "psicologo",
+    "cura"
+   ],
+   "tags": [
+    "libri",
+    "analisi",
+    "terapia",
+    "accettazione",
+    "problema",
+    "domande",
+    "irrisolte",
+    "psicologo",
+    "cura"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "08:18",
+   "end": "08:56",
+   "name": "«Anche io, anche io»: le donne che le scrivono",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Dopo il libro molte donne le scrivono per dire «anche io». Dice che serve più la persona umana che la persona forte che dice «ce l'ho fatta».",
+   "topics": [
+    "Anche io, anche io»: le donne che le scrivono",
+    "riscontro",
+    "libro",
+    "messaggi",
+    "donne",
+    "attacchi",
+    "panico",
+    "depressione",
+    "personaggio",
+    "pubblico",
+    "aspetto",
+    "umano"
+   ],
+   "tags": [
+    "riscontro",
+    "libro",
+    "messaggi",
+    "donne",
+    "attacchi",
+    "panico",
+    "depressione",
+    "personaggio",
+    "pubblico",
+    "aspetto",
+    "umano"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "10:26",
+   "end": "11:05",
+   "name": "«Come ci vogliamo raccontare»: l'immagine dell'infallibilità",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Bruganelli dice che il problema è come ci raccontiamo: sui social costruiamo un'immagine più forte di quella reale. Così crollare diventa inaccettabile.",
+   "topics": [
+    "Come ci vogliamo raccontare»: l'immagine dell'infallibilità",
+    "immagine",
+    "social",
+    "infallibilità",
+    "frasi",
+    "motivazionali",
+    "identità",
+    "costruita",
+    "depressione",
+    "tabù",
+    "giudizio"
+   ],
+   "tags": [
+    "immagine",
+    "social",
+    "infallibilità",
+    "frasi",
+    "motivazionali",
+    "identità",
+    "costruita",
+    "depressione",
+    "tabù",
+    "giudizio"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "14:01",
+   "end": "14:35",
+   "name": "Raccontare a Paolo prima della separazione: lo rifarebbe?",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Bruganelli dice di aver raccontato la crisi a Bonolis mentre accadeva, non in un giorno. Si sono separati conoscendosi a 23 anni e lasciandosi a 49.",
+   "topics": [
+    "Raccontare a Paolo prima della separazione: lo rifarebbe?",
+    "separazione",
+    "racconto",
+    "Paolo",
+    "tradimento",
+    "verità",
+    "coppia",
+    "matrimonio",
+    "lungo",
+    "decisione",
+    "coraggio"
+   ],
+   "tags": [
+    "separazione",
+    "racconto",
+    "Paolo",
+    "tradimento",
+    "verità",
+    "coppia",
+    "matrimonio",
+    "lungo",
+    "decisione",
+    "coraggio"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "15:01",
+   "end": "15:37",
+   "name": "«La coppia così ti rende meno performante come genitore»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Dice che a un certo punto la coppia così com'era la rendeva meno performante come genitore. Non era finita la coppia genitoriale, né quella professionale.",
+   "topics": [
+    "La coppia così ti rende meno performante come genitore",
+    "coppia",
+    "genitorialità",
+    "fragilità",
+    "separazione",
+    "consapevolezza",
+    "famiglia",
+    "supporto",
+    "reciproco"
+   ],
+   "tags": [
+    "coppia",
+    "genitorialità",
+    "fragilità",
+    "separazione",
+    "consapevolezza",
+    "famiglia",
+    "supporto",
+    "reciproco"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "16:16",
+   "end": "16:51",
+   "name": "«La parte fisica può finire, la stima resta»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Bruganelli dice che la parte fisica e romantica può finire, perché le persone cambiano. Se c'è stima e rispetto, il resto si può continuare a dare.",
+   "topics": [
+    "La parte fisica può finire, la stima resta",
+    "parte",
+    "fisica",
+    "sessualità",
+    "romanticismo",
+    "fine",
+    "attrazione",
+    "stima",
+    "rispetto",
+    "percorso",
+    "costruito",
+    "insieme"
+   ],
+   "tags": [
+    "parte",
+    "fisica",
+    "sessualità",
+    "romanticismo",
+    "fine",
+    "attrazione",
+    "stima",
+    "rispetto",
+    "percorso",
+    "costruito",
+    "insieme"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "17:09",
+   "end": "17:44",
+   "name": "Il tradimento diventato «Beautiful»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Il racconto del tradimento, dice, è diventato una cosa enorme e romanzata, con nomi buttati a caso che hanno coinvolto persone estranee. Lo rifarebbe, ma senza dare materiale.",
+   "topics": [
+    "Il tradimento diventato «Beautiful",
+    "tradimento",
+    "racconto",
+    "romanzo",
+    "nomi",
+    "inventati",
+    "famiglie",
+    "coinvolte",
+    "stampa",
+    "gossip",
+    "rifare"
+   ],
+   "tags": [
+    "tradimento",
+    "racconto",
+    "romanzo",
+    "nomi",
+    "inventati",
+    "famiglie",
+    "coinvolte",
+    "stampa",
+    "gossip",
+    "rifare"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "03:47",
+   "end": "04:01",
+   "name": "«Una sensazione di svenimento»",
+   "category": "celebrity_hook",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Come è iniziato il primo attacco.",
+   "topics": [
+    "Una sensazione di svenimento",
+    "attacco",
+    "panico",
+    "svenimento",
+    "inizio",
+    "sintomi"
+   ],
+   "tags": [
+    "attacco",
+    "panico",
+    "svenimento",
+    "inizio",
+    "sintomi"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "04:28",
+   "end": "04:41",
+   "name": "«Una perdita totale di controllo»",
+   "category": "celebrity_hook",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "La definizione più dura dell'attacco di panico.",
+   "topics": [
+    "Una perdita totale di controllo",
+    "controllo",
+    "perdita",
+    "corpo",
+    "testa",
+    "panico"
+   ],
+   "tags": [
+    "controllo",
+    "perdita",
+    "corpo",
+    "testa",
+    "panico"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "11:05",
+   "end": "11:21",
+   "name": "«È facile dire: lui non ce la fa»",
+   "category": "celebrity_hook",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Sul perché chi crolla si chiude in sé.",
+   "topics": [
+    "È facile dire: lui non ce la fa",
+    "giudizio",
+    "altri",
+    "colpire",
+    "fragilità",
+    "rinchiudersi"
+   ],
+   "tags": [
+    "giudizio",
+    "altri",
+    "colpire",
+    "fragilità",
+    "rinchiudersi"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "17:26",
+   "end": "17:40",
+   "name": "«Lo rifarei, ma non darei materiale»",
+   "category": "celebrity_hook",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Il bilancio su una scelta che ha pagato.",
+   "topics": [
+    "Lo rifarei, ma non darei materiale",
+    "rifare",
+    "racconto",
+    "tradimento",
+    "materiale",
+    "stampa",
+    "romanzo"
+   ],
+   "tags": [
+    "rifare",
+    "racconto",
+    "tradimento",
+    "materiale",
+    "stampa",
+    "romanzo"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "14:23",
+   "end": "14:37",
+   "name": "«Ci si separa in anni, non in un giorno»",
+   "category": "celebrity_hook",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "La frase che spiega come finisce un matrimonio di 26 anni.",
+   "topics": [
+    "Ci si separa in anni, non in un giorno",
+    "separazione",
+    "tempo",
+    "anni",
+    "famiglia",
+    "matrimonio",
+    "lungo"
+   ],
+   "tags": [
+    "separazione",
+    "tempo",
+    "anni",
+    "famiglia",
+    "matrimonio",
+    "lungo"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "02:17",
+   "end": "02:30",
+   "name": "«Crearmi una corazza»",
+   "category": "celebrity_micro",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Perché appariva più dura di com'era.",
+   "topics": [
+    "Crearmi una corazza",
+    "corazza",
+    "difesa",
+    "personaggio",
+    "forte",
+    "necessità"
+   ],
+   "tags": [
+    "corazza",
+    "difesa",
+    "personaggio",
+    "forte",
+    "necessità"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "07:39",
+   "end": "07:51",
+   "name": "«Sapere che altri l'hanno vissuto»",
+   "category": "celebrity_micro",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "La funzione dei libri nel suo percorso.",
+   "topics": [
+    "Sapere che altri l'hanno vissuto",
+    "libri",
+    "altre",
+    "persone",
+    "vissuto",
+    "meno",
+    "soli",
+    "conforto"
+   ],
+   "tags": [
+    "libri",
+    "altre",
+    "persone",
+    "vissuto",
+    "meno",
+    "soli",
+    "conforto"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "10:45",
+   "end": "10:56",
+   "name": "«Frasi motivazionali e immagine più forte»",
+   "category": "celebrity_micro",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Come ci costruiamo un personaggio che non siamo.",
+   "topics": [
+    "Frasi motivazionali e immagine più forte",
+    "social",
+    "immagine",
+    "frasi",
+    "motivazionali",
+    "costruzione",
+    "identità"
+   ],
+   "tags": [
+    "social",
+    "immagine",
+    "frasi",
+    "motivazionali",
+    "costruzione",
+    "identità"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "15:37",
+   "end": "15:48",
+   "name": "«Era passata la coppia, non la famiglia»",
+   "category": "celebrity_micro",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "La distinzione che tiene insieme la famiglia dopo la separazione.",
+   "topics": [
+    "Era passata la coppia, non la famiglia",
+    "coppia",
+    "genitoriale",
+    "famiglia",
+    "supporto",
+    "separazione"
+   ],
+   "tags": [
+    "coppia",
+    "genitoriale",
+    "famiglia",
+    "supporto",
+    "separazione"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "16:33",
+   "end": "16:44",
+   "name": "«Anche il più grande viene costruito»",
+   "category": "celebrity_micro",
+   "source_title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+   "source_channel": "Il Colibrì",
+   "summary": "Nella coppia si costruiscono entrambi, non solo il più giovane.",
+   "topics": [
+    "Anche il più grande viene costruito",
+    "costruzione",
+    "reciproca",
+    "età",
+    "coppia",
+    "crescita"
+   ],
+   "tags": [
+    "costruzione",
+    "reciproca",
+    "età",
+    "coppia",
+    "crescita"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  }
+ ]
+}

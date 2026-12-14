@@ -1,0 +1,943 @@
+{
+ "url": "https://www.youtube.com/watch?v=ZNDpt8cjrKk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1AUwbXTeIaZriWZEMgZUq50pFJZUixww0",
+  "subfolder_name": "20261213-interviste-ZNDpt8cjrKk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:37",
+   "name": "«Ho detto no a due programmi: sarei stata irresponsabile»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén racconta di aver rifiutato Tu si que vales e Le Iene. Dice che continuare a lavorare in quel momento sarebbe stato irresponsabile e avrebbe creato problemi alla produzione.",
+   "topics": [
+    "Ho detto no a due programmi: sarei stata irresponsabile",
+    "que",
+    "vales",
+    "Iene",
+    "lavoro",
+    "rifiuto",
+    "responsabilità",
+    "produzione",
+    "privilegiata"
+   ],
+   "tags": [
+    "que",
+    "vales",
+    "Iene",
+    "lavoro",
+    "rifiuto",
+    "responsabilità",
+    "produzione",
+    "privilegiata"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "00:37",
+   "end": "01:16",
+   "name": "«Non c'ero: l'anno più difficile della mia vita»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén dice che in quel periodo non c'era: era completamente smarrita. È stato l'anno più difficile della sua vita e lei, abituata a risolvere i problemi da sola, è caduta molto in basso.",
+   "topics": [
+    "Non c'ero: l'anno più difficile della mia vita",
+    "anno",
+    "difficile",
+    "smarrita",
+    "caduta",
+    "basso",
+    "risolvere",
+    "problemi",
+    "sola"
+   ],
+   "tags": [
+    "anno",
+    "difficile",
+    "smarrita",
+    "caduta",
+    "basso",
+    "risolvere",
+    "problemi",
+    "sola"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "01:34",
+   "end": "02:07",
+   "name": "«L'amore è quello che mi fa crollare»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén dice che l'amore è ciò che cerca e in cui crede, perché ha come punto di riferimento la sua famiglia. Ma è proprio l'amore che la fa crollare.",
+   "topics": [
+    "L'amore è quello che mi fa crollare",
+    "amore",
+    "fragilità",
+    "famiglia",
+    "punto",
+    "riferimento",
+    "crollare"
+   ],
+   "tags": [
+    "amore",
+    "fragilità",
+    "famiglia",
+    "punto",
+    "riferimento",
+    "crollare"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "02:07",
+   "end": "02:43",
+   "name": "«L'ultima volta non è manco iniziata»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén dice che il rapporto con il marito è finito, e che l'ultima volta non è nemmeno iniziata. Poi conferma che dopo la separazione erano tornati insieme.",
+   "topics": [
+    "L'ultima volta non è manco iniziata",
+    "rapporto",
+    "marito",
+    "fine",
+    "ritorno",
+    "insieme",
+    "separazione"
+   ],
+   "tags": [
+    "rapporto",
+    "marito",
+    "fine",
+    "ritorno",
+    "insieme",
+    "separazione"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "02:43",
+   "end": "03:21",
+   "name": "«Non ho mai fatto il black friday»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén dice di esserci sempre stata, senza mai risparmiarsi. Poi racconta del compagno avuto dopo la separazione e della figlia Luna.",
+   "topics": [
+    "Non ho mai fatto il black friday",
+    "esserci",
+    "sempre",
+    "black",
+    "friday",
+    "amore",
+    "compagno",
+    "figlia",
+    "Luna",
+    "separazione"
+   ],
+   "tags": [
+    "esserci",
+    "sempre",
+    "black",
+    "friday",
+    "amore",
+    "compagno",
+    "figlia",
+    "Luna",
+    "separazione"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "06:23",
+   "end": "06:58",
+   "name": "«Torna il mio ex marito: una storia d'amore bellissima»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén racconta il ritorno con l'ex marito dopo la nascita di Luna Marie. Dice che è stata una storia d'amore bellissima, seguita con gioia anche dal pubblico.",
+   "topics": [
+    "Torna il mio ex marito: una storia d'amore bellissima",
+    "Luna",
+    "Marie",
+    "ritorno",
+    "marito",
+    "storia",
+    "amore",
+    "pubblico",
+    "famiglia",
+    "ricomposta"
+   ],
+   "tags": [
+    "Luna",
+    "Marie",
+    "ritorno",
+    "marito",
+    "storia",
+    "amore",
+    "pubblico",
+    "famiglia",
+    "ricomposta"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "07:48",
+   "end": "08:25",
+   "name": "«La malattia è arrivata e non hanno saputo tenermi la mano»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén dice che il matrimonio è in salute e in malattia. Quando è arrivata la malattia, una brutta bestia, non hanno saputo accompagnarla né tenerle la mano.",
+   "topics": [
+    "La malattia è arrivata e non hanno saputo tenermi la mano",
+    "malattia",
+    "depressione",
+    "matrimonio",
+    "salute",
+    "tradimento",
+    "solitudine"
+   ],
+   "tags": [
+    "malattia",
+    "depressione",
+    "matrimonio",
+    "salute",
+    "tradimento",
+    "solitudine"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "08:35",
+   "end": "09:11",
+   "name": "«Mi sono sentita completamente tradita»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén dice di essersi sentita sola e completamente tradita nel profondo, nella fiducia.",
+   "topics": [
+    "Mi sono sentita completamente tradita",
+    "tradimento",
+    "fiducia",
+    "solitudine",
+    "profondo",
+    "tradita"
+   ],
+   "tags": [
+    "tradimento",
+    "fiducia",
+    "solitudine",
+    "profondo",
+    "tradita"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "09:17",
+   "end": "09:49",
+   "name": "«L'ho saputo dopo un mese e ho finto di niente»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén dice che il rapporto è iniziato con un tradimento e lei l'ha saputo dopo un mese. Ha finto di niente, perché un matrimonio con dei figli non finisce per un tradimento sciocco.",
+   "topics": [
+    "L'ho saputo dopo un mese e ho finto di niente",
+    "tradimento",
+    "dichiarazione",
+    "matrimonio",
+    "figli",
+    "fingere",
+    "saputo",
+    "dopo",
+    "mese"
+   ],
+   "tags": [
+    "tradimento",
+    "dichiarazione",
+    "matrimonio",
+    "figli",
+    "fingere",
+    "saputo",
+    "dopo",
+    "mese"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "09:49",
+   "end": "10:29",
+   "name": "«Ho telefonato a tutte: sono arrivate a dodici»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén racconta di aver parlato con le donne coinvolte: sono arrivate a 12 e poi ha smesso di telefonare. Dice che hanno ammesso subito.",
+   "topics": [
+    "Ho telefonato a tutte: sono arrivate a dodici",
+    "telefonate",
+    "signorine",
+    "dodici",
+    "tradimento",
+    "ammissione",
+    "bolletta"
+   ],
+   "tags": [
+    "telefonate",
+    "signorine",
+    "dodici",
+    "tradimento",
+    "ammissione",
+    "bolletta"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "10:29",
+   "end": "11:02",
+   "name": "«Il sesto senso femminile mi ha pagato»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén dice che il suo sesto senso femminile è stato ripagato: aveva il sentore. Poi racconta come chiamava e dall'altra parte c'era silenzio.",
+   "topics": [
+    "Il sesto senso femminile mi ha pagato",
+    "sesto",
+    "senso",
+    "femminile",
+    "sentore",
+    "telefonate",
+    "silenzio"
+   ],
+   "tags": [
+    "sesto",
+    "senso",
+    "femminile",
+    "sentore",
+    "telefonate",
+    "silenzio"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "12:00",
+   "end": "12:27",
+   "name": "«Mi sono tenuta tutto dentro per un mese»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén dice di aver scoperto le cose dopo un mese e di essersi tenuta tutto dentro, pensando di riuscire a gestirlo. Lui non lo sapeva.",
+   "topics": [
+    "Mi sono tenuta tutto dentro per un mese",
+    "tenersi",
+    "dentro",
+    "scoperta",
+    "gestire",
+    "verità",
+    "marito",
+    "sapeva"
+   ],
+   "tags": [
+    "tenersi",
+    "dentro",
+    "scoperta",
+    "gestire",
+    "verità",
+    "marito",
+    "sapeva"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "12:27",
+   "end": "13:03",
+   "name": "«Non sapevo cosa fosse la depressione»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Dopo la scoperta è arrivato il crollo. Belén dice che non conosceva la depressione: non capiva come una persona potesse trascurarsi e cancellarsi così.",
+   "topics": [
+    "Non sapevo cosa fosse la depressione",
+    "crollo",
+    "depressione",
+    "uscire",
+    "dalla",
+    "stanza",
+    "trascurarsi"
+   ],
+   "tags": [
+    "crollo",
+    "depressione",
+    "uscire",
+    "dalla",
+    "stanza",
+    "trascurarsi"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "13:03",
+   "end": "13:38",
+   "name": "«Non respiravo più, sono arrivata a 49 chili»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén racconta l'apnea, l'insonnia e il peso sceso a 49 chili. Non mangiava, non voleva alzarsi dal letto né aprire le finestre.",
+   "topics": [
+    "Non respiravo più, sono arrivata a 49 chili",
+    "apnea",
+    "insonnia",
+    "peso",
+    "chili",
+    "mangiare",
+    "letto",
+    "finestre",
+    "luce"
+   ],
+   "tags": [
+    "apnea",
+    "insonnia",
+    "peso",
+    "chili",
+    "mangiare",
+    "letto",
+    "finestre",
+    "luce"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "13:38",
+   "end": "14:09",
+   "name": "«Ho deciso di combattere e aprire le tende»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén dice di aver deciso di combattere e di aprire le tende. Non è stato semplice far entrare la luce in una stanza piena di cose che non le piacevano.",
+   "topics": [
+    "Ho deciso di combattere e aprire le tende",
+    "combattere",
+    "luce",
+    "tende",
+    "stanza",
+    "buia",
+    "pianti",
+    "rinascita"
+   ],
+   "tags": [
+    "combattere",
+    "luce",
+    "tende",
+    "stanza",
+    "buia",
+    "pianti",
+    "rinascita"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "14:09",
+   "end": "14:43",
+   "name": "«Non ha saputo essere un marito»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén dice che lui non ha saputo aiutarla né essere un marito. Per lei, se vedi una persona cadere le tendi la mano e la rialzi.",
+   "topics": [
+    "Non ha saputo essere un marito",
+    "marito",
+    "aiutare",
+    "mano",
+    "rialzare",
+    "amore",
+    "matrimonio",
+    "Napoli",
+    "lavoro"
+   ],
+   "tags": [
+    "marito",
+    "aiutare",
+    "mano",
+    "rialzare",
+    "amore",
+    "matrimonio",
+    "Napoli",
+    "lavoro"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "14:43",
+   "end": "15:13",
+   "name": "«Ho chiesto scusa a mio figlio»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén racconta di aver portato Santiago a fare un giro in macchina per chiedergli scusa, e di aver chiesto scusa a tutta la famiglia: a casa era sempre stata un pilastro.",
+   "topics": [
+    "Ho chiesto scusa a mio figlio",
+    "figlio",
+    "Santiago",
+    "scusa",
+    "crollo",
+    "pilastro",
+    "famiglia"
+   ],
+   "tags": [
+    "figlio",
+    "Santiago",
+    "scusa",
+    "crollo",
+    "pilastro",
+    "famiglia"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "16:55",
+   "end": "17:29",
+   "name": "«Sono finita in clinica per venti giorni»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén racconta di essere finita in clinica per 20 giorni, con le terapie. Dice di essersi consegnata da sola, con le sue gambe, perché non riusciva più a prendere peso.",
+   "topics": [
+    "Sono finita in clinica per venti giorni",
+    "clinica",
+    "venti",
+    "giorni",
+    "terapie",
+    "psicologo",
+    "peso",
+    "auto",
+    "consegnata"
+   ],
+   "tags": [
+    "clinica",
+    "venti",
+    "giorni",
+    "terapie",
+    "psicologo",
+    "peso",
+    "auto",
+    "consegnata"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "17:29",
+   "end": "18:02",
+   "name": "«Ho cancellato le foto di Instagram»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Quando si è sentita meglio, Belén ha riguardato alcune foto che aveva pubblicato su Instagram e le ha cancellate. Dice di stare imparando a perdonarsi.",
+   "topics": [
+    "Ho cancellato le foto di Instagram",
+    "fotografie",
+    "Instagram",
+    "cancellate",
+    "perdonarsi",
+    "trascurata",
+    "volersi",
+    "bene"
+   ],
+   "tags": [
+    "fotografie",
+    "Instagram",
+    "cancellate",
+    "perdonarsi",
+    "trascurata",
+    "volersi",
+    "bene"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "18:20",
+   "end": "18:55",
+   "name": "«L'ho lasciato con una lettera scritta a mano»",
+   "category": "celebrity_interview",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Belén dice di averlo lasciato con una lettera scritta a mano, mentre lui la volta prima le ha lasciato un WhatsApp. Poi dice che adesso c'è.",
+   "topics": [
+    "L'ho lasciato con una lettera scritta a mano",
+    "lettera",
+    "scritta",
+    "mano",
+    "WhatsApp",
+    "lasciato",
+    "raffinato",
+    "elegante"
+   ],
+   "tags": [
+    "lettera",
+    "scritta",
+    "mano",
+    "WhatsApp",
+    "lasciato",
+    "raffinato",
+    "elegante"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "00:58",
+   "end": "01:12",
+   "name": "«È stato l'anno più difficile della mia vita»",
+   "category": "celebrity_hook",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Come descrive il periodo peggiore.",
+   "topics": [
+    "È stato l'anno più difficile della mia vita",
+    "anno",
+    "difficile",
+    "smarrita",
+    "crollo"
+   ],
+   "tags": [
+    "anno",
+    "difficile",
+    "smarrita",
+    "crollo"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "08:35",
+   "end": "08:47",
+   "name": "«Mi sono sentita completamente tradita»",
+   "category": "celebrity_hook",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "La frase sul tradimento.",
+   "topics": [
+    "Mi sono sentita completamente tradita",
+    "tradimento",
+    "fiducia",
+    "solitudine"
+   ],
+   "tags": [
+    "tradimento",
+    "fiducia",
+    "solitudine"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "12:44",
+   "end": "12:56",
+   "name": "«Ho iniziato ad avere la depressione»",
+   "category": "celebrity_hook",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Il momento in cui è arrivata la depressione.",
+   "topics": [
+    "Ho iniziato ad avere la depressione",
+    "depressione",
+    "crollo",
+    "conoscevo"
+   ],
+   "tags": [
+    "depressione",
+    "crollo",
+    "conoscevo"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "18:20",
+   "end": "18:31",
+   "name": "«Una lettera a mano contro un WhatsApp»",
+   "category": "celebrity_hook",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Come è finita la relazione.",
+   "topics": [
+    "Una lettera a mano contro un WhatsApp",
+    "lettera",
+    "WhatsApp",
+    "lasciato"
+   ],
+   "tags": [
+    "lettera",
+    "WhatsApp",
+    "lasciato"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "01:16",
+   "end": "01:27",
+   "name": "«Sono caduta in basso»",
+   "category": "celebrity_micro",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Quanto in basso è arrivata.",
+   "topics": [
+    "Sono caduta in basso",
+    "caduta",
+    "basso",
+    "problemi",
+    "sola"
+   ],
+   "tags": [
+    "caduta",
+    "basso",
+    "problemi",
+    "sola"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "10:12",
+   "end": "10:22",
+   "name": "«Dodici telefonate, poi ho smesso»",
+   "category": "celebrity_micro",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Quante donne ha chiamato.",
+   "topics": [
+    "Dodici telefonate, poi ho smesso",
+    "telefonate",
+    "dodici",
+    "signorine"
+   ],
+   "tags": [
+    "telefonate",
+    "dodici",
+    "signorine"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "13:22",
+   "end": "13:32",
+   "name": "«Non volevo più vedere la luce»",
+   "category": "celebrity_micro",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "I sintomi del crollo.",
+   "topics": [
+    "Non volevo più vedere la luce",
+    "peso",
+    "luce",
+    "letto",
+    "finestre"
+   ],
+   "tags": [
+    "peso",
+    "luce",
+    "letto",
+    "finestre"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "16:01",
+   "end": "16:12",
+   "name": "«Sono crollata e può servire da esempio»",
+   "category": "celebrity_micro",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "Perché racconta la sua depressione.",
+   "topics": [
+    "Sono crollata e può servire da esempio",
+    "crollo",
+    "esempio",
+    "ragazze",
+    "comunicare"
+   ],
+   "tags": [
+    "crollo",
+    "esempio",
+    "ragazze",
+    "comunicare"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  },
+  {
+   "start": "18:47",
+   "end": "18:58",
+   "name": "«Adesso ci sono e ce l'ho fatta»",
+   "category": "celebrity_micro",
+   "source_title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+   "source_channel": "Domenica In",
+   "summary": "La chiusura sull'uscita dalla depressione.",
+   "topics": [
+    "Adesso ci sono e ce l'ho fatta",
+    "adesso",
+    "l'ho",
+    "fatta"
+   ],
+   "tags": [
+    "adesso",
+    "l'ho",
+    "fatta"
+   ],
+   "speakers": [
+    "Belén Rodríguez"
+   ],
+   "mentioned_people": [
+    "Belén Rodríguez"
+   ]
+  }
+ ]
+}

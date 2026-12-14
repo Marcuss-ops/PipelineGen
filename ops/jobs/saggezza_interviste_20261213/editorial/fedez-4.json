@@ -1,0 +1,134 @@
+{
+ "group": "fedez-4",
+ "celebrity": "Chiara Ferragni",
+ "video_url": "https://www.youtube.com/watch?v=-AK3V8nkUps",
+ "title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+ "channel": "",
+ "folder_id": "1RdI5-zd9KDVsGaiKPfKBRwDAVPAqML0q",
+ "clips": [
+  {
+   "clip_id": "C01",
+   "start": "00:46",
+   "end": "01:19",
+   "topic": "«In Colombia ho conosciuto la semplicità»",
+   "vector_description": "Colombia Cartagena semplicità energia viaggio sorella documentario",
+   "summary": "Chiara commenta la clip dalla Colombia: lì ha conosciuto cose con cui si è sentita semplice, e dice che adesso sa che quella cosa è possibile."
+  },
+  {
+   "clip_id": "C02",
+   "start": "01:34",
+   "end": "02:02",
+   "topic": "«Mia sorella in taxi: Jose potrebbe piacerti»",
+   "vector_description": "sorella taxi Cartagena Jose amico festa viaggio presentazione",
+   "summary": "In taxi verso Cartagena la sorella le dice che Jose è carino e potrebbe piacerle. Chiara racconta come è nato l'incontro."
+  },
+  {
+   "clip_id": "C03",
+   "start": "02:02",
+   "end": "02:36",
+   "topic": "«Entrava in una stanza e la illuminava»",
+   "vector_description": "hall hotel Cartagena persona solare luce incontro energia",
+   "summary": "Chiara racconta di averlo visto subito nella hall dell'hotel: era solare quanto lei, anzi entrava in una stanza e la illuminava."
+  },
+  {
+   "clip_id": "C04",
+   "start": "02:36",
+   "end": "03:09",
+   "topic": "«Se fai le solite cose, non ti sto al fianco»",
+   "vector_description": "Sanremo cose nuove sfide attestati di stima rapporto crescita",
+   "summary": "Chiara racconta che le è stato detto: se volevi fare solo le solite cose, non ero sicuro di voler essere al tuo fianco. Da lì è nata la riflessione sugli attestati di stima che ti vogliono cambiare."
+  },
+  {
+   "clip_id": "C05",
+   "start": "03:09",
+   "end": "03:47",
+   "topic": "«La terapia mi ha fatto capire il meccanismo»",
+   "vector_description": "terapia rapporto sbagliato cose buone attaccarsi meccanismi",
+   "summary": "Chiara spiega il meccanismo che la fregava: in un rapporto con cose sbagliate ma non tutte sbagliate ti attacchi a quelle buone. La terapia l'ha aiutata a vederlo."
+  },
+  {
+   "clip_id": "C06",
+   "start": "03:51",
+   "end": "04:23",
+   "topic": "«Ti vogliono speciale solo se cambi»",
+   "vector_description": "accettazione persona speciale cambiare futuro se stessi",
+   "summary": "Chiara dice che è sbagliato chi ti fa sentire speciale solo se cambi. Bisogna accettarsi anche per quello che si è adesso, non solo per la persona che si vorrebbe essere."
+  },
+  {
+   "clip_id": "C07",
+   "start": "04:23",
+   "end": "04:58",
+   "topic": "«Il discorso l'ho scritto con ChatGPT»",
+   "vector_description": "ChatGPT discorso sincerità concetti modificati edit intelligenza artificiale",
+   "summary": "Chiara ammette di aver scritto il discorso con ChatGPT e poi di averlo modificato per farlo sembrare meno artificiale. Dice che tutti lo usano e che non bisogna abusarne."
+  },
+  {
+   "clip_id": "C08",
+   "start": "04:58",
+   "end": "05:19",
+   "topic": "«ChatGPT si è inventata dei dati»",
+   "vector_description": "ChatGPT dati inventati avvocato fiducia errore intelligenza artificiale",
+   "summary": "Chiara racconta che ChatGPT le ha inventato dei dati e il suo avvocato se n'è accorto. Da lì la piazzata: non puoi inventarti le cose."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": "H01",
+   "start": "02:36",
+   "end": "02:50",
+   "topic": "«Se fai le solite cose, non ti sto al fianco»",
+   "vector_description": "sfida cose nuove rapporto Sanremo",
+   "summary": "La frase che ha cambiato il suo modo di vedere il rapporto."
+  },
+  {
+   "hook_id": "H02",
+   "start": "03:37",
+   "end": "03:51",
+   "topic": "«Ti vogliono cambiare e ti fanno sentire speciale»",
+   "vector_description": "accettazione cambiare rapporto speciale",
+   "summary": "Il meccanismo che l'ha fregata per anni."
+  },
+  {
+   "hook_id": "H03",
+   "start": "04:58",
+   "end": "05:12",
+   "topic": "«ChatGPT si è inventata dei dati»",
+   "vector_description": "ChatGPT dati inventati avvocato",
+   "summary": "L'episodio che l'ha fatta arrabbiare con l'intelligenza artificiale."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": "M01",
+   "start": "00:14",
+   "end": "00:26",
+   "topic": "«Il mio mood cambia nei video»",
+   "vector_description": "Colombia video mood documentario clip",
+   "summary": "Come cambia il suo umore guardando le clip di mesi prima."
+  },
+  {
+   "micro_id": "M02",
+   "start": "01:03",
+   "end": "01:15",
+   "topic": "«Mia mamma è super strega»",
+   "vector_description": "mamma strega tatuaggio sorelle",
+   "summary": "La battuta sulla madre e sul tatuaggio di famiglia."
+  },
+  {
+   "micro_id": "M03",
+   "start": "04:39",
+   "end": "04:51",
+   "topic": "«Lo cambio così non sembra scritto da ChatGPT»",
+   "vector_description": "ChatGPT edit discorso sembrare scritto",
+   "summary": "Il ritocco per nascondere l'aiuto dell'intelligenza artificiale."
+  },
+  {
+   "micro_id": "M04",
+   "start": "05:13",
+   "end": "05:19",
+   "topic": "«Quando si comporta male ChatGPT è un uomo»",
+   "vector_description": "ChatGPT uomo donna woman power battuta",
+   "summary": "La battuta finale sull'intelligenza artificiale."
+  }
+ ]
+}

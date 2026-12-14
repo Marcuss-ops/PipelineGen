@@ -1,0 +1,541 @@
+{
+ "url": "https://www.youtube.com/watch?v=NiJo48DYxK0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1858m9uFnQFnV0d4upA_ISGeJPqHXTMgn",
+  "subfolder_name": "20261213-interviste-NiJo48DYxK0",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:36",
+   "name": "«In un uomo guardo prima il collo»",
+   "category": "celebrity_interview",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Elisabetta dice che in un uomo guarda prima il collo e le spalle. Le piace un uomo strutturato, taurino: non le piacciono i colli troppo sottili.",
+   "topics": [
+    "In un uomo guardo prima il collo",
+    "collo",
+    "spalle",
+    "uomo",
+    "taurino",
+    "strutturato",
+    "viso",
+    "prima",
+    "cosa"
+   ],
+   "tags": [
+    "collo",
+    "spalle",
+    "uomo",
+    "taurino",
+    "strutturato",
+    "viso",
+    "prima",
+    "cosa"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "00:36",
+   "end": "01:10",
+   "name": "«I bravi ragazzi non mi interessano»",
+   "category": "celebrity_interview",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Elisabetta dice che da giovane pensava di essere condannata a stare con gli stronzi. A 30 anni ha conosciuto una persona equilibrata che l'ha guarita, ma prima confondeva l'indifferenza con l'amore.",
+   "topics": [
+    "I bravi ragazzi non mi interessano",
+    "bravi",
+    "ragazzi",
+    "stronzi",
+    "switch",
+    "trent'anni",
+    "persona",
+    "equilibrata",
+    "indifferenza"
+   ],
+   "tags": [
+    "bravi",
+    "ragazzi",
+    "stronzi",
+    "switch",
+    "trent'anni",
+    "persona",
+    "equilibrata",
+    "indifferenza"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:42",
+   "name": "«L'amore più grande è quello che vivo adesso»",
+   "category": "celebrity_interview",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Elisabetta dice che l'amore più grande della sua vita è quello che sta vivendo adesso: una relazione nuova e completa, che si è guadagnata con i cambiamenti della sua vita.",
+   "topics": [
+    "L'amore più grande è quello che vivo adesso",
+    "amore",
+    "più",
+    "grande",
+    "relazione",
+    "nuova",
+    "completa",
+    "sudato",
+    "cambiamenti",
+    "felice"
+   ],
+   "tags": [
+    "amore",
+    "più",
+    "grande",
+    "relazione",
+    "nuova",
+    "completa",
+    "sudato",
+    "cambiamenti",
+    "felice"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "01:42",
+   "end": "02:13",
+   "name": "«Con Bobo ero gelosa e lui mi tradiva»",
+   "category": "celebrity_interview",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Elisabetta racconta del suo amore di gioventù con Bobo Vieri: gli lavava anche i calzini, era gelosissima e lui la tradiva tantissimo.",
+   "topics": [
+    "Con Bobo ero gelosa e lui mi tradiva",
+    "Bobo",
+    "Vieri",
+    "calzini",
+    "gelosia",
+    "tradimento",
+    "gioventù",
+    "amore",
+    "importante"
+   ],
+   "tags": [
+    "Bobo",
+    "Vieri",
+    "calzini",
+    "gelosia",
+    "tradimento",
+    "gioventù",
+    "amore",
+    "importante"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "02:13",
+   "end": "02:43",
+   "name": "«Mi ha inseguito per strada»",
+   "category": "celebrity_interview",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Elisabetta racconta che lui l'ha inseguita per strada e si sono quasi picchiati in un bar: li hanno separati. Dice di aver tirato oggetti in tutta la sua vita.",
+   "topics": [
+    "Mi ha inseguito per strada",
+    "inseguimento",
+    "strada",
+    "bar",
+    "separati",
+    "litigio",
+    "oggetti",
+    "lanciati"
+   ],
+   "tags": [
+    "inseguimento",
+    "strada",
+    "bar",
+    "separati",
+    "litigio",
+    "oggetti",
+    "lanciati"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "02:43",
+   "end": "03:16",
+   "name": "«Con lui ho toccato il fondo»",
+   "category": "celebrity_interview",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Elisabetta dice di aver provato molto dolore con Bobo e di aver toccato il fondo. Con lui, però, ha capito cos'è l'amore: aveva 21 anni.",
+   "topics": [
+    "Con lui ho toccato il fondo",
+    "dolore",
+    "toccato",
+    "fondo",
+    "amore",
+    "distrutto",
+    "ventuno",
+    "anni"
+   ],
+   "tags": [
+    "dolore",
+    "toccato",
+    "fondo",
+    "amore",
+    "distrutto",
+    "ventuno",
+    "anni"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "03:16",
+   "end": "03:48",
+   "name": "«Non c'era fedeltà e non mi stava vicino»",
+   "category": "celebrity_interview",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Elisabetta dice che in quella relazione non c'era molta fedeltà da parte sua e non c'era quando doveva starle vicino. Dice che l'ha segnata molto.",
+   "topics": [
+    "Non c'era fedeltà e non mi stava vicino",
+    "fedeltà",
+    "relazione",
+    "tormentata",
+    "vicinanza",
+    "dinamiche",
+    "tossiche",
+    "segnata"
+   ],
+   "tags": [
+    "fedeltà",
+    "relazione",
+    "tormentata",
+    "vicinanza",
+    "dinamiche",
+    "tossiche",
+    "segnata"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "03:48",
+   "end": "04:19",
+   "name": "«Le dinamiche tossiche rovinano quelle dopo»",
+   "category": "celebrity_interview",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Elisabetta spiega che le dinamiche tossiche e non paritarie traumatizzano e rovinano i rapporti che vengono dopo. Chi arriva dopo paga il conto di quello che è successo prima.",
+   "topics": [
+    "Le dinamiche tossiche rovinano quelle dopo",
+    "dinamiche",
+    "tossiche",
+    "paritarie",
+    "traumatizzanti",
+    "relazioni",
+    "future",
+    "pagare",
+    "conto"
+   ],
+   "tags": [
+    "dinamiche",
+    "tossiche",
+    "paritarie",
+    "traumatizzanti",
+    "relazioni",
+    "future",
+    "pagare",
+    "conto"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "04:19",
+   "end": "04:50",
+   "name": "«Si è fidanzato subito con Melissa Satta»",
+   "category": "celebrity_interview",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Elisabetta racconta che lui si è fidanzato subito dopo con Melissa Satta, che aveva caratteristiche che ricordavano lei. Dice di essersi stupita.",
+   "topics": [
+    "Si è fidanzato subito con Melissa Satta",
+    "Melissa",
+    "Satta",
+    "fidanzato",
+    "caratteristiche",
+    "sarda",
+    "velina",
+    "donna",
+    "vita"
+   ],
+   "tags": [
+    "Melissa",
+    "Satta",
+    "fidanzato",
+    "caratteristiche",
+    "sarda",
+    "velina",
+    "donna",
+    "vita"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "04:50",
+   "end": "05:05",
+   "name": "«Venne a pranzo e mi chiese di decidere»",
+   "category": "celebrity_interview",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Elisabetta racconta che lui veniva a pranzo come amico, perché era affezionato a sua madre. Un giorno le disse che stava frequentando una ragazza e che se lei voleva stare con lui doveva dirglielo.",
+   "topics": [
+    "Venne a pranzo e mi chiese di decidere",
+    "pranzo",
+    "madre",
+    "frequentazione",
+    "decisione",
+    "relazione",
+    "ragazza",
+    "amico"
+   ],
+   "tags": [
+    "pranzo",
+    "madre",
+    "frequentazione",
+    "decisione",
+    "relazione",
+    "ragazza",
+    "amico"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "00:36",
+   "end": "00:47",
+   "name": "«Sono condannata a stare con gli stronzi»",
+   "category": "celebrity_hook",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "La frase che disse anni fa sui suoi rapporti.",
+   "topics": [
+    "Sono condannata a stare con gli stronzi",
+    "bravi",
+    "ragazzi",
+    "stronzi",
+    "condanna"
+   ],
+   "tags": [
+    "bravi",
+    "ragazzi",
+    "stronzi",
+    "condanna"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "03:00",
+   "end": "03:11",
+   "name": "«Con lui ho toccato il fondo»",
+   "category": "celebrity_hook",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Il bilancio della storia con Vieri.",
+   "topics": [
+    "Con lui ho toccato il fondo",
+    "toccato",
+    "fondo",
+    "dolore",
+    "Bobo"
+   ],
+   "tags": [
+    "toccato",
+    "fondo",
+    "dolore",
+    "Bobo"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "04:37",
+   "end": "04:49",
+   "name": "«Venne a pranzo con mia madre»",
+   "category": "celebrity_hook",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Il giorno in cui lui le ha chiesto di scegliere.",
+   "topics": [
+    "Venne a pranzo con mia madre",
+    "pranzo",
+    "madre",
+    "decisione",
+    "relazione"
+   ],
+   "tags": [
+    "pranzo",
+    "madre",
+    "decisione",
+    "relazione"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "00:19",
+   "end": "00:33",
+   "name": "«Mi piace il collo taurino»",
+   "category": "celebrity_micro",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Il dettaglio fisico che guarda per primo.",
+   "topics": [
+    "Mi piace il collo taurino",
+    "collo",
+    "taurino",
+    "uomo",
+    "strutturato"
+   ],
+   "tags": [
+    "collo",
+    "taurino",
+    "uomo",
+    "strutturato"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "01:58",
+   "end": "02:10",
+   "name": "«I calzini li ho lavati a tutti»",
+   "category": "celebrity_micro",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "La battuta sui calzini di Vieri.",
+   "topics": [
+    "I calzini li ho lavati a tutti",
+    "calzini",
+    "lavatrice",
+    "tutti",
+    "privilegiato"
+   ],
+   "tags": [
+    "calzini",
+    "lavatrice",
+    "tutti",
+    "privilegiato"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  },
+  {
+   "start": "03:32",
+   "end": "03:44",
+   "name": "«Dinamiche tossiche e non paritarie»",
+   "category": "celebrity_micro",
+   "source_title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+   "source_channel": "Belve",
+   "summary": "Come definisce quella relazione.",
+   "topics": [
+    "Dinamiche tossiche e non paritarie",
+    "dinamiche",
+    "tossiche",
+    "paritarie",
+    "relazione"
+   ],
+   "tags": [
+    "dinamiche",
+    "tossiche",
+    "paritarie",
+    "relazione"
+   ],
+   "speakers": [
+    "Elisabetta Canalis"
+   ],
+   "mentioned_people": [
+    "Elisabetta Canalis"
+   ]
+  }
+ ]
+}

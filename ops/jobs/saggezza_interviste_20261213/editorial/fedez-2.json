@@ -1,0 +1,182 @@
+{
+ "group": "fedez-2",
+ "celebrity": "Fedez / Chiara Ferragni",
+ "video_url": "https://www.youtube.com/watch?v=HTAltapqZSo",
+ "title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+ "channel": "Gabriele Vagnato",
+ "folder_id": "1RdI5-zd9KDVsGaiKPfKBRwDAVPAqML0q",
+ "clips": [
+  {
+   "clip_id": "C01",
+   "start": "04:29",
+   "end": "05:02",
+   "topic": "I primi 50.000 euro dati ai genitori per mutuo e debiti",
+   "vector_description": "primi soldi cinquantamila euro genitori mutuo debiti Rozzano povertà riscatto famiglia successo",
+   "summary": "Fedez racconta cosa ha fatto con i primi 50.000 euro: li ha dati ai genitori per coprire mutuo e debiti. Dice che solo dopo si è concesso una vacanza con gli amici."
+  },
+  {
+   "clip_id": "C02",
+   "start": "05:06",
+   "end": "05:25",
+   "topic": "«Il mio motore è la fame»",
+   "vector_description": "fama ricchi eredità paura di tornare indietro fame motore lavoro ossessione riscatto sociale",
+   "summary": "Fedez dice che i veri ricchi di solito ereditano e non hanno fame. Il suo motore è la fame, e la paura di tornare indietro lo tiene al lavoro."
+  },
+  {
+   "clip_id": "C03",
+   "start": "09:07",
+   "end": "09:42",
+   "topic": "Dalla marijuana agli psicofarmaci: «non lo consiglio»",
+   "vector_description": "marijuana psicofarmaci effetti collaterali dipendenza emorragie interne alcol autenticità social",
+   "summary": "Fedez racconta di aver iniziato a fumare per un effetto collaterale di uno psicofarmaco e di aver poi lasciato solo la marijuana. Dice che non lo consiglia e che non vuole più nasconderlo."
+  },
+  {
+   "clip_id": "C04",
+   "start": "09:42",
+   "end": "10:20",
+   "topic": "«Non ho più voglia di recitare la parte del perfetto»",
+   "vector_description": "perfezione maschera autenticità ricostruzione macerie Nagasaki ripartire dopo il crollo",
+   "summary": "Fedez dice di essere in fase di ricostruzione: ha distrutto tutto quello che c'era «tipo Nagasaki». Non vuole più recitare la parte della persona perfetta."
+  },
+  {
+   "clip_id": "C05",
+   "start": "10:37",
+   "end": "11:13",
+   "topic": "«Ho vissuto dieci vite e non ho imparato un cazzo»",
+   "vector_description": "dieci vite in una libro a quattro mani casa editrice elaborazione episodi di vita senso",
+   "summary": "Fedez dice di aver vissuto dieci vite in una e di non aver imparato niente. Poi annuncia un libro scritto a quattro mani per elaborare gli episodi della sua vita."
+  },
+  {
+   "clip_id": "C06",
+   "start": "11:13",
+   "end": "11:51",
+   "topic": "La classifica dei cinque momenti peggiori della sua vita",
+   "vector_description": "top cinque momenti peggiori tumore Sanremo divorzio litigio Luis Sal salute classifica dolore",
+   "summary": "Fedez fa la classifica dei momenti peggiori: primo il tumore, poi Sanremo, il divorzio e il litigio con Luis Sal. Dice che il tumore «vince su tutto»."
+  },
+  {
+   "clip_id": "C07",
+   "start": "16:18",
+   "end": "16:55",
+   "topic": "Papà separato: «i bambini sono fortunati a vederci equamente»",
+   "vector_description": "padre separato giorni prestabiliti figli divorzio genitori famiglia padre in casa aiuto",
+   "summary": "Fedez racconta la vita da papà separato: i giorni con i figli sono prestabiliti e hanno dovuto abituarsi tutti. Dice che i figli sono fortunati perché vedono entrambi i genitori."
+  },
+  {
+   "clip_id": "C08",
+   "start": "17:31",
+   "end": "18:08",
+   "topic": "«La politica non ha capito che la tv è uno schermo nero»",
+   "vector_description": "podcast politica Meloni Schlein confronto web elettorato televisione propaganda TikTok",
+   "summary": "Fedez sostiene che una parte di elettorato non guarda più la televisione e che i politici non lo hanno capito. Dice che un confronto Meloni-Schlein sul podcast sarebbe un segnale."
+  },
+  {
+   "clip_id": "C09",
+   "start": "23:08",
+   "end": "23:44",
+   "topic": "«Mi pento talmente tanto da non poter dire di cosa»",
+   "vector_description": "pentimento passato figli video imbarazzo personaggio pubblico limiti",
+   "summary": "Alla domanda se si pente di qualcosa, Fedez risponde che si pente così tanto da non poterlo dire. Dice di non aver fatto cose abbastanza gravi da cambiare lo sguardo dei figli."
+  },
+  {
+   "clip_id": "C10",
+   "start": "25:00",
+   "end": "25:36",
+   "topic": "«L'importante è quello che pensi tu di te stesso»",
+   "vector_description": "percezione degli altri giudizio repulsione autostima vita passata opinione pubblica",
+   "summary": "Fedez dice di provare repulsione per la vita in cui tutto dipendeva da come lo vedevano gli altri. Oggi conta quello che pensa lui, e dice di non avere una grande considerazione di sé."
+  },
+  {
+   "clip_id": "C11",
+   "start": "28:09",
+   "end": "28:47",
+   "topic": "La canzone scritta dopo Sanremo e la persona a cui è dedicata",
+   "vector_description": "testo canzone relazione dedicata Sanremo tre canzoni amore pensare a un'altra persona",
+   "summary": "Fedez conferma che il testo parla di fare l'amore pensando a un'altra persona. Dice di aver scritto tre canzoni su quella storia e che la cosa più sincera della sua vita sono i testi."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": "H01",
+   "start": "03:17",
+   "end": "03:32",
+   "topic": "«Quando mi è venuto il cancro fecero un post brutto»",
+   "vector_description": "cancro post offensivo polemica ex amici malattia",
+   "summary": "Il motivo per cui non perdona due ex amici: un post che insinuava che il tumore fosse inventato."
+  },
+  {
+   "hook_id": "H02",
+   "start": "10:20",
+   "end": "10:35",
+   "topic": "«Ho distrutto tutto, tipo Nagasaki»",
+   "vector_description": "ricostruzione macerie distruzione ripartire fase di vita",
+   "summary": "Come descrive la sua fase attuale."
+  },
+  {
+   "hook_id": "H03",
+   "start": "11:24",
+   "end": "11:39",
+   "topic": "«Tumore vince su tutto»",
+   "vector_description": "tumore classifica momenti peggiori dolore",
+   "summary": "La risposta secca sul momento peggiore della sua vita."
+  },
+  {
+   "hook_id": "H04",
+   "start": "30:00",
+   "end": "30:15",
+   "topic": "«Ho un appuntamento con una ragazza»",
+   "vector_description": "scoop appuntamento ragazza gossip fidanzata",
+   "summary": "Lo scoop del giorno: una frase che fa notizia sulla sua vita privata."
+  },
+  {
+   "hook_id": "H05",
+   "start": "05:47",
+   "end": "06:02",
+   "topic": "«Questo bagno è un RSA»",
+   "vector_description": "integratori farmaci bagno viaggio salute ironia",
+   "summary": "La battuta davanti alla valigetta degli integratori."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": "M01",
+   "start": "09:24",
+   "end": "09:36",
+   "topic": "«Mi aiuta a stoppare i pensieri»",
+   "vector_description": "marijuana pensieri ansia fumo sollievo",
+   "summary": "La spiegazione secca del perché fuma."
+  },
+  {
+   "micro_id": "M02",
+   "start": "12:00",
+   "end": "12:12",
+   "topic": "«Quando perdi qualcosa ritrovi te stesso»",
+   "vector_description": "perdita ripartenza consapevolezza crisi",
+   "summary": "La frase con cui spiega come si esce da un periodo brutto."
+  },
+  {
+   "micro_id": "M03",
+   "start": "15:04",
+   "end": "15:16",
+   "topic": "«Orietta Berti dice che dici le parolacce»",
+   "vector_description": "Orietta Berti divorzio parolacce ironia",
+   "summary": "Il commento di Orietta Berti citato in diretta."
+  },
+  {
+   "micro_id": "M04",
+   "start": "17:14",
+   "end": "17:26",
+   "topic": "«Va spiegato, e non è semplice»",
+   "vector_description": "figli separazione spiegazione genitore dolore",
+   "summary": "Sul dire ai figli che i genitori si separano."
+  },
+  {
+   "micro_id": "M05",
+   "start": "14:04",
+   "end": "14:16",
+   "topic": "«Non è credibile nemmeno con l'intelligenza artificiale»",
+   "vector_description": "foto bacio paparazzata smentita ironia Clara",
+   "summary": "La battuta sulla foto che sembrava un bacio."
+  }
+ ]
+}

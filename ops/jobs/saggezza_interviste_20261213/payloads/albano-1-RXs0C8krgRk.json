@@ -1,0 +1,1075 @@
+{
+ "url": "https://www.youtube.com/watch?v=RXs0C8krgRk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1KkkEadIJALzQkyf0jOQKLyh5Bo_1Ebjh",
+  "subfolder_name": "20261213-interviste-RXs0C8krgRk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:23",
+   "end": "00:53",
+   "name": "«I miei ricordi partono dopo la morte di mio padre»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Romina dice di avere solo flash della sua infanzia: i ricordi veri partono dopo la morte del padre, come se avesse cancellato la prima parte.",
+   "topics": [
+    "I miei ricordi partono dopo la morte di mio padre",
+    "infanzia",
+    "ricordi",
+    "padre",
+    "morte",
+    "flash",
+    "memoria",
+    "cancellata"
+   ],
+   "tags": [
+    "infanzia",
+    "ricordi",
+    "padre",
+    "morte",
+    "flash",
+    "memoria",
+    "cancellata"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "00:53",
+   "end": "01:25",
+   "name": "«Avevo sette anni e non ricordo niente di lui»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Il padre è morto quando lei aveva appena sette anni. Di lui non ha ricordi veri: solo fotografie e racconti. Le hanno detto che la psicanalisi potrebbe farli affiorare.",
+   "topics": [
+    "Avevo sette anni e non ricordo niente di lui",
+    "padre",
+    "sette",
+    "anni",
+    "fotografie",
+    "sorriso",
+    "mani",
+    "psicanalisi",
+    "ricordi"
+   ],
+   "tags": [
+    "padre",
+    "sette",
+    "anni",
+    "fotografie",
+    "sorriso",
+    "mani",
+    "psicanalisi",
+    "ricordi"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "01:55",
+   "end": "02:25",
+   "name": "«Mi ha insegnato a leggere a quattro anni»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Romina racconta che il padre le ha insegnato a leggere a quattro anni. La mattina entrava nel suo letto e leggeva la posta: lui non credeva che sapesse già leggere.",
+   "topics": [
+    "Mi ha insegnato a leggere a quattro anni",
+    "padre",
+    "leggere",
+    "quattro",
+    "anni",
+    "telegrammi",
+    "letto",
+    "posta",
+    "adorazione"
+   ],
+   "tags": [
+    "padre",
+    "leggere",
+    "quattro",
+    "anni",
+    "telegrammi",
+    "letto",
+    "posta",
+    "adorazione"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "06:34",
+   "end": "07:05",
+   "name": "«Una poesia di Byron dedicata alla figlia»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Romina ha trovato per caso un'incisione del padre con una poesia di Byron dedicata alla figlia. Ha pensato che fosse per lei: un messaggio che lui voleva trasmetterle.",
+   "topics": [
+    "Una poesia di Byron dedicata alla figlia",
+    "Byron",
+    "poesia",
+    "figlia",
+    "incisione",
+    "ricerca",
+    "padre",
+    "messaggio"
+   ],
+   "tags": [
+    "Byron",
+    "poesia",
+    "figlia",
+    "incisione",
+    "ricerca",
+    "padre",
+    "messaggio"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "09:39",
+   "end": "10:13",
+   "name": "«Il grande amore dei miei genitori è durato cinque anni»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Romina dice che il grande amore dei suoi genitori è durato appena cinque anni. Dopo il divorzio è rimasto un legame, ma anche un po' di rancore.",
+   "topics": [
+    "Il grande amore dei miei genitori è durato cinque anni",
+    "genitori",
+    "grande",
+    "amore",
+    "divorzio",
+    "cinque",
+    "anni",
+    "madre",
+    "padre",
+    "malattia"
+   ],
+   "tags": [
+    "genitori",
+    "grande",
+    "amore",
+    "divorzio",
+    "cinque",
+    "anni",
+    "madre",
+    "padre",
+    "malattia"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "14:29",
+   "end": "14:52",
+   "name": "«Baciavo la foto di Sean Connery ogni sera»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Da ragazza Romina sognava Sean Connery: aveva la sua foto incollata vicino al letto e la baciava ogni sera prima di dormire.",
+   "topics": [
+    "Baciavo la foto di Sean Connery ogni sera",
+    "Sean",
+    "Connery",
+    "James",
+    "Bond",
+    "fotografia",
+    "letto",
+    "sogno",
+    "adolescente"
+   ],
+   "tags": [
+    "Sean",
+    "Connery",
+    "James",
+    "Bond",
+    "fotografia",
+    "letto",
+    "sogno",
+    "adolescente"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "15:28",
+   "end": "16:02",
+   "name": "«Un talent scout mi ha chiesto se volevo fare cinema»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Durante una vacanza a Lelio Cabana, a 13 anni, un talent scout della De Laurentiis le chiede se le interessa fare cinema. Per lei il cinema era una parola magica.",
+   "topics": [
+    "Un talent scout mi ha chiesto se volevo fare cinema",
+    "talent",
+    "scout",
+    "Laurentiis",
+    "cinema",
+    "vacanza",
+    "piscina",
+    "provino",
+    "tredici",
+    "anni"
+   ],
+   "tags": [
+    "talent",
+    "scout",
+    "Laurentiis",
+    "cinema",
+    "vacanza",
+    "piscina",
+    "provino",
+    "tredici",
+    "anni"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "16:18",
+   "end": "16:49",
+   "name": "«Ho chiesto a mia madre di lasciare la scuola»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Le offrono un contratto di sette anni. Romina chiede alla madre di lasciare la scuola per il cinema: dice che se il padre fosse stato vivo non avrebbe mai acconsentito.",
+   "topics": [
+    "Ho chiesto a mia madre di lasciare la scuola",
+    "contratto",
+    "sette",
+    "anni",
+    "madre",
+    "scuola",
+    "cinema",
+    "sogno",
+    "Laurentiis"
+   ],
+   "tags": [
+    "contratto",
+    "sette",
+    "anni",
+    "madre",
+    "scuola",
+    "cinema",
+    "sogno",
+    "Laurentiis"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "21:20",
+   "end": "21:57",
+   "name": "«Al provino Albano non mi fece impressione»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Romina incontra Albano al provino del film Nel sole. Dice che non le fece nessuna impressione: era molto riservato e silenzioso.",
+   "topics": [
+    "Al provino Albano non mi fece impressione",
+    "Albano",
+    "provino",
+    "sole",
+    "film",
+    "riservato",
+    "silenzioso",
+    "incontro"
+   ],
+   "tags": [
+    "Albano",
+    "provino",
+    "sole",
+    "film",
+    "riservato",
+    "silenzioso",
+    "incontro"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "22:02",
+   "end": "22:33",
+   "name": "«Era diverso da tutti gli altri»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Durante la lavorazione del film Romina osserva Albano per un mese. Lo trova diverso dagli altri: in quel periodo partiva per l'India alla ricerca di se stesso.",
+   "topics": [
+    "Era diverso da tutti gli altri",
+    "Albano",
+    "diverso",
+    "India",
+    "ricerca",
+    "stesso",
+    "osservare",
+    "lavorazione",
+    "film"
+   ],
+   "tags": [
+    "Albano",
+    "diverso",
+    "India",
+    "ricerca",
+    "stesso",
+    "osservare",
+    "lavorazione",
+    "film"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "22:48",
+   "end": "23:23",
+   "name": "«La storia d'amore è iniziata quasi subito»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Romina dice che la storia d'amore è iniziata quasi subito, alla fine del film. Albano era una forza della natura: spontaneo, quasi selvaggio.",
+   "topics": [
+    "La storia d'amore è iniziata quasi subito",
+    "storia",
+    "amore",
+    "film",
+    "copione",
+    "forza",
+    "natura",
+    "spontaneo",
+    "selvaggio"
+   ],
+   "tags": [
+    "storia",
+    "amore",
+    "film",
+    "copione",
+    "forza",
+    "natura",
+    "spontaneo",
+    "selvaggio"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "24:09",
+   "end": "24:37",
+   "name": "«Mi ha scritto una canzone e mandato rose ogni giorno»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Albano componeva canzoni con un fiume di ispirazione e ne ha scritta una per lei. Le mandava rose rosse tutti i giorni.",
+   "topics": [
+    "Mi ha scritto una canzone e mandato rose ogni giorno",
+    "canzone",
+    "amore",
+    "rose",
+    "rosse",
+    "ogni",
+    "giorno",
+    "corteggiamento",
+    "ispirazione"
+   ],
+   "tags": [
+    "canzone",
+    "amore",
+    "rose",
+    "rosse",
+    "ogni",
+    "giorno",
+    "corteggiamento",
+    "ispirazione"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "24:53",
+   "end": "25:21",
+   "name": "«Cellino San Marco mi ricordava il Messico»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Albano la porta in Puglia, a Cellino San Marco. Le case bianche e le stradine di terra battuta le ricordano il Messico.",
+   "topics": [
+    "Cellino San Marco mi ricordava il Messico",
+    "Puglia",
+    "Cellino",
+    "San",
+    "Marco",
+    "case",
+    "bianche",
+    "terra",
+    "battuta",
+    "Messico",
+    "famiglia"
+   ],
+   "tags": [
+    "Puglia",
+    "Cellino",
+    "San",
+    "Marco",
+    "case",
+    "bianche",
+    "terra",
+    "battuta",
+    "Messico",
+    "famiglia"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "25:38",
+   "end": "26:09",
+   "name": "«Un bicchiere d'acqua fresca»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "La famiglia di Albano le sembra agli antipodi della sua, ma le piace per la semplicità e la genuinità: come un bicchiere d'acqua fresca. Tutto il paese si riversa in casa per vederla.",
+   "topics": [
+    "Un bicchiere d'acqua fresca",
+    "famiglia",
+    "semplicità",
+    "genuinità",
+    "spontaneità",
+    "accoglienza",
+    "paese",
+    "cortile"
+   ],
+   "tags": [
+    "famiglia",
+    "semplicità",
+    "genuinità",
+    "spontaneità",
+    "accoglienza",
+    "paese",
+    "cortile"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "26:39",
+   "end": "27:13",
+   "name": "«Il matrimonio l'ha deciso nostra figlia»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Romina dice che il matrimonio non è stata una loro decisione: l'ha deciso la figlia Ylenia. L'unica data libera di Albano era il 26 luglio, una domenica.",
+   "topics": [
+    "Il matrimonio l'ha deciso nostra figlia",
+    "matrimonio",
+    "figlia",
+    "Ylenia",
+    "decisione",
+    "luglio",
+    "domenica",
+    "data",
+    "libera"
+   ],
+   "tags": [
+    "matrimonio",
+    "figlia",
+    "Ylenia",
+    "decisione",
+    "luglio",
+    "domenica",
+    "data",
+    "libera"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "27:13",
+   "end": "27:44",
+   "name": "«Il prete non voleva sposarci di domenica»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Il prete dice che di domenica non sposa, ma Albano lo convince. Volevano un matrimonio segreto e tranquillo: si presentano in 15.000 persone, con la stampa nazionale e internazionale.",
+   "topics": [
+    "Il prete non voleva sposarci di domenica",
+    "prete",
+    "domenica",
+    "matrimonio",
+    "segreto",
+    "quindicimila",
+    "persone",
+    "stampa",
+    "paese"
+   ],
+   "tags": [
+    "prete",
+    "domenica",
+    "matrimonio",
+    "segreto",
+    "quindicimila",
+    "persone",
+    "stampa",
+    "paese"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "27:44",
+   "end": "28:19",
+   "name": "«I megafoni in piazza e i fotografi sui altari»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "In chiesa si muore di caldo, la gente si arrampica sugli altari laterali e i fotografi si passano i rullini. In piazza i megafoni sparano i dischi di Albano.",
+   "topics": [
+    "I megafoni in piazza e i fotografi sui altari",
+    "megafoni",
+    "piazza",
+    "chiesa",
+    "fotografi",
+    "altari",
+    "cerimonia",
+    "caldo",
+    "folla"
+   ],
+   "tags": [
+    "megafoni",
+    "piazza",
+    "chiesa",
+    "fotografi",
+    "altari",
+    "cerimonia",
+    "caldo",
+    "folla"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "29:40",
+   "end": "30:14",
+   "name": "«La nascita dei figli è stato il periodo più bello»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Romina dice che la gravidanza e la nascita dei figli sono stati i periodi più belli della sua vita. Anche i mesi dopo il parto, per lei, sono magici.",
+   "topics": [
+    "La nascita dei figli è stato il periodo più bello",
+    "gravidanza",
+    "nascita",
+    "figli",
+    "periodo",
+    "più",
+    "bello",
+    "parto",
+    "mesi",
+    "magici"
+   ],
+   "tags": [
+    "gravidanza",
+    "nascita",
+    "figli",
+    "periodo",
+    "più",
+    "bello",
+    "parto",
+    "mesi",
+    "magici"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "30:14",
+   "end": "30:44",
+   "name": "«Ho inventato i nomi Ylenia e Yari»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Romina voleva nomi che non le facessero pensare a nessun altro. Ha inventato Ylenia e Yari: solo dopo ha scoperto che Yari è anche un fiume del Sud America.",
+   "topics": [
+    "Ho inventato i nomi Ylenia e Yari",
+    "nomi",
+    "Ylenia",
+    "Yari",
+    "inventati",
+    "figlia",
+    "figlio",
+    "fiume",
+    "Sud",
+    "America",
+    "greco"
+   ],
+   "tags": [
+    "nomi",
+    "Ylenia",
+    "Yari",
+    "inventati",
+    "figlia",
+    "figlio",
+    "fiume",
+    "Sud",
+    "America",
+    "greco"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "30:44",
+   "end": "31:12",
+   "name": "«Volevo i figli sempre con me»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Romina dice che i figli li seguivano dappertutto. Forse, dice, le era rimasta l'assenza dei suoi genitori nell'infanzia: non voleva che un'altra persona vivesse i primi passi dei figli.",
+   "topics": [
+    "Volevo i figli sempre con me",
+    "figli",
+    "sempre",
+    "tournée",
+    "famiglia",
+    "assenza",
+    "genitori",
+    "infanzia"
+   ],
+   "tags": [
+    "figli",
+    "sempre",
+    "tournée",
+    "famiglia",
+    "assenza",
+    "genitori",
+    "infanzia"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "32:38",
+   "end": "33:13",
+   "name": "«Cantare insieme per tenere unita la famiglia»",
+   "category": "celebrity_interview",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Romina racconta che cantare insieme è nato quasi per caso, da alcune canzoni che venivano bene a due voci. Poi è diventato un modo per fare le tournée insieme e tenere unita la famiglia.",
+   "topics": [
+    "Cantare insieme per tenere unita la famiglia",
+    "cantare",
+    "insieme",
+    "tournée",
+    "famiglia",
+    "unita",
+    "canzoni",
+    "due",
+    "voci",
+    "carriere",
+    "separate"
+   ],
+   "tags": [
+    "cantare",
+    "insieme",
+    "tournée",
+    "famiglia",
+    "unita",
+    "canzoni",
+    "due",
+    "voci",
+    "carriere",
+    "separate"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "00:53",
+   "end": "01:05",
+   "name": "«Avevo sette anni e non ricordo niente di lui»",
+   "category": "celebrity_hook",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Il vuoto di ricordi sul padre.",
+   "topics": [
+    "Avevo sette anni e non ricordo niente di lui",
+    "padre",
+    "morte",
+    "sette",
+    "anni",
+    "ricordi"
+   ],
+   "tags": [
+    "padre",
+    "morte",
+    "sette",
+    "anni",
+    "ricordi"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "06:34",
+   "end": "06:45",
+   "name": "«Una poesia di Byron per la figlia»",
+   "category": "celebrity_hook",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "La scoperta che l'ha spinta a cercare il padre.",
+   "topics": [
+    "Una poesia di Byron per la figlia",
+    "Byron",
+    "poesia",
+    "figlia",
+    "padre",
+    "ricerca"
+   ],
+   "tags": [
+    "Byron",
+    "poesia",
+    "figlia",
+    "padre",
+    "ricerca"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "15:28",
+   "end": "15:40",
+   "name": "«Volevo fare cinema, era una parola magica»",
+   "category": "celebrity_hook",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "L'inizio della carriera a 13 anni.",
+   "topics": [
+    "Volevo fare cinema, era una parola magica",
+    "cinema",
+    "talent",
+    "scout",
+    "Laurentiis",
+    "sogno"
+   ],
+   "tags": [
+    "cinema",
+    "talent",
+    "scout",
+    "Laurentiis",
+    "sogno"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "26:39",
+   "end": "26:53",
+   "name": "«Il matrimonio l'ha deciso nostra figlia»",
+   "category": "celebrity_hook",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Chi ha scelto la data del matrimonio.",
+   "topics": [
+    "Il matrimonio l'ha deciso nostra figlia",
+    "matrimonio",
+    "figlia",
+    "Ylenia",
+    "decisione"
+   ],
+   "tags": [
+    "matrimonio",
+    "figlia",
+    "Ylenia",
+    "decisione"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "27:13",
+   "end": "27:25",
+   "name": "«Il prete: di domenica non sposo»",
+   "category": "celebrity_hook",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Il problema con il prete prima delle nozze.",
+   "topics": [
+    "Il prete: di domenica non sposo",
+    "prete",
+    "domenica",
+    "matrimonio",
+    "segreto"
+   ],
+   "tags": [
+    "prete",
+    "domenica",
+    "matrimonio",
+    "segreto"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "01:09",
+   "end": "01:19",
+   "name": "«La psicanalisi per far affiorare i ricordi»",
+   "category": "celebrity_micro",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Il consiglio che le hanno dato sui ricordi del padre.",
+   "topics": [
+    "La psicanalisi per far affiorare i ricordi",
+    "psicanalisi",
+    "ricordi",
+    "padre",
+    "rimossi"
+   ],
+   "tags": [
+    "psicanalisi",
+    "ricordi",
+    "padre",
+    "rimossi"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "14:29",
+   "end": "14:40",
+   "name": "«La foto di Sean Connery vicino al letto»",
+   "category": "celebrity_micro",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "L'idolo dei suoi 14 anni.",
+   "topics": [
+    "La foto di Sean Connery vicino al letto",
+    "Sean",
+    "Connery",
+    "foto",
+    "letto",
+    "sogno"
+   ],
+   "tags": [
+    "Sean",
+    "Connery",
+    "foto",
+    "letto",
+    "sogno"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "24:27",
+   "end": "24:39",
+   "name": "«Rose rosse tutti i giorni»",
+   "category": "celebrity_micro",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Il corteggiamento di Albano.",
+   "topics": [
+    "Rose rosse tutti i giorni",
+    "rose",
+    "rosse",
+    "corteggiamento",
+    "ogni",
+    "giorno"
+   ],
+   "tags": [
+    "rose",
+    "rosse",
+    "corteggiamento",
+    "ogni",
+    "giorno"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "30:14",
+   "end": "30:26",
+   "name": "«Ylenia: un nome che non esisteva»",
+   "category": "celebrity_micro",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Come ha scelto il nome della figlia.",
+   "topics": [
+    "Ylenia: un nome che non esisteva",
+    "nome",
+    "Ylenia",
+    "inventato",
+    "figlia"
+   ],
+   "tags": [
+    "nome",
+    "Ylenia",
+    "inventato",
+    "figlia"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  },
+  {
+   "start": "32:53",
+   "end": "33:05",
+   "name": "«Lui si sentiva solo in tournée»",
+   "category": "celebrity_micro",
+   "source_title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+   "source_channel": "TMC",
+   "summary": "Perché hanno iniziato a esibirsi insieme.",
+   "topics": [
+    "Lui si sentiva solo in tournée",
+    "tournée",
+    "solitudine",
+    "cantare",
+    "insieme",
+    "famiglia"
+   ],
+   "tags": [
+    "tournée",
+    "solitudine",
+    "cantare",
+    "insieme",
+    "famiglia"
+   ],
+   "speakers": [
+    "Romina Power"
+   ],
+   "mentioned_people": [
+    "Romina Power"
+   ]
+  }
+ ]
+}

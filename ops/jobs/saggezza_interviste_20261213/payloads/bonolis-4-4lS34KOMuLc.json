@@ -1,0 +1,1091 @@
+{
+ "url": "https://www.youtube.com/watch?v=4lS34KOMuLc",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1YCpjQkr2NK6fVPW2qqxgkOZSD8lLvurs",
+  "subfolder_name": "20261213-interviste-4lS34KOMuLc",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:34",
+   "name": "«Non ho mai avuto un gobbo»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis dice di essere tra i pochi che non hanno mai avuto un gobbo, cioè qualcuno che gli dice cosa dire. Non riesce a immaginare di lavorare con un copione imposto.",
+   "topics": [
+    "Non ho mai avuto un gobbo",
+    "gobbo",
+    "copione",
+    "dire",
+    "cosa",
+    "improvvisazione",
+    "libertà",
+    "trasmissione"
+   ],
+   "tags": [
+    "gobbo",
+    "copione",
+    "dire",
+    "cosa",
+    "improvvisazione",
+    "libertà",
+    "trasmissione"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "03:08",
+   "end": "03:36",
+   "name": "«Divinizzare chi fa televisione è imbarazzante»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis dice che se trasformi una persona in una divinità la subisci. Divinizzare chi fa televisione gli sembra imbarazzante: facciamo solo un lavoro, come tutti.",
+   "topics": [
+    "Divinizzare chi fa televisione è imbarazzante",
+    "divismo",
+    "idoli",
+    "televisione",
+    "grottesco",
+    "persone",
+    "normali",
+    "lavoro"
+   ],
+   "tags": [
+    "divismo",
+    "idoli",
+    "televisione",
+    "grottesco",
+    "persone",
+    "normali",
+    "lavoro"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "05:26",
+   "end": "05:59",
+   "name": "«Sto in televisione perché mi diverto»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis dice di non stare in televisione per accompagnare le persone: sta lì perché Avanti un altro è una trasmissione che diverte lui e chi la guarda.",
+   "topics": [
+    "Sto in televisione perché mi diverto",
+    "avanti",
+    "altro",
+    "disincanto",
+    "divertimento",
+    "pubblico",
+    "terapia",
+    "presenza",
+    "quotidiana"
+   ],
+   "tags": [
+    "avanti",
+    "altro",
+    "disincanto",
+    "divertimento",
+    "pubblico",
+    "terapia",
+    "presenza",
+    "quotidiana"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "06:15",
+   "end": "06:46",
+   "name": "«Avanti un altro è un'attività jazz»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis definisce Avanti un altro un'attività jazz: non c'è un testo né una traiettoria, solo le domande preparate dagli autori e quello che succede dopo.",
+   "topics": [
+    "Avanti un altro è un'attività jazz",
+    "jazz",
+    "testo",
+    "traiettoria",
+    "autori",
+    "domande",
+    "improvvisazione",
+    "mondo",
+    "iperreale"
+   ],
+   "tags": [
+    "jazz",
+    "testo",
+    "traiettoria",
+    "autori",
+    "domande",
+    "improvvisazione",
+    "mondo",
+    "iperreale"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "07:01",
+   "end": "07:34",
+   "name": "«Io rido con le persone, non delle persone»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Molti gli dicono che ride delle persone. Bonolis risponde che ride con le persone: non prendersi sul serio è un esercizio terapeutico che abbassa l'egotismo.",
+   "topics": [
+    "Io rido con le persone, non delle persone",
+    "ridere",
+    "persone",
+    "limiti",
+    "sorriso",
+    "egotismo",
+    "terapia",
+    "normalità"
+   ],
+   "tags": [
+    "ridere",
+    "persone",
+    "limiti",
+    "sorriso",
+    "egotismo",
+    "terapia",
+    "normalità"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "08:02",
+   "end": "08:30",
+   "name": "«Siamo una società narcisistica»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis dice che la cultura chiede perfezione, salute assoluta, bellezza e successo, e questo ci trasforma in pupazzi manovrati. Scherzarci sopra rende tutto più comprensibile.",
+   "topics": [
+    "Siamo una società narcisistica",
+    "società",
+    "narcisistica",
+    "perfezione",
+    "successo",
+    "bellezza",
+    "pupazzi",
+    "manovrati",
+    "cultura"
+   ],
+   "tags": [
+    "società",
+    "narcisistica",
+    "perfezione",
+    "successo",
+    "bellezza",
+    "pupazzi",
+    "manovrati",
+    "cultura"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "11:11",
+   "end": "11:49",
+   "name": "«Ho smesso Peter Pan per lo spartiacque genitori-figli»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis spiega perché ha smesso Chi ha incastrato Peter Pan: i personaggi noti ai bambini erano ignoti ai genitori e viceversa. Genitori e figli vivono ormai su mondi diversi.",
+   "topics": [
+    "Ho smesso Peter Pan per lo spartiacque genitori-figli",
+    "chi",
+    "incastrato",
+    "Peter",
+    "Pan",
+    "genitori",
+    "figli",
+    "smartphone",
+    "mondi",
+    "diversi",
+    "spartiacque"
+   ],
+   "tags": [
+    "chi",
+    "incastrato",
+    "Peter",
+    "Pan",
+    "genitori",
+    "figli",
+    "smartphone",
+    "mondi",
+    "diversi",
+    "spartiacque"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "12:41",
+   "end": "13:11",
+   "name": "«Ninni mi scrisse tutto il copione»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis racconta che Ninni, che veniva dal teatro, gli scrisse tutto il copione di Beato tra le donne. Lui non lo seguì e Ninni gli disse che non aveva detto una parola di quello che aveva scritto.",
+   "topics": [
+    "Ninni mi scrisse tutto il copione",
+    "Ninni",
+    "beato",
+    "donne",
+    "copione",
+    "camerino",
+    "prima",
+    "puntata",
+    "teatro"
+   ],
+   "tags": [
+    "Ninni",
+    "beato",
+    "donne",
+    "copione",
+    "camerino",
+    "prima",
+    "puntata",
+    "teatro"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "17:16",
+   "end": "17:48",
+   "name": "«Non chiederti cosa vuole la gente»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis dice che chi fa televisione non deve domandarsi cosa vuole la gente, ma cosa ha da raccontare e come raccontarlo perché venga metabolizzato con piacere.",
+   "topics": [
+    "Non chiederti cosa vuole la gente",
+    "pubblico",
+    "raccontare",
+    "professione",
+    "televisione",
+    "metabolizzare",
+    "racconto"
+   ],
+   "tags": [
+    "pubblico",
+    "raccontare",
+    "professione",
+    "televisione",
+    "metabolizzare",
+    "racconto"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "19:50",
+   "end": "20:19",
+   "name": "«È cambiata la testa: da Silvio a Pier Silvio»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis dice che a Mediaset è cambiata la testa: prima era quella di Silvio e delle persone che aveva scelto, adesso è quella di Pier Silvio. È un cambiamento generazionale.",
+   "topics": [
+    "È cambiata la testa: da Silvio a Pier Silvio",
+    "Mediaset",
+    "Pier",
+    "Silvio",
+    "Berlusconi",
+    "cambiamento",
+    "generazionale",
+    "traiettoria",
+    "intrattenimento"
+   ],
+   "tags": [
+    "Mediaset",
+    "Pier",
+    "Silvio",
+    "Berlusconi",
+    "cambiamento",
+    "generazionale",
+    "traiettoria",
+    "intrattenimento"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "21:33",
+   "end": "22:04",
+   "name": "«La necessità manipolatoria del potere è costante»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Per Bonolis cambiano i vertici ma la necessità manipolatoria del potere resta costante. Ciao Darwin e Avanti un altro raccontano la stessa cosa in modi diversi.",
+   "topics": [
+    "La necessità manipolatoria del potere è costante",
+    "potere",
+    "manipolazione",
+    "cultura",
+    "politica",
+    "vertici",
+    "televisione",
+    "epoca"
+   ],
+   "tags": [
+    "potere",
+    "manipolazione",
+    "cultura",
+    "politica",
+    "vertici",
+    "televisione",
+    "epoca"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "22:20",
+   "end": "22:50",
+   "name": "«Noi diciamo che il re è nudo»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis dice che la sua televisione non sta col potere: prova a dire in che modo il potere è camuffato. Siamo quelli che dicono che il re è nudo.",
+   "topics": [
+    "Noi diciamo che il re è nudo",
+    "potere",
+    "nudo",
+    "camuffato",
+    "televisione",
+    "strumenti",
+    "racconto"
+   ],
+   "tags": [
+    "potere",
+    "nudo",
+    "camuffato",
+    "televisione",
+    "strumenti",
+    "racconto"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "26:09",
+   "end": "26:37",
+   "name": "«Pigrizia cronica e fortuna»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis ammette di essere affetto da pigrizia cronica e di essere stato baciato dalla fortuna. Le due cose, dice, hanno una connessione.",
+   "topics": [
+    "Pigrizia cronica e fortuna",
+    "pigrizia",
+    "cronica",
+    "fortuna",
+    "carriera",
+    "occasioni",
+    "attendere"
+   ],
+   "tags": [
+    "pigrizia",
+    "cronica",
+    "fortuna",
+    "carriera",
+    "occasioni",
+    "attendere"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "27:07",
+   "end": "27:39",
+   "name": "«È la paura che frena l'azione»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis dice che molto spesso è la paura a frenare le persone, non l'incapacità. Chi ha paura affronta le cose con il freno a mano tirato: è un'auto parcheggiata.",
+   "topics": [
+    "È la paura che frena l'azione",
+    "paura",
+    "azione",
+    "territori",
+    "nuovi",
+    "adeguati",
+    "freno",
+    "mano",
+    "auto",
+    "parcheggiata"
+   ],
+   "tags": [
+    "paura",
+    "azione",
+    "territori",
+    "nuovi",
+    "adeguati",
+    "freno",
+    "mano",
+    "auto",
+    "parcheggiata"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "28:28",
+   "end": "29:07",
+   "name": "«Sanremo 2005 è stata una volontà»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis racconta che nel 2004 non fece Sanremo perché non poteva avere la direzione artistica. Nel 2005 l'ha avuta e dice che è stato l'anno della svolta completa.",
+   "topics": [
+    "Sanremo 2005 è stata una volontà",
+    "Sanremo",
+    "2005",
+    "direzione",
+    "artistica",
+    "Tony",
+    "Renis",
+    "svolta",
+    "novità"
+   ],
+   "tags": [
+    "Sanremo",
+    "2005",
+    "direzione",
+    "artistica",
+    "Tony",
+    "Renis",
+    "svolta",
+    "novità"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "30:46",
+   "end": "31:18",
+   "name": "«Ogni canzone ha un universo da raccontare»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis racconta che prima ogni canzone aveva lo stesso racconto registico: fiori, primo piano, totalino. Loro hanno creato immagini dietro che raccontassero l'universo di ogni canzone.",
+   "topics": [
+    "Ogni canzone ha un universo da raccontare",
+    "Sanremo",
+    "narrazione",
+    "canzone",
+    "immagini",
+    "dietro",
+    "regia",
+    "fiori",
+    "primo",
+    "piano"
+   ],
+   "tags": [
+    "Sanremo",
+    "narrazione",
+    "canzone",
+    "immagini",
+    "dietro",
+    "regia",
+    "fiori",
+    "primo",
+    "piano"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "31:18",
+   "end": "31:47",
+   "name": "«Abbiamo tolto l'orchestra dal palco»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis ha tolto l'orchestra dal palco e l'ha messa nel golfo mistico, sottoilluminata, con un'idea venuta guardando Fantasia di Walt Disney. La regia raccontava ogni canzone in modo diverso.",
+   "topics": [
+    "Abbiamo tolto l'orchestra dal palco",
+    "orchestra",
+    "golfo",
+    "mistico",
+    "Fantasia",
+    "Walt",
+    "Disney",
+    "sottoilluminazione",
+    "regia",
+    "Vicario"
+   ],
+   "tags": [
+    "orchestra",
+    "golfo",
+    "mistico",
+    "Fantasia",
+    "Walt",
+    "Disney",
+    "sottoilluminazione",
+    "regia",
+    "Vicario"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "32:02",
+   "end": "32:35",
+   "name": "«La musica è creta plasmabile»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis ha detto ai cantanti di giocare con la loro canzone: chi con la banda, chi con l'equilibrista, chi in versione rock. Per lui la musica è creta plasmabile.",
+   "topics": [
+    "La musica è creta plasmabile",
+    "cantanti",
+    "serata",
+    "venerdì",
+    "canzone",
+    "trasformata",
+    "banda",
+    "rock",
+    "melodico"
+   ],
+   "tags": [
+    "cantanti",
+    "serata",
+    "venerdì",
+    "canzone",
+    "trasformata",
+    "banda",
+    "rock",
+    "melodico"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "39:07",
+   "end": "39:45",
+   "name": "«Se fai surf sul cambiamento ti diverti»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis dice che la vita è un continuo cambiamento e che non va subito ma accettato. Se fai surf sul cambiamento ti diverti, se lo contrasti finisci affogato.",
+   "topics": [
+    "Se fai surf sul cambiamento ti diverti",
+    "cambiamento",
+    "vita",
+    "separazione",
+    "accettare",
+    "surf",
+    "onde",
+    "affogare"
+   ],
+   "tags": [
+    "cambiamento",
+    "vita",
+    "separazione",
+    "accettare",
+    "surf",
+    "onde",
+    "affogare"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "40:39",
+   "end": "41:17",
+   "name": "«Non torno ai fasti di 20 anni fa»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis dice di non sentire l'urgenza di tornare ai fasti di 20 anni fa: allora aveva 45 anni, adesso 65. È come voler tornare a giocare a calcio: le ginocchia non lo permettono.",
+   "topics": [
+    "Non torno ai fasti di 20 anni fa",
+    "fasti",
+    "vent'anni",
+    "età",
+    "calcio",
+    "ginocchia",
+    "cambiamento",
+    "accettare"
+   ],
+   "tags": [
+    "fasti",
+    "vent'anni",
+    "età",
+    "calcio",
+    "ginocchia",
+    "cambiamento",
+    "accettare"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "42:10",
+   "end": "42:27",
+   "name": "«Il centro è dove stai bene»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Bonolis dice di stare dove sta comodo e di non aver bisogno di stare al centro. Il centro, per lui, è dove stai bene.",
+   "topics": [
+    "Il centro è dove stai bene",
+    "centro",
+    "comodità",
+    "geometria",
+    "figura",
+    "geometrica",
+    "stare",
+    "bene"
+   ],
+   "tags": [
+    "centro",
+    "comodità",
+    "geometria",
+    "figura",
+    "geometrica",
+    "stare",
+    "bene"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "46:22",
+   "end": "46:37",
+   "name": "«Guardatevi attorno, è più bello dello scroll»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Il messaggio finale di Bonolis: guardatevi attorno, è molto più bello di quello che state scrollando.",
+   "topics": [
+    "Guardatevi attorno, è più bello dello scroll",
+    "scroll",
+    "Instagram",
+    "guardarsi",
+    "attorno",
+    "mondo",
+    "messaggio",
+    "finale"
+   ],
+   "tags": [
+    "scroll",
+    "Instagram",
+    "guardarsi",
+    "attorno",
+    "mondo",
+    "messaggio",
+    "finale"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:16",
+   "name": "«Non ho mai avuto un gobbo»",
+   "category": "celebrity_hook",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "La frase con cui Bonolis apre sull'improvvisazione.",
+   "topics": [
+    "Non ho mai avuto un gobbo",
+    "gobbo",
+    "copione",
+    "dire",
+    "cosa"
+   ],
+   "tags": [
+    "gobbo",
+    "copione",
+    "dire",
+    "cosa"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "03:54",
+   "end": "04:08",
+   "name": "«Divinizzare chi fa televisione è imbarazzante»",
+   "category": "celebrity_hook",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "La sua posizione sul divismo.",
+   "topics": [
+    "Divinizzare chi fa televisione è imbarazzante",
+    "divismo",
+    "televisione",
+    "imbarazzante",
+    "lavoro"
+   ],
+   "tags": [
+    "divismo",
+    "televisione",
+    "imbarazzante",
+    "lavoro"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "18:33",
+   "end": "18:46",
+   "name": "«Sono una supposta inconsapevole»",
+   "category": "celebrity_hook",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "La definizione che dà di sé in televisione.",
+   "topics": [
+    "Sono una supposta inconsapevole",
+    "supposta",
+    "inconsapevole",
+    "funzione",
+    "terapeutica",
+    "televisione"
+   ],
+   "tags": [
+    "supposta",
+    "inconsapevole",
+    "funzione",
+    "terapeutica",
+    "televisione"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "41:56",
+   "end": "42:10",
+   "name": "«Che te l'ha detto che al centro si sta comodi?»",
+   "category": "celebrity_hook",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "La risposta sulla ricerca della centralità.",
+   "topics": [
+    "Che te l'ha detto che al centro si sta comodi?",
+    "centro",
+    "comodo",
+    "centralità",
+    "televisione"
+   ],
+   "tags": [
+    "centro",
+    "comodo",
+    "centralità",
+    "televisione"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "46:22",
+   "end": "46:36",
+   "name": "«Guardatevi attorno»",
+   "category": "celebrity_hook",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Il consiglio finale per chi guarda il telefono.",
+   "topics": [
+    "Guardatevi attorno",
+    "scroll",
+    "Instagram",
+    "guardarsi",
+    "attorno",
+    "messaggio"
+   ],
+   "tags": [
+    "scroll",
+    "Instagram",
+    "guardarsi",
+    "attorno",
+    "messaggio"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "09:29",
+   "end": "09:40",
+   "name": "«Avanti un altro è quello più in libertà»",
+   "category": "celebrity_micro",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Il programma dove si sente più libero.",
+   "topics": [
+    "Avanti un altro è quello più in libertà",
+    "avanti",
+    "altro",
+    "libertà",
+    "senso",
+    "vita",
+    "Sanremo"
+   ],
+   "tags": [
+    "avanti",
+    "altro",
+    "libertà",
+    "senso",
+    "vita",
+    "Sanremo"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "13:55",
+   "end": "14:06",
+   "name": "«Purché gli aneddoti siano veri»",
+   "category": "celebrity_micro",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "La condizione che mette sui racconti di carriera.",
+   "topics": [
+    "Purché gli aneddoti siano veri",
+    "aneddoti",
+    "carriera",
+    "verità",
+    "racconto"
+   ],
+   "tags": [
+    "aneddoti",
+    "carriera",
+    "verità",
+    "racconto"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "34:33",
+   "end": "34:45",
+   "name": "«Faccio un lavoro che mi permette di scegliere»",
+   "category": "celebrity_micro",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "La fortuna di poter accettare o rifiutare.",
+   "topics": [
+    "Faccio un lavoro che mi permette di scegliere",
+    "fortuna",
+    "accettare",
+    "rifiutare",
+    "lavoro",
+    "televisione"
+   ],
+   "tags": [
+    "fortuna",
+    "accettare",
+    "rifiutare",
+    "lavoro",
+    "televisione"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "36:37",
+   "end": "36:49",
+   "name": "«Se devi iniziare a mezzanotte e 40, non c'è bisogno»",
+   "category": "celebrity_micro",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "Il problema di un ritorno del Senso della Vita.",
+   "topics": [
+    "Se devi iniziare a mezzanotte e 40, non c'è bisogno",
+    "senso",
+    "vita",
+    "orario",
+    "seconda",
+    "serata",
+    "investimento"
+   ],
+   "tags": [
+    "senso",
+    "vita",
+    "orario",
+    "seconda",
+    "serata",
+    "investimento"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  },
+  {
+   "start": "44:38",
+   "end": "44:49",
+   "name": "«Baudo aveva suonato Donna Rosa»",
+   "category": "celebrity_micro",
+   "source_title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+   "source_channel": "Fanpage",
+   "summary": "La gaffe con Baudo che ancora gli dispiace.",
+   "topics": [
+    "Baudo aveva suonato Donna Rosa",
+    "Baudo",
+    "gaffe",
+    "Donna",
+    "Rosa",
+    "Scommettiamo",
+    "pianoforte"
+   ],
+   "tags": [
+    "Baudo",
+    "gaffe",
+    "Donna",
+    "Rosa",
+    "Scommettiamo",
+    "pianoforte"
+   ],
+   "speakers": [
+    "Paolo Bonolis"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis"
+   ]
+  }
+ ]
+}

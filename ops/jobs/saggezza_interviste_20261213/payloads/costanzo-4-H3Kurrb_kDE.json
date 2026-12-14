@@ -1,0 +1,789 @@
+{
+ "url": "https://www.youtube.com/watch?v=H3Kurrb_kDE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1gTAKwloNIM61bbQuu6wsS_dHGFwf0-eX",
+  "subfolder_name": "20261213-interviste-H3Kurrb_kDE",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:10",
+   "end": "01:43",
+   "name": "«4446 puntate e non sente il tempo»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Il Maurizio Costanzo Show ha superato le 4446 puntate e la media stagionale supera il milione di spettatori. Costanzo spiega che il programma è nato nel 1982 e continua.",
+   "topics": [
+    "4446 puntate e non sente il tempo",
+    "Maurizio",
+    "Costanzo",
+    "Show",
+    "puntate",
+    "share",
+    "ascolti",
+    "segreto",
+    "longevità"
+   ],
+   "tags": [
+    "Maurizio",
+    "Costanzo",
+    "Show",
+    "puntate",
+    "share",
+    "ascolti",
+    "segreto",
+    "longevità"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "02:36",
+   "end": "03:10",
+   "name": "«Il giorno in cui non sarò curioso, smetto»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo dice che nel suo mestiere conta la curiosità: il giorno in cui non sarà più curioso dell'ospite che ha davanti, smetterà di lavorare.",
+   "topics": [
+    "Il giorno in cui non sarò curioso, smetto",
+    "curiosità",
+    "ospite",
+    "telecamere",
+    "mestiere",
+    "smettere",
+    "lavoro"
+   ],
+   "tags": [
+    "curiosità",
+    "ospite",
+    "telecamere",
+    "mestiere",
+    "smettere",
+    "lavoro"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "05:04",
+   "end": "05:41",
+   "name": "«Amici funziona perché punta sui giovani»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo dice che Amici va avanti da vent'anni perché punta sui giovani: nuovi talenti, nuove facce, nuovi modi di esprimersi. Il valore che conta è l'amicizia tra i ragazzi.",
+   "topics": [
+    "Amici funziona perché punta sui giovani",
+    "Amici",
+    "talent",
+    "giovani",
+    "amicizia",
+    "nuovi",
+    "talenti",
+    "facce",
+    "nuove",
+    "vent'anni"
+   ],
+   "tags": [
+    "Amici",
+    "talent",
+    "giovani",
+    "amicizia",
+    "nuovi",
+    "talenti",
+    "facce",
+    "nuove",
+    "vent'anni"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "06:02",
+   "end": "06:35",
+   "name": "«X Factor cerca il fenomeno, non il baraccone»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo dice che X Factor perde perché cerca il fenomeno. In televisione il fenomeno non funziona più: bisogna rendersene conto.",
+   "topics": [
+    "X Factor cerca il fenomeno, non il baraccone",
+    "Factor",
+    "fenomeno",
+    "normalità",
+    "televisione",
+    "crisi",
+    "format"
+   ],
+   "tags": [
+    "Factor",
+    "fenomeno",
+    "normalità",
+    "televisione",
+    "crisi",
+    "format"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "08:14",
+   "end": "08:47",
+   "name": "«Non puoi chiamarla Isola dei famosi»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo critica i reality tradizionali: non puoi chiamare Isola dei famosi un programma dove i famosi restano sulla terraferma. I reality hanno senso solo se dentro ci sono personaggi veri.",
+   "topics": [
+    "Non puoi chiamarla Isola dei famosi",
+    "Isola",
+    "famosi",
+    "Grande",
+    "Fratello",
+    "reality",
+    "naufraghi",
+    "personaggi",
+    "dinamiche"
+   ],
+   "tags": [
+    "Isola",
+    "famosi",
+    "Grande",
+    "Fratello",
+    "reality",
+    "naufraghi",
+    "personaggi",
+    "dinamiche"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "10:22",
+   "end": "10:55",
+   "name": "«La Rai ha fatto bene a chiedere i testi»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo dice che la Rai ha fatto bene a chiedere i testi a Fedez prima del Concertone. Davanti a una piazza un artista può dire quel che vuole, ma poi ne paga le conseguenze.",
+   "topics": [
+    "La Rai ha fatto bene a chiedere i testi",
+    "Rai",
+    "Concertone",
+    "Fedez",
+    "testi",
+    "censura",
+    "piazza",
+    "artista",
+    "scelta"
+   ],
+   "tags": [
+    "Rai",
+    "Concertone",
+    "Fedez",
+    "testi",
+    "censura",
+    "piazza",
+    "artista",
+    "scelta"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "11:32",
+   "end": "12:03",
+   "name": "«Abbiamo il diritto di dire quello che pensiamo»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo dice che finché è possibile tutti hanno il diritto e il dovere di dire quello che pensano. La richiesta di visionare i testi, per lui, non era opportuna.",
+   "topics": [
+    "Abbiamo il diritto di dire quello che pensiamo",
+    "libertà",
+    "parola",
+    "testi",
+    "decreto",
+    "legge",
+    "piazze",
+    "diritto",
+    "dovere"
+   ],
+   "tags": [
+    "libertà",
+    "parola",
+    "testi",
+    "decreto",
+    "legge",
+    "piazze",
+    "diritto",
+    "dovere"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "12:03",
+   "end": "12:34",
+   "name": "«Ognuno deve essere libero di amare chi gli pare»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo dice che nel 2021 un paese civile deve dire che ognuno ama chi gli pare. Non si può fare censura su questo.",
+   "topics": [
+    "Ognuno deve essere libero di amare chi gli pare",
+    "amare",
+    "libertà",
+    "DDL",
+    "Zan",
+    "paese",
+    "civile",
+    "censura"
+   ],
+   "tags": [
+    "amare",
+    "libertà",
+    "DDL",
+    "Zan",
+    "paese",
+    "civile",
+    "censura"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "12:34",
+   "end": "13:07",
+   "name": "«La ragazzina cacciata di casa»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo racconta di aver intervistato una ragazzina cacciata di casa perché amava una donna e un ragazzino picchiato a Roma perché baciava il suo ragazzo. Dice che non è tollerabile.",
+   "topics": [
+    "La ragazzina cacciata di casa",
+    "ragazzina",
+    "cacciata",
+    "famiglia",
+    "amava",
+    "donna",
+    "Nicaragua",
+    "bacio",
+    "ragazzo"
+   ],
+   "tags": [
+    "ragazzina",
+    "cacciata",
+    "famiglia",
+    "amava",
+    "donna",
+    "Nicaragua",
+    "bacio",
+    "ragazzo"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "13:41",
+   "end": "14:14",
+   "name": "«Il politicamente corretto è un recinto»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo dice che il politicamente corretto è un recinto, non un'evoluzione: dentro c'è una grande varietà e uscirne fuori è difficile.",
+   "topics": [
+    "Il politicamente corretto è un recinto",
+    "politicamente",
+    "corretto",
+    "evoluzione",
+    "recinto",
+    "varietà",
+    "dibattiti",
+    "talk",
+    "show"
+   ],
+   "tags": [
+    "politicamente",
+    "corretto",
+    "evoluzione",
+    "recinto",
+    "varietà",
+    "dibattiti",
+    "talk",
+    "show"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "14:33",
+   "end": "15:08",
+   "name": "«Chi provoca col politicamente corretto è a corto di argomenti»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo dice che chi accusa gli altri di politicamente corretto o scorretto spesso è a corto di argomenti. Il caos su Pio e Amedeo è una scelta della stampa.",
+   "topics": [
+    "Chi provoca col politicamente corretto è a corto di argomenti",
+    "provocazione",
+    "politicamente",
+    "corretto",
+    "argomenti",
+    "dibattito",
+    "stampa"
+   ],
+   "tags": [
+    "provocazione",
+    "politicamente",
+    "corretto",
+    "argomenti",
+    "dibattito",
+    "stampa"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "15:25",
+   "end": "16:01",
+   "name": "«Enrico Vaime, amico per 40 anni»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo ricorda Enrico Vaime, amico per 40 anni e morto a 85 anni. Insieme hanno lavorato molto, anche a teatro.",
+   "topics": [
+    "Enrico Vaime, amico per 40 anni",
+    "Enrico",
+    "Vaime",
+    "amicizia",
+    "quarant'anni",
+    "teatro",
+    "spettacolo",
+    "morte"
+   ],
+   "tags": [
+    "Enrico",
+    "Vaime",
+    "amicizia",
+    "quarant'anni",
+    "teatro",
+    "spettacolo",
+    "morte"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "16:42",
+   "end": "17:04",
+   "name": "«La battuta cinica di Vaime»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo racconta cosa gli piaceva di Vaime: la battuta cinica che usciva ogni volta, anche negli spettacoli che facevano insieme.",
+   "topics": [
+    "La battuta cinica di Vaime",
+    "Vaime",
+    "battuta",
+    "cinica",
+    "villaggio",
+    "domenica",
+    "senza",
+    "impegno",
+    "Ombretta",
+    "Colli"
+   ],
+   "tags": [
+    "Vaime",
+    "battuta",
+    "cinica",
+    "villaggio",
+    "domenica",
+    "senza",
+    "impegno",
+    "Ombretta",
+    "Colli"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "17:23",
+   "end": "17:55",
+   "name": "«Facciamo finta che: il titolo nasce da una canzone»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo spiega che il titolo del suo programma radio nasce da una canzone scritta molti anni prima con Umberto Simonetta, per un programma di Antonello Falqui.",
+   "topics": [
+    "Facciamo finta che: il titolo nasce da una canzone",
+    "Facciamo",
+    "finta",
+    "radio",
+    "titolo",
+    "canzone",
+    "Simonetta",
+    "Pisano",
+    "Falqui",
+    "Villaggio"
+   ],
+   "tags": [
+    "Facciamo",
+    "finta",
+    "radio",
+    "titolo",
+    "canzone",
+    "Simonetta",
+    "Pisano",
+    "Falqui",
+    "Villaggio"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "18:58",
+   "end": "19:29",
+   "name": "«Ho convinto la Raggi a fare musica nei cortili»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Costanzo racconta di aver spinto la Raggi a intitolare una piazza a Gabriella Ferri e a portare la musica nei cortili, come quando era giovane.",
+   "topics": [
+    "Ho convinto la Raggi a fare musica nei cortili",
+    "Raggi",
+    "sindaco",
+    "Roma",
+    "Gabriella",
+    "Ferri",
+    "piazza",
+    "musica",
+    "cortili",
+    "cantante",
+    "finestra"
+   ],
+   "tags": [
+    "Raggi",
+    "sindaco",
+    "Roma",
+    "Gabriella",
+    "Ferri",
+    "piazza",
+    "musica",
+    "cortili",
+    "cantante",
+    "finestra"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "20:04",
+   "end": "20:20",
+   "name": "«Cosa c'è dietro l'angolo? Un altro angolo»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Alla domanda su cosa c'è dietro l'angolo, Costanzo risponde come Giancarlo Pajetta: un altro angolo.",
+   "topics": [
+    "Cosa c'è dietro l'angolo? Un altro angolo",
+    "dietro",
+    "l'angolo",
+    "Pajetta",
+    "risposta",
+    "finale",
+    "futuro"
+   ],
+   "tags": [
+    "dietro",
+    "l'angolo",
+    "Pajetta",
+    "risposta",
+    "finale",
+    "futuro"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "02:36",
+   "end": "02:49",
+   "name": "«Conta la curiosità»",
+   "category": "celebrity_hook",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "La condizione che tiene in vita il suo lavoro.",
+   "topics": [
+    "Conta la curiosità",
+    "curiosità",
+    "mestiere",
+    "ospite",
+    "smettere"
+   ],
+   "tags": [
+    "curiosità",
+    "mestiere",
+    "ospite",
+    "smettere"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "12:03",
+   "end": "12:18",
+   "name": "«Ognuno deve essere libero di amare chi gli pare»",
+   "category": "celebrity_hook",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "La frase sul DDL Zan.",
+   "topics": [
+    "Ognuno deve essere libero di amare chi gli pare",
+    "amare",
+    "libertà",
+    "paese",
+    "civile"
+   ],
+   "tags": [
+    "amare",
+    "libertà",
+    "paese",
+    "civile"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "20:04",
+   "end": "20:17",
+   "name": "«Dietro l'angolo c'è un altro angolo»",
+   "category": "celebrity_hook",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "La risposta finale sulla vita che viene dopo.",
+   "topics": [
+    "Dietro l'angolo c'è un altro angolo",
+    "angolo",
+    "Pajetta",
+    "futuro",
+    "risposta"
+   ],
+   "tags": [
+    "angolo",
+    "Pajetta",
+    "futuro",
+    "risposta"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "01:27",
+   "end": "01:37",
+   "name": "«Il programma è nato nel 1982»",
+   "category": "celebrity_micro",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Da quando va in onda il Maurizio Costanzo Show.",
+   "topics": [
+    "Il programma è nato nel 1982",
+    "Costanzo",
+    "Show",
+    "1982",
+    "puntate",
+    "storia"
+   ],
+   "tags": [
+    "Costanzo",
+    "Show",
+    "1982",
+    "puntate",
+    "storia"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "06:52",
+   "end": "07:04",
+   "name": "«La qualità della televisione è migliorata»",
+   "category": "celebrity_micro",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "La sua lettura del pubblico giovane che si è avvicinato alla TV.",
+   "topics": [
+    "La qualità della televisione è migliorata",
+    "qualità",
+    "televisione",
+    "giovani",
+    "lockdown",
+    "pubblico"
+   ],
+   "tags": [
+    "qualità",
+    "televisione",
+    "giovani",
+    "lockdown",
+    "pubblico"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "15:08",
+   "end": "15:22",
+   "name": "«Spero diventino grandi maschere»",
+   "category": "celebrity_micro",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "L'augurio a Pio e Amedeo.",
+   "topics": [
+    "Spero diventino grandi maschere",
+    "Pio",
+    "Amedeo",
+    "maschere",
+    "comici",
+    "futuro"
+   ],
+   "tags": [
+    "Pio",
+    "Amedeo",
+    "maschere",
+    "comici",
+    "futuro"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  },
+  {
+   "start": "18:09",
+   "end": "18:22",
+   "name": "«Facciamo finta che vada tutto bene»",
+   "category": "celebrity_micro",
+   "source_title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+   "source_channel": "FqMagazine",
+   "summary": "Il senso del titolo del programma radio.",
+   "topics": [
+    "Facciamo finta che vada tutto bene",
+    "facciamo",
+    "finta",
+    "pandemia",
+    "radio",
+    "titolo"
+   ],
+   "tags": [
+    "facciamo",
+    "finta",
+    "pandemia",
+    "radio",
+    "titolo"
+   ],
+   "speakers": [
+    "Maurizio Costanzo"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo"
+   ]
+  }
+ ]
+}

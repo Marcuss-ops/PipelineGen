@@ -1,0 +1,505 @@
+{
+ "url": "https://www.youtube.com/watch?v=-AK3V8nkUps",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1RdI5-zd9KDVsGaiKPfKBRwDAVPAqML0q",
+  "subfolder_name": "20261213-interviste--AK3V8nkUps",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:46",
+   "end": "01:20",
+   "name": "«In Colombia ho conosciuto la semplicità»",
+   "category": "celebrity_interview",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "Chiara commenta la clip dalla Colombia: lì ha conosciuto cose con cui si è sentita semplice, e dice che adesso sa che quella cosa è possibile.",
+   "topics": [
+    "In Colombia ho conosciuto la semplicità",
+    "Colombia",
+    "Cartagena",
+    "semplicità",
+    "energia",
+    "viaggio",
+    "sorella",
+    "documentario"
+   ],
+   "tags": [
+    "Colombia",
+    "Cartagena",
+    "semplicità",
+    "energia",
+    "viaggio",
+    "sorella",
+    "documentario"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "01:34",
+   "end": "02:02",
+   "name": "«Mia sorella in taxi: Jose potrebbe piacerti»",
+   "category": "celebrity_interview",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "In taxi verso Cartagena la sorella le dice che Jose è carino e potrebbe piacerle. Chiara racconta come è nato l'incontro.",
+   "topics": [
+    "Mia sorella in taxi: Jose potrebbe piacerti",
+    "sorella",
+    "taxi",
+    "Cartagena",
+    "Jose",
+    "amico",
+    "festa",
+    "viaggio",
+    "presentazione"
+   ],
+   "tags": [
+    "sorella",
+    "taxi",
+    "Cartagena",
+    "Jose",
+    "amico",
+    "festa",
+    "viaggio",
+    "presentazione"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "02:02",
+   "end": "02:36",
+   "name": "«Entrava in una stanza e la illuminava»",
+   "category": "celebrity_interview",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "Chiara racconta di averlo visto subito nella hall dell'hotel: era solare quanto lei, anzi entrava in una stanza e la illuminava.",
+   "topics": [
+    "Entrava in una stanza e la illuminava",
+    "hall",
+    "hotel",
+    "Cartagena",
+    "persona",
+    "solare",
+    "luce",
+    "incontro",
+    "energia"
+   ],
+   "tags": [
+    "hall",
+    "hotel",
+    "Cartagena",
+    "persona",
+    "solare",
+    "luce",
+    "incontro",
+    "energia"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "02:36",
+   "end": "03:10",
+   "name": "«Se fai le solite cose, non ti sto al fianco»",
+   "category": "celebrity_interview",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "Chiara racconta che le è stato detto: se volevi fare solo le solite cose, non ero sicuro di voler essere al tuo fianco. Da lì è nata la riflessione sugli attestati di stima che ti vogliono cambiare.",
+   "topics": [
+    "Se fai le solite cose, non ti sto al fianco",
+    "Sanremo",
+    "cose",
+    "nuove",
+    "sfide",
+    "attestati",
+    "stima",
+    "rapporto",
+    "crescita"
+   ],
+   "tags": [
+    "Sanremo",
+    "cose",
+    "nuove",
+    "sfide",
+    "attestati",
+    "stima",
+    "rapporto",
+    "crescita"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "03:10",
+   "end": "03:47",
+   "name": "«La terapia mi ha fatto capire il meccanismo»",
+   "category": "celebrity_interview",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "Chiara spiega il meccanismo che la fregava: in un rapporto con cose sbagliate ma non tutte sbagliate ti attacchi a quelle buone. La terapia l'ha aiutata a vederlo.",
+   "topics": [
+    "La terapia mi ha fatto capire il meccanismo",
+    "terapia",
+    "rapporto",
+    "sbagliato",
+    "cose",
+    "buone",
+    "attaccarsi",
+    "meccanismi"
+   ],
+   "tags": [
+    "terapia",
+    "rapporto",
+    "sbagliato",
+    "cose",
+    "buone",
+    "attaccarsi",
+    "meccanismi"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "03:52",
+   "end": "04:23",
+   "name": "«Ti vogliono speciale solo se cambi»",
+   "category": "celebrity_interview",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "Chiara dice che è sbagliato chi ti fa sentire speciale solo se cambi. Bisogna accettarsi anche per quello che si è adesso, non solo per la persona che si vorrebbe essere.",
+   "topics": [
+    "Ti vogliono speciale solo se cambi",
+    "accettazione",
+    "persona",
+    "speciale",
+    "cambiare",
+    "futuro",
+    "stessi"
+   ],
+   "tags": [
+    "accettazione",
+    "persona",
+    "speciale",
+    "cambiare",
+    "futuro",
+    "stessi"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "04:23",
+   "end": "04:58",
+   "name": "«Il discorso l'ho scritto con ChatGPT»",
+   "category": "celebrity_interview",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "Chiara ammette di aver scritto il discorso con ChatGPT e poi di averlo modificato per farlo sembrare meno artificiale. Dice che tutti lo usano e che non bisogna abusarne.",
+   "topics": [
+    "Il discorso l'ho scritto con ChatGPT",
+    "ChatGPT",
+    "discorso",
+    "sincerità",
+    "concetti",
+    "modificati",
+    "edit",
+    "intelligenza",
+    "artificiale"
+   ],
+   "tags": [
+    "ChatGPT",
+    "discorso",
+    "sincerità",
+    "concetti",
+    "modificati",
+    "edit",
+    "intelligenza",
+    "artificiale"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "04:58",
+   "end": "05:20",
+   "name": "«ChatGPT si è inventata dei dati»",
+   "category": "celebrity_interview",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "Chiara racconta che ChatGPT le ha inventato dei dati e il suo avvocato se n'è accorto. Da lì la piazzata: non puoi inventarti le cose.",
+   "topics": [
+    "ChatGPT si è inventata dei dati",
+    "ChatGPT",
+    "dati",
+    "inventati",
+    "avvocato",
+    "fiducia",
+    "errore",
+    "intelligenza",
+    "artificiale"
+   ],
+   "tags": [
+    "ChatGPT",
+    "dati",
+    "inventati",
+    "avvocato",
+    "fiducia",
+    "errore",
+    "intelligenza",
+    "artificiale"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "02:36",
+   "end": "02:49",
+   "name": "«Se fai le solite cose, non ti sto al fianco»",
+   "category": "celebrity_hook",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "La frase che ha cambiato il suo modo di vedere il rapporto.",
+   "topics": [
+    "Se fai le solite cose, non ti sto al fianco",
+    "sfida",
+    "cose",
+    "nuove",
+    "rapporto",
+    "Sanremo"
+   ],
+   "tags": [
+    "sfida",
+    "cose",
+    "nuove",
+    "rapporto",
+    "Sanremo"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "03:37",
+   "end": "03:52",
+   "name": "«Ti vogliono cambiare e ti fanno sentire speciale»",
+   "category": "celebrity_hook",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "Il meccanismo che l'ha fregata per anni.",
+   "topics": [
+    "Ti vogliono cambiare e ti fanno sentire speciale",
+    "accettazione",
+    "cambiare",
+    "rapporto",
+    "speciale"
+   ],
+   "tags": [
+    "accettazione",
+    "cambiare",
+    "rapporto",
+    "speciale"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "04:58",
+   "end": "05:11",
+   "name": "«ChatGPT si è inventata dei dati»",
+   "category": "celebrity_hook",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "L'episodio che l'ha fatta arrabbiare con l'intelligenza artificiale.",
+   "topics": [
+    "ChatGPT si è inventata dei dati",
+    "ChatGPT",
+    "dati",
+    "inventati",
+    "avvocato"
+   ],
+   "tags": [
+    "ChatGPT",
+    "dati",
+    "inventati",
+    "avvocato"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "00:14",
+   "end": "00:26",
+   "name": "«Il mio mood cambia nei video»",
+   "category": "celebrity_micro",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "Come cambia il suo umore guardando le clip di mesi prima.",
+   "topics": [
+    "Il mio mood cambia nei video",
+    "Colombia",
+    "video",
+    "mood",
+    "documentario",
+    "clip"
+   ],
+   "tags": [
+    "Colombia",
+    "video",
+    "mood",
+    "documentario",
+    "clip"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "01:03",
+   "end": "01:15",
+   "name": "«Mia mamma è super strega»",
+   "category": "celebrity_micro",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "La battuta sulla madre e sul tatuaggio di famiglia.",
+   "topics": [
+    "Mia mamma è super strega",
+    "mamma",
+    "strega",
+    "tatuaggio",
+    "sorelle"
+   ],
+   "tags": [
+    "mamma",
+    "strega",
+    "tatuaggio",
+    "sorelle"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "04:39",
+   "end": "04:51",
+   "name": "«Lo cambio così non sembra scritto da ChatGPT»",
+   "category": "celebrity_micro",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "Il ritocco per nascondere l'aiuto dell'intelligenza artificiale.",
+   "topics": [
+    "Lo cambio così non sembra scritto da ChatGPT",
+    "ChatGPT",
+    "edit",
+    "discorso",
+    "sembrare",
+    "scritto"
+   ],
+   "tags": [
+    "ChatGPT",
+    "edit",
+    "discorso",
+    "sembrare",
+    "scritto"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "05:14",
+   "end": "05:20",
+   "name": "«Quando si comporta male ChatGPT è un uomo»",
+   "category": "celebrity_micro",
+   "source_title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+   "source_channel": "",
+   "summary": "La battuta finale sull'intelligenza artificiale.",
+   "topics": [
+    "Quando si comporta male ChatGPT è un uomo",
+    "ChatGPT",
+    "uomo",
+    "donna",
+    "woman",
+    "power",
+    "battuta"
+   ],
+   "tags": [
+    "ChatGPT",
+    "uomo",
+    "donna",
+    "woman",
+    "power",
+    "battuta"
+   ],
+   "speakers": [
+    "Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Chiara Ferragni"
+   ]
+  }
+ ]
+}

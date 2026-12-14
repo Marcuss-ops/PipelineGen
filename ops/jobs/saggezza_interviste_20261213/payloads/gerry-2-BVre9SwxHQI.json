@@ -1,0 +1,505 @@
+{
+ "url": "https://www.youtube.com/watch?v=BVre9SwxHQI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VdNvTotwE6QqjzI54IIZSgDWDzXbGHwE",
+  "subfolder_name": "20261213-interviste-BVre9SwxHQI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:04",
+   "end": "01:41",
+   "name": "«Il sistema casalingo non basta»: fidarsi di chi ha la pratica",
+   "category": "celebrity_interview",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "Scotti racconta che con il Covid il trattamento casalingo non bastava più. Dice che bisogna fidarsi di chi la pratica l'ha fatta sul campo, in reparto, in quei mesi.",
+   "topics": [
+    "Il sistema casalingo non basta»: fidarsi di chi ha la pratica",
+    "Covid",
+    "casa",
+    "ospedale",
+    "pronti",
+    "soccorsi",
+    "terapia",
+    "casalinga",
+    "medici",
+    "pratica",
+    "reparto",
+    "esperienza",
+    "fiducia",
+    "paura"
+   ],
+   "tags": [
+    "Covid",
+    "casa",
+    "ospedale",
+    "pronti",
+    "soccorsi",
+    "terapia",
+    "casalinga",
+    "medici",
+    "pratica",
+    "reparto",
+    "esperienza",
+    "fiducia",
+    "paura"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "02:01",
+   "end": "02:39",
+   "name": "Trentasei ore nell'anticamera della terapia intensiva",
+   "category": "celebrity_interview",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "Per non spaventarlo lo misero in una stanza che era l'anticamera della terapia intensiva, con una porta a vetro. In 36 ore, dice, ha rivisto tutta la sua vita.",
+   "topics": [
+    "Trentasei ore nell'anticamera della terapia intensiva",
+    "terapia",
+    "intensiva",
+    "anticamera",
+    "porta",
+    "vetro",
+    "trentasei",
+    "ore",
+    "vita",
+    "rivista",
+    "ospedale",
+    "Covid",
+    "paura",
+    "morte"
+   ],
+   "tags": [
+    "terapia",
+    "intensiva",
+    "anticamera",
+    "porta",
+    "vetro",
+    "trentasei",
+    "ore",
+    "vita",
+    "rivista",
+    "ospedale",
+    "Covid",
+    "paura",
+    "morte"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "03:16",
+   "end": "03:52",
+   "name": "L'ossigeno che non arriva: la saturazione che scende",
+   "category": "celebrity_interview",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "Scotti spiega che l'ossigeno non serve solo ai polmoni: se non arriva a reni, fegato e circolazione la saturazione scende. La spossatezza è quella batteria che si scarica.",
+   "topics": [
+    "L'ossigeno che non arriva: la saturazione che scende",
+    "ossigeno",
+    "polmoni",
+    "reni",
+    "fegato",
+    "saturazione",
+    "batteria",
+    "telefono",
+    "spossatezza",
+    "Covid",
+    "corpo",
+    "circolazione"
+   ],
+   "tags": [
+    "ossigeno",
+    "polmoni",
+    "reni",
+    "fegato",
+    "saturazione",
+    "batteria",
+    "telefono",
+    "spossatezza",
+    "Covid",
+    "corpo",
+    "circolazione"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "03:52",
+   "end": "04:17",
+   "name": "La cannula e «un idraulico che ti soffia dentro»",
+   "category": "celebrity_interview",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "Scotti descrive la cannula dell'ossigeno con un'immagine concreta: due dita nel naso e un idraulico che ci soffia dentro.",
+   "topics": [
+    "La cannula e «un idraulico che ti soffia dentro",
+    "cannula",
+    "nasale",
+    "ossigeno",
+    "due",
+    "dita",
+    "naso",
+    "idraulico",
+    "respirazione",
+    "ospedale",
+    "Covid",
+    "metafora"
+   ],
+   "tags": [
+    "cannula",
+    "nasale",
+    "ossigeno",
+    "due",
+    "dita",
+    "naso",
+    "idraulico",
+    "respirazione",
+    "ospedale",
+    "Covid",
+    "metafora"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "04:36",
+   "end": "05:12",
+   "name": "Il casco: pressione e decompressione per far lavorare il polmone",
+   "category": "celebrity_interview",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "Ha dovuto provare anche il casco: oltre all'ossigeno, con la pressione e la decompressione il polmone fa ginnastica senza che tu te ne accorga.",
+   "topics": [
+    "Il casco: pressione e decompressione per far lavorare il polmone",
+    "casco",
+    "ossigeno",
+    "pressione",
+    "decompressione",
+    "ginnastica",
+    "polmone",
+    "terapia",
+    "intensiva",
+    "Covid",
+    "macchina"
+   ],
+   "tags": [
+    "casco",
+    "ossigeno",
+    "pressione",
+    "decompressione",
+    "ginnastica",
+    "polmone",
+    "terapia",
+    "intensiva",
+    "Covid",
+    "macchina"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "05:12",
+   "end": "05:48",
+   "name": "«Sotto vuoto spinto»: i camici tutti uguali",
+   "category": "celebrity_interview",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "Scotti descrive il reparto come uno spazio sotto vuoto spinto, dove i medici sono tutti uguali e li riconosci solo da quello che scrivono sul camice.",
+   "topics": [
+    "Sotto vuoto spinto»: i camici tutti uguali",
+    "reparto",
+    "sotto",
+    "vuoto",
+    "spinto",
+    "camici",
+    "tutti",
+    "uguali",
+    "riconoscere",
+    "medici",
+    "infermieri",
+    "suora",
+    "pastina",
+    "ospedale",
+    "Covid"
+   ],
+   "tags": [
+    "reparto",
+    "sotto",
+    "vuoto",
+    "spinto",
+    "camici",
+    "tutti",
+    "uguali",
+    "riconoscere",
+    "medici",
+    "infermieri",
+    "suora",
+    "pastina",
+    "ospedale",
+    "Covid"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "01:23",
+   "end": "01:38",
+   "name": "«Il sistema casalingo non basta»",
+   "category": "celebrity_hook",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "La frase che spiega perché è finito in ospedale.",
+   "topics": [
+    "Il sistema casalingo non basta",
+    "Covid",
+    "casa",
+    "ospedale",
+    "terapia",
+    "casalinga",
+    "limite"
+   ],
+   "tags": [
+    "Covid",
+    "casa",
+    "ospedale",
+    "terapia",
+    "casalinga",
+    "limite"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "02:20",
+   "end": "02:33",
+   "name": "«36 ore dietro una porta di vetro»",
+   "category": "celebrity_hook",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "Il tempo passato a vedere tutto quello che accadeva in terapia intensiva.",
+   "topics": [
+    "36 ore dietro una porta di vetro",
+    "anticamera",
+    "terapia",
+    "intensiva",
+    "porta",
+    "vetro",
+    "trentasei",
+    "ore"
+   ],
+   "tags": [
+    "anticamera",
+    "terapia",
+    "intensiva",
+    "porta",
+    "vetro",
+    "trentasei",
+    "ore"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "03:55",
+   "end": "04:10",
+   "name": "«Un idraulico che ti soffia dentro»",
+   "category": "celebrity_hook",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "Come si sente l'ossigeno forzato, secondo Scotti.",
+   "topics": [
+    "Un idraulico che ti soffia dentro",
+    "cannula",
+    "ossigeno",
+    "idraulico",
+    "naso",
+    "metafora"
+   ],
+   "tags": [
+    "cannula",
+    "ossigeno",
+    "idraulico",
+    "naso",
+    "metafora"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "06:56",
+   "end": "07:09",
+   "name": "«Non chiamateli eroi»",
+   "category": "celebrity_hook",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "L'appello di Scotti: non sono eroi, sono ragazzi che fanno bene il loro lavoro.",
+   "topics": [
+    "Non chiamateli eroi",
+    "medici",
+    "infermieri",
+    "eroi",
+    "lavoro",
+    "reparto",
+    "rispetto"
+   ],
+   "tags": [
+    "medici",
+    "infermieri",
+    "eroi",
+    "lavoro",
+    "reparto",
+    "rispetto"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "04:54",
+   "end": "05:06",
+   "name": "«Sotto vuoto spinto»",
+   "category": "celebrity_micro",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "La definizione del reparto dove era ricoverato.",
+   "topics": [
+    "Sotto vuoto spinto",
+    "reparto",
+    "vuoto",
+    "spinto",
+    "isolamento",
+    "ospedale"
+   ],
+   "tags": [
+    "reparto",
+    "vuoto",
+    "spinto",
+    "isolamento",
+    "ospedale"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "05:51",
+   "end": "06:02",
+   "name": "«La suora con la pastina»",
+   "category": "celebrity_micro",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "Il dettaglio umano che ricorda del ricovero.",
+   "topics": [
+    "La suora con la pastina",
+    "suora",
+    "pastina",
+    "ospedale",
+    "cura",
+    "reparto",
+    "Covid"
+   ],
+   "tags": [
+    "suora",
+    "pastina",
+    "ospedale",
+    "cura",
+    "reparto",
+    "Covid"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "06:15",
+   "end": "06:26",
+   "name": "«Ho perso una decina di chili»",
+   "category": "celebrity_micro",
+   "source_title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+   "source_channel": "Radio Deejay",
+   "summary": "Il segno fisico che gli ha lasciato la malattia.",
+   "topics": [
+    "Ho perso una decina di chili",
+    "peso",
+    "chili",
+    "persi",
+    "malattia",
+    "dimagrire",
+    "convalescenza"
+   ],
+   "tags": [
+    "peso",
+    "chili",
+    "persi",
+    "malattia",
+    "dimagrire",
+    "convalescenza"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  }
+ ]
+}

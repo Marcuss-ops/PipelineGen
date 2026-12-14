@@ -1,0 +1,989 @@
+{
+ "url": "https://www.youtube.com/watch?v=pc_wOA_empI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1gTAKwloNIM61bbQuu6wsS_dHGFwf0-eX",
+  "subfolder_name": "20261213-interviste-pc_wOA_empI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:42",
+   "end": "01:17",
+   "name": "Il giornalino a 11 anni e la gara con le lattine",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Costanzo racconta di aver scritto il suo primo giornalino a 11 anni, fatto con le lattine e i tappini. Lui tifava Bartali, l'amico Coppi, e lui scriveva la radiocronaca del giro d'Italia.",
+   "topics": [
+    "Il giornalino a 11 anni e la gara con le lattine",
+    "giornalino",
+    "liceo",
+    "Araldo",
+    "lattine",
+    "tappini",
+    "giro",
+    "d'Italia",
+    "Bartali",
+    "Coppi",
+    "radiocronaca",
+    "scritta",
+    "vocazione",
+    "giornalismo",
+    "infanzia"
+   ],
+   "tags": [
+    "giornalino",
+    "liceo",
+    "Araldo",
+    "lattine",
+    "tappini",
+    "giro",
+    "d'Italia",
+    "Bartali",
+    "Coppi",
+    "radiocronaca",
+    "scritta",
+    "vocazione",
+    "giornalismo",
+    "infanzia"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "02:05",
+   "end": "02:42",
+   "name": "«Volevo fare il giornalista»: i genitori e la guerra",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Costanzo era figlio unico di un impiegato statale, nato poco prima della guerra. A 17 anni e mezzo andò volontario a Paese Sera: i genitori pensarono che fosse pazzo, ma lo lasciarono fare.",
+   "topics": [
+    "Volevo fare il giornalista»: i genitori e la guerra",
+    "figlio",
+    "unico",
+    "padre",
+    "impiegato",
+    "madre",
+    "casalinga",
+    "seconda",
+    "guerra",
+    "mondiale",
+    "dopoguerra",
+    "volontario",
+    "Paese",
+    "Sera",
+    "diciassette",
+    "anni"
+   ],
+   "tags": [
+    "figlio",
+    "unico",
+    "padre",
+    "impiegato",
+    "madre",
+    "casalinga",
+    "seconda",
+    "guerra",
+    "mondiale",
+    "dopoguerra",
+    "volontario",
+    "Paese",
+    "Sera",
+    "diciassette",
+    "anni"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "03:02",
+   "end": "03:36",
+   "name": "La laurea dedicata ai genitori",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Dopo 17 anni di insegnamento alla Sapienza, Costanzo ha dedicato la laurea honoris causa ai genitori. Dice che era merito loro se era riuscito a fare il giornalista.",
+   "topics": [
+    "La laurea dedicata ai genitori",
+    "laurea",
+    "honoris",
+    "causa",
+    "Scienze",
+    "Comunicazione",
+    "Sapienza",
+    "Milano",
+    "genitori",
+    "scomparsi",
+    "merito",
+    "gratitudine"
+   ],
+   "tags": [
+    "laurea",
+    "honoris",
+    "causa",
+    "Scienze",
+    "Comunicazione",
+    "Sapienza",
+    "Milano",
+    "genitori",
+    "scomparsi",
+    "merito",
+    "gratitudine"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "03:55",
+   "end": "04:32",
+   "name": "«Chi guarda la telecamera è un piazzista»",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Per Costanzo l'intervista è curiosità verso la persona, non un ascensore. Dice che il linguaggio dei politici non è cambiato, ma che oggi sono più presuntuosi: chi guarda la telecamera invece dell'interlocutore è un piazzista.",
+   "topics": [
+    "Chi guarda la telecamera è un piazzista",
+    "intervista",
+    "curiosità",
+    "politici",
+    "linguaggio",
+    "televisione",
+    "telecamera",
+    "piazzista",
+    "paleotelevisione",
+    "neotelevisione",
+    "presunzione"
+   ],
+   "tags": [
+    "intervista",
+    "curiosità",
+    "politici",
+    "linguaggio",
+    "televisione",
+    "telecamera",
+    "piazzista",
+    "paleotelevisione",
+    "neotelevisione",
+    "presunzione"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "04:52",
+   "end": "05:33",
+   "name": "L'interruttore e lo stimolatore di scontri",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Costanzo critica la televisione dove l'interruttore interrompe l'avversario per fargli perdere il filo e il moderatore diventa stimolatore di scontri. Se conduci tu, dici lui, o la fai te o fattene a casa.",
+   "topics": [
+    "L'interruttore e lo stimolatore di scontri",
+    "talk",
+    "show",
+    "interruttore",
+    "moderatore",
+    "stimolatore",
+    "scontri",
+    "conduzione",
+    "ospiti",
+    "televisione",
+    "conflitto",
+    "regia"
+   ],
+   "tags": [
+    "talk",
+    "show",
+    "interruttore",
+    "moderatore",
+    "stimolatore",
+    "scontri",
+    "conduzione",
+    "ospiti",
+    "televisione",
+    "conflitto",
+    "regia"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "06:24",
+   "end": "07:02",
+   "name": "«Non mi pento di nessuno»: Sgarbi e i talenti lanciati",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Costanzo nega di avere rimorsi per i personaggi lanciati, Sgarbi compreso: lo considera intelligentissimo nel parlare di quadri. Dice di non pentirsi di nessuno, perché chi ha fatto carriera era bravo.",
+   "topics": [
+    "Non mi pento di nessuno»: Sgarbi e i talenti lanciati",
+    "Sgarbi",
+    "intelligenza",
+    "competenza",
+    "quadri",
+    "meriti",
+    "lanciare",
+    "personaggi",
+    "pentimento",
+    "talento",
+    "televisione"
+   ],
+   "tags": [
+    "Sgarbi",
+    "intelligenza",
+    "competenza",
+    "quadri",
+    "meriti",
+    "lanciare",
+    "personaggi",
+    "pentimento",
+    "talento",
+    "televisione"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "07:37",
+   "end": "08:16",
+   "name": "Come si riconosce un talento: «c'ha repertorio?»",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Alla domanda su come riconosce un talento, Costanzo risponde con due criteri: se lo diverte e se ha repertorio. Molti bravi si sono persi proprio perché non avevano repertorio.",
+   "topics": [
+    "Come si riconosce un talento: «c'ha repertorio?",
+    "riconoscere",
+    "talento",
+    "repertorio",
+    "pubblico",
+    "reazione",
+    "comico",
+    "cabaret",
+    "Bagnato",
+    "nuovi",
+    "talenti",
+    "palco",
+    "esperienza"
+   ],
+   "tags": [
+    "riconoscere",
+    "talento",
+    "repertorio",
+    "pubblico",
+    "reazione",
+    "comico",
+    "cabaret",
+    "Bagnato",
+    "nuovi",
+    "talenti",
+    "palco",
+    "esperienza"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "09:57",
+   "end": "10:35",
+   "name": "La fine del Maurizio Costanzo Show",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Costanzo spiega perché ha chiuso il suo show dopo quasi 25 anni: il pubblico non aveva più voglia di cose su cui riflettere e in contemporanea le altre reti mettevano «ragazzotte spogliate». Non ne ha nostalgia, dice che quello che doveva fare l'ha fatto.",
+   "topics": [
+    "La fine del Maurizio Costanzo Show",
+    "Costanzo",
+    "Show",
+    "chiusura",
+    "venticinque",
+    "anni",
+    "talk",
+    "riflessione",
+    "concorrenza",
+    "ragazzotte",
+    "spogliate",
+    "nostalgia",
+    "pubblico"
+   ],
+   "tags": [
+    "Costanzo",
+    "Show",
+    "chiusura",
+    "venticinque",
+    "anni",
+    "talk",
+    "riflessione",
+    "concorrenza",
+    "ragazzotte",
+    "spogliate",
+    "nostalgia",
+    "pubblico"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "11:51",
+   "end": "12:31",
+   "name": "Mentana e il 7% dell'attenzione",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Costanzo porta l'esempio di Mentana: quando conduce lui il telegiornale gli ascolti salgono, perché il pubblico gli riconosce l'impegno in prima persona. Poi cita il dato che solo il 7% dell'attenzione è legata alla parola.",
+   "topics": [
+    "Mentana e il 7% dell'attenzione",
+    "Enrico",
+    "Mentana",
+    "telegiornale",
+    "share",
+    "sette",
+    "Cronaca",
+    "Vera",
+    "faccia",
+    "pubblico",
+    "attenzione",
+    "parola",
+    "contenuto",
+    "ascolti"
+   ],
+   "tags": [
+    "Enrico",
+    "Mentana",
+    "telegiornale",
+    "share",
+    "sette",
+    "Cronaca",
+    "Vera",
+    "faccia",
+    "pubblico",
+    "attenzione",
+    "parola",
+    "contenuto",
+    "ascolti"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "15:05",
+   "end": "15:45",
+   "name": "I due Berlusconi e la promessa mantenuta",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Costanzo dice di avere conosciuto due Berlusconi, come Montanelli: il grande editore televisivo e il politico. Quando scese in campo gli disse «non ti andrò mai contro, ma non ti voterò mai», e così ha fatto.",
+   "topics": [
+    "I due Berlusconi e la promessa mantenuta",
+    "Berlusconi",
+    "editore",
+    "politico",
+    "discesa",
+    "campo",
+    "Montanelli",
+    "consiglieri",
+    "tavola",
+    "rotonda",
+    "Gianni",
+    "Letta",
+    "Confalonieri",
+    "promessa",
+    "voto"
+   ],
+   "tags": [
+    "Berlusconi",
+    "editore",
+    "politico",
+    "discesa",
+    "campo",
+    "Montanelli",
+    "consiglieri",
+    "tavola",
+    "rotonda",
+    "Gianni",
+    "Letta",
+    "Confalonieri",
+    "promessa",
+    "voto"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "18:32",
+   "end": "19:11",
+   "name": "«Solo gli idioti non cambiano idea»",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Costanzo cita Montanelli: la coerenza è la virtù degli imbecilli. Racconta il suo libro «Preferisco i cani e un gatto»: nella vita c'è sempre tempo per cambiare idea.",
+   "topics": [
+    "Solo gli idioti non cambiano idea",
+    "cambiare",
+    "idea",
+    "coerenza",
+    "Montanelli",
+    "virtù",
+    "degli",
+    "imbecilli",
+    "gatto",
+    "cane",
+    "libro",
+    "preferisco",
+    "cani"
+   ],
+   "tags": [
+    "cambiare",
+    "idea",
+    "coerenza",
+    "Montanelli",
+    "virtù",
+    "degli",
+    "imbecilli",
+    "gatto",
+    "cane",
+    "libro",
+    "preferisco",
+    "cani"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "19:27",
+   "end": "20:05",
+   "name": "«Mi hanno messo 70 chili di tritolo»",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Costanzo racconta l'attentato del 14 maggio 1993: 70 kg di tritolo mentre passava in auto con la moglie. All'inizio pensò a una tubatura del gas rotta. Dice di non temere la morte, ma le malattie lunghe e dolorose.",
+   "topics": [
+    "Mi hanno messo 70 chili di tritolo",
+    "attentato",
+    "mafia",
+    "Via",
+    "Georgofili",
+    "maggio",
+    "1993",
+    "tritolo",
+    "tubatura",
+    "gas",
+    "minacce",
+    "lettere",
+    "anonime",
+    "paura",
+    "malattie",
+    "dolore"
+   ],
+   "tags": [
+    "attentato",
+    "mafia",
+    "Via",
+    "Georgofili",
+    "maggio",
+    "1993",
+    "tritolo",
+    "tubatura",
+    "gas",
+    "minacce",
+    "lettere",
+    "anonime",
+    "paura",
+    "malattie",
+    "dolore"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "20:28",
+   "end": "21:06",
+   "name": "«Ne è valsa la pena»: perché ha combattuto la mafia",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Alla domanda se è valsa la pena subire l'attentato, Costanzo risponde di sì: non si è fatto un graffio né lui né la moglie né il cane. Dice che bisogna impegnarsi contro la mafia e le sopraffazioni, sempre.",
+   "topics": [
+    "Ne è valsa la pena»: perché ha combattuto la mafia",
+    "attentato",
+    "mafia",
+    "denuncia",
+    "giornalismo",
+    "impegno",
+    "graffio",
+    "moglie",
+    "cane",
+    "coraggio",
+    "sopraffazioni",
+    "ingiustizie"
+   ],
+   "tags": [
+    "attentato",
+    "mafia",
+    "denuncia",
+    "giornalismo",
+    "impegno",
+    "graffio",
+    "moglie",
+    "cane",
+    "coraggio",
+    "sopraffazioni",
+    "ingiustizie"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "21:06",
+   "end": "21:43",
+   "name": "Il consiglio ai giovani: pazienza e umiltà",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Ai giovani Costanzo consiglia pazienza e umiltà, e dice che essere giovani è sempre difficile e faticoso. Aggiunge che le cose in parte cambieranno.",
+   "topics": [
+    "Il consiglio ai giovani: pazienza e umiltà",
+    "giovani",
+    "consiglio",
+    "pazienza",
+    "umiltà",
+    "difficoltà",
+    "futuro",
+    "cambiamento",
+    "rottura"
+   ],
+   "tags": [
+    "giovani",
+    "consiglio",
+    "pazienza",
+    "umiltà",
+    "difficoltà",
+    "futuro",
+    "cambiamento",
+    "rottura"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "21:43",
+   "end": "22:19",
+   "name": "«Voglio essere ricordato come una brava persona»",
+   "category": "celebrity_interview",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Costanzo non vuole titoli: gli basta essere ricordato come una brava persona e un buon professionista. Dice che a contare saranno gli amici, i figli e i nipoti.",
+   "topics": [
+    "Voglio essere ricordato come una brava persona",
+    "eredità",
+    "memoria",
+    "brava",
+    "persona",
+    "buon",
+    "professionista",
+    "titoli",
+    "cavaliere",
+    "amici",
+    "figli",
+    "nipoti"
+   ],
+   "tags": [
+    "eredità",
+    "memoria",
+    "brava",
+    "persona",
+    "buon",
+    "professionista",
+    "titoli",
+    "cavaliere",
+    "amici",
+    "figli",
+    "nipoti"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "01:09",
+   "end": "01:23",
+   "name": "«Avevo 11 anni e scrivevo un giornalino»",
+   "category": "celebrity_hook",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "L'inizio della vocazione: un giornalino scritto a mano a 11 anni.",
+   "topics": [
+    "Avevo 11 anni e scrivevo un giornalino",
+    "giornalino",
+    "infanzia",
+    "vocazione",
+    "giornalismo",
+    "lattine"
+   ],
+   "tags": [
+    "giornalino",
+    "infanzia",
+    "vocazione",
+    "giornalismo",
+    "lattine"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "04:42",
+   "end": "04:55",
+   "name": "«Chi guarda la telecamera è un piazzista»",
+   "category": "celebrity_hook",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "La frase con cui Costanzo boccia i politici che parlano all'obiettivo.",
+   "topics": [
+    "Chi guarda la telecamera è un piazzista",
+    "telecamera",
+    "piazzista",
+    "politici",
+    "intervista",
+    "linguaggio"
+   ],
+   "tags": [
+    "telecamera",
+    "piazzista",
+    "politici",
+    "intervista",
+    "linguaggio"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "10:15",
+   "end": "10:29",
+   "name": "«La gente non aveva più voglia di riflettere»",
+   "category": "celebrity_hook",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "La ragione della chiusura del talk più longevo della televisione italiana.",
+   "topics": [
+    "La gente non aveva più voglia di riflettere",
+    "fine",
+    "Costanzo",
+    "Show",
+    "riflessione",
+    "pubblico",
+    "venticinque",
+    "anni"
+   ],
+   "tags": [
+    "fine",
+    "Costanzo",
+    "Show",
+    "riflessione",
+    "pubblico",
+    "venticinque",
+    "anni"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "19:32",
+   "end": "19:45",
+   "name": "«70 chili di tritolo»",
+   "category": "celebrity_hook",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Il racconto dell'attentato mafioso, iniziato con un pensiero banale: una tubatura rotta.",
+   "topics": [
+    "70 chili di tritolo",
+    "attentato",
+    "tritolo",
+    "mafia",
+    "1993",
+    "macchina",
+    "moglie"
+   ],
+   "tags": [
+    "attentato",
+    "tritolo",
+    "mafia",
+    "1993",
+    "macchina",
+    "moglie"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "21:43",
+   "end": "21:58",
+   "name": "«Una brava persona. E basta»",
+   "category": "celebrity_hook",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Come vuole essere ricordato: senza titoli, solo brava persona.",
+   "topics": [
+    "Una brava persona. E basta",
+    "memoria",
+    "eredità",
+    "brava",
+    "persona",
+    "titoli",
+    "rifiuto"
+   ],
+   "tags": [
+    "memoria",
+    "eredità",
+    "brava",
+    "persona",
+    "titoli",
+    "rifiuto"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "02:42",
+   "end": "02:57",
+   "name": "«Non mi hanno ricoverato»",
+   "category": "celebrity_micro",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "I genitori pensarono fosse una follia, ma non lo fermarono.",
+   "topics": [
+    "Non mi hanno ricoverato",
+    "genitori",
+    "figlio",
+    "giornalista",
+    "pazzia",
+    "volontario",
+    "Paese",
+    "Sera"
+   ],
+   "tags": [
+    "genitori",
+    "figlio",
+    "giornalista",
+    "pazzia",
+    "volontario",
+    "Paese",
+    "Sera"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "06:35",
+   "end": "06:50",
+   "name": "«Non mi pento di nessuno»",
+   "category": "celebrity_micro",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Costanzo rifiuta l'idea di avere rimorsi sui personaggi lanciati.",
+   "topics": [
+    "Non mi pento di nessuno",
+    "pentimento",
+    "Sgarbi",
+    "talenti",
+    "lanciati",
+    "meriti"
+   ],
+   "tags": [
+    "pentimento",
+    "Sgarbi",
+    "talenti",
+    "lanciati",
+    "meriti"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "09:57",
+   "end": "10:11",
+   "name": "«Non ne ho nostalgia»",
+   "category": "celebrity_micro",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Sul suo show: piacere del ricordo, nessuna nostalgia.",
+   "topics": [
+    "Non ne ho nostalgia",
+    "Costanzo",
+    "Show",
+    "nostalgia",
+    "bilancio",
+    "chiusura"
+   ],
+   "tags": [
+    "Costanzo",
+    "Show",
+    "nostalgia",
+    "bilancio",
+    "chiusura"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "18:39",
+   "end": "18:54",
+   "name": "«La coerenza è la virtù degli imbecilli»",
+   "category": "celebrity_micro",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "La citazione usata per difendere il diritto di cambiare idea.",
+   "topics": [
+    "La coerenza è la virtù degli imbecilli",
+    "Montanelli",
+    "coerenza",
+    "cambiare",
+    "idea",
+    "imbecilli"
+   ],
+   "tags": [
+    "Montanelli",
+    "coerenza",
+    "cambiare",
+    "idea",
+    "imbecilli"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "21:26",
+   "end": "21:39",
+   "name": "«Abbiate pazienza e siate umili»",
+   "category": "celebrity_micro",
+   "source_title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+   "source_channel": "Faccia a Faccia",
+   "summary": "Il consiglio finale di Costanzo ai giovani.",
+   "topics": [
+    "Abbiate pazienza e siate umili",
+    "giovani",
+    "pazienza",
+    "umiltà",
+    "consiglio",
+    "difficoltà"
+   ],
+   "tags": [
+    "giovani",
+    "pazienza",
+    "umiltà",
+    "consiglio",
+    "difficoltà"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  }
+ ]
+}

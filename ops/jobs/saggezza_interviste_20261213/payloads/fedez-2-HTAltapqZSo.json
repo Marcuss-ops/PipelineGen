@@ -1,0 +1,777 @@
+{
+ "url": "https://www.youtube.com/watch?v=HTAltapqZSo",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1RdI5-zd9KDVsGaiKPfKBRwDAVPAqML0q",
+  "subfolder_name": "20261213-interviste-HTAltapqZSo",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "04:29",
+   "end": "05:02",
+   "name": "I primi 50.000 euro dati ai genitori per mutuo e debiti",
+   "category": "celebrity_interview",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Fedez racconta cosa ha fatto con i primi 50.000 euro: li ha dati ai genitori per coprire mutuo e debiti. Dice che solo dopo si è concesso una vacanza con gli amici.",
+   "topics": [
+    "I primi 50.000 euro dati ai genitori per mutuo e debiti",
+    "primi",
+    "soldi",
+    "cinquantamila",
+    "euro",
+    "genitori",
+    "mutuo",
+    "debiti",
+    "Rozzano",
+    "povertà",
+    "riscatto",
+    "famiglia",
+    "successo"
+   ],
+   "tags": [
+    "primi",
+    "soldi",
+    "cinquantamila",
+    "euro",
+    "genitori",
+    "mutuo",
+    "debiti",
+    "Rozzano",
+    "povertà",
+    "riscatto",
+    "famiglia",
+    "successo"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "05:06",
+   "end": "05:25",
+   "name": "«Il mio motore è la fame»",
+   "category": "celebrity_interview",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Fedez dice che i veri ricchi di solito ereditano e non hanno fame. Il suo motore è la fame, e la paura di tornare indietro lo tiene al lavoro.",
+   "topics": [
+    "Il mio motore è la fame",
+    "fama",
+    "ricchi",
+    "eredità",
+    "paura",
+    "tornare",
+    "indietro",
+    "fame",
+    "motore",
+    "lavoro",
+    "ossessione",
+    "riscatto",
+    "sociale"
+   ],
+   "tags": [
+    "fama",
+    "ricchi",
+    "eredità",
+    "paura",
+    "tornare",
+    "indietro",
+    "fame",
+    "motore",
+    "lavoro",
+    "ossessione",
+    "riscatto",
+    "sociale"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "09:07",
+   "end": "09:42",
+   "name": "Dalla marijuana agli psicofarmaci: «non lo consiglio»",
+   "category": "celebrity_interview",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Fedez racconta di aver iniziato a fumare per un effetto collaterale di uno psicofarmaco e di aver poi lasciato solo la marijuana. Dice che non lo consiglia e che non vuole più nasconderlo.",
+   "topics": [
+    "Dalla marijuana agli psicofarmaci: «non lo consiglio",
+    "marijuana",
+    "psicofarmaci",
+    "effetti",
+    "collaterali",
+    "dipendenza",
+    "emorragie",
+    "interne",
+    "alcol",
+    "autenticità",
+    "social"
+   ],
+   "tags": [
+    "marijuana",
+    "psicofarmaci",
+    "effetti",
+    "collaterali",
+    "dipendenza",
+    "emorragie",
+    "interne",
+    "alcol",
+    "autenticità",
+    "social"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "09:42",
+   "end": "10:21",
+   "name": "«Non ho più voglia di recitare la parte del perfetto»",
+   "category": "celebrity_interview",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Fedez dice di essere in fase di ricostruzione: ha distrutto tutto quello che c'era «tipo Nagasaki». Non vuole più recitare la parte della persona perfetta.",
+   "topics": [
+    "Non ho più voglia di recitare la parte del perfetto",
+    "perfezione",
+    "maschera",
+    "autenticità",
+    "ricostruzione",
+    "macerie",
+    "Nagasaki",
+    "ripartire",
+    "dopo",
+    "crollo"
+   ],
+   "tags": [
+    "perfezione",
+    "maschera",
+    "autenticità",
+    "ricostruzione",
+    "macerie",
+    "Nagasaki",
+    "ripartire",
+    "dopo",
+    "crollo"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "10:37",
+   "end": "11:13",
+   "name": "«Ho vissuto dieci vite e non ho imparato un cazzo»",
+   "category": "celebrity_interview",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Fedez dice di aver vissuto dieci vite in una e di non aver imparato niente. Poi annuncia un libro scritto a quattro mani per elaborare gli episodi della sua vita.",
+   "topics": [
+    "Ho vissuto dieci vite e non ho imparato un cazzo",
+    "dieci",
+    "vite",
+    "libro",
+    "quattro",
+    "mani",
+    "casa",
+    "editrice",
+    "elaborazione",
+    "episodi",
+    "vita",
+    "senso"
+   ],
+   "tags": [
+    "dieci",
+    "vite",
+    "libro",
+    "quattro",
+    "mani",
+    "casa",
+    "editrice",
+    "elaborazione",
+    "episodi",
+    "vita",
+    "senso"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "11:13",
+   "end": "11:52",
+   "name": "La classifica dei cinque momenti peggiori della sua vita",
+   "category": "celebrity_interview",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Fedez fa la classifica dei momenti peggiori: primo il tumore, poi Sanremo, il divorzio e il litigio con Luis Sal. Dice che il tumore «vince su tutto».",
+   "topics": [
+    "La classifica dei cinque momenti peggiori della sua vita",
+    "top",
+    "cinque",
+    "momenti",
+    "peggiori",
+    "tumore",
+    "Sanremo",
+    "divorzio",
+    "litigio",
+    "Luis",
+    "Sal",
+    "salute",
+    "classifica",
+    "dolore"
+   ],
+   "tags": [
+    "top",
+    "cinque",
+    "momenti",
+    "peggiori",
+    "tumore",
+    "Sanremo",
+    "divorzio",
+    "litigio",
+    "Luis",
+    "Sal",
+    "salute",
+    "classifica",
+    "dolore"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "16:18",
+   "end": "16:55",
+   "name": "Papà separato: «i bambini sono fortunati a vederci equamente»",
+   "category": "celebrity_interview",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Fedez racconta la vita da papà separato: i giorni con i figli sono prestabiliti e hanno dovuto abituarsi tutti. Dice che i figli sono fortunati perché vedono entrambi i genitori.",
+   "topics": [
+    "Papà separato: «i bambini sono fortunati a vederci equamente",
+    "padre",
+    "separato",
+    "giorni",
+    "prestabiliti",
+    "figli",
+    "divorzio",
+    "genitori",
+    "famiglia",
+    "casa",
+    "aiuto"
+   ],
+   "tags": [
+    "padre",
+    "separato",
+    "giorni",
+    "prestabiliti",
+    "figli",
+    "divorzio",
+    "genitori",
+    "famiglia",
+    "casa",
+    "aiuto"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "17:32",
+   "end": "18:08",
+   "name": "«La politica non ha capito che la tv è uno schermo nero»",
+   "category": "celebrity_interview",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Fedez sostiene che una parte di elettorato non guarda più la televisione e che i politici non lo hanno capito. Dice che un confronto Meloni-Schlein sul podcast sarebbe un segnale.",
+   "topics": [
+    "La politica non ha capito che la tv è uno schermo nero",
+    "podcast",
+    "politica",
+    "Meloni",
+    "Schlein",
+    "confronto",
+    "web",
+    "elettorato",
+    "televisione",
+    "propaganda",
+    "TikTok"
+   ],
+   "tags": [
+    "podcast",
+    "politica",
+    "Meloni",
+    "Schlein",
+    "confronto",
+    "web",
+    "elettorato",
+    "televisione",
+    "propaganda",
+    "TikTok"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "23:08",
+   "end": "23:45",
+   "name": "«Mi pento talmente tanto da non poter dire di cosa»",
+   "category": "celebrity_interview",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Alla domanda se si pente di qualcosa, Fedez risponde che si pente così tanto da non poterlo dire. Dice di non aver fatto cose abbastanza gravi da cambiare lo sguardo dei figli.",
+   "topics": [
+    "Mi pento talmente tanto da non poter dire di cosa",
+    "pentimento",
+    "passato",
+    "figli",
+    "video",
+    "imbarazzo",
+    "personaggio",
+    "pubblico",
+    "limiti"
+   ],
+   "tags": [
+    "pentimento",
+    "passato",
+    "figli",
+    "video",
+    "imbarazzo",
+    "personaggio",
+    "pubblico",
+    "limiti"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "25:01",
+   "end": "25:37",
+   "name": "«L'importante è quello che pensi tu di te stesso»",
+   "category": "celebrity_interview",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Fedez dice di provare repulsione per la vita in cui tutto dipendeva da come lo vedevano gli altri. Oggi conta quello che pensa lui, e dice di non avere una grande considerazione di sé.",
+   "topics": [
+    "L'importante è quello che pensi tu di te stesso",
+    "percezione",
+    "degli",
+    "altri",
+    "giudizio",
+    "repulsione",
+    "autostima",
+    "vita",
+    "passata",
+    "opinione",
+    "pubblica"
+   ],
+   "tags": [
+    "percezione",
+    "degli",
+    "altri",
+    "giudizio",
+    "repulsione",
+    "autostima",
+    "vita",
+    "passata",
+    "opinione",
+    "pubblica"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "28:09",
+   "end": "28:47",
+   "name": "La canzone scritta dopo Sanremo e la persona a cui è dedicata",
+   "category": "celebrity_interview",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Fedez conferma che il testo parla di fare l'amore pensando a un'altra persona. Dice di aver scritto tre canzoni su quella storia e che la cosa più sincera della sua vita sono i testi.",
+   "topics": [
+    "La canzone scritta dopo Sanremo e la persona a cui è dedicata",
+    "testo",
+    "canzone",
+    "relazione",
+    "dedicata",
+    "Sanremo",
+    "tre",
+    "canzoni",
+    "amore",
+    "pensare",
+    "un'altra",
+    "persona"
+   ],
+   "tags": [
+    "testo",
+    "canzone",
+    "relazione",
+    "dedicata",
+    "Sanremo",
+    "tre",
+    "canzoni",
+    "amore",
+    "pensare",
+    "un'altra",
+    "persona"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "03:17",
+   "end": "03:32",
+   "name": "«Quando mi è venuto il cancro fecero un post brutto»",
+   "category": "celebrity_hook",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Il motivo per cui non perdona due ex amici: un post che insinuava che il tumore fosse inventato.",
+   "topics": [
+    "Quando mi è venuto il cancro fecero un post brutto",
+    "cancro",
+    "post",
+    "offensivo",
+    "polemica",
+    "amici",
+    "malattia"
+   ],
+   "tags": [
+    "cancro",
+    "post",
+    "offensivo",
+    "polemica",
+    "amici",
+    "malattia"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "10:21",
+   "end": "10:36",
+   "name": "«Ho distrutto tutto, tipo Nagasaki»",
+   "category": "celebrity_hook",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Come descrive la sua fase attuale.",
+   "topics": [
+    "Ho distrutto tutto, tipo Nagasaki",
+    "ricostruzione",
+    "macerie",
+    "distruzione",
+    "ripartire",
+    "fase",
+    "vita"
+   ],
+   "tags": [
+    "ricostruzione",
+    "macerie",
+    "distruzione",
+    "ripartire",
+    "fase",
+    "vita"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "11:24",
+   "end": "11:39",
+   "name": "«Tumore vince su tutto»",
+   "category": "celebrity_hook",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "La risposta secca sul momento peggiore della sua vita.",
+   "topics": [
+    "Tumore vince su tutto",
+    "tumore",
+    "classifica",
+    "momenti",
+    "peggiori",
+    "dolore"
+   ],
+   "tags": [
+    "tumore",
+    "classifica",
+    "momenti",
+    "peggiori",
+    "dolore"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "30:01",
+   "end": "30:16",
+   "name": "«Ho un appuntamento con una ragazza»",
+   "category": "celebrity_hook",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Lo scoop del giorno: una frase che fa notizia sulla sua vita privata.",
+   "topics": [
+    "Ho un appuntamento con una ragazza",
+    "scoop",
+    "appuntamento",
+    "ragazza",
+    "gossip",
+    "fidanzata"
+   ],
+   "tags": [
+    "scoop",
+    "appuntamento",
+    "ragazza",
+    "gossip",
+    "fidanzata"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "05:47",
+   "end": "06:01",
+   "name": "«Questo bagno è un RSA»",
+   "category": "celebrity_hook",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "La battuta davanti alla valigetta degli integratori.",
+   "topics": [
+    "Questo bagno è un RSA",
+    "integratori",
+    "farmaci",
+    "bagno",
+    "viaggio",
+    "salute",
+    "ironia"
+   ],
+   "tags": [
+    "integratori",
+    "farmaci",
+    "bagno",
+    "viaggio",
+    "salute",
+    "ironia"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "09:24",
+   "end": "09:36",
+   "name": "«Mi aiuta a stoppare i pensieri»",
+   "category": "celebrity_micro",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "La spiegazione secca del perché fuma.",
+   "topics": [
+    "Mi aiuta a stoppare i pensieri",
+    "marijuana",
+    "pensieri",
+    "ansia",
+    "fumo",
+    "sollievo"
+   ],
+   "tags": [
+    "marijuana",
+    "pensieri",
+    "ansia",
+    "fumo",
+    "sollievo"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "12:00",
+   "end": "12:13",
+   "name": "«Quando perdi qualcosa ritrovi te stesso»",
+   "category": "celebrity_micro",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "La frase con cui spiega come si esce da un periodo brutto.",
+   "topics": [
+    "Quando perdi qualcosa ritrovi te stesso",
+    "perdita",
+    "ripartenza",
+    "consapevolezza",
+    "crisi"
+   ],
+   "tags": [
+    "perdita",
+    "ripartenza",
+    "consapevolezza",
+    "crisi"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "15:04",
+   "end": "15:17",
+   "name": "«Orietta Berti dice che dici le parolacce»",
+   "category": "celebrity_micro",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Il commento di Orietta Berti citato in diretta.",
+   "topics": [
+    "Orietta Berti dice che dici le parolacce",
+    "Orietta",
+    "Berti",
+    "divorzio",
+    "parolacce",
+    "ironia"
+   ],
+   "tags": [
+    "Orietta",
+    "Berti",
+    "divorzio",
+    "parolacce",
+    "ironia"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "17:15",
+   "end": "17:26",
+   "name": "«Va spiegato, e non è semplice»",
+   "category": "celebrity_micro",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "Sul dire ai figli che i genitori si separano.",
+   "topics": [
+    "Va spiegato, e non è semplice",
+    "figli",
+    "separazione",
+    "spiegazione",
+    "genitore",
+    "dolore"
+   ],
+   "tags": [
+    "figli",
+    "separazione",
+    "spiegazione",
+    "genitore",
+    "dolore"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "14:05",
+   "end": "14:16",
+   "name": "«Non è credibile nemmeno con l'intelligenza artificiale»",
+   "category": "celebrity_micro",
+   "source_title": "LAVORARE 24 ORE con FEDEZ: la VERITÀ sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+   "source_channel": "Gabriele Vagnato",
+   "summary": "La battuta sulla foto che sembrava un bacio.",
+   "topics": [
+    "Non è credibile nemmeno con l'intelligenza artificiale",
+    "foto",
+    "bacio",
+    "paparazzata",
+    "smentita",
+    "ironia",
+    "Clara"
+   ],
+   "tags": [
+    "foto",
+    "bacio",
+    "paparazzata",
+    "smentita",
+    "ironia",
+    "Clara"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,595 @@
+{
+ "url": "https://www.youtube.com/watch?v=iBrrcSHAtpw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Gse1Jjpn49z35j3yDGoB8_wDlrd8HsTf",
+  "subfolder_name": "20261213-interviste-iBrrcSHAtpw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:07",
+   "end": "00:46",
+   "name": "«L'uomo della mia vita»",
+   "category": "celebrity_interview",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Rocío riceve una rosa e dice che Raoul è l'uomo della sua vita: un amore molto forte, il suo compagno di vita.",
+   "topics": [
+    "L'uomo della mia vita",
+    "rosa",
+    "amore",
+    "uomo",
+    "vita",
+    "Raoul",
+    "compagno"
+   ],
+   "tags": [
+    "rosa",
+    "amore",
+    "uomo",
+    "vita",
+    "Raoul",
+    "compagno"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "00:46",
+   "end": "01:22",
+   "name": "«È un amore privilegiato»",
+   "category": "celebrity_interview",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Rocío definisce il suo un amore privilegiato. Dice che Raoul è il compagno di vita, la gamba su cui appoggiarsi.",
+   "topics": [
+    "È un amore privilegiato",
+    "amore",
+    "privilegiato",
+    "compagno",
+    "vita",
+    "gamba",
+    "tango",
+    "coppia"
+   ],
+   "tags": [
+    "amore",
+    "privilegiato",
+    "compagno",
+    "vita",
+    "gamba",
+    "tango",
+    "coppia"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "01:32",
+   "end": "02:09",
+   "name": "«Quando senti la mano stretta»",
+   "category": "celebrity_interview",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Per Rocío non c'è un momento preciso in cui capisci che è la persona speciale: è quando senti la mano stretta a qualcuno, al di là dei giorni belli e dei giorni brutti.",
+   "topics": [
+    "Quando senti la mano stretta",
+    "persona",
+    "speciale",
+    "cuore",
+    "mano",
+    "stretta",
+    "giorni",
+    "belli",
+    "brutti"
+   ],
+   "tags": [
+    "persona",
+    "speciale",
+    "cuore",
+    "mano",
+    "stretta",
+    "giorni",
+    "belli",
+    "brutti"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "02:09",
+   "end": "02:38",
+   "name": "«Sai che non sei più solo»",
+   "category": "celebrity_interview",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Rocío dice che quando senti quella mano sai che non sei più solo, anche quando le cose sono complicate. Vuoi esserci per quella persona: non è una scelta, è una cosa che nasce.",
+   "topics": [
+    "Sai che non sei più solo",
+    "sei",
+    "solo",
+    "complicazioni",
+    "esserci",
+    "scelta",
+    "pancia",
+    "amore",
+    "potente"
+   ],
+   "tags": [
+    "sei",
+    "solo",
+    "complicazioni",
+    "esserci",
+    "scelta",
+    "pancia",
+    "amore",
+    "potente"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "02:38",
+   "end": "03:08",
+   "name": "«Siamo simili, amiamo le stesse cose»",
+   "category": "celebrity_interview",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Rocío dice che lei e Raoul sono simili di carattere e sensibilità, si occupano degli altri e fanno volontariato. La loro unione si completa anche per questo.",
+   "topics": [
+    "Siamo simili, amiamo le stesse cose",
+    "simili",
+    "carattere",
+    "sensibilità",
+    "volontariato",
+    "altri",
+    "unione",
+    "completa"
+   ],
+   "tags": [
+    "simili",
+    "carattere",
+    "sensibilità",
+    "volontariato",
+    "altri",
+    "unione",
+    "completa"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "03:08",
+   "end": "03:41",
+   "name": "«La stima è la cosa più bella»",
+   "category": "celebrity_interview",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Rocío dice che quando hai stima della persona che ami e sei fiera di lei, è la cosa più bella del mondo. È un sentimento puro, anche se poi arrivano le crisi.",
+   "topics": [
+    "La stima è la cosa più bella",
+    "stima",
+    "fiera",
+    "persona",
+    "amata",
+    "sentimento",
+    "puro",
+    "crisi",
+    "difficoltà"
+   ],
+   "tags": [
+    "stima",
+    "fiera",
+    "persona",
+    "amata",
+    "sentimento",
+    "puro",
+    "crisi",
+    "difficoltà"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "03:41",
+   "end": "04:13",
+   "name": "«Meglio non condividere troppo il lavoro»",
+   "category": "celebrity_interview",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Rocío dice che è giusto che ognuno pensi alla propria carriera: lei e Raoul fanno poche cose insieme, hanno percorsi e momenti diversi. Condividere troppo, dice, non fa bene.",
+   "topics": [
+    "Meglio non condividere troppo il lavoro",
+    "lavoro",
+    "carriere",
+    "separate",
+    "percorsi",
+    "diversi",
+    "condividere",
+    "troppo"
+   ],
+   "tags": [
+    "lavoro",
+    "carriere",
+    "separate",
+    "percorsi",
+    "diversi",
+    "condividere",
+    "troppo"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "04:13",
+   "end": "04:45",
+   "name": "«La lontananza ti fa desiderare»",
+   "category": "celebrity_interview",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Rocío dice che la lontananza è difficile, ma ti fa desiderare l'altro e ti fa capire che il sentimento è ancora vivo. Non si dà per scontata la bellezza di un rapporto.",
+   "topics": [
+    "La lontananza ti fa desiderare",
+    "lontananza",
+    "Spagna",
+    "prima",
+    "serata",
+    "desiderare",
+    "famiglia",
+    "dare",
+    "scontato"
+   ],
+   "tags": [
+    "lontananza",
+    "Spagna",
+    "prima",
+    "serata",
+    "desiderare",
+    "famiglia",
+    "dare",
+    "scontato"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "04:45",
+   "end": "05:15",
+   "name": "«Raoul è stato fantastico con le bambine»",
+   "category": "celebrity_interview",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Rocío racconta che quando è stata fuori quasi tre mesi per lavoro, Raoul è stato fantastico con le bambine: l'ha supportata e ha fatto sentire meno la sua mancanza.",
+   "topics": [
+    "Raoul è stato fantastico con le bambine",
+    "Spagna",
+    "lavoro",
+    "estero",
+    "compiti",
+    "genitori",
+    "bambine",
+    "Luna",
+    "Alma",
+    "supporto"
+   ],
+   "tags": [
+    "Spagna",
+    "lavoro",
+    "estero",
+    "compiti",
+    "genitori",
+    "bambine",
+    "Luna",
+    "Alma",
+    "supporto"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "05:15",
+   "end": "05:48",
+   "name": "«Conta la qualità del tempo»",
+   "category": "celebrity_interview",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Rocío dice che non conta solo il tempo, conta la qualità. Lei è molto attaccata alle figlie: per lei sono il suo tutto.",
+   "topics": [
+    "Conta la qualità del tempo",
+    "qualità",
+    "tempo",
+    "attaccamento",
+    "figlie",
+    "mamme",
+    "videochiamate"
+   ],
+   "tags": [
+    "qualità",
+    "tempo",
+    "attaccamento",
+    "figlie",
+    "mamme",
+    "videochiamate"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "05:48",
+   "end": "06:18",
+   "name": "«Le videochiamate fanno ancora più male»",
+   "category": "celebrity_interview",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Rocío dice che le videochiamate con le figlie sono ancora più struggenti, perché le vedi da lontano e non le puoi abbracciare.",
+   "topics": [
+    "Le videochiamate fanno ancora più male",
+    "videochiamate",
+    "lontananza",
+    "nipotino",
+    "struggenti",
+    "telefonata"
+   ],
+   "tags": [
+    "videochiamate",
+    "lontananza",
+    "nipotino",
+    "struggenti",
+    "telefonata"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "06:18",
+   "end": "06:31",
+   "name": "«Faccio i compiti con le bambine mentre mi trucco»",
+   "category": "celebrity_interview",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Rocío racconta che prima di andare in scena, alle 6 o alle 7, fa i compiti con le bambine mentre si trucca.",
+   "topics": [
+    "Faccio i compiti con le bambine mentre mi trucco",
+    "teatro",
+    "compiti",
+    "trucco",
+    "figlie",
+    "prepararsi",
+    "scena"
+   ],
+   "tags": [
+    "teatro",
+    "compiti",
+    "trucco",
+    "figlie",
+    "prepararsi",
+    "scena"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "00:46",
+   "end": "00:55",
+   "name": "«È un amore privilegiato»",
+   "category": "celebrity_hook",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Come definisce il rapporto con Raoul.",
+   "topics": [
+    "È un amore privilegiato",
+    "amore",
+    "privilegiato",
+    "compagno",
+    "vita"
+   ],
+   "tags": [
+    "amore",
+    "privilegiato",
+    "compagno",
+    "vita"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "02:23",
+   "end": "02:33",
+   "name": "«Non è una scelta, è una cosa che nasce»",
+   "category": "celebrity_hook",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "La frase su cosa vuol dire amare.",
+   "topics": [
+    "Non è una scelta, è una cosa che nasce",
+    "esserci",
+    "scelta",
+    "pancia",
+    "amore"
+   ],
+   "tags": [
+    "esserci",
+    "scelta",
+    "pancia",
+    "amore"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "05:48",
+   "end": "06:01",
+   "name": "«Le videochiamate fanno più male»",
+   "category": "celebrity_hook",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Il prezzo della lontananza.",
+   "topics": [
+    "Le videochiamate fanno più male",
+    "videochiamate",
+    "lontananza",
+    "figlie"
+   ],
+   "tags": [
+    "videochiamate",
+    "lontananza",
+    "figlie"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "01:52",
+   "end": "02:02",
+   "name": "«La mano stretta a quella persona»",
+   "category": "celebrity_micro",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Il segnale che è la persona giusta.",
+   "topics": [
+    "La mano stretta a quella persona",
+    "mano",
+    "stretta",
+    "persona",
+    "speciale"
+   ],
+   "tags": [
+    "mano",
+    "stretta",
+    "persona",
+    "speciale"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "04:29",
+   "end": "04:39",
+   "name": "«Quando uno manca, il sentimento è vivo»",
+   "category": "celebrity_micro",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "Cosa insegna la distanza.",
+   "topics": [
+    "Quando uno manca, il sentimento è vivo",
+    "mancanza",
+    "sentimento",
+    "vivo",
+    "rapporto"
+   ],
+   "tags": [
+    "mancanza",
+    "sentimento",
+    "vivo",
+    "rapporto"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  },
+  {
+   "start": "05:15",
+   "end": "05:24",
+   "name": "«Conta la qualità, non il tempo»",
+   "category": "celebrity_micro",
+   "source_title": "Rocío Muñoz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+   "source_channel": "Domenica In",
+   "summary": "La sua regola da madre che lavora.",
+   "topics": [
+    "Conta la qualità, non il tempo",
+    "qualità",
+    "tempo",
+    "figlie",
+    "lavoro"
+   ],
+   "tags": [
+    "qualità",
+    "tempo",
+    "figlie",
+    "lavoro"
+   ],
+   "speakers": [
+    "Rocío Muñoz Morales"
+   ],
+   "mentioned_people": [
+    "Rocío Muñoz Morales"
+   ]
+  }
+ ]
+}

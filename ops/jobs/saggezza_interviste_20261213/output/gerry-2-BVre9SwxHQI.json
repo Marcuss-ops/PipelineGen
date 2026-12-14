@@ -1,0 +1,115 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=BVre9SwxHQI",
+ "title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+ "celebrity": "Gerry Scotti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:04",
+   "end": "01:41",
+   "topic": "«Il sistema casalingo non basta»: fidarsi di chi ha la pratica",
+   "vector_description": "Covid casa ospedale pronti soccorsi terapia casalinga medici pratica reparto esperienza fiducia paura",
+   "summary": "Scotti racconta che con il Covid il trattamento casalingo non bastava più. Dice che bisogna fidarsi di chi la pratica l'ha fatta sul campo, in reparto, in quei mesi."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:01",
+   "end": "02:39",
+   "topic": "Trentasei ore nell'anticamera della terapia intensiva",
+   "vector_description": "terapia intensiva anticamera porta a vetro trentasei ore vita rivista ospedale Covid paura morte",
+   "summary": "Per non spaventarlo lo misero in una stanza che era l'anticamera della terapia intensiva, con una porta a vetro. In 36 ore, dice, ha rivisto tutta la sua vita."
+  },
+  {
+   "clip_id": 3,
+   "start": "03:16",
+   "end": "03:52",
+   "topic": "L'ossigeno che non arriva: la saturazione che scende",
+   "vector_description": "ossigeno polmoni reni fegato saturazione batteria del telefono spossatezza Covid corpo circolazione",
+   "summary": "Scotti spiega che l'ossigeno non serve solo ai polmoni: se non arriva a reni, fegato e circolazione la saturazione scende. La spossatezza è quella batteria che si scarica."
+  },
+  {
+   "clip_id": 4,
+   "start": "03:52",
+   "end": "04:17",
+   "topic": "La cannula e «un idraulico che ti soffia dentro»",
+   "vector_description": "cannula nasale ossigeno due dita nel naso idraulico respirazione ospedale Covid metafora",
+   "summary": "Scotti descrive la cannula dell'ossigeno con un'immagine concreta: due dita nel naso e un idraulico che ci soffia dentro."
+  },
+  {
+   "clip_id": 5,
+   "start": "04:36",
+   "end": "05:12",
+   "topic": "Il casco: pressione e decompressione per far lavorare il polmone",
+   "vector_description": "casco ossigeno pressione decompressione ginnastica polmone terapia intensiva Covid macchina",
+   "summary": "Ha dovuto provare anche il casco: oltre all'ossigeno, con la pressione e la decompressione il polmone fa ginnastica senza che tu te ne accorga."
+  },
+  {
+   "clip_id": 6,
+   "start": "05:12",
+   "end": "05:48",
+   "topic": "«Sotto vuoto spinto»: i camici tutti uguali",
+   "vector_description": "reparto sotto vuoto spinto camici tutti uguali riconoscere medici infermieri suora pastina ospedale Covid",
+   "summary": "Scotti descrive il reparto come uno spazio sotto vuoto spinto, dove i medici sono tutti uguali e li riconosci solo da quello che scrivono sul camice."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:23",
+   "end": "01:38",
+   "topic": "«Il sistema casalingo non basta»",
+   "vector_description": "Covid casa ospedale terapia casalinga limite",
+   "summary": "La frase che spiega perché è finito in ospedale."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:20",
+   "end": "02:33",
+   "topic": "«36 ore dietro una porta di vetro»",
+   "vector_description": "anticamera terapia intensiva porta vetro trentasei ore",
+   "summary": "Il tempo passato a vedere tutto quello che accadeva in terapia intensiva."
+  },
+  {
+   "hook_id": 3,
+   "start": "03:55",
+   "end": "04:10",
+   "topic": "«Un idraulico che ti soffia dentro»",
+   "vector_description": "cannula ossigeno idraulico naso metafora",
+   "summary": "Come si sente l'ossigeno forzato, secondo Scotti."
+  },
+  {
+   "hook_id": 4,
+   "start": "06:56",
+   "end": "07:09",
+   "topic": "«Non chiamateli eroi»",
+   "vector_description": "medici infermieri eroi lavoro reparto rispetto",
+   "summary": "L'appello di Scotti: non sono eroi, sono ragazzi che fanno bene il loro lavoro."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "04:54",
+   "end": "05:06",
+   "topic": "«Sotto vuoto spinto»",
+   "vector_description": "reparto vuoto spinto isolamento ospedale",
+   "summary": "La definizione del reparto dove era ricoverato."
+  },
+  {
+   "micro_id": 2,
+   "start": "05:51",
+   "end": "06:02",
+   "topic": "«La suora con la pastina»",
+   "vector_description": "suora pastina ospedale cura reparto Covid",
+   "summary": "Il dettaglio umano che ricorda del ricovero."
+  },
+  {
+   "micro_id": 3,
+   "start": "06:15",
+   "end": "06:26",
+   "topic": "«Ho perso una decina di chili»",
+   "vector_description": "peso chili persi malattia dimagrire convalescenza",
+   "summary": "Il segno fisico che gli ha lasciato la malattia."
+  }
+ ]
+}

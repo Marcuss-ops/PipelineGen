@@ -1,0 +1,813 @@
+{
+ "url": "https://www.youtube.com/watch?v=aHpqc6mHkss",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1YCpjQkr2NK6fVPW2qqxgkOZSD8lLvurs",
+  "subfolder_name": "20261213-interviste-aHpqc6mHkss",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:52",
+   "end": "02:30",
+   "name": "«A scuola mi interrogavano per iscritto»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Bonolis racconta di essere stato molto balbuziente da ragazzo: a scuola lo interrogavano per iscritto. Dice che il suo problema forse era un eccesso di pensieri che volevano uscire insieme.",
+   "topics": [
+    "A scuola mi interrogavano per iscritto",
+    "balbuzie",
+    "ragazzino",
+    "scuola",
+    "interrogazioni",
+    "scritte",
+    "disagio",
+    "parlare",
+    "classe",
+    "timidezza"
+   ],
+   "tags": [
+    "balbuzie",
+    "ragazzino",
+    "scuola",
+    "interrogazioni",
+    "scritte",
+    "disagio",
+    "parlare",
+    "classe",
+    "timidezza"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "02:30",
+   "end": "03:06",
+   "name": "«Arrivano le guardie»: la battuta che non inceppava",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Bonolis racconta di aver fatto teatro da ragazzo pur balbettando. Quando doveva dire la battuta del copione non balbettava: lì ha capito che poteva lavorarci.",
+   "topics": [
+    "Arrivano le guardie»: la battuta che non inceppava",
+    "teatro",
+    "recita",
+    "battuta",
+    "assassinio",
+    "cattedrale",
+    "balbuzie",
+    "balbettava",
+    "copione"
+   ],
+   "tags": [
+    "teatro",
+    "recita",
+    "battuta",
+    "assassinio",
+    "cattedrale",
+    "balbuzie",
+    "balbettava",
+    "copione"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "03:06",
+   "end": "03:39",
+   "name": "La «corsia preferenziale» dal cervello alla bocca",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Un insegnante gli spiegò che non aveva un problema biologico, ma troppe cose da dire insieme. Gli suggerì di creare una corsia preferenziale dal cervello alla bocca, e questo lo aiutò molto.",
+   "topics": [
+    "La «corsia preferenziale» dal cervello alla bocca",
+    "eccesso",
+    "pensieri",
+    "corsia",
+    "preferenziale",
+    "ingorgo",
+    "parlare",
+    "metodo",
+    "recitazione",
+    "insegnante"
+   ],
+   "tags": [
+    "eccesso",
+    "pensieri",
+    "corsia",
+    "preferenziale",
+    "ingorgo",
+    "parlare",
+    "metodo",
+    "recitazione",
+    "insegnante"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "03:39",
+   "end": "04:15",
+   "name": "«Ogni tanto balbetto, chi se ne frega»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Bonolis dice che ancora oggi, se è nervoso, balbetta, ma non gli importa. Racconta che il padre viveva la cosa con un certo disprezzo e lui l'ha vissuta con disincanto romanesco.",
+   "topics": [
+    "Ogni tanto balbetto, chi se ne frega",
+    "balbuzie",
+    "accettazione",
+    "nervosismo",
+    "padre",
+    "disprezzo",
+    "disincanto",
+    "romanesco",
+    "carriera"
+   ],
+   "tags": [
+    "balbuzie",
+    "accettazione",
+    "nervosismo",
+    "padre",
+    "disprezzo",
+    "disincanto",
+    "romanesco",
+    "carriera"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "05:11",
+   "end": "05:46",
+   "name": "«Avevi fantasmi in casa?»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Bonolis racconta il primo appartamento comprato con i primi guadagni: la notte trovava luci accese e armadi aperti. Dice che all'inizio pensava a uno scherzo o a un problema della casa.",
+   "topics": [
+    "Avevi fantasmi in casa?",
+    "fantasmi",
+    "appartamento",
+    "luci",
+    "accese",
+    "armadi",
+    "aperti",
+    "sciacquone",
+    "notte",
+    "presenza",
+    "primo",
+    "guadagno"
+   ],
+   "tags": [
+    "fantasmi",
+    "appartamento",
+    "luci",
+    "accese",
+    "armadi",
+    "aperti",
+    "sciacquone",
+    "notte",
+    "presenza",
+    "primo",
+    "guadagno"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "06:36",
+   "end": "07:11",
+   "name": "«Guarda, io non ti capisco: parlami chiaro»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Una sera Bonolis si è seduto al buio e ha parlato con quella che pensava fosse un'entità. Le ha chiesto di farsi capire, perché non poteva passare l'esistenza a chiudere cassetti e far partire lo sciacquone.",
+   "topics": [
+    "Guarda, io non ti capisco: parlami chiaro",
+    "fantasma",
+    "dialogo",
+    "buio",
+    "richiesta",
+    "chiarezza",
+    "cassetti",
+    "sciacquone",
+    "presenza",
+    "casa"
+   ],
+   "tags": [
+    "fantasma",
+    "dialogo",
+    "buio",
+    "richiesta",
+    "chiarezza",
+    "cassetti",
+    "sciacquone",
+    "presenza",
+    "casa"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "07:11",
+   "end": "07:45",
+   "name": "«Sonia vide una presenza scura»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Bonolis racconta che la prima volta che Sonia dormì da lui vide una presenza scura vicino al letto. Dopo quella notte non successe più niente, ma lui cambiò casa.",
+   "topics": [
+    "Sonia vide una presenza scura",
+    "Sonia",
+    "Bruganelli",
+    "presenza",
+    "scura",
+    "camera",
+    "letto",
+    "mano",
+    "paura",
+    "cambio",
+    "casa",
+    "racconto"
+   ],
+   "tags": [
+    "Sonia",
+    "Bruganelli",
+    "presenza",
+    "scura",
+    "camera",
+    "letto",
+    "mano",
+    "paura",
+    "cambio",
+    "casa",
+    "racconto"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "13:02",
+   "end": "13:37",
+   "name": "La partita Roma-Inter a casa dei genitori di Sonia",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Bonolis racconta il primo incontro con i genitori di Sonia, tifosi della Roma, in una domenica di Roma-Inter. La famiglia di lei era stata avvisata di mantenere un atteggiamento garbato.",
+   "topics": [
+    "La partita Roma-Inter a casa dei genitori di Sonia",
+    "Roma",
+    "Inter",
+    "suoceri",
+    "conoscenza",
+    "famiglia",
+    "tifosi",
+    "partita",
+    "imbarazzo",
+    "primo",
+    "incontro"
+   ],
+   "tags": [
+    "Roma",
+    "Inter",
+    "suoceri",
+    "conoscenza",
+    "famiglia",
+    "tifosi",
+    "partita",
+    "imbarazzo",
+    "primo",
+    "incontro"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "13:55",
+   "end": "14:32",
+   "name": "«Ho ripreso la mia natura»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Quando l'Inter ha segnato, Bonolis non è riuscito a trattenersi: ha esultato come al solito. Dice che tutti ci rimasero male, e che la sua natura è venuta fuori.",
+   "topics": [
+    "Ho ripreso la mia natura",
+    "esultanza",
+    "gol",
+    "Inter",
+    "suoceri",
+    "imbarazzo",
+    "carattere",
+    "trattenersi",
+    "tifoso"
+   ],
+   "tags": [
+    "esultanza",
+    "gol",
+    "Inter",
+    "suoceri",
+    "imbarazzo",
+    "carattere",
+    "trattenersi",
+    "tifoso"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "19:30",
+   "end": "20:07",
+   "name": "«Non mi sento sprecato»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Bonolis risponde alla critica che lo vorrebbe sempre impegnato: non si sente sprecato. Dice che il disimpegno e la leggerezza sono importanti quanto la cultura.",
+   "topics": [
+    "Non mi sento sprecato",
+    "Avanti",
+    "altro",
+    "critica",
+    "altezzosa",
+    "intellettuali",
+    "televisione",
+    "disimpegno",
+    "divertimento",
+    "pubblico"
+   ],
+   "tags": [
+    "Avanti",
+    "altro",
+    "critica",
+    "altezzosa",
+    "intellettuali",
+    "televisione",
+    "disimpegno",
+    "divertimento",
+    "pubblico"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "20:07",
+   "end": "20:38",
+   "name": "«Un'ora di leggerezza vale quanto un buon libro»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Bonolis dice che regalare un'ora di leggerezza a chi ha lavorato tutto il giorno è utile quanto leggere un buon libro. Per lui aiuta anche ad affrontare meglio cose più impegnative.",
+   "topics": [
+    "Un'ora di leggerezza vale quanto un buon libro",
+    "leggerezza",
+    "fatica",
+    "lavoro",
+    "pubblico",
+    "televisione",
+    "cultura",
+    "utilitá",
+    "decantare"
+   ],
+   "tags": [
+    "leggerezza",
+    "fatica",
+    "lavoro",
+    "pubblico",
+    "televisione",
+    "cultura",
+    "utilitá",
+    "decantare"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "22:23",
+   "end": "22:57",
+   "name": "«Litighiamo come tutti»",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Bonolis smentisce l'idea che lui e Sonia non litighino: litigano come tutti. Dice che stanno insieme da 23 anni e ognuno ha la sua vita, con rispetto reciproco.",
+   "topics": [
+    "Litighiamo come tutti",
+    "litigi",
+    "coppia",
+    "Sonia",
+    "matrimonio",
+    "ventitre",
+    "anni",
+    "vita",
+    "separata",
+    "reciproco",
+    "rispetto",
+    "famiglia"
+   ],
+   "tags": [
+    "litigi",
+    "coppia",
+    "Sonia",
+    "matrimonio",
+    "ventitre",
+    "anni",
+    "vita",
+    "separata",
+    "reciproco",
+    "rispetto",
+    "famiglia"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "26:03",
+   "end": "26:41",
+   "name": "«Raccontate ciò che siete»: consiglio a chi vuole fare tv",
+   "category": "celebrity_interview",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "A chi vuole fare televisione Bonolis consiglia di raccontare ciò che pensa e ciò che è, senza copiare territori altrui. Dice che chi diventa ibrido non ha un senso proprio.",
+   "topics": [
+    "Raccontate ciò che siete»: consiglio a chi vuole fare tv",
+    "consiglio",
+    "giovani",
+    "conduttori",
+    "televisione",
+    "autenticitá",
+    "carattere",
+    "umorismo",
+    "carriera",
+    "compromessi"
+   ],
+   "tags": [
+    "consiglio",
+    "giovani",
+    "conduttori",
+    "televisione",
+    "autenticitá",
+    "carattere",
+    "umorismo",
+    "carriera",
+    "compromessi"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "01:52",
+   "end": "02:06",
+   "name": "«A scuola mi interrogavano per iscritto»",
+   "category": "celebrity_hook",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "L'apertura del racconto più personale.",
+   "topics": [
+    "A scuola mi interrogavano per iscritto",
+    "balbuzie",
+    "scuola",
+    "interrogazione",
+    "scritta"
+   ],
+   "tags": [
+    "balbuzie",
+    "scuola",
+    "interrogazione",
+    "scritta"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "05:11",
+   "end": "05:21",
+   "name": "«Avevi fantasmi in casa?»",
+   "category": "celebrity_hook",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "La domanda che apre la storia più strana della diretta.",
+   "topics": [
+    "Avevi fantasmi in casa?",
+    "fantasmi",
+    "casa",
+    "presenza",
+    "notte"
+   ],
+   "tags": [
+    "fantasmi",
+    "casa",
+    "presenza",
+    "notte"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "13:55",
+   "end": "14:10",
+   "name": "«Ho ripreso la mia natura»",
+   "category": "celebrity_hook",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Il momento in cui l'imbarazzo diventa esplosione.",
+   "topics": [
+    "Ho ripreso la mia natura",
+    "esultanza",
+    "Inter",
+    "suoceri",
+    "Roma",
+    "partita"
+   ],
+   "tags": [
+    "esultanza",
+    "Inter",
+    "suoceri",
+    "Roma",
+    "partita"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "19:30",
+   "end": "19:42",
+   "name": "«Non mi sento sprecato»",
+   "category": "celebrity_hook",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "La risposta alla critica sulla tv leggera.",
+   "topics": [
+    "Non mi sento sprecato",
+    "critica",
+    "televisione",
+    "disimpegno",
+    "intellettuali"
+   ],
+   "tags": [
+    "critica",
+    "televisione",
+    "disimpegno",
+    "intellettuali"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "17:31",
+   "end": "17:44",
+   "name": "«L'ironia desacralizzante di Troisi»",
+   "category": "celebrity_hook",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Il modello che dice di aver seguito.",
+   "topics": [
+    "L'ironia desacralizzante di Troisi",
+    "Massimo",
+    "Troisi",
+    "ironia",
+    "desacralizzare",
+    "cinema",
+    "napoletano"
+   ],
+   "tags": [
+    "Massimo",
+    "Troisi",
+    "ironia",
+    "desacralizzare",
+    "cinema",
+    "napoletano"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "03:39",
+   "end": "03:51",
+   "name": "«Chi se ne frega»",
+   "category": "celebrity_micro",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Come ha chiuso il conto con la balbuzie.",
+   "topics": [
+    "Chi se ne frega",
+    "balbuzie",
+    "accettazione",
+    "disincanto"
+   ],
+   "tags": [
+    "balbuzie",
+    "accettazione",
+    "disincanto"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "14:34",
+   "end": "14:47",
+   "name": "«Non mi parlò per una settimana»",
+   "category": "celebrity_micro",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "La conseguenza dell'esultanza allo stadio.",
+   "topics": [
+    "Non mi parlò per una settimana",
+    "suocero",
+    "tifoso",
+    "Roma",
+    "Inter",
+    "esultanza",
+    "punizione",
+    "silenzio"
+   ],
+   "tags": [
+    "suocero",
+    "tifoso",
+    "Roma",
+    "Inter",
+    "esultanza",
+    "punizione",
+    "silenzio"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "17:31",
+   "end": "17:41",
+   "name": "«Sacralizziamo troppe cazzate»",
+   "category": "celebrity_micro",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Il principio che dice di seguire.",
+   "topics": [
+    "Sacralizziamo troppe cazzate",
+    "desacralizzare",
+    "ironia",
+    "societá",
+    "opinione"
+   ],
+   "tags": [
+    "desacralizzare",
+    "ironia",
+    "societá",
+    "opinione"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "23:15",
+   "end": "23:26",
+   "name": "«Ventitré anni con te»",
+   "category": "celebrity_micro",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "Il conto degli anni insieme a Sonia.",
+   "topics": [
+    "Ventitré anni con te",
+    "matrimonio",
+    "durata",
+    "anni",
+    "coppia",
+    "Sonia"
+   ],
+   "tags": [
+    "matrimonio",
+    "durata",
+    "anni",
+    "coppia",
+    "Sonia"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  },
+  {
+   "start": "26:23",
+   "end": "26:35",
+   "name": "«Non andate in territori che non vi appartengono»",
+   "category": "celebrity_micro",
+   "source_title": "Paolo Bonolis si racconta",
+   "source_channel": "Paolo Bonolis (diretta)",
+   "summary": "La parte centrale del consiglio ai giovani.",
+   "topics": [
+    "Non andate in territori che non vi appartengono",
+    "consiglio",
+    "autenticitá",
+    "televisione",
+    "giovani",
+    "ibrido"
+   ],
+   "tags": [
+    "consiglio",
+    "autenticitá",
+    "televisione",
+    "giovani",
+    "ibrido"
+   ],
+   "speakers": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ],
+   "mentioned_people": [
+    "Paolo Bonolis / Sonia Bruganelli"
+   ]
+  }
+ ]
+}

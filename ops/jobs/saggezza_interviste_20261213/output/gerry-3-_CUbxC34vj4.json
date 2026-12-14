@@ -1,0 +1,187 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=_CUbxC34vj4",
+ "title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+ "celebrity": "Gerry Scotti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:06",
+   "end": "02:41",
+   "topic": "«Sono arrivato alla radio per mantenermi agli studi»",
+   "vector_description": "radio 1976 universitá giurisprudenza mantenersi studi archivista Radio Milano 2 interland dischi",
+   "summary": "Scotti racconta di essere arrivato in una piccola radio dell'interland milanese per pagarsi l'università. Il suo lavoro era rimettere a posto i dischi lasciati in giro dagli altri."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:41",
+   "end": "03:18",
+   "topic": "«Chi sei? Sei quello che fa giurisprudenza?»",
+   "vector_description": "proprietario radio telefonata conduttore assente primi passi microfono paura dilettante",
+   "summary": "Una mattina chi doveva andare in onda non arrivò e il proprietario della radio lo chiamò. Gli chiese chi fosse e cosa studiasse, poi lo mise davanti al microfono."
+  },
+  {
+   "clip_id": 3,
+   "start": "03:18",
+   "end": "03:54",
+   "topic": "«Schiaccia il tasto rosso»: la prima volta in onda",
+   "vector_description": "primo microfono tasto rosso disco puntina welcome wake up everybody Arold Melvin Blue Notes esordio",
+   "summary": "Scotti racconta la sua prima diretta: il proprietario gli disse di schiacciare il tasto rosso e mettere un disco. Partì «Wake up everybody», e da quel momento la radio è stata la sua idea di lavoro."
+  },
+  {
+   "clip_id": 4,
+   "start": "04:12",
+   "end": "04:48",
+   "topic": "«Dalla Pro Sesto al Real Madrid» della radio",
+   "vector_description": "Radio Milano International prima radio italiana anniversario figlio nato dieci marzo riconoscenza carriera",
+   "summary": "Scotti ricorda il passaggio a Radio Milano International, la prima radio nata in Italia. Dice di aver fatto nascere suo figlio il 10 marzo, giorno dell'anniversario della radio."
+  },
+  {
+   "clip_id": 5,
+   "start": "06:15",
+   "end": "06:45",
+   "topic": "«Ci chiamavamo radio liberi»",
+   "vector_description": "radio libere anni settanta libertá musica scelta conducenti social paragone generazioni",
+   "summary": "Scotti dice che la sua generazione si chiamava «radio liberi» perché poteva scegliere musica e parole. Per lui i social sono lo sviluppo di quella stessa libertà."
+  },
+  {
+   "clip_id": 6,
+   "start": "07:04",
+   "end": "07:37",
+   "topic": "«La radio ha preso i difetti della televisione»",
+   "vector_description": "radio omologazione programmazione rigida computer playlist dischi voci critica editori",
+   "summary": "Scotti critica la radio di oggi: programmazione rigida, computer che decidono tutto, radio tutte uguali. Dice che ha preso i difetti che prima erano solo della televisione."
+  },
+  {
+   "clip_id": 7,
+   "start": "08:59",
+   "end": "09:31",
+   "topic": "«Ai social manca chi dice: non esagerare»",
+   "vector_description": "social creativitá imprenditori radio limiti editori padri Cecchetto libertá senza regole",
+   "summary": "Scotti dice che i suoi editori gli dicevano quando stava esagerando. Secondo lui ai social manca qualcuno che dica loro quando fermarsi."
+  },
+  {
+   "clip_id": 8,
+   "start": "11:06",
+   "end": "11:40",
+   "topic": "«Chi fa radio va pagato di più»",
+   "vector_description": "stipendi radiofonici editori crisi corsa al ribasso talento pagare conduttori giovani",
+   "summary": "Davanti al pubblico Scotti chiede ai editori di pagare meglio chi fa radio. Racconta che prima si riconosceva chi era bravo e si faceva di tutto per tenerlo."
+  },
+  {
+   "clip_id": 9,
+   "start": "12:05",
+   "end": "12:33",
+   "topic": "«Cinque anni da deputato: gli anni spesi peggio»",
+   "vector_description": "Parlamento deputato politica anni peggiori carriera televisione radio scelta",
+   "summary": "Scotti dice che i cinque anni da deputato sono stati gli anni spesi peggio della sua vita. Poi torna al suo mestiere: libertà e contratti migliori per chi lavora in radio."
+  },
+  {
+   "clip_id": 10,
+   "start": "13:00",
+   "end": "13:36",
+   "topic": "«L'unico modo è imparare a perdere»",
+   "vector_description": "vincere perdere ascolti auditel critiche colleghi carriera umiltá consiglio",
+   "summary": "Alla domanda su come gestisce le critiche, Scotti risponde che non esiste un modo per imparare a vincere. L'unico modo è imparare a perdere, e non tutti i suoi colleghi ci sono riusciti."
+  },
+  {
+   "clip_id": 11,
+   "start": "14:17",
+   "end": "14:49",
+   "topic": "Cosa direbbe al Scotti ventenne",
+   "vector_description": "consiglio giovane carriera studi geometra piano b divertirsi errori congiunzioni verbi",
+   "summary": "Scotti direbbe a sé stesso ventenne di divertirsi, studiare e finire il corso da geometra. Dice che la radio è riuscita bene a quella generazione perché avevano tutti un piano B."
+  },
+  {
+   "clip_id": 12,
+   "start": "15:55",
+   "end": "16:22",
+   "topic": "«La storia della radio è una storia d'amore»",
+   "vector_description": "radio storia d amore amicizia cinquant anni colleghi pubblico chiusura discorso",
+   "summary": "Scotti chiude dicendo che la storia di tutte le radio è una storia d'amore. I suoi amici di oggi sono le stesse persone con cui faceva radio cinquant'anni fa."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "03:18",
+   "end": "03:32",
+   "topic": "«Schiaccia il tasto rosso»",
+   "vector_description": "primo microfono tasto rosso esordio radio",
+   "summary": "L'istruzione che ha cambiato la sua vita."
+  },
+  {
+   "hook_id": 2,
+   "start": "07:04",
+   "end": "07:18",
+   "topic": "«La radio ha preso i difetti della tv»",
+   "vector_description": "radio omologazione televisione difetti critica",
+   "summary": "L'accusa diretta al pubblico dei radiofonici."
+  },
+  {
+   "hook_id": 3,
+   "start": "08:59",
+   "end": "09:13",
+   "topic": "«Ai social manca nessuno che dica basta»",
+   "vector_description": "social limiti esagerare confronto radio",
+   "summary": "Il paragone tra editori di ieri e piattaforme di oggi."
+  },
+  {
+   "hook_id": 4,
+   "start": "12:05",
+   "end": "12:19",
+   "topic": "«Gli anni spesi peggio della mia vita»",
+   "vector_description": "deputato Parlamento politica anni peggiori",
+   "summary": "Il giudizio secco sui cinque anni in Parlamento."
+  },
+  {
+   "hook_id": 5,
+   "start": "13:00",
+   "end": "13:14",
+   "topic": "«L'unico modo è imparare a perdere»",
+   "vector_description": "vincere perdere ascolti lezione carriera",
+   "summary": "La regola che usa per gestire critiche e numeri."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:29",
+   "end": "02:41",
+   "topic": "«I Pink Floyd dentro Mino Reitano»",
+   "vector_description": "dischi archivio copertine scambiate radio magazzino",
+   "summary": "Il lavoro di archivista raccontato in una battuta."
+  },
+  {
+   "micro_id": 2,
+   "start": "06:38",
+   "end": "06:52",
+   "topic": "«Liberi di dire le cose che volevamo»",
+   "vector_description": "radio libere libertá parole musica scelta",
+   "summary": "Il senso del nome «radio libere»."
+  },
+  {
+   "micro_id": 3,
+   "start": "11:40",
+   "end": "11:54",
+   "topic": "«Non voglio andare in onda? Ne metto un altro»",
+   "vector_description": "editori ricambio conduttori corsa al ribasso contratti",
+   "summary": "La risposta che riceve chi chiede più soldi."
+  },
+  {
+   "micro_id": 4,
+   "start": "13:53",
+   "end": "14:05",
+   "topic": "«Troppo attaccati ai numeri»",
+   "vector_description": "numeri pubblicitá investitori qualitá radio televisione",
+   "summary": "Il difetto che la radio ha copiato dalla tv."
+  },
+  {
+   "micro_id": 5,
+   "start": "15:33",
+   "end": "15:45",
+   "topic": "«Rubavi? Truffe e vecchietti»",
+   "vector_description": "battuta giovani radio anni settanta scherzo",
+   "summary": "La battuta con il regista storico in platea."
+  }
+ ]
+}

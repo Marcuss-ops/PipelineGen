@@ -1,0 +1,56 @@
+{
+  "episodes": [
+    {
+      "key": "massive-raid",
+      "title": "100+ Sauce Walka Members Arrested In MASSIVE RAID in Houston!",
+      "payload": "payloads/sauce-walka-massive-raid-20261213-v3.generate.json",
+      "correlation_id": "sauce-walka-massive-raid-20261213-v3",
+      "segments": 50,
+      "clips": 18,
+      "intro_clips": 4,
+      "epilogue_parts": 14,
+      "stock_bindings": 14,
+      "target_words": 4870,
+      "estimate_minutes": 40.3
+    },
+    {
+      "key": "snitched-on-himself",
+      "title": "3 Times Sauce Walka Snitched On Himself On Camera Without Realizing It",
+      "payload": "payloads/sauce-walka-snitched-on-himself-20261213-v3.generate.json",
+      "correlation_id": "sauce-walka-snitched-on-himself-20261213-v3",
+      "segments": 50,
+      "clips": 18,
+      "intro_clips": 4,
+      "epilogue_parts": 14,
+      "stock_bindings": 14,
+      "target_words": 4870,
+      "estimate_minutes": 39.7
+    },
+    {
+      "key": "raid-traphouse-sentenced",
+      "title": "Massive Raid To Sauce Walka TrapHouse! 100+ Arrested and Sentenced to Life!",
+      "payload": "payloads/sauce-walka-raid-traphouse-life-20261213-v3.generate.json",
+      "correlation_id": "sauce-walka-raid-traphouse-life-20261213-v3",
+      "segments": 50,
+      "clips": 18,
+      "intro_clips": 4,
+      "epilogue_parts": 14,
+      "stock_bindings": 14,
+      "target_words": 4870,
+      "estimate_minutes": 39.7
+    },
+    {
+      "key": "press-conference-viral",
+      "title": "FBI Press Conference About Sauce Walka Goes Viral!",
+      "payload": "payloads/sauce-walka-press-conference-viral-20261213-v3.generate.json",
+      "correlation_id": "sauce-walka-press-conference-viral-20261213-v3",
+      "segments": 50,
+      "clips": 18,
+      "intro_clips": 4,
+      "epilogue_parts": 14,
+      "stock_bindings": 14,
+      "target_words": 4870,
+      "estimate_minutes": 39.2
+    }
+  ]
+}

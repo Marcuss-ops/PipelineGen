@@ -1,0 +1,214 @@
+{
+ "group": "berlusconi",
+ "celebrity": "Silvio Berlusconi",
+ "video_url": "https://www.youtube.com/watch?v=a0ExxoWXCxU",
+ "title": "Silvio Berlusconi racconta come è diventato imprenditore - Raro - Sottotitolato",
+ "channel": "Raro",
+ "folder_id": "1PcTxyVgtbZXA6yqDkKMx14JsaTQSN3Aq",
+ "clips": [
+  {
+   "clip_id": "C01",
+   "start": "00:00",
+   "end": "00:54",
+   "topic": "«Otto inchieste giudiziarie» sui primi passi",
+   "vector_description": "inchieste giudiziarie primi passi imprenditore laurea boom edilizio Milano Banca Rasini padre direttore generale Pietro Canali costruttore",
+   "summary": "Berlusconi racconta l'inizio: laureato, cercava un'attività promettente e scelse l'edilizia durante il boom di Milano. Suo padre, direttore generale della Banca Rasini, gli presentò il costruttore Pietro Canali."
+  },
+  {
+   "clip_id": "C02",
+   "start": "01:21",
+   "end": "02:31",
+   "topic": "«50 a lei e 50 a me»: la proposta al costruttore",
+   "vector_description": "terreno piano urbanistico mutui Banca Nazionale del Lavoro quattro case società proposta cinquanta per cento amministratore delegato",
+   "summary": "Berlusconi trovò un terreno con piano urbanistico approvato e verificò i mutui con la Banca Nazionale del Lavoro. Propose a Canali di costruire in proprio e, alla domanda sulla sua quota, rispose: «50 a lei e 50 a me»."
+  },
+  {
+   "clip_id": "C03",
+   "start": "02:31",
+   "end": "03:24",
+   "topic": "«Ti che te set un fiulet»: la risposta in milanese",
+   "vector_description": "dialetto milanese fié pulci schiena pensione del padre coraggio Cantieri Riuniti Milanesi società numeri",
+   "summary": "Canali gli rispose in milanese che era un ragazzino appena uscito da scuola, con solo le pulci sulla schiena. Poi accettò, perché chiedere il 50% significava avere numeri."
+  },
+  {
+   "clip_id": "C04",
+   "start": "03:24",
+   "end": "04:13",
+   "topic": "La segretaria e i «à telefonato»",
+   "vector_description": "segretaria figlia del portiere quaderno telefonate errori ortografici inizi modesti ufficio Cantieri Riuniti Milanesi",
+   "summary": "La prima segretaria era la figlia del portiere dello stabile. Lui le disse di annotare le telefonate su un quaderno e il giorno dopo lo trovò pieno di «à telefonato», con l'accento al posto della h."
+  },
+  {
+   "clip_id": "C05",
+   "start": "04:13",
+   "end": "05:10",
+   "topic": "Trenta milioni: tutta la liquidazione del padre",
+   "vector_description": "trenta milioni lire liquidazione pensione padre rogito centonovanta milioni caparra tre bar pipì notti insonni rischio famiglia",
+   "summary": "Per il terreno servivano 190 milioni e la caparra era di 30, l'intera liquidazione del padre, che andava in pensione dopo pochi mesi. Berlusconi racconta che il padre si svegliava di notte e che dovettero fermarsi in tre bar per il rogito."
+  },
+  {
+   "clip_id": "C06",
+   "start": "05:10",
+   "end": "06:30",
+   "topic": "Gli appartamenti campione con i mobili e le foto di famiglia",
+   "vector_description": "appartamenti campione arredamento mobilieri foto di famiglia zie asciugatoi vendita immobiliare secondo piano impermeabilizzato",
+   "summary": "Berlusconi inventò gli appartamenti campione: arredò i primi piani con mobili in esposizione e le foto di casa sua e delle zie, per far vedere ai clienti come sarebbe stata la casa finita."
+  },
+  {
+   "clip_id": "C07",
+   "start": "06:30",
+   "end": "08:00",
+   "topic": "Tinteggiatura a torso nudo e «era un mio cugino»",
+   "vector_description": "ufficio vendite baracca cantiere moquette stampe tinteggiare torso nudo clienti cravatta cugino balbuziente",
+   "summary": "Mentre tinteggiava l'ufficio vendite a torso nudo arrivò la prima coppia di clienti. Si infilò camicia e cravatta, si presentò come amministratore delegato e poi spiegò che l'uomo col pennello era «un suo cugino»."
+  },
+  {
+   "clip_id": "C08",
+   "start": "08:50",
+   "end": "09:41",
+   "topic": "Il socio che spaventa il primo cliente",
+   "vector_description": "commendator Botta soci costruttori Milano primo cliente copia commissioni finestra coraggio appartamenti occupati",
+   "summary": "Mentre il primo cliente stava firmando, il commendator Botta si affacciò e chiese quanti appartamenti sarebbero stati occupati: dieci, dodici? Il cliente si spaventò. «Questo era l'appoggio che mi davano i miei soci»."
+  },
+  {
+   "clip_id": "C09",
+   "start": "12:16",
+   "end": "13:50",
+   "topic": "Due mesi di lavoro in un mese per i consiglieri",
+   "vector_description": "consiglieri ente pensioni visita anticipata cantiere due ore di sonno architetti amici parenti portiere conte fiorentino giardino fiori Olanda fontana",
+   "summary": "Per anticipare la visita dei consiglieri di un ente, Berlusconi trasformò il cantiere in una città finita: campo di calcio al posto del cantiere, giardino, fiori e alberi dall'Olanda, portiere in livrea. Dormì due ore per notte."
+  },
+  {
+   "clip_id": "C10",
+   "start": "13:50",
+   "end": "14:46",
+   "topic": "Il «sistema Berlusconi»: 30.000 abitanti in cinque mesi",
+   "vector_description": "sistema Berlusconi tre turni otto ore sabato domenica Abruzzo trentamila abitanti cinque mesi edificazione rapida",
+   "summary": "Berlusconi racconta di aver applicato in Abruzzo il metodo nato a Milano: tre turni da otto ore, sabato e domenica compresi, per costruire case per 30.000 abitanti in meno di cinque mesi."
+  },
+  {
+   "clip_id": "C11",
+   "start": "14:46",
+   "end": "17:32",
+   "topic": "La cugina «matta» e i clienti-parenti",
+   "vector_description": "parenti amici sabato visita appartamenti cugina pubblicità ingannevole clientela finta tabaccaio sigarette Astor barzelletta",
+   "summary": "Per far vedere ai consiglieri un mercato attivo, chiamò parenti e amici a visitare gli appartamenti. Una cugina che non aveva avvisato arrivò e baciò tutti: il vicepresidente chiese perché quella clientela sembrava un matrimonio."
+  },
+  {
+   "clip_id": "C12",
+   "start": "17:32",
+   "end": "18:56",
+   "topic": "Milano 2 e la televisione come servizio per le mamme",
+   "vector_description": "Milano 2 città modello sviluppo orizzontale strade pedoni biciclette auto bambini scuola televisione via cavo mamme campo gioco messa",
+   "summary": "Milano 2 nasce con tre tipi di strade separate, così i bambini possono andare a scuola da soli. La televisione via cavo nacque come servizio per i residenti: le mamme potevano seguire i figli al campo gioco o la messa."
+  },
+  {
+   "clip_id": "C13",
+   "start": "18:56",
+   "end": "20:36",
+   "topic": "La RAI come monopolio e il limite della pubblicità",
+   "vector_description": "RAI monopolio politico Carosello pubblicità imprese crescita economica generale in pensione grandi aziende spot",
+   "summary": "Berlusconi dice che la RAI era un monopolio usato dalla politica e che la pubblicità, limitata al Carosello, non permetteva alle imprese di crescere. In America c'erano sei spot ogni venti minuti: da lì nacque la sua intuizione."
+  },
+  {
+   "clip_id": "C14",
+   "start": "20:36",
+   "end": "22:44",
+   "topic": "Il «master» e la finta diretta per vendere la pubblicità",
+   "vector_description": "editori falliti Rusconi Mondadori Rizzoli master finta diretta Coca-Cola verifica ascolti giovedì domenica abito della festa",
+   "summary": "Per vendere spot alla Coca-Cola serviva la prova di un ascolto nazionale simultaneo. Berlusconi inventò il «master»: registrava il giovedì e mandava in onda la domenica in tutta Italia, con la scritta «ricordatevi che oggi è domenica»."
+  },
+  {
+   "clip_id": "C15",
+   "start": "22:44",
+   "end": "24:22",
+   "topic": "Da 12 a 520 miliardi: la pubblicità decolla",
+   "vector_description": "pubblicità decollo dodici miliardi centoventi cinquecentoventi Parlamento diretta tv private inserzionisti RAI trenta Publitalia Dell'Utri Galliani antenne",
+   "summary": "Con il sistema dei master la raccolta pubblicitaria passò da 12 a 120 e poi a 520 miliardi di lire in tre anni. Il Parlamento votò la diretta per le tv private e gli inserzionisti passarono da una trentina a più di mille."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": "H01",
+   "start": "00:14",
+   "end": "00:29",
+   "topic": "«Otto inchieste giudiziarie»",
+   "vector_description": "inchieste giudiziarie primi passi imprenditore leggende metropolitane",
+   "summary": "Il numero di indagini sui suoi inizi, ricordato da Sallusti."
+  },
+  {
+   "hook_id": "H02",
+   "start": "02:18",
+   "end": "02:33",
+   "topic": "«50 a lei e 50 a me»",
+   "vector_description": "proposta società cinquanta per cento costruttore Canali",
+   "summary": "La richiesta che nessuno si aspettava da un ragazzo appena laureato."
+  },
+  {
+   "hook_id": "H03",
+   "start": "04:22",
+   "end": "04:37",
+   "topic": "«Trenta milioni: la liquidazione di mio padre»",
+   "vector_description": "liquidazione pensione padre caparra terreno rischio famiglia",
+   "summary": "Il padre rischiò tutta la liquidazione della pensione sul figlio."
+  },
+  {
+   "hook_id": "H04",
+   "start": "08:56",
+   "end": "09:11",
+   "topic": "«Quanti appartamenti avremo? Dieci?»",
+   "vector_description": "socio Botta primo cliente spaventato appartamenti occupati",
+   "summary": "Il socio che con una frase fece scappare il primo cliente."
+  },
+  {
+   "hook_id": "H05",
+   "start": "22:58",
+   "end": "23:13",
+   "topic": "«12, poi 120, poi 520 miliardi»",
+   "vector_description": "raccolta pubblicitaria crescita miliardi tv private",
+   "summary": "La curva della pubblicità che ha finanziato le televisioni commerciali."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": "M01",
+   "start": "02:56",
+   "end": "03:10",
+   "topic": "«Solo le pulci sulla schiena»",
+   "vector_description": "milanese fié pulci sostanza Canali giovane",
+   "summary": "L'insulto affettuoso del costruttore al ragazzo senza sostanza."
+  },
+  {
+   "micro_id": "M02",
+   "start": "03:46",
+   "end": "04:00",
+   "topic": "«à telefonato»",
+   "vector_description": "segretaria quaderno telefonate accento ortografia inizi",
+   "summary": "L'aneddoto che misura la modestia degli inizi."
+  },
+  {
+   "micro_id": "M03",
+   "start": "10:04",
+   "end": "10:18",
+   "topic": "«Quando a Milano piove c'è il sole»",
+   "vector_description": "slogan pubblicità Centro Edilnord marchio volantini",
+   "summary": "Lo slogan inventato per vendere le case di Edilnord."
+  },
+  {
+   "micro_id": "M04",
+   "start": "17:11",
+   "end": "17:25",
+   "topic": "«Confessai che avevo chiamato i parenti»",
+   "vector_description": "confessione parenti clienti finta clientela visita consiglieri",
+   "summary": "Berlusconi ammette la messa in scena della clientela."
+  },
+  {
+   "micro_id": "M05",
+   "start": "23:57",
+   "end": "24:11",
+   "topic": "«Andavamo dalle aziende, non dalle agenzie»",
+   "vector_description": "Publitalia agenzie pubblicità vendita diretta aziende",
+   "summary": "L'altra invenzione: vendere la pubblicità direttamente alle imprese."
+  }
+ ]
+}

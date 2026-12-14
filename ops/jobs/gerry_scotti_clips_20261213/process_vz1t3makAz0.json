@@ -1,0 +1,188 @@
+{
+  "url": "https://www.youtube.com/watch?v=vz1t3makAz0",
+  "strategy": "verify",
+  "concurrency": 2,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1VdNvTotwE6QqjzI54IIZSgDWDzXbGHwE",
+    "create_subfolder": false
+  },
+  "copyright": {
+    "zoom_percent": 5,
+    "mirror": true,
+    "old_tv_audio": true
+  },
+  "segments": [
+    {
+      "start": "00:02",
+      "end": "00:38",
+      "name": "L'emozione di Sanremo e il sogno nel cassetto",
+      "category": "celebrity_interview",
+      "source_title": "Gerry Scotti, intervista al Festival di Sanremo 2025",
+      "summary": "Gerry Scotti racconta l'emozione e lo stupore per il Festival di Sanremo: dice di averlo desiderato per anni, di averlo messo da parte perche come conduttore avrebbero potuto chiamarlo vent'anni prima, e di vivere il palco come un regalo di Carlo Conti.",
+      "topics": [
+        "Gerry Scotti",
+        "Sanremo 2025",
+        "Carlo Conti",
+        "emozione",
+        "sogno nel cassetto"
+      ],
+      "tags": [
+        "Gerry Scotti",
+        "Sanremo 2025",
+        "Carlo Conti",
+        "emozione",
+        "sogno nel cassetto"
+      ],
+      "speakers": [
+        "Gerry Scotti"
+      ],
+      "mentioned_people": [
+        "Gerry Scotti"
+      ]
+    },
+    {
+      "start": "00:44",
+      "end": "01:14",
+      "name": "Il ritorno in Rai e lo sguardo della sua azienda",
+      "category": "celebrity_interview",
+      "source_title": "Gerry Scotti, intervista al Festival di Sanremo 2025",
+      "summary": "Scott i risponde alle voci su un ritorno in Rai: dice che la sua azienda non e interessata e lo ha detto il suo amministratore delegato, poi ammette di essere sempre stato spettatore del Festival e di vedere Sanremo bene sulla Rai, dove il nome e sinonimo del Festival.",
+      "topics": [
+        "Gerry Scotti",
+        "Rai",
+        "Mediaset",
+        "Sanremo",
+        "ritorno in Rai"
+      ],
+      "tags": [
+        "Gerry Scotti",
+        "Rai",
+        "Mediaset",
+        "Sanremo",
+        "ritorno in Rai"
+      ],
+      "speakers": [
+        "Gerry Scotti"
+      ],
+      "mentioned_people": [
+        "Gerry Scotti"
+      ]
+    },
+    {
+      "start": "01:26",
+      "end": "02:08",
+      "name": "La conduzione, il canto negato e il ricordo di Iva Zanicchi",
+      "category": "celebrity_interview",
+      "source_title": "Gerry Scotti, intervista al Festival di Sanremo 2025",
+      "summary": "Scott i spiega che la conduzione di una macchina cosi grande e la parte piu semplice per chi fa il presentatore, scherza sul fatto che non gli lasciano cantare nemmeno nei break pubblicitari e racconta di dover la sua memoria alla madre, al padre e all'amicizia con Iva Zanicchi.",
+      "topics": [
+        "Gerry Scotti",
+        "conduzione",
+        "Iva Zanicchi",
+        "Sanremo"
+      ],
+      "tags": [
+        "Gerry Scotti",
+        "conduzione",
+        "Iva Zanicchi",
+        "Sanremo"
+      ],
+      "speakers": [
+        "Gerry Scotti"
+      ],
+      "mentioned_people": [
+        "Gerry Scotti"
+      ]
+    },
+    {
+      "start": "00:26",
+      "end": "00:38",
+      "name": "Hook: avevo messo da parte Sanremo",
+      "category": "celebrity_hook",
+      "source_title": "Gerry Scotti, intervista al Festival di Sanremo 2025",
+      "summary": "Hook in cui Scott i ammette di aver messo da parte il Festival e di viverlo adesso come un regalo di Carlo Conti.",
+      "topics": [
+        "Gerry Scotti",
+        "Sanremo"
+      ],
+      "tags": [
+        "Gerry Scotti",
+        "Sanremo"
+      ],
+      "speakers": [
+        "Gerry Scotti"
+      ],
+      "mentioned_people": [
+        "Gerry Scotti"
+      ]
+    },
+    {
+      "start": "01:37",
+      "end": "01:49",
+      "name": "Hook: non mi lasciano cantare",
+      "category": "celebrity_hook",
+      "source_title": "Gerry Scotti, intervista al Festival di Sanremo 2025",
+      "summary": "Hook ironico in cui Scott i dice che non gli permettono di cantare nemmeno durante i break pubblicitari.",
+      "topics": [
+        "Gerry Scotti",
+        "Sanremo"
+      ],
+      "tags": [
+        "Gerry Scotti",
+        "Sanremo"
+      ],
+      "speakers": [
+        "Gerry Scotti"
+      ],
+      "mentioned_people": [
+        "Gerry Scotti"
+      ]
+    },
+    {
+      "start": "00:44",
+      "end": "00:53",
+      "name": "Micro: la mia azienda non e interessata",
+      "category": "celebrity_micro",
+      "source_title": "Gerry Scotti, intervista al Festival di Sanremo 2025",
+      "summary": "Battuta secca sulla sua azienda, che secondo lui non ha alcun interesse a comprarlo o a trattarlo come un test.",
+      "topics": [
+        "Gerry Scotti",
+        "Sanremo"
+      ],
+      "tags": [
+        "Gerry Scotti",
+        "Sanremo"
+      ],
+      "speakers": [
+        "Gerry Scotti"
+      ],
+      "mentioned_people": [
+        "Gerry Scotti"
+      ]
+    },
+    {
+      "start": "01:54",
+      "end": "02:04",
+      "name": "Micro: la memoria che devo a mia madre e a Iva Zanicchi",
+      "category": "celebrity_micro",
+      "source_title": "Gerry Scotti, intervista al Festival di Sanremo 2025",
+      "summary": "Scott i dice a chi deve la sua memoria musicale: la madre, il padre e l'amicizia con Iva Zanicchi.",
+      "topics": [
+        "Gerry Scotti",
+        "Sanremo"
+      ],
+      "tags": [
+        "Gerry Scotti",
+        "Sanremo"
+      ],
+      "speakers": [
+        "Gerry Scotti"
+      ],
+      "mentioned_people": [
+        "Gerry Scotti"
+      ]
+    }
+  ]
+}

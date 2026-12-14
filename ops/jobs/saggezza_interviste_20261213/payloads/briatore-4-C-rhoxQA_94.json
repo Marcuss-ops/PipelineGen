@@ -1,0 +1,557 @@
+{
+ "url": "https://www.youtube.com/watch?v=C-rhoxQA_94",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1BdO0lNlU0zp2AhIGLbihs0OeTt90FHII",
+  "subfolder_name": "20261213-interviste-C-rhoxQA_94",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:19",
+   "end": "00:50",
+   "name": "«Noi facciamo il contrario: dall'estero all'Italia»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "Briatore dice che di solito si investiva in Italia per andare all'estero. Lui ha fatto il contrario ed è arrivato in Italia dall'estero, sapendo che è un paese difficile per operare.",
+   "topics": [
+    "Noi facciamo il contrario: dall'estero all'Italia",
+    "investire",
+    "Italia",
+    "estero",
+    "sfida",
+    "paese",
+    "difficile",
+    "operare",
+    "imprese"
+   ],
+   "tags": [
+    "investire",
+    "Italia",
+    "estero",
+    "sfida",
+    "paese",
+    "difficile",
+    "operare",
+    "imprese"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "00:50",
+   "end": "01:21",
+   "name": "«La gente ha bisogno di connecting people»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "Per Briatore la gente ha bisogno di stare insieme e il food and beverage crescerà sempre. Servono qualità e servizio, ma soprattutto far sentire il cliente a casa sua.",
+   "topics": [
+    "La gente ha bisogno di connecting people",
+    "connecting",
+    "people",
+    "food",
+    "beverage",
+    "cena",
+    "qualità",
+    "servizio",
+    "sentirsi",
+    "casa"
+   ],
+   "tags": [
+    "connecting",
+    "people",
+    "food",
+    "beverage",
+    "cena",
+    "qualità",
+    "servizio",
+    "sentirsi",
+    "casa"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "01:21",
+   "end": "01:56",
+   "name": "«Dal lusso alla pizza: non c'era un brand»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "Briatore elenca i brand di lusso tra Sardegna, Dubai, Londra, Montecarlo, Arabia e Qatar. Poi spiega perché è sceso alla pizza: nessuno aveva mai creato un brand della pizza.",
+   "topics": [
+    "Dal lusso alla pizza: non c'era un brand",
+    "lusso",
+    "Sardegna",
+    "Dubai",
+    "Londra",
+    "Twiga",
+    "Montecarlo",
+    "Arabia",
+    "Qatar",
+    "pizza",
+    "street",
+    "product",
+    "brand"
+   ],
+   "tags": [
+    "lusso",
+    "Sardegna",
+    "Dubai",
+    "Londra",
+    "Twiga",
+    "Montecarlo",
+    "Arabia",
+    "Qatar",
+    "pizza",
+    "street",
+    "product",
+    "brand"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "01:56",
+   "end": "02:26",
+   "name": "«La pizza non è solo vino bianco»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "Briatore dice che chi ama spendere può mangiare una pizza con una bottiglia di Bordeaux. Bisogna trattare la pizza non più come street product ma come high product.",
+   "topics": [
+    "La pizza non è solo vino bianco",
+    "pizza",
+    "bordeaux",
+    "champagne",
+    "high",
+    "product",
+    "intrattenimento",
+    "musica",
+    "servizio"
+   ],
+   "tags": [
+    "pizza",
+    "bordeaux",
+    "champagne",
+    "high",
+    "product",
+    "intrattenimento",
+    "musica",
+    "servizio"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "02:26",
+   "end": "02:58",
+   "name": "«Aprire una pizzeria in via Veneto è una sfida»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "Le pizzerie non aprono in via Spiga o in via Condotti. Briatore dice che aprire in via Veneto è la marcia in più che differenzia le sue imprese, e che la pizzeria fa comunicazione.",
+   "topics": [
+    "Aprire una pizzeria in via Veneto è una sfida",
+    "via",
+    "Veneto",
+    "Spiga",
+    "Condotti",
+    "pizzeria",
+    "sfida",
+    "comunicazione",
+    "differenziarsi"
+   ],
+   "tags": [
+    "via",
+    "Veneto",
+    "Spiga",
+    "Condotti",
+    "pizzeria",
+    "sfida",
+    "comunicazione",
+    "differenziarsi"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "02:58",
+   "end": "03:31",
+   "name": "«Parlate male, purché parliate»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "Briatore dice che gli fa piacere che tutti parlino della sua pizzeria: che ne parlino bene o male, parlano di pizza. Vuol dire che sono argomento di interesse.",
+   "topics": [
+    "Parlate male, purché parliate",
+    "pubblicità",
+    "parlare",
+    "bene",
+    "male",
+    "argomento",
+    "interesse",
+    "brand"
+   ],
+   "tags": [
+    "pubblicità",
+    "parlare",
+    "bene",
+    "male",
+    "argomento",
+    "interesse",
+    "brand"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "03:31",
+   "end": "04:04",
+   "name": "«Benetton e la Formula 1 mi hanno insegnato»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "Briatore dice di aver fatto il primo percorso con Luciano Benetton, che ha creato aziende formidabili dal niente. Poi la Formula 1 gli ha dato anni di lavoro con gente geniale.",
+   "topics": [
+    "Benetton e la Formula 1 mi hanno insegnato",
+    "Luciano",
+    "Benetton",
+    "Formula",
+    "percorsi",
+    "personaggi",
+    "geniali",
+    "imparare"
+   ],
+   "tags": [
+    "Luciano",
+    "Benetton",
+    "Formula",
+    "percorsi",
+    "personaggi",
+    "geniali",
+    "imparare"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "04:04",
+   "end": "04:33",
+   "name": "«Bisogna avere gente che mangia il filo spinato»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "Briatore dice che davanti a qualcuno diverso impari e ti cambia la vita. Serve gente giovane, che mangia il filo spinato: le mozzarelle sono più facili da mangiare.",
+   "topics": [
+    "Bisogna avere gente che mangia il filo spinato",
+    "collaboratori",
+    "giovani",
+    "filo",
+    "spinato",
+    "mozzarelle",
+    "difficoltà",
+    "cambiamento",
+    "futuro"
+   ],
+   "tags": [
+    "collaboratori",
+    "giovani",
+    "filo",
+    "spinato",
+    "mozzarelle",
+    "difficoltà",
+    "cambiamento",
+    "futuro"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "04:33",
+   "end": "05:02",
+   "name": "«Il DNA dell'imprenditore è espandersi»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "Per Briatore il DNA dell'imprenditore è espandersi, non chiudersi. L'eccellenza è la qualità, e il lusso è un'altra cosa.",
+   "topics": [
+    "Il DNA dell'imprenditore è espandersi",
+    "DNA",
+    "imprenditore",
+    "espandersi",
+    "internazionale",
+    "eccellenza",
+    "qualità",
+    "lusso"
+   ],
+   "tags": [
+    "DNA",
+    "imprenditore",
+    "espandersi",
+    "internazionale",
+    "eccellenza",
+    "qualità",
+    "lusso"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "05:02",
+   "end": "05:34",
+   "name": "«Il lusso vero è la libertà»",
+   "category": "celebrity_interview",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "Briatore dice che il lusso vero è la libertà: per 10-15 giorni non mettersi le scarpe e tornare in contatto con se stessi e con la natura, che spesso dimentichiamo.",
+   "topics": [
+    "Il lusso vero è la libertà",
+    "lusso",
+    "libertà",
+    "costume",
+    "bagno",
+    "Kenya",
+    "resort",
+    "contatto",
+    "stessi",
+    "natura"
+   ],
+   "tags": [
+    "lusso",
+    "libertà",
+    "costume",
+    "bagno",
+    "Kenya",
+    "resort",
+    "contatto",
+    "stessi",
+    "natura"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "04:33",
+   "end": "04:46",
+   "name": "«Gente che mangia il filo spinato»",
+   "category": "celebrity_hook",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "L'immagine con cui Briatore descrive i collaboratori che vuole.",
+   "topics": [
+    "Gente che mangia il filo spinato",
+    "collaboratori",
+    "filo",
+    "spinato",
+    "mozzarelle"
+   ],
+   "tags": [
+    "collaboratori",
+    "filo",
+    "spinato",
+    "mozzarelle"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "02:26",
+   "end": "02:40",
+   "name": "«Una pizzeria in via Veneto»",
+   "category": "celebrity_hook",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "La scelta di aprire dove nessuna pizzeria apre.",
+   "topics": [
+    "Una pizzeria in via Veneto",
+    "via",
+    "Veneto",
+    "pizzeria",
+    "sfida",
+    "comunicazione"
+   ],
+   "tags": [
+    "via",
+    "Veneto",
+    "pizzeria",
+    "sfida",
+    "comunicazione"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "05:02",
+   "end": "05:16",
+   "name": "«Il lusso è la libertà»",
+   "category": "celebrity_hook",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "La definizione di lusso che dà Briatore.",
+   "topics": [
+    "Il lusso è la libertà",
+    "lusso",
+    "libertà",
+    "scarpe",
+    "natura"
+   ],
+   "tags": [
+    "lusso",
+    "libertà",
+    "scarpe",
+    "natura"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "00:33",
+   "end": "00:45",
+   "name": "«Siamo partiti dall'estero per arrivare in Italia»",
+   "category": "celebrity_micro",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "La direzione inversa dei suoi investimenti.",
+   "topics": [
+    "Siamo partiti dall'estero per arrivare in Italia",
+    "estero",
+    "Italia",
+    "investimenti",
+    "sfida"
+   ],
+   "tags": [
+    "estero",
+    "Italia",
+    "investimenti",
+    "sfida"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "02:58",
+   "end": "03:09",
+   "name": "«Parlate male, purché parliate»",
+   "category": "celebrity_micro",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "La sua regola sulla pubblicità.",
+   "topics": [
+    "Parlate male, purché parliate",
+    "pubblicità",
+    "parlare",
+    "brand",
+    "interesse"
+   ],
+   "tags": [
+    "pubblicità",
+    "parlare",
+    "brand",
+    "interesse"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "04:04",
+   "end": "04:15",
+   "name": "«Davanti a qualcuno diverso impari»",
+   "category": "celebrity_micro",
+   "source_title": "Intervista a Flavio Briatore - Excellence",
+   "source_channel": "Excellence",
+   "summary": "Come riconosce le persone geniali.",
+   "topics": [
+    "Davanti a qualcuno diverso impari",
+    "imparare",
+    "persone",
+    "geniali",
+    "cambiare",
+    "vita"
+   ],
+   "tags": [
+    "imparare",
+    "persone",
+    "geniali",
+    "cambiare",
+    "vita"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  }
+ ]
+}

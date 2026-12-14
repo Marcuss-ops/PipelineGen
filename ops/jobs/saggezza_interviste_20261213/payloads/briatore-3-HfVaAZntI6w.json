@@ -1,0 +1,1045 @@
+{
+ "url": "https://www.youtube.com/watch?v=HfVaAZntI6w",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1BdO0lNlU0zp2AhIGLbihs0OeTt90FHII",
+  "subfolder_name": "20261213-interviste-HfVaAZntI6w",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:16",
+   "end": "01:52",
+   "name": "«Il segreto è semplice: gestisci le persone»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Per Briatore il prodotto finale conta poco: dal maglione al televisore, quello che conta è il processo e le persone che lo gestiscono. Prima di partire bisogna conoscere la nicchia di mercato.",
+   "topics": [
+    "Il segreto è semplice: gestisci le persone",
+    "segreto",
+    "successo",
+    "gestione",
+    "persone",
+    "prodotto",
+    "processo",
+    "idee",
+    "nicchia",
+    "mercato",
+    "preparazione",
+    "impresa"
+   ],
+   "tags": [
+    "segreto",
+    "successo",
+    "gestione",
+    "persone",
+    "prodotto",
+    "processo",
+    "idee",
+    "nicchia",
+    "mercato",
+    "preparazione",
+    "impresa"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "01:59",
+   "end": "02:37",
+   "name": "«Crazy Pizza non è una pizzeria, è un concetto»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore dice che Crazy Pizza non è una pizzeria ma un concetto di serata, con DJ, musica e spettacolo. Non entra in competizione con le pizzerie napoletane: cambia il modello.",
+   "topics": [
+    "Crazy Pizza non è una pizzeria, è un concetto",
+    "Crazy",
+    "Pizza",
+    "concetto",
+    "pizzeria",
+    "serata",
+    "musica",
+    "spinning",
+    "show",
+    "pizzaioli",
+    "competizione",
+    "Napoli"
+   ],
+   "tags": [
+    "Crazy",
+    "Pizza",
+    "concetto",
+    "pizzeria",
+    "serata",
+    "musica",
+    "spinning",
+    "show",
+    "pizzaioli",
+    "competizione",
+    "Napoli"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "03:37",
+   "end": "04:12",
+   "name": "«Licenziare è la cosa peggiore per un imprenditore»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore dice che il dono dell'imprenditore è creare posti di lavoro e che licenziare è la cosa peggiore. Racconta di avere circa 1300 persone che lavorano per lui.",
+   "topics": [
+    "Licenziare è la cosa peggiore per un imprenditore",
+    "assunzioni",
+    "licenziamenti",
+    "posti",
+    "lavoro",
+    "responsabilitá",
+    "imprenditore",
+    "creativitá",
+    "centotrenta",
+    "persone"
+   ],
+   "tags": [
+    "assunzioni",
+    "licenziamenti",
+    "posti",
+    "lavoro",
+    "responsabilitá",
+    "imprenditore",
+    "creativitá",
+    "centotrenta",
+    "persone"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "04:32",
+   "end": "05:10",
+   "name": "«Un pacchetto chiuso che puoi ripetere»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore spiega la differenza tra i suoi ristoranti e il format Crazy Pizza: un ristorante Cipriani richiede 30-35 persone in cucina. Crazy Pizza invece è un pacchetto chiuso, che si può ripetere.",
+   "topics": [
+    "Un pacchetto chiuso che puoi ripetere",
+    "Cipriani",
+    "Twiga",
+    "Cova",
+    "complessitá",
+    "cucina",
+    "pacchetto",
+    "replicabile",
+    "pattern",
+    "format",
+    "licenze",
+    "espansione"
+   ],
+   "tags": [
+    "Cipriani",
+    "Twiga",
+    "Cova",
+    "complessitá",
+    "cucina",
+    "pacchetto",
+    "replicabile",
+    "pattern",
+    "format",
+    "licenze",
+    "espansione"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "05:15",
+   "end": "05:52",
+   "name": "«Abbiamo firmato 12 licenze in India»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore racconta di aver firmato 10-12 licenze in India e cita il locale davanti a Harrods come vetrina del concetto. Dice che la pizza senza lievito è il prodotto che rende il format esportabile.",
+   "topics": [
+    "Abbiamo firmato 12 licenze in India",
+    "licenze",
+    "India",
+    "espansione",
+    "franchising",
+    "Londra",
+    "Harrods",
+    "vetrina",
+    "pizza",
+    "senza",
+    "lievito",
+    "concetto",
+    "esportabile"
+   ],
+   "tags": [
+    "licenze",
+    "India",
+    "espansione",
+    "franchising",
+    "Londra",
+    "Harrods",
+    "vetrina",
+    "pizza",
+    "senza",
+    "lievito",
+    "concetto",
+    "esportabile"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "06:07",
+   "end": "06:46",
+   "name": "«La storia della business class è una leggenda»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore smentisce la storia del giovane che lavorava un'estate per volare in business class accanto ai ricchi. Poi spiega cosa conta davvero: conoscere gente che ti dà opportunità.",
+   "topics": [
+    "La storia della business class è una leggenda",
+    "leggenda",
+    "biglietti",
+    "business",
+    "class",
+    "persone",
+    "ricche",
+    "network",
+    "smentita",
+    "opportunitá"
+   ],
+   "tags": [
+    "leggenda",
+    "biglietti",
+    "business",
+    "class",
+    "persone",
+    "ricche",
+    "network",
+    "smentita",
+    "opportunitá"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "06:46",
+   "end": "07:22",
+   "name": "«Benetton mi ha dato opportunità, non soldi»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore dice che stare vicino ai ricchi non serve, se non spendono. Luciano Benetton è stato importante perché gli ha dato opportunità, non denaro.",
+   "topics": [
+    "Benetton mi ha dato opportunità, non soldi",
+    "Luciano",
+    "Benetton",
+    "opportunitá",
+    "ricco",
+    "spende",
+    "network",
+    "primo",
+    "creduto",
+    "imprenditore"
+   ],
+   "tags": [
+    "Luciano",
+    "Benetton",
+    "opportunitá",
+    "ricco",
+    "spende",
+    "network",
+    "primo",
+    "creduto",
+    "imprenditore"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "07:22",
+   "end": "07:57",
+   "name": "«Nascere ricchi non è la fortuna: la fortuna è stare con me»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Per Briatore nascere ricchi non è una fortuna: la fortuna di suo figlio è stare con lui ogni giorno e imparare. Aggiunge che il patrimonio non è una garanzia.",
+   "topics": [
+    "Nascere ricchi non è la fortuna: la fortuna è stare con me",
+    "figlio",
+    "Nathan",
+    "fortuna",
+    "eredità",
+    "ricchezza",
+    "contatto",
+    "quotidiano",
+    "imparare",
+    "opportunitá",
+    "padre"
+   ],
+   "tags": [
+    "figlio",
+    "Nathan",
+    "fortuna",
+    "eredità",
+    "ricchezza",
+    "contatto",
+    "quotidiano",
+    "imparare",
+    "opportunitá",
+    "padre"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "08:06",
+   "end": "08:45",
+   "name": "«Mio figlio deve dimostrare di essere all'altezza»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore dice che se suo figlio non è in grado di mandare avanti l'azienda ci sarà un manager. La responsabilità, dice, sono i salari di 1300 persone che pagano affitti e scuola.",
+   "topics": [
+    "Mio figlio deve dimostrare di essere all'altezza",
+    "figlio",
+    "merito",
+    "azienda",
+    "manager",
+    "responsabilitá",
+    "salari",
+    "stipendi",
+    "dipendenti",
+    "gestione",
+    "successione"
+   ],
+   "tags": [
+    "figlio",
+    "merito",
+    "azienda",
+    "manager",
+    "responsabilitá",
+    "salari",
+    "stipendi",
+    "dipendenti",
+    "gestione",
+    "successione"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "10:37",
+   "end": "11:14",
+   "name": "«Vogue, modelle, sponsor: abbiamo cambiato la F1»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore racconta che con Benetton ha portato in Formula 1 Vogue, modelle e sponsor di lifestyle. Dice che la F1 di oggi, con Liberty Media, fa la stessa cosa.",
+   "topics": [
+    "Vogue, modelle, sponsor: abbiamo cambiato la F1",
+    "Formula",
+    "Benetton",
+    "sponsor",
+    "Vogue",
+    "modelle",
+    "lifestyle",
+    "motorsport",
+    "Liberty",
+    "Media",
+    "spettacolo",
+    "percezione"
+   ],
+   "tags": [
+    "Formula",
+    "Benetton",
+    "sponsor",
+    "Vogue",
+    "modelle",
+    "lifestyle",
+    "motorsport",
+    "Liberty",
+    "Media",
+    "spettacolo",
+    "percezione"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "11:14",
+   "end": "11:50",
+   "name": "«Non potevo permettermi altri piloti: ho preso Schumacher»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore racconta come ha scelto Schumacher: non poteva permettersi piloti affermati, quindi puntò su un giovane. Dice che servì anche un po' di fortuna.",
+   "topics": [
+    "Non potevo permettermi altri piloti: ho preso Schumacher",
+    "Schumacher",
+    "scoperta",
+    "piloti",
+    "giovani",
+    "Benetton",
+    "Jordan",
+    "Spa",
+    "gara",
+    "opportunitá",
+    "fortuna",
+    "scelta"
+   ],
+   "tags": [
+    "Schumacher",
+    "scoperta",
+    "piloti",
+    "giovani",
+    "Benetton",
+    "Jordan",
+    "Spa",
+    "gara",
+    "opportunitá",
+    "fortuna",
+    "scelta"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "12:57",
+   "end": "13:32",
+   "name": "«La Ferrari? Gli altri lavorano meglio»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore dice che non c'è da stupirsi se la Ferrari non vince: gli altri team lavorano meglio e sono tutti in Inghilterra. Maranello, dice, è logistica difficile per gli ingegneri.",
+   "topics": [
+    "La Ferrari? Gli altri lavorano meglio",
+    "Ferrari",
+    "Formula",
+    "Maranello",
+    "logistica",
+    "ingegneri",
+    "Inghilterra",
+    "distanza",
+    "competitivitá",
+    "gestione"
+   ],
+   "tags": [
+    "Ferrari",
+    "Formula",
+    "Maranello",
+    "logistica",
+    "ingegneri",
+    "Inghilterra",
+    "distanza",
+    "competitivitá",
+    "gestione"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "16:31",
+   "end": "17:06",
+   "name": "«In Italia fare impresa è molto difficile»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Alla domanda se si può diventare il nuovo Briatore in Italia, risponde che fare impresa qui è molto difficile. Dice che aprirà altri locali, ma solo perché il gruppo è italiano.",
+   "topics": [
+    "In Italia fare impresa è molto difficile",
+    "Italia",
+    "fare",
+    "impresa",
+    "burocrazia",
+    "difficoltá",
+    "Twiga",
+    "Milano",
+    "Roma",
+    "gruppo",
+    "italiano",
+    "nazionalitá"
+   ],
+   "tags": [
+    "Italia",
+    "fare",
+    "impresa",
+    "burocrazia",
+    "difficoltá",
+    "Twiga",
+    "Milano",
+    "Roma",
+    "gruppo",
+    "italiano",
+    "nazionalitá"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "17:28",
+   "end": "18:08",
+   "name": "La capitaneria e i 7 centimetri di catasto",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore racconta un caso a Velletri: la capitaneria ha bloccato un locale esistente da 50 anni per 7 centimetri di differenza al catasto. Dice che i burocrati non pensano ai posti di lavoro.",
+   "topics": [
+    "La capitaneria e i 7 centimetri di catasto",
+    "capitaneria",
+    "catasto",
+    "sette",
+    "centimetri",
+    "licenza",
+    "demanio",
+    "Velletri",
+    "burocrazia",
+    "blocco",
+    "lavori",
+    "cinquant",
+    "anni"
+   ],
+   "tags": [
+    "capitaneria",
+    "catasto",
+    "sette",
+    "centimetri",
+    "licenza",
+    "demanio",
+    "Velletri",
+    "burocrazia",
+    "blocco",
+    "lavori",
+    "cinquant",
+    "anni"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "18:44",
+   "end": "19:21",
+   "name": "«A Dubai le regole sono chiare»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore paragona Dubai e l'Italia: a Dubai le norme sono chiare e se le rispetti sei a posto. In Italia, dice, le regole sono grigie e nasce la corruzione.",
+   "topics": [
+    "A Dubai le regole sono chiare",
+    "Dubai",
+    "regole",
+    "chiare",
+    "norme",
+    "corruzione",
+    "Italia",
+    "licenze",
+    "burocrazia",
+    "differenza",
+    "abissale"
+   ],
+   "tags": [
+    "Dubai",
+    "regole",
+    "chiare",
+    "norme",
+    "corruzione",
+    "Italia",
+    "licenze",
+    "burocrazia",
+    "differenza",
+    "abissale"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "26:40",
+   "end": "27:17",
+   "name": "«Non serve la passione, serve un lavoro»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore dice ai ragazzi di prendere il primo lavoro che trovano, non quello che piace. La passione, secondo lui, arriva dopo, quando il lavoro comincia a funzionare.",
+   "topics": [
+    "Non serve la passione, serve un lavoro",
+    "passione",
+    "primo",
+    "lavoro",
+    "ragazzi",
+    "consiglio",
+    "carriera",
+    "aspettative",
+    "mercato"
+   ],
+   "tags": [
+    "passione",
+    "primo",
+    "lavoro",
+    "ragazzi",
+    "consiglio",
+    "carriera",
+    "aspettative",
+    "mercato"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "27:17",
+   "end": "27:52",
+   "name": "«Non ho mai visto una gara di Formula 1»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Briatore dice di non avere il motorsport «nello stomaco» e di non aver mai visto una gara. Eppure ha vinto più mondiali di chi quella passione ce l'aveva.",
+   "topics": [
+    "Non ho mai visto una gara di Formula 1",
+    "motorsport",
+    "passione",
+    "Formula",
+    "vittorie",
+    "mondiali",
+    "risultati",
+    "competenza",
+    "settore"
+   ],
+   "tags": [
+    "motorsport",
+    "passione",
+    "Formula",
+    "vittorie",
+    "mondiali",
+    "risultati",
+    "competenza",
+    "settore"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "33:10",
+   "end": "33:40",
+   "name": "«La felicità è mia figlio»",
+   "category": "celebrity_interview",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Per Briatore la felicità è avere un figlio e vederlo crescere. Dice che è una cosa privata, non una cosa da mostrare.",
+   "topics": [
+    "La felicità è mia figlio",
+    "felicitá",
+    "figlio",
+    "famiglia",
+    "prioritá",
+    "privato",
+    "crescere",
+    "bambino",
+    "genitorialitá"
+   ],
+   "tags": [
+    "felicitá",
+    "figlio",
+    "famiglia",
+    "prioritá",
+    "privato",
+    "crescere",
+    "bambino",
+    "genitorialitá"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:15",
+   "name": "«L'università è una piattaforma per disoccupati»",
+   "category": "celebrity_hook",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "La frase che apre la puntata e fa discutere.",
+   "topics": [
+    "L'università è una piattaforma per disoccupati",
+    "universitá",
+    "disoccupati",
+    "dichiarazione",
+    "polemica",
+    "lavoro",
+    "manuale"
+   ],
+   "tags": [
+    "universitá",
+    "disoccupati",
+    "dichiarazione",
+    "polemica",
+    "lavoro",
+    "manuale"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "12:57",
+   "end": "13:12",
+   "name": "«La Ferrari? Gli altri lavorano meglio»",
+   "category": "celebrity_hook",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "La risposta secca sul perché la Ferrari non vince.",
+   "topics": [
+    "La Ferrari? Gli altri lavorano meglio",
+    "Ferrari",
+    "Formula",
+    "giudizio",
+    "tecnico",
+    "logistica"
+   ],
+   "tags": [
+    "Ferrari",
+    "Formula",
+    "giudizio",
+    "tecnico",
+    "logistica"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "17:28",
+   "end": "17:44",
+   "name": "«Sette centimetri di catasto»",
+   "category": "celebrity_hook",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "L'aneddoto che spiega la burocrazia italiana.",
+   "topics": [
+    "Sette centimetri di catasto",
+    "catasto",
+    "capitaneria",
+    "burocrazia",
+    "blocco",
+    "licenza"
+   ],
+   "tags": [
+    "catasto",
+    "capitaneria",
+    "burocrazia",
+    "blocco",
+    "licenza"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "27:17",
+   "end": "27:31",
+   "name": "«Non ho mai visto una gara di F1»",
+   "category": "celebrity_hook",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "La confessione che rovescia l'idea del settore.",
+   "topics": [
+    "Non ho mai visto una gara di F1",
+    "Formula",
+    "passione",
+    "risultati",
+    "mondiali"
+   ],
+   "tags": [
+    "Formula",
+    "passione",
+    "risultati",
+    "mondiali"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "02:19",
+   "end": "02:32",
+   "name": "«Non vado in competizione con nessuno»",
+   "category": "celebrity_hook",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Il principio con cui ha costruito il format.",
+   "topics": [
+    "Non vado in competizione con nessuno",
+    "concorrenza",
+    "pizzeria",
+    "concetto",
+    "mercato",
+    "strategia"
+   ],
+   "tags": [
+    "concorrenza",
+    "pizzeria",
+    "concetto",
+    "mercato",
+    "strategia"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "00:22",
+   "end": "00:33",
+   "name": "«Mi sono sbagliato, volevo dire il 90%»",
+   "category": "celebrity_micro",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "La correzione al rialzo della sua dichiarazione.",
+   "topics": [
+    "Mi sono sbagliato, volevo dire il 90%",
+    "universitá",
+    "percentuale",
+    "correzione",
+    "polemica"
+   ],
+   "tags": [
+    "universitá",
+    "percentuale",
+    "correzione",
+    "polemica"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "06:28",
+   "end": "06:39",
+   "name": "«Un ricco che non spende non cambia la vita»",
+   "category": "celebrity_micro",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "La distinzione tra ricco e persona utile.",
+   "topics": [
+    "Un ricco che non spende non cambia la vita",
+    "ricchezza",
+    "network",
+    "opportunitá",
+    "spesa",
+    "clienti"
+   ],
+   "tags": [
+    "ricchezza",
+    "network",
+    "opportunitá",
+    "spesa",
+    "clienti"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "19:39",
+   "end": "19:51",
+   "name": "«Dipende da cosa succederà tra 20 anni»",
+   "category": "celebrity_micro",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "La risposta su cosa farebbe oggi al posto di un ventenne.",
+   "topics": [
+    "Dipende da cosa succederà tra 20 anni",
+    "consiglio",
+    "giovani",
+    "futuro",
+    "cambiamento",
+    "digitale",
+    "intelligenza",
+    "artificiale",
+    "lavoro"
+   ],
+   "tags": [
+    "consiglio",
+    "giovani",
+    "futuro",
+    "cambiamento",
+    "digitale",
+    "intelligenza",
+    "artificiale",
+    "lavoro"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "32:14",
+   "end": "32:24",
+   "name": "«Non mettiamo i soldi in banca»",
+   "category": "celebrity_micro",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "Come dice di usare i guadagni del gruppo.",
+   "topics": [
+    "Non mettiamo i soldi in banca",
+    "ricchezza",
+    "investimento",
+    "barca",
+    "lavoro",
+    "patrimonio",
+    "reinvestire"
+   ],
+   "tags": [
+    "ricchezza",
+    "investimento",
+    "barca",
+    "lavoro",
+    "patrimonio",
+    "reinvestire"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "34:19",
+   "end": "34:32",
+   "name": "«Mi sentivo libero anche senza soldi»",
+   "category": "celebrity_micro",
+   "source_title": "I segreti del successo - Dentro lo yacht con Flavio Briatore",
+   "source_channel": "Guru Landia",
+   "summary": "La risposta sul rapporto tra soldi e libertà.",
+   "topics": [
+    "Mi sentivo libero anche senza soldi",
+    "libertá",
+    "denaro",
+    "ricchezza",
+    "salute",
+    "medici"
+   ],
+   "tags": [
+    "libertá",
+    "denaro",
+    "ricchezza",
+    "salute",
+    "medici"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  }
+ ]
+}

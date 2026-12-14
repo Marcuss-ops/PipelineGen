@@ -1,0 +1,448 @@
+{
+ "episodes": [
+  {
+   "key": "massive-raid",
+   "title": "100+ Sauce Walka Members Arrested In MASSIVE RAID in Houston!",
+   "correlation_id": "sauce-walka-massive-raid-20261213",
+   "project": "sauce_walka_massive_raid_20261213",
+   "source_topic": "The scale of the Sauce Walka case: the 2022 raid on The Sauce Factory, the label classified as a criminal street gang, the 2026 federal arrest and what the record actually supports.",
+   "source_text": "Factual brief. Sauce Walka, born Albert Walker Mondane, is a Houston rapper and the founder of The Sauce Factory (TSF). In December 2022 a raid by more than 200 federal and local agents on a TSF property led to 14 arrests, not 100 or more. A Channel 2 investigation reports that federal and state authorities classify TSF as a criminal street gang, not only a music company. In December 2026 federal prosecutors unsealed an indictment charging the rapper with sex trafficking and related offenses; reporting says the charges carry a minimum of 15 years and a possible life sentence. He was arrested by US Marshals in Wichita Falls after a joint FBI Houston and Texas DPS investigation, and he filed an insolvency statement to obtain a federal public defender. The title's 100-plus figure is not supported by the record: it is 200-plus agents and 14 arrests in 2022. Every allegation is attributed to the complaint, the prosecutors, the indictment or the commentator who states it; nothing is proven in court.",
+   "style": "English longform, about 38-42 minutes, chill pace. Open with five consecutive micro-clips without intro narration, each followed by one short comment. The body alternates thirteen short narrated chapters with thirteen full clips that keep their original audio, and no duplicate description after the clip. Close with thirteen reflective passages, one per story clip, at least twelve minutes in total, without a verdict. Thread: the scale claim. Say clearly what the record supports (200-plus agents, 14 arrests in the 2022 raid) and what the title overstates. Attribute every accusation to the complaint, the prosecutors or the commentator who says it; never present it as an established fact. No private details beyond the public record, no minors' names, no invented reconstruction.",
+   "effects": [
+    {
+     "type": "glitch",
+     "amount": 0.45,
+     "seed": 7
+    },
+    {
+     "type": "vignette",
+     "amount": 0.3,
+     "radius": 0.8,
+     "softness": 0.55
+    }
+   ],
+   "intro": [
+    {
+     "id": "yt_mN1XTeDQgmE_105_120_v1",
+     "topic": "The defender's nightmare"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_1515_1525_v1",
+     "topic": "A villa in the middle of the block"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_1490_1507_v1",
+     "topic": "Smiling in jail"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_1685_1698_v1",
+     "topic": "The Memphis shooting"
+    }
+   ],
+   "body": [
+    {
+     "id": "yt_js_daQ-3SxY_1170_1230_v1",
+     "topic": "The label called a gang",
+     "epilogue_topic": "A label on paper"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_128_183_v1",
+     "topic": "How the case was built",
+     "epilogue_topic": "Paper, not a raid"
+    },
+    {
+     "id": "yt_mN1XTeDQgmE_0_34_v1",
+     "topic": "US Marshals, federal charges",
+     "epilogue_topic": "One arrest, not a roundup"
+    },
+    {
+     "id": "yt_mN1XTeDQgmE_178_221_v1",
+     "topic": "No money for a lawyer",
+     "epilogue_topic": "The money story"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_0_50_v1",
+     "topic": "The complaint unsealed",
+     "epilogue_topic": "The document"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_121_179_v1",
+     "topic": "His own livestreams",
+     "epilogue_topic": "Words as evidence"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_712_775_v1",
+     "topic": "Boasting on Kick",
+     "epilogue_topic": "The boast"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_300_362_v1",
+     "topic": "Rules and beatings",
+     "epilogue_topic": "The rules"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_232_288_v1",
+     "topic": "The choose-up fee",
+     "epilogue_topic": "The fee"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_0_54_v1",
+     "topic": "The Instagram photo",
+     "epilogue_topic": "One photo"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_3034_3090_v1",
+     "topic": "Screenshots on Facebook",
+     "epilogue_topic": "A public post"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_916_978_v1",
+     "topic": "The witness problem",
+     "epilogue_topic": "The witness"
+    },
+    {
+     "id": "yt_biZLBm-iYHU_414_477_v1",
+     "topic": "The Sayso P accusation",
+     "epilogue_topic": "An accusation, not a charge"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_376_471_v1",
+     "topic": "Surgery as an investment",
+     "epilogue_topic": "The investment"
+    }
+   ]
+  },
+  {
+   "key": "snitched-on-himself",
+   "title": "3 Times Sauce Walka Snitched On Himself On Camera Without Realizing It",
+   "correlation_id": "sauce-walka-snitched-on-himself-20261213",
+   "project": "sauce_walka_snitched_on_himself_20261213",
+   "source_topic": "Sauce Walka's own public statements: the livestreams, chats and recordings that federal investigators use as evidence in the trafficking case.",
+   "source_text": "Factual brief. Sauce Walka, born Albert Walker Mondane, is a Houston rapper and the founder of The Sauce Factory. In December 2026 federal prosecutors unsealed a sex-trafficking indictment against him; reporting says the charges carry a minimum of 15 years and a possible life sentence. The affidavit cites his own public statements: Kick livestreams where he says he put women in strip clubs and used them as income, a clip where he shows the keys of a 320,000 dollar Maybach and says women paid for it, a clip where he says he sold women, Facebook screenshots from June 2026 in which he writes about a woman who gave him 16,000 dollars, and a recorded call in which he threatens his child's mother and Drake's car. Prosecutors present these recordings as evidence; the clips are his own words on camera. Attribute every statement to the speaker and to the recording, and every charge to the indictment; nothing is proven in court. Do not invent quotes or add details that are not in the material.",
+   "style": "English longform, about 38-42 minutes, chill pace. Open with five consecutive micro-clips without intro narration, each followed by one short comment. The body alternates thirteen short narrated chapters with thirteen full clips that keep their original audio, and no duplicate description after the clip. Close with thirteen reflective passages, one per story clip, at least twelve minutes in total, without a verdict. Thread: the rapper's own voice. Show how the same clips that built the persona became exhibits in the affidavit, and keep the difference between a boast and a proven crime. Attribute every accusation to the indictment or the commentator who says it; never present it as an established fact. No private details beyond the public record, no minors' names, no invented reconstruction.",
+   "effects": [
+    {
+     "type": "chromatic_aberration",
+     "amount": 6
+    },
+    {
+     "type": "bloom",
+     "radius": 40,
+     "intensity": 1.1,
+     "threshold": 0.7
+    }
+   ],
+   "intro": [
+    {
+     "id": "yt_4C6p1AY95yg_1490_1507_v1",
+     "topic": "Smiling in jail"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_1993_2000_v1",
+     "topic": "Back alive in Houston"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_1515_1525_v1",
+     "topic": "A villa in the middle of the block"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_356_368_v1",
+     "topic": "The knife threat"
+    }
+   ],
+   "body": [
+    {
+     "id": "yt_js_daQ-3SxY_121_179_v1",
+     "topic": "The affidavit quotes him",
+     "epilogue_topic": "The quote"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_480_535_v1",
+     "topic": "Photos on the iPad",
+     "epilogue_topic": "The iPad"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_227_273_v1",
+     "topic": "The Maybach paid by women",
+     "epilogue_topic": "The car"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_3034_3090_v1",
+     "topic": "The Facebook screenshots",
+     "epilogue_topic": "The post"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_2920_2971_v1",
+     "topic": "The recorded call",
+     "epilogue_topic": "The call"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_2319_2375_v1",
+     "topic": "Daring the police",
+     "epilogue_topic": "Daring the police"
+    },
+    {
+     "id": "yt_biZLBm-iYHU_264_319_v1",
+     "topic": "The Ray J stream",
+     "epilogue_topic": "Company on camera"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_712_775_v1",
+     "topic": "Boasting on Kick",
+     "epilogue_topic": "The boast"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_846_895_v1",
+     "topic": "He filmed the beating",
+     "epilogue_topic": "The video"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_2265_2311_v1",
+     "topic": "The face tattoo",
+     "epilogue_topic": "The tattoo"
+    },
+    {
+     "id": "yt_mN1XTeDQgmE_34_72_v1",
+     "topic": "Laughing from jail",
+     "epilogue_topic": "From a cell"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_1357_1415_v1",
+     "topic": "The lawyer's warning",
+     "epilogue_topic": "Advice ignored"
+    },
+    {
+     "id": "yt_mN1XTeDQgmE_72_128_v1",
+     "topic": "The song against her",
+     "epilogue_topic": "Friends' mistake"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_376_471_v1",
+     "topic": "Surgery as an investment",
+     "epilogue_topic": "The investment"
+    }
+   ]
+  },
+  {
+   "key": "raid-traphouse-sentenced",
+   "title": "Massive Raid To Sauce Walka TrapHouse! 100+ Arrested and Sentenced to Life!",
+   "correlation_id": "sauce-walka-raid-traphouse-life-20261213",
+   "project": "sauce_walka_raid_traphouse_life_20261213",
+   "source_topic": "The raid on the Sauce Walka base, the sentences around the label and the federal trafficking case that could end in life in prison.",
+   "source_text": "Factual brief. In December 2022 a raid by more than 200 federal and local agents on a Sauce Factory property led to 14 arrests, not 100-plus. A Channel 2 investigation reports that federal and state authorities classify The Sauce Factory (TSF) as a criminal street gang. Sauce Lean, an artist signed to the label, was already sentenced to life, and the video treats that as the precedent for the current charges. In December 2026 federal prosecutors unsealed a sex-trafficking indictment against Sauce Walka, born Albert Walker Mondane, a Houston rapper and the founder of TSF; reporting says the charges carry a minimum of 15 years and a possible life sentence. He was arrested by US Marshals in Wichita Falls after a joint FBI Houston and Texas DPS investigation. The title's 100-plus arrested and sentenced to life mixes the 2022 raid with later sentencings; keep the two apart. Every allegation is attributed to the complaint or the commentator; nothing is proven in court.",
+   "style": "English longform, about 38-42 minutes, chill pace. Open with five consecutive micro-clips without intro narration, each followed by one short comment. The body alternates thirteen short narrated chapters with thirteen full clips that keep their original audio, and no duplicate description after the clip. Close with thirteen reflective passages, one per story clip, at least twelve minutes in total, without a verdict. Thread: raid and sentence. Keep the 2022 raid (200-plus agents, 14 arrests) separate from the 2026 indictment and from the life sentence of Sauce Lean. Attribute every accusation to the complaint, the prosecutors or the commentator who says it; never present it as an established fact. No private details beyond the public record, no minors' names, no invented reconstruction.",
+   "effects": [
+    {
+     "type": "scanlines",
+     "amount": 0.12,
+     "wavelength": 0.03
+    },
+    {
+     "type": "sharpen",
+     "amount": 1.2
+    }
+   ],
+   "intro": [
+    {
+     "id": "yt_4C6p1AY95yg_32_41_v1",
+     "topic": "Officially facing life"
+    },
+    {
+     "id": "yt_mN1XTeDQgmE_0_13_v1",
+     "topic": "Marshals at the door"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_1515_1537_v1",
+     "topic": "A life sentence already served"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_1867_1927_v1",
+     "topic": "A suspect found dead"
+    }
+   ],
+   "body": [
+    {
+     "id": "yt_4C6p1AY95yg_1005_1073_v1",
+     "topic": "The ex-partner's podcast account",
+     "epilogue_topic": "Two versions of support"
+    },
+    {
+     "id": "yt_mN1XTeDQgmE_456_521_v1",
+     "topic": "The first night and the private parties",
+     "epilogue_topic": "A story told in pieces"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_2601_2658_v1",
+     "topic": "Violence during withdrawal",
+     "epilogue_topic": "When the pattern started"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_877_933_v1",
+     "topic": "The 2017 motel call",
+     "epilogue_topic": "Earlier warnings"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_1104_1158_v1",
+     "topic": "Lured and beaten in a trap",
+     "epilogue_topic": "How the trap was set"
+    },
+    {
+     "id": "yt_mN1XTeDQgmE_647_705_v1",
+     "topic": "A Texan veteran blames Drake",
+     "epilogue_topic": "A claim without proof"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_3097_3153_v1",
+     "topic": "Bank statements and a repossessed car",
+     "epilogue_topic": "Spending on show"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_315_375_v1",
+     "topic": "Childhood between Houston and Chicago",
+     "epilogue_topic": "Origins and the strip clubs"
+    },
+    {
+     "id": "yt_mN1XTeDQgmE_927_992_v1",
+     "topic": "Two men, two kinds of treatment",
+     "epilogue_topic": "Comparison and context"
+    },
+    {
+     "id": "yt_mN1XTeDQgmE_373_421_v1",
+     "topic": "A TikTok series from a cell",
+     "epilogue_topic": "Public and private"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_376_471_v1",
+     "topic": "Surgery as an investment",
+     "epilogue_topic": "The investment"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_2319_2375_v1",
+     "topic": "Daring the police",
+     "epilogue_topic": "A challenge on camera"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_2920_2971_v1",
+     "topic": "The recorded call",
+     "epilogue_topic": "A call on tape"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_1357_1415_v1",
+     "topic": "The lawyer's warning",
+     "epilogue_topic": "Advice ignored"
+    }
+   ]
+  },
+  {
+   "key": "press-conference-viral",
+   "title": "FBI Press Conference About Sauce Walka Goes Viral!",
+   "correlation_id": "sauce-walka-press-conference-viral-20261213",
+   "project": "sauce_walka_press_conference_viral_20261213",
+   "source_topic": "How the announcement of the federal case spread: the arrest report from Wichita Falls, the television coverage, the commentators and the clips that went viral.",
+   "source_text": "Factual brief. In December 2026 federal prosecutors unsealed a sex-trafficking indictment against Houston rapper Sauce Walka, born Albert Walker Mondane, the founder of The Sauce Factory (TSF); reporting says the charges carry a minimum of 15 years and a possible life sentence. He was arrested by US Marshals in Wichita Falls after a joint FBI Houston and Texas DPS investigation. The clips are news reports and commentary about the announcement: the arrest report, the special agent describing how the case was built, a Channel 2 report that federal and state authorities classify TSF as a criminal street gang, the 2022 raid with more than 200 agents and 14 arrests, and the lawyers and analysts who reacted. No press-conference footage is identified in the material: what the clips show is the announcement as reported and discussed. Attribute every claim to the outlet or the speaker; nothing is proven in court.",
+   "style": "English longform, about 38-42 minutes, chill pace. Open with five consecutive micro-clips without intro narration, each followed by one short comment. The body alternates thirteen short narrated chapters with thirteen full clips that keep their original audio, and no duplicate description after the clip. Close with thirteen reflective passages, one per story clip, at least twelve minutes in total, without a verdict. Thread: how the news travelled. Follow the announcement from the arrest report to the television coverage and the viral reactions, and say what is documented and what is only commentary. Attribute every accusation to the indictment, the prosecutors or the commentator who says it; never present it as an established fact. No private details beyond the public record, no minors' names, no invented reconstruction.",
+   "effects": [
+    {
+     "type": "banded_grain",
+     "intensity": 0.25
+    },
+    {
+     "type": "vignette",
+     "amount": 0.2,
+     "radius": 0.85,
+     "softness": 0.6
+    }
+   ],
+   "intro": [
+    {
+     "id": "yt_biZLBm-iYHU_287_300_v1",
+     "topic": "Why nobody asks for his release"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_0_54_v1",
+     "topic": "The photo that started it"
+    },
+    {
+     "id": "yt_mN1XTeDQgmE_183_196_v1",
+     "topic": "A public defender request"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_127_140_v1",
+     "topic": "What he said on a livestream"
+    }
+   ],
+   "body": [
+    {
+     "id": "yt_biZLBm-iYHU_206_257_v1",
+     "topic": "607Unc is glad about the arrest",
+     "epilogue_topic": "A loud reaction"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_1427_1486_v1",
+     "topic": "Drake's cryptic rhyme",
+     "epilogue_topic": "A line in a song"
+    },
+    {
+     "id": "yt_biZLBm-iYHU_332_386_v1",
+     "topic": "Insecurity behind the money",
+     "epilogue_topic": "Image under pressure"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_2427_2483_v1",
+     "topic": "How she met him",
+     "epilogue_topic": "The meeting"
+    },
+    {
+     "id": "yt_biZLBm-iYHU_136_187_v1",
+     "topic": "Nelly and the St. Louis blocks",
+     "epilogue_topic": "A city's memory"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_670_730_v1",
+     "topic": "How the Drake rift began",
+     "epilogue_topic": "The rift"
+    },
+    {
+     "id": "yt_biZLBm-iYHU_7_64_v1",
+     "topic": "Who really came out of St. Louis",
+     "epilogue_topic": "Second city, same story"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_480_535_v1",
+     "topic": "Photos on the iPad",
+     "epilogue_topic": "The iPad"
+    },
+    {
+     "id": "yt_mN1XTeDQgmE_872_927_v1",
+     "topic": "Gifts as leverage",
+     "epilogue_topic": "What the gifts meant"
+    },
+    {
+     "id": "yt_biZLBm-iYHU_64_114_v1",
+     "topic": "Rumours that ended a career",
+     "epilogue_topic": "Rumours and damage"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_1660_1714_v1",
+     "topic": "The Memphis shooting",
+     "epilogue_topic": "Violence outside the case"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_712_775_v1",
+     "topic": "Boasting on Kick",
+     "epilogue_topic": "The boast"
+    },
+    {
+     "id": "yt_js_daQ-3SxY_3034_3090_v1",
+     "topic": "Screenshots on Facebook",
+     "epilogue_topic": "A public post"
+    },
+    {
+     "id": "yt_4C6p1AY95yg_1005_1073_v1",
+     "topic": "Podcast account of the relationship",
+     "epilogue_topic": "The record and the story"
+    }
+   ]
+  }
+ ]
+}

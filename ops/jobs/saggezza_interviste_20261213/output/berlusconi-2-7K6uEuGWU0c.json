@@ -1,0 +1,171 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=7K6uEuGWU0c",
+ "title": "Berlusconi parla a Il Giornale",
+ "celebrity": "Silvio Berlusconi",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:34",
+   "end": "02:12",
+   "topic": "Grillo: «straordinario attore comico» che recita un copione",
+   "vector_description": "Beppe Grillo attore comico copione recita televisione politica stima mestiere",
+   "summary": "Berlusconi dice di avere grande stima di Grillo come attore comico, ma sostiene che in politica stia facendo lo stesso mestiere: qualcuno gli scrive il copione e lui lo recita."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:37",
+   "end": "03:16",
+   "topic": "Le stesse battute a Gorizia, Verona e Palermo",
+   "vector_description": "battute identiche comizi Gorizia Verona Palermo foglietto candidati improvvisazione",
+   "summary": "Berlusconi racconta di aver visto tre comizi di Grillo e di aver sentito le stesse battute. Dice che ai candidati porge sempre lo stesso foglietto spiegazzato."
+  },
+  {
+   "clip_id": 3,
+   "start": "03:36",
+   "end": "04:15",
+   "topic": "«Non sa corrompere, non sa mentire»: l'abbraccio ai candidati",
+   "vector_description": "abbraccio candidati illeggibile foglietto Parma disastro amministrare improvvisazione comuni",
+   "summary": "Berlusconi cita la frase con cui Grillo presenta i suoi candidati: non sanno leggere, quindi non sanno corrompere né mentire. Poi porta l'esempio di Parma, dove secondo lui amministrare è stato un disastro."
+  },
+  {
+   "clip_id": 4,
+   "start": "06:30",
+   "end": "07:09",
+   "topic": "La Costituzione del '46 e un premier senza poteri",
+   "vector_description": "Costituzione 1946 costituenti fascismo presidente del consiglio ministri autorità decreto legge",
+   "summary": "Berlusconi sostiene che i costituenti, per paura di un nuovo regime, hanno dato il potere alle assemblee e non al governo. Il presidente del consiglio, dice, non può revocare un ministro."
+  },
+  {
+   "clip_id": 5,
+   "start": "09:45",
+   "end": "10:21",
+   "topic": "La riforma della giustizia ferma nel cassetto di Fini",
+   "vector_description": "riforma giustizia cassetto presidente della Camera Fini magistratura commissione Buongiorno ostruzionismo",
+   "summary": "Berlusconi racconta che la riforma della giustizia del suo governo è rimasta per mesi nel cassetto del presidente della Camera. Poi in commissione sono state sentite decine di esperti, guadagnando tempo."
+  },
+  {
+   "clip_id": 6,
+   "start": "11:38",
+   "end": "12:18",
+   "topic": "La «navetta» e il nobile destriero diventato ippopotamo",
+   "vector_description": "navetta Parlamento Camera Senato emendamenti cinquecento giorni destriero ippopotamo metafora legge",
+   "summary": "Berlusconi descrive il percorso di una legge tra Camera e Senato: 500-600 giorni e un testo irriconoscibile. Usa l'immagine del purosangue che esce dal Parlamento come ippopotamo."
+  },
+  {
+   "clip_id": 7,
+   "start": "12:38",
+   "end": "13:16",
+   "topic": "I «profili di incostituzionalità» al Quirinale",
+   "vector_description": "Quirinale collaboratori del presidente lenti di ingrandimento profili incostituzionalità articoli legge modifiche",
+   "summary": "Berlusconi racconta il passaggio al Quirinale, dove i collaboratori del presidente esaminano ogni parola della legge alla ricerca di profili di incostituzionalità. Il Parlamento deve poi correggere."
+  },
+  {
+   "clip_id": 8,
+   "start": "14:15",
+   "end": "14:54",
+   "topic": "«La Consulta è 11 a 4»",
+   "vector_description": "Corte costituzionale undici membri sinistra quattro centrodestra nomine presidenti della Repubblica equilibri",
+   "summary": "Berlusconi sostiene che la Corte costituzionale è sbilanciata: 11 membri d'area di sinistra e 4 di centrodestra. Per lui non è più un organo di garanzia sopra le parti."
+  },
+  {
+   "clip_id": 9,
+   "start": "16:29",
+   "end": "17:09",
+   "topic": "«Bisogna cambiare la Costituzione»: serve un partito solo",
+   "vector_description": "riforma costituzionale maggioranza partito unico premier nomina revoca ministri decreto legge urgenza",
+   "summary": "Per Berlusconi senza una maggioranza di un singolo partito non si cambia nulla. Chiede un premier che nomini e revochi i ministri e che decida lui l'urgenza del decreto legge."
+  },
+  {
+   "clip_id": 10,
+   "start": "17:09",
+   "end": "17:48",
+   "topic": "«Alla Camera lavorano 50-70 persone»",
+   "vector_description": "Camera dei deputati dimezzare numero componenti emendamenti capigruppo voti gossip Parlamento riforma",
+   "summary": "Berlusconi vuole dimezzare i parlamentari: alla Camera, dice, lavorano solo 50-70 persone e gli altri votano seguendo il capogruppo. Racconta di sedute con 200 emendamenti in un giorno."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:53",
+   "end": "02:06",
+   "topic": "«È uno straordinario attore comico»",
+   "vector_description": "Grillo attore comico stima giudizio",
+   "summary": "L'apertura del giudizio su Grillo."
+  },
+  {
+   "hook_id": 2,
+   "start": "11:58",
+   "end": "12:12",
+   "topic": "«Un purosangue che esce ippopotamo»",
+   "vector_description": "metafora destriero ippopotamo legge Parlamento",
+   "summary": "L'immagine con cui descrive cosa succede a una legge in Parlamento."
+  },
+  {
+   "hook_id": 3,
+   "start": "13:54",
+   "end": "14:08",
+   "topic": "«Abemus legem»",
+   "vector_description": "Gazzetta Ufficiale legge approvata ironia latino",
+   "summary": "L'ironia sulla fine del percorso di una legge."
+  },
+  {
+   "hook_id": 4,
+   "start": "14:35",
+   "end": "14:48",
+   "topic": "«11 di sinistra e 4 di centrodestra»",
+   "vector_description": "Corte costituzionale composizione equilibri nomine",
+   "summary": "Il numero su cui basa la sua accusa alla Consulta."
+  },
+  {
+   "hook_id": 5,
+   "start": "03:36",
+   "end": "03:49",
+   "topic": "«Non sa corrompere, non sa mentire»",
+   "vector_description": "Grillo candidati frase abbraccio slogan",
+   "summary": "La frase di Grillo che Berlusconi usa contro di lui."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:16",
+   "end": "02:26",
+   "topic": "«Qualcuno che gli scrive il copione»",
+   "vector_description": "copione autore comico politica recita",
+   "summary": "Il punto centrale dell'accusa a Grillo."
+  },
+  {
+   "micro_id": 2,
+   "start": "04:19",
+   "end": "04:29",
+   "topic": "«Guardate cosa succede a Parma»",
+   "vector_description": "Parma amministrazione grillina disastro esempio",
+   "summary": "L'esempio che porta contro i grillini al governo delle città."
+  },
+  {
+   "micro_id": 3,
+   "start": "13:35",
+   "end": "13:48",
+   "topic": "«Weekend operosi al Quirinale»",
+   "vector_description": "Quirinale firma legge tempi ironia weekend",
+   "summary": "L'ironia sui tempi della firma presidenziale."
+  },
+  {
+   "micro_id": 4,
+   "start": "09:24",
+   "end": "09:34",
+   "topic": "«Ho trattato due anni, non ci sono riuscito»",
+   "vector_description": "riforma giustizia trattativa Casini Fini Follini accordo",
+   "summary": "Il tentativo di riforma fallito per i veti dei piccoli partiti."
+  },
+  {
+   "micro_id": 5,
+   "start": "16:09",
+   "end": "16:21",
+   "topic": "«Una legge giusta e civile abrogata»",
+   "vector_description": "assoluzione primo grado appello Corte costituzionale legge abrogata",
+   "summary": "La legge che secondo lui la Consulta ha cancellato."
+  }
+ ]
+}

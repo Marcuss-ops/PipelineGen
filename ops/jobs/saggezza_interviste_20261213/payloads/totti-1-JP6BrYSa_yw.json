@@ -1,0 +1,629 @@
+{
+ "url": "https://www.youtube.com/watch?v=JP6BrYSa_yw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1bKoXXX41UaJL2F4kzSVevaZf03SORpCf",
+  "subfolder_name": "20261213-interviste-JP6BrYSa_yw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:03",
+   "end": "00:36",
+   "name": "«Essere la moglie di Totti: più vantaggi che svantaggi»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Ilary dice che nella bilancia tra vantaggi e svantaggi di essere la moglie di Francesco Totti ci sono più vantaggi. Aggiunge che il suo nome è pesante.",
+   "topics": [
+    "Essere la moglie di Totti: più vantaggi che svantaggi",
+    "moglie",
+    "Totti",
+    "carriera",
+    "vantaggi",
+    "svantaggi",
+    "bilancia",
+    "nome",
+    "pesante"
+   ],
+   "tags": [
+    "moglie",
+    "Totti",
+    "carriera",
+    "vantaggi",
+    "svantaggi",
+    "bilancia",
+    "nome",
+    "pesante"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "00:36",
+   "end": "01:10",
+   "name": "«Sposare Totti è anche una causa»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Ilary dice che sposare Francesco Totti è anche una causa: c'è sempre un alone sulla sua testa, un nome pesante da portare.",
+   "topics": [
+    "Sposare Totti è anche una causa",
+    "sposare",
+    "Totti",
+    "causa",
+    "alone",
+    "testa",
+    "nome",
+    "impegnativo"
+   ],
+   "tags": [
+    "sposare",
+    "Totti",
+    "causa",
+    "alone",
+    "testa",
+    "nome",
+    "impegnativo"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:33",
+   "name": "«Ero più vista e più chiacchierata»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Tra i vantaggi Ilary mette il lavoro: era molto più vista e chiacchierata, e se dovevano invitare una letterina davano lei.",
+   "topics": [
+    "Ero più vista e più chiacchierata",
+    "lavoro",
+    "visibilità",
+    "chiacchierata",
+    "curiosità",
+    "letterina",
+    "inviti"
+   ],
+   "tags": [
+    "lavoro",
+    "visibilità",
+    "chiacchierata",
+    "curiosità",
+    "letterina",
+    "inviti"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "01:33",
+   "end": "02:06",
+   "name": "«Mi piace l'adrenalina della performance»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Del successo a Ilary piace l'adrenalina prima della performance. Dice che il successo la rende indipendente e quindi libera di fare le sue scelte.",
+   "topics": [
+    "Mi piace l'adrenalina della performance",
+    "adrenalina",
+    "performance",
+    "energia",
+    "brio",
+    "successo",
+    "indipendenza"
+   ],
+   "tags": [
+    "adrenalina",
+    "performance",
+    "energia",
+    "brio",
+    "successo",
+    "indipendenza"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "02:06",
+   "end": "02:35",
+   "name": "«Faccio una vita molto normale»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Ilary dice di fare una vita molto normale e di non parlare mai del suo lavoro, nemmeno con gli amici o con i figli. Non ha mai avuto paura di perdere il successo.",
+   "topics": [
+    "Faccio una vita molto normale",
+    "vita",
+    "normale",
+    "lavoro",
+    "amici",
+    "figli",
+    "paura",
+    "perdere",
+    "successo",
+    "leggerezza"
+   ],
+   "tags": [
+    "vita",
+    "normale",
+    "lavoro",
+    "amici",
+    "figli",
+    "paura",
+    "perdere",
+    "successo",
+    "leggerezza"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "02:35",
+   "end": "03:07",
+   "name": "«Non mi piace essere troppo riconosciuta»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Ilary dice che non le piace essere troppo riconosciuta: non puoi fare una passeggiata tranquilla, ogni gesto e ogni parola vengono fraintesi.",
+   "topics": [
+    "Non mi piace essere troppo riconosciuta",
+    "riconoscimento",
+    "passeggiata",
+    "occhio",
+    "bue",
+    "gesti",
+    "parole",
+    "fraintese"
+   ],
+   "tags": [
+    "riconoscimento",
+    "passeggiata",
+    "occhio",
+    "bue",
+    "gesti",
+    "parole",
+    "fraintese"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "03:07",
+   "end": "03:39",
+   "name": "«All'inizio le cattiverie mi colpivano»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Ilary dice che all'inizio le cattiverie la colpivano. Adesso ha imparato a non farsi fagocitare dal gossip e a dare il giusto peso alle cose.",
+   "topics": [
+    "All'inizio le cattiverie mi colpivano",
+    "gossip",
+    "cattiverie",
+    "imparato",
+    "fagocitare",
+    "verità",
+    "peso"
+   ],
+   "tags": [
+    "gossip",
+    "cattiverie",
+    "imparato",
+    "fagocitare",
+    "verità",
+    "peso"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "03:39",
+   "end": "04:07",
+   "name": "«Il gossip fa parte del pacchetto»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Ilary dice che il gossip fa parte del pacchetto: Francesco è una persona molto popolare. Lei prende le distanze e si difende con le interviste.",
+   "topics": [
+    "Il gossip fa parte del pacchetto",
+    "gossip",
+    "pacchetto",
+    "popolarità",
+    "prendere",
+    "distanze",
+    "difendersi",
+    "interviste"
+   ],
+   "tags": [
+    "gossip",
+    "pacchetto",
+    "popolarità",
+    "prendere",
+    "distanze",
+    "difendersi",
+    "interviste"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "04:07",
+   "end": "04:40",
+   "name": "«Un accanimento mediatico sulla mia famiglia»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Sulla notizia della presunta separazione, Ilary parla di accanimento mediatico verso di lei e la sua famiglia. Dice che in Italia poche coppie avrebbero avuto questa risonanza.",
+   "topics": [
+    "Un accanimento mediatico sulla mia famiglia",
+    "separazione",
+    "accanimento",
+    "mediatico",
+    "famiglia",
+    "risonanza",
+    "stampa",
+    "opinione",
+    "pubblica"
+   ],
+   "tags": [
+    "separazione",
+    "accanimento",
+    "mediatico",
+    "famiglia",
+    "risonanza",
+    "stampa",
+    "opinione",
+    "pubblica"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "04:40",
+   "end": "05:15",
+   "name": "«Tutto quello che fa mio marito viene amplificato»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Ilary dice che ogni cosa che fa suo marito viene messa in evidenza. Forse, dice, la gente vuole loro bene e c'era dispiacere dietro la rottura.",
+   "topics": [
+    "Tutto quello che fa mio marito viene amplificato",
+    "Totti",
+    "scalpore",
+    "stampa",
+    "opinione",
+    "pubblica",
+    "affetto",
+    "dispiacere",
+    "rottura"
+   ],
+   "tags": [
+    "Totti",
+    "scalpore",
+    "stampa",
+    "opinione",
+    "pubblica",
+    "affetto",
+    "dispiacere",
+    "rottura"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "05:15",
+   "end": "05:44",
+   "name": "«La nostra storia è nata sotto i riflettori»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Ilary ricorda che la loro storia è nata sotto i riflettori: la maglietta in curva, il matrimonio in diretta, la gravidanza annunciata alle Iene.",
+   "topics": [
+    "La nostra storia è nata sotto i riflettori",
+    "storia",
+    "riflettori",
+    "maglietta",
+    "curva",
+    "matrimonio",
+    "televisione",
+    "gravidanza",
+    "iene"
+   ],
+   "tags": [
+    "storia",
+    "riflettori",
+    "maglietta",
+    "curva",
+    "matrimonio",
+    "televisione",
+    "gravidanza",
+    "iene"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "05:44",
+   "end": "06:18",
+   "name": "«Lui è in serie A da quando aveva sedici anni»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Ilary dice che non sono stati loro a mettersi sotto i riflettori: Francesco è in serie A da quando aveva 16 anni. Per loro sarebbe stato impossibile restare nascosti.",
+   "topics": [
+    "Lui è in serie A da quando aveva sedici anni",
+    "serie",
+    "sedici",
+    "anni",
+    "riflettori",
+    "nascondersi",
+    "inevitabile",
+    "coppia"
+   ],
+   "tags": [
+    "serie",
+    "sedici",
+    "anni",
+    "riflettori",
+    "nascondersi",
+    "inevitabile",
+    "coppia"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "06:18",
+   "end": "06:34",
+   "name": "«Hanno messo in mezzo le mie sorelle»",
+   "category": "celebrity_interview",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Ilary precisa che l'accanimento mediatico ha coinvolto anche le sue sorelle. Per questo le è sembrato troppo.",
+   "topics": [
+    "Hanno messo in mezzo le mie sorelle",
+    "accanimento",
+    "sorelle",
+    "famiglia",
+    "patrimoni",
+    "riparazione"
+   ],
+   "tags": [
+    "accanimento",
+    "sorelle",
+    "famiglia",
+    "patrimoni",
+    "riparazione"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "00:36",
+   "end": "00:47",
+   "name": "«Sposare Totti è anche una causa»",
+   "category": "celebrity_hook",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "La frase che riassume il peso del cognome.",
+   "topics": [
+    "Sposare Totti è anche una causa",
+    "sposare",
+    "Totti",
+    "causa",
+    "alone",
+    "nome"
+   ],
+   "tags": [
+    "sposare",
+    "Totti",
+    "causa",
+    "alone",
+    "nome"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "02:35",
+   "end": "02:46",
+   "name": "«Non mi piace essere troppo riconosciuta»",
+   "category": "celebrity_hook",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Il lato scomodo della popolarità.",
+   "topics": [
+    "Non mi piace essere troppo riconosciuta",
+    "riconoscimento",
+    "passeggiata",
+    "occhio",
+    "bue"
+   ],
+   "tags": [
+    "riconoscimento",
+    "passeggiata",
+    "occhio",
+    "bue"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "04:07",
+   "end": "04:19",
+   "name": "«Un accanimento mediatico»",
+   "category": "celebrity_hook",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "La reazione alla notizia della separazione.",
+   "topics": [
+    "Un accanimento mediatico",
+    "accanimento",
+    "mediatico",
+    "separazione",
+    "famiglia"
+   ],
+   "tags": [
+    "accanimento",
+    "mediatico",
+    "separazione",
+    "famiglia"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "01:50",
+   "end": "02:01",
+   "name": "«Non ci avevo mai pensato»",
+   "category": "celebrity_micro",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "La risposta su cosa le piace del successo.",
+   "topics": [
+    "Non ci avevo mai pensato",
+    "successo",
+    "popolarità",
+    "domanda",
+    "indipendenza"
+   ],
+   "tags": [
+    "successo",
+    "popolarità",
+    "domanda",
+    "indipendenza"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "03:23",
+   "end": "03:34",
+   "name": "«Ho imparato a non farmi fagocitare»",
+   "category": "celebrity_micro",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Come gestisce le critiche.",
+   "topics": [
+    "Ho imparato a non farmi fagocitare",
+    "gossip",
+    "cattiverie",
+    "fagocitare"
+   ],
+   "tags": [
+    "gossip",
+    "cattiverie",
+    "fagocitare"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  },
+  {
+   "start": "06:18",
+   "end": "06:31",
+   "name": "«Hanno messo in mezzo le mie sorelle»",
+   "category": "celebrity_micro",
+   "source_title": "Ilary Blasi: sposare Totti è stato come sposare una causa - Belve 01/04/2022",
+   "source_channel": "Belve",
+   "summary": "Il limite che l'ha fatta arrabbiare.",
+   "topics": [
+    "Hanno messo in mezzo le mie sorelle",
+    "sorelle",
+    "accanimento",
+    "famiglia"
+   ],
+   "tags": [
+    "sorelle",
+    "accanimento",
+    "famiglia"
+   ],
+   "speakers": [
+    "Ilary Blasi"
+   ],
+   "mentioned_people": [
+    "Ilary Blasi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "group": "berlusconi-4",
+ "celebrity": "Silvio Berlusconi",
+ "video_url": "https://www.youtube.com/watch?v=JbDKRsQLUFA",
+ "title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+ "channel": "Radio 105",
+ "folder_id": "1PcTxyVgtbZXA6yqDkKMx14JsaTQSN3Aq",
+ "clips": [
+  {
+   "clip_id": "C01",
+   "start": "00:02",
+   "end": "00:33",
+   "topic": "«Mi ha colpito la compostezza degli italiani»",
+   "vector_description": "italiani compostezza emergenza coronavirus disciplina paese fermo orgoglio",
+   "summary": "Berlusconi dice che lo ha colpito la compostezza degli italiani durante l'emergenza. Un paese di 60 milioni di persone si è fermato e ha rispettato le regole con disciplina."
+  },
+  {
+   "clip_id": "C02",
+   "start": "00:50",
+   "end": "01:21",
+   "topic": "«Gli italiani danno il meglio nei momenti difficili»",
+   "vector_description": "medici infermieri personale sanitario forze dell'ordine supermercati farmacie coraggio",
+   "summary": "Berlusconi ringrazia medici, infermieri, forze dell'ordine e chi lavora nei supermercati e nelle farmacie. Dice che lavori normali sono diventati atti di coraggio."
+  },
+  {
+   "clip_id": "C03",
+   "start": "01:38",
+   "end": "02:10",
+   "topic": "«Le mascherine dovrebbero essere obbligatorie»",
+   "vector_description": "mascherine chirurgiche obbligo luoghi pubblici trasporti esercizi commerciali contagio",
+   "summary": "Berlusconi spiega che le mascherine servono a non contagiare e a non essere contagiati. Dice che dovrebbero essere obbligatorie nei luoghi pubblici, sui mezzi e nei negozi."
+  },
+  {
+   "clip_id": "C04",
+   "start": "02:10",
+   "end": "02:42",
+   "topic": "«Mascherine introvabili e il governo non è intervenuto»",
+   "vector_description": "mascherine costo zero introvabili comuni governo imprese tessile produzione incentivi",
+   "summary": "Berlusconi dice che le mascherine dovrebbero costare zero o quasi, ma in molti comuni sono introvabili. Il governo, secondo lui, non ha saputo attivare le imprese del tessile per produrle."
+  },
+  {
+   "clip_id": "C05",
+   "start": "02:56",
+   "end": "03:29",
+   "topic": "«Chi viveva di lavoro nero è alla fame»",
+   "vector_description": "stipendi lavoro nero disoccupazione reddito fame mezzogiorno disagi economici",
+   "summary": "Berlusconi dice che per una parte degli italiani la crisi è un dramma: chi non ha uno stipendio fisso, chi ha perso il lavoro, chi viveva di lavoro nero è rimasto senza reddito."
+  },
+  {
+   "clip_id": "C06",
+   "start": "03:29",
+   "end": "04:03",
+   "topic": "«Il governo è in ritardo sui ristori»",
+   "vector_description": "governo ristori cifra inadeguata distribuzione burocrazia social card prima necessità",
+   "summary": "Berlusconi dice che il governo ha stanziato una cifra inadeguata e non è chiaro come verrà distribuita. Ricorda la social card del suo governo per i beni di prima necessità."
+  },
+  {
+   "clip_id": "C07",
+   "start": "04:33",
+   "end": "05:05",
+   "topic": "«Dobbiamo salvare le aziende e le partite IVA»",
+   "vector_description": "soccorso aziende artigiani commercianti lavoratori autonomi partite iva sistema produttivo",
+   "summary": "Berlusconi dice che bisogna dare soccorso immediato a chi è in difficoltà e salvare le aziende ferme, dagli artigiani ai commercianti, insieme ai lavoratori autonomi rimasti senza reddito."
+  },
+  {
+   "clip_id": "C08",
+   "start": "05:23",
+   "end": "05:56",
+   "topic": "«Servono almeno 100 miliardi»",
+   "vector_description": "100 miliardi risorse sanità spesa sociale imprese liquidità garanzia stato banche prestiti",
+   "summary": "Berlusconi dice che i 25 miliardi stanziati non bastano e che presenterà un piano da almeno 100 miliardi. Lo Stato deve garantire alle banche i prestiti alle imprese."
+  },
+  {
+   "clip_id": "C09",
+   "start": "06:47",
+   "end": "07:17",
+   "topic": "«Non aprire troppo presto»",
+   "vector_description": "riapertura epidemia vite umane danni economici responsabilità fabbriche cantieri",
+   "summary": "Berlusconi dice che nessuno può fare previsioni attendibili. Aprire troppo presto costerebbe più caro, in vite umane e in danni economici: bisogna preparare la riapertura."
+  },
+  {
+   "clip_id": "C10",
+   "start": "07:50",
+   "end": "08:22",
+   "topic": "«Un grande piano infrastrutture e un piano casa»",
+   "vector_description": "infrastrutture Francia Spagna Germania piano casa burocrazia licenze autorizzazioni cantieri",
+   "summary": "Berlusconi propone un grande piano infrastrutture e un piano casa per rimettere in moto i settori. Chiede di rimuovere gli ostacoli burocratici che bloccano i cantieri."
+  },
+  {
+   "clip_id": "C11",
+   "start": "08:38",
+   "end": "09:10",
+   "topic": "«Uno shock fiscale: flat tax al 15%»",
+   "vector_description": "flat tax 15 per cento persone famiglie imprese shock fiscale turismo moda cultura",
+   "summary": "Berlusconi propone uno shock fiscale con la flat tax al 15 per cento, uguale per persone, famiglie e imprese, per far tornare in attivo le aziende."
+  },
+  {
+   "clip_id": "C12",
+   "start": "09:10",
+   "end": "09:42",
+   "topic": "«Niente patrimoniale: siamo in guerra»",
+   "vector_description": "patrimoniale tasse Draghi guerra sforzo bellico aumento tasse",
+   "summary": "Berlusconi risponde a chi parla di patrimoniale con le parole di Mario Draghi: siamo in guerra e in nessuna guerra i paesi finanziano lo sforzo bellico aumentando le tasse."
+  },
+  {
+   "clip_id": "C13",
+   "start": "09:57",
+   "end": "10:28",
+   "topic": "«L'Europa deve aiutare se stessa»",
+   "vector_description": "Albania premier albanese Tirana Europa aiuto pandemia crisi sforzo collettivo",
+   "summary": "Berlusconi ringrazia l'Albania per il gesto verso l'Italia. Dice che l'Europa non deve aiutare solo l'Italia: deve aiutare se stessa, con uno sforzo collettivo e coordinato."
+  },
+  {
+   "clip_id": "C14",
+   "start": "10:47",
+   "end": "11:19",
+   "topic": "«Gli eurobond sono una prova decisiva»",
+   "vector_description": "eurobond paesi del nord Europa comunità popoli valori civiltà occidentale solidarietà",
+   "summary": "Berlusconi critica il rifiuto dei paesi del nord Europa sugli eurobond. Per lui l'Europa deve dimostrare di essere una comunità di popoli con interessi e valori comuni."
+  },
+  {
+   "clip_id": "C15",
+   "start": "11:38",
+   "end": "12:11",
+   "topic": "«Un abbraccio a chi ha perso una persona cara»",
+   "vector_description": "saluto abbraccio persone care ammalati ospedali auguri ringraziamenti",
+   "summary": "Berlusconi chiude l'intervista con un saluto affettuoso a chi ha perso il papà, la mamma o una persona cara, e un augurio a tutti gli ammalati."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": "H01",
+   "start": "01:38",
+   "end": "01:52",
+   "topic": "«Le mascherine dovrebbero essere obbligatorie»",
+   "vector_description": "mascherine obbligo luoghi pubblici contagio",
+   "summary": "La proposta sulle mascherine nei luoghi pubblici."
+  },
+  {
+   "hook_id": "H02",
+   "start": "03:13",
+   "end": "03:25",
+   "topic": "«Si è trovato alla fame, nel senso letterale»",
+   "vector_description": "fame lavoro nero reddito crisi",
+   "summary": "La frase sui lavoratori senza reddito."
+  },
+  {
+   "hook_id": "H03",
+   "start": "08:53",
+   "end": "09:07",
+   "topic": "«Uno shock fiscale con la flat tax al 15%»",
+   "vector_description": "flat tax shock fiscale imprese",
+   "summary": "La proposta fiscale."
+  },
+  {
+   "hook_id": "H04",
+   "start": "10:48",
+   "end": "11:00",
+   "topic": "«Gli eurobond sono una prova decisiva»",
+   "vector_description": "eurobond Europa nord europa",
+   "summary": "La posizione sugli eurobond."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": "M01",
+   "start": "00:16",
+   "end": "00:28",
+   "topic": "«Gli italiani hanno capito la gravità»",
+   "vector_description": "italiani gravità emergenza reazione",
+   "summary": "La reazione degli italiani alla chiusura."
+  },
+  {
+   "micro_id": "M02",
+   "start": "06:30",
+   "end": "06:42",
+   "topic": "«Nessuno può fare previsioni attendibili»",
+   "vector_description": "previsioni durata emergenza impresa politica",
+   "summary": "La risposta su quanto durerà l'emergenza."
+  },
+  {
+   "micro_id": "M03",
+   "start": "09:25",
+   "end": "09:37",
+   "topic": "«In nessuna guerra si aumentano le tasse»",
+   "vector_description": "guerra tasse Draghi patrimoniale",
+   "summary": "La citazione di Draghi contro la patrimoniale."
+  },
+  {
+   "micro_id": "M04",
+   "start": "11:55",
+   "end": "12:07",
+   "topic": "«Un abbraccio a chi ha perso una persona cara»",
+   "vector_description": "abbraccio lutto ammalati auguri",
+   "summary": "Il saluto finale agli italiani."
+  }
+ ]
+}

@@ -1,0 +1,1145 @@
+{
+ "url": "https://www.youtube.com/watch?v=0V5zWwNjOd0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1gTAKwloNIM61bbQuu6wsS_dHGFwf0-eX",
+  "subfolder_name": "20261213-interviste-0V5zWwNjOd0",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:35",
+   "end": "01:11",
+   "name": "«L'ospite è Maria: spero di uscirne vivo»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Costanzo apre spiegando che l'intervista è anomala: lui lancia filmati su Maria De Filippi e lei ne lancia su di lui. Dice di sperare di uscirne vivo.",
+   "topics": [
+    "L'ospite è Maria: spero di uscirne vivo",
+    "intervista",
+    "incrociata",
+    "ospite",
+    "Filippi",
+    "filmati",
+    "regole",
+    "unusual",
+    "programma",
+    "pilota"
+   ],
+   "tags": [
+    "intervista",
+    "incrociata",
+    "ospite",
+    "Filippi",
+    "filmati",
+    "regole",
+    "unusual",
+    "programma",
+    "pilota"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "03:41",
+   "end": "04:19",
+   "name": "Il padre di Maria: «stavamo insieme da quattro anni»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Costanzo ricorda il padre di Maria, morto quando stavano insieme da un paio d'anni. Aggiunge che il rapporto con la madre, la signora Pina, è stato diverso.",
+   "topics": [
+    "Il padre di Maria: «stavamo insieme da quattro anni",
+    "padre",
+    "malattia",
+    "morte",
+    "famiglia",
+    "Filippi",
+    "lutto",
+    "memoria",
+    "filmato",
+    "commozione"
+   ],
+   "tags": [
+    "padre",
+    "malattia",
+    "morte",
+    "famiglia",
+    "Filippi",
+    "lutto",
+    "memoria",
+    "filmato",
+    "commozione"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "04:23",
+   "end": "05:00",
+   "name": "«Lo chiamavo dodone»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Maria racconta il padre come uomo dolce che, da bambina, chiamava «dodone». Dice che si accoccolava sulla sua pancia e gli faceva le coccole.",
+   "topics": [
+    "Lo chiamavo dodone",
+    "padre",
+    "panciona",
+    "coccole",
+    "infanzia",
+    "soprannome",
+    "dolcezza",
+    "ricordo",
+    "Maria",
+    "bambina"
+   ],
+   "tags": [
+    "padre",
+    "panciona",
+    "coccole",
+    "infanzia",
+    "soprannome",
+    "dolcezza",
+    "ricordo",
+    "Maria",
+    "bambina"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "05:00",
+   "end": "05:39",
+   "name": "«Il suo sorriso quando mi vedeva»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Maria ricorda il padre malato in un centro riabilitativo: è stato un anno e mezzo durissimo. Quello che le è rimasto è il suo sorriso quando la vedeva arrivare.",
+   "topics": [
+    "Il suo sorriso quando mi vedeva",
+    "padre",
+    "malattia",
+    "riabilitazione",
+    "Montescano",
+    "sorriso",
+    "ricordo",
+    "visita",
+    "anno",
+    "mezzo",
+    "ricovero"
+   ],
+   "tags": [
+    "padre",
+    "malattia",
+    "riabilitazione",
+    "Montescano",
+    "sorriso",
+    "ricordo",
+    "visita",
+    "anno",
+    "mezzo",
+    "ricovero"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "05:39",
+   "end": "06:15",
+   "name": "«Con mamma era completamente diverso»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Maria descrive la madre come una donna determinata, con grande senso del pudore e molto ironica. Dice che ha contato molto la sua educazione.",
+   "topics": [
+    "Con mamma era completamente diverso",
+    "madre",
+    "determinazione",
+    "educazione",
+    "pudore",
+    "ironia",
+    "affetto",
+    "famiglia",
+    "Filippi",
+    "carattere"
+   ],
+   "tags": [
+    "madre",
+    "determinazione",
+    "educazione",
+    "pudore",
+    "ironia",
+    "affetto",
+    "famiglia",
+    "Filippi",
+    "carattere"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "09:28",
+   "end": "10:03",
+   "name": "«Questo Costanzo mi ha rotto»: la condanna di Riina",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Costanzo ricorda la frase di Totò Riina su di lui e l'attentato. Dice che quella sera aveva cambiato macchina e che il tempo di decisione di chi doveva premere il pulsante è stato decisivo.",
+   "topics": [
+    "Questo Costanzo mi ha rotto»: la condanna di Riina",
+    "Riina",
+    "mafia",
+    "condanna",
+    "attentato",
+    "macchina",
+    "cambio",
+    "via",
+    "Fauro",
+    "memoria",
+    "testimonianza"
+   ],
+   "tags": [
+    "Riina",
+    "mafia",
+    "condanna",
+    "attentato",
+    "macchina",
+    "cambio",
+    "via",
+    "Fauro",
+    "memoria",
+    "testimonianza"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "10:13",
+   "end": "10:53",
+   "name": "La maglietta bruciata: un altro segno di condanna",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Costanzo racconta che bruciargli una maglietta in tv fu letto a Palermo come un segno di condanna a morte. Dice che si aggiunse all'irritazione di Riina per le sue puntate sulla mafia.",
+   "topics": [
+    "La maglietta bruciata: un altro segno di condanna",
+    "maglietta",
+    "bruciata",
+    "condanna",
+    "morte",
+    "Palermo",
+    "ambienti",
+    "mafiosi",
+    "puntate",
+    "mafia",
+    "Cuffaro"
+   ],
+   "tags": [
+    "maglietta",
+    "bruciata",
+    "condanna",
+    "morte",
+    "Palermo",
+    "ambienti",
+    "mafiosi",
+    "puntate",
+    "mafia",
+    "Cuffaro"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "10:53",
+   "end": "11:30",
+   "name": "«Se non avessi cambiato macchina»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Costanzo spiega che la fortuna è stata cambiare macchina quella sera. Il tempo che chi doveva far brillare la bomba si è chiesto se fosse lui ha permesso di uscire dal raggio dell'esplosione.",
+   "topics": [
+    "Se non avessi cambiato macchina",
+    "attentato",
+    "cambiare",
+    "macchina",
+    "via",
+    "Fauro",
+    "bomba",
+    "tempo",
+    "fuga",
+    "sopravvivenza",
+    "fortuna",
+    "1993"
+   ],
+   "tags": [
+    "attentato",
+    "cambiare",
+    "macchina",
+    "via",
+    "Fauro",
+    "bomba",
+    "tempo",
+    "fuga",
+    "sopravvivenza",
+    "fortuna",
+    "1993"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "11:30",
+   "end": "12:06",
+   "name": "«Ho promesso a Maria di non occuparmi più di mafia»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Costanzo racconta di aver promesso a Maria che per un periodo non si sarebbe occupato di mafia. Dice che poi è tornato a farlo, perché lui faceva la guardia e i mafiosi i ladri.",
+   "topics": [
+    "Ho promesso a Maria di non occuparmi più di mafia",
+    "promessa",
+    "Maria",
+    "Filippi",
+    "paura",
+    "mafia",
+    "pausa",
+    "ritorno",
+    "puntate",
+    "guardia",
+    "ladri"
+   ],
+   "tags": [
+    "promessa",
+    "Maria",
+    "Filippi",
+    "paura",
+    "mafia",
+    "pausa",
+    "ritorno",
+    "puntate",
+    "guardia",
+    "ladri"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "13:09",
+   "end": "13:44",
+   "name": "«La puzza di polvere da sparo»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Costanzo racconta di essere arrivato a Palermo dopo la strage di Borsellino e di aver ancora nelle narici l'odore della polvere da sparo. Dice che è un ricordo che non se ne va.",
+   "topics": [
+    "La puzza di polvere da sparo",
+    "Borsellino",
+    "strage",
+    "Palermo",
+    "odore",
+    "polvere",
+    "sparo",
+    "servizio",
+    "Canale",
+    "memoria",
+    "strada"
+   ],
+   "tags": [
+    "Borsellino",
+    "strage",
+    "Palermo",
+    "odore",
+    "polvere",
+    "sparo",
+    "servizio",
+    "Canale",
+    "memoria",
+    "strada"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "14:36",
+   "end": "15:13",
+   "name": "«Quando la mafia è silente fa affari»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Alla domanda se le morti di Falcone e Borsellino siano servite, Costanzo risponde di sì. Aggiunge che quando la mafia non spara è perché fa affari, probabilmente con una parte dello Stato.",
+   "topics": [
+    "Quando la mafia è silente fa affari",
+    "mafia",
+    "silenzio",
+    "attentati",
+    "affari",
+    "corrotto",
+    "analisi",
+    "Falcone",
+    "Borsellino",
+    "morte",
+    "servita"
+   ],
+   "tags": [
+    "mafia",
+    "silenzio",
+    "attentati",
+    "affari",
+    "corrotto",
+    "analisi",
+    "Falcone",
+    "Borsellino",
+    "morte",
+    "servita"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "16:14",
+   "end": "16:52",
+   "name": "«Ti amo moltissimo, piccolo grande uomo»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Davanti al filmato del loro matrimonio Costanzo dice a Maria «ti amo moltissimo, piccolo grande uomo». Ammette di essere più teso lui di lei, che conosceva già la procedura.",
+   "topics": [
+    "Ti amo moltissimo, piccolo grande uomo",
+    "dichiarazione",
+    "amore",
+    "Maria",
+    "Filippi",
+    "filmato",
+    "matrimonio",
+    "commozione",
+    "privato",
+    "televisione"
+   ],
+   "tags": [
+    "dichiarazione",
+    "amore",
+    "Maria",
+    "Filippi",
+    "filmato",
+    "matrimonio",
+    "commozione",
+    "privato",
+    "televisione"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "18:46",
+   "end": "19:24",
+   "name": "«Destra, centro, sinistra»: la regia del matrimonio",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Maria racconta che al matrimonio in Campidoglio c'erano decine di fotografi. Lei non era a suo agio e Costanzo, da dietro, le dava indicazioni: destra, centro, sinistra, sorridi.",
+   "topics": [
+    "Destra, centro, sinistra»: la regia del matrimonio",
+    "matrimonio",
+    "Campidoglio",
+    "fotografi",
+    "imbarazzo",
+    "direttive",
+    "sorridi",
+    "Rutelli",
+    "sindaco",
+    "nozze",
+    "pubbliche"
+   ],
+   "tags": [
+    "matrimonio",
+    "Campidoglio",
+    "fotografi",
+    "imbarazzo",
+    "direttive",
+    "sorridi",
+    "Rutelli",
+    "sindaco",
+    "nozze",
+    "pubbliche"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "20:00",
+   "end": "20:37",
+   "name": "«Ma è sicura che lui venga?»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Costanzo racconta che quando andò ad affittare la casa in Toscana, il proprietario gli chiese se era sicuro che Maria venisse. Sapeva di una sua precedente relazione nella zona.",
+   "topics": [
+    "Ma è sicura che lui venga?",
+    "casa",
+    "affitto",
+    "Toscana",
+    "vacanza",
+    "pregiudizio",
+    "precedente",
+    "relazione",
+    "signore",
+    "sorpresa"
+   ],
+   "tags": [
+    "casa",
+    "affitto",
+    "Toscana",
+    "vacanza",
+    "pregiudizio",
+    "precedente",
+    "relazione",
+    "signore",
+    "sorpresa"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "22:55",
+   "end": "23:30",
+   "name": "I nipoti: Brando, Nina, Tito e Bernardo",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Costanzo parla del suo ruolo di nonno e presenta i nipoti: Brando, Nina, Tito e Bernardo. Dice che Nina somiglia a sua madre.",
+   "topics": [
+    "I nipoti: Brando, Nina, Tito e Bernardo",
+    "nipoti",
+    "nonno",
+    "Brando",
+    "Nina",
+    "Tito",
+    "Bernardo",
+    "famiglia",
+    "figli",
+    "Saverio",
+    "Camilla",
+    "Gabriele",
+    "calcio"
+   ],
+   "tags": [
+    "nipoti",
+    "nonno",
+    "Brando",
+    "Nina",
+    "Tito",
+    "Bernardo",
+    "famiglia",
+    "figli",
+    "Saverio",
+    "Camilla",
+    "Gabriele",
+    "calcio"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "33:19",
+   "end": "33:56",
+   "name": "«Morirei in breve tempo» senza lavoro",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Alla domanda su quanto conta il lavoro, Costanzo dice che smettere lo farebbe morire in breve tempo. Dice che non saprebbe stare in poltrona ad aspettare.",
+   "topics": [
+    "Morirei in breve tempo» senza lavoro",
+    "lavoro",
+    "dipendenza",
+    "attivitá",
+    "poltrona",
+    "fermarsi",
+    "riposo",
+    "vecchiaia"
+   ],
+   "tags": [
+    "lavoro",
+    "dipendenza",
+    "attivitá",
+    "poltrona",
+    "fermarsi",
+    "riposo",
+    "vecchiaia"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "34:04",
+   "end": "34:42",
+   "name": "«Rimpiango i 25-28 anni di Costanzo»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Rivedendo le immagini, Costanzo dice che gli mancano Gassman e Sordi. Rimpiange i suoi 25-28 anni, quando non capiva cosa gli stava accadendo.",
+   "topics": [
+    "Rimpiango i 25-28 anni di Costanzo",
+    "rimpianto",
+    "giovinezza",
+    "Gassman",
+    "Sordi",
+    "carriera",
+    "anni",
+    "oro",
+    "consapevolezza",
+    "tardi"
+   ],
+   "tags": [
+    "rimpianto",
+    "giovinezza",
+    "Gassman",
+    "Sordi",
+    "carriera",
+    "anni",
+    "oro",
+    "consapevolezza",
+    "tardi"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "34:42",
+   "end": "35:17",
+   "name": "Il portasapone usato come microfono",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Maria racconta che Costanzo, da bambino, leggeva le commedie di Goldoni davanti a un portasapone come se fosse un microfono. Dice che la madre si preoccupava un po'.",
+   "topics": [
+    "Il portasapone usato come microfono",
+    "infanzia",
+    "portasapone",
+    "microfono",
+    "Goldoni",
+    "commedie",
+    "vocazione",
+    "radio",
+    "madre",
+    "preoccupata"
+   ],
+   "tags": [
+    "infanzia",
+    "portasapone",
+    "microfono",
+    "Goldoni",
+    "commedie",
+    "vocazione",
+    "radio",
+    "madre",
+    "preoccupata"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "36:16",
+   "end": "36:50",
+   "name": "«A 14 anni scrissi a Montanelli»",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Costanzo racconta di aver scritto a Montanelli a 14 anni, dopo aver letto per anni la terza pagina del Corriere. Lo zio Silvio gli metteva da parte gli articoli.",
+   "topics": [
+    "A 14 anni scrissi a Montanelli",
+    "Montanelli",
+    "lettera",
+    "quattordici",
+    "anni",
+    "Corriere",
+    "Sera",
+    "terza",
+    "pagina",
+    "zio",
+    "Silvio",
+    "giornalismo",
+    "vocazione"
+   ],
+   "tags": [
+    "Montanelli",
+    "lettera",
+    "quattordici",
+    "anni",
+    "Corriere",
+    "Sera",
+    "terza",
+    "pagina",
+    "zio",
+    "Silvio",
+    "giornalismo",
+    "vocazione"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "36:56",
+   "end": "37:30",
+   "name": "«Sono Indro Montanelli»: la telefonata",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Una mattina squillò il telefono e dall'altra parte c'era Montanelli, che lo invitò in redazione. Costanzo saltò scuola e frequentò Montanelli fino alla sua morte.",
+   "topics": [
+    "Sono Indro Montanelli»: la telefonata",
+    "telefonata",
+    "Montanelli",
+    "redazione",
+    "scuola",
+    "salto",
+    "colloquio",
+    "maestro",
+    "giornalismo",
+    "costanzino"
+   ],
+   "tags": [
+    "telefonata",
+    "Montanelli",
+    "redazione",
+    "scuola",
+    "salto",
+    "colloquio",
+    "maestro",
+    "giornalismo",
+    "costanzino"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "50:05",
+   "end": "50:43",
+   "name": "Virdis, Sacchi e Berlusconi",
+   "category": "celebrity_interview",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Costanzo racconta che Berlusconi gli chiese di assistere a un allenamento del Milan e di dare un parere su Virdis. Lui ne parlò bene senza sapere chi fosse.",
+   "topics": [
+    "Virdis, Sacchi e Berlusconi",
+    "Berlusconi",
+    "Milan",
+    "Virdis",
+    "Sacchi",
+    "calcio",
+    "consulenza",
+    "Fininvest",
+    "partita",
+    "allenamento"
+   ],
+   "tags": [
+    "Berlusconi",
+    "Milan",
+    "Virdis",
+    "Sacchi",
+    "calcio",
+    "consulenza",
+    "Fininvest",
+    "partita",
+    "allenamento"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "04:23",
+   "end": "04:36",
+   "name": "«Lo chiamavo dodone»",
+   "category": "celebrity_hook",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Il ricordo più tenero dell'intervista.",
+   "topics": [
+    "Lo chiamavo dodone",
+    "padre",
+    "soprannome",
+    "infanzia",
+    "coccole",
+    "memoria"
+   ],
+   "tags": [
+    "padre",
+    "soprannome",
+    "infanzia",
+    "coccole",
+    "memoria"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "09:28",
+   "end": "09:43",
+   "name": "«Questo Costanzo mi ha rotto»",
+   "category": "celebrity_hook",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "L'origine della condanna a morte.",
+   "topics": [
+    "Questo Costanzo mi ha rotto",
+    "Riina",
+    "mafia",
+    "condanna",
+    "frase"
+   ],
+   "tags": [
+    "Riina",
+    "mafia",
+    "condanna",
+    "frase"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "10:53",
+   "end": "11:08",
+   "name": "«Se non avessi cambiato macchina»",
+   "category": "celebrity_hook",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "La coincidenza che gli ha salvato la vita.",
+   "topics": [
+    "Se non avessi cambiato macchina",
+    "attentato",
+    "macchina",
+    "bomba",
+    "fortuna",
+    "sopravvivenza"
+   ],
+   "tags": [
+    "attentato",
+    "macchina",
+    "bomba",
+    "fortuna",
+    "sopravvivenza"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "16:14",
+   "end": "16:26",
+   "name": "«Ti amo moltissimo»",
+   "category": "celebrity_hook",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "La frase più personale detta in diretta.",
+   "topics": [
+    "Ti amo moltissimo",
+    "dichiarazione",
+    "amore",
+    "Maria",
+    "matrimonio",
+    "filmato"
+   ],
+   "tags": [
+    "dichiarazione",
+    "amore",
+    "Maria",
+    "matrimonio",
+    "filmato"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "36:56",
+   "end": "37:09",
+   "name": "«Sono Indro Montanelli»",
+   "category": "celebrity_hook",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Il momento che ha deciso la sua carriera.",
+   "topics": [
+    "Sono Indro Montanelli",
+    "telefonata",
+    "Montanelli",
+    "quattordici",
+    "anni",
+    "redazione"
+   ],
+   "tags": [
+    "telefonata",
+    "Montanelli",
+    "quattordici",
+    "anni",
+    "redazione"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "03:15",
+   "end": "03:25",
+   "name": "«Un inizio molto particolare»",
+   "category": "celebrity_micro",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Come definisce la struttura della puntata.",
+   "topics": [
+    "Un inizio molto particolare",
+    "intervista",
+    "incrociata",
+    "format",
+    "anomalo",
+    "ospite"
+   ],
+   "tags": [
+    "intervista",
+    "incrociata",
+    "format",
+    "anomalo",
+    "ospite"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "15:53",
+   "end": "16:04",
+   "name": "«Andiamo sul privato»",
+   "category": "celebrity_micro",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Il passaggio dalla mafia alla vita privata.",
+   "topics": [
+    "Andiamo sul privato",
+    "privato",
+    "filmato",
+    "matrimonio",
+    "cambio",
+    "argomento"
+   ],
+   "tags": [
+    "privato",
+    "filmato",
+    "matrimonio",
+    "cambio",
+    "argomento"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "28:16",
+   "end": "28:28",
+   "name": "«La numero uno della televisione italiana»",
+   "category": "celebrity_micro",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Come presenta Maria davanti al pubblico.",
+   "topics": [
+    "La numero uno della televisione italiana",
+    "Filippi",
+    "complimento",
+    "omaggio",
+    "carriera"
+   ],
+   "tags": [
+    "Filippi",
+    "complimento",
+    "omaggio",
+    "carriera"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "47:57",
+   "end": "48:08",
+   "name": "«Esiste la riconoscenza»",
+   "category": "celebrity_micro",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "La risposta sul pentimento per gli ospiti lanciati.",
+   "topics": [
+    "Esiste la riconoscenza",
+    "riconoscenza",
+    "ospiti",
+    "Costanzo",
+    "Show",
+    "rapporto",
+    "persone",
+    "lancio"
+   ],
+   "tags": [
+    "riconoscenza",
+    "ospiti",
+    "Costanzo",
+    "Show",
+    "rapporto",
+    "persone",
+    "lancio"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  },
+  {
+   "start": "48:17",
+   "end": "48:28",
+   "name": "«Iacchetti e Covatta, potrei giurarci»",
+   "category": "celebrity_micro",
+   "source_title": "Maurizio Costanzo intervista Maria De Filippi (2 febbraio 2017)",
+   "source_channel": "Maurizio Costanzo",
+   "summary": "Chi risponderebbe ancora oggi se chiamato.",
+   "topics": [
+    "Iacchetti e Covatta, potrei giurarci",
+    "Iacchetti",
+    "Covatta",
+    "Sgarbi",
+    "ospiti",
+    "riconoscenza",
+    "disponibilitá"
+   ],
+   "tags": [
+    "Iacchetti",
+    "Covatta",
+    "Sgarbi",
+    "ospiti",
+    "riconoscenza",
+    "disponibilitá"
+   ],
+   "speakers": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ],
+   "mentioned_people": [
+    "Maurizio Costanzo / Maria De Filippi"
+   ]
+  }
+ ]
+}

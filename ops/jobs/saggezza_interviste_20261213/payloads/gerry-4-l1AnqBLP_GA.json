@@ -1,0 +1,1041 @@
+{
+ "url": "https://www.youtube.com/watch?v=l1AnqBLP_GA",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VdNvTotwE6QqjzI54IIZSgDWDzXbGHwE",
+  "subfolder_name": "20261213-interviste-l1AnqBLP_GA",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "06:11",
+   "end": "06:44",
+   "name": "«Radio Deejay all'inizio era solo musica»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry racconta che Radio Deejay all'inizio era solo musica. Con Cecchetto preparavano tutto dietro le quinte, come una scuderia di Formula 1, e lui è stato il primo a parlare nel microfono.",
+   "topics": [
+    "Radio Deejay all'inizio era solo musica",
+    "Radio",
+    "Deejay",
+    "Cecchetto",
+    "segnali",
+    "orari",
+    "jingle",
+    "scuderia",
+    "formula",
+    "prima",
+    "volta",
+    "microfono"
+   ],
+   "tags": [
+    "Radio",
+    "Deejay",
+    "Cecchetto",
+    "segnali",
+    "orari",
+    "jingle",
+    "scuderia",
+    "formula",
+    "prima",
+    "volta",
+    "microfono"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "09:42",
+   "end": "10:16",
+   "name": "«L'atto più coraggioso della mia vita»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry stava per partire per Los Angeles, mandato dall'agenzia di pubblicità. Arriva la telefonata di Cecchetto e lascia il posto sicuro per fare la radio. Lo chiama l'atto più coraggioso della sua vita.",
+   "topics": [
+    "L'atto più coraggioso della mia vita",
+    "Cecchetto",
+    "telefono",
+    "posto",
+    "sicuro",
+    "agenzia",
+    "pubblicità",
+    "America",
+    "coraggio",
+    "lasciare",
+    "lavoro"
+   ],
+   "tags": [
+    "Cecchetto",
+    "telefono",
+    "posto",
+    "sicuro",
+    "agenzia",
+    "pubblicità",
+    "America",
+    "coraggio",
+    "lasciare",
+    "lavoro"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "15:17",
+   "end": "15:53",
+   "name": "«Mi convoca la signora Ruffini nel parcheggio»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Al parcheggio di Canale 5 la dirigente Fatma Ruffini lo ferma e gli dice di andare nel suo ufficio l'indomani. Gerry pensa che lo cacciano e che torna a fare la radio.",
+   "topics": [
+    "Mi convoca la signora Ruffini nel parcheggio",
+    "Fatma",
+    "Ruffini",
+    "Canale",
+    "parcheggio",
+    "Mercedes",
+    "convocazione",
+    "varietà",
+    "Mediaset",
+    "paura"
+   ],
+   "tags": [
+    "Fatma",
+    "Ruffini",
+    "Canale",
+    "parcheggio",
+    "Mercedes",
+    "convocazione",
+    "varietà",
+    "Mediaset",
+    "paura"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "17:40",
+   "end": "18:13",
+   "name": "«Vianello mi disse: non ti pentirai»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Raimondo Vianello lascia il Gioco dei Nove per il calcio e indica Gerry come sostituto. Gerry non vuole farlo, ma lei gli dice che non si pentirà: sarà il suo lavoro per i prossimi 40 anni.",
+   "topics": [
+    "Vianello mi disse: non ti pentirai",
+    "Raimondo",
+    "Vianello",
+    "gioco",
+    "nove",
+    "pressing",
+    "calcio",
+    "preserale",
+    "quarant'anni",
+    "profezia"
+   ],
+   "tags": [
+    "Raimondo",
+    "Vianello",
+    "gioco",
+    "nove",
+    "pressing",
+    "calcio",
+    "preserale",
+    "quarant'anni",
+    "profezia"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "19:56",
+   "end": "20:35",
+   "name": "«Accontentarsi non è essere contenti»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry dice di non aver avuto la puzza sotto il naso: si è contentato di fare il preserale e poi da contentato è diventato contento. Accontentarsi ed essere contenti sono due cose diverse.",
+   "topics": [
+    "Accontentarsi non è essere contenti",
+    "preserale",
+    "quiz",
+    "contentarsi",
+    "contento",
+    "colleghi",
+    "varietà",
+    "maratona",
+    "umiltà"
+   ],
+   "tags": [
+    "preserale",
+    "quiz",
+    "contentarsi",
+    "contento",
+    "colleghi",
+    "varietà",
+    "maratona",
+    "umiltà"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "22:20",
+   "end": "22:57",
+   "name": "«Berlusconi: ti prestavo il mio ragioniere»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Berlusconi, nel corridoio di Milano 2, dice a Cecchetto che per Dj Television poteva prestargli il suo ragioniere. Gerry capisce che essere accomodante è stata la chiave dei suoi anni in televisione.",
+   "topics": [
+    "Berlusconi: ti prestavo il mio ragioniere",
+    "Berlusconi",
+    "corridoio",
+    "Milano",
+    "battuta",
+    "ragioniere",
+    "Brianza",
+    "Television",
+    "accomodante"
+   ],
+   "tags": [
+    "Berlusconi",
+    "corridoio",
+    "Milano",
+    "battuta",
+    "ragioniere",
+    "Brianza",
+    "Television",
+    "accomodante"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "23:19",
+   "end": "23:56",
+   "name": "«Nelle cucine degli italiani c'è la mia faccia»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry spiega perché tutti lo sentono di famiglia: in molte case, sopra la credenza, ci sono la foto del Papa, il parente disperso in Russia e in mezzo la televisione con lui.",
+   "topics": [
+    "Nelle cucine degli italiani c'è la mia faccia",
+    "cucine",
+    "italiane",
+    "provincia",
+    "credenza",
+    "foto",
+    "papa",
+    "parente",
+    "disperso",
+    "Russia",
+    "televisione",
+    "famiglia"
+   ],
+   "tags": [
+    "cucine",
+    "italiane",
+    "provincia",
+    "credenza",
+    "foto",
+    "papa",
+    "parente",
+    "disperso",
+    "Russia",
+    "televisione",
+    "famiglia"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "27:05",
+   "end": "27:41",
+   "name": "«A mio figlio ho lasciato la sua luce»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry dice che un padre ingombrante non deve fare ombra al figlio: deve spostarsi e lasciargli la luce. Per questo non gli ha imposto scelte e lo ha lasciato libero.",
+   "topics": [
+    "A mio figlio ho lasciato la sua luce",
+    "figlio",
+    "ombra",
+    "luce",
+    "scelte",
+    "personali",
+    "padre",
+    "permissivo",
+    "obbligare",
+    "crescita"
+   ],
+   "tags": [
+    "figlio",
+    "ombra",
+    "luce",
+    "scelte",
+    "personali",
+    "padre",
+    "permissivo",
+    "obbligare",
+    "crescita"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "28:09",
+   "end": "28:43",
+   "name": "«Mio figlio ha fatto il corso che io non ho fatto»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Il figlio, finita la scuola, è andato a Los Angeles a fare il corso di regia pubblicitaria che Gerry non aveva potuto fare. Gerry lo chiama il cerchio della vita, più che Sliding Doors.",
+   "topics": [
+    "Mio figlio ha fatto il corso che io non ho fatto",
+    "figlio",
+    "America",
+    "Los",
+    "Angeles",
+    "corso",
+    "regia",
+    "pubblicitaria",
+    "cerchio",
+    "vita",
+    "sliding",
+    "doors"
+   ],
+   "tags": [
+    "figlio",
+    "America",
+    "Los",
+    "Angeles",
+    "corso",
+    "regia",
+    "pubblicitaria",
+    "cerchio",
+    "vita",
+    "sliding",
+    "doors"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "29:23",
+   "end": "29:57",
+   "name": "«Mi misuro con gli amici delle medie»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry dice di misurare la sua vita con gli amici delle scuole medie: stessi jeans, stesse scarpe, stessa trattoria da 50 anni. È questa la sua unità di misura, non la fama.",
+   "topics": [
+    "Mi misuro con gli amici delle medie",
+    "amici",
+    "scuole",
+    "medie",
+    "oratorio",
+    "stessi",
+    "jeans",
+    "trattoria",
+    "cinquant'anni",
+    "metro",
+    "vita"
+   ],
+   "tags": [
+    "amici",
+    "scuole",
+    "medie",
+    "oratorio",
+    "stessi",
+    "jeans",
+    "trattoria",
+    "cinquant'anni",
+    "metro",
+    "vita"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "36:27",
+   "end": "37:03",
+   "name": "«Io ho la discesa, loro la salita»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry dice che chi parte dai social per arrivare in televisione fa una salita, perché deve passare davanti a Bonolis, Amadeus e lui. Lui invece è già in televisione e va verso cose più leggere.",
+   "topics": [
+    "Io ho la discesa, loro la salita",
+    "social",
+    "televisione",
+    "arrivare",
+    "salita",
+    "discesa",
+    "contenuti",
+    "telepromozione",
+    "generazione",
+    "creator"
+   ],
+   "tags": [
+    "social",
+    "televisione",
+    "arrivare",
+    "salita",
+    "discesa",
+    "contenuti",
+    "telepromozione",
+    "generazione",
+    "creator"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "50:39",
+   "end": "51:12",
+   "name": "«Il punto di flessione, 20 anni fa»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry racconta il momento in cui ha pensato di smettere: circa 20 anni fa, con il figlio piccolo e problemi personali. Dice che la flessione non deve spaventare, perché l'elasticità ti rilancia.",
+   "topics": [
+    "Il punto di flessione, 20 anni fa",
+    "punto",
+    "flessione",
+    "crisi",
+    "dubbio",
+    "vent'anni",
+    "figlio",
+    "piccolo",
+    "elasticità",
+    "materiali"
+   ],
+   "tags": [
+    "punto",
+    "flessione",
+    "crisi",
+    "dubbio",
+    "vent'anni",
+    "figlio",
+    "piccolo",
+    "elasticità",
+    "materiali"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "52:02",
+   "end": "52:40",
+   "name": "«Il vino è un atto dovuto a mio nonno»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry dice che la sua avventura nel vino è un atto dovuto al nonno contadino, innamorato della sua vigna. Nell'Oltrepò Pavese fa un Barbera, un Riesling e uno spumante.",
+   "topics": [
+    "Il vino è un atto dovuto a mio nonno",
+    "vino",
+    "nonno",
+    "contadino",
+    "vigna",
+    "Oltrepò",
+    "Pavese",
+    "Barbera",
+    "Riesling",
+    "spumante",
+    "investimento"
+   ],
+   "tags": [
+    "vino",
+    "nonno",
+    "contadino",
+    "vigna",
+    "Oltrepò",
+    "Pavese",
+    "Barbera",
+    "Riesling",
+    "spumante",
+    "investimento"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "53:03",
+   "end": "53:41",
+   "name": "«Quando lei si emoziona mi emoziona anch'io»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry dice che emozionarsi davanti a milioni di persone è la cosa più bella, perché la gente gli dice che quando lui si emoziona si emoziona anche lei. Per lui è un modo per combattere l'idea che l'uomo non debba piangere.",
+   "topics": [
+    "Quando lei si emoziona mi emoziona anch'io",
+    "emozione",
+    "pianto",
+    "pubblico",
+    "que",
+    "vales",
+    "vergogna",
+    "uomini",
+    "sentimenti"
+   ],
+   "tags": [
+    "emozione",
+    "pianto",
+    "pubblico",
+    "que",
+    "vales",
+    "vergogna",
+    "uomini",
+    "sentimenti"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "56:12",
+   "end": "56:51",
+   "name": "«Dovevo presentare, sono finito in giuria»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry racconta la nascita di Tu si que vales: al Carcano, durante le prove, si è seduto accanto a Maria De Filippi dal lato della giuria. Dopo mezz'ora hanno capito che funzionavano meglio così.",
+   "topics": [
+    "Dovevo presentare, sono finito in giuria",
+    "que",
+    "vales",
+    "nascita",
+    "formato",
+    "Carcano",
+    "Italia's",
+    "got",
+    "talent",
+    "Maria",
+    "Filippi",
+    "giuria",
+    "presentatore"
+   ],
+   "tags": [
+    "que",
+    "vales",
+    "nascita",
+    "formato",
+    "Carcano",
+    "Italia's",
+    "got",
+    "talent",
+    "Maria",
+    "Filippi",
+    "giuria",
+    "presentatore"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "62:05",
+   "end": "62:28",
+   "name": "«La Warner ha detto sì in dieci minuti»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry racconta di essere andato dalla Warner, la più grande casa discografica, con l'idea di un disco di Natale nato dai meme. Dopo dieci minuti gli hanno detto di sì.",
+   "topics": [
+    "La Warner ha detto sì in dieci minuti",
+    "Warner",
+    "major",
+    "discografica",
+    "disco",
+    "Natale",
+    "intelligenza",
+    "artificiale",
+    "meme",
+    "Jerry",
+    "Christmas"
+   ],
+   "tags": [
+    "Warner",
+    "major",
+    "discografica",
+    "disco",
+    "Natale",
+    "intelligenza",
+    "artificiale",
+    "meme",
+    "Jerry",
+    "Christmas"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "63:11",
+   "end": "63:48",
+   "name": "«Abbonato al Milan in serie B»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Gerry è milanista perché lo era suo padre, che lo portò a San Siro la prima volta. Ha fatto l'abbonamento negli anni in cui il Milan era in serie B e dice di essere orgoglioso di quel tifo.",
+   "topics": [
+    "Abbonato al Milan in serie B",
+    "Milan",
+    "San",
+    "Siro",
+    "papà",
+    "milanista",
+    "serie",
+    "abbonamento",
+    "Rivera",
+    "Sacchi",
+    "olandesi"
+   ],
+   "tags": [
+    "Milan",
+    "San",
+    "Siro",
+    "papà",
+    "milanista",
+    "serie",
+    "abbonamento",
+    "Rivera",
+    "Sacchi",
+    "olandesi"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "65:00",
+   "end": "65:37",
+   "name": "«De Niro mi disse: it's up to you»",
+   "category": "celebrity_interview",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Dietro le quinte del Telegatto Gerry si faceva da parte per lasciare libera la strada a De Niro. Quando il presentatore ha chiamato il suo nome, De Niro gli ha detto: it's up to you.",
+   "topics": [
+    "De Niro mi disse: it's up to you",
+    "Niro",
+    "telegatti",
+    "quinte",
+    "presentatore",
+    "inglese",
+    "rispetto",
+    "tocca",
+    "aneddoto"
+   ],
+   "tags": [
+    "Niro",
+    "telegatti",
+    "quinte",
+    "presentatore",
+    "inglese",
+    "rispetto",
+    "tocca",
+    "aneddoto"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "11:08",
+   "end": "11:22",
+   "name": "«L'atto più coraggioso della mia vita»",
+   "category": "celebrity_hook",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "La frase con cui Gerry definisce la scelta di lasciare la pubblicità.",
+   "topics": [
+    "L'atto più coraggioso della mia vita",
+    "coraggio",
+    "lasciare",
+    "posto",
+    "sicuro",
+    "agenzia",
+    "americana",
+    "radio"
+   ],
+   "tags": [
+    "coraggio",
+    "lasciare",
+    "posto",
+    "sicuro",
+    "agenzia",
+    "americana",
+    "radio"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "18:21",
+   "end": "18:33",
+   "name": "«Quello sarà il tuo lavoro per 40 anni»",
+   "category": "celebrity_hook",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "La previsione della dirigente che si è avverata.",
+   "topics": [
+    "Quello sarà il tuo lavoro per 40 anni",
+    "profezia",
+    "preserale",
+    "quarant'anni",
+    "gioco",
+    "nove"
+   ],
+   "tags": [
+    "profezia",
+    "preserale",
+    "quarant'anni",
+    "gioco",
+    "nove"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "33:03",
+   "end": "33:15",
+   "name": "«Mi hanno dato l'Oscar di memissima»",
+   "category": "celebrity_hook",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Come Gerry ha preso i meme che i ragazzi fanno con la sua faccia.",
+   "topics": [
+    "Mi hanno dato l'Oscar di memissima",
+    "meme",
+    "generazione",
+    "oscar",
+    "memissima",
+    "social"
+   ],
+   "tags": [
+    "meme",
+    "generazione",
+    "oscar",
+    "memissima",
+    "social"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "43:36",
+   "end": "43:50",
+   "name": "«Il Guinness World Record delle puntate»",
+   "category": "celebrity_hook",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Il record che Gerry rivendica e il format che ha rotto gli schemi.",
+   "topics": [
+    "Il Guinness World Record delle puntate",
+    "guinness",
+    "world",
+    "record",
+    "puntate",
+    "chi",
+    "vuol",
+    "milionario",
+    "rottura"
+   ],
+   "tags": [
+    "guinness",
+    "world",
+    "record",
+    "puntate",
+    "chi",
+    "vuol",
+    "milionario",
+    "rottura"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "65:22",
+   "end": "65:37",
+   "name": "«De Niro: it's up to you»",
+   "category": "celebrity_hook",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "La battuta di De Niro dietro le quinte del Telegatto.",
+   "topics": [
+    "De Niro: it's up to you",
+    "Niro",
+    "telegatto",
+    "tocca",
+    "aneddoto"
+   ],
+   "tags": [
+    "Niro",
+    "telegatto",
+    "tocca",
+    "aneddoto"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "04:27",
+   "end": "04:37",
+   "name": "«Ne avrò quattordici di Telegatti»",
+   "category": "celebrity_micro",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Quanti Telegatti ha e quale preferisce.",
+   "topics": [
+    "Ne avrò quattordici di Telegatti",
+    "telegatti",
+    "premi",
+    "ufficio",
+    "platino",
+    "carriera"
+   ],
+   "tags": [
+    "telegatti",
+    "premi",
+    "ufficio",
+    "platino",
+    "carriera"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "30:24",
+   "end": "30:36",
+   "name": "«Figlio di un operaio, nipote di un contadino»",
+   "category": "celebrity_micro",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Le origini di famiglia che spiegano il suo senso del dovere.",
+   "topics": [
+    "Figlio di un operaio, nipote di un contadino",
+    "operaio",
+    "contadino",
+    "panettiere",
+    "senso",
+    "dovere",
+    "origini"
+   ],
+   "tags": [
+    "operaio",
+    "contadino",
+    "panettiere",
+    "senso",
+    "dovere",
+    "origini"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "49:36",
+   "end": "49:51",
+   "name": "«L'Auditel è un freno a mano tirato»",
+   "category": "celebrity_micro",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "Come vive la misurazione degli ascolti dopo 40 anni.",
+   "topics": [
+    "L'Auditel è un freno a mano tirato",
+    "auditel",
+    "ascolti",
+    "misurazione",
+    "freno",
+    "mano",
+    "creatività"
+   ],
+   "tags": [
+    "auditel",
+    "ascolti",
+    "misurazione",
+    "freno",
+    "mano",
+    "creatività"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "58:13",
+   "end": "58:26",
+   "name": "«La colazione con Amadeus e le illazioni»",
+   "category": "celebrity_micro",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "La foto con Amadeus che ha fatto parlare il web.",
+   "topics": [
+    "La colazione con Amadeus e le illazioni",
+    "Amadeus",
+    "colazione",
+    "foto",
+    "social",
+    "Sanremo",
+    "scherzo"
+   ],
+   "tags": [
+    "Amadeus",
+    "colazione",
+    "foto",
+    "social",
+    "Sanremo",
+    "scherzo"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  },
+  {
+   "start": "63:54",
+   "end": "64:06",
+   "name": "«Virginia è già milanista garantita»",
+   "category": "celebrity_micro",
+   "source_title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+   "source_channel": "Basement",
+   "summary": "I nipoti e la fede milanista di famiglia.",
+   "topics": [
+    "Virginia è già milanista garantita",
+    "nipoti",
+    "Virginia",
+    "Pietro",
+    "maglietta",
+    "Milan",
+    "consuocero",
+    "Inter"
+   ],
+   "tags": [
+    "nipoti",
+    "Virginia",
+    "Pietro",
+    "maglietta",
+    "Milan",
+    "consuocero",
+    "Inter"
+   ],
+   "speakers": [
+    "Gerry Scotti"
+   ],
+   "mentioned_people": [
+    "Gerry Scotti"
+   ]
+  }
+ ]
+}

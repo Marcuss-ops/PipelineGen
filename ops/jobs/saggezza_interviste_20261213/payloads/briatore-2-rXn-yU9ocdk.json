@@ -1,0 +1,915 @@
+{
+ "url": "https://www.youtube.com/watch?v=rXn-yU9ocdk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1BdO0lNlU0zp2AhIGLbihs0OeTt90FHII",
+  "subfolder_name": "20261213-interviste-rXn-yU9ocdk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:38",
+   "name": "«Il leader è il primo che arriva e l'ultimo che va via»",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Per Briatore il leader è quello che arriva prima e va via dopo tutti. Dice che i suoi manager passano 14-15 ore in sala senza che nessuno glielo chieda.",
+   "topics": [
+    "Il leader è il primo che arriva e l'ultimo che va via",
+    "leader",
+    "primo",
+    "arriva",
+    "ultimo",
+    "via",
+    "manager",
+    "quattordici",
+    "ore",
+    "ristorante",
+    "prenotazioni",
+    "tavoli",
+    "continuità"
+   ],
+   "tags": [
+    "leader",
+    "primo",
+    "arriva",
+    "ultimo",
+    "via",
+    "manager",
+    "quattordici",
+    "ore",
+    "ristorante",
+    "prenotazioni",
+    "tavoli",
+    "continuità"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "01:30",
+   "end": "02:05",
+   "name": "«Qui non c'è nessun raccomandato»: solo meritocrazia",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Briatore dice che da lui non ci sono raccomandati: solo meritocrazia. Racconta di ragazzi entrati come runner che oggi sono manager.",
+   "topics": [
+    "Qui non c'è nessun raccomandato»: solo meritocrazia",
+    "meritocrazia",
+    "raccomandati",
+    "runner",
+    "manager",
+    "crescita",
+    "interna",
+    "promozioni",
+    "ristorante"
+   ],
+   "tags": [
+    "meritocrazia",
+    "raccomandati",
+    "runner",
+    "manager",
+    "crescita",
+    "interna",
+    "promozioni",
+    "ristorante"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "02:05",
+   "end": "02:43",
+   "name": "Le mance doppie: «se le meritano»",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Briatore dice che le mance dei suoi ragazzi sono il doppio rispetto agli altri ristoranti, perché sanno quanto vale una stagione in ogni locale. È la leva che li motiva.",
+   "topics": [
+    "Le mance doppie: «se le meritano",
+    "mance",
+    "doppie",
+    "dipendenti",
+    "carte",
+    "credito",
+    "cash",
+    "stagione",
+    "Twiga",
+    "Cipriani",
+    "Billionaire",
+    "Dubai",
+    "Londra"
+   ],
+   "tags": [
+    "mance",
+    "doppie",
+    "dipendenti",
+    "carte",
+    "credito",
+    "cash",
+    "stagione",
+    "Twiga",
+    "Cipriani",
+    "Billionaire",
+    "Dubai",
+    "Londra"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "03:18",
+   "end": "03:55",
+   "name": "«Al ristorante non ci sono camerieri, c'è un team»",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Da Briatore nessuno torna in cucina con le mani vuote, anche se il tavolo non è il suo. Dice che così si vede se il gruppo si aiuta.",
+   "topics": [
+    "Al ristorante non ci sono camerieri, c'è un team",
+    "team",
+    "camerieri",
+    "mani",
+    "vuote",
+    "cucina",
+    "sala",
+    "chef",
+    "rang",
+    "runner",
+    "commis",
+    "aiuto",
+    "pit",
+    "stop",
+    "ristorante"
+   ],
+   "tags": [
+    "team",
+    "camerieri",
+    "mani",
+    "vuote",
+    "cucina",
+    "sala",
+    "chef",
+    "rang",
+    "runner",
+    "commis",
+    "aiuto",
+    "pit",
+    "stop",
+    "ristorante"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "04:13",
+   "end": "04:50",
+   "name": "«Dal ragazzo di Bergamo a Julio Iglesias, sono uguali»",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Briatore dice che al Billionaire il cliente è trattato allo stesso modo, dal ragazzo di Bergamo a Julio Iglesias. La differenza la fa il personale, che ricorda cosa hai bevuto anche 20 giorni prima.",
+   "topics": [
+    "Dal ragazzo di Bergamo a Julio Iglesias, sono uguali",
+    "clientela",
+    "selezione",
+    "treatment",
+    "Julio",
+    "Iglesias",
+    "drink",
+    "venti",
+    "giorni",
+    "prima",
+    "pubblic",
+    "relation",
+    "memoria",
+    "cliente"
+   ],
+   "tags": [
+    "clientela",
+    "selezione",
+    "treatment",
+    "Julio",
+    "Iglesias",
+    "drink",
+    "venti",
+    "giorni",
+    "prima",
+    "pubblic",
+    "relation",
+    "memoria",
+    "cliente"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "05:05",
+   "end": "05:44",
+   "name": "Il primo Billionaire: «lo facciamo per noi»",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Il primo locale in Sardegna nasce come villa privata per lui e i suoi amici, senza nome. Dopo pochi giorni la gente si fermava per strada a chiedere di entrare.",
+   "topics": [
+    "Il primo Billionaire: «lo facciamo per noi",
+    "Billionaire",
+    "Porto",
+    "Cervo",
+    "Sardegna",
+    "villa",
+    "privata",
+    "locale",
+    "discoteca",
+    "passaparola",
+    "apertura",
+    "gioco"
+   ],
+   "tags": [
+    "Billionaire",
+    "Porto",
+    "Cervo",
+    "Sardegna",
+    "villa",
+    "privata",
+    "locale",
+    "discoteca",
+    "passaparola",
+    "apertura",
+    "gioco"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "06:03",
+   "end": "06:37",
+   "name": "«Mettete voi il nome»: e arrivò Billionaire",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "I soci proponevano nomi banali, tipo Stella Azzurra. Briatore disse di sceglierlo loro, poi arrivò con Billionaire: l'80% criticava, e quella critica era già comunicazione.",
+   "topics": [
+    "Mettete voi il nome»: e arrivò Billionaire",
+    "nome",
+    "locale",
+    "Stella",
+    "Azzurra",
+    "Billionaire",
+    "critiche",
+    "comunicazione",
+    "target",
+    "social",
+    "media"
+   ],
+   "tags": [
+    "nome",
+    "locale",
+    "Stella",
+    "Azzurra",
+    "Billionaire",
+    "critiche",
+    "comunicazione",
+    "target",
+    "social",
+    "media"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "10:11",
+   "end": "10:44",
+   "name": "«I clienti li conosco tutti e ve li porto io»",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Briatore dice che chi lavora con lui sa che i clienti li conosce tutti e li porta lui. Non serve nessuna antenna: è la sua rete personale.",
+   "topics": [
+    "I clienti li conosco tutti e ve li porto io",
+    "clienti",
+    "conosciuti",
+    "personalmente",
+    "rete",
+    "portare",
+    "ristorante",
+    "maître",
+    "conoscenza",
+    "pubblico",
+    "energia"
+   ],
+   "tags": [
+    "clienti",
+    "conosciuti",
+    "personalmente",
+    "rete",
+    "portare",
+    "ristorante",
+    "maître",
+    "conoscenza",
+    "pubblico",
+    "energia"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "11:03",
+   "end": "11:38",
+   "name": "La generosità: «dieci bottiglie a chi ne fa trenta»",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Briatore spiega la sua regola: a chi fa 30 bottiglie ne manda 10, a chi ne fa cinque una. Dice che in questo lavoro non devi essere greedy ma generoso.",
+   "topics": [
+    "La generosità: «dieci bottiglie a chi ne fa trenta",
+    "generosità",
+    "omaggi",
+    "champagne",
+    "bottiglie",
+    "Sassicaia",
+    "magnum",
+    "cliente",
+    "marketing",
+    "discoteca",
+    "proporzione"
+   ],
+   "tags": [
+    "generosità",
+    "omaggi",
+    "champagne",
+    "bottiglie",
+    "Sassicaia",
+    "magnum",
+    "cliente",
+    "marketing",
+    "discoteca",
+    "proporzione"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "14:27",
+   "end": "15:04",
+   "name": "«La gente che mangia la pizza e beve Dom Pérignon»",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Briatore spiega Crazy Pizza: una pizzeria con l'arredamento di un locale da festa, dove la mozzarella si fa davanti al cliente. L'idea è far mangiare la pizza a chi beve champagne.",
+   "topics": [
+    "La gente che mangia la pizza e beve Dom Pérignon",
+    "Crazy",
+    "Pizza",
+    "senza",
+    "lievito",
+    "Dom",
+    "Perignon",
+    "arredamento",
+    "mozzarella",
+    "fatta",
+    "davanti",
+    "menù",
+    "semplice"
+   ],
+   "tags": [
+    "Crazy",
+    "Pizza",
+    "senza",
+    "lievito",
+    "Dom",
+    "Perignon",
+    "arredamento",
+    "mozzarella",
+    "fatta",
+    "davanti",
+    "menù",
+    "semplice"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "15:21",
+   "end": "15:57",
+   "name": "«A che ora è la spinning pizza?»",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "La pizza acrobatica ha creato un problema a Londra: i clienti indiani entravano chiedendo a che ora fosse lo spettacolo della pizza. Briatore dice che lo show è ciò che fa parlare del locale.",
+   "topics": [
+    "A che ora è la spinning pizza?",
+    "pizza",
+    "acrobatica",
+    "show",
+    "spinning",
+    "clienti",
+    "indiani",
+    "Londra",
+    "spettacolo",
+    "ristorante"
+   ],
+   "tags": [
+    "pizza",
+    "acrobatica",
+    "show",
+    "spinning",
+    "clienti",
+    "indiani",
+    "Londra",
+    "spettacolo",
+    "ristorante"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "25:37",
+   "end": "26:13",
+   "name": "La delega con l'elastico e «quattro schiaffi morali»",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Briatore dice che la delega funziona con l'elastico: la allunghi, poi la riprendi. Ogni tanto servono «quattro schiaffi morali», perché qualcuno pensa di essere te.",
+   "topics": [
+    "La delega con l'elastico e «quattro schiaffi morali",
+    "delega",
+    "elastico",
+    "controllo",
+    "collaboratori",
+    "schiaffi",
+    "morali",
+    "emulazione",
+    "personalità",
+    "capo"
+   ],
+   "tags": [
+    "delega",
+    "elastico",
+    "controllo",
+    "collaboratori",
+    "schiaffi",
+    "morali",
+    "emulazione",
+    "personalità",
+    "capo"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "27:12",
+   "end": "27:49",
+   "name": "«Il talento dell'imprenditore è creare posti di lavoro»",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Per Briatore il talento dell'imprenditore è creare posti di lavoro, e il lavoro è una cosa seria per tutti. Porta l'esempio del panettiere che si alza alle due di notte.",
+   "topics": [
+    "Il talento dell'imprenditore è creare posti di lavoro",
+    "imprenditore",
+    "posti",
+    "lavoro",
+    "sacrificio",
+    "panettiere",
+    "sveglia",
+    "notte",
+    "dedizione",
+    "serio"
+   ],
+   "tags": [
+    "imprenditore",
+    "posti",
+    "lavoro",
+    "sacrificio",
+    "panettiere",
+    "sveglia",
+    "notte",
+    "dedizione",
+    "serio"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "31:25",
+   "end": "32:00",
+   "name": "«Se vuoi, puoi»: il consiglio ai ragazzi",
+   "category": "celebrity_interview",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Ai ragazzi che lo guardano Briatore dice di partire dall'ottimismo e dalla professionalità. Aggiunge che sono i dettagli e l'occhio allenato a fare grande un'attività.",
+   "topics": [
+    "Se vuoi, puoi»: il consiglio ai ragazzi",
+    "ottimismo",
+    "professionalità",
+    "giovani",
+    "consiglio",
+    "carriera",
+    "dettagli",
+    "occhio",
+    "allenato",
+    "crescita"
+   ],
+   "tags": [
+    "ottimismo",
+    "professionalità",
+    "giovani",
+    "consiglio",
+    "carriera",
+    "dettagli",
+    "occhio",
+    "allenato",
+    "crescita"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "00:22",
+   "end": "00:36",
+   "name": "«Alle 2 di notte la luce accesa»",
+   "category": "celebrity_hook",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Come riconosce un manager vero: lo trova in sala alle tre del mattino.",
+   "topics": [
+    "Alle 2 di notte la luce accesa",
+    "Twiga",
+    "due",
+    "notte",
+    "manager",
+    "cena",
+    "lavoro"
+   ],
+   "tags": [
+    "Twiga",
+    "due",
+    "notte",
+    "manager",
+    "cena",
+    "lavoro"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "06:20",
+   "end": "06:34",
+   "name": "«Poi li chiamo Billionaire»",
+   "category": "celebrity_hook",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Il momento in cui il locale ha avuto il suo nome.",
+   "topics": [
+    "Poi li chiamo Billionaire",
+    "nome",
+    "Billionaire",
+    "scelta",
+    "locale",
+    "marchio"
+   ],
+   "tags": [
+    "nome",
+    "Billionaire",
+    "scelta",
+    "locale",
+    "marchio"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "08:23",
+   "end": "08:37",
+   "name": "«Non è il brand, è la gente»",
+   "category": "celebrity_hook",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "La frase che spiega perché copiare un marchio non basta.",
+   "topics": [
+    "Non è il brand, è la gente",
+    "brand",
+    "persone",
+    "servizio",
+    "Cipriani",
+    "formazione",
+    "ragazzi",
+    "sardi"
+   ],
+   "tags": [
+    "brand",
+    "persone",
+    "servizio",
+    "Cipriani",
+    "formazione",
+    "ragazzi",
+    "sardi"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "15:40",
+   "end": "15:52",
+   "name": "«A che ora è la spinning pizza?»",
+   "category": "celebrity_hook",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "L'aneddoto che mostra quanto lo show conti più del cibo.",
+   "topics": [
+    "A che ora è la spinning pizza?",
+    "spinning",
+    "pizza",
+    "indiani",
+    "Londra",
+    "show",
+    "orario"
+   ],
+   "tags": [
+    "spinning",
+    "pizza",
+    "indiani",
+    "Londra",
+    "show",
+    "orario"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "19:52",
+   "end": "20:07",
+   "name": "«Il 90% delle scuole alberghiere non sa di cosa parla»",
+   "category": "celebrity_hook",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "La critica alla formazione nel food: manca preparazione, non lavoro.",
+   "topics": [
+    "Il 90% delle scuole alberghiere non sa di cosa parla",
+    "scuole",
+    "alberghiere",
+    "preparazione",
+    "camerieri",
+    "chef",
+    "stagionali",
+    "Sud",
+    "lavoro"
+   ],
+   "tags": [
+    "scuole",
+    "alberghiere",
+    "preparazione",
+    "camerieri",
+    "chef",
+    "stagionali",
+    "Sud",
+    "lavoro"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "03:36",
+   "end": "03:48",
+   "name": "«La sezione non esiste»",
+   "category": "celebrity_micro",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Da lui il cameriere non ha un solo tavolo: aiuta tutti.",
+   "topics": [
+    "La sezione non esiste",
+    "sezione",
+    "tavoli",
+    "team",
+    "aiuto",
+    "ristorante"
+   ],
+   "tags": [
+    "sezione",
+    "tavoli",
+    "team",
+    "aiuto",
+    "ristorante"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "09:32",
+   "end": "09:43",
+   "name": "«Un pezzo di carta in un angolo»",
+   "category": "celebrity_micro",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "La prova che usa per capire se un locale è curato.",
+   "topics": [
+    "Un pezzo di carta in un angolo",
+    "dettagli",
+    "attenzione",
+    "pulizia",
+    "locale",
+    "occhio"
+   ],
+   "tags": [
+    "dettagli",
+    "attenzione",
+    "pulizia",
+    "locale",
+    "occhio"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "12:38",
+   "end": "12:48",
+   "name": "«Investire sul cliente»",
+   "category": "celebrity_micro",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Il pacco di Natale come strumento di relazione.",
+   "topics": [
+    "Investire sul cliente",
+    "pacco",
+    "doni",
+    "Natale",
+    "clienti",
+    "panettone",
+    "olio",
+    "Cipriani"
+   ],
+   "tags": [
+    "pacco",
+    "doni",
+    "Natale",
+    "clienti",
+    "panettone",
+    "olio",
+    "Cipriani"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "22:34",
+   "end": "22:46",
+   "name": "«Un'ora di tapis roulant ogni mattina»",
+   "category": "celebrity_micro",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "Il sacrificio quotidiano che gli permette di cenare con i clienti.",
+   "topics": [
+    "Un'ora di tapis roulant ogni mattina",
+    "palestra",
+    "tapis",
+    "roulant",
+    "abitudine",
+    "cena",
+    "vino",
+    "sacrificio"
+   ],
+   "tags": [
+    "palestra",
+    "tapis",
+    "roulant",
+    "abitudine",
+    "cena",
+    "vino",
+    "sacrificio"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  },
+  {
+   "start": "30:13",
+   "end": "30:24",
+   "name": "«Nessuno è insostituibile»",
+   "category": "celebrity_micro",
+   "source_title": "Leadership e cultura del risultato: Flavio Briatore",
+   "source_channel": "Leadership e cultura del risultato",
+   "summary": "La risposta secca sulla dipendenza dalle persone.",
+   "topics": [
+    "Nessuno è insostituibile",
+    "insostituibile",
+    "squadra",
+    "ricambio",
+    "manager"
+   ],
+   "tags": [
+    "insostituibile",
+    "squadra",
+    "ricambio",
+    "manager"
+   ],
+   "speakers": [
+    "Flavio Briatore"
+   ],
+   "mentioned_people": [
+    "Flavio Briatore"
+   ]
+  }
+ ]
+}

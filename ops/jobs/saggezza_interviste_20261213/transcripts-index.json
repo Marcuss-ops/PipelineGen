@@ -1,0 +1,790 @@
+[
+ {
+  "group": "gerry",
+  "url": "https://www.youtube.com/watch?v=l1AnqBLP_GA",
+  "title": "A SCUOLA DI VITA! GERRY SCOTTI passa dal BSMT!",
+  "video_id": "l1AnqBLP_GA",
+  "ok": true,
+  "language": "it",
+  "cues": 622,
+  "cached": true
+ },
+ {
+  "group": "gerry",
+  "url": "https://www.youtube.com/watch?v=kPTV2szTnNA",
+  "title": "L'intervista a Gerry Scotti - Che tempo che fa (NOVE)",
+  "video_id": "kPTV2szTnNA",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"kPTV2szTnNA\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "gerry",
+  "url": "https://www.youtube.com/watch?v=rcWx3uamWAI",
+  "title": "Ep. 94 Gerry Scotti non in tv - Muschio Selvaggio Podcast",
+  "video_id": "rcWx3uamWAI",
+  "ok": true,
+  "language": "it",
+  "cues": 1486,
+  "cached": true
+ },
+ {
+  "group": "gerry",
+  "url": "https://www.youtube.com/watch?v=b7d_IJkQo5o",
+  "title": "CHI VUOL ESSERE LEGGENDARIO con Michelle Hunziker e Gerry Scotti - 2046 Podcast Ep. 3",
+  "video_id": "b7d_IJkQo5o",
+  "ok": true,
+  "language": "it",
+  "cues": 1832,
+  "cached": true
+ },
+ {
+  "group": "gerry",
+  "url": "https://www.youtube.com/watch?v=_CUbxC34vj4",
+  "title": "World Radio Day 2026 - Intervista a Gerry Scotti",
+  "video_id": "_CUbxC34vj4",
+  "ok": true,
+  "language": "it",
+  "cues": 149,
+  "cached": true
+ },
+ {
+  "group": "gerry",
+  "url": "https://www.youtube.com/watch?v=s-PvGKWskQI",
+  "title": "Gerry Scotti si racconta - Radio Norba",
+  "video_id": "s-PvGKWskQI",
+  "ok": true,
+  "language": "it",
+  "cues": 331,
+  "cached": true
+ },
+ {
+  "group": "gerry",
+  "url": "https://www.youtube.com/watch?v=BVre9SwxHQI",
+  "title": "Gerry Scotti racconta la sua esperienza - Radio Deejay",
+  "video_id": "BVre9SwxHQI",
+  "ok": true,
+  "language": "it",
+  "cues": 156,
+  "cached": true
+ },
+ {
+  "group": "gerry",
+  "url": "https://www.youtube.com/watch?v=vz1t3makAz0",
+  "title": "Gerry Scotti, intervista al Festival di Sanremo 2025",
+  "video_id": "vz1t3makAz0",
+  "ok": true,
+  "language": "en",
+  "cues": 64,
+  "cached": true
+ },
+ {
+  "group": "gerry",
+  "url": "https://www.youtube.com/watch?v=dx2WWYqePWs",
+  "title": "Gerry Scotti parla del rapporto scherzoso con Stefano De Martino",
+  "video_id": "dx2WWYqePWs",
+  "ok": true,
+  "language": "it",
+  "cues": 73,
+  "cached": true
+ },
+ {
+  "group": "gerry",
+  "url": "https://www.youtube.com/watch?v=KCUFsGVQCC4",
+  "title": "Gerry Scotti si racconta a Verissimo dopo il Covid",
+  "video_id": "KCUFsGVQCC4",
+  "ok": true,
+  "language": "it",
+  "cues": 61,
+  "cached": true
+ },
+ {
+  "group": "fedez",
+  "url": "https://www.youtube.com/watch?v=BtdnTZ3bJ_k",
+  "title": "Officine Editoriali #27 Gianluca Gotto e Fedez",
+  "video_id": "BtdnTZ3bJ_k",
+  "ok": true,
+  "language": "it",
+  "cues": 2362,
+  "cached": true
+ },
+ {
+  "group": "fedez",
+  "url": "https://www.youtube.com/watch?v=GiThCdYdFSQ",
+  "title": "Fedez racconta ''Disumano'' a teatro | ESSE",
+  "video_id": "GiThCdYdFSQ",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"GiThCdYdFSQ\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "fedez",
+  "url": "https://www.youtube.com/watch?v=eSQqa7xVBQc",
+  "title": "*DOMANDE A NASTRO* A FEDEZ!",
+  "video_id": "eSQqa7xVBQc",
+  "ok": true,
+  "language": "it",
+  "cues": 413,
+  "cached": true
+ },
+ {
+  "group": "fedez",
+  "url": "https://www.youtube.com/watch?v=mOGQFvmJseE",
+  "title": "\"BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO\" - Con Fedez",
+  "video_id": "mOGQFvmJseE",
+  "ok": true,
+  "language": "it",
+  "cues": 977,
+  "cached": true
+ },
+ {
+  "group": "fedez",
+  "url": "https://www.youtube.com/watch?v=HTAltapqZSo",
+  "title": "LAVORARE 24 ORE con FEDEZ: la VERIT\u00c0 sulla sua RELAZIONE con CLARA! - Giorno di Prova",
+  "video_id": "HTAltapqZSo",
+  "ok": true,
+  "language": "it",
+  "cues": 842,
+  "cached": true
+ },
+ {
+  "group": "fedez",
+  "url": "https://www.youtube.com/watch?v=KaWfl0YO_60",
+  "title": "Fedez - Breaking Italy Podcast",
+  "video_id": "KaWfl0YO_60",
+  "ok": true,
+  "language": "it",
+  "cues": 2381,
+  "cached": true
+ },
+ {
+  "group": "fedez",
+  "url": "https://www.youtube.com/watch?v=j-X0A3l0D5Q",
+  "title": "La Confessione | Peter Gomez intervista Fedez | Episodio completo",
+  "video_id": "j-X0A3l0D5Q",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"j-X0A3l0D5Q\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "fedez",
+  "url": "https://www.youtube.com/watch?v=I6O2X8ZcjO0",
+  "title": "Fedez - La Zanzara 16.9.2025",
+  "video_id": "I6O2X8ZcjO0",
+  "ok": true,
+  "language": "it",
+  "cues": 705,
+  "cached": true
+ },
+ {
+  "group": "fedez",
+  "url": "https://www.youtube.com/watch?v=6dSN9EuHuRM",
+  "title": "CHIARA FERRAGNI, da Pizzighettone a Hollywood \u2013 Ep. 56",
+  "video_id": "6dSN9EuHuRM",
+  "ok": true,
+  "language": "it",
+  "cues": 1714,
+  "cached": true
+ },
+ {
+  "group": "fedez",
+  "url": "https://www.youtube.com/watch?v=-AK3V8nkUps",
+  "title": "CHIARA FERRAGNI commenta alcune scene dal suo DOCUMENTARIO",
+  "video_id": "-AK3V8nkUps",
+  "ok": true,
+  "language": "it",
+  "cues": 139,
+  "cached": true
+ },
+ {
+  "group": "fedez",
+  "url": "https://www.youtube.com/watch?v=doo4z5NwMn8",
+  "title": "Chiara Ferragni, intervistata quando ancora non era famosa",
+  "video_id": "doo4z5NwMn8",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"doo4z5NwMn8\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=HfVaAZntI6w",
+  "title": "I SEGRETI DEL SUCCESSO - DENTRO LO YACHT CON FLAVIO BRIATORE",
+  "video_id": "HfVaAZntI6w",
+  "ok": true,
+  "language": "it",
+  "cues": 782,
+  "cached": true
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=cEFvjasyTa4",
+  "title": "FLAVIO BRIATORE: \"Potevo Finire alle Poste, Invece Ho Vinto 7 Mondiali\"",
+  "video_id": "cEFvjasyTa4",
+  "ok": true,
+  "language": "it",
+  "cues": 529,
+  "cached": true
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=rXn-yU9ocdk",
+  "title": "Leadership e cultura del risultato: Flavio Briatore",
+  "video_id": "rXn-yU9ocdk",
+  "ok": true,
+  "language": "it",
+  "cues": 897,
+  "cached": true
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=9Pnaj-ezoX8",
+  "title": "Briatore a Bonelli: Le mie aziende pagano tasse in Italia, cosa c'entra che ho casa a Montecarlo?",
+  "video_id": "9Pnaj-ezoX8",
+  "ok": true,
+  "language": "it",
+  "cues": 60,
+  "cached": true
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=RCiEj8rasvw",
+  "title": "LE REGOLE DEL BOSS - nuovo",
+  "video_id": "RCiEj8rasvw",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"RCiEj8rasvw\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=C-rhoxQA_94",
+  "title": "Intervista a Flavio Briatore",
+  "video_id": "C-rhoxQA_94",
+  "ok": true,
+  "language": "it",
+  "cues": 137,
+  "cached": true
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=2aQ4mwt7l-I",
+  "title": "BRIATORE: \"SENTITE COSA MI \u00c8 SUCCESSO CON LA MIA RANGE ROVER\"",
+  "video_id": "2aQ4mwt7l-I",
+  "ok": true,
+  "language": "it",
+  "cues": 52,
+  "cached": true
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=6uPbyBPSjzk",
+  "title": "La Ferrari non vince pi\u00f9: Briatore SVELA il problema che nessuno vede",
+  "video_id": "6uPbyBPSjzk",
+  "ok": true,
+  "language": "it",
+  "cues": 140,
+  "cached": true
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=Vf3Q1-VasDI",
+  "title": "\"BUSINESS ICONS\" con Flavio Briatore & Renzo Rosso | 2046 Podcast Ep. 9",
+  "video_id": "Vf3Q1-VasDI",
+  "ok": true,
+  "language": "it",
+  "cues": 1337,
+  "cached": true
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=QKwrrUQyyso",
+  "title": "Bellissima intervista di Roberto Re a Flavio Briatore - 2013",
+  "video_id": "QKwrrUQyyso",
+  "ok": true,
+  "language": "it",
+  "cues": 491,
+  "cached": true
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=H9AZrsYQlKE",
+  "title": "Elisabetta Gregoraci, mujer de Flavio Briatore, visita Madrid | Diez Minutos",
+  "video_id": "H9AZrsYQlKE",
+  "ok": true,
+  "language": "it",
+  "cues": 25,
+  "cached": true
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=F6_Uy6X2jgA",
+  "title": "Alfonso, nomino Elisabetta Gregoraci | Non lo faccio x moda",
+  "video_id": "F6_Uy6X2jgA",
+  "ok": true,
+  "language": "it",
+  "cues": 1961,
+  "cached": true
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=JT2Ebh1PIcY",
+  "title": "ELISABETTA GREGORACI A TERRAZZA FAB!",
+  "video_id": "JT2Ebh1PIcY",
+  "ok": true,
+  "language": "it",
+  "cues": 1414,
+  "cached": true
+ },
+ {
+  "group": "briatore",
+  "url": "https://www.youtube.com/watch?v=4p_bC5pJqYY",
+  "title": "L\u2019importanza della famiglia con Elisabetta Gregoraci",
+  "video_id": "4p_bC5pJqYY",
+  "ok": true,
+  "language": "it",
+  "cues": 1080,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=JaaxsUuyKBA",
+  "title": "Ep.45 S3 | Il politically correct e il make-up dell'ipocrisia con Paolo Bonolis - PoretCast",
+  "video_id": "JaaxsUuyKBA",
+  "ok": true,
+  "language": "it",
+  "cues": 1775,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=prAmur4fK6I",
+  "title": "IL SENSO DELLA VITA! PAOLO BONOLIS passa dal BSMT!",
+  "video_id": "prAmur4fK6I",
+  "ok": true,
+  "language": "it",
+  "cues": 797,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=EZSmxauWUGc",
+  "title": "ANDAI A CENA con RONALDO IL FENOMENO E MI DISSE... - Paolo Bonolis e Davide Bonolis a DPP",
+  "video_id": "EZSmxauWUGc",
+  "ok": true,
+  "language": "it",
+  "cues": 1928,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=Ry7-aTA_zks",
+  "title": "Ep.15 umanamente parlando con Paolo Bonolis - Muschio Selvaggio Podcast",
+  "video_id": "Ry7-aTA_zks",
+  "ok": true,
+  "language": "it",
+  "cues": 1347,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=4lS34KOMuLc",
+  "title": "Paolo Bonolis: la nuova Mediaset di Pier Silvio, Sanremo, la separazione e la vita che cambia",
+  "video_id": "4lS34KOMuLc",
+  "ok": true,
+  "language": "it",
+  "cues": 1278,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=jS-SBCaXpLQ",
+  "title": "Paolo Bonolis intervista Vasco Rossi (inedito)",
+  "video_id": "jS-SBCaXpLQ",
+  "ok": true,
+  "language": "it",
+  "cues": 351,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=RZLibN8H1Gc",
+  "title": "Paolo Bonolis intervista Gigi Proietti - il senso della vita",
+  "video_id": "RZLibN8H1Gc",
+  "ok": true,
+  "language": "it",
+  "cues": 351,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=VqxmvxokTV4",
+  "title": "Intervista Berlusconi - Il Senso Della Vita 24.01.2006",
+  "video_id": "VqxmvxokTV4",
+  "ok": true,
+  "language": "it",
+  "cues": 1426,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=aHpqc6mHkss",
+  "title": "Paolo Bonolis si racconta",
+  "video_id": "aHpqc6mHkss",
+  "ok": true,
+  "language": "it",
+  "cues": 1085,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=KngK1EkVVhA",
+  "title": "Sonia Bruganelli e Paolo Bonolis: separati, ma pi\u00f9 uniti che mai - Vanity Fair Italia",
+  "video_id": "KngK1EkVVhA",
+  "ok": true,
+  "language": "it",
+  "cues": 607,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=sPuJN6cW4Bc",
+  "title": "Sonia Bruganelli, oltre la stronza c'e di piu - Non lo faccio x moda",
+  "video_id": "sPuJN6cW4Bc",
+  "ok": true,
+  "language": "it",
+  "cues": 1592,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=D_wbWxYVoyM",
+  "title": "Intervista a Sonia Bruganelli tra fragilita, verita e rinascita - Il Colibri",
+  "video_id": "D_wbWxYVoyM",
+  "ok": true,
+  "language": "it",
+  "cues": 430,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=ZKVrpjqUTi0",
+  "title": "Sonia Bruganelli: riflessioni sulla vita, la malattia e l'amore",
+  "video_id": "ZKVrpjqUTi0",
+  "ok": true,
+  "language": "it",
+  "cues": 102,
+  "cached": true
+ },
+ {
+  "group": "bonolis",
+  "url": "https://www.youtube.com/watch?v=DfQX2HkeGy8",
+  "title": "Gli incontri del Principe 2022 con Sonia Bruganelli",
+  "video_id": "DfQX2HkeGy8",
+  "ok": true,
+  "language": "it",
+  "cues": 1412,
+  "cached": true
+ },
+ {
+  "group": "costanzo",
+  "url": "https://www.youtube.com/watch?v=Pd0Q6R03zSA",
+  "title": "Maria De Filippi: \"E' da un anno che De Martino mi parla del Festival di Sanremo, \u00e8 entusiasta\"",
+  "video_id": "Pd0Q6R03zSA",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"Pd0Q6R03zSA\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "costanzo",
+  "url": "https://www.youtube.com/watch?v=rP-k9xK8gaw",
+  "title": "L'edizione speciale di Temptation Island con Maria De Filippi e Luciana Littizzetto",
+  "video_id": "rP-k9xK8gaw",
+  "ok": false,
+  "error": "HTTP 404: {\"available_subtitle_languages\":[\"rp-k9xk8gaw\"],\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"configured_languages_missing\",\"video_id\":\"rP-k9xK8gaw\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "costanzo",
+  "url": "https://www.youtube.com/watch?v=3cCoz_s9FJQ",
+  "title": "Maria De Filippi: \"Sabrina Ferilli sar\u00e0 a Tu si que vales 2020, farei anche Sanremo con lei\"",
+  "video_id": "3cCoz_s9FJQ",
+  "ok": true,
+  "language": "it",
+  "cues": 213,
+  "cached": true
+ },
+ {
+  "group": "costanzo",
+  "url": "https://www.youtube.com/watch?v=mHPXroHkkws",
+  "title": "Maria De Filippi: \"Sono preoccupata per Luciana, pi\u00f9 passa il tempo e pi\u00f9 si sveglia presto\"",
+  "video_id": "mHPXroHkkws",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"mHPXroHkkws\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "costanzo",
+  "url": "https://www.youtube.com/watch?v=8rK8KdzU5OE",
+  "title": "Maurizio Costanzo, quando Peter Gomez lo intervist\u00f2 a La Confessione: dalla mafia alla P2",
+  "video_id": "8rK8KdzU5OE",
+  "ok": true,
+  "language": "it",
+  "cues": 597,
+  "cached": true
+ },
+ {
+  "group": "costanzo",
+  "url": "https://www.youtube.com/watch?v=H3Kurrb_kDE",
+  "title": "Maurizio Costanzo si racconta a FqMagazine: da Fedez e il DDL Zan ad Amici",
+  "video_id": "H3Kurrb_kDE",
+  "ok": true,
+  "language": "it",
+  "cues": 382,
+  "cached": true
+ },
+ {
+  "group": "costanzo",
+  "url": "https://www.youtube.com/watch?v=4PzFmZdv0eQ",
+  "title": "Maria De Filippi e Maurizio Costanzo: la coppia che ha fatto la storia della tv",
+  "video_id": "4PzFmZdv0eQ",
+  "ok": true,
+  "language": "it",
+  "cues": 139,
+  "cached": true
+ },
+ {
+  "group": "costanzo",
+  "url": "https://www.youtube.com/watch?v=pc_wOA_empI",
+  "title": "Faccia a Faccia - Maurizio Costanzo, il guru della tv con i baffi (Alessio Porcu)",
+  "video_id": "pc_wOA_empI",
+  "ok": true,
+  "language": "it",
+  "cues": 488,
+  "cached": true
+ },
+ {
+  "group": "costanzo",
+  "url": "https://www.youtube.com/watch?v=0V5zWwNjOd0",
+  "title": "Copia di Maurizio Costanzo intervista Maria De Filippi | 2 febbraio 2017",
+  "video_id": "0V5zWwNjOd0",
+  "ok": true,
+  "language": "it",
+  "cues": 793,
+  "cached": true
+ },
+ {
+  "group": "costanzo",
+  "url": "https://www.youtube.com/watch?v=yo-xCsrL7Xs",
+  "title": "Raffaella Carr\u00e0 intervista Maria De Filippi severa con mio figlio,Bonolis Conti Sanremo R.Williams",
+  "video_id": "yo-xCsrL7Xs",
+  "ok": false,
+  "error": "HTTP 404: {\"available_subtitle_languages\":[\"yo-xcsrl7xs\"],\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"configured_languages_missing\",\"video_id\":\"yo-xCsrL7Xs\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "costanzo",
+  "url": "https://www.youtube.com/watch?v=Z82EoBPzIWI",
+  "title": "MAURIZIO COSTANZO SHOW ft. Giobbe Covatta #TintoriaPodcast",
+  "video_id": "Z82EoBPzIWI",
+  "ok": true,
+  "language": "it",
+  "cues": 100,
+  "cached": true
+ },
+ {
+  "group": "costanzo",
+  "url": "https://www.youtube.com/watch?v=AOxrD6TihXU",
+  "title": "Giorgia Meloni ospite da Maurizio Costanzo a L'Intervista su canale 5. Da ascoltare e condividere",
+  "video_id": "AOxrD6TihXU",
+  "ok": true,
+  "language": "it",
+  "cues": 1296,
+  "cached": true
+ },
+ {
+  "group": "berlusconi",
+  "url": "https://www.youtube.com/watch?v=PmCpviqhgrg",
+  "title": "Matrix - Berlusconi Dilberto (10/03/2006)",
+  "video_id": "PmCpviqhgrg",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"PmCpviqhgrg\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "berlusconi",
+  "url": "https://www.youtube.com/watch?v=lR8tu6IDAh4",
+  "title": "Intervista | Silvio Berlusconi: \"Ero Milanista da sempre\"",
+  "video_id": "lR8tu6IDAh4",
+  "ok": true,
+  "language": "it",
+  "cues": 132,
+  "cached": true
+ },
+ {
+  "group": "berlusconi",
+  "url": "https://www.youtube.com/watch?v=SlsX3BegCkE",
+  "title": "Silvio Berlusconi - intervista esclusiva - Newsnight",
+  "video_id": "SlsX3BegCkE",
+  "ok": true,
+  "language": "it",
+  "cues": 144,
+  "cached": true
+ },
+ {
+  "group": "berlusconi",
+  "url": "https://www.youtube.com/watch?v=ZnWJz3R7vlE",
+  "title": "Silvio Berlusconi ospite di Mentana",
+  "video_id": "ZnWJz3R7vlE",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"ZnWJz3R7vlE\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "berlusconi",
+  "url": "https://www.youtube.com/watch?v=nQIuquJtv5Y",
+  "title": "Quando Corrado Augias intervist\u00f2 Silvio Berlusconi a Domino: domande garbate ma senza sconti",
+  "video_id": "nQIuquJtv5Y",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"nQIuquJtv5Y\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "berlusconi",
+  "url": "https://www.youtube.com/watch?v=w1GLJN66aGQ",
+  "title": "Silvio Berlusconi (FI) a 'Faccia a Faccia' (LA7) di Giovanni Minoli / 18 Febbraio 2018",
+  "video_id": "w1GLJN66aGQ",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"w1GLJN66aGQ\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "berlusconi",
+  "url": "https://www.youtube.com/watch?v=JbDKRsQLUFA",
+  "title": "L'intervista integrale del Presidente Berlusconi a Radio 105",
+  "video_id": "JbDKRsQLUFA",
+  "ok": true,
+  "language": "it",
+  "cues": 285,
+  "cached": true
+ },
+ {
+  "group": "berlusconi",
+  "url": "https://www.youtube.com/watch?v=cAJMqxDjfdw",
+  "title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+  "video_id": "cAJMqxDjfdw",
+  "ok": true,
+  "language": "it",
+  "cues": 1312,
+  "cached": true
+ },
+ {
+  "group": "berlusconi",
+  "url": "https://www.youtube.com/watch?v=JHPX31v69NA",
+  "title": "Bruno Vespa intervista Silvio Berlusconi - 1994",
+  "video_id": "JHPX31v69NA",
+  "ok": true,
+  "language": "it",
+  "cues": 316,
+  "cached": true
+ },
+ {
+  "group": "berlusconi",
+  "url": "https://www.youtube.com/watch?v=a0ExxoWXCxU",
+  "title": "Silvio Berlusconi racconta come \u00e8 diventato imprenditore - Raro - Sottotitolato",
+  "video_id": "a0ExxoWXCxU",
+  "ok": true,
+  "language": "it",
+  "cues": 239,
+  "cached": true
+ },
+ {
+  "group": "berlusconi",
+  "url": "https://www.youtube.com/watch?v=7K6uEuGWU0c",
+  "title": "Berlusconi parla a Il Giornale",
+  "video_id": "7K6uEuGWU0c",
+  "ok": true,
+  "language": "it",
+  "cues": 444,
+  "cached": true
+ },
+ {
+  "group": "berlusconi",
+  "url": "https://www.youtube.com/watch?v=c529nUfh3CA",
+  "title": "Otto e Mezzo la7 - Ultimo appello di Berlusconi tradito",
+  "video_id": "c529nUfh3CA",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"c529nUfh3CA\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "albano",
+  "url": "https://www.youtube.com/watch?v=RXs0C8krgRk",
+  "title": "ROMINA POWER L'appuntamento TMC 1992 intervista",
+  "video_id": "RXs0C8krgRk",
+  "ok": true,
+  "language": "it",
+  "cues": 685,
+  "cached": true
+ },
+ {
+  "group": "belen",
+  "url": "https://www.youtube.com/watch?v=ZNDpt8cjrKk",
+  "title": "Belen il tradimento di De Martino e la depressione - Domenica In 03/12/2023",
+  "video_id": "ZNDpt8cjrKk",
+  "ok": true,
+  "language": "it",
+  "cues": 350,
+  "cached": true
+ },
+ {
+  "group": "gigi",
+  "url": "https://www.youtube.com/watch?v=gIH-H_MsUEg",
+  "title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+  "video_id": "gIH-H_MsUEg",
+  "ok": true,
+  "language": "it",
+  "cues": 438,
+  "cached": true
+ },
+ {
+  "group": "vieri",
+  "url": "https://www.youtube.com/watch?v=NiJo48DYxK0",
+  "title": "Elisabetta Canalis: il rapporto con Bobo Vieri - Belve 12/03/2024",
+  "video_id": "NiJo48DYxK0",
+  "ok": true,
+  "language": "it",
+  "cues": 118,
+  "cached": true
+ },
+ {
+  "group": "bova",
+  "url": "https://www.youtube.com/watch?v=iBrrcSHAtpw",
+  "title": "Roc\u00edo Mu\u00f1oz Morales: Raoul Bova, l'amore della mia vita - Domenica In 19/01/2025",
+  "video_id": "iBrrcSHAtpw",
+  "ok": true,
+  "language": "it",
+  "cues": 121
+ },
+ {
+  "group": "totti",
+  "url": "https://www.youtube.com/watch?v=JP6BrYSa_yw",
+  "title": "Ilary Blasi: sposare Totti \u00e8 stato come sposare una causa - Belve 01/04/2022",
+  "video_id": "JP6BrYSa_yw",
+  "ok": true,
+  "language": "it",
+  "cues": 156
+ }
+]

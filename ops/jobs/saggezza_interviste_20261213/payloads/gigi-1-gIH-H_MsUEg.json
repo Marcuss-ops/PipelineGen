@@ -1,0 +1,915 @@
+{
+ "url": "https://www.youtube.com/watch?v=gIH-H_MsUEg",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1xUxbBX1EsbzYLJ9BzfX7sYoPNAE61eZ6",
+  "subfolder_name": "20261213-interviste-gIH-H_MsUEg",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:26",
+   "end": "01:57",
+   "name": "«Sto serena, ma è stato un anno difficile»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna dice di stare abbastanza serena, anche se è stato un anno difficile. La pandemia l'ha aiutata a dare il giusto peso alle cose e a lavorare su se stessa e sulla famiglia.",
+   "topics": [
+    "Sto serena, ma è stato un anno difficile",
+    "serenità",
+    "anno",
+    "difficile",
+    "pandemia",
+    "famiglia",
+    "lavorare",
+    "stessa",
+    "grata"
+   ],
+   "tags": [
+    "serenità",
+    "anno",
+    "difficile",
+    "pandemia",
+    "famiglia",
+    "lavorare",
+    "stessa",
+    "grata"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "03:42",
+   "end": "04:17",
+   "name": "«Mio figlio è il punto fermo»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna dice che il figlio Andrea è il centro e il punto più stabile. Veniva da una separazione, un momento complicato soprattutto per i figli, e grazie a lui ha ritrovato il divertimento nella musica.",
+   "topics": [
+    "Mio figlio è il punto fermo",
+    "figlio",
+    "Andrea",
+    "punto",
+    "fermo",
+    "separazione",
+    "figli",
+    "rapporto",
+    "divertirsi"
+   ],
+   "tags": [
+    "figlio",
+    "Andrea",
+    "punto",
+    "fermo",
+    "separazione",
+    "figli",
+    "rapporto",
+    "divertirsi"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "04:17",
+   "end": "04:49",
+   "name": "«Non prendermi troppo sul serio»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna dice che prima aveva sempre voglia di sperimentare, ballare e giocare con l'immagine. Negli anni aveva smesso, perché in Italia questa cosa non era vista di buon occhio.",
+   "topics": [
+    "Non prendermi troppo sul serio",
+    "giocare",
+    "musica",
+    "sperimentare",
+    "video",
+    "ballare",
+    "immagine",
+    "artista",
+    "completa"
+   ],
+   "tags": [
+    "giocare",
+    "musica",
+    "sperimentare",
+    "video",
+    "ballare",
+    "immagine",
+    "artista",
+    "completa"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "04:49",
+   "end": "05:22",
+   "name": "«Perché non devo reprimermi?»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna racconta di essere stata criticata per il ballo e di aver smesso. Adesso dice: perché devo precludermi la voglia di giocare con la musica? E nel nuovo singolo ha messo due ballerini.",
+   "topics": [
+    "Perché non devo reprimermi?",
+    "criticata",
+    "ballo",
+    "reprimere",
+    "giocare",
+    "musica",
+    "ballerini",
+    "singolo"
+   ],
+   "tags": [
+    "criticata",
+    "ballo",
+    "reprimere",
+    "giocare",
+    "musica",
+    "ballerini",
+    "singolo"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "05:52",
+   "end": "06:25",
+   "name": "«Il primo Sanremo a quattordici anni e mezzo»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna racconta che il primo Sanremo è arrivato a 14 anni e mezzo, dopo l'accademia. Dice che da lì la sua vita è cambiata e non ha fatto le cose che avrebbe dovuto fare alla sua età.",
+   "topics": [
+    "Il primo Sanremo a quattordici anni e mezzo",
+    "Sanremo",
+    "quattordici",
+    "anni",
+    "accademia",
+    "vita",
+    "cambiata",
+    "crescere",
+    "velocemente"
+   ],
+   "tags": [
+    "Sanremo",
+    "quattordici",
+    "anni",
+    "accademia",
+    "vita",
+    "cambiata",
+    "crescere",
+    "velocemente"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "06:25",
+   "end": "06:56",
+   "name": "«Sono cresciuta velocemente»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna dice di essere andata a ballare due volte in vita sua. È cresciuta velocemente, è venuta a Roma e ha avuto il figlio a 22 anni: si sente come Benjamin Button.",
+   "topics": [
+    "Sono cresciuta velocemente",
+    "amici",
+    "ballare",
+    "crescere",
+    "Roma",
+    "figlio",
+    "ventidue",
+    "anni",
+    "Benjamin",
+    "Button"
+   ],
+   "tags": [
+    "amici",
+    "ballare",
+    "crescere",
+    "Roma",
+    "figlio",
+    "ventidue",
+    "anni",
+    "Benjamin",
+    "Button"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "08:16",
+   "end": "08:50",
+   "name": "«A quindici anni non c'erano i social»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna dice che a 15 anni non esistevano i social: entravi, cantavi e amavi la musica, senza pregiudizi né giudizi. Cantava per sé.",
+   "topics": [
+    "A quindici anni non c'erano i social",
+    "social",
+    "Sanremo",
+    "incosciente",
+    "pregiudizio",
+    "giudizio",
+    "cantare"
+   ],
+   "tags": [
+    "social",
+    "Sanremo",
+    "incosciente",
+    "pregiudizio",
+    "giudizio",
+    "cantare"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "08:50",
+   "end": "09:20",
+   "name": "«A quindici anni non hai le spalle larghe»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna dice che oggi, tra televisione e social, arriva anche chi commenta. A 15 anni non hai le spalle larghe: il distacco che creava veniva frainteso, era timidezza e paura.",
+   "topics": [
+    "A quindici anni non hai le spalle larghe",
+    "commenti",
+    "social",
+    "spalle",
+    "larghe",
+    "distacco",
+    "timidezza",
+    "paura",
+    "frainteso"
+   ],
+   "tags": [
+    "commenti",
+    "social",
+    "spalle",
+    "larghe",
+    "distacco",
+    "timidezza",
+    "paura",
+    "frainteso"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "09:50",
+   "end": "10:23",
+   "name": "«A mio figlio dico che i social non sono la realtà»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna racconta di parlare molto con il figlio, che spinge per avere Instagram e TikTok. Gli spiega che quella non è la realtà e che le parole hanno un peso, soprattutto in adolescenza.",
+   "topics": [
+    "A mio figlio dico che i social non sono la realtà",
+    "figlio",
+    "social",
+    "Instagram",
+    "TikTok",
+    "realtà",
+    "adolescenza",
+    "parole",
+    "peso",
+    "rispetto"
+   ],
+   "tags": [
+    "figlio",
+    "social",
+    "Instagram",
+    "TikTok",
+    "realtà",
+    "adolescenza",
+    "parole",
+    "peso",
+    "rispetto"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "11:24",
+   "end": "11:58",
+   "name": "«La mia vita privata ha messo in discussione la mia arte»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna dice che la sua vita privata ha messo in discussione la parte artistica. Non condanna chi lo fa e non rimpiange nulla: se tornasse indietro rifarebbe tutto con le stesse persone.",
+   "topics": [
+    "La mia vita privata ha messo in discussione la mia arte",
+    "vita",
+    "privata",
+    "parte",
+    "artistica",
+    "discussione",
+    "rimpianti",
+    "persone"
+   ],
+   "tags": [
+    "vita",
+    "privata",
+    "parte",
+    "artistica",
+    "discussione",
+    "rimpianti",
+    "persone"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "11:58",
+   "end": "12:30",
+   "name": "«Sette volte all'Ariston, ogni volta un esame»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna dice che salire sul palco dell'Ariston è come un esame di maturità: non puoi sbagliare, non puoi stonare e dietro di te c'è un team che lavora.",
+   "topics": [
+    "Sette volte all'Ariston, ogni volta un esame",
+    "Ariston",
+    "sette",
+    "volte",
+    "esame",
+    "maturità",
+    "palco",
+    "stonare",
+    "team"
+   ],
+   "tags": [
+    "Ariston",
+    "sette",
+    "volte",
+    "esame",
+    "maturità",
+    "palco",
+    "stonare",
+    "team"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "12:49",
+   "end": "13:21",
+   "name": "«Vent'anni dopo devo ancora dimostrare»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "A vent'anni dal primo Sanremo, Anna dice che c'è ancora gente a cui deve dimostrare qualcosa. Poi ha capito che non può accontentare tutti.",
+   "topics": [
+    "Vent'anni dopo devo ancora dimostrare",
+    "vent'anni",
+    "Sanremo",
+    "dimostrare",
+    "accontentare",
+    "tutti",
+    "cambiare",
+    "canale"
+   ],
+   "tags": [
+    "vent'anni",
+    "Sanremo",
+    "dimostrare",
+    "accontentare",
+    "tutti",
+    "cambiare",
+    "canale"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "13:21",
+   "end": "13:53",
+   "name": "«Noi donne sentiamo di dover dimostrare di più»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna dice che le donne sentono di dover dimostrare sempre qualcosa in più. Anche la più forte, dice, ha le sue debolezze.",
+   "topics": [
+    "Noi donne sentiamo di dover dimostrare di più",
+    "donne",
+    "dimostrare",
+    "insicurezze",
+    "forza",
+    "debolezze"
+   ],
+   "tags": [
+    "donne",
+    "dimostrare",
+    "insicurezze",
+    "forza",
+    "debolezze"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "13:53",
+   "end": "14:26",
+   "name": "«La nostra autonomia dà fastidio»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna dice che a volte l'autonomia e l'indipendenza delle donne danno fastidio. Poi racconta che una sua canzone ha aiutato molti ragazzi a parlare e a sentirsi capiti.",
+   "topics": [
+    "La nostra autonomia dà fastidio",
+    "autonomia",
+    "indipendenza",
+    "pensiero",
+    "uomini",
+    "fastidio",
+    "canzone",
+    "ragazzi",
+    "liberi"
+   ],
+   "tags": [
+    "autonomia",
+    "indipendenza",
+    "pensiero",
+    "uomini",
+    "fastidio",
+    "canzone",
+    "ragazzi",
+    "liberi"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "14:26",
+   "end": "15:00",
+   "name": "«Essere guardata a volte mi pesa»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "La canzone è scritta da Mogol. Anna cita il testo: essere guardata e seguita a volte le pesa, perché certi complimenti rozzi la fanno sentire una farfalla o un giocattolo.",
+   "topics": [
+    "Essere guardata a volte mi pesa",
+    "Mogol",
+    "canzone",
+    "guardata",
+    "complimenti",
+    "rozzi",
+    "farfalla",
+    "giocattolo"
+   ],
+   "tags": [
+    "Mogol",
+    "canzone",
+    "guardata",
+    "complimenti",
+    "rozzi",
+    "farfalla",
+    "giocattolo"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "15:31",
+   "end": "16:06",
+   "name": "«La donna deve essere soggetto, non oggetto»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna dice di aver sempre parlato del rispetto della donna nelle sue canzoni. Le piace vedere una donna che non è un oggetto ma il soggetto di un video.",
+   "topics": [
+    "La donna deve essere soggetto, non oggetto",
+    "rispetto",
+    "donna",
+    "oggetto",
+    "soggetto",
+    "video",
+    "tematiche",
+    "Madonna",
+    "consapevole"
+   ],
+   "tags": [
+    "rispetto",
+    "donna",
+    "oggetto",
+    "soggetto",
+    "video",
+    "tematiche",
+    "Madonna",
+    "consapevole"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "16:25",
+   "end": "16:59",
+   "name": "«Achille Lauro cantava la mia canzone sotto la doccia»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna racconta che Achille Lauro le ha scritto di cantare Ragazza di periferia sotto la doccia e le ha proposto di rifarla. Lei ha detto sì: la musica è sperimentazione.",
+   "topics": [
+    "Achille Lauro cantava la mia canzone sotto la doccia",
+    "Achille",
+    "Lauro",
+    "ragazza",
+    "periferia",
+    "doccia",
+    "tournée",
+    "Instagram",
+    "collaborazione"
+   ],
+   "tags": [
+    "Achille",
+    "Lauro",
+    "ragazza",
+    "periferia",
+    "doccia",
+    "tournée",
+    "Instagram",
+    "collaborazione"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "18:18",
+   "end": "18:51",
+   "name": "«Dieci anni fa l'omaggio ad Anna Oxa fu criticato»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna racconta che dieci anni fa, a Sanremo con Bastardo, ogni sera faceva un omaggio a una grande artista. Quando si è vestita da uomo per Anna Oxa sono arrivate le critiche.",
+   "topics": [
+    "Dieci anni fa l'omaggio ad Anna Oxa fu criticato",
+    "Sanremo",
+    "Bastardo",
+    "Tommasini",
+    "omaggio",
+    "Anna",
+    "Oxa",
+    "critiche",
+    "Rai",
+    "vestita",
+    "uomo"
+   ],
+   "tags": [
+    "Sanremo",
+    "Bastardo",
+    "Tommasini",
+    "omaggio",
+    "Anna",
+    "Oxa",
+    "critiche",
+    "Rai",
+    "vestita",
+    "uomo"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "19:43",
+   "end": "20:16",
+   "name": "«Mio figlio sceglie i miei singoli»",
+   "category": "celebrity_interview",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Anna racconta che il figlio le dà consigli di look e ha scelto il singolo Essere nata. Le ha detto di stare al passo con TikTok e di fare la coreografia.",
+   "topics": [
+    "Mio figlio sceglie i miei singoli",
+    "figlio",
+    "consigli",
+    "look",
+    "singolo",
+    "TikTok",
+    "coreografia",
+    "ballare"
+   ],
+   "tags": [
+    "figlio",
+    "consigli",
+    "look",
+    "singolo",
+    "TikTok",
+    "coreografia",
+    "ballare"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "03:42",
+   "end": "03:54",
+   "name": "«Mio figlio è il punto fermo»",
+   "category": "celebrity_hook",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Chi le dà stabilità.",
+   "topics": [
+    "Mio figlio è il punto fermo",
+    "figlio",
+    "punto",
+    "fermo",
+    "separazione"
+   ],
+   "tags": [
+    "figlio",
+    "punto",
+    "fermo",
+    "separazione"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "11:41",
+   "end": "11:53",
+   "name": "«La vita privata ha messo in discussione la mia arte»",
+   "category": "celebrity_hook",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Il prezzo pagato sulla carriera.",
+   "topics": [
+    "La vita privata ha messo in discussione la mia arte",
+    "vita",
+    "privata",
+    "arte",
+    "discussione"
+   ],
+   "tags": [
+    "vita",
+    "privata",
+    "arte",
+    "discussione"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "13:21",
+   "end": "13:33",
+   "name": "«Noi donne dobbiamo dimostrare di più»",
+   "category": "celebrity_hook",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "La frase sulle donne e il successo.",
+   "topics": [
+    "Noi donne dobbiamo dimostrare di più",
+    "donne",
+    "dimostrare",
+    "insicurezze"
+   ],
+   "tags": [
+    "donne",
+    "dimostrare",
+    "insicurezze"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "19:59",
+   "end": "20:11",
+   "name": "«Mamma, devi stare al passo con TikTok»",
+   "category": "celebrity_hook",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Il consiglio del figlio sulla carriera.",
+   "topics": [
+    "Mamma, devi stare al passo con TikTok",
+    "figlio",
+    "TikTok",
+    "coreografia",
+    "consiglio"
+   ],
+   "tags": [
+    "figlio",
+    "TikTok",
+    "coreografia",
+    "consiglio"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "06:09",
+   "end": "06:20",
+   "name": "«Il primo Sanremo a quattordici anni e mezzo»",
+   "category": "celebrity_micro",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "L'età del debutto.",
+   "topics": [
+    "Il primo Sanremo a quattordici anni e mezzo",
+    "Sanremo",
+    "quattordici",
+    "anni",
+    "accademia"
+   ],
+   "tags": [
+    "Sanremo",
+    "quattordici",
+    "anni",
+    "accademia"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "06:38",
+   "end": "06:50",
+   "name": "«Ho saltato una fase della vita»",
+   "category": "celebrity_micro",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Cosa ha sacrificato per la carriera.",
+   "topics": [
+    "Ho saltato una fase della vita",
+    "figlio",
+    "ventidue",
+    "anni",
+    "fase",
+    "saltata"
+   ],
+   "tags": [
+    "figlio",
+    "ventidue",
+    "anni",
+    "fase",
+    "saltata"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "10:06",
+   "end": "10:18",
+   "name": "«Le parole hanno un peso»",
+   "category": "celebrity_micro",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "Cosa insegna al figlio sui social.",
+   "topics": [
+    "Le parole hanno un peso",
+    "parole",
+    "peso",
+    "adolescenza",
+    "rispetto"
+   ],
+   "tags": [
+    "parole",
+    "peso",
+    "adolescenza",
+    "rispetto"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  },
+  {
+   "start": "15:14",
+   "end": "15:25",
+   "name": "«Certi complimenti sono rozzi»",
+   "category": "celebrity_micro",
+   "source_title": "Anna Tatangelo si racconta tra carriera e vita privata - Da noi... a ruota libera 16/05/2021",
+   "source_channel": "Da noi... a ruota libera",
+   "summary": "La frase di Mogol sui complimenti.",
+   "topics": [
+    "Certi complimenti sono rozzi",
+    "complimenti",
+    "rozzi",
+    "offesa",
+    "farfalla"
+   ],
+   "tags": [
+    "complimenti",
+    "rozzi",
+    "offesa",
+    "farfalla"
+   ],
+   "speakers": [
+    "Anna Tatangelo"
+   ],
+   "mentioned_people": [
+    "Anna Tatangelo"
+   ]
+  }
+ ]
+}

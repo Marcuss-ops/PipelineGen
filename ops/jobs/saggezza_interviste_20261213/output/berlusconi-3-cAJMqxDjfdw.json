@@ -1,0 +1,219 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=cAJMqxDjfdw",
+ "title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+ "celebrity": "Silvio Berlusconi",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:31",
+   "end": "03:07",
+   "topic": "«Sono legato ai numeri»",
+   "vector_description": "fact checking numeri imprenditore concretezza politica programmi elettorali veritá",
+   "summary": "Berlusconi dice di essere un imprenditore legato alle cose concrete e ai numeri. Ammette di poter sbagliare, ma sostiene di dire solo cose vere."
+  },
+  {
+   "clip_id": 2,
+   "start": "08:39",
+   "end": "09:16",
+   "topic": "«Il bunga bunga non la sapevo»",
+   "vector_description": "Ruby processo dichiarazioni bunga bunga Gheddafi smentita prima volta aula tribunale Milano",
+   "summary": "Alla conduttrice che gli legge una dichiarazione di Ruby sul «bunga bunga», Berlusconi risponde di non averla mai saputa. Dice che è la prima volta che la sente."
+  },
+  {
+   "clip_id": 3,
+   "start": "09:20",
+   "end": "09:57",
+   "topic": "«Una ragazzina messa in mezzo»",
+   "vector_description": "Ruby giornalisti interviste televisive Clooney Gelmini Cristiano Ronaldo dichiarazioni non vere",
+   "summary": "Berlusconi dice che Ruby era una ragazzina messa in mezzo da giornalisti e televisioni. Sostiene che molte delle sue dichiarazioni, come quelle su Clooney e Cristiano Ronaldo, erano false."
+  },
+  {
+   "clip_id": 4,
+   "start": "09:57",
+   "end": "10:33",
+   "topic": "«Processi costruiti sul nulla»",
+   "vector_description": "processi Rubygate tempo perso diciannove anni tribunale Milano difesa strategia politica",
+   "summary": "Berlusconi dice di stare lontano dai processi che, secondo lui, sono costruiti sul nulla. Aggiunge che in 19 anni gli hanno fatto perdere molto tempo."
+  },
+  {
+   "clip_id": 5,
+   "start": "10:33",
+   "end": "11:10",
+   "topic": "La barzelletta della giunta dell'ANM: «Lei come Leonardo»",
+   "vector_description": "magistratura giunta ANM barzelletta Leonardo Gioconda schiaffi uso politico giustizia",
+   "summary": "Berlusconi racconta una frase sentita da un membro della giunta dell'ANM: se avessero preso schiaffi Leonardo, non avrebbe dipinto la Gioconda. Per lui dimostra che una parte della magistratura usa la giustizia contro gli avversari."
+  },
+  {
+   "clip_id": 6,
+   "start": "11:10",
+   "end": "11:44",
+   "topic": "«118 procedimenti, 2500 udienze»",
+   "vector_description": "procedimenti giudiziari imprenditore prima politica sabati avvocati numeri difesa",
+   "summary": "Berlusconi fa il conto dei procedimenti: due da imprenditore fino a 57 anni, 118 da politico. Dice di aver passato sabati e domeniche con gli avvocati."
+  },
+  {
+   "clip_id": 7,
+   "start": "13:03",
+   "end": "13:38",
+   "topic": "«Monti è il pifferaio magico»",
+   "vector_description": "Monti serietá pifferaio magico fiaba topini illusione senatore a vita giudizio",
+   "summary": "Berlusconi commenta la frase di Monti sulla sua serietà con la fiaba del pifferaio magico. Dice che Monti ha illuso gli italiani e ricorda di aver votato per lui senatore a vita."
+  },
+  {
+   "clip_id": 8,
+   "start": "14:00",
+   "end": "14:35",
+   "topic": "«In 9 anni non ho mai aumentato le tasse»",
+   "vector_description": "tasse pressione fiscale governo Monti conti pubblici crisi promessa elettorale",
+   "summary": "Berlusconi rivendica di non aver mai aumentato le tasse in nove anni di governo. Accusa il governo Monti di aver alzato la pressione fiscale di tre punti."
+  },
+  {
+   "clip_id": 9,
+   "start": "15:10",
+   "end": "15:48",
+   "topic": "«Siamo assediati da chi offre la candidatura»",
+   "vector_description": "liste elettorali ritardo alleanze programma candidati imprenditori manager professionisti",
+   "summary": "Alla domanda sul ritardo delle liste, Berlusconi dice che il tempo è servito per le alleanze e per scrivere il programma. Aggiunge che sono assediati da chi offre la propria candidatura."
+  },
+  {
+   "clip_id": 10,
+   "start": "16:25",
+   "end": "16:59",
+   "topic": "Come si compongono le liste: 50-20-20",
+   "vector_description": "composizione liste imprenditori manager amministratori locali sindaci universitá cultura sport percentuali",
+   "summary": "Berlusconi spiega le quote delle liste: metà protagonisti del mondo del lavoro, una parte amministratori locali, il resto università, cultura e sport. Ne smentisce uno con i giocatori del Milan."
+  },
+  {
+   "clip_id": 11,
+   "start": "23:38",
+   "end": "24:15",
+   "topic": "«Siamo la lista più pulita del Parlamento»",
+   "vector_description": "liste pulite condanne parlamentari garanzia giustizialismo candidature indagati",
+   "summary": "Berlusconi sostiene che la sua è la lista più pulita del Parlamento: una sola condanna su 420 parlamentari. Rivendica di non essere giustizialista ma garantista."
+  },
+  {
+   "clip_id": 12,
+   "start": "24:35",
+   "end": "25:13",
+   "topic": "«Ho una chiesa ad Arcore»",
+   "vector_description": "cattolicesimo Salesiani chiesa Arcore messa famiglia sacerdoti suore educazione religiosa",
+   "summary": "Alla domanda su cosa significhi per lui essere cattolico, Berlusconi cita la famiglia con tre sacerdoti e sette zie suore. Dice che ad Arcore ha una chiesa dove si dice messa tutte le mattine."
+  },
+  {
+   "clip_id": 13,
+   "start": "25:13",
+   "end": "25:49",
+   "topic": "«Non credo di dover dire se mi risposo»",
+   "vector_description": "risposarsi separazione fidanzata sacramento matrimonio privacy due persone coinvolte",
+   "summary": "Alla domanda se intende risposarsi, Berlusconi risponde che ci sono due persone coinvolte e che non sarebbe corretto fare affermazioni. Poi parla della separazione."
+  },
+  {
+   "clip_id": 14,
+   "start": "29:16",
+   "end": "29:51",
+   "topic": "«I numeri contano meno dei trend»",
+   "vector_description": "sondaggi trend rimonta coalizione punti distacco campagna elettorale recupero",
+   "summary": "Berlusconi commenta i sondaggi dicendo che contano i trend, non i numeri. Dice che la sua coalizione è in rimonta e ricorda il recupero del 2006."
+  },
+  {
+   "clip_id": 15,
+   "start": "32:27",
+   "end": "33:03",
+   "topic": "Lo sgravio per chi assume a tempo indeterminato",
+   "vector_description": "assunzioni contributi sgravio credito imposta costo lavoro contratti indeterminato proposta",
+   "summary": "Berlusconi spiega la proposta: sospendere i contributi per un nuovo assunto a tempo indeterminato, senza costi per lo Stato. Il costo aziendale non sarebbe gravato da contributi."
+  },
+  {
+   "clip_id": 16,
+   "start": "35:34",
+   "end": "36:12",
+   "topic": "«Se non si cambia la Costituzione»",
+   "vector_description": "riforma costituzionale premier ministri decreto legge una sola camera Consulta riforme necessarie",
+   "summary": "Berlusconi insiste sulla riforma costituzionale: premier che nomina e revoca i ministri, decreto legge, una sola camera con tempi certi. Senza questa riforma, dice, il paese non va da nessuna parte."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "02:11",
+   "end": "02:27",
+   "topic": "«I politici raccontano storielle, io no»",
+   "vector_description": "fact checking politici storielle numeri veritá",
+   "summary": "La frase con cui accetta il fact checking in diretta."
+  },
+  {
+   "hook_id": 2,
+   "start": "08:57",
+   "end": "09:12",
+   "topic": "«Il bunga bunga? Non la sapevo»",
+   "vector_description": "bunga bunga dichiarazione Ruby smentita",
+   "summary": "La risposta più tesa dell'intervista."
+  },
+  {
+   "hook_id": 3,
+   "start": "13:03",
+   "end": "13:18",
+   "topic": "«Il pifferaio magico»",
+   "vector_description": "Monti pifferaio magico fiaba illusione",
+   "summary": "L'attacco diretto al presidente del Consiglio."
+  },
+  {
+   "hook_id": 4,
+   "start": "38:05",
+   "end": "38:20",
+   "topic": "«Più in 9 anni che in 50 governi»",
+   "vector_description": "governo risultati riforme bilancio rivendicazione",
+   "summary": "Il bilancio che rivendica del suo governo."
+  },
+  {
+   "hook_id": 5,
+   "start": "33:43",
+   "end": "33:56",
+   "topic": "«Non serve che lo Stato metta soldi»",
+   "vector_description": "sgravio contributi costo Stato proposta lavoro",
+   "summary": "Il punto centrale della sua proposta sul lavoro."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "03:29",
+   "end": "03:38",
+   "topic": "«Chi vota per me non sa per chi vota»",
+   "vector_description": "legge elettorale candidato premier coalizione simboli partito",
+   "summary": "La domanda della conduttrice sul premier."
+  },
+  {
+   "micro_id": 2,
+   "start": "15:48",
+   "end": "15:59",
+   "topic": "«Difficoltà della scelta»",
+   "vector_description": "liste candidature offerte giovani professionisti selezione",
+   "summary": "Cosa frena la chiusura delle liste."
+  },
+  {
+   "micro_id": 3,
+   "start": "20:54",
+   "end": "21:05",
+   "topic": "«Grasso non è una figura di garanzia»",
+   "vector_description": "Grasso magistrato politica candidatura giudizio",
+   "summary": "Il giudizio sul magistrato sceso in politica."
+  },
+  {
+   "micro_id": 4,
+   "start": "24:15",
+   "end": "24:27",
+   "topic": "«Sono stato alunno dei Salesiani»",
+   "vector_description": "Salesiani educazione cattolica messa organo famiglia",
+   "summary": "La parte personale della risposta sul cattolicesimo."
+  },
+  {
+   "micro_id": 5,
+   "start": "35:16",
+   "end": "35:27",
+   "topic": "«Disistima? Adesso non c'è tempo»",
+   "vector_description": "stima avversari Tremonti rispetto dialettica",
+   "summary": "Come evita la domanda sugli avversari che non stima."
+  }
+ ]
+}

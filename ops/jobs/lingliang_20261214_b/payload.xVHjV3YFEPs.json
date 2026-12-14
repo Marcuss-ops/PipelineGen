@@ -1,0 +1,120 @@
+{
+  "url": "https://www.youtube.com/watch?v=xVHjV3YFEPs",
+  "segments": [
+    {
+      "start": "00:00:39",
+      "end": "00:01:14",
+      "name": "Condanna di una nuova aggressione in metro e sicurezza urbana",
+      "category": "crime",
+      "source_title": "Zohran Mamdani Reacts To People Who Criticized His Response To Jacky Liang's Death",
+      "summary": "Il sindaco Zohran Mamdani condanna una nuova aggressione avvenuta sulla banchina di Elmhurst ai danni di un ventitreenne, ribadendo l'impegno a garantire viaggi sicuri a tutti i newyorkesi.",
+      "topics": [
+        "Condanna di una nuova aggressione in metro e sicurezza urbana"
+      ]
+    },
+    {
+      "start": "00:01:14",
+      "end": "00:01:52",
+      "name": "Senso di appartenenza e tutela dei newyorkesi asiatici",
+      "category": "crime",
+      "source_title": "Zohran Mamdani Reacts To People Who Criticized His Response To Jacky Liang's Death",
+      "summary": "Mamdani riconosce che l'omicidio di Liang ha spinto molti cinesi e asiatico-americani a denunciare molestie e a chiedersi se appartengano davvero alla città, promettendo risposte concrete.",
+      "topics": [
+        "Senso di appartenenza e tutela dei newyorkesi asiatici"
+      ]
+    },
+    {
+      "start": "00:01:52",
+      "end": "00:02:30",
+      "name": "La telefonata al Presidente per i visti dei familiari dalla Cina",
+      "category": "crime",
+      "source_title": "Zohran Mamdani Reacts To People Who Criticized His Response To Jacky Liang's Death",
+      "summary": "Il sindaco racconta di aver chiamato il Presidente dopo l'incontro con il cugino Jimmy, ottenendo l'approvazione rapida dei visti sia per i parenti di Liang sia per le vittime del crollo di Flatbush.",
+      "topics": [
+        "La telefonata al Presidente per i visti dei familiari dalla Cina"
+      ]
+    },
+    {
+      "start": "00:02:35",
+      "end": "00:03:11",
+      "name": "Arrivo dei familiari a NYC e scuse ai leader AAPI",
+      "category": "crime",
+      "source_title": "Zohran Mamdani Reacts To People Who Criticized His Response To Jacky Liang's Death",
+      "summary": "Mamdani annuncia che tutti i familiari di Liang sono arrivati dalla Cina e rivela di essersi scusato con oltre 30 leader AAPI per il ritardo nella sua prima dichiarazione ufficiale, istituendo incontri trimestrali.",
+      "topics": [
+        "Arrivo dei familiari a NYC e scuse ai leader AAPI"
+      ]
+    },
+    {
+      "start": "00:00:06",
+      "end": "00:00:19",
+      "name": "Hook: Un altro giovane aggredito da un gruppo di teenager in metro",
+      "category": "crime",
+      "source_title": "Zohran Mamdani Reacts To People Who Criticized His Response To Jacky Liang's Death",
+      "summary": "La domanda dei cronisti al sindaco su un nuovo pestaggio da parte di adolescenti avvenuto il giorno prima in metropolitana.",
+      "topics": [
+        "Hook: Un altro giovane aggredito da un gruppo di teenager in metro"
+      ]
+    },
+    {
+      "start": "00:02:18",
+      "end": "00:02:30",
+      "name": "Hook: Ho chiamato il Presidente per far arrivare la famiglia dalla Cina",
+      "category": "crime",
+      "source_title": "Zohran Mamdani Reacts To People Who Criticized His Response To Jacky Liang's Death",
+      "summary": "Il retroscena istituzionale sulla chiamata tra il sindaco di New York e il Presidente per sbloccare i visti.",
+      "topics": [
+        "Hook: Ho chiamato il Presidente per far arrivare la famiglia dalla Cina"
+      ]
+    },
+    {
+      "start": "00:02:52",
+      "end": "00:03:04",
+      "name": "Hook: Ho iniziato l'incontro chiedendo scusa per il mio ritardo",
+      "category": "crime",
+      "source_title": "Zohran Mamdani Reacts To People Who Criticized His Response To Jacky Liang's Death",
+      "summary": "L'ammissione pubblica del sindaco di essersi scusato con i rappresentanti della comunità asiatica.",
+      "topics": [
+        "Hook: Ho iniziato l'incontro chiedendo scusa per il mio ritardo"
+      ]
+    },
+    {
+      "start": "00:01:31",
+      "end": "00:01:41",
+      "name": "MicroClip: Chi ha costruito questa città si chiede se ne faccia parte",
+      "category": "crime",
+      "source_title": "Zohran Mamdani Reacts To People Who Criticized His Response To Jacky Liang's Death",
+      "summary": "La riflessione del sindaco sul disagio dei cittadini asiatici che hanno contribuito a costruire New York ma oggi non si sentono al sicuro.",
+      "topics": [
+        "MicroClip: Chi ha costruito questa città si chiede se ne faccia parte"
+      ]
+    },
+    {
+      "start": "00:02:41",
+      "end": "00:02:52",
+      "name": "MicroClip: Tutta la famiglia di Jacky è ora a New York",
+      "category": "crime",
+      "source_title": "Zohran Mamdani Reacts To People Who Criticized His Response To Jacky Liang's Death",
+      "summary": "La conferma ufficiale che tutti i parenti provenienti dalla Cina sono finalmente giunti a New York.",
+      "topics": [
+        "MicroClip: Tutta la famiglia di Jacky è ora a New York"
+      ]
+    },
+    {
+      "start": "00:03:00",
+      "end": "00:03:17",
+      "name": "MicroClip: Scuse per il ritardo e impegni concreti ogni tre mesi",
+      "category": "crime",
+      "source_title": "Zohran Mamdani Reacts To People Who Criticized His Response To Jacky Liang's Death",
+      "summary": "La sintesi della risposta alle critiche: scuse per la lentezza iniziale e tavoli permanenti ogni trimestre.",
+      "topics": [
+        "MicroClip: Scuse per il ritardo e impegni concreti ogni tre mesi"
+      ]
+    }
+  ],
+  "force_keyframes": true,
+  "concurrency": 4,
+  "destination": {
+    "folder_id": "1Sw7tgS5hMwqPo5G6ukwBclHddCQ_-qUR"
+  }
+}

@@ -1,0 +1,961 @@
+{
+ "url": "https://www.youtube.com/watch?v=cAJMqxDjfdw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1PcTxyVgtbZXA6yqDkKMx14JsaTQSN3Aq",
+  "subfolder_name": "20261213-interviste-cAJMqxDjfdw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:31",
+   "end": "03:07",
+   "name": "«Sono legato ai numeri»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Berlusconi dice di essere un imprenditore legato alle cose concrete e ai numeri. Ammette di poter sbagliare, ma sostiene di dire solo cose vere.",
+   "topics": [
+    "Sono legato ai numeri",
+    "fact",
+    "checking",
+    "numeri",
+    "imprenditore",
+    "concretezza",
+    "politica",
+    "programmi",
+    "elettorali",
+    "veritá"
+   ],
+   "tags": [
+    "fact",
+    "checking",
+    "numeri",
+    "imprenditore",
+    "concretezza",
+    "politica",
+    "programmi",
+    "elettorali",
+    "veritá"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "08:39",
+   "end": "09:16",
+   "name": "«Il bunga bunga non la sapevo»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Alla conduttrice che gli legge una dichiarazione di Ruby sul «bunga bunga», Berlusconi risponde di non averla mai saputa. Dice che è la prima volta che la sente.",
+   "topics": [
+    "Il bunga bunga non la sapevo",
+    "Ruby",
+    "processo",
+    "dichiarazioni",
+    "bunga",
+    "Gheddafi",
+    "smentita",
+    "prima",
+    "volta",
+    "aula",
+    "tribunale",
+    "Milano"
+   ],
+   "tags": [
+    "Ruby",
+    "processo",
+    "dichiarazioni",
+    "bunga",
+    "Gheddafi",
+    "smentita",
+    "prima",
+    "volta",
+    "aula",
+    "tribunale",
+    "Milano"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "09:20",
+   "end": "09:57",
+   "name": "«Una ragazzina messa in mezzo»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Berlusconi dice che Ruby era una ragazzina messa in mezzo da giornalisti e televisioni. Sostiene che molte delle sue dichiarazioni, come quelle su Clooney e Cristiano Ronaldo, erano false.",
+   "topics": [
+    "Una ragazzina messa in mezzo",
+    "Ruby",
+    "giornalisti",
+    "interviste",
+    "televisive",
+    "Clooney",
+    "Gelmini",
+    "Cristiano",
+    "Ronaldo",
+    "dichiarazioni",
+    "vere"
+   ],
+   "tags": [
+    "Ruby",
+    "giornalisti",
+    "interviste",
+    "televisive",
+    "Clooney",
+    "Gelmini",
+    "Cristiano",
+    "Ronaldo",
+    "dichiarazioni",
+    "vere"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "09:57",
+   "end": "10:33",
+   "name": "«Processi costruiti sul nulla»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Berlusconi dice di stare lontano dai processi che, secondo lui, sono costruiti sul nulla. Aggiunge che in 19 anni gli hanno fatto perdere molto tempo.",
+   "topics": [
+    "Processi costruiti sul nulla",
+    "processi",
+    "Rubygate",
+    "tempo",
+    "perso",
+    "diciannove",
+    "anni",
+    "tribunale",
+    "Milano",
+    "difesa",
+    "strategia",
+    "politica"
+   ],
+   "tags": [
+    "processi",
+    "Rubygate",
+    "tempo",
+    "perso",
+    "diciannove",
+    "anni",
+    "tribunale",
+    "Milano",
+    "difesa",
+    "strategia",
+    "politica"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "10:33",
+   "end": "11:10",
+   "name": "La barzelletta della giunta dell'ANM: «Lei come Leonardo»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Berlusconi racconta una frase sentita da un membro della giunta dell'ANM: se avessero preso schiaffi Leonardo, non avrebbe dipinto la Gioconda. Per lui dimostra che una parte della magistratura usa la giustizia contro gli avversari.",
+   "topics": [
+    "La barzelletta della giunta dell'ANM: «Lei come Leonardo",
+    "magistratura",
+    "giunta",
+    "ANM",
+    "barzelletta",
+    "Leonardo",
+    "Gioconda",
+    "schiaffi",
+    "uso",
+    "politico",
+    "giustizia"
+   ],
+   "tags": [
+    "magistratura",
+    "giunta",
+    "ANM",
+    "barzelletta",
+    "Leonardo",
+    "Gioconda",
+    "schiaffi",
+    "uso",
+    "politico",
+    "giustizia"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "11:10",
+   "end": "11:44",
+   "name": "«118 procedimenti, 2500 udienze»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Berlusconi fa il conto dei procedimenti: due da imprenditore fino a 57 anni, 118 da politico. Dice di aver passato sabati e domeniche con gli avvocati.",
+   "topics": [
+    "118 procedimenti, 2500 udienze",
+    "procedimenti",
+    "giudiziari",
+    "imprenditore",
+    "prima",
+    "politica",
+    "sabati",
+    "avvocati",
+    "numeri",
+    "difesa"
+   ],
+   "tags": [
+    "procedimenti",
+    "giudiziari",
+    "imprenditore",
+    "prima",
+    "politica",
+    "sabati",
+    "avvocati",
+    "numeri",
+    "difesa"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "13:03",
+   "end": "13:38",
+   "name": "«Monti è il pifferaio magico»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Berlusconi commenta la frase di Monti sulla sua serietà con la fiaba del pifferaio magico. Dice che Monti ha illuso gli italiani e ricorda di aver votato per lui senatore a vita.",
+   "topics": [
+    "Monti è il pifferaio magico",
+    "Monti",
+    "serietá",
+    "pifferaio",
+    "magico",
+    "fiaba",
+    "topini",
+    "illusione",
+    "senatore",
+    "vita",
+    "giudizio"
+   ],
+   "tags": [
+    "Monti",
+    "serietá",
+    "pifferaio",
+    "magico",
+    "fiaba",
+    "topini",
+    "illusione",
+    "senatore",
+    "vita",
+    "giudizio"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "14:00",
+   "end": "14:35",
+   "name": "«In 9 anni non ho mai aumentato le tasse»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Berlusconi rivendica di non aver mai aumentato le tasse in nove anni di governo. Accusa il governo Monti di aver alzato la pressione fiscale di tre punti.",
+   "topics": [
+    "In 9 anni non ho mai aumentato le tasse",
+    "tasse",
+    "pressione",
+    "fiscale",
+    "governo",
+    "Monti",
+    "conti",
+    "pubblici",
+    "crisi",
+    "promessa",
+    "elettorale"
+   ],
+   "tags": [
+    "tasse",
+    "pressione",
+    "fiscale",
+    "governo",
+    "Monti",
+    "conti",
+    "pubblici",
+    "crisi",
+    "promessa",
+    "elettorale"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "15:10",
+   "end": "15:48",
+   "name": "«Siamo assediati da chi offre la candidatura»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Alla domanda sul ritardo delle liste, Berlusconi dice che il tempo è servito per le alleanze e per scrivere il programma. Aggiunge che sono assediati da chi offre la propria candidatura.",
+   "topics": [
+    "Siamo assediati da chi offre la candidatura",
+    "liste",
+    "elettorali",
+    "ritardo",
+    "alleanze",
+    "programma",
+    "candidati",
+    "imprenditori",
+    "manager",
+    "professionisti"
+   ],
+   "tags": [
+    "liste",
+    "elettorali",
+    "ritardo",
+    "alleanze",
+    "programma",
+    "candidati",
+    "imprenditori",
+    "manager",
+    "professionisti"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "16:25",
+   "end": "16:59",
+   "name": "Come si compongono le liste: 50-20-20",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Berlusconi spiega le quote delle liste: metà protagonisti del mondo del lavoro, una parte amministratori locali, il resto università, cultura e sport. Ne smentisce uno con i giocatori del Milan.",
+   "topics": [
+    "Come si compongono le liste: 50-20-20",
+    "composizione",
+    "liste",
+    "imprenditori",
+    "manager",
+    "amministratori",
+    "locali",
+    "sindaci",
+    "universitá",
+    "cultura",
+    "sport",
+    "percentuali"
+   ],
+   "tags": [
+    "composizione",
+    "liste",
+    "imprenditori",
+    "manager",
+    "amministratori",
+    "locali",
+    "sindaci",
+    "universitá",
+    "cultura",
+    "sport",
+    "percentuali"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "23:38",
+   "end": "24:15",
+   "name": "«Siamo la lista più pulita del Parlamento»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Berlusconi sostiene che la sua è la lista più pulita del Parlamento: una sola condanna su 420 parlamentari. Rivendica di non essere giustizialista ma garantista.",
+   "topics": [
+    "Siamo la lista più pulita del Parlamento",
+    "liste",
+    "pulite",
+    "condanne",
+    "parlamentari",
+    "garanzia",
+    "giustizialismo",
+    "candidature",
+    "indagati"
+   ],
+   "tags": [
+    "liste",
+    "pulite",
+    "condanne",
+    "parlamentari",
+    "garanzia",
+    "giustizialismo",
+    "candidature",
+    "indagati"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "24:35",
+   "end": "25:13",
+   "name": "«Ho una chiesa ad Arcore»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Alla domanda su cosa significhi per lui essere cattolico, Berlusconi cita la famiglia con tre sacerdoti e sette zie suore. Dice che ad Arcore ha una chiesa dove si dice messa tutte le mattine.",
+   "topics": [
+    "Ho una chiesa ad Arcore",
+    "cattolicesimo",
+    "Salesiani",
+    "chiesa",
+    "Arcore",
+    "messa",
+    "famiglia",
+    "sacerdoti",
+    "suore",
+    "educazione",
+    "religiosa"
+   ],
+   "tags": [
+    "cattolicesimo",
+    "Salesiani",
+    "chiesa",
+    "Arcore",
+    "messa",
+    "famiglia",
+    "sacerdoti",
+    "suore",
+    "educazione",
+    "religiosa"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "25:13",
+   "end": "25:49",
+   "name": "«Non credo di dover dire se mi risposo»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Alla domanda se intende risposarsi, Berlusconi risponde che ci sono due persone coinvolte e che non sarebbe corretto fare affermazioni. Poi parla della separazione.",
+   "topics": [
+    "Non credo di dover dire se mi risposo",
+    "risposarsi",
+    "separazione",
+    "fidanzata",
+    "sacramento",
+    "matrimonio",
+    "privacy",
+    "due",
+    "persone",
+    "coinvolte"
+   ],
+   "tags": [
+    "risposarsi",
+    "separazione",
+    "fidanzata",
+    "sacramento",
+    "matrimonio",
+    "privacy",
+    "due",
+    "persone",
+    "coinvolte"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "29:16",
+   "end": "29:51",
+   "name": "«I numeri contano meno dei trend»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Berlusconi commenta i sondaggi dicendo che contano i trend, non i numeri. Dice che la sua coalizione è in rimonta e ricorda il recupero del 2006.",
+   "topics": [
+    "I numeri contano meno dei trend",
+    "sondaggi",
+    "trend",
+    "rimonta",
+    "coalizione",
+    "punti",
+    "distacco",
+    "campagna",
+    "elettorale",
+    "recupero"
+   ],
+   "tags": [
+    "sondaggi",
+    "trend",
+    "rimonta",
+    "coalizione",
+    "punti",
+    "distacco",
+    "campagna",
+    "elettorale",
+    "recupero"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "32:27",
+   "end": "33:03",
+   "name": "Lo sgravio per chi assume a tempo indeterminato",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Berlusconi spiega la proposta: sospendere i contributi per un nuovo assunto a tempo indeterminato, senza costi per lo Stato. Il costo aziendale non sarebbe gravato da contributi.",
+   "topics": [
+    "Lo sgravio per chi assume a tempo indeterminato",
+    "assunzioni",
+    "contributi",
+    "sgravio",
+    "credito",
+    "imposta",
+    "costo",
+    "lavoro",
+    "contratti",
+    "indeterminato",
+    "proposta"
+   ],
+   "tags": [
+    "assunzioni",
+    "contributi",
+    "sgravio",
+    "credito",
+    "imposta",
+    "costo",
+    "lavoro",
+    "contratti",
+    "indeterminato",
+    "proposta"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "35:34",
+   "end": "36:12",
+   "name": "«Se non si cambia la Costituzione»",
+   "category": "celebrity_interview",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Berlusconi insiste sulla riforma costituzionale: premier che nomina e revoca i ministri, decreto legge, una sola camera con tempi certi. Senza questa riforma, dice, il paese non va da nessuna parte.",
+   "topics": [
+    "Se non si cambia la Costituzione",
+    "riforma",
+    "costituzionale",
+    "premier",
+    "ministri",
+    "decreto",
+    "legge",
+    "sola",
+    "camera",
+    "Consulta",
+    "riforme",
+    "necessarie"
+   ],
+   "tags": [
+    "riforma",
+    "costituzionale",
+    "premier",
+    "ministri",
+    "decreto",
+    "legge",
+    "sola",
+    "camera",
+    "Consulta",
+    "riforme",
+    "necessarie"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:27",
+   "name": "«I politici raccontano storielle, io no»",
+   "category": "celebrity_hook",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "La frase con cui accetta il fact checking in diretta.",
+   "topics": [
+    "I politici raccontano storielle, io no",
+    "fact",
+    "checking",
+    "politici",
+    "storielle",
+    "numeri",
+    "veritá"
+   ],
+   "tags": [
+    "fact",
+    "checking",
+    "politici",
+    "storielle",
+    "numeri",
+    "veritá"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "08:57",
+   "end": "09:12",
+   "name": "«Il bunga bunga? Non la sapevo»",
+   "category": "celebrity_hook",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "La risposta più tesa dell'intervista.",
+   "topics": [
+    "Il bunga bunga? Non la sapevo",
+    "bunga",
+    "dichiarazione",
+    "Ruby",
+    "smentita"
+   ],
+   "tags": [
+    "bunga",
+    "dichiarazione",
+    "Ruby",
+    "smentita"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "13:03",
+   "end": "13:18",
+   "name": "«Il pifferaio magico»",
+   "category": "celebrity_hook",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "L'attacco diretto al presidente del Consiglio.",
+   "topics": [
+    "Il pifferaio magico",
+    "Monti",
+    "pifferaio",
+    "magico",
+    "fiaba",
+    "illusione"
+   ],
+   "tags": [
+    "Monti",
+    "pifferaio",
+    "magico",
+    "fiaba",
+    "illusione"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "38:05",
+   "end": "38:20",
+   "name": "«Più in 9 anni che in 50 governi»",
+   "category": "celebrity_hook",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Il bilancio che rivendica del suo governo.",
+   "topics": [
+    "Più in 9 anni che in 50 governi",
+    "governo",
+    "risultati",
+    "riforme",
+    "bilancio",
+    "rivendicazione"
+   ],
+   "tags": [
+    "governo",
+    "risultati",
+    "riforme",
+    "bilancio",
+    "rivendicazione"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "33:43",
+   "end": "33:56",
+   "name": "«Non serve che lo Stato metta soldi»",
+   "category": "celebrity_hook",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Il punto centrale della sua proposta sul lavoro.",
+   "topics": [
+    "Non serve che lo Stato metta soldi",
+    "sgravio",
+    "contributi",
+    "costo",
+    "proposta",
+    "lavoro"
+   ],
+   "tags": [
+    "sgravio",
+    "contributi",
+    "costo",
+    "proposta",
+    "lavoro"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "03:29",
+   "end": "03:38",
+   "name": "«Chi vota per me non sa per chi vota»",
+   "category": "celebrity_micro",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "La domanda della conduttrice sul premier.",
+   "topics": [
+    "Chi vota per me non sa per chi vota",
+    "legge",
+    "elettorale",
+    "candidato",
+    "premier",
+    "coalizione",
+    "simboli",
+    "partito"
+   ],
+   "tags": [
+    "legge",
+    "elettorale",
+    "candidato",
+    "premier",
+    "coalizione",
+    "simboli",
+    "partito"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "15:48",
+   "end": "15:59",
+   "name": "«Difficoltà della scelta»",
+   "category": "celebrity_micro",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Cosa frena la chiusura delle liste.",
+   "topics": [
+    "Difficoltà della scelta",
+    "liste",
+    "candidature",
+    "offerte",
+    "giovani",
+    "professionisti",
+    "selezione"
+   ],
+   "tags": [
+    "liste",
+    "candidature",
+    "offerte",
+    "giovani",
+    "professionisti",
+    "selezione"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "20:54",
+   "end": "21:05",
+   "name": "«Grasso non è una figura di garanzia»",
+   "category": "celebrity_micro",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Il giudizio sul magistrato sceso in politica.",
+   "topics": [
+    "Grasso non è una figura di garanzia",
+    "Grasso",
+    "magistrato",
+    "politica",
+    "candidatura",
+    "giudizio"
+   ],
+   "tags": [
+    "Grasso",
+    "magistrato",
+    "politica",
+    "candidatura",
+    "giudizio"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "24:15",
+   "end": "24:27",
+   "name": "«Sono stato alunno dei Salesiani»",
+   "category": "celebrity_micro",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "La parte personale della risposta sul cattolicesimo.",
+   "topics": [
+    "Sono stato alunno dei Salesiani",
+    "Salesiani",
+    "educazione",
+    "cattolica",
+    "messa",
+    "organo",
+    "famiglia"
+   ],
+   "tags": [
+    "Salesiani",
+    "educazione",
+    "cattolica",
+    "messa",
+    "organo",
+    "famiglia"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  },
+  {
+   "start": "35:16",
+   "end": "35:27",
+   "name": "«Disistima? Adesso non c'è tempo»",
+   "category": "celebrity_micro",
+   "source_title": "Ilaria D'Amico vs Berlusconi a SkyTG24 / Lo Spoglio",
+   "source_channel": "Sky TG24",
+   "summary": "Come evita la domanda sugli avversari che non stima.",
+   "topics": [
+    "Disistima? Adesso non c'è tempo",
+    "stima",
+    "avversari",
+    "Tremonti",
+    "rispetto",
+    "dialettica"
+   ],
+   "tags": [
+    "stima",
+    "avversari",
+    "Tremonti",
+    "rispetto",
+    "dialettica"
+   ],
+   "speakers": [
+    "Silvio Berlusconi"
+   ],
+   "mentioned_people": [
+    "Silvio Berlusconi"
+   ]
+  }
+ ]
+}

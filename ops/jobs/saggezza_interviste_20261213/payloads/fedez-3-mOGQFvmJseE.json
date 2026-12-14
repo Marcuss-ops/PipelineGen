@@ -1,0 +1,897 @@
+{
+ "url": "https://www.youtube.com/watch?v=mOGQFvmJseE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1RdI5-zd9KDVsGaiKPfKBRwDAVPAqML0q",
+  "subfolder_name": "20261213-interviste-mOGQFvmJseE",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "05:15",
+   "end": "05:51",
+   "name": "«Work for equity»: lavoro in cambio di quote",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez dice di non aver mai investito soldi suoi in quasi nessuna società: dà lavoro in cambio di quote. Ha messo denaro solo in un'azienda, Bending Spoons.",
+   "topics": [
+    "Work for equity»: lavoro in cambio di quote",
+    "work",
+    "for",
+    "equity",
+    "societá",
+    "quote",
+    "investimenti",
+    "lavoro",
+    "prestazioni",
+    "holding",
+    "partecipate"
+   ],
+   "tags": [
+    "work",
+    "for",
+    "equity",
+    "societá",
+    "quote",
+    "investimenti",
+    "lavoro",
+    "prestazioni",
+    "holding",
+    "partecipate"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "05:55",
+   "end": "06:32",
+   "name": "Bending Spoons: «ho investito nel team»",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez racconta l'investimento in Bending Spoons: non ha puntato sul prodotto, ma sulle persone. Dice che l'azienda è passata da centinaia di milioni a quasi un miliardo di fatturato.",
+   "topics": [
+    "Bending Spoons: «ho investito nel team",
+    "Bending",
+    "Spoons",
+    "investimento",
+    "team",
+    "Milano",
+    "Silicon",
+    "Valley",
+    "fatturato",
+    "round",
+    "crescita"
+   ],
+   "tags": [
+    "Bending",
+    "Spoons",
+    "investimento",
+    "team",
+    "Milano",
+    "Silicon",
+    "Valley",
+    "fatturato",
+    "round",
+    "crescita"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "07:08",
+   "end": "07:46",
+   "name": "«Non è un energy drink»: la bevanda alcolica",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez distingue il suo progetto da quello di Logan Paul: è una bevanda alcolica, non un energy drink. Spiega che il mercato è diverso, tra grande distribuzione e locali.",
+   "topics": [
+    "Non è un energy drink»: la bevanda alcolica",
+    "energy",
+    "drink",
+    "bevanda",
+    "alcolica",
+    "Logan",
+    "Paul",
+    "moltiplicatore",
+    "GDO",
+    "locali",
+    "Red",
+    "Bull",
+    "Campari",
+    "competitor"
+   ],
+   "tags": [
+    "energy",
+    "drink",
+    "bevanda",
+    "alcolica",
+    "Logan",
+    "Paul",
+    "moltiplicatore",
+    "GDO",
+    "locali",
+    "Red",
+    "Bull",
+    "Campari",
+    "competitor"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "08:40",
+   "end": "09:15",
+   "name": "«La prima celebrity company nel beverage»",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez sostiene che in Italia le celebrity company sono solo nel beauty e nell'abbigliamento. La sua è la prima nel beverage, e risparmia molto sul marketing grazie ai soci artisti.",
+   "topics": [
+    "La prima celebrity company nel beverage",
+    "celebrity",
+    "company",
+    "beverage",
+    "Italia",
+    "beauty",
+    "vestiti",
+    "marchio",
+    "Lazza",
+    "marketing",
+    "risparmio",
+    "investimento"
+   ],
+   "tags": [
+    "celebrity",
+    "company",
+    "beverage",
+    "Italia",
+    "beauty",
+    "vestiti",
+    "marchio",
+    "Lazza",
+    "marketing",
+    "risparmio",
+    "investimento"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "10:34",
+   "end": "11:08",
+   "name": "Lavorare con Leonardo Del Vecchio",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez racconta di lavorare con Leonardo Del Vecchio junior e ricorda la storia del padre, cresciuto in orfanotrofio. Dice che il manager più bravo in Italia è Milleri.",
+   "topics": [
+    "Lavorare con Leonardo Del Vecchio",
+    "Leonardo",
+    "Vecchio",
+    "EssilorLuxottica",
+    "orfanotrofio",
+    "italian",
+    "dream",
+    "Milleri",
+    "manager",
+    "azienda"
+   ],
+   "tags": [
+    "Leonardo",
+    "Vecchio",
+    "EssilorLuxottica",
+    "orfanotrofio",
+    "italian",
+    "dream",
+    "Milleri",
+    "manager",
+    "azienda"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "15:23",
+   "end": "16:00",
+   "name": "«Il vero lusso non è diventare ricchi»",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez dice di essere ossessionato dal fare soldi divertendosi, non dal denaro. Sostiene che il vero lusso è essere ricchi e felici, perché i soldi risolvono solo un problema.",
+   "topics": [
+    "Il vero lusso non è diventare ricchi",
+    "soldi",
+    "ricchezza",
+    "felicitá",
+    "ossessione",
+    "denaro",
+    "divertirsi",
+    "lascito",
+    "lusso",
+    "adrenalina"
+   ],
+   "tags": [
+    "soldi",
+    "ricchezza",
+    "felicitá",
+    "ossessione",
+    "denaro",
+    "divertirsi",
+    "lascito",
+    "lusso",
+    "adrenalina"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "16:22",
+   "end": "16:58",
+   "name": "«Più facile cambiare le cose da fuori»",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Alla domanda sulla politica, Fedez dice che oggi non sente l'esigenza di entrare. Per lui dal palazzo è difficile cambiare le cose: è più facile farlo da fuori.",
+   "topics": [
+    "Più facile cambiare le cose da fuori",
+    "politica",
+    "potere",
+    "candidatura",
+    "palazzo",
+    "cambiare",
+    "fuori",
+    "prioritá",
+    "etá",
+    "carriera"
+   ],
+   "tags": [
+    "politica",
+    "potere",
+    "candidatura",
+    "palazzo",
+    "cambiare",
+    "fuori",
+    "prioritá",
+    "etá",
+    "carriera"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "17:37",
+   "end": "18:15",
+   "name": "Muschio Selvaggio: «ha avuto due vite»",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez dice che Muschio Selvaggio ha avuto due vite: con Luis Sal non si poteva parlare di politica, con Marra sì. Per lui un podcast prende identità dopo uno o due anni.",
+   "topics": [
+    "Muschio Selvaggio: «ha avuto due vite",
+    "Muschio",
+    "Selvaggio",
+    "Luis",
+    "Sal",
+    "Marra",
+    "politica",
+    "podcast",
+    "identitá",
+    "due",
+    "fasi",
+    "conduzione"
+   ],
+   "tags": [
+    "Muschio",
+    "Selvaggio",
+    "Luis",
+    "Sal",
+    "Marra",
+    "politica",
+    "podcast",
+    "identitá",
+    "due",
+    "fasi",
+    "conduzione"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "18:35",
+   "end": "19:12",
+   "name": "«I podcast sono un business inespresso»",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez dice che le società di podcast sono gestite da persone che non capiscono il mezzo. Stima che Muschio Selvaggio, senza i problemi societari, oggi valesse 30-40 milioni.",
+   "topics": [
+    "I podcast sono un business inespresso",
+    "podcast",
+    "business",
+    "valore",
+    "milioni",
+    "societá",
+    "potenziale",
+    "televisione",
+    "futuro",
+    "investimenti"
+   ],
+   "tags": [
+    "podcast",
+    "business",
+    "valore",
+    "milioni",
+    "societá",
+    "potenziale",
+    "televisione",
+    "futuro",
+    "investimenti"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "20:06",
+   "end": "20:42",
+   "name": "Editoria: «i loro lettori moriranno»",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez spiega il problema dell'editoria con la mancanza di ricambio generazionale. Dice che i giornali sono disperati perché il loro pubblico invecchia e i budget si spostano sul digitale.",
+   "topics": [
+    "Editoria: «i loro lettori moriranno",
+    "editoria",
+    "giornali",
+    "crisi",
+    "ricambio",
+    "generazionale",
+    "generazione",
+    "millennial",
+    "investimenti",
+    "pubblicitá"
+   ],
+   "tags": [
+    "editoria",
+    "giornali",
+    "crisi",
+    "ricambio",
+    "generazionale",
+    "generazione",
+    "millennial",
+    "investimenti",
+    "pubblicitá"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "21:27",
+   "end": "22:04",
+   "name": "«La narrazione demonizzante degli influencer»",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez sostiene che la stampa ha costruito una narrazione contro il mondo degli influencer per difendere i propri interessi. Dice che i budget pubblicitari persi dai giornali finiscono agli influencer.",
+   "topics": [
+    "La narrazione demonizzante degli influencer",
+    "influencer",
+    "scandalo",
+    "stampa",
+    "narrazione",
+    "interessi",
+    "pubblicitá",
+    "giornali",
+    "editoria",
+    "concorrenza"
+   ],
+   "tags": [
+    "influencer",
+    "scandalo",
+    "stampa",
+    "narrazione",
+    "interessi",
+    "pubblicitá",
+    "giornali",
+    "editoria",
+    "concorrenza"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "23:20",
+   "end": "23:57",
+   "name": "«Non lavoro sul mio personal brand»",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez dice di non essersi mai messo a tavolino per costruire la sua immagine. Il personal brand, secondo lui, è una conseguenza del lavoro: meno lo studi, meglio è.",
+   "topics": [
+    "Non lavoro sul mio personal brand",
+    "personal",
+    "brand",
+    "visibilitá",
+    "fatturato",
+    "immagine",
+    "conseguenza",
+    "lavoro",
+    "contenuti",
+    "autenticitá"
+   ],
+   "tags": [
+    "personal",
+    "brand",
+    "visibilitá",
+    "fatturato",
+    "immagine",
+    "conseguenza",
+    "lavoro",
+    "contenuti",
+    "autenticitá"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "27:01",
+   "end": "27:38",
+   "name": "Muschio Selvaggio: «società al 50%, nessuno vende»",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez racconta lo stallo societario di Muschio Selvaggio: la società è al 50% e nessuno dei due vuole vendere. Dice che c'è una persona terza che controlla l'azienda e che ripartirebbe da zero.",
+   "topics": [
+    "Muschio Selvaggio: «società al 50%, nessuno vende",
+    "societá",
+    "cinquanta",
+    "cento",
+    "stallo",
+    "Luis",
+    "Sal",
+    "offerta",
+    "giudice",
+    "controllo",
+    "azienda",
+    "valore"
+   ],
+   "tags": [
+    "societá",
+    "cinquanta",
+    "cento",
+    "stallo",
+    "Luis",
+    "Sal",
+    "offerta",
+    "giudice",
+    "controllo",
+    "azienda",
+    "valore"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "37:47",
+   "end": "38:22",
+   "name": "«Influencer è una parola inflazionata»",
+   "category": "celebrity_interview",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Fedez dice che «influencer» è diventata una parola inflazionata, quasi un insulto. Ma i budget delle aziende resteranno nel digitale: la risposta è sì.",
+   "topics": [
+    "Influencer è una parola inflazionata",
+    "influencer",
+    "credibilitá",
+    "Chiara",
+    "Ferragni",
+    "budget",
+    "aziende",
+    "digitale",
+    "futuro",
+    "parola",
+    "insulto"
+   ],
+   "tags": [
+    "influencer",
+    "credibilitá",
+    "Chiara",
+    "Ferragni",
+    "budget",
+    "aziende",
+    "digitale",
+    "futuro",
+    "parola",
+    "insulto"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "15:42",
+   "end": "15:54",
+   "name": "«I soldi risolvono un problema, non tutti»",
+   "category": "celebrity_hook",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "La frase che spiega il suo rapporto con il denaro.",
+   "topics": [
+    "I soldi risolvono un problema, non tutti",
+    "soldi",
+    "ricchezza",
+    "felicitá",
+    "problema",
+    "lusso"
+   ],
+   "tags": [
+    "soldi",
+    "ricchezza",
+    "felicitá",
+    "problema",
+    "lusso"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "07:08",
+   "end": "07:23",
+   "name": "«Non è un energy drink»",
+   "category": "celebrity_hook",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "La precisazione su cui insiste tutta la puntata.",
+   "topics": [
+    "Non è un energy drink",
+    "bevanda",
+    "alcolica",
+    "energy",
+    "drink",
+    "Logan",
+    "Paul",
+    "differenza"
+   ],
+   "tags": [
+    "bevanda",
+    "alcolica",
+    "energy",
+    "drink",
+    "Logan",
+    "Paul",
+    "differenza"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "31:46",
+   "end": "32:00",
+   "name": "«La vita è una coperta corta»",
+   "category": "celebrity_hook",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Come descrive il costo della fama.",
+   "topics": [
+    "La vita è una coperta corta",
+    "popolaritá",
+    "vita",
+    "coperta",
+    "corta",
+    "compromessi",
+    "prezzo"
+   ],
+   "tags": [
+    "popolaritá",
+    "vita",
+    "coperta",
+    "corta",
+    "compromessi",
+    "prezzo"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "29:14",
+   "end": "29:26",
+   "name": "«Segui il contenuto, non il trend»",
+   "category": "celebrity_hook",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "Il consiglio che dà ai due conduttori.",
+   "topics": [
+    "Segui il contenuto, non il trend",
+    "contenuto",
+    "trend",
+    "consiglio",
+    "podcast",
+    "visualizzazioni"
+   ],
+   "tags": [
+    "contenuto",
+    "trend",
+    "consiglio",
+    "podcast",
+    "visualizzazioni"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "03:41",
+   "end": "03:55",
+   "name": "«Credo di non averlo mai compreso»",
+   "category": "celebrity_hook",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "La risposta su cosa sia oggi per lui un creativo.",
+   "topics": [
+    "Credo di non averlo mai compreso",
+    "creativitá",
+    "definizione",
+    "identitá",
+    "carriera",
+    "musica"
+   ],
+   "tags": [
+    "creativitá",
+    "definizione",
+    "identitá",
+    "carriera",
+    "musica"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "06:50",
+   "end": "07:02",
+   "name": "«Non sono il CEO della mia società»",
+   "category": "celebrity_micro",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "La divisione dei compiti che si dá.",
+   "topics": [
+    "Non sono il CEO della mia società",
+    "ruolo",
+    "CEO",
+    "gestione",
+    "team",
+    "creativitá",
+    "contratti",
+    "delegare"
+   ],
+   "tags": [
+    "ruolo",
+    "CEO",
+    "gestione",
+    "team",
+    "creativitá",
+    "contratti",
+    "delegare"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "12:10",
+   "end": "12:21",
+   "name": "«La bibita si chiamava Tubo: diffida Tuborg»",
+   "category": "celebrity_micro",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "L'incidente sul nome prima del lancio.",
+   "topics": [
+    "La bibita si chiamava Tubo: diffida Tuborg",
+    "nome",
+    "prodotto",
+    "diffida",
+    "marchio",
+    "avvocati",
+    "Tuborg",
+    "bevanda"
+   ],
+   "tags": [
+    "nome",
+    "prodotto",
+    "diffida",
+    "marchio",
+    "avvocati",
+    "Tuborg",
+    "bevanda"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "19:12",
+   "end": "19:24",
+   "name": "«Nessuno ha capito i soldi dei podcast»",
+   "category": "celebrity_micro",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "La tesi sul potenziale non sfruttato del mezzo.",
+   "topics": [
+    "Nessuno ha capito i soldi dei podcast",
+    "monetizzazione",
+    "podcast",
+    "modello",
+    "americano",
+    "spotify",
+    "business"
+   ],
+   "tags": [
+    "monetizzazione",
+    "podcast",
+    "modello",
+    "americano",
+    "spotify",
+    "business"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "16:58",
+   "end": "17:09",
+   "name": "«Più facile cambiare da fuori»",
+   "category": "celebrity_micro",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "La frase con cui chiude il discorso sulla politica.",
+   "topics": [
+    "Più facile cambiare da fuori",
+    "politica",
+    "palazzo",
+    "cambiamento",
+    "esterno",
+    "potere"
+   ],
+   "tags": [
+    "politica",
+    "palazzo",
+    "cambiamento",
+    "esterno",
+    "potere"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  },
+  {
+   "start": "24:53",
+   "end": "25:04",
+   "name": "«La puntata in cui litigammo e non è mai uscita»",
+   "category": "celebrity_micro",
+   "source_title": "BUSINESS, BELVE, LUIS E MUSCHIO SELVAGGIO - Con Fedez",
+   "source_channel": "Guru Landia",
+   "summary": "L'episodio che racconta della crisi con Luis Sal.",
+   "topics": [
+    "La puntata in cui litigammo e non è mai uscita",
+    "litigio",
+    "Luis",
+    "Sal",
+    "puntata",
+    "tagliata",
+    "Muschio",
+    "Selvaggio"
+   ],
+   "tags": [
+    "litigio",
+    "Luis",
+    "Sal",
+    "puntata",
+    "tagliata",
+    "Muschio",
+    "Selvaggio"
+   ],
+   "speakers": [
+    "Fedez / Chiara Ferragni"
+   ],
+   "mentioned_people": [
+    "Fedez / Chiara Ferragni"
+   ]
+  }
+ ]
+}

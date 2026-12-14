@@ -1,0 +1,182 @@
+{
+ "group": "bonolis-2",
+ "celebrity": "Paolo Bonolis / Sonia Bruganelli",
+ "video_url": "https://www.youtube.com/watch?v=D_wbWxYVoyM",
+ "title": "Intervista a Sonia Bruganelli tra fragilità, verità e rinascita - Il Colibrì",
+ "channel": "Il Colibrì",
+ "folder_id": "1YCpjQkr2NK6fVPW2qqxgkOZSD8lLvurs",
+ "clips": [
+  {
+   "clip_id": "C01",
+   "start": "03:30",
+   "end": "04:07",
+   "topic": "Il primo attacco di panico a New York",
+   "vector_description": "attacco di panico New York svenimento malessere affanno perdita di coscienza ansia",
+   "summary": "Bruganelli racconta il primo attacco di panico, arrivato a New York. È iniziato come una sensazione di svenimento che è diventata più grande di tutte quelle provate prima."
+  },
+  {
+   "clip_id": "C02",
+   "start": "04:07",
+   "end": "04:45",
+   "topic": "«Una morte che non avviene mai»",
+   "vector_description": "attacco di panico corpo spento testa accesa gambe respirare percezione morte controllo",
+   "summary": "Descrive l'attacco come una morte che non arriva: il corpo si spegne, la testa resta accesa e assiste a tutto. Dice che chi non l'ha provato non riesce a capirlo."
+  },
+  {
+   "clip_id": "C03",
+   "start": "04:45",
+   "end": "05:23",
+   "topic": "Quattro anni di attacchi e la paura che li moltiplica",
+   "vector_description": "quattro anni depressione paura di riviverli moltiplicazione attacchi di panico percorso psicologico",
+   "summary": "Dal primo attacco alla depressione sono passati quattro anni, con attacchi sempre più ravvicinati. La paura di riviverli li faceva moltiplicare."
+  },
+  {
+   "clip_id": "C04",
+   "start": "05:23",
+   "end": "05:59",
+   "topic": "«Inizi a fare meno cose»: la vita che si restringe",
+   "vector_description": "stato di allerta paura costante evitamento luoghi sicuri restringere la vita ansia",
+   "summary": "Chi soffre di attacchi vive in allerta continua, perché non sa quando arriverà il prossimo. La reazione è proteggersi e fare sempre meno cose."
+  },
+  {
+   "clip_id": "C05",
+   "start": "06:04",
+   "end": "06:41",
+   "topic": "Libri e analisi: «dentro di me c'erano cose non risolte»",
+   "vector_description": "libri analisi terapia accettazione problema domande irrisolte psicologo cura",
+   "summary": "I libri l'hanno aiutata quando ha accettato di avere un problema. Dice di aver capito che dentro di sé c'erano cose non risolte e ha iniziato l'analisi."
+  },
+  {
+   "clip_id": "C06",
+   "start": "08:18",
+   "end": "08:56",
+   "topic": "«Anche io, anche io»: le donne che le scrivono",
+   "vector_description": "riscontro del libro messaggi delle donne attacchi di panico depressione personaggio pubblico aspetto umano",
+   "summary": "Dopo il libro molte donne le scrivono per dire «anche io». Dice che serve più la persona umana che la persona forte che dice «ce l'ho fatta»."
+  },
+  {
+   "clip_id": "C07",
+   "start": "10:26",
+   "end": "11:05",
+   "topic": "«Come ci vogliamo raccontare»: l'immagine dell'infallibilità",
+   "vector_description": "immagine social infallibilità frasi motivazionali identità costruita depressione tabù giudizio",
+   "summary": "Bruganelli dice che il problema è come ci raccontiamo: sui social costruiamo un'immagine più forte di quella reale. Così crollare diventa inaccettabile."
+  },
+  {
+   "clip_id": "C08",
+   "start": "14:01",
+   "end": "14:35",
+   "topic": "Raccontare a Paolo prima della separazione: lo rifarebbe?",
+   "vector_description": "separazione racconto a Paolo tradimento verità coppia matrimonio lungo decisione coraggio",
+   "summary": "Bruganelli dice di aver raccontato la crisi a Bonolis mentre accadeva, non in un giorno. Si sono separati conoscendosi a 23 anni e lasciandosi a 49."
+  },
+  {
+   "clip_id": "C09",
+   "start": "15:01",
+   "end": "15:37",
+   "topic": "«La coppia così ti rende meno performante come genitore»",
+   "vector_description": "coppia genitorialità fragilità separazione consapevolezza famiglia supporto reciproco",
+   "summary": "Dice che a un certo punto la coppia così com'era la rendeva meno performante come genitore. Non era finita la coppia genitoriale, né quella professionale."
+  },
+  {
+   "clip_id": "C10",
+   "start": "16:16",
+   "end": "16:51",
+   "topic": "«La parte fisica può finire, la stima resta»",
+   "vector_description": "parte fisica sessualità romanticismo fine attrazione stima rispetto percorso costruito insieme",
+   "summary": "Bruganelli dice che la parte fisica e romantica può finire, perché le persone cambiano. Se c'è stima e rispetto, il resto si può continuare a dare."
+  },
+  {
+   "clip_id": "C11",
+   "start": "17:08",
+   "end": "17:44",
+   "topic": "Il tradimento diventato «Beautiful»",
+   "vector_description": "tradimento racconto romanzo nomi inventati famiglie coinvolte stampa gossip rifare",
+   "summary": "Il racconto del tradimento, dice, è diventato una cosa enorme e romanzata, con nomi buttati a caso che hanno coinvolto persone estranee. Lo rifarebbe, ma senza dare materiale."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": "H01",
+   "start": "03:48",
+   "end": "04:03",
+   "topic": "«Una sensazione di svenimento»",
+   "vector_description": "attacco di panico svenimento inizio sintomi",
+   "summary": "Come è iniziato il primo attacco."
+  },
+  {
+   "hook_id": "H02",
+   "start": "04:27",
+   "end": "04:42",
+   "topic": "«Una perdita totale di controllo»",
+   "vector_description": "controllo perdita corpo testa panico",
+   "summary": "La definizione più dura dell'attacco di panico."
+  },
+  {
+   "hook_id": "H03",
+   "start": "11:05",
+   "end": "11:20",
+   "topic": "«È facile dire: lui non ce la fa»",
+   "vector_description": "giudizio altri colpire fragilità rinchiudersi",
+   "summary": "Sul perché chi crolla si chiude in sé."
+  },
+  {
+   "hook_id": "H04",
+   "start": "17:26",
+   "end": "17:41",
+   "topic": "«Lo rifarei, ma non darei materiale»",
+   "vector_description": "rifare racconto tradimento materiale stampa romanzo",
+   "summary": "Il bilancio su una scelta che ha pagato."
+  },
+  {
+   "hook_id": "H05",
+   "start": "14:22",
+   "end": "14:37",
+   "topic": "«Ci si separa in anni, non in un giorno»",
+   "vector_description": "separazione tempo anni famiglia matrimonio lungo",
+   "summary": "La frase che spiega come finisce un matrimonio di 26 anni."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": "M01",
+   "start": "02:17",
+   "end": "02:29",
+   "topic": "«Crearmi una corazza»",
+   "vector_description": "corazza difesa personaggio forte necessità",
+   "summary": "Perché appariva più dura di com'era."
+  },
+  {
+   "micro_id": "M02",
+   "start": "07:39",
+   "end": "07:51",
+   "topic": "«Sapere che altri l'hanno vissuto»",
+   "vector_description": "libri altre persone vissuto meno soli conforto",
+   "summary": "La funzione dei libri nel suo percorso."
+  },
+  {
+   "micro_id": "M03",
+   "start": "10:45",
+   "end": "10:57",
+   "topic": "«Frasi motivazionali e immagine più forte»",
+   "vector_description": "social immagine frasi motivazionali costruzione identità",
+   "summary": "Come ci costruiamo un personaggio che non siamo."
+  },
+  {
+   "micro_id": "M04",
+   "start": "15:37",
+   "end": "15:49",
+   "topic": "«Era passata la coppia, non la famiglia»",
+   "vector_description": "coppia genitoriale famiglia supporto separazione",
+   "summary": "La distinzione che tiene insieme la famiglia dopo la separazione."
+  },
+  {
+   "micro_id": "M05",
+   "start": "16:33",
+   "end": "16:45",
+   "topic": "«Anche il più grande viene costruito»",
+   "vector_description": "costruzione reciproca età coppia crescita",
+   "summary": "Nella coppia si costruiscono entrambi, non solo il più giovane."
+  }
+ ]
+}
