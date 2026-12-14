@@ -52,16 +52,16 @@ func supplied(f func(VideoClipEffectSpec) float64) func(VideoClipEffectSpec) boo
 	return func(e VideoClipEffectSpec) bool { return f(e) != 0 }
 }
 
-func amount(e VideoClipEffectSpec) float64          { return e.Amount }
-func absAmount(e VideoClipEffectSpec) float64       { return math.Abs(e.Amount) }
-func radius(e VideoClipEffectSpec) float64          { return e.Radius }
-func intensity(e VideoClipEffectSpec) float64       { return e.Intensity }
-func size(e VideoClipEffectSpec) float64            { return float64(e.Size) }
-func blockSize(e VideoClipEffectSpec) float64       { return float64(e.BlockSize) }
-func angle(e VideoClipEffectSpec) float64           { return e.Angle }
-func absAngle(e VideoClipEffectSpec) float64        { return math.Abs(e.Angle) }
-func absCurvature(e VideoClipEffectSpec) float64    { return math.Abs(e.Curvature) }
-func scaleDelta(e VideoClipEffectSpec) float64      { return math.Abs(e.Scale - 1) }
+func amount(e VideoClipEffectSpec) float64       { return e.Amount }
+func absAmount(e VideoClipEffectSpec) float64    { return math.Abs(e.Amount) }
+func radius(e VideoClipEffectSpec) float64       { return e.Radius }
+func intensity(e VideoClipEffectSpec) float64    { return e.Intensity }
+func size(e VideoClipEffectSpec) float64         { return float64(e.Size) }
+func blockSize(e VideoClipEffectSpec) float64    { return float64(e.BlockSize) }
+func angle(e VideoClipEffectSpec) float64        { return e.Angle }
+func absAngle(e VideoClipEffectSpec) float64     { return math.Abs(e.Angle) }
+func absCurvature(e VideoClipEffectSpec) float64 { return math.Abs(e.Curvature) }
+func scaleDelta(e VideoClipEffectSpec) float64   { return math.Abs(e.Scale - 1) }
 
 // effectVisibilityFloors is the per-type visibility floor at 1080p. Each floor
 // sits BELOW every value shipped by the certified `clip_styles/fx-*.v1.json`
@@ -74,26 +74,26 @@ func scaleDelta(e VideoClipEffectSpec) float64      { return math.Abs(e.Scale - 
 //     chromatic split and 12% noise at amount 1.0;
 //   - bloom radius is pixels, intensity a factor, threshold a luma gate.
 var effectVisibilityFloors = map[string][]effectFloor{
-	"glitch":                {{field: "amount", floor: 0.35, value: amount}},
-	"chromatic_aberration":  {{field: "amount", floor: 2, value: absAmount}},
-	"bloom":                 {{field: "radius", floor: 12, value: radius}, {field: "intensity", floor: 0.35, value: intensity}},
-	"glow":                  {{field: "radius", floor: 8, value: radius}, {field: "intensity", floor: 0.15, value: intensity}},
-	"noise":                 {{field: "amount", floor: 0.02, value: amount}},
-	"vignette":              {{field: "amount", floor: 0.05, value: amount}},
-	"gaussian_blur":         {{field: "radius", floor: 1, value: radius}},
-	"mosaic":                {{field: "block_size", floor: 2, value: blockSize}},
-	"sharpen":               {{field: "amount", floor: 0.2, value: amount}},
-	"halftone":              {{field: "size", floor: 2, value: size}, {field: "amount", floor: 0.05, value: amount}},
-	"black_and_white":       {{field: "amount", floor: 0.1, value: amount}},
-	"banded_grain":          {{field: "intensity", floor: 0.2, value: intensity}},
-	"retro_tv":              {{field: "amount", floor: 0.15, value: amount}},
-	"film_halation":         {{field: "intensity", floor: 0.3, value: intensity}},
-	"anamorphic_streak":     {{field: "intensity", floor: 0.3, value: intensity}},
-	"radial_blur":           {{field: "amount", floor: 0.2, value: amount}},
-	"bulge":                 {{field: "amount", floor: 0.05, value: absAmount}},
-	"echo":                  {{field: "amount", floor: 0.05, value: amount}},
-	"twirl":                 {{field: "angle", floor: 5, value: absAngle}},
-	"ripple":                {{field: "amount", floor: 0.05, value: amount}},
+	"glitch":               {{field: "amount", floor: 0.35, value: amount}},
+	"chromatic_aberration": {{field: "amount", floor: 2, value: absAmount}},
+	"bloom":                {{field: "radius", floor: 12, value: radius}, {field: "intensity", floor: 0.35, value: intensity}},
+	"glow":                 {{field: "radius", floor: 8, value: radius}, {field: "intensity", floor: 0.15, value: intensity}},
+	"noise":                {{field: "amount", floor: 0.02, value: amount}},
+	"vignette":             {{field: "amount", floor: 0.05, value: amount}},
+	"gaussian_blur":        {{field: "radius", floor: 1, value: radius}},
+	"mosaic":               {{field: "block_size", floor: 2, value: blockSize}},
+	"sharpen":              {{field: "amount", floor: 0.2, value: amount}},
+	"halftone":             {{field: "size", floor: 2, value: size}, {field: "amount", floor: 0.05, value: amount}},
+	"black_and_white":      {{field: "amount", floor: 0.1, value: amount}},
+	"banded_grain":         {{field: "intensity", floor: 0.2, value: intensity}},
+	"retro_tv":             {{field: "amount", floor: 0.15, value: amount}},
+	"film_halation":        {{field: "intensity", floor: 0.3, value: intensity}},
+	"anamorphic_streak":    {{field: "intensity", floor: 0.3, value: intensity}},
+	"radial_blur":          {{field: "amount", floor: 0.2, value: amount}},
+	"bulge":                {{field: "amount", floor: 0.05, value: absAmount}},
+	"echo":                 {{field: "amount", floor: 0.05, value: amount}},
+	"twirl":                {{field: "angle", floor: 5, value: absAngle}},
+	"ripple":               {{field: "amount", floor: 0.05, value: amount}},
 	"lens_distortion": {
 		{field: "curvature", floor: 0.02, value: absCurvature, when: supplied(absCurvature)},
 		{field: "scale", floor: 0.02, value: scaleDelta, when: supplied(scaleDelta)},

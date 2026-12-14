@@ -470,6 +470,14 @@ ops/jobs/*/cache/
 # reproducible inputs are ids.txt, jobs.tsv and the payloads.
 ops/jobs/*/page.html
 
+# Benchmark run outputs of the semantic-stress v2 kit (2026-12-13): 202 MB of
+# compiled workers (semantic-extract, semantic-engine, pipelinegen-muscles) and
+# verbatim job payloads. The kit itself (texts, requests, gold, expect, runner
+# scripts) stays tracked so a run is reproducible; the results stay local.
+# These payloads also produced the 450 generic-api-key findings that turned the
+# secret audit red (all false positives: public ids inside job JSON).
+docs/tickets/semantic-benchmark-20261212/semantic-stress-v2/results/
+
 # Local operational artifacts of the Belén/Stefano wave (2026-12-11): six
 # 86 MB binary snapshots and a 138 MB local asset store are diagnosis inputs,
 # not repository state. Keep them on disk but out of every commit.
