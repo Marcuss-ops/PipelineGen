@@ -50,6 +50,20 @@ Tutti chiusi nel codice il 2026-12-13; restano solo le verifiche su job reali.
   sottotitoli nel fingerprint. **Tutti RISOLTO in `2fcfeb105`**: test e
   `payloadlint` rieseguiti il 13/12 (dettaglio in §"Chiusure del 2026-12-13").
 
+## Ticket del 2026-12-14
+
+Aperti: sprechi e misure cieche trovate leggendo il codice dopo l'analisi dei
+job del 10–14 dicembre. Nessun fix applicato.
+
+- [perf-waste-20261214/00](perf-waste-20261214/00-INDEX.md) — otto ticket:
+  il report degli sprechi non vede i render doppi (identità del render mai
+  valorizzata), i byte dei trasferimenti per clip non sono registrati, l'hash
+  della sorgente viene rifatto a ogni materializzazione, il resume conta due
+  volte le metriche TTS, l'hit rate della cache render non è raccolto,
+  `audio_post` lancia un ffmpeg per segmento, `admin performance-report` non
+  trova i job (handle del database sbagliato), e `script_gemma` somma chiamate
+  parallele e appare come il 98% del wall.
+
 ### Chiusure del 2026-12-13
 
 Verificate in questa passata su `HEAD` `61fdbe67a`; il codice di ogni chiusura è

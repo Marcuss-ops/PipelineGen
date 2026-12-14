@@ -16,7 +16,12 @@ package performance
 type PerformancePhase string
 
 const (
-	PhaseScriptGemma   PerformancePhase = "script_gemma"
+	PhaseScriptGemma PerformancePhase = "script_gemma"
+	// PhaseScriptStage is the SCRIPT execution step wall. It is the denominator
+	// for PhaseScriptGemma (a sum of concurrent Ollama calls), so it is a
+	// derived comparison value and not a producer phase: it is never emitted by
+	// the resolver and therefore is not part of Phases().
+	PhaseScriptStage   PerformancePhase = "script_stage"
 	PhaseEdgeTTS       PerformancePhase = "edge_tts"
 	PhaseAudioPrepare  PerformancePhase = "audio_prepare"
 	PhaseAudioPlan     PerformancePhase = "audio_plan_compile"
@@ -27,6 +32,31 @@ const (
 	PhaseUpload        PerformancePhase = "upload"
 	PhaseRenderEnqueue PerformancePhase = "render_enqueue"
 )
+
+// PhaseKind says how DurationMS must be read. A wall phase is one chain of
+// work that can be compared with the run's wall time. A sum phase aggregates
+// calls that ran CONCURRENTLY: 45 clips at concurrency 3 can sum to more than
+// the stage that contained them, so it must never be rendered as a percentage
+// of wall time (that is how `script_gemma` came to look like 98% of a job whose
+// real cost was the GPU render wait).
+type PhaseKind string
+
+const (
+	PhaseKindWall PhaseKind = "wall"
+	PhaseKindSum  PhaseKind = "sum"
+)
+
+// KindOf returns the canonical nature of a phase. It is the single owner of
+// that decision: the resolver stamps it, the aggregator refuses to compute a
+// wall percentage for a sum, and the text renderer labels it.
+func KindOf(p PerformancePhase) PhaseKind {
+	switch p {
+	case PhaseScriptGemma, PhaseEdgeTTS:
+		return PhaseKindSum
+	default:
+		return PhaseKindWall
+	}
+}
 
 // Phases returns the canonical phase list in report order. Consumers that
 // need a stable cross-job ordering must read this list instead of inventing

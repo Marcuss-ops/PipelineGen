@@ -220,7 +220,7 @@ func New(opts Options) *Materializer {
 	}
 	verifier := opts.Verifier
 	if verifier == nil {
-		verifier = digest.NewVerifier(nil)
+		verifier = digest.Shared()
 	}
 	return &Materializer{client: client, verify: verifier}
 }

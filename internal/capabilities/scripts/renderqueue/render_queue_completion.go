@@ -167,33 +167,100 @@ func (e *QueueRenderEnqueuer) itemRenderWorkers() int {
 // be joined to a stage wall time, so the breakdown reported the render's cost
 // under the enclosing audio stage and gave that stage a dominant operation
 // from another subsystem.
-func recordRenderingGenPhases(ctx context.Context, artifact *contract.RenderArtifact) {
+// renderPhaseFacts carries the render identity the worker cannot report. The
+// waste projection derives "same work" from source bytes + output window +
+// strategy, so a phase row without them collapses into its own observation id
+// and a duplicate render can never be detected.
+//
+// SourceSHA256 is the digest of the source the plan consumed; SourceSizeBytes
+// and OutputSizeBytes are the bytes the transfer phases moved; CacheHit marks
+// a submission served by the certified overlay render cache.
+type renderPhaseFacts struct {
+	SourceSHA256     string
+	SourceSizeBytes  int64
+	OutputDurationMS int64
+	Strategy         string
+	CacheHit         bool
+	CacheLookupMS    int64
+}
+
+func recordRenderingGenPhases(ctx context.Context, artifact *contract.RenderArtifact, facts renderPhaseFacts) {
 	if artifact == nil {
+		return
+	}
+	source := strings.ToLower(strings.TrimSpace(facts.SourceSHA256))
+	strategy := strings.TrimSpace(facts.Strategy)
+	record := func(op kernobs.OperationName, ms int64, bytes int64, cacheHit bool) {
+		kernobs.RecordMeasuredOperation(ctx, kernobs.MeasuredOperation{
+			Stage:            string(kernobs.StageOverlayRender),
+			Component:        string(kernobs.ComponentRenderingGen),
+			Operation:        string(op),
+			ElapsedMS:        ms,
+			SourceSHA256:     source,
+			SourceSizeBytes:  facts.SourceSizeBytes,
+			OutputSizeBytes:  bytes,
+			OutputDurationMS: facts.OutputDurationMS,
+			Strategy:         strategy,
+			CacheHit:         cacheHit,
+			CreatedAt:        time.Now().UTC().Format(time.RFC3339Nano),
+		})
+	}
+	if facts.CacheHit {
+		// A cache hit performs no worker phase, so the historical loop recorded
+		// nothing and the request disappeared from the report. Record the fact
+		// explicitly with the measured lookup as its duration: a hit is a render
+		// request that cost no GPU, and the waste projection counts it as one.
+		lookupMS := facts.CacheLookupMS
+		if lookupMS <= 0 {
+			lookupMS = 1
+		}
+		record(kernobs.OperationRender, lookupMS, artifact.SizeBytes, true)
 		return
 	}
 	phases := []struct {
 		operation  kernobs.OperationName
 		durationMS int64
+		bytes      int64
 	}{
-		{kernobs.OperationMaterialize, artifact.MaterializeMS},
-		{kernobs.OperationPlan, artifact.PlanMS},
-		{kernobs.OperationRender, artifact.RenderMS},
-		{kernobs.OperationEncode, artifact.EncodeMS},
-		{kernobs.OperationProbe, artifact.ProbeMS},
-		{kernobs.OperationHash, artifact.HashMS},
-		{kernobs.OperationObjectStoreUpload, artifact.UploadMS},
-		{kernobs.OperationDrivePublish, artifact.DrivePublishMS},
+		{kernobs.OperationMaterialize, artifact.MaterializeMS, 0},
+		{kernobs.OperationPlan, artifact.PlanMS, 0},
+		{kernobs.OperationRender, artifact.RenderMS, 0},
+		{kernobs.OperationEncode, artifact.EncodeMS, 0},
+		{kernobs.OperationProbe, artifact.ProbeMS, 0},
+		{kernobs.OperationHash, artifact.HashMS, 0},
+		{kernobs.OperationObjectStoreUpload, artifact.UploadMS, artifactOutputBytes(artifact)},
+		{kernobs.OperationDrivePublish, artifact.DrivePublishMS, artifactOutputBytes(artifact)},
 	}
 	for _, phase := range phases {
 		if phase.durationMS <= 0 {
 			continue
 		}
-		kernobs.RecordOperation(ctx, kernobs.OperationInfo{
-			Stage:     kernobs.StageOverlayRender,
-			Component: kernobs.ComponentRenderingGen,
-			Operation: phase.operation,
-		}, phase.durationMS)
+		record(phase.operation, phase.durationMS, phase.bytes, false)
 	}
+}
+
+// artifactOutputBytes is the byte count the transfer phases moved. A batch
+// artifact certifies one size per segment, so the batch total is the sum of its
+// segments rather than the mirror's own SizeBytes.
+func artifactOutputBytes(artifact *contract.RenderArtifact) int64 {
+	if artifact == nil {
+		return 0
+	}
+	if len(artifact.BatchSegments) > 0 {
+		var total int64
+		for _, seg := range artifact.BatchSegments {
+			if seg.Artifact != nil && seg.Artifact.SizeBytes > 0 {
+				total += seg.Artifact.SizeBytes
+			}
+		}
+		if total > 0 {
+			return total
+		}
+	}
+	if artifact.SizeBytes > 0 {
+		return artifact.SizeBytes
+	}
+	return 0
 }
 
 // recordQueueBoundaryPhases projects the two halves of the blocking queue
@@ -366,10 +433,23 @@ func semanticAssetLogicalPath(ref capmodel.OverlayAssetRef) string {
 // registered file-count baseline: the attempt record is part of the same
 // completion lifecycle this file owns.
 
+// observeCompletionWait records the attempt's completion facts. It is called
+// exactly once per finished attempt (success or failure), which makes it the
+// single place where the FINAL cache outcome of that attempt is known — the
+// submit path rewrites the outcome as it learns more (miss → miss_stored,
+// lookup_error → lookup_error_rerender_stored). Counting here therefore yields
+// one sample per render request; counting in applyOverlayRenderCacheTiming, which
+// runs up to three times per request, would count the same request two or three
+// times and inflate the cache ratio.
 func observeCompletionWait(wait RenderCompletionMetrics, outcome string) {
 	if !wait.WaitStartedAt.IsZero() && !wait.WaitFinishedAt.IsZero() && !wait.WaitFinishedAt.Before(wait.WaitStartedAt) {
 		observability.OverlayCompletionWaitSeconds.WithLabelValues(outcome).Observe(wait.WaitFinishedAt.Sub(wait.WaitStartedAt).Seconds())
 	}
+	cacheOutcome := strings.TrimSpace(wait.CacheOutcome)
+	if cacheOutcome == "" {
+		cacheOutcome = "not_applicable"
+	}
+	observability.OverlayRenderCacheRequestsTotal.WithLabelValues(cacheOutcome).Inc()
 }
 
 func optionalTimePointer(value time.Time) *time.Time {

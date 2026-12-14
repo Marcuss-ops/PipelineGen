@@ -294,7 +294,7 @@ func NewSegmentPreparer(ffmpeg string, _ kernelmedia.EncoderPolicy, cacheDir str
 		client:    &http.Client{Timeout: 20 * time.Minute},
 		cacheDir:  strings.TrimSpace(cacheDir),
 		lanes:     lanes,
-		verifier:  digest.NewVerifier(nil),
+		verifier:  digest.Shared(),
 	}
 }
 

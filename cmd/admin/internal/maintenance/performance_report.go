@@ -52,7 +52,9 @@ func RunPerformanceReport(args []string) error {
 	}
 	defer func() { _ = dbSet.Close() }()
 
-	src, err := perfstore.NewSource(dbSet.Primary.DB, dbSet.Observability.DB)
+	// The performance source reads `jobs` + `job_steps`; those live in the jobs
+	// database when the split is enabled (cli.JobsDBForReport owns that choice).
+	src, err := perfstore.NewSource(cli.JobsDBForReport(dbSet), dbSet.Observability.DB)
 	if err != nil {
 		return err
 	}

@@ -70,7 +70,11 @@ func (s *Source) loadRun(ctx context.Context, jobID string) (kernobs.RunReport, 
 	var jobType string
 	if err := s.jobs.QueryRowContext(ctx, `SELECT type FROM jobs WHERE id=?`, jobID).Scan(&jobType); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
-			return kernobs.RunReport{}, kernelaudio.AudioPipelineMetrics{}, fmt.Errorf("performance source: no job for id %s", jobID)
+			// Name the handle the lookup used: `no job for id` alone reads as
+			// "the job does not exist" and hides the real cause, a caller that
+			// handed the primary (media) database instead of the jobs database.
+			return kernobs.RunReport{}, kernelaudio.AudioPipelineMetrics{}, fmt.Errorf(
+				"performance source: no job for id %s in the jobs database (a primary-database handle here makes every lookup fail; use cli.JobsDBForReport)", jobID)
 		}
 		return kernobs.RunReport{}, kernelaudio.AudioPipelineMetrics{}, fmt.Errorf("performance source: read job %s: %w", jobID, err)
 	}

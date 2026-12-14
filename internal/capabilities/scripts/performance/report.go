@@ -8,6 +8,7 @@ type PhaseMeasurement struct {
 	Source     string             `json:"source"`
 	DurationMS int64              `json:"duration_ms"`
 	Measured   bool               `json:"measured"`
+	Kind       PhaseKind          `json:"kind,omitempty"`
 	Counters   map[string]float64 `json:"counters,omitempty"`
 }
 
@@ -109,6 +110,11 @@ type PhaseStats struct {
 	P95MS        int64            `json:"p95_ms"`
 	MaxMS        int64            `json:"max_ms"`
 	PctWall      float64          `json:"pct_wall,omitempty"`
+	Kind         PhaseKind        `json:"kind,omitempty"`
+	// PctComparable is false for a sum phase: its duration is the aggregate of
+	// concurrent calls, so a percentage of wall time would be meaningless (it
+	// can exceed 100). Consumers must render "-" instead of PctWall.
+	PctComparable bool `json:"pct_comparable,omitempty"`
 }
 
 // SkippedJob records a job whose canonical source could not be loaded. The
@@ -131,6 +137,11 @@ type AggregatePerformanceReport struct {
 	Phases     []PhaseStats       `json:"phases"`
 	Unmeasured []PerformancePhase `json:"unmeasured,omitempty"`
 	Skipped    []SkippedJob       `json:"skipped_jobs,omitempty"`
+	// ScriptStage is the wall of the SCRIPT execution step across the compared
+	// jobs. It is the honest companion of PhaseScriptGemma: the sum says how
+	// much provider inference ran, this says how long the stage that contained
+	// it actually took.
+	ScriptStage PhaseStats `json:"script_stage"`
 	// Waste sums the per-job avoidable-work projection across the compared
 	// jobs. Counts add; nothing is averaged, because "1.4 duplicate renders"
 	// would be a number that cannot exist.

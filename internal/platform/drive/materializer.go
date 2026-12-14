@@ -127,7 +127,7 @@ func NewCanonicalAssetMaterializer(reader Reader, scratchDir string, log *zap.Lo
 		reader:     reader,
 		scratchDir: scratchDir,
 		log:        log,
-		verifier:   digest.NewVerifier(nil),
+		verifier:   digest.Shared(),
 	}, nil
 }
 

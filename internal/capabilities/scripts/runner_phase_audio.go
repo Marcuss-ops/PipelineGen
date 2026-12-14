@@ -15,6 +15,28 @@ import (
 	"go.uber.org/zap"
 )
 
+// duplicateTTSSceneIDs returns the scene ids listed more than once in the
+// master's TTS subtimings. An id is scene+language: the same scene narrated in
+// two languages is two legitimate rows.
+func duplicateTTSSceneIDs(scenes []contract.TTSSSceneMetric) []string {
+	if len(scenes) == 0 {
+		return nil
+	}
+	seen := make(map[string]struct{}, len(scenes))
+	var dup []string
+	for _, s := range scenes {
+		// NUL separates the two parts so "a|b" + "c" cannot collide with
+		// "a" + "b|c"; the logged form uses a readable separator.
+		key := s.SceneID + "\x00" + string(s.Language)
+		if _, ok := seen[key]; ok {
+			dup = append(dup, s.SceneID+"/"+string(s.Language))
+			continue
+		}
+		seen[key] = struct{}{}
+	}
+	return dup
+}
+
 // audioCompileState carries the state the audio compile phase must hand to the
 // phases that follow it (the overlay render and the audio finalize). The compile
 // phase ends before the render because the render is measured as its own stage:
@@ -254,6 +276,11 @@ func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, r
 	audioLanguage := primaryVoiceoverLanguage(req)
 	var finalAudio contract.FinalAudioReference
 	var metrics contract.AudioPipelineMetrics
+	// ttsAlreadyInMetrics records that `metrics` was copied from the result (a
+	// resume or a final-audio cache hit). That snapshot ALREADY contains the TTS
+	// subtimings, so adding them again below would double TTSMS/TTSCalls and
+	// list every scene twice.
+	ttsAlreadyInMetrics := false
 	resumeAudio := result.FinalAudio != nil && ValidateFinalAudioReference(*result.FinalAudio, compiledAudioPlan) == nil
 	if resumeAudio && r.checkpoints != nil {
 		// Durable checkpoint gate on the idempotency boundary: the
@@ -284,6 +311,7 @@ func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, r
 		finalAudio = *result.FinalAudio
 		if result.AudioMetrics != nil {
 			metrics = *result.AudioMetrics
+			ttsAlreadyInMetrics = true
 		}
 	} else {
 		// Cross-run reuse: the compiled plan hash is the work identity, so a
@@ -306,6 +334,7 @@ func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, r
 					finalAudio = cached
 					if result.AudioMetrics != nil {
 						metrics = *result.AudioMetrics
+						ttsAlreadyInMetrics = true
 					}
 					cacheMS := time.Since(cacheStarted).Milliseconds()
 					metrics.CacheOutcome = scriptaudio.CacheHitPlan
@@ -429,10 +458,22 @@ func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, r
 				zap.Error(err))
 		}
 	}
-	if result.AudioMetrics != nil {
+	// The TTS subtimings enter the master exactly once: either from the copied
+	// snapshot above (resume / plan-cache hit) or from the fresh result here.
+	if result.AudioMetrics != nil && !ttsAlreadyInMetrics {
 		metrics.TTSMS += result.AudioMetrics.TTSMS
 		metrics.TTSCalls += result.AudioMetrics.TTSCalls
 		metrics.TTSScenes = append(metrics.TTSScenes, result.AudioMetrics.TTSScenes...)
+	}
+	if dup := duplicateTTSSceneIDs(metrics.TTSScenes); len(dup) > 0 {
+		// Not a run failure: a doubled subtiming is a reporting defect, and the
+		// certified audio above is still correct. Logged so the regression is
+		// visible instead of silently inflating the audio report.
+		r.log.Warn("audio metrics: TTS scenes counted more than once",
+			zap.String("run_id", runID),
+			zap.Strings("scene_ids", dup),
+			zap.Int("tts_calls", metrics.TTSCalls),
+			zap.Int("tts_scenes", len(metrics.TTSScenes)))
 	}
 	// Project the pipeline total from the canonical audio_render
 	// operation wall (owner-measured inside the Rust render boundary)

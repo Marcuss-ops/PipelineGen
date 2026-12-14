@@ -49,7 +49,10 @@ func RunPerformanceBackfill(args []string) error {
 	}
 	defer func() { _ = dbSet.Close() }()
 
-	src, err := perfstore.NewSource(dbSet.Primary.DB, dbSet.Observability.DB)
+	// `jobs` and `job_steps` live in the jobs database when the split is
+	// enabled; the projected registry itself stays in the primary database.
+	jobsDB := cli.JobsDBForReport(dbSet)
+	src, err := perfstore.NewSource(jobsDB, dbSet.Observability.DB)
 	if err != nil {
 		return err
 	}
@@ -74,7 +77,7 @@ func RunPerformanceBackfill(args []string) error {
 		query += " LIMIT ?"
 		queryArgs = append(queryArgs, *limit)
 	}
-	rows, err := dbSet.Primary.QueryContext(ctx, query, queryArgs...)
+	rows, err := jobsDB.QueryContext(ctx, query, queryArgs...)
 	if err != nil {
 		return fmt.Errorf("select jobs for performance backfill: %w", err)
 	}

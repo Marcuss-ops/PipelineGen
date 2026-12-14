@@ -21,16 +21,26 @@ func RenderText(r AggregatePerformanceReport) string {
 	rows = append(rows, r.Phases...)
 	for _, s := range rows {
 		label := string(s.Phase)
-		if label == "" {
+		isWallRow := label == ""
+		if isWallRow {
 			label = "wall"
+		}
+		if s.Kind == PhaseKindSum {
+			// The name carries the unit: a sum of concurrent calls is not a
+			// duration of one chain of work.
+			label += " (sum)"
 		}
 		if s.MeasuredJobs == 0 {
 			_, _ = fmt.Fprintf(w, "%s\t-\t-\t-\t-\t-\t-\t0\n", label)
 			continue
 		}
-		pct := s.PctWall
-		if label == "wall" {
-			pct = 100
+		pct := "-"
+		if s.PctComparable || isWallRow {
+			v := s.PctWall
+			if isWallRow {
+				v = 100
+			}
+			pct = formatPct(v)
 		}
 		_, _ = fmt.Fprintf(w, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%d\n",
 			label,
@@ -39,11 +49,19 @@ func RenderText(r AggregatePerformanceReport) string {
 			formatMS(s.AvgMS),
 			formatMS(float64(s.P95MS)),
 			formatMS(float64(s.MaxMS)),
-			formatPct(pct),
+			pct,
 			s.MeasuredJobs,
 		)
 	}
 	_ = w.Flush()
+
+	if r.ScriptStage.MeasuredJobs > 0 {
+		// The denominator for the script_gemma sum. Without it the sum reads as
+		// "the script is 98% of the job" even when the GPU render wait is the
+		// real cost.
+		_, _ = fmt.Fprintf(&b, "\nscript stage: %s wall (median) — script_gemma aggregates calls that ran concurrently\n",
+			formatMS(float64(r.ScriptStage.MedianMS)))
+	}
 
 	if r.Waste.RenderRequests > 0 || r.Waste.CanonicalReencodeMS > 0 || r.Waste.BytesTransferred > 0 || r.Waste.DeliveryRetries > 0 {
 		// Counts, not durations: a duplicate render is work that produced the

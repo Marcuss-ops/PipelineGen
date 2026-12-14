@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"database/sql"
 	"fmt"
 	"strings"
 
@@ -45,4 +46,27 @@ func OpenDatabaseSet(cfg *config.Config, log *zap.Logger) (*storage.DatabaseSet,
 		return nil, fmt.Errorf("open database set: %w", err)
 	}
 	return set, nil
+}
+
+// JobsDBForReport returns the handle that owns the `jobs` and `job_steps`
+// tables, which is what every job_id-keyed maintenance command must query.
+//
+// The performance source resolves a job's type from the jobs database and reads
+// its steps from the same handle. Passing the primary (media) database made
+// every lookup fail with `no job for id` even when the job existed, because
+// with jobs.split_db_enabled=true those tables live only in
+// <DataDir>/jobs/jobs.db.sqlite. This is the single resolver for that decision:
+// every caller reads it here instead of choosing a database by hand, so the
+// three consumers cannot drift again.
+func JobsDBForReport(set *storage.DatabaseSet) *sql.DB {
+	if set == nil {
+		return nil
+	}
+	if set.Jobs != nil && set.Jobs.DB != nil {
+		return set.Jobs.DB
+	}
+	if set.Primary != nil {
+		return set.Primary.DB
+	}
+	return nil
 }

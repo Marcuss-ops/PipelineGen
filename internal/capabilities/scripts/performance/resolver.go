@@ -107,6 +107,7 @@ func measure(phase PerformancePhase, source string, ms int64, counters map[strin
 		Source:     source,
 		DurationMS: ms,
 		Measured:   ms > 0,
+		Kind:       KindOf(phase),
 		Counters:   counters,
 	}
 }

@@ -109,6 +109,7 @@ func Aggregate(reports []PerformanceReport) AggregatePerformanceReport {
 	byPhase := make(map[PerformancePhase][]int64, len(Phases()))
 	warmValues := make([]int64, 0, len(reports))
 	criticalPathValues := make([]int64, 0, len(reports))
+	scriptStageValues := make([]int64, 0, len(reports))
 	for _, r := range reports {
 		out.JobIDs = append(out.JobIDs, r.JobID)
 		wallValues = append(wallValues, r.WallTimeMS)
@@ -121,6 +122,11 @@ func Aggregate(reports []PerformanceReport) AggregatePerformanceReport {
 		if r.CriticalPath.Measured {
 			criticalPathValues = append(criticalPathValues, r.CriticalPath.TotalMS)
 		}
+		// The SCRIPT step wall is the denominator the script_gemma sum must be
+		// read against; a job without the step contributes nothing.
+		if r.Script.TotalMS > 0 {
+			scriptStageValues = append(scriptStageValues, r.Script.TotalMS)
+		}
 		for _, m := range r.Phases {
 			if m.Measured {
 				byPhase[m.Phase] = append(byPhase[m.Phase], m.DurationMS)
@@ -132,6 +138,7 @@ func Aggregate(reports []PerformanceReport) AggregatePerformanceReport {
 	out.Wall = phaseStats("", wallValues, 0)
 	out.ModelWarm = phaseStats(PhaseModelWarm, warmValues, wallAvg)
 	out.CriticalPath = phaseStats(PhaseCriticalPath, criticalPathValues, wallAvg)
+	out.ScriptStage = phaseStats(PhaseScriptStage, scriptStageValues, wallAvg)
 	for _, p := range Phases() {
 		st := phaseStats(p, byPhase[p], wallAvg)
 		out.Phases = append(out.Phases, st)
@@ -149,6 +156,7 @@ func phaseStats(phase PerformancePhase, values []int64, wallAvg float64) PhaseSt
 	sorted := append([]int64(nil), values...)
 	sort.Slice(sorted, func(i, j int) bool { return sorted[i] < sorted[j] })
 
+	kind := KindOf(phase)
 	st := PhaseStats{
 		Phase:        phase,
 		MeasuredJobs: len(values),
@@ -157,9 +165,14 @@ func phaseStats(phase PerformancePhase, values []int64, wallAvg float64) PhaseSt
 		AvgMS:        avgOf(values),
 		P95MS:        percentile(sorted, 95),
 		MaxMS:        sorted[len(sorted)-1],
+		Kind:         kind,
 	}
-	if wallAvg > 0 {
+	// A sum phase ran concurrently, so dividing it by wall time produces a
+	// number that can exceed 100% and misdirects optimisation. Only a wall
+	// phase gets a comparable percentage; the empty phase label is the wall row.
+	if wallAvg > 0 && kind == PhaseKindWall {
 		st.PctWall = st.AvgMS / wallAvg * 100
+		st.PctComparable = true
 	}
 	return st
 }

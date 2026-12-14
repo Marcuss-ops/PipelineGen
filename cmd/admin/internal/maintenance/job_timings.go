@@ -58,11 +58,9 @@ func RunJobTimings(args []string) error {
 
 	// The performance source resolves the job type from the jobs database, so
 	// it must receive that handle: passing the primary (media) database made
-	// every lookup fail with `no job for id` even when the job existed.
-	jobsDB := dbSet.Primary.DB
-	if dbSet.Jobs != nil {
-		jobsDB = dbSet.Jobs.DB
-	}
+	// every lookup fail with `no job for id` even when the job existed. The
+	// choice lives in cli.JobsDBForReport so every caller makes it the same way.
+	jobsDB := cli.JobsDBForReport(dbSet)
 	ids := cli.SplitBackfillCSV(*jobIDs)
 	if len(ids) == 0 {
 		ids, err = recentScriptJobIDs(context.Background(), jobsDB, *project, *last)

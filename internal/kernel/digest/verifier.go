@@ -10,7 +10,9 @@ package digest
 // before uploading a watermark). When each layer grew its own memo the file got
 // hashed once per layer per artifact, and the duplicate caches were free to
 // disagree about invalidation. Here there is one cache and one invalidation
-// rule.
+// rule: layers that do not need to inject a hasher take Shared(), the
+// process-lifetime instance, so a file verified by one is already verified for
+// the next.
 //
 // The contract: `Verify` returns the digest recorded when the bytes entered the
 // system and re-reads the file only when the (size, modTime) pair no longer
@@ -35,7 +37,8 @@ import (
 // DefaultVerifierCapacity bounds the number of memoized file verifications. The
 // working set is the distinct content addresses touched by one process; an
 // eviction only costs one re-hash of the next artifact that touches the entry,
-// so the bound can stay small.
+// so the bound can stay small. The shared instance holds the union of every
+// layer's working set, so it keeps this bound (a 45-clip run stays well under).
 const DefaultVerifierCapacity = 1024
 
 // FileHasher computes the SHA-256 hex digest and byte size of the file at path.

@@ -258,7 +258,23 @@ func (e *QueueRenderEnqueuer) enqueueChrononPlan(ctx context.Context, plan capmo
 	// never re-times a phase the worker already measured). The boundary the
 	// CALLER owns is projected alongside them, so the stage wall decomposes
 	// as submit + wait + Σ worker phases.
-	recordRenderingGenPhases(ctx, done.Artifact)
+	if done.Artifact != nil {
+		// The render identity the worker cannot report: the plan's source bytes,
+		// the window that was produced, the backend that produced it. The waste
+		// projection derives "the same work" from these three, and a nil
+		// source leaves the render unattributable (kept as its own fact rather
+		// than collapsed into a fake duplicate).
+		facts := renderPhaseFacts{
+			OutputDurationMS: done.Artifact.DurationUS / 1000,
+			Strategy:         string(done.Artifact.Backend),
+			CacheHit:         cacheHit,
+			CacheLookupMS:    wait.CacheLookup.Milliseconds(),
+		}
+		if semanticPlan.Source != nil {
+			facts.SourceSHA256 = semanticPlan.Source.SHA256
+		}
+		recordRenderingGenPhases(ctx, done.Artifact, facts)
+	}
 	recordQueueBoundaryPhases(ctx, submitAcceptedAt.Sub(submitStartedAt).Milliseconds(), wait.CompletionWait.Milliseconds())
 	cacheHits, renderedItems := 0, 1
 	if cacheHit {

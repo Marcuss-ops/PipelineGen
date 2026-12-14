@@ -35,6 +35,7 @@ import (
 	voiceover "github.com/Marcuss-ops/PipelineGen/internal/capabilities/voiceover/service"
 	audioasset "github.com/Marcuss-ops/PipelineGen/internal/platform/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/checksum"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	"go.uber.org/zap"
 )
 
@@ -315,12 +316,20 @@ func (a *useCaseAudioAdapter) Process(ctx context.Context, in voiceover.AudioPos
 	}
 	var edits []audio.AudioEdit
 	var err error
+	// The two steps below are timed separately (ticket 06): silence_edit is one
+	// spawn + decode + AAC encode of the whole segment, probe is a second spawn
+	// that only decodes. They answer different questions — "is the spawn/encode
+	// per segment worth batching?" and "can the re-probe go away?" — and the run's
+	// `audio_post` stage only reports their sum.
+	silenceStarted := time.Now()
 	if reporter, ok := a.media.(silenceEditReporter); ok {
 		edits, err = reporter.RemoveSilenceWithEdits(ctx, in.LocalPath, cleaned)
 	} else {
 		err = a.media.RemoveSilence(ctx, in.LocalPath, cleaned)
 	}
+	observability.VoiceoverAudioPostSeconds.WithLabelValues("silence_edit").Observe(time.Since(silenceStarted).Seconds())
 	if err != nil {
+		observability.VoiceoverAudioPostTotal.WithLabelValues("error").Inc()
 		if a.log != nil {
 			a.log.Warn("voiceover.audio_post: RemoveSilence failed (caller decides whether to fail-fast)",
 				zap.String("input", in.LocalPath),
@@ -332,11 +341,16 @@ func (a *useCaseAudioAdapter) Process(ctx context.Context, in voiceover.AudioPos
 	// Probe the final file immediately: callers use this duration for the
 	// scene timeline, never the pre-clean Edge duration.
 	var durationUS int64
+	probeStarted := time.Now()
 	if info, err := a.media.Probe(ctx, cleaned); err == nil && info != nil {
 		durationUS = info.Duration.Microseconds()
 	} else if err != nil {
+		observability.VoiceoverAudioPostSeconds.WithLabelValues("probe").Observe(time.Since(probeStarted).Seconds())
+		observability.VoiceoverAudioPostTotal.WithLabelValues("error").Inc()
 		return voiceover.AudioPostOutput{}, fmt.Errorf("voiceover.audio_post: probe cleaned audio: %w", err)
 	}
+	observability.VoiceoverAudioPostSeconds.WithLabelValues("probe").Observe(time.Since(probeStarted).Seconds())
+	observability.VoiceoverAudioPostTotal.WithLabelValues("ok").Inc()
 	// The TTS provider hashed the raw stream before silence removal. The
 	// upload and the persisted/indexed digest must describe the cleaned
 	// bytes, so replace that hash with the post-clean digest here.
