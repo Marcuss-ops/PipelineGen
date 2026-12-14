@@ -78,6 +78,21 @@ Il numero che conta oggi: **persone 22/22, alias 76/77, falsi PERSON 0, copertur
 `results/brainrust/engine.sha256`). Il comando `run-brainrust.sh ... --score` esce
 ancora `1` per il solo criterio `alias_link_recall` (0.99): manca `Merkels` nel caso 03.
 
+## Stress v2 — certificazione 2026-12-14
+
+Il kit [`semantic-stress-v2/`](semantic-stress-v2/) è stato eseguito sul motore e
+sul runtime. Ticket dedicato:
+[`13-certificazione-stress-v2-20261214.md`](13-certificazione-stress-v2-20261214.md).
+
+| Misura | Esito |
+|---|---|
+| Fase A (26 casi, 104 scene) | 26/26 `CONTRACT_PASS`, scorer **FAIL**: persone 51/54, alias 150/181, falsi PERSON 22, tipi 64/93 |
+| Adapter Go vs manifest Rust | **26/26 identici** (`compare-adapters.py`) |
+| Runtime wave 1 (01, 02, 04, 05, 06) | 4 job `SUCCEEDED` su 5, **0 immagini** prima del fix; 04 con `--cold` → **7/7 immagini** |
+| Difetti corretti | 4 (envelope worker, idratazione verdetti per digest, messaggio di rifiuto dimensioni, RT003-SQL su Drive non richiesto) |
+| Non eseguito | wave 2, wave 3 (25 payload), matrice 36 combinazioni, fault injection, revisione visiva umana |
+
+
 ## Cosa è cambiato nel motore il 2026-12-12 (dopo la baseline)
 
 Il motore installato è stato ricostruito da `BrainRust` (build di release) con questi
