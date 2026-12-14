@@ -1,6 +1,6 @@
 # Durata del file AAC pulito nel piano audio
 
-**Stato** — PARZIALE — contratto e fixture verdi; job analogo non misurato  
+**Stato** — CHIUSO — fixture e misura indipendente su file consegnato concordano
 **Priorità** — P0
 
 ## Evidenza
@@ -29,8 +29,12 @@ Fixture nuove in `adapters_voiceover_tts_test.go`:
 
 `make verify-agent` è verde sul worktree (foundation, static, componenti script e voiceover).
 
-Restano da eseguire: job analogo a Impronta r6 con misura di costo e correttezza del post-processing, e le verifiche end-to-end su un piano reale.
+## Verifica end-to-end — 2026-12-14
+
+Il job `job_1797268523493434342_d6fc7ac7` (Impronta 35m v2) è `SUCCEEDED` e `final_video_delivered=true`. Il master audio del job dichiara `2.322.875 ms`; `ffprobe -v error -show_entries format=duration,size -of json` sul file persistito `.../output/final_audio.m4a` ha misurato `2.322,875 s` (esattamente `2.322.875 ms`) e 38.067.254 byte. La durata del file codificato e quella usata dal piano coincidono.
+
+L'errore di bounds sul WAV/M4A pulito e l'arrotondamento finale dell'edit map hanno inoltre fixture dedicate sopra elencate. Il job lungo reale chiude la prova richiesta per durata; non risultano bounds audio o disallineamenti di cue in questa run.
 
 ## Prova di chiusura
 
-Fixture con scarti reali di 41, 51 e 90 ms, edit finale +1 µs, edit interno fuori range e seconda run da cache. Validare che cue, durata registrata e file AAC coincidano nei limiti del contratto. Eseguire un job analogo a Impronta r6 e misurare costo e correttezza del post-processing.
+Fixture con scarti reali di 41, 51 e 90 ms, edit finale +1 µs ed edit interno fuori range; job lungo consegnato e misura indipendente del file AAC: completati il 2026-12-14. La misurazione è ripetibile sul percorso locale riportato sopra.

@@ -1,11 +1,13 @@
 # Cue utilizzabili e grafica approvata in intro e corpo
 
-**Stato** — APERTO — verifica end-to-end  
+**Stato** — APERTO — verifica end-to-end
 **Priorità** — P1
 
 ## Evidenza
 
 Pedali `job_1797249358752520546_ff272523` fallisce perché `yt_gM_7UnW1YZw_537_552_v1` non ha cue temporizzati utilizzabili. Le versioni precedenti riportano plate diversa e glitch eccessivo. Il payload lungo produce un warning di visibilità a 0,15, valore richiesto.
+
+Nel final job Archiviazione clips v2 `job_1797275798582213310_2dc06a92` il report indica `subtitles_enabled=true`, ma il piano registra `overlay_items=0` e `overlay_renders=0`. Questo non dimostra l'applicazione del plate rosso/bianco né del glitch alle scene. Restano necessari il piano/frame campione del file consegnato e la verifica delle cue effettivamente sovrapposte.
 
 ## Correzione
 

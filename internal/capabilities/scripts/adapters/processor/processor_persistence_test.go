@@ -152,6 +152,7 @@ func (f *idemFakeRepo) SaveManifestV2(_ context.Context, scriptID int64, manifes
 func basePlanForIdem() *scriptpkg.ResolvedGenerationPlan {
 	return &scriptpkg.ResolvedGenerationPlan{
 		ID:                  "item-p5",
+		Project:             "project-p5",
 		Title:               "Idempotency Test",
 		Topic:               "PR 5 contract",
 		Language:            "en",
@@ -294,6 +295,12 @@ func TestPersistence_FreshInsert(t *testing.T) {
 	// semantic values like "book" / "lesson").
 	assert.Len(t, repo.lastRec.IdempotencyKey, 16, "IdempotencyKey field must carry the idem-key (16 hex chars)")
 	assert.Empty(t, repo.lastRec.Template, "Template slot must remain empty under PR 6 (was the pre-PR-6 idem carrier)")
+	var lineage map[string]string
+	require.NoError(t, json.Unmarshal([]byte(repo.lastRec.MetadataJSON), &lineage))
+	assert.Equal(t, "project-p5", lineage["project"])
+	assert.Equal(t, "item-p5", lineage["generation_item_id"])
+	assert.Equal(t, "en", lineage["language"])
+	assert.Equal(t, repo.lastRec.IdempotencyKey, lineage["idempotency_key"])
 }
 
 // TestPersistence_ReplayNoInsert asserts that when the repository

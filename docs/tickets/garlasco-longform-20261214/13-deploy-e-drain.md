@@ -37,5 +37,4 @@ Canarino dimostra il rifiuto del restart con un job attivo, consegna durante il 
   segnalato il riuso di una cartella Drive già associata a un job SUCCEEDED.
   Questo resta da correggere prima del canarino editoriale.
 
-La prova dimostra il deploy pulito e la readiness verde. Il canarino di
-consegna e la ripresa da checkpoint restano aperti.
+La prova dimostra il deploy pulito e la readiness verde. In seguito il canarino Archiviazione clips v2 `job_1797275798582213310_2dc06a92` ha completato la consegna Drive; il run Impronta clips v2 aveva già consegnato. Il controllo dimostra che il binario installato completa il final handoff, ma non prova il rifiuto del restart con job attivo né il resume dopo shutdown. Inoltre il cut Archiviazione consegnato è editorialmente fuori tema (vedi ticket 05). Il canarino di drain/ripresa e un cut editoriale corretto restano aperti.

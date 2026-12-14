@@ -1,6 +1,6 @@
 # Durata 35–50 minuti, raccordi brevi ed epilogo unico
 
-**Stato** — APERTO — regressione editoriale e collaudo  
+**Stato** — PARZIALE — due consegne nel budget con epilogo lungo; terzo episodio e revisione editoriale da completare
 **Priorità** — P0
 
 ## Evidenza
@@ -13,6 +13,8 @@ Impronta `job_1797268523493434342_d6fc7ac7` risulta `SUCCEEDED` e `final_video_d
 
 Il successivo job Impronta `job_1797271538673620055_a6fadf3f` ha consegnato un video con audio master di 2.142,018 s, pari a 35:42,018. Il suo payload alterna estratti dichiarati `kind: clip` e raccordi narrati brevi e porta l’epilogo a 1.835 parole. È un candidato più vicino alla struttura editoriale richiesta. Per dichiararlo finale mancano la verifica della durata del MP4 e il controllo di pertinenza e audio degli estratti sul file consegnato.
 
+Il job Archiviazione `job_1797275798582213310_2dc06a92` è stato consegnato (`final_video_delivered=true`, Drive `1NGHORuCL4ZZHi-Q5iiweIoWgbTYjJjvK`). Il master audio misura 2.189,625 s (36:29,625); `script.json` riporta 2.806 parole e un ultimo segmento `epilogo-finale` da 1.819 parole. Durata e posizione/volume dell’epilogo rispettano il budget richiesto per questo episodio. Pedali `job_1797276259275838535_a8e13a79` è terminato in errore al source-certify remoto, quindi non è conteggiato come consegna; il dettaglio è nel [ticket 15](15-master-source-certify-locator.md).
+
 ## Correzione
 
 1. Bloccare il brief nel payload con `min_duration_ms: 2100000` e `max_duration_ms: 3000000`. Materializzare i testi approvati con `source_text_verbatim: true`. Dare a ciascun raccordo una sola funzione editoriale e scrivere un solo epilogo finale originale e più lungo della versione sostituita.
@@ -22,4 +24,4 @@ Il successivo job Impronta `job_1797271538673620055_a6fadf3f` ha consegnato un v
 
 ## Prova di chiusura
 
-Tre file consegnati tra 35:00 e 50:00 inclusi. Il confronto del testo e un controllo a campione dei raccordi attestano che l’espansione è nell’epilogo e negli estratti. Testare entrambi gli estremi del budget e un controllo negativo con clip solo visuali. Vedi [protezione runtime della durata](../incident-2026-12-09/11-duration-budget-shortfall.md).
+Tre file consegnati tra 35:00 e 50:00 inclusi. Il confronto del testo e un controllo a campione dei raccordi attestano che l’espansione è nell’epilogo e negli estratti. Impronta e Archiviazione rispettano il budget audio, ma l’episodio Archiviazione usa clip di impronta/pedali/alibi non pertinenti al suo brief: la conformità cronologica da sola non chiude il ticket. Pedali non ha consegnato per il fallimento del ticket 15. Sostituire/validare i cut con controllo editoriale. Testare entrambi gli estremi del budget e un controllo negativo con clip solo visuali. Vedi [protezione runtime della durata](../incident-2026-12-09/11-duration-budget-shortfall.md).

@@ -163,8 +163,8 @@ func (h *HandlerGenerate) collectScriptOverlap(ctx context.Context, env *scriptp
 		sum.Checked = true
 		if len(previous) == 0 {
 			report.Warnings = append(report.Warnings, fmt.Sprintf(
-				"SCRIPT_DUPLICATE_OVERLAP_UNVERIFIED: no previous %s episode is recorded for project %q; the text could not be compared",
-				displayLanguage(item.Language), displayProject(project)))
+				"SCRIPT_DUPLICATE_OVERLAP_UNVERIFIED: no comparable prior %s episode is recorded; the text could not be compared",
+				displayLanguage(item.Language)))
 			continue
 		}
 		label := strings.TrimSpace(item.ID)

@@ -42,7 +42,7 @@ func TestShingleContainmentMeasuresTheCandidate(t *testing.T) {
 
 func TestCollectScriptOverlapRejectsACopiedEpisode(t *testing.T) {
 	h := &HandlerGenerate{preflightRecentScripts: fakeRecentNarratives{rows: []scriptports.RecentNarrative{{
-		ScriptID: 42, Topic: "amore dal set", Project: "albano-romina",
+		ScriptID: 42, Topic: "amore dal set", Project: "another-episode",
 		Text: episodeText, CreatedAt: time.Date(2026, 12, 8, 0, 0, 0, 0, time.UTC),
 	}}}}
 	report := &preflightReport{}
@@ -111,7 +111,7 @@ func TestCollectScriptOverlapWarnsWhenNoEpisodeExists(t *testing.T) {
 	h := &HandlerGenerate{preflightRecentScripts: fakeRecentNarratives{}}
 	report := &preflightReport{}
 	h.collectScriptOverlap(context.Background(), overlapEnv(episodeText), report)
-	if joined := strings.Join(report.Warnings, "\n"); !strings.Contains(joined, "no previous") {
+	if joined := strings.Join(report.Warnings, "\n"); !strings.Contains(joined, "no comparable prior") {
 		t.Fatalf("warnings = %v, want the no-previous-episode warning", report.Warnings)
 	}
 }

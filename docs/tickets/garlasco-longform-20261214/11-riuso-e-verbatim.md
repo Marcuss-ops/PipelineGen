@@ -1,6 +1,6 @@
 # Misurare riuso di render, TTS e assenza di generazione Gemma
 
-**Stato** — APERTO — evidenza parziale e misure da separare  
+**Stato** — PARZIALE — misure live raccolte; manca il confronto di retry e il contatore Gemma per run
 **Priorità** — P1
 
 ## Evidenza
@@ -10,6 +10,8 @@ Nel tentativo lungo Impronta si osservano 34 scene TTS generate, zero cache hit 
 ## Dati già disponibili
 
 Il report del Master del job Impronta 35m consegnato registra 136 segmenti preparati, di cui 64 riusati, 38 derivati e 34 copiati. Indica 430.985.727 byte lavorati e 21.793 ms di download. Il prewarm ha offerto un asset, poi risultato inutilizzato. Questi dati riguardano la preparazione Master e vanno tenuti distinti dai 34 miss della cache TTS osservati in una run precedente.
+
+Sul job Archiviazione clips v2 `job_1797275798582213310_2dc06a92`, i log runtime riportano 52/52 asset di audio prefetch già disponibili, mentre il voiceover ha richiesto e generato 17 scene con 0 hit e 17 miss della cache TTS DB. Il file master consegnato misura 2.189.625 ms. I conteggi sono per stadio e non autorizzano a chiamare “cache hit TTS” il prefetch degli asset audio. Il payload ha `source_text_verbatim: true`; il controllo per-run delle invocazioni LLM non è però esposto nel report del job.
 
 ## Correzione
 

@@ -203,6 +203,15 @@ func (p *PersistenceProcessor) Process(ctx context.Context, plan *scriptpkg.Reso
 	if specJSONErr != nil {
 		return nil, fmt.Errorf("%w: persistence processor: specscene marshal failed: %w", scriptpkg.ErrPostprocessFailed, specJSONErr)
 	}
+	lineageJSON, lineageErr := json.Marshal(map[string]string{
+		"project":            strings.TrimSpace(persistPlan.Project),
+		"generation_item_id": strings.TrimSpace(persistPlan.ID),
+		"language":           strings.TrimSpace(persistPlan.Language),
+		"idempotency_key":    idemKey,
+	})
+	if lineageErr != nil {
+		return nil, fmt.Errorf("%w: persistence processor: lineage marshal failed: %w", scriptpkg.ErrPostprocessFailed, lineageErr)
+	}
 
 	rec := &ports.ScriptRecord{
 		Title:          persistPlan.Title,
@@ -226,6 +235,7 @@ func (p *PersistenceProcessor) Process(ctx context.Context, plan *scriptpkg.Reso
 		// semantics on the persistence seam).
 		SpecScene:      string(specSceneJSON),
 		IdempotencyKey: idemKey,
+		MetadataJSON:   string(lineageJSON),
 		// Legacy slots left empty under PR 6: newly-inserted rows
 		// start in the canonical shape from row zero. Pre-PR-6 rows
 		// are already backfilled (migration 100) for listable
@@ -356,13 +366,23 @@ func (p *PersistenceProcessor) persistSourceLanguageRow(ctx context.Context, pla
 		return 0, fmt.Errorf("%w: original persistence: specscene marshal failed: %w", scriptpkg.ErrPostprocessFailed, err)
 	}
 	key := computeIdempotencyKey(plan)
+	lineageJSON, err := json.Marshal(map[string]string{
+		"project":            strings.TrimSpace(plan.Project),
+		"generation_item_id": strings.TrimSpace(plan.ID),
+		"language":           strings.TrimSpace(plan.Language),
+		"idempotency_key":    key,
+	})
+	if err != nil {
+		return 0, fmt.Errorf("%w: original persistence: lineage marshal failed: %w", scriptpkg.ErrPostprocessFailed, err)
+	}
 	rec := &ports.ScriptRecord{
 		Title: plan.Title, Topic: plan.Topic, Language: plan.Language,
 		Tone: plan.Tone, Model: plan.Model, ModelUsed: input.ModelUsed,
 		Mode: plan.Mode, Status: "completed", TargetWords: plan.TargetWords,
 		FinalWordCount: input.WordCount, OutputText: input.Text,
 		NarrativeText: input.Text, FullDocument: input.Text,
-		SpecScene: string(specSceneJSON), IdempotencyKey: key, Version: 1,
+		SpecScene: string(specSceneJSON), IdempotencyKey: key,
+		MetadataJSON: string(lineageJSON), Version: 1,
 	}
 	id, err := p.repo.SaveScript(ctx, rec, buildSectionsFromScenes(input.SpecScene.Scenes), nil)
 	if err != nil {

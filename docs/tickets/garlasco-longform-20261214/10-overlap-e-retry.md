@@ -1,6 +1,6 @@
 # Retry dello stesso episodio bloccato dallo script del tentativo fallito
 
-**Stato** — APERTO — il caso legacy richiede tracciamento  
+**Stato** — PARZIALE — i nuovi record hanno lineage e il retry dello stesso progetto è escluso; le righe legacy restano conservative
 **Priorità** — P1
 
 ## Evidenza
@@ -16,3 +16,11 @@ Dopo il fallimento dell’intro, il preflight della stessa Impronta segnala il 9
 ## Prova di chiusura
 
 Test con retry di failed, retry di consegnato autorizzato, due episodi distinti al 96%, righe legacy senza lineage e progetti/lingue diversi. Riprendere Impronta mantenendo il testo approvato. Verificare coerenza tra preflight e decoder del worker.
+
+## Correzione e verifica — 2026-12-14
+
+`RecentNarratives` filtrava le righe di altri progetti e lasciava nel confronto il progetto corrente: esattamente il comportamento opposto a quello necessario per distinguere un retry dello stesso episodio dai duplicati fra episodi diversi. Ora esclude solo le righe con lo stesso `project`, confronta gli altri progetti della stessa lingua e conserva le righe legacy senza progetto.
+
+Il writer canonico registra in `metadata_json` `project`, `generation_item_id`, `language` e `idempotency_key`, anche per la riga sorgente quando c'è una traduzione. Le prove coprono esclusione dello stesso progetto, inclusione di un progetto distinto, mantenimento delle righe legacy, rifiuto di un testo copiato fra episodi e persistenza dei campi di lineage. Verifica: `go test ./internal/platform/sqlite/scripts/... ./internal/capabilities/script/... ./internal/capabilities/scripts/adapters/processor/... -count=1` → PASS.
+
+Il caso segnalato con script legacy 347/348 non ha metadata affidabili che consentano di attribuirlo a un episodio senza ambiguità; rimane quindi confrontato e non viene bypassato automaticamente. Il gate legge ancora il ledger degli script persistiti, non una vista autorevole dei soli job consegnati. Per chiudere il ticket servono migrazione/reconciliation delle righe storiche e lineage verificabile fra script, run e stato di consegna.

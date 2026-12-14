@@ -1,11 +1,13 @@
 # Parità fra preflight, decoder e piano finale
 
-**Stato** — APERTO — guardie anticipabili e conferma del fix sul decoder  
+**Stato** — PARZIALE — fix envelope e consegne post-preflight; campo audio annidato/piano differito da verificare
 **Priorità** — P0
 
 ## Evidenza
 
 Il preflight ha approvato l’intro che poi ha fallito all’85%. Il report segnala `plan_dry_run: deferred`, perché l’intero piano dipende da audio e asset effettivi della run. Revisione Stasi falliva anche nel decoder su `clip_audio_gain_db`. Il commit `bfe83c167` corregge la deriva dei campi dichiarati **dell’envelope**. Serve verificare separatamente il percorso esatto del campo audio annidato e la release in esecuzione.
+
+I payload clips v2 correnti hanno superato `/api/script/preflight`, e Impronta/Archiviazione sono arrivati alla consegna con il binario installato. È una conferma live parziale del percorso accettato; non risolve l’errore storico specifico su `clip_audio_gain_db`, né rende sincrona la validazione del piano finale (`plan_dry_run: deferred`).
 
 ## Correzione
 

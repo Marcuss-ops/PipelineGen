@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestRecentNarrativesFiltersLanguageAndProject(t *testing.T) {
+func TestRecentNarrativesKeepsOtherProjectsForCrossEpisodeOverlapChecks(t *testing.T) {
 	repo := newTestRepo(t)
 	ctx := context.Background()
 	insert := func(topic, language, text, project string) {
@@ -29,13 +29,18 @@ func TestRecentNarrativesFiltersLanguageAndProject(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(got) != 2 {
-		t.Fatalf("rows = %d, want the two albano-romina italian episodes: %+v", len(got), got)
+	if len(got) != 1 {
+		t.Fatalf("rows = %d, want only the distinct Italian project (same-project retries excluded): %+v", len(got), got)
 	}
+	projects := map[string]bool{}
 	for _, rec := range got {
-		if rec.Project != "albano-romina" || rec.Language != "it" {
+		if rec.Language != "it" {
 			t.Fatalf("unexpected rec: %+v", rec)
 		}
+		projects[rec.Project] = true
+	}
+	if !projects["de-gennaro"] || projects["albano-romina"] {
+		t.Fatalf("same-project rows must be excluded and distinct projects retained: %+v", projects)
 	}
 	if got[0].CreatedAt.IsZero() {
 		t.Fatalf("created_at was not parsed: %+v", got[0])
