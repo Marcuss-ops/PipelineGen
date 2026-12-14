@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "en",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "A rectangle has four sides and four right angles. Its area is the product of its length and width. A simple diagram illustrates the relationship between the dimensions."
+    },
+    {
+      "scene_id": "s02",
+      "text": "A square is a special rectangle with equal sides. A numerical example uses a length of 5 units and a width of 5 units, producing an area of 25 square units."
+    },
+    {
+      "scene_id": "s03",
+      "text": "A second example uses a length of 8 units and a width of 3 units. The resulting area is 24 square units. The perimeter is the sum of the four side lengths."
+    },
+    {
+      "scene_id": "s04",
+      "text": "The final comparison examines rectangles by area and perimeter. Different combinations of length and width can produce the same area, while their perimeters remain different."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "case_id": "24-negative-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [],
+  "other_entities_to_review": [],
+  "contextual_query_examples_for_review": [
+    "no PERSON portrait; geometry diagrams only if supported"
+  ],
+  "not_person_in_context": [
+    "rectangle",
+    "square",
+    "area",
+    "perimeter"
+  ],
+  "expect_no_person": true,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {},
+    "dates": [],
+    "numbers": [
+      "5",
+      "25",
+      "8",
+      "3",
+      "24"
+    ],
+    "required_persons_with_image": []
+  }
+}

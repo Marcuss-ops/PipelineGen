@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "it",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "In questa storia inventata, Santiago è il figlio adulto della famiglia e lavora come musicista. Victoria è sua sorella e racconta il viaggio. I due preparano un itinerario attraverso diversi paesi."
+    },
+    {
+      "scene_id": "s02",
+      "text": "La famiglia visita Santiago del Cile, capitale del Cile. Santiago, la città, è circondata da montagne. Il musicista Santiago osserva il paesaggio durante il viaggio."
+    },
+    {
+      "scene_id": "s03",
+      "text": "L'arrivo di Santiago a Victoria, capitale delle Seychelles, segna una nuova tappa del racconto immaginario. La famiglia passeggia nella città e visita il mercato locale."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Victoria, la sorella, parla con Santiago, il musicista. I due personaggi fittizi ricordano il viaggio a Santiago del Cile e l'arrivo nelle Seychelles."
+    }
+  ]
+}

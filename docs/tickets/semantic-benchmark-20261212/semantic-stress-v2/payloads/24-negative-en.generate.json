@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "24-negative-en",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "24-negative-en",
+      "project": "semantic-stress-v2",
+      "title": "Negative control: abstract mathematics",
+      "language": "en",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Negative control: abstract mathematics",
+        "source_text": "A rectangle has four sides and four right angles. Its area is the product of its length and width. A simple diagram illustrates the relationship between the dimensions.\n\nA square is a special rectangle with equal sides. A numerical example uses a length of 5 units and a width of 5 units, producing an area of 25 square units.\n\nA second example uses a length of 8 units and a width of 3 units. The resulting area is 24 square units. The perimeter is the sum of the four side lengths.\n\nThe final comparison examines rectangles by area and perimeter. Different combinations of length and width can produce the same area, while their perimeters remain different."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 116,
+        "min_words": 116,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Negative control: abstract mathematics",
+            "source_text": "A rectangle has four sides and four right angles. Its area is the product of its length and width. A simple diagram illustrates the relationship between the dimensions.",
+            "target_words": 28,
+            "min_words": 28,
+            "max_words": 28
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Negative control: abstract mathematics",
+            "source_text": "A square is a special rectangle with equal sides. A numerical example uses a length of 5 units and a width of 5 units, producing an area of 25 square units.",
+            "target_words": 31,
+            "min_words": 31,
+            "max_words": 31
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Negative control: abstract mathematics",
+            "source_text": "A second example uses a length of 8 units and a width of 3 units. The resulting area is 24 square units. The perimeter is the sum of the four side lengths.",
+            "target_words": 32,
+            "min_words": 32,
+            "max_words": 32
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Negative control: abstract mathematics",
+            "source_text": "The final comparison examines rectangles by area and perimeter. Different combinations of length and width can produce the same area, while their perimeters remain different.",
+            "target_words": 25,
+            "min_words": 25,
+            "max_words": 25
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

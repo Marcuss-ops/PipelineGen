@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "it",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "La Roma è una squadra di calcio della capitale d'Italia. Roma ospita numerosi eventi sportivi e possiede un patrimonio storico che attira visitatori da tutto il mondo."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Il Milan disputa le sue partite nel contesto del calcio italiano. Milano è una città caratterizzata da attività economiche, cultura e tradizioni sportive."
+    },
+    {
+      "scene_id": "s03",
+      "text": "Lo Stadio Olimpico si trova a Roma. Le tribune ospitano i tifosi durante gli incontri della Roma, che indossano i colori della società sportiva."
+    },
+    {
+      "scene_id": "s04",
+      "text": "La Roma e il Milan sono due società sportive con storie differenti. Roma e Milano offrono anche contesti urbani diversi, che fanno parte della cultura del calcio italiano."
+    }
+  ]
+}

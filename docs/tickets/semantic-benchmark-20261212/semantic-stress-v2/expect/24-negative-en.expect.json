@@ -1,0 +1,25 @@
+{
+  "case_id": "24-negative-en",
+  "language": "en",
+  "scene_count": 4,
+  "total_words": {
+    "min": 116,
+    "max": 116
+  },
+  "persons": [],
+  "aliases": {},
+  "expect_no_person": true,
+  "other_entities": {},
+  "dates": [],
+  "numbers": [
+    "5",
+    "25",
+    "8",
+    "3",
+    "24"
+  ],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": []
+  }
+}

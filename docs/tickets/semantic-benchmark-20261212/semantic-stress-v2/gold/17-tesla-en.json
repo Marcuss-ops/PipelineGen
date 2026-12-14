@@ -1,0 +1,65 @@
+{
+  "case_id": "17-tesla-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Nikola Tesla",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Nikola Tesla"
+        ],
+        "s03": [
+          "Nikola Tesla"
+        ]
+      }
+    },
+    {
+      "canonical": "Elon Musk",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s02": [
+          "Elon Musk",
+          "Musk"
+        ],
+        "s04": [
+          "Elon Musk"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Tesla",
+    "Tesla Model 3"
+  ],
+  "contextual_query_examples_for_review": [
+    "Nikola Tesla historical portrait",
+    "Tesla company logo",
+    "Tesla Model 3 vehicle"
+  ],
+  "not_person_in_context": [
+    "Tesla Model 3"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Tesla": [
+        "ORG",
+        "ORGANIZATION",
+        "BRAND",
+        "PERSON"
+      ],
+      "Tesla Model 3": [
+        "PRODUCT"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Nikola Tesla",
+      "Elon Musk"
+    ]
+  }
+}

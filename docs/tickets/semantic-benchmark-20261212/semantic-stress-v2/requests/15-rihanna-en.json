@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "en",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Rihanna, born Robyn Rihanna Fenty, grew up in Barbados before developing an international music career. Fenty Beauty later became another recognizable part of her public business identity."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Rihanna released Umbrella with Jay-Z. Jay-Z brought his own musical background to the recording, which became a prominent part of her discography."
+    },
+    {
+      "scene_id": "s03",
+      "text": "Fenty Beauty launched in 2017. The brand developed a product range in the cosmetics industry and became a recurring subject of business coverage."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Robyn Rihanna Fenty has combined recording, performance and business activities. Rihanna and Jay-Z are part of the music story, while Fenty Beauty connects the narrative with the cosmetics industry."
+    }
+  ]
+}

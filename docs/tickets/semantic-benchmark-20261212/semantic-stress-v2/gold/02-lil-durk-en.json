@@ -1,0 +1,87 @@
+{
+  "case_id": "02-lil-durk-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Lil Durk",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Lil Durk",
+          "Durk Banks",
+          "Durk"
+        ],
+        "s02": [
+          "Durk"
+        ],
+        "s03": [
+          "Lil Durk",
+          "Durk"
+        ],
+        "s04": [
+          "Lil Durk",
+          "Durk Banks",
+          "Durk"
+        ]
+      }
+    },
+    {
+      "canonical": "Lil Baby",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s02": [
+          "Lil Baby"
+        ]
+      }
+    },
+    {
+      "canonical": "King Von",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s03": [
+          "King Von",
+          "Von"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Chicago",
+    "Only the Family",
+    "The Voice of the Heroes"
+  ],
+  "contextual_query_examples_for_review": [
+    "Chicago music scene",
+    "The Voice of the Heroes album context"
+  ],
+  "not_person_in_context": [
+    "Only the Family",
+    "The Voice of the Heroes"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Chicago": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Only the Family": [
+        "ORG",
+        "ORGANIZATION"
+      ],
+      "The Voice of the Heroes": [
+        "WORK",
+        "WORK_OF_ART"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Lil Durk",
+      "Lil Baby",
+      "King Von"
+    ]
+  }
+}

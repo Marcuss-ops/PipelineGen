@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "de",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "BMW und Mercedes-Benz sind Automarken mit einer langen Geschichte in Deutschland. München und Stuttgart sind wichtige Standorte in der Entwicklung der deutschen Automobilindustrie."
+    },
+    {
+      "scene_id": "s02",
+      "text": "BMW produziert Fahrzeuge für unterschiedliche Märkte. Mercedes-Benz hat ebenfalls eine lange Geschichte im Automobilbau und verbindet technische Entwicklungen mit einem eigenen Markenauftritt."
+    },
+    {
+      "scene_id": "s03",
+      "text": "Ein BMW i4 verbindet die Gestaltung eines modernen Fahrzeugs mit einem elektrischen Antrieb. Der Mercedes-Benz 300 SL gehört dagegen zur historischen Entwicklung des Sportwagens."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Der Vergleich kehrt zu BMW und Mercedes-Benz zurück. Fahrzeuge, Markenlogos und Produktionsstätten zeigen, wie sich die deutsche Automobilindustrie im Laufe der Zeit verändert hat."
+    }
+  ]
+}

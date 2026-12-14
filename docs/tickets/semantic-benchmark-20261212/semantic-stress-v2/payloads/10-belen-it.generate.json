@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "10-belen-it",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "10-belen-it",
+      "project": "semantic-stress-v2",
+      "title": "Belén Rodríguez e Stefano De Martino: televisione",
+      "language": "it",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Belén Rodríguez e Stefano De Martino: televisione",
+        "source_text": "Belén Rodríguez e Stefano De Martino hanno costruito una parte della loro notorietà attraverso la televisione italiana. Il programma Amici rappresenta uno dei contesti di spettacolo più ricorrenti nel racconto pubblico.\n\nBelén e Stefano sono apparsi in numerose cronache televisive. Le interviste di Verissimo hanno contribuito al racconto delle loro carriere e della vita pubblica.\n\nDomenica In e il Festival di Sanremo sono appuntamenti riconoscibili della televisione italiana. La città di Sanremo ospita il festival, che ogni anno attira l'attenzione dei media.\n\nRodríguez e De Martino sono tornati più volte al centro della cronaca di spettacolo. Nel panorama mediatico italiano, la radio RDS si affianca alle trasmissioni televisive e agli eventi musicali."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 112,
+        "min_words": 112,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Belén Rodríguez e Stefano De Martino: televisione",
+            "source_text": "Belén Rodríguez e Stefano De Martino hanno costruito una parte della loro notorietà attraverso la televisione italiana. Il programma Amici rappresenta uno dei contesti di spettacolo più ricorrenti nel racconto pubblico.",
+            "target_words": 31,
+            "min_words": 31,
+            "max_words": 31
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Belén Rodríguez e Stefano De Martino: televisione",
+            "source_text": "Belén e Stefano sono apparsi in numerose cronache televisive. Le interviste di Verissimo hanno contribuito al racconto delle loro carriere e della vita pubblica.",
+            "target_words": 24,
+            "min_words": 24,
+            "max_words": 24
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Belén Rodríguez e Stefano De Martino: televisione",
+            "source_text": "Domenica In e il Festival di Sanremo sono appuntamenti riconoscibili della televisione italiana. La città di Sanremo ospita il festival, che ogni anno attira l'attenzione dei media.",
+            "target_words": 27,
+            "min_words": 27,
+            "max_words": 27
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Belén Rodríguez e Stefano De Martino: televisione",
+            "source_text": "Rodríguez e De Martino sono tornati più volte al centro della cronaca di spettacolo. Nel panorama mediatico italiano, la radio RDS si affianca alle trasmissioni televisive e agli eventi musicali.",
+            "target_words": 30,
+            "min_words": 30,
+            "max_words": 30
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

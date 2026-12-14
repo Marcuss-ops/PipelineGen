@@ -1,0 +1,70 @@
+{
+  "case_id": "18-apple-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Steve Jobs",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Steve Jobs"
+        ],
+        "s02": [
+          "Jobs"
+        ],
+        "s04": [
+          "Steve Jobs"
+        ]
+      }
+    },
+    {
+      "canonical": "Steve Wozniak",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s02": [
+          "Steve Wozniak",
+          "Wozniak"
+        ],
+        "s04": [
+          "Steve Wozniak"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Apple",
+    "iPhone"
+  ],
+  "contextual_query_examples_for_review": [
+    "Apple company logo",
+    "2007 iPhone product context",
+    "distinct founder portraits"
+  ],
+  "not_person_in_context": [
+    "Apple",
+    "iPhone"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Apple": [
+        "ORG",
+        "ORGANIZATION",
+        "BRAND"
+      ],
+      "iPhone": [
+        "PRODUCT"
+      ]
+    },
+    "dates": [
+      "2007"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Steve Jobs",
+      "Steve Wozniak"
+    ]
+  }
+}

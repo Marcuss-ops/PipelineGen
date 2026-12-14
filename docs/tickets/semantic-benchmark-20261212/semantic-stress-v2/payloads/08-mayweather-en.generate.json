@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "08-mayweather-en",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "08-mayweather-en",
+      "project": "semantic-stress-v2",
+      "title": "Floyd Mayweather: wealth and business",
+      "language": "en",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Floyd Mayweather: wealth and business",
+        "source_text": "Floyd Mayweather Jr. is a boxer also known by the nickname Money. Mayweather Promotions became associated with his business activities, while Las Vegas hosted major events in his career.\n\nFloyd fought Manny Pacquiao in 2015. Pacquiao brought his own international following to the contest, which attracted extensive media coverage and commercial interest.\n\nIn 2017, Mayweather faced Conor McGregor. McGregor came from a different combat sport, and the encounter generated a major promotional campaign. The earlier Pacquiao contest remained a point of comparison.\n\nMoney became part of Mayweather's public image. The business story extends beyond his performances to sponsorship, promotion and event revenues, all distinct from a verified calculation of personal wealth."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 111,
+        "min_words": 111,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Floyd Mayweather: wealth and business",
+            "source_text": "Floyd Mayweather Jr. is a boxer also known by the nickname Money. Mayweather Promotions became associated with his business activities, while Las Vegas hosted major events in his career.",
+            "target_words": 29,
+            "min_words": 29,
+            "max_words": 29
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Floyd Mayweather: wealth and business",
+            "source_text": "Floyd fought Manny Pacquiao in 2015. Pacquiao brought his own international following to the contest, which attracted extensive media coverage and commercial interest.",
+            "target_words": 23,
+            "min_words": 23,
+            "max_words": 23
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Floyd Mayweather: wealth and business",
+            "source_text": "In 2017, Mayweather faced Conor McGregor. McGregor came from a different combat sport, and the encounter generated a major promotional campaign. The earlier Pacquiao contest remained a point of comparison.",
+            "target_words": 30,
+            "min_words": 30,
+            "max_words": 30
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Floyd Mayweather: wealth and business",
+            "source_text": "Money became part of Mayweather's public image. The business story extends beyond his performances to sponsorship, promotion and event revenues, all distinct from a verified calculation of personal wealth.",
+            "target_words": 29,
+            "min_words": 29,
+            "max_words": 29
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

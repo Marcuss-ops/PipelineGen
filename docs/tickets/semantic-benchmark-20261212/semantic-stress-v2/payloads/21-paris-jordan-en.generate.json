@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "21-paris-jordan-en",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "21-paris-jordan-en",
+      "project": "semantic-stress-v2",
+      "title": "Homonyms: Paris and Jordan",
+      "language": "en",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Homonyms: Paris and Jordan",
+        "source_text": "Paris Hilton became known through entertainment and media coverage. Paris, the capital of France, has long been associated with fashion, architecture and landmarks such as the Eiffel Tower.\n\nMichael Jordan developed an international reputation through basketball. Jordan is also a country in the Middle East, with Amman as its capital.\n\nHilton's public appearances are part of a story about entertainment. Jordan, the country, attracts visitors to its historical sites, while Michael Jordan's career belongs to the history of basketball.\n\nThe narrative returns to Paris Hilton and Michael Jordan. Their careers developed in different industries, against a wider international backdrop that includes the city of Paris and the country of Jordan."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 110,
+        "min_words": 110,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Homonyms: Paris and Jordan",
+            "source_text": "Paris Hilton became known through entertainment and media coverage. Paris, the capital of France, has long been associated with fashion, architecture and landmarks such as the Eiffel Tower.",
+            "target_words": 28,
+            "min_words": 28,
+            "max_words": 28
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Homonyms: Paris and Jordan",
+            "source_text": "Michael Jordan developed an international reputation through basketball. Jordan is also a country in the Middle East, with Amman as its capital.",
+            "target_words": 22,
+            "min_words": 22,
+            "max_words": 22
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Homonyms: Paris and Jordan",
+            "source_text": "Hilton's public appearances are part of a story about entertainment. Jordan, the country, attracts visitors to its historical sites, while Michael Jordan's career belongs to the history of basketball.",
+            "target_words": 29,
+            "min_words": 29,
+            "max_words": 29
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Homonyms: Paris and Jordan",
+            "source_text": "The narrative returns to Paris Hilton and Michael Jordan. Their careers developed in different industries, against a wider international backdrop that includes the city of Paris and the country of Jordan.",
+            "target_words": 31,
+            "min_words": 31,
+            "max_words": 31
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "it",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Silvio Berlusconi costruì una carriera imprenditoriale nel settore televisivo prima di entrare in politica. Mediaset divenne un riferimento del panorama televisivo italiano, con una forte presenza nell'area di Milano."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Berlusconi fu a lungo associato al Milan e alla sua storia sportiva. Silvio seguì il percorso della società calcistica durante un periodo di grande visibilità internazionale."
+    },
+    {
+      "scene_id": "s03",
+      "text": "Nel 1994 Berlusconi entrò nella politica italiana con Forza Italia. La nuova esperienza lo portò nel centro della vita istituzionale di Roma."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Silvio Berlusconi e Adriano Galliani sono figure centrali nella storia di quella stagione calcistica. Galliani contribuì alla gestione del club, mentre Berlusconi intrecciò le attività imprenditoriali e sportive con la politica."
+    }
+  ]
+}

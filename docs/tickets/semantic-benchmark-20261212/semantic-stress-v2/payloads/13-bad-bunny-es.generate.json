@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "13-bad-bunny-es",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "13-bad-bunny-es",
+      "project": "semantic-stress-v2",
+      "title": "Bad Bunny y la música urbana",
+      "language": "es",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Bad Bunny y la música urbana",
+        "source_text": "Bad Bunny, cuyo nombre es Benito Antonio Martínez Ocasio, desarrolló su carrera musical en Puerto Rico. Su estilo combinó elementos de distintos géneros de música urbana.\n\nBenito colaboró con J Balvin en Oasis. J Balvin aportó su propia trayectoria a un proyecto que reunió dos perspectivas de la música en español.\n\nBad Bunny publicó Un verano sin ti en 2022. El álbum exploró diferentes ritmos y utilizó una estética visual asociada con el verano y el Caribe.\n\nBenito continuó ampliando su público internacional. Bad Bunny y J Balvin forman parte de una historia de colaboraciones que ha conectado Puerto Rico con otros mercados musicales."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 104,
+        "min_words": 104,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Bad Bunny y la música urbana",
+            "source_text": "Bad Bunny, cuyo nombre es Benito Antonio Martínez Ocasio, desarrolló su carrera musical en Puerto Rico. Su estilo combinó elementos de distintos géneros de música urbana.",
+            "target_words": 26,
+            "min_words": 26,
+            "max_words": 26
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Bad Bunny y la música urbana",
+            "source_text": "Benito colaboró con J Balvin en Oasis. J Balvin aportó su propia trayectoria a un proyecto que reunió dos perspectivas de la música en español.",
+            "target_words": 25,
+            "min_words": 25,
+            "max_words": 25
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Bad Bunny y la música urbana",
+            "source_text": "Bad Bunny publicó Un verano sin ti en 2022. El álbum exploró diferentes ritmos y utilizó una estética visual asociada con el verano y el Caribe.",
+            "target_words": 26,
+            "min_words": 26,
+            "max_words": 26
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Bad Bunny y la música urbana",
+            "source_text": "Benito continuó ampliando su público internacional. Bad Bunny y J Balvin forman parte de una historia de colaboraciones que ha conectado Puerto Rico con otros mercados musicales.",
+            "target_words": 27,
+            "min_words": 27,
+            "max_words": 27
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "es"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

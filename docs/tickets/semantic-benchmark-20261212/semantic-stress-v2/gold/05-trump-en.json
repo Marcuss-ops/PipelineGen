@@ -1,0 +1,96 @@
+{
+  "case_id": "05-trump-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Donald Trump",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Donald Trump",
+          "Trump"
+        ],
+        "s02": [
+          "Trump"
+        ],
+        "s03": [
+          "Donald Trump",
+          "Trump"
+        ],
+        "s04": [
+          "Donald Trump",
+          "Trump"
+        ]
+      }
+    },
+    {
+      "canonical": "Hillary Clinton",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s03": [
+          "Hillary Clinton",
+          "Clinton"
+        ]
+      }
+    },
+    {
+      "canonical": "Barack Obama",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s04": [
+          "Barack Obama",
+          "Obama"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Trump Tower",
+    "The Apprentice",
+    "New York",
+    "United States"
+  ],
+  "contextual_query_examples_for_review": [
+    "Trump Tower architecture",
+    "The Apprentice television context",
+    "2016 US election historical imagery"
+  ],
+  "not_person_in_context": [
+    "Trump Tower",
+    "The Apprentice"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Trump Tower": [
+        "FACILITY",
+        "LOCATION",
+        "GPE",
+        "LANDMARK"
+      ],
+      "The Apprentice": [
+        "WORK",
+        "WORK_OF_ART"
+      ],
+      "New York": [
+        "LOCATION",
+        "GPE"
+      ],
+      "United States": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [
+      "2016"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Donald Trump",
+      "Hillary Clinton",
+      "Barack Obama"
+    ]
+  }
+}

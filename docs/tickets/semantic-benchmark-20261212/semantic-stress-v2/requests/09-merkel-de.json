@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "de",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Angela Merkel wurde 2005 Bundeskanzlerin der Bundesrepublik Deutschland. Die CDU spielte eine wichtige Rolle in ihrer politischen Laufbahn. Berlin und der Bundestag waren zentrale Schauplätze dieser Geschichte."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Merkels politische Laufbahn ist eng mit der deutschen Wiedervereinigung verbunden. Merkel übernahm im Laufe der Jahre verschiedene politische Aufgaben und wurde zu einer wichtigen Figur der deutschen Politik."
+    },
+    {
+      "scene_id": "s03",
+      "text": "Angela Merkel und Emmanuel Macron arbeiteten im europäischen Kontext zusammen. Macron vertrat Frankreich, während Merkel die Bundesregierung führte. Die Europäische Union bildete den institutionellen Rahmen vieler Gespräche."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Olaf Scholz folgte 2021 auf Merkel als Bundeskanzler. Scholz übernahm das Amt nach einem langen Regierungszeitraum seiner Vorgängerin. Das Reichstagsgebäude gehört zur politischen Kulisse Berlins."
+    }
+  ]
+}

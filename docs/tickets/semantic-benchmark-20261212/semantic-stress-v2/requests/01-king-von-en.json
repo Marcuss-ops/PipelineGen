@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "en",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "King Von, born Dayvon Bennett, emerged from Chicago's drill music scene. Crazy Story showcased his narrative approach, with detailed verses delivered over a sparse instrumental. His music videos brought those stories into a visual setting."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Von worked with Lil Durk and released music through Only the Family. Durk had developed a melodic sound of his own, and their collaborations connected different approaches to the Chicago music scene."
+    },
+    {
+      "scene_id": "s03",
+      "text": "Welcome to O'Block, released in 2020, brought King Von's music to a wider audience. Its artwork and videos reflected the neighborhood setting that featured prominently in his lyrics."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Dayvon Bennett built his public artistic identity around storytelling. Von and Lil Durk became prominent names in coverage of Chicago drill, with separate bodies of work and recognizable performance styles."
+    }
+  ]
+}

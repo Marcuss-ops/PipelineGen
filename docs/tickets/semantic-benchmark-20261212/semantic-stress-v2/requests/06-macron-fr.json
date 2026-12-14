@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "fr",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Emmanuel Macron a été élu président de la République française en 2017. Le palais de l'Élysée à Paris est devenu le centre institutionnel de son activité présidentielle."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Macron a succédé à François Hollande. Hollande avait occupé la présidence pendant le mandat précédent, et Emmanuel Macron a présenté un nouveau projet politique durant sa campagne."
+    },
+    {
+      "scene_id": "s03",
+      "text": "En 2022, Emmanuel Macron et Marine Le Pen ont participé au second tour de l'élection présidentielle. Le Pen a défendu ses orientations politiques, notamment dans les débats sur l'Union européenne."
+    },
+    {
+      "scene_id": "s04",
+      "text": "La narration revient à Macron et au palais de l'Élysée. Les institutions de Paris occupent une place importante dans les archives politiques de cette période, qui incluent également le mandat de Hollande."
+    }
+  ]
+}

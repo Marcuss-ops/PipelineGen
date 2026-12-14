@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "01-king-von-en",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "01-king-von-en",
+      "project": "semantic-stress-v2",
+      "title": "King Von and Chicago drill",
+      "language": "en",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "King Von and Chicago drill",
+        "source_text": "King Von, born Dayvon Bennett, emerged from Chicago's drill music scene. Crazy Story showcased his narrative approach, with detailed verses delivered over a sparse instrumental. His music videos brought those stories into a visual setting.\n\nVon worked with Lil Durk and released music through Only the Family. Durk had developed a melodic sound of his own, and their collaborations connected different approaches to the Chicago music scene.\n\nWelcome to O'Block, released in 2020, brought King Von's music to a wider audience. Its artwork and videos reflected the neighborhood setting that featured prominently in his lyrics.\n\nDayvon Bennett built his public artistic identity around storytelling. Von and Lil Durk became prominent names in coverage of Chicago drill, with separate bodies of work and recognizable performance styles."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 125,
+        "min_words": 125,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "King Von and Chicago drill",
+            "source_text": "King Von, born Dayvon Bennett, emerged from Chicago's drill music scene. Crazy Story showcased his narrative approach, with detailed verses delivered over a sparse instrumental. His music videos brought those stories into a visual setting.",
+            "target_words": 35,
+            "min_words": 35,
+            "max_words": 35
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "King Von and Chicago drill",
+            "source_text": "Von worked with Lil Durk and released music through Only the Family. Durk had developed a melodic sound of his own, and their collaborations connected different approaches to the Chicago music scene.",
+            "target_words": 32,
+            "min_words": 32,
+            "max_words": 32
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "King Von and Chicago drill",
+            "source_text": "Welcome to O'Block, released in 2020, brought King Von's music to a wider audience. Its artwork and videos reflected the neighborhood setting that featured prominently in his lyrics.",
+            "target_words": 28,
+            "min_words": 28,
+            "max_words": 28
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "King Von and Chicago drill",
+            "source_text": "Dayvon Bennett built his public artistic identity around storytelling. Von and Lil Durk became prominent names in coverage of Chicago drill, with separate bodies of work and recognizable performance styles.",
+            "target_words": 30,
+            "min_words": 30,
+            "max_words": 30
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

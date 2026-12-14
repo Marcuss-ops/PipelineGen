@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "16-taylor-en",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "16-taylor-en",
+      "project": "semantic-stress-v2",
+      "title": "Taylor Swift and the Eras Tour",
+      "language": "en",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Taylor Swift and the Eras Tour",
+        "source_text": "Taylor Swift developed a career as a singer and songwriter. Nashville is associated with the early part of her music career, and the album Fearless brought her songs to a wider audience.\n\nSwift released the album 1989 during a later phase of her musical career. Taylor explored a different production style that became central to the sound of the record.\n\nThe Eras Tour brought together songs from different periods of her career. The concerts used costumes, lighting and stage designs to represent the various albums.\n\nTaylor Swift and Ed Sheeran have collaborated as recording artists. Sheeran developed his own songwriting style, while Swift continued to build a discography that reflected changes in her musical direction."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 115,
+        "min_words": 115,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Taylor Swift and the Eras Tour",
+            "source_text": "Taylor Swift developed a career as a singer and songwriter. Nashville is associated with the early part of her music career, and the album Fearless brought her songs to a wider audience.",
+            "target_words": 32,
+            "min_words": 32,
+            "max_words": 32
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Taylor Swift and the Eras Tour",
+            "source_text": "Swift released the album 1989 during a later phase of her musical career. Taylor explored a different production style that became central to the sound of the record.",
+            "target_words": 28,
+            "min_words": 28,
+            "max_words": 28
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Taylor Swift and the Eras Tour",
+            "source_text": "The Eras Tour brought together songs from different periods of her career. The concerts used costumes, lighting and stage designs to represent the various albums.",
+            "target_words": 25,
+            "min_words": 25,
+            "max_words": 25
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Taylor Swift and the Eras Tour",
+            "source_text": "Taylor Swift and Ed Sheeran have collaborated as recording artists. Sheeran developed his own songwriting style, while Swift continued to build a discography that reflected changes in her musical direction.",
+            "target_words": 30,
+            "min_words": 30,
+            "max_words": 30
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

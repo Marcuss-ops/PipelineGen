@@ -1,0 +1,28 @@
+{
+  "case_id": "06-macron-fr",
+  "contextual_targets": [
+    "Élysée palace",
+    "2017 election historical context",
+    "2022 election historical context"
+  ],
+  "forbidden_person_surfaces": [
+    "Union européenne",
+    "palais de l'Élysée"
+  ],
+  "primary_portraits": [
+    "Emmanuel Macron",
+    "François Hollande",
+    "Marine Le Pen"
+  ],
+  "checklist": [
+    "source and license/provenance suitable for intended use",
+    "actual subject visible; not inferred from search query",
+    "correct event/place/product and time where requested",
+    "correct occurrence and canonical identity; no homonym collision",
+    "asset SHA matches bytes; CAS immutable",
+    "overlay asset reference points to selected image",
+    "later scene reuse and diversity where eligible"
+  ],
+  "status": "NOT_RUN",
+  "note": "Contextual targets are reviewer expectations, not exact queries or supplied URLs."
+}

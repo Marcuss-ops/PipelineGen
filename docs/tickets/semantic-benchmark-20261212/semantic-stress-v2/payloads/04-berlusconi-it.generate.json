@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "04-berlusconi-it",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "04-berlusconi-it",
+      "project": "semantic-stress-v2",
+      "title": "Silvio Berlusconi: televisione, calcio e politica",
+      "language": "it",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Silvio Berlusconi: televisione, calcio e politica",
+        "source_text": "Silvio Berlusconi costruì una carriera imprenditoriale nel settore televisivo prima di entrare in politica. Mediaset divenne un riferimento del panorama televisivo italiano, con una forte presenza nell'area di Milano.\n\nBerlusconi fu a lungo associato al Milan e alla sua storia sportiva. Silvio seguì il percorso della società calcistica durante un periodo di grande visibilità internazionale.\n\nNel 1994 Berlusconi entrò nella politica italiana con Forza Italia. La nuova esperienza lo portò nel centro della vita istituzionale di Roma.\n\nSilvio Berlusconi e Adriano Galliani sono figure centrali nella storia di quella stagione calcistica. Galliani contribuì alla gestione del club, mentre Berlusconi intrecciò le attività imprenditoriali e sportive con la politica."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 108,
+        "min_words": 108,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Silvio Berlusconi: televisione, calcio e politica",
+            "source_text": "Silvio Berlusconi costruì una carriera imprenditoriale nel settore televisivo prima di entrare in politica. Mediaset divenne un riferimento del panorama televisivo italiano, con una forte presenza nell'area di Milano.",
+            "target_words": 29,
+            "min_words": 29,
+            "max_words": 29
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Silvio Berlusconi: televisione, calcio e politica",
+            "source_text": "Berlusconi fu a lungo associato al Milan e alla sua storia sportiva. Silvio seguì il percorso della società calcistica durante un periodo di grande visibilità internazionale.",
+            "target_words": 26,
+            "min_words": 26,
+            "max_words": 26
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Silvio Berlusconi: televisione, calcio e politica",
+            "source_text": "Nel 1994 Berlusconi entrò nella politica italiana con Forza Italia. La nuova esperienza lo portò nel centro della vita istituzionale di Roma.",
+            "target_words": 22,
+            "min_words": 22,
+            "max_words": 22
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Silvio Berlusconi: televisione, calcio e politica",
+            "source_text": "Silvio Berlusconi e Adriano Galliani sono figure centrali nella storia di quella stagione calcistica. Galliani contribuì alla gestione del club, mentre Berlusconi intrecciò le attività imprenditoriali e sportive con la politica.",
+            "target_words": 31,
+            "min_words": 31,
+            "max_words": 31
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

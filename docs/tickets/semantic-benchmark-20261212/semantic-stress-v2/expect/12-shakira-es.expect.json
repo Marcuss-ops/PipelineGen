@@ -1,0 +1,55 @@
+{
+  "case_id": "12-shakira-es",
+  "language": "es",
+  "scene_count": 4,
+  "total_words": {
+    "min": 102,
+    "max": 102
+  },
+  "persons": [
+    "Shakira",
+    "Beyoncé"
+  ],
+  "aliases": {
+    "Shakira": [
+      "Shakira"
+    ],
+    "Beyoncé": [
+      "Beyoncé"
+    ]
+  },
+  "expect_no_person": false,
+  "other_entities": {
+    "Barranquilla": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Colombia": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Pies descalzos": [
+      "WORK",
+      "WORK_OF_ART"
+    ],
+    "Beautiful Liar": [
+      "WORK",
+      "WORK_OF_ART"
+    ],
+    "Waka Waka": [
+      "WORK",
+      "WORK_OF_ART"
+    ]
+  },
+  "dates": [
+    "2010"
+  ],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": [
+      "Shakira",
+      "Beyoncé"
+    ]
+  }
+}

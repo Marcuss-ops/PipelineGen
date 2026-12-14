@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "it",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Maria De Filippi è una delle figure più riconoscibili della televisione italiana. Amici, Uomini e Donne e C'è posta per te sono programmi associati alla sua carriera."
+    },
+    {
+      "scene_id": "s02",
+      "text": "De Filippi ha condiviso una lunga storia personale con Maurizio Costanzo. Costanzo ha costruito una carriera nel giornalismo e nella conduzione televisiva."
+    },
+    {
+      "scene_id": "s03",
+      "text": "Maria De Filippi ha sviluppato format dedicati alla musica, alle relazioni e alle storie personali. Il programma Amici ha dato visibilità a giovani cantanti e ballerini."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Maria e Maurizio hanno rappresentato due percorsi differenti della televisione italiana. Gli studi televisivi, le trasmissioni e le interviste raccontano le trasformazioni del mezzo nel corso degli anni."
+    }
+  ]
+}

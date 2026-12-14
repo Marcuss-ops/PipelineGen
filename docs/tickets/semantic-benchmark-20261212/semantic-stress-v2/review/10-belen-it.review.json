@@ -1,0 +1,32 @@
+{
+  "case_id": "10-belen-it",
+  "contextual_targets": [
+    "Amici television context",
+    "Verissimo studio",
+    "Domenica In program",
+    "Sanremo festival or city depending on mention",
+    "RDS radio brand"
+  ],
+  "forbidden_person_surfaces": [
+    "Amici",
+    "Verissimo",
+    "Domenica In",
+    "RDS",
+    "Festival di Sanremo"
+  ],
+  "primary_portraits": [
+    "Belén Rodríguez",
+    "Stefano De Martino"
+  ],
+  "checklist": [
+    "source and license/provenance suitable for intended use",
+    "actual subject visible; not inferred from search query",
+    "correct event/place/product and time where requested",
+    "correct occurrence and canonical identity; no homonym collision",
+    "asset SHA matches bytes; CAS immutable",
+    "overlay asset reference points to selected image",
+    "later scene reuse and diversity where eligible"
+  ],
+  "status": "NOT_RUN",
+  "note": "Contextual targets are reviewer expectations, not exact queries or supplied URLs."
+}

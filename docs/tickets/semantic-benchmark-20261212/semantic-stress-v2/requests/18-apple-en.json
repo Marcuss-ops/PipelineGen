@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "en",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Steve Jobs helped establish Apple, the technology company. The story of its early development is often told through personal computers, design choices and the emergence of a new industry."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Jobs worked with Steve Wozniak. Wozniak contributed technical expertise, while Jobs developed a reputation for presenting products and shaping the public image of the company."
+    },
+    {
+      "scene_id": "s03",
+      "text": "In 2007, Apple introduced the iPhone. The launch became an important event in the history of mobile devices, combining a telephone, internet access and multimedia functions."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Steve Jobs and Steve Wozniak return in accounts of the company's early history. Apple branding and the iPhone reflect later chapters in the evolution of its products."
+    }
+  ]
+}

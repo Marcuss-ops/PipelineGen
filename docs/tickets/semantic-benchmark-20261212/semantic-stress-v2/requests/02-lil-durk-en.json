@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "en",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Lil Durk, born Durk Banks, developed his musical style in Chicago. His melodic delivery became a defining part of his recordings, while Only the Family connected his work to a wider collective."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Durk collaborated with Lil Baby on The Voice of the Heroes. The album brought together performers from Chicago and Atlanta and highlighted their contrasting approaches to melody and rhythm."
+    },
+    {
+      "scene_id": "s03",
+      "text": "Lil Durk also collaborated with King Von. Von brought a narrative approach to their recordings, while Durk used a melodic delivery that connected the verses with memorable choruses."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Durk Banks continued to develop his public artistic identity through recordings and performances. Lil Durk's discography reflects the changing sound of Chicago music and its connections to other American cities."
+    }
+  ]
+}

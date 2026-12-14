@@ -1,0 +1,58 @@
+{
+  "case_id": "19-bmw-de",
+  "language": "de",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [],
+  "other_entities_to_review": [
+    "BMW",
+    "Mercedes-Benz",
+    "München",
+    "Stuttgart",
+    "BMW i4",
+    "Mercedes-Benz 300 SL"
+  ],
+  "contextual_query_examples_for_review": [
+    "BMW logo and i4",
+    "Mercedes-Benz logo and 300 SL",
+    "Munich and Stuttgart setting"
+  ],
+  "not_person_in_context": [
+    "BMW",
+    "Mercedes-Benz",
+    "BMW i4",
+    "Mercedes-Benz 300 SL"
+  ],
+  "expect_no_person": true,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "BMW": [
+        "ORG",
+        "ORGANIZATION",
+        "BRAND"
+      ],
+      "Mercedes-Benz": [
+        "ORG",
+        "ORGANIZATION",
+        "BRAND"
+      ],
+      "München": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Stuttgart": [
+        "LOCATION",
+        "GPE"
+      ],
+      "BMW i4": [
+        "PRODUCT"
+      ],
+      "Mercedes-Benz 300 SL": [
+        "PRODUCT"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": []
+  }
+}

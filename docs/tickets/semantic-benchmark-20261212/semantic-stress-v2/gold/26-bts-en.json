@@ -1,0 +1,95 @@
+{
+  "case_id": "26-bts-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "RM",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "RM"
+        ],
+        "s02": [
+          "RM",
+          "Kim Namjoon"
+        ],
+        "s04": [
+          "Kim Namjoon"
+        ]
+      }
+    },
+    {
+      "canonical": "Jin",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Jin"
+        ],
+        "s02": [
+          "Jin"
+        ],
+        "s04": [
+          "Jin"
+        ]
+      }
+    },
+    {
+      "canonical": "Jungkook",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Jungkook"
+        ],
+        "s03": [
+          "Jungkook"
+        ],
+        "s04": [
+          "Jungkook"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "BTS",
+    "South Korea",
+    "Seven"
+  ],
+  "contextual_query_examples_for_review": [
+    "BTS group image",
+    "Seven song context",
+    "distinct verified member portraits"
+  ],
+  "not_person_in_context": [
+    "BTS",
+    "Seven"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "BTS": [
+        "ORG",
+        "ORGANIZATION",
+        "GROUP"
+      ],
+      "South Korea": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Seven": [
+        "WORK",
+        "WORK_OF_ART"
+      ]
+    },
+    "dates": [
+      "2023"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "RM",
+      "Jin",
+      "Jungkook"
+    ]
+  }
+}

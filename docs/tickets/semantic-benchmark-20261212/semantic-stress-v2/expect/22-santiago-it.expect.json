@@ -1,0 +1,42 @@
+{
+  "case_id": "22-santiago-it",
+  "language": "it",
+  "scene_count": 4,
+  "total_words": {
+    "min": 104,
+    "max": 104
+  },
+  "persons": [
+    "Santiago",
+    "Victoria"
+  ],
+  "aliases": {
+    "Santiago": [
+      "Santiago"
+    ],
+    "Victoria": [
+      "Victoria"
+    ]
+  },
+  "expect_no_person": false,
+  "other_entities": {
+    "Santiago del Cile": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Cile": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Seychelles": [
+      "LOCATION",
+      "GPE"
+    ]
+  },
+  "dates": [],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": []
+  }
+}

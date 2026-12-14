@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "05-trump-en",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "05-trump-en",
+      "project": "semantic-stress-v2",
+      "title": "Donald Trump: business, television and the 2016 campaign",
+      "language": "en",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Donald Trump: business, television and the 2016 campaign",
+        "source_text": "Donald Trump became widely known through real estate and television. Trump Tower in New York became a recognizable part of his business image, and The Apprentice brought him to a broader television audience.\n\nTrump appeared in The Apprentice as a television personality. The program used a business competition format, while the New York skyline continued to feature in coverage of his real estate career.\n\nIn 2016, Donald Trump and Hillary Clinton were candidates in the United States presidential election. Clinton and Trump represented opposing campaigns during a highly publicized election season.\n\nDonald Trump succeeded Barack Obama in 2017. Obama attended the transition of power in Washington, while Trump began a different chapter of his public career."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 116,
+        "min_words": 116,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Donald Trump: business, television and the 2016 campaign",
+            "source_text": "Donald Trump became widely known through real estate and television. Trump Tower in New York became a recognizable part of his business image, and The Apprentice brought him to a broader television audience.",
+            "target_words": 33,
+            "min_words": 33,
+            "max_words": 33
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Donald Trump: business, television and the 2016 campaign",
+            "source_text": "Trump appeared in The Apprentice as a television personality. The program used a business competition format, while the New York skyline continued to feature in coverage of his real estate career.",
+            "target_words": 31,
+            "min_words": 31,
+            "max_words": 31
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Donald Trump: business, television and the 2016 campaign",
+            "source_text": "In 2016, Donald Trump and Hillary Clinton were candidates in the United States presidential election. Clinton and Trump represented opposing campaigns during a highly publicized election season.",
+            "target_words": 27,
+            "min_words": 27,
+            "max_words": 27
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Donald Trump: business, television and the 2016 campaign",
+            "source_text": "Donald Trump succeeded Barack Obama in 2017. Obama attended the transition of power in Washington, while Trump began a different chapter of his public career.",
+            "target_words": 25,
+            "min_words": 25,
+            "max_words": 25
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

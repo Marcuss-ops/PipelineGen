@@ -1,0 +1,28 @@
+{
+  "case_id": "12-shakira-es",
+  "contextual_targets": [
+    "Barranquilla city",
+    "Beautiful Liar music context",
+    "2010 World Cup music context"
+  ],
+  "forbidden_person_surfaces": [
+    "Pies descalzos",
+    "Beautiful Liar",
+    "Waka Waka"
+  ],
+  "primary_portraits": [
+    "Shakira",
+    "Beyoncé"
+  ],
+  "checklist": [
+    "source and license/provenance suitable for intended use",
+    "actual subject visible; not inferred from search query",
+    "correct event/place/product and time where requested",
+    "correct occurrence and canonical identity; no homonym collision",
+    "asset SHA matches bytes; CAS immutable",
+    "overlay asset reference points to selected image",
+    "later scene reuse and diversity where eligible"
+  ],
+  "status": "NOT_RUN",
+  "note": "Contextual targets are reviewer expectations, not exact queries or supplied URLs."
+}

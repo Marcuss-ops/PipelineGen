@@ -1,0 +1,210 @@
+[
+  {
+    "id": "01-king-von-en",
+    "language": "en",
+    "title": "King Von and Chicago drill",
+    "scenes": 4,
+    "words": 125,
+    "runtime_payload": true
+  },
+  {
+    "id": "02-lil-durk-en",
+    "language": "en",
+    "title": "Lil Durk: music and career",
+    "scenes": 4,
+    "words": 119,
+    "runtime_payload": true
+  },
+  {
+    "id": "03-chicago-drill-en",
+    "language": "en",
+    "title": "Four Chicago drill artists",
+    "scenes": 4,
+    "words": 108,
+    "runtime_payload": true
+  },
+  {
+    "id": "04-berlusconi-it",
+    "language": "it",
+    "title": "Silvio Berlusconi: televisione, calcio e politica",
+    "scenes": 4,
+    "words": 108,
+    "runtime_payload": true
+  },
+  {
+    "id": "05-trump-en",
+    "language": "en",
+    "title": "Donald Trump: business, television and the 2016 campaign",
+    "scenes": 4,
+    "words": 116,
+    "runtime_payload": true
+  },
+  {
+    "id": "06-macron-fr",
+    "language": "fr",
+    "title": "Emmanuel Macron et la politique française",
+    "scenes": 4,
+    "words": 116,
+    "runtime_payload": true
+  },
+  {
+    "id": "07-totti-it",
+    "language": "it",
+    "title": "Francesco Totti e Ilary Blasi",
+    "scenes": 4,
+    "words": 102,
+    "runtime_payload": true
+  },
+  {
+    "id": "08-mayweather-en",
+    "language": "en",
+    "title": "Floyd Mayweather: wealth and business",
+    "scenes": 4,
+    "words": 111,
+    "runtime_payload": true
+  },
+  {
+    "id": "09-merkel-de",
+    "language": "de",
+    "title": "Die Geschichte von Angela Merkel",
+    "scenes": 4,
+    "words": 107,
+    "runtime_payload": true
+  },
+  {
+    "id": "10-belen-it",
+    "language": "it",
+    "title": "Belén Rodríguez e Stefano De Martino: televisione",
+    "scenes": 4,
+    "words": 112,
+    "runtime_payload": true
+  },
+  {
+    "id": "11-de-filippi-it",
+    "language": "it",
+    "title": "Maria De Filippi e i programmi televisivi",
+    "scenes": 4,
+    "words": 103,
+    "runtime_payload": true
+  },
+  {
+    "id": "12-shakira-es",
+    "language": "es",
+    "title": "Shakira y su carrera musical",
+    "scenes": 4,
+    "words": 102,
+    "runtime_payload": true
+  },
+  {
+    "id": "13-bad-bunny-es",
+    "language": "es",
+    "title": "Bad Bunny y la música urbana",
+    "scenes": 4,
+    "words": 104,
+    "runtime_payload": true
+  },
+  {
+    "id": "14-senna-pt",
+    "language": "pt",
+    "title": "Ayrton Senna e a Fórmula 1",
+    "scenes": 4,
+    "words": 105,
+    "runtime_payload": true
+  },
+  {
+    "id": "15-rihanna-en",
+    "language": "en",
+    "title": "Rihanna, music and Fenty",
+    "scenes": 4,
+    "words": 101,
+    "runtime_payload": true
+  },
+  {
+    "id": "16-taylor-en",
+    "language": "en",
+    "title": "Taylor Swift and the Eras Tour",
+    "scenes": 4,
+    "words": 115,
+    "runtime_payload": true
+  },
+  {
+    "id": "17-tesla-en",
+    "language": "en",
+    "title": "Tesla: company versus inventor",
+    "scenes": 4,
+    "words": 107,
+    "runtime_payload": true
+  },
+  {
+    "id": "18-apple-en",
+    "language": "en",
+    "title": "Apple, Steve Jobs and products",
+    "scenes": 4,
+    "words": 107,
+    "runtime_payload": true
+  },
+  {
+    "id": "19-bmw-de",
+    "language": "de",
+    "title": "BMW und Mercedes-Benz",
+    "scenes": 4,
+    "words": 93,
+    "runtime_payload": true
+  },
+  {
+    "id": "20-arnault-fr",
+    "language": "fr",
+    "title": "Bernard Arnault et les marques de luxe",
+    "scenes": 4,
+    "words": 110,
+    "runtime_payload": true
+  },
+  {
+    "id": "21-paris-jordan-en",
+    "language": "en",
+    "title": "Homonyms: Paris and Jordan",
+    "scenes": 4,
+    "words": 110,
+    "runtime_payload": true
+  },
+  {
+    "id": "22-santiago-it",
+    "language": "it",
+    "title": "Omonimie di Santiago e Victoria (test sintetico)",
+    "scenes": 4,
+    "words": 104,
+    "runtime_payload": false
+  },
+  {
+    "id": "23-roma-milan-it",
+    "language": "it",
+    "title": "Omonimie calcistiche: Roma e Milan",
+    "scenes": 4,
+    "words": 102,
+    "runtime_payload": true
+  },
+  {
+    "id": "24-negative-en",
+    "language": "en",
+    "title": "Negative control: abstract mathematics",
+    "scenes": 4,
+    "words": 116,
+    "runtime_payload": true
+  },
+  {
+    "id": "25-messi-ronaldo-es",
+    "language": "es",
+    "title": "Lionel Messi y Cristiano Ronaldo",
+    "scenes": 4,
+    "words": 103,
+    "runtime_payload": true
+  },
+  {
+    "id": "26-bts-en",
+    "language": "en",
+    "title": "BTS: group and individual performers",
+    "scenes": 4,
+    "words": 109,
+    "runtime_payload": true
+  }
+]

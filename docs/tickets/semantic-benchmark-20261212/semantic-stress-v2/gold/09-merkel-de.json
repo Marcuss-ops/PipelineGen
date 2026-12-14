@@ -1,0 +1,99 @@
+{
+  "case_id": "09-merkel-de",
+  "language": "de",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Angela Merkel",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Angela Merkel"
+        ],
+        "s02": [
+          "Merkels"
+        ],
+        "s03": [
+          "Angela Merkel",
+          "Merkel"
+        ],
+        "s04": [
+          "Merkel"
+        ]
+      }
+    },
+    {
+      "canonical": "Emmanuel Macron",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s03": [
+          "Emmanuel Macron",
+          "Macron"
+        ]
+      }
+    },
+    {
+      "canonical": "Olaf Scholz",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s04": [
+          "Olaf Scholz",
+          "Scholz"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "CDU",
+    "Berlin",
+    "Bundestag",
+    "Europäische Union",
+    "Reichstagsgebäude"
+  ],
+  "contextual_query_examples_for_review": [
+    "German parliament building",
+    "2005 historical political context",
+    "2021 transition historical context"
+  ],
+  "not_person_in_context": [
+    "Europäische Union",
+    "Bundestag"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "CDU": [
+        "ORG",
+        "ORGANIZATION"
+      ],
+      "Berlin": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Bundestag": [
+        "ORG",
+        "ORGANIZATION"
+      ],
+      "Europäische Union": [
+        "ORG",
+        "ORGANIZATION"
+      ],
+      "Reichstagsgebäude": [
+        "FACILITY",
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [
+      "2005",
+      "2021"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Angela Merkel",
+      "Emmanuel Macron",
+      "Olaf Scholz"
+    ]
+  }
+}

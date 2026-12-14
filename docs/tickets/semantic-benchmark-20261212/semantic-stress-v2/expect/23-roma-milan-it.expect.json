@@ -1,0 +1,41 @@
+{
+  "case_id": "23-roma-milan-it",
+  "language": "it",
+  "scene_count": 4,
+  "total_words": {
+    "min": 102,
+    "max": 102
+  },
+  "persons": [],
+  "aliases": {},
+  "expect_no_person": true,
+  "other_entities": {
+    "Roma": [
+      "LOCATION",
+      "GPE",
+      "ORG",
+      "ORGANIZATION",
+      "SPORTS_TEAM"
+    ],
+    "Milan": [
+      "ORG",
+      "ORGANIZATION",
+      "SPORTS_TEAM"
+    ],
+    "Milano": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Stadio Olimpico": [
+      "FACILITY",
+      "LOCATION",
+      "GPE"
+    ]
+  },
+  "dates": [],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": []
+  }
+}

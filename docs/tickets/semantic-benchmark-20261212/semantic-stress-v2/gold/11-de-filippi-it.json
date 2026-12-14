@@ -1,0 +1,77 @@
+{
+  "case_id": "11-de-filippi-it",
+  "language": "it",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Maria De Filippi",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Maria De Filippi"
+        ],
+        "s02": [
+          "De Filippi"
+        ],
+        "s03": [
+          "Maria De Filippi"
+        ],
+        "s04": [
+          "Maria"
+        ]
+      }
+    },
+    {
+      "canonical": "Maurizio Costanzo",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s02": [
+          "Maurizio Costanzo",
+          "Costanzo"
+        ],
+        "s04": [
+          "Maurizio"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Amici",
+    "Uomini e Donne",
+    "C'è posta per te"
+  ],
+  "contextual_query_examples_for_review": [
+    "television studio",
+    "Amici program imagery",
+    "C’è posta per te program imagery"
+  ],
+  "not_person_in_context": [
+    "Amici",
+    "Uomini e Donne",
+    "C'è posta per te"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Amici": [
+        "WORK",
+        "WORK_OF_ART"
+      ],
+      "Uomini e Donne": [
+        "WORK",
+        "WORK_OF_ART"
+      ],
+      "C'è posta per te": [
+        "WORK",
+        "WORK_OF_ART"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Maria De Filippi",
+      "Maurizio Costanzo"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "case_id": "20-arnault-fr",
+  "language": "fr",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Bernard Arnault",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Bernard Arnault"
+        ],
+        "s02": [
+          "Arnault"
+        ],
+        "s04": [
+          "Bernard Arnault"
+        ]
+      }
+    },
+    {
+      "canonical": "Christian Dior",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s03": [
+          "Christian Dior"
+        ],
+        "s04": [
+          "Christian Dior"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "LVMH",
+    "Louis Vuitton",
+    "Dior",
+    "Paris"
+  ],
+  "contextual_query_examples_for_review": [
+    "LVMH corporate context",
+    "Louis Vuitton brand",
+    "Dior brand and historical fashion context"
+  ],
+  "not_person_in_context": [
+    "LVMH"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "LVMH": [
+        "ORG",
+        "ORGANIZATION",
+        "BRAND"
+      ],
+      "Louis Vuitton": [
+        "ORG",
+        "ORGANIZATION",
+        "BRAND"
+      ],
+      "Dior": [
+        "ORG",
+        "ORGANIZATION",
+        "BRAND"
+      ],
+      "Paris": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Bernard Arnault",
+      "Christian Dior"
+    ]
+  }
+}

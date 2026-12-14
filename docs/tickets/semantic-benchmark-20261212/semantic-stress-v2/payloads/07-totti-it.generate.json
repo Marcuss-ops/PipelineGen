@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "07-totti-it",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "07-totti-it",
+      "project": "semantic-stress-v2",
+      "title": "Francesco Totti e Ilary Blasi",
+      "language": "it",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Francesco Totti e Ilary Blasi",
+        "source_text": "Francesco Totti e Ilary Blasi si sposarono a Roma nel 2005. La cerimonia attirò l'attenzione della stampa e divenne un momento della cronaca di spettacolo italiana.\n\nTotti era il capitano della Roma, mentre Ilary lavorava in televisione. Lo Stadio Olimpico rappresentava il centro della vita sportiva del calciatore.\n\nFrancesco e Ilary avevano carriere differenti. La città di Roma faceva da sfondo alla loro vita pubblica, mentre la Roma occupava una parte importante della carriera del calciatore.\n\nLe fotografie del matrimonio di Totti e Blasi ricordano il 2005. Il racconto della coppia si intreccia con la storia del calcio e della televisione italiana."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 102,
+        "min_words": 102,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Francesco Totti e Ilary Blasi",
+            "source_text": "Francesco Totti e Ilary Blasi si sposarono a Roma nel 2005. La cerimonia attirò l'attenzione della stampa e divenne un momento della cronaca di spettacolo italiana.",
+            "target_words": 26,
+            "min_words": 26,
+            "max_words": 26
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Francesco Totti e Ilary Blasi",
+            "source_text": "Totti era il capitano della Roma, mentre Ilary lavorava in televisione. Lo Stadio Olimpico rappresentava il centro della vita sportiva del calciatore.",
+            "target_words": 22,
+            "min_words": 22,
+            "max_words": 22
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Francesco Totti e Ilary Blasi",
+            "source_text": "Francesco e Ilary avevano carriere differenti. La città di Roma faceva da sfondo alla loro vita pubblica, mentre la Roma occupava una parte importante della carriera del calciatore.",
+            "target_words": 28,
+            "min_words": 28,
+            "max_words": 28
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Francesco Totti e Ilary Blasi",
+            "source_text": "Le fotografie del matrimonio di Totti e Blasi ricordano il 2005. Il racconto della coppia si intreccia con la storia del calcio e della televisione italiana.",
+            "target_words": 26,
+            "min_words": 26,
+            "max_words": 26
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

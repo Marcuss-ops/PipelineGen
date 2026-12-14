@@ -1,0 +1,80 @@
+{
+  "case_id": "07-totti-it",
+  "language": "it",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Francesco Totti",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Francesco Totti"
+        ],
+        "s02": [
+          "Totti"
+        ],
+        "s03": [
+          "Francesco"
+        ],
+        "s04": [
+          "Totti"
+        ]
+      }
+    },
+    {
+      "canonical": "Ilary Blasi",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Ilary Blasi"
+        ],
+        "s02": [
+          "Ilary"
+        ],
+        "s03": [
+          "Ilary"
+        ],
+        "s04": [
+          "Blasi"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Roma",
+    "Stadio Olimpico"
+  ],
+  "contextual_query_examples_for_review": [
+    "Totti and Ilary wedding 2005",
+    "Stadio Olimpico football context"
+  ],
+  "not_person_in_context": [
+    "Stadio Olimpico"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Roma": [
+        "LOCATION",
+        "GPE",
+        "ORG",
+        "ORGANIZATION",
+        "SPORTS_TEAM"
+      ],
+      "Stadio Olimpico": [
+        "FACILITY",
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [
+      "2005"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Francesco Totti",
+      "Ilary Blasi"
+    ]
+  }
+}

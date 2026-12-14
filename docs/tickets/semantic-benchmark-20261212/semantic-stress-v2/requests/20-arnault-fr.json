@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "fr",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Bernard Arnault est associé au groupe LVMH. Louis Vuitton et Dior figurent parmi les maisons de luxe, tandis que Paris occupe une place centrale dans l'histoire de la mode."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Arnault a développé une carrière liée aux entreprises du luxe. La maison Louis Vuitton propose notamment des produits de maroquinerie et s'inscrit dans un marché international."
+    },
+    {
+      "scene_id": "s03",
+      "text": "Christian Dior était un couturier dont le travail a marqué la mode française. La maison Dior a poursuivi son développement au-delà de la carrière de son fondateur."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Bernard Arnault et Christian Dior apparaissent à des périodes différentes de cette histoire. Les maisons de LVMH, Louis Vuitton et Dior illustrent les transformations de l'industrie du luxe."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "03-chicago-drill-en",
+  "language": "en",
+  "scene_count": 4,
+  "total_words": {
+    "min": 108,
+    "max": 108
+  },
+  "persons": [
+    "Chief Keef",
+    "Lil Durk",
+    "King Von",
+    "G Herbo"
+  ],
+  "aliases": {
+    "Chief Keef": [
+      "Chief Keef",
+      "Keef"
+    ],
+    "Lil Durk": [
+      "Durk",
+      "Lil Durk"
+    ],
+    "King Von": [
+      "King Von",
+      "Von"
+    ],
+    "G Herbo": [
+      "G Herbo"
+    ]
+  },
+  "expect_no_person": false,
+  "other_entities": {
+    "Chicago": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Only the Family": [
+      "ORG",
+      "ORGANIZATION"
+    ]
+  },
+  "dates": [],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": [
+      "Chief Keef",
+      "Lil Durk",
+      "King Von",
+      "G Herbo"
+    ]
+  }
+}

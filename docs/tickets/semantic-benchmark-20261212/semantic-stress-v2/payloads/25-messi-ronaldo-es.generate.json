@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "25-messi-ronaldo-es",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "25-messi-ronaldo-es",
+      "project": "semantic-stress-v2",
+      "title": "Lionel Messi y Cristiano Ronaldo",
+      "language": "es",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Lionel Messi y Cristiano Ronaldo",
+        "source_text": "Lionel Messi y Cristiano Ronaldo desarrollaron carreras destacadas en el fútbol. Barcelona y Madrid fueron ciudades importantes en esa historia, vinculadas a FC Barcelona y Real Madrid.\n\nMessi jugó para FC Barcelona durante una parte importante de su carrera. Cristiano Ronaldo jugó para Real Madrid, y los encuentros entre ambos clubes recibieron atención internacional.\n\nEn 2022, Lionel Messi ganó la Copa Mundial con Argentina. La competición reunió a selecciones nacionales y generó imágenes deportivas seguidas en numerosos países.\n\nCristiano y Messi vuelven a aparecer en el relato de las grandes competiciones. Sus trayectorias incluyen actuaciones individuales y experiencias con clubes y selecciones nacionales."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 103,
+        "min_words": 103,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Lionel Messi y Cristiano Ronaldo",
+            "source_text": "Lionel Messi y Cristiano Ronaldo desarrollaron carreras destacadas en el fútbol. Barcelona y Madrid fueron ciudades importantes en esa historia, vinculadas a FC Barcelona y Real Madrid.",
+            "target_words": 27,
+            "min_words": 27,
+            "max_words": 27
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Lionel Messi y Cristiano Ronaldo",
+            "source_text": "Messi jugó para FC Barcelona durante una parte importante de su carrera. Cristiano Ronaldo jugó para Real Madrid, y los encuentros entre ambos clubes recibieron atención internacional.",
+            "target_words": 27,
+            "min_words": 27,
+            "max_words": 27
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Lionel Messi y Cristiano Ronaldo",
+            "source_text": "En 2022, Lionel Messi ganó la Copa Mundial con Argentina. La competición reunió a selecciones nacionales y generó imágenes deportivas seguidas en numerosos países.",
+            "target_words": 24,
+            "min_words": 24,
+            "max_words": 24
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Lionel Messi y Cristiano Ronaldo",
+            "source_text": "Cristiano y Messi vuelven a aparecer en el relato de las grandes competiciones. Sus trayectorias incluyen actuaciones individuales y experiencias con clubes y selecciones nacionales.",
+            "target_words": 25,
+            "min_words": 25,
+            "max_words": 25
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "es"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

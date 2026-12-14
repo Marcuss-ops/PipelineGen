@@ -1,0 +1,76 @@
+{
+  "case_id": "15-rihanna-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Rihanna",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Rihanna",
+          "Robyn Rihanna Fenty"
+        ],
+        "s02": [
+          "Rihanna"
+        ],
+        "s04": [
+          "Rihanna",
+          "Robyn Rihanna Fenty"
+        ]
+      }
+    },
+    {
+      "canonical": "Jay-Z",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s02": [
+          "Jay-Z"
+        ],
+        "s04": [
+          "Jay-Z"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Barbados",
+    "Fenty Beauty",
+    "Umbrella"
+  ],
+  "contextual_query_examples_for_review": [
+    "Fenty Beauty products",
+    "Umbrella music context"
+  ],
+  "not_person_in_context": [
+    "Fenty Beauty",
+    "Umbrella"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Barbados": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Fenty Beauty": [
+        "BRAND",
+        "ORG",
+        "ORGANIZATION"
+      ],
+      "Umbrella": [
+        "WORK",
+        "WORK_OF_ART"
+      ]
+    },
+    "dates": [
+      "2017"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Rihanna",
+      "Jay-Z"
+    ]
+  }
+}

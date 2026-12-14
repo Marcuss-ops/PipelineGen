@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "06-macron-fr",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "06-macron-fr",
+      "project": "semantic-stress-v2",
+      "title": "Emmanuel Macron et la politique française",
+      "language": "fr",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Emmanuel Macron et la politique française",
+        "source_text": "Emmanuel Macron a été élu président de la République française en 2017. Le palais de l'Élysée à Paris est devenu le centre institutionnel de son activité présidentielle.\n\nMacron a succédé à François Hollande. Hollande avait occupé la présidence pendant le mandat précédent, et Emmanuel Macron a présenté un nouveau projet politique durant sa campagne.\n\nEn 2022, Emmanuel Macron et Marine Le Pen ont participé au second tour de l'élection présidentielle. Le Pen a défendu ses orientations politiques, notamment dans les débats sur l'Union européenne.\n\nLa narration revient à Macron et au palais de l'Élysée. Les institutions de Paris occupent une place importante dans les archives politiques de cette période, qui incluent également le mandat de Hollande."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 116,
+        "min_words": 116,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Emmanuel Macron et la politique française",
+            "source_text": "Emmanuel Macron a été élu président de la République française en 2017. Le palais de l'Élysée à Paris est devenu le centre institutionnel de son activité présidentielle.",
+            "target_words": 27,
+            "min_words": 27,
+            "max_words": 27
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Emmanuel Macron et la politique française",
+            "source_text": "Macron a succédé à François Hollande. Hollande avait occupé la présidence pendant le mandat précédent, et Emmanuel Macron a présenté un nouveau projet politique durant sa campagne.",
+            "target_words": 27,
+            "min_words": 27,
+            "max_words": 27
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Emmanuel Macron et la politique française",
+            "source_text": "En 2022, Emmanuel Macron et Marine Le Pen ont participé au second tour de l'élection présidentielle. Le Pen a défendu ses orientations politiques, notamment dans les débats sur l'Union européenne.",
+            "target_words": 30,
+            "min_words": 30,
+            "max_words": 30
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Emmanuel Macron et la politique française",
+            "source_text": "La narration revient à Macron et au palais de l'Élysée. Les institutions de Paris occupent une place importante dans les archives politiques de cette période, qui incluent également le mandat de Hollande.",
+            "target_words": 32,
+            "min_words": 32,
+            "max_words": 32
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "fr"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

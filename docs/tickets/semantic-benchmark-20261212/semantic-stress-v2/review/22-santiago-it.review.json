@@ -1,0 +1,23 @@
+{
+  "case_id": "22-santiago-it",
+  "contextual_targets": [
+    "Santiago de Chile city",
+    "Victoria Seychelles city",
+    "no real-person portrait for fictional characters"
+  ],
+  "forbidden_person_surfaces": [
+    "L'arrivo di Santiago"
+  ],
+  "primary_portraits": [],
+  "checklist": [
+    "source and license/provenance suitable for intended use",
+    "actual subject visible; not inferred from search query",
+    "correct event/place/product and time where requested",
+    "correct occurrence and canonical identity; no homonym collision",
+    "asset SHA matches bytes; CAS immutable",
+    "overlay asset reference points to selected image",
+    "later scene reuse and diversity where eligible"
+  ],
+  "status": "NOT_RUN",
+  "note": "Contextual targets are reviewer expectations, not exact queries or supplied URLs."
+}

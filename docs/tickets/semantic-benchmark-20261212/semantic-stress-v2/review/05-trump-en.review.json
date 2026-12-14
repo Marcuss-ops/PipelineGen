@@ -1,0 +1,28 @@
+{
+  "case_id": "05-trump-en",
+  "contextual_targets": [
+    "Trump Tower architecture",
+    "The Apprentice television context",
+    "2016 US election historical imagery"
+  ],
+  "forbidden_person_surfaces": [
+    "Trump Tower",
+    "The Apprentice"
+  ],
+  "primary_portraits": [
+    "Donald Trump",
+    "Hillary Clinton",
+    "Barack Obama"
+  ],
+  "checklist": [
+    "source and license/provenance suitable for intended use",
+    "actual subject visible; not inferred from search query",
+    "correct event/place/product and time where requested",
+    "correct occurrence and canonical identity; no homonym collision",
+    "asset SHA matches bytes; CAS immutable",
+    "overlay asset reference points to selected image",
+    "later scene reuse and diversity where eligible"
+  ],
+  "status": "NOT_RUN",
+  "note": "Contextual targets are reviewer expectations, not exact queries or supplied URLs."
+}

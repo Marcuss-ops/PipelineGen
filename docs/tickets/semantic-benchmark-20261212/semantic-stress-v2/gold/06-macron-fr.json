@@ -1,0 +1,93 @@
+{
+  "case_id": "06-macron-fr",
+  "language": "fr",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Emmanuel Macron",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Emmanuel Macron"
+        ],
+        "s02": [
+          "Emmanuel Macron",
+          "Macron"
+        ],
+        "s03": [
+          "Emmanuel Macron"
+        ],
+        "s04": [
+          "Macron"
+        ]
+      }
+    },
+    {
+      "canonical": "François Hollande",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s02": [
+          "François Hollande",
+          "Hollande"
+        ],
+        "s04": [
+          "Hollande"
+        ]
+      }
+    },
+    {
+      "canonical": "Marine Le Pen",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s03": [
+          "Marine Le Pen",
+          "Le Pen"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Paris",
+    "palais de l'Élysée",
+    "Union européenne"
+  ],
+  "contextual_query_examples_for_review": [
+    "Élysée palace",
+    "2017 election historical context",
+    "2022 election historical context"
+  ],
+  "not_person_in_context": [
+    "Union européenne",
+    "palais de l'Élysée"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Paris": [
+        "LOCATION",
+        "GPE"
+      ],
+      "palais de l'Élysée": [
+        "FACILITY",
+        "LOCATION",
+        "GPE",
+        "LANDMARK"
+      ],
+      "Union européenne": [
+        "ORG",
+        "ORGANIZATION"
+      ]
+    },
+    "dates": [
+      "2017",
+      "2022"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Emmanuel Macron",
+      "François Hollande",
+      "Marine Le Pen"
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "20-arnault-fr",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "20-arnault-fr",
+      "project": "semantic-stress-v2",
+      "title": "Bernard Arnault et les marques de luxe",
+      "language": "fr",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Bernard Arnault et les marques de luxe",
+        "source_text": "Bernard Arnault est associé au groupe LVMH. Louis Vuitton et Dior figurent parmi les maisons de luxe, tandis que Paris occupe une place centrale dans l'histoire de la mode.\n\nArnault a développé une carrière liée aux entreprises du luxe. La maison Louis Vuitton propose notamment des produits de maroquinerie et s'inscrit dans un marché international.\n\nChristian Dior était un couturier dont le travail a marqué la mode française. La maison Dior a poursuivi son développement au-delà de la carrière de son fondateur.\n\nBernard Arnault et Christian Dior apparaissent à des périodes différentes de cette histoire. Les maisons de LVMH, Louis Vuitton et Dior illustrent les transformations de l'industrie du luxe."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 110,
+        "min_words": 110,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Bernard Arnault et les marques de luxe",
+            "source_text": "Bernard Arnault est associé au groupe LVMH. Louis Vuitton et Dior figurent parmi les maisons de luxe, tandis que Paris occupe une place centrale dans l'histoire de la mode.",
+            "target_words": 29,
+            "min_words": 29,
+            "max_words": 29
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Bernard Arnault et les marques de luxe",
+            "source_text": "Arnault a développé une carrière liée aux entreprises du luxe. La maison Louis Vuitton propose notamment des produits de maroquinerie et s'inscrit dans un marché international.",
+            "target_words": 26,
+            "min_words": 26,
+            "max_words": 26
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Bernard Arnault et les marques de luxe",
+            "source_text": "Christian Dior était un couturier dont le travail a marqué la mode française. La maison Dior a poursuivi son développement au-delà de la carrière de son fondateur.",
+            "target_words": 27,
+            "min_words": 27,
+            "max_words": 27
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Bernard Arnault et les marques de luxe",
+            "source_text": "Bernard Arnault et Christian Dior apparaissent à des périodes différentes de cette histoire. Les maisons de LVMH, Louis Vuitton et Dior illustrent les transformations de l'industrie du luxe.",
+            "target_words": 28,
+            "min_words": 28,
+            "max_words": 28
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "fr"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

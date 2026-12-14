@@ -1,0 +1,65 @@
+{
+  "case_id": "22-santiago-it",
+  "language": "it",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Santiago",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Santiago"
+        ],
+        "s04": [
+          "Santiago"
+        ]
+      }
+    },
+    {
+      "canonical": "Victoria",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Victoria"
+        ],
+        "s04": [
+          "Victoria"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Santiago del Cile",
+    "Cile",
+    "Seychelles"
+  ],
+  "contextual_query_examples_for_review": [
+    "Santiago de Chile city",
+    "Victoria Seychelles city",
+    "no real-person portrait for fictional characters"
+  ],
+  "not_person_in_context": [
+    "L'arrivo di Santiago"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Santiago del Cile": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Cile": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Seychelles": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": []
+  }
+}

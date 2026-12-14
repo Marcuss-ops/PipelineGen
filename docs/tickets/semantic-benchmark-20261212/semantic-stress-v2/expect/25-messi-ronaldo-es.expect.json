@@ -1,0 +1,63 @@
+{
+  "case_id": "25-messi-ronaldo-es",
+  "language": "es",
+  "scene_count": 4,
+  "total_words": {
+    "min": 103,
+    "max": 103
+  },
+  "persons": [
+    "Lionel Messi",
+    "Cristiano Ronaldo"
+  ],
+  "aliases": {
+    "Lionel Messi": [
+      "Lionel Messi",
+      "Messi"
+    ],
+    "Cristiano Ronaldo": [
+      "Cristiano",
+      "Cristiano Ronaldo"
+    ]
+  },
+  "expect_no_person": false,
+  "other_entities": {
+    "Barcelona": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Madrid": [
+      "LOCATION",
+      "GPE"
+    ],
+    "FC Barcelona": [
+      "ORG",
+      "ORGANIZATION",
+      "SPORTS_TEAM"
+    ],
+    "Real Madrid": [
+      "ORG",
+      "ORGANIZATION",
+      "SPORTS_TEAM"
+    ],
+    "Argentina": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Copa Mundial": [
+      "EVENT",
+      "WORK"
+    ]
+  },
+  "dates": [
+    "2022"
+  ],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": [
+      "Lionel Messi",
+      "Cristiano Ronaldo"
+    ]
+  }
+}

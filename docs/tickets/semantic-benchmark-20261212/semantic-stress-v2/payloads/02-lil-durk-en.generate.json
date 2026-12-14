@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "02-lil-durk-en",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "02-lil-durk-en",
+      "project": "semantic-stress-v2",
+      "title": "Lil Durk: music and career",
+      "language": "en",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Lil Durk: music and career",
+        "source_text": "Lil Durk, born Durk Banks, developed his musical style in Chicago. His melodic delivery became a defining part of his recordings, while Only the Family connected his work to a wider collective.\n\nDurk collaborated with Lil Baby on The Voice of the Heroes. The album brought together performers from Chicago and Atlanta and highlighted their contrasting approaches to melody and rhythm.\n\nLil Durk also collaborated with King Von. Von brought a narrative approach to their recordings, while Durk used a melodic delivery that connected the verses with memorable choruses.\n\nDurk Banks continued to develop his public artistic identity through recordings and performances. Lil Durk's discography reflects the changing sound of Chicago music and its connections to other American cities."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 119,
+        "min_words": 119,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Lil Durk: music and career",
+            "source_text": "Lil Durk, born Durk Banks, developed his musical style in Chicago. His melodic delivery became a defining part of his recordings, while Only the Family connected his work to a wider collective.",
+            "target_words": 32,
+            "min_words": 32,
+            "max_words": 32
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Lil Durk: music and career",
+            "source_text": "Durk collaborated with Lil Baby on The Voice of the Heroes. The album brought together performers from Chicago and Atlanta and highlighted their contrasting approaches to melody and rhythm.",
+            "target_words": 29,
+            "min_words": 29,
+            "max_words": 29
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Lil Durk: music and career",
+            "source_text": "Lil Durk also collaborated with King Von. Von brought a narrative approach to their recordings, while Durk used a melodic delivery that connected the verses with memorable choruses.",
+            "target_words": 28,
+            "min_words": 28,
+            "max_words": 28
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Lil Durk: music and career",
+            "source_text": "Durk Banks continued to develop his public artistic identity through recordings and performances. Lil Durk's discography reflects the changing sound of Chicago music and its connections to other American cities.",
+            "target_words": 30,
+            "min_words": 30,
+            "max_words": 30
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

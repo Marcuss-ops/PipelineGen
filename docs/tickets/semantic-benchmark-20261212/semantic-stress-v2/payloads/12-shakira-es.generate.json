@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "12-shakira-es",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "12-shakira-es",
+      "project": "semantic-stress-v2",
+      "title": "Shakira y su carrera musical",
+      "language": "es",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Shakira y su carrera musical",
+        "source_text": "Shakira nació en Barranquilla, Colombia. Su trayectoria musical comenzó antes de su expansión internacional, y Pies descalzos fue un título importante en esa primera etapa.\n\nShakira colaboró con Beyoncé en Beautiful Liar. Beyoncé aportó su propio estilo a una canción que reunió a dos figuras reconocidas de la música popular.\n\nWaka Waka se asocia con el Mundial de 2010. La canción llegó a públicos de distintos países y acompañó las imágenes de una gran celebración deportiva.\n\nLa historia vuelve a Shakira y a Colombia. Barranquilla forma parte del contexto de sus orígenes, mientras sus actuaciones internacionales muestran el alcance de su carrera."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 102,
+        "min_words": 102,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Shakira y su carrera musical",
+            "source_text": "Shakira nació en Barranquilla, Colombia. Su trayectoria musical comenzó antes de su expansión internacional, y Pies descalzos fue un título importante en esa primera etapa.",
+            "target_words": 25,
+            "min_words": 25,
+            "max_words": 25
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Shakira y su carrera musical",
+            "source_text": "Shakira colaboró con Beyoncé en Beautiful Liar. Beyoncé aportó su propio estilo a una canción que reunió a dos figuras reconocidas de la música popular.",
+            "target_words": 25,
+            "min_words": 25,
+            "max_words": 25
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Shakira y su carrera musical",
+            "source_text": "Waka Waka se asocia con el Mundial de 2010. La canción llegó a públicos de distintos países y acompañó las imágenes de una gran celebración deportiva.",
+            "target_words": 26,
+            "min_words": 26,
+            "max_words": 26
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Shakira y su carrera musical",
+            "source_text": "La historia vuelve a Shakira y a Colombia. Barranquilla forma parte del contexto de sus orígenes, mientras sus actuaciones internacionales muestran el alcance de su carrera.",
+            "target_words": 26,
+            "min_words": 26,
+            "max_words": 26
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "es"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

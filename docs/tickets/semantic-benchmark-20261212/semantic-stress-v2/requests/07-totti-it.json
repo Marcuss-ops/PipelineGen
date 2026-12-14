@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "it",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Francesco Totti e Ilary Blasi si sposarono a Roma nel 2005. La cerimonia attirò l'attenzione della stampa e divenne un momento della cronaca di spettacolo italiana."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Totti era il capitano della Roma, mentre Ilary lavorava in televisione. Lo Stadio Olimpico rappresentava il centro della vita sportiva del calciatore."
+    },
+    {
+      "scene_id": "s03",
+      "text": "Francesco e Ilary avevano carriere differenti. La città di Roma faceva da sfondo alla loro vita pubblica, mentre la Roma occupava una parte importante della carriera del calciatore."
+    },
+    {
+      "scene_id": "s04",
+      "text": "Le fotografie del matrimonio di Totti e Blasi ricordano il 2005. Il racconto della coppia si intreccia con la storia del calcio e della televisione italiana."
+    }
+  ]
+}

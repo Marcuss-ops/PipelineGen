@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "09-merkel-de",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "09-merkel-de",
+      "project": "semantic-stress-v2",
+      "title": "Die Geschichte von Angela Merkel",
+      "language": "de",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Die Geschichte von Angela Merkel",
+        "source_text": "Angela Merkel wurde 2005 Bundeskanzlerin der Bundesrepublik Deutschland. Die CDU spielte eine wichtige Rolle in ihrer politischen Laufbahn. Berlin und der Bundestag waren zentrale Schauplätze dieser Geschichte.\n\nMerkels politische Laufbahn ist eng mit der deutschen Wiedervereinigung verbunden. Merkel übernahm im Laufe der Jahre verschiedene politische Aufgaben und wurde zu einer wichtigen Figur der deutschen Politik.\n\nAngela Merkel und Emmanuel Macron arbeiteten im europäischen Kontext zusammen. Macron vertrat Frankreich, während Merkel die Bundesregierung führte. Die Europäische Union bildete den institutionellen Rahmen vieler Gespräche.\n\nOlaf Scholz folgte 2021 auf Merkel als Bundeskanzler. Scholz übernahm das Amt nach einem langen Regierungszeitraum seiner Vorgängerin. Das Reichstagsgebäude gehört zur politischen Kulisse Berlins."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 107,
+        "min_words": 107,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Die Geschichte von Angela Merkel",
+            "source_text": "Angela Merkel wurde 2005 Bundeskanzlerin der Bundesrepublik Deutschland. Die CDU spielte eine wichtige Rolle in ihrer politischen Laufbahn. Berlin und der Bundestag waren zentrale Schauplätze dieser Geschichte.",
+            "target_words": 27,
+            "min_words": 27,
+            "max_words": 27
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Die Geschichte von Angela Merkel",
+            "source_text": "Merkels politische Laufbahn ist eng mit der deutschen Wiedervereinigung verbunden. Merkel übernahm im Laufe der Jahre verschiedene politische Aufgaben und wurde zu einer wichtigen Figur der deutschen Politik.",
+            "target_words": 28,
+            "min_words": 28,
+            "max_words": 28
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Die Geschichte von Angela Merkel",
+            "source_text": "Angela Merkel und Emmanuel Macron arbeiteten im europäischen Kontext zusammen. Macron vertrat Frankreich, während Merkel die Bundesregierung führte. Die Europäische Union bildete den institutionellen Rahmen vieler Gespräche.",
+            "target_words": 27,
+            "min_words": 27,
+            "max_words": 27
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Die Geschichte von Angela Merkel",
+            "source_text": "Olaf Scholz folgte 2021 auf Merkel als Bundeskanzler. Scholz übernahm das Amt nach einem langen Regierungszeitraum seiner Vorgängerin. Das Reichstagsgebäude gehört zur politischen Kulisse Berlins.",
+            "target_words": 25,
+            "min_words": 25,
+            "max_words": 25
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "de"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

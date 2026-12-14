@@ -1,0 +1,99 @@
+{
+  "case_id": "10-belen-it",
+  "language": "it",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Belén Rodríguez",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Belén Rodríguez"
+        ],
+        "s02": [
+          "Belén"
+        ],
+        "s04": [
+          "Rodríguez"
+        ]
+      }
+    },
+    {
+      "canonical": "Stefano De Martino",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Stefano De Martino"
+        ],
+        "s02": [
+          "Stefano"
+        ],
+        "s04": [
+          "De Martino"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Amici",
+    "Verissimo",
+    "Domenica In",
+    "Festival di Sanremo",
+    "Sanremo",
+    "RDS"
+  ],
+  "contextual_query_examples_for_review": [
+    "Amici television context",
+    "Verissimo studio",
+    "Domenica In program",
+    "Sanremo festival or city depending on mention",
+    "RDS radio brand"
+  ],
+  "not_person_in_context": [
+    "Amici",
+    "Verissimo",
+    "Domenica In",
+    "RDS",
+    "Festival di Sanremo"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Amici": [
+        "WORK",
+        "WORK_OF_ART"
+      ],
+      "Verissimo": [
+        "WORK",
+        "WORK_OF_ART"
+      ],
+      "Domenica In": [
+        "WORK",
+        "WORK_OF_ART"
+      ],
+      "Festival di Sanremo": [
+        "EVENT",
+        "WORK",
+        "WORK_OF_ART"
+      ],
+      "Sanremo": [
+        "LOCATION",
+        "GPE",
+        "EVENT"
+      ],
+      "RDS": [
+        "ORG",
+        "ORGANIZATION",
+        "BRAND",
+        "MEDIA_OUTLET"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Belén Rodríguez",
+      "Stefano De Martino"
+    ]
+  }
+}

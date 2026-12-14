@@ -1,0 +1,101 @@
+{
+  "case_id": "03-chicago-drill-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Chief Keef",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Chief Keef"
+        ],
+        "s02": [
+          "Keef"
+        ],
+        "s04": [
+          "Keef"
+        ]
+      }
+    },
+    {
+      "canonical": "Lil Durk",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Lil Durk"
+        ],
+        "s02": [
+          "Durk"
+        ],
+        "s04": [
+          "Lil Durk"
+        ]
+      }
+    },
+    {
+      "canonical": "King Von",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "King Von"
+        ],
+        "s03": [
+          "King Von"
+        ],
+        "s04": [
+          "Von"
+        ]
+      }
+    },
+    {
+      "canonical": "G Herbo",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "G Herbo"
+        ],
+        "s03": [
+          "G Herbo"
+        ],
+        "s04": [
+          "G Herbo"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Chicago",
+    "Only the Family"
+  ],
+  "contextual_query_examples_for_review": [
+    "Chicago drill music setting",
+    "distinct verified artist portraits"
+  ],
+  "not_person_in_context": [
+    "Only the Family",
+    "Chicago"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Chicago": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Only the Family": [
+        "ORG",
+        "ORGANIZATION"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Chief Keef",
+      "Lil Durk",
+      "King Von",
+      "G Herbo"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "23-roma-milan-it",
+  "language": "it",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [],
+  "other_entities_to_review": [
+    "Roma",
+    "Milan",
+    "Milano",
+    "Stadio Olimpico"
+  ],
+  "contextual_query_examples_for_review": [
+    "AS Roma club logo",
+    "AC Milan club logo",
+    "Rome city and stadium"
+  ],
+  "not_person_in_context": [
+    "Roma",
+    "Milan",
+    "Stadio Olimpico"
+  ],
+  "expect_no_person": true,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Roma": [
+        "LOCATION",
+        "GPE",
+        "ORG",
+        "ORGANIZATION",
+        "SPORTS_TEAM"
+      ],
+      "Milan": [
+        "ORG",
+        "ORGANIZATION",
+        "SPORTS_TEAM"
+      ],
+      "Milano": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Stadio Olimpico": [
+        "FACILITY",
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": []
+  }
+}

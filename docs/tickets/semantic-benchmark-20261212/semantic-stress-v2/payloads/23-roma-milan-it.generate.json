@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "23-roma-milan-it",
+  "force_refresh": false,
+  "items": [
+    {
+      "id": "23-roma-milan-it",
+      "project": "semantic-stress-v2",
+      "title": "Omonimie calcistiche: Roma e Milan",
+      "language": "it",
+      "tone": "documentary",
+      "style": "Preserve the provided narration verbatim.",
+      "source": {
+        "type": "text",
+        "topic": "Omonimie calcistiche: Roma e Milan",
+        "source_text": "La Roma è una squadra di calcio della capitale d'Italia. Roma ospita numerosi eventi sportivi e possiede un patrimonio storico che attira visitatori da tutto il mondo.\n\nIl Milan disputa le sue partite nel contesto del calcio italiano. Milano è una città caratterizzata da attività economiche, cultura e tradizioni sportive.\n\nLo Stadio Olimpico si trova a Roma. Le tribune ospitano i tifosi durante gli incontri della Roma, che indossano i colori della società sportiva.\n\nLa Roma e il Milan sono due società sportive con storie differenti. Roma e Milano offrono anche contesti urbani diversi, che fanno parte della cultura del calcio italiano."
+      },
+      "model": "gemma4:e4b",
+      "script_params": {
+        "target_words": 102,
+        "min_words": 102,
+        "single_scene": false,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "s01",
+            "kind": "narration",
+            "topic": "Omonimie calcistiche: Roma e Milan",
+            "source_text": "La Roma è una squadra di calcio della capitale d'Italia. Roma ospita numerosi eventi sportivi e possiede un patrimonio storico che attira visitatori da tutto il mondo.",
+            "target_words": 27,
+            "min_words": 27,
+            "max_words": 27
+          },
+          {
+            "id": "s02",
+            "kind": "narration",
+            "topic": "Omonimie calcistiche: Roma e Milan",
+            "source_text": "Il Milan disputa le sue partite nel contesto del calcio italiano. Milano è una città caratterizzata da attività economiche, cultura e tradizioni sportive.",
+            "target_words": 23,
+            "min_words": 23,
+            "max_words": 23
+          },
+          {
+            "id": "s03",
+            "kind": "narration",
+            "topic": "Omonimie calcistiche: Roma e Milan",
+            "source_text": "Lo Stadio Olimpico si trova a Roma. Le tribune ospitano i tifosi durante gli incontri della Roma, che indossano i colori della società sportiva.",
+            "target_words": 24,
+            "min_words": 24,
+            "max_words": 24
+          },
+          {
+            "id": "s04",
+            "kind": "narration",
+            "topic": "Omonimie calcistiche: Roma e Milan",
+            "source_text": "La Roma e il Milan sono due società sportive con storie differenti. Roma e Milano offrono anche contesti urbani diversi, che fanno parte della cultura del calcio italiano.",
+            "target_words": 28,
+            "min_words": 28,
+            "max_words": 28
+          }
+        ]
+      },
+      "output": {
+        "save_to_db": true,
+        "extract_entities": "enabled",
+        "generate_metadata": "enabled",
+        "generate_timeline": true,
+        "voiceover_enabled": "enabled"
+      },
+      "overlay_categories": {
+        "entities": "enabled",
+        "images": "enabled",
+        "maps": "disabled"
+      },
+      "overlay_group_limits": {
+        "maps": 0
+      },
+      "max_map_overlays": 0,
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "provider_policy": {
+          "internet_images": "enabled",
+          "artlist": "disabled",
+          "image_generation": "disabled",
+          "youtube": "disabled"
+        },
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities"
+          ],
+          "max_entities_per_segment": 12,
+          "max_image_queries_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": false,
+            "max_per_entity": 3,
+            "scope": "per_scene",
+            "upload_to_drive": false
+          }
+        },
+        "planner": {
+          "candidate_limit": 10
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": false,
+          "wait_for_ready": true
+        },
+        "include_trace": true
+      }
+    }
+  ]
+}

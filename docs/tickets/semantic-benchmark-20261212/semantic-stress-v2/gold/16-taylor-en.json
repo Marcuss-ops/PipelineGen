@@ -1,0 +1,78 @@
+{
+  "case_id": "16-taylor-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Taylor Swift",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Taylor Swift"
+        ],
+        "s02": [
+          "Swift",
+          "Taylor"
+        ],
+        "s04": [
+          "Taylor Swift",
+          "Swift"
+        ]
+      }
+    },
+    {
+      "canonical": "Ed Sheeran",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s04": [
+          "Ed Sheeran",
+          "Sheeran"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Nashville",
+    "Fearless",
+    "1989",
+    "The Eras Tour"
+  ],
+  "contextual_query_examples_for_review": [
+    "Eras Tour concert context",
+    "1989 album context",
+    "distinct artist portraits"
+  ],
+  "not_person_in_context": [
+    "Fearless",
+    "The Eras Tour"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Nashville": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Fearless": [
+        "WORK",
+        "WORK_OF_ART"
+      ],
+      "1989": [
+        "WORK",
+        "WORK_OF_ART"
+      ],
+      "The Eras Tour": [
+        "EVENT",
+        "WORK",
+        "WORK_OF_ART"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Taylor Swift",
+      "Ed Sheeran"
+    ]
+  }
+}

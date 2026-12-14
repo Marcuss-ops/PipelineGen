@@ -1,0 +1,90 @@
+{
+  "case_id": "04-berlusconi-it",
+  "language": "it",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Silvio Berlusconi",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Silvio Berlusconi"
+        ],
+        "s02": [
+          "Berlusconi",
+          "Silvio"
+        ],
+        "s03": [
+          "Berlusconi"
+        ],
+        "s04": [
+          "Silvio Berlusconi",
+          "Berlusconi"
+        ]
+      }
+    },
+    {
+      "canonical": "Adriano Galliani",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s04": [
+          "Adriano Galliani",
+          "Galliani"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Mediaset",
+    "Milan",
+    "Milano",
+    "Forza Italia",
+    "Roma"
+  ],
+  "contextual_query_examples_for_review": [
+    "Mediaset television context",
+    "AC Milan football context",
+    "Forza Italia 1994 historical context"
+  ],
+  "not_person_in_context": [
+    "Mediaset",
+    "Forza Italia",
+    "Milan"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Mediaset": [
+        "ORG",
+        "ORGANIZATION",
+        "BRAND"
+      ],
+      "Milan": [
+        "ORG",
+        "ORGANIZATION",
+        "SPORTS_TEAM"
+      ],
+      "Milano": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Forza Italia": [
+        "ORG",
+        "ORGANIZATION"
+      ],
+      "Roma": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [
+      "1994"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Silvio Berlusconi",
+      "Adriano Galliani"
+    ]
+  }
+}

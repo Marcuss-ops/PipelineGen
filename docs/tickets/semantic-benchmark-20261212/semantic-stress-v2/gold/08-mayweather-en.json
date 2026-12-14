@@ -1,0 +1,87 @@
+{
+  "case_id": "08-mayweather-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Floyd Mayweather Jr.",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Floyd Mayweather Jr.",
+          "Mayweather",
+          "Money"
+        ],
+        "s02": [
+          "Floyd"
+        ],
+        "s03": [
+          "Mayweather"
+        ],
+        "s04": [
+          "Mayweather",
+          "Money"
+        ]
+      }
+    },
+    {
+      "canonical": "Manny Pacquiao",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s02": [
+          "Manny Pacquiao",
+          "Pacquiao"
+        ],
+        "s03": [
+          "Pacquiao"
+        ]
+      }
+    },
+    {
+      "canonical": "Conor McGregor",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s03": [
+          "Conor McGregor",
+          "McGregor"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Mayweather Promotions",
+    "Las Vegas"
+  ],
+  "contextual_query_examples_for_review": [
+    "2015 Mayweather–Pacquiao event",
+    "2017 Mayweather–McGregor event",
+    "boxing business context"
+  ],
+  "not_person_in_context": [
+    "Mayweather Promotions"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Mayweather Promotions": [
+        "ORG",
+        "ORGANIZATION"
+      ],
+      "Las Vegas": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [
+      "2015",
+      "2017"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Floyd Mayweather Jr.",
+      "Manny Pacquiao",
+      "Conor McGregor"
+    ]
+  }
+}

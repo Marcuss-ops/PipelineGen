@@ -1,0 +1,58 @@
+{
+  "case_id": "06-macron-fr",
+  "language": "fr",
+  "scene_count": 4,
+  "total_words": {
+    "min": 116,
+    "max": 116
+  },
+  "persons": [
+    "Emmanuel Macron",
+    "François Hollande",
+    "Marine Le Pen"
+  ],
+  "aliases": {
+    "Emmanuel Macron": [
+      "Emmanuel Macron",
+      "Macron"
+    ],
+    "François Hollande": [
+      "François Hollande",
+      "Hollande"
+    ],
+    "Marine Le Pen": [
+      "Le Pen",
+      "Marine Le Pen"
+    ]
+  },
+  "expect_no_person": false,
+  "other_entities": {
+    "Paris": [
+      "LOCATION",
+      "GPE"
+    ],
+    "palais de l'Élysée": [
+      "FACILITY",
+      "LOCATION",
+      "GPE",
+      "LANDMARK"
+    ],
+    "Union européenne": [
+      "ORG",
+      "ORGANIZATION"
+    ]
+  },
+  "dates": [
+    "2017",
+    "2022"
+  ],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": [
+      "Emmanuel Macron",
+      "François Hollande",
+      "Marine Le Pen"
+    ]
+  }
+}

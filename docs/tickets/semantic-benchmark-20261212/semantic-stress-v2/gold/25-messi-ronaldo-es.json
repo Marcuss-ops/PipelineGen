@@ -1,0 +1,97 @@
+{
+  "case_id": "25-messi-ronaldo-es",
+  "language": "es",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Lionel Messi",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Lionel Messi"
+        ],
+        "s02": [
+          "Messi"
+        ],
+        "s03": [
+          "Lionel Messi"
+        ],
+        "s04": [
+          "Messi"
+        ]
+      }
+    },
+    {
+      "canonical": "Cristiano Ronaldo",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Cristiano Ronaldo"
+        ],
+        "s02": [
+          "Cristiano Ronaldo"
+        ],
+        "s04": [
+          "Cristiano"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Barcelona",
+    "Madrid",
+    "FC Barcelona",
+    "Real Madrid",
+    "Argentina",
+    "Copa Mundial"
+  ],
+  "contextual_query_examples_for_review": [
+    "2022 World Cup Argentina context",
+    "FC Barcelona and Real Madrid club imagery"
+  ],
+  "not_person_in_context": [
+    "FC Barcelona",
+    "Real Madrid",
+    "Copa Mundial"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Barcelona": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Madrid": [
+        "LOCATION",
+        "GPE"
+      ],
+      "FC Barcelona": [
+        "ORG",
+        "ORGANIZATION",
+        "SPORTS_TEAM"
+      ],
+      "Real Madrid": [
+        "ORG",
+        "ORGANIZATION",
+        "SPORTS_TEAM"
+      ],
+      "Argentina": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Copa Mundial": [
+        "EVENT",
+        "WORK"
+      ]
+    },
+    "dates": [
+      "2022"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Lionel Messi",
+      "Cristiano Ronaldo"
+    ]
+  }
+}

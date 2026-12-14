@@ -1,0 +1,87 @@
+{
+  "case_id": "14-senna-pt",
+  "language": "pt",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Ayrton Senna",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Ayrton Senna"
+        ],
+        "s02": [
+          "Ayrton Senna",
+          "Senna"
+        ],
+        "s03": [
+          "Senna"
+        ],
+        "s04": [
+          "Ayrton"
+        ]
+      }
+    },
+    {
+      "canonical": "Alain Prost",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s02": [
+          "Alain Prost",
+          "Prost"
+        ],
+        "s04": [
+          "Prost"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Fórmula 1",
+    "São Paulo",
+    "McLaren",
+    "Mônaco"
+  ],
+  "contextual_query_examples_for_review": [
+    "1988 Formula 1 historical context",
+    "Monaco circuit",
+    "distinct driver portraits"
+  ],
+  "not_person_in_context": [
+    "McLaren",
+    "Fórmula 1"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Fórmula 1": [
+        "EVENT",
+        "ORG",
+        "ORGANIZATION",
+        "BRAND"
+      ],
+      "São Paulo": [
+        "LOCATION",
+        "GPE"
+      ],
+      "McLaren": [
+        "ORG",
+        "ORGANIZATION",
+        "BRAND"
+      ],
+      "Mônaco": [
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [
+      "1988"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Ayrton Senna",
+      "Alain Prost"
+    ]
+  }
+}

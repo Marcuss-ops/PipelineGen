@@ -1,0 +1,82 @@
+{
+  "case_id": "12-shakira-es",
+  "language": "es",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Shakira",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Shakira"
+        ],
+        "s02": [
+          "Shakira"
+        ],
+        "s04": [
+          "Shakira"
+        ]
+      }
+    },
+    {
+      "canonical": "Beyoncé",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s02": [
+          "Beyoncé"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Barranquilla",
+    "Colombia",
+    "Pies descalzos",
+    "Beautiful Liar",
+    "Waka Waka"
+  ],
+  "contextual_query_examples_for_review": [
+    "Barranquilla city",
+    "Beautiful Liar music context",
+    "2010 World Cup music context"
+  ],
+  "not_person_in_context": [
+    "Pies descalzos",
+    "Beautiful Liar",
+    "Waka Waka"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Barranquilla": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Colombia": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Pies descalzos": [
+        "WORK",
+        "WORK_OF_ART"
+      ],
+      "Beautiful Liar": [
+        "WORK",
+        "WORK_OF_ART"
+      ],
+      "Waka Waka": [
+        "WORK",
+        "WORK_OF_ART"
+      ]
+    },
+    "dates": [
+      "2010"
+    ],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Shakira",
+      "Beyoncé"
+    ]
+  }
+}

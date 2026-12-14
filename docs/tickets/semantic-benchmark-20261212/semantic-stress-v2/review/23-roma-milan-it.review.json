@@ -1,0 +1,25 @@
+{
+  "case_id": "23-roma-milan-it",
+  "contextual_targets": [
+    "AS Roma club logo",
+    "AC Milan club logo",
+    "Rome city and stadium"
+  ],
+  "forbidden_person_surfaces": [
+    "Roma",
+    "Milan",
+    "Stadio Olimpico"
+  ],
+  "primary_portraits": [],
+  "checklist": [
+    "source and license/provenance suitable for intended use",
+    "actual subject visible; not inferred from search query",
+    "correct event/place/product and time where requested",
+    "correct occurrence and canonical identity; no homonym collision",
+    "asset SHA matches bytes; CAS immutable",
+    "overlay asset reference points to selected image",
+    "later scene reuse and diversity where eligible"
+  ],
+  "status": "NOT_RUN",
+  "note": "Contextual targets are reviewer expectations, not exact queries or supplied URLs."
+}

@@ -1,0 +1,22 @@
+{
+  "operation": "analyze_script",
+  "language": "en",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "text": "Paris Hilton became known through entertainment and media coverage. Paris, the capital of France, has long been associated with fashion, architecture and landmarks such as the Eiffel Tower."
+    },
+    {
+      "scene_id": "s02",
+      "text": "Michael Jordan developed an international reputation through basketball. Jordan is also a country in the Middle East, with Amman as its capital."
+    },
+    {
+      "scene_id": "s03",
+      "text": "Hilton's public appearances are part of a story about entertainment. Jordan, the country, attracts visitors to its historical sites, while Michael Jordan's career belongs to the history of basketball."
+    },
+    {
+      "scene_id": "s04",
+      "text": "The narrative returns to Paris Hilton and Michael Jordan. Their careers developed in different industries, against a wider international backdrop that includes the city of Paris and the country of Jordan."
+    }
+  ]
+}

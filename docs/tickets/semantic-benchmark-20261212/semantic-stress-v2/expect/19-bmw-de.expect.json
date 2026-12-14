@@ -1,0 +1,44 @@
+{
+  "case_id": "19-bmw-de",
+  "language": "de",
+  "scene_count": 4,
+  "total_words": {
+    "min": 93,
+    "max": 93
+  },
+  "persons": [],
+  "aliases": {},
+  "expect_no_person": true,
+  "other_entities": {
+    "BMW": [
+      "ORG",
+      "ORGANIZATION",
+      "BRAND"
+    ],
+    "Mercedes-Benz": [
+      "ORG",
+      "ORGANIZATION",
+      "BRAND"
+    ],
+    "München": [
+      "LOCATION",
+      "GPE"
+    ],
+    "Stuttgart": [
+      "LOCATION",
+      "GPE"
+    ],
+    "BMW i4": [
+      "PRODUCT"
+    ],
+    "Mercedes-Benz 300 SL": [
+      "PRODUCT"
+    ]
+  },
+  "dates": [],
+  "numbers": [],
+  "images": {
+    "drive_required": false,
+    "required_persons_bound": []
+  }
+}

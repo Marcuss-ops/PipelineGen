@@ -1,0 +1,87 @@
+{
+  "case_id": "21-paris-jordan-en",
+  "language": "en",
+  "annotation_status": "proposed_reference_review_required",
+  "primary_persons": [
+    {
+      "canonical": "Paris Hilton",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s01": [
+          "Paris Hilton"
+        ],
+        "s03": [
+          "Hilton"
+        ],
+        "s04": [
+          "Paris Hilton"
+        ]
+      }
+    },
+    {
+      "canonical": "Michael Jordan",
+      "type": "PERSON",
+      "mentions_by_scene": {
+        "s02": [
+          "Michael Jordan"
+        ],
+        "s03": [
+          "Michael Jordan"
+        ],
+        "s04": [
+          "Michael Jordan"
+        ]
+      }
+    }
+  ],
+  "other_entities_to_review": [
+    "Paris",
+    "France",
+    "Jordan",
+    "Amman",
+    "Eiffel Tower"
+  ],
+  "contextual_query_examples_for_review": [
+    "Paris city",
+    "Jordan country",
+    "Paris Hilton and Michael Jordan portraits"
+  ],
+  "not_person_in_context": [
+    "Eiffel Tower"
+  ],
+  "expect_no_person": false,
+  "notes": "Synthetic fixture. Partial annotations; independent review required. Mixed senses require per-occurrence review. Never send gold to engine.",
+  "expectations": {
+    "types": {
+      "Paris": [
+        "LOCATION",
+        "GPE"
+      ],
+      "France": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Jordan": [
+        "LOCATION",
+        "GPE",
+        "PERSON"
+      ],
+      "Amman": [
+        "LOCATION",
+        "GPE"
+      ],
+      "Eiffel Tower": [
+        "FACILITY",
+        "LANDMARK",
+        "LOCATION",
+        "GPE"
+      ]
+    },
+    "dates": [],
+    "numbers": [],
+    "required_persons_with_image": [
+      "Paris Hilton",
+      "Michael Jordan"
+    ]
+  }
+}
