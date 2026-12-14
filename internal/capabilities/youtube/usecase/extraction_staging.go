@@ -160,12 +160,27 @@ func (u *ProcessYouTubeSegmentUseCase) ProbeSourceFacts(ctx context.Context, loc
 // SegmentIndexes keeps the CALLER's segment order, so a consumer can map
 // `segmentSources[i]` back onto `segments[i]` without re-sorting.
 func sectionBlocksForSegments(segments []youtubetypes.Segment) []sectionBlock {
+	indexes := make([]int, len(segments))
+	for i := range segments {
+		indexes[i] = i
+	}
+	return sectionBlocksForSegmentIndexes(segments, indexes)
+}
+
+// sectionBlocksForSegmentIndexes plans only the selected segments while keeping
+// their indexes in the original request slice. This lets callers avoid staging
+// cache hits without changing the block-to-result mapping used by fanout.
+func sectionBlocksForSegmentIndexes(segments []youtubetypes.Segment, indexes []int) []sectionBlock {
 	type window struct {
 		start, end float64
 		index      int
 	}
-	windows := make([]window, 0, len(segments))
-	for i, seg := range segments {
+	windows := make([]window, 0, len(indexes))
+	for _, i := range indexes {
+		if i < 0 || i >= len(segments) {
+			continue
+		}
+		seg := segments[i]
 		// ParseTimestamp is the SAME parser step1_BuildClipID uses, so the block
 		// boundaries can never disagree with the windows the clips are cut at.
 		start, startErr := textutil.ParseTimestamp(seg.Start)

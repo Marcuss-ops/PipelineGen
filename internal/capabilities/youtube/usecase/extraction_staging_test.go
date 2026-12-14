@@ -269,6 +269,33 @@ func TestSectionBlocksForSegments_MergeMatrix(t *testing.T) {
 	}
 }
 
+func TestSectionBlocksForSegmentIndexes_StagesOnlyMissesAndKeepsRequestIndexes(t *testing.T) {
+	segments := []youtubetypes.Segment{
+		segment(0, 30),
+		segment(60, 90),
+		segment(600, 630),
+		segment(660, 690),
+	}
+	// Simulate two misses among four requested clips. The sparse planner must
+	// preserve request indexes even while sorting windows by source timestamp.
+	blocks := sectionBlocksForSegmentIndexes(segments, []int{3, 0})
+	if len(blocks) != 2 {
+		t.Fatalf("blocks = %d, want 2 disjoint blocks", len(blocks))
+	}
+	if blocks[0].StartSec != 0 || !reflect.DeepEqual(blocks[0].SegmentIndexes, []int{0}) {
+		t.Errorf("first block = %+v, want original index [0]", blocks[0])
+	}
+	if blocks[1].StartSec != 660 || !reflect.DeepEqual(blocks[1].SegmentIndexes, []int{3}) {
+		t.Errorf("second block = %+v, want original index [3]", blocks[1])
+	}
+	sources := segmentSourcesFromStaged(len(segments), []stagedSection{{
+		Block: blocks[1], Path: "/cache/missing-3.mp4",
+	}})
+	if sources[3].Path != "/cache/missing-3.mp4" || sources[1].Path != "" {
+		t.Fatalf("sparse block mapping did not preserve original indexes: %+v", sources)
+	}
+}
+
 // TestSectionDownloadString_RendersYtDlpAbsoluteRange pins the wire form the
 // downloader passes to `--download-sections`.
 func TestSectionDownloadString_RendersYtDlpAbsoluteRange(t *testing.T) {

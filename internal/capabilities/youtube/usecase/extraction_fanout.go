@@ -57,19 +57,19 @@ func (s *ExtractionService) extractFanOut(
 	// staging the source sections would download a file the fan-out is about
 	// to skip. Check the same authoritative cache the per-segment pipeline
 	// uses before paying the network cost.
-	allCached := len(segments) > 0
-	if allCached {
-		for i, seg := range segments {
-			cmd := buildSegmentCommand(req, seg, i, videoID, outDir, driveFolderID, driveFolderPath, subtitleFolderID, keepAudio, batch)
-			if !s.processSeg.SegmentCacheHit(ctx, cmd) {
-				allCached = false
-				break
-			}
+	missingIndexes := make([]int, 0, len(segments))
+	cacheHits := 0
+	for i, seg := range segments {
+		cmd := buildSegmentCommand(req, seg, i, videoID, outDir, driveFolderID, driveFolderPath, subtitleFolderID, keepAudio, batch)
+		if s.processSeg.SegmentCacheHit(ctx, cmd) {
+			cacheHits++
+			continue
 		}
+		missingIndexes = append(missingIndexes, i)
 	}
 	var stagedSections []stagedSection
-	if !allCached {
-		blocks := sectionBlocksForSegments(segments)
+	if len(missingIndexes) > 0 {
+		blocks := sectionBlocksForSegmentIndexes(segments, missingIndexes)
 		_ = kernobs.MeasureStage(ctx, kernobs.StageYouTubeSectionStaging, func(stageCtx context.Context) error {
 			stagedSections = s.stageSectionBlocks(stageCtx, req, videoID, blocks)
 			return nil
@@ -77,6 +77,12 @@ func (s *ExtractionService) extractFanOut(
 	} else {
 		s.log.Info("youtube section staging skipped: every segment is already cached",
 			zap.String("video_id", videoID), zap.Int("segments", len(segments)))
+	}
+	if cacheHits > 0 && len(missingIndexes) > 0 {
+		s.log.Info("youtube section staging excludes cached segments",
+			zap.String("video_id", videoID),
+			zap.Int("cache_hits", cacheHits),
+			zap.Int("segments_to_stage", len(missingIndexes)))
 	}
 	segmentSources := segmentSourcesFromStaged(len(segments), stagedSections)
 	if len(stagedSections) > 0 {
