@@ -216,15 +216,26 @@ func hydratePersonImageVisualVerdicts(ctx context.Context, repo entitycatalog.Re
 	type pendingIndex struct {
 		index int
 		url   string
+		sha   string
 	}
 	byEntity := make(map[string][]pendingIndex)
 	for i := range candidates {
 		candidate := &candidates[i]
-		if !scriptpkg.IsInternetImageSourceProvider(candidate.Provider) ||
-			strings.TrimSpace(candidate.Entity) == "" || strings.TrimSpace(candidate.SourceURL) == "" {
+		if !scriptpkg.IsInternetImageSourceProvider(candidate.Provider) || strings.TrimSpace(candidate.Entity) == "" {
 			continue
 		}
 		if imagegate.ReusablePersonImageVerdict(*candidate) {
+			continue
+		}
+		// A reused catalog/discovery row is keyed by its immutable content
+		// digest, and that reuse path does not carry a source URL. Matching on
+		// the URL alone therefore skipped every warm candidate: the verified
+		// verdicts were in the catalog, but no candidate could claim them, so a
+		// warm rerun reported zero images while the same payload cold produced
+		// seven verified portraits.
+		url := strings.ToLower(strings.TrimSpace(candidate.SourceURL))
+		sha := entityImageCatalogContentSHA256(candidate.ContentSHA256)
+		if url == "" && sha == "" {
 			continue
 		}
 		identity, ok := personCatalogCandidateIdentity(*candidate, entitycatalog.PersonIdentity{}, graph)
@@ -232,7 +243,7 @@ func hydratePersonImageVisualVerdicts(ctx context.Context, repo entitycatalog.Re
 			continue
 		}
 		byEntity[identity.CanonicalEntityID] = append(byEntity[identity.CanonicalEntityID], pendingIndex{
-			index: i, url: strings.ToLower(strings.TrimSpace(candidate.SourceURL)),
+			index: i, url: url, sha: sha,
 		})
 	}
 	for entityID, pending := range byEntity {
@@ -241,11 +252,18 @@ func hydratePersonImageVisualVerdicts(ctx context.Context, repo entitycatalog.Re
 			continue
 		}
 		verdicts := make(map[string]entitycatalog.Candidate, len(rows))
+		verdictsBySHA := make(map[string]entitycatalog.Candidate, len(rows))
 		for _, row := range rows {
 			verdicts[strings.ToLower(strings.TrimSpace(row.SourceURL))] = row
+			if sha := entityImageCatalogContentSHA256(row.ContentSHA256); sha != "" {
+				verdictsBySHA[sha] = row
+			}
 		}
 		for _, p := range pending {
 			row, ok := verdicts[p.url]
+			if (!ok || p.url == "") && p.sha != "" {
+				row, ok = verdictsBySHA[p.sha]
+			}
 			if !ok || !entitycatalog.IsCurrentCandidateVerifierVersion(row.VerifierVersion) {
 				continue
 			}
