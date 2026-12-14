@@ -333,8 +333,8 @@ if (( SCRIPT_ID > 0 )); then
     smoke_curl GET "/api/scripts/${SCRIPT_ID}" >/dev/null
     cp "$SMOKE_LAST_BODY" "$OUT_DIR/script-${SCRIPT_ID}.json"
     PERSIST_OK=0
-    if [[ "$SMOKE_LAST_HTTP" == "200" ]] && jq -e --argjson id "$SCRIPT_ID" --argjson n "$EXPECTED_SCENES" '
-        .id == $id and (.language // "") == "it" and ((.sections // []) | length) == $n and
+    if [[ "$SMOKE_LAST_HTTP" == "200" ]] && jq -e --argjson id "$SCRIPT_ID" --argjson n "$EXPECTED_SCENES" --arg lang "$EXPECT_LANG" '
+        .id == $id and (.language // "") == $lang and ((.sections // []) | length) == $n and
         ((.narrative_text // "") | length) > 0
     ' "$SMOKE_LAST_BODY" >/dev/null 2>&1; then
         PERSIST_OK=1
@@ -352,7 +352,13 @@ else
 fi
 
 # ── RT-001 / RT-002: entities and canonicalization ───────────────────────
-PERSONS=$(jq -c '[.entities.persons[]?.value] | unique' "$RESULT_FILE")
+PERSONS=$(jq -c '
+    if ([.segments[]?.insights.entities[]?] | length) > 0 then
+        [.segments[]?.insights.entities[]? | select((.type // "" | ascii_upcase) == "PERSON") | (.value // .text // empty)] | unique
+    else
+        [.entities.persons[]?.value] | unique
+    end
+' "$RESULT_FILE")
 MISSING_PERSONS=$(jq -r --argjson persons "$PERSONS" '
     . as $expect
     | [ .persons[]? | . as $want
@@ -370,7 +376,17 @@ else
     record RT001-NER-MAIN "Expected persons extracted" FAIL "$MISSING_PERSONS" "$(jq -c '.persons' <<<"$EXPECT_JSON")"
 fi
 
-ENTITY_MAP=$(jq -c '[.scenes[] as $s | $s.annotations.primary_entities[]? | {t: .text, c: .canonical_entity_id, scene: $s.id}]' "$RESULT_FILE")
+ENTITY_MAP=$(jq -c '
+    if ([.segments[]?.insights.entities[]?] | length) > 0 then
+        [.segments[] as $s | $s.insights.entities[]? | {
+            t: (.value // .text // ""),
+            c: (.canonical_entity_id // .canonical_id // .identity_id // ""),
+            scene: ($s.scene_id // $s.segment_id // $s.position // "")
+        }]
+    else
+        [.scenes[] as $s | $s.annotations.primary_entities[]? | {t: .text, c: .canonical_entity_id, scene: $s.id}]
+    end
+' "$RESULT_FILE")
 canon_group() { # NAMES_JSON
     jq -c --argjson names "$1" '[.[] | select(.t as $t | $names | index($t)) | .c] | unique' <<<"$ENTITY_MAP"
 }
@@ -427,7 +443,13 @@ else
 fi
 
 if [[ "$EXPECT_NO_PERSON" == "true" ]]; then
-    PERSON_IDENTITIES=$(jq -r '[.entities.persons[]?] | length' "$RESULT_FILE")
+    PERSON_IDENTITIES=$(jq -r '
+        if ([.segments[]?.insights.entities[]?] | length) > 0 then
+            [.segments[]?.insights.entities[]? | select((.type // "" | ascii_upcase) == "PERSON")] | length
+        else
+            [.entities.persons[]?] | length
+        end
+    ' "$RESULT_FILE")
     PORTRAITS=$(jq -r '[.segments[].assets.secondary_images[]? | select((.entity // "") != "" and (.asset_id // "") != "")] | length' "$RESULT_FILE")
     if (( PERSON_IDENTITIES == 0 && PORTRAITS == 0 )); then
         pass RT001-NEG-PERSON "0 identità PERSON, 0 ritratti"
