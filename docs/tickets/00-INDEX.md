@@ -65,6 +65,15 @@ checklist: [indice della wave](perf-waste-20261214/00-INDEX.md).
   `audio_post` lancia un ffmpeg per segmento, `admin performance-report` non
   trova i job (handle del database sbagliato), e `script_gemma` somma chiamate
   parallele e appare come il 98% del wall.
+- [Piano esecutivo prestazioni](perf-waste-20261214/12-piano-esecuzione-completo.md)
+  — checklist di completamento per le ottimizzazioni emerse dal report del
+  14/12; include misure, verifiche e dipendenze esterne.
+- [Cache parziale YouTube](perf-waste-20261214/09-youtube-cache-parziale.md)
+  — implementata e testata; resta la misura live 10 hit + 2 miss.
+- [Fallback YouTube](perf-waste-20261214/10-youtube-fallback-errori-e-budget.md)
+  — classificazione tipizzata e budget condiviso dei retry.
+- [Fanout YouTube incrementale](perf-waste-20261214/11-youtube-fanout-incrementale.md)
+  — overlap staging/taglio con ownership esplicita dei receipt.
 
 ### Chiusure del 2026-12-13
 

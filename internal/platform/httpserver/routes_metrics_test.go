@@ -38,7 +38,7 @@ func getMetrics(engine *gin.Engine, authorization string) *httptest.ResponseReco
 // 401, and only the exact bearer opens the endpoint. Before 2026-09-22 a remote
 // master served /metrics with no Authorization header at all.
 func TestMetricsRouteRequiresTheConfiguredToken(t *testing.T) {
-	t.Setenv("METRICS_AUTH_TOKEN", "0123456789abcdef")
+	t.Setenv("METRICS_AUTH_TOKEN", "metrics-test-token")
 	engine := buildMetricsEngine(t, "", true)
 
 	if code := getMetrics(engine, "").Code; code != http.StatusUnauthorized {
@@ -47,10 +47,10 @@ func TestMetricsRouteRequiresTheConfiguredToken(t *testing.T) {
 	if code := getMetrics(engine, "Bearer wrong").Code; code != http.StatusUnauthorized {
 		t.Fatalf("wrong token: status %d, want 401", code)
 	}
-	if code := getMetrics(engine, "Bearer 0123456789abcde").Code; code != http.StatusUnauthorized {
+	if code := getMetrics(engine, "Bearer metrics-test").Code; code != http.StatusUnauthorized {
 		t.Fatalf("token prefix: status %d, want 401", code)
 	}
-	if code := getMetrics(engine, "Bearer 0123456789abcdef").Code; code != http.StatusOK {
+	if code := getMetrics(engine, "Bearer metrics-test-token").Code; code != http.StatusOK {
 		t.Fatalf("exact token: status %d, want 200", code)
 	}
 }
