@@ -26,6 +26,16 @@ type ScriptSegment struct {
 	// clip is rendered through the localized lane when clip styling is enabled.
 	// An omitted DurationMS uses the canonical runtime asset duration.
 	NoVoiceover bool `json:"no_voiceover,omitempty"`
+	// AudioMode selects the audio of a NoVoiceover cutaway. Omitted means
+	// original_clip, which keeps the clip's own audio in the mix. "silence"
+	// keeps the footage as video only, so a run that must deliver ONE speaker
+	// (the generated narration) never mixes the source voices under it.
+	AudioMode FixedPlaybackAudioMode `json:"audio_mode,omitempty"`
+	// ClipAudioGainDB sets the level of a cutaway's original audio in the
+	// delivered master (0 dB means unity). It lets a narrated documentary keep
+	// the source speakers audible UNDER the narration instead of at the same
+	// level, which reads as a second voiceover. Omitted keeps unity.
+	ClipAudioGainDB *float64 `json:"clip_audio_gain_db,omitempty"`
 	// ShortPhraseOverlay explicitly requests one static short-phrase overlay
 	// for this verbatim segment, using its editorial duration as the display window.
 	ShortPhraseOverlay bool `json:"short_phrase_overlay,omitempty"`

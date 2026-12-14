@@ -188,8 +188,15 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 		scene.DurationUS = durationMS * 1000
 		// The audio compiler requires the explicit fixed-media playback
 		// contract; without it the cutaway is rejected before the final render.
+		// The segment owns the audio decision: original_clip keeps the source
+		// voices, silence keeps the footage as video only. An omitted value is
+		// the historical original_clip behaviour.
+		audioMode := segment.AudioMode
+		if audioMode == "" {
+			audioMode = scriptpkg.FixedPlaybackOriginalClip
+		}
 		scene.FixedPlayback = &scriptpkg.FixedPlaybackPolicy{
-			AudioMode:   scriptpkg.FixedPlaybackOriginalClip,
+			AudioMode:   audioMode,
 			SourceInMS:  playbackInMS,
 			SourceOutMS: playbackOutMS,
 		}
@@ -223,15 +230,39 @@ func ApplySegmentNoVoiceoverScenes(req contract.GenerateRequest, scenes []contra
 			continue
 		}
 
+		if audioMode == scriptpkg.FixedPlaybackSilence {
+			// Video-only cutaway: no clip audio intent, so the compiled master
+			// carries the generated narration and the music bed only. The silence
+			// intent must cover the whole scene, otherwise the canonical timeline
+			// reads the fixed segment as policy-less and rejects it.
+			silenceUS := (playbackOutMS - playbackInMS) * 1000
+			if silenceUS <= 0 {
+				silenceUS = scene.DurationUS
+			}
+			scene.Audio = capabilityaudio.AudioIntent{
+				Mode:               capabilityaudio.AudioSilence,
+				TimelineOffsetUS:   0,
+				TimelineDurationUS: silenceUS,
+			}
+			scene.AudioIntents = []capabilityaudio.AudioIntent{scene.Audio}
+			continue
+		}
 		// Preserve the clip's original audio; prepareClipAudioAssets materializes
 		// remote/Drive clip audio via ResolveClipAudioAsset before
 		// rebuildFixedMediaTiming seals the fixed-media timeline.
 		windowUS := (playbackOutMS - playbackInMS) * 1000
+		// An explicit cutaway level travels with the intent; the final-job
+		// handoff keeps it instead of resetting the clip to unity.
+		gainDB := 0.0
+		if segment.ClipAudioGainDB != nil {
+			gainDB = *segment.ClipAudioGainDB
+		}
 		intent := capabilityaudio.AudioIntent{
 			Mode: capabilityaudio.AudioClip, ClipAssetID: clipID,
 			SourceInUS: playbackInMS * 1000, SourceDurationUS: windowUS,
 			TimelineOffsetUS: 0, TimelineDurationUS: windowUS,
 			UseOriginalAudio: true, ProtectedOriginalAudio: true,
+			GainDB: gainDB,
 		}
 		scene.Audio = intent
 		scene.AudioIntents = []capabilityaudio.AudioIntent{intent}

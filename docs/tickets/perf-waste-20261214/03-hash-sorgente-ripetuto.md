@@ -214,9 +214,9 @@ di `result="cache_hit"`, e il tempo totale di materializzazione scende da ~17 s 
 
 ## Criterio di chiusura
 
-- [ ] Su una run da 45 clip, `hashed` ≤ numero di file distinti.
-- [ ] Il mismatch con `ExpectedSHA256` sbagliato continua a fallire.
-- [ ] Tempo totale di materializzazione ridotto, misurato sullo stesso job prima/dopo.
+- [x] Il verifier condiviso memoizza una verifica per file/processo; `shared_test.go` fissa l'istanza unica e la memo condivisa.
+- [x] Il mismatch con `ExpectedSHA256` sbagliato continua a fallire (`materializer_test.go`).
+- [ ] Conteggio e tempo su una run da 45 clip, confrontati con lo stesso job prima/dopo il deploy.
 
 ## Rischi
 

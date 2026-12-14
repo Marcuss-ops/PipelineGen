@@ -1,0 +1,80 @@
+{
+ "group": "crepet",
+ "video_url": "https://www.youtube.com/watch?v=zAH2g_QyyrI",
+ "title": "Paolo Crepet, social vietati agli adolescenti: gli adulti sono i primi a dare il cattivo esempio",
+ "channel": "Sette Vite, il podcast di Hoara Borselli",
+ "celebrity": "Paolo Crepet",
+ "speakers": ["Paolo Crepet", "Hoara Borselli"],
+ "mentioned_people": ["Paolo Crepet"],
+ "folder_id": "13KRgF0Tj-uDDiqSKShSPGZERapipI6ed",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:49",
+   "end": "01:28",
+   "topic": "Social o PlayStation: la dipendenza è dallo schermo",
+   "vector_description": "Crepet divieto social sedici anni Gran Bretagna dipendenza telefonino schermo PlayStation ore ricerche adolescenti",
+   "summary": "Crepet risponde sul divieto dei social sotto i 16 anni. Dice che la dipendenza non nasce dai social ma dallo schermo: chi gioca 24 ore alla PlayStation non sta meglio di chi sta 6 ore sui social."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:48",
+   "end": "03:28",
+   "topic": "'Il social è asociale': venti persone virtuali e sei solo",
+   "vector_description": "social asociale isolamento creatività comunicazione stare insieme antidoto venti persone virtuali solitudine",
+   "summary": "Crepet spiega che il social crea isolamento. Dice che l'antidoto è la creatività e lo stare insieme: sui social ci sono venti persone, ma in realtà sei solo."
+  },
+  {
+   "clip_id": 3,
+   "start": "04:07",
+   "end": "04:40",
+   "topic": "Disciplinare lo smartphone nelle ore scolastiche",
+   "vector_description": "scuola smartphone ore scolastiche Stato governi professori preside ispettori regole disciplinare credibile divieto",
+   "summary": "Crepet propone una misura più facile e credibile: disciplinare l'uso dello smartphone nelle ore di scuola. Lì le regole dipendono dallo Stato e si possono concordare con professori e preside."
+  },
+  {
+   "clip_id": 4,
+   "start": "05:45",
+   "end": "06:20",
+   "topic": "Gli adulti sono i primi tossicodipendenti dei social",
+   "vector_description": "adulti tossicodipendenti social vietare ragazzini coerenza esempio credibilità regole educative ubriaco",
+   "summary": "Crepet dice che gli adulti che vogliono vietare i social ai ragazzi ne sono i primi tossicodipendenti. Se un adulto è ubriaco, non è credibile quando dice a un ragazzo di non bere."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "02:56",
+   "end": "03:11",
+   "topic": "'Il social è asociale'",
+   "vector_description": "social asociale frase Crepet isolamento solitudine virtuale",
+   "summary": "La frase di Crepet: il social è asociale."
+  },
+  {
+   "hook_id": 2,
+   "start": "05:54",
+   "end": "06:09",
+   "topic": "'Se io sono ubriaco, non posso dire a un ragazzo di non bere'",
+   "vector_description": "adulti ubriaco ragazzo non bere esempio credibilità regole educative social",
+   "summary": "La coerenza degli adulti: chi è ubriaco non può dire a un ragazzo di non bere."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:56",
+   "end": "01:08",
+   "topic": "Stare sempre su uno schermo",
+   "vector_description": "schermo dipendenza telefonino social altre cose non cambia molto",
+   "summary": "Il problema è stare sempre davanti a uno schermo: social o altro non cambia molto."
+  },
+  {
+   "micro_id": 2,
+   "start": "05:42",
+   "end": "05:54",
+   "topic": "Le regole devono essere coerenti",
+   "vector_description": "regole coerenti adulti proponenti divieto social ragazzi esempio",
+   "summary": "La prima regola educativa è la coerenza."
+  }
+ ]
+}

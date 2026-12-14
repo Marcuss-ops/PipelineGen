@@ -1,0 +1,112 @@
+{
+ "group": "gregori",
+ "video_url": "https://www.youtube.com/watch?v=ptzpRoQ2LM0",
+ "title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+ "channel": "Roberta Bruzzone - Psicologa e Criminologa",
+ "celebrity": "Mirella Gregori",
+ "speakers": ["Roberta Bruzzone", "Laura Genovesi", "Margherita Di Biagio"],
+ "mentioned_people": ["Mirella Gregori", "Emanuela Orlandi", "Sonia De Vito", "Bonarelli"],
+ "folder_id": "1e3lL_A3U5DUs1kmKfXnZtmad9Npvxx9Z",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:41",
+   "end": "02:18",
+   "topic": "Mirella Gregori cercata male e come appendice del caso Orlandi",
+   "vector_description": "Mirella Gregori scomparsa Roma 1983 indagine imperfetta carte fascicolo ricerche incomplete caso Orlandi appendice silenzio famiglia",
+   "summary": "Bruzzone chiede se Mirella Gregori sia stata cercata davvero. Le autrici del libro rispondono che delle carte emerge un'indagine imperfetta: di Mirella si sono occupati poco e male, e solo come appendice del caso Orlandi."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:44",
+   "end": "03:20",
+   "topic": "Profilo vittimologico basso: Mirella non era la vittima classica",
+   "vector_description": "profilo vittimologico basso Mirella Gregori adolescente anni Ottanta vittima classica disponibile sequestro rapimento quartiere Mentana",
+   "summary": "Bruzzone spiega che Mirella non aveva le caratteristiche della vittima classica dei sequestri. Era un'adolescente degli anni Ottanta con una vita normale, non una persona disponibile al rapimento."
+  },
+  {
+   "clip_id": 3,
+   "start": "14:12",
+   "end": "14:50",
+   "topic": "Perché i casi Gregori e Orlandi vanno tenuti separati",
+   "vector_description": "casi separati Mirella Gregori Emanuela Orlandi nessun presupposto comune scomparsa maggio giugno 1983 Roma Vaticano teorie",
+   "summary": "Le autrici dicono perché il caso Gregori e il caso Orlandi vanno tenuti separati. Sostengono che il collegamento tra le due scomparse non ha nemmeno un presupposto."
+  },
+  {
+   "clip_id": 4,
+   "start": "17:41",
+   "end": "18:20",
+   "topic": "La questione vestiti ha inquinato la narrazione del caso",
+   "vector_description": "questione vestiti telefonata anonima papà Gregori genero indumenti Mirella scomparsa narrazione confusa caso Orlandi",
+   "summary": "Bruzzone indica un problema serio: la storia dei vestiti ha creato confusione e ha deviato la narrazione del caso. Un telefonista descrive indumenti che non corrispondono alla denuncia."
+  },
+  {
+   "clip_id": 5,
+   "start": "18:57",
+   "end": "19:35",
+   "topic": "La telefonata dei vestiti non torna con la denuncia",
+   "vector_description": "telefonata vestiti falso verbali madre Mirella Gregori indumenti diversi denuncia scomparsa settembre maggio",
+   "summary": "Le autrici dicono che l'oggetto della telefonata è falso. I vestiti descritti dal telefonista non sono quelli indicati dalla madre nei verbali del giorno della scomparsa."
+  },
+  {
+   "clip_id": 6,
+   "start": "21:51",
+   "end": "22:30",
+   "topic": "Il cameriere Calì e il maglione di Sonia",
+   "vector_description": "cameriere Calì bar De Vito testimonianza Mirella bagno maglione Sonia diario vestiti prestati commissione inchiesta",
+   "summary": "Bruzzone racconta la testimonianza di Calì, il cameriere del bar. In una audizione dice di avere visto Mirella entrare in bagno con un maglione e uscire con un maglione di Sonia."
+  },
+  {
+   "clip_id": 7,
+   "start": "23:40",
+   "end": "24:16",
+   "topic": "I tre passaggi di Mirella: casa, bar, citofonata",
+   "vector_description": "Mirella Gregori uscita casa bar padre Sonia citofonata pranzo rientro passaggi ricostruzione pomeriggio 1983",
+   "summary": "La ricostruzione della giornata: Mirella esce, va al bar del padre, chiama la madre e dice che torna con il papà. Poi rientra e più tardi passa di nuovo al bar di Sonia."
+  },
+  {
+   "clip_id": 8,
+   "start": "40:23",
+   "end": "40:58",
+   "topic": "I diari di Mirella ignorati perché non portavano al Vaticano",
+   "vector_description": "diari Mirella Gregori quindicenne paure fantasie ignorati pista Vaticano Orlandi depistaggio indagine",
+   "summary": "Bruzzone dice che i diari di Mirella contengono tutta la sua vita. Quella parte è stata ignorata perché non portava al collegamento con il caso Orlandi e con il Vaticano."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:41",
+   "end": "01:56",
+   "topic": "Mirella Gregori è stata cercata?",
+   "vector_description": "domanda Mirella Gregori cercata indagine carte scomparsa Roma 1983",
+   "summary": "La domanda che apre il caso: Mirella Gregori è stata cercata davvero?"
+  },
+  {
+   "hook_id": 2,
+   "start": "18:57",
+   "end": "19:12",
+   "topic": "La telefonata dei vestiti è un falso",
+   "vector_description": "telefonata vestiti falso prova caso Gregori depistaggio",
+   "summary": "La telefonata sui vestiti è un falso: lo dicono i verbali della madre."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "15:27",
+   "end": "15:39",
+   "topic": "Manca la rivendicazione del sequestro",
+   "vector_description": "rivendicazione sequestro assente Mirella Gregori fronte turco atti indagine",
+   "summary": "Nella scomparsa di Mirella manca il presupposto base di ogni sequestro: la rivendicazione."
+  },
+  {
+   "micro_id": 2,
+   "start": "37:09",
+   "end": "37:22",
+   "topic": "Solo un indirizzo vicino per collegarla al Vaticano",
+   "vector_description": "indirizzo abitazione vicina Mirella Gregori Vaticano Bonarelli pretesto collegamento",
+   "summary": "Un nome è stato tirato dentro solo perché abitava vicino a Mirella. Serve a collegare Mirella al Vaticano."
+  }
+ ]
+}

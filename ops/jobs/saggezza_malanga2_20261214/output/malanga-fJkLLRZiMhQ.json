@@ -1,0 +1,76 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=fJkLLRZiMhQ",
+ "title": "Le INTERVISTE IMPERDIBILI - Massimo Mazzucco intervista Corrado Malanga - Becciolini Network",
+ "channel": "Becciolini Network",
+ "subject": "Corrado Malanga",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:31",
+   "end": "01:58",
+   "topic": "Parlare di coscienza è più pericoloso che parlare di alieni",
+   "vector_description": "hacker pagina distrutta adduzioni coscienza problema grave lasciare perdere alieni interferenze Marsiglia",
+   "summary": "Malanga dice che quando parlava di alieni aveva 25 hacker al giorno contro. Quando ha iniziato a parlare di coscienza lo hanno lasciato stare, ma il problema era più grave."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:48",
+   "end": "04:25",
+   "topic": "I due shaft della piramide: l'acqua nella camera del re",
+   "vector_description": "piramide Cheope shaft condotti camera re vasca granito monolito acqua livella capillarità tomba faraone sezione intuizione",
+   "summary": "Malanga ha notato che i due condotti della Grande Piramide sono alti come la vasca di granito. Se entra acqua, la stanza si riempie fino a quell'altezza."
+  },
+  {
+   "clip_id": 3,
+   "start": "07:20",
+   "end": "07:44",
+   "topic": "La coscienza si è divisa in due ed è nata la dualità",
+   "vector_description": "coscienza iniziale dormiente divisione due dualità buoni cattivi acceso spento universo creazione mito",
+   "summary": "La coscienza iniziale dorme e non sa di esistere. Quando si divide in due nasce la dualità: buoni e cattivi, acceso e spento."
+  },
+  {
+   "clip_id": 4,
+   "start": "08:16",
+   "end": "08:51",
+   "topic": "Perché la coscienza ha fatto esperienza della divisione",
+   "vector_description": "divisione esperienza coscienza dualità identificarsi contrario studiare tutto esistenza ragione mondo",
+   "summary": "La coscienza sa tutto, tranne cosa vuol dire essere in due. Per scoprirlo deve vivere la divisione e poi riconoscersi nel contrario."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:29",
+   "end": "01:42",
+   "topic": "'Parlare di coscienza è più grave che parlare di alieni'",
+   "vector_description": "coscienza alieni hacker adduzioni problema grave",
+   "summary": "Parlare di coscienza è un problema più grave che parlare di alieni."
+  },
+  {
+   "hook_id": 2,
+   "start": "07:20",
+   "end": "07:31",
+   "topic": "'La coscienza si è divisa in due: è nata la dualità'",
+   "vector_description": "coscienza divisione dualità buoni cattivi acceso spento",
+   "summary": "Quando la coscienza si divide in due nasce la dualità."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "04:29",
+   "end": "04:38",
+   "topic": "'Se entra acqua, la stanza si riempie fino alla vasca'",
+   "vector_description": "acqua stanza stagna vasca granito altezza piramide capillarità",
+   "summary": "Se l'acqua entra da un condotto, la stanza si riempie fino all'altezza della vasca."
+  },
+  {
+   "micro_id": 2,
+   "start": "08:47",
+   "end": "08:56",
+   "topic": "'La divisione è successa per caso'",
+   "vector_description": "divisione caso coscienza dualità esistenza parlare qui",
+   "summary": "La divisione è successa per caso. Senza, non saremmo qui a parlarne."
+  }
+ ]
+}

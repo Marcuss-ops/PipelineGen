@@ -1,0 +1,136 @@
+{
+ "group": "malanga",
+ "video_url": "https://www.youtube.com/watch?v=p6rI-kD9Ozo",
+ "title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+ "channel": "Universo Sogni",
+ "celebrity": "Corrado Malanga",
+ "speakers": [
+  "Corrado Malanga",
+  "Conduttore Universo Sogni"
+ ],
+ "mentioned_people": [
+  "Corrado Malanga",
+  "Carl Jung",
+  "Karl Pribram",
+  "David Bohm"
+ ],
+ "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "05:13",
+   "end": "05:52",
+   "topic": "Lo studio dei sogni nasce dalle adduzioni",
+   "vector_description": "sogni abduction ipnosi tecniche test psicologici soggetti ricordare esperienza notte",
+   "summary": "Malanga comincia a studiare i sogni all'inizio della ricerca sulle adduzioni. Con test psicologici e ipnosi cercava di capire cosa sognassero i soggetti."
+  },
+  {
+   "clip_id": 2,
+   "start": "06:04",
+   "end": "06:43",
+   "topic": "Sogno vero e sogno creduto: la parete che si apre",
+   "vector_description": "sogno vero creduto parete camera aperto essere entrato operazioni chirurgiche letto",
+   "summary": "Bisognava distinguere il sogno vero dal sogno creduto. Il soggetto pensava di aver sognato la parete che si apre ed essere portato via, ma era un ricordo reale."
+  },
+  {
+   "clip_id": 3,
+   "start": "06:49",
+   "end": "07:27",
+   "topic": "I sogni reali sono esperienze di vita vera",
+   "vector_description": "sogni reali esperienza vita inconscio rielaborare informazioni milioni analizzati casi",
+   "summary": "I sogni finti erano esperienze di vita reale. L'inconscio rielaborava informazioni che non trovavano posto nella vita del soggetto. Malanga ne ha analizzati migliaia."
+  },
+  {
+   "clip_id": 4,
+   "start": "08:08",
+   "end": "08:47",
+   "topic": "Stessa parte del cervello per vedere e sognare",
+   "vector_description": "cervello neurofisiologo guardare esterno rielaborare sogni vissuti immaginari stessa parte",
+   "summary": "La stessa parte del cervello che ci fa guardare fuori è quella che rielabora i sogni e i vissuti immaginari."
+  },
+  {
+   "clip_id": 5,
+   "start": "11:14",
+   "end": "11:53",
+   "topic": "Il cervello lettore di ologrammi con tre testine",
+   "vector_description": "Pribram cervello lettore ologrammi universo olografico tre testine spazio tempo energia parte animica",
+   "summary": "Secondo Pribram il cervello è un lettore di ologrammi. Tre testine leggono spazio, tempo ed energia: spirito, tempo e parte animica."
+  },
+  {
+   "clip_id": 6,
+   "start": "15:48",
+   "end": "16:27",
+   "topic": "Di giorno comanda lo spirito, di notte la parte animica",
+   "vector_description": "parte spirituale spazio parte animica tempo notte giornata razionalità autobus sveglia",
+   "summary": "Di giorno comanda la parte spirituale, legata allo spazio. La parte animica è legata al tempo e di notte ha bisogno di farsi sentire."
+  },
+  {
+   "clip_id": 7,
+   "start": "19:08",
+   "end": "19:47",
+   "topic": "La parte animica non conosce il tempo: da sempre",
+   "vector_description": "parte animica tempo contenitori presente coesistenti quanti ore non sa orario coscienti",
+   "summary": "Alla parte animica non puoi chiedere che ora è: non sa cosa vuol dire il tempo. Ha avuto tanti contenitori, tutti presenti nel presente."
+  },
+  {
+   "clip_id": 8,
+   "start": "81:33",
+   "end": "82:12",
+   "topic": "La coscienza viene in due per imparare la dualità",
+   "vector_description": "coscienza universo duale finito essere in due esperienza imparare crea",
+   "summary": "La coscienza sa quasi tutto. Sa una sola cosa che non sa: cosa vuol dire essere in due. Per questo crea un universo duale e finito."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "06:52",
+   "end": "07:01",
+   "topic": "'I sogni reali sono vita vera'",
+   "vector_description": "sogni reali esperienza vita vera finto",
+   "summary": "Ci sono i sogni reali: uno fa l'esperienza del sogno, ma è un'esperienza di vita vera."
+  },
+  {
+   "hook_id": 2,
+   "start": "11:14",
+   "end": "11:23",
+   "topic": "'Il cervello è un lettore di ologrammi'",
+   "vector_description": "Pribram cervello lettore ologrammi universo olografico",
+   "summary": "Pribram diceva che il cervello è un lettore di ologrammi e noi siamo in un universo olografico."
+  },
+  {
+   "hook_id": 3,
+   "start": "32:17",
+   "end": "32:28",
+   "topic": "'Salire in alto vuol dire acquisire energia'",
+   "vector_description": "sognare alto energia asse verticale grotta dentro inconscio",
+   "summary": "Andare in alto nel sogno vuol dire acquisire energia. Sognare di entrare in una grotta vuol dire entrare dentro di sé."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "08:50",
+   "end": "08:58",
+   "topic": "'Jung: i sogni sono un pezzo di realtà'",
+   "vector_description": "Jung sogni pezzo realtà vista altro modo onirica",
+   "summary": "Jung pensava che i sogni fossero un pezzo di realtà, vista però in un altro modo."
+  },
+  {
+   "micro_id": 2,
+   "start": "06:09",
+   "end": "06:19",
+   "topic": "'Distinguere il sogno vero dal creduto sogno'",
+   "vector_description": "distinguere sogno vero creduto soggetto ricordare collocare realtà",
+   "summary": "Bisognava distinguere quello che era il sogno vero dal creduto sogno."
+  },
+  {
+   "micro_id": 3,
+   "start": "82:20",
+   "end": "82:30",
+   "topic": "'La coscienza non è immortale, è eterna'",
+   "vector_description": "morte contenitore esperienza coscienza eterna non esiste",
+   "summary": "Morendo lasciamo il contenitore per capire che la morte non esiste. La coscienza non è immortale, è eterna."
+  }
+ ]
+}

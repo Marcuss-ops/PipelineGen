@@ -12,7 +12,7 @@
       "language": "it",
       "model": "gemma4:e4b",
       "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
-      "style": "Documentario longform in italiano, 40-48 minuti. Apri con cinque microclip, ognuna seguita da un commento breve. Poi quindici capitoli narrati, ciascuno seguito dalla clip integrale con audio originale. Chiudi con cinque note riflessive. Tono prudente: Sempio è imputato e gli indagati del filone sui pagamenti sono presunti innocenti.",
+      "style": "Documentario longform in italiano, 40-48 minuti. Apri con cinque microclip, ognuna seguita da un commento breve. Poi quindici capitoli narrati, ciascuno seguito dalla clip integrale senza audio originale: parla solo la voce narrante. Chiudi con cinque note riflessive. Tono prudente: Sempio è imputato e gli indagati del filone sui pagamenti sono presunti innocenti.",
       "source": {
         "type": "clips",
         "topic": "Il processo ad Andrea Sempio per l'omicidio di Chiara Poggi, l'udienza preliminare del 25 febbraio 2027, la nuova indagine sull'archiviazione del 2017 e i procedimenti separati.",
@@ -1197,7 +1197,13 @@
             "line_width_px": 1,
             "opacity": 0.08
           },
-          "effects": []
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.15,
+              "seed": 11
+            }
+          ]
         },
         "publish_final_video_to_drive": true,
         "delivery": {

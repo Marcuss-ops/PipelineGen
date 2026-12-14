@@ -1,0 +1,96 @@
+{
+ "group": "mafia",
+ "video_url": "https://www.youtube.com/watch?v=yPCdiaOyFDI",
+ "title": "COSANOSTRA MI HA UCCISO TUTTA LA FAMIGLIA: PARLA IL PENTITO TOTUCCIO CONTORNO",
+ "channel": "Archivio Criminale - Storie vere dal crimine",
+ "celebrity": "Salvatore Contorno",
+ "speakers": ["Salvatore Contorno", "Pubblico ministero"],
+ "mentioned_people": ["Salvatore Contorno", "Stefano Bontade", "Michele Greco", "Salvatore Inzerillo", "Giuseppe Panno", "Giovanni Falcone"],
+ "folder_id": "1OL17zOidQ-2o0WLXfXyEVBn_uGrsKp99",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "04:36",
+   "end": "05:12",
+   "topic": "Combinato nel 1975 nella famiglia di Santa Maria di Gesù",
+   "vector_description": "Contorno combinato 1975 famiglia Santa Maria di Gesù Bontade rituale santina dito padrino Ciancimino",
+   "summary": "Contorno racconta la sua combinazione nel 1975 nella famiglia di Santa Maria di Gesù. Descrive il rituale con la santina in mano e il dito punto, e dice chi erano i suoi padrini."
+  },
+  {
+   "clip_id": 2,
+   "start": "05:16",
+   "end": "05:48",
+   "topic": "Il mandamento di Santa Maria di Gesù fino alla stazione centrale",
+   "vector_description": "mandamento Santa Maria di Gesù Bontade territorio stazione centrale Palermo borgata confine famiglia",
+   "summary": "Contorno spiega chi comandava la famiglia e quale territorio controllava. Il mandamento arrivava fino alla stazione centrale di Palermo, al confine con la borgata."
+  },
+  {
+   "clip_id": 3,
+   "start": "14:14",
+   "end": "14:50",
+   "topic": "La catena di omicidi: Panno, Bontade, Inzerillo e l'attentato",
+   "vector_description": "omicidi Giuseppe Panno Stefano Bontade Salvatore Inzerillo attentato via Mirogia 1981 Federico Teresi lupara bianca",
+   "summary": "Contorno elenca la catena di omicidi della sua famiglia: prima Giuseppe Panno, poi Bontade, poi Inzerillo. Dopo arriva l'attentato a lui nel 1981 e gli omicidi dei fratelli Federico."
+  },
+  {
+   "clip_id": 4,
+   "start": "15:03",
+   "end": "15:41",
+   "topic": "'Michele Greco disse: tutta calma' e i quattro non tornarono",
+   "vector_description": "Michele Greco tutta calma quattro uomini appuntamento soldi eroina America non tornati lupara bianca Palermo",
+   "summary": "Quattro uomini vanno a prendere soldi dell'eroina arrivati dall'America. Contorno dice di avere avvertito che era una trappola: Michele Greco risponde 'tutta calma'. I quattro non tornano più."
+  },
+  {
+   "clip_id": 5,
+   "start": "15:45",
+   "end": "16:15",
+   "topic": "Ero uomo di fiducia di Bontade: parlavamo solo con lui",
+   "vector_description": "Contorno uomo fiducia Bontade decina persone dipendenza capo sottocapo regole riservatezza",
+   "summary": "Contorno dice di essere stato uomo di fiducia di Stefano Bontade. Erano una decina di persone che parlavano solo con il capo, mai con il sottocapo o con altri."
+  },
+  {
+   "clip_id": 6,
+   "start": "25:27",
+   "end": "26:00",
+   "topic": "Collaboro dal 1984: allora non esisteva nessun programma di protezione",
+   "vector_description": "Contorno collaborazione 1984 programma protezione 1992 fame nessuna tutela fiducia cose non dette",
+   "summary": "Contorno dice che collabora dal 1984 e che allora non esisteva un programma di protezione. È entrato nel programma solo nel 1992, e per anni ha taciuto cose perché non si fidava."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "14:30",
+   "end": "14:45",
+   "topic": "'Il secondo omicidio è stato Stefano Bontade'",
+   "vector_description": "secondo omicidio Stefano Bontade Inzerillo elenco morti famiglia mafia Palermo",
+   "summary": "L'elenco dei morti della famiglia, con Bontade al secondo posto."
+  },
+  {
+   "hook_id": 2,
+   "start": "25:33",
+   "end": "25:47",
+   "topic": "'Io morivo di fame quando ho iniziato a collaborare'",
+   "vector_description": "Contorno morivo fame collaborazione 1984 programma protezione assente pentito",
+   "summary": "Nel 1984 non c'era nessuna protezione: Contorno dice che moriva di fame."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "15:05",
+   "end": "15:18",
+   "topic": "'Michele Greco ci ha detto: tutta calma, per noi non c'è problema'",
+   "vector_description": "Michele Greco tutta calma nessun problema avvertimento Contorno appuntamento soldi",
+   "summary": "Michele Greco rassicura: 'tutta calma, per noi non c'è problema'."
+  },
+  {
+   "micro_id": 2,
+   "start": "04:47",
+   "end": "05:00",
+   "topic": "Il rituale: la santina in mano e il dito punto",
+   "vector_description": "rituale combinazione santina mano dito punto sangue regola Cosa Nostra",
+   "summary": "Il rituale della combinazione: la santina in mano e il dito punto."
+  }
+ ]
+}

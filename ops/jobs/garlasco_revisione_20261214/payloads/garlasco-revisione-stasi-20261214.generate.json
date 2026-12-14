@@ -12,7 +12,7 @@
       "language": "it",
       "model": "gemma4:e4b",
       "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
-      "style": "Documentario longform in italiano, 40-48 minuti. Apri con cinque microclip, ognuna seguita da un commento breve. Poi quindici capitoli narrati, ciascuno seguito dalla clip integrale con audio originale. Chiudi con cinque note riflessive. Tono prudente, documentario, nessun verdetto: distingui sempre richiesta, ipotesi e accertamento.",
+      "style": "Documentario longform in italiano, 40-48 minuti. Apri con cinque microclip, ognuna seguita da un commento breve. Poi quindici capitoli narrati, ciascuno seguito dalla clip integrale senza audio originale: parla solo la voce narrante. Chiudi con cinque note riflessive. Tono prudente, documentario, nessun verdetto: distingui sempre richiesta, ipotesi e accertamento.",
       "source": {
         "type": "clips",
         "topic": "La richiesta di revisione della condanna di Alberto Stasi per l'omicidio di Chiara Poggi: le due istanze a Brescia, gli elementi citati dalla procura generale, l'impronta 33 e cosa resta da verificare.",
@@ -1197,7 +1197,13 @@
             "line_width_px": 1,
             "opacity": 0.08
           },
-          "effects": []
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.15,
+              "seed": 11
+            }
+          ]
         },
         "publish_final_video_to_drive": true,
         "delivery": {

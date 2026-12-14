@@ -93,9 +93,10 @@ func (u *ProcessSegmentUseCase) postProcessStage(
 	err := kernobs.MeasureStage(ctx, canonicalStageAudioPost, func(stageCtx context.Context) error {
 		var postErr error
 		postOut, postErr = u.deps.AudioPostProcessor.Process(stageCtx, AudioPostInput{
-			LocalPath: ttsOut.LocalPath,
-			OutputDir: cmd.Dest.FolderPath,
-			Filename:  cmd.Filename,
+			LocalPath:          ttsOut.LocalPath,
+			OutputDir:          cmd.Dest.FolderPath,
+			Filename:           cmd.Filename,
+			OriginalDurationUS: ttsOut.Duration.Microseconds(),
 		})
 		return postErr
 	})

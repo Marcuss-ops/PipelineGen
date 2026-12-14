@@ -245,6 +245,18 @@ func validateSegmentNoVoiceover(segment ScriptSegment, index int, ref string) []
 	if segment.TargetWords > 0 {
 		d = append(d, prefix+"target_words must be 0 for a no_voiceover cutaway")
 	}
+	// audio_mode only exists on a cutaway, and only two values are defined.
+	// A typo must fail the envelope instead of silently keeping original audio.
+	switch segment.AudioMode {
+	case "", FixedPlaybackOriginalClip, FixedPlaybackSilence:
+	default:
+		d = append(d, prefix+"audio_mode must be original_clip or silence")
+	}
+	// The gain is a level relative to unity: a positive value would boost the
+	// source over the narration, which the editorial mix never wants.
+	if g := segment.ClipAudioGainDB; g != nil && (*g > 0 || *g < -60) {
+		d = append(d, prefix+"clip_audio_gain_db must be between -60 and 0")
+	}
 	return d
 }
 

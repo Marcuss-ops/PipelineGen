@@ -1,0 +1,493 @@
+{
+ "url": "https://www.youtube.com/watch?v=HFGDKlo5RUs",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261214-malanga-HFGDKlo5RUs",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:44",
+   "end": "02:20",
+   "name": "Tutte le informazioni sugli UFO sono false",
+   "category": "interview",
+   "source_title": "Malanga. Oltre l'illusione della realtà - PointMistery",
+   "source_channel": "PointMistery",
+   "summary": "Malanga dice che tutte le notizie sugli oggetti volanti non identificati sono false. Serve distrarre la gente dai problemi veri: le guerre e la povertà.",
+   "topics": [
+    "Tutte le informazioni sugli UFO sono false",
+    "oggetti",
+    "volanti",
+    "identificati",
+    "UAP",
+    "divulgazione",
+    "menzogna",
+    "CIA",
+    "filmati",
+    "virali",
+    "distrazione",
+    "opinione",
+    "pubblica",
+    "guerre",
+    "povertà",
+    "Stati",
+    "Uniti",
+    "Italia"
+   ],
+   "tags": [
+    "oggetti",
+    "volanti",
+    "identificati",
+    "UAP",
+    "divulgazione",
+    "menzogna",
+    "CIA",
+    "filmati",
+    "virali",
+    "distrazione",
+    "opinione",
+    "pubblica",
+    "guerre",
+    "povertà",
+    "Stati",
+    "Uniti",
+    "Italia"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Intervistatore PointMistery"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Donald Trump",
+    "Vladimir Putin",
+    "Gandhi",
+    "Mario Draghi",
+    "Platone",
+    "Aristotele",
+    "Galileo Galilei"
+   ]
+  },
+  {
+   "start": "03:35",
+   "end": "04:00",
+   "name": "Gli alieni sono collusi con i governanti",
+   "category": "interview",
+   "source_title": "Malanga. Oltre l'illusione della realtà - PointMistery",
+   "source_channel": "PointMistery",
+   "summary": "Secondo Malanga gli alieni sono sulla Terra da milioni di anni e hanno un accordo con i governanti. Usano la razza umana come un allevamento.",
+   "topics": [
+    "Gli alieni sono collusi con i governanti",
+    "alieni",
+    "pianeta",
+    "Terra",
+    "milioni",
+    "anni",
+    "governo",
+    "collusione",
+    "razza",
+    "umana",
+    "sfruttamento",
+    "mucche",
+    "pecore",
+    "energia",
+    "sopravvivenza"
+   ],
+   "tags": [
+    "alieni",
+    "pianeta",
+    "Terra",
+    "milioni",
+    "anni",
+    "governo",
+    "collusione",
+    "razza",
+    "umana",
+    "sfruttamento",
+    "mucche",
+    "pecore",
+    "energia",
+    "sopravvivenza"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Intervistatore PointMistery"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Donald Trump",
+    "Vladimir Putin",
+    "Gandhi",
+    "Mario Draghi",
+    "Platone",
+    "Aristotele",
+    "Galileo Galilei"
+   ]
+  },
+  {
+   "start": "20:20",
+   "end": "20:54",
+   "name": "L'intelligenza artificiale serve a tenere bassa la coscienza",
+   "category": "interview",
+   "source_title": "Malanga. Oltre l'illusione della realtà - PointMistery",
+   "source_channel": "PointMistery",
+   "summary": "Malanga lega la coscienza all'entropia. Chi comanda vuole sudditi obbedienti, quindi deve tenere bassa la coscienza. Per questo mette in mano l'intelligenza artificiale.",
+   "topics": [
+    "L'intelligenza artificiale serve a tenere bassa la coscienza",
+    "intelligenza",
+    "artificiale",
+    "sudditi",
+    "obbedienza",
+    "entropia",
+    "secondo",
+    "principio",
+    "termodinamica",
+    "Chiesa",
+    "politica",
+    "guru",
+    "risolvere",
+    "problemi",
+    "delega"
+   ],
+   "tags": [
+    "intelligenza",
+    "artificiale",
+    "sudditi",
+    "obbedienza",
+    "entropia",
+    "secondo",
+    "principio",
+    "termodinamica",
+    "Chiesa",
+    "politica",
+    "guru",
+    "risolvere",
+    "problemi",
+    "delega"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Intervistatore PointMistery"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Donald Trump",
+    "Vladimir Putin",
+    "Gandhi",
+    "Mario Draghi",
+    "Platone",
+    "Aristotele",
+    "Galileo Galilei"
+   ]
+  },
+  {
+   "start": "22:40",
+   "end": "23:20",
+   "name": "Il robot che ti ama: l'ultima possibilità perduta",
+   "category": "interview",
+   "source_title": "Malanga. Oltre l'illusione della realtà - PointMistery",
+   "source_channel": "PointMistery",
+   "summary": "Il vero scopo dell'intelligenza artificiale, dice Malanga, è un robot che ti ama. Chi lo usa perde l'ultima possibilità di unire la sua parte maschile e femminile.",
+   "topics": [
+    "Il robot che ti ama: l'ultima possibilità perduta",
+    "robot",
+    "androide",
+    "amore",
+    "premere",
+    "pulsante",
+    "approvazione",
+    "partner",
+    "matrimonio",
+    "alchemico",
+    "parte",
+    "maschile",
+    "femminile",
+    "spirito",
+    "anima",
+    "entropia",
+    "padrone"
+   ],
+   "tags": [
+    "robot",
+    "androide",
+    "amore",
+    "premere",
+    "pulsante",
+    "approvazione",
+    "partner",
+    "matrimonio",
+    "alchemico",
+    "parte",
+    "maschile",
+    "femminile",
+    "spirito",
+    "anima",
+    "entropia",
+    "padrone"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Intervistatore PointMistery"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Donald Trump",
+    "Vladimir Putin",
+    "Gandhi",
+    "Mario Draghi",
+    "Platone",
+    "Aristotele",
+    "Galileo Galilei"
+   ]
+  },
+  {
+   "start": "31:06",
+   "end": "31:42",
+   "name": "La rivoluzione che non è ancora stata fatta: la coscienza",
+   "category": "interview",
+   "source_title": "Malanga. Oltre l'illusione della realtà - PointMistery",
+   "source_channel": "PointMistery",
+   "summary": "Le rivoluzioni militari, religiose, politiche ed economiche sono fallite. Secondo Malanga la sola rivoluzione possibile è dentro di noi: la rivoluzione della coscienza.",
+   "topics": [
+    "La rivoluzione che non è ancora stata fatta: la coscienza",
+    "rivoluzione",
+    "militare",
+    "religione",
+    "politica",
+    "economia",
+    "fallite",
+    "coscienza",
+    "dentro",
+    "noi",
+    "palazzo",
+    "governo",
+    "libertà",
+    "democrazia",
+    "Mario",
+    "Draghi",
+    "Gandhi"
+   ],
+   "tags": [
+    "rivoluzione",
+    "militare",
+    "religione",
+    "politica",
+    "economia",
+    "fallite",
+    "coscienza",
+    "dentro",
+    "noi",
+    "palazzo",
+    "governo",
+    "libertà",
+    "democrazia",
+    "Mario",
+    "Draghi",
+    "Gandhi"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Intervistatore PointMistery"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Donald Trump",
+    "Vladimir Putin",
+    "Gandhi",
+    "Mario Draghi",
+    "Platone",
+    "Aristotele",
+    "Galileo Galilei"
+   ]
+  },
+  {
+   "start": "03:35",
+   "end": "03:47",
+   "name": "'Gli alieni sono qui da milioni di anni'",
+   "category": "hook",
+   "source_title": "Malanga. Oltre l'illusione della realtà - PointMistery",
+   "source_channel": "PointMistery",
+   "summary": "Gli alieni sono su questo pianeta da milioni di anni.",
+   "topics": [
+    "'Gli alieni sono qui da milioni di anni'",
+    "alieni",
+    "pianeta",
+    "Terra",
+    "milioni",
+    "anni",
+    "presenza",
+    "nascosta",
+    "governanti"
+   ],
+   "tags": [
+    "alieni",
+    "pianeta",
+    "Terra",
+    "milioni",
+    "anni",
+    "presenza",
+    "nascosta",
+    "governanti"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Intervistatore PointMistery"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Donald Trump",
+    "Vladimir Putin",
+    "Gandhi",
+    "Mario Draghi",
+    "Platone",
+    "Aristotele",
+    "Galileo Galilei"
+   ]
+  },
+  {
+   "start": "31:21",
+   "end": "31:33",
+   "name": "'La rivoluzione che non è stata fatta è quella della coscienza'",
+   "category": "hook",
+   "source_title": "Malanga. Oltre l'illusione della realtà - PointMistery",
+   "source_channel": "PointMistery",
+   "summary": "Tutte le rivoluzioni sono fallite. Manca quella della coscienza.",
+   "topics": [
+    "'La rivoluzione che non è stata fatta è quella della coscienza'",
+    "rivoluzione",
+    "coscienza",
+    "fallite",
+    "militare",
+    "religione",
+    "politica",
+    "economia"
+   ],
+   "tags": [
+    "rivoluzione",
+    "coscienza",
+    "fallite",
+    "militare",
+    "religione",
+    "politica",
+    "economia"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Intervistatore PointMistery"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Donald Trump",
+    "Vladimir Putin",
+    "Gandhi",
+    "Mario Draghi",
+    "Platone",
+    "Aristotele",
+    "Galileo Galilei"
+   ]
+  },
+  {
+   "start": "34:56",
+   "end": "35:11",
+   "name": "'L'entropia è la misura della coscienza'",
+   "category": "micro",
+   "source_title": "Malanga. Oltre l'illusione della realtà - PointMistery",
+   "source_channel": "PointMistery",
+   "summary": "La Chiesa ha dato un senso negativo all'entropia. In realtà l'entropia misura la coscienza.",
+   "topics": [
+    "'L'entropia è la misura della coscienza'",
+    "entropia",
+    "Chiesa",
+    "universo",
+    "raffreddamento",
+    "creatura",
+    "Dio",
+    "misura",
+    "coscienza",
+    "scuola"
+   ],
+   "tags": [
+    "entropia",
+    "Chiesa",
+    "universo",
+    "raffreddamento",
+    "creatura",
+    "Dio",
+    "misura",
+    "coscienza",
+    "scuola"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Intervistatore PointMistery"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Donald Trump",
+    "Vladimir Putin",
+    "Gandhi",
+    "Mario Draghi",
+    "Platone",
+    "Aristotele",
+    "Galileo Galilei"
+   ]
+  },
+  {
+   "start": "44:08",
+   "end": "44:22",
+   "name": "'Platone parla dell'anima e della geometria'",
+   "category": "micro",
+   "source_title": "Malanga. Oltre l'illusione della realtà - PointMistery",
+   "source_channel": "PointMistery",
+   "summary": "Platone parla dell'anima e della geometria. Per Malanga è questa la scienza vera.",
+   "topics": [
+    "'Platone parla dell'anima e della geometria'",
+    "Platone",
+    "anima",
+    "geometria",
+    "matematica",
+    "fisica",
+    "scienza",
+    "vera",
+    "Aristotele",
+    "Galileo",
+    "universo"
+   ],
+   "tags": [
+    "Platone",
+    "anima",
+    "geometria",
+    "matematica",
+    "fisica",
+    "scienza",
+    "vera",
+    "Aristotele",
+    "Galileo",
+    "universo"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Intervistatore PointMistery"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Donald Trump",
+    "Vladimir Putin",
+    "Gandhi",
+    "Mario Draghi",
+    "Platone",
+    "Aristotele",
+    "Galileo Galilei"
+   ]
+  }
+ ]
+}

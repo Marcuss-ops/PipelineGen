@@ -1,0 +1,443 @@
+{
+ "url": "https://www.youtube.com/watch?v=ye-Fa5_UIjE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261214-malanga-ye-Fa5_UIjE",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:08",
+   "end": "02:33",
+   "name": "A 15 anni cercava Dio, non gli alieni",
+   "category": "interview",
+   "source_title": "Siamo soli nell'universo? La teoria sugli alieni di Corrado Malanga - Pianeta B12",
+   "source_channel": "Pianeta B12",
+   "summary": "Malanga studia il fenomeno da 40 anni. Da ragazzo cercava Dio: voleva sapere chi ha fatto l'universo.",
+   "topics": [
+    "A 15 anni cercava Dio, non gli alieni",
+    "Malanga",
+    "settantacinque",
+    "anni",
+    "quindici",
+    "interesse",
+    "Dio",
+    "universo",
+    "creazione",
+    "domande",
+    "esistenza",
+    "senso",
+    "ricerca"
+   ],
+   "tags": [
+    "Malanga",
+    "settantacinque",
+    "anni",
+    "quindici",
+    "interesse",
+    "Dio",
+    "universo",
+    "creazione",
+    "domande",
+    "esistenza",
+    "senso",
+    "ricerca"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttrice Pianeta B12"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Peter Kolosimo",
+    "Alain Aspect",
+    "Arthur Clarke",
+    "Shiva",
+    "Vishnu"
+   ]
+  },
+  {
+   "start": "04:30",
+   "end": "05:01",
+   "name": "Gli alieni ci sono sempre stati e sono collusi col potere",
+   "category": "interview",
+   "source_title": "Siamo soli nell'universo? La teoria sugli alieni di Corrado Malanga - Pianeta B12",
+   "source_channel": "Pianeta B12",
+   "summary": "Malanga sostiene che gli alieni sono sempre stati sulla Terra. Hanno un accordo con i governanti: restano nascosti e prendono energia dalla gente.",
+   "topics": [
+    "Gli alieni ci sono sempre stati e sono collusi col potere",
+    "alieni",
+    "pianeta",
+    "Terra",
+    "presenza",
+    "antica",
+    "collusione",
+    "governanti",
+    "potere",
+    "energia",
+    "popolazione",
+    "secoli",
+    "accordo",
+    "segreto"
+   ],
+   "tags": [
+    "alieni",
+    "pianeta",
+    "Terra",
+    "presenza",
+    "antica",
+    "collusione",
+    "governanti",
+    "potere",
+    "energia",
+    "popolazione",
+    "secoli",
+    "accordo",
+    "segreto"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttrice Pianeta B12"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Peter Kolosimo",
+    "Alain Aspect",
+    "Arthur Clarke",
+    "Shiva",
+    "Vishnu"
+   ]
+  },
+  {
+   "start": "05:40",
+   "end": "06:07",
+   "name": "La parte animica: la parte immortale e creativa",
+   "category": "interview",
+   "source_title": "Siamo soli nell'universo? La teoria sugli alieni di Corrado Malanga - Pianeta B12",
+   "source_channel": "Pianeta B12",
+   "summary": "Gli alieni vogliono una parte di noi: la parte animica. Malanga la descrive come la parte creativa, femminile e immortale.",
+   "topics": [
+    "La parte animica: la parte immortale e creativa",
+    "parte",
+    "animica",
+    "creativa",
+    "femminile",
+    "immortale",
+    "consapevolezza",
+    "coscienza",
+    "anima",
+    "mente",
+    "spirito",
+    "contenitore",
+    "umano"
+   ],
+   "tags": [
+    "parte",
+    "animica",
+    "creativa",
+    "femminile",
+    "immortale",
+    "consapevolezza",
+    "coscienza",
+    "anima",
+    "mente",
+    "spirito",
+    "contenitore",
+    "umano"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttrice Pianeta B12"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Peter Kolosimo",
+    "Alain Aspect",
+    "Arthur Clarke",
+    "Shiva",
+    "Vishnu"
+   ]
+  },
+  {
+   "start": "06:34",
+   "end": "06:58",
+   "name": "L'universo non locale e la parte animica immortale",
+   "category": "interview",
+   "source_title": "Siamo soli nell'universo? La teoria sugli alieni di Corrado Malanga - Pianeta B12",
+   "source_channel": "Pianeta B12",
+   "summary": "Malanga cita Alain Aspect: l'universo è non locale, quindi il tempo non esiste. Per questo la parte animica è immortale.",
+   "topics": [
+    "L'universo non locale e la parte animica immortale",
+    "Alain",
+    "Aspect",
+    "premio",
+    "Nobel",
+    "fisica",
+    "universo",
+    "locale",
+    "tempo",
+    "atemporale",
+    "parte",
+    "animica",
+    "immortale"
+   ],
+   "tags": [
+    "Alain",
+    "Aspect",
+    "premio",
+    "Nobel",
+    "fisica",
+    "universo",
+    "locale",
+    "tempo",
+    "atemporale",
+    "parte",
+    "animica",
+    "immortale"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttrice Pianeta B12"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Peter Kolosimo",
+    "Alain Aspect",
+    "Arthur Clarke",
+    "Shiva",
+    "Vishnu"
+   ]
+  },
+  {
+   "start": "09:22",
+   "end": "09:50",
+   "name": "Il microchip con isotopi non terrestri",
+   "category": "interview",
+   "source_title": "Siamo soli nell'universo? La teoria sugli alieni di Corrado Malanga - Pianeta B12",
+   "source_channel": "Pianeta B12",
+   "summary": "I microchip estratti dai corpi hanno isotopi diversi da quelli terrestri. Malanga dice che questa è la prova.",
+   "topics": [
+    "Il microchip con isotopi non terrestri",
+    "microchip",
+    "impianti",
+    "alieni",
+    "estrazione",
+    "analisi",
+    "cinque",
+    "università",
+    "spettrometria",
+    "massa",
+    "struttura",
+    "fine",
+    "neutroni",
+    "percentuale",
+    "isotopica"
+   ],
+   "tags": [
+    "microchip",
+    "impianti",
+    "alieni",
+    "estrazione",
+    "analisi",
+    "cinque",
+    "università",
+    "spettrometria",
+    "massa",
+    "struttura",
+    "fine",
+    "neutroni",
+    "percentuale",
+    "isotopica"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttrice Pianeta B12"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Peter Kolosimo",
+    "Alain Aspect",
+    "Arthur Clarke",
+    "Shiva",
+    "Vishnu"
+   ]
+  },
+  {
+   "start": "02:59",
+   "end": "03:11",
+   "name": "'Cerchiamo gli alieni e chiediamo a loro se Dio esiste'",
+   "category": "hook",
+   "source_title": "Siamo soli nell'universo? La teoria sugli alieni di Corrado Malanga - Pianeta B12",
+   "source_channel": "Pianeta B12",
+   "summary": "Se troviamo gli alieni possiamo chiedere a loro se Dio esiste.",
+   "topics": [
+    "'Cerchiamo gli alieni e chiediamo a loro se Dio esiste'",
+    "alieni",
+    "Dio",
+    "ricerca",
+    "domanda",
+    "esistenza",
+    "civiltà",
+    "antiche",
+    "risposta"
+   ],
+   "tags": [
+    "alieni",
+    "Dio",
+    "ricerca",
+    "domanda",
+    "esistenza",
+    "civiltà",
+    "antiche",
+    "risposta"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttrice Pianeta B12"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Peter Kolosimo",
+    "Alain Aspect",
+    "Arthur Clarke",
+    "Shiva",
+    "Vishnu"
+   ]
+  },
+  {
+   "start": "04:30",
+   "end": "04:43",
+   "name": "'Gli alieni vogliono una cosa che noi abbiamo'",
+   "category": "hook",
+   "source_title": "Siamo soli nell'universo? La teoria sugli alieni di Corrado Malanga - Pianeta B12",
+   "source_channel": "Pianeta B12",
+   "summary": "Gli alieni sono qui e vogliono qualcosa che abbiamo noi.",
+   "topics": [
+    "'Gli alieni vogliono una cosa che noi abbiamo'",
+    "alieni",
+    "pianeta",
+    "Terra",
+    "presenza",
+    "desiderio",
+    "parte",
+    "umana",
+    "potere",
+    "governanti"
+   ],
+   "tags": [
+    "alieni",
+    "pianeta",
+    "Terra",
+    "presenza",
+    "desiderio",
+    "parte",
+    "umana",
+    "potere",
+    "governanti"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttrice Pianeta B12"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Peter Kolosimo",
+    "Alain Aspect",
+    "Arthur Clarke",
+    "Shiva",
+    "Vishnu"
+   ]
+  },
+  {
+   "start": "06:55",
+   "end": "07:03",
+   "name": "'All'alieno interessa la parte animica perché ha paura di morire'",
+   "category": "micro",
+   "source_title": "Siamo soli nell'universo? La teoria sugli alieni di Corrado Malanga - Pianeta B12",
+   "source_channel": "Pianeta B12",
+   "summary": "Gli alieni vogliono la parte animica perché hanno paura di morire.",
+   "topics": [
+    "'All'alieno interessa la parte animica perché ha paura di morire'",
+    "aliene",
+    "paura",
+    "morte",
+    "parte",
+    "animica",
+    "immortalità",
+    "interesse"
+   ],
+   "tags": [
+    "aliene",
+    "paura",
+    "morte",
+    "parte",
+    "animica",
+    "immortalità",
+    "interesse"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttrice Pianeta B12"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Peter Kolosimo",
+    "Alain Aspect",
+    "Arthur Clarke",
+    "Shiva",
+    "Vishnu"
+   ]
+  },
+  {
+   "start": "08:38",
+   "end": "08:51",
+   "name": "'Lo scetticismo non è un atteggiamento scientifico'",
+   "category": "micro",
+   "source_title": "Siamo soli nell'universo? La teoria sugli alieni di Corrado Malanga - Pianeta B12",
+   "source_channel": "Pianeta B12",
+   "summary": "Malanga dice che lo scetticismo non è scienza. Cita un fisico che era direttore del CICAP.",
+   "topics": [
+    "'Lo scetticismo non è un atteggiamento scientifico'",
+    "scetticismo",
+    "scienza",
+    "CICAP",
+    "fisico",
+    "direttore",
+    "prova",
+    "metodo",
+    "atteggiamento"
+   ],
+   "tags": [
+    "scetticismo",
+    "scienza",
+    "CICAP",
+    "fisico",
+    "direttore",
+    "prova",
+    "metodo",
+    "atteggiamento"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttrice Pianeta B12"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Peter Kolosimo",
+    "Alain Aspect",
+    "Arthur Clarke",
+    "Shiva",
+    "Vishnu"
+   ]
+  }
+ ]
+}

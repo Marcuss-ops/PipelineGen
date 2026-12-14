@@ -145,9 +145,9 @@ rifatto) e nessuna scena contata due volte.
 
 ## Criterio di chiusura
 
-- [ ] Su un run ripreso, `TTSCalls` non è il doppio delle scene reali.
-- [ ] `TTSScenes` non ha duplicati (invariante attivo).
-- [ ] Test del resume verdi.
+- [x] Il ramo resume/cached che copia `AudioMetrics` non somma di nuovo chiamate e scene (test unitario).
+- [x] Le scene duplicate con stessa coppia `(scene_id, language)` sono rilevate e loggate; due lingue per scena restano valide.
+- [x] Test del resume verdi.
 
 ## Rischi
 

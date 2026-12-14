@@ -1,0 +1,88 @@
+{
+ "group": "saviano",
+ "video_url": "https://www.youtube.com/watch?v=-l8IMSZFgDc",
+ "title": "L'OSSESSIONE VERSO IL MALE! ROBERTO SAVIANO passa dal BSMT!",
+ "channel": "The BSMT by Gianluca Gazzoli",
+ "celebrity": "Roberto Saviano",
+ "speakers": ["Roberto Saviano", "Gianluca Gazzoli"],
+ "mentioned_people": ["Roberto Saviano", "Tommaso Buscetta", "Tony Soprano", "Roberto Saviano"],
+ "folder_id": "1tsQmRFrMjIgVbSO4iQ2bicYymtpXDlNt",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "31:40",
+   "end": "32:15",
+   "topic": "La censura oggi è l'abbondanza di informazioni",
+   "vector_description": "censura abbondanza informazioni camorra negazione Saviano racconto diffondere camorra strage Monreale ragazzini armi",
+   "summary": "Saviano dice che la censura oggi non è il silenzio ma l'abbondanza di informazioni. La nuova retorica è negare: 'la camorra non esiste, la stai diffondendo tu che la racconti'."
+  },
+  {
+   "clip_id": 2,
+   "start": "32:15",
+   "end": "32:55",
+   "topic": "Il ragazzo con la pistola spera di essere assunto",
+   "vector_description": "ragazzo pistola disoccupazione giovanile Zen Napoli gruppo assunto pizzeria ristorante hotel concessionaria scarpe",
+   "summary": "Saviano racconta di un ragazzo dello Zen che va in giro armato sperando di essere preso in un gruppo. Non vuole fare il killer: vuole la pizzeria, il ristorante, l'hotel."
+  },
+  {
+   "clip_id": 3,
+   "start": "45:16",
+   "end": "45:52",
+   "topic": "Buscetta e il gergo: 'non vorrei scoprire il culetto a nessuno'",
+   "vector_description": "Buscetta pentito gergo colpo di stato Ligio capo mafia bermuda regole uomo d'onore dettagli",
+   "summary": "Saviano usa la storia di Buscetta raccontata da Luciano Ligio: il pentito parla di un colpo di stato con un gergo. Dice 'non vorrei scoprire il culetto a nessuno' per dire che non approfondisce."
+  },
+  {
+   "clip_id": 4,
+   "start": "52:45",
+   "end": "53:25",
+   "topic": "Gli insulti su TikTok e la finta accusa su Gomorra",
+   "vector_description": "collaboratori giustizia TikTok insulti finta accusa Gomorra omicidi spacciatori dirette social discendenti camorra brand",
+   "summary": "Saviano racconta chi lo insulta sui social: persone che hanno ucciso e spacciato e ora fingono di essere fuori da quel mondo. Lo accusano di avere fatto fare gli omicidi con Gomorra."
+  },
+  {
+   "clip_id": 5,
+   "start": "53:37",
+   "end": "54:17",
+   "topic": "Vendono i brand e giocano a fare i guappi",
+   "vector_description": "brand guappi Napoli dirette social soldi riscatto giovani rapine esperienza intervista autorizzazione",
+   "summary": "Saviano dice che questi personaggi vendono i loro brand e recitano la parte dei guappi. Sostengono che solo chi ha fatto una rapina può parlare di rapine."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "31:44",
+   "end": "31:59",
+   "topic": "'Saviano, non è vero che la camorra esiste'",
+   "vector_description": "frase negazione camorra censura nuova retorica Saviano falso",
+   "summary": "La nuova forma di censura: dirti che la camorra non esiste."
+  },
+  {
+   "hook_id": 2,
+   "start": "32:22",
+   "end": "32:35",
+   "topic": "'Quella pistola significa: prendimi nel tuo gruppo'",
+   "vector_description": "pistola ragazzo assunto gruppo servizio disoccupazione armi Napoli speranza",
+   "summary": "La pistola del ragazzo non serve a uccidere: serve a farsi assumere dal gruppo."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "52:57",
+   "end": "53:08",
+   "topic": "'Sei tu che fai fare gli omicidi perché hai fatto Gomorra'",
+   "vector_description": "accusa finta Gomorra omicidi colpa Saviano social insulti",
+   "summary": "L'accusa che gli rivolgono: 'sei tu che fai fare gli omicidi perché hai scritto Gomorra'."
+  },
+  {
+   "micro_id": 2,
+   "start": "32:08",
+   "end": "32:22",
+   "topic": "Settanta per cento di disoccupazione giovanile",
+   "vector_description": "disoccupazione giovanile settanta per cento Zen Napoli ragazzi pistola armi",
+   "summary": "Allo Zen il 70 per cento dei giovani non ha lavoro: l'organizzazione diventa l'unica possibilità."
+  }
+ ]
+}

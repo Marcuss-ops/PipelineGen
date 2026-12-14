@@ -1,0 +1,137 @@
+{
+ "group": "malanga",
+ "video_url": "https://www.youtube.com/watch?v=8CC3P4l1Huw",
+ "title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+ "channel": "Evoluchannel Davide Cristallo",
+ "celebrity": "Corrado Malanga",
+ "speakers": [
+  "Corrado Malanga",
+  "Davide Cristallo"
+ ],
+ "mentioned_people": [
+  "Corrado Malanga",
+  "Ilya Prigogine",
+  "Albert Einstein",
+  "Sant'Agostino",
+  "Peter Higgs"
+ ],
+ "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:18",
+   "end": "02:56",
+   "topic": "La consapevolezza è la misura della coscienza",
+   "vector_description": "consapevolezza misura coscienza Dio cattolici non misurabile credere baggianate televisione",
+   "summary": "Malanga dice che la consapevolezza è la misura della coscienza. La coscienza non si può misurare. Senza consapevolezza crediamo a tutto quello che ci raccontano."
+  },
+  {
+   "clip_id": 2,
+   "start": "04:28",
+   "end": "05:07",
+   "topic": "La bilancia rotta e il buon senso in laboratorio",
+   "vector_description": "laboratorio assistente bilancia starata crogiolino porcellana buon senso studente pesare cinque chili libro",
+   "summary": "Uno studente porta un crogiolino e dice che pesa cinque chili perché lo dice la bilancia. Malanga gli dice di usare il buon senso: la bilancia è starata."
+  },
+  {
+   "clip_id": 3,
+   "start": "05:36",
+   "end": "06:15",
+   "topic": "La storia la scrive chi ha il potere",
+   "vector_description": "storia libri potere destra sinistra cattiva governanti storicistica verità ufficiale",
+   "summary": "La storia nei libri la scrive chi ha il potere in quel momento. Se governa la destra, la sinistra è cattiva, e al contrario."
+  },
+  {
+   "clip_id": 4,
+   "start": "06:54",
+   "end": "07:32",
+   "topic": "Einstein: la formula vera ha un pezzo in più",
+   "vector_description": "Einstein equazione relatività massa velocità luce quadrato formula vera pezzetto cancellato",
+   "summary": "Tutti conoscono E uguale mc al quadrato. Malanga dice che la formula vera ha un altro pezzo. La gente lo cancella perché è piccolo, ma a volte conta."
+  },
+  {
+   "clip_id": 5,
+   "start": "13:37",
+   "end": "14:09",
+   "topic": "Prigogine e Higgs: il Nobel ma non sono convinti",
+   "vector_description": "Ilya Prigogine Nobel tempo direzione Higgs bosone conferenza Lovanio convinto giornali",
+   "summary": "Prigogine prende il Nobel per il tempo in una sola direzione, poi dice in conferenza di non esserne convinto. Anche Higgs, a 82 anni, dubita del bosone."
+  },
+  {
+   "clip_id": 6,
+   "start": "17:12",
+   "end": "17:50",
+   "topic": "Sant'Agostino e il tempo lineare della Chiesa",
+   "vector_description": "SantAgostino tempo lineare circolare Chiesa cattolica peccato perdono Gesù alleanza tradizioni antiche",
+   "summary": "Se il tempo fosse circolare, l'uomo potrebbe ripeccare e Dio dovrebbe riperdonare. Per la Chiesa il tempo deve essere lineare. La fisica quantistica dice che è circolare."
+  },
+  {
+   "clip_id": 7,
+   "start": "18:56",
+   "end": "19:30",
+   "topic": "Il fotone è l'unico senza antiparticella",
+   "vector_description": "fotone antiparticella elettrone antielettrone protone antiprotone carica energia universo zero calcolo",
+   "summary": "Tutte le particelle hanno l'antiparticella, tranne il fotone. Malanga dice che questo crea problemi enormi quando l'universo si richiude su se stesso."
+  },
+  {
+   "clip_id": 8,
+   "start": "21:01",
+   "end": "21:41",
+   "topic": "La coscienza è un radar cieco e si divide in due",
+   "vector_description": "coscienza radar cieca segnale specchio dividersi due oggetto informazione antenna",
+   "summary": "La coscienza è come un radar: lancia il segnale ma non trova niente su cui rimbalzare. Per sapere com'è fatta deve dividersi in due e specchiarsi."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "04:36",
+   "end": "04:49",
+   "topic": "'Il buon senso ti dice che non può essere'",
+   "vector_description": "buon senso bilancia pesare oggetto piccolo impossibile",
+   "summary": "Lo studente crede alla bilancia starata. Malanga gli dice che il buon senso gli dice che quel cosino non può pesare cinque chili."
+  },
+  {
+   "hook_id": 2,
+   "start": "13:43",
+   "end": "13:53",
+   "topic": "'Mi hanno dato il Nobel, ma non sono convinto'",
+   "vector_description": "Prigogine Nobel conferenza Lovanio tempo direzione non convinto",
+   "summary": "Prigogine dice in conferenza a Lovanio: mi hanno dato il Nobel per il tempo in una sola direzione, ma io non sono convinto."
+  },
+  {
+   "hook_id": 3,
+   "start": "21:28",
+   "end": "21:41",
+   "topic": "'È cieca perché non c'è niente da vedere'",
+   "vector_description": "coscienza radar cieca niente vedere segnale specchio due",
+   "summary": "La coscienza non è cieca perché non ha occhi. È cieca perché non c'è niente da vedere, e non può saperlo da sola."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "05:08",
+   "end": "05:15",
+   "topic": "'Basta una virgola per cambiare il senso'",
+   "vector_description": "virgola discorso scientifico cambiare senso parola",
+   "summary": "Basta una virgola in un discorso scientifico per cambiare completamente il senso."
+  },
+  {
+   "micro_id": 2,
+   "start": "06:15",
+   "end": "06:23",
+   "topic": "'Pi greco non è né di destra né di sinistra'",
+   "vector_description": "pi greco destra sinistra scienza storia potere",
+   "summary": "Malanga pensava che sulla scienza non ci si potesse allargare. Pi greco non è né di destra né di sinistra, è pi greco."
+  },
+  {
+   "micro_id": 3,
+   "start": "19:02",
+   "end": "19:09",
+   "topic": "'Il fotone non deve avere l'antiparticella'",
+   "vector_description": "fotone antiparticella unico particelle carica positiva negativa",
+   "summary": "Il fotone è l'unico che non deve avere la sua antiparticella, mentre elettroni e protoni ce l'hanno."
+  }
+ ]
+}

@@ -1,7 +1,8 @@
 # Certificazione stress v2 — 2026-12-14
 
-**Stato:** PARZIALE — Fase A, confronto adapter e wave 1 eseguiti con evidenze;
-wave 2, matrice configurazioni e fault injection **non eseguiti**.
+**Stato:** PARZIALE — Fase A, confronto adapter, wave 1 e wave 2 eseguiti con
+evidenze; fault injection isolata completata; matrice configurazioni eseguita
+parzialmente. La verifica di determinismo è stata completata il 2026-12-14.
 **Kit:** `semantic-stress-v2/` (26 casi, 104 scene, 6 lingue, 25 payload).
 **Commit di riferimento:** `a819b9b98` + correzioni sotto elencate.
 
@@ -16,6 +17,7 @@ state guardate.
 |---|---|---|
 | Prerequisiti | modello GLiNER 2.5 installato in `$HOME/.local/share/visualner/models/gliner2.5-multi-v1-onnx/fp16_25` (copia locale da BrainRust `.tmp/gliner25`) | `ner.model_installed=true` |
 | A — motore | `bash semantic-stress-v2/run-brainrust.sh ./bin/semantic-engine results/brainrust-v2-cert-20261214 --score` | 26/26 `CONTRACT_PASS`, scorer **FAIL** |
+| A — determinismo | seconda esecuzione con lo stesso binario/modelli; scorer `--repeat-results` | fingerprint identico in **26/26** casi |
 | Adapter Go | 26 × `cmd/semantic-extract --request` + `compare-adapters.py` | **26/26 identici** al manifest Rust |
 | Runtime wave 1 | `run-runtime.sh --run 01 02 04 05 06` (prima, binario senza i fix) | 5 job: 4 `SUCCEEDED`, **0 immagini** |
 | Runtime 04 freddo | `editorial_runtime_cert.sh --label 04-cold --cold` | **7/7 immagini**, 3 check falliti |
@@ -24,7 +26,7 @@ state guardate.
 
 ### Fase A — motore (26 casi, 104 scene)
 
-`results/brainrust-v2-cert-20261214/score.json`:
+`results/brainrust-v2-cert-20261214/score-with-repeat.json` (confronto ripetuto):
 
 | Metrica | Valore | Soglia |
 |---|---|---|
@@ -79,10 +81,13 @@ non un gate abbassato di nascosto.
 | D | `RT001-IMG-MAIN` fallisce: legame richiesto `Galliani` assente | `REPORT.md` 04 | conseguenza di B |
 | E | `01-king-von-en` fallito al primo tentativo: `TEXT_GENERATION_FAILED … source resolution failed for type "" query="" results=0`; il ritentativo riesce (script 313), quindi il guasto è transitorio ma non isolato | job `job_1797241562762210068_5eaa9caf`, poi `job_1797242626870048490_7a53fb9c` | fase `GENERATING_SCENE_TEXT` |
 | E2 | `01-king-von-en` (ritentato) ha ancora 0 immagini: 20 candidati per query (`King Von portrait`, `Dayvon Bennett portrait`, `Crazy Story portrait`) e `merged candidates count 0` su tutte le 4 scene; nel catalogo **non esiste** una riga per `person:king-von`, `person:lil-durk`, mentre ne esistono 93 per `person:bel-n-rodr-guez` | log 10:03–10:10; `data/media/media.db.sqlite` | l'identità non viene risolta come PERSON per questi artisti (frammentazione alias: `RT001-NER-ALIAS King Von -> person_01, person_02, …`), quindi la discovery non è eleggibile al catalogo e nessun candidato superstite viene verificato |
-| F | 22 falsi PERSON e alias 150/181 in Fase A | `score.json` | BrainRust |
-| G | `determinism` resta `NOT_RUN` nello scorer | `score.json` | manca il doppio giro identico |
+| F | 22 falsi PERSON e alias 150/181 in Fase A | `score-with-repeat.json` | BrainRust |
 | H | `10-belen-it`: due immagini `verified` e legate, ma **nessun byte locale** (`local_path` assente) e i due SHA non sono in `data/cas`; esistono solo in Drive da run precedenti | `RT001-IMG-BYTES 0/2`; `entity_image_catalog_materializations` ha `drive_link` per entrambi | riuso del catalogo che lega un asset senza riportare/riscaricare i byte per il render |
 | I | `Stefano De Martino` e `King Von` risultano su due id (`person_01`, `person_02`) | `RT001-NER-ALIAS` | coreferenza del linker |
+
+**Chiuso in questa ripresa — determinismo:** fingerprint identico in 26/26
+manifest (`score-with-repeat.json`); nessun caso conserva `determinism` in
+`not_run`. Restano aperti gli altri problemi elencati sopra.
 
 ## Wave 2 — omonimie e casi negativi (8 job)
 
@@ -173,8 +178,7 @@ assembly-ready; le altre 30 non sono state eseguite).
 
 ## Cosa non è stato fatto
 
-- **Wave 2** (omonimie e casi negativi: 03, 10, 17, 18, 19, 21, 23, 24): non eseguita.
-- **Tutti i 25 payload** (wave 3): non eseguiti.
+- **Wave 3** (payload non ancora eseguiti dopo wave 1 e 2): non eseguita.
 - **Matrice completa** (`hybrid`/`stock_only` × `entity`/`per_scene` ×
   `required` true/false × immagini off, 36 combinazioni su 4 argomenti): eseguite
   **4** su 36, tutte su `04`; gli altri tre argomenti (01, 06, 23) non sono
@@ -190,9 +194,15 @@ assembly-ready; le altre 30 non sono state eseguite).
   immagini sono verificate tecnicamente e dal gate deterministico, **non**
   guardate da una persona.
 
+La ripetizione di Fase A usa lo stesso SHA del binario (`c181ed7e…`) e i
+modelli registrati nell'health originale. Lo scorer confronta il fingerprint
+del manifest per ogni caso: determinismo **26/26**; le metriche gold restano
+`SEMANTIC_FAIL` (persone 51/54, alias 150/181, tipi 64/93).
+
 ## Evidenze
 
 - `semantic-stress-v2/results/brainrust-v2-cert-20261214/` — manifest, `score.json`, `health.json`, `engine.sha256`.
+- `semantic-stress-v2/results/brainrust-determinism-repeat-20261214/` — seconda serie dei 26 manifest, SHA engine identico.
 - `semantic-stress-v2/results/go-adapter-v2-cert-20261214/` — 26 report Go + `comparison.json`.
 - `semantic-stress-v2/results/runtime-wave1b-20261214/` — 5 job, `REPORT.md`, `contact-sheet.html`.
 - `semantic-stress-v2/results/runtime-cold-04-20261214/`,
@@ -217,6 +227,17 @@ for req in "$KIT"/requests/*.json; do
   go run ./cmd/semantic-extract -request "$req" -engine ./bin/semantic-engine -output "$OUT/$(basename "$req" .json).json"
 done
 python3 "$KIT/compare-adapters.py" --kit "$KIT" --rust results/brainrust-v2-cert-20261214 --go "$OUT" --out "$OUT/comparison.json"
+
+# Determinismo: ripetere con lo stesso engine, health e modelli
+GLINER25_MODEL_DIR=/home/pierone/freebuff_agents/profilo1/.local/share/visualner/models/gliner2.5-multi-v1-onnx \
+VISUALNER_MODEL_DIR=/home/pierone/freebuff_agents/profilo3/.local/share/visualner/models \
+  bash "$KIT/run-brainrust.sh" ./bin/semantic-engine "$KIT/results/brainrust-determinism-repeat-20261214"
+python3 semantic_acceptance/benchmark_gold_score.py \
+  --corpus "$KIT" \
+  --results "$KIT/results/brainrust-v2-cert-20261214" \
+  --repeat-results "$KIT/results/brainrust-determinism-repeat-20261214" \
+  --thresholds semantic_acceptance/benchmark_thresholds.json \
+  --out "$KIT/results/brainrust-v2-cert-20261214/score-with-repeat.json"
 
 # Runtime (una wave, seriale)
 RESULTS_DIR="$PWD/$KIT/results/runtime-$(date -u +%Y%m%dT%H%M%SZ)" \

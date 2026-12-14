@@ -1,0 +1,224 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "garlasco-impronta-33-20261214",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "garlasco-impronta-33-20261214",
+      "project": "garlasco_impronta_33_20261214",
+      "title": "Garlasco: impronta 33, cosa sappiamo e cosa resta da verificare",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Longform documentario italiano sulla traccia palmare 33. Spiega dove si trova, cosa affermano la Procura e la difesa, la dichiarazione di Sempio e i limiti tecnici e processuali. Apri con le cinque clip selezionate. Chiudi con un epilogo originale specifico di questo episodio, distinto dagli altri video, su ciò che resta da verificare. Attribuisci ogni tesi; nessun verdetto; presunzione di innocenza. Glitch 0,15. Voce Giuseppe con pitch basso.",
+      "source": {
+        "type": "clips",
+        "topic": "L’impronta 33 sulle scale verso la cantina: posizione del reperto, attribuzioni della Procura e della difesa, dichiarazione di Sempio e limiti dell’impronta.",
+        "source_text": "Aggiornamento al 14 dicembre 2026: l’impronta 33 è una traccia palmare sul muro delle scale verso la cantina della casa dei Poggi. La difesa di Alberto Stasi l’11 dicembre ha sostenuto che le nuove prove collegano la traccia all’autore del delitto e che non appartiene a Stasi. La Procura di Pavia ha associato la traccia ad Andrea Sempio. Sempio ha dichiarato che potrebbe aver appoggiato la mano sulla parete scendendo in cantina con Marco Poggi. Nel 2007 i RIS non considerarono l’impronta insanguinata; sulla parete c’erano altre impronte. Sono tesi e dichiarazioni, non una decisione definitiva sull’identità o sul significato del reperto. La revisione è al vaglio della Corte d’Appello di Brescia, data non fissata; marzo è solo un’ipotesi riportata dalla stampa. L’udienza preliminare di Sempio è il 25 febbraio 2027 e riguarda un altro procedimento. La condanna definitiva di Stasi resta tale finché non interviene un’eventuale revisione. Presunzione di innocenza.",
+        "clip_ids": [
+          "yt_xxpJfbMG7Oo_1017_1031_v1",
+          "yt_sf5ZrrVqY3Q_623_638_v1",
+          "yt_xxpJfbMG7Oo_247_262_v1",
+          "yt_Bu3wqhZPR48_1742_1753_v1",
+          "yt_nnF8Z2o27u8_1137_1155_v1",
+          "yt_jdr5-Qx479g_0_45_v1",
+          "yt_Bu3wqhZPR48_1764_1844_v1",
+          "yt_Bu3wqhZPR48_1960_2054_v1",
+          "yt_xxpJfbMG7Oo_1370_1433_v1",
+          "yt_Bu3wqhZPR48_2430_2482_v1",
+          "yt_zldJjKZqbZE_946_988_v1",
+          "yt_Bu3wqhZPR48_1398_1464_v1",
+          "yt_HqshVryJ6lg_638_685_v1",
+          "yt_HqshVryJ6lg_589_632_v1",
+          "yt_nnF8Z2o27u8_382_429_v1",
+          "yt_Koa43BvVe2w_319_408_v1",
+          "yt_zldJjKZqbZE_661_714_v1",
+          "yt_Bu3wqhZPR48_916_985_v1",
+          "yt_sf5ZrrVqY3Q_1183_1230_v1",
+          "yt_Bu3wqhZPR48_1200_1240_v1",
+          "yt_jdr5-Qx479g_56_116_v1",
+          "yt_jdr5-Qx479g_592_654_v1",
+          "yt_nnF8Z2o27u8_149_221_v1",
+          "yt_sf5ZrrVqY3Q_1230_1312_v1",
+          "yt_Koa43BvVe2w_918_973_v1"
+        ],
+        "num_clips": 25,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 3600,
+        "min_words": 3000,
+        "segment_words": 110,
+        "concurrency": 3
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-impronta-33-20261214",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.5,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.15,
+              "seed": 11
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "intro": {
+        "title": "Apertura — impronta 33",
+        "clip_ids": [
+          "yt_HqshVryJ6lg_416_461_v1",
+          "yt_xxpJfbMG7Oo_455_541_v1",
+          "yt_zldJjKZqbZE_876_946_v1",
+          "yt_Bu3wqhZPR48_1708_1764_v1",
+          "yt_HqshVryJ6lg_337_392_v1"
+        ],
+        "playback": {
+          "audio_mode": "original_clip",
+          "source_in_ms": 0,
+          "source_out_ms": 15000
+        }
+      }
+    }
+  ]
+}

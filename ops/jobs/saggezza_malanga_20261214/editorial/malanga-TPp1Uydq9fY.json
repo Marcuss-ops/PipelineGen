@@ -1,0 +1,80 @@
+{
+ "group": "malanga",
+ "video_url": "https://www.youtube.com/watch?v=TPp1Uydq9fY",
+ "title": "Corrado Malanga senza freni su alieni, Dio, piramidi e il vero significato dei numeri primi - Mediocracy",
+ "channel": "Mediocracy",
+ "celebrity": "Corrado Malanga",
+ "speakers": ["Corrado Malanga", "Conduttori Mediocracy"],
+ "mentioned_people": ["Corrado Malanga", "Filippo Biondi", "Cheope", "Riemann", "Aristotele", "Platone"],
+ "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:27",
+   "end": "03:05",
+   "topic": "Ho smesso di cercare Dio e ho iniziato a cercare gli alieni",
+   "vector_description": "Dio ricerca universo alieni miliardi anni intervista civiltà più antiche domanda esistenza",
+   "summary": "Malanga cercava Dio. Poi ha capito che era più semplice cercare gli alieni, più antichi di noi, e chiedere a loro se Dio esiste."
+  },
+  {
+   "clip_id": 2,
+   "start": "37:31",
+   "end": "38:05",
+   "topic": "La matematica non basta: i numeri primi vanno letti con la geometria",
+   "vector_description": "matematica geometria numeri primi algoritmo angoli superficie circolare circonferenza proiezione spazio tempo",
+   "summary": "Per Malanga la matematica non porta da nessuna parte. I numeri primi si studiano trasformandoli in angoli su una circonferenza."
+  },
+  {
+   "clip_id": 3,
+   "start": "38:23",
+   "end": "39:01",
+   "topic": "I numeri primi si ordinano quando l'universo finisce di crescere",
+   "vector_description": "quarta dimensione numeri primi ordine spazio tempo universo espansione energia gap buchi simmetria",
+   "summary": "I numeri primi sembrano disordinati solo perché li guardiamo in poche dimensioni. Diventano simmetrici quando l'universo finisce di crescere."
+  },
+  {
+   "clip_id": 4,
+   "start": "41:39",
+   "end": "42:15",
+   "topic": "Il radar che legge dentro la piramide di Cheope",
+   "vector_description": "radar apertura sintetica Filippo Biondi segnale luminoso suono granito piramide Cheope vibrazione micro millimetri pixel",
+   "summary": "Con Filippo Biondi Malanga trasforma il segnale radar in suono. Così legge le vibrazioni dentro la piramide di Cheope."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "02:55",
+   "end": "03:05",
+   "topic": "'Ho smesso di cercare Dio e ho cominciato a cercare gli alieni'",
+   "vector_description": "Dio alieni ricerca domanda esistenza intervista",
+   "summary": "Malanga ha smesso di cercare Dio: cerca gli alieni."
+  },
+  {
+   "hook_id": 2,
+   "start": "41:54",
+   "end": "42:07",
+   "topic": "'La piramide si spostava di micro millimetri'",
+   "vector_description": "piramide Cheope spostamento micro millimetri microsecondi misura radar vibrazione",
+   "summary": "Nelle misure la piramide di Cheope si sposta di micro millimetri."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "37:31",
+   "end": "37:36",
+   "topic": "'La matematica non porta da nessuna parte'",
+   "vector_description": "matematica geometria studio numeri primi",
+   "summary": "La matematica non porta da nessuna parte: serve la geometria."
+  },
+  {
+   "micro_id": 2,
+   "start": "39:39",
+   "end": "39:51",
+   "topic": "'Contestate, ma su base scientifica'",
+   "vector_description": "contestatori critica diritto base tecnica scientifica piramidi ricerca",
+   "summary": "I contestatori hanno diritto di contestare, ma devono farlo su base scientifica."
+  }
+ ]
+}

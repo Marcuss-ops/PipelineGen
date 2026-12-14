@@ -1,0 +1,92 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=BtBOXdzsLz8",
+ "title": "Ep.106 Parliamo di mafia col magistrato Gratteri - Muschio Selvaggio Podcast",
+ "channel": "Muschio Selvaggio",
+ "subject": "Nicola Gratteri",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "08:24",
+   "end": "09:01",
+   "topic": "La 'ndrangheta e la massoneria: l'unica mafia in tutti i continenti",
+   "vector_description": "ndrangheta massoneria deviata Calabria unica mafia continenti Riina Cosa Nostra guerra Stato accordi magistratura politica professioni",
+   "summary": "Gratteri dice che la Calabria ha la più alta densità di massoneria d'Italia e che la 'ndrangheta è l'unica mafia presente in tutti i continenti. Spiega che la massoneria l'ha resa forte e impenetrabile, al contrario di Cosa Nostra."
+  },
+  {
+   "clip_id": 2,
+   "start": "12:20",
+   "end": "12:59",
+   "topic": "Il detenuto modello e il detenuto che non esce mai",
+   "vector_description": "carceri detenuti modello buona condotta benefici uscita anticipata punizioni ingranditisti comandante tecnica mafiosa",
+   "summary": "Gratteri spiega la tecnica del detenuto modello: non crea problemi, non prende punizioni e esce prima. Chi invece reagisce resta in carcere fino all'ultimo giorno."
+  },
+  {
+   "clip_id": 3,
+   "start": "13:19",
+   "end": "13:53",
+   "topic": "Buccinasco e la 'ndrangheta al Nord",
+   "vector_description": "Buccinasco Milano ndrangheta Nord attività commerciali grande distribuzione alta densità paesi hinterland",
+   "summary": "Gratteri racconta di essere cresciuto a Buccinasco, uno dei paesi preferiti dalla 'ndrangheta. Dice che intorno a Milano c'è un'altissima densità di 'ndrangheta e di attività commerciali."
+  },
+  {
+   "clip_id": 4,
+   "start": "69:08",
+   "end": "69:46",
+   "topic": "Pertini: 'non voglio uscire dal carcere, voglio morire con i miei compagni'",
+   "vector_description": "Pertini prigioniero politico lettera madre cardinale raccomandazione liberazione compagni carcere Costituzione modello italiani",
+   "summary": "Gratteri racconta la lettera di Pertini alla madre. La madre lo fa liberare con la raccomandazione di un cardinale e lui si arrabbia: non vuole uscire, vuole morire con i suoi compagni."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "12:20",
+   "end": "12:32",
+   "topic": "'Sembrano dei lord inglesi': il detenuto modello",
+   "vector_description": "detenuti modello lord inglesi carcere benefici mai punizioni frase Gratteri",
+   "summary": "I capimafia in carcere sembrano lord inglesi: nessun problema, nessuna punizione."
+  },
+  {
+   "hook_id": 2,
+   "start": "08:32",
+   "end": "08:45",
+   "topic": "La 'ndrangheta è l'unica mafia in tutti i continenti",
+   "vector_description": "ndrangheta unica mafia tutti continenti massoneria componente fondamentale forza",
+   "summary": "L'unica mafia presente in tutti i continenti: la 'ndrangheta."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "13:04",
+   "end": "13:19",
+   "topic": "Il poveraccio che non può avere benefici",
+   "vector_description": "detenuto usato schiaffo comandante orologio scarpe tennis benefici negati carcere",
+   "summary": "Chi reagisce al comandante resta in carcere fino all'ultimo giorno e non può avere benefici."
+  },
+  {
+   "micro_id": 2,
+   "start": "09:26",
+   "end": "09:40",
+   "topic": "La doppia affiliazione: dote alta e logge coperte",
+   "vector_description": "doppia affiliazione dote alta sgarrista logge massoniche coperte non riconosciute palazzo Giustiniani",
+   "summary": "La dote alta consente la doppia affiliazione tra 'ndrangheta e logge massoniche non riconosciute."
+  },
+  {
+   "micro_id": 3,
+   "start": "13:34",
+   "end": "13:47",
+   "topic": "Buccinasco, una delle città preferite dalla 'ndrangheta",
+   "vector_description": "Buccinasco ndrangheta città preferita Milano attività commerciali distribuzione",
+   "summary": "Buccinasco è stata una delle città preferite dalla 'ndrangheta."
+  },
+  {
+   "micro_id": 4,
+   "start": "69:41",
+   "end": "69:56",
+   "topic": "'Voglio morire con i miei compagni'",
+   "vector_description": "Pertini voglio morire compagni rifiuto liberazione cardinale lettera madre",
+   "summary": "Pertini rifiuta la libertà: vuole morire con i suoi compagni."
+  }
+ ]
+}

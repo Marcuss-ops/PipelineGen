@@ -1,0 +1,639 @@
+{
+ "url": "https://www.youtube.com/watch?v=hCseWofk_Uo",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261214-malanga3-hCseWofk_Uo",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:18",
+   "end": "01:58",
+   "name": "Kum Khufu, non Cheope: il faraone mai esistito",
+   "category": "interview",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "Malanga dice che la piramide si chiama Kum Khufu, protetto da Kum. Il faraone Cheope probabilmente non è mai esistito.",
+   "topics": [
+    "Kum Khufu, non Cheope: il faraone mai esistito",
+    "Kum",
+    "Khufu",
+    "Cheope",
+    "piramide",
+    "faraone",
+    "protetto",
+    "nome",
+    "significato",
+    "libro",
+    "radar",
+    "dentro"
+   ],
+   "tags": [
+    "Kum",
+    "Khufu",
+    "Cheope",
+    "piramide",
+    "faraone",
+    "protetto",
+    "nome",
+    "significato",
+    "libro",
+    "radar",
+    "dentro"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "02:41",
+   "end": "03:20",
+   "name": "Non sono stati gli egizi a costruire la piramide",
+   "category": "interview",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "Malanga dice che non sono stati gli antichi egizi a costruire la piramide. Sono stati altri, simili ma non uguali all'essere umano.",
+   "topics": [
+    "Non sono stati gli egizi a costruire la piramide",
+    "piramide",
+    "costruita",
+    "egizi",
+    "altri",
+    "venivano",
+    "altra",
+    "parte",
+    "simili",
+    "umano",
+    "tecnologia"
+   ],
+   "tags": [
+    "piramide",
+    "costruita",
+    "egizi",
+    "altri",
+    "venivano",
+    "altra",
+    "parte",
+    "simili",
+    "umano",
+    "tecnologia"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "03:52",
+   "end": "04:32",
+   "name": "Piramidi in tutto il mondo, dagli Atlantidi",
+   "category": "interview",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "Le piramidi sono in America del Sud e del Nord, in Giappone sott'acqua, in Russia, in Australia, in Ungheria, in Francia e anche in Italia.",
+   "topics": [
+    "Piramidi in tutto il mondo, dagli Atlantidi",
+    "piramidi",
+    "mondo",
+    "Atlantide",
+    "Antartide",
+    "America",
+    "Sud",
+    "Nord",
+    "Giappone",
+    "Russia",
+    "strutture",
+    "ovunque"
+   ],
+   "tags": [
+    "piramidi",
+    "mondo",
+    "Atlantide",
+    "Antartide",
+    "America",
+    "Sud",
+    "Nord",
+    "Giappone",
+    "Russia",
+    "strutture",
+    "ovunque"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "04:39",
+   "end": "05:18",
+   "name": "I libri di testo creano chi non sa votare",
+   "category": "interview",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "Chi governa fa i libri e i programmi perché dalla scuola escano deficienti che non sanno votare. Le votazioni finiscono 49 a 51.",
+   "topics": [
+    "I libri di testo creano chi non sa votare",
+    "scuola",
+    "libri",
+    "testo",
+    "programmi",
+    "deficienti",
+    "votare",
+    "consapevolezza",
+    "votazioni",
+    "Italia"
+   ],
+   "tags": [
+    "scuola",
+    "libri",
+    "testo",
+    "programmi",
+    "deficienti",
+    "votare",
+    "consapevolezza",
+    "votazioni",
+    "Italia"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "08:16",
+   "end": "08:56",
+   "name": "Pitagora non ha inventato niente: lo sapevano tutti",
+   "category": "interview",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "Pitagora non ha inventato niente. Ha studiato quindici anni in Egitto e ha portato le conoscenze in Magna Grecia. Il teorema lo avevano già egiziani, assiri e babilonesi.",
+   "topics": [
+    "Pitagora non ha inventato niente: lo sapevano tutti",
+    "Pitagora",
+    "teorema",
+    "Egitto",
+    "Magna",
+    "Grecia",
+    "quindici",
+    "anni",
+    "studi",
+    "popoli",
+    "egiziani",
+    "assiri",
+    "babilonesi",
+    "indiani"
+   ],
+   "tags": [
+    "Pitagora",
+    "teorema",
+    "Egitto",
+    "Magna",
+    "Grecia",
+    "quindici",
+    "anni",
+    "studi",
+    "popoli",
+    "egiziani",
+    "assiri",
+    "babilonesi",
+    "indiani"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "28:36",
+   "end": "29:14",
+   "name": "Set uccide Osiride e lo fa a pezzi",
+   "category": "interview",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "Set si arrabbia, prende Osiride e lo vuole uccidere per diventare il capo. Osiride viene spaccato a pezzi e ogni pezzo va in un posto diverso.",
+   "topics": [
+    "Set uccide Osiride e lo fa a pezzi",
+    "Osiride",
+    "Set",
+    "uccidere",
+    "capo",
+    "pezzi",
+    "universo",
+    "fallo",
+    "generare",
+    "figlio",
+    "regno"
+   ],
+   "tags": [
+    "Osiride",
+    "Set",
+    "uccidere",
+    "capo",
+    "pezzi",
+    "universo",
+    "fallo",
+    "generare",
+    "figlio",
+    "regno"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "93:23",
+   "end": "94:02",
+   "name": "L'aquila americana e le tredici frecce",
+   "category": "interview",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "L'aquila americana ha tredici frecce in una zampa e un ramo d'ulivo con tredici foglie nell'altra. Le barre rosse e bianche sono tredici.",
+   "topics": [
+    "L'aquila americana e le tredici frecce",
+    "Aquila",
+    "americana",
+    "esagono",
+    "stelle",
+    "tredici",
+    "frecce",
+    "ramo",
+    "ulivo",
+    "foglie",
+    "barre",
+    "bandiera",
+    "simbolismo"
+   ],
+   "tags": [
+    "Aquila",
+    "americana",
+    "esagono",
+    "stelle",
+    "tredici",
+    "frecce",
+    "ramo",
+    "ulivo",
+    "foglie",
+    "barre",
+    "bandiera",
+    "simbolismo"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "96:11",
+   "end": "96:49",
+   "name": "La piramide a gradoni e l'occhio che tutto vede",
+   "category": "interview",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "Dietro il simbolo c'è una piramide a gradoni con l'occhio in alto: è la rappresentazione della conoscenza sulla popolazione. È l'occhio del massone.",
+   "topics": [
+    "La piramide a gradoni e l'occhio che tutto vede",
+    "piramide",
+    "gradoni",
+    "occhio",
+    "conoscenza",
+    "popolazione",
+    "massone",
+    "libero",
+    "muratore",
+    "simbolo"
+   ],
+   "tags": [
+    "piramide",
+    "gradoni",
+    "occhio",
+    "conoscenza",
+    "popolazione",
+    "massone",
+    "libero",
+    "muratore",
+    "simbolo"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "01:22",
+   "end": "01:31",
+   "name": "'Il faraone Cheope non è mai esistito'",
+   "category": "hook",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "La piramide è chiamata Cheope, ma il faraone Cheope probabilmente non è mai esistito.",
+   "topics": [
+    "'Il faraone Cheope non è mai esistito'",
+    "Kum",
+    "Khufu",
+    "Cheope",
+    "faraone",
+    "mai",
+    "esistito",
+    "protetto"
+   ],
+   "tags": [
+    "Kum",
+    "Khufu",
+    "Cheope",
+    "faraone",
+    "mai",
+    "esistito",
+    "protetto"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "08:16",
+   "end": "08:25",
+   "name": "'Pitagora non ha inventato niente'",
+   "category": "hook",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "Pitagora non ha inventato niente. Si è fatto quindici anni di studi in Egitto.",
+   "topics": [
+    "'Pitagora non ha inventato niente'",
+    "Pitagora",
+    "inventato",
+    "niente",
+    "studi",
+    "Egitto",
+    "Magna",
+    "Grecia"
+   ],
+   "tags": [
+    "Pitagora",
+    "inventato",
+    "niente",
+    "studi",
+    "Egitto",
+    "Magna",
+    "Grecia"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "93:28",
+   "end": "93:42",
+   "name": "'13 frecce in una zampa, ramo d'ulivo nell'altra'",
+   "category": "hook",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "L'aquila americana ha un esagono con tredici stelle, tredici frecce in una zampa e un ramo d'ulivo con tredici foglie nell'altra.",
+   "topics": [
+    "'13 frecce in una zampa, ramo d'ulivo nell'altra'",
+    "aquila",
+    "americana",
+    "tredici",
+    "frecce",
+    "zampa",
+    "ramo",
+    "ulivo",
+    "foglie"
+   ],
+   "tags": [
+    "aquila",
+    "americana",
+    "tredici",
+    "frecce",
+    "zampa",
+    "ramo",
+    "ulivo",
+    "foglie"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "03:52",
+   "end": "04:07",
+   "name": "'Piramidi anche in Italia'",
+   "category": "micro",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "Le piramidi si trovano in America, Giappone, Russia, Australia, Ungheria, Francia e anche in Italia.",
+   "topics": [
+    "'Piramidi anche in Italia'",
+    "piramidi",
+    "Italia",
+    "Francia",
+    "Russia",
+    "Giappone",
+    "America",
+    "ovunque",
+    "mondo",
+    "strutture"
+   ],
+   "tags": [
+    "piramidi",
+    "Italia",
+    "Francia",
+    "Russia",
+    "Giappone",
+    "America",
+    "ovunque",
+    "mondo",
+    "strutture"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "25:29",
+   "end": "25:38",
+   "name": "'Simboli precolombiani uguali alla massoneria'",
+   "category": "micro",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "I precolombiani avevano il simbolo della piramide a mattoni, come la massoneria di oggi, e un occhio in alto.",
+   "topics": [
+    "'Simboli precolombiani uguali alla massoneria'",
+    "precolombiani",
+    "piramide",
+    "mattoni",
+    "massoneria",
+    "simbolo",
+    "occhio"
+   ],
+   "tags": [
+    "precolombiani",
+    "piramide",
+    "mattoni",
+    "massoneria",
+    "simbolo",
+    "occhio"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  },
+  {
+   "start": "113:23",
+   "end": "113:31",
+   "name": "'Non ci sono i buoni e i cattivi'",
+   "category": "micro",
+   "source_title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "source_channel": "Link Yourself",
+   "summary": "Non ci sono i buoni e i cattivi. In questo gioco ci sono i cattivi e i cattivissimi.",
+   "topics": [
+    "'Non ci sono i buoni e i cattivi'",
+    "buoni",
+    "cattivi",
+    "cattivissimi",
+    "gioco",
+    "Deva",
+    "Asura"
+   ],
+   "tags": [
+    "buoni",
+    "cattivi",
+    "cattivissimi",
+    "gioco",
+    "Deva",
+    "Asura"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Pitágora",
+    "Osiride",
+    "Iside",
+    "Horus",
+    "Bernard Lazar"
+   ]
+  }
+ ]
+}

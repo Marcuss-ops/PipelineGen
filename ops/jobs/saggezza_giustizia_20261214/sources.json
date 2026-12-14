@@ -1,0 +1,48 @@
+{
+ "gregori": {
+  "urls": [
+   "https://www.youtube.com/watch?v=ptzpRoQ2LM0",
+   "https://www.youtube.com/watch?v=u2wkb1evW7k",
+   "https://www.youtube.com/watch?v=cpZipf5jgk8",
+   "https://www.youtube.com/watch?v=YKCcSIaCmgU"
+  ],
+  "titles": [
+   "SULLE TRACCE DI MIRELLA GREGORI - Roberta Bruzzone",
+   "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio",
+   "Nuovi Misteri del caso Orlandi - Pulp Podcast #11",
+   "MIRELLA GREGORI: 40 anni di depistaggi - Canale 122"
+  ]
+ },
+ "degennaro": {
+  "urls": ["https://www.youtube.com/watch?v=vDPVKsxdQ-g"],
+  "titles": ["Gianni De Gennaro - I misteri dell'antimafia, parte 1 - Italia Mistero"]
+ },
+ "gratteri": {
+  "urls": ["https://www.youtube.com/watch?v=BtBOXdzsLz8"],
+  "titles": ["Ep.106 Parliamo di mafia col magistrato Gratteri - Muschio Selvaggio"]
+ },
+ "saviano": {
+  "urls": ["https://www.youtube.com/watch?v=-l8IMSZFgDc"],
+  "titles": ["Roberto Saviano passa dal BSMT - Gianluca Gazzoli"]
+ },
+ "mafia": {
+  "urls": ["https://www.youtube.com/watch?v=yPCdiaOyFDI"],
+  "titles": ["Cosa Nostra mi ha ucciso tutta la famiglia: parla il pentito Totuccio Contorno - Archivio Criminale"]
+ },
+ "cecchettin": {
+  "urls": ["https://www.youtube.com/watch?v=G90enTlEHy8"],
+  "titles": ["Il Fienile Podcast Ep. 30 - L'amore per Giulia, oltre Giulia, con Gino Cecchettin"]
+ },
+ "paganelli": {
+  "urls": ["https://www.youtube.com/watch?v=DjTEiQECASA"],
+  "titles": ["L'ultima udienza del processo Paganelli - Fanpage.it"]
+ },
+ "stefani": {
+  "urls": ["https://www.youtube.com/watch?v=Efd9DmtOifc"],
+  "titles": ["Parla la madre di Sofia Stefani - Canale 122"]
+ },
+ "tramontano": {
+  "urls": ["https://www.youtube.com/watch?v=0HFy4Oa5Q_s"],
+  "titles": ["Il femminicidio di Giulia Tramontano e la psicologia di Impagnatiello - Bugalalla Crime"]
+ }
+}

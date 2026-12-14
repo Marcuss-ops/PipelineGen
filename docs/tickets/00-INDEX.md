@@ -53,7 +53,9 @@ Tutti chiusi nel codice il 2026-12-13; restano solo le verifiche su job reali.
 ## Ticket del 2026-12-14
 
 Aperti: sprechi e misure cieche trovate leggendo il codice dopo l'analisi dei
-job del 10–14 dicembre. Nessun fix applicato.
+job del 10–14 dicembre. I fix nel repository sono completati e testati; restano
+le misure post-deploy e la configurazione Prometheus esterna. Dettaglio e
+checklist: [indice della wave](perf-waste-20261214/00-INDEX.md).
 
 - [perf-waste-20261214/00](perf-waste-20261214/00-INDEX.md) — otto ticket:
   il report degli sprechi non vede i render doppi (identità del render mai

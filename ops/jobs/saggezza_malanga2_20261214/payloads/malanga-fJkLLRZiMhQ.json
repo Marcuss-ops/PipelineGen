@@ -1,0 +1,385 @@
+{
+ "url": "https://www.youtube.com/watch?v=fJkLLRZiMhQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261214-malanga2-fJkLLRZiMhQ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:31",
+   "end": "01:58",
+   "name": "Parlare di coscienza è più pericoloso che parlare di alieni",
+   "category": "interview",
+   "source_title": "Le INTERVISTE IMPERDIBILI - Massimo Mazzucco intervista Corrado Malanga - Becciolini Network",
+   "source_channel": "Becciolini Network",
+   "summary": "Malanga dice che quando parlava di alieni aveva 25 hacker al giorno contro. Quando ha iniziato a parlare di coscienza lo hanno lasciato stare, ma il problema era più grave.",
+   "topics": [
+    "Parlare di coscienza è più pericoloso che parlare di alieni",
+    "hacker",
+    "pagina",
+    "distrutta",
+    "adduzioni",
+    "coscienza",
+    "problema",
+    "grave",
+    "lasciare",
+    "perdere",
+    "alieni",
+    "interferenze",
+    "Marsiglia"
+   ],
+   "tags": [
+    "hacker",
+    "pagina",
+    "distrutta",
+    "adduzioni",
+    "coscienza",
+    "problema",
+    "grave",
+    "lasciare",
+    "perdere",
+    "alieni",
+    "interferenze",
+    "Marsiglia"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Cheope",
+    "Chetnupuf",
+    "Platone",
+    "Aristotele"
+   ]
+  },
+  {
+   "start": "03:48",
+   "end": "04:25",
+   "name": "I due shaft della piramide: l'acqua nella camera del re",
+   "category": "interview",
+   "source_title": "Le INTERVISTE IMPERDIBILI - Massimo Mazzucco intervista Corrado Malanga - Becciolini Network",
+   "source_channel": "Becciolini Network",
+   "summary": "Malanga ha notato che i due condotti della Grande Piramide sono alti come la vasca di granito. Se entra acqua, la stanza si riempie fino a quell'altezza.",
+   "topics": [
+    "I due shaft della piramide: l'acqua nella camera del re",
+    "piramide",
+    "Cheope",
+    "shaft",
+    "condotti",
+    "camera",
+    "vasca",
+    "granito",
+    "monolito",
+    "acqua",
+    "livella",
+    "capillarità",
+    "tomba",
+    "faraone",
+    "sezione",
+    "intuizione"
+   ],
+   "tags": [
+    "piramide",
+    "Cheope",
+    "shaft",
+    "condotti",
+    "camera",
+    "vasca",
+    "granito",
+    "monolito",
+    "acqua",
+    "livella",
+    "capillarità",
+    "tomba",
+    "faraone",
+    "sezione",
+    "intuizione"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Cheope",
+    "Chetnupuf",
+    "Platone",
+    "Aristotele"
+   ]
+  },
+  {
+   "start": "07:20",
+   "end": "07:44",
+   "name": "La coscienza si è divisa in due ed è nata la dualità",
+   "category": "interview",
+   "source_title": "Le INTERVISTE IMPERDIBILI - Massimo Mazzucco intervista Corrado Malanga - Becciolini Network",
+   "source_channel": "Becciolini Network",
+   "summary": "La coscienza iniziale dorme e non sa di esistere. Quando si divide in due nasce la dualità: buoni e cattivi, acceso e spento.",
+   "topics": [
+    "La coscienza si è divisa in due ed è nata la dualità",
+    "coscienza",
+    "iniziale",
+    "dormiente",
+    "divisione",
+    "due",
+    "dualità",
+    "buoni",
+    "cattivi",
+    "acceso",
+    "spento",
+    "universo",
+    "creazione",
+    "mito"
+   ],
+   "tags": [
+    "coscienza",
+    "iniziale",
+    "dormiente",
+    "divisione",
+    "due",
+    "dualità",
+    "buoni",
+    "cattivi",
+    "acceso",
+    "spento",
+    "universo",
+    "creazione",
+    "mito"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Cheope",
+    "Chetnupuf",
+    "Platone",
+    "Aristotele"
+   ]
+  },
+  {
+   "start": "08:16",
+   "end": "08:51",
+   "name": "Perché la coscienza ha fatto esperienza della divisione",
+   "category": "interview",
+   "source_title": "Le INTERVISTE IMPERDIBILI - Massimo Mazzucco intervista Corrado Malanga - Becciolini Network",
+   "source_channel": "Becciolini Network",
+   "summary": "La coscienza sa tutto, tranne cosa vuol dire essere in due. Per scoprirlo deve vivere la divisione e poi riconoscersi nel contrario.",
+   "topics": [
+    "Perché la coscienza ha fatto esperienza della divisione",
+    "divisione",
+    "esperienza",
+    "coscienza",
+    "dualità",
+    "identificarsi",
+    "contrario",
+    "studiare",
+    "tutto",
+    "esistenza",
+    "ragione",
+    "mondo"
+   ],
+   "tags": [
+    "divisione",
+    "esperienza",
+    "coscienza",
+    "dualità",
+    "identificarsi",
+    "contrario",
+    "studiare",
+    "tutto",
+    "esistenza",
+    "ragione",
+    "mondo"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Cheope",
+    "Chetnupuf",
+    "Platone",
+    "Aristotele"
+   ]
+  },
+  {
+   "start": "01:29",
+   "end": "01:42",
+   "name": "'Parlare di coscienza è più grave che parlare di alieni'",
+   "category": "hook",
+   "source_title": "Le INTERVISTE IMPERDIBILI - Massimo Mazzucco intervista Corrado Malanga - Becciolini Network",
+   "source_channel": "Becciolini Network",
+   "summary": "Parlare di coscienza è un problema più grave che parlare di alieni.",
+   "topics": [
+    "'Parlare di coscienza è più grave che parlare di alieni'",
+    "coscienza",
+    "alieni",
+    "hacker",
+    "adduzioni",
+    "problema",
+    "grave"
+   ],
+   "tags": [
+    "coscienza",
+    "alieni",
+    "hacker",
+    "adduzioni",
+    "problema",
+    "grave"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Cheope",
+    "Chetnupuf",
+    "Platone",
+    "Aristotele"
+   ]
+  },
+  {
+   "start": "07:20",
+   "end": "07:31",
+   "name": "'La coscienza si è divisa in due: è nata la dualità'",
+   "category": "hook",
+   "source_title": "Le INTERVISTE IMPERDIBILI - Massimo Mazzucco intervista Corrado Malanga - Becciolini Network",
+   "source_channel": "Becciolini Network",
+   "summary": "Quando la coscienza si divide in due nasce la dualità.",
+   "topics": [
+    "'La coscienza si è divisa in due: è nata la dualità'",
+    "coscienza",
+    "divisione",
+    "dualità",
+    "buoni",
+    "cattivi",
+    "acceso",
+    "spento"
+   ],
+   "tags": [
+    "coscienza",
+    "divisione",
+    "dualità",
+    "buoni",
+    "cattivi",
+    "acceso",
+    "spento"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Cheope",
+    "Chetnupuf",
+    "Platone",
+    "Aristotele"
+   ]
+  },
+  {
+   "start": "04:29",
+   "end": "04:38",
+   "name": "'Se entra acqua, la stanza si riempie fino alla vasca'",
+   "category": "micro",
+   "source_title": "Le INTERVISTE IMPERDIBILI - Massimo Mazzucco intervista Corrado Malanga - Becciolini Network",
+   "source_channel": "Becciolini Network",
+   "summary": "Se l'acqua entra da un condotto, la stanza si riempie fino all'altezza della vasca.",
+   "topics": [
+    "'Se entra acqua, la stanza si riempie fino alla vasca'",
+    "acqua",
+    "stanza",
+    "stagna",
+    "vasca",
+    "granito",
+    "altezza",
+    "piramide",
+    "capillarità"
+   ],
+   "tags": [
+    "acqua",
+    "stanza",
+    "stagna",
+    "vasca",
+    "granito",
+    "altezza",
+    "piramide",
+    "capillarità"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Cheope",
+    "Chetnupuf",
+    "Platone",
+    "Aristotele"
+   ]
+  },
+  {
+   "start": "08:47",
+   "end": "08:56",
+   "name": "'La divisione è successa per caso'",
+   "category": "micro",
+   "source_title": "Le INTERVISTE IMPERDIBILI - Massimo Mazzucco intervista Corrado Malanga - Becciolini Network",
+   "source_channel": "Becciolini Network",
+   "summary": "La divisione è successa per caso. Senza, non saremmo qui a parlarne.",
+   "topics": [
+    "'La divisione è successa per caso'",
+    "divisione",
+    "caso",
+    "coscienza",
+    "dualità",
+    "esistenza",
+    "parlare",
+    "qui"
+   ],
+   "tags": [
+    "divisione",
+    "caso",
+    "coscienza",
+    "dualità",
+    "esistenza",
+    "parlare",
+    "qui"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Cheope",
+    "Chetnupuf",
+    "Platone",
+    "Aristotele"
+   ]
+  }
+ ]
+}

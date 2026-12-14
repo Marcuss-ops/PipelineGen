@@ -1,0 +1,511 @@
+{
+ "url": "https://www.youtube.com/watch?v=yPCdiaOyFDI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1OL17zOidQ-2o0WLXfXyEVBn_uGrsKp99",
+  "subfolder_name": "20261214-giustizia-yPCdiaOyFDI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "04:36",
+   "end": "05:13",
+   "name": "Combinato nel 1975 nella famiglia di Santa Maria di Gesù",
+   "category": "interview",
+   "source_title": "COSANOSTRA MI HA UCCISO TUTTA LA FAMIGLIA: PARLA IL PENTITO TOTUCCIO CONTORNO",
+   "source_channel": "Archivio Criminale - Storie vere dal crimine",
+   "summary": "Contorno racconta la sua combinazione nel 1975 nella famiglia di Santa Maria di Gesù. Descrive il rituale con la santina in mano e il dito punto, e dice chi erano i suoi padrini.",
+   "topics": [
+    "Combinato nel 1975 nella famiglia di Santa Maria di Gesù",
+    "Contorno",
+    "combinato",
+    "1975",
+    "famiglia",
+    "Santa",
+    "Maria",
+    "Gesù",
+    "Bontade",
+    "rituale",
+    "santina",
+    "dito",
+    "padrino",
+    "Ciancimino"
+   ],
+   "tags": [
+    "Contorno",
+    "combinato",
+    "1975",
+    "famiglia",
+    "Santa",
+    "Maria",
+    "Gesù",
+    "Bontade",
+    "rituale",
+    "santina",
+    "dito",
+    "padrino",
+    "Ciancimino"
+   ],
+   "speakers": [
+    "Salvatore Contorno",
+    "Pubblico ministero"
+   ],
+   "mentioned_people": [
+    "Salvatore Contorno",
+    "Stefano Bontade",
+    "Michele Greco",
+    "Salvatore Inzerillo",
+    "Giuseppe Panno",
+    "Giovanni Falcone"
+   ]
+  },
+  {
+   "start": "05:16",
+   "end": "05:47",
+   "name": "Il mandamento di Santa Maria di Gesù fino alla stazione centrale",
+   "category": "interview",
+   "source_title": "COSANOSTRA MI HA UCCISO TUTTA LA FAMIGLIA: PARLA IL PENTITO TOTUCCIO CONTORNO",
+   "source_channel": "Archivio Criminale - Storie vere dal crimine",
+   "summary": "Contorno spiega chi comandava la famiglia e quale territorio controllava. Il mandamento arrivava fino alla stazione centrale di Palermo, al confine con la borgata.",
+   "topics": [
+    "Il mandamento di Santa Maria di Gesù fino alla stazione centrale",
+    "mandamento",
+    "Santa",
+    "Maria",
+    "Gesù",
+    "Bontade",
+    "territorio",
+    "stazione",
+    "centrale",
+    "Palermo",
+    "borgata",
+    "confine",
+    "famiglia"
+   ],
+   "tags": [
+    "mandamento",
+    "Santa",
+    "Maria",
+    "Gesù",
+    "Bontade",
+    "territorio",
+    "stazione",
+    "centrale",
+    "Palermo",
+    "borgata",
+    "confine",
+    "famiglia"
+   ],
+   "speakers": [
+    "Salvatore Contorno",
+    "Pubblico ministero"
+   ],
+   "mentioned_people": [
+    "Salvatore Contorno",
+    "Stefano Bontade",
+    "Michele Greco",
+    "Salvatore Inzerillo",
+    "Giuseppe Panno",
+    "Giovanni Falcone"
+   ]
+  },
+  {
+   "start": "14:15",
+   "end": "14:51",
+   "name": "La catena di omicidi: Panno, Bontade, Inzerillo e l'attentato",
+   "category": "interview",
+   "source_title": "COSANOSTRA MI HA UCCISO TUTTA LA FAMIGLIA: PARLA IL PENTITO TOTUCCIO CONTORNO",
+   "source_channel": "Archivio Criminale - Storie vere dal crimine",
+   "summary": "Contorno elenca la catena di omicidi della sua famiglia: prima Giuseppe Panno, poi Bontade, poi Inzerillo. Dopo arriva l'attentato a lui nel 1981 e gli omicidi dei fratelli Federico.",
+   "topics": [
+    "La catena di omicidi: Panno, Bontade, Inzerillo e l'attentato",
+    "omicidi",
+    "Giuseppe",
+    "Panno",
+    "Stefano",
+    "Bontade",
+    "Salvatore",
+    "Inzerillo",
+    "attentato",
+    "via",
+    "Mirogia",
+    "1981",
+    "Federico",
+    "Teresi",
+    "lupara",
+    "bianca"
+   ],
+   "tags": [
+    "omicidi",
+    "Giuseppe",
+    "Panno",
+    "Stefano",
+    "Bontade",
+    "Salvatore",
+    "Inzerillo",
+    "attentato",
+    "via",
+    "Mirogia",
+    "1981",
+    "Federico",
+    "Teresi",
+    "lupara",
+    "bianca"
+   ],
+   "speakers": [
+    "Salvatore Contorno",
+    "Pubblico ministero"
+   ],
+   "mentioned_people": [
+    "Salvatore Contorno",
+    "Stefano Bontade",
+    "Michele Greco",
+    "Salvatore Inzerillo",
+    "Giuseppe Panno",
+    "Giovanni Falcone"
+   ]
+  },
+  {
+   "start": "15:03",
+   "end": "15:41",
+   "name": "'Michele Greco disse: tutta calma' e i quattro non tornarono",
+   "category": "interview",
+   "source_title": "COSANOSTRA MI HA UCCISO TUTTA LA FAMIGLIA: PARLA IL PENTITO TOTUCCIO CONTORNO",
+   "source_channel": "Archivio Criminale - Storie vere dal crimine",
+   "summary": "Quattro uomini vanno a prendere soldi dell'eroina arrivati dall'America. Contorno dice di avere avvertito che era una trappola: Michele Greco risponde 'tutta calma'. I quattro non tornano più.",
+   "topics": [
+    "'Michele Greco disse: tutta calma' e i quattro non tornarono",
+    "Michele",
+    "Greco",
+    "tutta",
+    "calma",
+    "quattro",
+    "uomini",
+    "appuntamento",
+    "soldi",
+    "eroina",
+    "America",
+    "tornati",
+    "lupara",
+    "bianca",
+    "Palermo"
+   ],
+   "tags": [
+    "Michele",
+    "Greco",
+    "tutta",
+    "calma",
+    "quattro",
+    "uomini",
+    "appuntamento",
+    "soldi",
+    "eroina",
+    "America",
+    "tornati",
+    "lupara",
+    "bianca",
+    "Palermo"
+   ],
+   "speakers": [
+    "Salvatore Contorno",
+    "Pubblico ministero"
+   ],
+   "mentioned_people": [
+    "Salvatore Contorno",
+    "Stefano Bontade",
+    "Michele Greco",
+    "Salvatore Inzerillo",
+    "Giuseppe Panno",
+    "Giovanni Falcone"
+   ]
+  },
+  {
+   "start": "15:46",
+   "end": "16:15",
+   "name": "Ero uomo di fiducia di Bontade: parlavamo solo con lui",
+   "category": "interview",
+   "source_title": "COSANOSTRA MI HA UCCISO TUTTA LA FAMIGLIA: PARLA IL PENTITO TOTUCCIO CONTORNO",
+   "source_channel": "Archivio Criminale - Storie vere dal crimine",
+   "summary": "Contorno dice di essere stato uomo di fiducia di Stefano Bontade. Erano una decina di persone che parlavano solo con il capo, mai con il sottocapo o con altri.",
+   "topics": [
+    "Ero uomo di fiducia di Bontade: parlavamo solo con lui",
+    "Contorno",
+    "uomo",
+    "fiducia",
+    "Bontade",
+    "decina",
+    "persone",
+    "dipendenza",
+    "capo",
+    "sottocapo",
+    "regole",
+    "riservatezza"
+   ],
+   "tags": [
+    "Contorno",
+    "uomo",
+    "fiducia",
+    "Bontade",
+    "decina",
+    "persone",
+    "dipendenza",
+    "capo",
+    "sottocapo",
+    "regole",
+    "riservatezza"
+   ],
+   "speakers": [
+    "Salvatore Contorno",
+    "Pubblico ministero"
+   ],
+   "mentioned_people": [
+    "Salvatore Contorno",
+    "Stefano Bontade",
+    "Michele Greco",
+    "Salvatore Inzerillo",
+    "Giuseppe Panno",
+    "Giovanni Falcone"
+   ]
+  },
+  {
+   "start": "25:28",
+   "end": "26:00",
+   "name": "Collaboro dal 1984: allora non esisteva nessun programma di protezione",
+   "category": "interview",
+   "source_title": "COSANOSTRA MI HA UCCISO TUTTA LA FAMIGLIA: PARLA IL PENTITO TOTUCCIO CONTORNO",
+   "source_channel": "Archivio Criminale - Storie vere dal crimine",
+   "summary": "Contorno dice che collabora dal 1984 e che allora non esisteva un programma di protezione. È entrato nel programma solo nel 1992, e per anni ha taciuto cose perché non si fidava.",
+   "topics": [
+    "Collaboro dal 1984: allora non esisteva nessun programma di protezione",
+    "Contorno",
+    "collaborazione",
+    "1984",
+    "programma",
+    "protezione",
+    "1992",
+    "fame",
+    "nessuna",
+    "tutela",
+    "fiducia",
+    "cose",
+    "dette"
+   ],
+   "tags": [
+    "Contorno",
+    "collaborazione",
+    "1984",
+    "programma",
+    "protezione",
+    "1992",
+    "fame",
+    "nessuna",
+    "tutela",
+    "fiducia",
+    "cose",
+    "dette"
+   ],
+   "speakers": [
+    "Salvatore Contorno",
+    "Pubblico ministero"
+   ],
+   "mentioned_people": [
+    "Salvatore Contorno",
+    "Stefano Bontade",
+    "Michele Greco",
+    "Salvatore Inzerillo",
+    "Giuseppe Panno",
+    "Giovanni Falcone"
+   ]
+  },
+  {
+   "start": "14:30",
+   "end": "14:44",
+   "name": "'Il secondo omicidio è stato Stefano Bontade'",
+   "category": "hook",
+   "source_title": "COSANOSTRA MI HA UCCISO TUTTA LA FAMIGLIA: PARLA IL PENTITO TOTUCCIO CONTORNO",
+   "source_channel": "Archivio Criminale - Storie vere dal crimine",
+   "summary": "L'elenco dei morti della famiglia, con Bontade al secondo posto.",
+   "topics": [
+    "'Il secondo omicidio è stato Stefano Bontade'",
+    "secondo",
+    "omicidio",
+    "Stefano",
+    "Bontade",
+    "Inzerillo",
+    "elenco",
+    "morti",
+    "famiglia",
+    "mafia",
+    "Palermo"
+   ],
+   "tags": [
+    "secondo",
+    "omicidio",
+    "Stefano",
+    "Bontade",
+    "Inzerillo",
+    "elenco",
+    "morti",
+    "famiglia",
+    "mafia",
+    "Palermo"
+   ],
+   "speakers": [
+    "Salvatore Contorno",
+    "Pubblico ministero"
+   ],
+   "mentioned_people": [
+    "Salvatore Contorno",
+    "Stefano Bontade",
+    "Michele Greco",
+    "Salvatore Inzerillo",
+    "Giuseppe Panno",
+    "Giovanni Falcone"
+   ]
+  },
+  {
+   "start": "25:33",
+   "end": "25:48",
+   "name": "'Io morivo di fame quando ho iniziato a collaborare'",
+   "category": "hook",
+   "source_title": "COSANOSTRA MI HA UCCISO TUTTA LA FAMIGLIA: PARLA IL PENTITO TOTUCCIO CONTORNO",
+   "source_channel": "Archivio Criminale - Storie vere dal crimine",
+   "summary": "Nel 1984 non c'era nessuna protezione: Contorno dice che moriva di fame.",
+   "topics": [
+    "'Io morivo di fame quando ho iniziato a collaborare'",
+    "Contorno",
+    "morivo",
+    "fame",
+    "collaborazione",
+    "1984",
+    "programma",
+    "protezione",
+    "assente",
+    "pentito"
+   ],
+   "tags": [
+    "Contorno",
+    "morivo",
+    "fame",
+    "collaborazione",
+    "1984",
+    "programma",
+    "protezione",
+    "assente",
+    "pentito"
+   ],
+   "speakers": [
+    "Salvatore Contorno",
+    "Pubblico ministero"
+   ],
+   "mentioned_people": [
+    "Salvatore Contorno",
+    "Stefano Bontade",
+    "Michele Greco",
+    "Salvatore Inzerillo",
+    "Giuseppe Panno",
+    "Giovanni Falcone"
+   ]
+  },
+  {
+   "start": "15:05",
+   "end": "15:18",
+   "name": "'Michele Greco ci ha detto: tutta calma, per noi non c'è problema'",
+   "category": "micro",
+   "source_title": "COSANOSTRA MI HA UCCISO TUTTA LA FAMIGLIA: PARLA IL PENTITO TOTUCCIO CONTORNO",
+   "source_channel": "Archivio Criminale - Storie vere dal crimine",
+   "summary": "Michele Greco rassicura: 'tutta calma, per noi non c'è problema'.",
+   "topics": [
+    "'Michele Greco ci ha detto: tutta calma, per noi non c'è problema'",
+    "Michele",
+    "Greco",
+    "tutta",
+    "calma",
+    "nessun",
+    "problema",
+    "avvertimento",
+    "Contorno",
+    "appuntamento",
+    "soldi"
+   ],
+   "tags": [
+    "Michele",
+    "Greco",
+    "tutta",
+    "calma",
+    "nessun",
+    "problema",
+    "avvertimento",
+    "Contorno",
+    "appuntamento",
+    "soldi"
+   ],
+   "speakers": [
+    "Salvatore Contorno",
+    "Pubblico ministero"
+   ],
+   "mentioned_people": [
+    "Salvatore Contorno",
+    "Stefano Bontade",
+    "Michele Greco",
+    "Salvatore Inzerillo",
+    "Giuseppe Panno",
+    "Giovanni Falcone"
+   ]
+  },
+  {
+   "start": "04:48",
+   "end": "05:00",
+   "name": "Il rituale: la santina in mano e il dito punto",
+   "category": "micro",
+   "source_title": "COSANOSTRA MI HA UCCISO TUTTA LA FAMIGLIA: PARLA IL PENTITO TOTUCCIO CONTORNO",
+   "source_channel": "Archivio Criminale - Storie vere dal crimine",
+   "summary": "Il rituale della combinazione: la santina in mano e il dito punto.",
+   "topics": [
+    "Il rituale: la santina in mano e il dito punto",
+    "rituale",
+    "combinazione",
+    "santina",
+    "mano",
+    "dito",
+    "punto",
+    "sangue",
+    "regola",
+    "Cosa",
+    "Nostra"
+   ],
+   "tags": [
+    "rituale",
+    "combinazione",
+    "santina",
+    "mano",
+    "dito",
+    "punto",
+    "sangue",
+    "regola",
+    "Cosa",
+    "Nostra"
+   ],
+   "speakers": [
+    "Salvatore Contorno",
+    "Pubblico ministero"
+   ],
+   "mentioned_people": [
+    "Salvatore Contorno",
+    "Stefano Bontade",
+    "Michele Greco",
+    "Salvatore Inzerillo",
+    "Giuseppe Panno",
+    "Giovanni Falcone"
+   ]
+  }
+ ]
+}

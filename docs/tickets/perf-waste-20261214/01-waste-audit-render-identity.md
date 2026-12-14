@@ -192,11 +192,11 @@ clip viene reso due volte.
 
 ## Criterio di chiusura
 
-- [ ] `source_sha256` non vuoto su ogni riga `render` nuova.
-- [ ] `cache_hit=1` sulle righe servite dalla cache.
-- [ ] `identita < n` in un job che rende lo stesso clip due volte.
-- [ ] `DuplicateRenders()` diverso da 0 nel report di quel job.
-- [ ] Test aggiunti e verdi con `go test`.
+- [x] `source_sha256` non vuoto su ogni riga `render` nuova (test dell'operazione misurata).
+- [x] `cache_hit=1` sulle righe servite dalla cache (test del ramo cache hit).
+- [x] Due render identici condividono la chiave di identità; il report calcola i duplicati (test `waste_test.go`).
+- [x] Test aggiunti e verdi con `go test`.
+- [ ] Misura su job reale con render duplicato: richiede due run GPU dopo il deploy.
 
 ## Rischi
 

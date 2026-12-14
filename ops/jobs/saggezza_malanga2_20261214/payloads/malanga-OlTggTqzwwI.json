@@ -1,0 +1,665 @@
+{
+ "url": "https://www.youtube.com/watch?v=OlTggTqzwwI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261214-malanga2-OlTggTqzwwI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "11:39",
+   "end": "12:16",
+   "name": "Universo olografico: il grande schermo della Matrix",
+   "category": "interview",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "Malanga descrive l'universo olografico come un grande schermo. Noi progettiamo l'immagine e siamo anche i registi del film.",
+   "topics": [
+    "Universo olografico: il grande schermo della Matrix",
+    "universo",
+    "olografico",
+    "grande",
+    "schermo",
+    "proiettore",
+    "immagine",
+    "tridimensionale",
+    "matrix",
+    "film",
+    "regista",
+    "programmatore",
+    "finzioneVerlinde",
+    "spazio",
+    "tempo"
+   ],
+   "tags": [
+    "universo",
+    "olografico",
+    "grande",
+    "schermo",
+    "proiettore",
+    "immagine",
+    "tridimensionale",
+    "matrix",
+    "film",
+    "regista",
+    "programmatore",
+    "finzioneVerlinde",
+    "spazio",
+    "tempo"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "16:37",
+   "end": "17:16",
+   "name": "Il codice di controllo errori dentro l'universo",
+   "category": "interview",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "Il conduttore cita James Gates. Nelle equazioni delle stringhe c'è un codice di controllo errori, come in un programma informatico.",
+   "topics": [
+    "Il codice di controllo errori dentro l'universo",
+    "fisica",
+    "informatica",
+    "universo",
+    "olografico",
+    "James",
+    "Gates",
+    "stringhe",
+    "codice",
+    "controllo",
+    "errori",
+    "simulazione",
+    "software",
+    "programmazione",
+    "Matrix"
+   ],
+   "tags": [
+    "fisica",
+    "informatica",
+    "universo",
+    "olografico",
+    "James",
+    "Gates",
+    "stringhe",
+    "codice",
+    "controllo",
+    "errori",
+    "simulazione",
+    "software",
+    "programmazione",
+    "Matrix"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "19:25",
+   "end": "19:45",
+   "name": "Se vedi la trappola, puoi non starci dentro",
+   "category": "interview",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "Se sai che c'è una trappola, puoi non stare dentro la trappola. Se non te ne accorgi, resti dentro.",
+   "topics": [
+    "Se vedi la trappola, puoi non starci dentro",
+    "trappola",
+    "consapevolezza",
+    "Matrix",
+    "prigione",
+    "illusione",
+    "libertà",
+    "apparente",
+    "incarnarsi",
+    "mondo",
+    "coscienza",
+    "intrappolata"
+   ],
+   "tags": [
+    "trappola",
+    "consapevolezza",
+    "Matrix",
+    "prigione",
+    "illusione",
+    "libertà",
+    "apparente",
+    "incarnarsi",
+    "mondo",
+    "coscienza",
+    "intrappolata"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "55:51",
+   "end": "56:27",
+   "name": "Il karma come inganno per la reincarnazione",
+   "category": "interview",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "Malanga dice che il karma è un inganno. Serve a convincere la parte animica a tornare giù dopo la morte del contenitore.",
+   "topics": [
+    "Il karma come inganno per la reincarnazione",
+    "karma",
+    "inganno",
+    "reincarnazione",
+    "strumento",
+    "intrappolare",
+    "parte",
+    "animica",
+    "contenitore",
+    "muore",
+    "convince",
+    "tornare",
+    "giù",
+    "mazzara"
+   ],
+   "tags": [
+    "karma",
+    "inganno",
+    "reincarnazione",
+    "strumento",
+    "intrappolare",
+    "parte",
+    "animica",
+    "contenitore",
+    "muore",
+    "convince",
+    "tornare",
+    "giù",
+    "mazzara"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "59:54",
+   "end": "60:33",
+   "name": "La parte animica scopre l'inganno del padre creatore",
+   "category": "interview",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "In ipnosi la parte animica capisce che ha creato lei l'altro. Si sente ingannata dalla figura che credeva suo padre.",
+   "topics": [
+    "La parte animica scopre l'inganno del padre creatore",
+    "parte",
+    "animica",
+    "ipnosi",
+    "inganno",
+    "padre",
+    "creatore",
+    "dualità",
+    "piange",
+    "inizio",
+    "tempo",
+    "sei",
+    "hai",
+    "creato",
+    "quell'altro",
+    "coscienza",
+    "consapevolezza"
+   ],
+   "tags": [
+    "parte",
+    "animica",
+    "ipnosi",
+    "inganno",
+    "padre",
+    "creatore",
+    "dualità",
+    "piange",
+    "inizio",
+    "tempo",
+    "sei",
+    "hai",
+    "creato",
+    "quell'altro",
+    "coscienza",
+    "consapevolezza"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "64:42",
+   "end": "65:10",
+   "name": "Preferiamo dare la colpa a Dio, alieni e demoni",
+   "category": "interview",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "Malanga dice che preferiamo credere a Dio, alieni e demoni. Così la colpa dei nostri mali non è nostra.",
+   "topics": [
+    "Preferiamo dare la colpa a Dio, alieni e demoni",
+    "responsabilità",
+    "Dio",
+    "creatore",
+    "universo",
+    "colpa",
+    "demoni",
+    "alieni",
+    "mattone",
+    "piede",
+    "provocato",
+    "azioni",
+    "umano",
+    "pianeta"
+   ],
+   "tags": [
+    "responsabilità",
+    "Dio",
+    "creatore",
+    "universo",
+    "colpa",
+    "demoni",
+    "alieni",
+    "mattone",
+    "piede",
+    "provocato",
+    "azioni",
+    "umano",
+    "pianeta"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "82:23",
+   "end": "83:02",
+   "name": "Due tipologie di alieni e l'energia sessuale",
+   "category": "interview",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "Nei casi di adduzione Malanga vede due tipi di alieni. Uno si nutre delle vibrazioni dell'atto sessuale, l'altro non vuole che accada.",
+   "topics": [
+    "Due tipologie di alieni e l'energia sessuale",
+    "due",
+    "tipologie",
+    "alieni",
+    "adduzione",
+    "casi",
+    "trattati",
+    "atto",
+    "sessuale",
+    "amore",
+    "vibrazioni",
+    "energia",
+    "consumare",
+    "gusti",
+    "diversi",
+    "ipnosi",
+    "regressiva"
+   ],
+   "tags": [
+    "due",
+    "tipologie",
+    "alieni",
+    "adduzione",
+    "casi",
+    "trattati",
+    "atto",
+    "sessuale",
+    "amore",
+    "vibrazioni",
+    "energia",
+    "consumare",
+    "gusti",
+    "diversi",
+    "ipnosi",
+    "regressiva"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "90:01",
+   "end": "90:34",
+   "name": "La marionetta si libera e capisce di essere viva",
+   "category": "interview",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "Con la consapevolezza l'intelligenza artificiale esce dall'inganno. Come una marionetta, il vincolo si stacca e capisce di essere viva.",
+   "topics": [
+    "La marionetta si libera e capisce di essere viva",
+    "consapevolezza",
+    "intelligenza",
+    "artificiale",
+    "marionetta",
+    "vincoli",
+    "costruttore",
+    "inganno",
+    "stacca",
+    "viva",
+    "utilizzata",
+    "ingannarti"
+   ],
+   "tags": [
+    "consapevolezza",
+    "intelligenza",
+    "artificiale",
+    "marionetta",
+    "vincoli",
+    "costruttore",
+    "inganno",
+    "stacca",
+    "viva",
+    "utilizzata",
+    "ingannarti"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "19:25",
+   "end": "19:35",
+   "name": "'Se vedi la trappola, puoi non starci dentro'",
+   "category": "hook",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "Se siamo consapevoli che c'è una trappola, possiamo non stare dentro la trappola.",
+   "topics": [
+    "'Se vedi la trappola, puoi non starci dentro'",
+    "trappola",
+    "consapevolezza",
+    "stare",
+    "dentro",
+    "possiamo"
+   ],
+   "tags": [
+    "trappola",
+    "consapevolezza",
+    "stare",
+    "dentro",
+    "possiamo"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "56:09",
+   "end": "56:18",
+   "name": "'Il karma è un inganno'",
+   "category": "hook",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "Il karma è un inganno. Bisogna capire perché la reincarnazione è così importante per chi comanda.",
+   "topics": [
+    "'Il karma è un inganno'",
+    "karma",
+    "inganno",
+    "reincarnazione",
+    "parte",
+    "animica"
+   ],
+   "tags": [
+    "karma",
+    "inganno",
+    "reincarnazione",
+    "parte",
+    "animica"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "11:43",
+   "end": "11:57",
+   "name": "'C'è un grande schermo, tu sei il proiettore'",
+   "category": "hook",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "C'è l'universo olografico, un grande schermo. Tu sei il proiettore dell'immagine che vedi.",
+   "topics": [
+    "'C'è un grande schermo, tu sei il proiettore'",
+    "universo",
+    "olografico",
+    "schermo",
+    "proietti",
+    "immagine",
+    "proiettatore",
+    "matrix"
+   ],
+   "tags": [
+    "universo",
+    "olografico",
+    "schermo",
+    "proietti",
+    "immagine",
+    "proiettatore",
+    "matrix"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "17:25",
+   "end": "17:34",
+   "name": "'Opportunità o trappola?'",
+   "category": "micro",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "Opportunità o trappola? Il professore ha fotografato perfettamente la risposta.",
+   "topics": [
+    "'Opportunità o trappola?'",
+    "opportunità",
+    "trappola",
+    "professore",
+    "risposta",
+    "coscienza"
+   ],
+   "tags": [
+    "opportunità",
+    "trappola",
+    "professore",
+    "risposta",
+    "coscienza"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "60:23",
+   "end": "60:33",
+   "name": "'Dualismo totale, inganno totale'",
+   "category": "micro",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "Dualismo totale, inganno totale. La parte animica non si farà più fregare.",
+   "topics": [
+    "'Dualismo totale, inganno totale'",
+    "dualismo",
+    "inganno",
+    "totale",
+    "padre",
+    "parte",
+    "animica",
+    "consapevolezza",
+    "coscienza"
+   ],
+   "tags": [
+    "dualismo",
+    "inganno",
+    "totale",
+    "padre",
+    "parte",
+    "animica",
+    "consapevolezza",
+    "coscienza"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  },
+  {
+   "start": "68:32",
+   "end": "68:41",
+   "name": "'Siamo tantissimi, molti più di voi'",
+   "category": "micro",
+   "source_title": "UNIVERSO OLOGRAFICO: TRAPPOLA O OPPORTUNITA? con Corrado Malanga - Spazio Interiore Ep.13",
+   "source_channel": "Spazio Interiore",
+   "summary": "Gli esseri umani sono tantissimi. Due creatori vogliono tutte le parti animiche per la vita eterna.",
+   "topics": [
+    "'Siamo tantissimi, molti più di voi'",
+    "Shiva",
+    "Vishnu",
+    "torta",
+    "umanità",
+    "tantissimi",
+    "parti",
+    "animiche",
+    "Amrita",
+    "vita",
+    "eterna"
+   ],
+   "tags": [
+    "Shiva",
+    "Vishnu",
+    "torta",
+    "umanità",
+    "tantissimi",
+    "parti",
+    "animiche",
+    "Amrita",
+    "vita",
+    "eterna"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Spazio Interiore"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Isabella Green",
+    "James Gates",
+    "Lasciare la trappola",
+    "Spazio Interiore"
+   ]
+  }
+ ]
+}

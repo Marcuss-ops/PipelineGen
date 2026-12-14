@@ -1,0 +1,51 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Bc-5sEgWdZM",
+ "title": "Violenza giovanile, l'analisi del prof. Crepet - La7 Attualità",
+ "channel": "La7 Attualità",
+ "subject": "Paolo Crepet",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:20",
+   "end": "01:00",
+   "topic": "Violenza giovanile: l'analisi di Crepet, parte 1",
+   "vector_description": "violenza giovanile Crepet analisi ragazzi maggiore età minorenni intervista La7",
+   "summary": "Prima parte dell'analisi di Crepet sulla violenza giovanile: il video non ha sottotitoli, quindi le finestre coprono l'intervista e i confini non seguono le frasi."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:00",
+   "end": "01:40",
+   "topic": "Violenza giovanile: l'analisi di Crepet, parte 2",
+   "vector_description": "violenza giovanile Crepet analisi ragazzi maggiore età minorenni intervista La7",
+   "summary": "Seconda parte dell'analisi di Crepet sulla violenza giovanile. Finestra a tempo, non allineata alle frasi."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:40",
+   "end": "02:20",
+   "topic": "Violenza giovanile: l'analisi di Crepet, parte 3",
+   "vector_description": "violenza giovanile Crepet analisi ragazzi maggiore età minorenni intervista La7",
+   "summary": "Terza parte dell'analisi di Crepet. Finestra a tempo, non allineata alle frasi."
+  },
+  {
+   "clip_id": 4,
+   "start": "02:20",
+   "end": "03:00",
+   "topic": "Violenza giovanile: l'analisi di Crepet, parte 4",
+   "vector_description": "violenza giovanile Crepet analisi ragazzi maggiore età minorenni intervista La7",
+   "summary": "Quarta parte dell'analisi di Crepet. Finestra a tempo, non allineata alle frasi."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:20",
+   "end": "00:33",
+   "topic": "L'analisi di Crepet in apertura",
+   "vector_description": "Crepet violenza giovanile apertura intervista La7",
+   "summary": "Apertura dell'intervista di Crepet. Finestra a tempo, non allineata alle frasi."
+  }
+ ],
+ "micro_clips": []
+}

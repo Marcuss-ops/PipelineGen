@@ -1,0 +1,27 @@
+{
+ "malanga": {
+  "urls": [
+   "https://www.youtube.com/watch?v=hCseWofk_Uo",
+   "https://www.youtube.com/watch?v=p6rI-kD9Ozo",
+   "https://www.youtube.com/watch?v=8CC3P4l1Huw",
+   "https://www.youtube.com/watch?v=92wcHUYU22s",
+   "https://www.youtube.com/watch?v=SnmA2n8xkVQ"
+  ],
+  "titles": [
+   "Corrado Malanga - Antichi Dèi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+   "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Ciriè (TO) 12/09/2020"
+  ],
+  "channels": [
+   "Link Yourself",
+   "Universo Sogni",
+   "Evoluchannel Davide Cristallo",
+   "lamberto artigiani",
+   "PIANETAVERDE"
+  ],
+  "subscribers": "n.d. (yt-dlp channel_followers NA al probe; limite 25k rimosso su richiesta)",
+  "text_source": "sottotitoli IT originali completi via /api/clips/transcript (provider yt-dlp, source_language it, is_original true) — nessun ASR necessario"
+ }
+}

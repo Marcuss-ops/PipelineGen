@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Efd9DmtOifc",
+ "title": "Parla la madre di Sofia Stefani - Canale 122",
+ "channel": "Canale 122 - Fatti di Nera",
+ "subject": "Sofia Stefani",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:56",
+   "end": "02:31",
+   "topic": "Gualandi chiede perdono ai genitori di Sofia",
+   "vector_description": "Gualandi perdono genitori Sofia Stefani esame imputato udienza luglio 2025 non intenzionale dolore",
+   "summary": "Gualandi dichiara in aula di chiedere perdono ai genitori di Sofia e alle persone che le volevano bene. Dice che sperava emergesse che il fatto non era intenzionale, per non fare altro dolore."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:31",
+   "end": "03:11",
+   "topic": "Il provvedimento disciplinare e la relazione nata nel 2023",
+   "vector_description": "provvedimento disciplinare rapporto fiducia relazione sessuale 2023 Sofia Stefani Gualandi comandante polizia locale Anzola omicidio volontario aggravato",
+   "summary": "Gualandi spiega come è iniziato il rapporto con Sofia: prima consigli e fiducia, poi un provvedimento disciplinare e una relazione sessuale all'inizio del 2023. È accusato di omicidio volontario aggravato dal legame affettivo."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:50",
+   "end": "03:20",
+   "topic": "'Ho sentito deporre un uomo che ripete le sue bugie'",
+   "vector_description": "Sofia Stefani madre responsabilità enorme Gualandi deporre bugie menzogne dichiarazioni atti processo",
+   "summary": "La madre di Sofia sposta il discorso dal perdono alla responsabilità. Dice che Gualandi ha una responsabilità enorme e che in aula ha solo ripetuto le sue menzogne."
+  },
+  {
+   "clip_id": 4,
+   "start": "08:06",
+   "end": "08:45",
+   "topic": "Ricostruire la dinamica in pochi attimi",
+   "vector_description": "dinamica omicidio ricostruzione pochi attimi giudice riscontri indiretti omicidio Vannini difesa colposo accusa volontario",
+   "summary": "Gli ospiti spiegano la difficoltà del processo: ricostruire pochi attimi in cui c'erano solo la vittima e l'imputato. Come nel caso Vannini servono riscontri indiretti, tra omicidio colposo e volontario."
+  },
+  {
+   "clip_id": 5,
+   "start": "32:52",
+   "end": "33:19",
+   "topic": "Il contratto di sottomissione: padrone e schiava",
+   "vector_description": "contratto sottomissione sessuale 18 maggio 2023 Gualandi padrone Sofia schiava processo atti relazione",
+   "summary": "In aula è emerso un contratto firmato nel maggio 2023: Gualandi si definiva padrone e attribuiva a Sofia il ruolo di schiava."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:56",
+   "end": "02:10",
+   "topic": "'Per prima cosa chiedo perdono ai genitori di Sofia'",
+   "vector_description": "perdono genitori Sofia Stefani Gualandi prima cosa dichiarazione aula",
+   "summary": "La dichiarazione di Gualandi in aula: 'per prima cosa chiedo perdono ai genitori'."
+  },
+  {
+   "hook_id": 2,
+   "start": "32:57",
+   "end": "33:10",
+   "topic": "Il contratto dove lui era il padrone e lei la schiava",
+   "vector_description": "contratto padrone schiava sottomissione sessuale processo Sofia Stefani Gualandi",
+   "summary": "Un contratto firmato dai due: lui padrone, lei schiava."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:10",
+   "end": "02:23",
+   "topic": "'Non mi aspetto perdono'",
+   "vector_description": "Gualandi non aspetto perdono consapevolezza dolore provocato dichiarazione aula",
+   "summary": "Gualandi dice di non potere avere consapevolezza del dolore provocato e di non aspettarsi perdono."
+  },
+  {
+   "micro_id": 2,
+   "start": "31:35",
+   "end": "31:46",
+   "topic": "Solare, ma con attacchi di panico",
+   "vector_description": "Sofia Stefani ragazza solare attacchi panico ambiente militare soffocante ristretto lavoro",
+   "summary": "Sofia era solare, ma soffriva di attacchi di panico: l'ambiente di lavoro era ristretto e soffocante."
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=u2wkb1evW7k",
+ "title": "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio Podcast",
+ "channel": "Muschio Selvaggio",
+ "subject": "Emanuela Orlandi",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "11:22",
+   "end": "12:01",
+   "topic": "Chi era Renatino De Pedis, capo della Banda della Magliana",
+   "vector_description": "Renatino De Pedis banda della Magliana capo morto incensurato rapporti Vaticano politica morto ammazzato Roma",
+   "summary": "Pietro Orlandi spiega chi era Renato De Pedis: il personaggio più in vista della Banda della Magliana, morto senza precedenti penali. Dice che aveva rapporti forti con il Vaticano e con la politica."
+  },
+  {
+   "clip_id": 2,
+   "start": "12:01",
+   "end": "12:41",
+   "topic": "De Pedis sepolto a Sant'Apollinare, accanto alla scuola di Emanuela",
+   "vector_description": "De Pedis sepolto basilica Sant'Apollinare complesso scuola musica Emanuela Orlandi rettore indagato concorso sequestro",
+   "summary": "De Pedis è sepolto nella basilica di Sant'Apollinare, nello stesso complesso della scuola di musica di Emanuela. Il rettore della basilica era stato indagato per concorso in sequestro."
+  },
+  {
+   "clip_id": 3,
+   "start": "16:04",
+   "end": "16:40",
+   "topic": "Personalità in Vaticano ancora in vita sanno cosa è successo",
+   "vector_description": "personalità Vaticano in vita conoscenza scomparsa Emanuela Orlandi apertura tomba Capaldo messaggio promessa",
+   "summary": "Pietro Orlandi racconta la frase del sostituto procuratore Capaldo: in Vaticano ci sono personalità ancora in vita che sanno. Lui stesso disse che fu un messaggio per loro."
+  },
+  {
+   "clip_id": 4,
+   "start": "16:43",
+   "end": "17:21",
+   "topic": "Pignatone prende l'inchiesta e porta tutto all'archiviazione",
+   "vector_description": "Pignatone procuratore Roma inchiesta Orlandi archiviazione tomba De Pedis indagini trasferite Capaldo Rizzi",
+   "summary": "Il nuovo capo della procura di Roma, Pignatone, prende l'inchiesta e pubblicamente si distanzia da Capaldo. Poi chiede e ottiene l'archiviazione del caso."
+  },
+  {
+   "clip_id": 5,
+   "start": "17:21",
+   "end": "17:59",
+   "topic": "L'intercettazione: 'ci penserà lui a far tacere Orlandi'",
+   "vector_description": "intercettazione moglie De Pedis monsignor Vergari procuratore nostro far tacere Orlandi avvocati archiviazione",
+   "summary": "Pietro Orlandi legge l'intercettazione tra la moglie di De Pedis e monsignor Vergari: 'stia tranquillo, è arrivato il procuratore nostro, ci penserà lui a far tacere Orlandi'."
+  },
+  {
+   "clip_id": 6,
+   "start": "39:14",
+   "end": "39:52",
+   "topic": "La teste Minardi, ex amante di De Pedis, sparisce dopo la deposizione",
+   "vector_description": "Sabrina Minardi teste ex amante De Pedis deposizione 22 giugno 2008 dichiarazioni uscite procure paura scomparsa depistaggio",
+   "summary": "La teste Minardi, ex amante di De Pedis, inizia a parlare e poi si spaventa e sparisce. Pietro Orlandi dice che qualcuno fece uscire dalla procura tutte le sue dichiarazioni."
+  },
+  {
+   "clip_id": 7,
+   "start": "40:15",
+   "end": "40:40",
+   "topic": "De Pedis le fa portare una ragazza vicino al Gianicolo",
+   "vector_description": "Minardi De Pedis Gianicolo macchina prelato benzinaio Vaticano racconto ragazza portata strada curve",
+   "summary": "Minardi racconta di essere andata con De Pedis vicino al Gianicolo. Arriva un'altra macchina e De Pedis dice di portare una ragazza in un punto preciso, oltre una strada piena di curve."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "17:18",
+   "end": "17:33",
+   "topic": "'Stia tranquillo monsignore, è arrivato il procuratore nostro'",
+   "vector_description": "intercettazione monsignore procuratore nostro far tacere Orlandi frase",
+   "summary": "La frase dell'intercettazione che Pietro Orlandi considera la prova del depistaggio."
+  },
+  {
+   "hook_id": 2,
+   "start": "12:06",
+   "end": "12:21",
+   "topic": "La basilica è nello stesso complesso della scuola di Emanuela",
+   "vector_description": "basilica Sant'Apollinare complesso scuola musica Emanuela coincidenza sepoltura",
+   "summary": "De Pedis è sepolto nello stesso complesso dove Emanuela studiava musica."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "11:35",
+   "end": "11:48",
+   "topic": "Morto incensurato, il capo della Magliana",
+   "vector_description": "De Pedis morto incensurato capo Magliana schedato nessun precedente",
+   "summary": "De Pedis era il capo della Banda della Magliana ed è morto incensurato."
+  },
+  {
+   "micro_id": 2,
+   "start": "16:30",
+   "end": "16:43",
+   "topic": "Pignatone prende le distanze da Capaldo",
+   "vector_description": "Pignatone dichiarazioni Capaldo non appartengono uffici procura Roma distanza inchiesta Orlandi",
+   "summary": "Pignatone dice che le dichiarazioni di Capaldo non appartengono a quegli uffici: prende le distanze in pubblico."
+  }
+ ]
+}

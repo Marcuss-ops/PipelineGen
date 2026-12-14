@@ -1,0 +1,88 @@
+{
+ "group": "malanga",
+ "video_url": "https://www.youtube.com/watch?v=FC_WZAGpPyE",
+ "title": "Corrado Malanga Messaggio di fine anno 2025 - Corrado Malanga Experience",
+ "channel": "Corrado Malanga Experience",
+ "celebrity": "Corrado Malanga",
+ "speakers": ["Corrado Malanga"],
+ "mentioned_people": ["Corrado Malanga", "Filippo Biondi", "Giorgia Meloni", "Cheope", "Gesù", "Erode"],
+ "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:37",
+   "end": "01:05",
+   "topic": "Parlano di me solo quelli che dicono male",
+   "vector_description": "critici detrattori commenti negativi canale virtuale ospiti d'onore fine anno ricordo sostenitori silenzio",
+   "summary": "Malanga nota che a parlare di lui sono solo i critici. Chi lo apprezza, di solito, non ne parla."
+  },
+  {
+   "clip_id": 2,
+   "start": "05:19",
+   "end": "05:50",
+   "topic": "Le piramidi e i blocchi da 70 tonnellate",
+   "vector_description": "piramidi Egizi antichi blocchi granito 70 tonnellate cantiere venti anni calcoli operai notte costruzione",
+   "summary": "Malanga prende in giro la spiegazione classica: blocchi da 70 tonnellate posati ogni minuto per venti anni, senza dormire."
+  },
+  {
+   "clip_id": 3,
+   "start": "09:51",
+   "end": "10:12",
+   "topic": "'Non esistono esperti di UFO'",
+   "vector_description": "esperti UFO ufologia etichetta credibilità argomenti alieni piramidi scettici derisione",
+   "summary": "Malanga rifiuta l'etichetta di esperto di UFO. Dice che gli esperti di UFO non esistono."
+  },
+  {
+   "clip_id": 4,
+   "start": "48:58",
+   "end": "49:20",
+   "topic": "Meno interviste ogni anno, fino a sparire",
+   "vector_description": "interviste canali riduzione 2027 2028 ritiro web sbarco alieni eventi eclatanti pianificazione",
+   "summary": "Malanga annuncia che dal 2027 dimezza le interviste. Nel 2028 spera di non comparire più sul web."
+  },
+  {
+   "clip_id": 5,
+   "start": "49:40",
+   "end": "50:09",
+   "topic": "'Non invitatemi solo per le visite al canale'",
+   "vector_description": "inviti interviste canali YouTube argomento generico visite pubblico informazioni studi esperti pettinare bambole",
+   "summary": "Malanga chiede di non essere invitato solo per aumentare le visite. Accetta se l'argomento è chiaro e legato ai suoi studi."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "05:19",
+   "end": "05:31",
+   "topic": "'Le piramidi costruite 2500 anni fa dagli Egizi'",
+   "vector_description": "piramidi Egizi 2500 anni costruzione versione ufficiale ironia",
+   "summary": "La versione ufficiale dice che le piramidi le hanno costruite gli antichi Egizi."
+  },
+  {
+   "hook_id": 2,
+   "start": "48:58",
+   "end": "49:10",
+   "topic": "'Nel 2028 spero di non comparire più'",
+   "vector_description": "interviste dimezzate 2027 2028 ritiro web scomparsa",
+   "summary": "Malanga vuole dimezzare le interviste e poi sparire dal web."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:45",
+   "end": "00:57",
+   "topic": "'Chi mi vede positivo non parla di me'",
+   "vector_description": "commenti positivi negativi critici parlare bene male canale fine anno",
+   "summary": "Chi apprezza Malanga non parla di lui. Parlano solo quelli che ne dicono male."
+  },
+  {
+   "micro_id": 2,
+   "start": "50:20",
+   "end": "50:28",
+   "topic": "'Non sono qui per pettinare le bambole'",
+   "vector_description": "interviste scopo contenuto studi informazioni pubblico vanity ospiti",
+   "summary": "Malanga non fa interviste per fare numero: vuole dire cose utili."
+  }
+ ]
+}

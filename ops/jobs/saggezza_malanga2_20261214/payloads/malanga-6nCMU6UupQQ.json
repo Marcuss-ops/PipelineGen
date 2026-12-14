@@ -1,0 +1,633 @@
+{
+ "url": "https://www.youtube.com/watch?v=6nCMU6UupQQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261214-malanga2-6nCMU6UupQQ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "08:00",
+   "end": "08:28",
+   "name": "Validazione cinque volte e rivista che non risponde più",
+   "category": "interview",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "Malanga dice che ha validato il lavoro cinque volte. La rivista ha detto che il problema è chiuso e non risponde più.",
+   "topics": [
+    "Validazione cinque volte e rivista che non risponde più",
+    "validazione",
+    "cinque",
+    "volte",
+    "situazioni",
+    "diverse",
+    "rivista",
+    "pubblicata",
+    "problema",
+    "chiuso",
+    "esperti",
+    "confronto",
+    "lettera",
+    "rifiuto",
+    "sistema",
+    "biondi"
+   ],
+   "tags": [
+    "validazione",
+    "cinque",
+    "volte",
+    "situazioni",
+    "diverse",
+    "rivista",
+    "pubblicata",
+    "problema",
+    "chiuso",
+    "esperti",
+    "confronto",
+    "lettera",
+    "rifiuto",
+    "sistema",
+    "biondi"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  },
+  {
+   "start": "28:00",
+   "end": "28:39",
+   "name": "La prima reazione a un'ipotesi nuova è dire no",
+   "category": "interview",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "Davanti a un'ipotesi che sconvolge, la prima reazione è dire no. Malanga porta l'esempio delle torri gemelle lette su internet.",
+   "topics": [
+    "La prima reazione a un'ipotesi nuova è dire no",
+    "ipotesi",
+    "nuova",
+    "cervello",
+    "reazione",
+    "naturale",
+    "possibile",
+    "torri",
+    "gemelle",
+    "internet",
+    "rifiutare",
+    "porta",
+    "chiude",
+    "esseri",
+    "umani",
+    "natura"
+   ],
+   "tags": [
+    "ipotesi",
+    "nuova",
+    "cervello",
+    "reazione",
+    "naturale",
+    "possibile",
+    "torri",
+    "gemelle",
+    "internet",
+    "rifiutare",
+    "porta",
+    "chiude",
+    "esseri",
+    "umani",
+    "natura"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  },
+  {
+   "start": "49:40",
+   "end": "50:19",
+   "name": "Non diciamo che gli alieni hanno costruito le piramidi",
+   "category": "interview",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "Malanga chiarisce: non dice che gli alieni hanno costruito le piramidi. Dice che non furono gli antichi egizi, se non come manovalanza.",
+   "topics": [
+    "Non diciamo che gli alieni hanno costruito le piramidi",
+    "alieni",
+    "piramidi",
+    "costruite",
+    "sappiamo",
+    "chi",
+    "antichi",
+    "egizi",
+    "manovalanza",
+    "CICAP",
+    "travisano",
+    "informazioni",
+    "Zucco"
+   ],
+   "tags": [
+    "alieni",
+    "piramidi",
+    "costruite",
+    "sappiamo",
+    "chi",
+    "antichi",
+    "egizi",
+    "manovalanza",
+    "CICAP",
+    "travisano",
+    "informazioni",
+    "Zucco"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  },
+  {
+   "start": "56:00",
+   "end": "56:26",
+   "name": "Ci frega niente del disclosure sugli alieni",
+   "category": "interview",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "Malanga dice che non importa il disclosure del Senato americano. Sappiamo già tutto sugli alieni, senza Luis Elizondo.",
+   "topics": [
+    "Ci frega niente del disclosure sugli alieni",
+    "disclosure",
+    "alieni",
+    "senatori",
+    "americani",
+    "commissione",
+    "Luis",
+    "Elizondo",
+    "gole",
+    "profonde",
+    "sappiamo",
+    "già",
+    "tutto",
+    "rompere",
+    "palle"
+   ],
+   "tags": [
+    "disclosure",
+    "alieni",
+    "senatori",
+    "americani",
+    "commissione",
+    "Luis",
+    "Elizondo",
+    "gole",
+    "profonde",
+    "sappiamo",
+    "già",
+    "tutto",
+    "rompere",
+    "palle"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  },
+  {
+   "start": "75:54",
+   "end": "76:28",
+   "name": "Gli alieni usano la nostra energia per non morire",
+   "category": "interview",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "Nelle ipnosi regressive gli alieni credevano di non dover morire. Usavano la nostra energia per vivere.",
+   "topics": [
+    "Gli alieni usano la nostra energia per non morire",
+    "ipnosi",
+    "regressiva",
+    "alieni",
+    "dovevano",
+    "morire",
+    "energia",
+    "nostra",
+    "utilizzare",
+    "antichi",
+    "egizi",
+    "ricerca",
+    "tomba",
+    "Ramesse"
+   ],
+   "tags": [
+    "ipnosi",
+    "regressiva",
+    "alieni",
+    "dovevano",
+    "morire",
+    "energia",
+    "nostra",
+    "utilizzare",
+    "antichi",
+    "egizi",
+    "ricerca",
+    "tomba",
+    "Ramesse"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  },
+  {
+   "start": "77:33",
+   "end": "78:09",
+   "name": "Abbiamo sfondato una porta che non si richiude più",
+   "category": "interview",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "Malanga dice che la porta è sfondato e non si richiude. Anche se uccidono lui o Filippo, altri continueranno con il programma scritto.",
+   "topics": [
+    "Abbiamo sfondato una porta che non si richiude più",
+    "porta",
+    "sfondato",
+    "richiude",
+    "scientifico",
+    "ammazzare",
+    "Filippo",
+    "programma",
+    "scoperto",
+    "lavoro",
+    "rigettato",
+    "misure",
+    "messaggio",
+    "chiaro"
+   ],
+   "tags": [
+    "porta",
+    "sfondato",
+    "richiude",
+    "scientifico",
+    "ammazzare",
+    "Filippo",
+    "programma",
+    "scoperto",
+    "lavoro",
+    "rigettato",
+    "misure",
+    "messaggio",
+    "chiaro"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  },
+  {
+   "start": "32:00",
+   "end": "32:37",
+   "name": "I cluster d'acqua con memoria e l'errore su Benveniste",
+   "category": "interview",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "Malanga spiega i cluster d'acqua collegati che creano informazione. La stampa ha travisato il caso Benveniste.",
+   "topics": [
+    "I cluster d'acqua con memoria e l'errore su Benveniste",
+    "cluster",
+    "molecole",
+    "acqua",
+    "memoria",
+    "orbitali",
+    "antilegame",
+    "sovrapposizione",
+    "informazione",
+    "braccio",
+    "bidone",
+    "Benveniste",
+    "stampa",
+    "locale",
+    "articoli"
+   ],
+   "tags": [
+    "cluster",
+    "molecole",
+    "acqua",
+    "memoria",
+    "orbitali",
+    "antilegame",
+    "sovrapposizione",
+    "informazione",
+    "braccio",
+    "bidone",
+    "Benveniste",
+    "stampa",
+    "locale",
+    "articoli"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  },
+  {
+   "start": "50:16",
+   "end": "50:29",
+   "name": "'Non sappiamo chi ha costruito le piramidi'",
+   "category": "hook",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "Non sappiamo chi ha costruito le piramidi. Non sono stati gli antichi egizi, se non come manovalanza.",
+   "topics": [
+    "'Non sappiamo chi ha costruito le piramidi'",
+    "piramidi",
+    "chi",
+    "costruito",
+    "antichi",
+    "egizi",
+    "manovalanza",
+    "fondamentale"
+   ],
+   "tags": [
+    "piramidi",
+    "chi",
+    "costruito",
+    "antichi",
+    "egizi",
+    "manovalanza",
+    "fondamentale"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  },
+  {
+   "start": "56:08",
+   "end": "56:21",
+   "name": "'Ci frega niente del disclosure sugli alieni'",
+   "category": "hook",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "Che ci frega del disclosure sugli alieni? Noi sappiamo già tutto.",
+   "topics": [
+    "'Ci frega niente del disclosure sugli alieni'",
+    "disclosure",
+    "alieni",
+    "senatori",
+    "americani",
+    "sappiamo",
+    "già",
+    "tutto"
+   ],
+   "tags": [
+    "disclosure",
+    "alieni",
+    "senatori",
+    "americani",
+    "sappiamo",
+    "già",
+    "tutto"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  },
+  {
+   "start": "77:44",
+   "end": "77:57",
+   "name": "'La porta non si richiude più'",
+   "category": "hook",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "Abbiamo sfondato una porta. Quella porta non si richiude più da un punto di vista scientifico.",
+   "topics": [
+    "'La porta non si richiude più'",
+    "porta",
+    "sfondato",
+    "richiude",
+    "problema",
+    "ragazzi",
+    "scientifico"
+   ],
+   "tags": [
+    "porta",
+    "sfondato",
+    "richiude",
+    "problema",
+    "ragazzi",
+    "scientifico"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  },
+  {
+   "start": "49:44",
+   "end": "49:49",
+   "name": "'Gli alieni hanno creato le piramidi'? No'",
+   "category": "micro",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "La gente pensa che vogliamo dimostrare che gli alieni hanno creato le piramidi. Non ci penso nemmeno.",
+   "topics": [
+    "'Gli alieni hanno creato le piramidi'? No'",
+    "alieni",
+    "creato",
+    "piramidi",
+    "pensano",
+    "erroneamente",
+    "gente"
+   ],
+   "tags": [
+    "alieni",
+    "creato",
+    "piramidi",
+    "pensano",
+    "erroneamente",
+    "gente"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  },
+  {
+   "start": "76:00",
+   "end": "76:12",
+   "name": "'Usavano la nostra energia per non morire'",
+   "category": "micro",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "Gli alieni avevano l'idea di non dover morire. Usavano la nostra energia per questo.",
+   "topics": [
+    "'Usavano la nostra energia per non morire'",
+    "ipnosi",
+    "regressiva",
+    "alieni",
+    "energia",
+    "morire",
+    "idea",
+    "dovevano"
+   ],
+   "tags": [
+    "ipnosi",
+    "regressiva",
+    "alieni",
+    "energia",
+    "morire",
+    "idea",
+    "dovevano"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  },
+  {
+   "start": "77:57",
+   "end": "78:09",
+   "name": "'Domani ce n'è un altro che viene fuori'",
+   "category": "micro",
+   "source_title": "Adesso parlo io - Corrado Malanga, special guest Massimo Mazzucco - TVCITY Oltre la storia",
+   "source_channel": "TVCITY Oltre la storia",
+   "summary": "Puoi ammazzare Filippo. Domani mattina ce n'è un altro che ha scoperto il programma nel lavoro rigettato.",
+   "topics": [
+    "'Domani ce n'è un altro che viene fuori'",
+    "ammazzare",
+    "Filippo",
+    "domani",
+    "mattina",
+    "altro",
+    "scoperto",
+    "programma",
+    "lavoro",
+    "rigettato"
+   ],
+   "tags": [
+    "ammazzare",
+    "Filippo",
+    "domani",
+    "mattina",
+    "altro",
+    "scoperto",
+    "programma",
+    "lavoro",
+    "rigettato"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Conduttore TVCITY"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Massimo Mazzucco",
+    "Filippo Biondi",
+    "Luis Elizondo",
+    "Benveniste"
+   ]
+  }
+ ]
+}

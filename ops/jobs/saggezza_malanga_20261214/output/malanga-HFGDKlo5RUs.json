@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=HFGDKlo5RUs",
+ "title": "Malanga. Oltre l'illusione della realtà - PointMistery",
+ "channel": "PointMistery",
+ "subject": "Corrado Malanga",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:44",
+   "end": "02:20",
+   "topic": "Tutte le informazioni sugli UFO sono false",
+   "vector_description": "oggetti volanti non identificati UAP divulgazione menzogna CIA filmati virali distrazione opinione pubblica guerre povertà Stati Uniti Italia",
+   "summary": "Malanga dice che tutte le notizie sugli oggetti volanti non identificati sono false. Serve distrarre la gente dai problemi veri: le guerre e la povertà."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:35",
+   "end": "04:00",
+   "topic": "Gli alieni sono collusi con i governanti",
+   "vector_description": "alieni pianeta Terra milioni anni governo collusione razza umana sfruttamento mucche pecore energia sopravvivenza",
+   "summary": "Secondo Malanga gli alieni sono sulla Terra da milioni di anni e hanno un accordo con i governanti. Usano la razza umana come un allevamento."
+  },
+  {
+   "clip_id": 3,
+   "start": "20:20",
+   "end": "20:54",
+   "topic": "L'intelligenza artificiale serve a tenere bassa la coscienza",
+   "vector_description": "intelligenza artificiale sudditi obbedienza entropia secondo principio termodinamica Chiesa politica guru risolvere problemi delega",
+   "summary": "Malanga lega la coscienza all'entropia. Chi comanda vuole sudditi obbedienti, quindi deve tenere bassa la coscienza. Per questo mette in mano l'intelligenza artificiale."
+  },
+  {
+   "clip_id": 4,
+   "start": "22:40",
+   "end": "23:20",
+   "topic": "Il robot che ti ama: l'ultima possibilità perduta",
+   "vector_description": "robot androide amore premere pulsante approvazione partner matrimonio alchemico parte maschile femminile spirito anima entropia padrone",
+   "summary": "Il vero scopo dell'intelligenza artificiale, dice Malanga, è un robot che ti ama. Chi lo usa perde l'ultima possibilità di unire la sua parte maschile e femminile."
+  },
+  {
+   "clip_id": 5,
+   "start": "31:06",
+   "end": "31:42",
+   "topic": "La rivoluzione che non è ancora stata fatta: la coscienza",
+   "vector_description": "rivoluzione militare religione politica economia fallite coscienza dentro di noi palazzo governo libertà democrazia Mario Draghi Gandhi",
+   "summary": "Le rivoluzioni militari, religiose, politiche ed economiche sono fallite. Secondo Malanga la sola rivoluzione possibile è dentro di noi: la rivoluzione della coscienza."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:35",
+   "end": "03:47",
+   "topic": "'Gli alieni sono qui da milioni di anni'",
+   "vector_description": "alieni pianeta Terra milioni anni presenza nascosta governanti",
+   "summary": "Gli alieni sono su questo pianeta da milioni di anni."
+  },
+  {
+   "hook_id": 2,
+   "start": "31:21",
+   "end": "31:33",
+   "topic": "'La rivoluzione che non è stata fatta è quella della coscienza'",
+   "vector_description": "rivoluzione coscienza fallite militare religione politica economia",
+   "summary": "Tutte le rivoluzioni sono fallite. Manca quella della coscienza."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "34:56",
+   "end": "35:11",
+   "topic": "'L'entropia è la misura della coscienza'",
+   "vector_description": "entropia Chiesa universo raffreddamento creatura Dio misura coscienza scuola",
+   "summary": "La Chiesa ha dato un senso negativo all'entropia. In realtà l'entropia misura la coscienza."
+  },
+  {
+   "micro_id": 2,
+   "start": "44:08",
+   "end": "44:22",
+   "topic": "'Platone parla dell'anima e della geometria'",
+   "vector_description": "Platone anima geometria matematica fisica scienza vera Aristotele Galileo universo",
+   "summary": "Platone parla dell'anima e della geometria. Per Malanga è questa la scienza vera."
+  }
+ ]
+}

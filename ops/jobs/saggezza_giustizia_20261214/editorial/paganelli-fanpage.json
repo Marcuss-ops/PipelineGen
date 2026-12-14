@@ -1,0 +1,80 @@
+{
+ "group": "paganelli",
+ "video_url": "https://www.youtube.com/watch?v=DjTEiQECASA",
+ "title": "L'ultima udienza del processo per l'omicidio di Pierina Paganelli: la lunga camera di consiglio",
+ "channel": "Fanpage.it",
+ "celebrity": "Pierina Paganelli",
+ "speakers": ["Giornalista Fanpage", "Fabrizio Caccia", "Avvocati del processo"],
+ "mentioned_people": ["Pierina Paganelli", "Louis Dassilva", "Manuela Bianchi"],
+ "folder_id": "16xZHCaGIszQYUxF7B49VmiH2fRr-JgEC",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:30",
+   "end": "01:08",
+   "topic": "Giornata decisiva: attesa la sentenza su Louis Dassilva",
+   "vector_description": "Pierina Paganelli sentenza Louis Dassilva unico imputato omicidio Rimini diretta Fanpage camera di consiglio tre anni indagini",
+   "summary": "La diretta di Fanpage apre sulla giornata decisiva: attesa la sentenza per l'unico imputato dell'omicidio di Pierina Paganelli. I giornalisti ricapitolano tre anni di indagini e di processo."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:18",
+   "end": "01:57",
+   "topic": "La camera di consiglio si è chiusa alle 10:28",
+   "vector_description": "camera di consiglio giudici togati popolari requisitoria PM arringa difensiva Dassilva controrepliche verdetto assoluzione condanna",
+   "summary": "Il racconto della mattina: due giudici togati e sei popolari, la requisitoria del PM, l'arringa della difesa e le controrepliche. Alle 10:28 la camera di consiglio si chiude."
+  },
+  {
+   "clip_id": 3,
+   "start": "24:14",
+   "end": "24:53",
+   "topic": "Il PM chiede l'ergastolo per l'efferatezza",
+   "vector_description": "PM ergastolo efferatezza aggravanti crudeltà omicidio Pierina Paganelli garage coltellate richiesta condanna",
+   "summary": "Il PM chiede la condanna all'ergastolo. Tra le aggravanti cita l'efferatezza dell'omicidio, con la donna colpita e lasciata a terra nel garage."
+  },
+  {
+   "clip_id": 4,
+   "start": "42:19",
+   "end": "42:58",
+   "topic": "Il punto chiave del processo: la telecamera Cam 3",
+   "vector_description": "telecamera Cam 3 video riprese telecamere condominio prove perizie ordinanza cautelare Corte d'Assise Rimini elementi accusa difesa",
+   "summary": "I giornalisti spiegano che il punto chiave del processo è un'immagine ripresa dalla telecamera del condominio, la Cam 3. Nel processo molte perizie dell'accusa sono state contestate dalla difesa."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:40",
+   "end": "00:53",
+   "topic": "Oggi c'è la sentenza dell'unico imputato",
+   "vector_description": "sentenza unico imputato Louis Dassilva omicidio Pierina Paganelli giornata determinante",
+   "summary": "La giornata è decisiva: arriva la sentenza per l'unico imputato."
+  },
+  {
+   "hook_id": 2,
+   "start": "41:30",
+   "end": "41:43",
+   "topic": "L'accusa ha chiesto l'ergastolo",
+   "vector_description": "accusa ergastolo richiesta condanna Dassilva attesa verdetto assoluzione",
+   "summary": "L'accusa ha chiesto l'ergastolo: si attende il verdetto."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:49",
+   "end": "02:00",
+   "topic": "'Non usciranno da lì senza un verdetto'",
+   "vector_description": "camera di consiglio verdetto decisione giudici assoluzione condanna attesa",
+   "summary": "I giudici non escono dalla camera di consiglio senza un verdetto."
+  },
+  {
+   "micro_id": 2,
+   "start": "24:43",
+   "end": "24:56",
+   "topic": "La nuora e la relazione con il vicino di casa",
+   "vector_description": "Manuela Bianchi nuora Pierina Paganelli relazione extraconiugale Louis Dassilva vicino palazzina",
+   "summary": "Dalle indagini emerge la relazione tra la nuora di Pierina e il vicino di casa, Louis Dassilva."
+  }
+ ]
+}

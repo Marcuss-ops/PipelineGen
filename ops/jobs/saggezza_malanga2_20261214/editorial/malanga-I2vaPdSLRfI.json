@@ -1,0 +1,88 @@
+{
+ "group": "malanga",
+ "video_url": "https://www.youtube.com/watch?v=I2vaPdSLRfI",
+ "title": "DISCLOSURE: ALIENI O DEMONI? | Razze aliene, Trump e Putin LIVE con Corrado Malanga - Occhio alla Storia",
+ "channel": "Eye on the History",
+ "celebrity": "Corrado Malanga",
+ "speakers": ["Corrado Malanga", "Conduttore Occhio alla Storia", "Antonio Spotorno"],
+ "mentioned_people": ["Corrado Malanga", "Elisondo", "Luis Elizondo", "Donald Trump", "Vladimir Putin", "Giorgia Meloni", "Filippo Biondi"],
+ "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:43",
+   "end": "03:09",
+   "topic": "La rivista o ci dice dove sbagliamo o la portiamo in tribunale",
+   "vector_description": "Remote Sensing ritrattazione articolo quattro anni tribunale causa errore dimostrato soldi ricerca Giza piramidi",
+   "summary": "Malanga attacca la rivista che ha ritrattato l'articolo dopo 4 anni. Chiede dove sbaglia il suo lavoro, o porterà la rivista in tribunale."
+  },
+  {
+   "clip_id": 2,
+   "start": "09:41",
+   "end": "10:22",
+   "topic": "Gli alieni sono parassiti che ciucciano energia",
+   "vector_description": "alieni demonia energia umana parassiti funghi ipnosi regressive trenta anni adduzioni interesse comune specie",
+   "summary": "Alieni, demoni o entità: per Malanga sono la stessa cosa. Vogliono l'energia umana. Sono parassiti, come i funghi."
+  },
+  {
+   "clip_id": 3,
+   "start": "12:31",
+   "end": "13:05",
+   "topic": "Gli alieni e i demoni sono la stessa identica cosa",
+   "vector_description": "alieni demoni stessa cosa libro trent anni ipnosi catalogazione specie commissione senatoriale americana gole profonde Elisondo",
+   "summary": "Nel suo libro Malanga scrive che alieni e demoni sono la stessa cosa. Oggi la commissione americana dice le stesse cose."
+  },
+  {
+   "clip_id": 4,
+   "start": "19:39",
+   "end": "20:21",
+   "topic": "L'essere umano è il creatore, Dio non esiste",
+   "vector_description": "boomerang ricerca coscienza Dio inesistente creatore parte animica energia creatività miracoli mondo cattolico prete confessione",
+   "summary": "Malanga dice che la sua ricerca sugli alieni è tornata indietro come un boomerang. L'uomo è il creatore: Dio non esiste, noi esistiamo."
+  },
+  {
+   "clip_id": 5,
+   "start": "21:44",
+   "end": "22:01",
+   "topic": "Sotto le piramidi cade la religione cattolica",
+   "vector_description": "religione egizia alieni piramidi cristianesimo mondo ebraico cattolicesimo massoneria verità nascosta Vaticano fine",
+   "summary": "Malanga collega ebraismo, cristianesimo e cattolicesimo all'Egitto antico. Se sotto le piramidi ci sono gli alieni, la religione cattolica finisce."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "11:57",
+   "end": "12:04",
+   "topic": "'Alieni e demoni sono la stessa identica cosa'",
+   "vector_description": "alieni demoni stessa cosa libro trenta anni",
+   "summary": "Alieni e demoni sono la stessa identica cosa."
+  },
+  {
+   "hook_id": 2,
+   "start": "20:38",
+   "end": "20:53",
+   "topic": "'L'essere umano è il creatore. Dio non esiste'",
+   "vector_description": "essere umano creatore Dio inesistente esistiamo coscienza",
+   "summary": "L'essere umano è il creatore. Dio non esiste: noi esistiamo."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "05:07",
+   "end": "05:17",
+   "topic": "'Non guardate la storia, guardate il mito'",
+   "vector_description": "mito realtà storia potere chi comanda libri religione Vaticano piramidi",
+   "summary": "Malanga dice di guardare il mito, non la storia. Nel mito c'è la verità dei fatti."
+  },
+  {
+   "micro_id": 2,
+   "start": "13:35",
+   "end": "13:53",
+   "topic": "'Elisondo dice le stesse cose che dicevo 30 anni fa'",
+   "vector_description": "commissione senatoriale Elisondo servizi segreti esercito americano specie UFO UAP libro gratuito canale",
+   "summary": "Malanga nota che l'ex agente Elisondo conferma davanti al Senato ciò che lui diceva 30 anni fa."
+  }
+ ]
+}

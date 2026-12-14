@@ -1,0 +1,124 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=SnmA2n8xkVQ",
+ "title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+ "channel": "PIANETAVERDE",
+ "subject": "Corrado Malanga",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "17:41",
+   "end": "18:21",
+   "topic": "La mappa del territorio dipende dalla macchina fotografica",
+   "vector_description": "mappa territorio fotografia macchina fotografica coscienza consapevolezza realtà",
+   "summary": "Gli ipnotisti parlano di mappa del territorio. La fotografia dipende dalla volontà della macchina fotografica: coscienza e consapevolezza."
+  },
+  {
+   "clip_id": 2,
+   "start": "41:39",
+   "end": "42:18",
+   "topic": "Un programma russo trasforma il suono in immagine",
+   "vector_description": "programma russo suono immagine simmetria Big Bang tastiera pianoforte dati",
+   "summary": "Malanga usa un programma russo che trasforma un suono in immagine mantenendo i dati della simmetria. Dal suono del Big Bang viene fuori la tastiera di un pianoforte."
+  },
+  {
+   "clip_id": 3,
+   "start": "50:20",
+   "end": "50:58",
+   "topic": "Il diavolo fa le pentole ma non i coperchi: lo spaziotempo non si piega",
+   "vector_description": "diavolo pentole coperchi NASA spazio tempo piega accelerazione massa misurare",
+   "summary": "Il diavolo fa le pentole ma non i coperchi. La NASA dimostra che lo spaziotempo non si piega. Se sta dritto non c'è accelerazione, non c'è materia, non si può misurare la massa."
+  },
+  {
+   "clip_id": 4,
+   "start": "53:15",
+   "end": "53:55",
+   "topic": "Siamo dentro un buco nero: l'orizzonte degli eventi",
+   "vector_description": "buco nero universo esterno orizzonte eventi guscio dentro noi siamo",
+   "summary": "Il buco nero è la rappresentazione di un universo visto dall'esterno. Noi siamo all'interno di un buco nero, dentro l'orizzonte degli eventi."
+  },
+  {
+   "clip_id": 5,
+   "start": "54:42",
+   "end": "55:21",
+   "topic": "Informazione, coscienza e consapevolezza sono la stessa cosa",
+   "vector_description": "informazione coscienza consapevolezza entropia stessa cosa aumentare buco nero superficie",
+   "summary": "Sei più consapevole, hai più informazione. Informazione, coscienza, consapevolezza ed entropia sono la stessa cosa. La coscienza non può diminuire."
+  },
+  {
+   "clip_id": 6,
+   "start": "84:25",
+   "end": "85:04",
+   "topic": "La formula di Hawking sulla tomba: la più bella del mondo",
+   "vector_description": "Hawking formula tomba superficie due simboli universo bella mondo",
+   "summary": "La superficie si divide in due e vengono fuori quei due che vediamo nelle formule. La formula di Hawking è sulla sua tomba: è la più bella del mondo."
+  },
+  {
+   "clip_id": 7,
+   "start": "112:51",
+   "end": "113:31",
+   "topic": "La coscienza crea la materia",
+   "vector_description": "coscienza stato materia creato materia ologramma fisico costruire universo",
+   "summary": "La coscienza non è uno stato della materia: la coscienza è la materia, perché ha creato la materia. Noi costruiamo l'universo olografico."
+  },
+  {
+   "clip_id": 8,
+   "start": "114:16",
+   "end": "114:55",
+   "topic": "Dietro lo schermo olografico cerchi la parte di sé che non conosci",
+   "vector_description": "schermo olografico processo indietro tornare nascosto parte sé consapevolezza finale",
+   "summary": "Innescato in voi un processo da cui non si può più tornare indietro. Cercherete che cosa si nasconde dietro lo schermo olografico e troverete la parte di sé che non conoscevate: la consapevolezza di sé."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "17:50",
+   "end": "17:58",
+   "topic": "'La fotografia dipende dalla macchina fotografica'",
+   "vector_description": "fotografia macchina fotografica volontà mappa territorio",
+   "summary": "La mappa del territorio è la fotografia che ti sei fatto, ma la fotografia dipende dalla volontà della macchina fotografica."
+  },
+  {
+   "hook_id": 2,
+   "start": "50:20",
+   "end": "50:31",
+   "topic": "'Il diavolo fa le pentole ma non i coperchi'",
+   "vector_description": "diavolo pentole coperchi NASA spaziotempo piega",
+   "summary": "Il diavolo fa le pentole ma non i coperchi. La NASA dimostra che lo spaziotempo non si piega."
+  },
+  {
+   "hook_id": 3,
+   "start": "53:25",
+   "end": "53:38",
+   "topic": "'Noi siamo all'interno di un buco nero'",
+   "vector_description": "buco nero universo esterno dentro orizzonte eventi",
+   "summary": "Il buco nero è un universo visto dall'esterno. Noi siamo all'interno di un buco nero."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "54:42",
+   "end": "54:51",
+   "topic": "'Informazione e coscienza sono la stessa cosa'",
+   "vector_description": "informazione coscienza consapevolezza entropia stessa cosa",
+   "summary": "Più sei consapevole, più informazione hai. Informazione, coscienza, consapevolezza ed entropia sono la stessa cosa."
+  },
+  {
+   "micro_id": 2,
+   "start": "41:39",
+   "end": "41:49",
+   "topic": "'Un programma russo trasforma il suono in immagine'",
+   "vector_description": "programma russo suono immagine simmetria Big Bang",
+   "summary": "Un programma russo riesce a trasformare un suono in immagine mantenendo i dati della simmetria."
+  },
+  {
+   "micro_id": 3,
+   "start": "114:35",
+   "end": "114:42",
+   "topic": "'Avrai finalmente la consapevolezza di sé'",
+   "vector_description": "consapevolezza sé parte conosciuta schermo olografico finale",
+   "summary": "Quando avrai capito, avrai visto la parte di sé che non conoscevi: la consapevolezza di sé."
+  }
+ ]
+}

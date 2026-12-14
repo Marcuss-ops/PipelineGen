@@ -1,0 +1,138 @@
+{
+ "group": "malanga",
+ "video_url": "https://www.youtube.com/watch?v=hCseWofk_Uo",
+ "title": "Corrado Malanga - Antichi Déi e Nuovi Imperatori: un viaggio alle origini del simbolismo",
+ "channel": "Link Yourself",
+ "celebrity": "Corrado Malanga",
+ "speakers": [
+  "Corrado Malanga"
+ ],
+ "mentioned_people": [
+  "Corrado Malanga",
+  "Filippo Biondi",
+  "Pitágora",
+  "Osiride",
+  "Iside",
+  "Horus",
+  "Bernard Lazar"
+ ],
+ "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:17",
+   "end": "01:56",
+   "topic": "Kum Khufu, non Cheope: il faraone mai esistito",
+   "vector_description": "Kum Khufu Cheope piramide faraone protetto nome significato libro radar dentro",
+   "summary": "Malanga dice che la piramide si chiama Kum Khufu, protetto da Kum. Il faraone Cheope probabilmente non è mai esistito."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:40",
+   "end": "03:19",
+   "topic": "Non sono stati gli egizi a costruire la piramide",
+   "vector_description": "piramide costruita egizi altri venivano altra parte simili essere umano tecnologia",
+   "summary": "Malanga dice che non sono stati gli antichi egizi a costruire la piramide. Sono stati altri, simili ma non uguali all'essere umano."
+  },
+  {
+   "clip_id": 3,
+   "start": "03:51",
+   "end": "04:30",
+   "topic": "Piramidi in tutto il mondo, dagli Atlantidi",
+   "vector_description": "piramidi mondo Atlantide Antartide America Sud Nord Giappone Russia strutture ovunque",
+   "summary": "Le piramidi sono in America del Sud e del Nord, in Giappone sott'acqua, in Russia, in Australia, in Ungheria, in Francia e anche in Italia."
+  },
+  {
+   "clip_id": 4,
+   "start": "04:38",
+   "end": "05:17",
+   "topic": "I libri di testo creano chi non sa votare",
+   "vector_description": "scuola libri testo programmi deficienti votare consapevolezza votazioni Italia",
+   "summary": "Chi governa fa i libri e i programmi perché dalla scuola escano deficienti che non sanno votare. Le votazioni finiscono 49 a 51."
+  },
+  {
+   "clip_id": 5,
+   "start": "08:16",
+   "end": "08:55",
+   "topic": "Pitagora non ha inventato niente: lo sapevano tutti",
+   "vector_description": "Pitagora teorema Egitto Magna Grecia quindici anni studi popoli egiziani assiri babilonesi indiani",
+   "summary": "Pitagora non ha inventato niente. Ha studiato quindici anni in Egitto e ha portato le conoscenze in Magna Grecia. Il teorema lo avevano già egiziani, assiri e babilonesi."
+  },
+  {
+   "clip_id": 6,
+   "start": "28:35",
+   "end": "29:14",
+   "topic": "Set uccide Osiride e lo fa a pezzi",
+   "vector_description": "Osiride Set uccidere capo pezzi universo fallo generare figlio regno",
+   "summary": "Set si arrabbia, prende Osiride e lo vuole uccidere per diventare il capo. Osiride viene spaccato a pezzi e ogni pezzo va in un posto diverso."
+  },
+  {
+   "clip_id": 7,
+   "start": "93:23",
+   "end": "94:02",
+   "topic": "L'aquila americana e le tredici frecce",
+   "vector_description": "Aquila americana esagono stelle tredici frecce ramo ulivo foglie barre bandiera simbolismo",
+   "summary": "L'aquila americana ha tredici frecce in una zampa e un ramo d'ulivo con tredici foglie nell'altra. Le barre rosse e bianche sono tredici."
+  },
+  {
+   "clip_id": 8,
+   "start": "96:10",
+   "end": "96:49",
+   "topic": "La piramide a gradoni e l'occhio che tutto vede",
+   "vector_description": "piramide gradoni occhio conoscenza popolazione massone libero muratore simbolo",
+   "summary": "Dietro il simbolo c'è una piramide a gradoni con l'occhio in alto: è la rappresentazione della conoscenza sulla popolazione. È l'occhio del massone."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:22",
+   "end": "01:31",
+   "topic": "'Il faraone Cheope non è mai esistito'",
+   "vector_description": "Kum Khufu Cheope faraone mai esistito protetto",
+   "summary": "La piramide è chiamata Cheope, ma il faraone Cheope probabilmente non è mai esistito."
+  },
+  {
+   "hook_id": 2,
+   "start": "08:16",
+   "end": "08:25",
+   "topic": "'Pitagora non ha inventato niente'",
+   "vector_description": "Pitagora inventato niente studi Egitto Magna Grecia",
+   "summary": "Pitagora non ha inventato niente. Si è fatto quindici anni di studi in Egitto."
+  },
+  {
+   "hook_id": 3,
+   "start": "93:28",
+   "end": "93:42",
+   "topic": "'13 frecce in una zampa, ramo d'ulivo nell'altra'",
+   "vector_description": "aquila americana tredici frecce zampa ramo ulivo foglie",
+   "summary": "L'aquila americana ha un esagono con tredici stelle, tredici frecce in una zampa e un ramo d'ulivo con tredici foglie nell'altra."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "03:51",
+   "end": "04:06",
+   "topic": "'Piramidi anche in Italia'",
+   "vector_description": "piramidi Italia Francia Russia Giappone America ovunque mondo strutture",
+   "summary": "Le piramidi si trovano in America, Giappone, Russia, Australia, Ungheria, Francia e anche in Italia."
+  },
+  {
+   "micro_id": 2,
+   "start": "25:29",
+   "end": "25:38",
+   "topic": "'Simboli precolombiani uguali alla massoneria'",
+   "vector_description": "precolombiani piramide mattoni massoneria simbolo occhio",
+   "summary": "I precolombiani avevano il simbolo della piramide a mattoni, come la massoneria di oggi, e un occhio in alto."
+  },
+  {
+   "micro_id": 3,
+   "start": "113:23",
+   "end": "113:31",
+   "topic": "'Non ci sono i buoni e i cattivi'",
+   "vector_description": "buoni cattivi cattivissimi gioco Deva Asura",
+   "summary": "Non ci sono i buoni e i cattivi. In questo gioco ci sono i cattivi e i cattivissimi."
+  }
+ ]
+}

@@ -1,0 +1,558 @@
+{
+ "url": "https://www.youtube.com/watch?v=u2wkb1evW7k",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1e3lL_A3U5DUs1kmKfXnZtmad9Npvxx9Z",
+  "subfolder_name": "20261214-giustizia-u2wkb1evW7k",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "11:22",
+   "end": "12:01",
+   "name": "Chi era Renatino De Pedis, capo della Banda della Magliana",
+   "category": "interview",
+   "source_title": "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Pietro Orlandi spiega chi era Renato De Pedis: il personaggio più in vista della Banda della Magliana, morto senza precedenti penali. Dice che aveva rapporti forti con il Vaticano e con la politica.",
+   "topics": [
+    "Chi era Renatino De Pedis, capo della Banda della Magliana",
+    "Renatino",
+    "Pedis",
+    "banda",
+    "Magliana",
+    "capo",
+    "morto",
+    "incensurato",
+    "rapporti",
+    "Vaticano",
+    "politica",
+    "ammazzato",
+    "Roma"
+   ],
+   "tags": [
+    "Renatino",
+    "Pedis",
+    "banda",
+    "Magliana",
+    "capo",
+    "morto",
+    "incensurato",
+    "rapporti",
+    "Vaticano",
+    "politica",
+    "ammazzato",
+    "Roma"
+   ],
+   "speakers": [
+    "Pietro Orlandi",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Emanuela Orlandi",
+    "Renatino De Pedis",
+    "Giuseppe Pignatone",
+    "Monsignor Vergari",
+    "Sabrina Minardi",
+    "Papa Giovanni Paolo II"
+   ]
+  },
+  {
+   "start": "12:01",
+   "end": "12:41",
+   "name": "De Pedis sepolto a Sant'Apollinare, accanto alla scuola di Emanuela",
+   "category": "interview",
+   "source_title": "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "De Pedis è sepolto nella basilica di Sant'Apollinare, nello stesso complesso della scuola di musica di Emanuela. Il rettore della basilica era stato indagato per concorso in sequestro.",
+   "topics": [
+    "De Pedis sepolto a Sant'Apollinare, accanto alla scuola di Emanuela",
+    "Pedis",
+    "sepolto",
+    "basilica",
+    "Sant'Apollinare",
+    "complesso",
+    "scuola",
+    "musica",
+    "Emanuela",
+    "Orlandi",
+    "rettore",
+    "indagato",
+    "concorso",
+    "sequestro"
+   ],
+   "tags": [
+    "Pedis",
+    "sepolto",
+    "basilica",
+    "Sant'Apollinare",
+    "complesso",
+    "scuola",
+    "musica",
+    "Emanuela",
+    "Orlandi",
+    "rettore",
+    "indagato",
+    "concorso",
+    "sequestro"
+   ],
+   "speakers": [
+    "Pietro Orlandi",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Emanuela Orlandi",
+    "Renatino De Pedis",
+    "Giuseppe Pignatone",
+    "Monsignor Vergari",
+    "Sabrina Minardi",
+    "Papa Giovanni Paolo II"
+   ]
+  },
+  {
+   "start": "16:04",
+   "end": "16:40",
+   "name": "Personalità in Vaticano ancora in vita sanno cosa è successo",
+   "category": "interview",
+   "source_title": "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Pietro Orlandi racconta la frase del sostituto procuratore Capaldo: in Vaticano ci sono personalità ancora in vita che sanno. Lui stesso disse che fu un messaggio per loro.",
+   "topics": [
+    "Personalità in Vaticano ancora in vita sanno cosa è successo",
+    "personalità",
+    "Vaticano",
+    "vita",
+    "conoscenza",
+    "scomparsa",
+    "Emanuela",
+    "Orlandi",
+    "apertura",
+    "tomba",
+    "Capaldo",
+    "messaggio",
+    "promessa"
+   ],
+   "tags": [
+    "personalità",
+    "Vaticano",
+    "vita",
+    "conoscenza",
+    "scomparsa",
+    "Emanuela",
+    "Orlandi",
+    "apertura",
+    "tomba",
+    "Capaldo",
+    "messaggio",
+    "promessa"
+   ],
+   "speakers": [
+    "Pietro Orlandi",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Emanuela Orlandi",
+    "Renatino De Pedis",
+    "Giuseppe Pignatone",
+    "Monsignor Vergari",
+    "Sabrina Minardi",
+    "Papa Giovanni Paolo II"
+   ]
+  },
+  {
+   "start": "16:43",
+   "end": "17:21",
+   "name": "Pignatone prende l'inchiesta e porta tutto all'archiviazione",
+   "category": "interview",
+   "source_title": "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Il nuovo capo della procura di Roma, Pignatone, prende l'inchiesta e pubblicamente si distanzia da Capaldo. Poi chiede e ottiene l'archiviazione del caso.",
+   "topics": [
+    "Pignatone prende l'inchiesta e porta tutto all'archiviazione",
+    "Pignatone",
+    "procuratore",
+    "Roma",
+    "inchiesta",
+    "Orlandi",
+    "archiviazione",
+    "tomba",
+    "Pedis",
+    "indagini",
+    "trasferite",
+    "Capaldo",
+    "Rizzi"
+   ],
+   "tags": [
+    "Pignatone",
+    "procuratore",
+    "Roma",
+    "inchiesta",
+    "Orlandi",
+    "archiviazione",
+    "tomba",
+    "Pedis",
+    "indagini",
+    "trasferite",
+    "Capaldo",
+    "Rizzi"
+   ],
+   "speakers": [
+    "Pietro Orlandi",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Emanuela Orlandi",
+    "Renatino De Pedis",
+    "Giuseppe Pignatone",
+    "Monsignor Vergari",
+    "Sabrina Minardi",
+    "Papa Giovanni Paolo II"
+   ]
+  },
+  {
+   "start": "17:21",
+   "end": "17:59",
+   "name": "L'intercettazione: 'ci penserà lui a far tacere Orlandi'",
+   "category": "interview",
+   "source_title": "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Pietro Orlandi legge l'intercettazione tra la moglie di De Pedis e monsignor Vergari: 'stia tranquillo, è arrivato il procuratore nostro, ci penserà lui a far tacere Orlandi'.",
+   "topics": [
+    "L'intercettazione: 'ci penserà lui a far tacere Orlandi'",
+    "intercettazione",
+    "moglie",
+    "Pedis",
+    "monsignor",
+    "Vergari",
+    "procuratore",
+    "nostro",
+    "far",
+    "tacere",
+    "Orlandi",
+    "avvocati",
+    "archiviazione"
+   ],
+   "tags": [
+    "intercettazione",
+    "moglie",
+    "Pedis",
+    "monsignor",
+    "Vergari",
+    "procuratore",
+    "nostro",
+    "far",
+    "tacere",
+    "Orlandi",
+    "avvocati",
+    "archiviazione"
+   ],
+   "speakers": [
+    "Pietro Orlandi",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Emanuela Orlandi",
+    "Renatino De Pedis",
+    "Giuseppe Pignatone",
+    "Monsignor Vergari",
+    "Sabrina Minardi",
+    "Papa Giovanni Paolo II"
+   ]
+  },
+  {
+   "start": "39:14",
+   "end": "39:52",
+   "name": "La teste Minardi, ex amante di De Pedis, sparisce dopo la deposizione",
+   "category": "interview",
+   "source_title": "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "La teste Minardi, ex amante di De Pedis, inizia a parlare e poi si spaventa e sparisce. Pietro Orlandi dice che qualcuno fece uscire dalla procura tutte le sue dichiarazioni.",
+   "topics": [
+    "La teste Minardi, ex amante di De Pedis, sparisce dopo la deposizione",
+    "Sabrina",
+    "Minardi",
+    "teste",
+    "amante",
+    "Pedis",
+    "deposizione",
+    "giugno",
+    "2008",
+    "dichiarazioni",
+    "uscite",
+    "procure",
+    "paura",
+    "scomparsa",
+    "depistaggio"
+   ],
+   "tags": [
+    "Sabrina",
+    "Minardi",
+    "teste",
+    "amante",
+    "Pedis",
+    "deposizione",
+    "giugno",
+    "2008",
+    "dichiarazioni",
+    "uscite",
+    "procure",
+    "paura",
+    "scomparsa",
+    "depistaggio"
+   ],
+   "speakers": [
+    "Pietro Orlandi",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Emanuela Orlandi",
+    "Renatino De Pedis",
+    "Giuseppe Pignatone",
+    "Monsignor Vergari",
+    "Sabrina Minardi",
+    "Papa Giovanni Paolo II"
+   ]
+  },
+  {
+   "start": "40:15",
+   "end": "40:40",
+   "name": "De Pedis le fa portare una ragazza vicino al Gianicolo",
+   "category": "interview",
+   "source_title": "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Minardi racconta di essere andata con De Pedis vicino al Gianicolo. Arriva un'altra macchina e De Pedis dice di portare una ragazza in un punto preciso, oltre una strada piena di curve.",
+   "topics": [
+    "De Pedis le fa portare una ragazza vicino al Gianicolo",
+    "Minardi",
+    "Pedis",
+    "Gianicolo",
+    "macchina",
+    "prelato",
+    "benzinaio",
+    "Vaticano",
+    "racconto",
+    "ragazza",
+    "portata",
+    "strada",
+    "curve"
+   ],
+   "tags": [
+    "Minardi",
+    "Pedis",
+    "Gianicolo",
+    "macchina",
+    "prelato",
+    "benzinaio",
+    "Vaticano",
+    "racconto",
+    "ragazza",
+    "portata",
+    "strada",
+    "curve"
+   ],
+   "speakers": [
+    "Pietro Orlandi",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Emanuela Orlandi",
+    "Renatino De Pedis",
+    "Giuseppe Pignatone",
+    "Monsignor Vergari",
+    "Sabrina Minardi",
+    "Papa Giovanni Paolo II"
+   ]
+  },
+  {
+   "start": "17:18",
+   "end": "17:33",
+   "name": "'Stia tranquillo monsignore, è arrivato il procuratore nostro'",
+   "category": "hook",
+   "source_title": "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "La frase dell'intercettazione che Pietro Orlandi considera la prova del depistaggio.",
+   "topics": [
+    "'Stia tranquillo monsignore, è arrivato il procuratore nostro'",
+    "intercettazione",
+    "monsignore",
+    "procuratore",
+    "nostro",
+    "far",
+    "tacere",
+    "Orlandi",
+    "frase"
+   ],
+   "tags": [
+    "intercettazione",
+    "monsignore",
+    "procuratore",
+    "nostro",
+    "far",
+    "tacere",
+    "Orlandi",
+    "frase"
+   ],
+   "speakers": [
+    "Pietro Orlandi",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Emanuela Orlandi",
+    "Renatino De Pedis",
+    "Giuseppe Pignatone",
+    "Monsignor Vergari",
+    "Sabrina Minardi",
+    "Papa Giovanni Paolo II"
+   ]
+  },
+  {
+   "start": "12:06",
+   "end": "12:21",
+   "name": "La basilica è nello stesso complesso della scuola di Emanuela",
+   "category": "hook",
+   "source_title": "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "De Pedis è sepolto nello stesso complesso dove Emanuela studiava musica.",
+   "topics": [
+    "La basilica è nello stesso complesso della scuola di Emanuela",
+    "basilica",
+    "Sant'Apollinare",
+    "complesso",
+    "scuola",
+    "musica",
+    "Emanuela",
+    "coincidenza",
+    "sepoltura"
+   ],
+   "tags": [
+    "basilica",
+    "Sant'Apollinare",
+    "complesso",
+    "scuola",
+    "musica",
+    "Emanuela",
+    "coincidenza",
+    "sepoltura"
+   ],
+   "speakers": [
+    "Pietro Orlandi",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Emanuela Orlandi",
+    "Renatino De Pedis",
+    "Giuseppe Pignatone",
+    "Monsignor Vergari",
+    "Sabrina Minardi",
+    "Papa Giovanni Paolo II"
+   ]
+  },
+  {
+   "start": "11:35",
+   "end": "11:48",
+   "name": "Morto incensurato, il capo della Magliana",
+   "category": "micro",
+   "source_title": "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "De Pedis era il capo della Banda della Magliana ed è morto incensurato.",
+   "topics": [
+    "Morto incensurato, il capo della Magliana",
+    "Pedis",
+    "morto",
+    "incensurato",
+    "capo",
+    "Magliana",
+    "schedato",
+    "nessun",
+    "precedente"
+   ],
+   "tags": [
+    "Pedis",
+    "morto",
+    "incensurato",
+    "capo",
+    "Magliana",
+    "schedato",
+    "nessun",
+    "precedente"
+   ],
+   "speakers": [
+    "Pietro Orlandi",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Emanuela Orlandi",
+    "Renatino De Pedis",
+    "Giuseppe Pignatone",
+    "Monsignor Vergari",
+    "Sabrina Minardi",
+    "Papa Giovanni Paolo II"
+   ]
+  },
+  {
+   "start": "16:30",
+   "end": "16:43",
+   "name": "Pignatone prende le distanze da Capaldo",
+   "category": "micro",
+   "source_title": "Ep.136 Il caso Emanuela Orlandi con Pietro Orlandi - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Pignatone dice che le dichiarazioni di Capaldo non appartengono a quegli uffici: prende le distanze in pubblico.",
+   "topics": [
+    "Pignatone prende le distanze da Capaldo",
+    "Pignatone",
+    "dichiarazioni",
+    "Capaldo",
+    "appartengono",
+    "uffici",
+    "procura",
+    "Roma",
+    "distanza",
+    "inchiesta",
+    "Orlandi"
+   ],
+   "tags": [
+    "Pignatone",
+    "dichiarazioni",
+    "Capaldo",
+    "appartengono",
+    "uffici",
+    "procura",
+    "Roma",
+    "distanza",
+    "inchiesta",
+    "Orlandi"
+   ],
+   "speakers": [
+    "Pietro Orlandi",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Emanuela Orlandi",
+    "Renatino De Pedis",
+    "Giuseppe Pignatone",
+    "Monsignor Vergari",
+    "Sabrina Minardi",
+    "Papa Giovanni Paolo II"
+   ]
+  }
+ ]
+}

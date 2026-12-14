@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=G90enTlEHy8",
+ "title": "Il Fienile Podcast - Episodio 30 - L'amore per Giulia, oltre Giulia, con Gino Cecchettin",
+ "channel": "il fienile",
+ "subject": "Gino Cecchettin",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:15",
+   "end": "00:40",
+   "topic": "'Giulia non voglio farla morire: voglio farla vivere dentro di me'",
+   "vector_description": "Gino Cecchettin Giulia ricordo mani bara vivere dentro amore vita memoria figlia",
+   "summary": "Gino Cecchettin racconta il momento in cui ha toccato le mani di Giulia. Dice che da quel giorno ha capito che vuole far vivere la figlia dentro di sé: finché c'è amore c'è vita."
+  },
+  {
+   "clip_id": 2,
+   "start": "12:53",
+   "end": "13:25",
+   "topic": "Chi era Giulia: nata il 5 maggio 2001",
+   "vector_description": "Giulia Cecchettin 5 maggio 2001 carattere calma riflessiva sorella Elena figlia mediana nascita nonno",
+   "summary": "Gino racconta chi era Giulia: nata il 5 maggio 2001, più calma e riflessiva della sorella Elena. Dice che era l'opposto della sorella, anche se le ha educate allo stesso modo."
+  },
+  {
+   "clip_id": 3,
+   "start": "13:25",
+   "end": "14:00",
+   "topic": "L'altruismo di Giulia: disponibile con i compagni, anche troppo",
+   "vector_description": "Giulia altruismo genetico disponibilità aiutare compagni classe carattere disegno passione fumetto carriera",
+   "summary": "Gino descrive l'altruismo di Giulia come quasi genetico. A scuola aiutava i compagni ed era disponibile sempre, fin troppo. Aveva anche la passione del disegno, diventata poi il suo lavoro."
+  },
+  {
+   "clip_id": 4,
+   "start": "39:03",
+   "end": "39:41",
+   "topic": "'Nessuna sentenza mi farà felice'",
+   "vector_description": "Gino Cecchettin parole Turetta processo sentenza motivazioni morale percorso giudiziario undici novembre",
+   "summary": "Gino dice cosa ha provato ascoltando Turetta in aula. Spiega che con la testa era già oltre: nessuna sentenza e nessuna motivazione gli restituiranno il morale."
+  },
+  {
+   "clip_id": 5,
+   "start": "39:48",
+   "end": "40:19",
+   "topic": "'Ho pensato anche a essere Turetta: come starei?'",
+   "vector_description": "Gino Cecchettin Turetta ipotesi ergastolo pena processo pensiero cittadino giustizia",
+   "summary": "Gino dice di avere pensato anche a cosa sarebbe successo se al posto dell'imputato ci fosse stato lui. Accetta il percorso giudiziario da cittadino, ma l'ergastolo non è il suo motivo di esistere."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:20",
+   "end": "00:29",
+   "topic": "'Finché ci sarà amore ci sarà vita'",
+   "vector_description": "Giulia vivere dentro amore vita frase Gino memoria figlia",
+   "summary": "La frase che apre il racconto: finché ci sarà amore ci sarà vita."
+  },
+  {
+   "hook_id": 2,
+   "start": "39:27",
+   "end": "39:41",
+   "topic": "'Non ci sarà nessuna sentenza che mi farà felice'",
+   "vector_description": "sentenza felice motivazione morale Gino Cecchettin processo Turetta",
+   "summary": "Nessuna sentenza potrà mai farlo felice."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "39:36",
+   "end": "39:48",
+   "topic": "'Per me tutto è finito quell'11 novembre'",
+   "vector_description": "undici novembre fine Gino Cecchettin vita cambiata omicidio Giulia",
+   "summary": "Per Gino tutto si è fermato l'11 novembre."
+  },
+  {
+   "micro_id": 2,
+   "start": "13:25",
+   "end": "13:38",
+   "topic": "Un altruismo quasi genetico",
+   "vector_description": "altruismo genetico Giulia Cecchettin educazione sorella differenze carattere",
+   "summary": "Gino definisce l'altruismo di Giulia quasi genetico."
+  }
+ ]
+}

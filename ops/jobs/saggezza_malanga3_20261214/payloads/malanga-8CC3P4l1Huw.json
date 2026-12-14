@@ -1,0 +1,625 @@
+{
+ "url": "https://www.youtube.com/watch?v=8CC3P4l1Huw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261214-malanga3-8CC3P4l1Huw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:19",
+   "end": "02:58",
+   "name": "La consapevolezza è la misura della coscienza",
+   "category": "interview",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "Malanga dice che la consapevolezza è la misura della coscienza. La coscienza non si può misurare. Senza consapevolezza crediamo a tutto quello che ci raccontano.",
+   "topics": [
+    "La consapevolezza è la misura della coscienza",
+    "consapevolezza",
+    "misura",
+    "coscienza",
+    "Dio",
+    "cattolici",
+    "misurabile",
+    "credere",
+    "baggianate",
+    "televisione"
+   ],
+   "tags": [
+    "consapevolezza",
+    "misura",
+    "coscienza",
+    "Dio",
+    "cattolici",
+    "misurabile",
+    "credere",
+    "baggianate",
+    "televisione"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "04:29",
+   "end": "05:07",
+   "name": "La bilancia rotta e il buon senso in laboratorio",
+   "category": "interview",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "Uno studente porta un crogiolino e dice che pesa cinque chili perché lo dice la bilancia. Malanga gli dice di usare il buon senso: la bilancia è starata.",
+   "topics": [
+    "La bilancia rotta e il buon senso in laboratorio",
+    "laboratorio",
+    "assistente",
+    "bilancia",
+    "starata",
+    "crogiolino",
+    "porcellana",
+    "buon",
+    "senso",
+    "studente",
+    "pesare",
+    "cinque",
+    "chili",
+    "libro"
+   ],
+   "tags": [
+    "laboratorio",
+    "assistente",
+    "bilancia",
+    "starata",
+    "crogiolino",
+    "porcellana",
+    "buon",
+    "senso",
+    "studente",
+    "pesare",
+    "cinque",
+    "chili",
+    "libro"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "05:36",
+   "end": "06:15",
+   "name": "La storia la scrive chi ha il potere",
+   "category": "interview",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "La storia nei libri la scrive chi ha il potere in quel momento. Se governa la destra, la sinistra è cattiva, e al contrario.",
+   "topics": [
+    "La storia la scrive chi ha il potere",
+    "storia",
+    "libri",
+    "potere",
+    "destra",
+    "sinistra",
+    "cattiva",
+    "governanti",
+    "storicistica",
+    "verità",
+    "ufficiale"
+   ],
+   "tags": [
+    "storia",
+    "libri",
+    "potere",
+    "destra",
+    "sinistra",
+    "cattiva",
+    "governanti",
+    "storicistica",
+    "verità",
+    "ufficiale"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "06:54",
+   "end": "07:34",
+   "name": "Einstein: la formula vera ha un pezzo in più",
+   "category": "interview",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "Tutti conoscono E uguale mc al quadrato. Malanga dice che la formula vera ha un altro pezzo. La gente lo cancella perché è piccolo, ma a volte conta.",
+   "topics": [
+    "Einstein: la formula vera ha un pezzo in più",
+    "Einstein",
+    "equazione",
+    "relatività",
+    "massa",
+    "velocità",
+    "luce",
+    "quadrato",
+    "formula",
+    "vera",
+    "pezzetto",
+    "cancellato"
+   ],
+   "tags": [
+    "Einstein",
+    "equazione",
+    "relatività",
+    "massa",
+    "velocità",
+    "luce",
+    "quadrato",
+    "formula",
+    "vera",
+    "pezzetto",
+    "cancellato"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "13:38",
+   "end": "14:09",
+   "name": "Prigogine e Higgs: il Nobel ma non sono convinti",
+   "category": "interview",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "Prigogine prende il Nobel per il tempo in una sola direzione, poi dice in conferenza di non esserne convinto. Anche Higgs, a 82 anni, dubita del bosone.",
+   "topics": [
+    "Prigogine e Higgs: il Nobel ma non sono convinti",
+    "Ilya",
+    "Prigogine",
+    "Nobel",
+    "tempo",
+    "direzione",
+    "Higgs",
+    "bosone",
+    "conferenza",
+    "Lovanio",
+    "convinto",
+    "giornali"
+   ],
+   "tags": [
+    "Ilya",
+    "Prigogine",
+    "Nobel",
+    "tempo",
+    "direzione",
+    "Higgs",
+    "bosone",
+    "conferenza",
+    "Lovanio",
+    "convinto",
+    "giornali"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "17:13",
+   "end": "17:50",
+   "name": "Sant'Agostino e il tempo lineare della Chiesa",
+   "category": "interview",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "Se il tempo fosse circolare, l'uomo potrebbe ripeccare e Dio dovrebbe riperdonare. Per la Chiesa il tempo deve essere lineare. La fisica quantistica dice che è circolare.",
+   "topics": [
+    "Sant'Agostino e il tempo lineare della Chiesa",
+    "SantAgostino",
+    "tempo",
+    "lineare",
+    "circolare",
+    "Chiesa",
+    "cattolica",
+    "peccato",
+    "perdono",
+    "Gesù",
+    "alleanza",
+    "tradizioni",
+    "antiche"
+   ],
+   "tags": [
+    "SantAgostino",
+    "tempo",
+    "lineare",
+    "circolare",
+    "Chiesa",
+    "cattolica",
+    "peccato",
+    "perdono",
+    "Gesù",
+    "alleanza",
+    "tradizioni",
+    "antiche"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "18:57",
+   "end": "19:30",
+   "name": "Il fotone è l'unico senza antiparticella",
+   "category": "interview",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "Tutte le particelle hanno l'antiparticella, tranne il fotone. Malanga dice che questo crea problemi enormi quando l'universo si richiude su se stesso.",
+   "topics": [
+    "Il fotone è l'unico senza antiparticella",
+    "fotone",
+    "antiparticella",
+    "elettrone",
+    "antielettrone",
+    "protone",
+    "antiprotone",
+    "carica",
+    "energia",
+    "universo",
+    "zero",
+    "calcolo"
+   ],
+   "tags": [
+    "fotone",
+    "antiparticella",
+    "elettrone",
+    "antielettrone",
+    "protone",
+    "antiprotone",
+    "carica",
+    "energia",
+    "universo",
+    "zero",
+    "calcolo"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "21:01",
+   "end": "21:41",
+   "name": "La coscienza è un radar cieco e si divide in due",
+   "category": "interview",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "La coscienza è come un radar: lancia il segnale ma non trova niente su cui rimbalzare. Per sapere com'è fatta deve dividersi in due e specchiarsi.",
+   "topics": [
+    "La coscienza è un radar cieco e si divide in due",
+    "coscienza",
+    "radar",
+    "cieca",
+    "segnale",
+    "specchio",
+    "dividersi",
+    "due",
+    "oggetto",
+    "informazione",
+    "antenna"
+   ],
+   "tags": [
+    "coscienza",
+    "radar",
+    "cieca",
+    "segnale",
+    "specchio",
+    "dividersi",
+    "due",
+    "oggetto",
+    "informazione",
+    "antenna"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "04:36",
+   "end": "04:49",
+   "name": "'Il buon senso ti dice che non può essere'",
+   "category": "hook",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "Lo studente crede alla bilancia starata. Malanga gli dice che il buon senso gli dice che quel cosino non può pesare cinque chili.",
+   "topics": [
+    "'Il buon senso ti dice che non può essere'",
+    "buon",
+    "senso",
+    "bilancia",
+    "pesare",
+    "oggetto",
+    "piccolo",
+    "impossibile"
+   ],
+   "tags": [
+    "buon",
+    "senso",
+    "bilancia",
+    "pesare",
+    "oggetto",
+    "piccolo",
+    "impossibile"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "13:43",
+   "end": "13:54",
+   "name": "'Mi hanno dato il Nobel, ma non sono convinto'",
+   "category": "hook",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "Prigogine dice in conferenza a Lovanio: mi hanno dato il Nobel per il tempo in una sola direzione, ma io non sono convinto.",
+   "topics": [
+    "'Mi hanno dato il Nobel, ma non sono convinto'",
+    "Prigogine",
+    "Nobel",
+    "conferenza",
+    "Lovanio",
+    "tempo",
+    "direzione",
+    "convinto"
+   ],
+   "tags": [
+    "Prigogine",
+    "Nobel",
+    "conferenza",
+    "Lovanio",
+    "tempo",
+    "direzione",
+    "convinto"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "21:29",
+   "end": "21:41",
+   "name": "'È cieca perché non c'è niente da vedere'",
+   "category": "hook",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "La coscienza non è cieca perché non ha occhi. È cieca perché non c'è niente da vedere, e non può saperlo da sola.",
+   "topics": [
+    "'È cieca perché non c'è niente da vedere'",
+    "coscienza",
+    "radar",
+    "cieca",
+    "niente",
+    "vedere",
+    "segnale",
+    "specchio",
+    "due"
+   ],
+   "tags": [
+    "coscienza",
+    "radar",
+    "cieca",
+    "niente",
+    "vedere",
+    "segnale",
+    "specchio",
+    "due"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "05:08",
+   "end": "05:15",
+   "name": "'Basta una virgola per cambiare il senso'",
+   "category": "micro",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "Basta una virgola in un discorso scientifico per cambiare completamente il senso.",
+   "topics": [
+    "'Basta una virgola per cambiare il senso'",
+    "virgola",
+    "discorso",
+    "scientifico",
+    "cambiare",
+    "senso",
+    "parola"
+   ],
+   "tags": [
+    "virgola",
+    "discorso",
+    "scientifico",
+    "cambiare",
+    "senso",
+    "parola"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "06:15",
+   "end": "06:23",
+   "name": "'Pi greco non è né di destra né di sinistra'",
+   "category": "micro",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "Malanga pensava che sulla scienza non ci si potesse allargare. Pi greco non è né di destra né di sinistra, è pi greco.",
+   "topics": [
+    "'Pi greco non è né di destra né di sinistra'",
+    "greco",
+    "destra",
+    "sinistra",
+    "scienza",
+    "storia",
+    "potere"
+   ],
+   "tags": [
+    "greco",
+    "destra",
+    "sinistra",
+    "scienza",
+    "storia",
+    "potere"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  },
+  {
+   "start": "19:03",
+   "end": "19:09",
+   "name": "'Il fotone non deve avere l'antiparticella'",
+   "category": "micro",
+   "source_title": "Corrado Malanga. Sulle bugie della scienza. - Conferenza in crociera",
+   "source_channel": "Evoluchannel Davide Cristallo",
+   "summary": "Il fotone è l'unico che non deve avere la sua antiparticella, mentre elettroni e protoni ce l'hanno.",
+   "topics": [
+    "'Il fotone non deve avere l'antiparticella'",
+    "fotone",
+    "antiparticella",
+    "unico",
+    "particelle",
+    "carica",
+    "positiva",
+    "negativa"
+   ],
+   "tags": [
+    "fotone",
+    "antiparticella",
+    "unico",
+    "particelle",
+    "carica",
+    "positiva",
+    "negativa"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Davide Cristallo"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ilya Prigogine",
+    "Albert Einstein",
+    "Sant'Agostino",
+    "Peter Higgs"
+   ]
+  }
+ ]
+}

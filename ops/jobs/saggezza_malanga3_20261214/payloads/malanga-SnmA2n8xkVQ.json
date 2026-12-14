@@ -1,0 +1,563 @@
+{
+ "url": "https://www.youtube.com/watch?v=SnmA2n8xkVQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261214-malanga3-SnmA2n8xkVQ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "17:41",
+   "end": "18:21",
+   "name": "La mappa del territorio dipende dalla macchina fotografica",
+   "category": "interview",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "Gli ipnotisti parlano di mappa del territorio. La fotografia dipende dalla volontà della macchina fotografica: coscienza e consapevolezza.",
+   "topics": [
+    "La mappa del territorio dipende dalla macchina fotografica",
+    "mappa",
+    "territorio",
+    "fotografia",
+    "macchina",
+    "fotografica",
+    "coscienza",
+    "consapevolezza",
+    "realtà"
+   ],
+   "tags": [
+    "mappa",
+    "territorio",
+    "fotografia",
+    "macchina",
+    "fotografica",
+    "coscienza",
+    "consapevolezza",
+    "realtà"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "41:39",
+   "end": "42:18",
+   "name": "Un programma russo trasforma il suono in immagine",
+   "category": "interview",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "Malanga usa un programma russo che trasforma un suono in immagine mantenendo i dati della simmetria. Dal suono del Big Bang viene fuori la tastiera di un pianoforte.",
+   "topics": [
+    "Un programma russo trasforma il suono in immagine",
+    "programma",
+    "russo",
+    "suono",
+    "immagine",
+    "simmetria",
+    "Big",
+    "Bang",
+    "tastiera",
+    "pianoforte",
+    "dati"
+   ],
+   "tags": [
+    "programma",
+    "russo",
+    "suono",
+    "immagine",
+    "simmetria",
+    "Big",
+    "Bang",
+    "tastiera",
+    "pianoforte",
+    "dati"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "50:20",
+   "end": "50:58",
+   "name": "Il diavolo fa le pentole ma non i coperchi: lo spaziotempo non si piega",
+   "category": "interview",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "Il diavolo fa le pentole ma non i coperchi. La NASA dimostra che lo spaziotempo non si piega. Se sta dritto non c'è accelerazione, non c'è materia, non si può misurare la massa.",
+   "topics": [
+    "Il diavolo fa le pentole ma non i coperchi: lo spaziotempo non si piega",
+    "diavolo",
+    "pentole",
+    "coperchi",
+    "NASA",
+    "spazio",
+    "tempo",
+    "piega",
+    "accelerazione",
+    "massa",
+    "misurare"
+   ],
+   "tags": [
+    "diavolo",
+    "pentole",
+    "coperchi",
+    "NASA",
+    "spazio",
+    "tempo",
+    "piega",
+    "accelerazione",
+    "massa",
+    "misurare"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "53:15",
+   "end": "53:55",
+   "name": "Siamo dentro un buco nero: l'orizzonte degli eventi",
+   "category": "interview",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "Il buco nero è la rappresentazione di un universo visto dall'esterno. Noi siamo all'interno di un buco nero, dentro l'orizzonte degli eventi.",
+   "topics": [
+    "Siamo dentro un buco nero: l'orizzonte degli eventi",
+    "buco",
+    "nero",
+    "universo",
+    "esterno",
+    "orizzonte",
+    "eventi",
+    "guscio",
+    "dentro",
+    "noi",
+    "siamo"
+   ],
+   "tags": [
+    "buco",
+    "nero",
+    "universo",
+    "esterno",
+    "orizzonte",
+    "eventi",
+    "guscio",
+    "dentro",
+    "noi",
+    "siamo"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "54:42",
+   "end": "55:21",
+   "name": "Informazione, coscienza e consapevolezza sono la stessa cosa",
+   "category": "interview",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "Sei più consapevole, hai più informazione. Informazione, coscienza, consapevolezza ed entropia sono la stessa cosa. La coscienza non può diminuire.",
+   "topics": [
+    "Informazione, coscienza e consapevolezza sono la stessa cosa",
+    "informazione",
+    "coscienza",
+    "consapevolezza",
+    "entropia",
+    "stessa",
+    "cosa",
+    "aumentare",
+    "buco",
+    "nero",
+    "superficie"
+   ],
+   "tags": [
+    "informazione",
+    "coscienza",
+    "consapevolezza",
+    "entropia",
+    "stessa",
+    "cosa",
+    "aumentare",
+    "buco",
+    "nero",
+    "superficie"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "84:25",
+   "end": "85:04",
+   "name": "La formula di Hawking sulla tomba: la più bella del mondo",
+   "category": "interview",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "La superficie si divide in due e vengono fuori quei due che vediamo nelle formule. La formula di Hawking è sulla sua tomba: è la più bella del mondo.",
+   "topics": [
+    "La formula di Hawking sulla tomba: la più bella del mondo",
+    "Hawking",
+    "formula",
+    "tomba",
+    "superficie",
+    "due",
+    "simboli",
+    "universo",
+    "bella",
+    "mondo"
+   ],
+   "tags": [
+    "Hawking",
+    "formula",
+    "tomba",
+    "superficie",
+    "due",
+    "simboli",
+    "universo",
+    "bella",
+    "mondo"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "112:51",
+   "end": "113:31",
+   "name": "La coscienza crea la materia",
+   "category": "interview",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "La coscienza non è uno stato della materia: la coscienza è la materia, perché ha creato la materia. Noi costruiamo l'universo olografico.",
+   "topics": [
+    "La coscienza crea la materia",
+    "coscienza",
+    "materia",
+    "creato",
+    "ologramma",
+    "fisico",
+    "costruire",
+    "universo"
+   ],
+   "tags": [
+    "coscienza",
+    "materia",
+    "creato",
+    "ologramma",
+    "fisico",
+    "costruire",
+    "universo"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "114:16",
+   "end": "114:55",
+   "name": "Dietro lo schermo olografico cerchi la parte di sé che non conosci",
+   "category": "interview",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "Innescato in voi un processo da cui non si può più tornare indietro. Cercherete che cosa si nasconde dietro lo schermo olografico e troverete la parte di sé che non conoscevate: la consapevolezza di sé.",
+   "topics": [
+    "Dietro lo schermo olografico cerchi la parte di sé che non conosci",
+    "schermo",
+    "olografico",
+    "processo",
+    "indietro",
+    "tornare",
+    "nascosto",
+    "parte",
+    "consapevolezza",
+    "finale"
+   ],
+   "tags": [
+    "schermo",
+    "olografico",
+    "processo",
+    "indietro",
+    "tornare",
+    "nascosto",
+    "parte",
+    "consapevolezza",
+    "finale"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "17:50",
+   "end": "17:58",
+   "name": "'La fotografia dipende dalla macchina fotografica'",
+   "category": "hook",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "La mappa del territorio è la fotografia che ti sei fatto, ma la fotografia dipende dalla volontà della macchina fotografica.",
+   "topics": [
+    "'La fotografia dipende dalla macchina fotografica'",
+    "fotografia",
+    "macchina",
+    "fotografica",
+    "volontà",
+    "mappa",
+    "territorio"
+   ],
+   "tags": [
+    "fotografia",
+    "macchina",
+    "fotografica",
+    "volontà",
+    "mappa",
+    "territorio"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "50:20",
+   "end": "50:31",
+   "name": "'Il diavolo fa le pentole ma non i coperchi'",
+   "category": "hook",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "Il diavolo fa le pentole ma non i coperchi. La NASA dimostra che lo spaziotempo non si piega.",
+   "topics": [
+    "'Il diavolo fa le pentole ma non i coperchi'",
+    "diavolo",
+    "pentole",
+    "coperchi",
+    "NASA",
+    "spaziotempo",
+    "piega"
+   ],
+   "tags": [
+    "diavolo",
+    "pentole",
+    "coperchi",
+    "NASA",
+    "spaziotempo",
+    "piega"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "53:25",
+   "end": "53:38",
+   "name": "'Noi siamo all'interno di un buco nero'",
+   "category": "hook",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "Il buco nero è un universo visto dall'esterno. Noi siamo all'interno di un buco nero.",
+   "topics": [
+    "'Noi siamo all'interno di un buco nero'",
+    "buco",
+    "nero",
+    "universo",
+    "esterno",
+    "dentro",
+    "orizzonte",
+    "eventi"
+   ],
+   "tags": [
+    "buco",
+    "nero",
+    "universo",
+    "esterno",
+    "dentro",
+    "orizzonte",
+    "eventi"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "54:42",
+   "end": "54:51",
+   "name": "'Informazione e coscienza sono la stessa cosa'",
+   "category": "micro",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "Più sei consapevole, più informazione hai. Informazione, coscienza, consapevolezza ed entropia sono la stessa cosa.",
+   "topics": [
+    "'Informazione e coscienza sono la stessa cosa'",
+    "informazione",
+    "coscienza",
+    "consapevolezza",
+    "entropia",
+    "stessa",
+    "cosa"
+   ],
+   "tags": [
+    "informazione",
+    "coscienza",
+    "consapevolezza",
+    "entropia",
+    "stessa",
+    "cosa"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "41:39",
+   "end": "41:49",
+   "name": "'Un programma russo trasforma il suono in immagine'",
+   "category": "micro",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "Un programma russo riesce a trasformare un suono in immagine mantenendo i dati della simmetria.",
+   "topics": [
+    "'Un programma russo trasforma il suono in immagine'",
+    "programma",
+    "russo",
+    "suono",
+    "immagine",
+    "simmetria",
+    "Big",
+    "Bang"
+   ],
+   "tags": [
+    "programma",
+    "russo",
+    "suono",
+    "immagine",
+    "simmetria",
+    "Big",
+    "Bang"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  },
+  {
+   "start": "114:35",
+   "end": "114:42",
+   "name": "'Avrai finalmente la consapevolezza di sé'",
+   "category": "micro",
+   "source_title": "CORRADO MALANGA — REALTÀ DELLA COSCIENZA / COSCIENZA DELLA REALTÀ Conferenza Cirié (TO) 12/09/2020",
+   "source_channel": "PIANETAVERDE",
+   "summary": "Quando avrai capito, avrai visto la parte di sé che non conoscevi: la consapevolezza di sé.",
+   "topics": [
+    "'Avrai finalmente la consapevolezza di sé'",
+    "consapevolezza",
+    "parte",
+    "conosciuta",
+    "schermo",
+    "olografico",
+    "finale"
+   ],
+   "tags": [
+    "consapevolezza",
+    "parte",
+    "conosciuta",
+    "schermo",
+    "olografico",
+    "finale"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "David Bohm",
+    "Albert Einstein",
+    "Stephen Hawking"
+   ]
+  }
+ ]
+}

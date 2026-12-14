@@ -1,0 +1,615 @@
+{
+ "url": "https://www.youtube.com/watch?v=ptzpRoQ2LM0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1e3lL_A3U5DUs1kmKfXnZtmad9Npvxx9Z",
+  "subfolder_name": "20261214-giustizia-ptzpRoQ2LM0",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:40",
+   "end": "02:18",
+   "name": "Mirella Gregori cercata male e come appendice del caso Orlandi",
+   "category": "interview",
+   "source_title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+   "source_channel": "Roberta Bruzzone - Psicologa e Criminologa",
+   "summary": "Bruzzone chiede se Mirella Gregori sia stata cercata davvero. Le autrici del libro rispondono che delle carte emerge un'indagine imperfetta: di Mirella si sono occupati poco e male, e solo come appendice del caso Orlandi.",
+   "topics": [
+    "Mirella Gregori cercata male e come appendice del caso Orlandi",
+    "Mirella",
+    "Gregori",
+    "scomparsa",
+    "Roma",
+    "1983",
+    "indagine",
+    "imperfetta",
+    "carte",
+    "fascicolo",
+    "ricerche",
+    "incomplete",
+    "caso",
+    "Orlandi",
+    "appendice",
+    "silenzio",
+    "famiglia"
+   ],
+   "tags": [
+    "Mirella",
+    "Gregori",
+    "scomparsa",
+    "Roma",
+    "1983",
+    "indagine",
+    "imperfetta",
+    "carte",
+    "fascicolo",
+    "ricerche",
+    "incomplete",
+    "caso",
+    "Orlandi",
+    "appendice",
+    "silenzio",
+    "famiglia"
+   ],
+   "speakers": [
+    "Roberta Bruzzone",
+    "Laura Genovesi",
+    "Margherita Di Biagio"
+   ],
+   "mentioned_people": [
+    "Mirella Gregori",
+    "Emanuela Orlandi",
+    "Sonia De Vito",
+    "Bonarelli"
+   ]
+  },
+  {
+   "start": "02:44",
+   "end": "03:20",
+   "name": "Profilo vittimologico basso: Mirella non era la vittima classica",
+   "category": "interview",
+   "source_title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+   "source_channel": "Roberta Bruzzone - Psicologa e Criminologa",
+   "summary": "Bruzzone spiega che Mirella non aveva le caratteristiche della vittima classica dei sequestri. Era un'adolescente degli anni Ottanta con una vita normale, non una persona disponibile al rapimento.",
+   "topics": [
+    "Profilo vittimologico basso: Mirella non era la vittima classica",
+    "profilo",
+    "vittimologico",
+    "basso",
+    "Mirella",
+    "Gregori",
+    "adolescente",
+    "anni",
+    "Ottanta",
+    "vittima",
+    "classica",
+    "disponibile",
+    "sequestro",
+    "rapimento",
+    "quartiere",
+    "Mentana"
+   ],
+   "tags": [
+    "profilo",
+    "vittimologico",
+    "basso",
+    "Mirella",
+    "Gregori",
+    "adolescente",
+    "anni",
+    "Ottanta",
+    "vittima",
+    "classica",
+    "disponibile",
+    "sequestro",
+    "rapimento",
+    "quartiere",
+    "Mentana"
+   ],
+   "speakers": [
+    "Roberta Bruzzone",
+    "Laura Genovesi",
+    "Margherita Di Biagio"
+   ],
+   "mentioned_people": [
+    "Mirella Gregori",
+    "Emanuela Orlandi",
+    "Sonia De Vito",
+    "Bonarelli"
+   ]
+  },
+  {
+   "start": "14:13",
+   "end": "14:49",
+   "name": "Perché i casi Gregori e Orlandi vanno tenuti separati",
+   "category": "interview",
+   "source_title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+   "source_channel": "Roberta Bruzzone - Psicologa e Criminologa",
+   "summary": "Le autrici dicono perché il caso Gregori e il caso Orlandi vanno tenuti separati. Sostengono che il collegamento tra le due scomparse non ha nemmeno un presupposto.",
+   "topics": [
+    "Perché i casi Gregori e Orlandi vanno tenuti separati",
+    "casi",
+    "separati",
+    "Mirella",
+    "Gregori",
+    "Emanuela",
+    "Orlandi",
+    "nessun",
+    "presupposto",
+    "comune",
+    "scomparsa",
+    "maggio",
+    "giugno",
+    "1983",
+    "Roma",
+    "Vaticano",
+    "teorie"
+   ],
+   "tags": [
+    "casi",
+    "separati",
+    "Mirella",
+    "Gregori",
+    "Emanuela",
+    "Orlandi",
+    "nessun",
+    "presupposto",
+    "comune",
+    "scomparsa",
+    "maggio",
+    "giugno",
+    "1983",
+    "Roma",
+    "Vaticano",
+    "teorie"
+   ],
+   "speakers": [
+    "Roberta Bruzzone",
+    "Laura Genovesi",
+    "Margherita Di Biagio"
+   ],
+   "mentioned_people": [
+    "Mirella Gregori",
+    "Emanuela Orlandi",
+    "Sonia De Vito",
+    "Bonarelli"
+   ]
+  },
+  {
+   "start": "17:42",
+   "end": "18:21",
+   "name": "La questione vestiti ha inquinato la narrazione del caso",
+   "category": "interview",
+   "source_title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+   "source_channel": "Roberta Bruzzone - Psicologa e Criminologa",
+   "summary": "Bruzzone indica un problema serio: la storia dei vestiti ha creato confusione e ha deviato la narrazione del caso. Un telefonista descrive indumenti che non corrispondono alla denuncia.",
+   "topics": [
+    "La questione vestiti ha inquinato la narrazione del caso",
+    "questione",
+    "vestiti",
+    "telefonata",
+    "anonima",
+    "papà",
+    "Gregori",
+    "genero",
+    "indumenti",
+    "Mirella",
+    "scomparsa",
+    "narrazione",
+    "confusa",
+    "caso",
+    "Orlandi"
+   ],
+   "tags": [
+    "questione",
+    "vestiti",
+    "telefonata",
+    "anonima",
+    "papà",
+    "Gregori",
+    "genero",
+    "indumenti",
+    "Mirella",
+    "scomparsa",
+    "narrazione",
+    "confusa",
+    "caso",
+    "Orlandi"
+   ],
+   "speakers": [
+    "Roberta Bruzzone",
+    "Laura Genovesi",
+    "Margherita Di Biagio"
+   ],
+   "mentioned_people": [
+    "Mirella Gregori",
+    "Emanuela Orlandi",
+    "Sonia De Vito",
+    "Bonarelli"
+   ]
+  },
+  {
+   "start": "18:57",
+   "end": "19:36",
+   "name": "La telefonata dei vestiti non torna con la denuncia",
+   "category": "interview",
+   "source_title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+   "source_channel": "Roberta Bruzzone - Psicologa e Criminologa",
+   "summary": "Le autrici dicono che l'oggetto della telefonata è falso. I vestiti descritti dal telefonista non sono quelli indicati dalla madre nei verbali del giorno della scomparsa.",
+   "topics": [
+    "La telefonata dei vestiti non torna con la denuncia",
+    "telefonata",
+    "vestiti",
+    "falso",
+    "verbali",
+    "madre",
+    "Mirella",
+    "Gregori",
+    "indumenti",
+    "diversi",
+    "denuncia",
+    "scomparsa",
+    "settembre",
+    "maggio"
+   ],
+   "tags": [
+    "telefonata",
+    "vestiti",
+    "falso",
+    "verbali",
+    "madre",
+    "Mirella",
+    "Gregori",
+    "indumenti",
+    "diversi",
+    "denuncia",
+    "scomparsa",
+    "settembre",
+    "maggio"
+   ],
+   "speakers": [
+    "Roberta Bruzzone",
+    "Laura Genovesi",
+    "Margherita Di Biagio"
+   ],
+   "mentioned_people": [
+    "Mirella Gregori",
+    "Emanuela Orlandi",
+    "Sonia De Vito",
+    "Bonarelli"
+   ]
+  },
+  {
+   "start": "21:52",
+   "end": "22:31",
+   "name": "Il cameriere Calì e il maglione di Sonia",
+   "category": "interview",
+   "source_title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+   "source_channel": "Roberta Bruzzone - Psicologa e Criminologa",
+   "summary": "Bruzzone racconta la testimonianza di Calì, il cameriere del bar. In una audizione dice di avere visto Mirella entrare in bagno con un maglione e uscire con un maglione di Sonia.",
+   "topics": [
+    "Il cameriere Calì e il maglione di Sonia",
+    "cameriere",
+    "Calì",
+    "bar",
+    "Vito",
+    "testimonianza",
+    "Mirella",
+    "bagno",
+    "maglione",
+    "Sonia",
+    "diario",
+    "vestiti",
+    "prestati",
+    "commissione",
+    "inchiesta"
+   ],
+   "tags": [
+    "cameriere",
+    "Calì",
+    "bar",
+    "Vito",
+    "testimonianza",
+    "Mirella",
+    "bagno",
+    "maglione",
+    "Sonia",
+    "diario",
+    "vestiti",
+    "prestati",
+    "commissione",
+    "inchiesta"
+   ],
+   "speakers": [
+    "Roberta Bruzzone",
+    "Laura Genovesi",
+    "Margherita Di Biagio"
+   ],
+   "mentioned_people": [
+    "Mirella Gregori",
+    "Emanuela Orlandi",
+    "Sonia De Vito",
+    "Bonarelli"
+   ]
+  },
+  {
+   "start": "23:41",
+   "end": "24:16",
+   "name": "I tre passaggi di Mirella: casa, bar, citofonata",
+   "category": "interview",
+   "source_title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+   "source_channel": "Roberta Bruzzone - Psicologa e Criminologa",
+   "summary": "La ricostruzione della giornata: Mirella esce, va al bar del padre, chiama la madre e dice che torna con il papà. Poi rientra e più tardi passa di nuovo al bar di Sonia.",
+   "topics": [
+    "I tre passaggi di Mirella: casa, bar, citofonata",
+    "Mirella",
+    "Gregori",
+    "uscita",
+    "casa",
+    "bar",
+    "padre",
+    "Sonia",
+    "citofonata",
+    "pranzo",
+    "rientro",
+    "passaggi",
+    "ricostruzione",
+    "pomeriggio",
+    "1983"
+   ],
+   "tags": [
+    "Mirella",
+    "Gregori",
+    "uscita",
+    "casa",
+    "bar",
+    "padre",
+    "Sonia",
+    "citofonata",
+    "pranzo",
+    "rientro",
+    "passaggi",
+    "ricostruzione",
+    "pomeriggio",
+    "1983"
+   ],
+   "speakers": [
+    "Roberta Bruzzone",
+    "Laura Genovesi",
+    "Margherita Di Biagio"
+   ],
+   "mentioned_people": [
+    "Mirella Gregori",
+    "Emanuela Orlandi",
+    "Sonia De Vito",
+    "Bonarelli"
+   ]
+  },
+  {
+   "start": "40:23",
+   "end": "40:57",
+   "name": "I diari di Mirella ignorati perché non portavano al Vaticano",
+   "category": "interview",
+   "source_title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+   "source_channel": "Roberta Bruzzone - Psicologa e Criminologa",
+   "summary": "Bruzzone dice che i diari di Mirella contengono tutta la sua vita. Quella parte è stata ignorata perché non portava al collegamento con il caso Orlandi e con il Vaticano.",
+   "topics": [
+    "I diari di Mirella ignorati perché non portavano al Vaticano",
+    "diari",
+    "Mirella",
+    "Gregori",
+    "quindicenne",
+    "paure",
+    "fantasie",
+    "ignorati",
+    "pista",
+    "Vaticano",
+    "Orlandi",
+    "depistaggio",
+    "indagine"
+   ],
+   "tags": [
+    "diari",
+    "Mirella",
+    "Gregori",
+    "quindicenne",
+    "paure",
+    "fantasie",
+    "ignorati",
+    "pista",
+    "Vaticano",
+    "Orlandi",
+    "depistaggio",
+    "indagine"
+   ],
+   "speakers": [
+    "Roberta Bruzzone",
+    "Laura Genovesi",
+    "Margherita Di Biagio"
+   ],
+   "mentioned_people": [
+    "Mirella Gregori",
+    "Emanuela Orlandi",
+    "Sonia De Vito",
+    "Bonarelli"
+   ]
+  },
+  {
+   "start": "01:40",
+   "end": "01:55",
+   "name": "Mirella Gregori è stata cercata?",
+   "category": "hook",
+   "source_title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+   "source_channel": "Roberta Bruzzone - Psicologa e Criminologa",
+   "summary": "La domanda che apre il caso: Mirella Gregori è stata cercata davvero?",
+   "topics": [
+    "Mirella Gregori è stata cercata?",
+    "domanda",
+    "Mirella",
+    "Gregori",
+    "cercata",
+    "indagine",
+    "carte",
+    "scomparsa",
+    "Roma",
+    "1983"
+   ],
+   "tags": [
+    "domanda",
+    "Mirella",
+    "Gregori",
+    "cercata",
+    "indagine",
+    "carte",
+    "scomparsa",
+    "Roma",
+    "1983"
+   ],
+   "speakers": [
+    "Roberta Bruzzone",
+    "Laura Genovesi",
+    "Margherita Di Biagio"
+   ],
+   "mentioned_people": [
+    "Mirella Gregori",
+    "Emanuela Orlandi",
+    "Sonia De Vito",
+    "Bonarelli"
+   ]
+  },
+  {
+   "start": "18:57",
+   "end": "19:12",
+   "name": "La telefonata dei vestiti è un falso",
+   "category": "hook",
+   "source_title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+   "source_channel": "Roberta Bruzzone - Psicologa e Criminologa",
+   "summary": "La telefonata sui vestiti è un falso: lo dicono i verbali della madre.",
+   "topics": [
+    "La telefonata dei vestiti è un falso",
+    "telefonata",
+    "vestiti",
+    "falso",
+    "prova",
+    "caso",
+    "Gregori",
+    "depistaggio"
+   ],
+   "tags": [
+    "telefonata",
+    "vestiti",
+    "falso",
+    "prova",
+    "caso",
+    "Gregori",
+    "depistaggio"
+   ],
+   "speakers": [
+    "Roberta Bruzzone",
+    "Laura Genovesi",
+    "Margherita Di Biagio"
+   ],
+   "mentioned_people": [
+    "Mirella Gregori",
+    "Emanuela Orlandi",
+    "Sonia De Vito",
+    "Bonarelli"
+   ]
+  },
+  {
+   "start": "15:27",
+   "end": "15:39",
+   "name": "Manca la rivendicazione del sequestro",
+   "category": "micro",
+   "source_title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+   "source_channel": "Roberta Bruzzone - Psicologa e Criminologa",
+   "summary": "Nella scomparsa di Mirella manca il presupposto base di ogni sequestro: la rivendicazione.",
+   "topics": [
+    "Manca la rivendicazione del sequestro",
+    "rivendicazione",
+    "sequestro",
+    "assente",
+    "Mirella",
+    "Gregori",
+    "fronte",
+    "turco",
+    "atti",
+    "indagine"
+   ],
+   "tags": [
+    "rivendicazione",
+    "sequestro",
+    "assente",
+    "Mirella",
+    "Gregori",
+    "fronte",
+    "turco",
+    "atti",
+    "indagine"
+   ],
+   "speakers": [
+    "Roberta Bruzzone",
+    "Laura Genovesi",
+    "Margherita Di Biagio"
+   ],
+   "mentioned_people": [
+    "Mirella Gregori",
+    "Emanuela Orlandi",
+    "Sonia De Vito",
+    "Bonarelli"
+   ]
+  },
+  {
+   "start": "37:09",
+   "end": "37:23",
+   "name": "Solo un indirizzo vicino per collegarla al Vaticano",
+   "category": "micro",
+   "source_title": "SULLE TRACCE DI MIRELLA GREGORI - TUTTO QUELLO CHE NON VI HANNO RACCONTATO",
+   "source_channel": "Roberta Bruzzone - Psicologa e Criminologa",
+   "summary": "Un nome è stato tirato dentro solo perché abitava vicino a Mirella. Serve a collegare Mirella al Vaticano.",
+   "topics": [
+    "Solo un indirizzo vicino per collegarla al Vaticano",
+    "indirizzo",
+    "abitazione",
+    "vicina",
+    "Mirella",
+    "Gregori",
+    "Vaticano",
+    "Bonarelli",
+    "pretesto",
+    "collegamento"
+   ],
+   "tags": [
+    "indirizzo",
+    "abitazione",
+    "vicina",
+    "Mirella",
+    "Gregori",
+    "Vaticano",
+    "Bonarelli",
+    "pretesto",
+    "collegamento"
+   ],
+   "speakers": [
+    "Roberta Bruzzone",
+    "Laura Genovesi",
+    "Margherita Di Biagio"
+   ],
+   "mentioned_people": [
+    "Mirella Gregori",
+    "Emanuela Orlandi",
+    "Sonia De Vito",
+    "Bonarelli"
+   ]
+  }
+ ]
+}

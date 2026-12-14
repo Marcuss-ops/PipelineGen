@@ -1,0 +1,601 @@
+{
+ "url": "https://www.youtube.com/watch?v=p6rI-kD9Ozo",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261214-malanga3-p6rI-kD9Ozo",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "05:13",
+   "end": "05:53",
+   "name": "Lo studio dei sogni nasce dalle adduzioni",
+   "category": "interview",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "Malanga comincia a studiare i sogni all'inizio della ricerca sulle adduzioni. Con test psicologici e ipnosi cercava di capire cosa sognassero i soggetti.",
+   "topics": [
+    "Lo studio dei sogni nasce dalle adduzioni",
+    "sogni",
+    "abduction",
+    "ipnosi",
+    "tecniche",
+    "test",
+    "psicologici",
+    "soggetti",
+    "ricordare",
+    "esperienza",
+    "notte"
+   ],
+   "tags": [
+    "sogni",
+    "abduction",
+    "ipnosi",
+    "tecniche",
+    "test",
+    "psicologici",
+    "soggetti",
+    "ricordare",
+    "esperienza",
+    "notte"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "06:04",
+   "end": "06:42",
+   "name": "Sogno vero e sogno creduto: la parete che si apre",
+   "category": "interview",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "Bisognava distinguere il sogno vero dal sogno creduto. Il soggetto pensava di aver sognato la parete che si apre ed essere portato via, ma era un ricordo reale.",
+   "topics": [
+    "Sogno vero e sogno creduto: la parete che si apre",
+    "sogno",
+    "vero",
+    "creduto",
+    "parete",
+    "camera",
+    "aperto",
+    "entrato",
+    "operazioni",
+    "chirurgiche",
+    "letto"
+   ],
+   "tags": [
+    "sogno",
+    "vero",
+    "creduto",
+    "parete",
+    "camera",
+    "aperto",
+    "entrato",
+    "operazioni",
+    "chirurgiche",
+    "letto"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "06:49",
+   "end": "07:27",
+   "name": "I sogni reali sono esperienze di vita vera",
+   "category": "interview",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "I sogni finti erano esperienze di vita reale. L'inconscio rielaborava informazioni che non trovavano posto nella vita del soggetto. Malanga ne ha analizzati migliaia.",
+   "topics": [
+    "I sogni reali sono esperienze di vita vera",
+    "sogni",
+    "reali",
+    "esperienza",
+    "vita",
+    "inconscio",
+    "rielaborare",
+    "informazioni",
+    "milioni",
+    "analizzati",
+    "casi"
+   ],
+   "tags": [
+    "sogni",
+    "reali",
+    "esperienza",
+    "vita",
+    "inconscio",
+    "rielaborare",
+    "informazioni",
+    "milioni",
+    "analizzati",
+    "casi"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "08:08",
+   "end": "08:48",
+   "name": "Stessa parte del cervello per vedere e sognare",
+   "category": "interview",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "La stessa parte del cervello che ci fa guardare fuori è quella che rielabora i sogni e i vissuti immaginari.",
+   "topics": [
+    "Stessa parte del cervello per vedere e sognare",
+    "cervello",
+    "neurofisiologo",
+    "guardare",
+    "esterno",
+    "rielaborare",
+    "sogni",
+    "vissuti",
+    "immaginari",
+    "stessa",
+    "parte"
+   ],
+   "tags": [
+    "cervello",
+    "neurofisiologo",
+    "guardare",
+    "esterno",
+    "rielaborare",
+    "sogni",
+    "vissuti",
+    "immaginari",
+    "stessa",
+    "parte"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "11:15",
+   "end": "11:53",
+   "name": "Il cervello lettore di ologrammi con tre testine",
+   "category": "interview",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "Secondo Pribram il cervello è un lettore di ologrammi. Tre testine leggono spazio, tempo ed energia: spirito, tempo e parte animica.",
+   "topics": [
+    "Il cervello lettore di ologrammi con tre testine",
+    "Pribram",
+    "cervello",
+    "lettore",
+    "ologrammi",
+    "universo",
+    "olografico",
+    "tre",
+    "testine",
+    "spazio",
+    "tempo",
+    "energia",
+    "parte",
+    "animica"
+   ],
+   "tags": [
+    "Pribram",
+    "cervello",
+    "lettore",
+    "ologrammi",
+    "universo",
+    "olografico",
+    "tre",
+    "testine",
+    "spazio",
+    "tempo",
+    "energia",
+    "parte",
+    "animica"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "15:49",
+   "end": "16:27",
+   "name": "Di giorno comanda lo spirito, di notte la parte animica",
+   "category": "interview",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "Di giorno comanda la parte spirituale, legata allo spazio. La parte animica è legata al tempo e di notte ha bisogno di farsi sentire.",
+   "topics": [
+    "Di giorno comanda lo spirito, di notte la parte animica",
+    "parte",
+    "spirituale",
+    "spazio",
+    "animica",
+    "tempo",
+    "notte",
+    "giornata",
+    "razionalità",
+    "autobus",
+    "sveglia"
+   ],
+   "tags": [
+    "parte",
+    "spirituale",
+    "spazio",
+    "animica",
+    "tempo",
+    "notte",
+    "giornata",
+    "razionalità",
+    "autobus",
+    "sveglia"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "19:08",
+   "end": "19:46",
+   "name": "La parte animica non conosce il tempo: da sempre",
+   "category": "interview",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "Alla parte animica non puoi chiedere che ora è: non sa cosa vuol dire il tempo. Ha avuto tanti contenitori, tutti presenti nel presente.",
+   "topics": [
+    "La parte animica non conosce il tempo: da sempre",
+    "parte",
+    "animica",
+    "tempo",
+    "contenitori",
+    "presente",
+    "coesistenti",
+    "quanti",
+    "ore",
+    "orario",
+    "coscienti"
+   ],
+   "tags": [
+    "parte",
+    "animica",
+    "tempo",
+    "contenitori",
+    "presente",
+    "coesistenti",
+    "quanti",
+    "ore",
+    "orario",
+    "coscienti"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "81:33",
+   "end": "82:12",
+   "name": "La coscienza viene in due per imparare la dualità",
+   "category": "interview",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "La coscienza sa quasi tutto. Sa una sola cosa che non sa: cosa vuol dire essere in due. Per questo crea un universo duale e finito.",
+   "topics": [
+    "La coscienza viene in due per imparare la dualità",
+    "coscienza",
+    "universo",
+    "duale",
+    "finito",
+    "due",
+    "esperienza",
+    "imparare",
+    "crea"
+   ],
+   "tags": [
+    "coscienza",
+    "universo",
+    "duale",
+    "finito",
+    "due",
+    "esperienza",
+    "imparare",
+    "crea"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "06:52",
+   "end": "07:02",
+   "name": "'I sogni reali sono vita vera'",
+   "category": "hook",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "Ci sono i sogni reali: uno fa l'esperienza del sogno, ma è un'esperienza di vita vera.",
+   "topics": [
+    "'I sogni reali sono vita vera'",
+    "sogni",
+    "reali",
+    "esperienza",
+    "vita",
+    "vera",
+    "finto"
+   ],
+   "tags": [
+    "sogni",
+    "reali",
+    "esperienza",
+    "vita",
+    "vera",
+    "finto"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "11:15",
+   "end": "11:23",
+   "name": "'Il cervello è un lettore di ologrammi'",
+   "category": "hook",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "Pribram diceva che il cervello è un lettore di ologrammi e noi siamo in un universo olografico.",
+   "topics": [
+    "'Il cervello è un lettore di ologrammi'",
+    "Pribram",
+    "cervello",
+    "lettore",
+    "ologrammi",
+    "universo",
+    "olografico"
+   ],
+   "tags": [
+    "Pribram",
+    "cervello",
+    "lettore",
+    "ologrammi",
+    "universo",
+    "olografico"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "32:18",
+   "end": "32:28",
+   "name": "'Salire in alto vuol dire acquisire energia'",
+   "category": "hook",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "Andare in alto nel sogno vuol dire acquisire energia. Sognare di entrare in una grotta vuol dire entrare dentro di sé.",
+   "topics": [
+    "'Salire in alto vuol dire acquisire energia'",
+    "sognare",
+    "alto",
+    "energia",
+    "asse",
+    "verticale",
+    "grotta",
+    "dentro",
+    "inconscio"
+   ],
+   "tags": [
+    "sognare",
+    "alto",
+    "energia",
+    "asse",
+    "verticale",
+    "grotta",
+    "dentro",
+    "inconscio"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "08:51",
+   "end": "08:58",
+   "name": "'Jung: i sogni sono un pezzo di realtà'",
+   "category": "micro",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "Jung pensava che i sogni fossero un pezzo di realtà, vista però in un altro modo.",
+   "topics": [
+    "'Jung: i sogni sono un pezzo di realtà'",
+    "Jung",
+    "sogni",
+    "pezzo",
+    "realtà",
+    "vista",
+    "altro",
+    "modo",
+    "onirica"
+   ],
+   "tags": [
+    "Jung",
+    "sogni",
+    "pezzo",
+    "realtà",
+    "vista",
+    "altro",
+    "modo",
+    "onirica"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "06:09",
+   "end": "06:20",
+   "name": "'Distinguere il sogno vero dal creduto sogno'",
+   "category": "micro",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "Bisognava distinguere quello che era il sogno vero dal creduto sogno.",
+   "topics": [
+    "'Distinguere il sogno vero dal creduto sogno'",
+    "distinguere",
+    "sogno",
+    "vero",
+    "creduto",
+    "soggetto",
+    "ricordare",
+    "collocare",
+    "realtà"
+   ],
+   "tags": [
+    "distinguere",
+    "sogno",
+    "vero",
+    "creduto",
+    "soggetto",
+    "ricordare",
+    "collocare",
+    "realtà"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  },
+  {
+   "start": "82:20",
+   "end": "82:31",
+   "name": "'La coscienza non è immortale, è eterna'",
+   "category": "micro",
+   "source_title": "Corrado Malanga: Rapporto tra Sogni e Coscienza",
+   "source_channel": "Universo Sogni",
+   "summary": "Morendo lasciamo il contenitore per capire che la morte non esiste. La coscienza non è immortale, è eterna.",
+   "topics": [
+    "'La coscienza non è immortale, è eterna'",
+    "morte",
+    "contenitore",
+    "esperienza",
+    "coscienza",
+    "eterna",
+    "esiste"
+   ],
+   "tags": [
+    "morte",
+    "contenitore",
+    "esperienza",
+    "coscienza",
+    "eterna",
+    "esiste"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Universo Sogni"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Carl Jung",
+    "Karl Pribram",
+    "David Bohm"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,429 @@
+{
+ "url": "https://www.youtube.com/watch?v=-l8IMSZFgDc",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1tsQmRFrMjIgVbSO4iQ2bicYymtpXDlNt",
+  "subfolder_name": "20261214-giustizia--l8IMSZFgDc",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "31:40",
+   "end": "32:16",
+   "name": "La censura oggi è l'abbondanza di informazioni",
+   "category": "interview",
+   "source_title": "L'OSSESSIONE VERSO IL MALE! ROBERTO SAVIANO passa dal BSMT!",
+   "source_channel": "The BSMT by Gianluca Gazzoli",
+   "summary": "Saviano dice che la censura oggi non è il silenzio ma l'abbondanza di informazioni. La nuova retorica è negare: 'la camorra non esiste, la stai diffondendo tu che la racconti'.",
+   "topics": [
+    "La censura oggi è l'abbondanza di informazioni",
+    "censura",
+    "abbondanza",
+    "informazioni",
+    "camorra",
+    "negazione",
+    "Saviano",
+    "racconto",
+    "diffondere",
+    "strage",
+    "Monreale",
+    "ragazzini",
+    "armi"
+   ],
+   "tags": [
+    "censura",
+    "abbondanza",
+    "informazioni",
+    "camorra",
+    "negazione",
+    "Saviano",
+    "racconto",
+    "diffondere",
+    "strage",
+    "Monreale",
+    "ragazzini",
+    "armi"
+   ],
+   "speakers": [
+    "Roberto Saviano",
+    "Gianluca Gazzoli"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Tommaso Buscetta",
+    "Tony Soprano",
+    "Roberto Saviano"
+   ]
+  },
+  {
+   "start": "32:16",
+   "end": "32:55",
+   "name": "Il ragazzo con la pistola spera di essere assunto",
+   "category": "interview",
+   "source_title": "L'OSSESSIONE VERSO IL MALE! ROBERTO SAVIANO passa dal BSMT!",
+   "source_channel": "The BSMT by Gianluca Gazzoli",
+   "summary": "Saviano racconta di un ragazzo dello Zen che va in giro armato sperando di essere preso in un gruppo. Non vuole fare il killer: vuole la pizzeria, il ristorante, l'hotel.",
+   "topics": [
+    "Il ragazzo con la pistola spera di essere assunto",
+    "ragazzo",
+    "pistola",
+    "disoccupazione",
+    "giovanile",
+    "Zen",
+    "Napoli",
+    "gruppo",
+    "assunto",
+    "pizzeria",
+    "ristorante",
+    "hotel",
+    "concessionaria",
+    "scarpe"
+   ],
+   "tags": [
+    "ragazzo",
+    "pistola",
+    "disoccupazione",
+    "giovanile",
+    "Zen",
+    "Napoli",
+    "gruppo",
+    "assunto",
+    "pizzeria",
+    "ristorante",
+    "hotel",
+    "concessionaria",
+    "scarpe"
+   ],
+   "speakers": [
+    "Roberto Saviano",
+    "Gianluca Gazzoli"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Tommaso Buscetta",
+    "Tony Soprano",
+    "Roberto Saviano"
+   ]
+  },
+  {
+   "start": "45:16",
+   "end": "45:52",
+   "name": "Buscetta e il gergo: 'non vorrei scoprire il culetto a nessuno'",
+   "category": "interview",
+   "source_title": "L'OSSESSIONE VERSO IL MALE! ROBERTO SAVIANO passa dal BSMT!",
+   "source_channel": "The BSMT by Gianluca Gazzoli",
+   "summary": "Saviano usa la storia di Buscetta raccontata da Luciano Ligio: il pentito parla di un colpo di stato con un gergo. Dice 'non vorrei scoprire il culetto a nessuno' per dire che non approfondisce.",
+   "topics": [
+    "Buscetta e il gergo: 'non vorrei scoprire il culetto a nessuno'",
+    "Buscetta",
+    "pentito",
+    "gergo",
+    "colpo",
+    "Ligio",
+    "capo",
+    "mafia",
+    "bermuda",
+    "regole",
+    "uomo",
+    "d'onore",
+    "dettagli"
+   ],
+   "tags": [
+    "Buscetta",
+    "pentito",
+    "gergo",
+    "colpo",
+    "Ligio",
+    "capo",
+    "mafia",
+    "bermuda",
+    "regole",
+    "uomo",
+    "d'onore",
+    "dettagli"
+   ],
+   "speakers": [
+    "Roberto Saviano",
+    "Gianluca Gazzoli"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Tommaso Buscetta",
+    "Tony Soprano",
+    "Roberto Saviano"
+   ]
+  },
+  {
+   "start": "52:45",
+   "end": "53:20",
+   "name": "Gli insulti su TikTok e la finta accusa su Gomorra",
+   "category": "interview",
+   "source_title": "L'OSSESSIONE VERSO IL MALE! ROBERTO SAVIANO passa dal BSMT!",
+   "source_channel": "The BSMT by Gianluca Gazzoli",
+   "summary": "Saviano racconta chi lo insulta sui social: persone che hanno ucciso e spacciato e ora fingono di essere fuori da quel mondo. Lo accusano di avere fatto fare gli omicidi con Gomorra.",
+   "topics": [
+    "Gli insulti su TikTok e la finta accusa su Gomorra",
+    "collaboratori",
+    "giustizia",
+    "TikTok",
+    "insulti",
+    "finta",
+    "accusa",
+    "Gomorra",
+    "omicidi",
+    "spacciatori",
+    "dirette",
+    "social",
+    "discendenti",
+    "camorra",
+    "brand"
+   ],
+   "tags": [
+    "collaboratori",
+    "giustizia",
+    "TikTok",
+    "insulti",
+    "finta",
+    "accusa",
+    "Gomorra",
+    "omicidi",
+    "spacciatori",
+    "dirette",
+    "social",
+    "discendenti",
+    "camorra",
+    "brand"
+   ],
+   "speakers": [
+    "Roberto Saviano",
+    "Gianluca Gazzoli"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Tommaso Buscetta",
+    "Tony Soprano",
+    "Roberto Saviano"
+   ]
+  },
+  {
+   "start": "53:37",
+   "end": "54:18",
+   "name": "Vendono i brand e giocano a fare i guappi",
+   "category": "interview",
+   "source_title": "L'OSSESSIONE VERSO IL MALE! ROBERTO SAVIANO passa dal BSMT!",
+   "source_channel": "The BSMT by Gianluca Gazzoli",
+   "summary": "Saviano dice che questi personaggi vendono i loro brand e recitano la parte dei guappi. Sostengono che solo chi ha fatto una rapina può parlare di rapine.",
+   "topics": [
+    "Vendono i brand e giocano a fare i guappi",
+    "brand",
+    "guappi",
+    "Napoli",
+    "dirette",
+    "social",
+    "soldi",
+    "riscatto",
+    "giovani",
+    "rapine",
+    "esperienza",
+    "intervista",
+    "autorizzazione"
+   ],
+   "tags": [
+    "brand",
+    "guappi",
+    "Napoli",
+    "dirette",
+    "social",
+    "soldi",
+    "riscatto",
+    "giovani",
+    "rapine",
+    "esperienza",
+    "intervista",
+    "autorizzazione"
+   ],
+   "speakers": [
+    "Roberto Saviano",
+    "Gianluca Gazzoli"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Tommaso Buscetta",
+    "Tony Soprano",
+    "Roberto Saviano"
+   ]
+  },
+  {
+   "start": "31:45",
+   "end": "31:57",
+   "name": "'Saviano, non è vero che la camorra esiste'",
+   "category": "hook",
+   "source_title": "L'OSSESSIONE VERSO IL MALE! ROBERTO SAVIANO passa dal BSMT!",
+   "source_channel": "The BSMT by Gianluca Gazzoli",
+   "summary": "La nuova forma di censura: dirti che la camorra non esiste.",
+   "topics": [
+    "'Saviano, non è vero che la camorra esiste'",
+    "frase",
+    "negazione",
+    "camorra",
+    "censura",
+    "nuova",
+    "retorica",
+    "Saviano",
+    "falso"
+   ],
+   "tags": [
+    "frase",
+    "negazione",
+    "camorra",
+    "censura",
+    "nuova",
+    "retorica",
+    "Saviano",
+    "falso"
+   ],
+   "speakers": [
+    "Roberto Saviano",
+    "Gianluca Gazzoli"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Tommaso Buscetta",
+    "Tony Soprano",
+    "Roberto Saviano"
+   ]
+  },
+  {
+   "start": "32:23",
+   "end": "32:36",
+   "name": "'Quella pistola significa: prendimi nel tuo gruppo'",
+   "category": "hook",
+   "source_title": "L'OSSESSIONE VERSO IL MALE! ROBERTO SAVIANO passa dal BSMT!",
+   "source_channel": "The BSMT by Gianluca Gazzoli",
+   "summary": "La pistola del ragazzo non serve a uccidere: serve a farsi assumere dal gruppo.",
+   "topics": [
+    "'Quella pistola significa: prendimi nel tuo gruppo'",
+    "pistola",
+    "ragazzo",
+    "assunto",
+    "gruppo",
+    "servizio",
+    "disoccupazione",
+    "armi",
+    "Napoli",
+    "speranza"
+   ],
+   "tags": [
+    "pistola",
+    "ragazzo",
+    "assunto",
+    "gruppo",
+    "servizio",
+    "disoccupazione",
+    "armi",
+    "Napoli",
+    "speranza"
+   ],
+   "speakers": [
+    "Roberto Saviano",
+    "Gianluca Gazzoli"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Tommaso Buscetta",
+    "Tony Soprano",
+    "Roberto Saviano"
+   ]
+  },
+  {
+   "start": "52:57",
+   "end": "53:09",
+   "name": "'Sei tu che fai fare gli omicidi perché hai fatto Gomorra'",
+   "category": "micro",
+   "source_title": "L'OSSESSIONE VERSO IL MALE! ROBERTO SAVIANO passa dal BSMT!",
+   "source_channel": "The BSMT by Gianluca Gazzoli",
+   "summary": "L'accusa che gli rivolgono: 'sei tu che fai fare gli omicidi perché hai scritto Gomorra'.",
+   "topics": [
+    "'Sei tu che fai fare gli omicidi perché hai fatto Gomorra'",
+    "accusa",
+    "finta",
+    "Gomorra",
+    "omicidi",
+    "colpa",
+    "Saviano",
+    "social",
+    "insulti"
+   ],
+   "tags": [
+    "accusa",
+    "finta",
+    "Gomorra",
+    "omicidi",
+    "colpa",
+    "Saviano",
+    "social",
+    "insulti"
+   ],
+   "speakers": [
+    "Roberto Saviano",
+    "Gianluca Gazzoli"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Tommaso Buscetta",
+    "Tony Soprano",
+    "Roberto Saviano"
+   ]
+  },
+  {
+   "start": "32:09",
+   "end": "32:23",
+   "name": "Settanta per cento di disoccupazione giovanile",
+   "category": "micro",
+   "source_title": "L'OSSESSIONE VERSO IL MALE! ROBERTO SAVIANO passa dal BSMT!",
+   "source_channel": "The BSMT by Gianluca Gazzoli",
+   "summary": "Allo Zen il 70 per cento dei giovani non ha lavoro: l'organizzazione diventa l'unica possibilità.",
+   "topics": [
+    "Settanta per cento di disoccupazione giovanile",
+    "disoccupazione",
+    "giovanile",
+    "settanta",
+    "cento",
+    "Zen",
+    "Napoli",
+    "ragazzi",
+    "pistola",
+    "armi"
+   ],
+   "tags": [
+    "disoccupazione",
+    "giovanile",
+    "settanta",
+    "cento",
+    "Zen",
+    "Napoli",
+    "ragazzi",
+    "pistola",
+    "armi"
+   ],
+   "speakers": [
+    "Roberto Saviano",
+    "Gianluca Gazzoli"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Tommaso Buscetta",
+    "Tony Soprano",
+    "Roberto Saviano"
+   ]
+  }
+ ]
+}

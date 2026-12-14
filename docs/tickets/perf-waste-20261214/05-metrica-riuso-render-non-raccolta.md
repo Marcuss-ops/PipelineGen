@@ -140,17 +140,17 @@ resta la fonte, il contatore è una sua proiezione periodica.
 ## Verifica
 
 ```bash
-curl -s -H "Authorization: Bearer $METRICS_AUTH_TOKEN" http://127.0.0.1:8000/metrics | grep localized_render_reuse
+curl -s -H "Authorization: Bearer $METRICS_AUTH_TOKEN" http://127.0.0.1:8000/metrics | grep overlay_render_cache_requests_total
 ```
 
 Esito atteso: la famiglia presente, con `hit` > 0 su una run che riusa i render.
 
 ## Criterio di chiusura
 
-- [ ] `localized_render_reuse_total` visibile su `/metrics` con token.
-- [ ] Uno scrape attivo da almeno 24 h.
-- [ ] L'allarme `RenderReuseCacheNeverHits` valutato su dati reali.
-- [ ] Valore `hit` > 0 registrato durante un resume.
+- [x] `overlay_render_cache_requests_total` visibile su `/metrics` con bearer valido (route e famiglia metriche testati).
+- [ ] Uno scrape attivo da almeno 24 h (configurazione Prometheus esterna).
+- [ ] L'allarme `RenderReuseCacheNeverHits` valutato su dati reali (configurazione esterna).
+- [ ] Valore `hit` > 0 registrato durante un resume live dopo il deploy.
 
 ## Rischi
 

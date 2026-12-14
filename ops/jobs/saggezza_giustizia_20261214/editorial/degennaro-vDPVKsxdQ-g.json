@@ -1,0 +1,96 @@
+{
+ "group": "degennaro",
+ "video_url": "https://www.youtube.com/watch?v=vDPVKsxdQ-g",
+ "title": "Gianni De Gennaro - I misteri dell'antimafia, parte 1 - Italia Mistero",
+ "channel": "Italia Mistero",
+ "celebrity": "Gianni De Gennaro",
+ "speakers": ["Voce narrante", "Salvatore Contorno", "Vincenzo Agostino"],
+ "mentioned_people": ["Gianni De Gennaro", "Salvatore Contorno", "Giovanni Falcone", "Paolo Borsellino", "Antonino Agostino", "Boris Giuliano"],
+ "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "16:21",
+   "end": "16:58",
+   "topic": "Contorno nel 1988: libero negli Stati Uniti e ricercato da Cosa Nostra",
+   "vector_description": "Salvatore Contorno pentito Stati Uniti 1988 informatore DEA intervista RAI Cosa Nostra killer ricerca insoddisfazione soldi",
+   "summary": "Nel 1988 Contorno è negli Stati Uniti: ha finito di scontare la pena e ha smesso di collaborare con la DEA. Rilascia un'intervista alla RAI dove si dice abbandonato, mentre Cosa Nostra cerca lui e i suoi familiari."
+  },
+  {
+   "clip_id": 2,
+   "start": "17:03",
+   "end": "17:36",
+   "topic": "'Ormai sono un uomo destinato': la paura solo per i familiari",
+   "vector_description": "Contorno paura familiari uomo destinato morte mafia minacce intervista americani contratto assegno cittadinanza",
+   "summary": "Contorno dice di non avere paura per sé: la paura è solo per i familiari. Si definisce un uomo destinato e racconta il contratto con gli americani: 1300 dollari al mese, cittadinanza e lavoro."
+  },
+  {
+   "clip_id": 3,
+   "start": "21:34",
+   "end": "22:13",
+   "topic": "26 maggio 1989: l'arresto di Contorno e la soffiata",
+   "vector_description": "26 maggio 1989 arresto Contorno Palermo villa armi cugino Grado soffiata polizia locale Santa Maria di Gesù quaranta omicidi",
+   "summary": "Contorno viene arrestato vicino a Palermo in una villa piena di armi del cugino. Il video chiede chi ha fatto la soffiata e chi ha diffuso la voce che i delitti di Palermo fossero suoi."
+  },
+  {
+   "clip_id": 4,
+   "start": "22:33",
+   "end": "23:01",
+   "topic": "Lettere anonime: Falcone e De Gennaro accusati di manipolare i pentiti",
+   "vector_description": "lettere anonime CSM Presidente Repubblica Alto Commissariato Antimafia Falcone De Gennaro manipolare pentiti Contorno Palermo Addaura",
+   "summary": "Mentre si prepara l'esplosivo per l'Addaura partono lettere anonime al CSM, al Presidente della Repubblica e all'Antimafia. Accusano Falcone e il poliziotto De Gennaro di manipolare i pentiti."
+  },
+  {
+   "clip_id": 5,
+   "start": "51:46",
+   "end": "52:15",
+   "topic": "Falcone a un amico poliziotto: 'a quel ragazzo gli devo la vita'",
+   "vector_description": "funerali Agostino Castelluccio 10 agosto 1989 Falcone Borsellino commissario Montalbano omicidio contro di me debito vita",
+   "summary": "Ai funerali di Antonino Agostino e Ida Castelluccio ci sono Falcone e Borsellino. Falcone dice a un commissario che a quel ragazzo deve la vita, e il commissario capisce che l'omicidio era diretto contro di lui."
+  },
+  {
+   "clip_id": 6,
+   "start": "52:53",
+   "end": "53:15",
+   "topic": "La pista passionale per coprire l'omicidio Agostino",
+   "vector_description": "pista passionale omicidio Agostino testimonianza Paolilli cartelle manoscritte fidanzata figlia mafioso depistaggio alta mafia",
+   "summary": "La pista passionale nasce dalla testimonianza di un collega di Agostino. Parla di cartelle scritte a mano dove il poliziotto avrebbe raccontato una fidanzata figlia di un mafioso."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "21:34",
+   "end": "21:49",
+   "topic": "Chi ha fatto la soffiata su Contorno?",
+   "vector_description": "soffiata arresto Contorno 1989 villa armi chi ha mandato polizia domanda",
+   "summary": "Chi ha mandato la polizia dritta alla villa dove si nascondeva Contorno?"
+  },
+  {
+   "hook_id": 2,
+   "start": "52:39",
+   "end": "52:51",
+   "topic": "'Questo è un delitto d'alta mafia, qui lo dico e qui lo nego'",
+   "vector_description": "delitto alta mafia frase La Barbera Agostino dico nego questura Palermo",
+   "summary": "La frase del capo della squadra mobile sul delitto Agostino: un delitto d'alta mafia."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "16:46",
+   "end": "16:58",
+   "topic": "Si muove libero negli Stati Uniti",
+   "vector_description": "Contorno libertà Stati Uniti spola New York Palermo Chicago Roma collaborazione autorità",
+   "summary": "Contorno si muove libero negli Stati Uniti e fa la spola tra New York, Palermo e Roma."
+  },
+  {
+   "micro_id": 2,
+   "start": "52:01",
+   "end": "52:13",
+   "topic": "'Io a quel ragazzo gli devo la vita'",
+   "vector_description": "Falcone debito vita Agostino frase amico commissario funerale",
+   "summary": "Falcone al funerale: 'io a quel ragazzo gli devo la vita'."
+  }
+ ]
+}

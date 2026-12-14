@@ -1,0 +1,216 @@
+{
+ "url": "https://www.youtube.com/watch?v=Bc-5sEgWdZM",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "13KRgF0Tj-uDDiqSKShSPGZERapipI6ed",
+  "subfolder_name": "20261214-giustizia-Bc-5sEgWdZM",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:20",
+   "end": "01:00",
+   "name": "Violenza giovanile: l'analisi di Crepet, parte 1",
+   "category": "interview",
+   "source_title": "Violenza giovanile, l'analisi del prof. Crepet - La7 Attualità",
+   "source_channel": "La7 Attualità",
+   "summary": "Prima parte dell'analisi di Crepet sulla violenza giovanile: il video non ha sottotitoli, quindi le finestre coprono l'intervista e i confini non seguono le frasi.",
+   "topics": [
+    "Violenza giovanile: l'analisi di Crepet, parte 1",
+    "violenza",
+    "giovanile",
+    "Crepet",
+    "analisi",
+    "ragazzi",
+    "maggiore",
+    "età",
+    "minorenni",
+    "intervista",
+    "La7"
+   ],
+   "tags": [
+    "violenza",
+    "giovanile",
+    "Crepet",
+    "analisi",
+    "ragazzi",
+    "maggiore",
+    "età",
+    "minorenni",
+    "intervista",
+    "La7"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Conduttore La7"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  },
+  {
+   "start": "01:00",
+   "end": "01:40",
+   "name": "Violenza giovanile: l'analisi di Crepet, parte 2",
+   "category": "interview",
+   "source_title": "Violenza giovanile, l'analisi del prof. Crepet - La7 Attualità",
+   "source_channel": "La7 Attualità",
+   "summary": "Seconda parte dell'analisi di Crepet sulla violenza giovanile. Finestra a tempo, non allineata alle frasi.",
+   "topics": [
+    "Violenza giovanile: l'analisi di Crepet, parte 2",
+    "violenza",
+    "giovanile",
+    "Crepet",
+    "analisi",
+    "ragazzi",
+    "maggiore",
+    "età",
+    "minorenni",
+    "intervista",
+    "La7"
+   ],
+   "tags": [
+    "violenza",
+    "giovanile",
+    "Crepet",
+    "analisi",
+    "ragazzi",
+    "maggiore",
+    "età",
+    "minorenni",
+    "intervista",
+    "La7"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Conduttore La7"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  },
+  {
+   "start": "01:40",
+   "end": "02:20",
+   "name": "Violenza giovanile: l'analisi di Crepet, parte 3",
+   "category": "interview",
+   "source_title": "Violenza giovanile, l'analisi del prof. Crepet - La7 Attualità",
+   "source_channel": "La7 Attualità",
+   "summary": "Terza parte dell'analisi di Crepet. Finestra a tempo, non allineata alle frasi.",
+   "topics": [
+    "Violenza giovanile: l'analisi di Crepet, parte 3",
+    "violenza",
+    "giovanile",
+    "Crepet",
+    "analisi",
+    "ragazzi",
+    "maggiore",
+    "età",
+    "minorenni",
+    "intervista",
+    "La7"
+   ],
+   "tags": [
+    "violenza",
+    "giovanile",
+    "Crepet",
+    "analisi",
+    "ragazzi",
+    "maggiore",
+    "età",
+    "minorenni",
+    "intervista",
+    "La7"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Conduttore La7"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  },
+  {
+   "start": "02:20",
+   "end": "03:00",
+   "name": "Violenza giovanile: l'analisi di Crepet, parte 4",
+   "category": "interview",
+   "source_title": "Violenza giovanile, l'analisi del prof. Crepet - La7 Attualità",
+   "source_channel": "La7 Attualità",
+   "summary": "Quarta parte dell'analisi di Crepet. Finestra a tempo, non allineata alle frasi.",
+   "topics": [
+    "Violenza giovanile: l'analisi di Crepet, parte 4",
+    "violenza",
+    "giovanile",
+    "Crepet",
+    "analisi",
+    "ragazzi",
+    "maggiore",
+    "età",
+    "minorenni",
+    "intervista",
+    "La7"
+   ],
+   "tags": [
+    "violenza",
+    "giovanile",
+    "Crepet",
+    "analisi",
+    "ragazzi",
+    "maggiore",
+    "età",
+    "minorenni",
+    "intervista",
+    "La7"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Conduttore La7"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  },
+  {
+   "start": "00:20",
+   "end": "00:33",
+   "name": "L'analisi di Crepet in apertura",
+   "category": "hook",
+   "source_title": "Violenza giovanile, l'analisi del prof. Crepet - La7 Attualità",
+   "source_channel": "La7 Attualità",
+   "summary": "Apertura dell'intervista di Crepet. Finestra a tempo, non allineata alle frasi.",
+   "topics": [
+    "L'analisi di Crepet in apertura",
+    "Crepet",
+    "violenza",
+    "giovanile",
+    "apertura",
+    "intervista",
+    "La7"
+   ],
+   "tags": [
+    "Crepet",
+    "violenza",
+    "giovanile",
+    "apertura",
+    "intervista",
+    "La7"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Conduttore La7"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  }
+ ]
+}

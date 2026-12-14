@@ -11,6 +11,31 @@ func remapTestWord(index int, text string, start, end int64) SpeechWordTiming {
 	return SpeechWordTiming{Index: index, Text: text, StartUS: start, EndUS: end}
 }
 
+func TestCleanedDurationUS(t *testing.T) {
+	edits := []AudioEdit{
+		{SourceStartUS: 1_000_000, SourceEndUS: 1_500_000, OutputStartUS: 1_000_000, OutputEndUS: 1_000_000},
+		{SourceStartUS: 3_000_000, SourceEndUS: 4_000_000, OutputStartUS: 2_500_000, OutputEndUS: 2_500_000},
+	}
+	got, err := CleanedDurationUS(5_000_000, edits)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got != 3_500_000 {
+		t.Fatalf("cleaned duration = %d, want 3500000", got)
+	}
+	unchanged, err := CleanedDurationUS(5_000_000, nil)
+	if err != nil || unchanged != 5_000_000 {
+		t.Fatalf("duration with no edits = %d, err=%v; want 5000000", unchanged, err)
+	}
+}
+
+func TestCleanedDurationUSRejectsEditsOutsideSource(t *testing.T) {
+	edits := []AudioEdit{{SourceStartUS: 1_000_000, SourceEndUS: 2_000_000, OutputStartUS: 1_000_000, OutputEndUS: 1_000_000}}
+	if _, err := CleanedDurationUS(1_500_000, edits); !errors.Is(err, ErrInvalidEditRange) {
+		t.Fatalf("out-of-source edit error = %v, want ErrInvalidEditRange", err)
+	}
+}
+
 func TestRemapTiming_NoRemovalIdentity(t *testing.T) {
 	words := []SpeechWordTiming{
 		remapTestWord(0, "Ciao", 1_000_000, 1_500_000),

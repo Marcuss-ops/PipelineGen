@@ -1,0 +1,387 @@
+{
+ "url": "https://www.youtube.com/watch?v=0HFy4Oa5Q_s",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1FtaVZq54gZP_J7DhkBQ67s2iIZabf9cM",
+  "subfolder_name": "20261214-giustizia-0HFy4Oa5Q_s",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:36",
+   "end": "03:15",
+   "name": "Chi era Impagnatiello: barman tra Armani e Four Seasons",
+   "category": "interview",
+   "source_title": "IL FEMMINICIDIO di GIULIA TRAMONTANO e la PSICOLOGIA di IMPAGNATIELLO - Tutta la Storia",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Le conduttrici presentano Impagnatiello: barman di 30 anni in locali esclusivi come l'Armani Bamboo Bar e il Four Seasons. Dice che sognava il lusso e la bella vita.",
+   "topics": [
+    "Chi era Impagnatiello: barman tra Armani e Four Seasons",
+    "Impagnatiello",
+    "barman",
+    "trenta",
+    "anni",
+    "Armani",
+    "Bamboo",
+    "Bar",
+    "Four",
+    "Seasons",
+    "Milano",
+    "lusso",
+    "bella",
+    "vita",
+    "cocktail",
+    "Ferlini",
+    "fidanzamento",
+    "due"
+   ],
+   "tags": [
+    "Impagnatiello",
+    "barman",
+    "trenta",
+    "anni",
+    "Armani",
+    "Bamboo",
+    "Bar",
+    "Four",
+    "Seasons",
+    "Milano",
+    "lusso",
+    "bella",
+    "vita",
+    "cocktail",
+    "Ferlini",
+    "fidanzamento",
+    "due"
+   ],
+   "speakers": [
+    "Conduttrici Bugalalla Crime"
+   ],
+   "mentioned_people": [
+    "Giulia Tramontano",
+    "Alessandro Impagnatiello",
+    "Thiago"
+   ]
+  },
+  {
+   "start": "03:12",
+   "end": "03:50",
+   "name": "Si conoscono in lockdown: chat e idealizzazione",
+   "category": "interview",
+   "source_title": "IL FEMMINICIDIO di GIULIA TRAMONTANO e la PSICOLOGIA di IMPAGNATIELLO - Tutta la Storia",
+   "source_channel": "Bugalalla Crime",
+   "summary": "I due si conoscono nel 2020 in pieno lockdown. Prima di incontrarsi si scrivono moltissimo in chat: nasce una relazione a distanza che porta a idealizzare l'altro.",
+   "topics": [
+    "Si conoscono in lockdown: chat e idealizzazione",
+    "conoscenza",
+    "2020",
+    "lockdown",
+    "chat",
+    "scintilla",
+    "relazione",
+    "distanza",
+    "idealizzazione",
+    "love",
+    "bombing",
+    "narcisista",
+    "manipolatore"
+   ],
+   "tags": [
+    "conoscenza",
+    "2020",
+    "lockdown",
+    "chat",
+    "scintilla",
+    "relazione",
+    "distanza",
+    "idealizzazione",
+    "love",
+    "bombing",
+    "narcisista",
+    "manipolatore"
+   ],
+   "speakers": [
+    "Conduttrici Bugalalla Crime"
+   ],
+   "mentioned_people": [
+    "Giulia Tramontano",
+    "Alessandro Impagnatiello",
+    "Thiago"
+   ]
+  },
+  {
+   "start": "12:15",
+   "end": "12:51",
+   "name": "Il falso esame di paternità",
+   "category": "interview",
+   "source_title": "IL FEMMINICIDIO di GIULIA TRAMONTANO e la PSICOLOGIA di IMPAGNATIELLO - Tutta la Storia",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Quando la gravidanza diventa evidente, Impagnatiello nega di essere il padre. Poi mostra alla compagna un falso esame di paternità e racconta che Giulia è instabile.",
+   "topics": [
+    "Il falso esame di paternità",
+    "gravidanza",
+    "pancione",
+    "foto",
+    "Impagnatiello",
+    "nega",
+    "padre",
+    "falso",
+    "esame",
+    "paternità",
+    "scagionare",
+    "Giulia",
+    "Tramontano",
+    "ricatto",
+    "morale",
+    "bipolare",
+    "diagnosi"
+   ],
+   "tags": [
+    "gravidanza",
+    "pancione",
+    "foto",
+    "Impagnatiello",
+    "nega",
+    "padre",
+    "falso",
+    "esame",
+    "paternità",
+    "scagionare",
+    "Giulia",
+    "Tramontano",
+    "ricatto",
+    "morale",
+    "bipolare",
+    "diagnosi"
+   ],
+   "speakers": [
+    "Conduttrici Bugalalla Crime"
+   ],
+   "mentioned_people": [
+    "Giulia Tramontano",
+    "Alessandro Impagnatiello",
+    "Thiago"
+   ]
+  },
+  {
+   "start": "79:19",
+   "end": "79:58",
+   "name": "Lo zaino e il topicida: avvelenare Giulia, non le pantegane",
+   "category": "interview",
+   "source_title": "IL FEMMINICIDIO di GIULIA TRAMONTANO e la PSICOLOGIA di IMPAGNATIELLO - Tutta la Storia",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Durante la requisizione dello zaino Impagnatiello dice che il topicida era per le pantegane di Milano. Le conduttrici dicono che il veleno serviva per avvelenare Giulia.",
+   "topics": [
+    "Lo zaino e il topicida: avvelenare Giulia, non le pantegane",
+    "requisizione",
+    "zaino",
+    "topicida",
+    "veleno",
+    "topi",
+    "pantegane",
+    "scuse",
+    "Impagnatiello",
+    "forze",
+    "dell'ordine",
+    "arroganza",
+    "avvelenamento",
+    "Giulia",
+    "Tramontano"
+   ],
+   "tags": [
+    "requisizione",
+    "zaino",
+    "topicida",
+    "veleno",
+    "topi",
+    "pantegane",
+    "scuse",
+    "Impagnatiello",
+    "forze",
+    "dell'ordine",
+    "arroganza",
+    "avvelenamento",
+    "Giulia",
+    "Tramontano"
+   ],
+   "speakers": [
+    "Conduttrici Bugalalla Crime"
+   ],
+   "mentioned_people": [
+    "Giulia Tramontano",
+    "Alessandro Impagnatiello",
+    "Thiago"
+   ]
+  },
+  {
+   "start": "79:50",
+   "end": "80:03",
+   "name": "'Usava il topicida per avvelenare Giulia'",
+   "category": "hook",
+   "source_title": "IL FEMMINICIDIO di GIULIA TRAMONTANO e la PSICOLOGIA di IMPAGNATIELLO - Tutta la Storia",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Il veleno per topi non era per le pantegane: era per avvelenare Giulia.",
+   "topics": [
+    "'Usava il topicida per avvelenare Giulia'",
+    "topicida",
+    "veleno",
+    "avvelenare",
+    "Giulia",
+    "Tramontano",
+    "pantegane",
+    "scusa",
+    "lavoro"
+   ],
+   "tags": [
+    "topicida",
+    "veleno",
+    "avvelenare",
+    "Giulia",
+    "Tramontano",
+    "pantegane",
+    "scusa",
+    "lavoro"
+   ],
+   "speakers": [
+    "Conduttrici Bugalalla Crime"
+   ],
+   "mentioned_people": [
+    "Giulia Tramontano",
+    "Alessandro Impagnatiello",
+    "Thiago"
+   ]
+  },
+  {
+   "start": "02:39",
+   "end": "02:52",
+   "name": "Un barman di 30 anni nei locali più esclusivi di Milano",
+   "category": "hook",
+   "source_title": "IL FEMMINICIDIO di GIULIA TRAMONTANO e la PSICOLOGIA di IMPAGNATIELLO - Tutta la Storia",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Giulia era fidanzata da due anni e mezzo con un barman di 30 anni.",
+   "topics": [
+    "Un barman di 30 anni nei locali più esclusivi di Milano",
+    "fidanzato",
+    "due",
+    "anni",
+    "mezzo",
+    "barman",
+    "trenta",
+    "locali",
+    "esclusivi",
+    "Milano",
+    "presentazione",
+    "caso"
+   ],
+   "tags": [
+    "fidanzato",
+    "due",
+    "anni",
+    "mezzo",
+    "barman",
+    "trenta",
+    "locali",
+    "esclusivi",
+    "Milano",
+    "presentazione",
+    "caso"
+   ],
+   "speakers": [
+    "Conduttrici Bugalalla Crime"
+   ],
+   "mentioned_people": [
+    "Giulia Tramontano",
+    "Alessandro Impagnatiello",
+    "Thiago"
+   ]
+  },
+  {
+   "start": "79:33",
+   "end": "79:45",
+   "name": "'Zero rispetto, fa pure il bullo'",
+   "category": "micro",
+   "source_title": "IL FEMMINICIDIO di GIULIA TRAMONTANO e la PSICOLOGIA di IMPAGNATIELLO - Tutta la Storia",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Con le forze dell'ordine ha zero rispetto e fa il bullo.",
+   "topics": [
+    "'Zero rispetto, fa pure il bullo'",
+    "Impagnatiello",
+    "arroganza",
+    "forze",
+    "dell'ordine",
+    "requisizione",
+    "zaino",
+    "bullo",
+    "rispetto",
+    "dichiarazioni"
+   ],
+   "tags": [
+    "Impagnatiello",
+    "arroganza",
+    "forze",
+    "dell'ordine",
+    "requisizione",
+    "zaino",
+    "bullo",
+    "rispetto",
+    "dichiarazioni"
+   ],
+   "speakers": [
+    "Conduttrici Bugalalla Crime"
+   ],
+   "mentioned_people": [
+    "Giulia Tramontano",
+    "Alessandro Impagnatiello",
+    "Thiago"
+   ]
+  },
+  {
+   "start": "02:56",
+   "end": "03:08",
+   "name": "Sognava il lusso e la bella vita",
+   "category": "micro",
+   "source_title": "IL FEMMINICIDIO di GIULIA TRAMONTANO e la PSICOLOGIA di IMPAGNATIELLO - Tutta la Storia",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Lavorare nel lusso lo faceva sentire importante: sognava la bella vita.",
+   "topics": [
+    "Sognava il lusso e la bella vita",
+    "Impagnatiello",
+    "lusso",
+    "bella",
+    "vita",
+    "ambiente",
+    "esclusivo",
+    "cocktail",
+    "Milano",
+    "vanità"
+   ],
+   "tags": [
+    "Impagnatiello",
+    "lusso",
+    "bella",
+    "vita",
+    "ambiente",
+    "esclusivo",
+    "cocktail",
+    "Milano",
+    "vanità"
+   ],
+   "speakers": [
+    "Conduttrici Bugalalla Crime"
+   ],
+   "mentioned_people": [
+    "Giulia Tramontano",
+    "Alessandro Impagnatiello",
+    "Thiago"
+   ]
+  }
+ ]
+}

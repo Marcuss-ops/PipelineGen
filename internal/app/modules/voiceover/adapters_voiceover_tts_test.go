@@ -17,6 +17,7 @@ import (
 type cleanupMediaFake struct {
 	duration time.Duration
 	edits    []audio.AudioEdit
+	probes   int
 }
 
 func (f *cleanupMediaFake) RemoveSilence(_ context.Context, _, output string) error {
@@ -31,6 +32,7 @@ func (f *cleanupMediaFake) RemoveSilenceWithEdits(ctx context.Context, _, output
 }
 
 func (f *cleanupMediaFake) Probe(_ context.Context, _ string) (*mediaexec.MediaInfo, error) {
+	f.probes++
 	return &mediaexec.MediaInfo{Duration: f.duration}, nil
 }
 
@@ -50,20 +52,22 @@ func TestUseCaseAudioAdapterHashesAndMeasuresCleanedFile(t *testing.T) {
 	}
 
 	edits := []audio.AudioEdit{{
-		SourceStartUS: 0,
-		SourceEndUS:   120_000,
-		OutputStartUS: 120_000,
-		OutputEndUS:   120_000,
+		SourceStartUS: 500_000,
+		SourceEndUS:   620_000,
+		OutputStartUS: 500_000,
+		OutputEndUS:   500_000,
 	}}
-	adapter := NewUseCaseAudioAdapter(zap.NewNop(), &cleanupMediaFake{
+	media := &cleanupMediaFake{
 		duration: 1875 * time.Millisecond,
 		edits:    edits,
-	})
+	}
+	adapter := NewUseCaseAudioAdapter(zap.NewNop(), media)
 
 	out, err := adapter.Process(context.Background(), voiceoversvc.AudioPostInput{
-		LocalPath: raw,
-		OutputDir: dir,
-		Filename:  "voice.mp3",
+		LocalPath:          raw,
+		OutputDir:          dir,
+		Filename:           "voice.mp3",
+		OriginalDurationUS: 1_995_000,
 	})
 	if err != nil {
 		t.Fatalf("Process: %v", err)
@@ -81,9 +85,31 @@ func TestUseCaseAudioAdapterHashesAndMeasuresCleanedFile(t *testing.T) {
 		t.Fatalf("ContentSHA256 = %q, want cleaned-file digest %q", out.ContentSHA256, wantHash)
 	}
 	if out.DurationUS != 1_875_000 {
-		t.Fatalf("DurationUS = %d, want 1875000", out.DurationUS)
+		t.Fatalf("DurationUS = %d, want 1875000 from source duration and edit map", out.DurationUS)
+	}
+	if media.probes != 0 {
+		t.Fatalf("Probe called %d times with an edit map and known source duration; want 0", media.probes)
 	}
 	if len(out.EditMap) != 1 || out.EditMap[0] != edits[0] {
 		t.Fatalf("EditMap = %+v, want %+v", out.EditMap, edits)
+	}
+}
+
+func TestUseCaseAudioAdapterProbesWhenSourceDurationIsUnavailable(t *testing.T) {
+	dir := t.TempDir()
+	raw := filepath.Join(dir, "raw.mp3")
+	if err := os.WriteFile(raw, []byte("raw-audio-bytes"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	media := &cleanupMediaFake{duration: 1500 * time.Millisecond}
+	adapter := NewUseCaseAudioAdapter(zap.NewNop(), media)
+	out, err := adapter.Process(context.Background(), voiceoversvc.AudioPostInput{
+		LocalPath: raw, OutputDir: dir, Filename: "voice.mp3",
+	})
+	if err != nil {
+		t.Fatalf("Process: %v", err)
+	}
+	if out.DurationUS != 1_500_000 || media.probes != 1 {
+		t.Fatalf("duration=%d probes=%d, want duration=1500000 probes=1", out.DurationUS, media.probes)
 	}
 }

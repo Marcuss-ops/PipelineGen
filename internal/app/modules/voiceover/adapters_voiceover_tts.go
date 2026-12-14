@@ -316,13 +316,14 @@ func (a *useCaseAudioAdapter) Process(ctx context.Context, in voiceover.AudioPos
 	}
 	var edits []audio.AudioEdit
 	var err error
-	// The two steps below are timed separately (ticket 06): silence_edit is one
-	// spawn + decode + AAC encode of the whole segment, probe is a second spawn
-	// that only decodes. They answer different questions — "is the spawn/encode
-	// per segment worth batching?" and "can the re-probe go away?" — and the run's
-	// `audio_post` stage only reports their sum.
+	editMapAvailable := false
+	// The media rewrite and compatibility probe have separate timings (ticket
+	// 06). With a source duration and the executor's edit map, the probe is
+	// skipped: the map already gives the cleaned duration without another
+	// media-executor call.
 	silenceStarted := time.Now()
 	if reporter, ok := a.media.(silenceEditReporter); ok {
+		editMapAvailable = true
 		edits, err = reporter.RemoveSilenceWithEdits(ctx, in.LocalPath, cleaned)
 	} else {
 		err = a.media.RemoveSilence(ctx, in.LocalPath, cleaned)
@@ -338,18 +339,29 @@ func (a *useCaseAudioAdapter) Process(ctx context.Context, in voiceover.AudioPos
 		}
 		return voiceover.AudioPostOutput{}, err
 	}
-	// Probe the final file immediately: callers use this duration for the
-	// scene timeline, never the pre-clean Edge duration.
 	var durationUS int64
-	probeStarted := time.Now()
-	if info, err := a.media.Probe(ctx, cleaned); err == nil && info != nil {
-		durationUS = info.Duration.Microseconds()
-	} else if err != nil {
+	if editMapAvailable && in.OriginalDurationUS > 0 {
+		// The same source-to-clean edit map used for speech timing gives the
+		// cleaned duration. Avoid spawning a second media-executor process for
+		// a probe when the source duration is already known from TTS.
+		durationUS, err = audio.CleanedDurationUS(in.OriginalDurationUS, edits)
+		if err != nil {
+			observability.VoiceoverAudioPostTotal.WithLabelValues("error").Inc()
+			return voiceover.AudioPostOutput{}, fmt.Errorf("voiceover.audio_post: derive cleaned duration from edit map: %w", err)
+		}
+	} else {
+		// Compatibility fallback for media adapters without edit maps and
+		// callers that cannot provide the original duration.
+		probeStarted := time.Now()
+		if info, probeErr := a.media.Probe(ctx, cleaned); probeErr == nil && info != nil {
+			durationUS = info.Duration.Microseconds()
+		} else if probeErr != nil {
+			observability.VoiceoverAudioPostSeconds.WithLabelValues("probe").Observe(time.Since(probeStarted).Seconds())
+			observability.VoiceoverAudioPostTotal.WithLabelValues("error").Inc()
+			return voiceover.AudioPostOutput{}, fmt.Errorf("voiceover.audio_post: probe cleaned audio: %w", probeErr)
+		}
 		observability.VoiceoverAudioPostSeconds.WithLabelValues("probe").Observe(time.Since(probeStarted).Seconds())
-		observability.VoiceoverAudioPostTotal.WithLabelValues("error").Inc()
-		return voiceover.AudioPostOutput{}, fmt.Errorf("voiceover.audio_post: probe cleaned audio: %w", err)
 	}
-	observability.VoiceoverAudioPostSeconds.WithLabelValues("probe").Observe(time.Since(probeStarted).Seconds())
 	observability.VoiceoverAudioPostTotal.WithLabelValues("ok").Inc()
 	// The TTS provider hashed the raw stream before silence removal. The
 	// upload and the persisted/indexed digest must describe the cleaned

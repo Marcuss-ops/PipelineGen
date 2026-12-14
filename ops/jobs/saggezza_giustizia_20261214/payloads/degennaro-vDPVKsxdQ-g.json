@@ -1,0 +1,545 @@
+{
+ "url": "https://www.youtube.com/watch?v=vDPVKsxdQ-g",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+  "subfolder_name": "20261214-giustizia-vDPVKsxdQ-g",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "16:21",
+   "end": "16:59",
+   "name": "Contorno nel 1988: libero negli Stati Uniti e ricercato da Cosa Nostra",
+   "category": "interview",
+   "source_title": "Gianni De Gennaro - I misteri dell'antimafia, parte 1 - Italia Mistero",
+   "source_channel": "Italia Mistero",
+   "summary": "Nel 1988 Contorno è negli Stati Uniti: ha finito di scontare la pena e ha smesso di collaborare con la DEA. Rilascia un'intervista alla RAI dove si dice abbandonato, mentre Cosa Nostra cerca lui e i suoi familiari.",
+   "topics": [
+    "Contorno nel 1988: libero negli Stati Uniti e ricercato da Cosa Nostra",
+    "Salvatore",
+    "Contorno",
+    "pentito",
+    "Stati",
+    "Uniti",
+    "1988",
+    "informatore",
+    "DEA",
+    "intervista",
+    "RAI",
+    "Cosa",
+    "Nostra",
+    "killer",
+    "ricerca",
+    "insoddisfazione",
+    "soldi"
+   ],
+   "tags": [
+    "Salvatore",
+    "Contorno",
+    "pentito",
+    "Stati",
+    "Uniti",
+    "1988",
+    "informatore",
+    "DEA",
+    "intervista",
+    "RAI",
+    "Cosa",
+    "Nostra",
+    "killer",
+    "ricerca",
+    "insoddisfazione",
+    "soldi"
+   ],
+   "speakers": [
+    "Voce narrante",
+    "Salvatore Contorno",
+    "Vincenzo Agostino"
+   ],
+   "mentioned_people": [
+    "Gianni De Gennaro",
+    "Salvatore Contorno",
+    "Giovanni Falcone",
+    "Paolo Borsellino",
+    "Antonino Agostino",
+    "Boris Giuliano"
+   ]
+  },
+  {
+   "start": "17:02",
+   "end": "17:36",
+   "name": "'Ormai sono un uomo destinato': la paura solo per i familiari",
+   "category": "interview",
+   "source_title": "Gianni De Gennaro - I misteri dell'antimafia, parte 1 - Italia Mistero",
+   "source_channel": "Italia Mistero",
+   "summary": "Contorno dice di non avere paura per sé: la paura è solo per i familiari. Si definisce un uomo destinato e racconta il contratto con gli americani: 1300 dollari al mese, cittadinanza e lavoro.",
+   "topics": [
+    "'Ormai sono un uomo destinato': la paura solo per i familiari",
+    "Contorno",
+    "paura",
+    "familiari",
+    "uomo",
+    "destinato",
+    "morte",
+    "mafia",
+    "minacce",
+    "intervista",
+    "americani",
+    "contratto",
+    "assegno",
+    "cittadinanza"
+   ],
+   "tags": [
+    "Contorno",
+    "paura",
+    "familiari",
+    "uomo",
+    "destinato",
+    "morte",
+    "mafia",
+    "minacce",
+    "intervista",
+    "americani",
+    "contratto",
+    "assegno",
+    "cittadinanza"
+   ],
+   "speakers": [
+    "Voce narrante",
+    "Salvatore Contorno",
+    "Vincenzo Agostino"
+   ],
+   "mentioned_people": [
+    "Gianni De Gennaro",
+    "Salvatore Contorno",
+    "Giovanni Falcone",
+    "Paolo Borsellino",
+    "Antonino Agostino",
+    "Boris Giuliano"
+   ]
+  },
+  {
+   "start": "21:35",
+   "end": "22:13",
+   "name": "26 maggio 1989: l'arresto di Contorno e la soffiata",
+   "category": "interview",
+   "source_title": "Gianni De Gennaro - I misteri dell'antimafia, parte 1 - Italia Mistero",
+   "source_channel": "Italia Mistero",
+   "summary": "Contorno viene arrestato vicino a Palermo in una villa piena di armi del cugino. Il video chiede chi ha fatto la soffiata e chi ha diffuso la voce che i delitti di Palermo fossero suoi.",
+   "topics": [
+    "26 maggio 1989: l'arresto di Contorno e la soffiata",
+    "maggio",
+    "1989",
+    "arresto",
+    "Contorno",
+    "Palermo",
+    "villa",
+    "armi",
+    "cugino",
+    "Grado",
+    "soffiata",
+    "polizia",
+    "locale",
+    "Santa",
+    "Maria",
+    "Gesù",
+    "quaranta",
+    "omicidi"
+   ],
+   "tags": [
+    "maggio",
+    "1989",
+    "arresto",
+    "Contorno",
+    "Palermo",
+    "villa",
+    "armi",
+    "cugino",
+    "Grado",
+    "soffiata",
+    "polizia",
+    "locale",
+    "Santa",
+    "Maria",
+    "Gesù",
+    "quaranta",
+    "omicidi"
+   ],
+   "speakers": [
+    "Voce narrante",
+    "Salvatore Contorno",
+    "Vincenzo Agostino"
+   ],
+   "mentioned_people": [
+    "Gianni De Gennaro",
+    "Salvatore Contorno",
+    "Giovanni Falcone",
+    "Paolo Borsellino",
+    "Antonino Agostino",
+    "Boris Giuliano"
+   ]
+  },
+  {
+   "start": "22:33",
+   "end": "23:02",
+   "name": "Lettere anonime: Falcone e De Gennaro accusati di manipolare i pentiti",
+   "category": "interview",
+   "source_title": "Gianni De Gennaro - I misteri dell'antimafia, parte 1 - Italia Mistero",
+   "source_channel": "Italia Mistero",
+   "summary": "Mentre si prepara l'esplosivo per l'Addaura partono lettere anonime al CSM, al Presidente della Repubblica e all'Antimafia. Accusano Falcone e il poliziotto De Gennaro di manipolare i pentiti.",
+   "topics": [
+    "Lettere anonime: Falcone e De Gennaro accusati di manipolare i pentiti",
+    "lettere",
+    "anonime",
+    "CSM",
+    "Presidente",
+    "Repubblica",
+    "Alto",
+    "Commissariato",
+    "Antimafia",
+    "Falcone",
+    "Gennaro",
+    "manipolare",
+    "pentiti",
+    "Contorno",
+    "Palermo",
+    "Addaura"
+   ],
+   "tags": [
+    "lettere",
+    "anonime",
+    "CSM",
+    "Presidente",
+    "Repubblica",
+    "Alto",
+    "Commissariato",
+    "Antimafia",
+    "Falcone",
+    "Gennaro",
+    "manipolare",
+    "pentiti",
+    "Contorno",
+    "Palermo",
+    "Addaura"
+   ],
+   "speakers": [
+    "Voce narrante",
+    "Salvatore Contorno",
+    "Vincenzo Agostino"
+   ],
+   "mentioned_people": [
+    "Gianni De Gennaro",
+    "Salvatore Contorno",
+    "Giovanni Falcone",
+    "Paolo Borsellino",
+    "Antonino Agostino",
+    "Boris Giuliano"
+   ]
+  },
+  {
+   "start": "51:47",
+   "end": "52:16",
+   "name": "Falcone a un amico poliziotto: 'a quel ragazzo gli devo la vita'",
+   "category": "interview",
+   "source_title": "Gianni De Gennaro - I misteri dell'antimafia, parte 1 - Italia Mistero",
+   "source_channel": "Italia Mistero",
+   "summary": "Ai funerali di Antonino Agostino e Ida Castelluccio ci sono Falcone e Borsellino. Falcone dice a un commissario che a quel ragazzo deve la vita, e il commissario capisce che l'omicidio era diretto contro di lui.",
+   "topics": [
+    "Falcone a un amico poliziotto: 'a quel ragazzo gli devo la vita'",
+    "funerali",
+    "Agostino",
+    "Castelluccio",
+    "agosto",
+    "1989",
+    "Falcone",
+    "Borsellino",
+    "commissario",
+    "Montalbano",
+    "omicidio",
+    "contro",
+    "debito",
+    "vita"
+   ],
+   "tags": [
+    "funerali",
+    "Agostino",
+    "Castelluccio",
+    "agosto",
+    "1989",
+    "Falcone",
+    "Borsellino",
+    "commissario",
+    "Montalbano",
+    "omicidio",
+    "contro",
+    "debito",
+    "vita"
+   ],
+   "speakers": [
+    "Voce narrante",
+    "Salvatore Contorno",
+    "Vincenzo Agostino"
+   ],
+   "mentioned_people": [
+    "Gianni De Gennaro",
+    "Salvatore Contorno",
+    "Giovanni Falcone",
+    "Paolo Borsellino",
+    "Antonino Agostino",
+    "Boris Giuliano"
+   ]
+  },
+  {
+   "start": "52:54",
+   "end": "53:16",
+   "name": "La pista passionale per coprire l'omicidio Agostino",
+   "category": "interview",
+   "source_title": "Gianni De Gennaro - I misteri dell'antimafia, parte 1 - Italia Mistero",
+   "source_channel": "Italia Mistero",
+   "summary": "La pista passionale nasce dalla testimonianza di un collega di Agostino. Parla di cartelle scritte a mano dove il poliziotto avrebbe raccontato una fidanzata figlia di un mafioso.",
+   "topics": [
+    "La pista passionale per coprire l'omicidio Agostino",
+    "pista",
+    "passionale",
+    "omicidio",
+    "Agostino",
+    "testimonianza",
+    "Paolilli",
+    "cartelle",
+    "manoscritte",
+    "fidanzata",
+    "figlia",
+    "mafioso",
+    "depistaggio",
+    "alta",
+    "mafia"
+   ],
+   "tags": [
+    "pista",
+    "passionale",
+    "omicidio",
+    "Agostino",
+    "testimonianza",
+    "Paolilli",
+    "cartelle",
+    "manoscritte",
+    "fidanzata",
+    "figlia",
+    "mafioso",
+    "depistaggio",
+    "alta",
+    "mafia"
+   ],
+   "speakers": [
+    "Voce narrante",
+    "Salvatore Contorno",
+    "Vincenzo Agostino"
+   ],
+   "mentioned_people": [
+    "Gianni De Gennaro",
+    "Salvatore Contorno",
+    "Giovanni Falcone",
+    "Paolo Borsellino",
+    "Antonino Agostino",
+    "Boris Giuliano"
+   ]
+  },
+  {
+   "start": "21:35",
+   "end": "21:49",
+   "name": "Chi ha fatto la soffiata su Contorno?",
+   "category": "hook",
+   "source_title": "Gianni De Gennaro - I misteri dell'antimafia, parte 1 - Italia Mistero",
+   "source_channel": "Italia Mistero",
+   "summary": "Chi ha mandato la polizia dritta alla villa dove si nascondeva Contorno?",
+   "topics": [
+    "Chi ha fatto la soffiata su Contorno?",
+    "soffiata",
+    "arresto",
+    "Contorno",
+    "1989",
+    "villa",
+    "armi",
+    "chi",
+    "mandato",
+    "polizia",
+    "domanda"
+   ],
+   "tags": [
+    "soffiata",
+    "arresto",
+    "Contorno",
+    "1989",
+    "villa",
+    "armi",
+    "chi",
+    "mandato",
+    "polizia",
+    "domanda"
+   ],
+   "speakers": [
+    "Voce narrante",
+    "Salvatore Contorno",
+    "Vincenzo Agostino"
+   ],
+   "mentioned_people": [
+    "Gianni De Gennaro",
+    "Salvatore Contorno",
+    "Giovanni Falcone",
+    "Paolo Borsellino",
+    "Antonino Agostino",
+    "Boris Giuliano"
+   ]
+  },
+  {
+   "start": "52:40",
+   "end": "52:52",
+   "name": "'Questo è un delitto d'alta mafia, qui lo dico e qui lo nego'",
+   "category": "hook",
+   "source_title": "Gianni De Gennaro - I misteri dell'antimafia, parte 1 - Italia Mistero",
+   "source_channel": "Italia Mistero",
+   "summary": "La frase del capo della squadra mobile sul delitto Agostino: un delitto d'alta mafia.",
+   "topics": [
+    "'Questo è un delitto d'alta mafia, qui lo dico e qui lo nego'",
+    "delitto",
+    "alta",
+    "mafia",
+    "frase",
+    "Barbera",
+    "Agostino",
+    "dico",
+    "nego",
+    "questura",
+    "Palermo"
+   ],
+   "tags": [
+    "delitto",
+    "alta",
+    "mafia",
+    "frase",
+    "Barbera",
+    "Agostino",
+    "dico",
+    "nego",
+    "questura",
+    "Palermo"
+   ],
+   "speakers": [
+    "Voce narrante",
+    "Salvatore Contorno",
+    "Vincenzo Agostino"
+   ],
+   "mentioned_people": [
+    "Gianni De Gennaro",
+    "Salvatore Contorno",
+    "Giovanni Falcone",
+    "Paolo Borsellino",
+    "Antonino Agostino",
+    "Boris Giuliano"
+   ]
+  },
+  {
+   "start": "16:47",
+   "end": "16:59",
+   "name": "Si muove libero negli Stati Uniti",
+   "category": "micro",
+   "source_title": "Gianni De Gennaro - I misteri dell'antimafia, parte 1 - Italia Mistero",
+   "source_channel": "Italia Mistero",
+   "summary": "Contorno si muove libero negli Stati Uniti e fa la spola tra New York, Palermo e Roma.",
+   "topics": [
+    "Si muove libero negli Stati Uniti",
+    "Contorno",
+    "libertà",
+    "Stati",
+    "Uniti",
+    "spola",
+    "New",
+    "York",
+    "Palermo",
+    "Chicago",
+    "Roma",
+    "collaborazione",
+    "autorità"
+   ],
+   "tags": [
+    "Contorno",
+    "libertà",
+    "Stati",
+    "Uniti",
+    "spola",
+    "New",
+    "York",
+    "Palermo",
+    "Chicago",
+    "Roma",
+    "collaborazione",
+    "autorità"
+   ],
+   "speakers": [
+    "Voce narrante",
+    "Salvatore Contorno",
+    "Vincenzo Agostino"
+   ],
+   "mentioned_people": [
+    "Gianni De Gennaro",
+    "Salvatore Contorno",
+    "Giovanni Falcone",
+    "Paolo Borsellino",
+    "Antonino Agostino",
+    "Boris Giuliano"
+   ]
+  },
+  {
+   "start": "52:02",
+   "end": "52:14",
+   "name": "'Io a quel ragazzo gli devo la vita'",
+   "category": "micro",
+   "source_title": "Gianni De Gennaro - I misteri dell'antimafia, parte 1 - Italia Mistero",
+   "source_channel": "Italia Mistero",
+   "summary": "Falcone al funerale: 'io a quel ragazzo gli devo la vita'.",
+   "topics": [
+    "'Io a quel ragazzo gli devo la vita'",
+    "Falcone",
+    "debito",
+    "vita",
+    "Agostino",
+    "frase",
+    "amico",
+    "commissario",
+    "funerale"
+   ],
+   "tags": [
+    "Falcone",
+    "debito",
+    "vita",
+    "Agostino",
+    "frase",
+    "amico",
+    "commissario",
+    "funerale"
+   ],
+   "speakers": [
+    "Voce narrante",
+    "Salvatore Contorno",
+    "Vincenzo Agostino"
+   ],
+   "mentioned_people": [
+    "Gianni De Gennaro",
+    "Salvatore Contorno",
+    "Giovanni Falcone",
+    "Paolo Borsellino",
+    "Antonino Agostino",
+    "Boris Giuliano"
+   ]
+  }
+ ]
+}

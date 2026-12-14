@@ -1,0 +1,387 @@
+{
+ "url": "https://www.youtube.com/watch?v=TPp1Uydq9fY",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261214-malanga-TPp1Uydq9fY",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:27",
+   "end": "03:05",
+   "name": "Ho smesso di cercare Dio e ho iniziato a cercare gli alieni",
+   "category": "interview",
+   "source_title": "Corrado Malanga senza freni su alieni, Dio, piramidi e il vero significato dei numeri primi - Mediocracy",
+   "source_channel": "Mediocracy",
+   "summary": "Malanga cercava Dio. Poi ha capito che era più semplice cercare gli alieni, più antichi di noi, e chiedere a loro se Dio esiste.",
+   "topics": [
+    "Ho smesso di cercare Dio e ho iniziato a cercare gli alieni",
+    "Dio",
+    "ricerca",
+    "universo",
+    "alieni",
+    "miliardi",
+    "anni",
+    "intervista",
+    "civiltà",
+    "più",
+    "antiche",
+    "domanda",
+    "esistenza"
+   ],
+   "tags": [
+    "Dio",
+    "ricerca",
+    "universo",
+    "alieni",
+    "miliardi",
+    "anni",
+    "intervista",
+    "civiltà",
+    "più",
+    "antiche",
+    "domanda",
+    "esistenza"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttori Mediocracy"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Cheope",
+    "Riemann",
+    "Aristotele",
+    "Platone"
+   ]
+  },
+  {
+   "start": "37:32",
+   "end": "38:05",
+   "name": "La matematica non basta: i numeri primi vanno letti con la geometria",
+   "category": "interview",
+   "source_title": "Corrado Malanga senza freni su alieni, Dio, piramidi e il vero significato dei numeri primi - Mediocracy",
+   "source_channel": "Mediocracy",
+   "summary": "Per Malanga la matematica non porta da nessuna parte. I numeri primi si studiano trasformandoli in angoli su una circonferenza.",
+   "topics": [
+    "La matematica non basta: i numeri primi vanno letti con la geometria",
+    "matematica",
+    "geometria",
+    "numeri",
+    "primi",
+    "algoritmo",
+    "angoli",
+    "superficie",
+    "circolare",
+    "circonferenza",
+    "proiezione",
+    "spazio",
+    "tempo"
+   ],
+   "tags": [
+    "matematica",
+    "geometria",
+    "numeri",
+    "primi",
+    "algoritmo",
+    "angoli",
+    "superficie",
+    "circolare",
+    "circonferenza",
+    "proiezione",
+    "spazio",
+    "tempo"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttori Mediocracy"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Cheope",
+    "Riemann",
+    "Aristotele",
+    "Platone"
+   ]
+  },
+  {
+   "start": "38:24",
+   "end": "39:02",
+   "name": "I numeri primi si ordinano quando l'universo finisce di crescere",
+   "category": "interview",
+   "source_title": "Corrado Malanga senza freni su alieni, Dio, piramidi e il vero significato dei numeri primi - Mediocracy",
+   "source_channel": "Mediocracy",
+   "summary": "I numeri primi sembrano disordinati solo perché li guardiamo in poche dimensioni. Diventano simmetrici quando l'universo finisce di crescere.",
+   "topics": [
+    "I numeri primi si ordinano quando l'universo finisce di crescere",
+    "quarta",
+    "dimensione",
+    "numeri",
+    "primi",
+    "ordine",
+    "spazio",
+    "tempo",
+    "universo",
+    "espansione",
+    "energia",
+    "gap",
+    "buchi",
+    "simmetria"
+   ],
+   "tags": [
+    "quarta",
+    "dimensione",
+    "numeri",
+    "primi",
+    "ordine",
+    "spazio",
+    "tempo",
+    "universo",
+    "espansione",
+    "energia",
+    "gap",
+    "buchi",
+    "simmetria"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttori Mediocracy"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Cheope",
+    "Riemann",
+    "Aristotele",
+    "Platone"
+   ]
+  },
+  {
+   "start": "41:40",
+   "end": "42:15",
+   "name": "Il radar che legge dentro la piramide di Cheope",
+   "category": "interview",
+   "source_title": "Corrado Malanga senza freni su alieni, Dio, piramidi e il vero significato dei numeri primi - Mediocracy",
+   "source_channel": "Mediocracy",
+   "summary": "Con Filippo Biondi Malanga trasforma il segnale radar in suono. Così legge le vibrazioni dentro la piramide di Cheope.",
+   "topics": [
+    "Il radar che legge dentro la piramide di Cheope",
+    "radar",
+    "apertura",
+    "sintetica",
+    "Filippo",
+    "Biondi",
+    "segnale",
+    "luminoso",
+    "suono",
+    "granito",
+    "piramide",
+    "Cheope",
+    "vibrazione",
+    "micro",
+    "millimetri",
+    "pixel"
+   ],
+   "tags": [
+    "radar",
+    "apertura",
+    "sintetica",
+    "Filippo",
+    "Biondi",
+    "segnale",
+    "luminoso",
+    "suono",
+    "granito",
+    "piramide",
+    "Cheope",
+    "vibrazione",
+    "micro",
+    "millimetri",
+    "pixel"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttori Mediocracy"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Cheope",
+    "Riemann",
+    "Aristotele",
+    "Platone"
+   ]
+  },
+  {
+   "start": "02:55",
+   "end": "03:05",
+   "name": "'Ho smesso di cercare Dio e ho cominciato a cercare gli alieni'",
+   "category": "hook",
+   "source_title": "Corrado Malanga senza freni su alieni, Dio, piramidi e il vero significato dei numeri primi - Mediocracy",
+   "source_channel": "Mediocracy",
+   "summary": "Malanga ha smesso di cercare Dio: cerca gli alieni.",
+   "topics": [
+    "'Ho smesso di cercare Dio e ho cominciato a cercare gli alieni'",
+    "Dio",
+    "alieni",
+    "ricerca",
+    "domanda",
+    "esistenza",
+    "intervista"
+   ],
+   "tags": [
+    "Dio",
+    "alieni",
+    "ricerca",
+    "domanda",
+    "esistenza",
+    "intervista"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttori Mediocracy"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Cheope",
+    "Riemann",
+    "Aristotele",
+    "Platone"
+   ]
+  },
+  {
+   "start": "41:54",
+   "end": "42:08",
+   "name": "'La piramide si spostava di micro millimetri'",
+   "category": "hook",
+   "source_title": "Corrado Malanga senza freni su alieni, Dio, piramidi e il vero significato dei numeri primi - Mediocracy",
+   "source_channel": "Mediocracy",
+   "summary": "Nelle misure la piramide di Cheope si sposta di micro millimetri.",
+   "topics": [
+    "'La piramide si spostava di micro millimetri'",
+    "piramide",
+    "Cheope",
+    "spostamento",
+    "micro",
+    "millimetri",
+    "microsecondi",
+    "misura",
+    "radar",
+    "vibrazione"
+   ],
+   "tags": [
+    "piramide",
+    "Cheope",
+    "spostamento",
+    "micro",
+    "millimetri",
+    "microsecondi",
+    "misura",
+    "radar",
+    "vibrazione"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttori Mediocracy"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Cheope",
+    "Riemann",
+    "Aristotele",
+    "Platone"
+   ]
+  },
+  {
+   "start": "37:32",
+   "end": "37:36",
+   "name": "'La matematica non porta da nessuna parte'",
+   "category": "micro",
+   "source_title": "Corrado Malanga senza freni su alieni, Dio, piramidi e il vero significato dei numeri primi - Mediocracy",
+   "source_channel": "Mediocracy",
+   "summary": "La matematica non porta da nessuna parte: serve la geometria.",
+   "topics": [
+    "'La matematica non porta da nessuna parte'",
+    "matematica",
+    "geometria",
+    "studio",
+    "numeri",
+    "primi"
+   ],
+   "tags": [
+    "matematica",
+    "geometria",
+    "studio",
+    "numeri",
+    "primi"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttori Mediocracy"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Cheope",
+    "Riemann",
+    "Aristotele",
+    "Platone"
+   ]
+  },
+  {
+   "start": "39:39",
+   "end": "39:51",
+   "name": "'Contestate, ma su base scientifica'",
+   "category": "micro",
+   "source_title": "Corrado Malanga senza freni su alieni, Dio, piramidi e il vero significato dei numeri primi - Mediocracy",
+   "source_channel": "Mediocracy",
+   "summary": "I contestatori hanno diritto di contestare, ma devono farlo su base scientifica.",
+   "topics": [
+    "'Contestate, ma su base scientifica'",
+    "contestatori",
+    "critica",
+    "diritto",
+    "base",
+    "tecnica",
+    "scientifica",
+    "piramidi",
+    "ricerca"
+   ],
+   "tags": [
+    "contestatori",
+    "critica",
+    "diritto",
+    "base",
+    "tecnica",
+    "scientifica",
+    "piramidi",
+    "ricerca"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttori Mediocracy"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Filippo Biondi",
+    "Cheope",
+    "Riemann",
+    "Aristotele",
+    "Platone"
+   ]
+  }
+ ]
+}

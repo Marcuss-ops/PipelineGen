@@ -1,0 +1,489 @@
+{
+ "url": "https://www.youtube.com/watch?v=BtBOXdzsLz8",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1oW6xyqgA9Q-vb2K0eucM4bwCiZrwDqFS",
+  "subfolder_name": "20261214-giustizia-BtBOXdzsLz8",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "08:24",
+   "end": "09:01",
+   "name": "La 'ndrangheta e la massoneria: l'unica mafia in tutti i continenti",
+   "category": "interview",
+   "source_title": "Ep.106 Parliamo di mafia col magistrato Gratteri - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Gratteri dice che la Calabria ha la più alta densità di massoneria d'Italia e che la 'ndrangheta è l'unica mafia presente in tutti i continenti. Spiega che la massoneria l'ha resa forte e impenetrabile, al contrario di Cosa Nostra.",
+   "topics": [
+    "La 'ndrangheta e la massoneria: l'unica mafia in tutti i continenti",
+    "ndrangheta",
+    "massoneria",
+    "deviata",
+    "Calabria",
+    "unica",
+    "mafia",
+    "continenti",
+    "Riina",
+    "Cosa",
+    "Nostra",
+    "guerra",
+    "accordi",
+    "magistratura",
+    "politica",
+    "professioni"
+   ],
+   "tags": [
+    "ndrangheta",
+    "massoneria",
+    "deviata",
+    "Calabria",
+    "unica",
+    "mafia",
+    "continenti",
+    "Riina",
+    "Cosa",
+    "Nostra",
+    "guerra",
+    "accordi",
+    "magistratura",
+    "politica",
+    "professioni"
+   ],
+   "speakers": [
+    "Nicola Gratteri",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Matteo Messina Denaro",
+    "Bernardo Provenzano",
+    "Sandro Pertini"
+   ]
+  },
+  {
+   "start": "12:20",
+   "end": "12:59",
+   "name": "Il detenuto modello e il detenuto che non esce mai",
+   "category": "interview",
+   "source_title": "Ep.106 Parliamo di mafia col magistrato Gratteri - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Gratteri spiega la tecnica del detenuto modello: non crea problemi, non prende punizioni e esce prima. Chi invece reagisce resta in carcere fino all'ultimo giorno.",
+   "topics": [
+    "Il detenuto modello e il detenuto che non esce mai",
+    "carceri",
+    "detenuti",
+    "modello",
+    "buona",
+    "condotta",
+    "benefici",
+    "uscita",
+    "anticipata",
+    "punizioni",
+    "ingranditisti",
+    "comandante",
+    "tecnica",
+    "mafiosa"
+   ],
+   "tags": [
+    "carceri",
+    "detenuti",
+    "modello",
+    "buona",
+    "condotta",
+    "benefici",
+    "uscita",
+    "anticipata",
+    "punizioni",
+    "ingranditisti",
+    "comandante",
+    "tecnica",
+    "mafiosa"
+   ],
+   "speakers": [
+    "Nicola Gratteri",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Matteo Messina Denaro",
+    "Bernardo Provenzano",
+    "Sandro Pertini"
+   ]
+  },
+  {
+   "start": "13:19",
+   "end": "13:53",
+   "name": "Buccinasco e la 'ndrangheta al Nord",
+   "category": "interview",
+   "source_title": "Ep.106 Parliamo di mafia col magistrato Gratteri - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Gratteri racconta di essere cresciuto a Buccinasco, uno dei paesi preferiti dalla 'ndrangheta. Dice che intorno a Milano c'è un'altissima densità di 'ndrangheta e di attività commerciali.",
+   "topics": [
+    "Buccinasco e la 'ndrangheta al Nord",
+    "Buccinasco",
+    "Milano",
+    "ndrangheta",
+    "Nord",
+    "attività",
+    "commerciali",
+    "grande",
+    "distribuzione",
+    "alta",
+    "densità",
+    "paesi",
+    "hinterland"
+   ],
+   "tags": [
+    "Buccinasco",
+    "Milano",
+    "ndrangheta",
+    "Nord",
+    "attività",
+    "commerciali",
+    "grande",
+    "distribuzione",
+    "alta",
+    "densità",
+    "paesi",
+    "hinterland"
+   ],
+   "speakers": [
+    "Nicola Gratteri",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Matteo Messina Denaro",
+    "Bernardo Provenzano",
+    "Sandro Pertini"
+   ]
+  },
+  {
+   "start": "69:08",
+   "end": "69:46",
+   "name": "Pertini: 'non voglio uscire dal carcere, voglio morire con i miei compagni'",
+   "category": "interview",
+   "source_title": "Ep.106 Parliamo di mafia col magistrato Gratteri - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Gratteri racconta la lettera di Pertini alla madre. La madre lo fa liberare con la raccomandazione di un cardinale e lui si arrabbia: non vuole uscire, vuole morire con i suoi compagni.",
+   "topics": [
+    "Pertini: 'non voglio uscire dal carcere, voglio morire con i miei compagni'",
+    "Pertini",
+    "prigioniero",
+    "politico",
+    "lettera",
+    "madre",
+    "cardinale",
+    "raccomandazione",
+    "liberazione",
+    "compagni",
+    "carcere",
+    "Costituzione",
+    "modello",
+    "italiani"
+   ],
+   "tags": [
+    "Pertini",
+    "prigioniero",
+    "politico",
+    "lettera",
+    "madre",
+    "cardinale",
+    "raccomandazione",
+    "liberazione",
+    "compagni",
+    "carcere",
+    "Costituzione",
+    "modello",
+    "italiani"
+   ],
+   "speakers": [
+    "Nicola Gratteri",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Matteo Messina Denaro",
+    "Bernardo Provenzano",
+    "Sandro Pertini"
+   ]
+  },
+  {
+   "start": "12:20",
+   "end": "12:32",
+   "name": "'Sembrano dei lord inglesi': il detenuto modello",
+   "category": "hook",
+   "source_title": "Ep.106 Parliamo di mafia col magistrato Gratteri - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "I capimafia in carcere sembrano lord inglesi: nessun problema, nessuna punizione.",
+   "topics": [
+    "'Sembrano dei lord inglesi': il detenuto modello",
+    "detenuti",
+    "modello",
+    "lord",
+    "inglesi",
+    "carcere",
+    "benefici",
+    "mai",
+    "punizioni",
+    "frase",
+    "Gratteri"
+   ],
+   "tags": [
+    "detenuti",
+    "modello",
+    "lord",
+    "inglesi",
+    "carcere",
+    "benefici",
+    "mai",
+    "punizioni",
+    "frase",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Matteo Messina Denaro",
+    "Bernardo Provenzano",
+    "Sandro Pertini"
+   ]
+  },
+  {
+   "start": "08:32",
+   "end": "08:45",
+   "name": "La 'ndrangheta è l'unica mafia in tutti i continenti",
+   "category": "hook",
+   "source_title": "Ep.106 Parliamo di mafia col magistrato Gratteri - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "L'unica mafia presente in tutti i continenti: la 'ndrangheta.",
+   "topics": [
+    "La 'ndrangheta è l'unica mafia in tutti i continenti",
+    "ndrangheta",
+    "unica",
+    "mafia",
+    "tutti",
+    "continenti",
+    "massoneria",
+    "componente",
+    "fondamentale",
+    "forza"
+   ],
+   "tags": [
+    "ndrangheta",
+    "unica",
+    "mafia",
+    "tutti",
+    "continenti",
+    "massoneria",
+    "componente",
+    "fondamentale",
+    "forza"
+   ],
+   "speakers": [
+    "Nicola Gratteri",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Matteo Messina Denaro",
+    "Bernardo Provenzano",
+    "Sandro Pertini"
+   ]
+  },
+  {
+   "start": "13:04",
+   "end": "13:19",
+   "name": "Il poveraccio che non può avere benefici",
+   "category": "micro",
+   "source_title": "Ep.106 Parliamo di mafia col magistrato Gratteri - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Chi reagisce al comandante resta in carcere fino all'ultimo giorno e non può avere benefici.",
+   "topics": [
+    "Il poveraccio che non può avere benefici",
+    "detenuto",
+    "usato",
+    "schiaffo",
+    "comandante",
+    "orologio",
+    "scarpe",
+    "tennis",
+    "benefici",
+    "negati",
+    "carcere"
+   ],
+   "tags": [
+    "detenuto",
+    "usato",
+    "schiaffo",
+    "comandante",
+    "orologio",
+    "scarpe",
+    "tennis",
+    "benefici",
+    "negati",
+    "carcere"
+   ],
+   "speakers": [
+    "Nicola Gratteri",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Matteo Messina Denaro",
+    "Bernardo Provenzano",
+    "Sandro Pertini"
+   ]
+  },
+  {
+   "start": "09:26",
+   "end": "09:40",
+   "name": "La doppia affiliazione: dote alta e logge coperte",
+   "category": "micro",
+   "source_title": "Ep.106 Parliamo di mafia col magistrato Gratteri - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "La dote alta consente la doppia affiliazione tra 'ndrangheta e logge massoniche non riconosciute.",
+   "topics": [
+    "La doppia affiliazione: dote alta e logge coperte",
+    "doppia",
+    "affiliazione",
+    "dote",
+    "alta",
+    "sgarrista",
+    "logge",
+    "massoniche",
+    "coperte",
+    "riconosciute",
+    "palazzo",
+    "Giustiniani"
+   ],
+   "tags": [
+    "doppia",
+    "affiliazione",
+    "dote",
+    "alta",
+    "sgarrista",
+    "logge",
+    "massoniche",
+    "coperte",
+    "riconosciute",
+    "palazzo",
+    "Giustiniani"
+   ],
+   "speakers": [
+    "Nicola Gratteri",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Matteo Messina Denaro",
+    "Bernardo Provenzano",
+    "Sandro Pertini"
+   ]
+  },
+  {
+   "start": "13:34",
+   "end": "13:47",
+   "name": "Buccinasco, una delle città preferite dalla 'ndrangheta",
+   "category": "micro",
+   "source_title": "Ep.106 Parliamo di mafia col magistrato Gratteri - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Buccinasco è stata una delle città preferite dalla 'ndrangheta.",
+   "topics": [
+    "Buccinasco, una delle città preferite dalla 'ndrangheta",
+    "Buccinasco",
+    "ndrangheta",
+    "città",
+    "preferita",
+    "Milano",
+    "attività",
+    "commerciali",
+    "distribuzione"
+   ],
+   "tags": [
+    "Buccinasco",
+    "ndrangheta",
+    "città",
+    "preferita",
+    "Milano",
+    "attività",
+    "commerciali",
+    "distribuzione"
+   ],
+   "speakers": [
+    "Nicola Gratteri",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Matteo Messina Denaro",
+    "Bernardo Provenzano",
+    "Sandro Pertini"
+   ]
+  },
+  {
+   "start": "69:41",
+   "end": "69:56",
+   "name": "'Voglio morire con i miei compagni'",
+   "category": "micro",
+   "source_title": "Ep.106 Parliamo di mafia col magistrato Gratteri - Muschio Selvaggio Podcast",
+   "source_channel": "Muschio Selvaggio",
+   "summary": "Pertini rifiuta la libertà: vuole morire con i suoi compagni.",
+   "topics": [
+    "'Voglio morire con i miei compagni'",
+    "Pertini",
+    "voglio",
+    "morire",
+    "compagni",
+    "rifiuto",
+    "liberazione",
+    "cardinale",
+    "lettera",
+    "madre"
+   ],
+   "tags": [
+    "Pertini",
+    "voglio",
+    "morire",
+    "compagni",
+    "rifiuto",
+    "liberazione",
+    "cardinale",
+    "lettera",
+    "madre"
+   ],
+   "speakers": [
+    "Nicola Gratteri",
+    "Gianluca Gazzoli",
+    "Andrea Masullo"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Matteo Messina Denaro",
+    "Bernardo Provenzano",
+    "Sandro Pertini"
+   ]
+  }
+ ]
+}

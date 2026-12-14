@@ -59,6 +59,8 @@ def clip_seg(seg_id: str, topic: str, clip_id: str, duration_s: int) -> dict:
         "clip_ids": [clip_id],
         "target_words": 0,
         "no_voiceover": True,
+        # The cutaway keeps its own speakers, ducked under the narration by
+        # the audio mix policy (the deployed decoder owns the cutaway level).
         "duration_ms": duration_s * 1000,
         "overlay_categories": dict(DISABLED),
     }
@@ -211,9 +213,9 @@ EPISODES = [
         "style": (
             "Documentario longform in italiano, 40-48 minuti. Apri con cinque microclip, "
             "ognuna seguita da un commento breve. Poi quindici capitoli narrati, ciascuno "
-            "seguito dalla clip integrale con audio originale. Chiudi con cinque note "
-            "riflessive. Tono prudente, documentario, nessun verdetto: distingui sempre "
-            "richiesta, ipotesi e accertamento."
+            "seguito dalla clip integrale senza audio originale: parla solo la voce "
+            "narrante. Chiudi con cinque note riflessive. Tono prudente, documentario, "
+            "nessun verdetto: distingui sempre richiesta, ipotesi e accertamento."
         ),
         "intro": I1,
         "intro_comments": INTRO_COMMENTS_1,
@@ -230,9 +232,9 @@ EPISODES = [
         "style": (
             "Documentario longform in italiano, 40-48 minuti. Apri con cinque microclip, "
             "ognuna seguita da un commento breve. Poi quindici capitoli narrati, ciascuno "
-            "seguito dalla clip integrale con audio originale. Chiudi con cinque note "
-            "riflessive. Tono prudente: Sempio è imputato e gli indagati del filone sui "
-            "pagamenti sono presunti innocenti."
+            "seguito dalla clip integrale senza audio originale: parla solo la voce "
+            "narrante. Chiudi con cinque note riflessive. Tono prudente: Sempio è imputato "
+            "e gli indagati del filone sui pagamenti sono presunti innocenti."
         ),
         "intro": I2,
         "intro_comments": INTRO_COMMENTS_2,
@@ -386,7 +388,8 @@ def build(ep: dict, pool: dict[str, int]) -> tuple[dict, int, float, int, int]:
                     "line_width_px": 1,
                     "opacity": 0.08,
                 },
-                "effects": [],
+                # User requested a much subtler glitch effect.
+                "effects": [{"type": "glitch", "amount": 0.15, "seed": 11}],
             },
             "publish_final_video_to_drive": True,
             "delivery": {"drive": "required"},
@@ -395,6 +398,8 @@ def build(ep: dict, pool: dict[str, int]) -> tuple[dict, int, float, int, int]:
             "mode": "COMBINED_TIMELINE",
             "voiceover_languages": ["it"],
             "timing": {"mode": "required", "boundary": "word", "formats": ["json", "srt", "vtt"]},
+            # Keep the source clips' original audio under the narration. The
+            # editorial no_voiceover cutaways retain their own audio track.
             "mix_policy": "voiceover_with_ducked_clip",
             "random_sfx_on_clip_start": True,
             "background_music": [

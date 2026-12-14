@@ -211,7 +211,13 @@ func FinalJobAudioInput(result contract.GenerateResult, language contract.Langua
 					// cut (opening hooks, interstitials). The final-job handoff
 					// must keep it at unity: stamping the restored-mix bed level
 					// (-10 dB) made the hook read as missing beside narration.
-					restored.GainDB = 0
+					// An explicit caller level (segment clip_audio_gain_db) wins, so
+					// a cutaway can sit UNDER the narration instead of at unity.
+					if intent.GainDB != 0 {
+						restored.GainDB = intent.GainDB
+					} else {
+						restored.GainDB = 0
+					}
 				} else {
 					restored.GainDB = kernelaudio.FinalJobRestoredClipGainDB
 				}

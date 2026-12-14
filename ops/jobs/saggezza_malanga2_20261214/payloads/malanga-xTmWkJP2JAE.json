@@ -1,0 +1,387 @@
+{
+ "url": "https://www.youtube.com/watch?v=xTmWkJP2JAE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261214-malanga2-xTmWkJP2JAE",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "03:19",
+   "end": "03:51",
+   "name": "La signora francese senza cervello che viveva bene",
+   "category": "interview",
+   "source_title": "Come Uscire dalla Matrix unificando Anima, Mente e Spirito - Corrado Malanga al Symposium Podcast",
+   "source_channel": "Symposium Podcast",
+   "summary": "Malanga racconta di una signora francese con il cervello vuoto e un quoziente intellettivo di 80. Viveva, parlava e si muoveva come tutti.",
+   "topics": [
+    "La signora francese senza cervello che viveva bene",
+    "signora",
+    "francese",
+    "quaranta",
+    "anni",
+    "cervello",
+    "vuoto",
+    "TAC",
+    "intelligenza",
+    "ottanta",
+    "quoziente",
+    "sopravvivere",
+    "parlare",
+    "vivere",
+    "microtubuli",
+    "Penrose",
+    "coscienza"
+   ],
+   "tags": [
+    "signora",
+    "francese",
+    "quaranta",
+    "anni",
+    "cervello",
+    "vuoto",
+    "TAC",
+    "intelligenza",
+    "ottanta",
+    "quoziente",
+    "sopravvivere",
+    "parlare",
+    "vivere",
+    "microtubuli",
+    "Penrose",
+    "coscienza"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Symposium Podcast"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Roger Penrose",
+    "Stuart Hameroff",
+    "Università di Pisa"
+   ]
+  },
+  {
+   "start": "04:20",
+   "end": "04:49",
+   "name": "Il corpo è un contenitore di tre parti",
+   "category": "interview",
+   "source_title": "Come Uscire dalla Matrix unificando Anima, Mente e Spirito - Corrado Malanga al Symposium Podcast",
+   "source_channel": "Symposium Podcast",
+   "summary": "Con le ipnosi regressive, dice Malanga, si scopre che il corpo contiene tre parti: animica, mentale e spirituale.",
+   "topics": [
+    "Il corpo è un contenitore di tre parti",
+    "ipnosi",
+    "regressiva",
+    "marmellata",
+    "cervello",
+    "contenitore",
+    "parte",
+    "animica",
+    "mentale",
+    "spirituale",
+    "femminile",
+    "androgino",
+    "maschile",
+    "creatività",
+    "razionalità",
+    "controllo",
+    "energetico"
+   ],
+   "tags": [
+    "ipnosi",
+    "regressiva",
+    "marmellata",
+    "cervello",
+    "contenitore",
+    "parte",
+    "animica",
+    "mentale",
+    "spirituale",
+    "femminile",
+    "androgino",
+    "maschile",
+    "creatività",
+    "razionalità",
+    "controllo",
+    "energetico"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Symposium Podcast"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Roger Penrose",
+    "Stuart Hameroff",
+    "Università di Pisa"
+   ]
+  },
+  {
+   "start": "08:25",
+   "end": "08:39",
+   "name": "La coscienza integrata fuori da spazio, tempo ed energia",
+   "category": "interview",
+   "source_title": "Come Uscire dalla Matrix unificando Anima, Mente e Spirito - Corrado Malanga al Symposium Podcast",
+   "source_channel": "Symposium Podcast",
+   "summary": "Quando le tre parti si riunificano nasce la coscienza integrata. È fuori dallo spazio, dal tempo e dall'energia.",
+   "topics": [
+    "La coscienza integrata fuori da spazio, tempo ed energia",
+    "coscienza",
+    "integrata",
+    "riunificazione",
+    "ipnosi",
+    "profonda",
+    "parte",
+    "animica",
+    "mentale",
+    "spirituale",
+    "spazio",
+    "tempo",
+    "energia",
+    "matematica",
+    "sempre",
+    "uguale"
+   ],
+   "tags": [
+    "coscienza",
+    "integrata",
+    "riunificazione",
+    "ipnosi",
+    "profonda",
+    "parte",
+    "animica",
+    "mentale",
+    "spirituale",
+    "spazio",
+    "tempo",
+    "energia",
+    "matematica",
+    "sempre",
+    "uguale"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Symposium Podcast"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Roger Penrose",
+    "Stuart Hameroff",
+    "Università di Pisa"
+   ]
+  },
+  {
+   "start": "09:34",
+   "end": "10:03",
+   "name": "L'entropia è l'ordine, non il disordine",
+   "category": "interview",
+   "source_title": "Come Uscire dalla Matrix unificando Anima, Mente e Spirito - Corrado Malanga al Symposium Podcast",
+   "source_channel": "Symposium Podcast",
+   "summary": "Malanga dice che l'entropia misura la simmetria: è l'ordine, non il disordine. Davanti alla formula c'è un segno meno.",
+   "topics": [
+    "L'entropia è l'ordine, non il disordine",
+    "secondo",
+    "principio",
+    "termodinamica",
+    "entropia",
+    "logaritmo",
+    "microstati",
+    "segno",
+    "meno",
+    "simmetria",
+    "ordine",
+    "disordine",
+    "libri",
+    "fisica",
+    "caos"
+   ],
+   "tags": [
+    "secondo",
+    "principio",
+    "termodinamica",
+    "entropia",
+    "logaritmo",
+    "microstati",
+    "segno",
+    "meno",
+    "simmetria",
+    "ordine",
+    "disordine",
+    "libri",
+    "fisica",
+    "caos"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Symposium Podcast"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Roger Penrose",
+    "Stuart Hameroff",
+    "Università di Pisa"
+   ]
+  },
+  {
+   "start": "09:34",
+   "end": "09:47",
+   "name": "'Le cose più simmetriche hanno entropia alta'",
+   "category": "hook",
+   "source_title": "Come Uscire dalla Matrix unificando Anima, Mente e Spirito - Corrado Malanga al Symposium Podcast",
+   "source_channel": "Symposium Podcast",
+   "summary": "Più le cose sono simmetriche, più l'entropia è alta.",
+   "topics": [
+    "'Le cose più simmetriche hanno entropia alta'",
+    "entropia",
+    "simmetria",
+    "coscienza",
+    "misura",
+    "sistema"
+   ],
+   "tags": [
+    "entropia",
+    "simmetria",
+    "coscienza",
+    "misura",
+    "sistema"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Symposium Podcast"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Roger Penrose",
+    "Stuart Hameroff",
+    "Università di Pisa"
+   ]
+  },
+  {
+   "start": "04:20",
+   "end": "04:33",
+   "name": "'L'ipnosi vuol dire mettere le mani nella marmellata'",
+   "category": "hook",
+   "source_title": "Come Uscire dalla Matrix unificando Anima, Mente e Spirito - Corrado Malanga al Symposium Podcast",
+   "source_channel": "Symposium Podcast",
+   "summary": "L'ipnosi sulle persone è come mettere le mani nella marmellata.",
+   "topics": [
+    "'L'ipnosi vuol dire mettere le mani nella marmellata'",
+    "ipnosi",
+    "regressiva",
+    "marmellata",
+    "cervello",
+    "persone",
+    "contenitore",
+    "tre",
+    "parti"
+   ],
+   "tags": [
+    "ipnosi",
+    "regressiva",
+    "marmellata",
+    "cervello",
+    "persone",
+    "contenitore",
+    "tre",
+    "parti"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Symposium Podcast"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Roger Penrose",
+    "Stuart Hameroff",
+    "Università di Pisa"
+   ]
+  },
+  {
+   "start": "05:15",
+   "end": "05:27",
+   "name": "'Quello che non è misurabile non esiste'",
+   "category": "micro",
+   "source_title": "Come Uscire dalla Matrix unificando Anima, Mente e Spirito - Corrado Malanga al Symposium Podcast",
+   "source_channel": "Symposium Podcast",
+   "summary": "La fisica dice che quello che non si può misurare non esiste, o non conta.",
+   "topics": [
+    "'Quello che non è misurabile non esiste'",
+    "fisica",
+    "misurazione",
+    "vero",
+    "esistenza",
+    "misurabile",
+    "indifferenza",
+    "scienziati"
+   ],
+   "tags": [
+    "fisica",
+    "misurazione",
+    "vero",
+    "esistenza",
+    "misurabile",
+    "indifferenza",
+    "scienziati"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Symposium Podcast"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Roger Penrose",
+    "Stuart Hameroff",
+    "Università di Pisa"
+   ]
+  },
+  {
+   "start": "09:41",
+   "end": "09:53",
+   "name": "'L'entropia è la forma dell'ordine'",
+   "category": "micro",
+   "source_title": "Come Uscire dalla Matrix unificando Anima, Mente e Spirito - Corrado Malanga al Symposium Podcast",
+   "source_channel": "Symposium Podcast",
+   "summary": "L'entropia è la forma dell'ordine, non del disordine.",
+   "topics": [
+    "'L'entropia è la forma dell'ordine'",
+    "entropia",
+    "ordine",
+    "segno",
+    "meno",
+    "logaritmo",
+    "microstati",
+    "termodinamica"
+   ],
+   "tags": [
+    "entropia",
+    "ordine",
+    "segno",
+    "meno",
+    "logaritmo",
+    "microstati",
+    "termodinamica"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Conduttore Symposium Podcast"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Roger Penrose",
+    "Stuart Hameroff",
+    "Università di Pisa"
+   ]
+  }
+ ]
+}

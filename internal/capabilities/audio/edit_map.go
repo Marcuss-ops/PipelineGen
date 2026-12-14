@@ -34,6 +34,31 @@ var (
 	ErrInconsistentEditMap = errors.New("audio edit map inconsistent with source intervals")
 )
 
+// CleanedDurationUS derives the output duration from the original duration
+// and the removed silence intervals. The executor's edit map is also used to
+// remap speech timestamps, so probing the newly encoded file only to recover
+// this duration would spawn another media process per segment.
+func CleanedDurationUS(originalUS int64, edits []AudioEdit) (int64, error) {
+	if originalUS <= 0 {
+		return 0, fmt.Errorf("%w: original duration must be positive, got %d", ErrInvalidEditRange, originalUS)
+	}
+	if err := validateEditMap(edits); err != nil {
+		return 0, err
+	}
+	var removedUS int64
+	for i, edit := range edits {
+		if edit.SourceEndUS > originalUS {
+			return 0, fmt.Errorf("%w: edit %d ends at %d beyond original duration %d", ErrInvalidEditRange, i, edit.SourceEndUS, originalUS)
+		}
+		removedUS += edit.SourceEndUS - edit.SourceStartUS
+	}
+	cleanedUS := originalUS - removedUS
+	if cleanedUS <= 0 {
+		return 0, fmt.Errorf("%w: edits remove the full original duration", ErrInvalidEditRange)
+	}
+	return cleanedUS, nil
+}
+
 // remapPoint maps one point on the ORIGINAL timeline onto the CLEANED
 // timeline: every fully-removed interval before the point shifts it left
 // by the removed duration; a point inside a removed interval clamps to

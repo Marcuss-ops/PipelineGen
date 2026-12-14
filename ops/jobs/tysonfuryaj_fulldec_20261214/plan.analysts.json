@@ -1,0 +1,474 @@
+{
+  "videos": [
+    {
+      "video_url": "https://www.youtube.com/watch?v=_H2bpSPDFsI",
+      "title": "\"The WORST fight I've EVER seen! It was AWFUL!\" Carl Froch EXPLODES over Tyson Fury v Anthony Joshua",
+      "clips": [
+        {
+          "clip_id": 1,
+          "start": "00:26",
+          "end": "00:46",
+          "topic": "Froch: uno dei peggiori match dei pesi massimi mai visti",
+          "vector_description": "Carl Froch Froch On Fighting verdetto Tyson Fury Anthony Joshua Cardiff peggiori match pesi massimi ring walk Ben Davison Netflix commento",
+          "summary": "Froch apre con il giudizio più duro: la prestazione di entrambi è stata una delle peggiori sfide dei pesi massimi che abbia mai visto, nonostante i ring walk fossero buoni e Fury entrato per secondo dopo aver vinto il sorteggio."
+        },
+        {
+          "clip_id": 2,
+          "start": "01:24",
+          "end": "01:39",
+          "topic": "\"Il miglior match della storia del pugilato britannico\" è una bufala",
+          "vector_description": "Froch migliore match storia pugilato britannico bollocks Fury Joshua noia booing verdetto critica",
+          "summary": "Froch smonta la narrazione della vigilia: definire Fury-Joshua il più grande match britannico di sempre è una sciocchezza, perché lo spettacolo non è mai decollato dal primo round all'ultimo."
+        },
+        {
+          "clip_id": 3,
+          "start": "01:50",
+          "end": "02:16",
+          "topic": "Clinching continuo e arbitro troppo permissivo",
+          "vector_description": "Froch clinching holding Howard Foster arbitro punti detrazione Fury Joshua round quattro dodici crowd booing spettacolo pessimo",
+          "summary": "Froch spiega come Fury abbia tenuto e agganciato per tutta la prima parte, con Joshua colpito da mezzi colpi, e critica l'arbitro Howard Foster per non aver separato prima i due e non aver tolto punti."
+        },
+        {
+          "clip_id": 4,
+          "start": "02:48",
+          "end": "03:07",
+          "topic": "Big John Fury gridava: \"ti serve un knockout per vincere\"",
+          "vector_description": "Big John Fury corner knockout vittoria Fury dietro perdendo survival mode round cinque Froch ringside",
+          "summary": "Dalla postazione ringside, Froch racconta John Fury che saltava in piedi e scuoteva la testa chiedendo un knockout, perché l'angolo sapeva che Tyson era dietro e in difficoltà."
+        },
+        {
+          "clip_id": 5,
+          "start": "03:40",
+          "end": "03:54",
+          "topic": "Verdetto giusto ma nessuno lo chiamerà tre volte campione",
+          "vector_description": "Froch Anthony Joshua cintura WBA gold tre volte campione legittimità vittoria Fury critica verdetto",
+          "summary": "Froch ritiene giusto il verdetto per Joshua, che ha fatto poco più di Fury, ma avverte che con una prestazione così nessuno lo considererà un vero tre volte campione del mondo."
+        },
+        {
+          "clip_id": 6,
+          "start": "06:44",
+          "end": "07:00",
+          "topic": "Tre sole opzioni per Joshua e Kabayel è troppo pericoloso",
+          "vector_description": "Froch Anthony Joshua opzioni Agit Kabayel body shots pericoloso Agit Kabayel fresco alto ranking gestione carriera",
+          "summary": "Secondo Froch Joshua ha solo tre avversari possibili, ma Kabayel con i suoi colpi al corpo è troppo pericoloso: se gestisse AJ non lo metterebbe mai contro un pugile anche solo mezzo fresco."
+        },
+        {
+          "clip_id": 7,
+          "start": "07:00",
+          "end": "07:20",
+          "topic": "Dubois è un no-go, l'unica opzione sensata è Hrgovic",
+          "vector_description": "Froch Daniel Dubois ferocious knockout Joshua cinque round Filip Hrgovic hittable non puncher opzione unification titolo WBA",
+          "summary": "Froch chiude la porta a Daniel Dubois, che ha già steso Joshua in cinque round ed è migliorato, e indica Hrgovic come unico rivale ragionevole perché è colpibile e non un grande puncher."
+        },
+        {
+          "clip_id": 8,
+          "start": "07:50",
+          "end": "08:14",
+          "topic": "Nessuno vuole il rematch, il pubblico fischiava dal terzo round",
+          "vector_description": "Froch rematch Fury Joshua rifiuto pubblico fischi booing terzo round 79.000 spettatori delusione Cardiff",
+          "summary": "Froch è netto: nessuno vuole rivedere questo rematch, e i 79.000 presenti hanno fischiato dal terzo round fino alla fine, delusi da una prestazione definita semplicemente brutta."
+        },
+        {
+          "clip_id": 9,
+          "start": "09:23",
+          "end": "09:40",
+          "topic": "Wilder distrutto da Bakole: deve smettere",
+          "vector_description": "Deontay Wilder Martin Bakole knockout pesante undercard arbitro soccorso ritiro salute Froch allarme",
+          "summary": "Sull'undercard Froch vede Wilder finito duramente da Martin Bakole e chiede che si ritiri, perché continuare a incassare così gli sta togliendo anni di vita."
+        }
+      ],
+      "hook_clips": [
+        {
+          "clip_id": 1,
+          "start": "00:27",
+          "end": "00:35",
+          "topic": "Hook: La peggiore sfida dei massimi che ho mai visto",
+          "vector_description": "Froch peggiore heavyweight fight mai vista Fury Joshua prestazione orribile",
+          "summary": "Il verdetto secco di Froch sulla prestazione di entrambi i pugili."
+        },
+        {
+          "clip_id": 2,
+          "start": "01:27",
+          "end": "01:35",
+          "topic": "Hook: Il più grande match britannico? Solo stupidaggini",
+          "vector_description": "Froch migliore match britannico bollocks Fury Joshua hype smontato",
+          "summary": "Froch demolisce l'etichetta di match più grande della storia britannica."
+        },
+        {
+          "clip_id": 3,
+          "start": "03:19",
+          "end": "03:28",
+          "topic": "Hook: Un cartellino 114 pari significa pareggio",
+          "vector_description": "Froch cartellino 114-114 pareggio verdetto majority decision Joshua Fury giudici",
+          "summary": "Il punto di Froch sul cartellino da 114 pari che avrebbe significato pareggio."
+        },
+        {
+          "clip_id": 4,
+          "start": "06:26",
+          "end": "06:35",
+          "topic": "Hook: Non dico a nessuno di ritirarsi, ma lo dico io: Fury ha finito",
+          "vector_description": "Froch ritiro Tyson Fury giorni da pugile finiti carriera conclusa verdetto",
+          "summary": "Froch dice di non voler consigliare il ritiro a nessuno, poi lo consiglia esplicitamente a Fury."
+        },
+        {
+          "clip_id": 5,
+          "start": "09:33",
+          "end": "09:40",
+          "topic": "Hook: Wilder deve smettere di combattere",
+          "vector_description": "Deontay Wilder ritiro knockout Bakole salute Froch appello",
+          "summary": "L'appello di Froch al ritiro di Deontay Wilder dopo il knockout subito."
+        }
+      ],
+      "micro_clips": [
+        {
+          "clip_id": 1,
+          "start": "02:50",
+          "end": "02:56",
+          "topic": "MicroClip: Fury peggio di AJ, in modalità sopravvivenza dal quinto",
+          "vector_description": "Fury peggio Joshua survival mode round cinque Froch giudizio tecnico",
+          "summary": "Froch: Fury è stato peggiore di AJ ed è entrato in modalità sopravvivenza dal quinto round."
+        },
+        {
+          "clip_id": 2,
+          "start": "03:36",
+          "end": "03:43",
+          "topic": "MicroClip: Guardatelo una volta sola, è stata una brutta prestazione",
+          "vector_description": "Froch guardare una volta sola brutto match prestazione scarsa entrambi pugili",
+          "summary": "Froch consiglia di recuperarlo una volta sola, perché la prestazione è stata scarsa da entrambe le parti."
+        },
+        {
+          "clip_id": 3,
+          "start": "03:48",
+          "end": "03:56",
+          "topic": "MicroClip: Dove va Anthony Joshua adesso?",
+          "vector_description": "Froch Anthony Joshua futuro carriera tre volte campione nuova cintura WBA gold",
+          "summary": "La domanda di Froch sul futuro di Joshua, che ha preso una cintura ma non il rispetto di campione."
+        },
+        {
+          "clip_id": 4,
+          "start": "08:03",
+          "end": "08:08",
+          "topic": "MicroClip: Il pubblico fischiava dal terzo round",
+          "vector_description": "pubblico booing terzo round Cardiff 79.000 insoddisfatto Fury Joshua Froch",
+          "summary": "Froch ricorda i fischi del pubblico già dal terzo round."
+        }
+      ]
+    },
+    {
+      "video_url": "https://www.youtube.com/watch?v=ENQsFnmvzXE",
+      "title": "\"CAN'T RESELL THAT TO THE BRITISH PUBLIC!\" talkSPORT REACT to Anthony Joshua vs Tyson Fury",
+      "clips": [
+        {
+          "clip_id": 1,
+          "start": "00:01",
+          "end": "00:26",
+          "topic": "Impossibile rivendere questo prodotto al pubblico britannico",
+          "vector_description": "talkSPORT Boxing panel verdetto cartellini 118-110 117-111 nove round tre vittoria schiacciante rivendere pubblico britannico Stati Uniti rematch",
+          "summary": "Il panel di talkSPORT apre dicendo che un rematch sarebbe impossibile da rivendere al pubblico britannico e leggere i cartellini 118-110 e 117-111, nove round su dodici per Joshua."
+        },
+        {
+          "clip_id": 2,
+          "start": "00:37",
+          "end": "01:01",
+          "topic": "Niente knockout e niente momento virale: Joshua ha vinto ai punti",
+          "vector_description": "talkSPORT Anthony Joshua vittoria ai punti previsione panel Crawford Eddie Hearn ring nessun knockout viral moment",
+          "summary": "Il panel nota che Joshua ha gestito l'avversario con facilità e ha vinto ai punti, cosa che quasi nessuno aveva previsto, mentre Terence Crawford entrava nel ring."
+        },
+        {
+          "clip_id": 3,
+          "start": "01:32",
+          "end": "01:51",
+          "topic": "Il deterioramento di Fury e l'invecchiamento improvviso",
+          "vector_description": "Tyson Fury deterioramento invecchiamento rapido vita disordinata ritmo benessere AJ panel talkSPORT analisi fisica",
+          "summary": "Il panel parla del declino fisico di Fury, invecchiato visibilmente durante il match, e lo confronta con la vita ordinata e atletica di Joshua."
+        },
+        {
+          "clip_id": 4,
+          "start": "02:04",
+          "end": "02:28",
+          "topic": "Spunta un 114 pari: \"questo è ciò che uccide la boxe\"",
+          "vector_description": "cartellino 114-114 pareggio majority decision 116-112 vergogna divisione pesi massimi boxe talkSPORT reazione incredula",
+          "summary": "All'annuncio di un cartellino 114-114 il panel esplode: pareggio impossibile, divisione che non ha senso e una sentenza definita un colpo mortale per la credibilità della boxe."
+        },
+        {
+          "clip_id": 5,
+          "start": "04:02",
+          "end": "04:23",
+          "topic": "Fury non riesce più a premere il grilletto",
+          "vector_description": "Tyson Fury pull the trigger termine boxe riflessi corpo cervello non sincronizzati invecchiamento notte panel talkSPORT",
+          "summary": "Il panel usa il termine tecnico \"can't pull the trigger\": il cervello sa cosa fare, ma il corpo di Fury non risponde più e non è sincronizzato."
+        },
+        {
+          "clip_id": 6,
+          "start": "06:50",
+          "end": "07:15",
+          "topic": "La narrativa del mento fragile di Joshua non regge",
+          "vector_description": "Anthony Joshua mento fragile critica panel talkSPORT colpi incassati boxe analisi tecnica resistenza knockout",
+          "summary": "Il panel respinge l'idea che Joshua abbia il mento fragile, spiegando che chi ha davvero il mento fragile cade al primo colpo, cosa che non è accaduta."
+        },
+        {
+          "clip_id": 7,
+          "start": "07:36",
+          "end": "07:55",
+          "topic": "Joshua ha vinto almeno nove round, il 114-114 è un errore",
+          "vector_description": "Joshua aggressione continua dodici round colpi significativi nove dieci round cartellino 114-114 errore giudice talkSPORT",
+          "summary": "Secondo il panel Joshua ha aggredito per tutto il match, non ha mai arretrato e ha vinto almeno nove round: il cartellino da 114 pari non descrive ciò che è successo."
+        },
+        {
+          "clip_id": 8,
+          "start": "08:57",
+          "end": "09:11",
+          "topic": "Conor McGregor entra nel ring da Joshua",
+          "vector_description": "Conor McGregor ring Anthony Joshua Cardiff scena surreale talkSPORT chiusura diretta",
+          "summary": "Dopo la vittoria, Conor McGregor entra nel ring verso Joshua: il momento più surreale della serata secondo il panel."
+        }
+      ],
+      "hook_clips": [
+        {
+          "clip_id": 1,
+          "start": "00:02",
+          "end": "00:11",
+          "topic": "Hook: Non si può rivendere questo al pubblico britannico",
+          "vector_description": "talkSPORT rivendere pubblico britannico Fury Joshua prodotto boxe Stati Uniti",
+          "summary": "Il giudizio commerciale del panel: questo prodotto non si vende più al pubblico britannico."
+        },
+        {
+          "clip_id": 2,
+          "start": "02:09",
+          "end": "02:17",
+          "topic": "Hook: 114 pari? Mi stai prendendo in giro?",
+          "vector_description": "cartellino 114-114 pareggio incredulità talkSPORT produzione ufficiale Fury Joshua",
+          "summary": "La reazione incredule del panel al cartellino di parità comunicato dalla produzione."
+        },
+        {
+          "clip_id": 3,
+          "start": "04:16",
+          "end": "04:23",
+          "topic": "Hook: Non riusciva a premere il grilletto",
+          "vector_description": "Fury pull the trigger riflessi persi analisi talkSPORT boxe invecchiamento",
+          "summary": "La frase tecnica che riassume la serata di Fury."
+        },
+        {
+          "clip_id": 4,
+          "start": "01:32",
+          "end": "01:39",
+          "topic": "Hook: Il deterioramento di Tyson, invecchiato in un round",
+          "vector_description": "Fury deterioramento invecchiamento rapido talkSPORT vita disordinata declino",
+          "summary": "Il panel sul crollo fisico di Fury durante il match."
+        },
+        {
+          "clip_id": 5,
+          "start": "09:02",
+          "end": "09:11",
+          "topic": "Hook: \"Non farlo, AJ\"",
+          "vector_description": "Conor McGregor ring Joshua talkSPORT non farlo AJ scena incredibile",
+          "summary": "L'urlo del panel quando McGregor entra nel ring da Joshua."
+        }
+      ],
+      "micro_clips": [
+        {
+          "clip_id": 1,
+          "start": "01:44",
+          "end": "01:51",
+          "topic": "MicroClip: Visivamente sembrava vecchio",
+          "vector_description": "Fury aspetto invecchiato visivamente talkSPORT giudizio immediato pesi massimi",
+          "summary": "Il commento secco del panel: Fury sembrava vecchio a vederlo."
+        },
+        {
+          "clip_id": 2,
+          "start": "02:24",
+          "end": "02:28",
+          "topic": "MicroClip: Questo è ciò che uccide la boxe",
+          "vector_description": "boxe credibilità uccisa divisione pesi massimi cartellini talkSPORT critica",
+          "summary": "La sentenza del panel sui cartellini che danneggiano la boxe."
+        },
+        {
+          "clip_id": 3,
+          "start": "00:39",
+          "end": "00:44",
+          "topic": "MicroClip: Ha gestito quello che aveva davanti con facilità",
+          "vector_description": "Joshua gestione avversario facilità vittoria talkSPORT analisi tecnica",
+          "summary": "Joshua ha gestito l'avversario con relativa facilità."
+        },
+        {
+          "clip_id": 4,
+          "start": "02:32",
+          "end": "02:39",
+          "topic": "MicroClip: Anthony Joshua vince per decisione di maggioranza",
+          "vector_description": "Anthony Joshua majority decision vittoria annuncio ring talkSPORT",
+          "summary": "L'annuncio del verdetto: vittoria di Joshua per decisione di maggioranza."
+        },
+        {
+          "clip_id": 5,
+          "start": "01:24",
+          "end": "01:32",
+          "topic": "MicroClip: I cartellini riflettono quanto ampio è stato il divario",
+          "vector_description": "cartellini divario ampiezza vittoria Joshua comodità talkSPORT giudizio",
+          "summary": "Per il panel i cartellini riflettono la differenza reale tra i due."
+        }
+      ]
+    },
+    {
+      "video_url": "https://www.youtube.com/watch?v=RQfDoAyp4a8",
+      "title": "A perfect game plan, but a horrible fight...Fury vs Joshua",
+      "clips": [
+        {
+          "clip_id": 1,
+          "start": "00:10",
+          "end": "00:46",
+          "topic": "Avevo puntato Fury, mi sbagliavo: vittoria netta di Joshua ai punti",
+          "vector_description": "Boxing Life previsione Tyson Fury Anthony Joshua knockout Joshua resistenza colpi Pulev Dubois vittoria ai punti majority decision tre volte campione",
+          "summary": "L'analista ammette di aver puntato Fury per i dubbi sulla resistenza di Joshua, ma riconosce una vittoria netta ai punti di AJ, diventato tre volte campione dei pesi massimi, in un match rovinato dal clinching continuo."
+        },
+        {
+          "clip_id": 2,
+          "start": "00:56",
+          "end": "01:32",
+          "topic": "Il piano di Joshua: centro del ring e jab al corpo",
+          "vector_description": "Anthony Joshua piano tattico centro del ring jab al corpo Fury arretrare rientrare gong prima ripresa Ben Davison Lee Wylie",
+          "summary": "Joshua non si è fatto intrappolare dall'aggressività iniziale di Fury: arretrava e rientrava con il jab al corpo, conquistando e mantenendo il centro del ring fin dai primi gong."
+        },
+        {
+          "clip_id": 3,
+          "start": "01:32",
+          "end": "02:00",
+          "topic": "Perché il jab al corpo funzionava: i 206 cm di Fury",
+          "vector_description": "Fury 206 centimetri bersaglio colpi al corpo debolezza tecnica Usyk Joshua guardia abbassata destra sinistro terza ripresa",
+          "summary": "L'analisi spiega che il punto debole di Fury è il corpo: con 206 cm è un bersaglio comodo e, a parte Usyk, nessuno aveva lavorato così per dodici round, costringendolo ad abbassare la guardia."
+        },
+        {
+          "clip_id": 4,
+          "start": "02:04",
+          "end": "02:34",
+          "topic": "Il colpo al fegato del decimo round e la paura di contrattaccare",
+          "vector_description": "decima ripresa Joshua destra corta al corpo dolore Fury paura contrattacco destro Helenius rischio zero strategia",
+          "summary": "Nel decimo round la destra corta al corpo fa male visibilmente a Fury, che non contrattacca per paura del contropiede di Joshua: così AJ poteva colpire al corpo quasi senza rischi."
+        },
+        {
+          "clip_id": 5,
+          "start": "03:23",
+          "end": "03:47",
+          "topic": "Il lavoro con Usyk ha reso Joshua dominante in clinch",
+          "vector_description": "Joshua clinch Usyk lavoro ravvicinato neutralizzare Fury montanti ganci pressione mani controllo posizioni scomode aggressore",
+          "summary": "Contro ogni previsione, Joshua ha dominato la distanza ravvicinata: il lavoro fatto con Usyk gli ha permesso di neutralizzare i montanti di Fury e di essere lui l'aggressore nei clinch."
+        },
+        {
+          "clip_id": 6,
+          "start": "03:56",
+          "end": "04:28",
+          "topic": "Il clinch come rifugio di Fury e l'arbitro troppo tollerante",
+          "vector_description": "clinch rifugio Fury colpi puliti Howard Foster arbitro separazioni tardive hug fest sesto round ganci overhand destro analisi",
+          "summary": "Il clinch è diventato il rifugio di Fury, dove non poteva essere colpito in modo pulito, e l'analista critica Howard Foster per aver lasciato andare le prese troppo a lungo, trasformando il match in un abbraccio continuo."
+        },
+        {
+          "clip_id": 7,
+          "start": "06:00",
+          "end": "06:40",
+          "topic": "Le statistiche: 158 colpi contro 90, e 23 jab al corpo",
+          "vector_description": "statistiche colpi Joshua 158 su 573 Fury 90 su 353 jab 71 contro 32 colpi al corpo 35 contro 16 ventitre jab fegato attività insufficiente",
+          "summary": "I numeri della CompuBox raccontano il match: 158 colpi messi a segno da Joshua contro 90 di Fury, 71 jab contro 32 e, sui 35 colpi al corpo, ben 23 erano jab al fegato."
+        },
+        {
+          "clip_id": 8,
+          "start": "08:55",
+          "end": "09:23",
+          "topic": "Il cartellino 114-114 di Michael Alexander è inspiegabile",
+          "vector_description": "cartellini Michael Alexander 114-114 Steve Gray John Leighton 116-112 118-110 giudici boxing life scandalo verdetto",
+          "summary": "L'analista aveva il match 118-110 per Joshua e definisce scioccante il 114-114 di Michael Alexander, sei round a Fury, mentre anche il 116-112 degli altri due giudici è troppo generoso."
+        },
+        {
+          "clip_id": 9,
+          "start": "10:13",
+          "end": "10:50",
+          "topic": "Fury dovrebbe smettere: le gambe non lo tengono più",
+          "vector_description": "Tyson Fury ritiro boxe gambe rallentate ultimi due match primo Wilder mobilità persa orgoglio ritorno Dubois Hrgovic Kabayel",
+          "summary": "Per l'analista Fury dovrebbe ritirarsi: non è più veloce, le gambe non lo sostengono come ai tempi del primo Wilder e negli ultimi due match è apparso in netto calo."
+        },
+        {
+          "clip_id": 10,
+          "start": "11:40",
+          "end": "12:05",
+          "topic": "Joshua dovrebbe fermarsi ora, con Gassiev come sfida obbligatoria",
+          "vector_description": "Anthony Joshua ritiro momento migliore legacy Gassiev sfida obbligatoria WBA Dubois Hrgovic Kabayel rischio carriera pesos massimi",
+          "summary": "Per l'analista è il momento perfetto perché Joshua si fermi in alto, tutelando l'eredità: la sfida obbligatoria di Gassiev e i possibili match con Dubois, Hrgovic o Kabayel sono rischi inutili."
+        }
+      ],
+      "hook_clips": [
+        {
+          "clip_id": 1,
+          "start": "00:40",
+          "end": "00:46",
+          "topic": "Hook: Il match è stato pessimo, solo clinch continui",
+          "vector_description": "match pessimo clinching continuo stadio insoddisfatto Fury Joshua boxing life",
+          "summary": "Il giudizio immediato: match pessimo, solo clinch e pubblico insoddisfatto."
+        },
+        {
+          "clip_id": 2,
+          "start": "09:06",
+          "end": "09:16",
+          "topic": "Hook: Il cartellino di Michael Alexander è scioccante",
+          "vector_description": "Michael Alexander cartellino 114-114 scioccante sei round Fury giudici boxing life",
+          "summary": "Il cartellino 114-114 definito scioccante, con sei round dati a Fury."
+        },
+        {
+          "clip_id": 3,
+          "start": "10:14",
+          "end": "10:20",
+          "topic": "Hook: Fury dovrebbe solo smettere di boxare",
+          "vector_description": "Fury smettere boxare ritiro netto boxing life giudizio",
+          "summary": "La conclusione secca dell'analista sulla carriera di Fury."
+        },
+        {
+          "clip_id": 4,
+          "start": "11:40",
+          "end": "11:45",
+          "topic": "Hook: È il momento perfetto perché Joshua si fermi",
+          "vector_description": "Joshua momento perfetto fermarsi in alto legacy boxing life ritiro",
+          "summary": "L'analista indica il momento giusto per chiudere la carriera di Joshua."
+        },
+        {
+          "clip_id": 5,
+          "start": "00:20",
+          "end": "00:26",
+          "topic": "Hook: Mi sbagliavo, Joshua ha vinto chiaramente ai punti",
+          "vector_description": "previsione sbagliata Fury Joshua vittoria ai punti boxing life ammissione",
+          "summary": "L'ammissione dell'analista dopo una previsione sbagliata."
+        }
+      ],
+      "micro_clips": [
+        {
+          "clip_id": 1,
+          "start": "04:23",
+          "end": "04:28",
+          "topic": "MicroClip: Si è trasformato in un festival degli abbracci",
+          "vector_description": "hug fest clinch boxe Fury Joshua arbitro boxing life",
+          "summary": "La sintesi del clinching infinito: un festival degli abbracci."
+        },
+        {
+          "clip_id": 2,
+          "start": "06:33",
+          "end": "06:40",
+          "topic": "MicroClip: 23 dei 35 colpi al corpo erano jab al fegato",
+          "vector_description": "23 jab al corpo 35 colpi totali fegato Fury statistiche Joshua boxing life",
+          "summary": "Il dato che riassume il piano di Joshua: 23 jab al corpo su 35 colpi."
+        },
+        {
+          "clip_id": 3,
+          "start": "08:49",
+          "end": "08:55",
+          "topic": "MicroClip: Non spettacolare, ma ha fatto tutto per vincere",
+          "vector_description": "non spettacolare vittoria sostanza disciplina Joshua boxing life giudizio",
+          "summary": "Non è stato uno spettacolo, ma Joshua ha fatto tutto il necessario per vincere."
+        },
+        {
+          "clip_id": 4,
+          "start": "10:20",
+          "end": "10:26",
+          "topic": "MicroClip: Negli ultimi due match non è più sembrato lo stesso",
+          "vector_description": "Fury ultimi due match calo rallentamento boxing life declino",
+          "summary": "Il calo di Fury nelle ultime due uscite."
+        }
+      ]
+    }
+  ]
+}

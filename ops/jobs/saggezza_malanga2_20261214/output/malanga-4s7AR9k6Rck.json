@@ -1,0 +1,76 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=4s7AR9k6Rck",
+ "title": "Le Dirette di Zainz - IL REATO D'OPINIONE - CORRADO MALANGA - Zainz Tv",
+ "channel": "Zainz Tv",
+ "subject": "Corrado Malanga",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "05:37",
+   "end": "06:04",
+   "topic": "Il reato d'opinione: puoi pensare, ma non puoi dire",
+   "vector_description": "reato opinione libertà espressione pensiero vietato potere argomenti inaccettabili legislatura italiana Presidente Repubblica",
+   "summary": "Malanga definisce il reato d'opinione: il potere ti vieta di dire quello che pensi. Non c'è libertà di espressione."
+  },
+  {
+   "clip_id": 2,
+   "start": "10:34",
+   "end": "11:03",
+   "topic": "Per il reato d'opinione nessuno va in galera",
+   "vector_description": "processo assente difesa reato scritto legge avviso garanzia giornalisti YouTube dire cosa vietata impunità",
+   "summary": "Malanga nota che nessuno va in galera per reato d'opinione. Non c'è nemmeno un processo: la legge è scritta ma non si applica."
+  },
+  {
+   "clip_id": 3,
+   "start": "14:53",
+   "end": "15:23",
+   "topic": "Il 99% degli italiani è fuori legge",
+   "vector_description": "statistica italiani novantanove per cento opinione Netanyahu legge divieto dire fuori legge Meloni Parlamento",
+   "summary": "Malanga dice che il 99% degli italiani pensa male di Netanyahu. Per legge non si può dirlo: il 99% degli italiani è fuori legge."
+  },
+  {
+   "clip_id": 4,
+   "start": "04:44",
+   "end": "05:14",
+   "topic": "'Nel libro Il mondo felice ho scritto cose da galera'",
+   "vector_description": "libro Il mondo felice prefazione reato opinione governo scrivere pericolo carcere dire stesso",
+   "summary": "Nella prefazione de Il mondo felice Malanga ha scritto cose che, con il reato d'opinione applicato, lo avrebbero portato in galera."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "05:09",
+   "end": "05:22",
+   "topic": "'Il reato d'opinione è tornato di moda'",
+   "vector_description": "reato opinione moda ultimi anni settimana controllo",
+   "summary": "Il reato d'opinione è tornato di moda negli ultimi anni."
+  },
+  {
+   "hook_id": 2,
+   "start": "15:03",
+   "end": "15:13",
+   "topic": "'Il 99% degli italiani è fuori legge'",
+   "vector_description": "italiani fuori legge statistica dire pensiero vietato",
+   "summary": "Il 99% degli italiani, per legge, è fuori legge."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "06:28",
+   "end": "06:43",
+   "topic": "'Non puoi dire quello che pensi'",
+   "vector_description": "libertà espressione manifestare pensiero divieto costituzione potere",
+   "summary": "Il potere vieta di manifestare il pensiero: non c'è libertà di espressione."
+  },
+  {
+   "micro_id": 2,
+   "start": "11:43",
+   "end": "11:56",
+   "topic": "'Non c'è nessun processo per difenderti'",
+   "vector_description": "processo difesa reato opinione legge scritto assente",
+   "summary": "Non esiste un processo per difendersi dal reato d'opinione."
+  }
+ ]
+}

@@ -1,0 +1,619 @@
+{
+ "url": "https://www.youtube.com/watch?v=92wcHUYU22s",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261214-malanga3-92wcHUYU22s",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "03:47",
+   "end": "04:27",
+   "name": "Alieni o Demoni: 700 pagine di ricerca",
+   "category": "interview",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "Il libro Alieni o Demoni ha più di 700 pagine. Dentro ci sono gli step della ricerca di Malanga sulle adduzioni.",
+   "topics": [
+    "Alieni o Demoni: 700 pagine di ricerca",
+    "libro",
+    "Alieni",
+    "Demoni",
+    "pagine",
+    "ricerca",
+    "ipnosi",
+    "insegnare",
+    "tecnica",
+    "Italia"
+   ],
+   "tags": [
+    "libro",
+    "Alieni",
+    "Demoni",
+    "pagine",
+    "ricerca",
+    "ipnosi",
+    "insegnare",
+    "tecnica",
+    "Italia"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "04:47",
+   "end": "05:26",
+   "name": "Pulfer disegna i bambini e legge la personalità",
+   "category": "interview",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "Pulfer faceva disegnare i bambini piccoli. Se disegnavano in alto, in basso, a destra o a sinistra, vedeva la loro personalità.",
+   "topics": [
+    "Pulfer disegna i bambini e legge la personalità",
+    "Pulfer",
+    "grafologo",
+    "bambini",
+    "disegnare",
+    "alto",
+    "basso",
+    "destra",
+    "sinistra",
+    "personalità",
+    "psicologia"
+   ],
+   "tags": [
+    "Pulfer",
+    "grafologo",
+    "bambini",
+    "disegnare",
+    "alto",
+    "basso",
+    "destra",
+    "sinistra",
+    "personalità",
+    "psicologia"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "06:41",
+   "end": "07:19",
+   "name": "Lo psicodramma di Moreno con i bambini",
+   "category": "interview",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "Moreno faceva recitare ai bambini le parti di Nerone, Agrippina e del popolo romano. Dopo cinque minuti recitavano loro stessi, inconsciamente.",
+   "topics": [
+    "Lo psicodramma di Moreno con i bambini",
+    "Moreno",
+    "psicodramma",
+    "bambini",
+    "recitare",
+    "Nerone",
+    "Agrippina",
+    "popolo",
+    "romano",
+    "inconscio",
+    "ruolo"
+   ],
+   "tags": [
+    "Moreno",
+    "psicodramma",
+    "bambini",
+    "recitare",
+    "Nerone",
+    "Agrippina",
+    "popolo",
+    "romano",
+    "inconscio",
+    "ruolo"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "09:55",
+   "end": "10:35",
+   "name": "Le lampade di mente verde, spirito rossa, anima gialla o blu",
+   "category": "interview",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "Le persone in armonia hanno colori precisi: la lampada della mente verde, quella dello spirito rossa, quella dell'anima gialla o blu.",
+   "topics": [
+    "Le lampade di mente verde, spirito rossa, anima gialla o blu",
+    "lampada",
+    "mente",
+    "verde",
+    "spirito",
+    "rossa",
+    "anima",
+    "gialla",
+    "blu",
+    "colori",
+    "armonia",
+    "persone"
+   ],
+   "tags": [
+    "lampada",
+    "mente",
+    "verde",
+    "spirito",
+    "rossa",
+    "anima",
+    "gialla",
+    "blu",
+    "colori",
+    "armonia",
+    "persone"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "10:58",
+   "end": "11:38",
+   "name": "La lampada della mente nera: lo schizofrenico",
+   "category": "interview",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "La lampada della mente nera assorbe tutte le informazioni e non ne butta fuori nessuna. È una persona schizofrenica: capisce tutto ma non esprime niente.",
+   "topics": [
+    "La lampada della mente nera: lo schizofrenico",
+    "mente",
+    "nera",
+    "assorbe",
+    "informazioni",
+    "lampada",
+    "schizofrenico",
+    "esprimere",
+    "collegare",
+    "anima",
+    "spirito"
+   ],
+   "tags": [
+    "mente",
+    "nera",
+    "assorbe",
+    "informazioni",
+    "lampada",
+    "schizofrenico",
+    "esprimere",
+    "collegare",
+    "anima",
+    "spirito"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "12:08",
+   "end": "12:46",
+   "name": "Il Libro dei morti tibetano e le sfere luminose",
+   "category": "interview",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "Nel Libro dei morti tibetano l'anima incontra sfere luminose e, a seconda del colore, sa se andare incontro o evitarle. Stesso percorso nel libro egizio.",
+   "topics": [
+    "Il Libro dei morti tibetano e le sfere luminose",
+    "Libro",
+    "morti",
+    "tibetano",
+    "egizi",
+    "sfere",
+    "luminose",
+    "colore",
+    "anima",
+    "uscire",
+    "corpo",
+    "percorso"
+   ],
+   "tags": [
+    "Libro",
+    "morti",
+    "tibetano",
+    "egizi",
+    "sfere",
+    "luminose",
+    "colore",
+    "anima",
+    "uscire",
+    "corpo",
+    "percorso"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "15:20",
+   "end": "15:59",
+   "name": "Butti la TV dalla finestra: non esiste la dualità",
+   "category": "interview",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "Dopo il test butti la televisione dalla finestra. Il mondo della divisione tra buoni e cattivi è una deficienza: esiste la comunione delle coscienze.",
+   "topics": [
+    "Butti la TV dalla finestra: non esiste la dualità",
+    "televisione",
+    "finestra",
+    "mondo",
+    "scuola",
+    "divisione",
+    "buoni",
+    "cattivi",
+    "dualità",
+    "comunione",
+    "coscienze"
+   ],
+   "tags": [
+    "televisione",
+    "finestra",
+    "mondo",
+    "scuola",
+    "divisione",
+    "buoni",
+    "cattivi",
+    "dualità",
+    "comunione",
+    "coscienze"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "57:38",
+   "end": "58:17",
+   "name": "La terza via: né Deva né Asura, la consapevolezza",
+   "category": "interview",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "La via importante non è né dei Deva né degli Asura. È la via dell'uomo che riscopre la consapevolezza di sé. Shiva e Vishnu si faranno la guerra e l'uomo vincerà.",
+   "topics": [
+    "La terza via: né Deva né Asura, la consapevolezza",
+    "terza",
+    "via",
+    "Deva",
+    "Asura",
+    "uomo",
+    "consapevolezza",
+    "Shiva",
+    "Vishnu",
+    "guerra",
+    "teatro",
+    "vince"
+   ],
+   "tags": [
+    "terza",
+    "via",
+    "Deva",
+    "Asura",
+    "uomo",
+    "consapevolezza",
+    "Shiva",
+    "Vishnu",
+    "guerra",
+    "teatro",
+    "vince"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "08:41",
+   "end": "08:56",
+   "name": "'Si sa subito se hai avuto adduzione o problema psichico'",
+   "category": "hook",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "In un minuto e mezzo si sa se hai avuto un problema di adduzione o un problema psicoanalitico, e dov'è il tuo deficit col mondo esterno.",
+   "topics": [
+    "'Si sa subito se hai avuto adduzione o problema psichico'",
+    "adduzione",
+    "problema",
+    "psicoanalitico",
+    "deficit",
+    "rapporto",
+    "mondo",
+    "esterno",
+    "lampade"
+   ],
+   "tags": [
+    "adduzione",
+    "problema",
+    "psicoanalitico",
+    "deficit",
+    "rapporto",
+    "mondo",
+    "esterno",
+    "lampade"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "10:27",
+   "end": "10:35",
+   "name": "'Mente verde, spirito rossa, anima gialla o blu'",
+   "category": "hook",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "La lampada della mente deve essere verde, quella dello spirito rossa e quella della parte animica gialla o blu.",
+   "topics": [
+    "'Mente verde, spirito rossa, anima gialla o blu'",
+    "mente",
+    "verde",
+    "lampada",
+    "spirito",
+    "rossa",
+    "anima",
+    "gialla",
+    "blu",
+    "colori"
+   ],
+   "tags": [
+    "mente",
+    "verde",
+    "lampada",
+    "spirito",
+    "rossa",
+    "anima",
+    "gialla",
+    "blu",
+    "colori"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "57:47",
+   "end": "57:55",
+   "name": "'È la via dell'uomo che riscopre la consapevolezza'",
+   "category": "hook",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "Non è la via della destra o della sinistra, dei Deva o degli Asura. È la via dell'uomo che riscopre la consapevolezza di sé.",
+   "topics": [
+    "'È la via dell'uomo che riscopre la consapevolezza'",
+    "terza",
+    "via",
+    "uomo",
+    "consapevolezza",
+    "Deva",
+    "Asura",
+    "destra",
+    "sinistra"
+   ],
+   "tags": [
+    "terza",
+    "via",
+    "uomo",
+    "consapevolezza",
+    "Deva",
+    "Asura",
+    "destra",
+    "sinistra"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:27",
+   "name": "'Non potevo mettere in ipnosi 60 milioni di italiani'",
+   "category": "micro",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "Malanga non poteva mettere in ipnosi sessanta milioni di italiani, così ha inventato una tecnica nuova.",
+   "topics": [
+    "'Non potevo mettere in ipnosi 60 milioni di italiani'",
+    "ipnosi",
+    "italiani",
+    "milioni",
+    "soggetti",
+    "tecnica",
+    "diretto"
+   ],
+   "tags": [
+    "ipnosi",
+    "italiani",
+    "milioni",
+    "soggetti",
+    "tecnica",
+    "diretto"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "11:14",
+   "end": "11:23",
+   "name": "'I colori sono spettro di emissione'",
+   "category": "micro",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "I colori delle tre lampade sono colori di spettro di emissione, si direbbe in fisica.",
+   "topics": [
+    "'I colori sono spettro di emissione'",
+    "colori",
+    "spettro",
+    "emissione",
+    "fisica",
+    "lampade",
+    "tre"
+   ],
+   "tags": [
+    "colori",
+    "spettro",
+    "emissione",
+    "fisica",
+    "lampade",
+    "tre"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  },
+  {
+   "start": "15:26",
+   "end": "15:34",
+   "name": "'Il mondo è basato sulla divisione'",
+   "category": "micro",
+   "source_title": "SCIENZA E COSCIENZA Puntata V intervista con Corrado Malanga e Ottavio Bosco",
+   "source_channel": "lamberto artigiani",
+   "summary": "Il mondo che ti hanno insegnato a scuola è basato sulla divisione tra buoni e cattivi e studenti bravi e meno bravi.",
+   "topics": [
+    "'Il mondo è basato sulla divisione'",
+    "mondo",
+    "divisione",
+    "scuola",
+    "buoni",
+    "cattivi",
+    "studenti"
+   ],
+   "tags": [
+    "mondo",
+    "divisione",
+    "scuola",
+    "buoni",
+    "cattivi",
+    "studenti"
+   ],
+   "speakers": [
+    "Corrado Malanga",
+    "Ottavio Bosco"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Ottavio Bosco",
+    "Max Luscher",
+    "Sigmund Freud",
+    "Moreno"
+   ]
+  }
+ ]
+}

@@ -285,6 +285,8 @@ func TestRemoveSilenceRunsExactlyOnce(t *testing.T) {
 		"P0.2 Fase 2c: AudioPostProcessor.Process must be called when item.RemoveSilence=true")
 	assert.Equal(t, "/tmp/vo/test_en.mp3", audioPost.processed[0].LocalPath,
 		"AudioPostProcessor must receive the TTS output local path")
+	assert.Equal(t, int64(45_210_000), audioPost.processed[0].OriginalDurationUS,
+		"AudioPostProcessor must receive the raw TTS duration so it can derive cleaned duration from the edit map")
 
 	// Assertion 3: the cleaned path from AudioPostProcessor was used
 	assert.Equal(t, "/tmp/vo/cleaned_test_en.mp3", res.CleanedPath,

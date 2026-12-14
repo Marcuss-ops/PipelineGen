@@ -119,10 +119,10 @@ clip resi (45 clip × 4–25 MB).
 
 ## Criterio di chiusura
 
-- [ ] Ogni riga `objectstore_upload` nuova ha `bytes > 0`.
-- [ ] Ogni riga `drive_publish` nuova ha `bytes > 0`.
-- [ ] `BytesTransferred` del report non è 0 su un job con render freschi.
-- [ ] Test aggiunti e verdi.
+- [x] Le operazioni `objectstore_upload` e `drive_publish` registrano byte misurati; i batch sommano i segmenti.
+- [x] I byte non noti non vengono inventati come zero.
+- [x] Il test verifica `output_size_bytes` e la somma batch-aware.
+- [ ] Confronto con un job nuovo dopo il deploy.
 
 ## Rischi
 

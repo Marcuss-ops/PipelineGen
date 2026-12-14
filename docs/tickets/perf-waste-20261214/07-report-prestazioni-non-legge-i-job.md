@@ -125,9 +125,9 @@ Esito atteso: tabella fasi con `wall`, e la riga
 
 ## Criterio di chiusura
 
-- [ ] `performance-report` su un job reale esce 0 e stampa le fasi.
-- [ ] La riga `waste:` è presente e coerente con il ticket 01/02.
-- [ ] `performance-report`, `performance-backfill` e `job-timings` usano la stessa
+- [x] `performance-report` su un job reale esce 0 e stampa le fasi.
+- [x] La riga `waste:` è presente e coerente con il ticket 01/02.
+- [x] `performance-report`, `performance-backfill` e `job-timings` usano la stessa
       risoluzione del database.
 
 ## Rischi

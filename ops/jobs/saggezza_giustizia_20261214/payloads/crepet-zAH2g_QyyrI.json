@@ -1,0 +1,349 @@
+{
+ "url": "https://www.youtube.com/watch?v=zAH2g_QyyrI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "13KRgF0Tj-uDDiqSKShSPGZERapipI6ed",
+  "subfolder_name": "20261214-giustizia-zAH2g_QyyrI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:50",
+   "end": "01:29",
+   "name": "Social o PlayStation: la dipendenza è dallo schermo",
+   "category": "interview",
+   "source_title": "Paolo Crepet, social vietati agli adolescenti: gli adulti sono i primi a dare il cattivo esempio",
+   "source_channel": "Sette Vite, il podcast di Hoara Borselli",
+   "summary": "Crepet risponde sul divieto dei social sotto i 16 anni. Dice che la dipendenza non nasce dai social ma dallo schermo: chi gioca 24 ore alla PlayStation non sta meglio di chi sta 6 ore sui social.",
+   "topics": [
+    "Social o PlayStation: la dipendenza è dallo schermo",
+    "Crepet",
+    "divieto",
+    "social",
+    "sedici",
+    "anni",
+    "Gran",
+    "Bretagna",
+    "dipendenza",
+    "telefonino",
+    "schermo",
+    "PlayStation",
+    "ore",
+    "ricerche",
+    "adolescenti"
+   ],
+   "tags": [
+    "Crepet",
+    "divieto",
+    "social",
+    "sedici",
+    "anni",
+    "Gran",
+    "Bretagna",
+    "dipendenza",
+    "telefonino",
+    "schermo",
+    "PlayStation",
+    "ore",
+    "ricerche",
+    "adolescenti"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Hoara Borselli"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  },
+  {
+   "start": "02:48",
+   "end": "03:29",
+   "name": "'Il social è asociale': venti persone virtuali e sei solo",
+   "category": "interview",
+   "source_title": "Paolo Crepet, social vietati agli adolescenti: gli adulti sono i primi a dare il cattivo esempio",
+   "source_channel": "Sette Vite, il podcast di Hoara Borselli",
+   "summary": "Crepet spiega che il social crea isolamento. Dice che l'antidoto è la creatività e lo stare insieme: sui social ci sono venti persone, ma in realtà sei solo.",
+   "topics": [
+    "'Il social è asociale': venti persone virtuali e sei solo",
+    "social",
+    "asociale",
+    "isolamento",
+    "creatività",
+    "comunicazione",
+    "stare",
+    "insieme",
+    "antidoto",
+    "venti",
+    "persone",
+    "virtuali",
+    "solitudine"
+   ],
+   "tags": [
+    "social",
+    "asociale",
+    "isolamento",
+    "creatività",
+    "comunicazione",
+    "stare",
+    "insieme",
+    "antidoto",
+    "venti",
+    "persone",
+    "virtuali",
+    "solitudine"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Hoara Borselli"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  },
+  {
+   "start": "04:08",
+   "end": "04:41",
+   "name": "Disciplinare lo smartphone nelle ore scolastiche",
+   "category": "interview",
+   "source_title": "Paolo Crepet, social vietati agli adolescenti: gli adulti sono i primi a dare il cattivo esempio",
+   "source_channel": "Sette Vite, il podcast di Hoara Borselli",
+   "summary": "Crepet propone una misura più facile e credibile: disciplinare l'uso dello smartphone nelle ore di scuola. Lì le regole dipendono dallo Stato e si possono concordare con professori e preside.",
+   "topics": [
+    "Disciplinare lo smartphone nelle ore scolastiche",
+    "scuola",
+    "smartphone",
+    "ore",
+    "scolastiche",
+    "governi",
+    "professori",
+    "preside",
+    "ispettori",
+    "regole",
+    "disciplinare",
+    "credibile",
+    "divieto"
+   ],
+   "tags": [
+    "scuola",
+    "smartphone",
+    "ore",
+    "scolastiche",
+    "governi",
+    "professori",
+    "preside",
+    "ispettori",
+    "regole",
+    "disciplinare",
+    "credibile",
+    "divieto"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Hoara Borselli"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  },
+  {
+   "start": "05:46",
+   "end": "06:19",
+   "name": "Gli adulti sono i primi tossicodipendenti dei social",
+   "category": "interview",
+   "source_title": "Paolo Crepet, social vietati agli adolescenti: gli adulti sono i primi a dare il cattivo esempio",
+   "source_channel": "Sette Vite, il podcast di Hoara Borselli",
+   "summary": "Crepet dice che gli adulti che vogliono vietare i social ai ragazzi ne sono i primi tossicodipendenti. Se un adulto è ubriaco, non è credibile quando dice a un ragazzo di non bere.",
+   "topics": [
+    "Gli adulti sono i primi tossicodipendenti dei social",
+    "adulti",
+    "tossicodipendenti",
+    "social",
+    "vietare",
+    "ragazzini",
+    "coerenza",
+    "esempio",
+    "credibilità",
+    "regole",
+    "educative",
+    "ubriaco"
+   ],
+   "tags": [
+    "adulti",
+    "tossicodipendenti",
+    "social",
+    "vietare",
+    "ragazzini",
+    "coerenza",
+    "esempio",
+    "credibilità",
+    "regole",
+    "educative",
+    "ubriaco"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Hoara Borselli"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  },
+  {
+   "start": "02:57",
+   "end": "03:11",
+   "name": "'Il social è asociale'",
+   "category": "hook",
+   "source_title": "Paolo Crepet, social vietati agli adolescenti: gli adulti sono i primi a dare il cattivo esempio",
+   "source_channel": "Sette Vite, il podcast di Hoara Borselli",
+   "summary": "La frase di Crepet: il social è asociale.",
+   "topics": [
+    "'Il social è asociale'",
+    "social",
+    "asociale",
+    "frase",
+    "Crepet",
+    "isolamento",
+    "solitudine",
+    "virtuale"
+   ],
+   "tags": [
+    "social",
+    "asociale",
+    "frase",
+    "Crepet",
+    "isolamento",
+    "solitudine",
+    "virtuale"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Hoara Borselli"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  },
+  {
+   "start": "05:54",
+   "end": "06:09",
+   "name": "'Se io sono ubriaco, non posso dire a un ragazzo di non bere'",
+   "category": "hook",
+   "source_title": "Paolo Crepet, social vietati agli adolescenti: gli adulti sono i primi a dare il cattivo esempio",
+   "source_channel": "Sette Vite, il podcast di Hoara Borselli",
+   "summary": "La coerenza degli adulti: chi è ubriaco non può dire a un ragazzo di non bere.",
+   "topics": [
+    "'Se io sono ubriaco, non posso dire a un ragazzo di non bere'",
+    "adulti",
+    "ubriaco",
+    "ragazzo",
+    "bere",
+    "esempio",
+    "credibilità",
+    "regole",
+    "educative",
+    "social"
+   ],
+   "tags": [
+    "adulti",
+    "ubriaco",
+    "ragazzo",
+    "bere",
+    "esempio",
+    "credibilità",
+    "regole",
+    "educative",
+    "social"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Hoara Borselli"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  },
+  {
+   "start": "00:56",
+   "end": "01:06",
+   "name": "Stare sempre su uno schermo",
+   "category": "micro",
+   "source_title": "Paolo Crepet, social vietati agli adolescenti: gli adulti sono i primi a dare il cattivo esempio",
+   "source_channel": "Sette Vite, il podcast di Hoara Borselli",
+   "summary": "Il problema è stare sempre davanti a uno schermo: social o altro non cambia molto.",
+   "topics": [
+    "Stare sempre su uno schermo",
+    "schermo",
+    "dipendenza",
+    "telefonino",
+    "social",
+    "altre",
+    "cose",
+    "cambia",
+    "molto"
+   ],
+   "tags": [
+    "schermo",
+    "dipendenza",
+    "telefonino",
+    "social",
+    "altre",
+    "cose",
+    "cambia",
+    "molto"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Hoara Borselli"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  },
+  {
+   "start": "05:42",
+   "end": "05:54",
+   "name": "Le regole devono essere coerenti",
+   "category": "micro",
+   "source_title": "Paolo Crepet, social vietati agli adolescenti: gli adulti sono i primi a dare il cattivo esempio",
+   "source_channel": "Sette Vite, il podcast di Hoara Borselli",
+   "summary": "La prima regola educativa è la coerenza.",
+   "topics": [
+    "Le regole devono essere coerenti",
+    "regole",
+    "coerenti",
+    "adulti",
+    "proponenti",
+    "divieto",
+    "social",
+    "ragazzi",
+    "esempio"
+   ],
+   "tags": [
+    "regole",
+    "coerenti",
+    "adulti",
+    "proponenti",
+    "divieto",
+    "social",
+    "ragazzi",
+    "esempio"
+   ],
+   "speakers": [
+    "Paolo Crepet",
+    "Hoara Borselli"
+   ],
+   "mentioned_people": [
+    "Paolo Crepet"
+   ]
+  }
+ ]
+}

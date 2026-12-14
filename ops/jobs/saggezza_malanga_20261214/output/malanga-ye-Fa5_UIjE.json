@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ye-Fa5_UIjE",
+ "title": "Siamo soli nell'universo? La teoria sugli alieni di Corrado Malanga - Pianeta B12",
+ "channel": "Pianeta B12",
+ "subject": "Corrado Malanga",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:08",
+   "end": "02:33",
+   "topic": "A 15 anni cercava Dio, non gli alieni",
+   "vector_description": "Malanga settantacinque anni quindici anni interesse Dio universo creazione domande esistenza senso ricerca",
+   "summary": "Malanga studia il fenomeno da 40 anni. Da ragazzo cercava Dio: voleva sapere chi ha fatto l'universo."
+  },
+  {
+   "clip_id": 2,
+   "start": "04:30",
+   "end": "05:01",
+   "topic": "Gli alieni ci sono sempre stati e sono collusi col potere",
+   "vector_description": "alieni pianeta Terra presenza antica collusione governanti potere energia popolazione secoli accordo segreto",
+   "summary": "Malanga sostiene che gli alieni sono sempre stati sulla Terra. Hanno un accordo con i governanti: restano nascosti e prendono energia dalla gente."
+  },
+  {
+   "clip_id": 3,
+   "start": "05:40",
+   "end": "06:07",
+   "topic": "La parte animica: la parte immortale e creativa",
+   "vector_description": "parte animica creativa femminile immortale consapevolezza coscienza anima mente spirito contenitore essere umano",
+   "summary": "Gli alieni vogliono una parte di noi: la parte animica. Malanga la descrive come la parte creativa, femminile e immortale."
+  },
+  {
+   "clip_id": 4,
+   "start": "06:34",
+   "end": "06:58",
+   "topic": "L'universo non locale e la parte animica immortale",
+   "vector_description": "Alain Aspect premio Nobel fisica universo non locale tempo atemporale parte animica immortale",
+   "summary": "Malanga cita Alain Aspect: l'universo è non locale, quindi il tempo non esiste. Per questo la parte animica è immortale."
+  },
+  {
+   "clip_id": 5,
+   "start": "09:22",
+   "end": "09:50",
+   "topic": "Il microchip con isotopi non terrestri",
+   "vector_description": "microchip impianti alieni estrazione analisi cinque università spettrometria massa struttura fine neutroni percentuale isotopica",
+   "summary": "I microchip estratti dai corpi hanno isotopi diversi da quelli terrestri. Malanga dice che questa è la prova."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "02:59",
+   "end": "03:11",
+   "topic": "'Cerchiamo gli alieni e chiediamo a loro se Dio esiste'",
+   "vector_description": "alieni Dio ricerca domanda esistenza civiltà antiche risposta",
+   "summary": "Se troviamo gli alieni possiamo chiedere a loro se Dio esiste."
+  },
+  {
+   "hook_id": 2,
+   "start": "04:30",
+   "end": "04:43",
+   "topic": "'Gli alieni vogliono una cosa che noi abbiamo'",
+   "vector_description": "alieni pianeta Terra presenza desiderio parte umana potere governanti",
+   "summary": "Gli alieni sono qui e vogliono qualcosa che abbiamo noi."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "06:55",
+   "end": "07:03",
+   "topic": "'All'alieno interessa la parte animica perché ha paura di morire'",
+   "vector_description": "aliene paura morte parte animica immortalità interesse",
+   "summary": "Gli alieni vogliono la parte animica perché hanno paura di morire."
+  },
+  {
+   "micro_id": 2,
+   "start": "08:38",
+   "end": "08:51",
+   "topic": "'Lo scetticismo non è un atteggiamento scientifico'",
+   "vector_description": "scetticismo scienza CICAP fisico direttore prova metodo atteggiamento",
+   "summary": "Malanga dice che lo scetticismo non è scienza. Cita un fisico che era direttore del CICAP."
+  }
+ ]
+}

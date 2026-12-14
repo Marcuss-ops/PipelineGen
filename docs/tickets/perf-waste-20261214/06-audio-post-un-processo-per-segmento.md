@@ -1,9 +1,9 @@
-# 06 — Un processo ffmpeg per ogni segmento TTS
+# 06 — Il probe audio avvia un secondo processo per segmento TTS
 
 **Data:** 2026-12-14
 **Priorità:** P2 (spreco reale, in parte già sovrapposto al TTS)
 **Area:** `internal/app/modules/voiceover/adapters_voiceover_tts.go`
-**Stato:** PARZIALE (2026-12-14: Passo 1 fatto, decisione rinviata alla misura)
+**Stato:** IMPLEMENTATO (2026-12-14: probe eliminato con edit map; misura runtime dopo il deploy ancora aperta)
 **Evidenza (misura prima, 2026-12-14, dati di osservabilità 13–14 dicembre):**
 
 ```
@@ -14,17 +14,18 @@ group by s.name;"
 audio_post   45   4.0 avg   180 s totali (per un job da 45 segmenti)
 ```
 
-45 processi da ~4 s. Nel run caldo del 14 dicembre `audio_post` sommava ~5,3 s +
-5,1 + 4,9 + … per 45 segmenti, dentro una fase `voiceover` da 136 s.
+45 eventi `audio_post` da ~4 s ciascuno. Il dato di stage non contava i processi
+media; la misura successiva con `voiceover_audio_post_seconds` ha separato i
+due passaggi per 25 segmenti. Nel run caldo del 14 dicembre, `audio_post`
+registrava circa 180 s cumulati dentro una fase `voiceover` da 136 s (lavoro
+per-segmento concorrente, quindi i tempi non sono additivi sul wall).
 
 ## Sintomo
 
-Ogni segmento TTS passa in un proprio processo ffmpeg per la rimozione dei
-silenzi (`RemoveSilence`), poi viene ri-codificato in AAC-LC e ri-probato.
-
-Costo per job: 45 avvii di processo, 45 letture/scritture audio, 45 encode AAC.
-La parte di encode è inevitabile solo perché il file viene riscritto; il resto
-(spawn, probe, I/O) si può ridurre.
+Nel percorso normale ogni segmento avviava due operazioni media: rimozione dei
+silenzi con ricodifica AAC-LC e un secondo processo per `Probe` del file appena
+prodotto. Con 25 segmenti misurati, il primo passo ha richiesto 103,26 s e il
+probe 39,82 s: il probe valeva il 27,8% del tempo totale `audio_post`.
 
 ## Causa
 
@@ -43,18 +44,17 @@ seguito da `Probe(ctx, cleaned)` (`:330`). Una chiamata per segmento, sempre.
 
 ## Come risolverlo
 
-### Passo 1 — Misurare prima di cambiare
+### Passo 1 — Misurare prima di cambiare (fatto)
 
-Aggiungere un contatore per capire quanto pesa lo spawn rispetto all'encode:
+Aggiungere misura per separare la riscrittura dalla lettura di durata:
 
 ```
+voiceover_audio_post_seconds{stage="silence_edit"|"probe"}
 voiceover_audio_post_total{result}
-voiceover_audio_post_spawn_seconds
-voiceover_audio_post_encode_seconds
 ```
 
-Se lo spawn è < 10% del tempo, la strada giusta è il Passo 3 (niente
-ri-encode), non il batch.
+La misura live mostra che il processo di probe è una frazione significativa
+del tempo. Il fix rimuove quel processo senza modificare il file AAC pulito.
 
 ### Passo 2 — Batch per lingua (se lo spawn pesa)
 
@@ -92,16 +92,26 @@ AAC per segmento. Serve:
    probe del file pulito, `:330`);
 3. che il mix Rust riceva il taglio come parametro, non come file nuovo.
 
-Questa strada tocca il contratto audio: va aperta come sotto-ticket con misure
-proprie se il Passo 2 non basta.
+Questa strada tocca il contratto audio e non serve per eliminare il probe
+misurato; resta fuori da questo ticket.
+
+### Fix applicato (2026-12-14)
+
+`TTSOutput.Duration` arriva al post-process insieme al path. Se il media executor
+fornisce `RemoveSilenceWithEdits`, `audio.CleanedDurationUS` valida gli
+intervalli e calcola `durata sorgente − silenzi rimossi`. In quel percorso non
+si esegue più `Probe`: resta una sola operazione media per segmento. Se il
+reporter non c'è o manca la durata sorgente, il probe rimane come fallback.
+Nomi `cleaned_<stem>.m4a`, encode e hash del file pulito non cambiano; una edit
+map incoerente fallisce con un errore esplicito invece di inventare una durata.
 
 ## Test da aggiungere
 
 | File | Caso | Asserzione |
 |---|---|---|
-| `process_voiceover_item_test.go` (esistente, estendere) | 3 segmenti, batch attivo | 1 sola invocazione del media executor, 3 output con lo stesso nome di oggi |
-| idem | batch con un segmento non decodificabile | fallback per singolo segmento, errore che nomina il segmento, gli altri 2 completati |
-| idem | edit non distruttivi abilitati | nessun encode AAC, durata = durata post-edit |
+| `adapters_voiceover_tts_test.go` | reporter con edit map e durata sorgente | zero probe, nome output invariato, durata derivata e hash del file pulito |
+| idem | durata sorgente non disponibile | probe di compatibilità eseguito una volta |
+| `edit_map_test.go` | tagli validi e intervalli fuori sorgente | durata corretta o errore tipizzato |
 
 ## Verifica
 
@@ -121,48 +131,51 @@ Esito atteso: tempo totale `audio_post` più basso a parità di numero di segmen
 
 ## Criterio di chiusura
 
-- [ ] Numero di processi ffmpeg per job ridotto (misurato con il contatore).
-- [ ] Nomi e durate degli output identici a oggi.
-- [ ] Un segmento rotto non fa fallire gli altri (fallback provato).
+- [x] Numero di processi ridotto da due a uno nel percorso standard con edit map; il conteggio `probe` dopo il deploy lo verifica runtime.
+- [x] Nomi invariati e durata pulita derivata dalla stessa timeline delle edit.
+- [x] Il processamento resta per-segmento: un errore è isolato al proprio segmento; non esiste un batch che possa propagare il guasto agli altri.
 - [ ] Tempo `audio_post` per job ridotto, misurato prima/dopo.
 
 ## Rischi
 
-- Il batch cambia il comportamento in caso di errore: senza fallback per
-  segmento si perde la diagnostica. Il fallback è obbligatorio.
-- Il Passo 3 cambia il contratto audio: non farlo dentro questo ticket.
+- La durata derivata è quella della timeline logica: il confronto post-deploy
+  deve verificare che il mux AAC non aggiunga una differenza significativa di
+  durata rispetto al probe della versione precedente.
+- Un edit map incoerente fallisce esplicitamente; solo i dati mancanti usano il
+  fallback `Probe`, così non si nascondono metadati corrotti.
+- La rimozione della ricodifica AAC cambia il contratto e resta fuori ticket.
 
-## Esito (2026-12-14) — Passo 1 fatto, decisione non ancora possibile
+## Esito (2026-12-14) — probe rimosso dal percorso normale
 
 **File modificati**
 
-- `internal/platform/observability/metrics_audio_post.go` (nuovo):
-  `voiceover_audio_post_seconds{stage="silence_edit"|"probe"}` e
-  `voiceover_audio_post_total{result}`.
-- `internal/app/modules/voiceover/adapters_voiceover_tts.go`: i due passi per
-  segmento sono cronometrati separatamente. `silence_edit` = un processo che
-  spawna, decodifica, filtra e ri-encoda; `probe` = un secondo processo che
-  decodifica e basta.
+- `internal/capabilities/audio/edit_map.go`: `CleanedDurationUS` valida e
+  deriva la durata dal sorgente e dalle regioni rimosse.
+- `internal/capabilities/voiceover/service/ports_synthesis.go` e
+  `process_segment_synthesis.go`: passano la durata TTS al post-process.
+- `internal/app/modules/voiceover/adapters_voiceover_tts.go`: salta `Probe`
+  quando l'executor fornisce l'edit map; mantiene il probe come fallback.
+- La metrica `voiceover_audio_post_seconds{stage="probe"}` verifica che i
+  probe siano scesi a zero dopo il deploy.
 
-**Perché non ho fatto il Passo 2 o 3**
-
-Il ticket stesso subordina la scelta alla misura: se lo spawn è < 10% del tempo
-la strada è il Passo 3 (niente ri-encode), altrimenti il batch. Senza il numero
-qualunque scelta sarebbe un'ipotesi, e il Passo 3 cambia il contratto audio
-(timeline con edit non distruttivi, durata post-edit, taglio passato al mix
-Rust): il ticket vieta esplicitamente di farlo qui.
+La misura prima live catturata sul servizio (25 segmenti) è stata `103.256 s`
+per `silence_edit` e `39.823 s` per `probe`; il probe era il 27,8% del tempo
+complessivo `audio_post`. È stata quindi scelta la rimozione del secondo
+processo senza cambiare il file AAC né il contratto audio.
 
 **Verifica**
 
 ```bash
 go test ./internal/app/modules/voiceover/ -count=1   # ok
-# dopo un job reale:
-# rate(voiceover_audio_post_seconds_sum{stage="probe"}[1h])
-#   / rate(voiceover_audio_post_seconds_sum{stage="silence_edit"}[1h])
+go test ./internal/capabilities/audio ./internal/capabilities/voiceover/... -count=1 # ok
 ```
+
+La misura dopo va raccolta su un job reale successivo al deploy. Il job live
+non è stato inviato in questa sessione.
 
 **Criteri**
 
-- [x] La misura spawn/encode è raccolta.
-- [ ] Numero di processi ffmpeg per job ridotto (richiede la decisione sopra).
-- [ ] Tempo `audio_post` per job ridotto, misurato prima/dopo.
+- [x] Misura prima raccolta e usata per scegliere il fix.
+- [x] Il percorso standard elimina un processo media di probe per segmento.
+- [x] Testano il nome, la durata derivata, la edit map non valida e il fallback.
+- [ ] Misura dopo su un job reale successivo al deploy.

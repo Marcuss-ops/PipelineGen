@@ -1,0 +1,76 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=0HFy4Oa5Q_s",
+ "title": "IL FEMMINICIDIO di GIULIA TRAMONTANO e la PSICOLOGIA di IMPAGNATIELLO - Tutta la Storia",
+ "channel": "Bugalalla Crime",
+ "subject": "Giulia Tramontano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:36",
+   "end": "03:15",
+   "topic": "Chi era Impagnatiello: barman tra Armani e Four Seasons",
+   "vector_description": "Impagnatiello barman trenta anni Armani Bamboo Bar Four Seasons Milano lusso bella vita cocktail Ferlini fidanzamento due anni",
+   "summary": "Le conduttrici presentano Impagnatiello: barman di 30 anni in locali esclusivi come l'Armani Bamboo Bar e il Four Seasons. Dice che sognava il lusso e la bella vita."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:12",
+   "end": "03:50",
+   "topic": "Si conoscono in lockdown: chat e idealizzazione",
+   "vector_description": "conoscenza 2020 lockdown chat scintilla relazione a distanza idealizzazione love bombing narcisista manipolatore",
+   "summary": "I due si conoscono nel 2020 in pieno lockdown. Prima di incontrarsi si scrivono moltissimo in chat: nasce una relazione a distanza che porta a idealizzare l'altro."
+  },
+  {
+   "clip_id": 3,
+   "start": "12:15",
+   "end": "12:51",
+   "topic": "Il falso esame di paternità",
+   "vector_description": "gravidanza pancione foto Impagnatiello nega padre falso esame paternità scagionare Giulia Tramontano ricatto morale bipolare diagnosi",
+   "summary": "Quando la gravidanza diventa evidente, Impagnatiello nega di essere il padre. Poi mostra alla compagna un falso esame di paternità e racconta che Giulia è instabile."
+  },
+  {
+   "clip_id": 4,
+   "start": "79:19",
+   "end": "79:58",
+   "topic": "Lo zaino e il topicida: avvelenare Giulia, non le pantegane",
+   "vector_description": "requisizione zaino topicida veleno topi pantegane scuse Impagnatiello forze dell'ordine arroganza avvelenamento Giulia Tramontano",
+   "summary": "Durante la requisizione dello zaino Impagnatiello dice che il topicida era per le pantegane di Milano. Le conduttrici dicono che il veleno serviva per avvelenare Giulia."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "79:50",
+   "end": "80:03",
+   "topic": "'Usava il topicida per avvelenare Giulia'",
+   "vector_description": "topicida veleno avvelenare Giulia Tramontano pantegane scusa lavoro",
+   "summary": "Il veleno per topi non era per le pantegane: era per avvelenare Giulia."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:39",
+   "end": "02:52",
+   "topic": "Un barman di 30 anni nei locali più esclusivi di Milano",
+   "vector_description": "fidanzato due anni e mezzo barman trenta anni locali esclusivi Milano presentazione caso",
+   "summary": "Giulia era fidanzata da due anni e mezzo con un barman di 30 anni."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "79:33",
+   "end": "79:45",
+   "topic": "'Zero rispetto, fa pure il bullo'",
+   "vector_description": "Impagnatiello arroganza forze dell'ordine requisizione zaino bullo rispetto dichiarazioni",
+   "summary": "Con le forze dell'ordine ha zero rispetto e fa il bullo."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:56",
+   "end": "03:08",
+   "topic": "Sognava il lusso e la bella vita",
+   "vector_description": "Impagnatiello lusso bella vita ambiente esclusivo cocktail Milano vanità",
+   "summary": "Lavorare nel lusso lo faceva sentire importante: sognava la bella vita."
+  }
+ ]
+}

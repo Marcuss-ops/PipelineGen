@@ -94,9 +94,10 @@ type AudioPostProcessor interface {
 
 // AudioPostInput is the canonical input shape.
 type AudioPostInput struct {
-	LocalPath string
-	OutputDir string
-	Filename  string
+	LocalPath          string
+	OutputDir          string
+	Filename           string
+	OriginalDurationUS int64
 }
 
 // AudioPostOutput carries the cleaned-path surface plus the silence-

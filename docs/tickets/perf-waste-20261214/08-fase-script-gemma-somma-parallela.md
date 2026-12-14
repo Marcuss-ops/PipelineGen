@@ -139,9 +139,9 @@ la riga `stage generate: … wall` presente.
 
 ## Criterio di chiusura
 
-- [ ] Nessuna fase di tipo somma riporta una percentuale di wall.
-- [ ] Il tempo di parete dello stage `generate` è stampato.
-- [ ] Test verdi.
+- [x] Nessuna fase di tipo somma riporta una percentuale di wall.
+- [x] Il tempo di parete dello stage `generate` è stampato.
+- [x] Test verdi; output `job-timings` reale verificato.
 
 ## Rischi
 

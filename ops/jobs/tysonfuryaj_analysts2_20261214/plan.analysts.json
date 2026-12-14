@@ -1,0 +1,996 @@
+{
+  "videos": [
+    {
+      "video_url": "https://www.youtube.com/watch?v=he5WCMd21SY",
+      "title": "\"NEVER JUDGE AGAIN!\" Adam & Gareth On Joshua's CLEAR-CUT Win Over Fury, Despite This Scorecard...",
+      "channel": "talkSPORT Boxing",
+      "subscribers": 326000,
+      "clips": [
+        {
+          "clip_id": 1,
+          "start": "06:47",
+          "end": "07:09",
+          "topic": "Joshua-Fury: il pronostico si è ribaltato",
+          "vector_description": "Adam Catterall Gareth A Davies talkSPORT Fight Night Anthony Joshua Tyson Fury pronostico ribaltato blocco distanza jab Cardiff",
+          "summary": "Catterall ammette che nessuno avrebbe previsto Fury bloccato e dominato dalla distanza: il pronostico della vigilia si è ribaltato."
+        },
+        {
+          "clip_id": 2,
+          "start": "07:09",
+          "end": "07:36",
+          "topic": "Fury ha scelto di perdere ai punti",
+          "vector_description": "Tyson Fury decisione consapevole perdere ai punti round otto nove rischio knockout Joshua Cardiff",
+          "summary": "Catterall: dal round otto Fury sapeva di essere indietro, ma ha scelto di non rischiare e di accettare la sconfitta ai cartellini."
+        },
+        {
+          "clip_id": 3,
+          "start": "08:02",
+          "end": "08:35",
+          "topic": "Gareth: Fury timoroso dopo i primi destri",
+          "vector_description": "Gareth A Davies Fury timoroso destri Joshua sfiorati guscio presa anticipata clinch analisi tecnica",
+          "summary": "Gareth A Davies non è d'accordo: i destri di Joshua hanno sfiorato Fury nei primi scambi e lo hanno chiuso nel guscio, facendogli anticipare le prese."
+        },
+        {
+          "clip_id": 4,
+          "start": "09:42",
+          "end": "10:13",
+          "topic": "Foster non toglie punti, il pareggio resta ingiusto",
+          "vector_description": "Howard Foster arbitro nessun richiamo abbracci Joshua Fury pareggio ingiusto Michael Alexander cartellino",
+          "summary": "Gareth: Howard Foster non ha tolto punti per gli abbracci, e senza i richiami si è arrivati al pareggio di un giudice, comunque ingiusto."
+        },
+        {
+          "clip_id": 5,
+          "start": "10:13",
+          "end": "10:40",
+          "topic": "La prestazione più intelligente della carriera di AJ",
+          "vector_description": "Anthony Joshua prestazione tattica intelligente carriera secondo match Usyk Ruiz jab Cardiff Gareth A Davies",
+          "summary": "Gareth considera il piano di Cardiff la prestazione tattica più intelligente della carriera di Joshua, al pari dei primi nove round del secondo match con Usyk."
+        },
+        {
+          "clip_id": 6,
+          "start": "11:09",
+          "end": "11:32",
+          "topic": "La squadra dietro il piano: Davison, Wylie, Smith",
+          "vector_description": "Ben Davison Lee Wylie Barry Smith Shaun Murphy angolo Anthony Joshua piano tecnico preparazione fisica Cardiff Netflix",
+          "summary": "Gareth elenca la squadra dietro il piano di Joshua: Ben Davison, Lee Wylie, Barry Smith e il preparatore Shaun Murphy. Per Joshua contava superare Fury, non i 75 milioni."
+        },
+        {
+          "clip_id": 7,
+          "start": "11:59",
+          "end": "12:22",
+          "topic": "Fury ha rischiato solo quando non aveva più energie",
+          "vector_description": "Tyson Fury ultimi round rischio energie esaurite punto detrazione Howard Foster 114 114 Gareth A Davies",
+          "summary": "Per Gareth Fury ha provato a rischiare solo alla fine, senza energie. Un punto tolto per le prese avrebbe dato un finale più netto."
+        },
+        {
+          "clip_id": 8,
+          "start": "12:31",
+          "end": "12:51",
+          "topic": "Abbiamo sottovalutato le doti di boxe di AJ",
+          "vector_description": "Anthony Joshua doti pugilistiche sottovalutate oro olimpico Cammarelle Fraser Clarke Rob McCracken Istituto dello Sport Sheffield",
+          "summary": "Gareth: il curriculum dilettantistico di Joshua, da Cammarella all'oro olimpico, spiega perché la sua boxe è stata sottovalutata. Fraser Clarke racconta i progressi rapidi a Sheffield."
+        },
+        {
+          "clip_id": 9,
+          "start": "26:38",
+          "end": "27:09",
+          "topic": "Il piano era attaccare il corpo, non la testa",
+          "vector_description": "Anthony Joshua attacco al corpo Tyson Fury torso lungo jab telescopico Barry Smith Fraser Clarke piano gara Cardiff",
+          "summary": "Gareth: il piano condiviso con Fraser Clarke e Barry Smith era colpire il corpo del gigante Fury per togliergli ritmo e spazio al jab."
+        },
+        {
+          "clip_id": 10,
+          "start": "32:50",
+          "end": "33:29",
+          "topic": "Il 114-114 toglie valore alla prestazione",
+          "vector_description": "Michael Alexander cartellino 114 114 pareggio sei round Fury Anthony Joshua 118 110 lezione di boxe",
+          "summary": "Gareth: un cartellino di parità toglie valore alla prestazione di Joshua, che secondo lui è stata una lezione di boxe da 118-110."
+        },
+        {
+          "clip_id": 11,
+          "start": "35:57",
+          "end": "36:18",
+          "topic": "Arbitri e giudici sono due mestieri diversi",
+          "vector_description": "British Boxing Board of Control giudici arbitri formazione cartellini boxe britannica Michael Alexander Steve Gray John Latham",
+          "summary": "Gareth chiede giudici formati solo per giudicare, separati dagli arbitri: il problema britannico sono i cartellini, non il lavoro sul ring."
+        },
+        {
+          "clip_id": 12,
+          "start": "40:17",
+          "end": "40:33",
+          "topic": "Foster doveva togliere punti per le prese",
+          "vector_description": "Howard Foster arbitro prese Tyson Fury detrazione punti incontro Joshua Cardiff richiami clinch",
+          "summary": "Gareth: Foster è stato troppo permissivo. Con una detrazione a Fury, che iniziava le prese, il match sarebbe stato diverso."
+        }
+      ],
+      "hook_clips": [
+        {
+          "clip_id": 1,
+          "start": "02:13",
+          "end": "02:20",
+          "topic": "Hook: non è stato uno spettacolo entusiasmante",
+          "vector_description": "talkSPORT Fury Joshua non spettacolo fischi quinto round Cardiff",
+          "summary": "Il giudizio di Gareth: match non all'altezza, fischi dal quinto round."
+        },
+        {
+          "clip_id": 2,
+          "start": "07:22",
+          "end": "07:29",
+          "topic": "Hook: Fury ha deciso di non diventare un meme",
+          "vector_description": "Tyson Fury meme round otto nove decisione perdere ai punti",
+          "summary": "Catterall: Fury ha scelto la sconfitta ai punti invece del rischio."
+        },
+        {
+          "clip_id": 3,
+          "start": "12:32",
+          "end": "12:38",
+          "topic": "Hook: abbiamo sottovalutato la boxe di Joshua",
+          "vector_description": "Anthony Joshua boxe sottovalutata Gareth A Davies ammissione",
+          "summary": "Gareth ammette di aver sottovalutato le doti di boxe di Joshua."
+        },
+        {
+          "clip_id": 4,
+          "start": "10:18",
+          "end": "10:25",
+          "topic": "Hook: è stato un piano brillante",
+          "vector_description": "piano brillante Anthony Joshua Ben Davison prestazione più intelligente",
+          "summary": "Il piano di Joshua definito brillante e il più intelligente della carriera."
+        }
+      ],
+      "micro_clips": [
+        {
+          "clip_id": 1,
+          "start": "33:24",
+          "end": "33:29",
+          "topic": "MicroClip: è stata una lezione di boxe",
+          "vector_description": "lezione di boxe Anthony Joshua Fury 118 110 Gareth A Davies",
+          "summary": "Gareth definisce la prestazione di Joshua una lezione di boxe."
+        },
+        {
+          "clip_id": 2,
+          "start": "33:55",
+          "end": "34:00",
+          "topic": "MicroClip: quel giudice non deve più arbitrare",
+          "vector_description": "Michael Alexander giudice non deve arbitrare boxe professionistica cartellino",
+          "summary": "Gareth: Michael Alexander non dovrebbe più dirigere un match professionistico."
+        },
+        {
+          "clip_id": 3,
+          "start": "34:12",
+          "end": "34:16",
+          "topic": "MicroClip: Fury non supera AJ in nessun round",
+          "vector_description": "statistiche colpi Fury Joshua nessun round vinto 12 round",
+          "summary": "Nessun round in cui Fury supera Joshua secondo le statistiche dei colpi."
+        },
+        {
+          "clip_id": 4,
+          "start": "12:22",
+          "end": "12:27",
+          "topic": "MicroClip: 114-114 fa rabbrividire",
+          "vector_description": "114 114 cartellino Gareth A Davies rabbrividire pareggio Fury Joshua",
+          "summary": "Gareth: ogni volta che sente 114-114 rabbrividisce."
+        }
+      ]
+    },
+    {
+      "video_url": "https://www.youtube.com/watch?v=xLjTBNoJFeM",
+      "title": "Anthony Joshua DOMINATES Tyson Fury; Did Fight Live Up to Hype? What's Next? Ariel Helwani Reaction",
+      "channel": "The Ariel Helwani Show",
+      "subscribers": 478000,
+      "clips": [
+        {
+          "clip_id": 1,
+          "start": "00:03",
+          "end": "00:30",
+          "topic": "Helwani: il match non ha rispettato le attese",
+          "vector_description": "Ariel Helwani Anthony Joshua Tyson Fury Cardiff Principality Netflix attese blockbuster eta carriere",
+          "summary": "Helwani apre: come molti blockbuster il match non ha rispettato le attese, ma la domanda su chi fosse il migliore ha avuto risposta."
+        },
+        {
+          "clip_id": 2,
+          "start": "00:53",
+          "end": "01:24",
+          "topic": "116-112 giusto, il pareggio incomprensibile",
+          "vector_description": "Ariel Helwani cartellini 116 112 114 114 majority decision Anthony Joshua Tyson Fury Cardiff",
+          "summary": "Helwani accetta il 116-112 e anche un punteggio più largo: non capisce come un giudice abbia dato il pareggio."
+        },
+        {
+          "clip_id": 3,
+          "start": "01:24",
+          "end": "01:47",
+          "topic": "Fury non ha vinto sei round",
+          "vector_description": "Tyson Fury sei round Helwani analisi ingresso ring Netflix pacchetti John Fury Anthony Joshua",
+          "summary": "Helwani: dare sei round a Fury è impossibile. Racconta ingressi, pacchetti video e la tensione prima del match."
+        },
+        {
+          "clip_id": 4,
+          "start": "02:14",
+          "end": "02:39",
+          "topic": "AJ ha superato Fury nella boxe",
+          "vector_description": "Anthony Joshua jab corpo movimento Tyson Fury Helwani chi se lo aspettava boxe tecnica",
+          "summary": "Helwani: nessuno avrebbe detto che Joshua avrebbe superato Fury nel jab, nel lavoro al corpo e nel movimento."
+        },
+        {
+          "clip_id": 5,
+          "start": "02:39",
+          "end": "03:08",
+          "topic": "Le critiche per gli abbracci e il piano di Joshua",
+          "vector_description": "Anthony Joshua abbracci critiche clinch frustrare Tyson Fury piano gara Helwani Max Kellerman",
+          "summary": "Helwani: gli abbracci erano il piano per soffocare Fury. Non è un classico, ma è il match che Joshua doveva fare."
+        },
+        {
+          "clip_id": 6,
+          "start": "03:44",
+          "end": "04:02",
+          "topic": "AJ dopo l'incidente e il knockdown con Prenga",
+          "vector_description": "Anthony Joshua Christian Prenga knockdown incidente auto amici Nigeria Ben Davison ritorno Helwani",
+          "summary": "Helwani ricorda il knockdown subito da Prenga e l'incidente d'auto: il ritorno di Joshua ha un valore particolare."
+        },
+        {
+          "clip_id": 7,
+          "start": "04:28",
+          "end": "04:48",
+          "topic": "I segnali da Fury: non gliene frega niente",
+          "vector_description": "Tyson Fury Netflix spogliatoio non gliene frega niente avvisaglie settimana Cardiff Helwani",
+          "summary": "Helwani aveva visto avvisaglie: nel video Netflix Fury dice agli uomini del suo angolo che non gliene importa nulla."
+        },
+        {
+          "clip_id": 8,
+          "start": "04:56",
+          "end": "05:15",
+          "topic": "Fury contento di incassare l'assegno",
+          "vector_description": "Tyson Fury assegno stipendio Helwani impressione Anthony Joshua intensita dopo il match",
+          "summary": "Helwani: l'impressione è che Fury fosse felice di presentarsi e incassare, mentre per Joshua contava molto di più."
+        },
+        {
+          "clip_id": 9,
+          "start": "06:08",
+          "end": "06:34",
+          "topic": "Niente rivincita ai prezzi attuali",
+          "vector_description": "rivincita Fury Joshua Helwani cachet Principality Stadium pubblico silenzioso Cardiff",
+          "summary": "Helwani non crede alla rivincita ai cachet richiesti. Il Principality era pieno ma a tratti sembrava vuoto."
+        },
+        {
+          "clip_id": 10,
+          "start": "15:22",
+          "end": "15:48",
+          "topic": "Dieci anni di trattative e un solo match",
+          "vector_description": "Fury Joshua dieci anni trattative Klitschko 2017 sparring sedici anni fa Helwani storia rivalita",
+          "summary": "Helwani ripercorre dieci anni di trattative, dal 2017 con Klitschko allo sparring di sedici anni prima."
+        },
+        {
+          "clip_id": 11,
+          "start": "16:19",
+          "end": "16:50",
+          "topic": "Tre volte campione: e ora?",
+          "vector_description": "Anthony Joshua tre volte campione WBA ritiro Gassiev Helwani Tyson Fury futuro",
+          "summary": "Joshua è tre volte campione dei massimi. Helwani si chiede cosa resta: Gassiev, i campioni o il ritiro."
+        },
+        {
+          "clip_id": 12,
+          "start": "21:08",
+          "end": "21:34",
+          "topic": "Statistiche: 158 colpi a 90",
+          "vector_description": "statistiche colpi Anthony Joshua 158 Tyson Fury 90 jab 71 32 potenti 87 58 Helwani",
+          "summary": "I numeri ufficiali del match: 158 colpi di Joshua contro 90 di Fury, 71 jab contro 32."
+        }
+      ],
+      "hook_clips": [
+        {
+          "clip_id": 1,
+          "start": "00:17",
+          "end": "00:23",
+          "topic": "Hook: non ha rispettato le attese",
+          "vector_description": "Helwani Fury Joshua attese disattese blockbuster",
+          "summary": "Helwani: il match non è stato all'altezza delle attese."
+        },
+        {
+          "clip_id": 2,
+          "start": "01:17",
+          "end": "01:22",
+          "topic": "Hook: come si fa a dare il pareggio",
+          "vector_description": "Helwani pareggio 114 114 incredulita cartellino Fury Joshua",
+          "summary": "Helwani non capisce il cartellino di parità."
+        },
+        {
+          "clip_id": 3,
+          "start": "02:14",
+          "end": "02:21",
+          "topic": "Hook: chi se lo aspettava",
+          "vector_description": "Anthony Joshua superare Tyson Fury boxe chi se lo aspettava Helwani",
+          "summary": "Nessuno prevedeva che Joshua superasse Fury nella boxe."
+        },
+        {
+          "clip_id": 4,
+          "start": "04:48",
+          "end": "04:56",
+          "topic": "Hook: ha detto che non gliene frega niente",
+          "vector_description": "Tyson Fury non gliene frega niente video Netflix spogliatoio Helwani",
+          "summary": "La frase di Fury nel video Netflix prima del match."
+        }
+      ],
+      "micro_clips": [
+        {
+          "clip_id": 1,
+          "start": "20:47",
+          "end": "20:52",
+          "topic": "MicroClip: è assurdo",
+          "vector_description": "Helwani 114 114 assurdo cartellino pareggio Fury Joshua",
+          "summary": "Helwani: il 114-114 è assurdo."
+        },
+        {
+          "clip_id": 2,
+          "start": "21:08",
+          "end": "21:13",
+          "topic": "MicroClip: 158 colpi contro 90",
+          "vector_description": "statistiche colpi Joshua 158 Fury 90 Helwani numeri ufficiali",
+          "summary": "Il dato dei colpi totali del match."
+        },
+        {
+          "clip_id": 3,
+          "start": "08:12",
+          "end": "08:17",
+          "topic": "MicroClip: un incubo per Van Houten",
+          "vector_description": "Damazian Van Houten Michael Asombo incubo sottocarda Netflix Cardiff Helwani",
+          "summary": "Helwani: la sconfitta di Van Houten nella prima sfida della card è stata un incubo."
+        },
+        {
+          "clip_id": 4,
+          "start": "09:18",
+          "end": "09:22",
+          "topic": "MicroClip: l'arbitro ha attutito la caduta di Wilder",
+          "vector_description": "Deontay Wilder Martin Bakole knockout arbitro caduta sottocarda Cardiff",
+          "summary": "Nel knockout di Bakole su Wilder l'arbitro si è lanciato per attutire la caduta."
+        }
+      ]
+    },
+    {
+      "video_url": "https://www.youtube.com/watch?v=vRHFfpKgPtg",
+      "title": "Was Fury v AJ a 'WASTE OF MONEY'? | Reaction To British Superfight",
+      "channel": "BBC Sport",
+      "subscribers": 982000,
+      "clips": [
+        {
+          "clip_id": 1,
+          "start": "00:03",
+          "end": "00:22",
+          "topic": "AJ ha trovato forma e disciplina",
+          "vector_description": "BBC Sport Fury Joshua reazione forma fisica disciplina Anthony Joshua migliore Cardiff",
+          "summary": "La squadra BBC: nessuno dei due era al picco, ma Joshua ha trovato forma, disciplina e superiorità."
+        },
+        {
+          "clip_id": 2,
+          "start": "00:22",
+          "end": "00:45",
+          "topic": "Il match non è finito con un abbraccio",
+          "vector_description": "Fury Joshua tocco dei guanti rifiutato fronte contro fronte parole scambio fine match BBC Sport",
+          "summary": "Fury ha cercato il tocco dei guanti, Joshua non ha risposto: fronte contro fronte e parole dopo la campana."
+        },
+        {
+          "clip_id": 3,
+          "start": "00:47",
+          "end": "01:03",
+          "topic": "Fury era lì per l'assegno",
+          "vector_description": "Tyson Fury assegno borse più alte storia boxe britannica 150 milioni payday BBC Sport reazione",
+          "summary": "Per i commentatori Fury era lì per incassare: le due borse più alte della storia della boxe britannica."
+        },
+        {
+          "clip_id": 4,
+          "start": "01:10",
+          "end": "01:28",
+          "topic": "Nessun appetito per la rivincita",
+          "vector_description": "rivincita Fury Joshua nessun appetito Gypsy King non esiste più BBC Sport Cardiff",
+          "summary": "Nessuna voglia di rivincita: per la BBC il Gypsy King non esiste più come pugile di alto livello."
+        },
+        {
+          "clip_id": 5,
+          "start": "01:49",
+          "end": "02:11",
+          "topic": "Le scorecard e il primo sorriso da tifoso AJ",
+          "vector_description": "scorecard majority decision Anthony Joshua cartellino pareggio reazione tifosi BBC Sport studio",
+          "summary": "Si passa ai cartellini: majority decision, e il primo sorriso dei tifosi di Joshua nello studio."
+        },
+        {
+          "clip_id": 6,
+          "start": "02:52",
+          "end": "03:14",
+          "topic": "Niente terzo Usyk: meglio le unificazioni",
+          "vector_description": "Usyk terzo match unificazione Dubois Hrgovic Germania Anthony Joshua prossimi avversari BBC Sport",
+          "summary": "Nessun interesse per un terzo match con Usyk: meglio le unificazioni, la rivincita con Dubois o Hrgovic."
+        },
+        {
+          "clip_id": 7,
+          "start": "03:35",
+          "end": "03:55",
+          "topic": "Buncey: era un 8-4",
+          "vector_description": "Steve Bunce Buncey 8-4 116 112 cartellino 114 114 Michael Alexander BBC Sport analisi",
+          "summary": "Steve Bunce dà 8-4 per Joshua e critica il 114-114 di Michael Alexander come troppo generoso."
+        },
+        {
+          "clip_id": 8,
+          "start": "04:38",
+          "end": "04:59",
+          "topic": "Il piano semplice: non prendere colpi, lavorare il corpo",
+          "vector_description": "Anthony Joshua piano semplice non prendere colpi lavoro al corpo Fury clinch BBC Sport Bunce",
+          "summary": "Bunce: Joshua ha seguito un piano semplice, evitare i colpi e lavorare il corpo, e ha vinto senza rischi."
+        },
+        {
+          "clip_id": 9,
+          "start": "04:59",
+          "end": "05:22",
+          "topic": "Fury sembrava avere tutti i suoi 38 anni",
+          "vector_description": "Tyson Fury 38 anni declino eta lentezza BBC Sport analisi Joshua vittoria Cardiff",
+          "summary": "Fury è apparso lento e vecchio: la sua parabola era già in calo, non solo quella di Joshua."
+        },
+        {
+          "clip_id": 10,
+          "start": "10:19",
+          "end": "10:39",
+          "topic": "Tra 25 anni lo ricorderanno come una ciofeca",
+          "vector_description": "Fury Joshua ricordo futuro match deludente troppe poche emozioni BBC Sport 25 anni",
+          "summary": "La previsione: fra 25 anni il match sarà ricordato come una ciofeca, troppo tardi per entrambi."
+        }
+      ],
+      "hook_clips": [
+        {
+          "clip_id": 1,
+          "start": "00:22",
+          "end": "00:27",
+          "topic": "Hook: non è finita con un abbraccio",
+          "vector_description": "Fury Joshua guanti rifiutati fine match tensione BBC Sport",
+          "summary": "Fine match senza abbraccio, con fronte contro fronte."
+        },
+        {
+          "clip_id": 2,
+          "start": "00:47",
+          "end": "00:53",
+          "topic": "Hook: era lì per l'assegno",
+          "vector_description": "Tyson Fury assegno non aveva più nulla payday BBC Sport",
+          "summary": "Per i commentatori Fury sapeva di non avere più nulla e pensava all'assegno."
+        },
+        {
+          "clip_id": 3,
+          "start": "01:03",
+          "end": "01:10",
+          "topic": "Hook: che spreco di soldi",
+          "vector_description": "spreco di soldi 150 milioni Fury Joshua BBC Sport reazione",
+          "summary": "Il giudizio sulle borse record: uno spreco di soldi."
+        },
+        {
+          "clip_id": 4,
+          "start": "01:22",
+          "end": "01:28",
+          "topic": "Hook: il Gypsy King non esiste più",
+          "vector_description": "Gypsy King non esiste più Fury declino rivincita BBC Sport",
+          "summary": "La frase che chiude il discorso rivincita."
+        }
+      ],
+      "micro_clips": [
+        {
+          "clip_id": 1,
+          "start": "04:03",
+          "end": "04:08",
+          "topic": "MicroClip: qualcuno ha dato il pareggio",
+          "vector_description": "pareggio 114 114 Michael Alexander giudice BBC Sport sorpresa",
+          "summary": "Lo stupore per il cartellino di parità."
+        },
+        {
+          "clip_id": 2,
+          "start": "04:17",
+          "end": "04:21",
+          "topic": "MicroClip: è una farsa",
+          "vector_description": "farsa cartellino pareggio Fury Joshua BBC Sport commento",
+          "summary": "Il commento secco sul cartellino di parità."
+        },
+        {
+          "clip_id": 3,
+          "start": "09:57",
+          "end": "10:02",
+          "topic": "MicroClip: la celebrazione è stata spenta",
+          "vector_description": "celebrazione spenta Eddie Hearn Anthony Joshua vittoria BBC Sport atterraggio",
+          "summary": "Anche la celebrazione di Hearn è apparsa spenta: vittoria senza festa."
+        },
+        {
+          "clip_id": 4,
+          "start": "10:27",
+          "end": "10:31",
+          "topic": "MicroClip: troppo tardi per entrambi",
+          "vector_description": "troppo tardi Fury Joshua eta match tardivo BBC Sport",
+          "summary": "Il match è arrivato troppo tardi per entrambi."
+        }
+      ]
+    },
+    {
+      "video_url": "https://www.youtube.com/watch?v=96f2X79xp-g",
+      "title": "Anthony Joshua DEFEATS Tyson Fury — 2nd Best of the Era! | Post Fight Review",
+      "channel": "Rummy's Corner",
+      "subscribers": 258000,
+      "clips": [
+        {
+          "clip_id": 1,
+          "start": "00:01",
+          "end": "00:25",
+          "topic": "Rummy: la maledizione è reale, ho sbagliato due volte",
+          "vector_description": "Rummy's Corner previsioni sbagliate maledizione Cardiff Fury Joshua analisi storica pesi massimi",
+          "summary": "Rummy apre ammettendo due pronostici sbagliati e parte dall'era Klitschko per leggere il risultato di Cardiff."
+        },
+        {
+          "clip_id": 2,
+          "start": "00:25",
+          "end": "00:52",
+          "topic": "Klitschko e la svolta con Emanuel Steward",
+          "vector_description": "Wladimir Klitschko Emanuel Steward 18 difese titolo Joe Louis Larry Holmes pesi massimi era",
+          "summary": "Diciotto difese del titolo e la trasformazione di Klitschko con Emanuel Steward: la base dell'era successiva."
+        },
+        {
+          "clip_id": 3,
+          "start": "01:14",
+          "end": "01:36",
+          "topic": "Steward scelse Fury prima di Chisora",
+          "vector_description": "Emanuel Steward Tyson Fury Derek Chisora 2011 predizione futuro campione Lennox Lewis Klitschko",
+          "summary": "Nel 2011 Steward indicò Fury come futuro campione dei massimi, quando era ancora considerato un numero da circo."
+        },
+        {
+          "clip_id": 4,
+          "start": "02:01",
+          "end": "02:26",
+          "topic": "Le due vittorie su Klitschko e la nascita dell'era",
+          "vector_description": "Anthony Joshua Wladimir Klitschko Wembley 2017 knockout round 11 Tyson Fury Germania 2015 era post Klitschko",
+          "summary": "Fury demolì Klitschko in Germania e Joshua lo fermò a Wembley: da lì è nata la rivalità."
+        },
+        {
+          "clip_id": 5,
+          "start": "02:26",
+          "end": "02:51",
+          "topic": "Punteggi ridicoli, AJ ha dominato",
+          "vector_description": "Anthony Joshua majority decision Tyson Fury punteggi ufficiali ridicoli 12 round Cardiff disciplina",
+          "summary": "Joshua ha vinto ai punti con un dominio netto: per Rummy i punteggi ufficiali sono stati ridicoli."
+        },
+        {
+          "clip_id": 6,
+          "start": "02:51",
+          "end": "03:16",
+          "topic": "AJ secondo migliore dell'era post-Klitschko",
+          "vector_description": "Anthony Joshua secondo migliore era post Klitschko storia pesi massimi Usyk Fury Cardiff",
+          "summary": "Il risultato di Cardiff mette Joshua al secondo posto dell'era post-Klitschko, dietro Usyk."
+        },
+        {
+          "clip_id": 7,
+          "start": "04:05",
+          "end": "04:30",
+          "topic": "Il curriculum di Fury contro quello di Joshua",
+          "vector_description": "Tyson Fury curriculum Klitschko Wilder Usyk Anthony Joshua Andy Ruiz Daniel Dubois sconfitte confronto",
+          "summary": "Sulla carta Fury aveva il curriculum migliore, ma le sconfitte di Joshua con Ruiz e Dubois pesavano."
+        },
+        {
+          "clip_id": 8,
+          "start": "04:50",
+          "end": "05:17",
+          "topic": "Wilder demolito da Bakole nella sottocarda",
+          "vector_description": "Deontay Wilder Martin Bakole knockout Cardiff sottocarda due atterramenti ritiro carriera",
+          "summary": "Nella sottocarda Bakole ha atterrato due volte e fermato Wilder: un'altra previsione sbagliata di Rummy."
+        },
+        {
+          "clip_id": 9,
+          "start": "05:17",
+          "end": "05:41",
+          "topic": "AJ ha vinto quando contava",
+          "vector_description": "Anthony Joshua vittoria rivalità domestica Fury Usyk re lineare pesi massimi Cardiff classifica",
+          "summary": "Joshua ha vinto il confronto diretto e il suo posto dietro Usyk, l'unico re lineare della divisione."
+        },
+        {
+          "clip_id": 10,
+          "start": "07:53",
+          "end": "08:20",
+          "topic": "Niente rivincita: gli avversari possibili",
+          "vector_description": "rivincita Fury Joshua Kabayel Dubois Parker Hrgovic IBF campione pesi massimi prospettive",
+          "summary": "Per Rummy la rivincita non serve: meglio Kabayel, il vincente di Dubois-Parker o Hrgovic."
+        },
+        {
+          "clip_id": 11,
+          "start": "08:42",
+          "end": "09:02",
+          "topic": "L'era post-Klitschko ha la sua conclusione",
+          "vector_description": "Klitschko metro di misura pesi massimi decennio Cardiff chiusura era Fury Joshua capitolo finale",
+          "summary": "Dopo dieci anni i due che hanno abbattuto Klitschko si sono chiusi il cerchio a Cardiff."
+        }
+      ],
+      "hook_clips": [
+        {
+          "clip_id": 1,
+          "start": "00:09",
+          "end": "00:18",
+          "topic": "Hook: la maledizione è reale",
+          "vector_description": "Rummy maledizione previsioni sbagliate Fury Joshua breaking news",
+          "summary": "Rummy ammette di aver sbagliato i pronostici."
+        },
+        {
+          "clip_id": 2,
+          "start": "02:39",
+          "end": "02:45",
+          "topic": "Hook: i punteggi ufficiali erano ridicoli",
+          "vector_description": "punteggi ufficiali ridicoli majority decision Fury Joshua Rummy",
+          "summary": "Il commento sui cartellini ufficiali."
+        },
+        {
+          "clip_id": 3,
+          "start": "03:05",
+          "end": "03:10",
+          "topic": "Hook: non dimostra assolutamente nulla",
+          "vector_description": "prospettiva storica Fury Joshua cinque sei anni fa prime Rummy",
+          "summary": "Il match non dice nulla su come sarebbe finito ai tempi d'oro."
+        },
+        {
+          "clip_id": 4,
+          "start": "05:42",
+          "end": "05:50",
+          "topic": "Hook: Usyk solo in cima alla montagna",
+          "vector_description": "Usyk re lineare pesi massimi cima montagna Rummy",
+          "summary": "Usyk resta l'unico campione lineare dei massimi."
+        }
+      ],
+      "micro_clips": [
+        {
+          "clip_id": 1,
+          "start": "04:17",
+          "end": "04:25",
+          "topic": "MicroClip: le sconfitte contano",
+          "vector_description": "sconfitte contano boxe Andy Ruiz Dubois Joshua Rummy analisi",
+          "summary": "Le sconfitte pesano nel confronto tra i due curriculum."
+        },
+        {
+          "clip_id": 2,
+          "start": "08:00",
+          "end": "08:07",
+          "topic": "MicroClip: non serve una rivincita",
+          "vector_description": "nessuna rivincita Fury Joshua mismatch Rummy Cardiff",
+          "summary": "Dopo un mismatch noioso la rivincita non ha senso."
+        },
+        {
+          "clip_id": 3,
+          "start": "02:57",
+          "end": "03:05",
+          "topic": "MicroClip: secondo migliore dell'era",
+          "vector_description": "secondo migliore era post Klitschko AJ Rummy classifica storica",
+          "summary": "Joshua si è preso il secondo posto dell'era."
+        },
+        {
+          "clip_id": 4,
+          "start": "00:18",
+          "end": "00:25",
+          "topic": "MicroClip: non capisco niente di boxe",
+          "vector_description": "Rummy ironia non capisco boxe previsioni sbagliate",
+          "summary": "L'ironia con cui Rummy apre il video."
+        }
+      ]
+    },
+    {
+      "video_url": "https://www.youtube.com/watch?v=Pv--19bZJpQ",
+      "title": "The HARSH Reality of Tyson Fury vs Anthony Joshua",
+      "channel": "Cloister",
+      "subscribers": 38600,
+      "clips": [
+        {
+          "clip_id": 1,
+          "start": "00:02",
+          "end": "00:23",
+          "topic": "La risposta che ha diviso la boxe britannica",
+          "vector_description": "Cloister Fury Joshua Cardiff risposta attesa dieci anni boxe britannica confronto pesi massimi",
+          "summary": "Dopo anni di trattative il match ha dato una risposta alla domanda che ha diviso la boxe britannica."
+        },
+        {
+          "clip_id": 2,
+          "start": "00:23",
+          "end": "00:41",
+          "topic": "Tre volte campione: come ha vinto AJ",
+          "vector_description": "Anthony Joshua tre volte campione mondiale pesi massimi Fury come ha vinto analisi Cloister",
+          "summary": "Joshua è tre volte campione dei massimi. Il video spiega come ha vinto e cosa è successo a Fury."
+        },
+        {
+          "clip_id": 3,
+          "start": "00:51",
+          "end": "01:11",
+          "topic": "Fury parte con i feints, AJ non si fa dettare i tempi",
+          "vector_description": "Tyson Fury feints jab distanza Anthony Joshua risposta ritmo Cardiff analisi Cloister",
+          "summary": "Fury ha usato feints e jab come previsto, ma Joshua ha risposto subito e non si è fatto dettare i tempi."
+        },
+        {
+          "clip_id": 4,
+          "start": "01:11",
+          "end": "01:48",
+          "topic": "Il jab di AJ e il match che diventa sporco",
+          "vector_description": "Anthony Joshua jab testa corpo combinazioni Fury disagio lamentele match sporco clinch Cloister",
+          "summary": "Con il passare dei round il jab di Joshua è diventato un problema costante, Fury ha iniziato a lamentarsi e il match si è riempito di clinch."
+        },
+        {
+          "clip_id": 5,
+          "start": "01:48",
+          "end": "02:07",
+          "topic": "Troppi clinch, l'arbitro interviene, il pubblico fischia",
+          "vector_description": "clinch match sporco arbitro richiami fischi pubblico Cardiff Fury Joshua Cloister",
+          "summary": "Il match è diventato sporco: troppe prese, richiami dell'arbitro e fischi dal pubblico."
+        },
+        {
+          "clip_id": 6,
+          "start": "02:07",
+          "end": "02:23",
+          "topic": "AJ ha retto i colpi: il mento non è un problema",
+          "vector_description": "Anthony Joshua mento solido colpi di Fury Dubois Ngannou Cloister analisi difesa",
+          "summary": "Joshua ha assorbito i colpi di Fury senza panico: dopo Dubois e Ngannou è un segnale importante."
+        },
+        {
+          "clip_id": 7,
+          "start": "02:23",
+          "end": "02:49",
+          "topic": "Il lavoro al corpo paga nel nono e decimo",
+          "vector_description": "Anthony Joshua lavoro al corpo nono decimo round Fury dolore controllo match Cloister",
+          "summary": "Nel nono e decimo round il lavoro al corpo di Joshua ha fatto male a Fury e ha deciso il match."
+        },
+        {
+          "clip_id": 8,
+          "start": "02:49",
+          "end": "03:12",
+          "topic": "116-112 e il 114-114 è un errore",
+          "vector_description": "cartellini 116 112 114 114 majority decision giudice Fury Joshua Cloister analisi",
+          "summary": "Due giudici hanno dato 116-112 per Joshua, uno il pareggio: per Cloister è un errore che squalifica il risultato."
+        },
+        {
+          "clip_id": 9,
+          "start": "03:32",
+          "end": "03:54",
+          "topic": "Fury non era finito, ma non ha fatto abbastanza",
+          "vector_description": "Tyson Fury prestazione deludente prese testa attacchi qualità Cloister analisi Cardiff",
+          "summary": "Fury non era incapace di vincere, ma ha passato il match a prendere e legare invece di attaccare."
+        },
+        {
+          "clip_id": 10,
+          "start": "04:14",
+          "end": "04:35",
+          "topic": "Da Dubois a Fury: il ritorno di Joshua",
+          "vector_description": "Anthony Joshua Daniel Dubois sconfitta ritorno vertice pesi massimi vittoria Fury Cloister",
+          "summary": "Dopo la sconfitta con Dubois molti dubitavano del ritorno di Joshua. La vittoria su Fury cambia la sua carriera."
+        },
+        {
+          "clip_id": 11,
+          "start": "05:59",
+          "end": "06:20",
+          "topic": "Cosa resta a Fury",
+          "vector_description": "Tyson Fury futuro ritiro Usyk terzo match Dubois Kabayel carriera Cloister analisi",
+          "summary": "Per Fury la situazione è più complicata: il tempo passa e non è chiaro cosa gli resti da fare."
+        },
+        {
+          "clip_id": 12,
+          "start": "07:01",
+          "end": "07:21",
+          "topic": "Wilder deve smettere",
+          "vector_description": "Deontay Wilder Martin Bakole knockout sottocarda ritiro carriera Cloister",
+          "summary": "Wilder è stato demolito da Bakole: per Cloister la sua carriera deve chiudersi qui."
+        }
+      ],
+      "hook_clips": [
+        {
+          "clip_id": 1,
+          "start": "00:12",
+          "end": "00:17",
+          "topic": "Hook: non è stato il classico dei massimi",
+          "vector_description": "Cloister Fury Joshua non classico massimi attese Cardiff",
+          "summary": "Il match non è stato il classico che tutti aspettavano."
+        },
+        {
+          "clip_id": 2,
+          "start": "01:03",
+          "end": "01:11",
+          "topic": "Hook: Joshua non voleva stare a guardare",
+          "vector_description": "Anthony Joshua non stare a guardare Fury dettare tempi Cloister",
+          "summary": "Joshua ha risposto subito invece di subire il ritmo di Fury."
+        },
+        {
+          "clip_id": 3,
+          "start": "01:41",
+          "end": "01:48",
+          "topic": "Hook: il match è diventato sporco",
+          "vector_description": "match sporco clinch Fury Joshua arbitro Cloister",
+          "summary": "Troppi clinch: il match è diventato sporco."
+        },
+        {
+          "clip_id": 4,
+          "start": "02:18",
+          "end": "02:23",
+          "topic": "Hook: AJ ha ancora un mento solido",
+          "vector_description": "Anthony Joshua mento solido colpi Fury Cloister dubbi",
+          "summary": "Joshua ha dimostrato di reggere i colpi dei massimi."
+        }
+      ],
+      "micro_clips": [
+        {
+          "clip_id": 1,
+          "start": "03:09",
+          "end": "03:15",
+          "topic": "MicroClip: che match guardava quel giudice",
+          "vector_description": "giudice cartellino 114 114 Fury Joshua Cloister critica",
+          "summary": "Cloister non capisce il cartellino di parità."
+        },
+        {
+          "clip_id": 2,
+          "start": "03:29",
+          "end": "03:33",
+          "topic": "MicroClip: ha smentito tutti",
+          "vector_description": "Anthony Joshua smentire critici sfavorito vittoria Fury Cloister",
+          "summary": "Joshua era sfavorito e ha smentito tutti."
+        },
+        {
+          "clip_id": 3,
+          "start": "07:07",
+          "end": "07:12",
+          "topic": "MicroClip: la carriera di Wilder finisce qui",
+          "vector_description": "Deontay Wilder fine carriera Bakole knockout Cloister",
+          "summary": "Per Cloister Wilder deve ritirarsi."
+        },
+        {
+          "clip_id": 4,
+          "start": "04:28",
+          "end": "04:35",
+          "topic": "MicroClip: conta anche come ha vinto",
+          "vector_description": "Anthony Joshua modo di vincere disciplina jab corpo Cloister analisi",
+          "summary": "Non conta solo la vittoria, ma il modo: jab, corpo e disciplina."
+        }
+      ]
+    },
+    {
+      "video_url": "https://www.youtube.com/watch?v=R8V0tTB57tw",
+      "title": "The Cuddle of Cardiff: Joshua vs Fury Post-Fight Breakdown",
+      "channel": "Every Clean Shot",
+      "subscribers": 70700,
+      "clips": [
+        {
+          "clip_id": 1,
+          "start": "00:53",
+          "end": "01:11",
+          "topic": "AJ ha seguito i consigli di Usyk e Davison",
+          "vector_description": "Anthony Joshua Usyk Ben Davison jab corpo presa distanza Fury primi due round Cardiff analisi",
+          "summary": "Joshua ha seguito le indicazioni di Usyk e Ben Davison: jab, lavoro al corpo e presa a ogni ingresso di Fury."
+        },
+        {
+          "clip_id": 2,
+          "start": "01:31",
+          "end": "01:52",
+          "topic": "Fury non voleva essere lì",
+          "vector_description": "Tyson Fury espressione interesse livello Cardiff analisi Scott Patrick Farrell post fight",
+          "summary": "Scott Patrick Farrell: l'espressione di Fury all'uscita diceva tutto. Non sembrava interessato al match."
+        },
+        {
+          "clip_id": 3,
+          "start": "01:55",
+          "end": "02:13",
+          "topic": "Niente doppio jab, niente destro, niente footwork",
+          "vector_description": "Tyson Fury doppio jab destro footwork assenti analisi tecnica Joshua Cardiff",
+          "summary": "Del repertorio di Fury non si è visto nulla: né doppio jab, né destro dritto, né gioco di gambe."
+        },
+        {
+          "clip_id": 4,
+          "start": "02:11",
+          "end": "02:36",
+          "topic": "Il mento di AJ non è mai stato testato",
+          "vector_description": "Anthony Joshua mento mai testato Fury colpi analisi Cardiff conclusione",
+          "summary": "Per Farrell Fury non ha mai messo alla prova il mento di Joshua: solo un paio di jab."
+        },
+        {
+          "clip_id": 5,
+          "start": "02:36",
+          "end": "02:58",
+          "topic": "L'arbitro: la folla vi sta fischiando",
+          "vector_description": "arbitro Howard Foster folla fischi valzer abbracci cuscino battuta analisi Fury Joshua",
+          "summary": "L'arbitro li ha richiamati perché il pubblico fischiava: hanno ripreso a ballare il valzer degli abbracci."
+        },
+        {
+          "clip_id": 6,
+          "start": "02:58",
+          "end": "03:18",
+          "topic": "Dieci anni di attesa per un giorno libero",
+          "vector_description": "dieci anni attesa pesi massimi delusione giorno libero analisi Fury Joshua Cardiff",
+          "summary": "Dieci anni di attesa per un match senza contenuti: Farrell lo definisce un giorno libero."
+        },
+        {
+          "clip_id": 7,
+          "start": "03:18",
+          "end": "03:41",
+          "topic": "Ben Davison conosceva Fury da anni",
+          "vector_description": "Ben Davison allenatore Fury Wilder angolo Joshua conoscenza analisi Cardiff",
+          "summary": "Davison, ex allenatore di Fury per il primo match con Wilder, ha passato l'informazione all'angolo di Joshua."
+        },
+        {
+          "clip_id": 8,
+          "start": "03:41",
+          "end": "04:02",
+          "topic": "L'ordine nell'angolo: continua ad abbracciarlo",
+          "vector_description": "Ben Davison angolo istruzione abbracciare stancare Fury Joshua stava vincendo analisi",
+          "summary": "La frase captata nell'angolo: ignorare l'arbitro, continuare ad abbracciarlo, perché stanca Fury."
+        },
+        {
+          "clip_id": 9,
+          "start": "04:02",
+          "end": "04:23",
+          "topic": "Il giudice del pareggio non dovrebbe arbitrare",
+          "vector_description": "majority decision giudice 114 114 cartellino analisi Farrell Fury Joshua criticare boxe",
+          "summary": "Joshua ha vinto per majority decision, ma un giudice ha dato il pareggio: per Farrell quel giudice non è credibile."
+        },
+        {
+          "clip_id": 10,
+          "start": "04:23",
+          "end": "04:43",
+          "topic": "Fury e i problemi mentali",
+          "vector_description": "Tyson Fury salute mentale At Home with the Furys alti bassi carriera analisi Farrell",
+          "summary": "Farrell collega la prestazione ai problemi mentali di cui Fury ha parlato pubblicamente."
+        }
+      ],
+      "hook_clips": [
+        {
+          "clip_id": 1,
+          "start": "01:39",
+          "end": "01:46",
+          "topic": "Hook: non voleva essere lì",
+          "vector_description": "Tyson Fury non voleva essere lì espressione analisi post fight Cardiff",
+          "summary": "Fury sembrava assente dal match."
+        },
+        {
+          "clip_id": 2,
+          "start": "01:53",
+          "end": "01:59",
+          "topic": "Hook: niente doppio jab, niente footwork",
+          "vector_description": "Tyson Fury doppio jab footwork assenti analisi tecnica",
+          "summary": "Il repertorio di Fury non si è visto."
+        },
+        {
+          "clip_id": 3,
+          "start": "03:10",
+          "end": "03:16",
+          "topic": "Hook: abbiamo avuto un giorno libero",
+          "vector_description": "giorno libero delusione Fury Joshua dieci anni attesa analisi",
+          "summary": "La battuta che riassume il match."
+        },
+        {
+          "clip_id": 4,
+          "start": "03:55",
+          "end": "04:02",
+          "topic": "Hook: continua ad abbracciarlo, lo stanca",
+          "vector_description": "angolo Ben Davison istruzione abbracciare stancare Fury Joshua",
+          "summary": "L'ordine dell'angolo di Joshua captato dalla regia."
+        }
+      ],
+      "micro_clips": [
+        {
+          "clip_id": 1,
+          "start": "01:27",
+          "end": "01:31",
+          "topic": "MicroClip: è stato deludente",
+          "vector_description": "match deludente Fury Joshua analisi post fight Farrell",
+          "summary": "Il giudizio immediato sul match."
+        },
+        {
+          "clip_id": 2,
+          "start": "01:44",
+          "end": "01:48",
+          "topic": "MicroClip: qualcosa non andava",
+          "vector_description": "Fury qualcosa non andava livello usuale analisi Cardiff",
+          "summary": "Fury non era al suo livello."
+        },
+        {
+          "clip_id": 3,
+          "start": "04:12",
+          "end": "04:17",
+          "topic": "MicroClip: non dovrebbe più stare nella boxe",
+          "vector_description": "giudice non dovrebbe arbitrare boxe cartellino 114 114 analisi",
+          "summary": "Il commento sul giudice del pareggio."
+        },
+        {
+          "clip_id": 4,
+          "start": "04:20",
+          "end": "04:25",
+          "topic": "MicroClip: Fury non ha fatto nulla",
+          "vector_description": "Tyson Fury non ha fatto nulla Joshua vittoria chiara analisi",
+          "summary": "Il verdetto: Joshua ha vinto chiaro, Fury non ha fatto nulla."
+        }
+      ]
+    }
+  ]
+}
