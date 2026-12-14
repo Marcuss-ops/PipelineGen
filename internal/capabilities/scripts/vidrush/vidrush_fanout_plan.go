@@ -126,6 +126,13 @@ func buildVidRushFanoutPlan(plan *scriptpkg.ResolvedGenerationPlan, segment scri
 		imageQueries = sceneScopedImageQueriesForTypes(segment, plan.MediaPlan.Extraction.EntityImages.EntityTypes)
 		imageQueries = appendUniqueImageQueries(imageQueries, manualImageQueries)
 	}
+	// The automatic identity-scope guard above deliberately rebuilds the query
+	// list after the mode-specific merge. Apply the operator budget after that
+	// rebuild as well; otherwise entity-image plans bypass
+	// max_image_queries_per_segment and fan out every synonym/context variant.
+	if maxQueries := plan.MediaPlan.Extraction.MaxImageQueriesPerSegment; maxQueries > 0 && len(imageQueries) > maxQueries {
+		imageQueries = append([]string(nil), imageQueries[:maxQueries]...)
+	}
 	limit := 10
 	if plan.MediaPlan.Planner.CandidateLimit > 0 {
 		limit = plan.MediaPlan.Planner.CandidateLimit

@@ -104,12 +104,12 @@ var clipEffectSpecs = map[string]clipEffectSpec{
 		clipEffectCheck{"size", "in [1,128]", func(e VideoClipEffectSpec) bool { return e.Size >= 1 && e.Size <= 128 }},
 		clipEffectCheck{"angle", "finite and in [-3600,3600]", func(e VideoClipEffectSpec) bool { return inRange(e.Angle, -3600, 3600) }},
 		clipEffectCheck{"amount", "in [0,1]", func(e VideoClipEffectSpec) bool { return inRange(e.Amount, 0, 1) }},
-	), "size", "amount"),
+	), "size", "angle", "amount"),
 	"vignette": requiring(newVideoClipEffectSpec([]string{"amount", "radius", "softness"},
 		clipEffectCheck{"amount/radius/softness", "in [0,1]", func(e VideoClipEffectSpec) bool {
 			return inRange(e.Amount, 0, 1) && inRange(e.Radius, 0, 1) && inRange(e.Softness, 0, 1)
 		}},
-	), "amount"),
+	), "amount", "radius", "softness"),
 	"gaussian_blur": requiring(newVideoClipEffectSpec([]string{"radius"},
 		clipEffectCheck{"radius", "in [0,256]", func(e VideoClipEffectSpec) bool { return inRange(e.Radius, 0, 256) }},
 	), "radius"),
@@ -118,25 +118,25 @@ var clipEffectSpecs = map[string]clipEffectSpec{
 			return inRange(e.Amount, 0, 1) && e.Size >= 1 && e.Size <= 256
 		}},
 	), "amount", "size"),
-	"glow": requiringAny(newVideoClipEffectSpec([]string{"radius", "intensity"},
+	"glow": requiring(newVideoClipEffectSpec([]string{"radius", "intensity"},
 		clipEffectCheck{"radius/intensity", "radius in [0,256] and intensity in [0,4]", func(e VideoClipEffectSpec) bool {
 			return inRange(e.Radius, 0, 256) && inRange(e.Intensity, 0, 4)
 		}},
-	), []string{"radius", "intensity"}),
-	"bloom": requiringAny(newVideoClipEffectSpec([]string{"radius", "intensity", "threshold"},
+	), "radius", "intensity"),
+	"bloom": requiring(newVideoClipEffectSpec([]string{"radius", "intensity", "threshold"},
 		clipEffectCheck{"radius/intensity", "radius in [0,256] and intensity in [0,4]", func(e VideoClipEffectSpec) bool {
 			return inRange(e.Radius, 0, 256) && inRange(e.Intensity, 0, 4)
 		}},
 		clipEffectCheck{"threshold", "in [0,1]", func(e VideoClipEffectSpec) bool {
 			return e.Threshold == 0 || inRange(e.Threshold, 0, 1)
 		}},
-	), []string{"radius", "intensity"}),
-	"lens_distortion": requiringAny(newVideoClipEffectSpec([]string{"curvature", "scale"},
+	), "radius", "intensity"),
+	"lens_distortion": requiring(newVideoClipEffectSpec([]string{"curvature", "scale"},
 		clipEffectCheck{"curvature", "in [-1,1]", func(e VideoClipEffectSpec) bool { return inRange(e.Curvature, -1, 1) }},
 		clipEffectCheck{"scale", "in [0.1,4]", func(e VideoClipEffectSpec) bool {
 			return e.Scale == 0 || inRange(e.Scale, .1, 4)
 		}},
-	), []string{"curvature", "scale"}),
+	), "curvature"),
 	"sharpen": requiring(newVideoClipEffectSpec([]string{"amount"},
 		clipEffectCheck{"amount", "in [0,10]", func(e VideoClipEffectSpec) bool { return inRange(e.Amount, 0, 10) }},
 	), "amount"),
@@ -253,7 +253,8 @@ func ValidateVideoClipEffects(effects []VideoClipEffectSpec, grid *VideoClipGrid
 		// rather than shipped as a look that draws nothing.
 		for _, name := range spec.required {
 			if !fieldSupplied(effective, name) {
-				return bad(name, "supplied (effect \""+e.Type+"\" needs it to be visible)")
+				return bad(name, fmt.Sprintf("supplied (effect %q needs %s to be visible)",
+					e.Type, strings.Join(spec.required, ", ")))
 			}
 		}
 		for _, group := range spec.requiredAny {

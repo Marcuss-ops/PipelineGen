@@ -14,7 +14,6 @@ package gencore
 import (
 	"errors"
 	"fmt"
-	"math"
 	"sort"
 	"strings"
 
@@ -156,18 +155,6 @@ type segmentBudget struct {
 	Max          int
 }
 
-// softFloorDeficitPercent is the only tolerated shortfall after every bounded
-// repair failed. It is deliberately narrower than the 40% bare-target
-// tolerance: an explicit min_words remains authoritative, and this accepts a
-// small miss (for example 100 words against 110) instead of discarding an
-// otherwise complete long-form script.
-const softFloorDeficitPercent = 10
-
-// softFloorDeficitWords is the absolute floor of the tolerance: ceil(20*10%)
-// is 2, but a three-word deficit on a 20-word raccordo does not change the
-// scene. Above this, the deficit is editorial, not rounding.
-const softFloorDeficitWords = 3
-
 // softFloorAcceptable decides ONLY whether this scene's deficit is small.
 // How many scenes in the run may use it is the ledger's decision: without that
 // per-run cap, ninety scenes at 90% of their minimum would all pass and the
@@ -179,12 +166,7 @@ func softFloorAcceptable(plan *scriptpkg.ResolvedGenerationPlan, budget segmentB
 	if budget.Max > 0 && actual > budget.Max {
 		return false
 	}
-	deficit := budget.RequestedMin - actual
-	limit := int(math.Ceil(float64(budget.RequestedMin) * softFloorDeficitPercent / 100))
-	if limit < softFloorDeficitWords {
-		limit = softFloorDeficitWords
-	}
-	if deficit <= 0 || deficit > limit {
+	if !scriptpkg.LengthDeficitWithinTolerance(budget.RequestedMin, actual) {
 		return false
 	}
 	if len(reasons) == 0 {

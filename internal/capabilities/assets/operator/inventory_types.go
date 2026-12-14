@@ -146,6 +146,11 @@ type AssetInspection struct {
 	// identity a remote reader needs to understand how the asset is
 	// searchable, without shipping a 768-float payload per row.
 	Vectors []EmbeddingProjection `json:"vectors,omitempty"`
+
+	// HasTimedCues is true when at least one current transcript track carries
+	// at least one timed cue. A clip without it cannot take burned captions,
+	// so the selection can exclude it before a payload names it (ticket 06).
+	HasTimedCues bool `json:"has_timed_cues"`
 }
 
 // TextTrackProjection is the read-only view of one current text track.
@@ -165,6 +170,9 @@ type TextTrackProjection struct {
 	// Cues are the timed segments of this track. They let a remote reader
 	// select a temporal window without downloading the video.
 	Cues []TextCueProjection `json:"cues,omitempty"`
+	// HasTimedCues mirrors len(Cues) > 0 so a caller that only needs the fact
+	// does not read the whole cue list.
+	HasTimedCues bool `json:"has_timed_cues"`
 }
 
 // TextCueProjection is one timed cue segment (asset_text_track_segments).

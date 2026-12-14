@@ -16,10 +16,12 @@ func streamingStockRequest() contract.GenerateRequest {
 			{ID: "s2"},
 			{ID: "s3"},
 		}},
+		// Index is the position in script_params.segments, the same space the
+		// preflight and contract.Scene.Index use.
 		StockBindings: []scriptpkg.StockBindingInput{
 			{SegmentID: "s0", Index: 0, IndexSet: true, AssetID: "asset-0"},
-			{SegmentID: "s2", Index: 1, IndexSet: true, AssetID: "asset-2"},
-			{SegmentID: "s3", Index: 2, IndexSet: true, AssetID: "asset-3"},
+			{SegmentID: "s2", Index: 2, IndexSet: true, AssetID: "asset-2"},
+			{SegmentID: "s3", Index: 3, IndexSet: true, AssetID: "asset-3"},
 		},
 	}
 }

@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 )
 
 // repairingTextGenerator implements both TextGenerator and SceneTextRepairer.
@@ -211,16 +212,17 @@ func TestClipSceneValidationErrorTreatsExplicitBoundsAsHard(t *testing.T) {
 			ID: "scene-1", Kind: "narration", TargetWords: 600, MinWords: 510,
 		}}},
 	}
-	// An explicit min_words 510 is exact: 509 words must not be accepted,
-	// and the 497-word draft of the ticket is rejected before TTS.
+	// An explicit min_words stays authoritative, and the ONE bounded shortfall
+	// (10%, at least 3 words) applies to it here exactly as it does to the
+	// segment gate: 509 and 497 pass (13 words of 51), 450 fails.
 	cases := []struct {
 		words   int
 		wantErr bool
 	}{
 		{600, false},
 		{510, false},
-		{509, true},
-		{497, true},
+		{509, false},
+		{497, false},
 		{450, true},
 		{360, true},
 		{359, true},
@@ -257,7 +259,10 @@ func TestClipSceneValidationErrorKeepsBareTargetTolerance(t *testing.T) {
 		{497, false},
 		{450, false},
 		{360, false},
-		{359, true},
+		// 359 misses the 360 floor by one word: inside the bounded shortfall.
+		{359, false},
+		// 320 misses it by 40 words, above the 36-word tolerance.
+		{320, true},
 	}
 	for _, tc := range cases {
 		scene := Scene{ID: "scene-1", Text: map[Language]string{"it": repeatedWords(tc.words)}}
@@ -268,6 +273,65 @@ func TestClipSceneValidationErrorKeepsBareTargetTolerance(t *testing.T) {
 		if err != nil && !strings.Contains(err.Error(), "effective_minimum=360") {
 			t.Fatalf("error = %v, want effective_minimum=360", err)
 		}
+	}
+}
+
+// TestClipSceneValidationErrorAcceptsBoundedFloorDeficit is the Sauce Walka
+// regression: a scene of 118 words against a 120-word floor closed the job at
+// attempt 1/3 three times (job_1797180656713940540_ae48e7f1).
+func TestClipSceneValidationErrorAcceptsBoundedFloorDeficit(t *testing.T) {
+	req := GenerateRequest{
+		Source:         Source{Type: SourceClips},
+		SourceLanguage: "it",
+		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{
+			ID: "scene-1", Kind: "narration", TargetWords: 200,
+		}}},
+	}
+	scene := Scene{ID: "scene-1", Text: map[Language]string{"it": repeatedWords(118)}}
+	if err := clipSceneValidationError(scene, req, 0, nil); err != nil {
+		t.Fatalf("118 words against the 120-word floor rejected: %v", err)
+	}
+}
+
+// TestClipSceneValidationErrorLengthMissIsRetryable pins the second half: a
+// deficit above the tolerance names the words it needs and is classified
+// transient, so runner_lifecycle schedules the run's own retries instead of
+// closing the job.
+func TestClipSceneValidationErrorLengthMissIsRetryable(t *testing.T) {
+	req := GenerateRequest{
+		Source:         Source{Type: SourceClips},
+		SourceLanguage: "it",
+		ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{
+			ID: "scene-1", Kind: "narration", TargetWords: 200,
+		}}},
+	}
+	scene := Scene{ID: "scene-1", Text: map[Language]string{"it": repeatedWords(90)}}
+	err := clipSceneValidationError(scene, req, 0, nil)
+	if err == nil {
+		t.Fatal("90 words against a 120-word floor must fail")
+	}
+	if !strings.Contains(err.Error(), "deficit_words=30") {
+		t.Fatalf("error = %v, want deficit_words=30", err)
+	}
+	if strings.Contains(err.Error(), "deviation_percent") {
+		t.Fatalf("error still reports a percentage: %v", err)
+	}
+	if !retry.IsTransient(err) {
+		t.Fatalf("a length-only miss must be retryable: %v", err)
+	}
+}
+
+// TestClipSceneValidationErrorStructuralDefectsAreNotRetryable keeps the
+// deterministic failures terminal: a retry cannot invent a missing fact.
+func TestClipSceneValidationErrorStructuralDefectsAreNotRetryable(t *testing.T) {
+	req := repairTestRequest()
+	scene := Scene{ID: "scene-1", Text: map[Language]string{"it": "Scene 1"}}
+	err := clipSceneValidationError(scene, req, 0, nil)
+	if err == nil {
+		t.Fatal("placeholder text must fail")
+	}
+	if retry.IsTransient(err) {
+		t.Fatalf("a placeholder must stay terminal: %v", err)
 	}
 }
 

@@ -306,9 +306,19 @@ func (p *assetSubtitleProber) probeClipSubtitle(ctx context.Context, clipID, lan
 		// every job whose clips have not been ingested yet.
 		return nil
 	}
-	var unreliable, unusable, outOfWindow []string
+	var unreliable, unusable, outOfWindow, noCues, notReady []string
 	for _, candidate := range tracks {
-		if candidate.TextKind != detail.TextTrackTranscript || candidate.Status != detail.TextTrackReady || !candidate.IsCurrent || !detail.AuthoritativeSubtitleSource(&candidate) {
+		if candidate.TextKind != detail.TextTrackTranscript || !candidate.IsCurrent || !detail.AuthoritativeSubtitleSource(&candidate) {
+			continue
+		}
+		if candidate.Status == detail.TextTrackFailed {
+			// The acquisition ran and stored the text, but the row is not a
+			// subtitle source. Naming it separates "never transcribed" from
+			// "transcribed with nothing usable" (ticket 06).
+			notReady = append(notReady, candidate.LanguageCode)
+			continue
+		}
+		if candidate.Status != detail.TextTrackReady {
 			continue
 		}
 		if !reliableProbeTrack(&candidate) {
@@ -326,7 +336,15 @@ func (p *assetSubtitleProber) probeClipSubtitle(ctx context.Context, clipID, lan
 		if usable(&candidate, sourceCues) {
 			return nil
 		}
-		if len(sourceCues) > 0 && detail.UsableSubtitleSource(&candidate, sourceCues) {
+		if len(sourceCues) == 0 {
+			// A READY row with zero cues cannot feed burned captions at any
+			// window. Before this branch the track matched neither `unusable`
+			// nor `outOfWindow`, so the operator got the generic "no READY
+			// timed subtitles" and no cause (rvXDnJoCgn4, 2026-12-13).
+			noCues = append(noCues, candidate.LanguageCode)
+			continue
+		}
+		if detail.UsableSubtitleSource(&candidate, sourceCues) {
 			// The track and its text are valid: only the declared window has no
 			// cue. The render trims cues to exactly that window, so this is the
 			// same late failure with a deterministic cause available now.
@@ -344,6 +362,12 @@ func (p *assetSubtitleProber) probeClipSubtitle(ctx context.Context, clipID, lan
 	}
 	if len(unusable) > 0 {
 		return fmt.Errorf("clip %q/%q: SOURCE_SUBTITLES_UNUSABLE: track(s) %s are READY and timed but carry prompt/brief text, not speech; regenerate the transcript before rendering", clipID, language, strings.Join(unusable, ", "))
+	}
+	if len(noCues) > 0 {
+		return fmt.Errorf("clip %q/%q: SOURCE_SUBTITLES_NO_CUES: track(s) %s are READY with zero cues; re-transcribe the source or move the clip window", clipID, language, strings.Join(noCues, ", "))
+	}
+	if len(notReady) > 0 {
+		return fmt.Errorf("clip %q/%q: SOURCE_SUBTITLES_NOT_READY: track(s) %s are FAILED and cannot feed burned captions; re-transcribe the source", clipID, language, strings.Join(notReady, ", "))
 	}
 	if len(unreliable) > 0 {
 		return fmt.Errorf("clip %q/%q: no READY timed %q subtitles; unreliable source track(s): %s", clipID, language, language, strings.Join(unreliable, ", "))

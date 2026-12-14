@@ -126,6 +126,31 @@ func ResolveWordBudget(targetWords, requestedMinWords, maxWords int, tolerancePe
 	}
 }
 
+// BoundedLengthDeficitPercent and BoundedLengthDeficitWords define the ONE
+// tolerated shortfall of a declared narration minimum: ten percent, never less
+// than three words. Above it the deficit is editorial; below it, the scene is
+// complete and a rerun would ask the model for a coin flip. This rule lives in
+// the kernel so the segment gate and the scene gate cannot diverge.
+const (
+	BoundedLengthDeficitPercent = 10
+	BoundedLengthDeficitWords   = 3
+)
+
+// LengthDeficitWithinTolerance reports whether actual misses requestedMin by no
+// more than the bounded shortfall. Empty text is never tolerated: a missing
+// scene is not a rounding error.
+func LengthDeficitWithinTolerance(requestedMin, actual int) bool {
+	if requestedMin <= 0 || actual <= 0 || actual >= requestedMin {
+		return false
+	}
+	deficit := requestedMin - actual
+	limit := int(math.Ceil(float64(requestedMin) * BoundedLengthDeficitPercent / 100))
+	if limit < BoundedLengthDeficitWords {
+		limit = BoundedLengthDeficitWords
+	}
+	return deficit <= limit
+}
+
 // NarrationWordFloor returns the minimum word count a scene's narration must
 // have, given its segment contract. Zero means "no floor": the segment is a
 // fixed-media cutaway or an authored intro whose copy is intentionally short.

@@ -29,7 +29,6 @@ import (
 	"fmt"
 	"os"
 	"regexp"
-	"strings"
 	"time"
 )
 
@@ -307,10 +306,7 @@ func execRetentionWithRetry(ctx context.Context, db *sql.DB, query string, args 
 }
 
 func isRetentionBusy(err error) bool {
-	msg := strings.ToLower(err.Error())
-	return strings.Contains(msg, "database is locked") ||
-		strings.Contains(msg, "database table is locked") ||
-		strings.Contains(msg, "sqlite_busy")
+	return IsBusy(err)
 }
 
 // checkpointWAL truncates the WAL and reports whether SQLite refused

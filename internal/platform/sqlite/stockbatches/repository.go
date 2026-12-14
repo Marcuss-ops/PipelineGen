@@ -14,6 +14,9 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockpipeline"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite"
+	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 )
 
 // Repository is the SQLite-backed stock batch state store.
@@ -281,7 +284,29 @@ func (r *Repository) MarkArtifactPublished(ctx context.Context, id, driveFileID,
 		SET status = 'PUBLISHED', drive_file_id = ?, drive_folder_id = ?, drive_link = ?,
 		    updated_at = datetime('now'), last_error = ''
 		WHERE id = ? AND status IN ('EXTRACTED', 'PUBLISHED')`
-	return checkAffected(r.db.ExecContext(ctx, q, driveFileID, driveFolderID, driveLink, id))
+	// The render and the Drive upload already succeeded: a lost WAL race must
+	// not discard that work. The UPDATE is idempotent and guarded by status, so
+	// a retry cannot duplicate the row (ticket stock-db-locked-20261213).
+	var res sql.Result
+	err := sqlite.RetryOnBusy(ctx, 3,
+		[]time.Duration{100 * time.Millisecond, 300 * time.Millisecond, 900 * time.Millisecond},
+		func() error {
+			var execErr error
+			res, execErr = r.db.ExecContext(ctx, q, driveFileID, driveFolderID, driveLink, id)
+			return execErr
+		},
+		func(attempt int, err error) {
+			observability.StockArtifactPublishBusyRetriesTotal.Inc()
+		})
+	if err != nil {
+		if sqlite.IsBusy(err) {
+			// Still busy after three tries: defer the whole job instead of
+			// closing it, so the next attempt resumes with the upload intact.
+			return &retry.TransientInfrastructureError{Err: fmt.Errorf("stockbatches: mark artifact %s published: %w", id, err)}
+		}
+		return err
+	}
+	return checkAffected(res, nil)
 }
 
 // MarkArtifactVerified transitions an artifact from PUBLISHED to VERIFIED.

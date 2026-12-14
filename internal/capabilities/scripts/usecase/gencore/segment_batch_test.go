@@ -10,6 +10,7 @@ import (
 
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 )
 
 // batchScriptedGenerator records every provider call (prompt + assignment)
@@ -159,5 +160,50 @@ func TestEngineGenerate_BatchMismatchStopsAtRepairLimit(t *testing.T) {
 	calls := gen.callCount()
 	if calls != 11 {
 		t.Fatalf("provider calls = %d, want 11 (10 batches + 1 bounded repair, then stop)", calls)
+	}
+}
+
+// batchFailingGenerator fails the first call for a chosen topic with a typed
+// error, then answers normally. It records the num_predict of each call so the
+// test can prove the retry asked for a larger budget.
+type batchFailingGenerator struct {
+	mu          sync.Mutex
+	topics      []string
+	numPredicts []any
+	failures    int
+}
+
+func (g *batchFailingGenerator) GenerateScript(_ context.Context, req scriptports.TextGenerationRequest) (*scriptports.GenerationResult, error) {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	var limit any
+	if req.Options != nil {
+		limit = req.Options["num_predict"]
+	}
+	g.numPredicts = append(g.numPredicts, limit)
+	if strings.Contains(req.Prompt+req.SegmentAssignment, "Topic: s01") && g.failures > 0 {
+		g.failures--
+		return nil, &retry.TransientInfrastructureError{Err: fmt.Errorf("ollama returned an empty response")}
+	}
+	return &scriptports.GenerationResult{Script: textOfNWords(12) + "\n\n" + textOfNWords(12), Model: "test-model"}, nil
+}
+
+// TestEngineGenerate_RetriesBatchAfterEmptyResponse is the ticket 04
+// regression: an empty provider answer must consume a bounded retry with a
+// larger num_predict instead of failing the run with "no segments generated".
+func TestEngineGenerate_RetriesBatchAfterEmptyResponse(t *testing.T) {
+	gen := &batchFailingGenerator{failures: 1}
+	engine := &Engine{ollamaGen: gen, log: nil}
+	engine.ConfigureSegmentValidation(15, 10, 1)
+
+	result, err := engine.Generate(context.Background(), batchValidationPlan())
+	if err != nil {
+		t.Fatalf("Generate returned error after a transient empty response: %v", err)
+	}
+	if got := len(splitGeneratedBatchParagraphs(result.Output.Text)); got != 20 {
+		t.Fatalf("script paragraphs = %d, want 20", got)
+	}
+	if len(gen.numPredicts) < 2 {
+		t.Fatalf("provider calls = %d, want a retry", len(gen.numPredicts))
 	}
 }

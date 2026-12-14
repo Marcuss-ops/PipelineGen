@@ -129,6 +129,16 @@ func (s *BackfillService) tryAcquire(
 		srcType = detail.TextSourceProvided
 	}
 	provider := providerFromSourceType(acqResult.SourceType)
+	// READY means the track is usable as a subtitle source. A transcript
+	// without timed cues is not: it passes this save, then every subtitle
+	// preflight rejects the clip and the operator has to re-transcribe. Record
+	// the gap as FAILED instead of a false READY row (ticket 06, 2026-12-13:
+	// five READY tracks with zero cues on every rvXDnJoCgn4 clip).
+	status := detail.TextTrackReady
+	noTimedCues := opts.TextKind == detail.TextTrackTranscript && len(acqResult.Cues) == 0
+	if noTimedCues {
+		status = detail.TextTrackFailed
+	}
 	track := detail.TextTrack{
 		AssetID:            assetItem.ID,
 		LanguageCode:       lang,
@@ -141,10 +151,18 @@ func (s *BackfillService) tryAcquire(
 		TextHash:           hash,
 		SourceVersion:      detail.SourceVersion(hash, lang, lang, provider, "", "", ""),
 		Confidence:         acqResult.Confidence,
-		Status:             detail.TextTrackReady,
+		Status:             status,
 	}
 	if err := s.repo.UpsertBatch(ctx, []detail.TextTrack{track}); err != nil {
 		return acqResult, fmt.Errorf("backfill: save acquired source track: %w", err)
+	}
+	if noTimedCues {
+		s.log.Warn("backfill: acquired transcript has no timed cues; saving it FAILED, not READY",
+			zap.String("asset_id", assetItem.ID),
+			zap.String("language", lang),
+			zap.String("source_type", string(acqResult.SourceType)),
+			zap.String("reason", "SOURCE_SUBTITLES_NO_CUES"),
+			zap.Int("text_chars", len(acqResult.PlainText)))
 	}
 	if len(acqResult.Cues) > 0 && s.cues != nil {
 		if err := s.cues.ReplaceTranscriptCues(ctx, assetItem.ID, map[string][]detail.TimedCue{lang: acqResult.Cues}); err != nil {

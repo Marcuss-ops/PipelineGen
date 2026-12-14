@@ -7,6 +7,7 @@ package script
 import (
 	"context"
 	"fmt"
+	"sort"
 	"strings"
 
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
@@ -377,6 +378,50 @@ func (h *HandlerGenerate) checkPreflightStock(ctx context.Context, refs []script
 	return out
 }
 
+// ambiguousReferenceProblem explains an over-specified binding: which
+// declaration to keep and which payload key to remove. The contract accepts one
+// identity per binding, so "more than one" alone leaves the caller guessing
+// (ticket 02, Sauce Walka session, 13 bindings rejected at once).
+func ambiguousReferenceProblem(ref scriptpkg.StockReference) string {
+	message := "riferimento ambiguo: il binding dichiara più sorgenti (" +
+		strings.Join(ref.Declared, ", ") + "), ma il piano ne accetta una sola"
+	if ref.Recommended == "" {
+		return message
+	}
+	var remove []string
+	seen := map[string]struct{}{}
+	for _, declaration := range ref.Declared {
+		if declaration == ref.Recommended {
+			continue
+		}
+		kind, _, _ := strings.Cut(declaration, ":")
+		key := stockBindingKey(kind)
+		if _, ok := seen[key]; ok {
+			continue
+		}
+		seen[key] = struct{}{}
+		remove = append(remove, key)
+	}
+	sort.Strings(remove)
+	return message + ". Tieni " + ref.Recommended + " e rimuovi " +
+		strings.Join(remove, "/") + ": una sola identità per binding"
+}
+
+// stockBindingKey maps a reference kind back to the payload key the caller
+// writes, so the error names the field and not only the value.
+func stockBindingKey(kind string) string {
+	switch kind {
+	case scriptpkg.StockReferenceKindAsset:
+		return "asset_id"
+	case scriptpkg.StockReferenceKindDriveFile:
+		return "drive_link"
+	case scriptpkg.StockReferenceKindFolder:
+		return "folder_id"
+	default:
+		return kind
+	}
+}
+
 // preflightStockCheck is the pure verdict for one stock source, split from the
 // HTTP handler so the rules can be unit-tested without a router or a database.
 func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg.StockReference, folders map[string]string) stockPreflightCheck {
@@ -393,7 +438,7 @@ func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg
 		check.Problems = append(check.Problems, "nessuna sorgente stock: serve esattamente uno tra asset_id, drive_link e folder_id")
 		return check
 	case scriptpkg.StockReferenceKindAmbiguous:
-		check.Problems = append(check.Problems, "riferimento ambiguo: il binding dichiara più sorgenti ("+strings.Join(ref.Declared, ", ")+") ma il piano ne accetta una sola")
+		check.Problems = append(check.Problems, ambiguousReferenceProblem(ref))
 		return check
 	case scriptpkg.StockReferenceKindInvalid:
 		check.Problems = append(check.Problems, "drive_link non è un URL Drive di file: "+ref.ID)

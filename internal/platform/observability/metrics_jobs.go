@@ -144,3 +144,12 @@ var (
 	// tests use observability.NewTranslationMetricsAdapter(prometheus.NewRegistry())
 	// for hermetic per-test counter assertions.
 )
+
+// Stock artifact publish contention (ticket stock-db-locked-20261213). A
+// non-zero value means writes to the stock artifact table lost the SQLite WAL
+// race and were retried; a value that stays zero for days says the lock
+// diagnosis was wrong.
+var StockArtifactPublishBusyRetriesTotal = promauto.NewCounter(prometheus.CounterOpts{
+	Name: "stock_artifact_publish_busy_retries_total",
+	Help: "Total MarkArtifactPublished retries caused by SQLITE_BUSY.",
+})

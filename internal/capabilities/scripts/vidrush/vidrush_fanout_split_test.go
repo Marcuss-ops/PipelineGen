@@ -261,7 +261,7 @@ func TestVidRushFanoutPlanExplicitImageQueriesAreExclusive(t *testing.T) {
 		MediaPlan: mediadomain.MediaPlanSpec{
 			Extraction: mediadomain.MediaExtractionPolicy{
 				EntityImages:              mediadomain.EntityImagePolicy{Enabled: true, Scope: "per_scene"},
-				MaxImageQueriesPerSegment: 1,
+				MaxImageQueriesPerSegment: 2,
 			},
 			ProviderPolicy: mediadomain.MediaProviderPolicy{InternetImages: mediadomain.MediaToggleEnabled},
 			Searches: []mediadomain.SegmentMediaSearch{

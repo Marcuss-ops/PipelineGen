@@ -20,6 +20,7 @@ import (
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
+	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 	"github.com/Marcuss-ops/PipelineGen/pkg/textutil"
 	"go.uber.org/zap"
 )
@@ -647,7 +648,11 @@ func (e *Engine) recoverSegmentFallback(plan *scriptpkg.ResolvedGenerationPlan, 
 // result from the first engine response.
 func assembleSegmentResult(plan *scriptpkg.ResolvedGenerationPlan, first *ports.GenerationResult, texts []string, settings segmentValidationSettings, softFloor *softFloorLedger) (*ports.GenerationResult, error) {
 	if first == nil {
-		return nil, fmt.Errorf("%w: no segments generated", scriptpkg.ErrSegmentValidationFailed)
+		// No engine response at all: nothing to validate and no scene to
+		// repair, so this is a transient generation gap, not a contract
+		// violation. The run retries instead of closing at attempt 1/3
+		// (ticket 04, 2026-12-13).
+		return nil, &retry.TransientInfrastructureError{Err: fmt.Errorf("%w: no segments generated", scriptpkg.ErrSegmentValidationFailed)}
 	}
 	if err := validateGeneratedSegmentsWithSoftFloor(plan, texts, settings, softFloor.tolerated()); err != nil {
 		return nil, err

@@ -13,10 +13,10 @@ import (
 // the middle of the script.
 func ticketStockScenes() []Scene {
 	return []Scene{
-		{ID: "clip-00"},
-		{ID: "contesto-01"},
-		{ID: "epilogo-riflessione-01"},
-		{ID: "epilogo-finale-02"},
+		{ID: "clip-00", Index: 0},
+		{ID: "contesto-01", Index: 1},
+		{ID: "epilogo-riflessione-01", Index: 2},
+		{ID: "epilogo-finale-02", Index: 3},
 	}
 }
 

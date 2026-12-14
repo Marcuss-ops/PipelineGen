@@ -9,6 +9,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 )
 
 // buildSceneAnalysisInputs locates each body scene verbatim in the transcript
@@ -533,6 +534,14 @@ func clipSceneValidationError(scene contract.Scene, req contract.GenerateRequest
 	}
 	lower := strings.ToLower(text)
 	short := text == "" || words < minimumWords
+	// A scene inside the canonical bounded shortfall is complete. The segment
+	// gate already accepted it (segment_validation_rules.go); without the same
+	// rule here a 118-word scene against a 120-word floor burned the run
+	// (ticket 03, 2026-12-13, three consecutive submits).
+	if short && budgeted && !req.ScriptParams.SourceTextVerbatim &&
+		scriptpkg.LengthDeficitWithinTolerance(minimumWords, words) {
+		short = false
+	}
 	tooLong := maxWords > 0 && words > maxWords
 	literalPlaceholder := lower == fmt.Sprintf("scene %d", index+1) || lower == "the"
 	contaminated := contaminatedClipNarration(text)
@@ -546,12 +555,23 @@ func clipSceneValidationError(scene contract.Scene, req contract.GenerateRequest
 	} else if len(missingFacts) > 0 {
 		code = "SCRIPT_SCENE_TEXT_MISSING_FACTS"
 	}
-	cause := fmt.Errorf("%s: scene=%d words=%d deviation_percent=%.1f target=%d requested_minimum=%d effective_minimum=%d explicit_maximum=%d missing_facts=%q placeholder=%t",
-		code, index, words, scriptpkg.WordDeviationPercent(words, target), target, requestedMin, minimumWords, maxWords, missingFacts, literalPlaceholder)
+	deficit := minimumWords - words
+	if deficit < 0 {
+		deficit = 0
+	}
+	cause := fmt.Errorf("%s: scene=%d words=%d deficit_words=%d target=%d requested_minimum=%d effective_minimum=%d explicit_maximum=%d missing_facts=%q placeholder=%t",
+		code, index, words, deficit, target, requestedMin, minimumWords, maxWords, missingFacts, literalPlaceholder)
 	if attempts != nil {
 		if repaired := attempts[scene.ID]; repaired > 0 {
 			cause = fmt.Errorf("%w repair_attempts=%d", cause, repaired)
 		}
+	}
+	// A length-only miss may succeed on a fresh generation, so it must schedule
+	// the retries the run declares instead of closing at attempt 1/3. Structural
+	// defects (facts, placeholder, contamination) are deterministic: they keep
+	// failing the run immediately.
+	if (short || tooLong) && !literalPlaceholder && !contaminated && len(missingFacts) == 0 {
+		return &retry.TransientInfrastructureError{Err: cause}
 	}
 	return cause
 }

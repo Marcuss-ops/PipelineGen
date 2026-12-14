@@ -11,6 +11,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 	"github.com/Marcuss-ops/PipelineGen/pkg/textutil"
 )
 
@@ -161,6 +162,17 @@ func (e *Engine) generateSegmentBatch(
 		})
 		result, err := generate(callCtx, batchReq)
 		if err != nil {
+			// A transient generation failure carries no text to validate, so
+			// the paragraph-count repair below cannot help: retry the same
+			// batch with a larger output budget instead of failing the run
+			// (ticket 04: an empty Ollama response closed job 9ef08763).
+			if attempt < attemptLimit && retry.IsTransient(err) {
+				if next := doubledNumPredict(batchReq.Options); next != nil {
+					batchReq.Options = next
+				}
+				batchReq.Temperature = segmentRepairTemperature(attempt)
+				continue
+			}
 			return segmentBatchOutput{start: start, err: fmt.Errorf("generate scene batch %d-%d: %w", start, end-1, err)}
 		}
 		paragraphs := splitGeneratedBatchParagraphs(result.Script)
@@ -197,4 +209,35 @@ func (e *Engine) generateSegmentBatch(
 		}
 	}
 	return segmentBatchOutput{start: start, err: fmt.Errorf("%w: scene batch %d-%d expected %d paragraphs, got %d", scriptpkg.ErrSegmentValidationFailed, start, end-1, end-start, lastParagraphCount)}
+}
+
+// doubledNumPredict returns the generation options with num_predict doubled, so
+// a retry after an empty response cannot spend the same budget in the hidden
+// reasoning channel twice. It returns nil when the caller declared no limit.
+func doubledNumPredict(options map[string]any) map[string]any {
+	if options == nil {
+		return nil
+	}
+	raw, ok := options["num_predict"]
+	if !ok {
+		return nil
+	}
+	limit := 0
+	switch value := raw.(type) {
+	case int:
+		limit = value
+	case int64:
+		limit = int(value)
+	case float64:
+		limit = int(value)
+	}
+	if limit <= 0 {
+		return nil
+	}
+	next := make(map[string]any, len(options))
+	for key, value := range options {
+		next[key] = value
+	}
+	next["num_predict"] = limit * 2
+	return next
 }

@@ -397,13 +397,13 @@ func (p *MediaResolverImageStage) searchAndCacheInternetImageQuery(ctx context.C
 		searchQuery := query
 		if personIdentityQuery {
 			searchEntity = catalogIdentity.CanonicalName
-			// Short first-name queries are ambiguous even when the catalog has
-			// resolved a canonical identity. Search with the complete identity
-			// and the generation topic so a story about Corrado Augias cannot
-			// retrieve an unrelated Natalia (for example Natalia Oreiro).
-			searchQuery = strings.TrimSpace(catalogIdentity.CanonicalName + " " + plan.Topic)
+			// Search using the resolved identity itself. Adding the entire video
+			// topic can bury the person's name in a long, low-recall query and
+			// turns an entity budget into repeated contextual searches. The full
+			// scene remains available to the semantic verifier after acquisition.
+			searchQuery = strings.TrimSpace(catalogIdentity.CanonicalName)
 			if searchQuery == "" {
-				searchQuery = catalogIdentity.CanonicalName
+				searchQuery = query
 			}
 		}
 		results, searchErr = p.searcher.SearchImages(callCtx, InternetImageSearchRequest{SegmentID: updated.SegmentID, Position: updated.Position, Query: searchQuery, Entity: searchEntity,
@@ -604,6 +604,7 @@ func (p *MediaResolverImageStage) planSegmentInternetImageDiscovery(
 		fanoutAlreadyOwnsInternetImageDiscovery(plan, updated),
 		func(query string) bool { return len(entityImageMatches(normalizeEntityMatch(query), "", *updated)) > 0 },
 	)
+	discovery.Queries = capInternetImageQueries(discovery.Queries, plan.MediaPlan.Extraction.MaxImageQueriesPerSegment)
 	if discovery.Mode == internetImageDiscoveryBypass {
 		updated.Cache.InternetImages = "BYPASSED"
 		return nil, internetImageSegmentBypassed

@@ -126,7 +126,24 @@ func (c *Client) GenerateDetailed(ctx context.Context, model, prompt string, opt
 
 	logger.Info("Ollama generate response received",
 		zap.Int("chars", len(result.Response)),
+		zap.Int64("eval_count", result.EvalCount),
+		zap.Bool("done", result.Done),
 	)
+
+	// An empty response is not a result: the caller has no text to validate.
+	// Typed retryable so the generation layer retries instead of failing the
+	// run (ticket 04: "no segments generated" closed job 9ef08763 at 1/3).
+	if strings.TrimSpace(result.Response) == "" {
+		logger.Warn("ollama returned an empty response",
+			zap.Int("prompt_chars", len(prompt)),
+			zap.Int("response_chars", 0),
+			zap.Bool("done", result.Done),
+			zap.Int64("eval_count", result.EvalCount),
+			zap.Int64("prompt_eval_count", result.PromptEvalCount),
+			zap.Int64("total_duration_ns", result.TotalDuration),
+		)
+		return GenerateResult{}, errEmptyGenerateResponse{evalCount: result.EvalCount}
+	}
 
 	return GenerateResult{
 		Content: result.Response,
@@ -304,3 +321,18 @@ func (c *Client) GenerateStreamWithOptions(ctx context.Context, model, prompt st
 
 	return textChan, errChan
 }
+
+// errEmptyGenerateResponse reports a successful HTTP exchange with no text.
+// It implements retry.RetryableError so retry.IsTransient recognizes it
+// without importing the retry package here: a model that spent its budget in
+// the hidden reasoning channel can answer on the next call.
+type errEmptyGenerateResponse struct {
+	evalCount int64
+}
+
+func (e errEmptyGenerateResponse) Error() string {
+	return fmt.Sprintf("ollama returned an empty response (eval_count=%d)", e.evalCount)
+}
+
+// IsRetryable marks the failure as worth another attempt.
+func (e errEmptyGenerateResponse) IsRetryable() bool { return true }

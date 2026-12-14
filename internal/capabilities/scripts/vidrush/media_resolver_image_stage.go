@@ -288,6 +288,18 @@ func planInternetImageDiscoveryWithContext(contextual, entity, manual []string, 
 	return internetImageDiscoveryPlan{Mode: internetImageDiscoverySearch, Queries: queries}
 }
 
+// capInternetImageQueries applies the payload's per-segment provider-call
+// budget after all query lanes are merged. Identity queries are already first
+// in entity mode, so a cap preserves the portrait requests before contextual
+// searches and prevents each entity's synonym expansions from multiplying the
+// provider fan-out.
+func capInternetImageQueries(queries []string, maxQueries int) []string {
+	if maxQueries <= 0 || len(queries) <= maxQueries {
+		return queries
+	}
+	return append([]string(nil), queries[:maxQueries]...)
+}
+
 // discoveryCovers reports whether the warm fan-out already holds a candidate
 // for every query that matters. Contextual mode trusts the segment hit; entity
 // mode must see every requested identity covered, or the segment searches.

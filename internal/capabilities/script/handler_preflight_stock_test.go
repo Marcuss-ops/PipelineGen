@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/gin-gonic/gin"
 )
 
@@ -393,5 +394,24 @@ func TestScriptPreflightStockWithoutRegistryIsUnverified(t *testing.T) {
 		if !strings.Contains(body, want) {
 			t.Fatalf("body missing %q: %s", want, body)
 		}
+	}
+}
+
+// Ticket 02: the ambiguous-binding problem names both declarations AND the key
+// to remove. Before this, it said only "il piano ne accetta una sola".
+func TestAmbiguousStockBindingNamesTheRemedy(t *testing.T) {
+	ref := scriptpkg.StockReference{
+		Kind:        scriptpkg.StockReferenceKindAmbiguous,
+		Declared:    []string{"asset:abc123", "folder:xyz789"},
+		Recommended: "asset:abc123",
+	}
+	problem := ambiguousReferenceProblem(ref)
+	for _, want := range []string{"asset:abc123", "folder:xyz789", "folder_id", "una sola identità"} {
+		if !strings.Contains(problem, want) {
+			t.Fatalf("problem %q does not name %q", problem, want)
+		}
+	}
+	if strings.Contains(problem, "asset_id") {
+		t.Fatalf("problem %q asks to remove the recommended asset_id", problem)
 	}
 }

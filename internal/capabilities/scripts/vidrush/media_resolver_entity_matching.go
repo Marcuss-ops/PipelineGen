@@ -116,21 +116,34 @@ func (idx sceneIdentityIndex) sceneFor(segment scriptpkg.VidRushSegmentResult) i
 
 func scenePrimaryEntityQueries(_ scriptpkg.SpecSceneOutput, _ sceneIdentityIndex, segment scriptpkg.VidRushSegmentResult) []string {
 	queries := make([]string, 0, len(segment.Insights.Entities))
-	seen := make(map[string]struct{}, cap(queries))
+	seenQueries := make(map[string]struct{}, cap(queries))
+	seenIdentities := make(map[string]struct{}, cap(queries))
 	for _, entity := range segment.Insights.Entities {
 		if !isPersonOrgOrPlace(entity.Type) {
 			continue
 		}
-		for _, intent := range entity.SearchIntents {
-			if strings.TrimSpace(intent) == "" {
+		identityID := strings.TrimSpace(entity.CanonicalID)
+		if identityID != "" {
+			if _, exists := seenIdentities[identityID]; exists {
 				continue
 			}
-			if _, exists := seen[intent]; exists {
-				continue
-			}
-			seen[intent] = struct{}{}
-			queries = append(queries, intent)
 		}
+		query := strings.TrimSpace(entity.Value)
+		if len(entity.SearchIntents) > 0 && strings.TrimSpace(entity.SearchIntents[0]) != "" {
+			query = strings.TrimSpace(entity.SearchIntents[0])
+		}
+		key := strings.ToLower(query)
+		if key == "" {
+			continue
+		}
+		if _, exists := seenQueries[key]; exists {
+			continue
+		}
+		seenQueries[key] = struct{}{}
+		if identityID != "" {
+			seenIdentities[identityID] = struct{}{}
+		}
+		queries = append(queries, query)
 	}
 	return queries
 }

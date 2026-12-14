@@ -60,6 +60,11 @@ type StockReference struct {
 	// Declared lists the raw "kind:id" declarations the binding carried. It is
 	// what lets a report name an ambiguous binding without inventing an ID.
 	Declared []string
+	// Recommended is the declaration to keep when the binding is ambiguous:
+	// the content address when the binding has one, because an index asset is
+	// already resolvable, then the Drive file, then the pool folder. A report
+	// uses it to say which key to remove instead of only that two exist.
+	Recommended string
 	// PoolSlot marks a placement the stock pool fills: the Producer names the
 	// folder and the Master picks and certifies the file.
 	PoolSlot bool
@@ -138,5 +143,20 @@ func (r *StockReference) settle() {
 		r.Kind, r.ID = kind, id
 	default:
 		r.Kind = StockReferenceKindAmbiguous
+		r.Recommended = recommendDeclaration(r.Declared)
 	}
+}
+
+// recommendDeclaration picks the declaration to keep: asset first (an index
+// asset is already resolvable by the handoff), then the Drive file, then the
+// pool folder. It returns "" when no ranked declaration is present.
+func recommendDeclaration(declared []string) string {
+	for _, kind := range []string{StockReferenceKindAsset, StockReferenceKindDriveFile, StockReferenceKindFolder} {
+		for _, declaration := range declared {
+			if strings.HasPrefix(declaration, kind+":") {
+				return declaration
+			}
+		}
+	}
+	return ""
 }

@@ -511,6 +511,14 @@ func (r *OperatorInventoryReader) get(ctx context.Context, assetID string) (*ope
 		return nil, fmt.Errorf("operatorinventory.get drive_file_id: %w", err)
 	}
 
+	hasTimedCues := false
+	for i := range textTracks {
+		textTracks[i].HasTimedCues = len(textTracks[i].Cues) > 0
+		if textTracks[i].HasTimedCues && textTracks[i].TextKind == "transcript" && textTracks[i].Status == "READY" {
+			hasTimedCues = true
+		}
+	}
+
 	return &operator.AssetInspection{
 		AssetInventoryItem: *item,
 		Metadata:           metadata,
@@ -520,6 +528,7 @@ func (r *OperatorInventoryReader) get(ctx context.Context, assetID string) (*ope
 		OutboxEvents:       outboxEvents,
 		TextTracks:         textTracks,
 		Vectors:            vectors,
+		HasTimedCues:       hasTimedCues,
 	}, nil
 }
 

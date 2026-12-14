@@ -43,24 +43,52 @@ func stockBodyIndexes(scenes []contract.Scene) []int {
 // while the epilogues sit at body ordinals 44-49; the old index-only matcher
 // silently bound all six clips to the middle of the script and left the
 // epilogue with no stock at all (ticket 02).
-func resolveStockBindingTarget(scenes []contract.Scene, body []int, input scriptpkg.StockBindingInput) (int, error) {
+func resolveStockBindingTarget(scenes []contract.Scene, body []int, segments []scriptpkg.ScriptSegment, input scriptpkg.StockBindingInput) (int, error) {
 	identity := stockBindingIdentity(input)
 	if identity != "" {
-		for position, index := range body {
+		for _, index := range body {
 			if scenes[index].ID != identity {
 				continue
 			}
-			if input.IndexSet && input.Index != position {
-				return -1, fmt.Errorf("stock binding %s: index %d does not match the scene position %d", identity, input.Index, position)
+			// The declared index is the position in script_params.segments.
+			// Comparing it to the body ordinal measured a second space and
+			// rejected every payload whose clip + comment segments fuse into
+			// one scene (ticket 01, 2026-12-13).
+			position := segmentPositionForScene(segments, scenes[index])
+			if input.IndexSet && position >= 0 && input.Index != position {
+				return -1, fmt.Errorf("stock binding %s: index %d does not match the segment position %d (index is the position in script_params.segments)", identity, input.Index, position)
 			}
 			return index, nil
 		}
 		return -1, fmt.Errorf("stock binding %s: no non-fixed scene carries that id", identity)
 	}
-	if input.Index < 0 || input.Index >= len(body) {
-		return -1, fmt.Errorf("stock binding index %d is outside the %d body scenes", input.Index, len(body))
+	if len(segments) == 0 {
+		// Fixtures without script_params keep the historical body-ordinal
+		// meaning; a real payload always carries the segments.
+		if input.Index < 0 || input.Index >= len(body) {
+			return -1, fmt.Errorf("stock binding index %d is outside the %d body scenes", input.Index, len(body))
+		}
+		return body[input.Index], nil
 	}
-	return body[input.Index], nil
+	if input.Index < 0 || input.Index >= len(segments) {
+		return -1, fmt.Errorf("stock binding index %d is outside the %d segments", input.Index, len(segments))
+	}
+	if segments[input.Index].NoVoiceover {
+		return -1, fmt.Errorf("stock binding index %d points at the fixed cutaway segment %q, which owns no body scene", input.Index, segments[input.Index].ID)
+	}
+	for _, index := range body {
+		if segmentPositionForScene(segments, scenes[index]) == input.Index {
+			return index, nil
+		}
+	}
+	// A scene built without a segment index cannot be found by position; fall
+	// back to the body ordinal only when the scene has no index at all.
+	for position, index := range body {
+		if scenes[index].Index < 0 && position == input.Index {
+			return index, nil
+		}
+	}
+	return -1, fmt.Errorf("stock binding index %d matches no scene at that segment position", input.Index)
 }
 
 // StockBindingProjectionActive reports whether the request carries a stock
@@ -86,7 +114,7 @@ func ApplyDurableStockBindings(req contract.GenerateRequest, scenes []contract.S
 	body := stockBodyIndexes(scenes)
 	bound := make(map[int]int, len(req.StockBindings))
 	for i, input := range req.StockBindings {
-		target, err := resolveStockBindingTarget(scenes, body, input)
+		target, err := resolveStockBindingTarget(scenes, body, req.ScriptParams.Segments, input)
 		if err != nil {
 			return err
 		}
@@ -125,7 +153,7 @@ func ValidateStockBindingsApplied(req contract.GenerateRequest, scenes []contrac
 	body := stockBodyIndexes(scenes)
 	seen := make(map[int]int, len(req.StockBindings))
 	for i, input := range req.StockBindings {
-		target, err := resolveStockBindingTarget(scenes, body, input)
+		target, err := resolveStockBindingTarget(scenes, body, req.ScriptParams.Segments, input)
 		if err != nil {
 			return err
 		}
@@ -185,16 +213,25 @@ func ApplyDurableStockBindingToScene(req contract.GenerateRequest, scene *contra
 	if scene == nil || scene.ExecutionMode.IsFixedMedia() || !StockBindingProjectionActive(req) {
 		return nil
 	}
+	// The declared index is a segment position. A scene that names a segment
+	// resolves by ID first, because the fixed-section injection renumbers
+	// Scene.Index; bodyOrdinal is the fallback for a request without segments.
+	position := bodyOrdinal
+	if len(req.ScriptParams.Segments) > 0 {
+		if fromSegments := segmentPositionForScene(req.ScriptParams.Segments, *scene); fromSegments >= 0 {
+			position = fromSegments
+		}
+	}
 	for _, input := range req.StockBindings {
 		identity := stockBindingIdentity(input)
 		if identity != "" {
 			if identity != strings.TrimSpace(scene.ID) {
 				continue
 			}
-			if input.IndexSet && input.Index != bodyOrdinal {
-				return fmt.Errorf("stock binding %s: index %d does not match the scene position %d", identity, input.Index, bodyOrdinal)
+			if input.IndexSet && input.Index != position {
+				return fmt.Errorf("stock binding %s: index %d does not match the segment position %d (index is the position in script_params.segments)", identity, input.Index, position)
 			}
-		} else if input.Index != bodyOrdinal {
+		} else if input.Index != position {
 			continue
 		}
 		scene.Stock = stockBindingFromInput(input)
@@ -213,6 +250,23 @@ func ApplyDurableStockBindingToScene(req contract.GenerateRequest, scene *contra
 		return nil
 	}
 	return nil
+}
+
+// segmentPositionForScene resolves the position in script_params.segments that
+// a scene was born from: the segment ID first (stable across renumbering),
+// then the scene index when it still points inside the segment list.
+func segmentPositionForScene(segments []scriptpkg.ScriptSegment, scene contract.Scene) int {
+	if id := strings.TrimSpace(scene.ID); id != "" {
+		for i := range segments {
+			if strings.TrimSpace(segments[i].ID) == id {
+				return i
+			}
+		}
+	}
+	if scene.Index >= 0 && (len(segments) == 0 || scene.Index < len(segments)) {
+		return scene.Index
+	}
+	return -1
 }
 
 // StreamingBodyOrdinal derives a streamed scene's zero-based position among

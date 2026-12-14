@@ -1,6 +1,10 @@
 package script
 
 import (
+	"encoding/json"
+	"os"
+	"slices"
+	"sort"
 	"strings"
 	"testing"
 )
@@ -54,5 +58,81 @@ func TestValidateVideoClipEffectsFilmSet(t *testing.T) {
 				t.Fatalf("error %q does not name %q", err, tc.want)
 			}
 		})
+	}
+}
+
+// TestClipEffectSpecsMatchRendererClipRequired pins the Script table to the
+// RenderingGen catalog: a type the script accepts but the renderer refuses (or
+// the reverse) is a payload that passes preflight and fails after TTS. The JSON
+// is the renderer's clipRequired list, checked in and regenerated from
+// RenderingGen's semantic_effect_catalog.go.
+func TestClipEffectSpecsMatchRendererClipRequired(t *testing.T) {
+	raw, err := os.ReadFile("../../../docs/operations/effect-required-params.json")
+	if err != nil {
+		t.Fatalf("read renderer snapshot: %v", err)
+	}
+	var renderer map[string][]string
+	if err := json.Unmarshal(raw, &renderer); err != nil {
+		t.Fatalf("decode renderer snapshot: %v", err)
+	}
+	if len(renderer) != len(clipEffectSpecs) {
+		t.Fatalf("type count differs: renderer=%d script=%d", len(renderer), len(clipEffectSpecs))
+	}
+	for name, spec := range clipEffectSpecs {
+		want, ok := renderer[name]
+		if !ok {
+			t.Fatalf("type %q is in Script but not in the renderer snapshot", name)
+		}
+		got := append([]string(nil), spec.required...)
+		sort.Strings(got)
+		sorted := append([]string(nil), want...)
+		sort.Strings(sorted)
+		if !slices.Equal(got, sorted) {
+			t.Errorf("type %q: script requires %v, renderer requires %v", name, got, sorted)
+		}
+		if len(spec.requiredAny) > 0 {
+			t.Errorf("type %q still uses requiringAny; the renderer requires every field", name)
+		}
+	}
+}
+
+// TestVignetteWithoutRadiusIsRejected is the regression from the Sauce Walka
+// session: `{"type":"vignette","amount":0.3}` passed preflight and failed in
+// RENDERING_VIDEO with "clip effect vignette requires radius".
+func TestVignetteWithoutRadiusIsRejected(t *testing.T) {
+	cases := []struct {
+		effect VideoClipEffectSpec
+		want   string
+	}{
+		{VideoClipEffectSpec{Type: "vignette", Amount: 0.3}, "radius"},
+		{VideoClipEffectSpec{Type: "vignette", Amount: 0.3, Radius: 0.8}, "softness"},
+		{VideoClipEffectSpec{Type: "halftone", Size: 8, Amount: 0.5}, "angle"},
+		{VideoClipEffectSpec{Type: "bloom", Radius: 20}, "intensity"},
+		{VideoClipEffectSpec{Type: "glow", Intensity: 1}, "radius"},
+		{VideoClipEffectSpec{Type: "lens_distortion", Scale: 1.2}, "curvature"},
+	}
+	for _, tc := range cases {
+		err := ValidateVideoClipEffects([]VideoClipEffectSpec{tc.effect}, nil)
+		if err == nil {
+			t.Fatalf("%+v should be rejected", tc.effect)
+		}
+		if !strings.Contains(err.Error(), tc.want) {
+			t.Fatalf("error %q does not name %q", err, tc.want)
+		}
+	}
+	// The full set is accepted, and the message lists every required field.
+	ok := []VideoClipEffectSpec{
+		{Type: "vignette", Amount: 0.3, Radius: 0.8, Softness: 0.55},
+		{Type: "halftone", Size: 8, Angle: 45, Amount: 0.5},
+		{Type: "bloom", Radius: 20, Intensity: 1},
+		{Type: "glow", Radius: 20, Intensity: 1},
+		{Type: "lens_distortion", Curvature: 0.2},
+	}
+	if err := ValidateVideoClipEffects(ok, nil); err != nil {
+		t.Fatalf("complete effects rejected: %v", err)
+	}
+	err := ValidateVideoClipEffects([]VideoClipEffectSpec{{Type: "vignette", Amount: 0.3}}, nil)
+	if err == nil || !strings.Contains(err.Error(), "amount, radius, softness") {
+		t.Fatalf("message does not list every required field: %v", err)
 	}
 }

@@ -143,3 +143,43 @@ func TestAssetSubtitleProberAllowsUntranscribedClip(t *testing.T) {
 		t.Fatalf("a clip with no stored transcript must stay transcribable, got: %v", err)
 	}
 }
+
+// Ticket 06: a READY track with zero cues can never feed burned captions, and
+// the rejection must name that gap. Before this the operator got the generic
+// "no READY timed subtitles" and no cause (rvXDnJoCgn4, 2026-12-13).
+func TestAssetSubtitleProberRejectsReadyTrackWithZeroCues(t *testing.T) {
+	track := detail.TextTrack{
+		AssetID: "yt_rvXDnJoCgn4_247_257_v1", LanguageCode: "en", SourceLanguageCode: "en",
+		TextKind: detail.TextTrackTranscript, Status: detail.TextTrackReady,
+		IsCurrent: true, IsOriginal: true,
+		TextContent: "a man walks into the room",
+	}
+	prober := &assetSubtitleProber{tracks: &fakeSubtitleTracks{
+		ready: map[string]*detail.TextTrack{"yt_rvXDnJoCgn4_247_257_v1|en": &track},
+		cues:  map[string][]detail.TimedCue{"yt_rvXDnJoCgn4_247_257_v1|en": nil},
+		all:   map[string][]detail.TextTrack{"yt_rvXDnJoCgn4_247_257_v1": {track}},
+	}}
+	err := prober.ProbeClipSubtitle(context.Background(), "yt_rvXDnJoCgn4_247_257_v1", "en")
+	if err == nil || !strings.Contains(err.Error(), "SOURCE_SUBTITLES_NO_CUES") {
+		t.Fatalf("error = %v, want SOURCE_SUBTITLES_NO_CUES", err)
+	}
+}
+
+// A track the acquisition stored FAILED must be named too, so "never
+// transcribed" and "transcribed with nothing usable" stay distinguishable.
+func TestAssetSubtitleProberNamesFailedTranscriptTrack(t *testing.T) {
+	track := detail.TextTrack{
+		AssetID: "clip-1", LanguageCode: "en", SourceLanguageCode: "en",
+		TextKind: detail.TextTrackTranscript, Status: detail.TextTrackFailed,
+		IsCurrent: true, IsOriginal: true,
+	}
+	prober := &assetSubtitleProber{tracks: &fakeSubtitleTracks{
+		ready: map[string]*detail.TextTrack{},
+		cues:  map[string][]detail.TimedCue{},
+		all:   map[string][]detail.TextTrack{"clip-1": {track}},
+	}}
+	err := prober.ProbeClipSubtitle(context.Background(), "clip-1", "en")
+	if err == nil || !strings.Contains(err.Error(), "SOURCE_SUBTITLES_NOT_READY") {
+		t.Fatalf("error = %v, want SOURCE_SUBTITLES_NOT_READY", err)
+	}
+}

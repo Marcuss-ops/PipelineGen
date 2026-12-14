@@ -3,6 +3,7 @@ package vidrush
 import (
 	"context"
 	"fmt"
+	"strings"
 	"sync"
 	"testing"
 
@@ -189,6 +190,60 @@ func TestInternetImagesProcessorKeepsManualSearchWithEntityExpansion(t *testing.
 	}
 	if !manual {
 		t.Fatalf("provider queries = %q, want the manual image query kept", queries)
+	}
+}
+
+func TestInternetImagesEntitySearchRespectsPerSegmentQueryBudget(t *testing.T) {
+	searcher := &recordingInternetImageSearcher{}
+	processor := NewMediaResolverImageStageWithCatalog(searcher, nil, nil)
+	plan := &scriptpkg.ResolvedGenerationPlan{
+		Topic:        "King Von and Chicago drill",
+		ForceRefresh: true,
+		MediaPlan: media.MediaPlanSpec{
+			ProviderPolicy: media.MediaProviderPolicy{InternetImages: media.MediaToggleEnabled},
+			Extraction: media.MediaExtractionPolicy{
+				Enabled: true, Include: []string{media.ExtractionIncludeEntities},
+				ImageSearchMode:           media.ImageSearchModeAutomatic,
+				MaxImageQueriesPerSegment: 2,
+				EntityImages:              media.EntityImagePolicy{Enabled: true, Scope: "per_scene"},
+			},
+		},
+	}
+	input := ProcessInput{VidRushSegments: []scriptpkg.VidRushSegmentResult{{
+		SegmentID: "scene-king-von", SceneID: "scene-king-von", TextHash: "king-von-query-budget",
+		Text: "King Von emerged from Chicago's drill scene.",
+		Insights: scriptpkg.SegmentInsights{
+			Entities: []scriptpkg.ExtractedEntity{{
+				Value: "King Von", Type: "PERSON", CanonicalID: "person:king-von",
+				SearchIntents: []string{"King Von", "King Von Chicago", "King Von drill"},
+			}},
+			ImageQueries: []string{"Chicago", "drill music", "album artwork"},
+		},
+	}}}
+	result, err := processor.Process(context.Background(), plan, input)
+	if err != nil {
+		t.Fatalf("process failed: %v", err)
+	}
+	queries := searcher.recorded()
+	if len(queries) != 2 {
+		t.Fatalf("provider queries = %#v, want the configured limit of 2", queries)
+	}
+	hasIdentity := false
+	for _, query := range queries {
+		if query == "King Von" {
+			hasIdentity = true
+		}
+	}
+	if !hasIdentity {
+		t.Fatalf("identity query missing after budget cap: %#v", queries)
+	}
+	for _, query := range queries {
+		if strings.Contains(query, plan.Topic) {
+			t.Fatalf("person provider query expanded with full topic %q: %#v", plan.Topic, queries)
+		}
+	}
+	if got := result.VidRushSegments[0].Cache.InternetImagesProviderSearches; got != 2 {
+		t.Fatalf("provider search count = %d, want 2", got)
 	}
 }
 

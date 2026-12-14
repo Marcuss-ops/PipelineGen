@@ -404,6 +404,24 @@ func TestEntityImage_SceneQueriesIncludeEntitiesMissingFromPartialAnnotations(t 
 	}
 }
 
+func TestEntityImage_SceneQueriesUseOnePrimaryIntentPerCanonicalIdentity(t *testing.T) {
+	segment := scriptpkg.VidRushSegmentResult{Insights: scriptpkg.SegmentInsights{Entities: []scriptpkg.ExtractedEntity{
+		{Value: "King Von", Type: "PERSON", CanonicalID: "person:king-von", SearchIntents: []string{"King Von", "King Von Chicago", "King Von Crazy Story"}},
+		{Value: "Von", Type: "PERSON", CanonicalID: "person:king-von", SearchIntents: []string{"King Von", "King Von Chicago"}},
+		{Value: "Lil Durk", Type: "PERSON", CanonicalID: "person:lil-durk", SearchIntents: []string{"Lil Durk", "Lil Durk Chicago"}},
+	}}}
+	got := scenePrimaryEntityQueries(scriptpkg.SpecSceneOutput{}, sceneIdentityIndex{}, segment)
+	want := []string{"King Von", "Lil Durk"}
+	if len(got) != len(want) {
+		t.Fatalf("primary entity queries = %#v, want %#v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("primary entity queries = %#v, want %#v", got, want)
+		}
+	}
+}
+
 // TestEntityImage_ProjectionBindsOnlyIdentityScopedCandidate certifies the
 // end-to-end binding projection: the matching identity candidate resolves,
 // and a later scene reuses the verified identity portrait instead of binding

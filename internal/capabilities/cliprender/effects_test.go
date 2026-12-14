@@ -20,7 +20,8 @@ func TestValidateClipEffectsRejectsInvisibleEffect(t *testing.T) {
 		{"scanlines without wavelength", ClipEffectSpec{Type: "scanlines", Amount: 0.1}, "wavelength"},
 		{"chromatic_aberration without amount", ClipEffectSpec{Type: "chromatic_aberration"}, "amount"},
 		{"halftone without size", ClipEffectSpec{Type: "halftone", Amount: 0.7}, "size"},
-		{"halftone without amount", ClipEffectSpec{Type: "halftone", Size: 8}, "amount"},
+		{"halftone without angle", ClipEffectSpec{Type: "halftone", Size: 8, Amount: 0.7}, "angle"},
+		{"halftone without amount", ClipEffectSpec{Type: "halftone", Size: 8, Angle: 45}, "amount"},
 		{"mosaic without block_size", ClipEffectSpec{Type: "mosaic"}, "block_size"},
 		{"vignette without amount", ClipEffectSpec{Type: "vignette", Radius: 0.5}, "amount"},
 		{"gaussian_blur without radius", ClipEffectSpec{Type: "gaussian_blur"}, "radius"},
@@ -28,9 +29,11 @@ func TestValidateClipEffectsRejectsInvisibleEffect(t *testing.T) {
 		{"noise without size", ClipEffectSpec{Type: "noise", Amount: 0.1}, "size"},
 		{"sharpen without amount", ClipEffectSpec{Type: "sharpen"}, "amount"},
 		{"banded_grain without intensity", ClipEffectSpec{Type: "banded_grain"}, "intensity"},
-		{"glow without radius and intensity", ClipEffectSpec{Type: "glow"}, "radius/intensity"},
-		{"bloom without radius and intensity", ClipEffectSpec{Type: "bloom", Threshold: 0.6}, "radius/intensity"},
-		{"lens_distortion without curvature and scale", ClipEffectSpec{Type: "lens_distortion"}, "curvature/scale"},
+		{"glow without radius", ClipEffectSpec{Type: "glow", Intensity: 1}, "radius"},
+		{"glow without intensity", ClipEffectSpec{Type: "glow", Radius: 20}, "intensity"},
+		{"bloom without radius", ClipEffectSpec{Type: "bloom", Threshold: 0.6, Intensity: 1}, "radius"},
+		{"bloom without intensity", ClipEffectSpec{Type: "bloom", Radius: 20}, "intensity"},
+		{"lens_distortion without curvature", ClipEffectSpec{Type: "lens_distortion", Scale: 1.1}, "curvature"},
 		{"black_and_white without amount", ClipEffectSpec{Type: "black_and_white"}, "amount"},
 	}
 	for _, tc := range cases {
@@ -59,13 +62,13 @@ func TestValidateClipEffectsAcceptsVisibleEffect(t *testing.T) {
 		{Type: "scanlines", Amount: 0.1, Wavelength: 0.05},
 		{Type: "mosaic", BlockSize: 12},
 		{Type: "chromatic_aberration", Amount: 6},
-		{Type: "halftone", Size: 8, Amount: 0.7},
-		{Type: "vignette", Amount: 0.6, Radius: 0.4},
+		{Type: "halftone", Size: 8, Angle: 45, Amount: 0.7},
+		{Type: "vignette", Amount: 0.6, Radius: 0.4, Softness: 0.5},
 		{Type: "gaussian_blur", Radius: 4},
 		{Type: "noise", Amount: 0.1, Size: 1},
-		{Type: "glow", Intensity: 1.2},
-		{Type: "bloom", Radius: 20},
-		{Type: "lens_distortion", Scale: 1.1},
+		{Type: "glow", Radius: 20, Intensity: 1.2},
+		{Type: "bloom", Radius: 20, Intensity: 1},
+		{Type: "lens_distortion", Curvature: 0.2, Scale: 1.1},
 	}
 	// The catalog has more visible types than MaxClipEffects allows in one
 	// payload, so validate them in two batches.
@@ -93,7 +96,7 @@ func TestValidateClipEffectsBlackAndWhiteBounds(t *testing.T) {
 			t.Fatalf("amount %v should validate, got %v", amount, err)
 		}
 	}
-	if err := ValidateClipEffects([]ClipEffectSpec{{Type: "black_and_white", Amount: 0}}, nil); err == nil || !strings.Contains(err.Error(), "needs it to be visible") {
+	if err := ValidateClipEffects([]ClipEffectSpec{{Type: "black_and_white", Amount: 0}}, nil); err == nil || !strings.Contains(err.Error(), "needs amount to be visible") {
 		t.Fatalf("amount 0 must be rejected as a declared no-op, got %v", err)
 	}
 	for _, amount := range []float64{-0.1, 1.5} {

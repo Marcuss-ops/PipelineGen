@@ -41,7 +41,9 @@ func imageModeSegment() scriptpkg.VidRushSegmentResult {
 }
 
 func TestImageSearchModeExplicitOnlyIsExclusive(t *testing.T) {
-	fanout := buildVidRushFanoutPlan(imageModePlan(mediadomain.ImageSearchModeExplicitOnly), imageModeSegment(), &gatedImageSearcher{}, nil)
+	plan := imageModePlan(mediadomain.ImageSearchModeExplicitOnly)
+	plan.MediaPlan.Extraction.MaxImageQueriesPerSegment = 2
+	fanout := buildVidRushFanoutPlan(plan, imageModeSegment(), &gatedImageSearcher{}, nil)
 	want := []string{"Alberto Stasi portrait", "Garlasco piazza"}
 	if len(fanout.imageQueries) != len(want) {
 		t.Fatalf("explicit_only queries = %#v, want only %#v", fanout.imageQueries, want)
@@ -58,6 +60,7 @@ func TestImageSearchModeExplicitOnlyIsExclusive(t *testing.T) {
 
 func TestExplicitOnlyKeepsIdentityPortraitsAlongsideContextPins(t *testing.T) {
 	plan := imageModePlan(mediadomain.ImageSearchModeExplicitOnly)
+	plan.MediaPlan.Extraction.MaxImageQueriesPerSegment = 2
 	plan.MediaPlan.Searches = []mediadomain.SegmentMediaSearch{
 		{SegmentID: "scene-1", Slot: mediadomain.SlotSecondaryImage, Query: "Garlasco piazza"},
 	}

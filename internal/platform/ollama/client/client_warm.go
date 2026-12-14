@@ -3,6 +3,7 @@ package client
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -198,6 +199,13 @@ func (c *Client) UnloadModel(ctx context.Context, model string) error {
 		"keep_alive":  "0",
 		"num_predict": 1,
 	})
+	// The unload answer is SUPPOSED to be empty: the request exists for its
+	// side effect (keep_alive 0 evicts the model). An empty response is a
+	// success here, not the retryable generation gap it is elsewhere.
+	var empty errEmptyGenerateResponse
+	if errors.As(err, &empty) {
+		return nil
+	}
 	if err != nil {
 		return fmt.Errorf("unload Ollama model %q: %w", model, err)
 	}
