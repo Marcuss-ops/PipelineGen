@@ -1,0 +1,92 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Hy_ZyslOgFk",
+ "title": "Omicidio Tulissi, nuova bufera su Garofano - Ore 14 del 10/12/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:17",
+   "topic": "Garofano consulente anche nel caso Tulissi a Udine",
+   "vector_description": "Garofano nome torna processo lontano Garlasco 11 novembre 2008 Manzano Udine uccisa Tatiana Tulissi compagno Calligaris Paolo condannato 16 anni primo grado",
+   "summary": "Il nome di Garofano torna in un altro processo, lontano da Garlasco. Il 2008 a Manzano viene uccisa Tatiana Tulissi e il compagno Calligaris viene condannato a 16 anni in primo grado."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:26",
+   "end": "00:38",
+   "topic": "Cassazione assolve Calligaris, consulente era Garofano",
+   "vector_description": "Cassazione assolto definitivamente Calligaris consulenti Procura Udine indovina dottor Strano proprio lui Luciano Garofano",
+   "summary": "La Cassazione assolve Calligaris in via definitiva. Tra i consulenti della Procura di Udine c'era, secondo il racconto, proprio Luciano Garofano."
+  },
+  {
+   "clip_id": 3,
+   "start": "00:42",
+   "end": "00:56",
+   "topic": "Trieste 2021: parole pesantissime sulla relazione Garofano",
+   "vector_description": "Corte Assise Appello Trieste 2021 motivazioni assoluzione Calligaris parole pesantissime relazione consulenti Procura Garofano manipolazione atti",
+   "summary": "Nel 2021 la Corte d'Assise d'Appello di Trieste scrive nelle motivazioni parole pesantissime sulla relazione dei consulenti della Procura, cioe di Garofano, parlando di manipolazione degli atti."
+  },
+  {
+   "clip_id": 4,
+   "start": "01:51",
+   "end": "02:04",
+   "topic": "Bonamelli contro Palamara: aggressione mezz'ora o arco ristrettissimo",
+   "vector_description": "relazione originale Francesca Bonamelli aggressione durata circa mezzora copia mandata PM Palamara arco temporale ristrettissimo",
+   "summary": "Nella relazione originale di Francesca Bonamelli l'aggressione durava circa mezz'ora. Nella copia mandata al PM Palamara diventa un arco temporale ristrettissimo."
+  },
+  {
+   "clip_id": 5,
+   "start": "02:47",
+   "end": "02:57",
+   "topic": "Bisogna chiedersi: viene da una Corte d'Assise",
+   "vector_description": "Corte scrive nero su bianco domande dobbiamo farcele proviene Corte Assise non si puo non tener conto scritto giudici",
+   "summary": "Se una Corte scrive nero su bianco queste cose, ce lo dobbiamo chiedere. Proviene da una Corte d'Assise e non si puo non tenere conto di quello che hanno scritto i giudici."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:54",
+   "end": "01:02",
+   "topic": "'Manipolazione degli atti'",
+   "vector_description": "Trieste 2021 motivazioni manipolazione atti autori relazione Garofano imbarazzante considerazione",
+   "summary": "La Corte d'Appello di Trieste nel 2021 parla di manipolazione degli atti da parte degli autori della relazione."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:46",
+   "end": "03:56",
+   "topic": "'Riapriamo tutto: Bossetti, Erba'",
+   "vector_description": "riapriamo tutto Bossetti Erba sacerdote africano Guerrina Piscaglia altro che Garlasco rischiosa riapertura sentenze",
+   "summary": "Se riapriamo tutto con gli strumenti di oggi, riapriamo Bossetti ed Erba e molti altri casi."
+  },
+  {
+   "hook_id": 3,
+   "start": "04:05",
+   "end": "04:13",
+   "topic": "'Spesso si condanna per convinzione, non per prove'",
+   "vector_description": "condanna convinzione non prove sfido microscope processo sacerdote africano Guerrina Piscaglia Garlasco",
+   "summary": "In questo Paese spesso si condanna per convinzione, non per prove."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:30",
+   "end": "00:36",
+   "topic": "'Indovini chi c'era tra i consulenti?'",
+   "vector_description": "indovini dottor Strano consulenti Procura Udine proprio lui Luciano Garofano sorpresa",
+   "summary": "Indovini chi c'era tra i consulenti della Procura di Udine? Proprio lui, Luciano Garofano."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:28",
+   "end": "03:35",
+   "topic": "'Li dobbiamo rifare tutti da capo?'",
+   "vector_description": "dobbiamo rifare tutti processi capo paura sentenze storicizzare strumenti tecnologici riaprire tutto",
+   "summary": "Li dobbiamo rifare tutti da capo? A Massimo Lugli fa molta paura."
+  }
+ ]
+}

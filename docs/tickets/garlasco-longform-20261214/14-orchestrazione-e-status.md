@@ -1,0 +1,19 @@
+# Ripresa della sequenza e verifica della consegna Drive
+
+**Stato** — APERTO — fallimento di supervisione osservato  
+**Priorità** — P1
+
+## Evidenza
+
+Il primo loop ha scritto `status=null` ripetutamente mentre Impronta aveva già consegnato. L’invocazione espandeva il token prima che il wrapper lo caricasse. La sequenza successiva con `set -e` si ferma al fallimento del primo video. I due episodi successivi erano in attesa nel processo shell, quindi definirli già in coda server era inesatto.
+
+## Correzione
+
+1. Usare `scripts/submit-and-poll.sh PAYLOAD PROJECT IDEMPOTENCY_KEY TIMEOUT --await-delivery` per ogni episodio. Preparare un manifest locale di progetto, versione, digest, chiave e job ID effettivamente ricevuto. Riconciliare per chiave prima di reinviare quando il client perde la risposta.
+2. Nel polling autenticato espandere il token nel comando interno al wrapper. Controllare HTTP, JSON e status riconosciuto, limitando i retry su errori transitori. Gestire timeout, fallimento deterministico, annullamento e server in attesa come esiti distinti.
+3. Rispettare la lane disponibile. Un errore deterministico blocca il payload responsabile con motivo leggibile. La sequenza può continuare sugli episodi indipendenti dopo aver verificato che la lane e i servizi siano disponibili. Al riavvio, riprendere dal manifest e dal job server.
+4. Considerare consegnato un episodio solo dopo conferma di `final_video_delivered`, URI Drive e verifica durata del file. Separare nello status gli episodi in attesa di submit, con un job ID, consegnati e falliti. Per l’ETA usare p50/p95 di run confrontabili nella fase osservata e dichiarare quando il dato manca.
+
+## Prova di chiusura
+
+Testare 401, 503, JSON privo di status, timeout del client con job ancora attivo, fallimento deterministico del primo episodio e interruzione dopo submit. Il riavvio ritrova l’ID originale, registra esiti di tutti e tre gli episodi e presenta soltanto link di file consegnati.

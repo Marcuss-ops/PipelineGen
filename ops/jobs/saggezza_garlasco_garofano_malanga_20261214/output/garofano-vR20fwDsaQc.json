@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=vR20fwDsaQc",
+ "title": "Caso Garlasco: le analisi effettuate sulla porta a soffietto | Gen. Luciano Garofano",
+ "channel": "Luciano Garofano",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:14",
+   "end": "00:53",
+   "topic": "La porta a soffietto: luci forensi e macchie etichettate 21",
+   "vector_description": "porta soffietto dibattito replicare luce bianca luci forensi tracce invisibili visibili occhio nudo macchie sangue etichetta numero 21 proiezione porta muro Garofano analisi RIS",
+   "summary": "Garofano torna sulla porta a soffietto: esaminata prima con luce bianca e poi con luci forensi per le tracce invisibili a occhio nudo. Le singole macchie di sangue visibili furono etichettate con il numero 21, tracce da proiezione su porta e muro."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:47",
+   "end": "01:25",
+   "topic": "Polveri dattiloscopiche e Combur test negativo sulla porta",
+   "vector_description": "porta soffietto polveri dattiloscopiche impronte papillari frammenti impronta Combur test sangue esito negativo porta smontata trasferita laboratori RIS Garofano Garlasco",
+   "summary": "La superficie fu trattata con polveri dattiloscopiche per le impronte papillari. Anche gli esigui frammenti furono saggiati con il Combur test per il sangue, con esito negativo. La porta fu quindi smontata e trasferita nei laboratori del RIS."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:10",
+   "end": "01:48",
+   "topic": "Nero Amido e non Luminol: superficie verticale, traccia fissata",
+   "vector_description": "porta laboratori RIS impronte insanguinate invisibili asportazione apposizione Nero Amido Luminol superficie verticale fissa traccia non distrugge liquido Garofano",
+   "summary": "Nei laboratori del RIS fu usato il Nero Amido per caratterizzare le impronte insanguinate invisibili. Nero Amido e non Luminol perché su superficie verticale fissa la traccia e non la distrugge, cosa che il Luminol liquido farebbe."
+  },
+  {
+   "clip_id": 4,
+   "start": "01:42",
+   "end": "02:19",
+   "topic": "Ennesima illazione: operazioni documentate con la difesa Stasi presente",
+   "vector_description": "televisione interroghi documentato suggestioni tracce porta non analizzate ennesima illazione operazioni documentate presenza consulenti difesa Stasi mai contestazioni indagini preliminari processo relazione",
+   "summary": "Garofano respinge i dubbi televisivi sulle tracce della porta non analizzate come ennesima illazione: le operazioni sono documentate e fatte alla presenza dei consulenti della difesa, anche di Stasi, che non sollevò mai contestazioni né nelle indagini né nel processo."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:26",
+   "end": "01:41",
+   "topic": "'Perché il Nero Amido e non il Luminol?'",
+   "vector_description": "Nero Amido non Luminol superficie verticale fissa traccia non distrugge liquido porta soffietto RIS Garofano",
+   "summary": "Perché il Nero Amido e non il Luminol? Perché, trattandosi di una superficie verticale, il Nero Amido fissa la traccia e non la distrugge, cosa che il Luminol farebbe essendo liquido."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:38",
+   "end": "02:51",
+   "topic": "'Perché fare queste domande adesso, a 19 anni?'",
+   "vector_description": "domande adesso 19 anni tutto documentato attenta riflessione difesa Stasi relazione porta sapere Garofano",
+   "summary": "Perché fare queste domande adesso, a distanza di 19 anni, quando tutto era documentato? Credo che questo meriti una vostra attenta riflessione."
+  },
+  {
+   "hook_id": 3,
+   "start": "00:00",
+   "end": "00:14",
+   "topic": "'Un argomento che ha creato grande dibattito: facciamolo qui'",
+   "vector_description": "grande dibattito ultimi giorni non data possibilità replicare facciamolo qui porta soffietto Garofano Garlasco dibattito social TV",
+   "summary": "Penso sia giusto parlare di un argomento che ha creato grande dibattito, a cui spesso non mi è stata data la possibilità di replicare. Facciamolo qui, sulla famosa porta a soffietto."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:07",
+   "end": "01:16",
+   "topic": "Combur test negativo, porta trasferita al RIS",
+   "vector_description": "Combur test esito negativo porta smontata trasferita laboratori RIS frammenti impronta sangue Garofano",
+   "summary": "Ma l'esito è stato negativo. La porta è stata quindi smontata e trasferita nei laboratori del RIS."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:15",
+   "end": "03:21",
+   "topic": "'Le offese le restituisco al mittente'",
+   "vector_description": "offese restituisco mittente provocazioni continue calma Garofano chiarimenti educati utili relazione rete",
+   "summary": "Le offese le restituisco al mittente."
+  }
+ ]
+}

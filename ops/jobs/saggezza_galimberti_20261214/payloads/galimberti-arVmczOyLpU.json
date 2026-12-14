@@ -1,0 +1,737 @@
+{
+ "url": "https://www.youtube.com/watch?v=arVmczOyLpU",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+  "subfolder_name": "20261214-galimberti-arVmczOyLpU",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "15:57",
+   "end": "16:35",
+   "name": "Eudaimonia: conosci te stesso e realizza il demone",
+   "category": "interview",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Galimberti spiega eudaimonia: conosci il tuo demone, la tua natura e la tua vocazione, poi realizzalo. Se vuoi superare Fidia, prepari la tua rovina.",
+   "topics": [
+    "Eudaimonia: conosci te stesso e realizza il demone",
+    "eudaimonia",
+    "demone",
+    "Delfi",
+    "conosci",
+    "stesso",
+    "vocazione",
+    "natura",
+    "virtù",
+    "Fidia",
+    "limite",
+    "misura"
+   ],
+   "tags": [
+    "eudaimonia",
+    "demone",
+    "Delfi",
+    "conosci",
+    "stesso",
+    "vocazione",
+    "natura",
+    "virtù",
+    "Fidia",
+    "limite",
+    "misura"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "16:49",
+   "end": "17:28",
+   "name": "Prometeo e la tecnica scatenata: il senso del limite perduto",
+   "category": "interview",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Eschilo aveva incatenato Prometeo che donò la tecnica. Oggi l'abbiamo scatenata: la capacità di fare supera quella di prevedere gli effetti. Ci muoviamo a mosca cieca.",
+   "topics": [
+    "Prometeo e la tecnica scatenata: il senso del limite perduto",
+    "Prometeo",
+    "Eschilo",
+    "tecnica",
+    "uomini",
+    "scatenata",
+    "limite",
+    "giovani",
+    "mosca",
+    "cieca",
+    "prevedere",
+    "effetti",
+    "fare"
+   ],
+   "tags": [
+    "Prometeo",
+    "Eschilo",
+    "tecnica",
+    "uomini",
+    "scatenata",
+    "limite",
+    "giovani",
+    "mosca",
+    "cieca",
+    "prevedere",
+    "effetti",
+    "fare"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "20:36",
+   "end": "21:12",
+   "name": "I giovani non hanno futuro: la generazione senza attesa",
+   "category": "interview",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "I giovani stanno male perché non hanno futuro. Per Galimberti il futuro ci aspettava a braccia aperte: da studente faceva già supplenze. Oggi serve smetterla con ai miei tempi.",
+   "topics": [
+    "I giovani non hanno futuro: la generazione senza attesa",
+    "giovani",
+    "male",
+    "futuro",
+    "genitori",
+    "miei",
+    "tempi",
+    "liceo",
+    "supplenza",
+    "università",
+    "braccia",
+    "aperte",
+    "attesa"
+   ],
+   "tags": [
+    "giovani",
+    "male",
+    "futuro",
+    "genitori",
+    "miei",
+    "tempi",
+    "liceo",
+    "supplenza",
+    "università",
+    "braccia",
+    "aperte",
+    "attesa"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "24:45",
+   "end": "25:22",
+   "name": "La pubblicità produce bisogni, non cose",
+   "category": "interview",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Il mercato ci vede come produttori e consumatori. La pubblicità non produce cose, produce bisogni. Quando li hai interiorizzati, ti fa vedere la cosa.",
+   "topics": [
+    "La pubblicità produce bisogni, non cose",
+    "pubblicità",
+    "produce",
+    "bisogni",
+    "moda",
+    "mercato",
+    "consumare",
+    "produttori",
+    "consumatori",
+    "disoccupazione",
+    "interiorizzato"
+   ],
+   "tags": [
+    "pubblicità",
+    "produce",
+    "bisogni",
+    "moda",
+    "mercato",
+    "consumare",
+    "produttori",
+    "consumatori",
+    "disoccupazione",
+    "interiorizzato"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "25:57",
+   "end": "26:34",
+   "name": "Beigbeder: inquino l'universo, chi è felice non consuma",
+   "category": "interview",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Galimberti cita Beigbeder: sono un pubblicitario, inquino l'universo. A noi della vostra felicità non importa nulla, perché chi è felice non consuma.",
+   "topics": [
+    "Beigbeder: inquino l'universo, chi è felice non consuma",
+    "Beigbeder",
+    "pubblicitario",
+    "inquino",
+    "universo",
+    "Photoshop",
+    "felicità",
+    "consuma",
+    "miliardi",
+    "onesto"
+   ],
+   "tags": [
+    "Beigbeder",
+    "pubblicitario",
+    "inquino",
+    "universo",
+    "Photoshop",
+    "felicità",
+    "consuma",
+    "miliardi",
+    "onesto"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "29:43",
+   "end": "30:22",
+   "name": "Libia, deserto e barca: il coraggio biologico che non abbiamo",
+   "category": "interview",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Galimberti dice: i ragazzi attraversano deserto, torture in Libia e barche. Noi quel coraggio non lo abbiamo. Vince chi è biologicamente più forte, la biologia è la misura della storia.",
+   "topics": [
+    "Libia, deserto e barca: il coraggio biologico che non abbiamo",
+    "Libia",
+    "torture",
+    "lavori",
+    "forzati",
+    "barca",
+    "deserto",
+    "Nigeria",
+    "coraggio",
+    "biologia",
+    "storia",
+    "caffè",
+    "dittature"
+   ],
+   "tags": [
+    "Libia",
+    "torture",
+    "lavori",
+    "forzati",
+    "barca",
+    "deserto",
+    "Nigeria",
+    "coraggio",
+    "biologia",
+    "storia",
+    "caffè",
+    "dittature"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "38:01",
+   "end": "38:41",
+   "name": "Democrazia vera: asili, salute, istruzione, non solo votare",
+   "category": "interview",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Andare a votare è solo eleggere i capi. Democrazia vera vuol dire asili, togliere le liste di attesa ai malati, dare a tutti istruzione e cura della crescita.",
+   "topics": [
+    "Democrazia vera: asili, salute, istruzione, non solo votare",
+    "democrazia",
+    "votare",
+    "capi",
+    "Sartori",
+    "asili",
+    "donne",
+    "liste",
+    "attesa",
+    "malati",
+    "istruzione",
+    "cura",
+    "crescita",
+    "regolativa"
+   ],
+   "tags": [
+    "democrazia",
+    "votare",
+    "capi",
+    "Sartori",
+    "asili",
+    "donne",
+    "liste",
+    "attesa",
+    "malati",
+    "istruzione",
+    "cura",
+    "crescita",
+    "regolativa"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "42:49",
+   "end": "43:27",
+   "name": "La tecnica è razionalità: massimo scopo, minimo mezzo",
+   "category": "interview",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "La tecnica è la forma più alta di razionalità: massimo degli scopi con minimo dei mezzi. Il mercato ha ancora la passione per il denaro, la tecnica ne è esonerata.",
+   "topics": [
+    "La tecnica è razionalità: massimo scopo, minimo mezzo",
+    "tecnica",
+    "razionalità",
+    "massimo",
+    "scopi",
+    "minimo",
+    "mezzi",
+    "mercato",
+    "denaro",
+    "passione",
+    "esonerata",
+    "Anders"
+   ],
+   "tags": [
+    "tecnica",
+    "razionalità",
+    "massimo",
+    "scopi",
+    "minimo",
+    "mezzi",
+    "mercato",
+    "denaro",
+    "passione",
+    "esonerata",
+    "Anders"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "00:01",
+   "end": "00:15",
+   "name": "I vecchi muoiono perché nessuno li accarezza più",
+   "category": "hook",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Galimberti apre dicendo: sono convinto che i vecchi muoiono perché nessuno li accarezza più. Non ho nessun dubbio su questo.",
+   "topics": [
+    "I vecchi muoiono perché nessuno li accarezza più",
+    "vecchi",
+    "muoiono",
+    "accarezza",
+    "carezze",
+    "vita",
+    "dubbio",
+    "rispetto",
+    "schifo"
+   ],
+   "tags": [
+    "vecchi",
+    "muoiono",
+    "accarezza",
+    "carezze",
+    "vita",
+    "dubbio",
+    "rispetto",
+    "schifo"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "20:38",
+   "end": "20:52",
+   "name": "I giovani stanno male perché non hanno futuro",
+   "category": "hook",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Galimberti dice chiaro: i giovani stanno male perché non hanno futuro, e loro lo sanno.",
+   "topics": [
+    "I giovani stanno male perché non hanno futuro",
+    "giovani",
+    "male",
+    "futuro",
+    "chiaramente",
+    "sanno",
+    "genitori",
+    "tempi",
+    "fortunatissimi"
+   ],
+   "tags": [
+    "giovani",
+    "male",
+    "futuro",
+    "chiaramente",
+    "sanno",
+    "genitori",
+    "tempi",
+    "fortunatissimi"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "26:24",
+   "end": "26:36",
+   "name": "Chi è felice non consuma",
+   "category": "hook",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Detto da Beigbeder, che ha fatto miliardi con la pubblicità: a noi della vostra felicità non importa nulla, perché chi è felice non consuma.",
+   "topics": [
+    "Chi è felice non consuma",
+    "felicità",
+    "consuma",
+    "nulla",
+    "pubblicitario",
+    "miliardi",
+    "diabolico",
+    "onesto",
+    "Beigbeder"
+   ],
+   "tags": [
+    "felicità",
+    "consuma",
+    "nulla",
+    "pubblicitario",
+    "miliardi",
+    "diabolico",
+    "onesto",
+    "Beigbeder"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "05:05",
+   "end": "05:17",
+   "name": "Tra innamorati c'è sconfinamento nell'anima",
+   "category": "micro",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Tra due innamorati c'è uno sconfinamento nell'anima. Basta un terzo e per Galimberti è già una popolazione: i rapporti veri sono duali.",
+   "topics": [
+    "Tra innamorati c'è sconfinamento nell'anima",
+    "innamorati",
+    "sconfinamento",
+    "anima",
+    "terzo",
+    "popolazione",
+    "duali",
+    "rapporti",
+    "intensi",
+    "significativi"
+   ],
+   "tags": [
+    "innamorati",
+    "sconfinamento",
+    "anima",
+    "terzo",
+    "popolazione",
+    "duali",
+    "rapporti",
+    "intensi",
+    "significativi"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "17:06",
+   "end": "17:20",
+   "name": "Capacità di fare enormemente superiore a quella di prevedere",
+   "category": "micro",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Oggi la nostra capacità di fare è enormemente superiore alla capacità di prevedere gli effetti del fare. Ci muoviamo a mosca cieca.",
+   "topics": [
+    "Capacità di fare enormemente superiore a quella di prevedere",
+    "fare",
+    "prevedere",
+    "effetti",
+    "enormemente",
+    "superiore",
+    "mosca",
+    "cieca",
+    "tecnica",
+    "scatenata",
+    "limite"
+   ],
+   "tags": [
+    "fare",
+    "prevedere",
+    "effetti",
+    "enormemente",
+    "superiore",
+    "mosca",
+    "cieca",
+    "tecnica",
+    "scatenata",
+    "limite"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  },
+  {
+   "start": "55:04",
+   "end": "55:18",
+   "name": "Il cristianesimo ha messo in scena il dolore come cosa positiva",
+   "category": "micro",
+   "source_title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Per i cristiani il dolore riscatta dal peccato ed è caparra per l'eternità. Così il dolore viene messo in scena come cosa positiva.",
+   "topics": [
+    "Il cristianesimo ha messo in scena il dolore come cosa positiva",
+    "cristianesimo",
+    "dolore",
+    "peccato",
+    "riscatta",
+    "eternità",
+    "caparra",
+    "positivo",
+    "religione",
+    "greci"
+   ],
+   "tags": [
+    "cristianesimo",
+    "dolore",
+    "peccato",
+    "riscatta",
+    "eternità",
+    "caparra",
+    "positivo",
+    "religione",
+    "greci"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Federico Maria Rossi",
+    "Martin Caserini"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Platone",
+    "Aristotele",
+    "Eschilo",
+    "Prometeo",
+    "Giovanni Sartori",
+    "Frédéric Beigbeder",
+    "Gunther Anders",
+    "Heidegger",
+    "Franz Stangl"
+   ]
+  }
+ ]
+}

@@ -133,3 +133,13 @@ la traccia c'era già, era la query a essere debole. Nessun
 Conteggi per video (file su Drive, tutti verificati): FC_WZAGpPyE 9,
 HFGDKlo5RUs 9, TPp1Uydq9fY 8, ye-Fa5_UIjE 9, xTmWkJP2JAE 8, I2vaPdSLRfI 9,
 fJkLLRZiMhQ 8, 4s7AR9k6Rck 8, OlTggTqzwwI 14, 6nCMU6UupQQ 13. Totale 95.
+
+## Aggiornamento: terzo batch Malanga (2026-12-14)
+
+Altri 5 video Malanga sono stati elaborati nel batch
+`saggezza_malanga3_20261214`: 70 nuove clip, 5 job `SUCCEEDED`
+(`terminal=true`), sottotitoli IT completi (nessun ASR necessario).
+Cartella Malanga su Drive aggiornata: **165 file in 15 video**
+(95 di questo documento + 70 del terzo batch). Audit del terzo batch:
+trascrizione italiana 70/70, hit ANN 70/70 (65/70 con query editoriale,
+5/5 recuperate con il testo reale della trascrizione).

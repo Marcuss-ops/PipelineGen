@@ -1,0 +1,124 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ZeMal6pnR9s",
+ "title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+ "channel": "Alessandro Raggi",
+ "subject": "Umberto Galimberti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "13:46",
+   "end": "14:26",
+   "topic": "Nefesh non vuol dire anima: vuol dire vita, gola, mangiare",
+   "vector_description": "nefesh vita anima Bibbia gola manna popolo ebreo Yahweh nauseata mangiare respirare concorre",
+   "summary": "Nefesh non vuol dire anima: vuol dire vita e tutto ciò che concorre alla vita. Nella Bibbia la nefesh è la gola nauseata dalla manna: mangiare, respirare."
+  },
+  {
+   "clip_id": 2,
+   "start": "14:26",
+   "end": "15:02",
+   "topic": "Nefesh per nefesh: vita per vita, non anima per anima",
+   "vector_description": "nefesh vita per vita occhio dente anima anima traduzione Bibbia psychè dualismo platonico",
+   "summary": "Occhio per occhio, nefesh per nefesh non vuol dire anima per anima ma vita per vita. La psychè si è tirata dietro tutto il dualismo platonico di anima e corpo."
+  },
+  {
+   "clip_id": 3,
+   "start": "27:51",
+   "end": "28:29",
+   "topic": "Hillman: lavorate sul piano immaginifico e mitologico",
+   "vector_description": "Hillman amico morto dispiaciuto seduttore scrittura immagini miti psicologi fidatevi stessi piano immaginifico",
+   "summary": "Galimberti dice agli psicologi: fidatevi di voi stessi, ma lavorate sul piano immaginifico e mitologico. Hillman procede per immagini e miti ed è un grande seduttore nella scrittura."
+  },
+  {
+   "clip_id": 4,
+   "start": "28:29",
+   "end": "29:05",
+   "topic": "L'Olimpo racconta le passioni: Giove potere, Afrodite sesso, Dioniso follia",
+   "vector_description": "Olimpo Giove potere Atena intelligenza Afrodite sessualità Apollo bellezza Ares aggressività Dioniso follia passioni sentimenti",
+   "summary": "Nel mito l'Olimpo narra i moti dell'anima: Giove è il potere, Atena l'intelligenza, Afrodite la sessualità, Apollo la bellezza, Ares l'aggressività, Dioniso la follia."
+  },
+  {
+   "clip_id": 5,
+   "start": "41:20",
+   "end": "41:59",
+   "topic": "Ulisse irato dai Proci: ecco il rapporto corpo-mondo",
+   "vector_description": "Ulisse ira Proci mondo circostante corpo mondo Welt Umwelt strage sangue arco freccia",
+   "summary": "Ulisse non era irato finché non vede i Proci: è il mondo circostante che gli chiama l'ira. Ecco il rapporto corpo-mondo: Welt è il mondo in generale, Umwelt quello che ti sta intorno."
+  },
+  {
+   "clip_id": 6,
+   "start": "42:00",
+   "end": "42:39",
+   "topic": "In analisi si parla del mondo dell'infanzia, lì nasce la persona",
+   "vector_description": "analisi parlare biografia mondo infanzia nato cresciuto condizioni rapporto lì nasce persona",
+   "summary": "Quando in analisi facciamo parlare la persona della sua biografia, parliamo del mondo della sua infanzia: dove è nato, dove è cresciuto, in che condizioni. È lì che nasce."
+  },
+  {
+   "clip_id": 7,
+   "start": "55:18",
+   "end": "55:57",
+   "topic": "Nevrosi è conflitto, psicosi è disgregazione: l'ho imparato in manicomio",
+   "vector_description": "nevrosi conflitto psicosi Spaltung disgregazione manicomio Borgna schizofrenico mattina",
+   "summary": "Galimberti chiede se è chiara la differenza tra nevrosi e psicosi: la nevrosi è un conflitto, la psicosi è una Spaltung, una disgregazione. L'ha imparato in manicomio, dove Borgna lo metteva con uno schizofrenico."
+  },
+  {
+   "clip_id": 8,
+   "start": "55:57",
+   "end": "56:31",
+   "topic": "La donna convinta che il figlio fosse la Luna: senti subito chi è fuori",
+   "vector_description": "donna sessantanni figlio Luna Papa portare giù manicomio sensazione immediata fuori elegante valigetta",
+   "summary": "In manicomio Galimberti era con una donna di 60 anni convinta che suo figlio fosse solo la Luna. Stando dentro ha acquisito la sensazione immediata di chi è fuori, anche se elegante con la valigetta."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "13:46",
+   "end": "13:59",
+   "topic": "Nefesh vuol dire vita, non anima",
+   "vector_description": "nefesh anima vita concorre Bibbia settecento volte usata",
+   "summary": "Nefesh non vuol dire anima: nefesh vuol dire vita e tutto quello che concorre alla vita. È usata circa 700 volte nella Bibbia."
+  },
+  {
+   "hook_id": 2,
+   "start": "28:35",
+   "end": "28:48",
+   "topic": "Dioniso è la follia, Ares è l'aggressività",
+   "vector_description": "Giove potere Atena intelligenza Afrodite sessualità Apollo bellezza Ares aggressività Dioniso follia Olimpo",
+   "summary": "Sull'Olimpo Giove è il potere, Atena l'intelligenza, Afrodite la sessualità, Apollo la bellezza, Ares l'aggressività, Dioniso la follia."
+  },
+  {
+   "hook_id": 3,
+   "start": "55:24",
+   "end": "55:38",
+   "topic": "Nevrosi conflitto, psicosi disgregazione",
+   "vector_description": "nevrosi conflitto psicosi Spaltung disgregazione importante differenza psicologi manicomio",
+   "summary": "La nevrosi è un conflitto, la psicosi è una Spaltung, una disgregazione. Galimberti l'ha imparato in manicomio."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "28:09",
+   "end": "28:21",
+   "topic": "Fidatevi di voi stessi, lavorate sui miti",
+   "vector_description": "psicologi fidatevi voi stessi piano immaginifico mitologico miti moti anima narrazione",
+   "summary": "Galimberti dice agli psicologi: fidatevi di voi stessi, ma lavorate sul piano immaginifico e mitologico, perché i miti esprimono i moti dell'anima."
+  },
+  {
+   "micro_id": 2,
+   "start": "41:40",
+   "end": "41:53",
+   "topic": "È il mondo che chiama l'ira: corpo-mondo",
+   "vector_description": "mondo chiama ira corpo mondo rapporto Proci Ulisse omicidio strage",
+   "summary": "Ulisse fa la strage dei Proci: è il mondo che gli chiama l'ira. Ecco qui il rapporto corpo-mondo."
+  },
+  {
+   "micro_id": 3,
+   "start": "14:19",
+   "end": "14:32",
+   "topic": "La nostra nefesh è nauseata dalla manna: è la gola",
+   "vector_description": "nefesh nauseata manna Yahweh gola vita mangiare respirare concorre occhio dente",
+   "summary": "Il popolo ebreo dice a Yahweh: la nostra nefesh è nauseata dalla tua manna. Non è l'anima, è la vita: mangiare e respirare."
+  }
+ ]
+}

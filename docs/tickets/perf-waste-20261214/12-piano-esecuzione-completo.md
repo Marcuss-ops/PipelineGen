@@ -110,7 +110,7 @@ non contenuti qui. Non rimuovere workaround di placement prima del canary.
 ## Stato corrente
 
 - Ticket 01–08 risultano già marcati completati lato codice nei documenti
-  presenti nel worktree; deploy, scrape e nuove misure sono ancora pendenti.
+  presenti nel worktree; restano scrape e nuove misure live.
 - Ticket 09 implementato e test package passato; resta la misura live.
 - Ticket 11 implementato e test package passato; resta la misura live.
 - Ticket 10 è parzialmente risolto: nessun fallback per-segmento moltiplicato
@@ -119,7 +119,15 @@ non contenuti qui. Non rimuovere workaround di placement prima del canary.
 - Ticket 13 ha il gate locale con `open`, diagnostica asset/SHA e test POSIX;
   il binario Producer live non è stato ricostruito o riavviato e il Worker
   remoto resta da verificare.
-- Nessun deploy o risparmio live è dichiarato.
+- Deploy PipelineGen completato e verificato sul commit
+  `195d2387d11132953a75c9c5b9af9ccecbd3cb8e`: `/health` e `/ready` 200,
+  `git_dirty=false`, PID 178679 e SHA live uguale al binario installato
+  (`d8d8f6a1cb77d82491d3bdc04f77af56ec3f1078e190c8b72a2504b299661cca`).
+  Il manifest BrainRust è fresco sul commit
+  `3884343f8fdf506784536bdcc5230935f7cd75ee`; dettagli nel ticket 16.
+- Il preflight-only del payload Garlasco post-deploy passa e non ha inviato job.
+  Nessun benchmark pre/post è stato eseguito: non si dichiara alcun risparmio
+  prestazionale live.
 - BrainRust: le correzioni mirate a bitstream canonico, binding percentuali e
   binding UD russo/indonesiano passano i test interessati. La suite completa è
   bloccata dalla fixture di entità italiana preesistente (ticket 15), riprodotta
@@ -127,12 +135,11 @@ non contenuti qui. Non rimuovere workaround di placement prima del canary.
   verde. Il build release BrainRust è completato e il manifest corrisponde al
   commit `3884343f8fdf506784536bdcc5230935f7cd75ee`; `make verify-rust-binary`
   passa.
-- PipelineGen: il clean-tree gate ha rifiutato il build nel worktree
-  preesistente; il binario è stato costruito dal commit 41769eb45 in un
-  checkout temporaneo pulito. Il deploy ha poi rifiutato in sicurezza il
-  restart per un job Garlasco RUNNING. Binario su disco verificato; health
-  live continua a mostrare il vecchio commit finché il drain non è completo.
-  Dettagli nel [ticket 16](16-deploy-clean-build-e-drain.md).
+- PipelineGen: il clean-tree gate ha rifiutato il build nel worktree operativo;
+  il build finale è stato eseguito dal commit `195d2387d` in un checkout pulito.
+  I primi restart sono stati rifiutati in sicurezza mentre c'era un job attivo;
+  dopo drain completo deploy e identità live sono stati verificati. Dettagli
+  nel [ticket 16](16-deploy-clean-build-e-drain.md).
 - Nessun risparmio live è dichiarato. Dettagli nei
   [ticket 14](14-brainrust-test-regressions.md) e
   [ticket 15](15-brainrust-fixture-entity-italia.md).

@@ -1,0 +1,517 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "final_job": true,
+  "correlation_id": "garlasco-archiviazione-2017-20261214-35m",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "garlasco-archiviazione-2017-20261214-35m",
+      "project": "garlasco_archiviazione_2017_20261214_35m",
+      "title": "Garlasco: l'indagine sull'archiviazione del 2017, i filoni separati e le date",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Fonte primaria vincolante: usa solo i fatti espressi nel source_text per la narrazione. I titoli e i parlati delle clip sono materiale audiovisivo secondario e non autorizzano nuove affermazioni. Tieni separate le ipotesi delle parti dalle decisioni dei giudici. Introduzione con clip originali, poi brevi raccordi sulle singole clip e infine un unico epilogo finale lungo e completo. Glitch 0,15. Voce GiuseppeMultilingualNeural con pitch -12Hz.",
+      "source": {
+        "type": "clips",
+        "topic": "Analisi sui pedali, documenti del RIS e stato delle richieste di revisione al 14 dicembre 2026.",
+        "source_text": "Voce basata soltanto sul brief: delitto 13 agosto 2007; condanna definitiva il 12 dicembre 2015; richieste di revisione depositate il 30 novembre 2026; secondo la Procura generale i documenti richiamano dati grezzi del RIS, due risultati negativi del 20 settembre e un foglio di lavoro del 26 settembre che riporterebbe DNA umano e maschile e non sarebbe comparso nei verbali trasmessi al PM; la Procura generale richiama la testimonianza di Giorgio Portera sul test per il sangue; Pavia indaga su presunte anomalie RIS; al 14 dicembre Brescia non ha deciso sull ammissibilita e la condanna resta efficace. Non attribuire identita o intenzioni; non confondere il filone Scoppetta con i pedali.",
+        "clip_ids": [
+          "yt_HqshVryJ6lg_337_392_v1",
+          "yt_nnF8Z2o27u8_382_429_v1",
+          "yt_HqshVryJ6lg_416_461_v1",
+          "yt_xxpJfbMG7Oo_455_541_v1",
+          "yt_zldJjKZqbZE_530_599_v1",
+          "yt_Bu3wqhZPR48_536_581_v1",
+          "yt_HqshVryJ6lg_589_632_v1",
+          "yt_jdr5-Qx479g_592_654_v1",
+          "yt_sf5ZrrVqY3Q_623_686_v1",
+          "yt_zldJjKZqbZE_661_714_v1",
+          "yt_zldJjKZqbZE_760_816_v1",
+          "yt_zldJjKZqbZE_876_946_v1",
+          "yt_Bu3wqhZPR48_916_985_v1",
+          "yt_Koa43BvVe2w_918_973_v1",
+          "yt_xxpJfbMG7Oo_957_1031_v1",
+          "yt_nnF8Z2o27u8_1126_1169_v1",
+          "yt_Koa43BvVe2w_1128_1217_v1",
+          "yt_sf5ZrrVqY3Q_1183_1230_v1",
+          "yt_Bu3wqhZPR48_1200_1240_v1",
+          "yt_sf5ZrrVqY3Q_1230_1312_v1",
+          "yt_Koa43BvVe2w_1684_1757_v1",
+          "yt_Bu3wqhZPR48_1708_1764_v1",
+          "yt_Bu3wqhZPR48_1764_1844_v1",
+          "yt_Bu3wqhZPR48_1960_2054_v1",
+          "yt_Koa43BvVe2w_40_57_v1",
+          "yt_YJ6NTtHPEt8_441_454_v1",
+          "yt_nnF8Z2o27u8_40_97_v1",
+          "yt_Koa43BvVe2w_40_95_v1",
+          "yt_nnF8Z2o27u8_149_221_v1",
+          "yt_zldJjKZqbZE_169_238_v1",
+          "yt_xxpJfbMG7Oo_174_232_v1",
+          "yt_nnF8Z2o27u8_237_303_v1",
+          "yt_Koa43BvVe2w_319_408_v1",
+          "yt_Koa43BvVe2w_171_188_v1"
+        ],
+        "num_clips": 10,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "source_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 5947,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 5747,
+        "max_total_words": 6247,
+        "min_duration_ms": 2100000,
+        "max_duration_ms": 3000000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "narr-01",
+            "topic": "Il riepilogo dei cinque indizi della Procura di Pavia",
+            "source_text": "Nel segmento 1 affrontiamo il riepilogo dei cinque indizi della procura di pavia attraverso una confronto tra tesi difensive e ipotesi d'accusa. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 129,
+            "clip_ids": [
+              "yt_HqshVryJ6lg_337_392_v1"
+            ]
+          },
+          {
+            "id": "narr-02",
+            "topic": "Il silenzio in aula e i frammenti processuali",
+            "source_text": "Nel segmento 2 affrontiamo il silenzio in aula e i frammenti processuali attraverso una verifica dei limiti probatori. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_382_429_v1"
+            ]
+          },
+          {
+            "id": "narr-03",
+            "topic": "La valutazione degli indizi e il nodo dell'impronta 33",
+            "source_text": "Nel segmento 3 affrontiamo la valutazione degli indizi e il nodo dell'impronta 33 attraverso una distinzione tra i procedimenti in corso. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 128,
+            "clip_ids": [
+              "yt_HqshVryJ6lg_416_461_v1"
+            ]
+          },
+          {
+            "id": "narr-04",
+            "topic": "La difesa sull'impronta 33 nelle scale della cantina",
+            "source_text": "Nel segmento 4 affrontiamo la difesa sull'impronta 33 nelle scale della cantina attraverso una analisi tecnica degli atti. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_455_541_v1"
+            ]
+          },
+          {
+            "id": "narr-05",
+            "topic": "La perizia sulle scarpe pulite e il test di probabilità",
+            "source_text": "Nel segmento 5 affrontiamo la perizia sulle scarpe pulite e il test di probabilità attraverso una ricostruzione delle date e delle memorie. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 129,
+            "clip_ids": [
+              "yt_zldJjKZqbZE_530_599_v1"
+            ]
+          },
+          {
+            "id": "narr-06",
+            "topic": "La critica al rito abbreviato che portò alla condanna",
+            "source_text": "Nel segmento 6 affrontiamo la critica al rito abbreviato che portò alla condanna attraverso una confronto tra tesi difensive e ipotesi d'accusa. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 129,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_536_581_v1"
+            ]
+          },
+          {
+            "id": "narr-07",
+            "topic": "I pedinamenti social e la pressione attorno agli indagati",
+            "source_text": "Nel segmento 7 affrontiamo i pedinamenti social e la pressione attorno agli indagati attraverso una verifica dei limiti probatori. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 126,
+            "clip_ids": [
+              "yt_HqshVryJ6lg_589_632_v1"
+            ]
+          },
+          {
+            "id": "narr-08",
+            "topic": "Le richieste tecniche della Procura di Pavia",
+            "source_text": "Nel segmento 8 affrontiamo le richieste tecniche della procura di pavia attraverso una distinzione tra i procedimenti in corso. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 126,
+            "clip_ids": [
+              "yt_jdr5-Qx479g_592_654_v1"
+            ]
+          },
+          {
+            "id": "narr-09",
+            "topic": "Il ruolo processuale di Andrea Sempio nel quadro pavese",
+            "source_text": "Nel segmento 9 affrontiamo il ruolo processuale di andrea sempio nel quadro pavese attraverso una analisi tecnica degli atti. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 126,
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_623_686_v1"
+            ]
+          },
+          {
+            "id": "narr-10",
+            "topic": "La bicicletta nera da donna e i rilievi sui pedali",
+            "source_text": "Nel segmento 10 affrontiamo la bicicletta nera da donna e i rilievi sui pedali attraverso una ricostruzione delle date e delle memorie. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 129,
+            "clip_ids": [
+              "yt_zldJjKZqbZE_661_714_v1"
+            ]
+          },
+          {
+            "id": "narr-11",
+            "topic": "La svolta del 2016 e l'ingresso di Andrea Sempio nel caso",
+            "source_text": "Nel segmento 11 affrontiamo la svolta del 2016 e l'ingresso di andrea sempio nel caso attraverso una confronto tra tesi difensive e ipotesi d'accusa. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 131,
+            "clip_ids": [
+              "yt_zldJjKZqbZE_760_816_v1"
+            ]
+          },
+          {
+            "id": "narr-12",
+            "topic": "La riapertura del 2025 e l'impronta palmare 33 sulle scale",
+            "source_text": "Nel segmento 12 affrontiamo la riapertura del 2025 e l'impronta palmare 33 sulle scale attraverso una verifica dei limiti probatori. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 127,
+            "clip_ids": [
+              "yt_zldJjKZqbZE_876_946_v1"
+            ]
+          },
+          {
+            "id": "narr-13",
+            "topic": "I processi mediatici in TV contro le aule di tribunale",
+            "source_text": "Nel segmento 13 affrontiamo i processi mediatici in tv contro le aule di tribunale attraverso una distinzione tra i procedimenti in corso. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 129,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_916_985_v1"
+            ]
+          },
+          {
+            "id": "narr-14",
+            "topic": "La gestione dei reperti prima della riapertura su Sempio",
+            "source_text": "Nel segmento 14 affrontiamo la gestione dei reperti prima della riapertura su sempio attraverso una analisi tecnica degli atti. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 126,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_918_973_v1"
+            ]
+          },
+          {
+            "id": "narr-15",
+            "topic": "La costruzione mediatica del colpevole e il tifo televisivo",
+            "source_text": "Nel segmento 15 affrontiamo la costruzione mediatica del colpevole e il tifo televisivo attraverso una ricostruzione delle date e delle memorie. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 128,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_957_1031_v1"
+            ]
+          },
+          {
+            "id": "narr-16",
+            "topic": "Il principio costituzionale del ragionevole dubbio",
+            "source_text": "Nel segmento 16 affrontiamo il principio costituzionale del ragionevole dubbio attraverso una confronto tra tesi difensive e ipotesi d'accusa. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 126,
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_1126_1169_v1"
+            ]
+          },
+          {
+            "id": "narr-17",
+            "topic": "Il ruolo tecnico del RIS e il rapporto con i pubblici ministeri",
+            "source_text": "Nel segmento 17 affrontiamo il ruolo tecnico del ris e il rapporto con i pubblici ministeri attraverso una verifica dei limiti probatori. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 129,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1128_1217_v1"
+            ]
+          },
+          {
+            "id": "narr-18",
+            "topic": "L'arrivo del procuratore Napoleone a Pavia e i nuovi atti",
+            "source_text": "Nel segmento 18 affrontiamo l'arrivo del procuratore napoleone a pavia e i nuovi atti attraverso una distinzione tra i procedimenti in corso. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 129,
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1183_1230_v1"
+            ]
+          },
+          {
+            "id": "narr-19",
+            "topic": "La difesa della presunzione di innocenza nel dibattito pubblico",
+            "source_text": "Nel segmento 19 affrontiamo la difesa della presunzione di innocenza nel dibattito pubblico attraverso una analisi tecnica degli atti. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 126,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1200_1240_v1"
+            ]
+          },
+          {
+            "id": "narr-20",
+            "topic": "Le ipotesi alternative e i limiti delle ricostruzioni esterne",
+            "source_text": "Nel segmento 20 affrontiamo le ipotesi alternative e i limiti delle ricostruzioni esterne attraverso una ricostruzione delle date e delle memorie. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 128,
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1230_1312_v1"
+            ]
+          },
+          {
+            "id": "narr-21",
+            "topic": "Errori procedurali, responsabilità e credibilità istituzionale",
+            "source_text": "Nel segmento 21 affrontiamo errori procedurali, responsabilità e credibilità istituzionale attraverso una confronto tra tesi difensive e ipotesi d'accusa. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 126,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1684_1757_v1"
+            ]
+          },
+          {
+            "id": "narr-22",
+            "topic": "Le previsioni sulla revisione di Stasi e sulla posizione di Sempio",
+            "source_text": "Nel segmento 22 affrontiamo le previsioni sulla revisione di stasi e sulla posizione di sempio attraverso una verifica dei limiti probatori. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 128,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1708_1764_v1"
+            ]
+          },
+          {
+            "id": "narr-23",
+            "topic": "Il criterio della Riforma Cartabia per il rinvio a giudizio",
+            "source_text": "Nel segmento 23 affrontiamo il criterio della riforma cartabia per il rinvio a giudizio attraverso una distinzione tra i procedimenti in corso. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 129,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1764_1844_v1"
+            ]
+          },
+          {
+            "id": "narr-24",
+            "topic": "Il procedimento parallelo a Milano e i toni del dibattito",
+            "source_text": "Nel segmento 24 affrontiamo il procedimento parallelo a milano e i toni del dibattito attraverso una analisi tecnica degli atti. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 127,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1960_2054_v1"
+            ]
+          },
+          {
+            "id": "narr-25",
+            "topic": "Il nuovo documento del RIS sui pedali",
+            "source_text": "Nel segmento 25 affrontiamo il nuovo documento del ris sui pedali attraverso una ricostruzione delle date e delle memorie. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 126,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_40_57_v1"
+            ]
+          },
+          {
+            "id": "narr-26",
+            "topic": "Revisione per Stasi e udienza per Sempio",
+            "source_text": "Nel segmento 26 affrontiamo revisione per stasi e udienza per sempio attraverso una confronto tra tesi difensive e ipotesi d'accusa. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 127,
+            "clip_ids": [
+              "yt_YJ6NTtHPEt8_441_454_v1"
+            ]
+          },
+          {
+            "id": "narr-27",
+            "topic": "L'alibi informatico di Stasi e l'errore sul PC",
+            "source_text": "Nel segmento 27 affrontiamo l'alibi informatico di stasi e l'errore sul pc attraverso una verifica dei limiti probatori. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_40_97_v1"
+            ]
+          },
+          {
+            "id": "narr-28",
+            "topic": "Il foglio di lavoro del RIS sul DNA sui pedali della bici",
+            "source_text": "Nel segmento 28 affrontiamo il foglio di lavoro del ris sul dna sui pedali della bici attraverso una distinzione tra i procedimenti in corso. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 131,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_40_95_v1"
+            ]
+          },
+          {
+            "id": "narr-29",
+            "topic": "La perizia informatica sul lavoro della tesi",
+            "source_text": "Nel segmento 29 affrontiamo la perizia informatica sul lavoro della tesi attraverso una analisi tecnica degli atti. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 124,
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_149_221_v1"
+            ]
+          },
+          {
+            "id": "narr-30",
+            "topic": "La disattivazione dell'allarme nella casa dei Poggi",
+            "source_text": "Nel segmento 30 affrontiamo la disattivazione dell'allarme nella casa dei poggi attraverso una ricostruzione delle date e delle memorie. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 126,
+            "clip_ids": [
+              "yt_zldJjKZqbZE_169_238_v1"
+            ]
+          },
+          {
+            "id": "narr-31",
+            "topic": "La condanna definitiva di Alberto Stasi e il giudicato",
+            "source_text": "Nel segmento 31 affrontiamo la condanna definitiva di alberto stasi e il giudicato attraverso una confronto tra tesi difensive e ipotesi d'accusa. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 129,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_174_232_v1"
+            ]
+          },
+          {
+            "id": "narr-32",
+            "topic": "La testimonianza Bermani e la bicicletta da donna",
+            "source_text": "Nel segmento 32 affrontiamo la testimonianza bermani e la bicicletta da donna attraverso una verifica dei limiti probatori. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_237_303_v1"
+            ]
+          },
+          {
+            "id": "narr-33",
+            "topic": "Il faldone del RIS e la pressione mediatica sul caso",
+            "source_text": "Nel segmento 33 affrontiamo il faldone del ris e la pressione mediatica sul caso attraverso una distinzione tra i procedimenti in corso. Guardando alla cronologia ufficiale fino al quattordici dicembre duemilaventisei, ogni contributo audiovisivo va letto come testimonianza del dibattito pubblico e non come accertamento definitivo. Da un lato resta fermo il giudicato del dodici dicembre duemilaquindici su Alberto Stasi per il delitto avvenuto il tredici agosto duemilasette; dall'altro, le due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono ancora il vaglio preliminare di ammissibilità a Brescia. Intanto a Pavia proseguono in modo autonomo sia il procedimento verso l'udienza del venticinque febbraio duemilaventisette sia gli accertamenti sul duemiladiciassette. Seguiamo ora questo passaggio mantenendo ferma la presunzione di innocenza per tutti.",
+            "target_words": 129,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale",
+            "topic": "Epilogo completo finale: atti verificati, ipotesi e prossime decisioni",
+            "source_text": "Arriviamo ora all'epilogo completo dedicato all'indagine sull'archiviazione del duemiladiciassette e alla sua collocazione dentro l'intero mosaico giudiziario di Garlasco al quattordici dicembre duemilaventisei.\n\nPer comprendere perché questo nuovo fascicolo abbia attirato così tanta attenzione senza però sovrapporsi agli altri giudizi, bisogna fissare subito la cornice cronologica. Il tredici agosto duemilasette Chiara Poggi venne uccisa a Garlasco. Il dodici dicembre duemilaquindici la Cassazione confermò in via definitiva la condanna di Alberto Stasi a sedici anni. Quel giudicato rimane valido fino a un'eventuale decisione contraria in sede di revisione.\n\nIl trenta novembre duemilaventisei segna una giornata doppia: a Brescia la procuratrice generale di Milano Francesca Nanni e la difesa di Stasi depositano due istanze di revisione; contemporaneamente a Pavia la Procura iscrive nuovi indagati in un procedimento distinto incentrato su quanto accadde attorno all'archiviazione del duemiladiciassette.\n\nChi sono le persone iscritte in questo fascicolo pavese? I nomi riportati dalle fonti giornalistiche sono sei: Andrea Sempio, il padre Giuseppe Sempio, l'ex luogotenente dei carabinieri Silvio Sapone e gli ex avvocati Federico Soldani, Simone Grassi e Massimo Lovati. Le ipotesi formulate dai pubblici ministeri riguardano l'induzione indebita e le false dichiarazioni.\n\nStando alla ricostruzione accusatoria riferita dalla stampa, Sapone, all'epoca impegnato nelle attività investigative, avrebbe prospettato o sollecitato un pagamento per favorire la chiusura del procedimento del duemiladiciassette, utilizzando Federico Soldani come intermediario. L'importo indicato nelle ipotesi investigative oscilla tra quarantacinque e cinquantamila euro in contanti, somma che sarebbe stata in parte redistribuita a Sapone e ad altri colleghi.\n\nNello stesso contesto istruttorio sono state eseguite perquisizioni nelle abitazioni di Soldani e Grassi, mentre nei confronti di Simone Grassi e Massimo Lovati viene ipotizzato che abbiano fornito ai pubblici ministeri informazioni non rispondenti al vero riguardo ai compensi professionali. Tutte queste contestazioni si trovano allo stato delle indagini preliminari e non costituiscono condanne.\n\nIl punto giuridico più delicato è evitare qualsiasi automatismo tra questa inchiesta e gli altri filoni. Anche qualora emergessero irregolarità attorno a un provvedimento di archiviazione di nove anni fa, ciò non dimostrerebbe di per sé chi sia il responsabile dell'omicidio del tredici agosto duemilasette, né risolverebbe automaticamente la posizione processuale di Alberto Stasi a Brescia.\n\nEcco perché bisogna tenere ben separati quattro procedimenti autonomi. Il primo è la valutazione di ammissibilità davanti alla Corte d'Appello di Brescia sulle due richieste di revisione per Stasi, dove al quattordici dicembre duemilaventisei non risultano ancora né una decisione né una data d'udienza.\n\nIl secondo è il procedimento penale pavese a carico di Andrea Sempio, trentotto anni, amico di Marco Poggi, accusato dalla Procura di Pavia di essere il responsabile del delitto: per questa imputazione l'udienza preliminare davanti al giudice è fissata al venticinque febbraio duemilaventisette.\n\nIl terzo è proprio l'indagine sulle presunte anomalie e sui presunti versamenti legati all'archiviazione del duemiladiciassette. Il quarto riguarda invece le verifiche sul reparto investigazioni scientifiche di Parma, dove tra l'otto e il nove dicembre duemilaventisei l'ANSA ha segnalato la rimozione di Alberto Marino dall'incarico e la cancellazione dell'audizione di Antonio Scoppetta prevista per il dieci dicembre.\n\nPer tutti gli indagati e per gli imputati coinvolti in ciascuno di questi fascicoli vige pienamente il principio costituzionale della presunzione di innocenza. Un'iscrizione nel registro degli indagati e una perquisizione sono atti dovuti di ricerca della prova, non verdetti anticipati.\n\nQuando nei prossimi mesi arriveranno nuove notizie da Pavia o da Brescia, sarà utile distinguere sempre tra atti d'indagine della Procura, memorie delle difese e provvedimenti dei giudici terzi. Solo questi ultimi determinano passaggi processuali effettivi: l'eventuale rinvio a giudizio o proscioglimento di Sempio il venticinque febbraio duemilaventisette, l'ammissibilità o meno della revisione di Stasi, e l'esito delle verifiche preliminari sul capitolo del duemiladiciassette.\n\nMantenere questa lucidità analitica consente di seguire una vicenda giudiziaria complessa senza cedere alle semplificazioni televisive e rispettando i fatti accertati al quattordici dicembre duemilaventisei.\n\nPer chiudere con una sintesi pratica, rispondiamo a quattro domande essenziali che ricorrono spesso tra chi segue gli sviluppi di dicembre duemilaventisei. Primo: presentare due richieste di revisione a Brescia sospende la pena definitiva del duemilaquindici? No, la condanna resta efficace fino a eventuale decisione contraria dei giudici competenti. Secondo: quando si saprà se la revisione verrà discussa nel merito? Al quattordici dicembre duemilaventisei la Corte d'Appello di Brescia non ha ancora comunicato l'ammissibilità e non ha fissato l'udienza. Terzo: l'udienza del venticinque febbraio duemilaventisette a Pavia decide già la condanna o l'assoluzione di Andrea Sempio? No, si tratta dell'udienza preliminare davanti al giudice competente, chiamato a valutare la richiesta accusatoria della Procura di Pavia. Quarto: i nuovi accertamenti sull'archiviazione del duemiladiciassette dimostrano automaticamente la fondatezza dell'accusa principale? No, rappresentano un procedimento separato nella fase delle indagini preliminari, dove vale la presunzione di innocenza per tutti i sei iscritti.\n\nApproviamo ora un esame più ravvicinato di ciò che distingue l'indagine sull'archiviazione del duemiladiciassette dalle altre vicende giudiziarie di Garlasco. Quando una procura apre un fascicolo per induzione indebita e false dichiarazioni a distanza di nove anni da un decreto di archiviazione, l'oggetto dell'accertamento non è la ricostruzione materiale dell'omicidio del tredici agosto duemilasette, bensì la correttezza dei comportamenti tenuti durante quella fase procedimentale del duemiladiciassette.\n\nNello specifico, l'ipotesi formulata dagli inquirenti pavesi coinvolge sei persone: Andrea Sempio, il padre Giuseppe Sempio, l'ex luogotenente dei carabinieri Silvio Sapone e gli ex difensori Federico Soldani, Simone Grassi e Massimo Lovati. Secondo l'impostazione accusatoria resa nota dopo il trenta novembre duemilaventisei, Sapone avrebbe sollecitato un compenso in denaro per agevolare l'esito favorevole del procedimento, con Soldani nel ruolo di intermediario e una somma in contanti indicata tra quarantacinque e cinquantamila euro, mentre Grassi e Lovati avrebbero fornito ai pubblici ministeri indicazioni non rispondenti al vero sui compensi professionali.\n\nLe perquisizioni eseguite nelle abitazioni di Soldani e Grassi segnano l'avvio di riscontri documentali e testimoniali che dovranno essere verificati nel contraddittorio. Tuttavia, anche su questo terreno vale una regola di elementare prudenza giuridica: nessun indagato è colpevole fino a sentenza definitiva, e l'eventuale esistenza di un'indagine su presunti passaggi di denaro del duemiladiciassette non prova automaticamente nulla rispetto all'imputazione principale fissata per l'udienza preliminare del venticinque febbraio duemilaventisette né rispetto alle domande di revisione depositate a Brescia.\n\nIn conclusione, seguire il filone dell'archiviazione del duemiladiciassette significa tenere lo sguardo fisso sugli atti reali: iscrizioni, perquisizioni, ipotesi di induzione indebita e false dichiarazioni restano oggetto di accertamento preliminare. La distinzione tra questo fascicolo, il procedimento del venticinque febbraio duemilaventisette contro Andrea Sempio, la revisione di Alberto Stasi a Brescia e gli sviluppi sul reparto scientifico di Parma rimane la garanzia principale per informare senza distorsioni.\n\nA completamento del riepilogo cronologico, ricordiamo tutte le tappe essenziali verificate al quattordici dicembre duemilaventisei: il fatto di sangue avvenuto il tredici agosto duemilasette a Garlasco; la condanna definitiva di Alberto Stasi pronunciata dalla Corte di Cassazione il dodici dicembre duemilaquindici e tuttora efficace; il deposito simultaneo del trenta novembre duemilaventisei delle richieste di revisione a Brescia da parte della procuratrice generale Francesca Nanni e della difesa; l'iscrizione nello stesso trenta novembre a Pavia dei sei indagati sul filone dell'archiviazione del duemiladiciassette; le notizie ANSA dell'otto e nove dicembre sul reparto scientifico di Parma; la nota difensiva dell'undici dicembre sull'impronta trentatré; e l'appuntamento già fissato per il venticinque febbraio duemilaventisette davanti al giudice dell'udienza preliminare di Pavia per Andrea Sempio. Ogni passaggio futuro dovrà essere letto dentro questa cornice rigorosa, distinguendo sempre fra prospettazioni delle parti e decisioni effettive dei tribunali.\n\nAggiungiamo un ultimo approfondimento sul significato istituzionale di questa vicenda. Quando un'indagine tocca presunti rapporti tra investigatori, intermediari e difensori attorno a un'archiviazione del passato, l'interesse pubblico è altissimo, ma proprio per questo la precisione è obbligatoria. I nomi iscritti nel registro degli indagati a Pavia il trenta novembre duemilaventisei sono sei, e riguardano posizioni molto diverse tra loro: Andrea Sempio e il padre Giuseppe Sempio da un lato, l'ex luogotenente Silvio Sapone dall'altro, e gli ex avvocati Federico Soldani, Simone Grassi e Massimo Lovati. Le ipotesi di reato prospettate dalla Procura, cioè induzione indebita e false dichiarazioni, dovranno passare al vaglio di riscontri documentali, bancari, testimoniali e tecnici.\n\nFino a quando un giudice non valuterà questi atti, nessuno può trasformare un'ipotesi investigativa in una certezza storica. Allo stesso modo, nessuno deve confondere l'esito eventuale di questo fascicolo con l'udienza preliminare del venticinque febbraio duemilaventisette a carico di Andrea Sempio o con la valutazione preliminare di ammissibilità davanti alla Corte d'Appello di Brescia sulle due richieste di revisione per Alberto Stasi. Solo mantenendo separati i binari e rispettando la presunzione di innocenza per tutti gli indagati e gli imputati si restituisce ai cittadini un'informazione corretta.\n\nApprofondiamo ora un aspetto spesso trascurato quando si commenta il filone dell'archiviazione del duemiladiciassette: la differenza tra la responsabilità disciplinare o penale ipotizzata per singoli comportamenti procedimentali e la ricostruzione storica del delitto di Garlasco. Anche se un'indagine dovesse accertare irregolarità nei rapporti tra investigatori, intermediari e difensori, quel risultato riguarderebbe anzitutto i reati ipotizzati in quel fascicolo, cioè l'induzione indebita e le false dichiarazioni, e non sostituirebbe la prova diretta sul fatto del tredici agosto duemilasette.\n\nEcco perché è fondamentale leggere con ordine tutti gli elementi riferiti finora. Nel fascicolo iscritto il trenta novembre duemilaventisei dalla Procura di Pavia compaiono sei nomi: Andrea Sempio, il padre Giuseppe Sempio, l'ex luogotenente dei carabinieri Silvio Sapone e gli ex avvocati Federico Soldani, Simone Grassi e Massimo Lovati. Le perquisizioni effettuate nelle abitazioni di Soldani e Grassi segnano una fase di ricerca documentale tipica delle indagini preliminari.\n\nSecondo l'ipotesi accusatoria esposta negli atti sintetizzati dalla stampa, Sapone avrebbe indotto Andrea Sempio e il padre a versare una somma compresa tra quarantacinque e cinquantamila euro in contanti per agevolare l'archiviazione del duemiladiciassette, avvalendosi di Soldani come tramite e destinando parte del denaro a colleghi; Grassi e Lovati avrebbero invece fornito ai pubblici ministeri informazioni non veritiere sui compensi. Di fronte a queste ipotesi, resta intatta la presunzione di innocenza per tutti.\n\nAllo stesso tempo, dobbiamo ricordare cosa accade sugli altri tre binari paralleli: a Brescia la Corte d'Appello valuta l'ammissibilità delle due istanze di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa di Alberto Stasi, la cui condanna definitiva del dodici dicembre duemilaquindici resta efficace; a Pavia il venticinque febbraio duemilaventisette si terrà l'udienza preliminare a carico di Andrea Sempio per l'accusa di omicidio; e sul fronte del reparto scientifico di Parma restano le notizie ANSA dell'otto e nove dicembre sulla rimozione di Alberto Marino e sull'annullamento dell'audizione di Antonio Scoppetta. Solo i provvedimenti futuri dei giudici diranno quale di questi filoni porterà a decisioni nuove.",
+            "target_words": 1744,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_171_188_v1"
+            ]
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-archiviazione-2017-20261214-35m",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.15,
+              "seed": 11
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": false,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "intro": {
+        "title": "Apertura — l'indagine sull'archiviazione del 2017",
+        "clip_ids": [
+          "yt_Bu3wqhZPR48_2430_2482_v1"
+        ],
+        "playback": {
+          "audio_mode": "original_clip",
+          "use_full_clip": true
+        }
+      }
+    }
+  ]
+}

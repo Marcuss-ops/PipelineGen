@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=rBpcMB5jTD8",
+ "title": "Garlasco, il generale Garofano voleva la scena? - Ore 14 del 09/12/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:11",
+   "topic": "'Il ROS non ha omesso, non ha nascosto, non ha depistato'",
+   "vector_description": "ROS non omesso considerazioni ROS non nascosto ROS non ha depistato Garofano difende uomini",
+   "summary": "Garofano difende i suoi uomini: il ROS non ha omesso, non ha nascosto, non ha depistato."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:24",
+   "end": "00:35",
+   "topic": "Garofano in Brasile, primo intervento del vice Pizzamiglio",
+   "vector_description": "13 agosto 2007 Chiara Poggi uccisa Garofano vacanza Brasile gestire primo intervento vice Marco Pizzamiglio organizzare prime attivita suggerire PM Rosa Muscio",
+   "summary": "Il 13 agosto 2007, quando Chiara Poggi viene uccisa, Garofano e in vacanza in Brasile. Gestisce il primo intervento il vice Marco Pizzamiglio."
+  },
+  {
+   "clip_id": 3,
+   "start": "00:46",
+   "end": "00:58",
+   "topic": "Secondo Pizzamiglio, Garofano vuole esserci e mette le mani su tutto",
+   "vector_description": "racconto verbale Pizzamiglio Garofano rientra non va piu bene niente comandante mette mani tutto vuole esserci sopralluoghi villetta Via Pascoli",
+   "summary": "Secondo il racconto messo a verbale da Pizzamiglio, al rientro di Garofano non va piu bene niente: il comandante mette le mani su tutto e vuole partecipare ai sopralluoghi."
+  },
+  {
+   "clip_id": 4,
+   "start": "01:00",
+   "end": "01:10",
+   "topic": "Due volte no alla Procura: Garofano chiede di entrare osservatore",
+   "vector_description": "PM Muscio nominato consulenti Garofano scrive Procura chiede entrare osservatore ufficiale polizia giudiziaria risposta due volte no",
+   "summary": "La PM Muscio ha gia nominato i suoi consulenti. Garofano chiede di entrare come osservatore, ma la risposta per due volte e no."
+  },
+  {
+   "clip_id": 5,
+   "start": "01:19",
+   "end": "01:30",
+   "topic": "Marino e Mattei lavorano, firma la relazione Garofano",
+   "vector_description": "apice assurdo Marino Mattei accertamenti relazione tecnica firma Garofano circostanza solleva interrogativi trasmissione risultati",
+   "summary": "Marino e Mattei lavorano sugli accertamenti, ma la relazione tecnica porta la firma di Garofano. Una circostanza che oggi solleva interrogativi."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:11",
+   "end": "00:21",
+   "topic": "'Chi aveva davvero l'ultima parola nel reparto?'",
+   "vector_description": "Garofano difende uomini epoca reparto non chiaro ultima parola comparire prima fila 13 agosto 2007 Brasile",
+   "summary": "Garofano oggi difende i suoi uomini, ma all'epoca non era sempre chiaro chi avesse davvero l'ultima parola nel reparto."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:12",
+   "end": "01:19",
+   "topic": "'Il capo del RIS vuole stare sulla scena'",
+   "vector_description": "capo RIS vuole stare scena titolare indagine ritiene non debba esserci Muscio apice assurdo",
+   "summary": "Il capo del RIS vuole stare sulla scena, ma la titolare dell'indagine non ritiene che debba esserci."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:45",
+   "end": "01:54",
+   "topic": "'Priorità al risultato o alla firma di chi dirigeva?'",
+   "vector_description": "indagine delicata omicidio Chiara Poggi priorita risultato accertamenti firma dirigeva domanda inevitabile",
+   "summary": "La domanda e inevitabile: in un'indagine delicata come quella su Chiara Poggi, la priorita doveva essere il risultato o la firma di chi li dirigeva?"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:54",
+   "end": "01:59",
+   "topic": "Dubbio: solo Marino trasferito o anche qualcun altro?",
+   "vector_description": "dubbio esclusiva responsabilita trasferito Marino anche qualcun altro interrogativi risultati",
+   "summary": "Oggi resta un dubbio: c'e un'esclusiva responsabilita del trasferito Marino o anche di qualcun altro?"
+  }
+ ]
+}

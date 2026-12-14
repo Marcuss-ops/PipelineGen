@@ -1,0 +1,307 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "final_job": true,
+  "correlation_id": "garlasco-ris-pedali-20261214-r8",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "garlasco-ris-pedali-20261214-r8",
+      "project": "garlasco_ris_pedali_20261214_r8",
+      "title": "Garlasco: i pedali, le carte del RIS e cosa resta da verificare",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Fonte primaria vincolante: usa solo i fatti espressi nel source_text per la narrazione. I titoli e i parlati delle clip sono materiale audiovisivo secondario e non autorizzano nuove affermazioni. Tieni separate le ipotesi dalle decisioni giudiziarie. Non citare accuse o dettagli assenti dal source_text, non confondere il fascicolo dei pedali con altri filoni Garlasco. Scrivi un capitolo documentario chiaro per ogni topic. Glitch 0,15. Voce GiuseppeMultilingualNeural con pitch basso.",
+      "source": {
+        "type": "clips",
+        "topic": "Analisi sui pedali, documenti del RIS e stato delle richieste di revisione al 14 dicembre 2026.",
+        "source_text": "Voce basata soltanto sul brief: delitto 13 agosto 2007; condanna definitiva il 12 dicembre 2015; richieste di revisione depositate il 30 novembre 2026; secondo la Procura generale i documenti richiamano dati grezzi del RIS, due risultati negativi del 20 settembre e un foglio di lavoro del 26 settembre che riporterebbe DNA umano e maschile e non sarebbe comparso nei verbali trasmessi al PM; la Procura generale richiama la testimonianza di Giorgio Portera sul test per il sangue; Pavia indaga su presunte anomalie RIS; al 14 dicembre Brescia non ha deciso sull ammissibilita e la condanna resta efficace. Non attribuire identita o intenzioni; non confondere il filone Scoppetta con i pedali.",
+        "clip_ids": [
+          "yt_YJ6NTtHPEt8_441_454_v1",
+          "yt_Bu3wqhZPR48_9_24_v1",
+          "yt_Koa43BvVe2w_40_95_v1",
+          "yt_Koa43BvVe2w_1128_1217_v1",
+          "yt_nnF8Z2o27u8_237_303_v1",
+          "yt_Koa43BvVe2w_319_408_v1",
+          "yt_Koa43BvVe2w_1684_1757_v1",
+          "yt_xxpJfbMG7Oo_174_232_v1",
+          "yt_Bu3wqhZPR48_536_581_v1",
+          "yt_xxpJfbMG7Oo_455_541_v1"
+        ],
+        "num_clips": 10,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "source_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 4972,
+        "segment_words": 130,
+        "concurrency": 3,
+        "min_total_words": 4972,
+        "max_total_words": 4972,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 2400000,
+        "segments": [
+          {
+            "id": "hook-01",
+            "kind": "narration",
+            "topic": "Il foglio del RIS del 26 settembre",
+            "source_text": "Un foglio del RIS datato 26 settembre 2007 è al centro della richiesta di revisione: secondo la Procura generale, contiene un dato non riportato nei verbali trasmessi al pubblico ministero.\n",
+            "target_words": 30,
+            "clip_ids": [
+              "yt_YJ6NTtHPEt8_441_454_v1"
+            ]
+          },
+          {
+            "id": "hook-02",
+            "kind": "narration",
+            "topic": "Il limite dell attribuzione biologica",
+            "source_text": "Il dato viene descritto come DNA umano e maschile. Ma la descrizione di un profilo non identifica una persona e non risolve da sola la storia dei pedali.\n",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_9_24_v1"
+            ]
+          },
+          {
+            "id": "hook-03",
+            "kind": "narration",
+            "topic": "Lo stato della revisione a Brescia",
+            "source_text": "Ora la Corte d’Appello di Brescia deve valutare le richieste. Al 14 dicembre 2026 non ha ancora deciso sull’ammissibilità, mentre la condanna definitiva resta efficace.\n",
+            "target_words": 25,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_40_95_v1"
+            ]
+          },
+          {
+            "id": "narr-01",
+            "kind": "narration",
+            "topic": "Introduzione: la domanda sui documenti del RIS",
+            "source_text": "Il punto di partenza di questa puntata è una domanda molto precisa: che cosa raccontano davvero i documenti del RIS sui pedali della bicicletta collegata ad Alberto Stasi, e che cosa invece non è ancora possibile concludere? La domanda è diventata attuale perché, nella richiesta di revisione presentata il 30 novembre 2026 dalla procuratrice generale di Milano Francesca Nanni, sono stati richiamati documenti relativi alle analisi biologiche svolte nel 2007. La difesa di Stasi ha depositato nello stesso giorno una propria istanza. Entrambe sono ora davanti alla Corte d’Appello di Brescia. Al 14 dicembre non risulta una decisione sull’ammissibilità.\n\nLa vicenda riguarda un reperto, una serie di operazioni di laboratorio e documenti che, secondo quanto riferito nella richiesta e dagli articoli di stampa, non sarebbero stati riportati nello stesso modo nei verbali trasmessi all’autorità giudiziaria. È una questione importante, ma la sua importanza non autorizza a saltare i passaggi. Un foglio di lavoro non è una sentenza. Un dato descritto in un atto non identifica automaticamente una persona. Un’ipotesi sottoposta ai giudici non equivale a una decisione dei giudici. In questa puntata terremo distinti questi livelli, tornando alle date, alle parole usate nelle carte e ai limiti di ciò che è stato reso pubblico.\n\nIl delitto di Chiara Poggi avvenne a Garlasco il 13 agosto 2007. Alberto Stasi è stato condannato in via definitiva dalla Corte di Cassazione il 12 dicembre 2015. Quel giudicato resta efficace. La revisione è uno strumento giudiziario straordinario: la sua richiesta non cancella da sola una condanna e non riapre automaticamente ogni accertamento del processo. Il tribunale competente deve prima valutare se l’istanza possa essere esaminata. Solo dopo eventuali ulteriori passaggi i giudici potrebbero affrontare il merito delle nuove questioni.\n\nIl nostro obiettivo non è pronunciare una nuova sentenza in video, né trasformare una traccia biologica in una prova risolutiva per il pubblico. Vogliamo capire quale documento è stato richiamato, quale dato vi sarebbe riportato, come si collega alle analisi precedenti e quali verifiche mancano. Quando una frase proviene dalla Procura generale lo diremo. Quando descrive la posizione della difesa lo distingueremo. Quando si tratta di una dichiarazione resa da un testimone o ripresa dalla stampa, la chiameremo per quello che è. È un modo di raccontare meno spettacolare, ma necessario per non confondere una carta, una tesi e un fatto accertato.\n\nAnche le clip che ascolteremo sono interventi di cronisti, avvocati o commentatori. Mostrano come il caso è stato raccontato e quali domande sono state poste; non sostituiscono gli atti e non provano da sole ciò che affermano i parlanti. Dopo ogni estratto torneremo al documento e al suo perimetro. Il tema di oggi è circoscritto: i pedali, le analisi del 2007, il foglio datato 26 settembre e il percorso giudiziario aperto nel 2026. Gli altri filoni del caso restano sullo sfondo solo quando servono a distinguere procedimenti diversi.\n",
+            "target_words": 475,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_40_95_v1"
+            ]
+          },
+          {
+            "id": "narr-02",
+            "kind": "narration",
+            "topic": "Il reperto e le analisi biologiche",
+            "source_text": "Per capire la controversia bisogna separare tre cose che nel dibattito pubblico spesso vengono messe nella stessa frase: il reperto fisico, il risultato di una singola analisi e il significato che una parte processuale attribuisce a quel risultato. Il reperto è costituito dai pedali esaminati nell’ambito delle indagini del 2007. Il risultato è ciò che una determinata prova di laboratorio ha rilevato, o non ha rilevato, nelle condizioni in cui fu eseguita. Il significato riguarda poi domande ulteriori: quale materiale è stato individuato, se può essere attribuito a una persona e se quel dato è utile rispetto alla ricostruzione del delitto. Sono passaggi distinti; non vanno compressi in una conclusione unica.\n\nSecondo quanto riportato il 1° dicembre 2026 a proposito della richiesta della Procura generale, tra i documenti richiamati ci sarebbero i dati grezzi delle analisi biologiche compiute nel 2007. Nella ricostruzione riferita dalla stampa sono indicati due esiti negativi del 20 settembre e un foglio di lavoro datato 26 settembre che riporterebbe una quantità di DNA descritta come in parte umana e maschile. La stessa ricostruzione dice che quel dato non sarebbe comparso nei verbali trasmessi al pubblico ministero. Qui dobbiamo fermarci un momento: stiamo descrivendo quanto viene riferito su un’istanza, non certificando autonomamente il contenuto integrale del fascicolo e non affermando che il dato individui chiunque abbia toccato i pedali.\n\nLa differenza fra “esito negativo” e “assenza assoluta di qualsiasi materiale” va trattata con attenzione. Un esito dipende dal quesito, dal metodo, dal campione analizzato, dalla quantità e dalla qualità del materiale e dai limiti tecnici dell’esame. Per questo un risultato negativo non va riscritto come se rispondesse a tutte le domande possibili; allo stesso tempo, un segnale riferito in un diverso documento non dimostra automaticamente una provenienza, un momento di deposizione o un’identità. Per valutare davvero il rapporto tra due risultati servono i documenti completi, le procedure adottate, la tracciabilità dei campioni e il contenuto delle eventuali relazioni tecniche. La sintesi giornalistica aiuta a orientarsi, ma non sostituisce questi elementi.\n\nIl punto controverso, così come è stato presentato, non è soltanto che cosa sarebbe stato rilevato. È anche la storia documentale del dato: quando fu annotato, a quale passaggio tecnico si riferiva, a chi venne comunicato e come fu riportato nei verbali e nelle relazioni. Anche qui la sequenza deve essere dimostrata con gli atti. La parola “omesso” può descrivere una mancanza materiale in un documento, ma da sola non chiarisce il motivo, la responsabilità o l’intenzione. Stabilire se ci sia stata una svista, una scelta di redazione, una diversa valutazione tecnica o altro richiede accertamenti specifici. Non attribuiremo intenzioni a persone sulla base di un riepilogo.\n\nUn dato può essere importante senza essere conclusivo. Può richiedere un confronto con le carte precedenti, una spiegazione tecnica o un nuovo esame. Ma l’importanza processuale si decide nei procedimenti previsti e con possibilità di confronto tra le parti. La domanda corretta, quindi, non è “quel numero risolve il caso?”, bensì: “quale operazione lo ha prodotto, quale documento lo registra, quali limiti gli sono stati attribuiti e come lo hanno valutato i giudici?”. Sono domande meno immediate, ma permettono di capire perché un fascicolo possa essere discusso nuovamente senza trasformare un risultato di laboratorio in una certezza che le carte pubbliche non dimostrano.\n",
+            "target_words": 543,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1128_1217_v1"
+            ]
+          },
+          {
+            "id": "narr-03",
+            "kind": "narration",
+            "topic": "La sequenza documentale del 2007",
+            "source_text": "La data del 20 settembre 2007 compare nella ricostruzione giornalistica come quella di due risultati negativi. La data del 26 settembre compare invece associata al foglio di lavoro che, secondo la richiesta della Procura generale, riporterebbe un profilo biologico descritto come umano e maschile. La distanza di sei giorni invita a ricostruire con precisione che cosa accadde tra un passaggio e l’altro. Non sappiamo, sulla base delle sole sintesi circolate, se i due momenti abbiano riguardato lo stesso campione, lo stesso quesito, la stessa fase di lavorazione o procedure differenti. Non dobbiamo colmare questi vuoti con una narrazione inventata.\n\nPer leggere correttamente una sequenza di laboratorio servono almeno quattro coordinate: l’identificazione dei reperti e dei campioni; la data e il tipo di ciascuna operazione; la registrazione dei risultati, compresi quelli non conclusivi; la trasmissione delle informazioni agli investigatori e alle parti. Il foglio di lavoro, se la descrizione riportata è corretta, sarebbe una parte di questa catena. Per capire il suo significato bisogna poterlo mettere accanto alle relazioni, ai verbali e ai dati grezzi a cui si riferisce. Una frase estratta da una pagina non basta a ricostruire tutta la procedura, così come una relazione sintetica non può essere considerata automaticamente un inventario di ogni nota di laboratorio.\n\nLa Procura generale ha indicato il materiale tra gli elementi a sostegno della richiesta di revisione. Questa attribuzione è centrale: è la Procura generale a ritenere che il documento meriti di essere valutato nel nuovo procedimento. La difesa di Stasi ha depositato a sua volta una richiesta di revisione. Le due iniziative convergono sulla richiesta di un nuovo esame giudiziario, ma non per questo ogni loro argomento o interpretazione coincide. La Corte d’Appello di Brescia dovrà stabilire, nella fase preliminare, se ricorrano i presupposti per ammettere le istanze. Al 14 dicembre 2026 non è stata comunicata una decisione di ammissibilità.\n\nNella stessa ricostruzione della richiesta viene richiamata anche la testimonianza dell’ex appartenente al RIS Giorgio Portera sul test utilizzato per la ricerca di sangue. La testimonianza è un elemento di natura diversa dal foglio di laboratorio: uno è un documento tecnico, l’altra è una dichiarazione resa da una persona, con contenuto e valore da valutare nel contesto. Non diremo che la testimonianza “prova” un esito o che una frase del testimone sostituisca la verifica degli atti. Possiamo dire che la Procura generale l’ha richiamata e che la sua portata dovrà essere letta nei termini in cui è stata resa.\n\nLa ricostruzione della catena documentale serve proprio a evitare due errori opposti. Il primo è concludere che ogni dato successivo annulli tutti i risultati precedenti. Il secondo è considerare irrilevante un documento solo perché non compariva nella sintesi più nota. Entrambe le conclusioni richiedono verifiche che spettano alle parti e ai giudici. Il pubblico può intanto distinguere ciò che è stato riferito, ciò che è stato richiesto e ciò che è stato deciso. Finché i documenti non sono esaminati nella loro interezza, il linguaggio più corretto resta condizionale: “secondo la richiesta”, “stando alla ricostruzione pubblicata”, “il foglio riporterebbe”.\n",
+            "target_words": 505,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_536_581_v1"
+            ]
+          },
+          {
+            "id": "narr-04",
+            "kind": "narration",
+            "topic": "Profilo biologico e limiti dell attribuzione",
+            "source_text": "La descrizione di un profilo come “maschile” è una classificazione generale, non un nome e non una identificazione personale. Nelle notizie sul foglio del 26 settembre si parla di DNA umano e maschile, ma il dato così riassunto non dice da solo a chi appartenga. Per arrivare a un’attribuzione servono altri passaggi, che vanno documentati e valutati: la quantità disponibile, la qualità del materiale, la possibilità di confrontarlo con profili di riferimento, il rischio di contaminazione e la compatibilità tra ipotesi alternative. Non sappiamo, da questa sola descrizione, quali di questi passaggi siano stati effettivamente svolti sul materiale dei pedali né con quali esiti.\n\nÈ importante anche non confondere la presenza di materiale biologico con la prova del momento in cui è stato depositato. Un reperto può essere stato maneggiato durante attività quotidiane, raccolto o confezionato nel corso di un sequestro, oppure essere stato sottoposto a diverse manipolazioni in laboratorio. Qui non stiamo affermando che una di queste eventualità si sia verificata nel caso specifico: stiamo spiegando perché la provenienza e la catena di custodia sono domande tecniche distinte dall’esistenza di un segnale. Per rispondere sul caso Garlasco servono gli atti e le valutazioni degli esperti, non un’ipotesi costruita a partire dalla parola “maschile”.\n\nAnche la quantità va interpretata nel suo contesto. Le sintesi dei media possono semplificare il linguaggio tecnico e lasciare fuori parametri necessari a comprenderlo. Un numero, se citato senza indicare come è stato misurato e quale incertezza lo accompagna, non diventa per questo una conclusione. Non aggiungeremo valori, metodi o confronti che non sono contenuti nel brief e nelle fonti che lo sostengono. Se un nuovo documento sarà acquisito o discusso in un’udienza, il suo contenuto potrà essere verificato in modo più completo. Al momento l’informazione che possiamo attribuire è che la Procura generale ha richiamato un foglio di lavoro con quel tipo di descrizione.\n\nLa domanda sull’identità non si esaurisce nel dire se un profilo sia “compatibile” o “non compatibile”. Una compatibilità può avere significati diversi secondo il metodo, il numero di marcatori, la completezza del profilo e il gruppo di confronto. Una esclusione può essere circoscritta a un campione o a un’ipotesi specifica. Senza conoscere le relazioni e i dati completi non possiamo trasformare queste parole in una risposta definitiva sul reperto. Perciò non attribuiamo il materiale a Stasi, a Chiara Poggi o a un’altra persona. Il brief non contiene una conclusione identificativa e non sarebbe corretto inventarla.\n\nQuesto non riduce il valore della domanda, ma la mette nella forma giusta. Se un documento di laboratorio non era presente in una relazione trasmessa, occorre capire quale documento, quale informazione e quale destinatario siano coinvolti. Se il documento viene giudicato rilevante per la revisione, occorre spiegare in che modo potrebbe incidere sul quadro valutato nel processo. Se, invece, la sua portata è limitata o il dato non consente un’attribuzione, anche questo deve emergere attraverso una lettura tecnica verificabile. Ognuna di queste possibilità è ancora una domanda, non un risultato che possiamo anticipare nel montaggio.\n",
+            "target_words": 499,
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_237_303_v1"
+            ]
+          },
+          {
+            "id": "narr-05",
+            "kind": "narration",
+            "topic": "L indagine sulle presunte anomalie RIS",
+            "source_text": "Il caso dei pedali è entrato in una fase nuova anche perché a Pavia è in corso un’indagine su presunte anomalie relative al lavoro del RIS. Nelle notizie dell’8 dicembre 2026 vengono riportate dichiarazioni di ex appartenenti al reparto sul modo in cui sarebbero circolate informazioni riguardanti i pedali. Sono dichiarazioni inserite in un contesto investigativo, non una conclusione giudiziaria. La Procura sta verificando fatti e responsabilità; al pubblico non spetta trasformare le ipotesi investigative in colpevolezza.\n\nLa distinzione tra revisione e indagine sulle anomalie è essenziale. La revisione riguarda la possibilità di riconsiderare una condanna definitiva alla luce di elementi indicati nelle istanze presentate a Brescia. L’indagine di Pavia riguarda invece condotte e passaggi che la Procura ritiene meritevoli di accertamento. I due percorsi possono incrociarsi quando parlano di documenti o attività del RIS, ma hanno oggetti, regole e domande proprie. Un’inchiesta su come è stato gestito un reperto non dimostra automaticamente che una persona condannata sia innocente. Allo stesso modo, una richiesta di revisione non costituisce una sentenza contro chiunque abbia lavorato sul caso.\n\nL’8 dicembre è stata inoltre riferita la rimozione di Alberto Marino dall’incarico al RIS. Secondo le notizie disponibili, il provvedimento è collegato a un’indagine per presunte false dichiarazioni nel filone sulle anomalie. La rimozione da un incarico è un fatto amministrativo; non è una dichiarazione di colpevolezza. La presunzione di innocenza continua a valere per le persone coinvolte finché non intervenga una decisione giudiziaria definitiva. Nel raccontare questa notizia bisogna evitare titoli che trasformino una misura organizzativa o un’iscrizione nel registro degli indagati in un verdetto.\n\nSempre il 9 dicembre è stato riferito l’annullamento dell’audizione di Antonio Scoppetta prevista per il 10 dicembre. Il brief colloca questa audizione in un filone distinto, relativo alle presunte somme versate nel 2017. Perciò non useremo la sua cancellazione come prova sul DNA dei pedali, né suggeriremo che le due vicende siano la stessa indagine. È un aggiornamento procedurale che può essere menzionato soltanto con questa precisazione. Le informazioni su un’udienza annullata non spiegano da sole perché sia stata annullata, se la motivazione non è stata resa pubblica.\n\nIn una storia seguita da molte persone, l’accostamento di nomi, date e procedimenti diversi produce facilmente una falsa continuità narrativa: un indagato, una testimonianza, un documento e una decisione sembrano un unico evento. Non lo sono. Per ogni notizia occorre domandarsi quale Procura se ne occupi, quale sia l’ipotesi, a quale fascicolo appartenga e se ci sia già stata una pronuncia. Nel nostro racconto, le anomalie del RIS sono un filone aperto; la revisione è in attesa della valutazione preliminare a Brescia; la vicenda del 2017 resta distinta. Questa mappa impedisce di caricare i pedali di significati che nessun giudice ha ancora stabilito.\n",
+            "target_words": 453,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ]
+          },
+          {
+            "id": "narr-06",
+            "kind": "narration",
+            "topic": "La revisione e la condanna definitiva",
+            "source_text": "La condanna definitiva di Alberto Stasi risale al 12 dicembre 2015. La richiesta di revisione presentata il 30 novembre 2026 dalla procuratrice generale di Milano Francesca Nanni e quella depositata nello stesso giorno dalla difesa aprono una fase processuale nuova, ma non cancellano la decisione del 2015. La Corte d’Appello di Brescia deve valutare l’ammissibilità delle istanze. Al 14 dicembre non risulta una decisione e non è stata fissata, secondo il brief, un’udienza per esaminare il merito.\n\nQuesta distinzione fra presentare una richiesta e ottenerne l’accoglimento è centrale. Chi deposita un’istanza espone argomenti e indica documenti che ritiene importanti. Il giudice verifica se ricorrono i presupposti per proseguire. Se l’istanza viene dichiarata ammissibile, ciò non significa automaticamente che la condanna sarà revocata; significa che la questione potrà essere esaminata secondo il procedimento previsto. Se invece non viene ammessa, resta valida la decisione esistente. In questa puntata ci fermiamo allo stato degli atti disponibili al 14 dicembre e non anticipiamo ciò che la Corte potrà decidere.\n\nLa Procura generale ha descritto la possibilità di nuovi elementi e l’ipotesi di un errore giudiziario. È un argomento della richiesta, non una constatazione già accolta da un tribunale. La difesa di Stasi ha presentato una propria istanza e sostiene la necessità di riesaminare la condanna. Le due richieste non autorizzano a dire che un errore giudiziario sia stato accertato. Allo stesso modo, la permanenza della condanna non rende illegittimo chiedere che nuovi documenti siano valutati. Si tratta di posizioni processuali che saranno sottoposte ai giudici.\n\nUn pubblico attento può tenere insieme due fatti che spesso vengono presentati come incompatibili: esiste una condanna definitiva e sono state depositate richieste di revisione. Il primo fatto descrive lo stato giuridico attuale. Il secondo descrive un’iniziativa volta a chiedere un nuovo esame. Fino a quando non ci sarà una decisione, la condanna resta efficace. Dire questo non chiude la discussione sui documenti del RIS; stabilisce soltanto il punto da cui il procedimento riparte.\n\nLe nuove carte sui pedali non devono essere lette come una prova che abbia già cambiato il giudicato. La loro rilevanza è precisamente ciò che la Corte dovrà valutare nell’ambito delle istanze. Per capire l’esito serviranno gli atti completi, le eventuali controdeduzioni e le decisioni motivate. I commenti televisivi possono indicare interpretazioni diverse, ma non sostituiscono questo passaggio. Non c’è un risultato definitivo da annunciare oggi. C’è una domanda giudiziaria pendente, una condanna tuttora efficace e un insieme di documenti che la Procura generale e la difesa chiedono di sottoporre a un nuovo vaglio.\n",
+            "target_words": 419,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1684_1757_v1"
+            ]
+          },
+          {
+            "id": "narr-07",
+            "kind": "narration",
+            "topic": "Le voci delle clip e il voiceover",
+            "source_text": "Le clip di questa puntata sono state selezionate per mostrare come il tema sia stato discusso in pubblico. In un estratto un cronista collega la richiesta di revisione ai passaggi giudiziari attesi; in altri si ascoltano commenti sul materiale relativo ai pedali o valutazioni di avvocati. Queste voci hanno un valore documentario sul dibattito, ma vanno attribuite a chi parla. Un avvocato può sostenere che un elemento dimostri una certa tesi; un giornalista può riferire il contenuto di un documento; un ex appartenente al RIS può descrivere ciò che ricorda. Nessuna di queste categorie, da sola, equivale alla valutazione della Corte.\n\nPer questo alterniamo brevi estratti e narrazione di raccordo. La voce fuori campo non ripete come fatto certo tutto quello che si sente in una clip. Prima riportiamo la natura della dichiarazione, poi spieghiamo che cosa è noto dalle carte richiamate nel brief e infine indichiamo che cosa resta aperto. Se una clip contiene una valutazione polemica o una previsione, non la trasformiamo in un titolo assertivo. È il modo per tenere il ritmo senza lasciare che il montaggio suggerisca una certezza che il contenuto dell’estratto non prova.\n\nAnche la scelta di non riutilizzare continuamente gli stessi frammenti serve a rendere più chiaro il discorso. Un passaggio breve può aprire la puntata, mentre un estratto più lungo può essere collocato dopo la spiegazione del foglio di lavoro o dopo la distinzione tra revisione e indagine. Ogni clip deve avere una ragione editoriale: introdurre una domanda, documentare una posizione o mostrare come una notizia è stata raccontata. Se il suo contenuto riguarda un altro filone, non lo usiamo come se fosse una prova sui pedali.\n\nC’è poi una differenza tra l’audio originale degli interlocutori e il voiceover. Nei segmenti di clip si ascolta l’intervento originale, senza una seconda voce che lo copra. Nei segmenti narrati si ascolta il solo narratore, con la musica tenuta bassa e abbassata sotto la voce. Le due componenti sono separate sulla timeline: non sono due speaker che parlano contemporaneamente nello stesso brano. Il voiceover resta affidato a Giuseppe con pitch più basso, mentre le clip conservano la voce dei loro parlanti, perché eliminare il loro audio cambierebbe il senso del materiale.\n\nIl ritmo di un video lungo può derivare dalla successione di voci, immagini e spiegazioni, non da effetti applicati continuamente. In questo montaggio il glitch è impostato a 0,15 come richiesto; non deve diventare il contenuto della scena. Le sottotitolazioni usano il plate rosso con testo bianco, così sono leggibili e coerenti con la scelta indicata. La grafica accompagna le fonti; non aggiunge enfasi o informazioni che le fonti non contengono.\n\nLa regola di verifica resta semplice: per ogni affermazione del video si deve poter dire chi la sostiene e a quale documento o dichiarazione si riferisce. Se la fonte è una richiesta della Procura generale, la attribuiamo alla Procura generale. Se è un’interpretazione della difesa, la attribuiamo alla difesa. Se manca una decisione, diciamo che manca. Questo criterio evita di montare il caso come un duello in cui ogni clip smentisce quella precedente. Le domande tecniche possono restare aperte senza che il video debba forzarle verso una risposta.\n",
+            "target_words": 525,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_174_232_v1"
+            ]
+          },
+          {
+            "id": "narr-09",
+            "kind": "narration",
+            "topic": "Come seguire i prossimi atti senza confondere i procedimenti",
+            "source_text": "Per chi segue il caso, il modo più utile di controllare le prossime notizie è partire dal documento citato, non dalla formula usata nel titolo. Se una cronaca parla di una nuova carta del RIS, bisogna cercare la data, il tipo di documento, il campione a cui si riferisce e il rapporto con gli atti già noti. Se una parte processuale interpreta quel documento, occorre identificare chi sostiene quella lettura. Se viene depositata una nuova memoria, va distinta dalla decisione del giudice. Sono controlli elementari, ma impediscono che un dato parziale si trasformi in un verdetto improvvisato.\n\nPer la richiesta di revisione di Stasi, l’aggiornamento che manca al 14 dicembre è la decisione della Corte d’Appello di Brescia sull’ammissibilità. Non abbiamo una data di udienza da annunciare sulla base del brief e non dobbiamo inventarne una. Anche le eventuali novità sull’indagine della Procura di Pavia dovranno essere raccontate in un blocco separato, specificando l’ipotesi e lo stato del procedimento. Una comunicazione sull’incarico di un appartenente al RIS non risponde da sola alla domanda sul contenuto di un foglio di laboratorio. Un’audizione annullata in un fascicolo diverso non modifica il significato di un risultato biologico.\n\nC’è poi il passaggio tecnico, che richiede più di una frase. Una relazione completa deve consentire di capire come si passa dal campione al risultato, come vengono annotati i tentativi e quali limiti sono riconosciuti. Un esperto può spiegare perché due operazioni, anche vicine nel tempo, non siano automaticamente confrontabili; oppure può descrivere quali dati servono per confrontarle. Il punto non è scegliere in anticipo quale spiegazione sia giusta, ma verificare se il materiale necessario esista e sia accessibile alle parti. Nel video non attribuiamo un risultato a una persona finché non c’è un confronto tecnico documentato e una valutazione competente.\n\nQuesto criterio rende la puntata meno perentoria e più controllabile. Ogni affermazione importante ha una fonte e una data; ogni interpretazione viene attribuita; ciò che non è stato deciso resta indicato come pendente. Se arriveranno carte integrali o una pronuncia, si potrà aggiornare il racconto senza riscrivere retroattivamente le notizie precedenti. Per ora il fatto più solido è che le istanze sono state depositate e sono al vaglio preliminare. Il documento del 26 settembre merita attenzione proprio perché si deve capire che cosa contiene e quale rapporto abbia con le analisi precedenti, non perché il suo titolo risolva già il caso.\nQuando la Corte si pronuncerà, sarà importante leggere il dispositivo insieme alle motivazioni, se disponibili, e verificare quale istanza sia stata esaminata e quali aspetti siano stati ritenuti ammissibili. Un passaggio preliminare non anticipa l’esito finale e non va raccontato come se cambiasse già la condanna. Anche questo aggiornamento va atteso per quello che sarà, senza trasformare un calendario ipotetico in una notizia.\n",
+            "target_words": 459,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_536_581_v1"
+            ]
+          },
+          {
+            "id": "narr-10",
+            "kind": "narration",
+            "topic": "Quali aggiornamenti futuri sono verificabili",
+            "source_text": "Una revisione responsabile del racconto dipenderà da come verranno pubblicati o acquisiti gli atti. Se la richiesta della Procura generale sarà resa disponibile integralmente, il lettore potrà distinguere le pagine che descrivono i risultati da quelle che ne spiegano la rilevanza. Se la Corte comunicherà una decisione sull’ammissibilità, andrà chiarito che cosa ha deciso in quella fase e che cosa non ha ancora deciso. Se la Procura di Pavia aggiornerà l’indagine sulle anomalie, il nuovo fatto dovrà essere collocato nel suo fascicolo, con l’ipotesi attribuita alla Procura e lo stato procedurale aggiornato. Un aggiornamento corretto non mescola questi tre piani solo perché nella cronaca ricorrono gli stessi nomi e le stesse carte.\n\nLa data di una notizia va controllata con la stessa attenzione del suo contenuto. Un articolo del primo dicembre può riferire una richiesta depositata il giorno precedente; un aggiornamento successivo può aggiungere una dichiarazione o una risposta senza modificare il documento originario. Perciò citiamo sia la data dell’atto sia quella della notizia quando sono diverse. In questo modo chi guarda può ricostruire l’ordine temporale e non attribuisce a un documento informazioni che sono state aggiunte solo dopo da un commentatore o da una parte.\n\nÈ utile registrare anche ciò che non sappiamo. Al 14 dicembre il brief non segnala una decisione di ammissibilità a Brescia, non indica una data per l’udienza sul merito e non fornisce una conclusione identificativa sul profilo descritto nel foglio di lavoro. Queste assenze non sono un invito a riempire gli spazi con ipotesi. Sono limiti della fotografia informativa disponibile in questa data. Se una di queste informazioni cambierà, il racconto dovrà cambiare con essa e indicare quale fonte ha aggiunto il fatto.\n\nLa prudenza non equivale a ignorare le domande. Il foglio del 26 settembre è stato richiamato in una richiesta giudiziaria e merita di essere esaminato; anche il rapporto con i risultati del 20 settembre e con le relazioni trasmesse resta una questione concreta. Proprio perché la materia è concreta, la discussione deve fondarsi sui documenti completi e sulle spiegazioni tecniche, non su una formula assoluta. Lo stesso criterio tutela tutte le persone coinvolte: una contestazione si attribuisce, una testimonianza si contestualizza, un risultato si descrive per il suo perimetro e una sentenza si riporta per ciò che effettivamente stabilisce.\n\nNei prossimi aggiornamenti cercheremo dunque quattro elementi verificabili: un nuovo atto, una comunicazione ufficiale, una dichiarazione attribuibile o una decisione giudiziaria. Per ognuno diremo quando è avvenuto, quale procedimento riguarda e se cambia davvero lo stato della questione. Se non ci sarà una novità documentata, non presenteremo come aggiornamento una previsione o una discussione televisiva. È una scelta di ritmo editoriale, ma soprattutto un modo per non far apparire risolto ciò che è ancora pendente. La storia dei pedali è già complessa senza aggiungere passaggi che le carte non contengono.\n",
+            "target_words": 468,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_455_541_v1"
+            ]
+          },
+          {
+            "id": "narr-08",
+            "kind": "narration",
+            "topic": "Epilogo: documenti, domande aperte e stato del procedimento",
+            "source_text": "Arrivati alla fine, il quadro che possiamo descrivere è più preciso di uno slogan, ma meno definitivo di una conclusione. Il 30 novembre 2026 sono state presentate a Brescia due richieste di revisione della condanna di Alberto Stasi: una dalla procuratrice generale di Milano Francesca Nanni e una dalla difesa. La Procura generale ha richiamato, fra gli elementi indicati, documentazione del RIS di Parma relativa alle analisi biologiche del 2007. Secondo quanto riportato dalla stampa, fra quei documenti ci sarebbe un foglio di lavoro del 26 settembre che descrive un profilo in parte umano e maschile sui pedali e che non sarebbe stato riportato nei verbali trasmessi al pubblico ministero. Queste sono le informazioni attribuite alle istanze e alle ricostruzioni giornalistiche; non sono una nuova sentenza.\n\nLa prima domanda ancora aperta riguarda il documento stesso. Occorre valutarlo nel suo formato completo e metterlo in relazione con i dati grezzi, con gli esiti indicati come negativi il 20 settembre e con i verbali e le relazioni del 2007. La seconda riguarda il passaggio tecnico: quale campione fu analizzato, che cosa misurava il test, quali limiti aveva e se il materiale consentiva soltanto di descrivere un profilo oppure anche di formulare confronti ulteriori. La terza riguarda la comunicazione: quali informazioni furono trasmesse, a chi e in quale forma. Il fatto che una richiesta sollevi questi quesiti non ne determina già le risposte.\n\nLa testimonianza di Giorgio Portera sul test per la ricerca di sangue è stata richiamata dalla Procura generale secondo le notizie disponibili. Anche la sua portata va letta nella dichiarazione integrale e nel contesto in cui è stata resa. A Pavia, intanto, è stata riferita un’indagine su presunte anomalie nel lavoro del RIS e sono state riportate dichiarazioni di ex appartenenti al reparto. Sono procedimenti e fonti distinti. L’audizione di Antonio Scoppetta prevista per il 10 dicembre è stata annullata secondo quanto riferito, ma appartiene a un diverso filone e non può essere presentata come prova sui pedali.\n\nResta poi una regola giuridica semplice, da tenere ferma mentre si attendono gli sviluppi: la condanna definitiva di Stasi continua a essere efficace fino a una decisione diversa. La Corte d’Appello di Brescia deve prima pronunciarsi sull’ammissibilità delle istanze. Al 14 dicembre 2026 non risulta che lo abbia fatto. Una richiesta non equivale a un’accoglienza; un documento segnalato non equivale a un’identificazione; un’indagine aperta non equivale a una colpevolezza. Tenere insieme queste tre distinzioni è il modo più corretto di aspettare la decisione.\n\nPer chi guarda, il passo successivo non è scegliere una squadra sulla base di un frammento televisivo. È aspettare che le carte siano esaminate, che le parti possano discutere il loro significato e che i giudici dicano quali conseguenze ne traggono. Se emergeranno nuovi documenti o una decisione, andranno raccontati con la stessa prudenza: data, fonte, contenuto e stato del procedimento. Questa puntata si chiude qui, sul tema dei pedali e della documentazione del RIS. Non abbiamo dimostrato chi abbia depositato un profilo, non abbiamo stabilito che cosa accadde nel laboratorio e non abbiamo anticipato la decisione della Corte. Abbiamo ricostruito la domanda e separato ciò che è riferito da ciò che deve ancora essere verificato. Il prossimo aggiornamento dipenderà dagli atti e dalle decisioni, non da una previsione lanciata in studio.\n",
+            "target_words": 543,
+            "clip_ids": [
+              "yt_YJ6NTtHPEt8_441_454_v1"
+            ]
+          }
+        ],
+        "source_text_verbatim": true
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-ris-pedali-20261214-r8",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.15,
+              "seed": 11
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": false,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ]
+}

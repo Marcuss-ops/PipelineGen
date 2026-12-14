@@ -1,0 +1,31 @@
+{
+ "group": "garofano",
+ "video_url": "https://www.youtube.com/watch?v=vIDUVoKggjU",
+ "title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+ "channel": "Rai",
+ "celebrity": "Luciano Garofano",
+ "speakers": [
+  "Luciano Garofano"
+ ],
+ "mentioned_people": [
+  "Luciano Garofano",
+  "Alberto Stasi",
+  "Alberto Marino",
+  "Chiara Poggi"
+ ],
+ "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+ "subfolder_name": "20261214-garofano-vIDUVoKggjU",
+ "max_clip": 15,
+ "clips": [],
+ "hooks": [
+  {
+   "hook_id": 2,
+   "start": "01:13",
+   "end": "01:24",
+   "topic": "Il sospetto dei PM di un'azione coordinata",
+   "vector_description": "PM sospettano ultimi mesi azione coordinata più persone inquinare indagini Marino cancellato dati tabelle 2016",
+   "summary": "I PM sospettano che negli ultimi mesi ci sia stata un'azione coordinata tra più persone per inquinare le indagini."
+  }
+ ],
+ "micro": []
+}

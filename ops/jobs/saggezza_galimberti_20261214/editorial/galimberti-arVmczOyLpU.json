@@ -1,0 +1,143 @@
+{
+ "group": "galimberti",
+ "video_url": "https://www.youtube.com/watch?v=arVmczOyLpU",
+ "title": "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+ "channel": "MuschioSelvaggio",
+ "celebrity": "Umberto Galimberti",
+ "speakers": [
+  "Umberto Galimberti",
+  "Federico Maria Rossi",
+  "Martin Caserini"
+ ],
+ "mentioned_people": [
+  "Umberto Galimberti",
+  "Platone",
+  "Aristotele",
+  "Eschilo",
+  "Prometeo",
+  "Giovanni Sartori",
+  "Frédéric Beigbeder",
+  "Gunther Anders",
+  "Heidegger",
+  "Franz Stangl"
+ ],
+ "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "15:56",
+   "end": "16:34",
+   "topic": "Eudaimonia: conosci te stesso e realizza il demone",
+   "vector_description": "eudaimonia demone Delfi conosci te stesso vocazione natura virtù Fidia limite misura",
+   "summary": "Galimberti spiega eudaimonia: conosci il tuo demone, la tua natura e la tua vocazione, poi realizzalo. Se vuoi superare Fidia, prepari la tua rovina."
+  },
+  {
+   "clip_id": 2,
+   "start": "16:49",
+   "end": "17:27",
+   "topic": "Prometeo e la tecnica scatenata: il senso del limite perduto",
+   "vector_description": "Prometeo Eschilo tecnica uomini scatenata limite giovani mosca cieca prevedere effetti fare",
+   "summary": "Eschilo aveva incatenato Prometeo che donò la tecnica. Oggi l'abbiamo scatenata: la capacità di fare supera quella di prevedere gli effetti. Ci muoviamo a mosca cieca."
+  },
+  {
+   "clip_id": 3,
+   "start": "20:35",
+   "end": "21:13",
+   "topic": "I giovani non hanno futuro: la generazione senza attesa",
+   "vector_description": "giovani male futuro genitori miei tempi liceo supplenza università braccia aperte attesa",
+   "summary": "I giovani stanno male perché non hanno futuro. Per Galimberti il futuro ci aspettava a braccia aperte: da studente faceva già supplenze. Oggi serve smetterla con ai miei tempi."
+  },
+  {
+   "clip_id": 4,
+   "start": "24:44",
+   "end": "25:22",
+   "topic": "La pubblicità produce bisogni, non cose",
+   "vector_description": "pubblicità produce bisogni moda mercato consumare produttori consumatori disoccupazione interiorizzato",
+   "summary": "Il mercato ci vede come produttori e consumatori. La pubblicità non produce cose, produce bisogni. Quando li hai interiorizzati, ti fa vedere la cosa."
+  },
+  {
+   "clip_id": 5,
+   "start": "25:57",
+   "end": "26:34",
+   "topic": "Beigbeder: inquino l'universo, chi è felice non consuma",
+   "vector_description": "Beigbeder pubblicitario inquino universo Photoshop felicità non consuma miliardi onesto",
+   "summary": "Galimberti cita Beigbeder: sono un pubblicitario, inquino l'universo. A noi della vostra felicità non importa nulla, perché chi è felice non consuma."
+  },
+  {
+   "clip_id": 6,
+   "start": "29:43",
+   "end": "30:21",
+   "topic": "Libia, deserto e barca: il coraggio biologico che non abbiamo",
+   "vector_description": "Libia torture lavori forzati barca deserto Nigeria coraggio biologia storia caffè dittature",
+   "summary": "Galimberti dice: i ragazzi attraversano deserto, torture in Libia e barche. Noi quel coraggio non lo abbiamo. Vince chi è biologicamente più forte, la biologia è la misura della storia."
+  },
+  {
+   "clip_id": 7,
+   "start": "38:01",
+   "end": "38:40",
+   "topic": "Democrazia vera: asili, salute, istruzione, non solo votare",
+   "vector_description": "democrazia votare capi Sartori asili donne liste attesa malati istruzione cura crescita regolativa",
+   "summary": "Andare a votare è solo eleggere i capi. Democrazia vera vuol dire asili, togliere le liste di attesa ai malati, dare a tutti istruzione e cura della crescita."
+  },
+  {
+   "clip_id": 8,
+   "start": "42:48",
+   "end": "43:27",
+   "topic": "La tecnica è razionalità: massimo scopo, minimo mezzo",
+   "vector_description": "tecnica razionalità massimo scopi minimo mezzi mercato denaro passione esonerata Anders",
+   "summary": "La tecnica è la forma più alta di razionalità: massimo degli scopi con minimo dei mezzi. Il mercato ha ancora la passione per il denaro, la tecnica ne è esonerata."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:01",
+   "end": "00:14",
+   "topic": "I vecchi muoiono perché nessuno li accarezza più",
+   "vector_description": "vecchi muoiono accarezza carezze vita dubbio rispetto schifo",
+   "summary": "Galimberti apre dicendo: sono convinto che i vecchi muoiono perché nessuno li accarezza più. Non ho nessun dubbio su questo."
+  },
+  {
+   "hook_id": 2,
+   "start": "20:38",
+   "end": "20:51",
+   "topic": "I giovani stanno male perché non hanno futuro",
+   "vector_description": "giovani male futuro chiaramente sanno genitori tempi fortunatissimi",
+   "summary": "Galimberti dice chiaro: i giovani stanno male perché non hanno futuro, e loro lo sanno."
+  },
+  {
+   "hook_id": 3,
+   "start": "26:23",
+   "end": "26:36",
+   "topic": "Chi è felice non consuma",
+   "vector_description": "felicità consuma nulla pubblicitario miliardi diabolico onesto Beigbeder",
+   "summary": "Detto da Beigbeder, che ha fatto miliardi con la pubblicità: a noi della vostra felicità non importa nulla, perché chi è felice non consuma."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "05:05",
+   "end": "05:18",
+   "topic": "Tra innamorati c'è sconfinamento nell'anima",
+   "vector_description": "innamorati sconfinamento anima terzo popolazione duali rapporti intensi significativi",
+   "summary": "Tra due innamorati c'è uno sconfinamento nell'anima. Basta un terzo e per Galimberti è già una popolazione: i rapporti veri sono duali."
+  },
+  {
+   "micro_id": 2,
+   "start": "17:05",
+   "end": "17:19",
+   "topic": "Capacità di fare enormemente superiore a quella di prevedere",
+   "vector_description": "fare prevedere effetti enormemente superiore mosca cieca tecnica scatenata limite",
+   "summary": "Oggi la nostra capacità di fare è enormemente superiore alla capacità di prevedere gli effetti del fare. Ci muoviamo a mosca cieca."
+  },
+  {
+   "micro_id": 3,
+   "start": "55:03",
+   "end": "55:18",
+   "topic": "Il cristianesimo ha messo in scena il dolore come cosa positiva",
+   "vector_description": "cristianesimo dolore peccato riscatta eternità caparra positivo religione dolore greci",
+   "summary": "Per i cristiani il dolore riscatta dal peccato ed è caparra per l'eternità. Così il dolore viene messo in scena come cosa positiva."
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=vIDUVoKggjU",
+ "title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "Garofano in procura: estraneo alle accuse, chiede interrogatorio",
+   "vector_description": "ex comandante ROS Luciano Garofano presentato sorpresa procura ribadire non mentito estraneo contestato legali interrogatorio iscrizione registro indagati false dichiarazioni PM",
+   "summary": "Luciano Garofano si è presentato in procura per ribadire di non aver mentito e di essere estraneo a quanto gli viene contestato. Ha chiesto che venga fissato un interrogatorio dopo l'iscrizione nel registro degli indagati per false dichiarazioni ai PM."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:18",
+   "end": "00:31",
+   "topic": "Esami 2007 che avrebbero potuto scagionare Stasi",
+   "vector_description": "settembre magistrati chiesto conoscenza esiti negativi esami 2007 scagionare Stasi dati emersi recentemente nuove indagini Garofano PM",
+   "summary": "A settembre i magistrati gli avevano chiesto più volte se fosse venuto a conoscenza degli esiti negativi di esami che già nel 2007 avrebbero potuto scagionare Stasi, dati emersi solo con le nuove indagini."
+  },
+  {
+   "clip_id": 3,
+   "start": "00:33",
+   "end": "00:46",
+   "topic": "'Non ho ricordi precisi, nessuno mi parlò di dati eclatanti'",
+   "vector_description": "capitano ROS Alberto Marino responsabile esami Garofano non ho ricordi precisi nessuno parlò dati eclatanti dubbio indagine informato procura subito",
+   "summary": "A chiamare in causa Garofano era stato il capitano Alberto Marino, responsabile degli esami. Garofano aveva dichiarato di non avere ricordi precisi e che nessuno gli parlò di dati eclatanti in grado di mettere in dubbio l'indagine."
+  },
+  {
+   "clip_id": 4,
+   "start": "00:48",
+   "end": "01:03",
+   "topic": "Marino trasferito per incompatibilità ambientale",
+   "vector_description": "Marino trasferito Ufficio Tecnico Logistico Emilia-Romagna incompatibilità ambientale vertici Arma iscrizione indagato false informazioni PM genetista nessun incarico comando investigativo",
+   "summary": "Marino è stato trasferito all'Ufficio Tecnico Logistico della Regione Emilia-Romagna. Incompatibilità ambientale è la formula dopo l'iscrizione nel registro degli indagati per false informazioni ai PM."
+  },
+  {
+   "clip_id": 5,
+   "start": "01:08",
+   "end": "01:23",
+   "topic": "Marino ha cancellato dati; sospetto di azione coordinata",
+   "vector_description": "Marino lettera ammesso cancellato dati tabelle 2016 investigatori PM sospettano ultimi mesi azione coordinata più persone inquinare indagini Garlasco",
+   "summary": "Con una lettera Marino ha ammesso di aver cancellato alcuni dati dalle tabelle consegnate nel 2016. I PM sospettano che negli ultimi mesi ci sia stata un'azione coordinata tra più persone per inquinare le indagini."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:35",
+   "end": "00:45",
+   "topic": "'Non ho ricordi precisi'",
+   "vector_description": "Garofano dichiarato non ho ricordi precisi nessuno parlò dati eclatanti Marino esami interrogatorio PM",
+   "summary": "\"Non ho ricordi precisi\", aveva dichiarato Garofano, \"ma posso affermare con certezza che nessuno mi parlò di dati eclatanti\"."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:13",
+   "end": "01:25",
+   "topic": "Il sospetto dei PM di un'azione coordinata",
+   "vector_description": "PM sospettano ultimi mesi azione coordinata più persone inquinare indagini Marino cancellato dati tabelle 2016",
+   "summary": "I PM sospettano che negli ultimi mesi ci sia stata un'azione coordinata tra più persone per inquinare le indagini."
+  },
+  {
+   "hook_id": 3,
+   "start": "00:09",
+   "end": "00:20",
+   "topic": "Chiede un interrogatorio dopo l'iscrizione da indagato",
+   "vector_description": "Garofano chiesto fissato interrogatorio iscrizione registro indagati false dichiarazioni PM settembre magistrati esiti negativi esami 2007 Stasi",
+   "summary": "Garofano ha chiesto che venga fissato un interrogatorio dopo la notizia della sua iscrizione nel registro degli indagati per false dichiarazioni ai PM."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:54",
+   "end": "01:02",
+   "topic": "'Incompatibilità ambientale': la formula dei vertici dell'Arma",
+   "vector_description": "incompatibilità ambientale formula vertici Arma Marino iscrizione indagato false informazioni PM Garlasco",
+   "summary": "Incompatibilità ambientale è la formula usata dai vertici dell'Arma dopo la sua iscrizione nel registro degli indagati per false informazioni ai PM."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:10",
+   "end": "01:18",
+   "topic": "Marino e i dati cancellati dalle tabelle del 2016",
+   "vector_description": "Marino ammesso cancellato dati tabelle 2016 investigatori lettera PM indagini Garlasco",
+   "summary": "Marino ha ammesso di aver cancellato alcuni dati dalle tabelle consegnate nel 2016 agli investigatori."
+  }
+ ]
+}

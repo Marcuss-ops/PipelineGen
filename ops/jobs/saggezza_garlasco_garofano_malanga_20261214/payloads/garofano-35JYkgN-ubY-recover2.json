@@ -1,0 +1,121 @@
+{
+ "url": "https://www.youtube.com/watch?v=35JYkgN-ubY",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261214-garofano-35JYkgN-ubY",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:52",
+   "end": "03:01",
+   "name": "Chi controllava chi nel mondo piccolo dell'Accademia",
+   "category": "interview",
+   "source_title": "Luciano Garofano, luci e ombre: da Garlasco ai legami sotto esame - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Generale, nipote, perito e avvocato stanno nella stessa accademia: chi controllava chi. E nel 2014, se la Corte lo avesse saputo, il perito sarebbe rimasto lo stesso?",
+   "topics": [
+    "Chi controllava chi nel mondo piccolo dell'Accademia",
+    "mondo",
+    "piccolo",
+    "generale",
+    "nipote",
+    "perito",
+    "avvocato",
+    "stessa",
+    "accademia",
+    "controllava",
+    "chi",
+    "2014",
+    "corte",
+    "perizia",
+    "Stasi",
+    "discussione",
+    "condanna"
+   ],
+   "tags": [
+    "mondo",
+    "piccolo",
+    "generale",
+    "nipote",
+    "perito",
+    "avvocato",
+    "stessa",
+    "accademia",
+    "controllava",
+    "chi",
+    "2014",
+    "corte",
+    "perizia",
+    "Stasi",
+    "discussione",
+    "condanna"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Roberto Testi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Chiara Poggi",
+    "Paolo Garofano",
+    "Ermaldo Stefani"
+   ]
+  },
+  {
+   "start": "02:55",
+   "end": "03:01",
+   "name": "'Chi controllava chi?'",
+   "category": "hook",
+   "source_title": "Luciano Garofano, luci e ombre: da Garlasco ai legami sotto esame - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "In questo mondo piccolo, dove generale, nipote, perito e avvocato stanno nella stessa accademia, chi controllava chi?",
+   "topics": [
+    "'Chi controllava chi?'",
+    "generale",
+    "nipote",
+    "perito",
+    "avvocato",
+    "stessa",
+    "accademia",
+    "chi",
+    "controllava",
+    "domanda"
+   ],
+   "tags": [
+    "generale",
+    "nipote",
+    "perito",
+    "avvocato",
+    "stessa",
+    "accademia",
+    "chi",
+    "controllava",
+    "domanda"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Roberto Testi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Chiara Poggi",
+    "Paolo Garofano",
+    "Ermaldo Stefani"
+   ]
+  }
+ ]
+}

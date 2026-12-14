@@ -180,13 +180,16 @@ func declaredStockBindingForSegment(bindings []scriptpkg.StockBindingInput, segm
 	return false
 }
 
+// finalJobFixedClipPlacement is one bound extract of a fixed-media section. The
+// window is the placement's own certified duration, never the section policy.
+type finalJobFixedClipPlacement struct {
+	AssetID    string
+	SourceInUS int64
+	DurationUS int64
+}
+
 func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.TimelineSegment, localScene contract.Scene) error {
-	type fixedClip struct {
-		AssetID    string
-		SourceInUS int64
-		DurationUS int64
-	}
-	fixedClips := make([]fixedClip, 0)
+	fixedClips := make([]finalJobFixedClipPlacement, 0)
 	// Keep the original clips in their declared order, but fit them inside the
 	// fixed-media segment's canonical timeline duration. The physical Drive
 	// asset can be longer than the authored window (for example, a 10-second
@@ -196,7 +199,7 @@ func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.Timeli
 		if AssetID == "" {
 			continue
 		}
-		fixedClips = append(fixedClips, fixedClip{
+		fixedClips = append(fixedClips, finalJobFixedClipPlacement{
 			AssetID: AssetID, SourceInUS: intent.SourceInUS,
 			DurationUS: intent.TimelineDurationUS,
 		})
@@ -204,50 +207,73 @@ func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.Timeli
 	if len(fixedClips) == 0 {
 		for _, clip := range localScene.Clips {
 			if clip != nil && strings.TrimSpace(clip.ID) != "" {
-				fixedClips = append(fixedClips, fixedClip{AssetID: strings.TrimSpace(clip.ID)})
+				fixedClips = append(fixedClips, finalJobFixedClipPlacement{AssetID: strings.TrimSpace(clip.ID)})
 			}
 		}
 	}
 	if len(fixedClips) == 0 && localScene.Clip != nil && strings.TrimSpace(localScene.Clip.ID) != "" {
-		fixedClips = append(fixedClips, fixedClip{AssetID: strings.TrimSpace(localScene.Clip.ID)})
+		fixedClips = append(fixedClips, finalJobFixedClipPlacement{AssetID: strings.TrimSpace(localScene.Clip.ID)})
 	}
 	if len(fixedClips) == 0 {
 		return fmt.Errorf("fixed scene %q has no clip assets", segment.ID)
 	}
 	remainingMS := (segment.DurationUS + 999) / 1000
-	// The compiled timeline can still carry the whole physical asset for a
-	// silent fixed section (no audio intent to clamp it), while the local
-	// scene owns its authored playback window. That policy is the sealed
-	// authority (it is what the localized render was bounded to): never
-	// request more fixed video than the authored cut, or a 12s outro asks for
-	// the 53s source asset and the final job rejects the certified render.
-	// The policy window applies per bound clip, so the section total is the
-	// window times the number of clips.
+	// A multi-clip fixed section mixes extracts of different lengths (45s and
+	// 70s in the Garlasco intro): every placement carries its own certified
+	// window, so the section duration is their sum. Using one scene window for
+	// every clip replayed the first 45s window on the next 70s extract and the
+	// final job rejected the certified render.
 	authoredWindowMS := finalJobFixedPlaybackWindowMS(localScene)
-	if authoredWindowMS > 0 {
+	// A single scene policy window cannot describe one clip per placement: with
+	// several extracts the per-placement durations are the only per-clip
+	// authority. A one-clip section keeps the policy path, and so does a section
+	// whose placements carry no window at all (silent fixed sections).
+	placementTotalMS, placementWindows := finalJobFixedPlacementTotalMS(fixedClips)
+	placementWindows = placementWindows && len(fixedClips) > 1
+	if placementWindows {
+		// The timeline and the scene must agree with the certified placements.
+		// A shorter section would silently drop trailing clips; a longer one
+		// would invent video the placements do not cover.
+		toleranceMS := finalJobFixedClipDurationToleranceMS * int64(len(fixedClips))
+		if segment.DurationUS > 0 && absFinalJobInt64(remainingMS-placementTotalMS) > toleranceMS {
+			return fmt.Errorf("fixed scene %q canonical duration %dms does not match its %d certified placement windows (%dms)", segment.ID, remainingMS, len(fixedClips), placementTotalMS)
+		}
+		if localScene.ExecutionMode.IsFixedMedia() && localScene.DurationMS > 0 && absFinalJobInt64(localScene.DurationMS-placementTotalMS) > toleranceMS {
+			return fmt.Errorf("fixed scene %q section duration %dms does not match its %d certified placement windows (%dms)", segment.ID, localScene.DurationMS, len(fixedClips), placementTotalMS)
+		}
+		remainingMS = placementTotalMS
+	} else if authoredWindowMS > 0 {
+		// The compiled timeline can still carry the whole physical asset for a
+		// silent fixed section (no audio intent to clamp it), while the local
+		// scene owns its authored playback window. That policy is the sealed
+		// authority (it is what the localized render was bounded to): never
+		// request more fixed video than the authored cut, or a 12s outro asks
+		// for the 53s source asset and the final job rejects the certified
+		// render. Without per-placement windows the policy applies to each
+		// bound clip, so the section total is the window times the count.
 		if authoredTotalMS := authoredWindowMS * int64(len(fixedClips)); authoredTotalMS > 0 && authoredTotalMS < remainingMS {
 			remainingMS = authoredTotalMS
 		}
 	}
-	if localScene.ExecutionMode.IsFixedMedia() && localScene.DurationMS > 0 && localScene.DurationMS < remainingMS {
+	if !placementWindows && localScene.ExecutionMode.IsFixedMedia() && localScene.DurationMS > 0 && localScene.DurationMS < remainingMS {
 		remainingMS = localScene.DurationMS
 	}
 	if remainingMS <= 0 {
 		return fmt.Errorf("fixed scene %q has no positive canonical duration", segment.ID)
 	}
+	emitted := 0
 	for i, fixed := range fixedClips {
 		if remainingMS <= 0 {
 			break
 		}
-		// The requested playback window is the scene's own audio intent. It is
-		// the only honest comparison target for the localized render; 0 keeps
-		// the complete-clip sentinel for a clip that carries no explicit
-		// window.
+		// The requested playback window is this placement's own audio intent.
+		// It is the only honest comparison target for the localized render; the
+		// scene policy window is only a fallback for a placement that carries
+		// no window, and 0 keeps the complete-clip sentinel.
 		requestedWindowMS := int64(0)
 		if fixed.DurationUS > 0 {
 			requestedWindowMS = (fixed.DurationUS + 999) / 1000
-		}
-		if authoredWindowMS > 0 && (requestedWindowMS <= 0 || requestedWindowMS > authoredWindowMS) {
+		} else if authoredWindowMS > 0 {
 			requestedWindowMS = authoredWindowMS
 		}
 		if requestedWindowMS > remainingMS {
@@ -295,11 +321,41 @@ func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.Timeli
 		b.plannedDurationMS += sceneMS
 		remainingMS -= sceneMS
 		b.clipOrdinal++
+		emitted++
+	}
+	// Every certified placement must reach the plan: an early zero residual used
+	// to drop trailing clips without any error.
+	if emitted != len(fixedClips) {
+		return fmt.Errorf("fixed scene %q emitted %d of %d placements (%dms section)", segment.ID, emitted, len(fixedClips), placementTotalMS)
 	}
 	if remainingMS > 0 {
 		return fmt.Errorf("fixed scene %q clips are %dms shorter than its canonical duration", segment.ID, remainingMS)
 	}
 	return nil
+}
+
+// finalJobFixedPlacementTotalMS sums the per-placement certified windows. The
+// boolean is true only when EVERY placement carries an explicit window, so a
+// silent fixed section (placements described by the whole physical asset) keeps
+// the legacy scene-policy path.
+func finalJobFixedPlacementTotalMS(clips []finalJobFixedClipPlacement) (int64, bool) {
+	totalMS := int64(0)
+	all := len(clips) > 0
+	for _, clip := range clips {
+		if clip.DurationUS <= 0 {
+			all = false
+			continue
+		}
+		totalMS += (clip.DurationUS + 999) / 1000
+	}
+	return totalMS, all
+}
+
+func absFinalJobInt64(v int64) int64 {
+	if v < 0 {
+		return -v
+	}
+	return v
 }
 
 // finalJobFixedPlaybackWindowMS returns the authored per-clip playback window

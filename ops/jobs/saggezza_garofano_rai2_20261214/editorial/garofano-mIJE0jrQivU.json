@@ -1,0 +1,105 @@
+{
+ "group": "garofano",
+ "video_url": "https://www.youtube.com/watch?v=mIJE0jrQivU",
+ "title": "Garlasco, Roberto Testi: Tutti sapevano dell'amicizia con Garofano - Ore 14 Sera 10/12/2026",
+ "channel": "Rai",
+ "celebrity": "Luciano Garofano",
+ "speakers": [
+  "Luciano Garofano"
+ ],
+ "mentioned_people": [
+  "Roberto Testi",
+  "Luciano Garofano",
+  "Paolo Garofano",
+  "Alberto Stasi"
+ ],
+ "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+ "subfolder_name": "20261214-garofano-mIJE0jrQivU",
+ "max_clip": 15,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:16",
+   "topic": "Testi: 'Io e Garofano siamo amici fraterni da sempre'",
+   "vector_description": "Fulvio Benelli Ore 14 giornalista investigativo scoprire Luciano Garofano amici fraterni sempre brutta figura bastava chiedermelo",
+   "summary": "Roberto Testi dice a Ore 14 che scoprire l'amicizia con Luciano Garofano fa brutta figura a chi lo scrive: bastava chiederglielo."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:22",
+   "end": "00:33",
+   "topic": "'Non è complicità, i complici fanno reati. Gli amici si aiutano'",
+   "vector_description": "complicita reati amici aiutano lavorare insieme concetto difficile comprensione mondo giornalismo",
+   "summary": "Testi distingue: non e complicita, perche i complici fanno reati. Gli amici sono amici e si aiutano, anche se capita di lavorare insieme."
+  },
+  {
+   "clip_id": 3,
+   "start": "00:40",
+   "end": "00:51",
+   "topic": "2014: l'imputato non era Garofano, lo sapevano tutti",
+   "vector_description": "2014 imputato non Luciano Garofano sapevano tutti amici pubblicato cose insieme anni 2000 Corte periti relazioni professionali",
+   "summary": "Testi risponde che nel 2014 l'imputato non era Garofano e che tutti sapevano della loro amicizia, pubblicata insieme dagli anni 2000."
+  },
+  {
+   "clip_id": 4,
+   "start": "00:54",
+   "end": "01:05",
+   "topic": "Perché a Orbassano? 'Quel posto lo conosco benissimo'",
+   "vector_description": "laboratorio nipote generale Garofano consiglio amministrazione CAD nato conosco benissimo perito super partes RIS parte",
+   "summary": "Alla domanda sul laboratorio del nipote, Testi risponde che conosce bene quel posto perche era nel consiglio di amministrazione dalla nascita del CAD."
+  },
+  {
+   "clip_id": 5,
+   "start": "01:48",
+   "end": "01:59",
+   "topic": "Perizia: 'Non è inversione a U, rifarei la sperimentazione cambiata'",
+   "vector_description": "inversione U perizia sperimentazione presupposto tappetini rifarebbe cambiata risultato diverso provarci convegno ottobre",
+   "summary": "Sulla perizia Testi nega l'inversione a U: la sperimentazione la rifarebbe cambiata, ma non e detto che il risultato sarebbe diverso."
+  },
+  {
+   "clip_id": 6,
+   "start": "02:46",
+   "end": "02:55",
+   "topic": "'Spiaciuto se si dimostrasse che Garofano ha fatto qualcosa di non corretto'",
+   "vector_description": "spiaciuto dimostrasse Luciano Garofano qualcosa non corretto convinto non sia cosi interesse economico nessuno",
+   "summary": "Testi dice che sarebbe spiaciuto se si dimostrasse che Garofano ha fatto qualcosa di non corretto, ma e convinto che non sia cosi."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:23",
+   "end": "01:34",
+   "topic": "La sala conferenze lunga per le piastrelle e i tappetini",
+   "vector_description": "laboratorio scelto sala riunioni sala conferenze lunghezza giusta mettere due piastrelle inizio fine tappetini freddo",
+   "summary": "Testi spiega la scelta del laboratorio anche con la sala conferenze lunga per le piastrelle e i tappetini."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:08",
+   "end": "02:19",
+   "topic": "'Sperimentare è fantascienza per chi cerca notizie che non esistono'",
+   "vector_description": "sperimentare scienza comune fantascienza notizie non esistono metodo popperiano forense cretino",
+   "summary": "Testi dice che sperimentare e comune nella scienza, ma diventa fantascienza per chi cerca notizie che non esistono."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:36",
+   "end": "00:43",
+   "topic": "'Dovevate dirlo alla Corte dei rapporti professionali?'",
+   "vector_description": "tenuto dirlo Corte relazioni non solo amichevoli professionali imputato 2014 Garofano",
+   "summary": "La domanda e se era tenuto a dire alla Corte le relazioni professionali con Garofano."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:11",
+   "end": "01:19",
+   "topic": "'Un perito super partes che valutava una parte: i RIS'",
+   "vector_description": "perito super partes valutando parte RIS erano parte Paolo Garofano nipote vicenda Garlasco laboratorio",
+   "summary": "Il giornalista obietta: era un perito super partes che valutava una parte, perche i RIS erano una parte."
+  }
+ ]
+}

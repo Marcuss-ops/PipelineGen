@@ -1,0 +1,483 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "final_job": true,
+  "correlation_id": "garlasco-ris-pedali-20261214-r14",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "garlasco-ris-pedali-20261214-r14",
+      "project": "garlasco_ris_pedali_20261214_r14",
+      "title": "Garlasco: i pedali, il foglio del RIS e le verifiche ancora aperte",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario italiano. Raccordi brevi e attribuiti nelle scene centrali; soltanto l’ultima scena è l’epilogo completo, aggiornato al 14 dicembre 2026. Voce unica Giuseppe, pitch -12 Hz. Glitch 0,15; sottotitoli su plate rossa. Rispetta fonti, procedimenti distinti e presunzione d’innocenza.",
+      "source": {
+        "type": "clips",
+        "topic": "Gli esami RIS sui pedali della bicicletta, il foglio del 26 settembre 2007 citato nella richiesta di revisione e i limiti delle conclusioni al 14 dicembre 2026.",
+        "clip_ids": [
+          "yt_zldJjKZqbZE_661_714_v1",
+          "yt_gM_7UnW1YZw_220_228_v1",
+          "yt_Koa43BvVe2w_1128_1217_v1",
+          "yt_Koa43BvVe2w_1433_1453_v1",
+          "yt_HqshVryJ6lg_337_392_v1",
+          "yt_xxpJfbMG7Oo_1370_1433_v1",
+          "yt_Koa43BvVe2w_1684_1757_v1",
+          "yt_Koa43BvVe2w_319_408_v1",
+          "yt_zldJjKZqbZE_946_988_v1",
+          "yt_G2cwTFbO15M_988_1000_v1"
+        ],
+        "num_clips": 10,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "source_primary",
+        "fallback_policy": "strict",
+        "source_text": "Al 14 dicembre 2026 la Procura generale di Milano e la difesa di Stasi hanno presentato richieste di revisione alla Corte d’Appello di Brescia. Secondo quanto riferito, la richiesta della Procura generale richiama due esiti del 20 settembre 2007 e un foglio di lavoro del 26 settembre che riporterebbe DNA descritto come umano e maschile sui pedali; il dato non sarebbe comparso nei verbali trasmessi al PM. È una questione documentale e tecnica da verificare con gli atti completi. Il DNA non identifica da solo una persona né data il contatto. La Corte non ha ancora deciso sull’ammissibilità e la condanna definitiva resta efficace."
+      },
+      "script_params": {
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "p01",
+            "topic": "La domanda sui documenti del RIS",
+            "source_text": "Un foglio di lavoro datato 26 settembre 2007 è richiamato nella richiesta di revisione. Secondo quanto riferito dalla Procura generale, conterrebbe un dato relativo a DNA maschile che non sarebbe comparso nei verbali trasmessi al pubblico ministero. È un elemento da collocare nel suo contesto: la presenza di una nota non identifica da sola una persona e non determina l’esito di un procedimento.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_661_714_v1"
+            ],
+            "target_words": 63
+          },
+          {
+            "id": "p02",
+            "topic": "I due esiti del 20 settembre",
+            "source_text": "Nelle ricostruzioni della richiesta compaiono anche due esiti negativi del 20 settembre 2007, successivi al risultato attribuito al DNA di Chiara Poggi sui pedali. La Procura generale ritiene che la sequenza meriti un esame ulteriore. Per ora è corretto parlare di documenti e risultati riferiti negli atti, non di una ricostruzione definitivamente accertata delle operazioni di laboratorio.",
+            "clip_ids": [
+              "yt_gM_7UnW1YZw_220_228_v1"
+            ],
+            "target_words": 57
+          },
+          {
+            "id": "p03",
+            "topic": "DNA e sangue sono quesiti diversi",
+            "source_text": "Un profilo genetico e la presenza di sangue sono quesiti distinti. Secondo la ricostruzione riportata da ANSA, un test specifico sulla sostanza ematica avrebbe avuto esito negativo, pur in presenza di DNA attribuito alla vittima. Questa combinazione è stata descritta come significativa dalla Procura generale. Il suo valore dovrà essere discusso con metodi, campioni e documenti alla mano.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1128_1217_v1"
+            ],
+            "target_words": 58
+          },
+          {
+            "id": "p04",
+            "topic": "Il campione maschile del 26 settembre",
+            "source_text": "Un altro punto richiamato riguarda un campione indicato come Bu_p bis, datato 26 settembre 2007 e descritto come DNA maschile. La Procura generale sostiene che il dato non comparisse nei verbali allora trasmessi. La questione riguarda la completezza della documentazione e il significato tecnico del campione; non consente, da sola, di stabilire chi abbia lasciato materiale sui pedali.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1433_1453_v1"
+            ],
+            "target_words": 58
+          },
+          {
+            "id": "p05",
+            "topic": "La tabella e il documento originale",
+            "source_text": "La richiesta richiama una differenza tra una tabella trasmessa nel gennaio 2026 e un documento originale acquisito successivamente. Secondo gli atti citati dalla stampa, nella prima non comparirebbe il dato maschile, mentre sarebbe presente nel documento rinvenuto negli archivi del RIS. Stabilire come si sia prodotta la differenza e quale versione sia stata usata richiede l’esame integrale della documentazione.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_337_392_v1"
+            ],
+            "target_words": 59
+          },
+          {
+            "id": "p06",
+            "topic": "La testimonianza di Portera",
+            "source_text": "L’ex appartenente al RIS Giorgio Portera ha riferito di avere ricevuto da Alberto Marino una confidenza sull’esito negativo del test specifico per il sangue. ANSA riporta che la Procura generale considera convergenti quella dichiarazione, un foglio di lavoro e la data del 20 settembre. È una valutazione contenuta nell’istanza: la convergenza dovrà essere sottoposta al vaglio delle parti e dei giudici.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1370_1433_v1"
+            ],
+            "target_words": 61
+          },
+          {
+            "id": "p07",
+            "topic": "L’indagine pavese sul RIS",
+            "source_text": "La Procura di Pavia ha aperto un filone sulle anomalie riferite negli accertamenti del RIS. ANSA l’8 dicembre ha scritto che i pm cercano di chiarire se Alberto Marino abbia agito da solo o se altri fossero a conoscenza dei risultati. Le cronache riferiscono ipotesi e attività investigative; non c’è una decisione definitiva che accerti un depistaggio o una responsabilità penale.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1684_1757_v1"
+            ],
+            "target_words": 61
+          },
+          {
+            "id": "p08",
+            "topic": "La questione dei tappetini",
+            "source_text": "La richiesta di revisione cita anche gli accertamenti sui tappetini dell’auto di Stasi. RaiNews riferisce una differenza tra le analisi del RIS e le prove sperimentali del perito Roberto Testi, che ha precisato di avere cercato microtracce con un obiettivo diverso. La divergenza va letta considerando domande, metodi e materiali esaminati, senza ridurla a una semplice contraddizione risolta.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ],
+            "target_words": 58
+          },
+          {
+            "id": "p09",
+            "topic": "Il procedimento di revisione",
+            "source_text": "La Procura generale di Milano e la difesa di Stasi hanno presentato due richieste di revisione alla Corte d’Appello di Brescia. Al 14 dicembre la corte deve ancora pronunciarsi sull’ammissibilità. Le cronache ipotizzano marzo 2027, ma non va presentato come data ufficiale. La condanna definitiva del 2015 resta efficace finché un provvedimento giudiziario non stabilisce diversamente.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_946_988_v1"
+            ],
+            "target_words": 56
+          },
+          {
+            "id": "p10",
+            "topic": "Le voci del dibattito non sono gli atti",
+            "source_text": "Le clip di questa puntata raccolgono dichiarazioni di cronisti, avvocati e commentatori. Sono utili per capire come il tema è stato discusso, ma non sostituiscono i documenti del laboratorio o gli atti processuali. Ogni affermazione va attribuita alla sua fonte: la posizione della Procura generale, quella della difesa, una testimonianza o una ricostruzione giornalistica.",
+            "clip_ids": [
+              "yt_G2cwTFbO15M_988_1000_v1"
+            ],
+            "target_words": 54
+          },
+          {
+            "id": "p11",
+            "topic": "I limiti di ciò che si può concludere",
+            "source_text": "Dai dati pubblicamente riferiti non si può dedurre automaticamente chi abbia contaminato o toccato i pedali, né se un’anomalia abbia modificato l’esito del processo. Sono domande diverse: che cosa fu analizzato, che cosa fu verbalizzato, quale profilo fu attribuito e quale valore ebbe nella sentenza. Mantenerle separate rende il racconto più preciso e lascia ai giudici il compito di valutarle.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_661_714_v1"
+            ],
+            "target_words": 60
+          },
+          {
+            "id": "p12",
+            "topic": "Epilogo: le verifiche che restano",
+            "source_text": "Il prossimo passaggio verificabile è il vaglio della Corte d’Appello di Brescia sulle richieste di revisione; la data non è ufficiale. Sul filone RIS, le indagini dovranno chiarire la sequenza delle analisi, la circolazione dei dati e le responsabilità individuali, se ve ne saranno. Anche i tappetini e gli altri elementi richiamati dalla Procura generale saranno valutati nel contraddittorio. Fino a una decisione, le contestazioni restano ipotesi e la condanna di Stasi resta valida.",
+            "clip_ids": [
+              "yt_gM_7UnW1YZw_220_228_v1"
+            ],
+            "target_words": 74
+          },
+          {
+            "id": "p13",
+            "topic": "Il foglio del 26 settembre",
+            "source_text": "Il foglio di lavoro richiamato nella revisione è datato 26 settembre 2007. Secondo quanto riferito dalla Procura generale, riporta un dato relativo a DNA maschile che non comparirebbe nei verbali trasmessi allora al pubblico ministero. È una contestazione documentale da verificare con l’originale, le versioni inviate e le date di acquisizione. La presenza del foglio non identifica una persona e non chiarisce da sola perché il dato non fosse negli atti.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1128_1217_v1"
+            ],
+            "target_words": 71
+          },
+          {
+            "id": "p14",
+            "topic": "Gli esiti del 20 settembre",
+            "source_text": "Le cronache della richiesta riferiscono due esiti negativi del 20 settembre, successivi a un risultato attribuito al DNA di Chiara Poggi sui pedali. La Procura generale sostiene che questi esiti avrebbero meritato ulteriore approfondimento. Per valutarli servono i dati grezzi e il quesito preciso dei test: un risultato negativo circoscritto non equivale a un’assenza assoluta di ogni materiale biologico.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1433_1453_v1"
+            ],
+            "target_words": 59
+          },
+          {
+            "id": "p15",
+            "topic": "La differenza fra DNA e sangue",
+            "source_text": "Un esame genetico e un test per rilevare sangue rispondono a domande diverse. ANSA riferisce che una testimonianza e un foglio di lavoro sarebbero coerenti con l’esito negativo del test specifico per il sangue, pur nella discussione sul DNA attribuito alla vittima. Questa è la lettura proposta dalla Procura generale e va distinta dalla valutazione finale dei giudici. Metodi, campioni e limiti devono essere resi espliciti.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_337_392_v1"
+            ],
+            "target_words": 66
+          },
+          {
+            "id": "p16",
+            "topic": "Che cosa indaga la Procura di Pavia",
+            "source_text": "La Procura di Pavia indaga sulle anomalie riferite nelle analisi del RIS. ANSA l’8 dicembre ha scritto che gli investigatori vogliono ricostruire se Marino abbia lavorato da solo o se altri fossero informati dei risultati. L’indagine potrebbe allargarsi, secondo la cronaca, ma al 14 dicembre non c’è una decisione definitiva che accerti un depistaggio o attribuisca una responsabilità penale.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1370_1433_v1"
+            ],
+            "target_words": 59
+          },
+          {
+            "id": "p17",
+            "topic": "I tappetini e gli obiettivi dei test",
+            "source_text": "Tra gli altri elementi della richiesta ci sono gli esami sui tappetini della Golf. RaiNews riporta che il perito Roberto Testi ha distinto il proprio esperimento, orientato alle microtracce, dagli accertamenti del RIS, che cercavano un diverso tipo di evidenza. Questo chiarimento sullo scopo dei test è importante: due risultati non si confrontano correttamente senza sapere quale materiale ciascuno cercava e con quale procedura.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1684_1757_v1"
+            ],
+            "target_words": 64
+          },
+          {
+            "id": "p18",
+            "topic": "La data del foglio di lavoro",
+            "source_text": "Il foglio di lavoro citato nella richiesta della Procura generale porta la data del 26 settembre 2007. Secondo le ricostruzioni riferite dalla stampa, vi sarebbe annotato un dato biologico descritto come umano e maschile. La data è un riferimento documentale: da sola non dice chi abbia prodotto il materiale, quando sia stato depositato o quale rapporto abbia con il delitto. Per arrivare a quelle conclusioni servirebbe ricostruire la sequenza delle operazioni e confrontare il foglio con gli altri atti del laboratorio. La procedura di revisione deve esaminare la documentazione, non una frase estratta dal suo contesto.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ],
+            "target_words": 96
+          },
+          {
+            "id": "p19",
+            "topic": "Due esiti e due domande diverse",
+            "source_text": "Le cronache riportano due esiti negativi datati 20 settembre e un foglio successivo, del 26 settembre, che conterrebbe un’annotazione diversa. Questi passaggi non possono essere conciliati senza conoscere quesiti, campioni e procedure. Un esito negativo risponde al test eseguito nelle condizioni descritte; non è sinonimo di assenza assoluta di ogni materiale biologico in qualunque analisi. Allo stesso modo, un risultato annotato dopo non dimostra automaticamente un’identità o una deposizione durante il delitto. La domanda utile è se le carte complete consentano di spiegare la sequenza e la relazione tecnica tra i passaggi.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_946_988_v1"
+            ],
+            "target_words": 92
+          },
+          {
+            "id": "p20",
+            "topic": "Il reperto e il profilo biologico",
+            "source_text": "Un profilo biologico e un’identificazione personale sono concetti differenti. La descrizione di materiale come umano e maschile restringe una categoria, ma non equivale a un nome. Per attribuire un profilo a qualcuno occorrono dati comparativi, valutazione delle qualità del campione, metodi idonei e un’interpretazione che tenga conto dei limiti. Anche un’eventuale compatibilità non stabilirebbe da sola quando il materiale sia arrivato sui pedali o in quale circostanza. Il video mantiene separati reperto, risultato di laboratorio e inferenza sulla storia del contatto: sono tre livelli che devono essere sostenuti da elementi distinti.",
+            "clip_ids": [
+              "yt_G2cwTFbO15M_988_1000_v1"
+            ],
+            "target_words": 91
+          },
+          {
+            "id": "p21",
+            "topic": "La catena documentale",
+            "source_text": "La controversia riguarda anche il percorso del documento: chi lo compilò, in quale fase, quali dati registrò e come quel contenuto fu ripreso nelle relazioni destinate all’autorità giudiziaria. La richiesta di revisione sostiene che alcuni elementi non sarebbero stati rappresentati nei verbali trasmessi al pubblico ministero. Per stabilire che cosa accadde servono i documenti integrali e il confronto tra versioni, date e destinatari. La parola “omissione” non spiega da sola se ci fu una scelta, un errore o una differenza tecnica. Non attribuiamo intenzioni prima che siano state accertate.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_661_714_v1"
+            ],
+            "target_words": 89
+          },
+          {
+            "id": "p22",
+            "topic": "Che cosa può provare un’annotazione",
+            "source_text": "Un foglio di lavoro documenta ciò che è stato annotato nel contesto di un’attività; per capire il suo peso bisogna conoscere le procedure che lo hanno prodotto. Va chiarito se si tratti di un dato preliminare, di un passaggio di lavorazione o di un risultato poi verificato. Occorre inoltre sapere quali campioni fossero coinvolti e quali controlli fossero applicati. Senza questi elementi, una nota non può essere trasformata in una conclusione definitiva sulla provenienza biologica. La richiesta della Procura generale sottopone il tema ai giudici; il contraddittorio tecnico dovrà chiarire il significato di ogni documento.",
+            "clip_ids": [
+              "yt_gM_7UnW1YZw_220_228_v1"
+            ],
+            "target_words": 95
+          },
+          {
+            "id": "p23",
+            "topic": "Il DNA non è una cronologia",
+            "source_text": "Anche se un campione fosse attribuito a una persona, rimarrebbe da stabilire quando e come si sia depositato. La presenza di materiale biologico non contiene una data incorporata e può avere spiegazioni diverse, da valutare nel contesto del reperto e delle modalità di raccolta. Per collegarlo al delitto servono altri elementi, non basta la categoria biologica. Nel caso dei pedali la domanda sulla provenienza deve quindi restare distinta dalla domanda sul momento del contatto e dalla domanda sulla partecipazione all’omicidio. Ogni conclusione richiede un percorso di prova proporzionato alla specifica affermazione.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1128_1217_v1"
+            ],
+            "target_words": 91
+          },
+          {
+            "id": "p24",
+            "topic": "I limiti delle sintesi giornalistiche",
+            "source_text": "Le notizie hanno reso comprensibile un documento complesso, ma una sintesi giornalistica non mostra necessariamente l’intero fascicolo né tutte le note di laboratorio. Le formulazioni circolate vanno confrontate con la richiesta depositata e con gli atti accessibili alle parti. Se un articolo parla di DNA maschile, registriamo che è la descrizione riferita; non aggiungiamo quantità, qualità o identità che il testo non documenta. Le clip mostrano il dibattito e le posizioni dei parlanti, non certificano i risultati. Ogni aggiornamento merita una fonte e una data prima di entrare nella narrazione.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1433_1453_v1"
+            ],
+            "target_words": 90
+          },
+          {
+            "id": "p25",
+            "topic": "La posizione della Procura generale",
+            "source_text": "La procuratrice generale di Milano Francesca Nanni ha presentato il 30 novembre 2026 una richiesta di revisione della condanna di Stasi, richiamando tra gli altri elementi la documentazione del RIS. La richiesta propone una lettura dei nuovi materiali e sostiene che possano incidere sulla valutazione del caso. È la posizione processuale della Procura generale, non un giudizio già pronunciato. La Corte d’Appello di Brescia deve valutare prima se l’istanza sia ammissibile. Solo gli atti e le eventuali decisioni successive chiariranno quale peso attribuire al foglio e alle altre prove indicate.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_337_392_v1"
+            ],
+            "target_words": 90
+          },
+          {
+            "id": "p26",
+            "topic": "La richiesta della difesa",
+            "source_text": "Anche la difesa di Stasi ha depositato una richiesta di revisione il 30 novembre. Le due istanze sono sottoposte alla Corte di Brescia, che dovrà valutarne l’ammissibilità secondo le regole del procedimento. La presenza di due richieste non significa che la Corte abbia già condiviso una tesi o riaperto il merito. Le parti possono presentare argomenti e documenti diversi; il giudice deve esaminarli nella sede competente. Fino a una decisione, la condanna definitiva pronunciata nel 2015 resta efficace. La narrazione distingue il contenuto delle istanze dall’esito che ancora manca.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1370_1433_v1"
+            ],
+            "target_words": 89
+          },
+          {
+            "id": "p27",
+            "topic": "La revisione e i suoi passaggi",
+            "source_text": "La revisione è un rimedio straordinario contro una condanna definitiva e segue passaggi processuali precisi. Il deposito di un’istanza non sospende automaticamente la sentenza e non equivale a un’assoluzione. La Corte competente valuta se sussistano le condizioni per procedere; l’eventuale esame successivo riguarda poi il merito delle prove e delle argomentazioni. Al 14 dicembre 2026 l’udienza di ammissibilità non è stata fissata. Le date ipotizzate dalla stampa, compreso un possibile mese di marzo, restano previsioni e vanno indicate come tali finché non arriva una convocazione ufficiale.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1684_1757_v1"
+            ],
+            "target_words": 86
+          },
+          {
+            "id": "p28",
+            "topic": "Separare gli altri procedimenti",
+            "source_text": "Il caso comprende procedimenti distinti: la revisione della condanna di Stasi, l’accusa di omicidio rivolta a Sempio, l’indagine sull’archiviazione del 2017 e l’inchiesta sulle presunte anomalie del RIS. Le notizie possono riferirsi agli stessi documenti o a persone che compaiono in più filoni, ma le domande giuridiche non coincidono. Un’udienza preliminare fissata per il 25 febbraio 2027 riguarda l’accusa contro Sempio, non la revisione né il filone sui pagamenti. Un aggiornamento diventa comprensibile solo quando si specificano ufficio, procedimento e fase.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ],
+            "target_words": 81
+          },
+          {
+            "id": "p29",
+            "topic": "Epilogo: che cosa sappiamo dei pedali",
+            "source_text": "Dai documenti descritti finora emerge una questione concreta: la richiesta di revisione richiama una sequenza di esiti e annotazioni del RIS del 2007 e ne contesta il percorso documentale. Non abbiamo qui una decisione della Corte che stabilisca che cosa significhi il dato né a chi sia attribuibile. La Procura generale e la difesa hanno chiesto la revisione; la Corte deve ancora valutarne l’ammissibilità. La condanna definitiva resta efficace. Il punto successivo sarà l’esame degli atti completi e delle argomentazioni delle parti, non una deduzione ricavata da un titolo o da una clip. Continueremo a distinguere i risultati tecnici dalle ipotesi sulla loro origine, le richieste processuali dalle decisioni e la presenza di materiale biologico dalla prova di un coinvolgimento nel delitto. È il modo corretto di seguire gli aggiornamenti senza anticipare il giudizio.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_946_988_v1"
+            ],
+            "target_words": 134
+          },
+          {
+            "id": "p30",
+            "topic": "Il metodo e il quesito del test",
+            "source_text": "Per comprendere un risultato bisogna partire dal quesito posto al laboratorio: che cosa si cercava, su quale campione e con quale procedura. Due analisi possono dare risposte apparentemente diverse se affrontano domande diverse o se si svolgono in fasi distinte. La cronaca riporta i risultati in poche righe, ma la valutazione tecnica dipende dai protocolli e dalla documentazione completa. Nel caso dei pedali, l’esame del sangue e l’analisi del DNA non vanno descritti come se fossero lo stesso test. Il loro rapporto deve essere spiegato da chi ha competenza e sottoposto al vaglio delle parti.",
+            "clip_ids": [
+              "yt_G2cwTFbO15M_988_1000_v1"
+            ],
+            "target_words": 95
+          },
+          {
+            "id": "p31",
+            "topic": "Il peso del contesto nel DNA",
+            "source_text": "Il materiale biologico va valutato assieme al contesto del reperto e alla storia dei suoi passaggi. Contano la quantità, la qualità, i possibili trasferimenti, le condizioni di conservazione e la tracciabilità. Questi aspetti non consentono di dichiarare contaminazione o esclusione senza dati: indicano quali verifiche servono. Anche una corrispondenza genetica, se accertata, non fornisce da sola una data o una dinamica. Per collegare una traccia a un fatto servono elementi indipendenti e una spiegazione coerente. La richiesta di revisione propone un significato per la documentazione; i giudici dovranno valutare argomenti e limiti nel procedimento.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_661_714_v1"
+            ],
+            "target_words": 94
+          },
+          {
+            "id": "p32",
+            "topic": "Domande aperte sui documenti",
+            "source_text": "Al momento restano aperte domande verificabili: esiste una copia integrale e autenticata del foglio del 26 settembre? Quali dati grezzi permettono di interpretarlo? A quali campioni si riferiscono i due esiti del 20 settembre? Come furono riportati i risultati nei documenti trasmessi? Le risposte devono venire dalle carte e dalle spiegazioni degli esperti, non da una ricostruzione ipotetica in video. Se un documento chiarirà una data o una procedura, aggiorneremo quel passaggio; se una domanda resta senza risposta, lo diremo. La precisione consiste nel delimitare ciò che sappiamo. Va tenuto distinto anche il livello del dato: un’annotazione può attestare che un passaggio è stato registrato, ma il suo significato dipende dal protocollo e dai documenti che lo accompagnano. Il controllo non consiste nel scegliere quale versione suoni più convincente, ma nel verificare la sequenza e lasciare che le parti discutano le conclusioni tecniche davanti alla Corte.",
+            "clip_ids": [
+              "yt_gM_7UnW1YZw_220_228_v1"
+            ],
+            "target_words": 146
+          },
+          {
+            "id": "epilogo-finale",
+            "topic": "Epilogo finale — gli ultimi aggiornamenti sui pedali e il RIS",
+            "source_text": "Arrivati alla chiusura, torniamo al punto da cui è partita la puntata: che cosa si può dire oggi, con precisione, dei documenti del RIS sui pedali della bicicletta collegata ad Alberto Stasi? La risposta deve tenere insieme due livelli. Da una parte c’è il contenuto che la Procura generale di Milano ha richiamato nella richiesta di revisione. Dall’altra c’è ciò che la Corte d’Appello di Brescia deve ancora valutare. Un documento acquisito, una dichiarazione raccolta e una richiesta depositata possono essere importanti, ma non sono già una decisione giudiziaria.\n\nSecondo le ricostruzioni degli atti pubblicate il primo dicembre, la documentazione acquisita presso il RIS di Parma comprende dati grezzi, risultati del 20 settembre 2007 e un documento successivo relativo a un campione indicato come Bu_p bis. La Procura generale sostiene che alcuni risultati non fossero riportati nei verbali trasmessi ai magistrati. Questa è la contestazione documentale centrale: capire quali dati esistessero, quando furono prodotti, in quale forma circolarono e perché alcuni non comparirebbero nella documentazione processuale allora disponibile.\n\nLa sequenza richiede attenzione anche perché i risultati vengono descritti in modo diverso. Il DNA attribuito a Chiara Poggi sui pedali, due successivi esiti negativi e un test specifico sulla presenza di sangue non rispondono tutti alla stessa domanda. Un test può cercare un materiale biologico, un altro può verificare la presenza di sangue, un altro ancora può ottenere un profilo genetico. Per interpretare la sequenza occorrono il protocollo, i campioni, i controlli, i dati di laboratorio e i verbali completi. Una frase come “esito negativo” non va estesa oltre il quesito a cui quel test era rivolto.\n\nLa Procura generale considera significativo il rapporto tra un foglio di lavoro, la data degli esami e la testimonianza di Giorgio Portera, ex appartenente al RIS, che ha riferito di una confidenza ricevuta da Alberto Marino sul test specifico per il sangue. La richiesta interpreta questi elementi come convergenti e li propone ai giudici nel quadro della revisione. La difesa di Stasi ha presentato una propria istanza. Il compito di verificare la tenuta di ciascun passaggio spetta ora al giudice, nel contraddittorio tra le parti.\n\nC’è poi la differenza tra la tabella che sarebbe stata trasmessa nel gennaio 2026 e il documento originale acquisito successivamente. Secondo quanto riferito negli articoli che descrivono l’istanza, il dato sul profilo maschile non comparirebbe nella prima tabella, mentre sarebbe presente nel documento rinvenuto negli archivi. Per chiarire questa differenza servono versioni integrali, date, metadati, percorsi di trasmissione e responsabilità di chi ha redatto o inoltrato i documenti. Da sola, la differenza non stabilisce chi abbia agito, con quale intenzione o con quale effetto sul processo.\n\nProprio su questi passaggi la Procura di Pavia ha aperto un distinto filone d’indagine relativo alle anomalie negli accertamenti del RIS. L’otto dicembre ANSA ha riferito che gli investigatori vogliono chiarire se Alberto Marino abbia agito in autonomia o se altre persone fossero a conoscenza dei risultati, e che l’indagine potrebbe allargarsi. Il servizio riporta dichiarazioni e ipotesi investigative, non una conclusione definitiva. Al 14 dicembre non si può descrivere un depistaggio come accertato, né attribuire responsabilità penali sulla base di un’indagine ancora in corso.\n\nAnche le dichiarazioni dei testimoni vanno collocate con cura. Alcuni ex appartenenti al RIS hanno ricordato conversazioni o riferito di non ricordare se la questione fosse stata discussa negli uffici. Una memoria incerta non equivale né a conferma né a smentita. Gli investigatori devono confrontare le diverse testimonianze con i documenti contemporanei, le procedure del laboratorio e le comunicazioni conservate. È un lavoro che può produrre risposte, ma fino a quel momento il racconto pubblico deve distinguere fra ricordo, documento e valutazione dell’autorità giudiziaria.\n\nLa richiesta di revisione contiene anche altri elementi. Tra questi, le analisi dei tappetini della Golf di Stasi e le dichiarazioni del perito Roberto Testi, che secondo RaiNews ha chiarito di avere cercato microtracce con un obiettivo diverso da quello degli accertamenti del RIS. Una differenza di metodo o di obiettivo può aiutare a spiegare perché due analisi non coincidano, ma non risolve da sola quale conclusione sia corretta. I risultati devono essere letti considerando la domanda iniziale, le condizioni dell’esperimento, le fotografie, la documentazione e il confronto tra consulenti.\n\nLa Corte d’Appello di Brescia deve anzitutto pronunciarsi sull’ammissibilità delle due richieste di revisione, quella della Procura generale e quella della difesa. Le cronache hanno indicato marzo 2027 come possibile periodo, ma al 14 dicembre la data non è ufficiale. Un’eventuale udienza o camera di consiglio non equivale già alla riapertura del merito. La condanna definitiva di Stasi, pronunciata nel 2015, resta efficace finché un provvedimento giudiziario non la modifica. Questo passaggio va ripetuto perché la notizia di una richiesta non deve essere presentata come un annullamento.\n\nVa mantenuta separata anche la posizione di Andrea Sempio. La Procura di Pavia lo accusa nel procedimento per omicidio, la cui udienza preliminare è fissata al 25 febbraio 2027. La revisione della condanna di Stasi riguarda invece la valutazione del giudicato e delle nuove prove invocate. Il filone sui presunti pagamenti del 2017 e l’indagine sulle anomalie del RIS hanno oggetti ancora diversi. Le vicende si incrociano in alcune fonti e in alcuni reperti, ma hanno fascicoli, ipotesi, soggetti e passaggi processuali distinti. Un aggiornamento di un fascicolo non va automaticamente trasferito agli altri.\n\nPer seguire le prossime settimane, gli indicatori concreti sono pochi e verificabili: un provvedimento della Corte d’Appello di Brescia sulla forma del vaglio e sulla sua data; eventuali atti depositati dalle parti; aggiornamenti ufficiali sul lavoro investigativo della Procura di Pavia; e, più avanti, le decisioni dei giudici nei rispettivi procedimenti. Le indiscrezioni possono anticipare temi, ma vanno controllate sul testo degli atti. Anche quando una fonte giornalistica è affidabile, è bene dire se sta riportando una richiesta, una testimonianza, un’ipotesi o un provvedimento.\n\nIl senso di questa ricostruzione non è scegliere un colpevole in anticipo. È capire quali documenti vengono citati, quale domanda scientifica ciascun test affrontava, quali differenze documentali sono state segnalate e quali verifiche restano da fare. Se i dati saranno ritenuti ammissibili, i giudici ne valuteranno il peso insieme agli altri elementi, non isolandoli dal quadro complessivo. Se una contestazione non sarà dimostrata, dovrà essere raccontata come tale. In ogni caso, il linguaggio deve seguire gli atti e non sostituirsi al processo.\n\nAl 14 dicembre 2026, quindi, i fatti accertabili sono questi: esistono richieste di revisione depositate; la Procura generale ha richiamato documenti e risultati delle analisi del 2007; la Procura di Pavia indaga sulle anomalie riferite; e la Corte d’Appello di Brescia non ha ancora deciso sull’ammissibilità. Le interpretazioni delle parti restano attribuite a chi le sostiene. Le indagini non sono sentenze, e la condanna definitiva resta in vigore fino a un’eventuale decisione diversa.\n\nIl prossimo capitolo non sarà scritto da una clip o da un titolo, ma dagli atti che verranno acquisiti e dalle motivazioni dei giudici. Quando arriveranno, potranno essere confrontati con questa cronologia: che cosa si sapeva nel 2007, che cosa è stato ritrovato nei fascicoli, che cosa è stato trasmesso nel 2026 e quale valore la Corte attribuirà a ogni passaggio. Fino ad allora, la domanda resta aperta e circoscritta: i documenti del RIS cambiano davvero la valutazione della condanna? La risposta appartiene al procedimento di revisione, non a una conclusione anticipata. Per tutti gli indagati e gli imputati vale la presunzione di innocenza.\n",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1128_1217_v1"
+            ],
+            "target_words": 1234
+          }
+        ],
+        "target_words": 3731,
+        "min_total_words": 3711,
+        "max_total_words": 3751,
+        "min_duration_ms": 1380000,
+        "max_duration_ms": 2700000
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "-1%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-ris-pedali-20261214-r14",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.15,
+              "seed": 11
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": false,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "intro": {
+        "title": "Apertura — il foglio del RIS sui pedali",
+        "clip_ids": [
+          "yt_Koa43BvVe2w_40_57_v1"
+        ],
+        "playback": {
+          "audio_mode": "original_clip",
+          "use_full_clip": true
+        }
+      }
+    }
+  ],
+  "allow_script_overlap": true
+}

@@ -1,0 +1,38 @@
+{
+ "galimberti": {
+  "urls": [
+   "https://www.youtube.com/watch?v=arVmczOyLpU",
+   "https://www.youtube.com/watch?v=jRCrgo1Bh4c",
+   "https://www.youtube.com/watch?v=JpiuR5YeGN4",
+   "https://www.youtube.com/watch?v=bz0AW5K5_GE",
+   "https://www.youtube.com/watch?v=ZeMal6pnR9s"
+  ],
+  "titles": [
+   "Ep. 102 Riprendiamoci il futuro con Galimberti - Muschio Selvaggio Podcast",
+   "4 chiacchiere con Umberto Galimberti",
+   "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?"
+  ],
+  "channels": [
+   "MuschioSelvaggio",
+   "Marco Montemagno",
+   "Clinica Rizzola",
+   "Psicologia - Luca Mazzucchelli",
+   "Alessandro Raggi"
+  ],
+  "subscribers": "n.d. (yt-dlp channel_followers NA al probe; limite 25k non applicato, solo informativo)",
+  "text_source": "sottotitoli IT originali completi via /api/clips/transcript (provider yt-dlp, source_language it, is_original true) — nessun ASR necessario",
+  "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+  "folder_name": "Galimbe (cartella esistente in Saggezza, nome tronco in Drive)",
+  "previous_work": "19NjZoCqdhs già lavorato: 15 file in Galimbe su Drive (nomi descrittivi, non yt_*). Non incluso in questo batch. I 5 scelti sono nuovi (non in 19NjZoCqdhs né nei 108 vid saggezza esistenti).",
+  "discards": [
+   "La7 MN7-1mN24Vc e VipbcfzO2wo: TV/emittente",
+   "La Repubblica LE1e_8bwoAg: giornale/TV, 26 min",
+   "Tv2000it VQRbucAVcBQ: TV",
+   "compilation/reupload Galimberti Mente, Silenzi Emotivi, Grandi Lezioni, Umberto Galimberti Podcast, QuelloCheDeviSapere, PsyMastery: ritagli/compilation",
+   "TBP7uFWOEdM Comune di Capannori 62 min e BAQkBOcwsnU Rinascimento 69 min: riserve buone, non presi per tenere 5 video (probe ok, 1451/1443 cue)",
+   "-sXNGM0F4sI-style duplicati: nessuno scelto è 19NjZoCqdhs"
+  ]
+ }
+}

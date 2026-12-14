@@ -1,0 +1,349 @@
+{
+ "url": "https://www.youtube.com/watch?v=dbiVM2ZKv-U",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261214-garofano-dbiVM2ZKv-U",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:08",
+   "end": "00:18",
+   "name": "14 maggio 2014: Bellerio chiede motivi di incompatibilità",
+   "category": "interview",
+   "source_title": "Garlasco, Bocellari: Garofano e Testi? Avremmo chiesto un altro perito - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Il 14 maggio 2014 la presidente Bellerio chiede ai periti se ci sono motivi di incompatibilita. La domanda e se conoscevano l'Accademia con Garofano e Testi soci.",
+   "topics": [
+    "14 maggio 2014: Bellerio chiede motivi di incompatibilità",
+    "maggio",
+    "2014",
+    "presidente",
+    "corte",
+    "Bellerio",
+    "chiede",
+    "motivi",
+    "incompatibilita",
+    "periti",
+    "aula",
+    "Accademia",
+    "soci",
+    "insieme",
+    "Garofano",
+    "Testi"
+   ],
+   "tags": [
+    "maggio",
+    "2014",
+    "presidente",
+    "corte",
+    "Bellerio",
+    "chiede",
+    "motivi",
+    "incompatibilita",
+    "periti",
+    "aula",
+    "Accademia",
+    "soci",
+    "insieme",
+    "Garofano",
+    "Testi"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Roberto Testi",
+    "Barbara Bellerio"
+   ]
+  },
+  {
+   "start": "00:21",
+   "end": "00:31",
+   "name": "Bocellari era in aula come sostituto processuale",
+   "category": "interview",
+   "source_title": "Garlasco, Bocellari: Garofano e Testi? Avremmo chiesto un altro perito - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Bocellari era in aula nel 2014 come sostituto processuale, nell'udienza in cui viene conferito l'incarico ai periti.",
+   "topics": [
+    "Bocellari era in aula come sostituto processuale",
+    "ero",
+    "aula",
+    "2014",
+    "sostituto",
+    "processuale",
+    "udienza",
+    "conferito",
+    "incarico",
+    "periti",
+    "giurano",
+    "dichiarazione",
+    "assenza",
+    "incompatibilita",
+    "formula"
+   ],
+   "tags": [
+    "ero",
+    "aula",
+    "2014",
+    "sostituto",
+    "processuale",
+    "udienza",
+    "conferito",
+    "incarico",
+    "periti",
+    "giurano",
+    "dichiarazione",
+    "assenza",
+    "incompatibilita",
+    "formula"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Roberto Testi",
+    "Barbara Bellerio"
+   ]
+  },
+  {
+   "start": "01:08",
+   "end": "01:21",
+   "name": "Se lo avesse saputo, comportamento diverso?",
+   "category": "interview",
+   "source_title": "Garlasco, Bocellari: Garofano e Testi? Avremmo chiesto un altro perito - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Alla domanda se si sarebbe comportato in modo diverso, Bocellari dice che, con un rapporto economico o professionale tra i soci, andava sottoposto al vaglio della Corte.",
+   "topics": [
+    "Se lo avesse saputo, comportamento diverso?",
+    "avesse",
+    "saputo",
+    "comportato",
+    "diverso",
+    "sponsorizzazioni",
+    "interfacciano",
+    "soggetti",
+    "rapporto",
+    "natura",
+    "economica",
+    "professionale",
+    "soci",
+    "circostanza",
+    "vaglio",
+    "Corte"
+   ],
+   "tags": [
+    "avesse",
+    "saputo",
+    "comportato",
+    "diverso",
+    "sponsorizzazioni",
+    "interfacciano",
+    "soggetti",
+    "rapporto",
+    "natura",
+    "economica",
+    "professionale",
+    "soci",
+    "circostanza",
+    "vaglio",
+    "Corte"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Roberto Testi",
+    "Barbara Bellerio"
+   ]
+  },
+  {
+   "start": "00:35",
+   "end": "00:45",
+   "name": "La formula prevede anche la dichiarazione di assenza di incompatibilità",
+   "category": "hook",
+   "source_title": "Garlasco, Bocellari: Garofano e Testi? Avremmo chiesto un altro perito - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "La formula prevede anche la dichiarazione dell'assenza di incompatibilita.",
+   "topics": [
+    "La formula prevede anche la dichiarazione di assenza di incompatibilità",
+    "formula",
+    "prevede",
+    "dichiarazione",
+    "assenza",
+    "incompatibilita",
+    "conoscevo",
+    "Accademia",
+    "risposta",
+    "giuramento",
+    "periti"
+   ],
+   "tags": [
+    "formula",
+    "prevede",
+    "dichiarazione",
+    "assenza",
+    "incompatibilita",
+    "conoscevo",
+    "Accademia",
+    "risposta",
+    "giuramento",
+    "periti"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Roberto Testi",
+    "Barbara Bellerio"
+   ]
+  },
+  {
+   "start": "00:47",
+   "end": "00:53",
+   "name": "'Non eravamo a conoscenza dell'Accademia'",
+   "category": "hook",
+   "source_title": "Garlasco, Bocellari: Garofano e Testi? Avremmo chiesto un altro perito - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Bocellari dice di non essere stato a conoscenza di quella Accademia.",
+   "topics": [
+    "'Non eravamo a conoscenza dell'Accademia'",
+    "ero",
+    "conoscenza",
+    "Accademia",
+    "eravamo",
+    "oggi",
+    "bene",
+    "preciso",
+    "tratti",
+    "inchiesta",
+    "seguiamo",
+    "interesse"
+   ],
+   "tags": [
+    "ero",
+    "conoscenza",
+    "Accademia",
+    "eravamo",
+    "oggi",
+    "bene",
+    "preciso",
+    "tratti",
+    "inchiesta",
+    "seguiamo",
+    "interesse"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Roberto Testi",
+    "Barbara Bellerio"
+   ]
+  },
+  {
+   "start": "01:21",
+   "end": "01:31",
+   "name": "Da sottoporre al vaglio della Corte",
+   "category": "micro",
+   "source_title": "Garlasco, Bocellari: Garofano e Testi? Avremmo chiesto un altro perito - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Si trattava di una circostanza da sottoporre al vaglio della Corte, che avrebbe dovuto valutare se ricorreva un vero motivo di incompatibilita.",
+   "topics": [
+    "Da sottoporre al vaglio della Corte",
+    "rapporto",
+    "economico",
+    "professionale",
+    "soci",
+    "circostanza",
+    "sottoporre",
+    "vaglio",
+    "Corte",
+    "valutare",
+    "motivo",
+    "vero",
+    "incompatibilita"
+   ],
+   "tags": [
+    "rapporto",
+    "economico",
+    "professionale",
+    "soci",
+    "circostanza",
+    "sottoporre",
+    "vaglio",
+    "Corte",
+    "valutare",
+    "motivo",
+    "vero",
+    "incompatibilita"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Roberto Testi",
+    "Barbara Bellerio"
+   ]
+  },
+  {
+   "start": "00:18",
+   "end": "00:25",
+   "name": "Conoscevate l'Accademia con Garofano e Testi soci?",
+   "category": "micro",
+   "source_title": "Garlasco, Bocellari: Garofano e Testi? Avremmo chiesto un altro perito - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "La domanda e se conoscevano l'Accademia che vedeva Garofano e Testi soci insieme.",
+   "topics": [
+    "Conoscevate l'Accademia con Garofano e Testi soci?",
+    "conoscevate",
+    "Accademia",
+    "soci",
+    "insieme",
+    "Garofano",
+    "Testi",
+    "ero",
+    "aula",
+    "2014",
+    "sostituto",
+    "processuale"
+   ],
+   "tags": [
+    "conoscevate",
+    "Accademia",
+    "soci",
+    "insieme",
+    "Garofano",
+    "Testi",
+    "ero",
+    "aula",
+    "2014",
+    "sostituto",
+    "processuale"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Roberto Testi",
+    "Barbara Bellerio"
+   ]
+  }
+ ]
+}

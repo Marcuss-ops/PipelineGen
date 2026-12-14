@@ -1,0 +1,70 @@
+{
+ "url": "https://www.youtube.com/watch?v=vIDUVoKggjU",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261214-garofano-vIDUVoKggjU",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:13",
+   "end": "01:25",
+   "name": "Il sospetto dei PM di un'azione coordinata",
+   "category": "hook",
+   "source_title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "I PM sospettano che negli ultimi mesi ci sia stata un'azione coordinata tra più persone per inquinare le indagini.",
+   "topics": [
+    "Il sospetto dei PM di un'azione coordinata",
+    "sospettano",
+    "ultimi",
+    "mesi",
+    "azione",
+    "coordinata",
+    "più",
+    "persone",
+    "inquinare",
+    "indagini",
+    "Marino",
+    "cancellato",
+    "dati",
+    "tabelle",
+    "2016"
+   ],
+   "tags": [
+    "sospettano",
+    "ultimi",
+    "mesi",
+    "azione",
+    "coordinata",
+    "più",
+    "persone",
+    "inquinare",
+    "indagini",
+    "Marino",
+    "cancellato",
+    "dati",
+    "tabelle",
+    "2016"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Alberto Stasi",
+    "Alberto Marino",
+    "Chiara Poggi"
+   ]
+  }
+ ]
+}

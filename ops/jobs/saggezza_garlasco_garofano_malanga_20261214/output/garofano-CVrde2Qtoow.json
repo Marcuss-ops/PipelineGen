@@ -1,0 +1,108 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=CVrde2Qtoow",
+ "title": "Caso Garlasco: la mia risposta a falsità e intercettazioni (Bugalalla)",
+ "channel": "Luciano Garofano",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:49",
+   "end": "01:26",
+   "topic": "Garofano nega di aver passato documenti a giornalisti",
+   "vector_description": "escludo categoricamente passaggio documenti foto ricostruzioni non legittimati magistrati Procura Repubblica polizia giudiziaria intercettazioni diffuse sembra mamma Chiara avvocato Tizzoni Stefania Cappa Diuval Garofano ha consegnato",
+   "summary": "Garofano esclude categoricamente di aver passato documenti, foto o ricostruzioni a chi non fosse legittimato: magistrati, Procura o polizia giudiziaria. Sulle intercettazioni diffuse, Stefania Cappa dice che Garofano ha consegnato, non come si vuol far passare che gli ha consegnato."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:40",
+   "end": "02:17",
+   "topic": "La relazione consegnata il 17 novembre, l'intercettazione è del 29",
+   "vector_description": "comandante RIS Garofano poteva intendersi relazione scritta risultati analisi DNA impronte digitali consegnata collaboratori 17 novembre intercettazione Bugalalla 29 novembre diffusa video",
+   "summary": "Per Garofano, comandante del RIS allora, poteva intendersi la relazione scritta con i risultati di DNA e impronte, consegnata dai collaboratori il 17 novembre. L'intercettazione audio diffusa da Bugalalla è invece del 29 novembre."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:10",
+   "end": "02:46",
+   "topic": "Divieto violato e azioni legali con lo studio Carra",
+   "vector_description": "Bugalalla violato divieto pubblicare intercettazioni mai riprodotte sentenze processo Stasi interesse mediatico infangare onore illazioni web studio Carra avvocato Daniele Carra Parma azioni legali",
+   "summary": "Garofano accusa Bugalalla di aver violato il divieto di pubblicare intercettazioni mai riprodotte nelle sentenze del processo Stasi, per creare interesse mediatico e infangare il suo onore. Con lo studio legale Carra di Parma sono state promosse azioni legali."
+  },
+  {
+   "clip_id": 4,
+   "start": "03:07",
+   "end": "03:43",
+   "topic": "Documenti coperti da segreto: deduzioni lasciate allo spettatore",
+   "vector_description": "mezzi Bugalalla possesso documenti segreto Procura difese Stasi Poggi atti giornalisti carta stampata televisioni deduzioni post consulenza Linarello materiale riservato",
+   "summary": "Garofano chiede con quali mezzi Bugalalla sia venuta in possesso di documenti coperti dal segreto, che finora avevano solo Procura e difese di Stasi o dei Poggi. Lascia allo spettatore le conseguenti deduzioni."
+  },
+  {
+   "clip_id": 5,
+   "start": "03:53",
+   "end": "04:31",
+   "topic": "Materiale ricevuto dagli avvocati per la consulenza, mai diffuso",
+   "vector_description": "ricevuto materiale avvocati penalisti consulenza rispondere Linarello data avvocati mai diffuso documenti riservati Bugalalla diffuso falsamente interpretati offendere diffamare differenze",
+   "summary": "Garofano dice di aver ricevuto quel materiale da avvocati penalisti solo per redigere una consulenza di risposta alla consulenza Linarello, data agli avvocati e mai diffusa. Bugalalla invece avrebbe diffuso documenti riservati, falsamente interpretati per offenderlo e diffamarlo."
+  },
+  {
+   "clip_id": 6,
+   "start": "05:31",
+   "end": "06:10",
+   "topic": "La precisazione sul reato prescritto era solo una risposta ai giornalisti",
+   "vector_description": "precisazione reato prescritto semmai commesso discolparmi non mai commesso reato diffondere documenti segreto rispondere giornalisti preparati falsità Garofano carriera serietà onestà",
+   "summary": "Sul reato prescritto, Garofano precisa di non essersi voluto discolpare: non ha mai commesso alcun reato né diffuso documenti coperti dal segreto. Lo disse solo per rispondere a giornalisti poco preparati che avevano dato credito a quelle falsità."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:31",
+   "end": "01:46",
+   "topic": "'Garofano ha consegnato', non 'gli ha consegnato'",
+   "vector_description": "Stefania Cappa intercettazione testualmente Garofano ha consegnato non gli ha consegnato Diuval Mediaset relazione comandante RIS",
+   "summary": "Stefania dice testualmente: Garofano ha consegnato. E non, come si vuol far passare, gli ha consegnato."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:27",
+   "end": "02:40",
+   "topic": "Azioni legali in arrivo contro chi ha diffuso e rilanciato",
+   "vector_description": "risultato ottenuto rilanciato web illazioni studio Carra Parma azioni legali seguiranno divulgato intercettazioni commenti social carta stampata trasmissioni",
+   "summary": "Con lo studio Carra sono state promosse azioni legali e ne seguiranno altre, non solo contro chi ha divulgato le intercettazioni ma anche contro chi le ha commentate o rilanciate."
+  },
+  {
+   "hook_id": 3,
+   "start": "06:36",
+   "end": "06:51",
+   "topic": "'La mia carriera è scandita da serietà, onestà e scrupolosità'",
+   "vector_description": "non ho passato materiale carriera serietà onestà scrupolosità opinioni sbagliate falsità danneggiarmi Garofano puntualizzazione",
+   "summary": "Io non ho assolutamente passato del materiale, perché la mia carriera è sempre stata scandita dalla serietà, dall'onestà e dalla scrupolosità."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:49",
+   "end": "01:01",
+   "topic": "'Escludo categoricamente' il passaggio di documenti",
+   "vector_description": "escludo categoricamente passaggio documenti foto ricostruzioni non legittimati magistrati Procura polizia giudiziaria Garofano",
+   "summary": "Io escludo categoricamente un mio passaggio di documenti, foto o ricostruzioni a persone che non fossero soggetti legittimati ad averli."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:28",
+   "end": "03:33",
+   "topic": "'Lascio a voi conseguenti deduzioni'",
+   "vector_description": "conseguenti deduzioni documenti segreto Procura difese Stasi Poggi Bugalalla Garofano domanda mezzi possesso atti",
+   "summary": "Lascio a voi conseguenti deduzioni."
+  },
+  {
+   "micro_id": 3,
+   "start": "07:02",
+   "end": "07:10",
+   "topic": "'Non fatevi opinioni sbagliate sulla base di falsità'",
+   "vector_description": "opinioni sbagliate falsità scopo danneggiarmi Garofano rifletterete due motivi carriera onestà",
+   "summary": "Non vi fate delle opinioni sbagliate sulla base di falsità che hanno solo lo scopo di danneggiarmi."
+  }
+ ]
+}

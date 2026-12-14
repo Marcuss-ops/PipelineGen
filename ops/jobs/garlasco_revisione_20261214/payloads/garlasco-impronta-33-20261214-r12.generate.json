@@ -1,0 +1,877 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "garlasco-impronta-33-20261214-r12",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "garlasco-impronta-33-20261214-r12",
+      "project": "garlasco_impronta_33_20261214_r12",
+      "title": "Garlasco: impronta 33, cosa sappiamo e cosa resta da verificare",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario italiano. Voce narrante unica Giuseppe a -12 Hz; testo sorgente verbatim in segmenti espliciti. Raccordi compatti; cutaway con audio originale e senza voiceover. Chiusura autonoma sull’impronta 33. Glitch 0,15 e plate rossa. Attribuisci le tesi e non anticipare decisioni.",
+      "source": {
+        "type": "clips",
+        "topic": "L’impronta 33 sulle scale verso la cantina: posizione del reperto, attribuzioni della Procura e della difesa, dichiarazione di Sempio e limiti dell’impronta.",
+        "source_text": "Aggiornamento al 14 dicembre 2026: l’impronta 33 è una traccia palmare sul muro delle scale verso la cantina della casa dei Poggi. La difesa di Alberto Stasi l’11 dicembre ha sostenuto che le nuove prove collegano la traccia all’autore del delitto e che non appartiene a Stasi. La Procura di Pavia ha associato la traccia ad Andrea Sempio. Sempio ha dichiarato che potrebbe aver appoggiato la mano sulla parete scendendo in cantina con Marco Poggi. Nel 2007 i RIS non considerarono l’impronta insanguinata; sulla parete c’erano altre impronte. Sono tesi e dichiarazioni, non una decisione definitiva sull’identità o sul significato del reperto. La revisione è al vaglio della Corte d’Appello di Brescia, data non fissata; marzo è solo un’ipotesi riportata dalla stampa. L’udienza preliminare di Sempio è il 25 febbraio 2027 e riguarda un altro procedimento. La condanna definitiva di Stasi resta tale finché non interviene un’eventuale revisione. Presunzione di innocenza.",
+        "clip_ids": [
+          "yt_Bu3wqhZPR48_1200_1240_v1",
+          "yt_Bu3wqhZPR48_1398_1464_v1",
+          "yt_Bu3wqhZPR48_1742_1753_v1",
+          "yt_Bu3wqhZPR48_1764_1844_v1",
+          "yt_Bu3wqhZPR48_1960_2054_v1",
+          "yt_Bu3wqhZPR48_2430_2482_v1",
+          "yt_Bu3wqhZPR48_916_985_v1",
+          "yt_HqshVryJ6lg_337_392_v1",
+          "yt_HqshVryJ6lg_589_632_v1",
+          "yt_HqshVryJ6lg_638_685_v1",
+          "yt_Koa43BvVe2w_319_408_v1",
+          "yt_Koa43BvVe2w_918_973_v1",
+          "yt_nnF8Z2o27u8_1137_1155_v1",
+          "yt_nnF8Z2o27u8_149_221_v1",
+          "yt_nnF8Z2o27u8_382_429_v1",
+          "yt_sf5ZrrVqY3Q_1183_1230_v1",
+          "yt_sf5ZrrVqY3Q_1230_1312_v1",
+          "yt_sf5ZrrVqY3Q_623_638_v1",
+          "yt_xxpJfbMG7Oo_1017_1031_v1",
+          "yt_xxpJfbMG7Oo_1370_1433_v1",
+          "yt_xxpJfbMG7Oo_247_262_v1",
+          "yt_xxpJfbMG7Oo_455_541_v1",
+          "yt_zldJjKZqbZE_661_714_v1",
+          "yt_zldJjKZqbZE_876_946_v1",
+          "yt_zldJjKZqbZE_946_988_v1",
+          "yt_Koa43BvVe2w_1128_1217_v1"
+        ],
+        "num_clips": 25,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "i01",
+            "topic": "Dove si trova la traccia",
+            "source_text": "L’impronta 33 è una traccia palmare individuata sul muro delle scale che scendono verso la cantina della casa dei Poggi. Per orientarsi, conviene partire dal luogo e dal tipo di reperto: è una traccia sulla parete, non un oggetto trovato isolato né una ricostruzione autonoma dell’intera scena. La sua posizione spiega perché sia tornata al centro dell’attenzione, ma da sola non stabilisce chi l’abbia lasciata o quando.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1017_1031_v1"
+            ],
+            "target_words": 67
+          },
+          {
+            "id": "clip-cutaway-0",
+            "topic": "Clip originale: Dove si trova la traccia",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1017_1031_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i02",
+            "topic": "Che cosa venne rilevato nel 2007",
+            "source_text": "Nel 2007 i RIS esaminarono la parete e non considerarono l’impronta 33 insanguinata. Sulla stessa superficie erano presenti altre tracce. Questi elementi di contesto servono a evitare una semplificazione: il reperto non può essere descritto come una macchia di sangue e la sua presenza va letta insieme alla documentazione dell’epoca, alle modalità di repertazione e alle analisi effettivamente svolte.",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_623_638_v1"
+            ],
+            "target_words": 59
+          },
+          {
+            "id": "clip-cutaway-1",
+            "topic": "Clip originale: Che cosa venne rilevato nel 2007",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_623_638_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i03",
+            "topic": "La posizione della difesa di Stasi",
+            "source_text": "Nell’istanza depositata l’11 dicembre, la difesa di Alberto Stasi sostiene che le nuove prove ricollegherebbero l’impronta 33 all’autore del delitto e che la traccia non appartiene a Stasi. Questa è la tesi della difesa, da riferire come tale. La richiesta di revisione non è una sentenza: spetta ai giudici valutare prima se sia ammissibile e, in seguito, quale valore attribuire ai singoli elementi.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_247_262_v1"
+            ],
+            "target_words": 63
+          },
+          {
+            "id": "clip-cutaway-2",
+            "topic": "Clip originale: La posizione della difesa di Stasi",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_247_262_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i04",
+            "topic": "La posizione della Procura di Pavia",
+            "source_text": "La Procura di Pavia ha associato l’impronta ad Andrea Sempio. Anche questa attribuzione va presentata come posizione investigativa, non come identificazione giudiziaria definitiva. Per capire che cosa può dimostrare una traccia palmare, occorre sapere quali comparazioni sono state eseguite, con quali campioni e con quali limiti. I dettagli tecnici devono venire dagli atti e dalle perizie, non dalle formule usate nei dibattiti televisivi.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1742_1753_v1"
+            ],
+            "target_words": 63
+          },
+          {
+            "id": "clip-cutaway-3",
+            "topic": "Clip originale: La posizione della Procura di Pavia",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1742_1753_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i05",
+            "topic": "La dichiarazione di Sempio",
+            "source_text": "Sempio ha dichiarato che potrebbe aver appoggiato la mano sulla parete mentre scendeva in cantina con Marco Poggi. È una spiegazione resa dall’interessato e va distinta dalle conclusioni tecniche sul reperto. La compatibilità di una dichiarazione con la posizione della traccia, la sua datazione e l’eventuale attribuzione sono domande diverse. Nessuna risposta può essere ricavata soltanto dal fatto che la parete fosse accessibile.",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_1137_1155_v1"
+            ],
+            "target_words": 63
+          },
+          {
+            "id": "clip-cutaway-4",
+            "topic": "Clip originale: La dichiarazione di Sempio",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_1137_1155_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i06",
+            "topic": "Le domande tecniche ancora aperte",
+            "source_text": "Le verifiche utili riguardano la qualità della traccia, la possibilità di datarla, il metodo di confronto e il margine di incertezza dell’attribuzione. È importante conoscere anche la catena di conservazione e il modo in cui il reperto è stato fotografato e descritto. Senza questi passaggi, una corrispondenza o un’esclusione rischiano di essere raccontate in modo più netto di quanto consentano i dati disponibili.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_337_392_v1"
+            ],
+            "target_words": 63
+          },
+          {
+            "id": "clip-cutaway-5",
+            "topic": "Clip originale: Le domande tecniche ancora aperte",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_337_392_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i07",
+            "topic": "Revisione e processo sono procedimenti distinti",
+            "source_text": "La revisione della condanna di Stasi si trova davanti alla Corte d’Appello di Brescia; al 14 dicembre non risulta fissata una data ufficiale per il vaglio. Le cronache hanno indicato marzo come ipotesi. Il procedimento relativo a Sempio, invece, ha una propria udienza preliminare fissata al 25 febbraio 2027. Sono percorsi distinti, con atti, parti e decisioni differenti, che non vanno fusi in una sola vicenda processuale.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1764_1844_v1"
+            ],
+            "target_words": 67
+          },
+          {
+            "id": "clip-cutaway-6",
+            "topic": "Clip originale: Revisione e processo sono procedimenti distinti",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1764_1844_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i08",
+            "topic": "Che cosa non cambia oggi",
+            "source_text": "La condanna definitiva di Alberto Stasi resta efficace finché un giudice non dispone diversamente. La richiesta di revisione apre una valutazione, non cancella il giudicato. Allo stesso modo, l’associazione investigativa dell’impronta a Sempio non equivale a una condanna. Tenere fermi questi due punti permette di descrivere le nuove tesi senza trasformarle in un verdetto anticipato o in una dichiarazione di innocenza.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1960_2054_v1"
+            ],
+            "target_words": 61
+          },
+          {
+            "id": "clip-cutaway-7",
+            "topic": "Clip originale: Che cosa non cambia oggi",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1960_2054_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i09",
+            "topic": "Come leggere le clip",
+            "source_text": "Le clip mostrano dichiarazioni e commenti pubblici sul caso; documentano il dibattito, non sostituiscono gli atti processuali. Quando un avvocato espone una tesi, la attribuiamo alla difesa. Quando una procura indica una pista, la attribuiamo agli investigatori. In questo modo immagini e narrazione restano collegate al loro contesto e lo spettatore può distinguere ciò che è stato dichiarato da ciò che è stato deciso.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1370_1433_v1"
+            ],
+            "target_words": 64
+          },
+          {
+            "id": "clip-cutaway-8",
+            "topic": "Clip originale: Come leggere le clip",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1370_1433_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i10",
+            "topic": "Il valore di un limite dichiarato",
+            "source_text": "Dire che una prova non consente ancora una conclusione non significa ignorarla. Significa precisare quale passaggio manca: una verifica tecnica, un confronto documentale o una valutazione del giudice. L’impronta 33 può avere un ruolo nella discussione sulla revisione, ma il suo peso dipende dal complesso degli atti e dal contraddittorio. Il racconto corretto conserva la domanda aperta finché non arrivano risposte verificabili.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_2430_2482_v1"
+            ],
+            "target_words": 62
+          },
+          {
+            "id": "clip-cutaway-9",
+            "topic": "Clip originale: Il valore di un limite dichiarato",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_2430_2482_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i11",
+            "topic": "Gli aggiornamenti da attendere",
+            "source_text": "I prossimi aggiornamenti rilevanti saranno gli atti ufficiali della Corte d’Appello di Brescia e gli eventuali dettagli tecnici depositati dalle parti. Una data annunciata come possibile non va presentata come fissata. Anche per l’udienza preliminare di Sempio conta ciò che sarà effettivamente deciso dal giudice. Una cronologia con fonte e data aiuta a separare gli annunci, le richieste delle parti e i provvedimenti giudiziari.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_946_988_v1"
+            ],
+            "target_words": 64
+          },
+          {
+            "id": "clip-cutaway-10",
+            "topic": "Clip originale: Gli aggiornamenti da attendere",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_946_988_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i12",
+            "topic": "Epilogo: che cosa sappiamo dell’impronta 33",
+            "source_text": "Alla fine, il dato più solido è la distinzione fra il luogo della traccia, le attribuzioni sostenute dalle parti e le decisioni che ancora mancano. La difesa di Stasi sostiene che l’impronta non sia sua e la collega all’autore del delitto; la Procura di Pavia l’ha associata a Sempio; Sempio ha offerto una possibile spiegazione della presenza della sua mano sulla parete. Nel 2007 i RIS non la considerarono insanguinata. Nessuno di questi elementi, preso da solo, decide la revisione. Il prossimo passaggio è il vaglio di ammissibilità a Brescia, la cui data non è ufficiale. Fino ad allora la condanna di Stasi resta valida e l’attribuzione investigativa non è una condanna per Sempio. Questo episodio si chiude con una domanda concreta: quali atti tecnici e quali motivazioni dei giudici permetteranno di valutare la traccia senza confondere ipotesi e accertamenti?",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1398_1464_v1"
+            ],
+            "target_words": 140
+          },
+          {
+            "id": "clip-cutaway-11",
+            "topic": "Clip originale: Epilogo: che cosa sappiamo dell’impronta 33",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1398_1464_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i13",
+            "topic": "Che cosa significa una traccia palmare",
+            "source_text": "Una traccia palmare consente di formulare ipotesi sull’identità solo se offre caratteristiche confrontabili e sufficientemente individualizzanti. La parola “impronta” non equivale automaticamente a un’identificazione: contano la qualità dell’immagine, le minuzie osservabili, il metodo di confronto e la spiegazione dei margini di errore. Per l’impronta 33 le parti hanno sostenuto valutazioni diverse. Per questo il pubblico dovrebbe chiedere quale analisi sia stata eseguita, con quali criteri e quali limiti siano dichiarati, invece di fermarsi alla formula “appartiene a”. La conclusione tecnica deve essere verificabile e sottoposta al contraddittorio.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_638_685_v1"
+            ],
+            "target_words": 87
+          },
+          {
+            "id": "clip-cutaway-12",
+            "topic": "Clip originale: Che cosa significa una traccia palmare",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_638_685_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i14",
+            "topic": "Attribuzione e datazione non coincidono",
+            "source_text": "Anche quando una traccia viene collegata a una persona, resta distinta la domanda su quando sia stata lasciata. Una parete di passaggio può essere toccata in momenti diversi e la presenza della traccia non stabilisce di per sé il rapporto con il delitto. Nel dibattito sull’impronta 33 convivono dunque almeno tre passaggi: descrivere il reperto, valutarne la compatibilità con una mano e collocare quella traccia nel tempo e nel contesto. Le fonti pubbliche non offrono una datazione conclusiva della traccia. Non trasformiamo la compatibilità in prova della presenza nel momento del fatto.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_589_632_v1"
+            ],
+            "target_words": 92
+          },
+          {
+            "id": "clip-cutaway-13",
+            "topic": "Clip originale: Attribuzione e datazione non coincidono",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_589_632_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i15",
+            "topic": "Il contesto della parete",
+            "source_text": "La parete delle scale non conteneva soltanto l’impronta 33. Questo dato conta quando si ricostruisce l’ambiente e la possibilità che diverse persone abbiano usato quel passaggio. Non significa che tutte le tracce abbiano lo stesso valore né che l’impronta 33 sia irrilevante. Significa che l’analisi deve considerare l’intera superficie, la documentazione fotografica, la posizione delle altre impronte e i criteri con cui furono selezionate. Una valutazione isolata rischia di far apparire eccezionale una traccia senza spiegare la scena in cui è stata repertata.",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_382_429_v1"
+            ],
+            "target_words": 83
+          },
+          {
+            "id": "clip-cutaway-14",
+            "topic": "Clip originale: Il contesto della parete",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_382_429_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i16",
+            "topic": "Dalla consulenza alla decisione",
+            "source_text": "Una consulenza tecnica è un contributo che una parte o un’autorità sottopone al procedimento; non è, da sola, una decisione. I giudici possono esaminare metodi, comparazioni, obiezioni e spiegazioni alternative prima di stabilire quale peso dare al reperto. Per questo una formula riportata in una memoria va attribuita a chi l’ha scritta. Nel caso della traccia palmare, il contrasto fra l’associazione della Procura di Pavia e la tesi della difesa di Stasi deve essere valutato nelle sedi processuali. La narrazione pubblica non può sostituire quella valutazione.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ],
+            "target_words": 86
+          },
+          {
+            "id": "clip-cutaway-15",
+            "topic": "Clip originale: Dalla consulenza alla decisione",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i17",
+            "topic": "La tesi della difesa non è il verdetto",
+            "source_text": "La difesa di Stasi descrive l’impronta come una nuova prova che, a suo giudizio, escluderebbe il proprio assistito e indicherebbe l’autore del delitto. È una conclusione argomentata nell’istanza, non una pronuncia della Corte. Per valutarla occorre leggere il ragionamento completo, confrontarlo con gli atti della condanna e considerare le osservazioni delle altre parti. Una richiesta di revisione è l’inizio di un vaglio straordinario: non revoca da sola una sentenza definitiva e non produce automaticamente un nuovo processo.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_661_714_v1"
+            ],
+            "target_words": 77
+          },
+          {
+            "id": "clip-cutaway-16",
+            "topic": "Clip originale: La tesi della difesa non è il verdetto",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_661_714_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i18",
+            "topic": "La posizione investigativa su Sempio",
+            "source_text": "La Procura di Pavia ha associato la traccia ad Andrea Sempio nell’ambito delle proprie indagini. Questa indicazione va mantenuta nel suo perimetro: è una posizione investigativa collegata a un procedimento distinto dalla revisione della condanna di Stasi. Sempio ha dichiarato che potrebbe avere appoggiato la mano sulla parete durante le visite in cantina con Marco Poggi. La spiegazione e l’attribuzione devono essere confrontate con i dati tecnici e con le altre circostanze. Al 14 dicembre non esiste una decisione definitiva che trasformi questa associazione in una condanna.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_916_985_v1"
+            ],
+            "target_words": 87
+          },
+          {
+            "id": "clip-cutaway-17",
+            "topic": "Clip originale: La posizione investigativa su Sempio",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_916_985_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i19",
+            "topic": "Il significato di una possibile esclusione",
+            "source_text": "Dire che un reperto non è attribuibile a una persona non dimostra automaticamente chi lo abbia lasciato. L’esclusione e l’identificazione positiva sono conclusioni diverse, con basi tecniche diverse. La distinzione è importante perché nel dibattito l’impronta è stata usata per sostenere più ricostruzioni. Se una consulenza esclude Stasi, resta da valutare quale conclusione ulteriore sia giustificata e quali altre ipotesi possano spiegare la traccia. Una ricostruzione completa espone sia ciò che i dati sostengono sia ciò che non permettono di concludere.",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1183_1230_v1"
+            ],
+            "target_words": 81
+          },
+          {
+            "id": "clip-cutaway-18",
+            "topic": "Clip originale: Il significato di una possibile esclusione",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1183_1230_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i20",
+            "topic": "Il controllo degli atti originali",
+            "source_text": "Il controllo più solido parte dagli atti originali: fotografie, verbali di repertazione, relazioni tecniche e successive consulenze. Le sintesi giornalistiche aiutano a seguire le novità, ma possono comprimere passaggi e cautele. Quando un documento viene citato da una parte, è utile verificare la data, l’autore, lo scopo e la frase nel suo contesto. Per l’impronta 33 questi controlli servono a capire che cosa fosse noto nel 2007, quali valutazioni siano state aggiunte in seguito e quali punti siano ancora controversi.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1200_1240_v1"
+            ],
+            "target_words": 80
+          },
+          {
+            "id": "clip-cutaway-19",
+            "topic": "Clip originale: Il controllo degli atti originali",
+            "source_text": "Audio originale della clip, senza voiceover narrato.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1200_1240_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "kind": "clip"
+          },
+          {
+            "id": "i21",
+            "topic": "Il lessico delle comparazioni",
+            "source_text": "Nei resoconti sul caso compaiono parole come compatibile, attribuibile ed escluso. Non sono sinonimi. Una compatibilità indica che alcuni caratteri non contraddicono un confronto; l’attribuzione richiede una valutazione più forte, fondata su caratteristiche sufficienti e su un metodo esplicito; un’esclusione riguarda invece il fatto che la traccia non corrisponda a una persona. Per comprendere l’impronta 33 bisogna sapere quale termine usi ciascuna consulenza e quali dati lo sostengano. Le formule brevi dei titoli spesso cancellano questa differenza.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1128_1217_v1"
+            ],
+            "target_words": 77
+          },
+          {
+            "id": "i22",
+            "topic": "Perché il luogo non identifica chi è passato",
+            "source_text": "La traccia si trova sulle scale che conducono alla cantina, un luogo di passaggio all’interno della casa. La posizione è utile per descrivere la scena, ma non registra automaticamente il giorno o l’ora in cui una mano ha toccato il muro. Per attribuire quel contatto al delitto servirebbero elementi ulteriori, coerenti con la documentazione e con la ricostruzione degli accessi. La presenza della traccia e il significato processuale della traccia sono dunque due domande diverse.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_455_541_v1"
+            ],
+            "target_words": 75
+          },
+          {
+            "id": "i23",
+            "topic": "La cautela nel parlare di minuzie",
+            "source_text": "Nel dibattito pubblico è stata citata la quantità di minuzie che sarebbe visibile nell’impronta. Per valutarla occorre esaminare l’immagine originale, la qualità della superficie e il criterio adottato dai consulenti. Una cifra riferita in una dichiarazione non è un dato autonomo se non è collegata alla relazione tecnica che la sostiene. La Procura e la difesa possono offrire letture diverse; il giudice valuterà i metodi e le eventuali obiezioni prima di attribuire un peso al reperto.",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_149_221_v1"
+            ],
+            "target_words": 76
+          },
+          {
+            "id": "i24",
+            "topic": "La traccia non era considerata insanguinata",
+            "source_text": "Un dato riportato nel brief è che nel 2007 i RIS non considerarono l’impronta 33 insanguinata. Questo circoscrive il modo in cui la traccia fu descritta allora, ma non decide da solo la sua datazione o la sua attribuzione. Evitiamo due salti logici: “non insanguinata” non significa che sia irrilevante; e una traccia non insanguinata non può essere presentata come prova di un contatto durante il delitto. Le conclusioni devono restare collegate agli accertamenti effettivi.",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1230_1312_v1"
+            ],
+            "target_words": 75
+          },
+          {
+            "id": "i25",
+            "topic": "La memoria di una visita in cantina",
+            "source_text": "Sempio ha detto che potrebbe avere appoggiato la mano al muro mentre scendeva in cantina con Marco Poggi. La frase descrive una possibile occasione di contatto, non una datazione scientifica della traccia. Per confrontarla con il reperto occorre distinguere il ricordo o la dichiarazione dell’interessato dai risultati di laboratorio. Anche l’eventuale frequenza delle visite e il punto preciso della parete sono questioni che richiedono fonti e riscontri, non supposizioni.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_918_973_v1"
+            ],
+            "target_words": 69
+          },
+          {
+            "id": "i26",
+            "topic": "Le altre tracce sulla parete",
+            "source_text": "Sulla parete erano presenti altre impronte. Una ricostruzione completa dovrebbe spiegare come furono fotografate, repertate e confrontate, non soltanto isolare il numero 33. Questo contesto può chiarire se la superficie fosse normalmente esposta al contatto e se il reperto abbia caratteristiche che lo distinguono dagli altri. Non abbiamo qui una relazione integrale su ogni traccia; quindi non inventiamo confronti né concludiamo che tutte le impronte abbiano lo stesso significato.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1017_1031_v1"
+            ],
+            "target_words": 69
+          },
+          {
+            "id": "i27",
+            "topic": "Quando il reperto entra nella revisione",
+            "source_text": "L’impronta 33 è richiamata nelle nuove istanze di revisione presentate per Alberto Stasi. La difesa la considera un elemento che non appartiene al condannato e la collega all’autore del delitto; la Procura di Pavia l’ha associata a Sempio. La Corte d’Appello di Brescia deve prima stabilire se le istanze siano ammissibili. La presenza di un elemento in una memoria non anticipa il giudizio di ammissibilità né la valutazione del merito.",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_623_638_v1"
+            ],
+            "target_words": 70
+          },
+          {
+            "id": "i28",
+            "topic": "Il limite del filmato televisivo",
+            "source_text": "Una clip televisiva può mostrare un consulente che descrive la propria conclusione, ma non sempre contiene l’intero ragionamento tecnico. In questa puntata la clip serve a introdurre la domanda, poi la narrazione ricorda chi parla e quale documento viene citato. Se un passaggio è una valutazione di parte, lo chiamiamo così. Se la fonte è una ricostruzione di cronaca, diciamo che è riferita dalla stampa. La clip non sostituisce la perizia.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_247_262_v1"
+            ],
+            "target_words": 71
+          },
+          {
+            "id": "i29",
+            "topic": "L’identificazione va motivata",
+            "source_text": "Una conclusione identificativa dovrebbe essere accompagnata dal metodo, dai criteri, dalla documentazione e dai limiti. Dire soltanto che un’impronta “è di” qualcuno lascia fuori i passaggi che permettono a un altro esperto di controllare il confronto. La controversia sulla traccia 33 deve essere raccontata allo stesso modo: che cosa osserva la consulenza, quali caratteristiche considera e quali alternative esamina. La motivazione tecnica è più informativa della sicurezza con cui una frase viene pronunciata. Anche un eventuale disaccordo tra consulenze va spiegato nei criteri applicati e nei punti osservati, così la comparazione resta verificabile.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1742_1753_v1"
+            ],
+            "target_words": 93
+          },
+          {
+            "id": "i30",
+            "topic": "La catena di conservazione",
+            "source_text": "Per interpretare un reperto conta anche la sua storia materiale: quando fu fotografato, raccolto o repertato, come venne conservato e quali analisi furono effettuate successivamente. Queste informazioni aiutano a capire se le diverse valutazioni si basano sulla stessa documentazione e se l’immagine consultata oggi coincide con quella esaminata in precedenza. Al momento non attribuiamo problemi specifici alla catena di conservazione dell’impronta 33: indichiamo soltanto i controlli che consentono di valutarne l’affidabilità.",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_1137_1155_v1"
+            ],
+            "target_words": 71
+          },
+          {
+            "id": "i31",
+            "topic": "La differenza fra dato e interpretazione",
+            "source_text": "Il dato osservato è una traccia palmare sul muro; l’interpretazione riguarda la sua possibile attribuzione e il suo significato rispetto ai procedimenti. È utile separare questi piani anche quando una fonte usa una formula netta. Una descrizione corretta può dire dove si trova il reperto e riportare le tesi delle parti senza trasformarle in un risultato giudiziario. Questa distinzione evita che il pubblico scambi una valutazione tecnica contestata per un fatto ormai deciso.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_337_392_v1"
+            ],
+            "target_words": 73
+          },
+          {
+            "id": "i32",
+            "topic": "La revisione non cancella la condanna in attesa",
+            "source_text": "La condanna di Stasi è definitiva dal 2015. La revisione è un rimedio straordinario che richiede un vaglio giudiziario; depositare un’istanza non sospende né annulla automaticamente il giudicato. Al 14 dicembre 2026 la Corte d’Appello di Brescia non ha ancora fissato una data ufficiale per decidere sull’ammissibilità. Marzo è stato indicato dalla stampa come possibile periodo, non come calendario certo. Questo è lo stato del procedimento oggi.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1764_1844_v1"
+            ],
+            "target_words": 67
+          },
+          {
+            "id": "i33",
+            "topic": "Il procedimento di Sempio ha un calendario proprio",
+            "source_text": "L’udienza preliminare di Andrea Sempio è fissata al 25 febbraio 2027 e riguarda l’accusa di omicidio formulata dalla Procura di Pavia. Non è la data del vaglio di revisione a Brescia e non riguarda direttamente l’analisi dell’impronta 33. La prossimità dei temi nelle cronache può confondere il calendario. Ogni data va sempre accompagnata dal nome del procedimento e dal giudice competente, così chi guarda sa quale passaggio è atteso.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1960_2054_v1"
+            ],
+            "target_words": 69
+          },
+          {
+            "id": "i34",
+            "topic": "Presunzione di innocenza per tutti",
+            "source_text": "Per Sempio e per tutte le persone indagate vale la presunzione di innocenza. L’associazione investigativa di un reperto non è una condanna; allo stesso modo, una tesi difensiva non è una sentenza che annulla quella precedente. Il linguaggio deve seguire la fase del procedimento e attribuire ogni affermazione a chi la sostiene. Questa cautela protegge sia la precisione del racconto sia la distinzione fra indagine, richiesta di revisione e decisione giudiziaria.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1370_1433_v1"
+            ],
+            "target_words": 71
+          },
+          {
+            "id": "i35",
+            "topic": "Che cosa dovrebbe contenere una verifica completa",
+            "source_text": "Una verifica completa dovrebbe mettere a disposizione le immagini e le relazioni tecniche pertinenti, chiarire i criteri di confronto e riportare le obiezioni delle parti. Dovrebbe anche indicare ciò che il reperto non permette di stabilire: in particolare una data precisa, se non esiste un metodo che la dimostri. La discussione diventa più utile quando ogni conclusione è accompagnata dal documento da cui deriva e dal grado di certezza dichiarato dal consulente.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_2430_2482_v1"
+            ],
+            "target_words": 72
+          },
+          {
+            "id": "i36",
+            "topic": "La differenza fra ruolo investigativo e ruolo probatorio",
+            "source_text": "La Procura di Pavia può utilizzare l’impronta come parte di una propria ipotesi investigativa. In un processo, però, il valore probatorio è discusso e deciso secondo regole che permettono alle parti di contestare i metodi e presentare consulenze. La stessa traccia può avere un ruolo in fascicoli distinti senza produrre automaticamente una conclusione identica in ciascuno. Per questo raccontiamo separatamente il procedimento di Sempio e la revisione della condanna di Stasi.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_946_988_v1"
+            ],
+            "target_words": 71
+          },
+          {
+            "id": "i37",
+            "topic": "Che cosa è stato detto e che cosa è stato deciso",
+            "source_text": "Finora sono state presentate tesi della difesa, valutazioni investigative e dichiarazioni dell’interessato. La Corte d’Appello di Brescia non ha ancora deciso se ammettere le richieste di revisione. Non c’è una nuova sentenza sull’impronta 33 e non c’è una data ufficiale per il vaglio. Riassumere questi passaggi con la formula “il caso è risolto” sarebbe inesatto. La questione resta aperta e deve essere valutata dagli atti.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1398_1464_v1"
+            ],
+            "target_words": 65
+          },
+          {
+            "id": "i38",
+            "topic": "Un criterio per seguire gli aggiornamenti",
+            "source_text": "Quando uscirà un nuovo aggiornamento, chiediamoci quale atto è stato pubblicato, da quale ufficio proviene e a quale procedimento si riferisce. Una dichiarazione di un avvocato, un’informazione di un giornalista e un’ordinanza del giudice hanno natura diversa. Registrare fonte e data consente di aggiornare il racconto senza confondere opinioni e provvedimenti. È un criterio semplice per seguire il caso senza cambiare conclusione a ogni titolo.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_638_685_v1"
+            ],
+            "target_words": 65
+          },
+          {
+            "id": "i39",
+            "topic": "Il peso della traccia dipende dal quadro complessivo",
+            "source_text": "Il peso dell’impronta non si determina isolandola dagli altri elementi né usando una clip come prova autonoma. I giudici dovranno valutare il materiale complessivo, la qualità della consulenza e le argomentazioni delle parti. Anche un elemento che suscita una domanda può avere un valore limitato; un elemento contestato può invece richiedere approfondimenti. La conclusione dipende dal contraddittorio e dalle motivazioni, non dall’intensità del dibattito pubblico. Un confronto affidabile deve inoltre descrivere quali punti della traccia siano leggibili e quali no. Le parti possono partire da fotografie diverse o attribuire peso diverso alle stesse caratteristiche: per questo servono immagini documentate, criteri dichiarati e spiegazioni controllabili. Quando un dettaglio non è visibile con sufficiente chiarezza, la sua interpretazione va presentata come incerta, senza colmare il vuoto con una ricostruzione intuitiva.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_589_632_v1"
+            ],
+            "target_words": 128
+          },
+          {
+            "id": "i40",
+            "topic": "Epilogo: cosa manca per una risposta",
+            "source_text": "Per chiudere, restano tre domande concrete: quali caratteristiche della traccia sono davvero identificative, quale spiegazione regge al confronto con le altre impronte sulla parete e quale peso le darà la Corte nel vaglio della revisione. La difesa di Stasi sostiene che il reperto lo escluda; la Procura di Pavia lo ha associato a Sempio; Sempio ha descritto una possibile occasione di contatto. Sono posizioni da verificare. Il prossimo passaggio è la decisione sull’ammissibilità a Brescia, con data ancora non ufficiale. Fino a un provvedimento diverso, la condanna di Stasi resta efficace. Nessuna delle tesi presentate è un verdetto e la presunzione di innocenza resta valida per tutti gli indagati.",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_382_429_v1"
+            ],
+            "target_words": 109
+          },
+          {
+            "id": "i41",
+            "topic": "Perché una parete accessibile conta",
+            "source_text": "Una scala usata per raggiungere la cantina può essere stata percorsa in più occasioni e da più persone. Questo non risolve l’origine dell’impronta, ma rende necessario collocarla nella storia degli accessi e nella documentazione del luogo. Per sostenere un collegamento con il delitto occorrono elementi che superino la semplice possibilità di aver toccato il muro. La posizione è un punto di partenza, non una cronologia. La domanda pratica riguarda anche la superficie: una traccia su un muro non conserva necessariamente ogni dettaglio come farebbe una superficie piana e uniforme. Angolo di contatto, pressione, materiale e qualità della documentazione possono incidere su ciò che resta osservabile. Questi fattori non dimostrano da soli né una compatibilità né una esclusione, ma indicano quali passaggi tecnici debbano essere spiegati prima di attribuire un significato al reperto.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ],
+            "target_words": 132
+          },
+          {
+            "id": "i42",
+            "topic": "Dichiarazione personale e prova materiale",
+            "source_text": "La spiegazione di Sempio riguarda una possibile visita; l’impronta è un reperto materiale. Le due cose possono essere confrontate, ma non vanno confuse. Una dichiarazione non stabilisce la data della traccia, così come la presenza di una traccia non dimostra automaticamente che la dichiarazione sia falsa. Servono dati indipendenti e una valutazione del contesto. Per ora riportiamo la versione dell’interessato senza farla diventare una conclusione tecnica. È utile tenere separate tre domande: chi potrebbe aver prodotto il contatto, quando potrebbe essere avvenuto e se la traccia abbia caratteristiche sufficienti per attribuirlo a una persona. Una risposta su una di queste domande non risolve automaticamente le altre. La versione resa da Sempio è un elemento da confrontare con il materiale disponibile; la datazione e l’identificazione dell’impronta richiedono invece valutazioni tecniche specifiche.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_661_714_v1"
+            ],
+            "target_words": 130
+          },
+          {
+            "id": "i43",
+            "topic": "Il valore del confronto tra consulenze",
+            "source_text": "Se due consulenze arrivano a conclusioni diverse, il confronto utile è sui metodi, sulle immagini esaminate e sui criteri applicati. Non basta contare quanti esperti sostengono ciascuna tesi. Occorre capire se le valutazioni usano la stessa documentazione, se spiegano le incertezze e se rispondono alle obiezioni. Nel procedimento di revisione questa verifica spetta alle parti e alla Corte, non alla sintesi di una singola clip. Un controllo trasparente dovrebbe permettere di risalire dai risultati alle immagini e dai criteri alle singole osservazioni. Se un consulente segnala un punto di corrispondenza, occorre sapere come è stato selezionato e quale peso gli è stato dato; se l’altro lo contesta, occorre ascoltare la ragione tecnica della contestazione. È questo passaggio verificabile, più del numero di dichiarazioni pubbliche, che può chiarire la divergenza.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_916_985_v1"
+            ],
+            "target_words": 129
+          },
+          {
+            "id": "i44",
+            "topic": "La funzione della Corte d’Appello",
+            "source_text": "La Corte d’Appello di Brescia deve valutare le richieste presentate dalla Procura generale e dalla difesa di Stasi. In questa fase il tema è l’ammissibilità delle istanze e degli elementi indicati. Una decisione favorevole sul vaglio non equivale già a una revisione della condanna nel merito; una data ipotizzata dalla stampa non equivale a una convocazione ufficiale. Sono passaggi distinti che vanno raccontati uno per volta. La distinzione procedurale protegge anche la comprensione del pubblico. L’ammissibilità riguarda se un’istanza e gli elementi indicati possano essere esaminati nella fase prevista; il merito riguarda invece se quei materiali siano convincenti e quale effetto abbiano sulla sentenza. Tra i due passaggi possono esserci ulteriori valutazioni e contraddittorio. Finché non viene pubblicato un atto ufficiale, formulazioni come data certa o decisione presa non sono giustificate.",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1183_1230_v1"
+            ],
+            "target_words": 131
+          },
+          {
+            "id": "i45",
+            "topic": "Un aggiornamento non cancella il giudicato",
+            "source_text": "Il flusso quotidiano di notizie può dare l’impressione che ogni nuovo documento cambi immediatamente lo stato della condanna. In realtà il giudicato resta valido fino a una decisione che lo modifica. Un elemento può essere discusso, contestato e poi ammesso o escluso dal giudice. Perciò distinguiamo l’importanza giornalistica di una notizia dal suo effetto processuale, che dipende da un provvedimento. Anche un elemento nuovo deve essere letto insieme alla sua provenienza, al modo in cui è stato raccolto e alle eventuali contestazioni. La novità di una notizia non coincide necessariamente con la novità processuale di una prova: un dato può essere già noto, riletto in una consulenza o indicato in una richiesta ancora da valutare. Dire con precisione in quale situazione ci troviamo evita di anticipare l’esito.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1200_1240_v1"
+            ],
+            "target_words": 127
+          },
+          {
+            "id": "i46",
+            "topic": "Attribuire le parole alle fonti",
+            "source_text": "Nel raccontare l’impronta useremo attribuzioni precise: la difesa sostiene, la Procura ha associato, Sempio ha dichiarato, i RIS nel 2007 non la considerarono insanguinata. Queste formule indicano chi è responsabile di ciascuna affermazione e che natura ha. Evitiamo di fondere tutte le frasi in una voce narrante che sembri certificare una conclusione comune. L’attribuzione è parte del contenuto, non un dettaglio stilistico.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_337_392_v1"
+            ],
+            "target_words": 62
+          },
+          {
+            "id": "i47",
+            "topic": "Le clip hanno un ruolo circoscritto",
+            "source_text": "Ogni clip è scelta per introdurre un passaggio, mostrare una posizione o riportare una domanda pubblica. Il parlato originale resta udibile nel proprio segmento; la narrazione di Giuseppe torna nei raccordi e mantiene un’unica voce TTS a pitch -12. Non useremo un commento televisivo come fonte primaria per identificare il reperto. Se l’estratto contiene una valutazione, la presenteremo come la valutazione di chi parla.",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_149_221_v1"
+            ],
+            "target_words": 64
+          },
+          {
+            "id": "i48",
+            "topic": "La risposta resta agli atti e ai giudici",
+            "source_text": "La risposta sull’impronta 33 dipenderà dai documenti, dalle verifiche tecniche e dalle motivazioni dei giudici. Fino ad allora possiamo descrivere il reperto, esporre la tesi della difesa, riferire l’associazione investigativa a Sempio e indicare che cosa manca per una conclusione. Questo non è un rinvio generico: è la linea precisa tra ciò che sappiamo e ciò che resta da dimostrare.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_876_946_v1"
+            ],
+            "target_words": 60
+          }
+        ],
+        "target_words": 3880,
+        "min_total_words": 3860,
+        "max_total_words": 3900,
+        "min_duration_ms": 1380000,
+        "max_duration_ms": 2700000
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "-5%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-impronta-33-20261214-r12",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.5,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.15,
+              "seed": 11
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "intro": {
+        "title": "Apertura — impronta 33",
+        "clip_ids": [
+          "yt_HqshVryJ6lg_416_461_v1"
+        ],
+        "playback": {
+          "audio_mode": "original_clip",
+          "use_full_clip": true
+        }
+      }
+    }
+  ],
+  "allow_script_overlap": true
+}

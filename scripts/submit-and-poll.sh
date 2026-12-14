@@ -30,6 +30,11 @@ PAYLOAD="${1:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [
 PROJECT="${2:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS]}"
 IDEMPOTENCY_KEY="${3:-$(basename "$PAYLOAD" .json)-$(date -u +%Y%m%dT%H%M%SZ)}"
 TIMEOUT_SECONDS="${4:-3600}"
+# Optional local manifest (ticket 14): one JSON row per episode with project,
+# payload digest, idempotency key and the job id the server accepted. A retry
+# with the same key and payload resumes that job instead of submitting a second
+# one, and the operator keeps an auditable record of what was sent.
+MANIFEST="${VELOX_MANIFEST:-}"
 INTERVAL_SECONDS="${VELOX_POLL_INTERVAL_SECONDS:-3}"
 WAIT_DRIVE_PUBLISHED="${VELOX_WAIT_DRIVE_PUBLISHED:-0}"
 # Extraction jobs expose result.delivery (ticket 21). When present, a
@@ -204,6 +209,7 @@ run_submit_or_preflight() {
   project="$2"
   idem="$3"
   base="$4"
+  manifest="$9"
   request_json() {
     local allow_http_error="$1" url="$2" response status body rc
     shift 2
@@ -263,12 +269,40 @@ run_submit_or_preflight() {
   if [[ "$8" == "1" ]]; then
     exit 0
   fi
-  response=$(request_json 0 "$base/api/script/generate" \
-    -H "Idempotency-Key: $idem" --data-binary "@$payload")
-  job_id=$(printf "%s" "$response" | jq -r ".job_id // empty")
-  [[ -n "$job_id" ]] || { printf "%s\n" "$response"; exit 1; }
-  printf "%s\n" "$response" | jq --arg project "$project" --arg key "$idem" \
-    ". + {project: \$project, idempotency_key: \$key}"
+  payload_sha=""
+  if command -v sha256sum >/dev/null 2>&1; then
+    payload_sha=$(sha256sum "$payload" | cut -d" " -f1)
+  elif command -v shasum >/dev/null 2>&1; then
+    payload_sha=$(shasum -a 256 "$payload" | cut -d" " -f1)
+  fi
+  job_id=""
+  if [[ -n "$manifest" && -s "$manifest" ]]; then
+    saved_key=$(jq -r ".idempotency_key // empty" "$manifest")
+    saved_sha=$(jq -r ".payload_sha256 // empty" "$manifest")
+    saved_job=$(jq -r ".job_id // empty" "$manifest")
+    if [[ -n "$saved_job" && "$saved_key" == "$idem" && -n "$payload_sha" && "$saved_sha" == "$payload_sha" ]]; then
+      printf "manifest: resume job_id=%s key=%s payload_sha256=%s (same payload, no resubmit)\n" "$saved_job" "$idem" "$payload_sha" >&2
+      job_id="$saved_job"
+    elif [[ -n "$saved_key" && "$saved_key" == "$idem" ]]; then
+      printf "manifest: key %s is already bound to a different payload (sha %s != %s); use a new idempotency key\n" "$idem" "$saved_sha" "$payload_sha" >&2
+      exit 1
+    fi
+  fi
+  if [[ -z "$job_id" ]]; then
+    response=$(request_json 0 "$base/api/script/generate" \
+      -H "Idempotency-Key: $idem" --data-binary "@$payload")
+    job_id=$(printf "%s" "$response" | jq -r ".job_id // empty")
+    [[ -n "$job_id" ]] || { printf "%s\n" "$response"; exit 1; }
+    if [[ -n "$manifest" ]]; then
+      tmp="$manifest.tmp.$$"
+      jq -n --arg project "$project" --arg key "$idem" --arg job "$job_id" \
+        --arg payload "$payload" --arg sha "$payload_sha" --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+        "{project: \$project, idempotency_key: \$key, job_id: \$job, payload: \$payload, payload_sha256: \$sha, created_at: \$at}" > "$tmp"
+      mv -f "$tmp" "$manifest"
+    fi
+    printf "%s\n" "$response" | jq --arg project "$project" --arg key "$idem" \
+      ". + {project: \$project, idempotency_key: \$key}"
+  fi
   deadline=$(( $(date +%s) + $5 ))
   misses=0
   polling_unavailable=0
@@ -371,7 +405,7 @@ run_submit_or_preflight() {
   fi
   echo "timeout in attesa del job $job_id" >&2
   exit 2
-' _ "$PAYLOAD" "$PROJECT" "$IDEMPOTENCY_KEY" "$BASE_URL" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS" "$WAIT_DRIVE_PUBLISHED" "$api_only"
+' _ "$PAYLOAD" "$PROJECT" "$IDEMPOTENCY_KEY" "$BASE_URL" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS" "$WAIT_DRIVE_PUBLISHED" "$api_only" "$MANIFEST"
 }
 
 if [[ "${VELOX_PREFLIGHT_ONLY:-0}" == "1" ]]; then

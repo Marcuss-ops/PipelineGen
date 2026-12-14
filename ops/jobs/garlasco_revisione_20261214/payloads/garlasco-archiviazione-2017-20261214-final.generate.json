@@ -1,0 +1,293 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "garlasco-archiviazione-2017-final",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "garlasco-archiviazione-2017-final",
+      "project": "garlasco_archiviazione_2017_final",
+      "title": "Garlasco: l’archiviazione del 2017 e le nuove indagini",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario italiano. Voce narrante unica Giuseppe a -12 Hz; testo sorgente verbatim in segmenti espliciti. Raccordi compatti; cutaway con audio originale e senza voiceover. Chiusura autonoma sull’impronta 33. Glitch 0,15 e plate rossa. Attribuisci le tesi e non anticipare decisioni.",
+      "source": {
+        "type": "clips",
+        "topic": "La nuova indagine della Procura di Pavia sull’archiviazione del 2017: ipotesi, dichiarazioni, garanzie degli indagati e differenze rispetto alla revisione e agli altri procedimenti.",
+        "source_text": "Aggiornamento al 14 dicembre 2026. Il 30 novembre la Procura di Pavia ha iscritto sei persone nel filone relativo all’archiviazione del 2017. Secondo l’ipotesi investigativa riferita, vi sarebbe stato un percorso di pagamenti tra 45 e 50 mila euro per favorire l’archiviazione; le contestazioni comprendono induzione indebita e false dichiarazioni. Sono ipotesi da verificare. L’indagine è distinta dal processo per omicidio a carico di Andrea Sempio, dalla revisione della condanna di Alberto Stasi e dall’inchiesta sul RIS. Vale la presunzione d’innocenza.",
+        "clip_ids": [
+          "yt_xxpJfbMG7Oo_1017_1031_v1",
+          "yt_sf5ZrrVqY3Q_623_638_v1",
+          "yt_xxpJfbMG7Oo_247_262_v1",
+          "yt_Bu3wqhZPR48_1742_1753_v1",
+          "yt_nnF8Z2o27u8_1137_1155_v1",
+          "yt_Bu3wqhZPR48_1764_1844_v1",
+          "yt_Bu3wqhZPR48_2430_2482_v1",
+          "yt_HqshVryJ6lg_589_632_v1",
+          "yt_nnF8Z2o27u8_382_429_v1",
+          "yt_HqshVryJ6lg_337_392_v1",
+          "yt_xxpJfbMG7Oo_1370_1433_v1",
+          "yt_zldJjKZqbZE_946_988_v1",
+          "yt_Koa43BvVe2w_319_408_v1"
+        ],
+        "num_clips": 13,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "a01",
+            "topic": "Un nuovo filone, non una sentenza",
+            "source_text": "Il 30 novembre 2026 la Procura di Pavia ha iscritto sei persone nel filone relativo all’archiviazione del 2017. L’iscrizione e le ipotesi investigative non costituiscono un accertamento di colpevolezza. Il compito di questo episodio è ricostruire che cosa viene contestato, a chi, e quali passaggi restano da verificare, mantenendo distinta la posizione di ciascun indagato.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1017_1031_v1"
+            ],
+            "target_words": 55
+          },
+          {
+            "id": "a02",
+            "topic": "Le persone iscritte nel registro",
+            "source_text": "Secondo le notizie disponibili, nel registro figurano Andrea Sempio, suo padre Giuseppe, Silvio Sapone e gli ex legali Federico Soldani, Simone Grassi e Massimo Lovati. Le posizioni non sono tutte uguali e le ipotesi attribuite a ciascuno devono essere riferite con precisione. Essere indagati significa essere sottoposti a verifiche, non essere dichiarati responsabili.",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_623_638_v1"
+            ],
+            "target_words": 53
+          },
+          {
+            "id": "a03",
+            "topic": "Le ipotesi riferite dagli inquirenti",
+            "source_text": "La ricostruzione della Procura ipotizza che somme tra 45 e 50 mila euro siano state richieste o versate per favorire l’archiviazione delle accuse a carico di Sempio nel 2017. Le contestazioni riferite comprendono induzione indebita e false dichiarazioni. Si tratta di ipotesi investigative che dovranno essere vagliate attraverso gli atti e le decisioni dell’autorità giudiziaria.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_247_262_v1"
+            ],
+            "target_words": 55
+          },
+          {
+            "id": "a04",
+            "topic": "La versione sui pagamenti agli avvocati",
+            "source_text": "Andrea Sempio ha dichiarato in un’intervista che la famiglia pagò gli avvocati. Questa frase va riportata come dichiarazione di parte. Non dimostra da sola né conferma né smentisce l’ipotesi della Procura sui pagamenti contestati. Per valutarne il significato servono i documenti, le causali, le testimonianze e il contesto temporale, senza trasformare una dichiarazione in una prova conclusiva.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1742_1753_v1"
+            ],
+            "target_words": 57
+          },
+          {
+            "id": "a05",
+            "topic": "Il ruolo attribuito a Sapone",
+            "source_text": "Nella ricostruzione investigativa, Silvio Sapone avrebbe avuto un ruolo nel presunto percorso dei pagamenti. La Procura ipotizza anche un possibile intermediario e la circolazione di una parte delle somme. Sono dettagli che devono restare attribuiti agli inquirenti. In assenza di un provvedimento definitivo, non è corretto raccontare come accertato ciò che è ancora oggetto d’indagine.",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_1137_1155_v1"
+            ],
+            "target_words": 55
+          },
+          {
+            "id": "a06",
+            "topic": "Perquisizioni e raccolta degli elementi",
+            "source_text": "Le cronache hanno riferito perquisizioni nelle abitazioni di alcuni degli ex legali. Una perquisizione è uno strumento di ricerca e acquisizione di elementi, non prova la fondatezza dell’accusa. Il valore di ciò che è stato sequestrato dipenderà dalla pertinenza, dall’autenticità, dal contraddittorio e dalle valutazioni successive. La distinzione tra atto investigativo e decisione giudiziaria è essenziale.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1764_1844_v1"
+            ],
+            "target_words": 56
+          },
+          {
+            "id": "a07",
+            "topic": "Il filone è distinto dall’inchiesta Venditti",
+            "source_text": "Questo fascicolo non va confuso con l’indagine di Brescia sull’ex pubblico ministero Mario Venditti. Sono procedimenti diversi, con persone e ipotesi differenti. Anche il procedimento per omicidio a carico di Andrea Sempio, la revisione della condanna di Alberto Stasi e l’indagine sul RIS hanno oggetti propri. La vicinanza mediatica non li trasforma in un unico processo.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_2430_2482_v1"
+            ],
+            "target_words": 56
+          },
+          {
+            "id": "a08",
+            "topic": "Le garanzie per gli indagati",
+            "source_text": "Per tutti gli indagati vale la presunzione di innocenza. Le accuse devono essere provate in un procedimento e valutate da un giudice. Finché non c’è una decisione definitiva, è necessario usare formule come “secondo la Procura” e “l’ipotesi investigativa”, evitando di assegnare colpe o ruoli come fatti già dimostrati.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_589_632_v1"
+            ],
+            "target_words": 49
+          },
+          {
+            "id": "epilogo-archiviazione",
+            "topic": "Epilogo finale: che cosa resta da verificare nel filone del 2017",
+            "source_text": "L’iscrizione di una persona nel registro degli indagati è un passaggio di garanzia e di indagine, non una dichiarazione di responsabilità. Nel filone aperto a Pavia, le persone indicate devono poter conoscere gli atti che le riguardano e partecipare secondo le regole previste. Le ipotesi riportate dalla Procura descrivono una ricostruzione da verificare; non anticipano ciò che un giudice potrà stabilire. Raccontare il procedimento richiede quindi formule precise: chi indaga, quale condotta ipotizza e in quale fase si trova. Se una di queste informazioni cambia, va aggiornato il racconto senza trasformare l’atto investigativo in una sentenza.\n\nLa somma tra quarantacinque e cinquantamila euro compare nelle ricostruzioni giornalistiche come cifra ipotizzata dagli inquirenti per il presunto percorso di denaro. Va tenuta distinta da un pagamento già accertato con sentenza. Secondo l’ipotesi riferita, le somme sarebbero state consegnate in contanti e una parte sarebbe arrivata a persone coinvolte nelle indagini. La ricostruzione deve essere verificata attraverso fonti, movimenti, dichiarazioni e riscontri che gli investigatori ritengano pertinenti. La cifra, da sola, non dimostra né la destinazione né lo scopo di un eventuale trasferimento. Nel video la indichiamo sempre come dato contestato, legato alla tesi della Procura.\n\nLe contestazioni riferite in questo filone comprendono l’ipotesi di induzione indebita e quella di false dichiarazioni. Sono qualificazioni giuridiche attribuite all’indagine e non vanno tradotte in parole più forti o più generiche. L’induzione indebita riguarda una specifica condotta che deve essere provata nei suoi elementi; le dichiarazioni contestate devono essere ricostruite nel loro contesto e confrontate con gli atti. Non spetta a un video stabilire se le ipotesi siano fondate. Possiamo però separare le condotte attribuite alle diverse persone, spiegare chi le contesta e ricordare che l’accertamento compete agli organi giudiziari.\n\nLe sei iscrizioni non costituiscono un gruppo con una responsabilità comune. Secondo quanto riferito, la Procura attribuisce ruoli diversi a Sempio, a suo padre Giuseppe, a Silvio Sapone e agli ex legali Soldani, Grassi e Lovati. Per ciascuno occorre distinguere la condotta ipotizzata, l’eventuale rapporto con gli altri e gli atti che saranno effettivamente contestati. Una notizia che elenca nomi non basta a descrivere il contenuto dell’indagine. Anche l’uso dei verbi conta: essere indicato come intermediario nell’ipotesi investigativa non equivale a essere condannato per un fatto. Manteniamo le attribuzioni individuali e la presunzione d’innocenza.\n\nNella ricostruzione riferita dai media, Silvio Sapone, che aveva lavorato alle indagini del 2017, avrebbe chiesto o ricevuto denaro per favorire l’archiviazione. La Procura gli attribuirebbe quindi un ruolo nel presunto percorso dei pagamenti. Questa è l’ipotesi investigativa: il ruolo effettivo, le conversazioni e le eventuali dazioni devono essere dimostrati attraverso gli atti. La qualifica professionale passata di una persona non rende vera un’accusa e non la smentisce. Il racconto deve chiarire quale parte deriva dalla tesi dei magistrati e quale parte è stata confermata da un provvedimento pubblico, senza fondere le due categorie.\n\nGli ex legali Soldani, Grassi e Lovati compaiono nel filone con contestazioni che, secondo le notizie disponibili, non sono identiche fra loro. Una ricostruzione riferisce l’ipotesi che Soldani fosse intermediario; altre contestazioni riguarderebbero informazioni rese ai pubblici ministeri sui compensi. Per attribuire ciascuna condotta servono il testo degli atti e la formulazione precisa dell’ipotesi. Il fatto che un professionista abbia assistito una persona in un procedimento non è di per sé irregolare. Qui si discute, secondo l’indagine, di condotte ulteriori che devono essere verificate. Evitiamo di suggerire che il normale rapporto difensivo costituisca prova di un illecito.\n\nAndrea Sempio ha detto in un’intervista che la famiglia pagò gli avvocati. La dichiarazione è rilevante per capire la versione pubblica dell’interessato, ma non definisce da sola l’importo, la modalità o la destinazione di ogni somma. La Procura formula un’ipotesi specifica sui pagamenti; le parole di Sempio devono essere confrontate con i documenti e con gli altri elementi raccolti. Una frase breve può essere tagliata o ripresa fuori contesto: per questo indichiamo sempre chi parla e quando lo fa. La differenza tra parcella legale e pagamento illecito non si decide per intuizione, ma sulla base di elementi e valutazioni giudiziarie.\n\nLe perquisizioni nelle abitazioni di Soldani e Grassi, riferite il 30 novembre, sono atti investigativi per cercare o acquisire elementi pertinenti. Non equivalgono a una conferma delle ipotesi e non dimostrano che ciò che viene cercato sia stato trovato. Il valore di un eventuale documento o dispositivo dipende da provenienza, integrità, contenuto e collegamento con il fatto indagato. Anche l’assenza di un riscontro non consente automaticamente una conclusione opposta. In questa fase la descrizione corretta si limita all’atto e al suo obiettivo dichiarato; ogni risultato successivo va raccontato solo quando è noto e attribuito a una fonte verificabile.\n\nL’archiviazione del 2017 riguarda il precedente procedimento a carico di Sempio. La nuova indagine non riapre automaticamente quel procedimento e non annulla l’archiviazione: verifica invece una presunta condotta collegata al modo in cui si arrivò a quella decisione. Sono piani diversi. Per capire il filone attuale serve ricostruire che cosa venne chiesto allora, quali attività furono svolte e quale atto concluse quel procedimento, usando i documenti disponibili. Una nuova ipotesi sulle condotte di alcuni protagonisti non prova da sola che la decisione del 2017 fosse ingiusta o che l’accusa di omicidio contro Sempio sia fondata.\n\nL’udienza preliminare di Sempio è fissata al 25 febbraio 2027 e riguarda l’accusa di omicidio contestata dalla Procura di Pavia. L’indagine sui presunti pagamenti del 2017 è un altro fascicolo, con ipotesi e persone coinvolte in parte coincidenti. Una data fissata per l’udienza preliminare non è una data per decidere la vicenda dei pagamenti e non determina l’esito della revisione di Stasi. Tenere separati i calendari evita di costruire un’unica trama giudiziaria dove esistono procedimenti distinti. Ogni aggiornamento va associato al fascicolo giusto, all’ufficio che lo tratta e alla fase processuale pertinente.\n\nLa richiesta di revisione di Alberto Stasi è stata presentata alla Corte d’Appello di Brescia e riguarda la condanna definitiva per l’omicidio di Chiara Poggi. L’indagine sui presunti pagamenti, invece, è condotta a Pavia e ha per oggetto la presunta gestione dell’archiviazione del 2017. L’esistenza di un’indagine su condotte legate a quel fascicolo non accoglie la richiesta di revisione e non cancella la sentenza. La Corte deve valutare autonomamente l’ammissibilità e poi, se del caso, gli elementi sottoposti. Finché non interviene una decisione, la condanna resta efficace. Questa distinzione è essenziale per seguire le notizie senza anticipare l’esito.\n\nL’inchiesta sulle presunte anomalie del RIS è un ulteriore filone, distinto sia dai pagamenti ipotizzati nel 2017 sia dalla revisione della condanna. Alcuni nomi o documenti possono ricomparire nel dibattito pubblico, ma la sovrapposizione mediatica non rende identici gli oggetti delle indagini. Per ogni atto bisogna chiedersi quale ufficio lo ha disposto, quale periodo riguarda e quale condotta intende verificare. Un’eventuale anomalia documentale non dimostra automaticamente un pagamento; una contestazione sui pagamenti non prova che una perizia sia stata alterata. Le connessioni vanno riferite solo quando gli atti le stabiliscono.\n\nPer seguire gli sviluppi successivi, il controllo più utile è annotare data, fonte, procedimento e stato dell’atto. Una richiesta della Procura è una tesi processuale; una dichiarazione dell’indagato è la sua versione; un decreto di perquisizione documenta un atto investigativo; una decisione di un giudice ha un diverso valore. Le anticipazioni su possibili sviluppi vanno indicate come tali. In questo modo, quando arriveranno documenti o nuove dichiarazioni, potremo aggiornare una parte precisa del racconto invece di rifare l’intera storia sulla base di un titolo. La cautela non nasconde informazioni: chiarisce quanto è accertato e quanto resta da verificare.\n\nRestano da conoscere gli elementi raccolti dalla Procura, le eventuali risposte delle persone coinvolte e i passaggi che porteranno a una decisione sul filone. Non sappiamo ancora quale ricostruzione sarà sostenuta negli atti depositati né quale valutazione ne darà il giudice competente. È quindi prematuro descrivere l’archiviazione del 2017 come il risultato di un accordo illecito. Possiamo riferire l’ipotesi e la cifra citata, ma occorre mantenerle nel condizionale e indicare chi le sostiene. La cronaca giudiziaria responsabile lascia aperte le domande che gli atti non hanno ancora risolto.\n\nIl quadro si chiude con tre domande diverse. Nel filone sui pagamenti, che cosa riusciranno a documentare gli investigatori e quale sarà la risposta delle persone coinvolte? Nella revisione di Stasi, la Corte di Brescia ammetterà le istanze e gli elementi indicati? Nel procedimento per omicidio contro Sempio, che cosa emergerà all’udienza preliminare del 25 febbraio 2027? Nessuna di queste domande trova risposta automatica negli sviluppi delle altre. L’archiviazione del 2017 resta un atto, l’indagine di Pavia resta un’ipotesi da accertare e la revisione resta affidata alla Corte. Per ora riferiamo ciò che è stato reso noto, distinguiamo le posizioni e non attribuiamo colpe. La presunzione d’innocenza vale per tutte le persone indagate e imputate; le decisioni giudiziarie future chiariranno quali elementi potranno essere utilizzati e quale significato avranno. Fino ad allora, la notizia è l’apertura di un nuovo filone, non il suo esito.\n\nPer capire l’archiviazione occorre guardare alla sequenza degli atti, non soltanto alla conclusione. Un fascicolo raccoglie richieste, deleghe, verbali, valutazioni e provvedimenti, ciascuno con una funzione diversa. La nuova indagine chiede se alcune condotte abbiano interferito con quel percorso; la verifica deve quindi concentrarsi su passaggi documentabili e responsabilità individuali. La mera successione temporale tra un pagamento ipotizzato e un atto processuale non prova un rapporto causale. Servono riscontri che sostengano la ricostruzione e consentano alle persone coinvolte di contestarla.\n\nI compensi degli avvocati e le somme che la Procura ipotizza nel filone hanno significati diversi e non si possono sovrapporre con un’equivalenza automatica. Una parcella può essere legittima; l’indagine verifica se una parte di denaro sarebbe stata destinata ad altro scopo. Per distinguere le ipotesi servono documentazione, testimonianze e riscontri raccolti nel procedimento. Una dichiarazione secondo cui la famiglia pagò i difensori non chiarisce da sola se l’importo coincida con quello indicato dagli investigatori. Il punto resta aperto finché non vengono esaminati gli elementi pertinenti.\n\nOgni passaggio del racconto deve dire da dove proviene. Se la cifra è riportata in una notizia che cita gli investigatori, va attribuita a quella ricostruzione; se un legale replica, la risposta va attribuita alla difesa; se un atto del giudice stabilisce un fatto processuale, va indicato l’atto. Questo metodo non privilegia una versione: permette al pubblico di capire che cosa è dichiarato e che cosa è stato deciso. Anche le clip televisive vanno contestualizzate, perché mostrano il dibattito ma non sostituiscono i documenti del fascicolo.\n\nLe indagini servono a raccogliere elementi sia a sostegno sia a verifica delle ipotesi. Le persone coinvolte hanno garanzie e possono esercitare i diritti previsti dalla legge. Il pubblico, intanto, vede notizie frammentarie: un’iscrizione, una perquisizione, una dichiarazione. Nessuno di questi passaggi, isolato, racconta l’intero fascicolo. Per questo evitiamo di usare immagini enfatiche o montaggi che facciano apparire come già deciso ciò che è ancora oggetto di accertamento. La cautela editoriale segue la fase reale del procedimento e tutela la precisione del racconto.\n\nQuando arriverà un aggiornamento, il primo controllo sarà capire a quale dei procedimenti si riferisce. Un atto relativo all’indagine sui pagamenti non modifica di per sé la condanna di Stasi; un passaggio della revisione non decide l’accusa di omicidio contro Sempio; una notizia sul RIS non conferma automaticamente l’ipotesi finanziaria. La vicenda ha nodi che si toccano nel dibattito pubblico ma seguono binari giudiziari diversi. Segnalare questi confini consente di seguire ogni novità senza trasformarla in una conclusione complessiva prima del tempo.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ],
+            "target_words": 1889
+          }
+        ],
+        "target_words": 2325,
+        "min_total_words": 2200,
+        "max_total_words": 3758,
+        "min_duration_ms": 780000,
+        "max_duration_ms": 1500000
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "-5%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-archiviazione-2017-final",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.5,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.15,
+              "seed": 11
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "intro": {
+        "title": "Apertura — i pagamenti e il fascicolo del 2017",
+        "clip_ids": [
+          "yt_G2cwTFbO15M_988_1000_v1"
+        ],
+        "playback": {
+          "audio_mode": "original_clip",
+          "use_full_clip": true
+        }
+      }
+    }
+  ],
+  "allow_script_overlap": true
+}

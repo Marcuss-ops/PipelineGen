@@ -1,7 +1,7 @@
 # BrainRust: test canonici e binding delle etichette percentuali
 
 **Priorità:** P1  
-**Stato:** FIX LOCALI MIRATI PASSATI — suite completa bloccata da fixture preesistente, binario non ancora ricostruito/distribuito  
+**Stato:** FIX MIRATI E BINARI DEPLOYATI — suite completa bloccata dal ticket 15
 **Repository:** `../BrainRust`
 
 ## Problemi riprodotti
@@ -50,7 +50,8 @@ La suite del 14/12 ha trovato due problemi distinti prima del rebuild dei binari
   che non coinvolge i file modificati in questa correzione.
 - [x] Il build locale installa binari BrainRust con SHA e commit registrati nel
   manifest PipelineGen.
-- [ ] Il deploy verifica che i processi live usino esattamente quei binari.
+- [x] Manifest e checkout BrainRust live corrispondono al commit
+  `3884343f8fdf506784536bdcc5230935f7cd75ee`; `make verify-rust-binary` passa.
 
 Comando di test completo:
 
@@ -76,7 +77,8 @@ Build release del 2026-12-14 da BrainRust
 
 ## Limite operativo
 
-Il manifest corrente dichiarava un commit BrainRust precedente al checkout.
-Non distribuire il binario finché suite, manifest, SHA dei due binari e commit
-del worktree non risultano allineati. Un test riuscito non costituisce prova di
-deploy o di risparmio live.
+Il manifest e il checkout live sono ora allineati e i due binari distribuiti
+hanno gli SHA elencati sopra. La suite completa resta rossa esclusivamente sul
+contratto della fixture italiana dettagliato nel ticket 15; non è dichiarata
+verde. Il deploy prova la versione live, non un risparmio prestazionale: manca
+ancora il benchmark controllato prima/dopo.

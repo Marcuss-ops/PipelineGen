@@ -52,6 +52,9 @@ Tutti chiusi nel codice il 2026-12-13; restano solo le verifiche su job reali.
 
 ## Ticket del 2026-12-14
 
+- [Garlasco longform del 14 dicembre](garlasco-longform-20261214/00-INDEX.md)
+  — 14 ticket con evidenza, piano di correzione e prove di chiusura.
+
 Aperti: sprechi e misure cieche trovate leggendo il codice dopo l'analisi dei
 job del 10–14 dicembre. I fix nel repository sono completati e testati; restano
 le misure post-deploy e la configurazione Prometheus esterna. Dettaglio e
@@ -85,8 +88,8 @@ checklist: [indice della wave](perf-waste-20261214/00-INDEX.md).
   — mismatch riprodotto con e senza GLiNER; riallineare contratto MEDIA_OUTLET
   e recupero della mention Italia dentro una span WORK.
 - [PipelineGen: build e drain deploy](perf-waste-20261214/16-deploy-clean-build-e-drain.md)
-  — binari costruiti da commit pulito; restart rifiutato correttamente con un
-  job attivo; completare il deploy dopo il drain.
+  — deploy completato dopo drain; `/health`, `/ready`, SHA live e manifest
+  BrainRust verificati. Restano benchmark pre/post e verifiche su host remoti.
 
 ### Chiusure del 2026-12-13
 

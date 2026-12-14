@@ -1,0 +1,76 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Jggdmg5NFgc",
+ "title": "Garlasco, le relazioni pericolose di Garofano con periti e Procure - Ore 14 del 09/12/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:35",
+   "end": "00:48",
+   "topic": "Giardina sale sul palco 2019, poi perito DNA Garlasco sostituito",
+   "vector_description": "2019 palco Emiliano Giardina sei anni dopo nominato perito DNA Garlasco sostituito intervista troppo unico nome non cambia Roberto Testi",
+   "summary": "Nel 2019 sale sul palco Emiliano Giardina, sei anni dopo nominato perito sul DNA di Garlasco e poi sostituito per un'intervista di troppo. Un solo nome non cambia mai: Roberto Testi."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:48",
+   "end": "01:00",
+   "topic": "2014: la Corte sceglie Testi, deve valutare la relazione RIS di Garofano",
+   "vector_description": "2014 Corte Assise Appello Milano sceglie Roberto Testi perito processo Alberto Stasi carte valutare relazione RIS macchie sangue Garofano Fratini prima prova Orbassano nipote",
+   "summary": "Nel 2014 la Corte d'Assise d'Appello di Milano sceglie Testi come perito nel processo a Alberto Stasi. Tra le carte c'e la relazione del RIS di Garofano e Fratini."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:06",
+   "end": "01:18",
+   "topic": "13 dicembre 2014: Testi con Garofano 4 giorni prima della condanna Stasi",
+   "vector_description": "13 dicembre 2014 quattro giorni prima condanna Alberto Stasi Orbassano Testi Garofano altro perito chiave Francesco De Stefano sospettato Procura Pavia dichiarato falso",
+   "summary": "Il 13 dicembre 2014, quattro giorni prima della condanna di Stasi, a Orbassano Testi e di nuovo con Garofano e con Francesco De Stefano, oggi sospettato dalla Procura di Pavia."
+  },
+  {
+   "clip_id": 4,
+   "start": "01:32",
+   "end": "01:44",
+   "topic": "2014: Bellerio chiede incompatibilità, Testi resta in silenzio",
+   "vector_description": "Bellerio chiede periti motivi incompatibilita Testi rimane silenzio rapporti Garofano difesa Stasi chiedere Corte sostituirlo firmo indisturbato perizia inchiodo Stasi",
+   "summary": "Quando la presidente Barbara Bellerio chiese motivi di incompatibilita, Testi rimase in silenzio. Se avesse parlato dei rapporti con Garofano, la difesa avrebbe potuto chiedere di sostituirlo."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:04",
+   "end": "00:14",
+   "topic": "Accademia forense: cambiano città e magistrati",
+   "vector_description": "Accademia Scienze Forensi fondata generale Garofano perito Roberto Testi macina convegni Orbassano Roma Torino Arezzo Parma magistrati",
+   "summary": "L'Accademia di Scienze Forensi fondata da Garofano con Testi macina convegni. Cambiano le citta e cambiano i magistrati."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:53",
+   "end": "02:03",
+   "topic": "'Firmò indisturbato la perizia che inchiodò Stasi'",
+   "vector_description": "firmo indisturbato perizia inchiodo Stasi davanti difensori rimette discussione pareri possono cambiare rapporti no",
+   "summary": "Testi firmo indisturbato la perizia che inchiodo Stasi, la stessa che oggi rimette in discussione davanti ai difensori."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:20",
+   "end": "01:30",
+   "topic": "Ultimo convegno Parma 31 ottobre 2025, inchiesta già riaperta",
+   "vector_description": "ultimo convegno Parma 31 ottobre 2025 inchiesta Garlasco riaperta accanto Garofano non ancora indagato Roberto Testi",
+   "summary": "L'ultimo convegno e a Parma il 31 ottobre 2025, con inchiesta gia riaperta. Accanto a Garofano, non ancora indagato, c'e ancora Roberto Testi."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:00",
+   "end": "02:05",
+   "topic": "'I pareri possono cambiare. I rapporti, pare, no'",
+   "vector_description": "pareri possono cambiare rapporti invece pare no rimette discussione difensori",
+   "summary": "Anche i pareri possono cambiare. I rapporti, a quanto pare, no."
+  }
+ ]
+}

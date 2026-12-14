@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit Malanga: per ogni clip su Drive verifica trascrizione italiana e hit ANN esatta.
 Uso (dentro with-velox-auth, cwd refactored/):
-  python3 ops/jobs/saggezza_malanga2_20261214/audit_ann.py [subset_vid ...]
+  python3 ops/jobs/saggezza_malanga3_20261214/audit_ann.py [subset_vid ...]
 Scrive audit.json e audit.csv nella stessa cartella dello script.
 """
 import json, os, re, sys, urllib.parse, urllib.request, csv
@@ -9,13 +9,13 @@ HERE=os.path.dirname(os.path.abspath(__file__))
 ROOT=os.path.abspath(os.path.join(HERE,"..","..",".."))
 BASE=os.environ.get("VELOX_BASE_URL","http://127.0.0.1:8000")
 TOKEN=os.environ["VELOX_ADMIN_TOKEN"]
-DRIVE_JSON="/tmp/malanga_ls3.json"
+DRIVE_JSON="/tmp/malanga_ls4.json"
 def sec(ts):
     p=[int(x) for x in ts.split(":")]
     return p[0]*60+p[1] if len(p)==2 else p[0]*3600+p[1]*60+p[2]
 # queries da output dei due batch: (vid,start,end) -> vector_description
 queries={}
-for batch in ("saggezza_malanga_20261214","saggezza_malanga2_20261214"):
+for batch in ("saggezza_malanga_20261214","saggezza_malanga2_20261214","saggezza_malanga3_20261214"):
     outdir=os.path.join(ROOT,"ops/jobs",batch,"output")
     for fn in sorted(os.listdir(outdir)):
         d=json.load(open(os.path.join(outdir,fn)))

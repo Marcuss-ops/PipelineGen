@@ -1,0 +1,427 @@
+{
+ "url": "https://www.youtube.com/watch?v=p6Cd-FIr9A0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261214-garofano-p6Cd-FIr9A0",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:19",
+   "name": "5 febbraio 2001: Garofano si cala a Portofino, nasce una star",
+   "category": "interview",
+   "source_title": "Luciano Garofano, storia e controversie di una carriera - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Il 5 febbraio 2001 Garofano si cala dalla parete rocciosa di Portofino dove era precipitata la contessa Francesca Vacca Agusta. Nasce cosi, secondo il racconto, una star del RIS di Parma.",
+   "topics": [
+    "5 febbraio 2001: Garofano si cala a Portofino, nasce una star",
+    "febbraio",
+    "2001",
+    "Luciano",
+    "Garofano",
+    "cala",
+    "parete",
+    "rocciosa",
+    "Portofino",
+    "contessa",
+    "Francesca",
+    "Vacca",
+    "Agusta",
+    "nasce",
+    "star",
+    "comandante",
+    "RIS",
+    "Parma"
+   ],
+   "tags": [
+    "febbraio",
+    "2001",
+    "Luciano",
+    "Garofano",
+    "cala",
+    "parete",
+    "rocciosa",
+    "Portofino",
+    "contessa",
+    "Francesca",
+    "Vacca",
+    "Agusta",
+    "nasce",
+    "star",
+    "comandante",
+    "RIS",
+    "Parma"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Francesca Vacca Agusta",
+    "Samuele Lorenzi",
+    "Massimo Bossetti",
+    "Raniero Busco"
+   ]
+  },
+  {
+   "start": "00:37",
+   "end": "00:48",
+   "name": "Cogne: il sangue del gatto scambiato per sangue dell'assassino",
+   "category": "interview",
+   "source_title": "Luciano Garofano, storia e controversie di una carriera - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "A Cogne il sangue di un gatto viene scambiato per quello dell'assassino. Garofano non ha dubbi sulla posizione dell'omicida di Samuele Lorenzi.",
+   "topics": [
+    "Cogne: il sangue del gatto scambiato per sangue dell'assassino",
+    "Cogne",
+    "sangue",
+    "gatto",
+    "scambiato",
+    "assassino",
+    "Garofano",
+    "nessun",
+    "dubbio",
+    "omicida",
+    "Samuele",
+    "Lorenzi",
+    "inginocchiato",
+    "letto"
+   ],
+   "tags": [
+    "Cogne",
+    "sangue",
+    "gatto",
+    "scambiato",
+    "assassino",
+    "Garofano",
+    "nessun",
+    "dubbio",
+    "omicida",
+    "Samuele",
+    "Lorenzi",
+    "inginocchiato",
+    "letto"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Francesca Vacca Agusta",
+    "Samuele Lorenzi",
+    "Massimo Bossetti",
+    "Raniero Busco"
+   ]
+  },
+  {
+   "start": "01:02",
+   "end": "01:14",
+   "name": "Yara e Bossetti, poi il video del furgone montato",
+   "category": "interview",
+   "source_title": "Luciano Garofano, storia e controversie di una carriera - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Per Yara Gambirasio il RIS individua il DNA di Ignoto 1, poi identificato in Massimo Bossetti. Nel 2015 il RIS finisce nella bufera per il video del furgone montato prima della consegna ai giornalisti.",
+   "topics": [
+    "Yara e Bossetti, poi il video del furgone montato",
+    "Yara",
+    "Gambirasio",
+    "RIS",
+    "DNA",
+    "Ignoto",
+    "Massimo",
+    "Bossetti",
+    "bufera",
+    "2015",
+    "video",
+    "furgone",
+    "montato",
+    "consegnato",
+    "giornalisti"
+   ],
+   "tags": [
+    "Yara",
+    "Gambirasio",
+    "RIS",
+    "DNA",
+    "Ignoto",
+    "Massimo",
+    "Bossetti",
+    "bufera",
+    "2015",
+    "video",
+    "furgone",
+    "montato",
+    "consegnato",
+    "giornalisti"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Francesca Vacca Agusta",
+    "Samuele Lorenzi",
+    "Massimo Bossetti",
+    "Raniero Busco"
+   ]
+  },
+  {
+   "start": "01:40",
+   "end": "01:53",
+   "name": "Via Poma: vicino a Busco si scopre tardi, ma assolto",
+   "category": "interview",
+   "source_title": "Luciano Garofano, storia e controversie di una carriera - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Le tracce di Via Poma portano lontano da Raniero Busco, ma qualcuno si e dimenticato di riferirlo. Busco finisce sotto processo a spese dei contribuenti e viene poi assolto in appello e in Cassazione.",
+   "topics": [
+    "Via Poma: vicino a Busco si scopre tardi, ma assolto",
+    "Via",
+    "Poma",
+    "sangue",
+    "gruppo",
+    "telefono",
+    "DNA",
+    "killer",
+    "Garofano",
+    "lontano",
+    "Raniero",
+    "Busco",
+    "dimenticato",
+    "riferirlo",
+    "processo",
+    "contribuenti",
+    "assolto",
+    "appello",
+    "Cassazione"
+   ],
+   "tags": [
+    "Via",
+    "Poma",
+    "sangue",
+    "gruppo",
+    "telefono",
+    "DNA",
+    "killer",
+    "Garofano",
+    "lontano",
+    "Raniero",
+    "Busco",
+    "dimenticato",
+    "riferirlo",
+    "processo",
+    "contribuenti",
+    "assolto",
+    "appello",
+    "Cassazione"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Francesca Vacca Agusta",
+    "Samuele Lorenzi",
+    "Massimo Bossetti",
+    "Raniero Busco"
+   ]
+  },
+  {
+   "start": "00:21",
+   "end": "00:32",
+   "name": "'Cogne, Tommaso, Onofri, Erba, Via Poma'",
+   "category": "hook",
+   "source_title": "Luciano Garofano, storia e controversie di una carriera - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Cogne, Tommaso, Onofri, Erba, Via Poma: Garofano entra nelle case degli italiani. La corona di popolarita comincia presto a perdere pezzi.",
+   "topics": [
+    "'Cogne, Tommaso, Onofri, Erba, Via Poma'",
+    "Cogne",
+    "Tommaso",
+    "Onofri",
+    "Erba",
+    "Via",
+    "Poma",
+    "Garofano",
+    "entra",
+    "case",
+    "italiani",
+    "corona",
+    "popolarita",
+    "perdere",
+    "pezzi"
+   ],
+   "tags": [
+    "Cogne",
+    "Tommaso",
+    "Onofri",
+    "Erba",
+    "Via",
+    "Poma",
+    "Garofano",
+    "entra",
+    "case",
+    "italiani",
+    "corona",
+    "popolarita",
+    "perdere",
+    "pezzi"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Francesca Vacca Agusta",
+    "Samuele Lorenzi",
+    "Massimo Bossetti",
+    "Raniero Busco"
+   ]
+  },
+  {
+   "start": "01:58",
+   "end": "02:11",
+   "name": "'A Garlasco la corona cade: indagine false dichiarazioni'",
+   "category": "hook",
+   "source_title": "Luciano Garofano, storia e controversie di una carriera - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "La lista sarebbe lunga. A Garlasco la corona di Garofano cade con l'apertura di un'indagine per false dichiarazioni al PM.",
+   "topics": [
+    "'A Garlasco la corona cade: indagine false dichiarazioni'",
+    "Garlasco",
+    "corona",
+    "Garofano",
+    "caduta",
+    "apertura",
+    "indagine",
+    "false",
+    "dichiarazioni",
+    "lista",
+    "lunga"
+   ],
+   "tags": [
+    "Garlasco",
+    "corona",
+    "Garofano",
+    "caduta",
+    "apertura",
+    "indagine",
+    "false",
+    "dichiarazioni",
+    "lista",
+    "lunga"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Francesca Vacca Agusta",
+    "Samuele Lorenzi",
+    "Massimo Bossetti",
+    "Raniero Busco"
+   ]
+  },
+  {
+   "start": "00:15",
+   "end": "00:21",
+   "name": "'Il giorno in cui nasce una star'",
+   "category": "micro",
+   "source_title": "Luciano Garofano, storia e controversie di una carriera - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "E il giorno in cui nasce una star: il comandante del RIS di Parma diventa il divo della nuova investigazione scientifica.",
+   "topics": [
+    "'Il giorno in cui nasce una star'",
+    "giorno",
+    "nasce",
+    "star",
+    "comandante",
+    "RIS",
+    "Parma",
+    "divo",
+    "nuova",
+    "investigazione",
+    "scientifica"
+   ],
+   "tags": [
+    "giorno",
+    "nasce",
+    "star",
+    "comandante",
+    "RIS",
+    "Parma",
+    "divo",
+    "nuova",
+    "investigazione",
+    "scientifica"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Francesca Vacca Agusta",
+    "Samuele Lorenzi",
+    "Massimo Bossetti",
+    "Raniero Busco"
+   ]
+  },
+  {
+   "start": "01:45",
+   "end": "01:53",
+   "name": "'Raniero è finito sotto processo a spese dei contribuenti'",
+   "category": "micro",
+   "source_title": "Luciano Garofano, storia e controversie di una carriera - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Raniero Busco finisce sotto processo a spese dei contribuenti. Assolto in appello e in Cassazione, ricorda ancora la condanna a 24 anni di primo grado.",
+   "topics": [
+    "'Raniero è finito sotto processo a spese dei contribuenti'",
+    "Raniero",
+    "Busco",
+    "processo",
+    "spese",
+    "contribuenti",
+    "assolto",
+    "appello",
+    "Cassazione",
+    "condanna",
+    "anni",
+    "primo",
+    "grado"
+   ],
+   "tags": [
+    "Raniero",
+    "Busco",
+    "processo",
+    "spese",
+    "contribuenti",
+    "assolto",
+    "appello",
+    "Cassazione",
+    "condanna",
+    "anni",
+    "primo",
+    "grado"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Francesca Vacca Agusta",
+    "Samuele Lorenzi",
+    "Massimo Bossetti",
+    "Raniero Busco"
+   ]
+  }
+ ]
+}

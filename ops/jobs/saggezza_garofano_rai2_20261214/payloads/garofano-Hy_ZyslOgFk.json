@@ -1,0 +1,519 @@
+{
+ "url": "https://www.youtube.com/watch?v=Hy_ZyslOgFk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261214-garofano-Hy_ZyslOgFk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:17",
+   "name": "Garofano consulente anche nel caso Tulissi a Udine",
+   "category": "interview",
+   "source_title": "Omicidio Tulissi, nuova bufera su Garofano - Ore 14 del 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Il nome di Garofano torna in un altro processo, lontano da Garlasco. Il 2008 a Manzano viene uccisa Tatiana Tulissi e il compagno Calligaris viene condannato a 16 anni in primo grado.",
+   "topics": [
+    "Garofano consulente anche nel caso Tulissi a Udine",
+    "Garofano",
+    "nome",
+    "torna",
+    "processo",
+    "lontano",
+    "Garlasco",
+    "novembre",
+    "2008",
+    "Manzano",
+    "Udine",
+    "uccisa",
+    "Tatiana",
+    "Tulissi",
+    "compagno",
+    "Calligaris",
+    "Paolo",
+    "condannato",
+    "anni",
+    "primo",
+    "grado"
+   ],
+   "tags": [
+    "Garofano",
+    "nome",
+    "torna",
+    "processo",
+    "lontano",
+    "Garlasco",
+    "novembre",
+    "2008",
+    "Manzano",
+    "Udine",
+    "uccisa",
+    "Tatiana",
+    "Tulissi",
+    "compagno",
+    "Calligaris",
+    "Paolo",
+    "condannato",
+    "anni",
+    "primo",
+    "grado"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Tatiana Tulissi",
+    "Paolo Calligaris",
+    "Massimo Lugli"
+   ]
+  },
+  {
+   "start": "00:26",
+   "end": "00:38",
+   "name": "Cassazione assolve Calligaris, consulente era Garofano",
+   "category": "interview",
+   "source_title": "Omicidio Tulissi, nuova bufera su Garofano - Ore 14 del 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "La Cassazione assolve Calligaris in via definitiva. Tra i consulenti della Procura di Udine c'era, secondo il racconto, proprio Luciano Garofano.",
+   "topics": [
+    "Cassazione assolve Calligaris, consulente era Garofano",
+    "Cassazione",
+    "assolto",
+    "definitivamente",
+    "Calligaris",
+    "consulenti",
+    "Procura",
+    "Udine",
+    "indovina",
+    "dottor",
+    "Strano",
+    "proprio",
+    "lui",
+    "Luciano",
+    "Garofano"
+   ],
+   "tags": [
+    "Cassazione",
+    "assolto",
+    "definitivamente",
+    "Calligaris",
+    "consulenti",
+    "Procura",
+    "Udine",
+    "indovina",
+    "dottor",
+    "Strano",
+    "proprio",
+    "lui",
+    "Luciano",
+    "Garofano"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Tatiana Tulissi",
+    "Paolo Calligaris",
+    "Massimo Lugli"
+   ]
+  },
+  {
+   "start": "00:42",
+   "end": "00:56",
+   "name": "Trieste 2021: parole pesantissime sulla relazione Garofano",
+   "category": "interview",
+   "source_title": "Omicidio Tulissi, nuova bufera su Garofano - Ore 14 del 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Nel 2021 la Corte d'Assise d'Appello di Trieste scrive nelle motivazioni parole pesantissime sulla relazione dei consulenti della Procura, cioe di Garofano, parlando di manipolazione degli atti.",
+   "topics": [
+    "Trieste 2021: parole pesantissime sulla relazione Garofano",
+    "Corte",
+    "Assise",
+    "Appello",
+    "Trieste",
+    "2021",
+    "motivazioni",
+    "assoluzione",
+    "Calligaris",
+    "parole",
+    "pesantissime",
+    "relazione",
+    "consulenti",
+    "Procura",
+    "Garofano",
+    "manipolazione",
+    "atti"
+   ],
+   "tags": [
+    "Corte",
+    "Assise",
+    "Appello",
+    "Trieste",
+    "2021",
+    "motivazioni",
+    "assoluzione",
+    "Calligaris",
+    "parole",
+    "pesantissime",
+    "relazione",
+    "consulenti",
+    "Procura",
+    "Garofano",
+    "manipolazione",
+    "atti"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Tatiana Tulissi",
+    "Paolo Calligaris",
+    "Massimo Lugli"
+   ]
+  },
+  {
+   "start": "01:51",
+   "end": "02:04",
+   "name": "Bonamelli contro Palamara: aggressione mezz'ora o arco ristrettissimo",
+   "category": "interview",
+   "source_title": "Omicidio Tulissi, nuova bufera su Garofano - Ore 14 del 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Nella relazione originale di Francesca Bonamelli l'aggressione durava circa mezz'ora. Nella copia mandata al PM Palamara diventa un arco temporale ristrettissimo.",
+   "topics": [
+    "Bonamelli contro Palamara: aggressione mezz'ora o arco ristrettissimo",
+    "relazione",
+    "originale",
+    "Francesca",
+    "Bonamelli",
+    "aggressione",
+    "durata",
+    "circa",
+    "mezzora",
+    "copia",
+    "mandata",
+    "Palamara",
+    "arco",
+    "temporale",
+    "ristrettissimo"
+   ],
+   "tags": [
+    "relazione",
+    "originale",
+    "Francesca",
+    "Bonamelli",
+    "aggressione",
+    "durata",
+    "circa",
+    "mezzora",
+    "copia",
+    "mandata",
+    "Palamara",
+    "arco",
+    "temporale",
+    "ristrettissimo"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Tatiana Tulissi",
+    "Paolo Calligaris",
+    "Massimo Lugli"
+   ]
+  },
+  {
+   "start": "02:47",
+   "end": "02:57",
+   "name": "Bisogna chiedersi: viene da una Corte d'Assise",
+   "category": "interview",
+   "source_title": "Omicidio Tulissi, nuova bufera su Garofano - Ore 14 del 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Se una Corte scrive nero su bianco queste cose, ce lo dobbiamo chiedere. Proviene da una Corte d'Assise e non si puo non tenere conto di quello che hanno scritto i giudici.",
+   "topics": [
+    "Bisogna chiedersi: viene da una Corte d'Assise",
+    "Corte",
+    "scrive",
+    "nero",
+    "bianco",
+    "domande",
+    "dobbiamo",
+    "farcele",
+    "proviene",
+    "Assise",
+    "puo",
+    "tener",
+    "conto",
+    "scritto",
+    "giudici"
+   ],
+   "tags": [
+    "Corte",
+    "scrive",
+    "nero",
+    "bianco",
+    "domande",
+    "dobbiamo",
+    "farcele",
+    "proviene",
+    "Assise",
+    "puo",
+    "tener",
+    "conto",
+    "scritto",
+    "giudici"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Tatiana Tulissi",
+    "Paolo Calligaris",
+    "Massimo Lugli"
+   ]
+  },
+  {
+   "start": "00:54",
+   "end": "01:02",
+   "name": "'Manipolazione degli atti'",
+   "category": "hook",
+   "source_title": "Omicidio Tulissi, nuova bufera su Garofano - Ore 14 del 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "La Corte d'Appello di Trieste nel 2021 parla di manipolazione degli atti da parte degli autori della relazione.",
+   "topics": [
+    "'Manipolazione degli atti'",
+    "Trieste",
+    "2021",
+    "motivazioni",
+    "manipolazione",
+    "atti",
+    "autori",
+    "relazione",
+    "Garofano",
+    "imbarazzante",
+    "considerazione"
+   ],
+   "tags": [
+    "Trieste",
+    "2021",
+    "motivazioni",
+    "manipolazione",
+    "atti",
+    "autori",
+    "relazione",
+    "Garofano",
+    "imbarazzante",
+    "considerazione"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Tatiana Tulissi",
+    "Paolo Calligaris",
+    "Massimo Lugli"
+   ]
+  },
+  {
+   "start": "03:46",
+   "end": "03:56",
+   "name": "'Riapriamo tutto: Bossetti, Erba'",
+   "category": "hook",
+   "source_title": "Omicidio Tulissi, nuova bufera su Garofano - Ore 14 del 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Se riapriamo tutto con gli strumenti di oggi, riapriamo Bossetti ed Erba e molti altri casi.",
+   "topics": [
+    "'Riapriamo tutto: Bossetti, Erba'",
+    "riapriamo",
+    "tutto",
+    "Bossetti",
+    "Erba",
+    "sacerdote",
+    "africano",
+    "Guerrina",
+    "Piscaglia",
+    "altro",
+    "Garlasco",
+    "rischiosa",
+    "riapertura",
+    "sentenze"
+   ],
+   "tags": [
+    "riapriamo",
+    "tutto",
+    "Bossetti",
+    "Erba",
+    "sacerdote",
+    "africano",
+    "Guerrina",
+    "Piscaglia",
+    "altro",
+    "Garlasco",
+    "rischiosa",
+    "riapertura",
+    "sentenze"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Tatiana Tulissi",
+    "Paolo Calligaris",
+    "Massimo Lugli"
+   ]
+  },
+  {
+   "start": "04:05",
+   "end": "04:13",
+   "name": "'Spesso si condanna per convinzione, non per prove'",
+   "category": "hook",
+   "source_title": "Omicidio Tulissi, nuova bufera su Garofano - Ore 14 del 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "In questo Paese spesso si condanna per convinzione, non per prove.",
+   "topics": [
+    "'Spesso si condanna per convinzione, non per prove'",
+    "condanna",
+    "convinzione",
+    "prove",
+    "sfido",
+    "microscope",
+    "processo",
+    "sacerdote",
+    "africano",
+    "Guerrina",
+    "Piscaglia",
+    "Garlasco"
+   ],
+   "tags": [
+    "condanna",
+    "convinzione",
+    "prove",
+    "sfido",
+    "microscope",
+    "processo",
+    "sacerdote",
+    "africano",
+    "Guerrina",
+    "Piscaglia",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Tatiana Tulissi",
+    "Paolo Calligaris",
+    "Massimo Lugli"
+   ]
+  },
+  {
+   "start": "00:30",
+   "end": "00:36",
+   "name": "'Indovini chi c'era tra i consulenti?'",
+   "category": "micro",
+   "source_title": "Omicidio Tulissi, nuova bufera su Garofano - Ore 14 del 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Indovini chi c'era tra i consulenti della Procura di Udine? Proprio lui, Luciano Garofano.",
+   "topics": [
+    "'Indovini chi c'era tra i consulenti?'",
+    "indovini",
+    "dottor",
+    "Strano",
+    "consulenti",
+    "Procura",
+    "Udine",
+    "proprio",
+    "lui",
+    "Luciano",
+    "Garofano",
+    "sorpresa"
+   ],
+   "tags": [
+    "indovini",
+    "dottor",
+    "Strano",
+    "consulenti",
+    "Procura",
+    "Udine",
+    "proprio",
+    "lui",
+    "Luciano",
+    "Garofano",
+    "sorpresa"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Tatiana Tulissi",
+    "Paolo Calligaris",
+    "Massimo Lugli"
+   ]
+  },
+  {
+   "start": "03:28",
+   "end": "03:35",
+   "name": "'Li dobbiamo rifare tutti da capo?'",
+   "category": "micro",
+   "source_title": "Omicidio Tulissi, nuova bufera su Garofano - Ore 14 del 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Li dobbiamo rifare tutti da capo? A Massimo Lugli fa molta paura.",
+   "topics": [
+    "'Li dobbiamo rifare tutti da capo?'",
+    "dobbiamo",
+    "rifare",
+    "tutti",
+    "processi",
+    "capo",
+    "paura",
+    "sentenze",
+    "storicizzare",
+    "strumenti",
+    "tecnologici",
+    "riaprire",
+    "tutto"
+   ],
+   "tags": [
+    "dobbiamo",
+    "rifare",
+    "tutti",
+    "processi",
+    "capo",
+    "paura",
+    "sentenze",
+    "storicizzare",
+    "strumenti",
+    "tecnologici",
+    "riaprire",
+    "tutto"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Tatiana Tulissi",
+    "Paolo Calligaris",
+    "Massimo Lugli"
+   ]
+  }
+ ]
+}

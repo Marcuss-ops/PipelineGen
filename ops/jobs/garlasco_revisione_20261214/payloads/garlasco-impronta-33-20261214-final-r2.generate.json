@@ -1,0 +1,267 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "final_job": true,
+  "correlation_id": "garlasco-impronta-33-20261214-final-r2",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "garlasco-impronta-33-20261214-final-r2",
+      "project": "garlasco_impronta_33_final_r2",
+      "title": "Garlasco: l'impronta 33, le scale della cantina e cosa resta da decidere",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Fonte primaria vincolante: usa solo i fatti espressi nel source_text per la narrazione. I titoli e i parlati delle clip sono materiale audiovisivo secondario e non autorizzano nuove affermazioni. Tieni separate le ipotesi delle parti dalle decisioni dei giudici. Introduzione con clip originali, poi brevi raccordi sulle singole clip e infine un unico epilogo finale lungo e completo. Glitch 0,15. Voce GiuseppeMultilingualNeural con pitch -12Hz.",
+      "source": {
+        "type": "clips",
+        "topic": "Analisi sui pedali, documenti del RIS e stato delle richieste di revisione al 14 dicembre 2026.",
+        "source_text": "Voce basata soltanto sul brief: delitto 13 agosto 2007; condanna definitiva il 12 dicembre 2015; richieste di revisione depositate il 30 novembre 2026; secondo la Procura generale i documenti richiamano dati grezzi del RIS, due risultati negativi del 20 settembre e un foglio di lavoro del 26 settembre che riporterebbe DNA umano e maschile e non sarebbe comparso nei verbali trasmessi al PM; la Procura generale richiama la testimonianza di Giorgio Portera sul test per il sangue; Pavia indaga su presunte anomalie RIS; al 14 dicembre Brescia non ha deciso sull ammissibilita e la condanna resta efficace. Non attribuire identita o intenzioni; non confondere il filone Scoppetta con i pedali.",
+        "clip_ids": [
+          "yt_Bu3wqhZPR48_1764_1844_v1",
+          "yt_xxpJfbMG7Oo_455_541_v1",
+          "yt_HqshVryJ6lg_337_392_v1",
+          "yt_Koa43BvVe2w_918_973_v1",
+          "yt_Bu3wqhZPR48_1960_2054_v1",
+          "yt_xxpJfbMG7Oo_1370_1433_v1",
+          "yt_Bu3wqhZPR48_916_985_v1",
+          "yt_HqshVryJ6lg_638_685_v1",
+          "yt_Bu3wqhZPR48_2430_2482_v1"
+        ],
+        "num_clips": 10,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "source_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1851,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1701,
+        "max_total_words": 2051,
+        "min_duration_ms": 600000,
+        "max_duration_ms": 2400000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "narr-01",
+            "topic": "La perizia sull'impronta 33 nella richiesta di revisione",
+            "source_text": "Nella richiesta di revisione depositata il 30 novembre 2026 dalla procuratrice generale di Milano Francesca Nanni, insieme a quella presentata dalla difesa di Alberto Stasi, uno dei capitoli centrali riguarda l'impronta 33: il palmo di una mano destra rilevato sul muro delle scale che scendono verso la cantina della casa dei Poggi. In questo estratto si richiama proprio la riapertura del tema intorno a quella traccia palmare e al suo peso nel confronto tra le parti.",
+            "target_words": 76,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1764_1844_v1"
+            ]
+          },
+          {
+            "id": "narr-02",
+            "topic": "La tesi della difesa di Stasi dell'11 dicembre 2026",
+            "source_text": "L'11 dicembre 2026 la difesa di Alberto Stasi ha sostenuto che le nuove valutazioni collegherebbero l'impronta numero 33 all'autore del delitto secondo l'accusa e che quella traccia non apparterrebbe ad Alberto Stasi. La Procura di Pavia ha invece associato l'impronta 33 ad Andrea Sempio. Nella clip che segue si ascoltano gli argomenti difensivi legati proprio alla collocazione dell'impronta sulle scale.",
+            "target_words": 60,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_455_541_v1"
+            ]
+          },
+          {
+            "id": "narr-03",
+            "topic": "La versione di Andrea Sempio sulle scale della cantina",
+            "source_text": "Andrea Sempio ha spiegato che potrebbe aver appoggiato la mano su quella parete quando scendeva in cantina insieme all'amico Marco Poggi. Sullo stesso muro non è presente soltanto l'impronta 33, e nel 2007 il RIS non giudicò quella traccia insanguinata. Questa clip riepiloga i cinque punti su cui si concentra il confronto indiziario davanti alla Procura di Pavia.",
+            "target_words": 58,
+            "clip_ids": [
+              "yt_HqshVryJ6lg_337_392_v1"
+            ]
+          },
+          {
+            "id": "narr-04",
+            "topic": "Il ruolo del RIS e le verifiche sui reperti del 2007",
+            "source_text": "Accanto al capitolo sull'impronta 33, la Procura generale di Milano richiama anche la documentazione acquisita dal RIS di Parma sulle indagini biologiche del 2007, oltre a nuovi rilievi sui tessuti delle ferite, sullo stomaco di Chiara Poggi e sui tappetini dell'auto di Stasi. In questo passaggio si discute proprio la gestione dei reperti prima della nuova fase investigativa.",
+            "target_words": 58,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_918_973_v1"
+            ]
+          },
+          {
+            "id": "narr-05",
+            "topic": "La difesa tecnica e il perimetro del processo a Sempio",
+            "source_text": "Il procedimento a carico di Andrea Sempio, accusato dalla Procura di Pavia di essere il responsabile dell'omicidio secondo la tesi accusatoria, resta distinto dalla richiesta di revisione per Alberto Stasi. L'udienza preliminare per Sempio è fissata al 25 febbraio 2027. Qui ascoltiamo un estratto dedicato all'impostazione della difesa tecnica.",
+            "target_words": 49,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1960_2054_v1"
+            ]
+          },
+          {
+            "id": "narr-06",
+            "topic": "Il nodo dell'aplotipo Y e la cautela sulle tracce biologiche",
+            "source_text": "Ogni elemento biologico o dattiloscopico riportato nelle cronache va distinto tra ciò che viene chiesto dalle parti e ciò che un giudice ha effettivamente accertato. In questa clip viene affrontato il tema delle nuove perizie genetiche e del rischio di sovrainterpretare un singolo dato tecnico fuori dal contesto processuale.",
+            "target_words": 49,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1370_1433_v1"
+            ]
+          },
+          {
+            "id": "narr-07",
+            "topic": "Le ricostruzioni sui verbali e il confronto in tribunale",
+            "source_text": "Mentre la Corte d'Appello di Brescia deve ancora pronunciarsi sull'ammissibilità delle due istanze di revisione, il dibattito pubblico continua spesso a sovrapporre procedimenti diversi. Questo intervento richiama la differenza netta tra la discussione mediatica e ciò che si decide nelle aule di tribunale sulla base degli atti.",
+            "target_words": 47,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_916_985_v1"
+            ]
+          },
+          {
+            "id": "narr-08",
+            "topic": "La posizione della famiglia e l'attesa delle decisioni",
+            "source_text": "Anche sul fronte della nuova indagine aperta il 30 novembre 2026 dalla Procura di Pavia sull'archiviazione del 2017, che vede iscritti Andrea Sempio, il padre Giuseppe Sempio, Silvio Sapone e gli ex avvocati Federico Soldani, Simone Grassi e Massimo Lovati, vale la presunzione di innocenza. In questa clip si ascolta la reazione del padre Giuseppe Sempio.",
+            "target_words": 56,
+            "clip_ids": [
+              "yt_HqshVryJ6lg_638_685_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale",
+            "topic": "Epilogo completo: cosa è verificato, cosa è ipotesi e le prossime decisioni",
+            "source_text": "Arriviamo ora all'epilogo completo di questa puntata, per mettere in ordine tutto ciò che è documentato al 14 dicembre 2026, ciò che resta soltanto un'ipotesi delle parti e quali decisioni giudiziarie devono ancora arrivare.\n\nIl punto fermo da cui partire resta la cronologia essenziale del caso. Il delitto di Chiara Poggi è avvenuto a Garlasco il 13 agosto 2007. La condanna definitiva di Alberto Stasi a sedici anni di reclusione è stata pronunciata dalla Corte di Cassazione il 12 dicembre 2015. Quel giudicato, al 14 dicembre 2026, resta pienamente efficace: presentare una richiesta di revisione non annulla la sentenza definitiva e non equivale a un'assoluzione né a una riapertura automatica dell'intero processo.\n\nIl 30 novembre 2026 la procuratrice generale di Milano Francesca Nanni ha depositato una richiesta di revisione della condanna di Alberto Stasi, richiamando possibili nuovi elementi e prospettando l'ipotesi di un errore giudiziario. Nello stesso giorno, anche la difesa di Alberto Stasi ha depositato una propria istanza di revisione. Entrambe le richieste sono ora davanti alla Corte d'Appello di Brescia, che nella fase preliminare deve valutare se ricorrano i presupposti di legge per dichiararle ammissibili. Al 14 dicembre 2026 non è stata comunicata alcuna decisione sull'ammissibilità e non risulta fissata l'udienza.\n\nChe cosa c'è al centro della richiesta di revisione per quanto riguarda il tema di questo episodio? Primo fra tutti il capitolo dell'impronta 33: si tratta dell'impronta palmare di una mano destra rilevata sul muro delle scale che conducono verso la cantina dell'abitazione dei Poggi. La Procura di Pavia ha associato l'impronta 33 ad Andrea Sempio, mentre l'11 dicembre 2026 la difesa di Alberto Stasi ha scritto che le prove nuove ricollegherebbero l'impronta numero 33 all'autore del delitto secondo la prospettazione difensiva e che tale impronta non appartiene ad Alberto Stasi.\n\nAccanto a questa tesi, però, bisogna registrare con la stessa precisione la versione di Andrea Sempio e i dati di fatto già noti sugli atti del 2007. Sempio ha dichiarato che potrebbe aver appoggiato la mano su quella parete quando scendeva in cantina con l'amico Marco Poggi, fratello della vittima. Inoltre, su quella parete non è presente soltanto l'impronta 33, e nel 2007 i carabinieri del RIS non giudicarono insanguinata quella traccia. È proprio su questo scarto tra la collocazione della traccia, la sua natura e la compatibilità con una frequentazione precedente che i giudici, qualora le istanze fossero ammesse, dovrebbero esprimersi.\n\nLa richiesta della Procura generale di Milano non si ferma all'impronta 33. Nel quadro degli elementi citati compaiono anche la documentazione acquisita dal RIS di Parma sulle indagini biologiche del 2007, nuovi rilievi sui tessuti delle ferite e nello stomaco di Chiara Poggi, e nuovi esami sui tappetini dell'auto di Alberto Stasi. Ognuno di questi filoni tecnici richiede verifiche di laboratorio, catene di custodia documentate e contraddittorio tra consulenti: nessun titolo giornalistico e nessuna dichiarazione resa davanti alle telecamere può sostituire questo passaggio.\n\nUn errore frequente nel racconto pubblico è fondere in un unico calderone quattro procedimenti che invece restano giuridicamente distinti. Il primo procedimento è la doppia richiesta di revisione per Alberto Stasi alla Corte d'Appello di Brescia. Il secondo è il processo a carico di Andrea Sempio, trentotto anni, amico del fratello della vittima, che la Procura di Pavia accusa di essere il responsabile dell'omicidio: per questo procedimento l'udienza preliminare è fissata al 25 febbraio 2027. Non c'è ancora alcun rinvio a giudizio né alcuna condanna.\n\nIl terzo procedimento è la nuova indagine aperta il 30 novembre 2026 dalla Procura di Pavia sull'archiviazione del 2017. In questo fascicolo risultano iscritti come indagati Andrea Sempio, il padre Giuseppe Sempio, l'ex luogotenente dei carabinieri Silvio Sapone e gli ex avvocati Federico Soldani, Simone Grassi e Massimo Lovati. Le ipotesi contestate dalla Procura sono induzione indebita e false dichiarazioni, con perquisizioni eseguite nelle abitazioni di Soldani e Grassi. Secondo la ricostruzione accusatoria della Procura, Sapone, che lavorava alle indagini, avrebbe indotto Sempio e il padre a pagarlo per favorire l'archiviazione del 2017, con Soldani nel ruolo di intermediario: la somma indicata è compresa tra quarantacinque e cinquantamila euro in contanti, in parte girata a Sapone e ai colleghi, mentre Grassi e Lovati avrebbero fornito ai pubblici ministeri informazioni false sui compensi. Anche in questo caso si tratta di ipotesi investigative nella fase delle indagini preliminari, non di fatti accertati con sentenza.\n\nIl quarto filone riguarda infine gli accertamenti interni e giudiziari collegati al RIS: il 9 dicembre 2026 l'agenzia ANSA ha riferito la rimozione di Alberto Marino dall'incarico al RIS e l'annullamento dell'audizione di Antonio Scoppetta prevista per il 10 dicembre. Questo filone incide sulla lettura della documentazione tecnica del passato, ma non anticipa automaticamente né l'esito della revisione di Stasi né l'esito dell'udienza preliminare di Sempio.\n\nPer chi segue la vicenda con spirito critico, esistono allora tre criteri pratici per valutare ogni prossima notizia senza cadere nelle semplificazioni. Il primo criterio è verificare sempre quale autorità ha parlato: una richiesta della Procura generale di Milano è una domanda motivata rivolta a un giudice; una memoria della difesa di Stasi è una tesi di parte; una ricostruzione della Procura di Pavia è un'ipotesi d'accusa; soltanto un'ordinanza o una sentenza della Corte d'Appello di Brescia o del giudice competente a Pavia stabilisce un punto giudiziario.\n\nIl secondo criterio è non confondere mai l'ammissibilità con il merito. Se nei prossimi mesi la Corte d'Appello di Brescia dovesse dichiarare ammissibili le richieste di revisione, ciò significherebbe soltanto che gli argomenti meritano di essere esaminati in un nuovo giudizio, non che la condanna del 2015 sia già stata revocata. Allo stesso modo, se dovesse dichiararle inammissibili, resterebbe ferma in via definitiva la sentenza del 2015. Finché questa decisione preliminare non arriva, ogni anticipazione sul risultato finale è pura speculazione.\n\nIl terzo criterio è mantenere separati i destini processuali delle persone coinvolte e ricordare la presunzione di innocenza per tutti gli indagati e gli imputati. Le nuove contestazioni sull'archiviazione del 2017 non dimostrano automaticamente la colpevolezza di Andrea Sempio per il delitto del 2007, così come una richiesta di revisione per Alberto Stasi non equivale di per sé all'individuazione di un altro colpevole. Ogni pista deve reggere sulle prove ammesse e discusse davanti a un giudice terzo.\n\nRicapitolando le date chiave da tenere sotto controllo: il 13 agosto 2007 è la data del delitto di Chiara Poggi; il 12 dicembre 2015 è la data della condanna definitiva di Alberto Stasi in Cassazione; il 30 novembre 2026 sono state depositate le richieste di revisione a Brescia ed è partita l'iscrizione degli indagati sul filone dell'archiviazione del 2017; tra l'8 e l'11 dicembre 2026 sono arrivati gli aggiornamenti sul RIS e le note difensive sull'impronta 33; il 25 febbraio 2027 è fissata l'udienza preliminare per Andrea Sempio.\n\nSolo seguendo questa separazione tra atti, date, tesi delle parti e decisioni dei tribunali è possibile capire che cosa cambierà davvero nei prossimi mesi. Tutto il resto, fino a prova contraria nelle aule competenti, resta cronaca di un procedimento ancora aperto.\n\nPrima di chiudere, vale la pena fissare un ultimo promemoria sui limiti di ciò che conosciamo oggi. Sull'impronta 33 restano aperti almeno tre quesiti che solo un vaglio giudiziario completo può sciogliere: la qualità e la replicabilità dei confronti dattiloscopici richiamati dalle consulenze, la datazione o la collocazione fisica della traccia lungo la parete delle scale verso la cantina rispetto alla presenza di sangue o di altri reperti, e il peso complessivo che quell'elemento potrebbe avere insieme alle altre verifiche sui tessuti, sullo stomaco di Chiara Poggi e sui tappetini dell'auto di Alberto Stasi.\n\nAllo stesso modo, sul fronte di Pavia, l'udienza preliminare del 25 febbraio 2027 servirà a verificare se l'accusa formulata nei confronti di Andrea Sempio regga al vaglio del giudice dell'udienza preliminare, mentre il fascicolo sui presunti pagamenti del 2017 dovrà chiarire se le dichiarazioni, i passaggi di denaro ipotizzati tra quarantacinque e cinquantamila euro e le presunte condotte attribuite a Silvio Sapone, Federico Soldani, Simone Grassi e Massimo Lovati trovino riscontri oggettivi oppure vengano ridimensionati dalla difesa degli indagati.\n\nIn tutti e quattro i filoni, dunque, la parola definitiva spetta esclusivamente ai giudici competenti. Fino al momento in cui la Corte d'Appello di Brescia non si pronuncerà sull'ammissibilità della revisione e il Tribunale di Pavia non affronterà i rispettivi passaggi processuali, l'unica posizione corretta resta quella della massima prudenza: distinguere i fatti documentati dalle ipotesi, attribuire ogni tesi alla fonte che la sostiene e attendere gli atti ufficiali.",
+            "target_words": 1398,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_2430_2482_v1"
+            ]
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-impronta-33-20261214-final-r2",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.15,
+              "seed": 11
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": false,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "intro": {
+        "title": "Apertura — l'impronta 33 e la riapertura del caso",
+        "clip_ids": [
+          "yt_HqshVryJ6lg_416_461_v1"
+        ],
+        "playback": {
+          "audio_mode": "original_clip",
+          "use_full_clip": true
+        }
+      }
+    }
+  ]
+}

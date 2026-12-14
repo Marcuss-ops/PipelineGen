@@ -1,0 +1,631 @@
+{
+ "url": "https://www.youtube.com/watch?v=JpiuR5YeGN4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+  "subfolder_name": "20261214-galimberti-JpiuR5YeGN4",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "05:15",
+   "end": "05:54",
+   "name": "Aristotele: senza comunità o sei bestia o sei Dio, non uomo",
+   "category": "interview",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "I Greci ponevano la società prima dell'individuo. Aristotele dice: chi entra in una comunità e pensa di fare a meno degli altri o è bestia o è Dio, non è un uomo.",
+   "topics": [
+    "Aristotele: senza comunità o sei bestia o sei Dio, non uomo",
+    "Aristotele",
+    "comunità",
+    "bestia",
+    "Dio",
+    "uomo",
+    "Greci",
+    "società",
+    "individuo",
+    "occidente",
+    "cristiano",
+    "speranza",
+    "Pasolini"
+   ],
+   "tags": [
+    "Aristotele",
+    "comunità",
+    "bestia",
+    "Dio",
+    "uomo",
+    "Greci",
+    "società",
+    "individuo",
+    "occidente",
+    "cristiano",
+    "speranza",
+    "Pasolini"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "05:54",
+   "end": "06:31",
+   "name": "Salvare l'anima individuale: Rousseau e i cristiani cattivi cittadini",
+   "category": "interview",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "Per la mentalità cristiana la cosa più importante è salvare la tua individualità. Rousseau dice che i cristiani non sono buoni cittadini: interessa la salvezza dell'anima, non il bene della comunità.",
+   "topics": [
+    "Salvare l'anima individuale: Rousseau e i cristiani cattivi cittadini",
+    "salvare",
+    "anima",
+    "individualità",
+    "Rousseau",
+    "cristiani",
+    "cittadini",
+    "comunità",
+    "bene",
+    "salvezza"
+   ],
+   "tags": [
+    "salvare",
+    "anima",
+    "individualità",
+    "Rousseau",
+    "cristiani",
+    "cittadini",
+    "comunità",
+    "bene",
+    "salvezza"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "10:13",
+   "end": "10:50",
+   "name": "Non sentono la differenza tra insulto, calci e stupro: la scuola non educa",
+   "category": "interview",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "Molta gente non sente la differenza tra insultare un professore, dargli calci, stuprare una ragazza o corteggiarla. Gli stupratori dicono al giudice cosa abbiamo fatto di male, e Galimberti li crede sinceri.",
+   "topics": [
+    "Non sentono la differenza tra insulto, calci e stupro: la scuola non educa",
+    "differenza",
+    "insultare",
+    "professore",
+    "calci",
+    "stuprare",
+    "corteggiare",
+    "stupratori",
+    "magistrati",
+    "sinceri",
+    "pericolosi",
+    "scuola",
+    "emotiva"
+   ],
+   "tags": [
+    "differenza",
+    "insultare",
+    "professore",
+    "calci",
+    "stuprare",
+    "corteggiare",
+    "stupratori",
+    "magistrati",
+    "sinceri",
+    "pericolosi",
+    "scuola",
+    "emotiva"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "10:50",
+   "end": "11:30",
+   "name": "Classi da 15, non 30: la scuola deve seguire i processi emotivi",
+   "category": "interview",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "La scuola non pone attenzione allo sviluppo emotivo. Servono classi da 15, non 30, per seguire i processi emotivi degli adolescenti, e test di personalità per ammettere solo professori con empatia.",
+   "topics": [
+    "Classi da 15, non 30: la scuola deve seguire i processi emotivi",
+    "classi",
+    "quindici",
+    "trenta",
+    "adolescenti",
+    "processi",
+    "emotivi",
+    "test",
+    "personalità",
+    "professori",
+    "empatia"
+   ],
+   "tags": [
+    "classi",
+    "quindici",
+    "trenta",
+    "adolescenti",
+    "processi",
+    "emotivi",
+    "test",
+    "personalità",
+    "professori",
+    "empatia"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "49:02",
+   "end": "49:40",
+   "name": "Anoressia: il bisogno ossessivo di controllo vince la fame",
+   "category": "interview",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "Galimberti dice che le anoressiche hanno il bisogno ossessivo del controllo generalizzato. Vinci la partita quando controlli la fame, istinto primario, poi giochi con la morte.",
+   "topics": [
+    "Anoressia: il bisogno ossessivo di controllo vince la fame",
+    "anoressiche",
+    "controllo",
+    "ossessiva",
+    "fame",
+    "istinto",
+    "primario",
+    "partita",
+    "morte",
+    "intelligenti",
+    "attenzione"
+   ],
+   "tags": [
+    "anoressiche",
+    "controllo",
+    "ossessiva",
+    "fame",
+    "istinto",
+    "primario",
+    "partita",
+    "morte",
+    "intelligenti",
+    "attenzione"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "50:08",
+   "end": "50:47",
+   "name": "Zetos: i greci chiamavano l'uomo mortale, etica del limite",
+   "category": "interview",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "I Greci chiamavano l'uomo zetos, mortale, invece di antropos. Abituarsi da piccolo a dover morire sviluppa una bella etica del limite, che noi occidentali non abbiamo.",
+   "topics": [
+    "Zetos: i greci chiamavano l'uomo mortale, etica del limite",
+    "greci",
+    "morte",
+    "uomo",
+    "mortale",
+    "zetos",
+    "antropos",
+    "etica",
+    "limite",
+    "abituarsi",
+    "piccolo",
+    "morire",
+    "giudizio",
+    "padre",
+    "eterno"
+   ],
+   "tags": [
+    "greci",
+    "morte",
+    "uomo",
+    "mortale",
+    "zetos",
+    "antropos",
+    "etica",
+    "limite",
+    "abituarsi",
+    "piccolo",
+    "morire",
+    "giudizio",
+    "padre",
+    "eterno"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "51:21",
+   "end": "52:00",
+   "name": "Addio a te stesso: nessuno sente la propria morte, dice Freud",
+   "category": "interview",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "Devi dire addio non agli amici o ai figli, ma a te stesso e all'amore che hai maturato per te. Poi, come dice Freud, nessuno sente la propria morte: sappiamo che dobbiamo morire ma non ne facciamo esperienza.",
+   "topics": [
+    "Addio a te stesso: nessuno sente la propria morte, dice Freud",
+    "addio",
+    "stesso",
+    "amore",
+    "maturato",
+    "angoscia",
+    "morte",
+    "esperienza",
+    "Freud",
+    "sentiamo",
+    "fare"
+   ],
+   "tags": [
+    "addio",
+    "stesso",
+    "amore",
+    "maturato",
+    "angoscia",
+    "morte",
+    "esperienza",
+    "Freud",
+    "sentiamo",
+    "fare"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "49:48",
+   "end": "50:26",
+   "name": "Sono vecchio e annoiato: tutto si ripete, già visto",
+   "category": "interview",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "Galimberti dice di non avere paura della morte: è abbastanza vecchio e annoiato, ha già visto tutto in questo mondo, tutto si ripete.",
+   "topics": [
+    "Sono vecchio e annoiato: tutto si ripete, già visto",
+    "vecchio",
+    "annoiato",
+    "mondo",
+    "visto",
+    "ripete",
+    "deja",
+    "paura",
+    "morte",
+    "greco",
+    "preso",
+    "serio"
+   ],
+   "tags": [
+    "vecchio",
+    "annoiato",
+    "mondo",
+    "visto",
+    "ripete",
+    "deja",
+    "paura",
+    "morte",
+    "greco",
+    "preso",
+    "serio"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:13",
+   "name": "Sappiamo di dover morire, la psiche non lo sente",
+   "category": "hook",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "Galimberti apre: sappiamo che dobbiamo morire, ma la psiche non sente che deve morire. Nessuno di noi sente la propria morte.",
+   "topics": [
+    "Sappiamo di dover morire, la psiche non lo sente",
+    "morire",
+    "psiche",
+    "sente",
+    "morte",
+    "sappiamo",
+    "facciamo",
+    "esperienza",
+    "Freud"
+   ],
+   "tags": [
+    "morire",
+    "psiche",
+    "sente",
+    "morte",
+    "sappiamo",
+    "facciamo",
+    "esperienza",
+    "Freud"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "05:35",
+   "end": "05:48",
+   "name": "La speranza è parola inutile: Pasolini l'ha tolta dal vocabolario",
+   "category": "hook",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "La mentalità cristiana guarda al futuro come rimedio del passato, animata da quella parola inutile che si chiama speranza. Pasolini l'ha tolta dal suo vocabolario.",
+   "topics": [
+    "La speranza è parola inutile: Pasolini l'ha tolta dal vocabolario",
+    "speranza",
+    "uccella",
+    "parola",
+    "inutile",
+    "Pasolini",
+    "tolto",
+    "vocabolario",
+    "futuro",
+    "rimedio",
+    "passato"
+   ],
+   "tags": [
+    "speranza",
+    "uccella",
+    "parola",
+    "inutile",
+    "Pasolini",
+    "tolto",
+    "vocabolario",
+    "futuro",
+    "rimedio",
+    "passato"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "10:33",
+   "end": "10:45",
+   "name": "Sono sinceri: non sentono cosa è grave",
+   "category": "hook",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "Galimberti è convinto che gli stupratori siano sinceri quando dicono cosa abbiamo fatto di male: non sentono la differenza tra ciò che è grave e ciò che non lo è.",
+   "topics": [
+    "Sono sinceri: non sentono cosa è grave",
+    "sinceri",
+    "sentono",
+    "differenza",
+    "grave",
+    "pericolosi",
+    "stupratori",
+    "cosa",
+    "abbiamo",
+    "fatto",
+    "male"
+   ],
+   "tags": [
+    "sinceri",
+    "sentono",
+    "differenza",
+    "grave",
+    "pericolosi",
+    "stupratori",
+    "cosa",
+    "abbiamo",
+    "fatto",
+    "male"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "05:19",
+   "end": "05:31",
+   "name": "Bestia o Dio: senza gli altri non sei uomo",
+   "category": "micro",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "Aristotele: se uno entra in una comunità e pensa di fare a meno degli altri, o è bestia o è Dio, non è un uomo.",
+   "topics": [
+    "Bestia o Dio: senza gli altri non sei uomo",
+    "bestia",
+    "Dio",
+    "uomo",
+    "comunità",
+    "Aristotele",
+    "fare",
+    "meno",
+    "altri",
+    "società",
+    "individuo"
+   ],
+   "tags": [
+    "bestia",
+    "Dio",
+    "uomo",
+    "comunità",
+    "Aristotele",
+    "fare",
+    "meno",
+    "altri",
+    "società",
+    "individuo"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "50:32",
+   "end": "50:44",
+   "name": "Chi ha coltivato l'idea di dover morire non muore peggio",
+   "category": "micro",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "Quelli che hanno coltivato l'idea che devono morire non muoiono meglio di coloro che devono affrontare il giudizio universale del Padre eterno.",
+   "topics": [
+    "Chi ha coltivato l'idea di dover morire non muore peggio",
+    "idea",
+    "morire",
+    "coltivato",
+    "muoiono",
+    "meglio",
+    "giudizio",
+    "universale",
+    "padre",
+    "eterno",
+    "affrontare"
+   ],
+   "tags": [
+    "idea",
+    "morire",
+    "coltivato",
+    "muoiono",
+    "meglio",
+    "giudizio",
+    "universale",
+    "padre",
+    "eterno",
+    "affrontare"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  },
+  {
+   "start": "49:14",
+   "end": "49:26",
+   "name": "Controlli la fame, hai vinto la partita",
+   "category": "micro",
+   "source_title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+   "source_channel": "Clinica Rizzola",
+   "summary": "Vinci la partita quando controlli un istinto primario che è la fame. Poi cominci a giocare con la morte, ma intanto hai vinto.",
+   "topics": [
+    "Controlli la fame, hai vinto la partita",
+    "controlli",
+    "fame",
+    "istinto",
+    "primario",
+    "vinto",
+    "partita",
+    "morte",
+    "controllo",
+    "bisogno"
+   ],
+   "tags": [
+    "controlli",
+    "fame",
+    "istinto",
+    "primario",
+    "vinto",
+    "partita",
+    "morte",
+    "controllo",
+    "bisogno"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Aristotele",
+    "Pasolini",
+    "Rousseau"
+   ]
+  }
+ ]
+}

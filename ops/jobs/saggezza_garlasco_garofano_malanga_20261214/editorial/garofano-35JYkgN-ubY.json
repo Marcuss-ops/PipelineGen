@@ -1,0 +1,29 @@
+{
+  "group": "garofano",
+  "video_url": "https://www.youtube.com/watch?v=35JYkgN-ubY",
+  "title": "Luciano Garofano, luci e ombre: da Garlasco ai legami sotto esame - Ore 14 Sera 10/12/2026",
+  "channel": "Rai",
+  "celebrity": "Luciano Garofano",
+  "speakers": ["Luciano Garofano"],
+  "mentioned_people": ["Luciano Garofano", "Roberto Testi", "Alberto Stasi", "Andrea Sempio", "Chiara Poggi", "Paolo Garofano", "Ermaldo Stefani"],
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261214-garofano-35JYkgN-ubY",
+  "max_clip": 15,
+  "clips": [
+    {"clip_id": 1, "start": "00:28", "end": "00:42", "topic": "Testi perito nel processo Stasi senza dichiarare incompatibilità", "vector_description": "Roberto Testi perito Corte Assise Milano 2014 Alberto Stasi incompatibilità presidente chiede motivi silenzio RIS Garofano", "summary": "Nel 2014 Roberto Testi è nominato perito nel processo a Alberto Stasi e deve valutare anche il lavoro del RIS di Garofano. Alla domanda sulle incompatibilità, non dice nulla."},
+    {"clip_id": 2, "start": "01:04", "end": "01:18", "topic": "Dopo la condanna di Stasi l'Accademia vola", "vector_description": "Accademia scienze forensi convegni magistrati palco procuratori giudici periti nomi altisonanti cambio continuità", "summary": "Quattro giorni dopo la condanna di Stasi, l'Accademia vola. I convegni cambiano città e magistrati sul palco: procuratori, giudici e periti si danno il cambio."},
+    {"clip_id": 3, "start": "01:58", "end": "02:12", "topic": "Il convegno fantasma pagato dagli sponsor fuori bilancio", "vector_description": "commissario Testi mail sponsor pagato tutto costi bilancio aziende fornitori traccia conti 2014 convegno fantasma Orbassano", "summary": "Testi ammette via mail che fu pagato tutto dagli sponsor e che quei costi non furono messi a bilancio. Nei conti del 2014, quel convegno è un convegno fantasma."},
+    {"clip_id": 4, "start": "02:52", "end": "03:05", "topic": "Chi controllava chi nel mondo piccolo dell'Accademia", "vector_description": "mondo piccolo generale nipote perito avvocato stessa accademia controllava chi 2014 corte perizia Stasi discussione condanna", "summary": "Generale, nipote, perito e avvocato stanno nella stessa accademia: chi controllava chi. E nel 2014, se la Corte lo avesse saputo, il perito sarebbe rimasto lo stesso?"},
+    {"clip_id": 5, "start": "02:20", "end": "02:34", "topic": "Il tampone di Sempio e il DNA sulle unghie di Chiara", "vector_description": "tampone gennaio 2017 Garofano consulente Andrea Sempio imputato omicidio Chiara Poggi difesa Stasi DNA nascosto unghie margini procura", "summary": "Nel gennaio 2017 Garofano è consulente di Andrea Sempio, imputato per l'omicidio di Chiara Poggi. La difesa di Stasi sostiene che un DNA preso di nascosto a Sempio coincida con quello sui margini delle unghie di Chiara."},
+    {"clip_id": 6, "start": "00:04", "end": "00:18", "topic": "2010: Garofano lascia il RIS e fonda l'Accademia forense", "vector_description": "notaio 2010 generale Luciano Garofano lasciato RIS fonda Accademia italiana scienze forensi fondatori Roberto Testi avvocato Stefani", "summary": "È il 2010: il generale Luciano Garofano, appena lasciato il RIS, fonda l'Accademia italiana di scienze forensi, con Roberto Testi e l'avvocato Ermaldo Stefani."}
+  ],
+  "hooks": [
+    {"hook_id": 1, "start": "02:08", "end": "02:18", "topic": "'Nei conti del 2014 quello è un convegno fantasma'", "vector_description": "convegno fantasma conti 2014 sponsor bilancio traccia aziende pagarono fornitori", "summary": "Le aziende pagarono direttamente i fornitori e di tutto questo non c'è traccia. Nei conti del 2014, quello è un convegno fantasma."},
+    {"hook_id": 2, "start": "02:54", "end": "03:04", "topic": "'Chi controllava chi?'", "vector_description": "generale nipote perito avvocato stessa accademia chi controllava chi domanda", "summary": "In questo mondo piccolo, dove generale, nipote, perito e avvocato stanno nella stessa accademia, chi controllava chi?"},
+    {"hook_id": 3, "start": "00:37", "end": "00:48", "topic": "Nessuna incompatibilità dichiarata, prima prova a Orbassano", "vector_description": "presidente chiede incompatibilità silenzio prima prova Orbassano laboratorio nipote Paolo Garofano", "summary": "Alla richiesta di incompatibilità Testi non dice nulla. La prima prova la va a fare a Orbassano, nel laboratorio del nipote di Garofano, Paolo Garofano."}
+  ],
+  "micro": [
+    {"micro_id": 1, "start": "02:42", "end": "02:52", "topic": "Il campione di saliva va a Orbassano, laboratorio del nipote", "vector_description": "campione saliva Orbassano laboratorio nipote 300.000 Regione Piemonte Garofano Sempio", "summary": "Garofano preleva la saliva a Sempio e il campione va ancora a Orbassano, nel laboratorio del nipote, nato con 300.000 euro della Regione Piemonte."},
+    {"micro_id": 2, "start": "00:59", "end": "01:07", "topic": "'Quattro giorni dopo Stasi verrà condannato'", "vector_description": "Garofano Testi Stefano programma accanto convegno genetica quattro giorni dopo Stasi condannato", "summary": "Garofano, Testi e l'altro perito sono sullo stesso programma, uno accanto all'altro. Quattro giorni dopo Stasi verrà condannato."}
+  ]
+}

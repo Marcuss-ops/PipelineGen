@@ -1,0 +1,90 @@
+{
+ "group": "garofano",
+ "video_url": "https://www.youtube.com/watch?v=p6Cd-FIr9A0",
+ "title": "Luciano Garofano, storia e controversie di una carriera - Ore 14 Sera 10/12/2026",
+ "channel": "Rai",
+ "celebrity": "Luciano Garofano",
+ "speakers": [
+  "Luciano Garofano"
+ ],
+ "mentioned_people": [
+  "Luciano Garofano",
+  "Francesca Vacca Agusta",
+  "Samuele Lorenzi",
+  "Massimo Bossetti",
+  "Raniero Busco"
+ ],
+ "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+ "subfolder_name": "20261214-garofano-p6Cd-FIr9A0",
+ "max_clip": 15,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "5 febbraio 2001: Garofano si cala a Portofino, nasce una star",
+   "vector_description": "5 febbraio 2001 Luciano Garofano cala parete rocciosa Portofino contessa Francesca Vacca Agusta nasce star comandante RIS Parma",
+   "summary": "Il 5 febbraio 2001 Garofano si cala dalla parete rocciosa di Portofino dove era precipitata la contessa Francesca Vacca Agusta. Nasce cosi, secondo il racconto, una star del RIS di Parma."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:36",
+   "end": "00:48",
+   "topic": "Cogne: il sangue del gatto scambiato per sangue dell'assassino",
+   "vector_description": "Cogne sangue gatto scambiato sangue assassino Garofano nessun dubbio omicida Samuele Lorenzi inginocchiato letto",
+   "summary": "A Cogne il sangue di un gatto viene scambiato per quello dell'assassino. Garofano non ha dubbi sulla posizione dell'omicida di Samuele Lorenzi."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:02",
+   "end": "01:13",
+   "topic": "Yara e Bossetti, poi il video del furgone montato",
+   "vector_description": "Yara Gambirasio RIS DNA Ignoto 1 Massimo Bossetti bufera 2015 video furgone Bossetti montato consegnato giornalisti",
+   "summary": "Per Yara Gambirasio il RIS individua il DNA di Ignoto 1, poi identificato in Massimo Bossetti. Nel 2015 il RIS finisce nella bufera per il video del furgone montato prima della consegna ai giornalisti."
+  },
+  {
+   "clip_id": 4,
+   "start": "01:40",
+   "end": "01:53",
+   "topic": "Via Poma: vicino a Busco si scopre tardi, ma assolto",
+   "vector_description": "Via Poma sangue gruppo A telefono DNA killer Garofano lontano Raniero Busco gruppo 0 dimenticato riferirlo processo contribuenti assolto appello Cassazione",
+   "summary": "Le tracce di Via Poma portano lontano da Raniero Busco, ma qualcuno si e dimenticato di riferirlo. Busco finisce sotto processo a spese dei contribuenti e viene poi assolto in appello e in Cassazione."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:21",
+   "end": "00:32",
+   "topic": "'Cogne, Tommaso, Onofri, Erba, Via Poma'",
+   "vector_description": "Cogne Tommaso Onofri Erba Via Poma Garofano entra case italiani corona popolarita perdere pezzi",
+   "summary": "Cogne, Tommaso, Onofri, Erba, Via Poma: Garofano entra nelle case degli italiani. La corona di popolarita comincia presto a perdere pezzi."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:57",
+   "end": "02:09",
+   "topic": "'A Garlasco la corona cade: indagine false dichiarazioni'",
+   "vector_description": "Garlasco corona Garofano caduta apertura indagine false dichiarazioni PM lista lunga",
+   "summary": "La lista sarebbe lunga. A Garlasco la corona di Garofano cade con l'apertura di un'indagine per false dichiarazioni al PM."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:14",
+   "end": "00:21",
+   "topic": "'Il giorno in cui nasce una star'",
+   "vector_description": "giorno nasce star comandante RIS Parma divo nuova investigazione scientifica",
+   "summary": "E il giorno in cui nasce una star: il comandante del RIS di Parma diventa il divo della nuova investigazione scientifica."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:44",
+   "end": "01:52",
+   "topic": "'Raniero è finito sotto processo a spese dei contribuenti'",
+   "vector_description": "Raniero Busco processo spese contribuenti assolto appello Cassazione condanna 24 anni primo grado",
+   "summary": "Raniero Busco finisce sotto processo a spese dei contribuenti. Assolto in appello e in Cassazione, ricorda ancora la condanna a 24 anni di primo grado."
+  }
+ ]
+}

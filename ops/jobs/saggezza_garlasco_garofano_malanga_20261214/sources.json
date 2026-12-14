@@ -1,0 +1,65 @@
+{
+ "malanga": {
+  "urls": [
+   "https://www.youtube.com/watch?v=lTkQscFN7Go"
+  ],
+  "titles": [
+   "Corrado Malanga: Viviamo in una Realtà Virtuale? #alieni #coscienza #malanga"
+  ],
+  "channels": [
+   "Il Mistero dell'Esistenza"
+  ],
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "note": "Video richiesto dall'utente: destinazione Malanga (Saggezza/Corrado Malanga)."
+ },
+ "garofano": {
+  "urls": [
+   "https://www.youtube.com/watch?v=35JYkgN-ubY",
+   "https://www.youtube.com/watch?v=ZLELrjz1DBI",
+   "https://www.youtube.com/watch?v=M521rd7e5OA",
+   "https://www.youtube.com/watch?v=vIDUVoKggjU",
+   "https://www.youtube.com/watch?v=MtbBKKKxu6E",
+   "https://www.youtube.com/watch?v=CVrde2Qtoow",
+   "https://www.youtube.com/watch?v=vR20fwDsaQc",
+   "https://www.youtube.com/watch?v=h8KXeCYZAZQ",
+   "https://www.youtube.com/watch?v=o7RqneY0p7Y"
+  ],
+  "titles": [
+   "Luciano Garofano, luci e ombre: da Garlasco ai legami sotto esame - Ore 14 Sera 10/12/2026",
+   "Garlasco, Garofano ai pm: una testimonianza piena di \"Non ricordo\" - Ore 14 del 01/10/2026",
+   "Le relazioni \"pericolose\" del Generale Luciano Garofano - Ore 14 del 11/12/2026",
+   "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+   "Caso Garlasco: la VERITÀ sui presunti ERRORI investigativi | Gen. Luciano Garofano",
+   "Caso Garlasco: la mia risposta a falsità e intercettazioni (Bugalalla)",
+   "Caso Garlasco: le analisi effettuate sulla porta a soffietto | Gen. Luciano Garofano",
+   "Garlasco - Salotto Giallo: Nuovi Indagati e Nuovi Testimoni - Garlasco e anni di manipolazioni | Bugalalla Crime",
+   "Garlasco: Per anni hanno mentito sul rapporto tra Chiara e Alberto + Le minacce ai Carabinieri"
+  ],
+  "channels": [
+   "Rai",
+   "Rai",
+   "Rai",
+   "Rai",
+   "Luciano Garofano",
+   "Luciano Garofano",
+   "Luciano Garofano",
+   "Bugalalla Crime",
+   "Bugalalla Crime"
+  ],
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "note": "Cartella Saggezza/Garlasco/Garofano creata 2026-12-14. Prime 4 voci: Rai, tagli max 15s. Voci 5-7: canale @lugarofano. Voci 8-9: Bugalalla Crime Garlasco, non Rai, limiti normali 40/15/15. Nota extra gruppo: PfYm8NltfT0 (Fabrizio Corona, Live.s.91 Riserva) processato con editoriale dedicato garofano-corona-PfYm8NltfT0.json per scelta di cartella utente Garofano, soggetto Fabrizio Corona, non Rai, limiti normali 40/15/15; linguaggio prudente. Ricerca: ytsearch garofano garlasco + ANN /api/media/search Garofano Garlasco."
+ },
+ "corona": {
+  "urls": [
+   "https://www.youtube.com/watch?v=PfYm8NltfT0"
+  ],
+  "titles": [
+   "Fabrizio corona, falsissimo: la verità su ben mai raccontata"
+  ],
+  "channels": [
+   "Live.s.91 Riserva"
+  ],
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "note": "Video aggiunto dall'utente 2026-12-14. Cartella destinazione Garofano per scelta utente batch. Soggetto Fabrizio Corona, non Rai, limiti normali 40/15/15, linguaggio prudente."
+ }
+}

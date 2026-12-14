@@ -1,0 +1,124 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=JpiuR5YeGN4",
+ "title": "Umberto Galimberti: Non scriverò più libri, ho trascurato il mondo della vita",
+ "channel": "Clinica Rizzola",
+ "subject": "Umberto Galimberti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "05:15",
+   "end": "05:54",
+   "topic": "Aristotele: senza comunità o sei bestia o sei Dio, non uomo",
+   "vector_description": "Aristotele comunità bestia Dio uomo Greci società individuo occidente cristiano speranza Pasolini",
+   "summary": "I Greci ponevano la società prima dell'individuo. Aristotele dice: chi entra in una comunità e pensa di fare a meno degli altri o è bestia o è Dio, non è un uomo."
+  },
+  {
+   "clip_id": 2,
+   "start": "05:54",
+   "end": "06:31",
+   "topic": "Salvare l'anima individuale: Rousseau e i cristiani cattivi cittadini",
+   "vector_description": "salvare anima individualità Rousseau cristiani cittadini comunità bene salvezza",
+   "summary": "Per la mentalità cristiana la cosa più importante è salvare la tua individualità. Rousseau dice che i cristiani non sono buoni cittadini: interessa la salvezza dell'anima, non il bene della comunità."
+  },
+  {
+   "clip_id": 3,
+   "start": "10:13",
+   "end": "10:50",
+   "topic": "Non sentono la differenza tra insulto, calci e stupro: la scuola non educa",
+   "vector_description": "differenza insultare professore calci stuprare corteggiare stupratori magistrati sinceri pericolosi scuola emotiva",
+   "summary": "Molta gente non sente la differenza tra insultare un professore, dargli calci, stuprare una ragazza o corteggiarla. Gli stupratori dicono al giudice cosa abbiamo fatto di male, e Galimberti li crede sinceri."
+  },
+  {
+   "clip_id": 4,
+   "start": "10:50",
+   "end": "11:30",
+   "topic": "Classi da 15, non 30: la scuola deve seguire i processi emotivi",
+   "vector_description": "classi quindici trenta adolescenti processi emotivi test personalità professori empatia",
+   "summary": "La scuola non pone attenzione allo sviluppo emotivo. Servono classi da 15, non 30, per seguire i processi emotivi degli adolescenti, e test di personalità per ammettere solo professori con empatia."
+  },
+  {
+   "clip_id": 5,
+   "start": "49:02",
+   "end": "49:40",
+   "topic": "Anoressia: il bisogno ossessivo di controllo vince la fame",
+   "vector_description": "anoressiche controllo ossessiva fame istinto primario partita morte intelligenti attenzione",
+   "summary": "Galimberti dice che le anoressiche hanno il bisogno ossessivo del controllo generalizzato. Vinci la partita quando controlli la fame, istinto primario, poi giochi con la morte."
+  },
+  {
+   "clip_id": 6,
+   "start": "50:08",
+   "end": "50:47",
+   "topic": "Zetos: i greci chiamavano l'uomo mortale, etica del limite",
+   "vector_description": "greci morte uomo mortale zetos antropos etica limite abituarsi piccolo morire giudizio padre eterno",
+   "summary": "I Greci chiamavano l'uomo zetos, mortale, invece di antropos. Abituarsi da piccolo a dover morire sviluppa una bella etica del limite, che noi occidentali non abbiamo."
+  },
+  {
+   "clip_id": 7,
+   "start": "51:21",
+   "end": "52:00",
+   "topic": "Addio a te stesso: nessuno sente la propria morte, dice Freud",
+   "vector_description": "addio sé stesso amore maturato angoscia morte esperienza Freud non sentiamo fare esperienza",
+   "summary": "Devi dire addio non agli amici o ai figli, ma a te stesso e all'amore che hai maturato per te. Poi, come dice Freud, nessuno sente la propria morte: sappiamo che dobbiamo morire ma non ne facciamo esperienza."
+  },
+  {
+   "clip_id": 8,
+   "start": "49:48",
+   "end": "50:26",
+   "topic": "Sono vecchio e annoiato: tutto si ripete, già visto",
+   "vector_description": "vecchio annoiato mondo visto ripete deja vu paura morte greco preso sul serio",
+   "summary": "Galimberti dice di non avere paura della morte: è abbastanza vecchio e annoiato, ha già visto tutto in questo mondo, tutto si ripete."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:13",
+   "topic": "Sappiamo di dover morire, la psiche non lo sente",
+   "vector_description": "morire psiche sente morte sappiamo non facciamo esperienza Freud",
+   "summary": "Galimberti apre: sappiamo che dobbiamo morire, ma la psiche non sente che deve morire. Nessuno di noi sente la propria morte."
+  },
+  {
+   "hook_id": 2,
+   "start": "05:35",
+   "end": "05:48",
+   "topic": "La speranza è parola inutile: Pasolini l'ha tolta dal vocabolario",
+   "vector_description": "speranza uccella parola inutile Pasolini tolto vocabolario futuro rimedio passato",
+   "summary": "La mentalità cristiana guarda al futuro come rimedio del passato, animata da quella parola inutile che si chiama speranza. Pasolini l'ha tolta dal suo vocabolario."
+  },
+  {
+   "hook_id": 3,
+   "start": "10:33",
+   "end": "10:45",
+   "topic": "Sono sinceri: non sentono cosa è grave",
+   "vector_description": "sinceri sentono differenza grave pericolosi stupratori cosa abbiamo fatto male",
+   "summary": "Galimberti è convinto che gli stupratori siano sinceri quando dicono cosa abbiamo fatto di male: non sentono la differenza tra ciò che è grave e ciò che non lo è."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "05:19",
+   "end": "05:31",
+   "topic": "Bestia o Dio: senza gli altri non sei uomo",
+   "vector_description": "bestia Dio uomo comunità Aristotele fare meno altri società individuo",
+   "summary": "Aristotele: se uno entra in una comunità e pensa di fare a meno degli altri, o è bestia o è Dio, non è un uomo."
+  },
+  {
+   "micro_id": 2,
+   "start": "50:32",
+   "end": "50:44",
+   "topic": "Chi ha coltivato l'idea di dover morire non muore peggio",
+   "vector_description": "idea morire coltivato muoiono meglio giudizio universale padre eterno affrontare",
+   "summary": "Quelli che hanno coltivato l'idea che devono morire non muoiono meglio di coloro che devono affrontare il giudizio universale del Padre eterno."
+  },
+  {
+   "micro_id": 3,
+   "start": "49:14",
+   "end": "49:26",
+   "topic": "Controlli la fame, hai vinto la partita",
+   "vector_description": "controlli fame istinto primario vinto partita morte controllo bisogno",
+   "summary": "Vinci la partita quando controlli un istinto primario che è la fame. Poi cominci a giocare con la morte, ma intanto hai vinto."
+  }
+ ]
+}

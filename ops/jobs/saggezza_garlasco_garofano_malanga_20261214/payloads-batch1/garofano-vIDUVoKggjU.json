@@ -1,0 +1,551 @@
+{
+ "url": "https://www.youtube.com/watch?v=vIDUVoKggjU",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261214-garofano-vIDUVoKggjU",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:16",
+   "name": "Garofano in procura: estraneo alle accuse, chiede interrogatorio",
+   "category": "interview",
+   "source_title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Luciano Garofano si è presentato in procura per ribadire di non aver mentito e di essere estraneo a quanto gli viene contestato. Ha chiesto che venga fissato un interrogatorio dopo l'iscrizione nel registro degli indagati per false dichiarazioni ai PM.",
+   "topics": [
+    "Garofano in procura: estraneo alle accuse, chiede interrogatorio",
+    "comandante",
+    "ROS",
+    "Luciano",
+    "Garofano",
+    "presentato",
+    "sorpresa",
+    "procura",
+    "ribadire",
+    "mentito",
+    "estraneo",
+    "contestato",
+    "legali",
+    "interrogatorio",
+    "iscrizione",
+    "registro",
+    "indagati",
+    "false",
+    "dichiarazioni"
+   ],
+   "tags": [
+    "comandante",
+    "ROS",
+    "Luciano",
+    "Garofano",
+    "presentato",
+    "sorpresa",
+    "procura",
+    "ribadire",
+    "mentito",
+    "estraneo",
+    "contestato",
+    "legali",
+    "interrogatorio",
+    "iscrizione",
+    "registro",
+    "indagati",
+    "false",
+    "dichiarazioni"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Alberto Stasi",
+    "Alberto Marino",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "00:18",
+   "end": "00:31",
+   "name": "Esami 2007 che avrebbero potuto scagionare Stasi",
+   "category": "interview",
+   "source_title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "A settembre i magistrati gli avevano chiesto più volte se fosse venuto a conoscenza degli esiti negativi di esami che già nel 2007 avrebbero potuto scagionare Stasi, dati emersi solo con le nuove indagini.",
+   "topics": [
+    "Esami 2007 che avrebbero potuto scagionare Stasi",
+    "settembre",
+    "magistrati",
+    "chiesto",
+    "conoscenza",
+    "esiti",
+    "negativi",
+    "esami",
+    "2007",
+    "scagionare",
+    "Stasi",
+    "dati",
+    "emersi",
+    "recentemente",
+    "nuove",
+    "indagini",
+    "Garofano"
+   ],
+   "tags": [
+    "settembre",
+    "magistrati",
+    "chiesto",
+    "conoscenza",
+    "esiti",
+    "negativi",
+    "esami",
+    "2007",
+    "scagionare",
+    "Stasi",
+    "dati",
+    "emersi",
+    "recentemente",
+    "nuove",
+    "indagini",
+    "Garofano"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Alberto Stasi",
+    "Alberto Marino",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "00:33",
+   "end": "00:46",
+   "name": "'Non ho ricordi precisi, nessuno mi parlò di dati eclatanti'",
+   "category": "interview",
+   "source_title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "A chiamare in causa Garofano era stato il capitano Alberto Marino, responsabile degli esami. Garofano aveva dichiarato di non avere ricordi precisi e che nessuno gli parlò di dati eclatanti in grado di mettere in dubbio l'indagine.",
+   "topics": [
+    "'Non ho ricordi precisi, nessuno mi parlò di dati eclatanti'",
+    "capitano",
+    "ROS",
+    "Alberto",
+    "Marino",
+    "responsabile",
+    "esami",
+    "Garofano",
+    "ricordi",
+    "precisi",
+    "nessuno",
+    "parlò",
+    "dati",
+    "eclatanti",
+    "dubbio",
+    "indagine",
+    "informato",
+    "procura",
+    "subito"
+   ],
+   "tags": [
+    "capitano",
+    "ROS",
+    "Alberto",
+    "Marino",
+    "responsabile",
+    "esami",
+    "Garofano",
+    "ricordi",
+    "precisi",
+    "nessuno",
+    "parlò",
+    "dati",
+    "eclatanti",
+    "dubbio",
+    "indagine",
+    "informato",
+    "procura",
+    "subito"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Alberto Stasi",
+    "Alberto Marino",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "00:48",
+   "end": "01:03",
+   "name": "Marino trasferito per incompatibilità ambientale",
+   "category": "interview",
+   "source_title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Marino è stato trasferito all'Ufficio Tecnico Logistico della Regione Emilia-Romagna. Incompatibilità ambientale è la formula dopo l'iscrizione nel registro degli indagati per false informazioni ai PM.",
+   "topics": [
+    "Marino trasferito per incompatibilità ambientale",
+    "Marino",
+    "trasferito",
+    "Ufficio",
+    "Tecnico",
+    "Logistico",
+    "Emilia-Romagna",
+    "incompatibilità",
+    "ambientale",
+    "vertici",
+    "Arma",
+    "iscrizione",
+    "indagato",
+    "false",
+    "informazioni",
+    "genetista",
+    "nessun",
+    "incarico",
+    "comando",
+    "investigativo"
+   ],
+   "tags": [
+    "Marino",
+    "trasferito",
+    "Ufficio",
+    "Tecnico",
+    "Logistico",
+    "Emilia-Romagna",
+    "incompatibilità",
+    "ambientale",
+    "vertici",
+    "Arma",
+    "iscrizione",
+    "indagato",
+    "false",
+    "informazioni",
+    "genetista",
+    "nessun",
+    "incarico",
+    "comando",
+    "investigativo"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Alberto Stasi",
+    "Alberto Marino",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "01:08",
+   "end": "01:23",
+   "name": "Marino ha cancellato dati; sospetto di azione coordinata",
+   "category": "interview",
+   "source_title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Con una lettera Marino ha ammesso di aver cancellato alcuni dati dalle tabelle consegnate nel 2016. I PM sospettano che negli ultimi mesi ci sia stata un'azione coordinata tra più persone per inquinare le indagini.",
+   "topics": [
+    "Marino ha cancellato dati; sospetto di azione coordinata",
+    "Marino",
+    "lettera",
+    "ammesso",
+    "cancellato",
+    "dati",
+    "tabelle",
+    "2016",
+    "investigatori",
+    "sospettano",
+    "ultimi",
+    "mesi",
+    "azione",
+    "coordinata",
+    "più",
+    "persone",
+    "inquinare",
+    "indagini",
+    "Garlasco"
+   ],
+   "tags": [
+    "Marino",
+    "lettera",
+    "ammesso",
+    "cancellato",
+    "dati",
+    "tabelle",
+    "2016",
+    "investigatori",
+    "sospettano",
+    "ultimi",
+    "mesi",
+    "azione",
+    "coordinata",
+    "più",
+    "persone",
+    "inquinare",
+    "indagini",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Alberto Stasi",
+    "Alberto Marino",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "00:35",
+   "end": "00:45",
+   "name": "'Non ho ricordi precisi'",
+   "category": "hook",
+   "source_title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "\"Non ho ricordi precisi\", aveva dichiarato Garofano, \"ma posso affermare con certezza che nessuno mi parlò di dati eclatanti\".",
+   "topics": [
+    "'Non ho ricordi precisi'",
+    "Garofano",
+    "dichiarato",
+    "ricordi",
+    "precisi",
+    "nessuno",
+    "parlò",
+    "dati",
+    "eclatanti",
+    "Marino",
+    "esami",
+    "interrogatorio"
+   ],
+   "tags": [
+    "Garofano",
+    "dichiarato",
+    "ricordi",
+    "precisi",
+    "nessuno",
+    "parlò",
+    "dati",
+    "eclatanti",
+    "Marino",
+    "esami",
+    "interrogatorio"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Alberto Stasi",
+    "Alberto Marino",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "01:13",
+   "end": "01:25",
+   "name": "Il sospetto dei PM di un'azione coordinata",
+   "category": "hook",
+   "source_title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "I PM sospettano che negli ultimi mesi ci sia stata un'azione coordinata tra più persone per inquinare le indagini.",
+   "topics": [
+    "Il sospetto dei PM di un'azione coordinata",
+    "sospettano",
+    "ultimi",
+    "mesi",
+    "azione",
+    "coordinata",
+    "più",
+    "persone",
+    "inquinare",
+    "indagini",
+    "Marino",
+    "cancellato",
+    "dati",
+    "tabelle",
+    "2016"
+   ],
+   "tags": [
+    "sospettano",
+    "ultimi",
+    "mesi",
+    "azione",
+    "coordinata",
+    "più",
+    "persone",
+    "inquinare",
+    "indagini",
+    "Marino",
+    "cancellato",
+    "dati",
+    "tabelle",
+    "2016"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Alberto Stasi",
+    "Alberto Marino",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "00:09",
+   "end": "00:20",
+   "name": "Chiede un interrogatorio dopo l'iscrizione da indagato",
+   "category": "hook",
+   "source_title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano ha chiesto che venga fissato un interrogatorio dopo la notizia della sua iscrizione nel registro degli indagati per false dichiarazioni ai PM.",
+   "topics": [
+    "Chiede un interrogatorio dopo l'iscrizione da indagato",
+    "Garofano",
+    "chiesto",
+    "fissato",
+    "interrogatorio",
+    "iscrizione",
+    "registro",
+    "indagati",
+    "false",
+    "dichiarazioni",
+    "settembre",
+    "magistrati",
+    "esiti",
+    "negativi",
+    "esami",
+    "2007",
+    "Stasi"
+   ],
+   "tags": [
+    "Garofano",
+    "chiesto",
+    "fissato",
+    "interrogatorio",
+    "iscrizione",
+    "registro",
+    "indagati",
+    "false",
+    "dichiarazioni",
+    "settembre",
+    "magistrati",
+    "esiti",
+    "negativi",
+    "esami",
+    "2007",
+    "Stasi"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Alberto Stasi",
+    "Alberto Marino",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "00:54",
+   "end": "01:02",
+   "name": "'Incompatibilità ambientale': la formula dei vertici dell'Arma",
+   "category": "micro",
+   "source_title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Incompatibilità ambientale è la formula usata dai vertici dell'Arma dopo la sua iscrizione nel registro degli indagati per false informazioni ai PM.",
+   "topics": [
+    "'Incompatibilità ambientale': la formula dei vertici dell'Arma",
+    "incompatibilità",
+    "ambientale",
+    "formula",
+    "vertici",
+    "Arma",
+    "Marino",
+    "iscrizione",
+    "indagato",
+    "false",
+    "informazioni",
+    "Garlasco"
+   ],
+   "tags": [
+    "incompatibilità",
+    "ambientale",
+    "formula",
+    "vertici",
+    "Arma",
+    "Marino",
+    "iscrizione",
+    "indagato",
+    "false",
+    "informazioni",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Alberto Stasi",
+    "Alberto Marino",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:18",
+   "name": "Marino e i dati cancellati dalle tabelle del 2016",
+   "category": "micro",
+   "source_title": "Delitto Garlasco, Garofano chiede di essere interrogato - 1mattina News 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Marino ha ammesso di aver cancellato alcuni dati dalle tabelle consegnate nel 2016 agli investigatori.",
+   "topics": [
+    "Marino e i dati cancellati dalle tabelle del 2016",
+    "Marino",
+    "ammesso",
+    "cancellato",
+    "dati",
+    "tabelle",
+    "2016",
+    "investigatori",
+    "lettera",
+    "indagini",
+    "Garlasco"
+   ],
+   "tags": [
+    "Marino",
+    "ammesso",
+    "cancellato",
+    "dati",
+    "tabelle",
+    "2016",
+    "investigatori",
+    "lettera",
+    "indagini",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Alberto Stasi",
+    "Alberto Marino",
+    "Chiara Poggi"
+   ]
+  }
+ ]
+}

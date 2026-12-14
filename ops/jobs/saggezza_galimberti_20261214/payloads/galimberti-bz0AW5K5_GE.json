@@ -1,0 +1,629 @@
+{
+ "url": "https://www.youtube.com/watch?v=bz0AW5K5_GE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+  "subfolder_name": "20261214-galimberti-bz0AW5K5_GE",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "44:38",
+   "end": "45:17",
+   "name": "Irrazionale è bello: dolore, amore, sogno. Toglieteli e resta la tecnica",
+   "category": "interview",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "Galimberti è amico della parte irrazionale: irrazionale è il dolore, l'amore è follia, irrazionali sono fantasia e sogno. Togliete tutto e istituite l'uomo solo nella razionalità della tecnica.",
+   "topics": [
+    "Irrazionale è bello: dolore, amore, sogno. Toglieteli e resta la tecnica",
+    "irrazionale",
+    "dolore",
+    "amore",
+    "follia",
+    "idealizzazione",
+    "fantasia",
+    "sogno",
+    "tecnica",
+    "razionalità",
+    "uomini"
+   ],
+   "tags": [
+    "irrazionale",
+    "dolore",
+    "amore",
+    "follia",
+    "idealizzazione",
+    "fantasia",
+    "sogno",
+    "tecnica",
+    "razionalità",
+    "uomini"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "54:22",
+   "end": "55:00",
+   "name": "Il viandante: i luoghi di mezzo non esistono, contano i passi",
+   "category": "interview",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "Il viandante ha in mente la meta e i luoghi di mezzo non esistono per lui. Invece il viandante percorre la terra, i sentieri sono fatti dai suoi passi e dalle sue orme.",
+   "topics": [
+    "Il viandante: i luoghi di mezzo non esistono, contano i passi",
+    "viandante",
+    "meta",
+    "terra",
+    "natia",
+    "interluoghi",
+    "significato",
+    "passi",
+    "orme",
+    "sentieri",
+    "esperienza",
+    "incontra"
+   ],
+   "tags": [
+    "viandante",
+    "meta",
+    "terra",
+    "natia",
+    "interluoghi",
+    "significato",
+    "passi",
+    "orme",
+    "sentieri",
+    "esperienza",
+    "incontra"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "55:10",
+   "end": "55:49",
+   "name": "Il prossimo è sempre più altro da sé, non simile a noi",
+   "category": "interview",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "Per il viandante tutta la gente che incontra è un prossimo sempre più altro da sé. Noi chiamiamo prossimo quelli che sono come noi: lui fa l'esperienza della differenza.",
+   "topics": [
+    "Il prossimo è sempre più altro da sé, non simile a noi",
+    "prossimo",
+    "altro",
+    "differente",
+    "simile",
+    "esperienza",
+    "differenza",
+    "identità",
+    "territorio",
+    "proprietà",
+    "legge",
+    "migranti"
+   ],
+   "tags": [
+    "prossimo",
+    "altro",
+    "differente",
+    "simile",
+    "esperienza",
+    "differenza",
+    "identità",
+    "territorio",
+    "proprietà",
+    "legge",
+    "migranti"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "55:38",
+   "end": "56:17",
+   "name": "I migranti confondono i confini, siamo uomini di frontiera",
+   "category": "interview",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "I migranti confondono i confini, che sono più nella testa degli uomini che nel disegno della terra. Siamo tutti uomini di frontiera e le loro storie sommerse segneranno il futuro.",
+   "topics": [
+    "I migranti confondono i confini, siamo uomini di frontiera",
+    "migranti",
+    "confondono",
+    "confini",
+    "testa",
+    "uomini",
+    "terra",
+    "disegno",
+    "frontiera",
+    "storie",
+    "sommerse",
+    "deterritorializzazione"
+   ],
+   "tags": [
+    "migranti",
+    "confondono",
+    "confini",
+    "testa",
+    "uomini",
+    "terra",
+    "disegno",
+    "frontiera",
+    "storie",
+    "sommerse",
+    "deterritorializzazione"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "58:51",
+   "end": "59:31",
+   "name": "I diritti dell'uomo valgono solo se includono i diritti della terra",
+   "category": "interview",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "I diritti dell'uomo possono funzionare solo se includono i diritti della terra, altrimenti diventano distruzione. Francesco chiamava fratello sole, sorella acqua, sorella luna.",
+   "topics": [
+    "I diritti dell'uomo valgono solo se includono i diritti della terra",
+    "diritti",
+    "uomo",
+    "terra",
+    "funzionare",
+    "includono",
+    "distruzione",
+    "Francesco",
+    "fratello",
+    "sole",
+    "vento",
+    "sorella",
+    "acqua",
+    "luna"
+   ],
+   "tags": [
+    "diritti",
+    "uomo",
+    "terra",
+    "funzionare",
+    "includono",
+    "distruzione",
+    "Francesco",
+    "fratello",
+    "sole",
+    "vento",
+    "sorella",
+    "acqua",
+    "luna"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "59:15",
+   "end": "59:53",
+   "name": "Abbandoniamo la logica del nemico per la logica della fraternità",
+   "category": "interview",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "Finché non inglobiamo i diritti della terra nei diritti dell'uomo non ci salveremo. Dobbiamo abbandonare la logica del nemico per una logica di fraternità.",
+   "topics": [
+    "Abbandoniamo la logica del nemico per la logica della fraternità",
+    "evoluzione",
+    "culturale",
+    "abbandonare",
+    "logica",
+    "nemico",
+    "disastri",
+    "fraternité",
+    "rivoluzione",
+    "francese",
+    "diritti",
+    "terra",
+    "salveremo"
+   ],
+   "tags": [
+    "evoluzione",
+    "culturale",
+    "abbandonare",
+    "logica",
+    "nemico",
+    "disastri",
+    "fraternité",
+    "rivoluzione",
+    "francese",
+    "diritti",
+    "terra",
+    "salveremo"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "54:46",
+   "end": "55:25",
+   "name": "Siamo viaggiatori professionisti di spostamenti, non conosciamo la terra",
+   "category": "interview",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "Siamo tutti viaggiatori, professionisti di spostamenti: non conosciamo la terra. Il viandante invece non ha scopi da realizzare, neanche ultraterreni, perché non crede che la vita vada oltre la morte.",
+   "topics": [
+    "Siamo viaggiatori professionisti di spostamenti, non conosciamo la terra",
+    "viaggiatori",
+    "professionisti",
+    "spostamenti",
+    "terra",
+    "viandante",
+    "sentieri",
+    "scopi",
+    "ultraterreni",
+    "morte",
+    "oltre",
+    "vita"
+   ],
+   "tags": [
+    "viaggiatori",
+    "professionisti",
+    "spostamenti",
+    "terra",
+    "viandante",
+    "sentieri",
+    "scopi",
+    "ultraterreni",
+    "morte",
+    "oltre",
+    "vita"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "56:34",
+   "end": "57:12",
+   "name": "L'uomo non è al vertice del creato: lo capisce camminando",
+   "category": "interview",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "Camminando il viandante si rende conto che l'uomo non è al vertice del creato: gli animali si alimentano dalle piante, le piante dall'anidride carbonica degli animali.",
+   "topics": [
+    "L'uomo non è al vertice del creato: lo capisce camminando",
+    "viandante",
+    "condizioni",
+    "terra",
+    "vertice",
+    "creato",
+    "animali",
+    "fotosintesi",
+    "piante",
+    "anidride",
+    "carbonica",
+    "radici",
+    "uomo"
+   ],
+   "tags": [
+    "viandante",
+    "condizioni",
+    "terra",
+    "vertice",
+    "creato",
+    "animali",
+    "fotosintesi",
+    "piante",
+    "anidride",
+    "carbonica",
+    "radici",
+    "uomo"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "44:41",
+   "end": "44:52",
+   "name": "L'amore è follia, il sogno è irrazionale",
+   "category": "hook",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "È irrazionale il dolore, è irrazionale l'amore: l'amore è follia. Irrazionale è la fantasia, irrazionale è il sogno. Meno male che c'è.",
+   "topics": [
+    "L'amore è follia, il sogno è irrazionale",
+    "amore",
+    "follia",
+    "irrazionale",
+    "dolore",
+    "sogno",
+    "fantasia",
+    "meno",
+    "male",
+    "parte",
+    "uomo"
+   ],
+   "tags": [
+    "amore",
+    "follia",
+    "irrazionale",
+    "dolore",
+    "sogno",
+    "fantasia",
+    "meno",
+    "male",
+    "parte",
+    "uomo"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "58:54",
+   "end": "59:06",
+   "name": "Diritti dell'uomo solo con i diritti della terra",
+   "category": "hook",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "I diritti dell'uomo possono funzionare solo se includono i diritti della terra, perché altrimenti diventano un elemento di distruzione.",
+   "topics": [
+    "Diritti dell'uomo solo con i diritti della terra",
+    "diritti",
+    "uomo",
+    "possano",
+    "funzionare",
+    "includono",
+    "terra",
+    "distruzione",
+    "elemento"
+   ],
+   "tags": [
+    "diritti",
+    "uomo",
+    "possano",
+    "funzionare",
+    "includono",
+    "terra",
+    "distruzione",
+    "elemento"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "55:49",
+   "end": "56:02",
+   "name": "Siamo tutti uomini di frontiera",
+   "category": "hook",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "I confini sono più nella testa degli uomini che nel disegno della terra. Siamo tutti uomini di frontiera.",
+   "topics": [
+    "Siamo tutti uomini di frontiera",
+    "uomini",
+    "frontiera",
+    "confini",
+    "migranti",
+    "confondono",
+    "testa",
+    "disegno",
+    "terra"
+   ],
+   "tags": [
+    "uomini",
+    "frontiera",
+    "confini",
+    "migranti",
+    "confondono",
+    "testa",
+    "disegno",
+    "terra"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "44:50",
+   "end": "45:03",
+   "name": "Lascia solo la razionalità della tecnica e vedi che uomini hai",
+   "category": "micro",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "Togliete tutte queste cose all'uomo e istituite l'uomo solo nella razionalità della tecnica: vedete che uomini hai a che fare.",
+   "topics": [
+    "Lascia solo la razionalità della tecnica e vedi che uomini hai",
+    "togliete",
+    "uomo",
+    "razionalità",
+    "tecnica",
+    "dimensione",
+    "uomini",
+    "fare"
+   ],
+   "tags": [
+    "togliete",
+    "uomo",
+    "razionalità",
+    "tecnica",
+    "dimensione",
+    "uomini",
+    "fare"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "55:52",
+   "end": "56:06",
+   "name": "Storie sommerse dei popoli che non conosciamo",
+   "category": "micro",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "Le storie degli altri popoli sono sommerse dalla storia dell'Occidente. Non sappiamo niente di loro, solo la nostra storia che ha determinato la Storia in grande.",
+   "topics": [
+    "Storie sommerse dei popoli che non conosciamo",
+    "storie",
+    "sommerse",
+    "Occidente",
+    "popoli",
+    "storia",
+    "nostra",
+    "determinata",
+    "grande",
+    "annunciarsi"
+   ],
+   "tags": [
+    "storie",
+    "sommerse",
+    "Occidente",
+    "popoli",
+    "storia",
+    "nostra",
+    "determinata",
+    "grande",
+    "annunciarsi"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  },
+  {
+   "start": "59:08",
+   "end": "59:20",
+   "name": "Fratello sole, sorella acqua, sorella luna",
+   "category": "micro",
+   "source_title": "Conosci te stesso con Umberto Galimberti - Speech BeMore Days 2023",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "Francesco chiamava fratello sole, fratello vento, sorella acqua, sorella luna. Finché non inglobiamo i diritti della terra nei diritti dell'uomo non ci salveremo.",
+   "topics": [
+    "Fratello sole, sorella acqua, sorella luna",
+    "Francesco",
+    "fratello",
+    "sole",
+    "vento",
+    "sorella",
+    "acqua",
+    "luna",
+    "diritti",
+    "terra",
+    "inglobiamo",
+    "uomo"
+   ],
+   "tags": [
+    "Francesco",
+    "fratello",
+    "sole",
+    "vento",
+    "sorella",
+    "acqua",
+    "luna",
+    "diritti",
+    "terra",
+    "inglobiamo",
+    "uomo"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli",
+    "Francesco d'Assisi"
+   ]
+  }
+ ]
+}

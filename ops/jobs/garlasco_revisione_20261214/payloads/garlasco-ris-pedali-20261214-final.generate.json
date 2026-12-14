@@ -1,0 +1,259 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "final_job": true,
+  "correlation_id": "garlasco-ris-pedali-20261214-final",
+  "force_refresh": true,
+  "items": [
+    {
+      "id": "garlasco-ris-pedali-20261214-final",
+      "project": "garlasco_ris_pedali_20261214_final",
+      "title": "Garlasco: i pedali, le carte del RIS e cosa resta da verificare",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Fonte primaria vincolante: usa solo i fatti espressi nel source_text per la narrazione. I titoli e i parlati delle clip sono materiale audiovisivo secondario e non autorizzano nuove affermazioni. Tieni separate le ipotesi delle parti dalle decisioni dei giudici. Introduzione con clip originali, poi brevi raccordi sulle singole clip e infine un unico epilogo finale lungo e completo. Glitch 0,15. Voce GiuseppeMultilingualNeural con pitch -12Hz.",
+      "source": {
+        "type": "clips",
+        "topic": "Analisi sui pedali, documenti del RIS e stato delle richieste di revisione al 14 dicembre 2026.",
+        "source_text": "Voce basata soltanto sul brief: delitto 13 agosto 2007; condanna definitiva il 12 dicembre 2015; richieste di revisione depositate il 30 novembre 2026; secondo la Procura generale i documenti richiamano dati grezzi del RIS, due risultati negativi del 20 settembre e un foglio di lavoro del 26 settembre che riporterebbe DNA umano e maschile e non sarebbe comparso nei verbali trasmessi al PM; la Procura generale richiama la testimonianza di Giorgio Portera sul test per il sangue; Pavia indaga su presunte anomalie RIS; al 14 dicembre Brescia non ha deciso sull ammissibilita e la condanna resta efficace. Non attribuire identita o intenzioni; non confondere il filone Scoppetta con i pedali.",
+        "clip_ids": [
+          "yt_Koa43BvVe2w_40_95_v1",
+          "yt_Koa43BvVe2w_1128_1217_v1",
+          "yt_Koa43BvVe2w_319_408_v1",
+          "yt_nnF8Z2o27u8_237_303_v1",
+          "yt_Koa43BvVe2w_1684_1757_v1",
+          "yt_Bu3wqhZPR48_536_581_v1",
+          "yt_xxpJfbMG7Oo_174_232_v1",
+          "yt_YJ6NTtHPEt8_441_454_v1"
+        ],
+        "num_clips": 10,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "source_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1519,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1369,
+        "max_total_words": 1719,
+        "min_duration_ms": 540000,
+        "max_duration_ms": 2400000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "narr-01",
+            "topic": "Il foglio del RIS del 26 settembre 2007 sui pedali",
+            "source_text": "Nella richiesta di revisione depositata il 30 novembre 2026 dalla procuratrice generale di Milano Francesca Nanni, un punto centrale riguarda i faldoni del RIS di Parma sulle indagini biologiche del 2007 e in particolare un foglio di lavoro datato 26 settembre 2007 sui pedali della bicicletta associata ad Alberto Stasi. In questa clip si ricostruisce proprio il contenuto attribuito a quel documento.",
+            "target_words": 62,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_40_95_v1"
+            ]
+          },
+          {
+            "id": "narr-02",
+            "topic": "Il confronto tra i due esiti del 20 settembre e il foglio del 26",
+            "source_text": "Secondo la ricostruzione riferita dalla Procura generale, a fronte di due esiti nulli datati 20 settembre 2007, il foglio del 26 settembre riporterebbe un profilo biologico descritto come umano e maschile che non sarebbe stato riportato nei verbali trasmessi al pubblico ministero. Qui si esamina il rapporto tecnico tra laboratori e procura.",
+            "target_words": 52,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1128_1217_v1"
+            ]
+          },
+          {
+            "id": "narr-03",
+            "topic": "La testimonianza dell'ex RIS Giorgio Portera",
+            "source_text": "La Procura generale richiama anche la testimonianza dell'ex appartenente al RIS Giorgio Portera sul test utilizzato per la ricerca del sangue e sulla gestione dei faldoni. Come ogni dichiarazione testimoniale, il suo contenuto va valutato insieme agli atti scritti e ai dati grezzi di laboratorio, senza trasformarlo automaticamente in una conclusione giudiziaria.",
+            "target_words": 52,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ]
+          },
+          {
+            "id": "narr-04",
+            "topic": "La bicicletta da donna e le verifiche sui reperti",
+            "source_text": "Il tema dei pedali si intreccia con le testimonianze raccolte fin dal 2007 sulla bicicletta da donna e sulle successive verifiche biologiche. In questo estratto si ripercorre uno dei passaggi storici su cui si è concentrato il dibattito pubblico e processuale.",
+            "target_words": 41,
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_237_303_v1"
+            ]
+          },
+          {
+            "id": "narr-05",
+            "topic": "La rimozione di Alberto Marino e l'audizione annullata di Scoppetta",
+            "source_text": "Sul fronte del RIS si sono aggiunti fatti recenti: l'8 e 9 dicembre 2026 l'ANSA ha riferito la rimozione di Alberto Marino dall'incarico al RIS e l'annullamento dell'audizione di Antonio Scoppetta prevista per il 10 dicembre. La clip che segue riflette proprio sul tema della credibilità tecnica e delle verifiche.",
+            "target_words": 50,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1684_1757_v1"
+            ]
+          },
+          {
+            "id": "narr-06",
+            "topic": "La distinzione tra revisione a Brescia e processo a Pavia",
+            "source_text": "Mentre la Corte d'Appello di Brescia deve ancora decidere sull'ammissibilità delle due richieste di revisione per Alberto Stasi, a Pavia resta distinto il procedimento a carico di Andrea Sempio, con udienza preliminare fissata al 25 febbraio 2027. Questo intervento richiama il quadro processuale del giudizio abbreviato che portò alla condanna del 2015.",
+            "target_words": 52,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_536_581_v1"
+            ]
+          },
+          {
+            "id": "narr-07",
+            "topic": "La prudenza necessaria tra ipotesi investigative e sentenze",
+            "source_text": "Ogni ricostruzione giornalistica sui pedali e sulle carte del RIS resta un elemento da vagliare nel contraddittorio tra le parti. Qui ascoltiamo una posizione netta sulla tenuta della condanna definitiva di Alberto Stasi, a conferma di quanto le letture restino contrapposte.",
+            "target_words": 41,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_174_232_v1"
+            ]
+          },
+          {
+            "id": "epilogo-finale",
+            "topic": "Epilogo completo: i pedali, le carte del RIS e cosa resta aperto",
+            "source_text": "Arriviamo ora all'epilogo completo dedicato al fascicolo sui pedali e sulle carte del RIS di Parma, per separare con chiarezza tutto ciò che risulta documentato al 14 dicembre 2026 da ciò che resta ancora aperto o oggetto di ipotesi.\n\nPartiamo dai punti fermi. Il delitto di Chiara Poggi è avvenuto a Garlasco il 13 agosto 2007. Alberto Stasi è stato condannato in via definitiva a sedici anni di reclusione dalla Corte di Cassazione il 12 dicembre 2015. Al 14 dicembre 2026 quella condanna definitiva resta pienamente efficace. Il 30 novembre 2026 la procuratrice generale di Milano Francesca Nanni ha depositato una richiesta di revisione, parlando di possibili nuovi elementi e dell'ipotesi di un errore giudiziario; nello stesso giorno anche la difesa di Stasi ha presentato una propria istanza. Entrambe sono all'esame preliminare della Corte d'Appello di Brescia, che deve valutare se ammetterle o meno: al 14 dicembre 2026 non è stata comunicata alcuna decisione sull'ammissibilità e non risulta fissata l'udienza.\n\nChe cosa riguarda nello specifico il filone dei pedali e del RIS? Secondo la richiesta della Procura generale, dalla documentazione acquisita dal RIS di Parma sulle indagini biologiche del 2007 emergerebbero dati grezzi sui pedali della bicicletta di Alberto Stasi: in particolare due esiti nulli datati 20 settembre 2007 e un foglio di lavoro del 26 settembre 2007 con un profilo biologico descritto come umano e maschile che non sarebbe stato riportato in un verbale trasmesso all'autorità giudiziaria. Nella stessa richiesta viene richiamata la testimonianza dell'ex appartenente al RIS Giorgio Portera sul test utilizzato per la ricerca del sangue.\n\nQui è indispensabile mantenere il massimo rigore sui limiti di queste informazioni. Descrivere un profilo come umano e maschile non equivale a identificare una persona determinata, né chiarisce da solo in quale contesto di laboratorio, su quale campione o con quale margine interpretativo sia stato registrato quel passaggio tra il 20 e il 26 settembre 2007. Allo stesso modo, una dichiarazione testimoniale richiamata in un'istanza di parte non è una prova già vagliata in contraddittorio dal giudice della revisione: serve l'esame completo dei faldoni, dei verbali, dei dati grezzi e delle eventuali relazioni tecniche.\n\nNel frattempo, l'attenzione sul RIS si è ampliata anche per gli sviluppi dei giorni scorsi: secondo quanto riferito dall'ANSA tra l'8 e il 9 dicembre 2026, l'Arma ha rimosso Alberto Marino dall'incarico al RIS ed è stata annullata l'audizione di Antonio Scoppetta prevista per il 10 dicembre. Sono notizie rilevanti per il contesto degli accertamenti in corso, ma non costituiscono di per sé un verdetto sulla revisione di Stasi né sugli altri procedimenti collegati.\n\nVa ricordato infatti che intorno al caso Garlasco restano aperti quattro filoni distinti, che non vanno mai sovrapposti: il primo è la doppia istanza di revisione per Alberto Stasi davanti alla Corte d'Appello di Brescia, dove oltre alle carte del RIS sono citati la perizia sull'impronta 33, nuovi rilievi sui tessuti delle ferite e nello stomaco di Chiara Poggi e nuovi esami sui tappetini dell'auto di Stasi. Il secondo filone è il procedimento a carico di Andrea Sempio, trentotto anni, accusato dalla Procura di Pavia di essere il responsabile dell'omicidio: l'udienza preliminare è fissata al 25 febbraio 2027.\n\nIl terzo filone è la nuova indagine aperta il 30 novembre 2026 dalla Procura di Pavia sull'archiviazione del 2017, nella quale risultano indagati Andrea Sempio, il padre Giuseppe Sempio, l'ex luogotenente dei carabinieri Silvio Sapone e gli ex avvocati Federico Soldani, Simone Grassi e Massimo Lovati per ipotesi di induzione indebita e false dichiarazioni, con l'ipotesi accusatoria di presunti pagamenti tra quarantacinque e cinquantamila euro in contanti. Il quarto filone riguarda gli accertamenti sul RIS. Per tutti gli indagati e gli imputati vale pienamente la presunzione di innocenza.\n\nAnche sul piano pratico, per chi segue i prossimi passaggi, la chiave di lettura resta semplice. Finché la Corte d'Appello di Brescia non si pronuncerà sull'ammissibilità delle istanze di revisione, nessuno può dare per scontata la riapertura del merito, né tantomeno la revoca della condanna del 2015. Se le istanze saranno ammesse, si aprirà la fase di verifica tecnica e probatoria sui faldoni del RIS, sui dati grezzi del 2007, sull'impronta 33 e sugli altri rilievi. Se invece saranno dichiarate inammissibili, resterà ferma la sentenza definitiva. Fino a quel momento, l'unica informazione corretta consiste nel distinguere sempre ciò che sostiene la Procura generale, ciò che sostiene la difesa, ciò che ipotizza la Procura di Pavia e ciò che i giudici hanno effettivamente deciso.\n\nPer completare il quadro di verifica su questo episodio, conviene fissare quattro domande precise a cui solo gli atti giudiziari potranno rispondere nei prossimi mesi. La prima domanda riguarda la catena di documentazione del 2007: quale esatto rapporto intercorra tra i due esiti nulli del 20 settembre 2007, il foglio di lavoro del 26 settembre 2007 e i verbali successivamente trasmessi all'autorità giudiziaria, e se si sia trattato di passaggi su campioni identici o distinti.\n\nLa seconda domanda riguarda la natura tecnica del profilo descritto come umano e maschile: con quali metodiche di laboratorio del 2007 sia stato ottenuto, quale livello di completezza o parzialità presentasse e perché non abbia portato allora a un'attribuzione ulteriore. La terza domanda riguarda la portata giuridica di eventuali anomalie nella trasmissione dei dati: per la legge sulla revisione, un elemento nuovo deve essere valutato non in astratto, ma nella sua idoneità a incidere sul quadro complessivo che ha sorretto la condanna definitiva del 12 dicembre 2015.\n\nLa quarta domanda riguarda infine il rapporto temporale tra i procedimenti: la Corte d'Appello di Brescia valuterà l'ammissibilità della revisione di Stasi secondo le proprie tempistiche, mentre il Tribunale di Pavia affronterà il 25 febbraio 2027 l'udienza preliminare a carico di Andrea Sempio e proseguirà gli accertamenti sul fascicolo del 2017 e sul capitolo RIS. Tenere separati questi piani evita di scambiare una richiesta di parte o una notizia di giornata per una sentenza già scritta.\n\nIn questa fase di transizione tra il vecchio processo e le nuove istanze, è anche utile ricordare perché la chiarezza sulle fonti faccia la differenza per chi ascolta. Quando si parla di fogli di lavoro del 2007, di tracciati biologici, di test sul sangue o di memorie depositate a distanza di quasi vent'anni dai fatti, ogni parola imprecisa rischia di trasformare un passaggio tecnico in una sentenza anticipata. La Procura generale di Milano ha indicato gli elementi che ritiene meritevoli di un nuovo vaglio; la difesa di Alberto Stasi ha articolato le proprie ragioni in un'istanza parallela; la Procura di Pavia sostiene una diversa ricostruzione nell'altro procedimento a carico di Andrea Sempio e indaga sull'archiviazione del 2017.\n\nNessuna di queste iniziative, prese singolarmente o insieme, cancella però il principio cardine dell'ordinamento: spetta soltanto ai giudici stabilire se esistano i presupposti per ammettere la revisione a Brescia, se le contestazioni mosse a Pavia reggano al vaglio dell'udienza preliminare del 25 febbraio 2027 e quale valore probatorio debba essere riconosciuto ai documenti acquisiti dal RIS. Fino ad allora, ogni racconto serio si ferma davanti ai fatti documentati e lascia aperto ciò che ancora non è stato deciso.",
+            "target_words": 1169,
+            "clip_ids": [
+              "yt_YJ6NTtHPEt8_441_454_v1"
+            ]
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-ris-pedali-20261214-final",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.15,
+              "seed": 11
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": false,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "intro": {
+        "title": "Apertura — i pedali e il RIS",
+        "clip_ids": [
+          "yt_Koa43BvVe2w_40_57_v1",
+          "yt_Koa43BvVe2w_171_188_v1",
+          "yt_gM_7UnW1YZw_220_228_v1"
+        ],
+        "playback": {
+          "audio_mode": "original_clip",
+          "use_full_clip": true
+        }
+      }
+    }
+  ]
+}

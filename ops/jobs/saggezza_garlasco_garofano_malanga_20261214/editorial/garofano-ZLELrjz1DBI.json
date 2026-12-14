@@ -1,0 +1,28 @@
+{
+  "group": "garofano",
+  "video_url": "https://www.youtube.com/watch?v=ZLELrjz1DBI",
+  "title": "Garlasco, Garofano ai pm: una testimonianza piena di \"Non ricordo\" - Ore 14 del 01/10/2026",
+  "channel": "Rai",
+  "celebrity": "Luciano Garofano",
+  "speakers": ["Luciano Garofano"],
+  "mentioned_people": ["Luciano Garofano", "Pizzamiglio", "Portera", "Marino", "Civardi", "Alberto Stasi"],
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261214-garofano-ZLELrjz1DBI",
+  "max_clip": 15,
+  "clips": [
+    {"clip_id": 1, "start": "00:24", "end": "00:38", "topic": "Interrogatorio di Garofano chiuso in 22 minuti", "vector_description": "Garofano ascoltato breve verbale aperto 17:30 chiuso 17:52 22 minuti non ricordare PM Civardi Pavia interrogatori intensi", "summary": "Pizzamiglio, Portera e Marino sono sentiti per molte ore dal PM Civardi. Garofano è ascoltato per 22 minuti: il verbale viene aperto alle 17:30 e chiuso alle 17:52."},
+    {"clip_id": 2, "start": "01:14", "end": "01:28", "topic": "'Il 19 settembre chi era in servizio?' 'Non lo so'", "vector_description": "19 settembre 2007 servizio non lo so attività ripetibili collaboratori consulenti tecnici pubblico ministero Garofano RIS", "summary": "Garofano deve spiegare cosa è successo il 19 settembre 2007. Alla domanda su chi era in servizio risponde: non lo so. Le attività ripetibili furono fatte dai collaboratori, consulenti tecnici del PM."},
+    {"clip_id": 3, "start": "01:53", "end": "02:07", "topic": "'Può darsi che mi sia passato qualcosa davanti agli occhi'", "vector_description": "non ricordo coscienza risultati passati davanti occhi tracciati elettroforetici memoria Garofano indagini 2007", "summary": "Garofano dice di non ricordare se prese coscienza di quei risultati il 19 settembre o nei giorni successivi. Può darsi che qualcosa gli sia passato sotto gli occhi, ma non ne ha alcun ricordo."},
+    {"clip_id": 4, "start": "03:38", "end": "03:52", "topic": "I continui 'non ricordo' danno fastidio a Civardi", "vector_description": "colonnello Cassese non ricordo interrogatorio Civardi ambulanza indagato Garofano chiuso velocemente ruolo dovere ricordarsi", "summary": "Come per Cassese, indagato dopo i suoi non ricordo su ambulanza e altro, anche a Civardi i continui non ricordo di Garofano danno fastidio. Per il ruolo che ricoprono avrebbero il dovere di ricordarsi."},
+    {"clip_id": 5, "start": "05:11", "end": "05:25", "topic": "Il sospetto sulla memoria cristallizzata di chi ricorda tutto", "vector_description": "sospetto memoria ricordi cristallizzati catalogati omicidio 84 dettagli confusi ricordi discordanti testimoni", "summary": "Il dubbio cade su chi ha ricordi perfettamente cristallizzati, più che su chi dice fatemi vedere le carte. Anche per un omicidio in diretta del 1984 i ricordi dei testimoni risultano discordanti."}
+  ],
+  "hooks": [
+    {"hook_id": 1, "start": "00:35", "end": "00:47", "topic": "'22 minuti in cui Garofano dice di non ricordare'", "vector_description": "22 minuti Garofano non ricordare verbale 17:30 17:52 interrogatorio breve PM Civardi", "summary": "Garofano viene ascoltato per un tempo brevissimo: 22 minuti, in cui sostanzialmente dice di non ricordare."},
+    {"hook_id": 2, "start": "01:20", "end": "01:30", "topic": "'Il 19 settembre chi era in servizio?' 'Non lo so'", "vector_description": "19 settembre 2007 chi era in servizio non lo so Garofano interrogatorio PM", "summary": "Il 19 settembre 2007 chi era in servizio? Non lo so."},
+    {"hook_id": 3, "start": "04:12", "end": "04:23", "topic": "Per il loro ruolo avrebbero il dovere di ricordarsi", "vector_description": "Civardi non ricordo inammissibili ruolo ricoprono dovere ricordarsi Garofano Cassese indagato", "summary": "A Civardi questi continui non ricordo danno fastidio e li considera inammissibili: per il ruolo che ricoprono, avrebbero il dovere di ricordarsi."}
+  ],
+  "micro": [
+    {"micro_id": 1, "start": "04:51", "end": "04:59", "topic": "'Non ricordo nemmeno che ho mangiato ieri a cena'", "vector_description": "non ricordo mangiato ieri cena inchiesta Garofano quante indaginidb19 settembre servizio", "summary": "Francamente non ricordo nemmeno che ho mangiato ieri a cena. Quante indagini ha seguito il generale Garofano?"},
+    {"micro_id": 2, "start": "02:06", "end": "02:15", "topic": "'Non ho memoria dei tracciati elettroforetici'", "vector_description": "tracciati elettroforetici non ho memoria escludo passati davanti Garofano analisi RIS 2007", "summary": "Se ho memoria di aver visto i tracciati elettroforetici di queste analisi, dico: non ho memoria. Non escludo che mi siano passati davanti."}
+  ]
+}

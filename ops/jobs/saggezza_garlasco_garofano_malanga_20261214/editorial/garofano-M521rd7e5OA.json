@@ -1,0 +1,29 @@
+{
+  "group": "garofano",
+  "video_url": "https://www.youtube.com/watch?v=M521rd7e5OA",
+  "title": "Le relazioni \"pericolose\" del Generale Luciano Garofano - Ore 14 del 11/12/2026",
+  "channel": "Rai",
+  "celebrity": "Luciano Garofano",
+  "speakers": ["Luciano Garofano"],
+  "mentioned_people": ["Luciano Garofano", "Roberto Testi", "Alberto Stasi", "Andrea Sempio", "Chiara Poggi", "Paolo Garofano", "Eraldo Stefani"],
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261214-garofano-M521rd7e5OA",
+  "max_clip": 15,
+  "clips": [
+    {"clip_id": 1, "start": "00:03", "end": "00:18", "topic": "2010: Garofano fonda l'Accademia con Testi e Stefani", "vector_description": "notaio 2010 Garofano lasciato RIS fonda Accademia scienze forensi Roberto Testi medico legale avvocato Eraldo Stefani indagato Pavia false dichiarazioni estraneo accuse", "summary": "Nel 2010 Garofano lascia il RIS e fonda l'Accademia Italiana di Scienze Forensi con Roberto Testi e l'avvocato Eraldo Stefani, uno dei legali della nota con cui Garofano, indagato a Pavia per false dichiarazioni, si dice estraneo alle accuse."},
+    {"clip_id": 2, "start": "00:26", "end": "00:40", "topic": "Testi perito nel processo Stasi, incompatibilità taciuta", "vector_description": "2014 Testi nominato perito Corte Assise Milano Alberto Stasi valutare lavoro RIS Garofano presidente incompatibilità non dice nulla", "summary": "Nel 2014 Testi è nominato perito dalla Corte d'Assise di Milano che giudica Alberto Stasi. Deve valutare anche il lavoro del RIS di Garofano e alla domanda sulle incompatibilità non dice nulla."},
+    {"clip_id": 3, "start": "01:37", "end": "01:51", "topic": "Il DNA del 2007 letto con sequenziatore degli sponsor", "vector_description": "2007 DNA Garlasco letto sequenziatore case sponsor kit laboratori genetica forense fatturato 50 milioni Paolo Garofano organizzare evento", "summary": "Nel 2007 il DNA di Garlasco fu letto con un sequenziatore di una delle due case sponsor, per quasi 50 milioni di fatturato complessivo. A organizzare l'evento è Paolo Garofano."},
+    {"clip_id": 4, "start": "01:56", "end": "02:10", "topic": "Testi ammette: pagato dagli sponsor, costi fuori bilancio", "vector_description": "commissario Testi mail ammette pagato sponsor costi non bilancio nero su bianco aziende pagarono direttamente fornitori convegno Orbassano 13 dicembre", "summary": "Testi ammette via mail che fu pagato tutto dagli sponsor e che quei costi non furono messi a bilancio. Le aziende pagarono direttamente i fornitori."},
+    {"clip_id": 5, "start": "02:18", "end": "02:32", "topic": "Il tampone di Sempio nel 2017 e il DNA sulle unghie", "vector_description": "tampone gennaio 2017 Garofano consulente Andrea Sempio imputato omicidio Chiara Poggi difesa Stasi DNA preso nascosto margini unghie procura", "summary": "Nel gennaio 2017 Garofano è consulente di Andrea Sempio, oggi imputato per l'omicidio di Chiara Poggi. La difesa di Stasi sostiene che il DNA preso di nascosto a Sempio coincida con quello sui margini delle unghie di Chiara."},
+    {"clip_id": 6, "start": "03:01", "end": "03:16", "topic": "'Se la Corte lo avesse saputo, sarebbe rimasto lo stesso?'", "vector_description": "2014 Corte saputo perito firmò perizia inchiodò Stasi mette discussione sarebbe rimasto stesso condanna arrivata Garlasco", "summary": "Nel 2014, se la Corte lo avesse saputo, il perito che firmò la perizia che inchiodò Stasi, perizia che oggi lui stesso mette in discussione, sarebbe rimasto lo stesso? E la condanna sarebbe arrivata?"}
+  ],
+  "hooks": [
+    {"hook_id": 1, "start": "02:10", "end": "02:18", "topic": "'Nei conti del 2014 è un convegno fantasma'", "vector_description": "nessuna traccia conti 2014 convegno fantasma sponsor fornitori bilancio Garofano Orbassano", "summary": "Di tutto questo non c'è traccia. Nei conti del 2014 quello è un convegno fantasma."},
+    {"hook_id": 2, "start": "00:35", "end": "00:47", "topic": "Silenzio sulle incompatibilità e prima prova dal nipote", "vector_description": "presidente chiede motivi incompatibilità non dice nulla prima prova Orbassano laboratorio nipote Paolo Garofano generale", "summary": "Quando la presidente chiede se abbiano motivi di incompatibilità, Testi non dice nulla. La prima prova la va a fare a Orbassano, nel laboratorio del nipote Paolo Garofano."},
+    {"hook_id": 3, "start": "01:49", "end": "02:00", "topic": "Il marchio da 5 miliardi del laser scanner alla villetta Poggi", "vector_description": "locandine terzo marchio 5 miliardi euro laser scanner carabinieri anno scorso villetta Poggi chiesto spiegazioni Testi", "summary": "Sulle locandine c'è anche la marca del laser scanner che i carabinieri hanno usato l'anno scorso nella villetta dei Poggi. Abbiamo chiesto spiegazioni a Testi."}
+  ],
+  "micro": [
+    {"micro_id": 1, "start": "02:52", "end": "03:01", "topic": "'In questo mondo piccolo piccolo, chi controllava chi?'", "vector_description": "mondo piccolo generale nipote perito avvocato stessa accademia chi controllava chi Garofano Testi", "summary": "In questo mondo piccolo piccolo, dove il generale, il nipote, il perito e perfino l'avvocato stanno nella stessa accademia, chi controllava chi?"},
+    {"micro_id": 2, "start": "02:42", "end": "02:52", "topic": "Il campione va ancora a Orbassano, dal nipote", "vector_description": "campione saliva Sempio Orbassano laboratorio nipote 300.000 Regione Piemonte Garofano consulente", "summary": "Il campione prelevato a Sempio va ancora una volta a Orbassano, al solito laboratorio del nipote, nato con 300.000 euro della Regione Piemonte."}
+  ]
+}

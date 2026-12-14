@@ -341,27 +341,44 @@ func (a *useCaseAudioAdapter) Process(ctx context.Context, in voiceover.AudioPos
 	}
 	var durationUS int64
 	if editMapAvailable && in.OriginalDurationUS > 0 {
-		// The same source-to-clean edit map used for speech timing gives the
-		// cleaned duration. Avoid spawning a second media-executor process for
-		// a probe when the source duration is already known from TTS.
-		durationUS, err = audio.CleanedDurationUS(in.OriginalDurationUS, edits)
-		if err != nil {
+		// The executor rounds silence-edit boundaries to microseconds while
+		// the probed source duration can land one microsecond earlier. Clamp
+		// only that terminal rounding excess; an overrun in an earlier edit or
+		// by more than one microsecond remains an invalid edit map.
+		if len(edits) > 0 {
+			last := &edits[len(edits)-1]
+			if overrunUS := last.SourceEndUS - in.OriginalDurationUS; overrunUS > 0 {
+				if overrunUS != 1 || last.SourceStartUS > in.OriginalDurationUS {
+					return voiceover.AudioPostOutput{}, fmt.Errorf("voiceover.audio_post: trailing edit exceeds source duration by %d us", overrunUS)
+				}
+				last.SourceEndUS = in.OriginalDurationUS
+				last.OutputEndUS = last.OutputStartUS
+			}
+		}
+		// Validate the source-to-clean edit map used for speech timing, but use
+		// the encoded file's probed duration as the source bound. Container and
+		// encoder rounding can make the file tens of milliseconds shorter than
+		// the duration derived from the edit map.
+		if _, err = audio.CleanedDurationUS(in.OriginalDurationUS, edits); err != nil {
 			observability.VoiceoverAudioPostTotal.WithLabelValues("error").Inc()
 			return voiceover.AudioPostOutput{}, fmt.Errorf("voiceover.audio_post: derive cleaned duration from edit map: %w", err)
 		}
-	} else {
-		// Compatibility fallback for media adapters without edit maps and
-		// callers that cannot provide the original duration.
-		probeStarted := time.Now()
-		if info, probeErr := a.media.Probe(ctx, cleaned); probeErr == nil && info != nil {
-			durationUS = info.Duration.Microseconds()
-		} else if probeErr != nil {
-			observability.VoiceoverAudioPostSeconds.WithLabelValues("probe").Observe(time.Since(probeStarted).Seconds())
-			observability.VoiceoverAudioPostTotal.WithLabelValues("error").Inc()
-			return voiceover.AudioPostOutput{}, fmt.Errorf("voiceover.audio_post: probe cleaned audio: %w", probeErr)
-		}
-		observability.VoiceoverAudioPostSeconds.WithLabelValues("probe").Observe(time.Since(probeStarted).Seconds())
 	}
+	// Probe the encoded output for every adapter, including the edit-map path.
+	// The map validates/remaps speech timestamps; it is not authoritative for
+	// the container's playable duration.
+	probeStarted := time.Now()
+	info, probeErr := a.media.Probe(ctx, cleaned)
+	observability.VoiceoverAudioPostSeconds.WithLabelValues("probe").Observe(time.Since(probeStarted).Seconds())
+	if probeErr != nil {
+		observability.VoiceoverAudioPostTotal.WithLabelValues("error").Inc()
+		return voiceover.AudioPostOutput{}, fmt.Errorf("voiceover.audio_post: probe cleaned audio: %w", probeErr)
+	}
+	if info == nil || info.Duration <= 0 {
+		observability.VoiceoverAudioPostTotal.WithLabelValues("error").Inc()
+		return voiceover.AudioPostOutput{}, fmt.Errorf("voiceover.audio_post: probe returned non-positive cleaned duration")
+	}
+	durationUS = info.Duration.Microseconds()
 	observability.VoiceoverAudioPostTotal.WithLabelValues("ok").Inc()
 	// The TTS provider hashed the raw stream before silence removal. The
 	// upload and the persisted/indexed digest must describe the cleaned

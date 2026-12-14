@@ -309,6 +309,17 @@ type finalJobPreflightSection struct {
 	Checks []string `json:"checks,omitempty"`
 	// Deferred checks need facts this route does not have.
 	Deferred []string `json:"deferred,omitempty"`
+	// DeferredChecks names the missing input of each deferred check, so an
+	// operator knows what unblocks it instead of reading a bare "deferred".
+	DeferredChecks []deferredPreflightCheck `json:"deferred_checks,omitempty"`
+}
+
+// deferredPreflightCheck is one deferred plan check and the fact that unblocks
+// it. Both fields are required: a deferred check without its dependency would
+// be the same undiagnosable verdict the section exists to prevent.
+type deferredPreflightCheck struct {
+	Check    string `json:"check"`
+	Requires string `json:"requires"`
 }
 
 // preflightReport is the JSON body of the route.
@@ -889,6 +900,11 @@ func collectFinalJobPlanDryRun(env *scriptpkg.GenerationEnvelopeV2, report *pref
 			"binding degli overlay: richiede il piano overlay, prodotto dopo il testo delle scene",
 			"profilo avcC canonico sui byte: ticket 05",
 			"durata dell'audio certificato contro la timeline dichiarata: richiede il TTS",
+		},
+		DeferredChecks: []deferredPreflightCheck{
+			{Check: "binding degli overlay", Requires: "piano overlay prodotto dopo il testo delle scene"},
+			{Check: "profilo avcC canonico sui byte", Requires: "misura dei byte del render (ticket 05)"},
+			{Check: "durata dell'audio certificato contro la timeline", Requires: "audio TTS certificato della run"},
 		},
 	}
 }

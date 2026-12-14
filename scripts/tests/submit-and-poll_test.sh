@@ -66,7 +66,7 @@ chmod +x "$TMP/bin/curl" "$TMP/bin/df" "$TMP/auth"
 printf '{}\n' > "$TMP/payload.json"
 
 run_poll() {
-  local key="$1" timeout="$2" wait_drive="${3:-0}"
+  local key="$1" timeout="$2" wait_drive="${3:-0}" manifest="${4:-}"
   TEST_STATE="$TMP/state" \
   VELOX_AUTH_BIN="$TMP/auth" \
   VELOX_CURL_BIN="$TMP/bin/curl" \
@@ -78,6 +78,7 @@ run_poll() {
   VELOX_EXPECTED_SERVER_COMMIT="$(git -C "$ROOT" rev-parse --short=12 HEAD)" \
   VELOX_POLL_INTERVAL_SECONDS=0.01 \
   VELOX_WAIT_DRIVE_PUBLISHED="$wait_drive" \
+  VELOX_MANIFEST="$manifest" \
   "$ROOT/scripts/submit-and-poll.sh" "$TMP/payload.json" test "$key" "$timeout"
 }
 
@@ -250,5 +251,45 @@ set -e
 [[ $code -eq 3 ]] || fail "release-tree preflight with /ready down exit=$code, want 3; output=$out"
 grep -q 'accettato solo con /ready 200' <<<"$out" || fail "missing /ready refusal: $out"
 rm -f "$TMP/state/ready_fail"
+
+# 11. The local manifest records the accepted job and a retry with the same
+#     key+payload resumes it without a second submit (ticket 14).
+MANIFEST="$TMP/manifest.json"
+rm -f "$MANIFEST" "$TMP/state/generate_called" "$TMP/state/polls"
+printf '0\n' > "$TMP/state/limit"
+out="$(run_poll key-manifest 10 0 "$MANIFEST" 2>&1)" || fail "manifest run failed: $out"
+[[ -s "$MANIFEST" ]] || fail "manifest not written"
+[[ "$(jq -r '.job_id' "$MANIFEST")" == "job-test" ]] || fail "manifest job_id wrong: $(cat "$MANIFEST")"
+[[ "$(jq -r '.idempotency_key' "$MANIFEST")" == "key-manifest" ]] || fail "manifest key wrong: $(cat "$MANIFEST")"
+[[ "$(jq -r '.project' "$MANIFEST")" == "test" ]] || fail "manifest project wrong: $(cat "$MANIFEST")"
+[[ "$(jq -r '.payload_sha256 | length' "$MANIFEST")" == "64" ]] || fail "manifest digest missing: $(cat "$MANIFEST")"
+
+rm -f "$TMP/state/generate_called" "$TMP/state/polls"
+printf '0\n' > "$TMP/state/limit"
+out="$(run_poll key-manifest 10 0 "$MANIFEST" 2>&1)" || fail "manifest resume failed: $out"
+grep -q 'manifest: resume job_id=job-test key=key-manifest' <<<"$out" || fail "resume not reported: $out"
+[[ ! -f "$TMP/state/generate_called" ]] || fail "resume submitted a second job"
+
+# 12. The same key bound to a different payload is refused, not resubmitted.
+printf '{"different": true}\n' > "$TMP/other.json"
+set +e
+out="$(
+  TEST_STATE="$TMP/state" \
+  VELOX_AUTH_BIN="$TMP/auth" \
+  VELOX_CURL_BIN="$TMP/bin/curl" \
+  VELOX_DF_BIN="$TMP/bin/df" \
+  VELOX_MIN_FREE_BYTES=1 \
+  VELOX_MIN_FREE_PERCENT=0 \
+  VELOX_REQUIRED_STAGING_BYTES=0 \
+  VELOX_WORKER_ROOT="$TMP" \
+  VELOX_EXPECTED_SERVER_COMMIT="$(git -C "$ROOT" rev-parse --short=12 HEAD)" \
+  VELOX_POLL_INTERVAL_SECONDS=0.01 \
+  VELOX_MANIFEST="$MANIFEST" \
+  "$ROOT/scripts/submit-and-poll.sh" "$TMP/other.json" test key-manifest 10 2>&1
+)"
+code=$?
+set -e
+[[ $code -eq 1 ]] || fail "manifest key reuse exit=$code, want 1; output=$out"
+grep -q 'already bound to a different payload' <<<"$out" || fail "key reuse not refused: $out"
 
 echo "submit-and-poll tests: PASS"

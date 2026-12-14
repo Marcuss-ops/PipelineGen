@@ -1,0 +1,748 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "garlasco-archiviazione-2017-20261214-clips",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "garlasco-archiviazione-2017-20261214-clips",
+      "project": "garlasco_archiviazione_2017_20261214_clips",
+      "title": "Garlasco: l'indagine sull'archiviazione del 2017",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario longform in italiano, 40-48 minuti. Apri con cinque microclip, ognuna seguita da un commento breve. Poi quindici capitoli narrati, ciascuno seguito dalla clip integrale senza audio originale: parla solo la voce narrante. Chiudi con cinque note riflessive. Tono prudente, documentario, nessun verdetto: distingui sempre richiesta, ipotesi e accertamento.",
+      "source": {
+        "type": "clips",
+        "topic": "La richiesta di revisione della condanna di Alberto Stasi per l'omicidio di Chiara Poggi: le due istanze a Brescia, gli elementi citati dalla procura generale, l'impronta 33 e cosa resta da verificare.",
+        "source_text": "Brief fattuale aggiornato al 14 dicembre 2026. Fatti: richiesta di revisione della condanna di Stasi depositata il 30 novembre 2026 dalla procuratrice generale di Milano Francesca Nanni e dalla difesa, davanti alla Corte d'Appello di Brescia; elementi citati: RIS di Parma, impronta 33, tessuti delle ferite e stomaco, tappetini dell'auto; l'11 dicembre la difesa di Stasi ha collegato l'impronta 33 all'autore del delitto; Sempio dice di poter aver appoggiato la mano sulla parete scendendo in cantina con Marco Poggi; processo a Sempio con udienza preliminare il 25 febbraio 2027; nuova indagine sull'archiviazione del 2017 con sei indagati; ipotesi di pagamenti tra 45 e 50 mila euro. Le clip riportano dichiarazioni dei parlanti, non prove. I procedimenti sono distinti e vale la presunzione di innocenza.",
+        "clip_ids": [
+          "yt_sf5ZrrVqY3Q_1773_1787_v1",
+          "yt_Koa43BvVe2w_40_57_v1",
+          "yt_Koa43BvVe2w_171_188_v1",
+          "yt_xxpJfbMG7Oo_247_262_v1",
+          "yt_xxpJfbMG7Oo_1017_1031_v1",
+          "yt_Bu3wqhZPR48_536_581_v1",
+          "yt_HqshVryJ6lg_589_632_v1",
+          "yt_jdr5-Qx479g_592_654_v1",
+          "yt_sf5ZrrVqY3Q_623_686_v1",
+          "yt_HqshVryJ6lg_638_685_v1",
+          "yt_zldJjKZqbZE_661_714_v1",
+          "yt_zldJjKZqbZE_760_816_v1",
+          "yt_zldJjKZqbZE_876_946_v1",
+          "yt_Bu3wqhZPR48_916_985_v1",
+          "yt_Koa43BvVe2w_918_973_v1",
+          "yt_zldJjKZqbZE_946_988_v1",
+          "yt_xxpJfbMG7Oo_957_1031_v1",
+          "yt_nnF8Z2o27u8_1126_1169_v1",
+          "yt_Koa43BvVe2w_1128_1217_v1",
+          "yt_sf5ZrrVqY3Q_1183_1230_v1",
+          "yt_Bu3wqhZPR48_1200_1240_v1",
+          "yt_sf5ZrrVqY3Q_1230_1312_v1",
+          "yt_xxpJfbMG7Oo_1370_1433_v1",
+          "yt_Bu3wqhZPR48_1398_1464_v1",
+          "yt_Koa43BvVe2w_1684_1757_v1",
+          "yt_Bu3wqhZPR48_1708_1764_v1"
+        ],
+        "num_clips": 25,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2143,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1943,
+        "max_total_words": 2443,
+        "min_duration_ms": 2100000,
+        "max_duration_ms": 3300000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "Il silenzio a Garlasco dopo il delitto",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1773_1787_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "source_text": "Il silenzio a Garlasco dopo il delitto"
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "Il documento del RIS sui pedali",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_40_57_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 17000,
+            "source_text": "Il documento del RIS sui pedali"
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "Le comunicazioni interne sul caso",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_171_188_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 17000,
+            "source_text": "Le comunicazioni interne sul caso"
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "Le dichiarazioni sull'inchiesta",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_247_262_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "source_text": "Le dichiarazioni sull'inchiesta"
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "La narrazione mediatica del caso",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1017_1031_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "source_text": "La narrazione mediatica del caso"
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "La critica al rito abbreviato",
+            "source_text": "Nel capitolo 1 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a la critica al rito abbreviato. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_536_581_v1"
+            ]
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "La critica al rito abbreviato",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_536_581_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000,
+            "source_text": "La critica al rito abbreviato"
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "I pedinamenti social e la pressione sugli indagati",
+            "source_text": "Nel capitolo 2 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a i pedinamenti social e la pressione sugli indagati. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 66,
+            "clip_ids": [
+              "yt_HqshVryJ6lg_589_632_v1"
+            ]
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "I pedinamenti social e la pressione sugli indagati",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_589_632_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 43000,
+            "source_text": "I pedinamenti social e la pressione sugli indagati"
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "Le richieste tecniche della Procura di Pavia",
+            "source_text": "Nel capitolo 3 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a le richieste tecniche della procura di pavia. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 65,
+            "clip_ids": [
+              "yt_jdr5-Qx479g_592_654_v1"
+            ]
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "Le richieste tecniche della Procura di Pavia",
+            "clip_ids": [
+              "yt_jdr5-Qx479g_592_654_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 62000,
+            "source_text": "Le richieste tecniche della Procura di Pavia"
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "Il ruolo processuale di Andrea Sempio",
+            "source_text": "Nel capitolo 4 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a il ruolo processuale di andrea sempio. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 64,
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_623_686_v1"
+            ]
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "Il ruolo processuale di Andrea Sempio",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_623_686_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 63000,
+            "source_text": "Il ruolo processuale di Andrea Sempio"
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "Le dichiarazioni di Giuseppe Sempio",
+            "source_text": "Nel capitolo 5 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a le dichiarazioni di giuseppe sempio. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_HqshVryJ6lg_638_685_v1"
+            ]
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "Le dichiarazioni di Giuseppe Sempio",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_638_685_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 47000,
+            "source_text": "Le dichiarazioni di Giuseppe Sempio"
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "La bicicletta nera da donna e i rilievi sui pedali",
+            "source_text": "Nel capitolo 6 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a la bicicletta nera da donna e i rilievi sui pedali. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 68,
+            "clip_ids": [
+              "yt_zldJjKZqbZE_661_714_v1"
+            ]
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "La bicicletta nera da donna e i rilievi sui pedali",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_661_714_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "source_text": "La bicicletta nera da donna e i rilievi sui pedali"
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "La svolta del 2016 e l'ingresso di Sempio",
+            "source_text": "Nel capitolo 7 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a la svolta del 2016 e l'ingresso di sempio. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 66,
+            "clip_ids": [
+              "yt_zldJjKZqbZE_760_816_v1"
+            ]
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "La svolta del 2016 e l'ingresso di Sempio",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_760_816_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000,
+            "source_text": "La svolta del 2016 e l'ingresso di Sempio"
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "La riapertura del 2025 e l'impronta palmare 33",
+            "source_text": "Nel capitolo 8 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a la riapertura del 2025 e l'impronta palmare 33. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 66,
+            "clip_ids": [
+              "yt_zldJjKZqbZE_876_946_v1"
+            ]
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "La riapertura del 2025 e l'impronta palmare 33",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_876_946_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 70000,
+            "source_text": "La riapertura del 2025 e l'impronta palmare 33"
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "I processi mediatici in TV contro i tribunali",
+            "source_text": "Nel capitolo 9 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a i processi mediatici in tv contro i tribunali. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 66,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_916_985_v1"
+            ]
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "I processi mediatici in TV contro i tribunali",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_916_985_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 69000,
+            "source_text": "I processi mediatici in TV contro i tribunali"
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "La gestione dei reperti prima della riapertura",
+            "source_text": "Nel capitolo 10 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a la gestione dei reperti prima della riapertura. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 65,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_918_973_v1"
+            ]
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "La gestione dei reperti prima della riapertura",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_918_973_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "source_text": "La gestione dei reperti prima della riapertura"
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "L'inchiesta parallela a Brescia sull'ex PM Venditti",
+            "source_text": "Nel capitolo 11 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a l'inchiesta parallela a brescia sull'ex pm venditti. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 65,
+            "clip_ids": [
+              "yt_zldJjKZqbZE_946_988_v1"
+            ]
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "L'inchiesta parallela a Brescia sull'ex PM Venditti",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_946_988_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 42000,
+            "source_text": "L'inchiesta parallela a Brescia sull'ex PM Venditti"
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "La costruzione mediatica del colpevole",
+            "source_text": "Nel capitolo 12 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a la costruzione mediatica del colpevole. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_957_1031_v1"
+            ]
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "La costruzione mediatica del colpevole",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_957_1031_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 74000,
+            "source_text": "La costruzione mediatica del colpevole"
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Il principio costituzionale del ragionevole dubbio",
+            "source_text": "Nel capitolo 13 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a il principio costituzionale del ragionevole dubbio. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 64,
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_1126_1169_v1"
+            ]
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "Il principio costituzionale del ragionevole dubbio",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_1126_1169_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 43000,
+            "source_text": "Il principio costituzionale del ragionevole dubbio"
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Il ruolo tecnico del RIS e il rapporto con i PM",
+            "source_text": "Nel capitolo 14 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a il ruolo tecnico del ris e il rapporto con i pm. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 69,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1128_1217_v1"
+            ]
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "Il ruolo tecnico del RIS e il rapporto con i PM",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1128_1217_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 89000,
+            "source_text": "Il ruolo tecnico del RIS e il rapporto con i PM"
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "L'arrivo del procuratore Napoleone a Pavia",
+            "source_text": "Nel capitolo 15 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a l'arrivo del procuratore napoleone a pavia. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 64,
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1183_1230_v1"
+            ]
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "L'arrivo del procuratore Napoleone a Pavia",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1183_1230_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 47000,
+            "source_text": "L'arrivo del procuratore Napoleone a Pavia"
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "La difesa della presunzione di innocenza",
+            "source_text": "Nel capitolo 16 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a la difesa della presunzione di innocenza. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 64,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1200_1240_v1"
+            ]
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "La difesa della presunzione di innocenza",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1200_1240_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "source_text": "La difesa della presunzione di innocenza"
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "Le ipotesi alternative e i limiti delle ricostruzioni",
+            "source_text": "Nel capitolo 17 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a le ipotesi alternative e i limiti delle ricostruzioni. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 66,
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1230_1312_v1"
+            ]
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "Le ipotesi alternative e i limiti delle ricostruzioni",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1230_1312_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 82000,
+            "source_text": "Le ipotesi alternative e i limiti delle ricostruzioni"
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "Le posizioni sull'inchiesta archiviazione 2017",
+            "source_text": "Nel capitolo 18 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a le posizioni sull'inchiesta archiviazione 2017. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1370_1433_v1"
+            ]
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "Le posizioni sull'inchiesta archiviazione 2017",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1370_1433_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 63000,
+            "source_text": "Le posizioni sull'inchiesta archiviazione 2017"
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Il confronto sugli interrogatori",
+            "source_text": "Nel capitolo 19 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a il confronto sugli interrogatori. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 62,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1398_1464_v1"
+            ]
+          },
+          {
+            "id": "clip-19",
+            "kind": "clip",
+            "topic": "Il confronto sugli interrogatori",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1398_1464_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 66000,
+            "source_text": "Il confronto sugli interrogatori"
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "Errori procedurali e credibilità istituzionale",
+            "source_text": "Nel capitolo 20 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a errori procedurali e credibilità istituzionale. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1684_1757_v1"
+            ]
+          },
+          {
+            "id": "clip-20",
+            "kind": "clip",
+            "topic": "Errori procedurali e credibilità istituzionale",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1684_1757_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 73000,
+            "source_text": "Errori procedurali e credibilità istituzionale"
+          },
+          {
+            "id": "cap-21",
+            "kind": "narration",
+            "topic": "Le previsioni sulla revisione di Stasi",
+            "source_text": "Nel capitolo 21 di questa puntata su l'indagine sull'archiviazione del 2017, passiamo ad ascoltare la clip dedicata a le previsioni sulla revisione di stasi. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
+            "target_words": 64,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1708_1764_v1"
+            ]
+          },
+          {
+            "id": "clip-21",
+            "kind": "clip",
+            "topic": "Le previsioni sulla revisione di Stasi",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1708_1764_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 56000,
+            "source_text": "Le previsioni sulla revisione di Stasi"
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo completo finale: fatti verificati, ipotesi e prossime decisioni",
+            "source_text": "Siamo giunti all'epilogo conclusivo di questa puntata incentrata sul fascicolo aperto a Pavia attorno all'archiviazione del duemiladiciassette. Dopo aver dato spazio alle clip originali senza sovrapporre la voce narrante, raccogliamo ora in modo ordinato i dati certi, le ipotesi investigative e le scadenze attese al quattordici dicembre duemilaventisei.\n\nCome sempre, occorre fissare i punti fermi: il delitto avvenne il tredici agosto duemilasette; la condanna definitiva di Alberto Stasi a sedici anni fu pronunciata dalla Cassazione il dodici dicembre duemilaquindici e resta efficace. Il trenta novembre duemilaventisei, mentre a Brescia venivano depositate le due domande di revisione da parte della procuratrice generale milanese Francesca Nanni e della difesa di Stasi, a Pavia partiva un procedimento autonomo relativo a presunte irregolarità collegate all'archiviazione di nove anni prima.\n\nIn questo nuovo filone risultano iscritti sei nomi: Andrea Sempio, il padre Giuseppe Sempio, l'ex luogotenente Silvio Sapone e gli ex avvocati Federico Soldani, Simone Grassi e Massimo Lovati. Le ipotesi formulate dai pubblici ministeri pavesi riguardano l'induzione indebita e le false dichiarazioni, accompagnate da perquisizioni eseguite nelle abitazioni di Soldani e Grassi.\n\nStando alla ricostruzione accusatoria riferita dalla stampa, Sapone avrebbe sollecitato un versamento in contanti compreso tra quarantacinque e cinquantamila euro per favorire l'esito favorevole del duemiladiciassette, servendosi di Soldani come intermediario e redistribuendo parte della somma a colleghi; Grassi e Lovati avrebbero invece reso dichiarazioni non conformi al vero sui compensi. Va ribadito con forza che siamo nella fase iniziale delle indagini preliminari e che tutti i soggetti coinvolti godono della presunzione di innocenza.\n\nUn punto cruciale è mantenere netta la separazione tra questo fascicolo e gli altri tre fronti: la valutazione preliminare di ammissibilità a Brescia per Stasi, ancora priva di decisione e di data d'udienza; l'imputazione principale di omicidio a carico di Andrea Sempio, trentotto anni, che approderà all'udienza preliminare il venticinque febbraio duemilaventisette; e le novità di inizio dicembre sul reparto scientifico di Parma, con la rimozione di Alberto Marino e la cancellazione dell'audizione di Antonio Scoppetta. Solo i provvedimenti ufficiali dei giudici chiariranno quali ipotesi reggeranno alla verifica probatoria.\n\nChiudendo il ragionamento, vale la pena soffermarsi su tre criteri pratici per leggere qualunque notizia futura senza confondere i ruoli processuali. Anzitutto bisogna distinguere sempre fra l'atto di una parte, come una memoria difensiva o una richiesta della Procura generale, e il provvedimento adottato da un giudice terzo. In secondo luogo, va tenuto presente che l'eventuale ammissione di una domanda di revisione a Brescia aprirebbe soltanto l'esame nel merito delle prove nuove, senza cancellare automaticamente la sentenza definitiva del duemilaquindici. In terzo luogo, l'udienza preliminare del venticinque febbraio duemilaventisette a Pavia rappresenta il vaglio iniziale sull'accusa formulata contro Andrea Sempio, mentre il fascicolo sul duemiladiciassette riguarda condotte tutte ancora da verificare in fase preliminare. Attenersi ai documenti reali e alle decisioni ufficiali resta l'unico metodo serio.\n\nScendiamo ancora più nel dettaglio sui punti che differenziano il fascicolo dell'archiviazione del duemiladiciassette dalle altre procedure in corso. Quando la Procura di Pavia iscrive sei indagati per induzione indebita e false dichiarazioni, l'oggetto dell'accertamento riguarda presunti contatti e presunti passaggi di denaro in contanti stimati tra quarantacinque e cinquantamila euro, con il coinvolgimento ipotizzato di Silvio Sapone, Federico Soldani, Andrea Sempio, Giuseppe Sempio, Simone Grassi e Massimo Lovati. Le perquisizioni disposte presso Soldani e Grassi mirano a raccogliere documenti e riscontri.\n\nResta però decisivo non trasformare un'ipotesi investigativa in un giudizio definitivo sull'omicidio del tredici agosto duemilasette. La condanna definitiva di Alberto Stasi pronunciata dalla Cassazione il dodici dicembre duemilaquindici resta efficace; le due richieste di revisione depositate a Brescia il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dalla difesa attendono il vaglio preliminare di ammissibilità; l'udienza preliminare a carico di Andrea Sempio è fissata per il venticinque febbraio duemilaventisette; e sul reparto scientifico di Parma restano le notizie di dicembre su Alberto Marino e Antonio Scoppetta. Ogni conclusione spetta soltanto ai giudici.\n\nIn questa fase finale, ricapitoliamo brevemente anche le date essenziali che scandiscono l'intera vicenda: il tredici agosto duemilasette è la data dell'omicidio di Chiara Poggi a Garlasco; il dodici dicembre duemilaquindici è la data della sentenza definitiva di condanna a sedici anni per Alberto Stasi in Corte di Cassazione; il trenta novembre duemilaventisei segna il deposito simultaneo delle due istanze di revisione davanti alla Corte d'Appello di Brescia e l'apertura del fascicolo pavese sull'archiviazione del duemiladiciassette; tra l'otto e l'undici dicembre duemilaventisei si collocano gli aggiornamenti ANSA sul reparto scientifico di Parma e la nota difensiva sull'impronta trentatré; infine il venticinque febbraio duemilaventisette è fissata l'udienza preliminare a Pavia per Andrea Sempio.\n\nTenere bene a mente questa sequenza temporale permette a chi ascolta di non confondere mai una fase preliminare con un giudizio definitivo, né un'ipotesi giornalistica con un accertamento giudiziario.",
+            "target_words": 784,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_171_188_v1"
+            ]
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-archiviazione-2017-20261214-clips",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.15,
+              "seed": 11
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ]
+}

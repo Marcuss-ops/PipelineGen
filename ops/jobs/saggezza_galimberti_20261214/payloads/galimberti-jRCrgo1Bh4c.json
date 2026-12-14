@@ -1,0 +1,619 @@
+{
+ "url": "https://www.youtube.com/watch?v=jRCrgo1Bh4c",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+  "subfolder_name": "20261214-galimberti-jRCrgo1Bh4c",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "10:52",
+   "end": "11:27",
+   "name": "Il professore cattivissimo è quello che ti lascia qualcosa",
+   "category": "interview",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Galimberti dice: ero cattivissimo a insegnare, ma i ragazzi mi adorano perché vogliono autorità. L'unica professoressa che ricorda è quella cattivissima di greco: è l'unica che gli ha lasciato qualcosa.",
+   "topics": [
+    "Il professore cattivissimo è quello che ti lascia qualcosa",
+    "professoressa",
+    "cattivissima",
+    "greco",
+    "ricordo",
+    "lasciato",
+    "qualcosa",
+    "autorità",
+    "ragazzi",
+    "adorano",
+    "insegnare",
+    "ventidue",
+    "anni"
+   ],
+   "tags": [
+    "professoressa",
+    "cattivissima",
+    "greco",
+    "ricordo",
+    "lasciato",
+    "qualcosa",
+    "autorità",
+    "ragazzi",
+    "adorano",
+    "insegnare",
+    "ventidue",
+    "anni"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "21:50",
+   "end": "22:30",
+   "name": "I bulli non hanno risonanza emotiva: insultare non è dare calci",
+   "category": "interview",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "I bulli non distinguono insultare un professore da dargli calci, né stuprare da corteggiare. Non hanno risonanza emotiva: non sono stati educati emotivamente.",
+   "topics": [
+    "I bulli non hanno risonanza emotiva: insultare non è dare calci",
+    "bulli",
+    "risonanza",
+    "emotiva",
+    "comportamenti",
+    "insultare",
+    "professore",
+    "calci",
+    "stuprare",
+    "corteggiare",
+    "differenza",
+    "educazione"
+   ],
+   "tags": [
+    "bulli",
+    "risonanza",
+    "emotiva",
+    "comportamenti",
+    "insultare",
+    "professore",
+    "calci",
+    "stuprare",
+    "corteggiare",
+    "differenza",
+    "educazione"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "27:47",
+   "end": "28:26",
+   "name": "Depressione nuova: dal senso di colpa al senso di inadeguatezza",
+   "category": "interview",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Prima la depressione nasceva dal senso di colpa per il proibito. Oggi, nell'età della tecnica, nasce dal senso di inadeguatezza: l'apparato alza ogni anno l'asticella degli obiettivi.",
+   "topics": [
+    "Depressione nuova: dal senso di colpa al senso di inadeguatezza",
+    "depressione",
+    "colpa",
+    "proibito",
+    "età",
+    "tecnica",
+    "inadeguatezza",
+    "efficienza",
+    "produttività",
+    "obiettivi",
+    "asticella",
+    "apparato"
+   ],
+   "tags": [
+    "depressione",
+    "colpa",
+    "proibito",
+    "età",
+    "tecnica",
+    "inadeguatezza",
+    "efficienza",
+    "produttività",
+    "obiettivi",
+    "asticella",
+    "apparato"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "32:43",
+   "end": "33:21",
+   "name": "Non abbiamo quel coraggio: vince chi è biologicamente più forte",
+   "category": "interview",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Galimberti chiede: noi ce l'avremo quel coraggio? Risposta no. Siamo il popolo più debole. Vince chi è biologicamente più forte, come i barbari dopo la caduta di Roma.",
+   "topics": [
+    "Non abbiamo quel coraggio: vince chi è biologicamente più forte",
+    "coraggio",
+    "barcone",
+    "galera",
+    "popolo",
+    "debole",
+    "biologia",
+    "forte",
+    "impero",
+    "romano",
+    "barbari",
+    "postriboli",
+    "carneficine"
+   ],
+   "tags": [
+    "coraggio",
+    "barcone",
+    "galera",
+    "popolo",
+    "debole",
+    "biologia",
+    "forte",
+    "impero",
+    "romano",
+    "barbari",
+    "postriboli",
+    "carneficine"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "37:57",
+   "end": "38:35",
+   "name": "Nichilismo pratica comune: il 35 per cento degli alimenti si butta via",
+   "category": "interview",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Il nichilismo non è solo teoria: è pratica comune. Si butta via il 35 per cento degli alimenti comprati al supermercato. Moda e pubblicità determinano il consumismo.",
+   "topics": [
+    "Nichilismo pratica comune: il 35 per cento degli alimenti si butta via",
+    "nichilismo",
+    "teoria",
+    "filosofica",
+    "pratica",
+    "comune",
+    "buttare",
+    "alimenti",
+    "supermercati",
+    "quaranta",
+    "moda",
+    "pubblicità",
+    "consumismo"
+   ],
+   "tags": [
+    "nichilismo",
+    "teoria",
+    "filosofica",
+    "pratica",
+    "comune",
+    "buttare",
+    "alimenti",
+    "supermercati",
+    "quaranta",
+    "moda",
+    "pubblicità",
+    "consumismo"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "38:53",
+   "end": "39:29",
+   "name": "La pubblicità prima genera il bisogno, poi mette il prodotto",
+   "category": "interview",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Di cose da produrre non abbiamo più bisogno. La pubblicità prima genera il bisogno: quando lo hai interiorizzato, ti mettono il prodotto.",
+   "topics": [
+    "La pubblicità prima genera il bisogno, poi mette il prodotto",
+    "pubblicità",
+    "cose",
+    "bisogno",
+    "produrre",
+    "interiorizzato",
+    "prodotto",
+    "moda",
+    "consumismo",
+    "armadi",
+    "scarpe"
+   ],
+   "tags": [
+    "pubblicità",
+    "cose",
+    "bisogno",
+    "produrre",
+    "interiorizzato",
+    "prodotto",
+    "moda",
+    "consumismo",
+    "armadi",
+    "scarpe"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "48:55",
+   "end": "49:33",
+   "name": "Passato male, presente ricerca, futuro sempre positivo: cristianesimo laicizzato",
+   "category": "interview",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Per il cristianesimo il passato è male, il presente redenzione, il futuro salvezza. Anche scienza, Marx e Freud pensano così: è cristianesimo laicizzato.",
+   "topics": [
+    "Passato male, presente ricerca, futuro sempre positivo: cristianesimo laicizzato",
+    "passato",
+    "peccato",
+    "presente",
+    "redenzione",
+    "futuro",
+    "salvezza",
+    "scienza",
+    "progresso",
+    "cristianesimo",
+    "laicizzato",
+    "Marx",
+    "Freud"
+   ],
+   "tags": [
+    "passato",
+    "peccato",
+    "presente",
+    "redenzione",
+    "futuro",
+    "salvezza",
+    "scienza",
+    "progresso",
+    "cristianesimo",
+    "laicizzato",
+    "Marx",
+    "Freud"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "49:53",
+   "end": "50:31",
+   "name": "I greci prendono sul serio la morte, i cristiani promettono altra vita",
+   "category": "interview",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "I cristiani non credono tanto alla morte: dopo c'è un'altra vita. È il colpo di genio che ha fatto vincere il cristianesimo sulla tragedia greca. Io sono greco.",
+   "topics": [
+    "I greci prendono sul serio la morte, i cristiani promettono altra vita",
+    "greci",
+    "morte",
+    "cristiani",
+    "altra",
+    "vita",
+    "colpo",
+    "genio",
+    "tragedia",
+    "zetos",
+    "mortale",
+    "antropos",
+    "etica",
+    "limite"
+   ],
+   "tags": [
+    "greci",
+    "morte",
+    "cristiani",
+    "altra",
+    "vita",
+    "colpo",
+    "genio",
+    "tragedia",
+    "zetos",
+    "mortale",
+    "antropos",
+    "etica",
+    "limite"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "27:17",
+   "end": "27:32",
+   "name": "In Italia un depresso su cinque",
+   "category": "hook",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Galimberti dice: in Italia abbiamo un depresso su cinque. Lo ha letto ieri su Repubblica e non esita a crederlo.",
+   "topics": [
+    "In Italia un depresso su cinque",
+    "depresso",
+    "cinque",
+    "Italia",
+    "Repubblica",
+    "servizio",
+    "depressione",
+    "crederlo",
+    "conferenza"
+   ],
+   "tags": [
+    "depresso",
+    "cinque",
+    "Italia",
+    "Repubblica",
+    "servizio",
+    "depressione",
+    "crederlo",
+    "conferenza"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "38:01",
+   "end": "38:13",
+   "name": "Il nichilismo è diventato pratica comune",
+   "category": "hook",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Il nichilismo non è solamente una teoria filosofica, è diventato una pratica comune: si butta via una roba.",
+   "topics": [
+    "Il nichilismo è diventato pratica comune",
+    "nichilismo",
+    "pratica",
+    "comune",
+    "buttare",
+    "alimenti",
+    "supermercati",
+    "teoria",
+    "filosofica"
+   ],
+   "tags": [
+    "nichilismo",
+    "pratica",
+    "comune",
+    "buttare",
+    "alimenti",
+    "supermercati",
+    "teoria",
+    "filosofica"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "10:54",
+   "end": "11:07",
+   "name": "I ragazzi vogliono autorità, l'importante è dare davvero qualcosa",
+   "category": "hook",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "I ragazzi vogliono anche le autorità. L'importante è che tu gli dai davvero delle cose.",
+   "topics": [
+    "I ragazzi vogliono autorità, l'importante è dare davvero qualcosa",
+    "ragazzi",
+    "autorità",
+    "adorano",
+    "davvero",
+    "cose",
+    "professoressa",
+    "greco",
+    "cattivissima",
+    "ricordo"
+   ],
+   "tags": [
+    "ragazzi",
+    "autorità",
+    "adorano",
+    "davvero",
+    "cose",
+    "professoressa",
+    "greco",
+    "cattivissima",
+    "ricordo"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "21:50",
+   "end": "22:04",
+   "name": "Risonanza emotiva: sentire subito la differenza tra insulto e calcio",
+   "category": "micro",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "La risonanza emotiva vuol dire sentire immediatamente la differenza tra insultare un professore e dargli calci. Non ce l'hanno tutti.",
+   "topics": [
+    "Risonanza emotiva: sentire subito la differenza tra insulto e calcio",
+    "risonanza",
+    "emotiva",
+    "comportamenti",
+    "differenza",
+    "insultare",
+    "professore",
+    "calci",
+    "immediatamente"
+   ],
+   "tags": [
+    "risonanza",
+    "emotiva",
+    "comportamenti",
+    "differenza",
+    "insultare",
+    "professore",
+    "calci",
+    "immediatamente"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "32:47",
+   "end": "33:00",
+   "name": "Siamo il popolo più debole: vince il più forte biologicamente",
+   "category": "micro",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Noi non abbiamo quel coraggio: siamo il popolo più debole della storia. Vince chi è biologicamente più forte.",
+   "topics": [
+    "Siamo il popolo più debole: vince il più forte biologicamente",
+    "popolo",
+    "debole",
+    "biologia",
+    "storia",
+    "vince",
+    "forte",
+    "impero",
+    "romano",
+    "caduto",
+    "nessuno",
+    "lavorava"
+   ],
+   "tags": [
+    "popolo",
+    "debole",
+    "biologia",
+    "storia",
+    "vince",
+    "forte",
+    "impero",
+    "romano",
+    "caduto",
+    "nessuno",
+    "lavorava"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  },
+  {
+   "start": "49:44",
+   "end": "49:56",
+   "name": "Il futuro sempre positivo è la spinta del cristianesimo",
+   "category": "micro",
+   "source_title": "4 chiacchiere con Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Il futuro è sempre positivo: questa è stata la spinta ottimistica del cristianesimo, guardare avanti fino all'esagerazione.",
+   "topics": [
+    "Il futuro sempre positivo è la spinta del cristianesimo",
+    "futuro",
+    "positivo",
+    "spinta",
+    "ottimistica",
+    "cristianesimo",
+    "esagerazione",
+    "guardare",
+    "avanti",
+    "morte"
+   ],
+   "tags": [
+    "futuro",
+    "positivo",
+    "spinta",
+    "ottimistica",
+    "cristianesimo",
+    "esagerazione",
+    "guardare",
+    "avanti",
+    "morte"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ]
+  }
+ ]
+}

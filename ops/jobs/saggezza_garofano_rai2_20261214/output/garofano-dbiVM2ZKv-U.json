@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=dbiVM2ZKv-U",
+ "title": "Garlasco, Bocellari: Garofano e Testi? Avremmo chiesto un altro perito - Ore 14 Sera 10/12/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:08",
+   "end": "00:18",
+   "topic": "14 maggio 2014: Bellerio chiede motivi di incompatibilità",
+   "vector_description": "14 maggio 2014 presidente corte Bellerio chiede motivi incompatibilita periti aula Accademia soci insieme Garofano Testi",
+   "summary": "Il 14 maggio 2014 la presidente Bellerio chiede ai periti se ci sono motivi di incompatibilita. La domanda e se conoscevano l'Accademia con Garofano e Testi soci."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:21",
+   "end": "00:31",
+   "topic": "Bocellari era in aula come sostituto processuale",
+   "vector_description": "ero aula 2014 sostituto processuale udienza conferito incarico periti giurano dichiarazione assenza incompatibilita formula",
+   "summary": "Bocellari era in aula nel 2014 come sostituto processuale, nell'udienza in cui viene conferito l'incarico ai periti."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:08",
+   "end": "01:21",
+   "topic": "Se lo avesse saputo, comportamento diverso?",
+   "vector_description": "avesse saputo comportato diverso sponsorizzazioni interfacciano soggetti rapporto natura economica professionale soci circostanza vaglio Corte",
+   "summary": "Alla domanda se si sarebbe comportato in modo diverso, Bocellari dice che, con un rapporto economico o professionale tra i soci, andava sottoposto al vaglio della Corte."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:35",
+   "end": "00:45",
+   "topic": "La formula prevede anche la dichiarazione di assenza di incompatibilità",
+   "vector_description": "formula prevede dichiarazione assenza incompatibilita conoscevo Accademia risposta no formula giuramento periti",
+   "summary": "La formula prevede anche la dichiarazione dell'assenza di incompatibilita."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:47",
+   "end": "00:53",
+   "topic": "'Non eravamo a conoscenza dell'Accademia'",
+   "vector_description": "non ero conoscenza Accademia non eravamo conoscenza oggi bene preciso tratti inchiesta seguiamo interesse",
+   "summary": "Bocellari dice di non essere stato a conoscenza di quella Accademia."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:21",
+   "end": "01:31",
+   "topic": "Da sottoporre al vaglio della Corte",
+   "vector_description": "rapporto economico professionale soci circostanza sottoporre vaglio Corte valutare motivo vero incompatibilita",
+   "summary": "Si trattava di una circostanza da sottoporre al vaglio della Corte, che avrebbe dovuto valutare se ricorreva un vero motivo di incompatibilita."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:18",
+   "end": "00:25",
+   "topic": "Conoscevate l'Accademia con Garofano e Testi soci?",
+   "vector_description": "conoscevate Accademia soci insieme Garofano Testi ero aula 2014 sostituto processuale",
+   "summary": "La domanda e se conoscevano l'Accademia che vedeva Garofano e Testi soci insieme."
+  }
+ ]
+}

@@ -1,0 +1,481 @@
+{
+ "url": "https://www.youtube.com/watch?v=ZLELrjz1DBI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261214-garofano-ZLELrjz1DBI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:24",
+   "end": "00:38",
+   "name": "Interrogatorio di Garofano chiuso in 22 minuti",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano ai pm: una testimonianza piena di \"Non ricordo\" - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Pizzamiglio, Portera e Marino sono sentiti per molte ore dal PM Civardi. Garofano è ascoltato per 22 minuti: il verbale viene aperto alle 17:30 e chiuso alle 17:52.",
+   "topics": [
+    "Interrogatorio di Garofano chiuso in 22 minuti",
+    "Garofano",
+    "ascoltato",
+    "breve",
+    "verbale",
+    "aperto",
+    "17:30",
+    "chiuso",
+    "17:52",
+    "minuti",
+    "ricordare",
+    "Civardi",
+    "Pavia",
+    "interrogatori",
+    "intensi"
+   ],
+   "tags": [
+    "Garofano",
+    "ascoltato",
+    "breve",
+    "verbale",
+    "aperto",
+    "17:30",
+    "chiuso",
+    "17:52",
+    "minuti",
+    "ricordare",
+    "Civardi",
+    "Pavia",
+    "interrogatori",
+    "intensi"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Pizzamiglio",
+    "Portera",
+    "Marino",
+    "Civardi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "01:14",
+   "end": "01:28",
+   "name": "'Il 19 settembre chi era in servizio?' 'Non lo so'",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano ai pm: una testimonianza piena di \"Non ricordo\" - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano deve spiegare cosa è successo il 19 settembre 2007. Alla domanda su chi era in servizio risponde: non lo so. Le attività ripetibili furono fatte dai collaboratori, consulenti tecnici del PM.",
+   "topics": [
+    "'Il 19 settembre chi era in servizio?' 'Non lo so'",
+    "settembre",
+    "2007",
+    "servizio",
+    "attività",
+    "ripetibili",
+    "collaboratori",
+    "consulenti",
+    "tecnici",
+    "pubblico",
+    "ministero",
+    "Garofano",
+    "RIS"
+   ],
+   "tags": [
+    "settembre",
+    "2007",
+    "servizio",
+    "attività",
+    "ripetibili",
+    "collaboratori",
+    "consulenti",
+    "tecnici",
+    "pubblico",
+    "ministero",
+    "Garofano",
+    "RIS"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Pizzamiglio",
+    "Portera",
+    "Marino",
+    "Civardi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "01:52",
+   "end": "02:07",
+   "name": "'Può darsi che mi sia passato qualcosa davanti agli occhi'",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano ai pm: una testimonianza piena di \"Non ricordo\" - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano dice di non ricordare se prese coscienza di quei risultati il 19 settembre o nei giorni successivi. Può darsi che qualcosa gli sia passato sotto gli occhi, ma non ne ha alcun ricordo.",
+   "topics": [
+    "'Può darsi che mi sia passato qualcosa davanti agli occhi'",
+    "ricordo",
+    "coscienza",
+    "risultati",
+    "passati",
+    "davanti",
+    "occhi",
+    "tracciati",
+    "elettroforetici",
+    "memoria",
+    "Garofano",
+    "indagini",
+    "2007"
+   ],
+   "tags": [
+    "ricordo",
+    "coscienza",
+    "risultati",
+    "passati",
+    "davanti",
+    "occhi",
+    "tracciati",
+    "elettroforetici",
+    "memoria",
+    "Garofano",
+    "indagini",
+    "2007"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Pizzamiglio",
+    "Portera",
+    "Marino",
+    "Civardi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "03:39",
+   "end": "03:53",
+   "name": "I continui 'non ricordo' danno fastidio a Civardi",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano ai pm: una testimonianza piena di \"Non ricordo\" - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Come per Cassese, indagato dopo i suoi non ricordo su ambulanza e altro, anche a Civardi i continui non ricordo di Garofano danno fastidio. Per il ruolo che ricoprono avrebbero il dovere di ricordarsi.",
+   "topics": [
+    "I continui 'non ricordo' danno fastidio a Civardi",
+    "colonnello",
+    "Cassese",
+    "ricordo",
+    "interrogatorio",
+    "Civardi",
+    "ambulanza",
+    "indagato",
+    "Garofano",
+    "chiuso",
+    "velocemente",
+    "ruolo",
+    "dovere",
+    "ricordarsi"
+   ],
+   "tags": [
+    "colonnello",
+    "Cassese",
+    "ricordo",
+    "interrogatorio",
+    "Civardi",
+    "ambulanza",
+    "indagato",
+    "Garofano",
+    "chiuso",
+    "velocemente",
+    "ruolo",
+    "dovere",
+    "ricordarsi"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Pizzamiglio",
+    "Portera",
+    "Marino",
+    "Civardi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "05:11",
+   "end": "05:25",
+   "name": "Il sospetto sulla memoria cristallizzata di chi ricorda tutto",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano ai pm: una testimonianza piena di \"Non ricordo\" - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Il dubbio cade su chi ha ricordi perfettamente cristallizzati, più che su chi dice fatemi vedere le carte. Anche per un omicidio in diretta del 1984 i ricordi dei testimoni risultano discordanti.",
+   "topics": [
+    "Il sospetto sulla memoria cristallizzata di chi ricorda tutto",
+    "sospetto",
+    "memoria",
+    "ricordi",
+    "cristallizzati",
+    "catalogati",
+    "omicidio",
+    "dettagli",
+    "confusi",
+    "discordanti",
+    "testimoni"
+   ],
+   "tags": [
+    "sospetto",
+    "memoria",
+    "ricordi",
+    "cristallizzati",
+    "catalogati",
+    "omicidio",
+    "dettagli",
+    "confusi",
+    "discordanti",
+    "testimoni"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Pizzamiglio",
+    "Portera",
+    "Marino",
+    "Civardi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "00:35",
+   "end": "00:47",
+   "name": "'22 minuti in cui Garofano dice di non ricordare'",
+   "category": "hook",
+   "source_title": "Garlasco, Garofano ai pm: una testimonianza piena di \"Non ricordo\" - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano viene ascoltato per un tempo brevissimo: 22 minuti, in cui sostanzialmente dice di non ricordare.",
+   "topics": [
+    "'22 minuti in cui Garofano dice di non ricordare'",
+    "minuti",
+    "Garofano",
+    "ricordare",
+    "verbale",
+    "17:30",
+    "17:52",
+    "interrogatorio",
+    "breve",
+    "Civardi"
+   ],
+   "tags": [
+    "minuti",
+    "Garofano",
+    "ricordare",
+    "verbale",
+    "17:30",
+    "17:52",
+    "interrogatorio",
+    "breve",
+    "Civardi"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Pizzamiglio",
+    "Portera",
+    "Marino",
+    "Civardi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "01:21",
+   "end": "01:31",
+   "name": "'Il 19 settembre chi era in servizio?' 'Non lo so'",
+   "category": "hook",
+   "source_title": "Garlasco, Garofano ai pm: una testimonianza piena di \"Non ricordo\" - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Il 19 settembre 2007 chi era in servizio? Non lo so.",
+   "topics": [
+    "'Il 19 settembre chi era in servizio?' 'Non lo so'",
+    "settembre",
+    "2007",
+    "chi",
+    "servizio",
+    "Garofano",
+    "interrogatorio"
+   ],
+   "tags": [
+    "settembre",
+    "2007",
+    "chi",
+    "servizio",
+    "Garofano",
+    "interrogatorio"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Pizzamiglio",
+    "Portera",
+    "Marino",
+    "Civardi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "04:11",
+   "end": "04:23",
+   "name": "Per il loro ruolo avrebbero il dovere di ricordarsi",
+   "category": "hook",
+   "source_title": "Garlasco, Garofano ai pm: una testimonianza piena di \"Non ricordo\" - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "A Civardi questi continui non ricordo danno fastidio e li considera inammissibili: per il ruolo che ricoprono, avrebbero il dovere di ricordarsi.",
+   "topics": [
+    "Per il loro ruolo avrebbero il dovere di ricordarsi",
+    "Civardi",
+    "ricordo",
+    "inammissibili",
+    "ruolo",
+    "ricoprono",
+    "dovere",
+    "ricordarsi",
+    "Garofano",
+    "Cassese",
+    "indagato"
+   ],
+   "tags": [
+    "Civardi",
+    "ricordo",
+    "inammissibili",
+    "ruolo",
+    "ricoprono",
+    "dovere",
+    "ricordarsi",
+    "Garofano",
+    "Cassese",
+    "indagato"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Pizzamiglio",
+    "Portera",
+    "Marino",
+    "Civardi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "04:51",
+   "end": "05:00",
+   "name": "'Non ricordo nemmeno che ho mangiato ieri a cena'",
+   "category": "micro",
+   "source_title": "Garlasco, Garofano ai pm: una testimonianza piena di \"Non ricordo\" - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Francamente non ricordo nemmeno che ho mangiato ieri a cena. Quante indagini ha seguito il generale Garofano?",
+   "topics": [
+    "'Non ricordo nemmeno che ho mangiato ieri a cena'",
+    "ricordo",
+    "mangiato",
+    "ieri",
+    "cena",
+    "inchiesta",
+    "Garofano",
+    "quante",
+    "indaginidb19",
+    "settembre",
+    "servizio"
+   ],
+   "tags": [
+    "ricordo",
+    "mangiato",
+    "ieri",
+    "cena",
+    "inchiesta",
+    "Garofano",
+    "quante",
+    "indaginidb19",
+    "settembre",
+    "servizio"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Pizzamiglio",
+    "Portera",
+    "Marino",
+    "Civardi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "02:07",
+   "end": "02:15",
+   "name": "'Non ho memoria dei tracciati elettroforetici'",
+   "category": "micro",
+   "source_title": "Garlasco, Garofano ai pm: una testimonianza piena di \"Non ricordo\" - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Se ho memoria di aver visto i tracciati elettroforetici di queste analisi, dico: non ho memoria. Non escludo che mi siano passati davanti.",
+   "topics": [
+    "'Non ho memoria dei tracciati elettroforetici'",
+    "tracciati",
+    "elettroforetici",
+    "memoria",
+    "escludo",
+    "passati",
+    "davanti",
+    "Garofano",
+    "analisi",
+    "RIS",
+    "2007"
+   ],
+   "tags": [
+    "tracciati",
+    "elettroforetici",
+    "memoria",
+    "escludo",
+    "passati",
+    "davanti",
+    "Garofano",
+    "analisi",
+    "RIS",
+    "2007"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Pizzamiglio",
+    "Portera",
+    "Marino",
+    "Civardi",
+    "Alberto Stasi"
+   ]
+  }
+ ]
+}

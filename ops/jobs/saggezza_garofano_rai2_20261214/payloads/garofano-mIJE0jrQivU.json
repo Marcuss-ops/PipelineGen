@@ -1,0 +1,503 @@
+{
+ "url": "https://www.youtube.com/watch?v=mIJE0jrQivU",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261214-garofano-mIJE0jrQivU",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:16",
+   "name": "Testi: 'Io e Garofano siamo amici fraterni da sempre'",
+   "category": "interview",
+   "source_title": "Garlasco, Roberto Testi: Tutti sapevano dell'amicizia con Garofano - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Roberto Testi dice a Ore 14 che scoprire l'amicizia con Luciano Garofano fa brutta figura a chi lo scrive: bastava chiederglielo.",
+   "topics": [
+    "Testi: 'Io e Garofano siamo amici fraterni da sempre'",
+    "Fulvio",
+    "Benelli",
+    "Ore",
+    "giornalista",
+    "investigativo",
+    "scoprire",
+    "Luciano",
+    "Garofano",
+    "amici",
+    "fraterni",
+    "sempre",
+    "brutta",
+    "figura",
+    "bastava",
+    "chiedermelo"
+   ],
+   "tags": [
+    "Fulvio",
+    "Benelli",
+    "Ore",
+    "giornalista",
+    "investigativo",
+    "scoprire",
+    "Luciano",
+    "Garofano",
+    "amici",
+    "fraterni",
+    "sempre",
+    "brutta",
+    "figura",
+    "bastava",
+    "chiedermelo"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Roberto Testi",
+    "Luciano Garofano",
+    "Paolo Garofano",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "00:22",
+   "end": "00:33",
+   "name": "'Non è complicità, i complici fanno reati. Gli amici si aiutano'",
+   "category": "interview",
+   "source_title": "Garlasco, Roberto Testi: Tutti sapevano dell'amicizia con Garofano - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Testi distingue: non e complicita, perche i complici fanno reati. Gli amici sono amici e si aiutano, anche se capita di lavorare insieme.",
+   "topics": [
+    "'Non è complicità, i complici fanno reati. Gli amici si aiutano'",
+    "complicita",
+    "reati",
+    "amici",
+    "aiutano",
+    "lavorare",
+    "insieme",
+    "concetto",
+    "difficile",
+    "comprensione",
+    "mondo",
+    "giornalismo"
+   ],
+   "tags": [
+    "complicita",
+    "reati",
+    "amici",
+    "aiutano",
+    "lavorare",
+    "insieme",
+    "concetto",
+    "difficile",
+    "comprensione",
+    "mondo",
+    "giornalismo"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Roberto Testi",
+    "Luciano Garofano",
+    "Paolo Garofano",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "00:40",
+   "end": "00:51",
+   "name": "2014: l'imputato non era Garofano, lo sapevano tutti",
+   "category": "interview",
+   "source_title": "Garlasco, Roberto Testi: Tutti sapevano dell'amicizia con Garofano - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Testi risponde che nel 2014 l'imputato non era Garofano e che tutti sapevano della loro amicizia, pubblicata insieme dagli anni 2000.",
+   "topics": [
+    "2014: l'imputato non era Garofano, lo sapevano tutti",
+    "2014",
+    "imputato",
+    "Luciano",
+    "Garofano",
+    "sapevano",
+    "tutti",
+    "amici",
+    "pubblicato",
+    "cose",
+    "insieme",
+    "anni",
+    "2000",
+    "Corte",
+    "periti",
+    "relazioni",
+    "professionali"
+   ],
+   "tags": [
+    "2014",
+    "imputato",
+    "Luciano",
+    "Garofano",
+    "sapevano",
+    "tutti",
+    "amici",
+    "pubblicato",
+    "cose",
+    "insieme",
+    "anni",
+    "2000",
+    "Corte",
+    "periti",
+    "relazioni",
+    "professionali"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Roberto Testi",
+    "Luciano Garofano",
+    "Paolo Garofano",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "00:54",
+   "end": "01:05",
+   "name": "Perché a Orbassano? 'Quel posto lo conosco benissimo'",
+   "category": "interview",
+   "source_title": "Garlasco, Roberto Testi: Tutti sapevano dell'amicizia con Garofano - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Alla domanda sul laboratorio del nipote, Testi risponde che conosce bene quel posto perche era nel consiglio di amministrazione dalla nascita del CAD.",
+   "topics": [
+    "Perché a Orbassano? 'Quel posto lo conosco benissimo'",
+    "laboratorio",
+    "nipote",
+    "generale",
+    "Garofano",
+    "consiglio",
+    "amministrazione",
+    "CAD",
+    "nato",
+    "conosco",
+    "benissimo",
+    "perito",
+    "super",
+    "partes",
+    "RIS",
+    "parte"
+   ],
+   "tags": [
+    "laboratorio",
+    "nipote",
+    "generale",
+    "Garofano",
+    "consiglio",
+    "amministrazione",
+    "CAD",
+    "nato",
+    "conosco",
+    "benissimo",
+    "perito",
+    "super",
+    "partes",
+    "RIS",
+    "parte"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Roberto Testi",
+    "Luciano Garofano",
+    "Paolo Garofano",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "01:48",
+   "end": "01:58",
+   "name": "Perizia: 'Non è inversione a U, rifarei la sperimentazione cambiata'",
+   "category": "interview",
+   "source_title": "Garlasco, Roberto Testi: Tutti sapevano dell'amicizia con Garofano - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Sulla perizia Testi nega l'inversione a U: la sperimentazione la rifarebbe cambiata, ma non e detto che il risultato sarebbe diverso.",
+   "topics": [
+    "Perizia: 'Non è inversione a U, rifarei la sperimentazione cambiata'",
+    "inversione",
+    "perizia",
+    "sperimentazione",
+    "presupposto",
+    "tappetini",
+    "rifarebbe",
+    "cambiata",
+    "risultato",
+    "diverso",
+    "provarci",
+    "convegno",
+    "ottobre"
+   ],
+   "tags": [
+    "inversione",
+    "perizia",
+    "sperimentazione",
+    "presupposto",
+    "tappetini",
+    "rifarebbe",
+    "cambiata",
+    "risultato",
+    "diverso",
+    "provarci",
+    "convegno",
+    "ottobre"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Roberto Testi",
+    "Luciano Garofano",
+    "Paolo Garofano",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "02:47",
+   "end": "02:56",
+   "name": "'Spiaciuto se si dimostrasse che Garofano ha fatto qualcosa di non corretto'",
+   "category": "interview",
+   "source_title": "Garlasco, Roberto Testi: Tutti sapevano dell'amicizia con Garofano - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Testi dice che sarebbe spiaciuto se si dimostrasse che Garofano ha fatto qualcosa di non corretto, ma e convinto che non sia cosi.",
+   "topics": [
+    "'Spiaciuto se si dimostrasse che Garofano ha fatto qualcosa di non corretto'",
+    "spiaciuto",
+    "dimostrasse",
+    "Luciano",
+    "Garofano",
+    "qualcosa",
+    "corretto",
+    "convinto",
+    "sia",
+    "cosi",
+    "interesse",
+    "economico",
+    "nessuno"
+   ],
+   "tags": [
+    "spiaciuto",
+    "dimostrasse",
+    "Luciano",
+    "Garofano",
+    "qualcosa",
+    "corretto",
+    "convinto",
+    "sia",
+    "cosi",
+    "interesse",
+    "economico",
+    "nessuno"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Roberto Testi",
+    "Luciano Garofano",
+    "Paolo Garofano",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "01:23",
+   "end": "01:35",
+   "name": "La sala conferenze lunga per le piastrelle e i tappetini",
+   "category": "hook",
+   "source_title": "Garlasco, Roberto Testi: Tutti sapevano dell'amicizia con Garofano - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Testi spiega la scelta del laboratorio anche con la sala conferenze lunga per le piastrelle e i tappetini.",
+   "topics": [
+    "La sala conferenze lunga per le piastrelle e i tappetini",
+    "laboratorio",
+    "scelto",
+    "sala",
+    "riunioni",
+    "conferenze",
+    "lunghezza",
+    "giusta",
+    "mettere",
+    "due",
+    "piastrelle",
+    "inizio",
+    "fine",
+    "tappetini",
+    "freddo"
+   ],
+   "tags": [
+    "laboratorio",
+    "scelto",
+    "sala",
+    "riunioni",
+    "conferenze",
+    "lunghezza",
+    "giusta",
+    "mettere",
+    "due",
+    "piastrelle",
+    "inizio",
+    "fine",
+    "tappetini",
+    "freddo"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Roberto Testi",
+    "Luciano Garofano",
+    "Paolo Garofano",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "02:08",
+   "end": "02:19",
+   "name": "'Sperimentare è fantascienza per chi cerca notizie che non esistono'",
+   "category": "hook",
+   "source_title": "Garlasco, Roberto Testi: Tutti sapevano dell'amicizia con Garofano - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Testi dice che sperimentare e comune nella scienza, ma diventa fantascienza per chi cerca notizie che non esistono.",
+   "topics": [
+    "'Sperimentare è fantascienza per chi cerca notizie che non esistono'",
+    "sperimentare",
+    "scienza",
+    "comune",
+    "fantascienza",
+    "notizie",
+    "esistono",
+    "metodo",
+    "popperiano",
+    "forense",
+    "cretino"
+   ],
+   "tags": [
+    "sperimentare",
+    "scienza",
+    "comune",
+    "fantascienza",
+    "notizie",
+    "esistono",
+    "metodo",
+    "popperiano",
+    "forense",
+    "cretino"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Roberto Testi",
+    "Luciano Garofano",
+    "Paolo Garofano",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "00:37",
+   "end": "00:44",
+   "name": "'Dovevate dirlo alla Corte dei rapporti professionali?'",
+   "category": "micro",
+   "source_title": "Garlasco, Roberto Testi: Tutti sapevano dell'amicizia con Garofano - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "La domanda e se era tenuto a dire alla Corte le relazioni professionali con Garofano.",
+   "topics": [
+    "'Dovevate dirlo alla Corte dei rapporti professionali?'",
+    "tenuto",
+    "dirlo",
+    "Corte",
+    "relazioni",
+    "solo",
+    "amichevoli",
+    "professionali",
+    "imputato",
+    "2014",
+    "Garofano"
+   ],
+   "tags": [
+    "tenuto",
+    "dirlo",
+    "Corte",
+    "relazioni",
+    "solo",
+    "amichevoli",
+    "professionali",
+    "imputato",
+    "2014",
+    "Garofano"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Roberto Testi",
+    "Luciano Garofano",
+    "Paolo Garofano",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "01:12",
+   "end": "01:19",
+   "name": "'Un perito super partes che valutava una parte: i RIS'",
+   "category": "micro",
+   "source_title": "Garlasco, Roberto Testi: Tutti sapevano dell'amicizia con Garofano - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Il giornalista obietta: era un perito super partes che valutava una parte, perche i RIS erano una parte.",
+   "topics": [
+    "'Un perito super partes che valutava una parte: i RIS'",
+    "perito",
+    "super",
+    "partes",
+    "valutando",
+    "parte",
+    "RIS",
+    "Paolo",
+    "Garofano",
+    "nipote",
+    "vicenda",
+    "Garlasco",
+    "laboratorio"
+   ],
+   "tags": [
+    "perito",
+    "super",
+    "partes",
+    "valutando",
+    "parte",
+    "RIS",
+    "Paolo",
+    "Garofano",
+    "nipote",
+    "vicenda",
+    "Garlasco",
+    "laboratorio"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Roberto Testi",
+    "Luciano Garofano",
+    "Paolo Garofano",
+    "Alberto Stasi"
+   ]
+  }
+ ]
+}

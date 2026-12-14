@@ -1,0 +1,697 @@
+{
+ "url": "https://www.youtube.com/watch?v=ZeMal6pnR9s",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+  "subfolder_name": "20261214-galimberti-ZeMal6pnR9s",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "13:46",
+   "end": "14:26",
+   "name": "Nefesh non vuol dire anima: vuol dire vita, gola, mangiare",
+   "category": "interview",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "Nefesh non vuol dire anima: vuol dire vita e tutto ciò che concorre alla vita. Nella Bibbia la nefesh è la gola nauseata dalla manna: mangiare, respirare.",
+   "topics": [
+    "Nefesh non vuol dire anima: vuol dire vita, gola, mangiare",
+    "nefesh",
+    "vita",
+    "anima",
+    "Bibbia",
+    "gola",
+    "manna",
+    "popolo",
+    "ebreo",
+    "Yahweh",
+    "nauseata",
+    "mangiare",
+    "respirare",
+    "concorre"
+   ],
+   "tags": [
+    "nefesh",
+    "vita",
+    "anima",
+    "Bibbia",
+    "gola",
+    "manna",
+    "popolo",
+    "ebreo",
+    "Yahweh",
+    "nauseata",
+    "mangiare",
+    "respirare",
+    "concorre"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "14:26",
+   "end": "15:02",
+   "name": "Nefesh per nefesh: vita per vita, non anima per anima",
+   "category": "interview",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "Occhio per occhio, nefesh per nefesh non vuol dire anima per anima ma vita per vita. La psychè si è tirata dietro tutto il dualismo platonico di anima e corpo.",
+   "topics": [
+    "Nefesh per nefesh: vita per vita, non anima per anima",
+    "nefesh",
+    "vita",
+    "occhio",
+    "dente",
+    "anima",
+    "traduzione",
+    "Bibbia",
+    "psychè",
+    "dualismo",
+    "platonico"
+   ],
+   "tags": [
+    "nefesh",
+    "vita",
+    "occhio",
+    "dente",
+    "anima",
+    "traduzione",
+    "Bibbia",
+    "psychè",
+    "dualismo",
+    "platonico"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "27:51",
+   "end": "28:29",
+   "name": "Hillman: lavorate sul piano immaginifico e mitologico",
+   "category": "interview",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "Galimberti dice agli psicologi: fidatevi di voi stessi, ma lavorate sul piano immaginifico e mitologico. Hillman procede per immagini e miti ed è un grande seduttore nella scrittura.",
+   "topics": [
+    "Hillman: lavorate sul piano immaginifico e mitologico",
+    "Hillman",
+    "amico",
+    "morto",
+    "dispiaciuto",
+    "seduttore",
+    "scrittura",
+    "immagini",
+    "miti",
+    "psicologi",
+    "fidatevi",
+    "stessi",
+    "piano",
+    "immaginifico"
+   ],
+   "tags": [
+    "Hillman",
+    "amico",
+    "morto",
+    "dispiaciuto",
+    "seduttore",
+    "scrittura",
+    "immagini",
+    "miti",
+    "psicologi",
+    "fidatevi",
+    "stessi",
+    "piano",
+    "immaginifico"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "28:29",
+   "end": "29:05",
+   "name": "L'Olimpo racconta le passioni: Giove potere, Afrodite sesso, Dioniso follia",
+   "category": "interview",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "Nel mito l'Olimpo narra i moti dell'anima: Giove è il potere, Atena l'intelligenza, Afrodite la sessualità, Apollo la bellezza, Ares l'aggressività, Dioniso la follia.",
+   "topics": [
+    "L'Olimpo racconta le passioni: Giove potere, Afrodite sesso, Dioniso follia",
+    "Olimpo",
+    "Giove",
+    "potere",
+    "Atena",
+    "intelligenza",
+    "Afrodite",
+    "sessualità",
+    "Apollo",
+    "bellezza",
+    "Ares",
+    "aggressività",
+    "Dioniso",
+    "follia",
+    "passioni",
+    "sentimenti"
+   ],
+   "tags": [
+    "Olimpo",
+    "Giove",
+    "potere",
+    "Atena",
+    "intelligenza",
+    "Afrodite",
+    "sessualità",
+    "Apollo",
+    "bellezza",
+    "Ares",
+    "aggressività",
+    "Dioniso",
+    "follia",
+    "passioni",
+    "sentimenti"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "41:20",
+   "end": "41:59",
+   "name": "Ulisse irato dai Proci: ecco il rapporto corpo-mondo",
+   "category": "interview",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "Ulisse non era irato finché non vede i Proci: è il mondo circostante che gli chiama l'ira. Ecco il rapporto corpo-mondo: Welt è il mondo in generale, Umwelt quello che ti sta intorno.",
+   "topics": [
+    "Ulisse irato dai Proci: ecco il rapporto corpo-mondo",
+    "Ulisse",
+    "ira",
+    "Proci",
+    "mondo",
+    "circostante",
+    "corpo",
+    "Welt",
+    "Umwelt",
+    "strage",
+    "sangue",
+    "arco",
+    "freccia"
+   ],
+   "tags": [
+    "Ulisse",
+    "ira",
+    "Proci",
+    "mondo",
+    "circostante",
+    "corpo",
+    "Welt",
+    "Umwelt",
+    "strage",
+    "sangue",
+    "arco",
+    "freccia"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "42:00",
+   "end": "42:39",
+   "name": "In analisi si parla del mondo dell'infanzia, lì nasce la persona",
+   "category": "interview",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "Quando in analisi facciamo parlare la persona della sua biografia, parliamo del mondo della sua infanzia: dove è nato, dove è cresciuto, in che condizioni. È lì che nasce.",
+   "topics": [
+    "In analisi si parla del mondo dell'infanzia, lì nasce la persona",
+    "analisi",
+    "parlare",
+    "biografia",
+    "mondo",
+    "infanzia",
+    "nato",
+    "cresciuto",
+    "condizioni",
+    "rapporto",
+    "nasce",
+    "persona"
+   ],
+   "tags": [
+    "analisi",
+    "parlare",
+    "biografia",
+    "mondo",
+    "infanzia",
+    "nato",
+    "cresciuto",
+    "condizioni",
+    "rapporto",
+    "nasce",
+    "persona"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "55:18",
+   "end": "55:57",
+   "name": "Nevrosi è conflitto, psicosi è disgregazione: l'ho imparato in manicomio",
+   "category": "interview",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "Galimberti chiede se è chiara la differenza tra nevrosi e psicosi: la nevrosi è un conflitto, la psicosi è una Spaltung, una disgregazione. L'ha imparato in manicomio, dove Borgna lo metteva con uno schizofrenico.",
+   "topics": [
+    "Nevrosi è conflitto, psicosi è disgregazione: l'ho imparato in manicomio",
+    "nevrosi",
+    "conflitto",
+    "psicosi",
+    "Spaltung",
+    "disgregazione",
+    "manicomio",
+    "Borgna",
+    "schizofrenico",
+    "mattina"
+   ],
+   "tags": [
+    "nevrosi",
+    "conflitto",
+    "psicosi",
+    "Spaltung",
+    "disgregazione",
+    "manicomio",
+    "Borgna",
+    "schizofrenico",
+    "mattina"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "55:57",
+   "end": "56:31",
+   "name": "La donna convinta che il figlio fosse la Luna: senti subito chi è fuori",
+   "category": "interview",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "In manicomio Galimberti era con una donna di 60 anni convinta che suo figlio fosse solo la Luna. Stando dentro ha acquisito la sensazione immediata di chi è fuori, anche se elegante con la valigetta.",
+   "topics": [
+    "La donna convinta che il figlio fosse la Luna: senti subito chi è fuori",
+    "donna",
+    "sessantanni",
+    "figlio",
+    "Luna",
+    "Papa",
+    "portare",
+    "giù",
+    "manicomio",
+    "sensazione",
+    "immediata",
+    "fuori",
+    "elegante",
+    "valigetta"
+   ],
+   "tags": [
+    "donna",
+    "sessantanni",
+    "figlio",
+    "Luna",
+    "Papa",
+    "portare",
+    "giù",
+    "manicomio",
+    "sensazione",
+    "immediata",
+    "fuori",
+    "elegante",
+    "valigetta"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "13:46",
+   "end": "13:59",
+   "name": "Nefesh vuol dire vita, non anima",
+   "category": "hook",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "Nefesh non vuol dire anima: nefesh vuol dire vita e tutto quello che concorre alla vita. È usata circa 700 volte nella Bibbia.",
+   "topics": [
+    "Nefesh vuol dire vita, non anima",
+    "nefesh",
+    "anima",
+    "vita",
+    "concorre",
+    "Bibbia",
+    "settecento",
+    "volte",
+    "usata"
+   ],
+   "tags": [
+    "nefesh",
+    "anima",
+    "vita",
+    "concorre",
+    "Bibbia",
+    "settecento",
+    "volte",
+    "usata"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "28:35",
+   "end": "28:48",
+   "name": "Dioniso è la follia, Ares è l'aggressività",
+   "category": "hook",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "Sull'Olimpo Giove è il potere, Atena l'intelligenza, Afrodite la sessualità, Apollo la bellezza, Ares l'aggressività, Dioniso la follia.",
+   "topics": [
+    "Dioniso è la follia, Ares è l'aggressività",
+    "Giove",
+    "potere",
+    "Atena",
+    "intelligenza",
+    "Afrodite",
+    "sessualità",
+    "Apollo",
+    "bellezza",
+    "Ares",
+    "aggressività",
+    "Dioniso",
+    "follia",
+    "Olimpo"
+   ],
+   "tags": [
+    "Giove",
+    "potere",
+    "Atena",
+    "intelligenza",
+    "Afrodite",
+    "sessualità",
+    "Apollo",
+    "bellezza",
+    "Ares",
+    "aggressività",
+    "Dioniso",
+    "follia",
+    "Olimpo"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "55:24",
+   "end": "55:38",
+   "name": "Nevrosi conflitto, psicosi disgregazione",
+   "category": "hook",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "La nevrosi è un conflitto, la psicosi è una Spaltung, una disgregazione. Galimberti l'ha imparato in manicomio.",
+   "topics": [
+    "Nevrosi conflitto, psicosi disgregazione",
+    "nevrosi",
+    "conflitto",
+    "psicosi",
+    "Spaltung",
+    "disgregazione",
+    "importante",
+    "differenza",
+    "psicologi",
+    "manicomio"
+   ],
+   "tags": [
+    "nevrosi",
+    "conflitto",
+    "psicosi",
+    "Spaltung",
+    "disgregazione",
+    "importante",
+    "differenza",
+    "psicologi",
+    "manicomio"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "28:09",
+   "end": "28:21",
+   "name": "Fidatevi di voi stessi, lavorate sui miti",
+   "category": "micro",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "Galimberti dice agli psicologi: fidatevi di voi stessi, ma lavorate sul piano immaginifico e mitologico, perché i miti esprimono i moti dell'anima.",
+   "topics": [
+    "Fidatevi di voi stessi, lavorate sui miti",
+    "psicologi",
+    "fidatevi",
+    "voi",
+    "stessi",
+    "piano",
+    "immaginifico",
+    "mitologico",
+    "miti",
+    "moti",
+    "anima",
+    "narrazione"
+   ],
+   "tags": [
+    "psicologi",
+    "fidatevi",
+    "voi",
+    "stessi",
+    "piano",
+    "immaginifico",
+    "mitologico",
+    "miti",
+    "moti",
+    "anima",
+    "narrazione"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "41:40",
+   "end": "41:53",
+   "name": "È il mondo che chiama l'ira: corpo-mondo",
+   "category": "micro",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "Ulisse fa la strage dei Proci: è il mondo che gli chiama l'ira. Ecco qui il rapporto corpo-mondo.",
+   "topics": [
+    "È il mondo che chiama l'ira: corpo-mondo",
+    "mondo",
+    "chiama",
+    "ira",
+    "corpo",
+    "rapporto",
+    "Proci",
+    "Ulisse",
+    "omicidio",
+    "strage"
+   ],
+   "tags": [
+    "mondo",
+    "chiama",
+    "ira",
+    "corpo",
+    "rapporto",
+    "Proci",
+    "Ulisse",
+    "omicidio",
+    "strage"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  },
+  {
+   "start": "14:19",
+   "end": "14:32",
+   "name": "La nostra nefesh è nauseata dalla manna: è la gola",
+   "category": "micro",
+   "source_title": "Dialogo con Umberto Galimberti: cosa resta oggi della psicologia?",
+   "source_channel": "Alessandro Raggi",
+   "summary": "Il popolo ebreo dice a Yahweh: la nostra nefesh è nauseata dalla tua manna. Non è l'anima, è la vita: mangiare e respirare.",
+   "topics": [
+    "La nostra nefesh è nauseata dalla manna: è la gola",
+    "nefesh",
+    "nauseata",
+    "manna",
+    "Yahweh",
+    "gola",
+    "vita",
+    "mangiare",
+    "respirare",
+    "concorre",
+    "occhio",
+    "dente"
+   ],
+   "tags": [
+    "nefesh",
+    "nauseata",
+    "manna",
+    "Yahweh",
+    "gola",
+    "vita",
+    "mangiare",
+    "respirare",
+    "concorre",
+    "occhio",
+    "dente"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Alessandro Raggi"
+   ],
+   "mentioned_people": [
+    "Umberto Galimberti",
+    "James Hillman",
+    "Eugenio Borgna",
+    "Carl Gustav Jung",
+    "Omero",
+    "Ulisse"
+   ]
+  }
+ ]
+}
