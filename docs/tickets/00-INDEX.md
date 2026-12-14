@@ -84,6 +84,9 @@ checklist: [indice della wave](perf-waste-20261214/00-INDEX.md).
 - [BrainRust: fixture entità Italia](perf-waste-20261214/15-brainrust-fixture-entity-italia.md)
   — mismatch riprodotto con e senza GLiNER; riallineare contratto MEDIA_OUTLET
   e recupero della mention Italia dentro una span WORK.
+- [PipelineGen: build e drain deploy](perf-waste-20261214/16-deploy-clean-build-e-drain.md)
+  — binari costruiti da commit pulito; restart rifiutato correttamente con un
+  job attivo; completare il deploy dopo il drain.
 
 ### Chiusure del 2026-12-13
 

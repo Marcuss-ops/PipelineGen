@@ -126,6 +126,13 @@ non contenuti qui. Non rimuovere workaround di placement prima del canary.
   sia in modalità fallback sia con GLiNER. Non segnare la suite completa come
   verde. Il build release BrainRust è completato e il manifest corrisponde al
   commit `3884343f8fdf506784536bdcc5230935f7cd75ee`; `make verify-rust-binary`
-  passa. Il deploy live resta pendente. Dettagli nei
+  passa.
+- PipelineGen: il clean-tree gate ha rifiutato il build nel worktree
+  preesistente; il binario è stato costruito dal commit 41769eb45 in un
+  checkout temporaneo pulito. Il deploy ha poi rifiutato in sicurezza il
+  restart per un job Garlasco RUNNING. Binario su disco verificato; health
+  live continua a mostrare il vecchio commit finché il drain non è completo.
+  Dettagli nel [ticket 16](16-deploy-clean-build-e-drain.md).
+- Nessun risparmio live è dichiarato. Dettagli nei
   [ticket 14](14-brainrust-test-regressions.md) e
   [ticket 15](15-brainrust-fixture-entity-italia.md).
