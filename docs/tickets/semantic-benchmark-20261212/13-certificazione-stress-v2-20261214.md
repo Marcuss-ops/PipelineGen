@@ -81,17 +81,110 @@ non un gate abbassato di nascosto.
 | E2 | `01-king-von-en` (ritentato) ha ancora 0 immagini: 20 candidati per query (`King Von portrait`, `Dayvon Bennett portrait`, `Crazy Story portrait`) e `merged candidates count 0` su tutte le 4 scene; nel catalogo **non esiste** una riga per `person:king-von`, `person:lil-durk`, mentre ne esistono 93 per `person:bel-n-rodr-guez` | log 10:03–10:10; `data/media/media.db.sqlite` | l'identità non viene risolta come PERSON per questi artisti (frammentazione alias: `RT001-NER-ALIAS King Von -> person_01, person_02, …`), quindi la discovery non è eleggibile al catalogo e nessun candidato superstite viene verificato |
 | F | 22 falsi PERSON e alias 150/181 in Fase A | `score.json` | BrainRust |
 | G | `determinism` resta `NOT_RUN` nello scorer | `score.json` | manca il doppio giro identico |
+| H | `10-belen-it`: due immagini `verified` e legate, ma **nessun byte locale** (`local_path` assente) e i due SHA non sono in `data/cas`; esistono solo in Drive da run precedenti | `RT001-IMG-BYTES 0/2`; `entity_image_catalog_materializations` ha `drive_link` per entrambi | riuso del catalogo che lega un asset senza riportare/riscaricare i byte per il render |
+| I | `Stefano De Martino` e `King Von` risultano su due id (`person_01`, `person_02`) | `RT001-NER-ALIAS` | coreferenza del linker |
+
+## Wave 2 — omonimie e casi negativi (8 job)
+
+Comando: `run-runtime.sh --run 03 10 17 18 19 21 23 24` →
+`results/runtime-wave2-20261214/`. Tutti i job hanno prodotto script e audio;
+nessun caso passa tutti i check.
+
+| Caso | Script | Immagini | Check falliti | Nota |
+|---|---|---|---|---|
+| `03-chicago-drill-en` | 314 | 0/0 | 7 | mancano persone attese; `G Herbo` non collegato |
+| `10-belen-it` | 315 | **2/2** | 2 | alias canonico OK, `IMG-MAIN` **PASS**; restano `NER-ALIAS` e `IMG-BYTES 0/2` |
+| `17-tesla-en` | 316 | 0/0 | 6 | `Musk` non collegato a `Elon Musk` |
+| `18-apple-en` | 317 | 0/0 | 6 | `Wozniak` non collegato |
+| `19-bmw-de` | 318 | 0/0 | 4 | **`RT001-NEG-PERSON` PASS**: 0 PERSON, 0 ritratti |
+| `21-paris-jordan-en` | 319 | 0/0 | 5 | — |
+| `23-roma-milan-it` | 320 | 0/0 | 4 | **`RT001-NEG-PERSON` PASS** |
+| `24-negative-en` | 321 → 322 | 0/0 | 4 → **0** | dopo il fix 5 sotto: tutti i check immagini `NOT_RUN` |
+
+Il caso `10-belen-it` è il migliore del corpus: due ritratti verificati e legati
+(`Belén Rodríguez`, `Stefano De Martino`), alias canonico completo. Restano due
+difetti reali, annotati sotto come H e I.
+
+## Difetto 5 (runner) — i check immagini su un run senza immagini
+
+`RT001-IMG-QUERY`, `IMG-VERIFIED`, `IMG-BYTES`, `IMG-ASSETID` erano `FAIL`
+quando il run non aveva immagini, quindi un caso negativo corretto (nessun
+ritratto per un testo senza persone) risultava fallito 4 volte. Ora sono
+`NOT_RUN` motivati; `IMG-MAIN` resta `FAIL` solo se ci sono legami richiesti.
+Prova: `24-negative-en` prima 4 FAIL → dopo `exit 0`, tutti `NOT_RUN`
+(`results/runtime-negative24-20261214/console.log`).
+
+## Fault injection isolata (senza toccare la produzione)
+
+Nessun test ha modificato il runtime live: i due probe del motore usano solo
+variabili d'ambiente, gli altri sono test Go già nel repository.
+
+| Simulazione | Esito atteso | Esito osservato | Prova |
+|---|---|---|---|
+| Modello GLiNER mancante | capability non pronta | `{"ok":true,"ner.model_installed":false}`; il runner si ferma con `MODEL_CONFIG_FAIL` | `GLINER25_MODEL_DIR=/tmp/fault-empty bin/semantic-engine` |
+| UDPipe tedesco (e le altre 5 lingue) assente | errore esplicito | `MODEL_CONFIG_FAIL: GLiNER installed=false missing_UDPipe_languages=de,en,es,fr,it,pt` | `VISUALNER_MODEL_DIR=/tmp/fault-empty run-brainrust.sh …` |
+| Provider HTTP 429 | errore esplicito, nessun candidato inventato | `TestForceRefreshCatalogFallbackUnavailableIsExplicit` PASS | `go test ./internal/capabilities/scripts/vidrush -run ForceRefresh` |
+| Provider in timeout | retry limitato | `TestVidRushProviderTimeoutsBoundRemoteOperations` PASS | stesso pacchetto |
+| Immagine corrotta | rifiuto, nessuna pubblicazione CAS | `TestVerifyBytesKeepsCorruptPayloadAsInvalid` PASS | `go test ./internal/kernel/script/imageverify` |
+| Stesso SHA scaricato due volte | un solo contenuto fisico | `TestDropPerceptualDuplicates*` PASS | pacchetto `vidrush` |
+| CAS già certificata | nessuna riscrittura | `TestVerifyVidRushImageFileDoesNotMutateCAS`, `TestInternetImageCandidateReady_AcceptsCASOnlyLocation` PASS | pacchetto `vidrush` |
+| Immagine obbligatoria mancante | fallimento motivato | test `finaljob -run 'Optional\|Required'` PASS | `internal/capabilities/scripts/finaljob` |
+| Immagine opzionale mancante | degrado consentito | `AllowsEmptyOptionalSurface` PASS | stesso pacchetto |
+| Testo senza persone | nessun ritratto forzato | caso `24-negative-en` (wave 2) + `RT001-NEG-PERSON` | vedi esiti wave 2 |
+| Entità realmente ambigua | nessuna identità inventata | **difetto**: il motore non inventa, ma spezza `King Von` in `person_01`/`person_02` | log `RT001-NER-ALIAS King Von` |
+| Restart del Producer | ripresa dai checkpoint | dopo un riavvio un job ha registrato `resuming from checkpoint` + `skipping completed stage NORMALIZING` | log job `job_1797241140970396183_39469dd5` |
+
+## Ripresa freddo/caldo (riuso del pool)
+
+Misurata su `04-berlusconi-it`, l'unico caso con catalogo già popolato:
+
+| Run | Immagini verificate | Note |
+|---|---|---|
+| freddo (`force_refresh`) | 7/7 | ricerca provider reale, verdetti nuovi scritti nel catalogo |
+| caldo (senza force) dopo il fix 2 | 7/7 | riuso dal catalogo, stessi byte, nessun nuovo download |
+| caldo **prima** del fix 2 | 0/0 | è la prova del difetto: i candidati riusati non potevano reclamare il verdetto |
+
+Il test a 13 scene con 4 persone e 5 varianti **non** è stato fatto: il kit
+stesso dichiara che quella variante «è un'estensione successiva del corpus, non
+uno dei payload già inclusi». Richiede un payload nuovo, quindi è fuori dal
+perimetro del kit consegnato.
+
+## Matrice configurazioni (parziale, job reali)
+
+Base: `04-berlusconi-it`. Payload e expect dei varianti in
+`results/matrix-20261214/`. Ogni riga è un job vero, non una dichiarazione.
+
+| Modalità | Scope | Required | Immagini | Esito |
+|---|---|---|---|---|
+| hybrid | per_scene | false | 7/7 | 2 fail: alias `Galliani`, `IMG-MAIN` |
+| hybrid | per_scene | **true** | 7/7 | idem: `required=true` non cambia l'esito |
+| hybrid | **entity** | false | 7/7 | idem: `scope=entity` **non** spegne la ricerca |
+| stock_only | per_scene | true | — | preflight **422**: la fixture stock `19l0pp0R…` ha 132/132 clip non assembly-ready |
+| immagini disabilitate | — | false | 0 | check immagini `NOT_RUN`, resta solo l'alias |
+
+Due varianti sono state rifiutate dal preflight al primo tentativo per errori
+miei nel payload (`stock_folder_id` nel posto sbagliato; `entity_images`
+ancora attivo con `overlay_categories.images=disabled`). Il gate ha rifiutato
+entrambe con un codice esplicito: è il comportamento corretto.
+
+Copertura: **4 combinazioni su 36** (le due modalità `stock_only` con scope e
+`required` diversi non sono certificabili finché la fixture stock non è
+assembly-ready; le altre 30 non sono state eseguite).
 
 ## Cosa non è stato fatto
 
 - **Wave 2** (omonimie e casi negativi: 03, 10, 17, 18, 19, 21, 23, 24): non eseguita.
 - **Tutti i 25 payload** (wave 3): non eseguiti.
-- **Matrice configurazioni** (`hybrid`/`stock_only` × `entity`/`per_scene` ×
-  `required` true/false × immagini off, 36 combinazioni su 4 argomenti): non eseguita.
-- **Fault injection** (modello mancante, 429/timeout, immagine corrotta, CAS già
-  certificata, resume): non eseguita.
+- **Matrice completa** (`hybrid`/`stock_only` × `entity`/`per_scene` ×
+  `required` true/false × immagini off, 36 combinazioni su 4 argomenti): eseguite
+  **4** su 36, tutte su `04`; gli altri tre argomenti (01, 06, 23) non sono
+  stati provati.
 - **Cold/warm estesi** (pool 4 persone × 5 varianti su 13 scene, run A–D): non
-  eseguiti; ho solo il confronto freddo/caldo su 04.
+  eseguiti; ho solo il confronto freddo/caldo su 04. La variante a 13 scene non
+  è nel kit consegnato.
+- **Wave 3** (tutti i 25 payload): non eseguita: dopo la wave 2 le stesse due
+  cause (alias spezzati, tipi promossi) bloccano ogni caso, e il mandato stesso
+  chiede di non ripetere lo stesso bug 25 volte senza averlo corretto.
 - **Revisione visiva** delle 7 immagini di 04: le contact sheet sono prodotte
   (`contact-sheet.html`), `review-template.tsv` **non compilato**. Quindi le
   immagini sono verificate tecnicamente e dal gate deterministico, **non**

@@ -507,7 +507,10 @@ IMAGE_ASSETS=$(jq -c '[.segments[].assets.secondary_images[]?]' "$RESULT_FILE")
 IMAGE_COUNT=$(jq -r 'length' <<<"$IMAGE_ASSETS")
 
 QUERY_OK=$(jq -r '[.[] | select((.entity // "") != "" and (.query // "") != "") | select((.query | ascii_downcase) as $q | (.entity | ascii_downcase) as $e | $q | contains($e))] | length' <<<"$IMAGE_ASSETS")
-if (( IMAGE_COUNT > 0 && QUERY_OK == IMAGE_COUNT )); then
+if (( IMAGE_COUNT == 0 )); then
+    notrun RT001-IMG-QUERY "nessuna immagine nel run da certificare"
+    record RT001-IMG-QUERY "Entity image queries" NOT_RUN "0/0" "case without images"
+elif (( QUERY_OK == IMAGE_COUNT )); then
     pass RT001-IMG-QUERY "$QUERY_OK/$IMAGE_COUNT"
     record RT001-IMG-QUERY "Entity image queries" PASS "$QUERY_OK/$IMAGE_COUNT" "query contains entity"
 else
@@ -516,7 +519,10 @@ else
 fi
 
 VERIFIED=$(jq -r '[.[] | select((((.verification_status // "") | ascii_downcase) == "verified") or (((.semantic_status // "") | ascii_downcase) == "accepted"))] | length' <<<"$IMAGE_ASSETS")
-if (( IMAGE_COUNT > 0 && VERIFIED == IMAGE_COUNT )); then
+if (( IMAGE_COUNT == 0 )); then
+    notrun RT001-IMG-VERIFIED "nessuna immagine nel run da certificare"
+    record RT001-IMG-VERIFIED "Image quality verdict" NOT_RUN "0/0" "case without images"
+elif (( VERIFIED == IMAGE_COUNT )); then
     pass RT001-IMG-VERIFIED "$VERIFIED/$IMAGE_COUNT"
     record RT001-IMG-VERIFIED "Image quality verdict" PASS "$VERIFIED/$IMAGE_COUNT" "verified/accepted"
 else
@@ -547,7 +553,10 @@ while IFS=$'\t' read -r local_path; do
     fi
 done < <(jq -r '.[] | .local_path? // empty' <<<"$IMAGE_ASSETS")
 
-if (( IMAGE_COUNT > 0 && DECODE_OK == IMAGE_COUNT )); then
+if (( IMAGE_COUNT == 0 )); then
+    notrun RT001-IMG-BYTES "nessuna immagine nel run da certificare"
+    record RT001-IMG-BYTES "Materialized image bytes" NOT_RUN "0/0" "case without images"
+elif (( DECODE_OK == IMAGE_COUNT )); then
     pass RT001-IMG-BYTES "$DECODE_OK/$IMAGE_COUNT decodificabili"
     record RT001-IMG-BYTES "Materialized image bytes" PASS "$DECODE_OK/$IMAGE_COUNT" "ffprobe width/height"
 else
@@ -556,7 +565,10 @@ else
 fi
 
 ASSETID_OK=$(jq -r '[.[] | select(((.asset_id // "") | test("^([a-f0-9]{64}|entity-image-[0-9]+|person:[a-z0-9-]+)$")) and ((.content_sha256 // "") | test("^[a-fA-F0-9]{64}$")))] | length' <<<"$IMAGE_ASSETS")
-if (( IMAGE_COUNT > 0 && ASSETID_OK == IMAGE_COUNT )); then
+if (( IMAGE_COUNT == 0 )); then
+    notrun RT001-IMG-ASSETID "nessuna immagine nel run da certificare"
+    record RT001-IMG-ASSETID "Stable asset identity" NOT_RUN "0/0" "case without images"
+elif (( ASSETID_OK == IMAGE_COUNT )); then
     pass RT001-IMG-ASSETID "$ASSETID_OK/$IMAGE_COUNT"
     record RT001-IMG-ASSETID "Stable asset identity" PASS "$ASSETID_OK/$IMAGE_COUNT" "asset_id + sha256"
 else
