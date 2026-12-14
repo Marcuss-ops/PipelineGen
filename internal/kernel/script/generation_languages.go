@@ -5,8 +5,32 @@ package script
 
 import (
 	"encoding/json"
+	"reflect"
+	"sort"
 	"strings"
 )
+
+// generationEnvelopeFields returns every top-level JSON field name that
+// GenerationEnvelopeV2 declares, sorted, with json:"-" fields dropped.
+//
+// The strict decoder accepts exactly these keys. A hand-written list drifted
+// three times (allow_script_overlap, publishing_targets, publication_metadata):
+// /api/script/preflight accepted a payload that the worker then refused with
+// "unknown field", after the job was already queued. Deriving the list from
+// the struct keeps the two gates on one source of truth.
+var generationEnvelopeFields = func() []string {
+	typ := reflect.TypeOf(GenerationEnvelopeV2{})
+	fields := make([]string, 0, typ.NumField())
+	for i := 0; i < typ.NumField(); i++ {
+		name, _, _ := strings.Cut(typ.Field(i).Tag.Get("json"), ",")
+		if name == "" || name == "-" {
+			continue
+		}
+		fields = append(fields, name)
+	}
+	sort.Strings(fields)
+	return fields
+}()
 
 // GenerationLanguageCodes is the ISO-639-1 code list that generation
 // accepts as target output languages. This is a FORMAT vocabulary ("is
@@ -84,13 +108,13 @@ func DecodeEnvelopeV2(raw json.RawMessage) (*GenerationEnvelopeV2, error) {
 			}
 		}
 	}
-	accepted := map[string]struct{}{
-		"version": {}, "preset": {}, "correlation_id": {},
-		"force_refresh": {}, "final_job": {}, "items": {},
+	accepted := make(map[string]struct{}, len(generationEnvelopeFields))
+	for _, name := range generationEnvelopeFields {
+		accepted[name] = struct{}{}
 	}
 	for field := range fields {
 		if _, ok := accepted[field]; !ok {
-			return nil, &PlanInvalidError{Details: []string{field + ": unknown field (accepted schema: version, preset, correlation_id, force_refresh, final_job, items)"}}
+			return nil, &PlanInvalidError{Details: []string{field + ": unknown field (accepted schema: " + strings.Join(generationEnvelopeFields, ", ") + ")"}}
 		}
 	}
 	var env GenerationEnvelopeV2
