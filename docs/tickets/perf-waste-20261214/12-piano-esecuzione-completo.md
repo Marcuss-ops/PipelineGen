@@ -120,3 +120,12 @@ non contenuti qui. Non rimuovere workaround di placement prima del canary.
   il binario Producer live non è stato ricostruito o riavviato e il Worker
   remoto resta da verificare.
 - Nessun deploy o risparmio live è dichiarato.
+- BrainRust: le correzioni mirate a bitstream canonico, binding percentuali e
+  binding UD russo/indonesiano passano i test interessati. La suite completa è
+  bloccata dalla fixture di entità italiana preesistente (ticket 15), riprodotta
+  sia in modalità fallback sia con GLiNER. Non segnare la suite completa come
+  verde. Il build release BrainRust è completato e il manifest corrisponde al
+  commit `3884343f8fdf506784536bdcc5230935f7cd75ee`; `make verify-rust-binary`
+  passa. Il deploy live resta pendente. Dettagli nei
+  [ticket 14](14-brainrust-test-regressions.md) e
+  [ticket 15](15-brainrust-fixture-entity-italia.md).

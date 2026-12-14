@@ -78,6 +78,12 @@ checklist: [indice della wave](perf-waste-20261214/00-INDEX.md).
 - [Preflight permessi CAS](perf-waste-20261214/13-preflight-cas-permessi.md)
   — host e UID locale verificati; il preflight ora prova `open` sotto l'UID
   Producer prima del render. Restano replay live e Worker remoto.
+- [BrainRust: regressioni rilevate dalla suite](perf-waste-20261214/14-brainrust-test-regressions.md)
+  — fixture H.264 non compatibili, binding chart e UD corretti; test mirati
+  verdi, suite completa ferma sulla fixture indipendente del ticket 15.
+- [BrainRust: fixture entità Italia](perf-waste-20261214/15-brainrust-fixture-entity-italia.md)
+  — mismatch riprodotto con e senza GLiNER; riallineare contratto MEDIA_OUTLET
+  e recupero della mention Italia dentro una span WORK.
 
 ### Chiusure del 2026-12-13
 
