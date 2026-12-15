@@ -28,8 +28,25 @@ func main() {
 		strict         = flag.Bool("strict", false, "exit 1 on any violation (Phase N gate)")
 		phase          = flag.String("phase", "0", "phase label (printed in the report header)")
 		productionOnly = flag.Bool("production-only", false, "silence comment-only warning buckets for production-only audit mode")
+		fast           = flag.Bool("fast", false, "run only the cheap pkg_size scanner and exit 1 on a budget breach")
 	)
 	flag.Parse()
+
+	if *fast {
+		failures, err := FastPkgSizeCheck(*root, *polstr)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "archcheck --fast: %v\n", err)
+			os.Exit(ExitLoadOrParse)
+		}
+		for _, line := range failures {
+			fmt.Fprintln(os.Stderr, "❌ pkg_size:", line)
+		}
+		if len(failures) > 0 {
+			os.Exit(ExitViolations)
+		}
+		fmt.Println("✅ pkg_size fast check passed")
+		os.Exit(ExitOK)
+	}
 
 	// Debt budget is a fail-closed catalog invariant in strict mode. It runs
 	// before the broad architecture report so changing an issue from open to

@@ -9,6 +9,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/cmd/archcheck/policy"
 	"github.com/Marcuss-ops/PipelineGen/cmd/archcheck/report"
+	"github.com/Marcuss-ops/PipelineGen/cmd/archcheck/scan/structure"
 )
 
 const (
@@ -107,6 +108,31 @@ func Run(ctx context.Context, root, policyPath, phase string, strict bool, produ
 		return ExitViolations, nil
 	}
 	return ExitOK, nil
+}
+
+// FastPkgSizeCheck runs ONLY the cheap file/package-size scanner (no AST
+// walk, no cross-package scan) and returns the pkg_size hard failures as
+// human-readable lines. verify-architecture calls it first so a package line
+// budget breach surfaces in about a second instead of after the full
+// architecture scan (Ticket 12).
+func FastPkgSizeCheck(root, policyPath string) ([]string, error) {
+	pol, err := policy.Load(policyPath)
+	if err != nil {
+		return nil, fmt.Errorf("load policy %q: %w", policyPath, err)
+	}
+	r := &report.Report{
+		Policy:  pol,
+		Root:    root,
+		Summary: report.Summary{ByReason: map[string]int{}, BySeverity: map[string]int{}},
+	}
+	structure.ScanPackagesForMode(root, pol, r, map[string]int{}, false)
+	var out []string
+	for _, v := range r.Violations {
+		if v.Rule == "pkg_size" && v.Severity == string(report.SeverityError) {
+			out = append(out, fmt.Sprintf("%s: %s", v.Package, v.Note))
+		}
+	}
+	return out, nil
 }
 
 // blockingViolationCount excludes advisory rule ids from the strict exit

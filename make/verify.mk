@@ -245,6 +245,7 @@ verify-integration: go-version-check
 # so architecture drift surfaces under its own target.
 verify-architecture: queue-module-check
 	@bash scripts/ci/check_clip_render_cutover.sh && \
+	$(GO) run ./cmd/archcheck --fast && \
 	$(GO) run ./cmd/architecture-aggregate --dry-run && \
 	$(GO) run ./cmd/archcheck && \
 	$(GO) run -tags=c2_source_catalog_only cmd/archcheck/gates/gate_c2_source_catalog_only_main.go . && \
