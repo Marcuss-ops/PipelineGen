@@ -145,7 +145,7 @@ func (p VoiceoverPostPolicy) Fingerprint() string {
 		// pitch alone does not hold the median F0 steady across short Edge TTS
 		// calls; the postprocessor now normalizes Giuseppe's Italian chunks to
 		// the same measured target before hashing/publishing them.
-		fingerprint += ";pitch=" + pitch + ";pitch-normalization-v1=it-giuseppe-f0-163hz"
+		fingerprint += ";pitch=" + pitch + ";pitch-normalization-v2=it-giuseppe-f0-163hz-mp3"
 	}
 	return fingerprint
 }

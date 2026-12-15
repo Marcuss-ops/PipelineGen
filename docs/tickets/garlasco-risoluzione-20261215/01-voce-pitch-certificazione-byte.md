@@ -29,7 +29,7 @@ Quindi la catena fingerprint TTS → checkpoint → piano audio → cache master
 
 ## Normalizzazione pitch per il canarino (15 dicembre 2026)
 
-Per il remake richiesto è stato aggiunto un postprocess che misura il median F0 di ogni chunk italiano Giuseppe e applica Rubber Band a tempo invariato per portarlo a 163 Hz. Il fingerprint dei chunk con pitch esplicito include `pitch-normalization-v1=it-giuseppe-f0-163hz`, così gli artifact precedenti non vengono riusati. La normalizzazione copre il worker persistente e il fallback legacy.
+Per il remake richiesto è stato aggiunto un postprocess che misura il median F0 di ogni chunk italiano Giuseppe e applica Rubber Band a tempo invariato per portarlo a 163 Hz. L'output resta MP3 (`pitch-normalization-v2=it-giuseppe-f0-163hz-mp3`), così il merger dei chunk continua a ricevere il formato previsto; gli artifact precedenti vengono esclusi dalla cache. La normalizzazione copre il worker persistente e il fallback legacy.
 
 `go build ./internal/platform/audio ./internal/capabilities/voiceover/service` è riuscito. La verifica acustica sul nuovo TTS, sul master e sulla traccia estratta dall'MP4 non è ancora avvenuta: nessun canarino nuovo è stato inviato, perché il preflight del runtime `8872fa722` non riconosce ancora il campo di autorizzazione overlap richiesto dal checkout aggiornato.
 

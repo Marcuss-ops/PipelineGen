@@ -12,6 +12,7 @@ Aggiornare questa checklist subito dopo ogni passaggio. È la fonte di stato per
 - [x] Eseguire il preflight API read-only: gli asset risultano tutti risolti; la policy richiede `voiceover_only`; il runtime attivo rifiuta `script_overlap_authorization` perché non ha il contratto del checkout corrente.
 - [x] Rilasciare il commit `2245dfe7e`, ottenere preflight `ok:true` e avviare il solo canarino: `job_1797347366413557356_55d1c2ac` si è fermato su `cap-06` in `audio_post` perché il taglio silenzio superava la durata probata di 10.667 ms.
 - [x] Correggere la causa nel percorso scriptgen: mantenere l'audio TTS senza taglio silenzi, coerente col contratto dei timing parola e con il fanout scene già esistente.
+- [x] Rilevare e correggere nel tentativo la incompatibilità del merger chunk MP3 con l'output M4A del normalizzatore; la normalizzazione mantiene ora MP3 e usa fingerprint v2. Il tentativo `job_1797347694923962415_ef1411ed` è stato annullato dopo il merge fallito.
 - [ ] Rilasciare il checkout aggiornato con il workflow attribuibile e pulito; poi ripetere il preflight fino a `ok: true`.
 - [ ] Ricostruire/installare il binario dal commit correttivo, ripetere il preflight e inviare Ep.01 con una nuova chiave; verificare video, clip audio, epilogo e F0 sui byte.
 

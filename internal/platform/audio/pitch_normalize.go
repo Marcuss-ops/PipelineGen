@@ -47,10 +47,10 @@ func normalizeNarratorPitch(ctx context.Context, input *AudioInput, result *Audi
 	}
 
 	filter := "rubberband=pitch=" + strconv.FormatFloat(ratio, 'f', 8, 64) + ":tempo=1.0"
-	tempPath := filepath.Join(filepath.Dir(result.LocalPath), ".pitch-normalized-"+filepath.Base(result.LocalPath)+".m4a")
+	tempPath := filepath.Join(filepath.Dir(result.LocalPath), ".pitch-normalized-"+filepath.Base(result.LocalPath)+".mp3")
 	defer os.Remove(tempPath)
 	cmd := exec.CommandContext(ctx, "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", result.LocalPath,
-		"-map", "0:a:0", "-vn", "-af", filter, "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tempPath)
+		"-map", "0:a:0", "-vn", "-af", filter, "-c:a", "libmp3lame", "-q:a", "2", tempPath)
 	if output, runErr := cmd.CombinedOutput(); runErr != nil {
 		return fmt.Errorf("ffmpeg %s: %w: %s", filter, runErr, strings.TrimSpace(string(output)))
 	}
@@ -61,7 +61,7 @@ func normalizeNarratorPitch(ctx context.Context, input *AudioInput, result *Audi
 		return fmt.Errorf("normalized audio output is empty")
 	}
 	originalPath := result.LocalPath
-	stablePath := strings.TrimSuffix(tempPath, ".m4a") + "-final.m4a"
+	stablePath := strings.TrimSuffix(tempPath, ".mp3") + "-final.mp3"
 	if err := os.Rename(tempPath, stablePath); err != nil {
 		return fmt.Errorf("finalize normalized audio: %w", err)
 	}
