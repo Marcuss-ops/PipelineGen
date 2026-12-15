@@ -240,6 +240,18 @@ func resolveFinalJobFixedMediaAssetForPlacement(ctx context.Context, resolver Fi
 	var ok bool
 	if placementIndex > 0 || sourceInMS > 0 || sourceOutMS > 0 {
 		rendered, ok = CertifiedLocalizedRenderForPlacement(result, SceneID, clipID, renderLanguage, placementIndex, sourceInMS*1000, sourceOutMS*1000)
+		if !ok && placementIndex == 0 && sourceInMS == 0 && sourceOutMS > 0 && sourceDurationMS > 0 {
+			// A whole-source localized render recorded with zero window metadata
+			// (SourceInUS=0, SourceOutUS=0) is still the exact render for [0, sourceDurationMS)
+			// when its physical duration matches the requested whole-clip window.
+			delta := sourceOutMS - sourceDurationMS
+			if delta >= -finalJobFixedClipDurationToleranceMS && delta <= finalJobFixedClipDurationToleranceMS {
+				if whole, wok := CertifiedLocalizedRenderForUniqueWholeClip(result, SceneID, clipID, renderLanguage); wok {
+					rendered = whole
+					ok = true
+				}
+			}
+		}
 		if !ok {
 			// No render for this exact placement/window: never reuse another
 			// placement's artifact, fall back to the source clip instead.
