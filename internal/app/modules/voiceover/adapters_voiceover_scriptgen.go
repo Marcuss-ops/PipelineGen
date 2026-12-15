@@ -60,6 +60,10 @@ type ScriptVoiceoverGenerator struct {
 	// pitches is the per-language Edge pitch offset paired with voices
 	// (e.g. it → "-12Hz"). Empty means the voice's natural pitch.
 	pitches map[string]string
+	// rates is the per-language default Edge speaking rate paired with
+	// voices (e.g. it → "1.1x"). Empty means the canonical default; a
+	// payload-level tts_rate still wins.
+	rates map[string]string
 }
 
 type synthesisFingerprintResolver interface {
@@ -87,7 +91,11 @@ func (g *ScriptVoiceoverGenerator) fingerprintCommand(input scriptgen.VoiceoverI
 	if input.SceneID == "" {
 		return nil, fmt.Errorf("voiceover scriptgen: empty scene ID")
 	}
-	rate, err := normalizeTTSRate(input.TTSRate)
+	rateInput := strings.TrimSpace(input.TTSRate)
+	if rateInput == "" {
+		rateInput = g.rateForLanguage(input.Language)
+	}
+	rate, err := normalizeTTSRate(rateInput)
 	if err != nil {
 		return nil, fmt.Errorf("voiceover scriptgen: invalid TTS rate %q: %w", input.TTSRate, err)
 	}
@@ -209,6 +217,29 @@ func (g *ScriptVoiceoverGenerator) ConfigurePitches(pitches map[string]string) {
 			g.pitches[strings.ToLower(strings.TrimSpace(language))] = strings.TrimSpace(pitch)
 		}
 	}
+}
+
+// ConfigureRates wires the per-language default Edge speaking rates that
+// accompany ConfigureVoices. A payload-level tts_rate still wins over the
+// configured default; the configured value fills in only when the caller
+// leaves the rate empty.
+func (g *ScriptVoiceoverGenerator) ConfigureRates(rates map[string]string) {
+	if g == nil {
+		return
+	}
+	g.rates = make(map[string]string, len(rates))
+	for language, rate := range rates {
+		if strings.TrimSpace(language) != "" && strings.TrimSpace(rate) != "" {
+			g.rates[strings.ToLower(strings.TrimSpace(language))] = strings.TrimSpace(rate)
+		}
+	}
+}
+
+func (g *ScriptVoiceoverGenerator) rateForLanguage(language scriptgen.Language) string {
+	if g == nil || len(g.rates) == 0 {
+		return ""
+	}
+	return g.rates[strings.ToLower(strings.TrimSpace(string(language)))]
 }
 
 func (g *ScriptVoiceoverGenerator) voiceForLanguage(language scriptgen.Language) string {

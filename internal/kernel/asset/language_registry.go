@@ -62,6 +62,14 @@ type LanguageSpec struct {
 	// voiceover content fingerprint, so two tones of the same voice never
 	// reuse each other's cached audio.
 	EdgeTTSPitch string `yaml:"edge_tts_pitch" json:"edge_tts_pitch,omitempty"`
+
+	// EdgeTTSRate is the optional default speaking rate paired with the
+	// voice, in any form NormalizeTTSRate accepts ("1.1x", "+10%").
+	// Empty means the canonical default (natural speed). A payload-level
+	// output.tts_rate still wins over this per-language default. It
+	// participates in the voiceover content fingerprint, so the same text
+	// at two rates never reuses each other's cached audio.
+	EdgeTTSRate string `yaml:"edge_tts_rate" json:"edge_tts_rate,omitempty"`
 }
 
 // Validate enforces the minimal format invariants on the spec.

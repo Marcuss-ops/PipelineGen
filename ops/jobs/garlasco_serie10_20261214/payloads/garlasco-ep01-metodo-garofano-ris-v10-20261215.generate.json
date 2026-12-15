@@ -1,0 +1,1100 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "garlasco-ep01-metodo-garofano-ris-v10-20261215",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "garlasco_ep01_metodo_garofano_ris_v10_20261215",
+      "project": "garlasco_ep01_metodo_garofano_ris_v10_20261215",
+      "title": "Garlasco: il metodo Garofano, i verbali del RIS e le carte del 2007 — verifica canarino",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario longform in italiano, circa 40–48 minuti. Apri con cinque clip originali brevi. Alterna raccordi narrati brevi e clip originali integrali con il loro audio. Chiudi con un solo epilogo completo di circa 10–15 minuti. Tono prudente, nessun verdetto: distingui sempre richieste, ipotesi delle parti e accertamenti giudiziari.",
+      "source": {
+        "type": "clips",
+        "topic": "La richiesta di revisione della condanna di Alberto Stasi per l'omicidio di Chiara Poggi: le due istanze a Brescia, gli elementi citati dalla procura generale, l'impronta 33 e cosa resta da verificare.",
+        "source_text": "Brief fattuale aggiornato al 14 dicembre 2026. Fatti: richiesta di revisione della condanna di Stasi depositata il 30 novembre 2026 dalla procuratrice generale di Milano Francesca Nanni e dalla difesa, davanti alla Corte d'Appello di Brescia; elementi citati: RIS di Parma, impronta 33, tessuti delle ferite e stomaco, tappetini dell'auto; l'11 dicembre la difesa di Stasi ha collegato l'impronta 33 all'autore del delitto; Sempio dice di poter aver appoggiato la mano sulla parete scendendo in cantina con Marco Poggi; processo a Sempio con udienza preliminare il 25 febbraio 2027; nuova indagine sull'archiviazione del 2017 con sei indagati; ipotesi di pagamenti tra 45 e 50 mila euro. Le clip riportano dichiarazioni dei parlanti, non prove. I procedimenti sono distinti e vale la presunzione di innocenza.",
+        "clip_ids": [
+          "yt_p6Cd-FIr9A0_118_131_v1",
+          "yt_vIDUVoKggjU_2_16_v1",
+          "yt_rBpcMB5jTD8_79_90_v1",
+          "yt_MtbBKKKxu6E_44_58_v1",
+          "yt_CVrde2Qtoow_91_106_v1",
+          "yt_YJ6NTtHPEt8_441_454_v1",
+          "yt_xxpJfbMG7Oo_1370_1433_v1",
+          "yt_Bu3wqhZPR48_9_24_v1",
+          "yt_sf5ZrrVqY3Q_1230_1312_v1",
+          "yt_Bu3wqhZPR48_2430_2444_v1",
+          "yt_Bu3wqhZPR48_1200_1240_v1",
+          "yt_Koa43BvVe2w_0_16_v1",
+          "yt_HqshVryJ6lg_416_461_v1",
+          "yt_MtbBKKKxu6E_350_388_v1",
+          "yt_sf5ZrrVqY3Q_1773_1787_v1",
+          "yt_xxpJfbMG7Oo_455_541_v1",
+          "yt_MtbBKKKxu6E_398_436_v1",
+          "yt_Koa43BvVe2w_40_57_v1",
+          "yt_zldJjKZqbZE_876_946_v1",
+          "yt_Koa43BvVe2w_171_188_v1",
+          "yt_HqshVryJ6lg_337_392_v1",
+          "yt_xxpJfbMG7Oo_247_262_v1",
+          "yt_nnF8Z2o27u8_40_97_v1",
+          "yt_vIDUVoKggjU_18_31_v1",
+          "yt_xxpJfbMG7Oo_1017_1031_v1",
+          "yt_Koa43BvVe2w_40_95_v1",
+          "yt_Koa43BvVe2w_1128_1217_v1",
+          "yt_sf5ZrrVqY3Q_623_638_v1",
+          "yt_nnF8Z2o27u8_149_221_v1",
+          "yt_nnF8Z2o27u8_1137_1155_v1",
+          "yt_zldJjKZqbZE_169_238_v1",
+          "yt_Bu3wqhZPR48_1742_1753_v1",
+          "yt_xxpJfbMG7Oo_174_232_v1",
+          "yt_Bu3wqhZPR48_2430_2482_v1",
+          "yt_nnF8Z2o27u8_237_303_v1",
+          "yt_vR20fwDsaQc_102_139_v1",
+          "yt_Bu3wqhZPR48_1960_2054_v1",
+          "yt_Koa43BvVe2w_319_408_v1",
+          "yt_CVrde2Qtoow_100_137_v1",
+          "yt_Bu3wqhZPR48_1764_1844_v1",
+          "yt_nnF8Z2o27u8_382_429_v1",
+          "yt_Jggdmg5NFgc_48_60_v1",
+          "yt_Bu3wqhZPR48_1708_1764_v1",
+          "yt_zldJjKZqbZE_530_599_v1",
+          "yt_vR20fwDsaQc_70_108_v1",
+          "yt_Koa43BvVe2w_1684_1757_v1",
+          "yt_Bu3wqhZPR48_536_581_v1",
+          "yt_Bu3wqhZPR48_1398_1464_v1",
+          "yt_HqshVryJ6lg_589_632_v1",
+          "yt_o7RqneY0p7Y_3374_3410_v1",
+          "yt_jdr5-Qx479g_592_654_v1"
+        ],
+        "num_clips": 25,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2032,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1932,
+        "max_total_words": 2182,
+        "min_duration_ms": 2100000,
+        "max_duration_ms": 3300000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "clip-28",
+            "kind": "clip",
+            "topic": "A Garlasco la corona cade: indagine false dichiarazioni",
+            "source_text": "A Garlasco la corona cade: indagine false dichiarazioni",
+            "clip_ids": [
+              "yt_p6Cd-FIr9A0_118_131_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-29",
+            "kind": "clip",
+            "topic": "Garofano in procura: estraneo alle accuse, chiede interrogatorio",
+            "source_text": "Garofano in procura: estraneo alle accuse, chiede interrogatorio",
+            "clip_ids": [
+              "yt_vIDUVoKggjU_2_16_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-30",
+            "kind": "clip",
+            "topic": "Marino e Mattei lavorano, firma la relazione Garofano",
+            "source_text": "Marino e Mattei lavorano, firma la relazione Garofano",
+            "clip_ids": [
+              "yt_rBpcMB5jTD8_79_90_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-31",
+            "kind": "clip",
+            "topic": "Errori ingigantiti, strumentalizzati, non corrispondono al vero",
+            "source_text": "Errori ingigantiti, strumentalizzati, non corrispondono al vero",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_44_58_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-32",
+            "kind": "clip",
+            "topic": "Garofano ha consegnato, non gli ha consegnato",
+            "source_text": "Garofano ha consegnato, non gli ha consegnato",
+            "clip_ids": [
+              "yt_CVrde2Qtoow_91_106_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Le posizioni sull'inchiesta archiviazione 2017",
+            "source_text": "La revisione chiesta a Brescia e il procedimento a Pavia sono due percorsi distinti. In questo estratto ascoltiamo una lettura del loro rapporto, senza anticipare ciò che decideranno i giudici.",
+            "target_words": 30,
+            "clip_ids": [
+              "yt_YJ6NTtHPEt8_441_454_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "Le posizioni sull'inchiesta archiviazione 2017",
+            "source_text": "Le posizioni sull'inchiesta archiviazione 2017",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1370_1433_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 63000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "Le ipotesi alternative e i limiti delle ricostruzioni",
+            "source_text": "Le ipotesi alternative devono restare attribuite a chi le sostiene. Il commento che segue è una posizione nel dibattito, non modifica la sentenza definitiva né sostituisce gli atti.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_9_24_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "Le ipotesi alternative e i limiti delle ricostruzioni",
+            "source_text": "Le ipotesi alternative e i limiti delle ricostruzioni",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1230_1312_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 82000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "La difesa della presunzione di innocenza",
+            "source_text": "La presunzione di innocenza vale per tutte le persone indagate o imputate. Questo intervento affronta il tema senza confondere le nuove indagini con la condanna definitiva di Stasi.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_2430_2444_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "La difesa della presunzione di innocenza",
+            "source_text": "La difesa della presunzione di innocenza",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1200_1240_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "La valutazione degli indizi e l'impronta 33",
+            "source_text": "L'impronta 33 è una traccia palmare sul muro delle scale verso la cantina. Per valutarla servono contesto, metodo e confronto tra le consulenze, non un singolo titolo televisivo.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_0_16_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "La valutazione degli indizi e l'impronta 33",
+            "source_text": "La valutazione degli indizi e l'impronta 33",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_416_461_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-clip-19",
+            "kind": "narration",
+            "topic": "La traccia 33 e le analisi in contraddittorio",
+            "source_text": "La discussione torna sulla traccia 33 e sulle analisi svolte in contraddittorio. Il passaggio riassume posizioni tecniche, non un esito definitivo.",
+            "target_words": 21,
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_350_388_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-19",
+            "kind": "clip",
+            "topic": "La traccia 33 e le analisi in contraddittorio",
+            "source_text": "La traccia 33 e le analisi in contraddittorio",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_350_388_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "La difesa sull'impronta 33 nelle scale della cantina",
+            "source_text": "La difesa di Stasi attribuisce all'impronta 33 un valore per la revisione; la Procura di Pavia l'ha collegata a Sempio. Qui ascoltiamo due elementi del contraddittorio tecnico.",
+            "target_words": 27,
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1773_1787_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "La difesa sull'impronta 33 nelle scale della cantina",
+            "source_text": "La difesa sull'impronta 33 nelle scale della cantina",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_455_541_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 86000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-clip-20",
+            "kind": "narration",
+            "topic": "L’intonaco e la presenza dei consulenti",
+            "source_text": "Qui si parla dell’intonaco e della presenza dei consulenti della difesa durante le operazioni. La procedura aiuta a valutare l’analisi.",
+            "target_words": 20,
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_398_436_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-20",
+            "kind": "clip",
+            "topic": "L’analisi dell’intonaco e la partecipazione della difesa",
+            "source_text": "L’analisi dell’intonaco e la partecipazione della difesa",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_398_436_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "La riapertura del 2025 e l'impronta palmare 33",
+            "source_text": "La riapertura del caso ha riportato l'impronta 33 al centro del dibattito. L'attribuzione riferita in questa clip è una tesi investigativa, ancora distinta da un accertamento definitivo.",
+            "target_words": 27,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_40_57_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "La riapertura del 2025 e l'impronta palmare 33",
+            "source_text": "La riapertura del 2025 e l'impronta palmare 33",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_876_946_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 70000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Il riepilogo dei cinque indizi della Procura di Pavia",
+            "source_text": "La Procura di Pavia ha presentato cinque elementi a sostegno dell'accusa contro Sempio. Il servizio li riepiloga; sarà il giudice a valutarli nel procedimento fissato per il 2027.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_171_188_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "Il riepilogo dei cinque indizi della Procura di Pavia",
+            "source_text": "Il riepilogo dei cinque indizi della Procura di Pavia",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_337_392_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "L'alibi informatico di Stasi e l'errore sul PC",
+            "source_text": "Il lavoro sul computer e gli esiti degli esami del 2007 sono questioni diverse, anche se entrambe sono richiamate nel dibattito. Ascoltiamo le ricostruzioni mantenendole separate.",
+            "target_words": 26,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_247_262_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "L'alibi informatico di Stasi e l'errore sul PC",
+            "source_text": "L'alibi informatico di Stasi e l'errore sul PC",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_40_97_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-clip-23",
+            "kind": "narration",
+            "topic": "Gli esami del 2007",
+            "source_text": "Questo passaggio colloca gli esami del 2007 nella ricostruzione giornalistica, senza confonderli con gli accertamenti successivi.",
+            "target_words": 16,
+            "clip_ids": [
+              "yt_vIDUVoKggjU_18_31_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-23",
+            "kind": "clip",
+            "topic": "Gli esami del 2007 nella ricostruzione giornalistica",
+            "source_text": "Gli esami del 2007 nella ricostruzione giornalistica",
+            "clip_ids": [
+              "yt_vIDUVoKggjU_18_31_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Il foglio di lavoro del RIS sul DNA sui pedali",
+            "source_text": "Le carte del RIS e i risultati sui pedali sono al centro di contestazioni e richieste di verifica. Un documento di lavoro non identifica da solo una persona né decide una responsabilità.",
+            "target_words": 32,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1017_1031_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "Il foglio di lavoro del RIS sul DNA sui pedali",
+            "source_text": "Il foglio di lavoro del RIS sul DNA sui pedali",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_40_95_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-clip-21",
+            "kind": "narration",
+            "topic": "La relazione del RIS e il pubblico ministero",
+            "source_text": "L’estratto ricostruisce il ruolo della relazione del RIS nei rapporti con il pubblico ministero. Il contenuto va letto insieme al fascicolo.",
+            "target_words": 21,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1128_1217_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-21",
+            "kind": "clip",
+            "topic": "La relazione del RIS e il ruolo verso il pubblico ministero",
+            "source_text": "La relazione del RIS e il ruolo verso il pubblico ministero",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1128_1217_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 89000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "La perizia informatica sul lavoro della tesi",
+            "source_text": "La perizia informatica riguarda il lavoro sulla tesi di Stasi. È un capitolo distinto dalle analisi biologiche e va letto entro ciò che le sentenze hanno effettivamente valutato.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_623_638_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "La perizia informatica sul lavoro della tesi",
+            "source_text": "La perizia informatica sul lavoro della tesi",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_149_221_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 72000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "La disattivazione dell'allarme nella casa dei Poggi",
+            "source_text": "La disattivazione dell'allarme è stata discussa nel processo e nelle ricostruzioni successive. Questo estratto offre una lettura del tema, senza aggiungere un nuovo provvedimento giudiziario.",
+            "target_words": 25,
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_1137_1155_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "La disattivazione dell'allarme nella casa dei Poggi",
+            "source_text": "La disattivazione dell'allarme nella casa dei Poggi",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_169_238_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 69000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "La condanna definitiva di Alberto Stasi",
+            "source_text": "La condanna a carico di Stasi è definitiva dal 2015 e resta efficace. Una richiesta di revisione non la annulla: prima la Corte d'Appello deve valutarne l'ammissibilità.",
+            "target_words": 27,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1742_1753_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "La condanna definitiva di Alberto Stasi",
+            "source_text": "La condanna definitiva di Alberto Stasi",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_174_232_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "La testimonianza Bermani e la bicicletta da donna",
+            "source_text": "La testimonianza sulla bicicletta è uno dei passaggi discussi nel caso. Ascoltiamo l'estratto senza trasformarlo in una conclusione autonoma sul quadro probatorio.",
+            "target_words": 22,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_2430_2482_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "La testimonianza Bermani e la bicicletta da donna",
+            "source_text": "La testimonianza Bermani e la bicicletta da donna",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_237_303_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 66000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-clip-26",
+            "kind": "narration",
+            "topic": "I consulenti della difesa alle operazioni",
+            "source_text": "Il passaggio affronta la presenza dei consulenti della difesa durante le operazioni tecniche, un elemento della procedura.",
+            "target_words": 17,
+            "clip_ids": [
+              "yt_vR20fwDsaQc_102_139_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-26",
+            "kind": "clip",
+            "topic": "La presenza dei consulenti della difesa nelle operazioni",
+            "source_text": "La presenza dei consulenti della difesa nelle operazioni",
+            "clip_ids": [
+              "yt_vR20fwDsaQc_102_139_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Il faldone del RIS e la pressione mediatica",
+            "source_text": "Nel fascicolo del RIS è stato descritto anche un ritaglio di giornale. La sua presenza è un dato da verificare; da sola non prova pressioni o alterazioni delle analisi.",
+            "target_words": 29,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1960_2054_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "Il faldone del RIS e la pressione mediatica",
+            "source_text": "Il faldone del RIS e la pressione mediatica",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 89000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-clip-22",
+            "kind": "narration",
+            "topic": "Le date della relazione e dell’intercettazione",
+            "source_text": "Il servizio accosta le date della relazione e dell’intercettazione. La cronologia va confrontata con gli atti disponibili.",
+            "target_words": 17,
+            "clip_ids": [
+              "yt_CVrde2Qtoow_100_137_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-22",
+            "kind": "clip",
+            "topic": "La data di consegna della relazione e quella dell’intercettazione",
+            "source_text": "La data di consegna della relazione e quella dell’intercettazione",
+            "clip_ids": [
+              "yt_CVrde2Qtoow_100_137_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Il silenzio in aula e i frammenti processuali",
+            "source_text": "Un frammento di dichiarazione in aula va letto nel suo contesto e insieme agli atti completi. La clip documenta il dibattito, non una nuova decisione dei giudici.",
+            "target_words": 27,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1764_1844_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "Il silenzio in aula e i frammenti processuali",
+            "source_text": "Il silenzio in aula e i frammenti processuali",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_382_429_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 47000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-clip-24",
+            "kind": "narration",
+            "topic": "La relazione del RIS nel processo d’appello",
+            "source_text": "La relazione del RIS viene richiamata nel processo d’appello. Ascoltiamo il passaggio esaminato in quella sede.",
+            "target_words": 16,
+            "clip_ids": [
+              "yt_Jggdmg5NFgc_48_60_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-24",
+            "kind": "clip",
+            "topic": "La relazione del RIS esaminata nel processo d’appello",
+            "source_text": "La relazione del RIS esaminata nel processo d’appello",
+            "clip_ids": [
+              "yt_Jggdmg5NFgc_48_60_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "La perizia sulle scarpe pulite e il test 3D",
+            "source_text": "I test tridimensionali e le valutazioni sulle scarpe dipendono da metodo, parametri e contraddittorio. Ecco perché il dato tecnico va confrontato con le relazioni, non isolato.",
+            "target_words": 26,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1708_1764_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "La perizia sulle scarpe pulite e il test 3D",
+            "source_text": "La perizia sulle scarpe pulite e il test 3D",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_530_599_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 69000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-clip-25",
+            "kind": "narration",
+            "topic": "Il trattamento della traccia sulla porta",
+            "source_text": "Qui si descrive il trattamento di una traccia sulla porta. Metodo e contesto determinano quali conclusioni siano sostenibili.",
+            "target_words": 18,
+            "clip_ids": [
+              "yt_vR20fwDsaQc_70_108_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-25",
+            "kind": "clip",
+            "topic": "Il trattamento della traccia sulla porta",
+            "source_text": "Il trattamento della traccia sulla porta",
+            "clip_ids": [
+              "yt_vR20fwDsaQc_70_108_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "La critica al rito abbreviato",
+            "source_text": "La critica al rito abbreviato è un'opinione sul percorso processuale. Non cambia il giudicato né anticipa il risultato della revisione chiesta a Brescia.",
+            "target_words": 23,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1684_1757_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "La critica al rito abbreviato",
+            "source_text": "La critica al rito abbreviato",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_536_581_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "I pedinamenti social e la pressione sugli indagati",
+            "source_text": "La pressione sui social può trasformare l'attenzione pubblica in sorveglianza delle persone coinvolte. Questo passaggio chiude il corpo del video e apre il bilancio finale.",
+            "target_words": 25,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1398_1464_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "I pedinamenti social e la pressione sugli indagati",
+            "source_text": "I pedinamenti social e la pressione sugli indagati",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_589_632_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 43000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-clip-27",
+            "kind": "narration",
+            "topic": "La posizione di Garofano sulle prime indagini",
+            "source_text": "Garofano espone la propria posizione sulle prime indagini. La clip documenta la sua valutazione personale.",
+            "target_words": 15,
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_3374_3410_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-27",
+            "kind": "clip",
+            "topic": "La posizione pubblica di Garofano sulle prime indagini",
+            "source_text": "La posizione pubblica di Garofano sulle prime indagini",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_3374_3410_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo completo finale Ep.01: atti verificati, ipotesi e decisioni attese",
+            "source_text": "Siamo all’epilogo. Abbiamo seguito il metodo di lavoro del RIS, le carte del 2007 e alcuni passaggi che oggi tornano al centro del caso. Chiudiamo mettendo in fila ciò che è documentato, ciò che viene sostenuto dalle parti e ciò che ancora deve essere deciso da un giudice.\n\nIl punto di partenza resta il delitto di Chiara Poggi, avvenuto a Garlasco il 13 agosto 2007. Alberto Stasi è stato condannato in via definitiva a sedici anni dalla Cassazione il 12 dicembre 2015. Quella sentenza è tuttora efficace. Le richieste di revisione depositate anni dopo non la cancellano automaticamente e non equivalgono a un’assoluzione.\n\nIl 30 novembre 2026 la procuratrice generale di Milano Francesca Nanni ha depositato una propria richiesta di revisione, prospettando possibili nuovi elementi e l’ipotesi di un errore giudiziario. Nella stessa giornata anche i difensori di Stasi hanno presentato un’istanza. Le due domande sono distinte, benché chiedano entrambe di riconsiderare la condanna. Al 15 dicembre la Corte d’Appello di Brescia non ha ancora comunicato una decisione sull’ammissibilità e non risulta fissata un’udienza.\n\nLa prima questione per la Corte sarà processuale: verificare se le richieste superino la soglia di ammissibilità prevista per la revisione. Solo dopo un eventuale esito positivo si aprirebbe il giudizio sul merito. Ammettere una domanda non significa riconoscere che la condanna sia sbagliata; respingerla lascerebbe invece fermo il giudicato del 2015. È una distinzione semplice, ma essenziale quando si seguono titoli e anticipazioni.\n\nPer questa puntata il tema centrale è la documentazione tecnico-scientifica del 2007. La richiesta della Procura generale cita carte acquisite presso il RIS di Parma e ulteriori approfondimenti sui reperti. Nel dibattito si è parlato anche di appunti di lavoro collegati agli esami sui pedali della bicicletta di Stasi. La domanda concreta non si risolve nel dire che un documento esiste o che non compare in una relazione conclusiva: occorre ricostruire da quale reperto provenga, a quale analisi si riferisca, chi lo abbia redatto, in quale fase sia stato conservato e a chi sia stato trasmesso.\n\nUn risultato descritto come profilo umano e maschile, se richiamato in una nota o in un appunto, non identifica da solo una persona. Per arrivare a una conclusione occorre sapere che tipo di materiale è stato analizzato, se il segnale è riproducibile, quali controlli sono stati eseguiti, come sono stati trattati i campioni e quale interpretazione è compatibile con i dati grezzi. Sono passaggi diversi. Un risultato negativo per un test, un profilo biologico e l’attribuzione nominativa non sono sinonimi e non devono essere fusi nel racconto.\n\nQuesto è il motivo per cui contano i verbali, i tracciati strumentali e la catena di custodia. Per ogni reperto bisogna poter seguire una sequenza verificabile: prelievo, etichettatura, conservazione, analisi, controlli, relazione e comunicazione all’autorità giudiziaria. Se emerge uno scarto tra un foglio di lavoro e una relazione successiva, il compito dell’accertamento è stabilire che cosa rappresenti quello scarto e quale peso abbia. Il solo ritrovamento di una pagina non prova una condotta dolosa; allo stesso modo, l’assenza di una pagina da un fascicolo non basta da sola a dimostrare che un dato non sia mai stato conosciuto o trasmesso.\n\nNei filmati abbiamo ascoltato persone che discutono proprio questi passaggi. Luciano Garofano, ex comandante del RIS di Parma, ha sostenuto pubblicamente che alcune critiche al lavoro svolto allora sarebbero infondate e ha fornito la propria ricostruzione delle analisi. Altri interlocutori descrivono in modo diverso i doveri del reparto, il rapporto con il pubblico ministero e la documentazione degli esami. Sono dichiarazioni da attribuire a chi le pronuncia. La loro contrapposizione non è, da sola, una decisione tecnica o giudiziaria.\n\nIl coinvolgimento attuale di Garofano va raccontato con la stessa cautela. L’ANSA ha riferito che l’ex generale è indagato a Pavia per false dichiarazioni rese ai magistrati su circostanze legate agli esami del 2007. Il 9 dicembre si è presentato spontaneamente in Procura e, attraverso i suoi legali, si è detto estraneo alle contestazioni e disponibile a essere interrogato. L’interrogatorio, secondo quanto riportato, non era ancora stato fissato. L’iscrizione nel registro degli indagati non equivale a una colpevolezza; la sua versione difensiva non equivale a un proscioglimento. Saranno gli atti e le decisioni successive a chiarire il quadro.\n\nLa richiesta di revisione richiama anche elementi diversi dalle carte del RIS: la perizia sull’impronta palmare numero 33, i nuovi rilievi sui tessuti delle ferite e nello stomaco di Chiara Poggi e gli esami sui tappetini dell’auto di Stasi. Ogni capitolo ha una propria domanda tecnica e deve essere valutato insieme al resto del materiale, non isolato come una prova risolutiva. Per esempio, la presenza di un’impronta in un punto della casa non ne stabilisce da sola la data; la valutazione dipende dalla natura della traccia, dalla sua posizione, dalle modalità di rilevamento e dagli elementi che possono collegarla a un momento o a una persona.\n\nSull’impronta 33 le posizioni sono esplicite e divergenti. La Procura di Pavia l’ha associata ad Andrea Sempio. L’11 dicembre la difesa di Stasi ha sostenuto che i nuovi accertamenti la ricondurrebbero all’autore del delitto secondo la propria tesi e che non apparterrebbe a Stasi. Sempio ha dichiarato che potrebbe aver appoggiato la mano sul muro quando scendeva in cantina con Marco Poggi; gli atti richiamati dai media riferiscono inoltre che nel 2007 la traccia non fu giudicata insanguinata e che sul muro erano presenti altre impronte. Nessuno di questi punti va trasformato in una certezza ulteriore rispetto a ciò che la fonte effettivamente sostiene.\n\nÈ inoltre necessario tenere separati i procedimenti. A Pavia la Procura ha chiesto il rinvio a giudizio di Andrea Sempio, accusandolo dell’omicidio. L’udienza preliminare è fissata al 25 febbraio 2027. Il giudice dovrà valutare l’accusa e le richieste delle parti; al momento non c’è una condanna di Sempio per il delitto.\n\nUn altro fascicolo riguarda l’archiviazione del 2017. La Procura di Pavia ha iscritto sei persone nel registro degli indagati: Andrea Sempio, suo padre Giuseppe, l’ex luogotenente dei carabinieri Silvio Sapone e gli ex avvocati Federico Soldani, Simone Grassi e Massimo Lovati. Le ipotesi menzionate sono induzione indebita e false dichiarazioni; le ricostruzioni sugli eventuali pagamenti sono ipotesi investigative e devono essere attribuite all’accusa. Tutti gli indagati conservano la presunzione di innocenza.\n\nInfine, i prossimi passaggi vanno seguiti ciascuno nella propria sede. La Corte d’Appello di Brescia dovrà esaminare le richieste di revisione di Stasi e pronunciarsi sull’ammissibilità; l’udienza preliminare di Andrea Sempio è fissata a Pavia per il 25 febbraio 2027; il fascicolo relativo all’archiviazione del 2017 procede separatamente; e le verifiche sulle dichiarazioni e sul lavoro del RIS richiedono i rispettivi atti. Un aggiornamento in uno di questi procedimenti non anticipa automaticamente l’esito degli altri. Fino a quando gli organi competenti non decideranno, la ricostruzione corretta rimane quella che attribuisce ogni tesi alla sua fonte, segnala ciò che è ancora da verificare e non presenta un’ipotesi come un fatto accertato.",
+            "target_words": 1140,
+            "stock_folder_id": "1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw"
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "+10%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-ep01-metodo-garofano-ris-v10-20261215",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 4
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw",
+            "folder_link": "https://drive.google.com/drive/folders/1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "pierone",
+    "reference": "job_1797277822284139887_cebad6e2",
+    "reason": "Rifacimento Ep.01 corretto: 5 clip intro, 27 coppie descrizione+clip integrale con chromatic_aberration/scala 75%/sottotitoli in cache, epilogo 10-15 min su pool stock 132 video."
+  }
+}

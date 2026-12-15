@@ -119,6 +119,7 @@ func wireScriptFlow(ctx context.Context, cfg *config.Config, log *zap.Logger, ro
 		voiceGenerator := vowiring.NewScriptVoiceoverGenerator(root.Domains.VoiceoverProcessItem, voPath, log)
 		voiceMap := make(map[string]string)
 		pitchMap := make(map[string]string)
+		rateMap := make(map[string]string)
 		if registry, registryErr := BuildLanguageRegistry(ActiveMultilingualConfig(cfg)); registryErr == nil {
 			for _, spec := range registry.EnabledLanguages() {
 				if spec.EdgeTTSVoice != "" {
@@ -127,10 +128,14 @@ func wireScriptFlow(ctx context.Context, cfg *config.Config, log *zap.Logger, ro
 				if spec.EdgeTTSPitch != "" {
 					pitchMap[spec.Code] = spec.EdgeTTSPitch
 				}
+				if spec.EdgeTTSRate != "" {
+					rateMap[spec.Code] = spec.EdgeTTSRate
+				}
 			}
 		}
 		voiceGenerator.ConfigureVoices(voiceMap)
 		voiceGenerator.ConfigurePitches(pitchMap)
+		voiceGenerator.ConfigureRates(rateMap)
 		root.AI.ScriptVoiceoverGenerator = voiceGenerator
 		log.Info("wireScriptFlow: ScriptVoiceoverGenerator wired", zap.String("output_dir", voPath))
 	} else {

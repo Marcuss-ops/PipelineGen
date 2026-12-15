@@ -74,7 +74,11 @@ type VoiceoverSceneInput struct {
 	Voice      string
 	// Pitch is the optional Edge pitch offset for Voice ("-12Hz"); empty
 	// means the voice's natural pitch.
-	Pitch       string
+	Pitch string
+	// Rate is the optional Edge speaking rate for Voice in canonical
+	// signed-percent form ("+10%"); empty keeps the provider default and
+	// its pre-existing cache key.
+	Rate        string
 	Filename    string
 	Destination *voiceoversvc.DestinationRequest
 
@@ -288,6 +292,7 @@ func RunVoiceoverSceneFanout(ctx context.Context, executor voiceoversvc.Voiceove
 			Language:    voiceoversvc.Language(language),
 			Voice:       item.Voice,
 			TTSPitch:    item.Pitch,
+			TTSRate:     item.Rate,
 			Filename:    item.Filename,
 			TextHash:    textHash,
 			Destination: item.Destination, // nil-safe at the use case boundary

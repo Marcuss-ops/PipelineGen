@@ -10,7 +10,7 @@ import (
 
 func TestMultilingualVoiceDefaultsAreExplicitAndMale(t *testing.T) {
 	want := map[string]string{
-		"it":    "it-IT-GiuseppeMultilingualNeural",
+		"it":    "en-US-BrianMultilingualNeural",
 		"en":    "en-US-ChristopherNeural",
 		"pl":    "pl-PL-MarekNeural",
 		"ru":    "ru-RU-DmitryNeural",
@@ -48,9 +48,12 @@ func TestMultilingualVoiceDefaultsAreExplicitAndMale(t *testing.T) {
 					t.Errorf("unexpected language %q", spec.Code)
 					continue
 				}
-				// The two production configs intentionally use the Canadian
-				// male English voice; the examples keep the US male default.
-				// Both remain explicit pins, not a relaxed assertion.
+				// Italian narration uses the approved Brian profile
+				// (operator listen test, 2026-12-15): pitch -8Hz and a 1.1x
+				// default rate must be explicit in every shipped config.
+				// Returning to Giuseppe means "-12Hz" and no edge_tts_rate.
+				wantPitch := "-8Hz"
+				wantRate := "1.1x"
 				if spec.Code == "en" && (rel == "config.yaml" || rel == "config/multilingual.yaml") {
 					voice = "en-CA-LiamNeural"
 				}
@@ -60,11 +63,11 @@ func TestMultilingualVoiceDefaultsAreExplicitAndMale(t *testing.T) {
 				if spec.EdgeTTSVoice != voice {
 					t.Errorf("%s: voice=%q want=%q", spec.Code, spec.EdgeTTSVoice, voice)
 				}
-				// Italian narration uses the approved "Giuseppe basso" tone,
-				// so the offset must be explicit in every shipped config instead
-				// of relying on a code default.
-				if spec.Code == "it" && spec.EdgeTTSPitch != "-12Hz" {
-					t.Errorf("it: edge_tts_pitch=%q want=-12Hz", spec.EdgeTTSPitch)
+				if spec.Code == "it" && spec.EdgeTTSPitch != wantPitch {
+					t.Errorf("it: edge_tts_pitch=%q want=%s", spec.EdgeTTSPitch, wantPitch)
+				}
+				if spec.Code == "it" && spec.EdgeTTSRate != wantRate {
+					t.Errorf("it: edge_tts_rate=%q want=%s", spec.EdgeTTSRate, wantRate)
 				}
 			}
 		})

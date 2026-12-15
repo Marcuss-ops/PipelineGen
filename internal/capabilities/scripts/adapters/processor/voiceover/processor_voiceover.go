@@ -37,6 +37,7 @@ type VoiceoverProcessor struct {
 	log             *zap.Logger
 	voices          map[string]string
 	pitches         map[string]string
+	rates           map[string]string
 	translator      ports.ScriptTranslator
 	defaultLanguage string
 }
@@ -78,6 +79,20 @@ func (p *VoiceoverProcessor) ConfigurePitches(pitches map[string]string) {
 	for language, pitch := range pitches {
 		if strings.TrimSpace(language) != "" && strings.TrimSpace(pitch) != "" {
 			p.pitches[strings.TrimSpace(language)] = strings.TrimSpace(pitch)
+		}
+	}
+}
+
+// ConfigureRates wires the per-language default Edge speaking rates paired
+// with the voice map. Empty means the canonical natural-speed default.
+func (p *VoiceoverProcessor) ConfigureRates(rates map[string]string) {
+	if p == nil {
+		return
+	}
+	p.rates = make(map[string]string, len(rates))
+	for language, rate := range rates {
+		if strings.TrimSpace(language) != "" && strings.TrimSpace(rate) != "" {
+			p.rates[strings.TrimSpace(language)] = strings.TrimSpace(rate)
 		}
 	}
 }
@@ -352,12 +367,22 @@ func (p *VoiceoverProcessor) buildVoiceoverSceneInput(
 	if pitchErr != nil {
 		return VoiceoverSceneInput{}, fmt.Errorf("voiceover processor: invalid TTS pitch %q for language %s: %w", p.pitches[language], language, pitchErr)
 	}
+	ttsRate, _, rateErr := kernelaudio.NormalizeTTSRate(p.rates[language])
+	if rateErr != nil {
+		return VoiceoverSceneInput{}, fmt.Errorf("voiceover processor: invalid TTS rate %q for language %s: %w", p.rates[language], language, rateErr)
+	}
+	if strings.TrimSpace(p.rates[language]) == "" {
+		// No configured rate: keep the empty (provider-default) rate so the
+		// cache key stays byte-identical to the pre-rate-config behaviour.
+		ttsRate = ""
+	}
 
 	return VoiceoverSceneInput{
 		SceneIndex:     index,
 		Text:           sceneText,
 		Voice:          p.voices[language],
 		Pitch:          ttsPitch,
+		Rate:           ttsRate,
 		Filename:       filename,
 		Destination:    dest,
 		Moments:        momentQueriesFromAnnotations(scene.Annotations),

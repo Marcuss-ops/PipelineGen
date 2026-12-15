@@ -31,6 +31,10 @@ var matrix = []Voice{
 	{ID: "it-IT-GiuseppeNeural", Provider: "edge", Languages: []string{"it"}, Certified: true},
 	{ID: "it-IT-DiegoNeural", Provider: "edge", Languages: []string{"it"}, Certified: true},
 	{ID: "it-IT-GiuseppeMultilingualNeural", Provider: "edge", Languages: []string{"it"}, Certified: true},
+	// Brian Multilingual is a certified Italian narrator choice (operator
+	// listen test, 2026-12-15): the multilingual voice speaks Italian with
+	// pitch -8Hz and rate 1.1x in the shipped config.
+	{ID: "en-US-BrianMultilingualNeural", Provider: "edge", Languages: []string{"it", "en"}, Certified: true},
 	{ID: "en-US-ChristopherNeural", Provider: "edge", Languages: []string{"en"}, Certified: true},
 	{ID: "en-CA-LiamNeural", Provider: "edge", Languages: []string{"en"}, Certified: true},
 	{ID: "pl-PL-MarekNeural", Provider: "edge", Languages: []string{"pl"}, Certified: true},

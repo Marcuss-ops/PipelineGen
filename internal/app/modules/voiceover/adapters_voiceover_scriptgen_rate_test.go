@@ -178,6 +178,36 @@ func TestScriptVoiceoverGeneratorRejectsInvalidRateBeforeTTS(t *testing.T) {
 	}
 }
 
+func TestConfiguredRate_appliesWhenPayloadEmpty_andPayloadWins(t *testing.T) {
+	t.Parallel()
+	cases := []struct {
+		payload string
+		want    string
+	}{
+		{"", "+10%"},
+		{"1.2x", "+20%"},
+	}
+	for _, tc := range cases {
+		exec := &capturingVoiceoverExecutor{}
+		g := NewScriptVoiceoverGenerator(exec, t.TempDir(), zap.NewNop())
+		g.ConfigureVoices(map[string]string{"it": "en-US-BrianMultilingualNeural"})
+		g.ConfigurePitches(map[string]string{"it": "-8Hz"})
+		g.ConfigureRates(map[string]string{"it": "1.1x"})
+		if _, err := g.Generate(context.Background(), scriptgen.VoiceoverInput{
+			SceneID: "scene-0", Language: "it", Text: "ciao mondo",
+			Project: "project", TTSRate: tc.payload,
+		}); err != nil {
+			t.Fatalf("Generate(payload=%q): %v", tc.payload, err)
+		}
+		if exec.cmd.TTSRate != tc.want {
+			t.Fatalf("payload=%q cmd.TTSRate=%q want=%q", tc.payload, exec.cmd.TTSRate, tc.want)
+		}
+		if exec.cmd.Voice != "en-US-BrianMultilingualNeural" || exec.cmd.TTSPitch != "-8Hz" {
+			t.Fatalf("profile voice=%q pitch=%q", exec.cmd.Voice, exec.cmd.TTSPitch)
+		}
+	}
+}
+
 func TestNormalizedRateSharesCacheFingerprint(t *testing.T) {
 	t.Parallel()
 

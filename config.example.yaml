@@ -155,11 +155,13 @@ media:
     # source_priority: "captions_first" (default) or "whisper_first"
     # (local Whisper leads, YouTube captions fall back).
     languages:
-      # Italian narration voice picked 2026-12-07 from the 32 multilingual
-      # tone samples in RenderingGen/Upload/multilingual_voice_tones_20261207_1080p.
-      # Giuseppe is natively it-IT, so Italian no longer pays the cross-locale
-      # language gate; -12Hz reproduces the approved "basso" take (~137 Hz vs
-      # ~148 Hz natural F0).
+      # Italian narration voice (operator listen test, 2026-12-15): Brian
+      # Multilingual speaks Italian with a lower pitch (-8Hz) at 1.1x speed.
+      # To go back to the previous Italian voice, swap the three lines below
+      # to the Giuseppe profile:
+      #   edge_tts_voice: it-IT-GiuseppeMultilingualNeural
+      #   edge_tts_pitch: "-12Hz"
+      #   (remove edge_tts_rate: natural speed)
       # Alternatives, in the user's order of preference:
       #   en-AU-WilliamMultilingualNeural   +0Hz   William naturale
       #   en-AU-WilliamMultilingualNeural  -18Hz   William profondo (very deep)
@@ -168,8 +170,9 @@ media:
         enabled: true
         translate_clips: true
         generate_tts: true
-        edge_tts_voice: it-IT-GiuseppeMultilingualNeural
-        edge_tts_pitch: "-12Hz"
+        edge_tts_voice: en-US-BrianMultilingualNeural
+        edge_tts_pitch: "-8Hz"
+        edge_tts_rate: "1.1x"
       - code: en
         enabled: true
         translate_clips: true
