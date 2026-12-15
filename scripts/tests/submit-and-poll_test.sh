@@ -27,7 +27,10 @@ case "$url" in
   */ready)
     if [[ -f "$TEST_STATE/ready_fail" ]]; then exit 22; fi
     printf '{"status":"ready"}\n'; exit 0 ;;
-  */health) printf '{"build":{"git_commit":"%s"},"temp_dir":"%s"}\n' "$VELOX_EXPECTED_SERVER_COMMIT" "$VELOX_WORKER_ROOT"; exit 0 ;;
+  */health)
+    dirty=false
+    if [[ -f "$TEST_STATE/dirty_build" ]]; then dirty=true; fi
+    printf '{"build":{"git_commit":"%s"},"git_dirty":%s,"temp_dir":"%s"}\n' "$VELOX_EXPECTED_SERVER_COMMIT" "$dirty" "$VELOX_WORKER_ROOT"; exit 0 ;;
   */api/script/preflight)
     if [[ -f "$TEST_STATE/preflight_fail" ]]; then
       printf '{"ok":false,"items":1,"clips":0,"unverified":0,"errors":["STOCK_BINDING_UNBOUND: epilogo-finale index=22"]}422'
@@ -293,3 +296,16 @@ set -e
 grep -q 'already bound to a different payload' <<<"$out" || fail "key reuse not refused: $out"
 
 echo "submit-and-poll tests: PASS"
+
+# Ticket 13: a dirty server build is refused before any job is created.
+touch "$TMP/state/dirty_build"
+rm -f "$TMP/state/generate_called"
+set +e
+out="$(run_poll key-dirty 10 2>&1)"
+code=$?
+set -e
+rm -f "$TMP/state/dirty_build"
+[[ $code -eq 3 ]] || fail "dirty build preflight exit=$code, want 3; output=$out"
+grep -q 'git_dirty=true' <<<"$out" || fail "dirty build refusal not reported: $out"
+[[ ! -f "$TMP/state/generate_called" ]] || fail "dirty build still created a job"
+echo "OK: submit-and-poll tests passed"

@@ -115,6 +115,14 @@ preflight() {
   fi
   server_commit=$(printf '%s' "$health_json" | jq -r '.build.git_commit // empty')
   local_commit=$(git -C "$ROOT" rev-parse --short=12 HEAD)
+  # Ticket 13: a dirty build is never attributable to a release SHA. Fail before
+  # creating an attempt; --allow-server-revision cannot bypass this.
+  local server_dirty
+  server_dirty=$(printf '%s' "$health_json" | jq -r '(.git_dirty // .build.git_dirty // false) | tostring')
+  if [[ "$server_dirty" == "true" ]]; then
+    printf 'preflight: il server gira con git_dirty=true (revisione %s non attribuibile); esegui scripts/deploy/deploy-release.sh <sha> --drain prima del submit\n' "${server_commit:-missing}" >&2
+    return 3
+  fi
   # A required fix is a hard, non-bypassable gate: --allow-server-revision can
   # accept a release tree, but it must not accept a binary that predates a
   # commit the payload depends on (ticket belen-stefano-postmortem/10).
