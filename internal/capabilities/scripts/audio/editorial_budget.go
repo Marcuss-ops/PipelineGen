@@ -13,8 +13,8 @@ const (
 	EditorialMinClipAudioUS = int64(25 * 60 * 1_000_000)
 	EditorialMaxClipAudioUS = int64(32 * 60 * 1_000_000)
 	EditorialMinPlacements  = 25
-	EditorialMinEpilogueUS  = int64(10 * 60 * 1_000_000)
-	EditorialMaxEpilogueUS  = int64(15 * 60 * 1_000_000)
+	EditorialMinEpilogueUS  = int64(6 * 60 * 1_000_000)
+	EditorialMaxEpilogueUS  = int64(9 * 60 * 1_000_000)
 )
 
 // EditorialBudgetMetrics holds the measured numbers used by
@@ -78,7 +78,7 @@ func MeasureEditorialBudget(plan capabilityaudio.CompiledAudioPlan) EditorialBud
 // ValidateEditorialBudget rejects a compiled longform plan that violates the
 // measured editorial contract requested for the longform: 35-50 minutes total,
 // about 25-30 minutes of original clip audio, at least 25 placements, and a
-// 10-15 minute final epilogue. Errors carry the measured numbers.
+// 6-9 minute final epilogue. Errors carry the measured numbers.
 func ValidateEditorialBudget(plan capabilityaudio.CompiledAudioPlan) error {
 	m := MeasureEditorialBudget(plan)
 	if m.TotalDurationUS < EditorialMinDurationUS || m.TotalDurationUS > EditorialMaxDurationUS {
@@ -96,7 +96,7 @@ func ValidateEditorialBudget(plan capabilityaudio.CompiledAudioPlan) error {
 			m.ClipPlacements, EditorialMinPlacements)
 	}
 	if m.EpilogueVoiceoverUS < EditorialMinEpilogueUS || m.EpilogueVoiceoverUS > EditorialMaxEpilogueUS {
-		return fmt.Errorf("EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE measured final epilogue voiceover %.1fmin, want 10-15min",
+		return fmt.Errorf("EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE measured final epilogue voiceover %.1fmin, want 6-9min",
 			float64(m.EpilogueVoiceoverUS)/60e6)
 	}
 	return nil
