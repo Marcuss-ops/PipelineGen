@@ -509,3 +509,10 @@ ops/jobs/*/pipelinegen-*
 *.pgm
 *.mp3
 *.wav
+
+# Local operational scratch inside ops/jobs (Ticket 11): run wrappers, temp
+# output and scratch trees are host-local, never repository state.
+ops/jobs/*/tmp/
+ops/jobs/*/scratch/
+ops/jobs/*/local-runs/
+ops/jobs/*/run_local*.sh

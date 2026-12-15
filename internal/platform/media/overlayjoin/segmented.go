@@ -27,6 +27,18 @@ import (
 // small fixture.
 var segmentedInputThreshold = 16
 
+// statfsAvailableBytes reports the free bytes on the filesystem that holds
+// path. It is a variable so unit tests with a stub renderer can inject a
+// deterministic capacity instead of depending on the host's free disk space.
+// Production keeps the real syscall.Statfs measurement.
+var statfsAvailableBytes = func(path string) (uint64, error) {
+	var fs syscall.Statfs_t
+	if err := syscall.Statfs(path, &fs); err != nil {
+		return 0, err
+	}
+	return uint64(fs.Bavail) * uint64(fs.Bsize), nil
+}
+
 // segmentDuration is the timeline length of one compressed intermediate. It
 // is a whole number of frames at integer frame rates, keeping segment
 // boundaries on the frame grid.
@@ -55,11 +67,10 @@ func runSegmented(ctx context.Context, spec Spec, ffmpeg string) (Result, error)
 	if err != nil {
 		return Result{}, fmt.Errorf("overlayjoin: estimate intermediate space: %w", err)
 	}
-	var fs syscall.Statfs_t
-	if err := syscall.Statfs(workRoot, &fs); err != nil {
+	available, err := statfsAvailableBytes(workRoot)
+	if err != nil {
 		return Result{}, fmt.Errorf("overlayjoin: inspect temp filesystem %s: %w", workRoot, err)
 	}
-	available := uint64(fs.Bavail) * uint64(fs.Bsize)
 	if required > 0 && uint64(required) > available {
 		return Result{}, fmt.Errorf("overlayjoin: insufficient temp space at %s: estimated intermediate requirement %d bytes, available %d bytes; set OVERLAYJOIN_TEMP_DIR to a filesystem with sufficient space", workRoot, required, available)
 	}

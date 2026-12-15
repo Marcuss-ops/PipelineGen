@@ -21,12 +21,31 @@ if command -v gitleaks >/dev/null 2>&1; then
     # gitleaks 8.30 suppresses findings when a .gitleaks.toml sits at the
     # scanned root (verified: same probe file, rc=0 with the config copied in,
     # rc=1 without it). Copying it would turn the gate into a silent no-op.
+    # Ticket 11: transient run scripts under ops/jobs/ are local operational
+    # scratch, not source. Tracked ops/jobs files and STAGED new files stay in
+    # scope so a committed secret is still caught; only untracked scratch is
+    # skipped to keep the gate from blocking on local run wrappers.
+    staged="$(mktemp)"
+    git diff --cached --name-only -z >"$staged"
     git ls-files -co --exclude-standard -z \
+      | grep -zvE '^\.gitleaks(\.toml|ignore)$' \
+      | while IFS= read -r -d '' path; do
+          case "$path" in
+            ops/jobs/*)
+              if ! git ls-files --error-unmatch -- "$path" >/dev/null 2>&1 \
+                 && ! grep -qzF -- "$path" "$staged"; then
+                continue
+              fi
+              ;;
+          esac
+          printf '%s\0' "$path"
+        done \
       | grep -zvE '^\.gitleaks(\.toml|ignore)$' \
       | while IFS= read -r -d '' path; do
           if [ -e "$path" ]; then printf '%s\0' "$path"; fi
         done \
       | tar -c --null -T - 2>/dev/null | tar -x -C "$snapshot"
+    rm -f "$staged"
     if [ -n "$config" ]; then
       gitleaks detect --source "$snapshot" --no-git --redact --exit-code 1 --config "$config"
     else

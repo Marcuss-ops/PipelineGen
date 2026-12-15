@@ -133,6 +133,9 @@ func TestSegmentedLongform27OverlayUsesConfiguredRootAndCompressedCanvas(t *test
 	oldThreshold, oldDuration := segmentedInputThreshold, segmentDuration
 	segmentedInputThreshold, segmentDuration = 16, 15*time.Second
 	defer func() { segmentedInputThreshold, segmentDuration = oldThreshold, oldDuration }()
+	oldStatfs := statfsAvailableBytes
+	statfsAvailableBytes = func(string) (uint64, error) { return 100 << 30, nil }
+	defer func() { statfsAvailableBytes = oldStatfs }()
 	if _, err := Run(context.Background(), spec, fakeFFmpeg); err != nil {
 		t.Fatalf("45-minute/27-overlay segmented topology: %v", err)
 	}
@@ -171,6 +174,9 @@ func TestSegmentedFailureRemovesItsWorkDirectory(t *testing.T) {
 	if err := os.WriteFile(fakeFFmpeg, []byte("#!/bin/sh\nexit 23\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
+	oldStatfs := statfsAvailableBytes
+	statfsAvailableBytes = func(string) (uint64, error) { return 100 << 30, nil }
+	defer func() { statfsAvailableBytes = oldStatfs }()
 	workRoot := filepath.Join(root, "persistent-work")
 	spec := Spec{
 		Width: 640, Height: 360, FPS: 24, DurationUS: 2_000_000,
@@ -185,6 +191,29 @@ func TestSegmentedFailureRemovesItsWorkDirectory(t *testing.T) {
 	}
 	if len(entries) != 0 {
 		t.Fatalf("failed join left %d temp entries: %v", len(entries), entries)
+	}
+}
+
+// TestSegmentedInsufficientTempSpaceFailsClosed proves the disk-space guard
+// still rejects a render whose estimated intermediates exceed the free space,
+// without depending on the host filesystem capacity.
+func TestSegmentedInsufficientTempSpaceFailsClosed(t *testing.T) {
+	root := t.TempDir()
+	workRoot := filepath.Join(root, "small-work")
+	clips := make([]Clip, 27)
+	for i := range clips {
+		clips[i] = Clip{Path: fmt.Sprintf("overlay-%02d.mp4", i), StartUS: int64(i) * 90 * 1_000_000, DurationUS: 60 * 1_000_000}
+	}
+	spec := Spec{
+		Width: 1920, Height: 1080, FPS: 24, DurationUS: 45 * 60 * 1_000_000,
+		Clips: clips, TempRoot: workRoot,
+	}
+	oldStatfs := statfsAvailableBytes
+	statfsAvailableBytes = func(string) (uint64, error) { return 1 << 30, nil }
+	defer func() { statfsAvailableBytes = oldStatfs }()
+	_, err := runSegmented(context.Background(), spec, "/bin/true")
+	if err == nil || !strings.Contains(err.Error(), "insufficient temp space") {
+		t.Fatalf("expected insufficient temp space error, got %v", err)
 	}
 }
 
