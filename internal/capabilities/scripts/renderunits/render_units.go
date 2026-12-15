@@ -307,6 +307,17 @@ func LocalizedRenderUnitWindow(unit SceneRenderUnit) (sourceInMS, sourceOutMS, d
 		sourceInMS = 0
 	}
 	sourceOutMS = clip.SourceOutMS
+	// A verbatim narration may estimate its timeline from speech duration,
+	// which can be much longer than the bound visual clip. That estimated end
+	// is not an editorial source trim: render the complete physical clip and
+	// let the final assembly hold its last frame for the remaining narration.
+	// Explicit caller windows still fail closed when they exceed the asset.
+	if clip.SourceWindowEstimated && clip.DurationUS > 0 {
+		physicalOutMS := sourceInMS + clip.DurationUS/1000
+		if sourceOutMS > physicalOutMS {
+			sourceOutMS = physicalOutMS
+		}
+	}
 	if sourceOutMS <= sourceInMS && clip.DurationUS > 0 {
 		sourceOutMS = sourceInMS + clip.DurationUS/1000
 	}
