@@ -1,11 +1,13 @@
 # Giuseppe a −12 Hz in ogni scena narrata
 
-**Stato** — APERTO — verifica finale mancante  
+**Stato** — PARZIALE — profilo effettivo verificato su un cut consegnato; ascolto finale mancante
 **Priorità** — P0
 
 ## Evidenza
 
 Le revisioni riportano impostazioni diverse e il primo job lungo Impronta ha 34 richieste TTS osservate con `it-IT-GiuseppeMultilingualNeural` e `-12Hz`. Quel job è fallito all’handoff. Il dato verifica la configurazione richiesta per quelle sintesi e serve ancora una verifica sul montaggio consegnato. `audio_mode: original_clip` lascia udibili gli speaker degli estratti.
+
+Nel retry Pedali clips v3 consegnato, i log runtime riportano esattamente 19 richieste TTS: 19 `it-IT-GiuseppeMultilingualNeural` a `-12Hz`, zero altre voci e zero eventi di fallback. Il file Drive è `1dF8vj5RLCXY0Y3-LExVu_qPU9g5vakJs`. È una prova per ogni richiesta TTS della run, ma non sostituisce l'ascolto campionato del mix finale.
 
 ## Correzione
 

@@ -47,6 +47,16 @@ func TestStrictDecodeRejectsUnknownBackgroundKey(t *testing.T) {
 	}
 }
 
+func TestStrictDecodeAcceptsClipAudioGainOnScriptSegment(t *testing.T) {
+	env, err := decodeEnvelopeForTest(t, `{"version":3,"preset":"custom","items":[{"source":{"type":"clips","topic":"t","clip_ids":["clip-1"]},"script_params":{"segments":[{"id":"intro-clip-01","kind":"clip","duration_ms":13000,"no_voiceover":true,"clip_audio_gain_db":-14,"clip_ids":["clip-1"]}]}}]}`)
+	if err != nil {
+		t.Fatalf("declared segment clip_audio_gain_db must decode: %v", err)
+	}
+	if got := env.Items[0].ScriptParams.Segments[0].ClipAudioGainDB; got == nil || *got != -14 {
+		t.Fatalf("script_params.segments[0].clip_audio_gain_db = %v, want -14", got)
+	}
+}
+
 func TestStrictDecodeRejectsUnknownAudioKey(t *testing.T) {
 	_, err := decodeEnvelopeForTest(t, `{"version":3,"preset":"custom","items":[{"source":{"type":"text","topic":"t"},"audio":{"mixpolicy":"VOICEOVER_ONLY"}}]}`)
 	if err == nil {

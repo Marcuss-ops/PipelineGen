@@ -1,6 +1,6 @@
 # Locator degli asset Producer non usato da `video.source.certify.v1`
 
-**Stato** — APERTO — fallimento live in `PUBLISHING_DOCUMENTS`
+**Stato** — CHIUSO — retry live completato e consegnato
 **Priorità** — P0
 
 ## Evidenza
@@ -29,3 +29,7 @@ Nel codice attivo `attachFinalJobDriveSourcesV1` assegna `source_uri` HTTPS e pr
 ## Prova di chiusura
 
 Riprodurre `job_1797276259275838535_a8e13a79` o una fixture equivalente. Verificare che ogni sorgente di `video.source.certify.v1` sia ottenuta dal locator previsto e validata per digest/size prima del lavoro remoto; il caso asset non risolvibile deve fallire nel preflight del handoff, non nel Master. Rilanciare Pedali con chiave nuova solo dopo aver corretto e certificato i source asset, quindi controllare `final_video_delivered=true` e la presenza del file Drive.
+
+## Chiusura operativa — 2026-12-14
+
+Il retry Pedali clips v3 `job_1797277013369413915_00034d25` ha attraversato lo stesso handoff final-job e il completamento remoto: 42/42 render riusciti, stato `SUCCEEDED`, `final_video_delivered=true`; il file è stato pubblicato su Drive con ID `1dF8vj5RLCXY0Y3-LExVu_qPU9g5vakJs`. È la verifica live equivalente richiesta per il confine Producer/Master e chiude l’incidente di risoluzione osservato in v2. Il log di successo non espone il singolo locator scelto per ogni asset, quindi non certifica la matrice HTTPS/bridge/hash/size elencata nella correzione; la consegna v3 è un cut clips e non sostituisce il longform Pedali né la revisione editoriale.

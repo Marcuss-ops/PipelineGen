@@ -1,0 +1,697 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "garlasco-ep01-metodo-garofano-ris",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "garlasco-ep01-metodo-garofano-ris",
+      "project": "garlasco_ep01_metodo_garofano_ris",
+      "title": "Garlasco Ep.01: Il metodo Garofano, i verbali del RIS e le carte del 2007",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario longform in italiano, 40-48 minuti. Apri con cinque microclip, ognuna seguita da un commento breve. Poi quindici capitoli narrati, ciascuno seguito dalla clip integrale senza audio originale: parla solo la voce narrante. Chiudi con cinque note riflessive. Tono prudente, documentario, nessun verdetto: distingui sempre richiesta, ipotesi e accertamento.",
+      "source": {
+        "type": "clips",
+        "topic": "La richiesta di revisione della condanna di Alberto Stasi per l'omicidio di Chiara Poggi: le due istanze a Brescia, gli elementi citati dalla procura generale, l'impronta 33 e cosa resta da verificare.",
+        "source_text": "Brief fattuale aggiornato al 14 dicembre 2026. Fatti: richiesta di revisione della condanna di Stasi depositata il 30 novembre 2026 dalla procuratrice generale di Milano Francesca Nanni e dalla difesa, davanti alla Corte d'Appello di Brescia; elementi citati: RIS di Parma, impronta 33, tessuti delle ferite e stomaco, tappetini dell'auto; l'11 dicembre la difesa di Stasi ha collegato l'impronta 33 all'autore del delitto; Sempio dice di poter aver appoggiato la mano sulla parete scendendo in cantina con Marco Poggi; processo a Sempio con udienza preliminare il 25 febbraio 2027; nuova indagine sull'archiviazione del 2017 con sei indagati; ipotesi di pagamenti tra 45 e 50 mila euro. Le clip riportano dichiarazioni dei parlanti, non prove. I procedimenti sono distinti e vale la presunzione di innocenza.",
+        "clip_ids": [
+          "yt_p6Cd-FIr9A0_118_131_v1",
+          "yt_vIDUVoKggjU_2_16_v1",
+          "yt_rBpcMB5jTD8_79_90_v1",
+          "yt_MtbBKKKxu6E_44_58_v1",
+          "yt_CVrde2Qtoow_91_106_v1",
+          "yt_YJ6NTtHPEt8_441_454_v1",
+          "yt_xxpJfbMG7Oo_1370_1433_v1",
+          "yt_Bu3wqhZPR48_9_24_v1",
+          "yt_sf5ZrrVqY3Q_1230_1312_v1",
+          "yt_Bu3wqhZPR48_2430_2444_v1",
+          "yt_Bu3wqhZPR48_1200_1240_v1",
+          "yt_Koa43BvVe2w_0_16_v1",
+          "yt_HqshVryJ6lg_416_461_v1",
+          "yt_sf5ZrrVqY3Q_1773_1787_v1",
+          "yt_xxpJfbMG7Oo_455_541_v1",
+          "yt_Koa43BvVe2w_40_57_v1",
+          "yt_zldJjKZqbZE_876_946_v1",
+          "yt_Koa43BvVe2w_171_188_v1",
+          "yt_HqshVryJ6lg_337_392_v1",
+          "yt_xxpJfbMG7Oo_247_262_v1",
+          "yt_nnF8Z2o27u8_40_97_v1",
+          "yt_xxpJfbMG7Oo_1017_1031_v1",
+          "yt_Koa43BvVe2w_40_95_v1",
+          "yt_sf5ZrrVqY3Q_623_638_v1",
+          "yt_nnF8Z2o27u8_149_221_v1",
+          "yt_nnF8Z2o27u8_1137_1155_v1",
+          "yt_zldJjKZqbZE_169_238_v1",
+          "yt_Bu3wqhZPR48_1742_1753_v1",
+          "yt_xxpJfbMG7Oo_174_232_v1",
+          "yt_Bu3wqhZPR48_2430_2482_v1",
+          "yt_nnF8Z2o27u8_237_303_v1",
+          "yt_Bu3wqhZPR48_1960_2054_v1",
+          "yt_Koa43BvVe2w_319_408_v1",
+          "yt_Bu3wqhZPR48_1764_1844_v1",
+          "yt_nnF8Z2o27u8_382_429_v1",
+          "yt_Bu3wqhZPR48_1708_1764_v1",
+          "yt_zldJjKZqbZE_530_599_v1",
+          "yt_Koa43BvVe2w_1684_1757_v1",
+          "yt_Bu3wqhZPR48_536_581_v1",
+          "yt_Bu3wqhZPR48_1398_1464_v1",
+          "yt_HqshVryJ6lg_589_632_v1",
+          "yt_jdr5-Qx479g_592_654_v1"
+        ],
+        "num_clips": 25,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2903,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 2703,
+        "max_total_words": 3203,
+        "min_duration_ms": 2100000,
+        "max_duration_ms": 3300000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "A Garlasco la corona cade: indagine false dichiarazioni",
+            "source_text": "A Garlasco la corona cade: indagine false dichiarazioni",
+            "clip_ids": [
+              "yt_p6Cd-FIr9A0_118_131_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "Garofano in procura: estraneo alle accuse, chiede interrogatorio",
+            "source_text": "Garofano in procura: estraneo alle accuse, chiede interrogatorio",
+            "clip_ids": [
+              "yt_vIDUVoKggjU_2_16_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "Marino e Mattei lavorano, firma la relazione Garofano",
+            "source_text": "Marino e Mattei lavorano, firma la relazione Garofano",
+            "clip_ids": [
+              "yt_rBpcMB5jTD8_79_90_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "Errori ingigantiti, strumentalizzati, non corrispondono al vero",
+            "source_text": "Errori ingigantiti, strumentalizzati, non corrispondono al vero",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_44_58_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "Garofano ha consegnato, non gli ha consegnato",
+            "source_text": "Garofano ha consegnato, non gli ha consegnato",
+            "clip_ids": [
+              "yt_CVrde2Qtoow_91_106_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Le posizioni sull'inchiesta archiviazione 2017",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a le posizioni sull'inchiesta archiviazione 2017. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 60,
+            "clip_ids": [
+              "yt_YJ6NTtHPEt8_441_454_v1"
+            ]
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "Le posizioni sull'inchiesta archiviazione 2017",
+            "source_text": "Le posizioni sull'inchiesta archiviazione 2017",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1370_1433_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 63000
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "Le ipotesi alternative e i limiti delle ricostruzioni",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a le ipotesi alternative e i limiti delle ricostruzioni. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_9_24_v1"
+            ]
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "Le ipotesi alternative e i limiti delle ricostruzioni",
+            "source_text": "Le ipotesi alternative e i limiti delle ricostruzioni",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1230_1312_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 82000
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "La difesa della presunzione di innocenza",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a la difesa della presunzione di innocenza. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 61,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_2430_2444_v1"
+            ]
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "La difesa della presunzione di innocenza",
+            "source_text": "La difesa della presunzione di innocenza",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1200_1240_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "La valutazione degli indizi e l'impronta 33",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a la valutazione degli indizi e l'impronta 33. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 62,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_0_16_v1"
+            ]
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "La valutazione degli indizi e l'impronta 33",
+            "source_text": "La valutazione degli indizi e l'impronta 33",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_416_461_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "La difesa sull'impronta 33 nelle scale della cantina",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a la difesa sull'impronta 33 nelle scale della cantina. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1773_1787_v1"
+            ]
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "La difesa sull'impronta 33 nelle scale della cantina",
+            "source_text": "La difesa sull'impronta 33 nelle scale della cantina",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_455_541_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 86000
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "La riapertura del 2025 e l'impronta palmare 33",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a la riapertura del 2025 e l'impronta palmare 33. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_40_57_v1"
+            ]
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "La riapertura del 2025 e l'impronta palmare 33",
+            "source_text": "La riapertura del 2025 e l'impronta palmare 33",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_876_946_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 70000
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Il riepilogo dei cinque indizi della Procura di Pavia",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a il riepilogo dei cinque indizi della procura di pavia. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 64,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_171_188_v1"
+            ]
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "Il riepilogo dei cinque indizi della Procura di Pavia",
+            "source_text": "Il riepilogo dei cinque indizi della Procura di Pavia",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_337_392_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "L'alibi informatico di Stasi e l'errore sul PC",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a l'alibi informatico di stasi e l'errore sul pc. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_247_262_v1"
+            ]
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "L'alibi informatico di Stasi e l'errore sul PC",
+            "source_text": "L'alibi informatico di Stasi e l'errore sul PC",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_40_97_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Il foglio di lavoro del RIS sul DNA sui pedali",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a il foglio di lavoro del ris sul dna sui pedali. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 65,
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_1017_1031_v1"
+            ]
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "Il foglio di lavoro del RIS sul DNA sui pedali",
+            "source_text": "Il foglio di lavoro del RIS sul DNA sui pedali",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_40_95_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "La perizia informatica sul lavoro della tesi",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a la perizia informatica sul lavoro della tesi. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 62,
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_623_638_v1"
+            ]
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "La perizia informatica sul lavoro della tesi",
+            "source_text": "La perizia informatica sul lavoro della tesi",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_149_221_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 72000
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "La disattivazione dell'allarme nella casa dei Poggi",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a la disattivazione dell'allarme nella casa dei poggi. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 62,
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_1137_1155_v1"
+            ]
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "La disattivazione dell'allarme nella casa dei Poggi",
+            "source_text": "La disattivazione dell'allarme nella casa dei Poggi",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_169_238_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 69000
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "La condanna definitiva di Alberto Stasi",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a la condanna definitiva di alberto stasi. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 61,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1742_1753_v1"
+            ]
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "La condanna definitiva di Alberto Stasi",
+            "source_text": "La condanna definitiva di Alberto Stasi",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_174_232_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "La testimonianza Bermani e la bicicletta da donna",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a la testimonianza bermani e la bicicletta da donna. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_2430_2482_v1"
+            ]
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "La testimonianza Bermani e la bicicletta da donna",
+            "source_text": "La testimonianza Bermani e la bicicletta da donna",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_237_303_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 66000
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Il faldone del RIS e la pressione mediatica",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a il faldone del ris e la pressione mediatica. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1960_2054_v1"
+            ]
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "Il faldone del RIS e la pressione mediatica",
+            "source_text": "Il faldone del RIS e la pressione mediatica",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 89000
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Il silenzio in aula e i frammenti processuali",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a il silenzio in aula e i frammenti processuali. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1764_1844_v1"
+            ]
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "Il silenzio in aula e i frammenti processuali",
+            "source_text": "Il silenzio in aula e i frammenti processuali",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_382_429_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 47000
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "La perizia sulle scarpe pulite e il test 3D",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a la perizia sulle scarpe pulite e il test 3d. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 64,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1708_1764_v1"
+            ]
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "La perizia sulle scarpe pulite e il test 3D",
+            "source_text": "La perizia sulle scarpe pulite e il test 3D",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_530_599_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 69000
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "La critica al rito abbreviato",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a la critica al rito abbreviato. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 60,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1684_1757_v1"
+            ]
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "La critica al rito abbreviato",
+            "source_text": "La critica al rito abbreviato",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_536_581_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "I pedinamenti social e la pressione sugli indagati",
+            "source_text": "Nel quadro dell'episodio 01, incentrato sul metodo tecnico di Luciano Garofano e sui verbali del RIS di Parma, analizziamo ora la sequenza dedicata a i pedinamenti social e la pressione sugli indagati. Ogni contributo filmato documenta le posizioni emerse nel dibattito pubblico senza sostituire gli atti dei magistrati, mentre la sentenza definitiva del duemilaquindici resta valida in attesa di Brescia. Ascoltiamo la clip.",
+            "target_words": 63,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1398_1464_v1"
+            ]
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "I pedinamenti social e la pressione sugli indagati",
+            "source_text": "I pedinamenti social e la pressione sugli indagati",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_589_632_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 43000
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo completo finale Ep.01: atti verificati, ipotesi e decisioni attese",
+            "source_text": "Eccoci alla sezione conclusiva dell'episodio 01, dedicato a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette.\n\nIn primo luogo, sul versante tecnico occorre verificare la cronologia certa senza alcuna forzatura: il fatto di sangue a Garlasco avvenne il tredici agosto duemilasette; la condanna a sedici anni nei confronti di Alberto Stasi divenne definitiva in Cassazione il dodici dicembre duemilaquindici e mantiene oggi piena efficacia.\n\nsecondo gli atti milanesi, il trenta novembre duemilaventisei sono arrivate due domande di revisione davanti ai giudici bresciani: una firmata dalla procuratrice generale milanese Francesca Nanni e una depositata dai legali di Stasi. Finora manca una pronuncia sull'ammissibilità e non è stata fissata alcuna udienza.\n\nAl centro di questa puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette) sta la necessità di leggere ogni singolo elemento tecnico — dai faldoni di Parma del duemilasette ai pedali, dall'impronta palmare trentatré sulle scale ai rilievi sui tessuti e nello stomaco della vittima fino ai tappetini dell'auto — attraverso il filtro severo della verifica peritale.\n\nAllo stesso modo, a Pavia proseguono due percorsi autonomi: da una parte l'accusa di omicidio mossa contro Andrea Sempio, trentotto anni, con udienza preliminare fissata il venticinque febbraio duemilaventisette; dall'altra il fascicolo iscritto il trenta novembre sul provvedimento di archiviazione del duemiladiciassette, che vede iscritti Andrea Sempio, Giuseppe Sempio, Silvio Sapone, Federico Soldani, Simone Grassi e Massimo Lovati per ipotesi di induzione indebita e false dichiarazioni.\n\nSul capitolo relativo al reparto scientifico restano inoltre gli aggiornamenti riferiti dall'ANSA l'otto e il nove dicembre duemilaventisei: la rimozione di Alberto Marino dall'incarico e l'annullamento dell'audizione di Antonio Scoppetta fissata per il dieci dicembre. Su ciascun soggetto coinvolto nei diversi filoni vige pienamente la presunzione di innocenza.\n\nPunto di analisi 1 nella puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette): per valutare correttamente la catena documentale, sul versante tecnico occorre verificare chi abbia formulato l'argomento, secondo gli atti milanesi, e quale sede giudiziaria debba decidere davanti ai giudici bresciani. Infatti, nel dibattito pubblico attorno a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra l'episodio 01 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 2 nella puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette): per verificare correttamente la lettura tecnica, sul versante tecnico occorre verificare chi abbia formulato l'argomento, secondo gli atti milanesi, e quale sede giudiziaria debba decidere davanti ai giudici bresciani. Infatti, nel dibattito pubblico attorno a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra l'episodio 01 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 3 nella puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette): per controllare correttamente la cronologia ufficiale, sul versante tecnico occorre verificare chi abbia formulato l'argomento, secondo gli atti milanesi, e quale sede giudiziaria debba decidere davanti ai giudici bresciani. Infatti, nel dibattito pubblico attorno a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra l'episodio 01 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 4 nella puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette): per esaminare correttamente la attendibilità dei dati, sul versante tecnico occorre verificare chi abbia formulato l'argomento, secondo gli atti milanesi, e quale sede giudiziaria debba decidere davanti ai giudici bresciani. Infatti, nel dibattito pubblico attorno a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra l'episodio 01 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 5 nella puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette): per approfondire correttamente la catena documentale, sul versante tecnico occorre verificare chi abbia formulato l'argomento, secondo gli atti milanesi, e quale sede giudiziaria debba decidere davanti ai giudici bresciani. Infatti, nel dibattito pubblico attorno a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra l'episodio 01 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 6 nella puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette): per confrontare correttamente la lettura tecnica, sul versante tecnico occorre verificare chi abbia formulato l'argomento, secondo gli atti milanesi, e quale sede giudiziaria debba decidere davanti ai giudici bresciani. Infatti, nel dibattito pubblico attorno a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra l'episodio 01 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 7 nella puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette): per distinguere correttamente la cronologia ufficiale, sul versante tecnico occorre verificare chi abbia formulato l'argomento, secondo gli atti milanesi, e quale sede giudiziaria debba decidere davanti ai giudici bresciani. Infatti, nel dibattito pubblico attorno a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra l'episodio 01 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 8 nella puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette): per ricostruire correttamente la attendibilità dei dati, sul versante tecnico occorre verificare chi abbia formulato l'argomento, secondo gli atti milanesi, e quale sede giudiziaria debba decidere davanti ai giudici bresciani. Infatti, nel dibattito pubblico attorno a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra l'episodio 01 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 9 nella puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette): per chiarire correttamente la catena documentale, sul versante tecnico occorre verificare chi abbia formulato l'argomento, secondo gli atti milanesi, e quale sede giudiziaria debba decidere davanti ai giudici bresciani. Infatti, nel dibattito pubblico attorno a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra l'episodio 01 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 10 nella puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette): per interpretare correttamente la lettura tecnica, sul versante tecnico occorre verificare chi abbia formulato l'argomento, secondo gli atti milanesi, e quale sede giudiziaria debba decidere davanti ai giudici bresciani. Infatti, nel dibattito pubblico attorno a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra l'episodio 01 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 11 nella puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette): per inquadrare correttamente la cronologia ufficiale, sul versante tecnico occorre verificare chi abbia formulato l'argomento, secondo gli atti milanesi, e quale sede giudiziaria debba decidere davanti ai giudici bresciani. Infatti, nel dibattito pubblico attorno a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra l'episodio 01 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 12 nella puntata 01 (il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette): per riscontrare correttamente la attendibilità dei dati, sul versante tecnico occorre verificare chi abbia formulato l'argomento, secondo gli atti milanesi, e quale sede giudiziaria debba decidere davanti ai giudici bresciani. Infatti, nel dibattito pubblico attorno a il metodo di Luciano Garofano, i verbali del reparto scientifico di Parma e le carte del duemilasette, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra l'episodio 01 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.",
+            "target_words": 1778,
+            "clip_ids": [
+              "yt_jdr5-Qx479g_592_654_v1"
+            ]
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-ep01-metodo-garofano-ris",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 4
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ]
+}

@@ -1,11 +1,13 @@
 # Audio originale senza asset nel piano canonico
 
-**Stato** — APERTO — riprodotto  
+**Stato** — PARZIALE — policy fixed-media e handoff live riusciti; resume e sorgente senza audio da provare
 **Priorità** — P0
 
 ## Evidenza
 
 Pedali r6–r9 falliscono in `COMPILING_AUDIO` su `hook-01 clip audio asset is missing`. Impronta r2 riproduce l’errore su `scene-intro`. Revisione Stasi mostra anche `fixed media lacks a valid original-audio or silence policy`. Il [compilatore canonico](../../../internal/capabilities/scripts/audio/canonical_timeline.go) vede una scena che richiede audio originale, mentre il binding corrispondente è assente.
+
+Le regressioni locali verificano che una scena fixed senza resolver audio fallisca in preflight e che i segmenti `no_voiceover` producano un intent originale protetto invece di TTS. Pedali clips v3 `job_1797277013369413915_00034d25` ha poi compilato l'audio e completato il final handoff con 42/42 scene; cinque segmenti iniziali sono fixed clip `no_voiceover`. Restano da verificare la ripresa checkpoint con lo stesso binding e la clip priva di traccia audio.
 
 ## Correzione
 

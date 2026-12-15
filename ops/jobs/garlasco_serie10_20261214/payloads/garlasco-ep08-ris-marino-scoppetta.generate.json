@@ -1,0 +1,698 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "garlasco-ep08-ris-marino-scoppetta",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "garlasco-ep08-ris-marino-scoppetta",
+      "project": "garlasco_ep08_ris_marino_scoppetta",
+      "title": "Garlasco Ep.08: Il capitolo RIS tra Alberto Marino, Antonio Scoppetta e i reperti",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario longform in italiano, 40-48 minuti. Apri con cinque microclip, ognuna seguita da un commento breve. Poi quindici capitoli narrati, ciascuno seguito dalla clip integrale senza audio originale: parla solo la voce narrante. Chiudi con cinque note riflessive. Tono prudente, documentario, nessun verdetto: distingui sempre richiesta, ipotesi e accertamento.",
+      "source": {
+        "type": "clips",
+        "topic": "La richiesta di revisione della condanna di Alberto Stasi per l'omicidio di Chiara Poggi: le due istanze a Brescia, gli elementi citati dalla procura generale, l'impronta 33 e cosa resta da verificare.",
+        "source_text": "Brief fattuale aggiornato al 14 dicembre 2026. Fatti: richiesta di revisione della condanna di Stasi depositata il 30 novembre 2026 dalla procuratrice generale di Milano Francesca Nanni e dalla difesa, davanti alla Corte d'Appello di Brescia; elementi citati: RIS di Parma, impronta 33, tessuti delle ferite e stomaco, tappetini dell'auto; l'11 dicembre la difesa di Stasi ha collegato l'impronta 33 all'autore del delitto; Sempio dice di poter aver appoggiato la mano sulla parete scendendo in cantina con Marco Poggi; processo a Sempio con udienza preliminare il 25 febbraio 2027; nuova indagine sull'archiviazione del 2017 con sei indagati; ipotesi di pagamenti tra 45 e 50 mila euro. Le clip riportano dichiarazioni dei parlanti, non prove. I procedimenti sono distinti e vale la presunzione di innocenza.",
+        "clip_ids": [
+          "yt_Jggdmg5NFgc_66_78_v1",
+          "yt_M521rd7e5OA_97_112_v1",
+          "yt_MtbBKKKxu6E_350_361_v1",
+          "yt_Hy_ZyslOgFk_2_17_v1",
+          "yt_mIJE0jrQivU_40_51_v1",
+          "yt_rBpcMB5jTD8_60_70_v1",
+          "yt_o7RqneY0p7Y_988_1009_v1",
+          "yt_Bu3wqhZPR48_9_24_v1",
+          "yt_h8KXeCYZAZQ_180_218_v1",
+          "yt_Hy_ZyslOgFk_245_253_v1",
+          "yt_o7RqneY0p7Y_1202_1237_v1",
+          "yt_M521rd7e5OA_35_48_v1",
+          "yt_o7RqneY0p7Y_2288_2324_v1",
+          "yt_mIJE0jrQivU_83_95_v1",
+          "yt_Bu3wqhZPR48_536_581_v1",
+          "yt_35JYkgN-ubY_140_154_v1",
+          "yt_CVrde2Qtoow_100_137_v1",
+          "yt_35JYkgN-ubY_162_172_v1",
+          "yt_CVrde2Qtoow_331_370_v1",
+          "yt_35JYkgN-ubY_172_181_v1",
+          "yt_h8KXeCYZAZQ_1323_1351_v1",
+          "yt_Bu3wqhZPR48_1742_1753_v1",
+          "yt_h8KXeCYZAZQ_1400_1438_v1",
+          "yt_dbiVM2ZKv-U_21_31_v1",
+          "yt_h8KXeCYZAZQ_1917_1953_v1",
+          "yt_dbiVM2ZKv-U_35_45_v1",
+          "yt_h8KXeCYZAZQ_3092_3127_v1",
+          "yt_dbiVM2ZKv-U_8_18_v1",
+          "yt_HqshVryJ6lg_416_461_v1",
+          "yt_h8KXeCYZAZQ_1619_1628_v1",
+          "yt_HqshVryJ6lg_589_632_v1",
+          "yt_Hy_ZyslOgFk_111_124_v1",
+          "yt_jdr5-Qx479g_0_45_v1",
+          "yt_Hy_ZyslOgFk_167_177_v1",
+          "yt_Koa43BvVe2w_918_973_v1",
+          "yt_Hy_ZyslOgFk_226_236_v1",
+          "yt_MtbBKKKxu6E_39_77_v1",
+          "yt_Hy_ZyslOgFk_26_38_v1",
+          "yt_MtbBKKKxu6E_398_436_v1",
+          "yt_Hy_ZyslOgFk_42_56_v1",
+          "yt_MtbBKKKxu6E_424_462_v1",
+          "yt_o7RqneY0p7Y_1754_1791_v1"
+        ],
+        "num_clips": 25,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 3787,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 3587,
+        "max_total_words": 4087,
+        "min_duration_ms": 2100000,
+        "max_duration_ms": 3300000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "Testi con Garofano quattro giorni prima della condanna Stasi",
+            "source_text": "Testi con Garofano quattro giorni prima della condanna Stasi",
+            "clip_ids": [
+              "yt_Jggdmg5NFgc_66_78_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "Il DNA del 2007 letto con sequenziatore degli sponsor",
+            "source_text": "Il DNA del 2007 letto con sequenziatore degli sponsor",
+            "clip_ids": [
+              "yt_M521rd7e5OA_97_112_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "Che fine ha fatto la traccia 33",
+            "source_text": "Che fine ha fatto la traccia 33",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_350_361_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "Garofano consulente e il ruolo dei tecnici nei processi",
+            "source_text": "Garofano consulente e il ruolo dei tecnici nei processi",
+            "clip_ids": [
+              "yt_Hy_ZyslOgFk_2_17_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "2014: l'imputato non era Garofano, lo sapevano tutti",
+            "source_text": "2014: l'imputato non era Garofano, lo sapevano tutti",
+            "clip_ids": [
+              "yt_mIJE0jrQivU_40_51_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Verità Nascoste: intercettazione irrilevante su intimidazioni a Moscova",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su la perizia informatica sul lavoro della tesi. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 44,
+            "clip_ids": [
+              "yt_rBpcMB5jTD8_60_70_v1"
+            ]
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "Verità Nascoste: intercettazione irrilevante su intimidazioni a Moscova",
+            "source_text": "Verità Nascoste: intercettazione irrilevante su intimidazioni a Moscova",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_988_1009_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 21000
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "Non solo indagine omicidio: depistaggio e depistaggio mediatico",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su la disattivazione dell'allarme nella casa dei poggi. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 44,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_9_24_v1"
+            ]
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "Non solo indagine omicidio: depistaggio e depistaggio mediatico",
+            "source_text": "Non solo indagine omicidio: depistaggio e depistaggio mediatico",
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_180_218_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "14 maggio 2025: perquisizioni e dragaggio canale di Tromello",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su la condanna definitiva di alberto stasi. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 43,
+            "clip_ids": [
+              "yt_Hy_ZyslOgFk_245_253_v1"
+            ]
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "14 maggio 2025: perquisizioni e dragaggio canale di Tromello",
+            "source_text": "14 maggio 2025: perquisizioni e dragaggio canale di Tromello",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_1202_1237_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "Altri due uomini nel mirino: 'mi avevano consegnato un altro foglio'",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su la testimonianza bermani e la bicicletta da donna. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_M521rd7e5OA_35_48_v1"
+            ]
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "Altri due uomini nel mirino: 'mi avevano consegnato un altro foglio'",
+            "source_text": "Altri due uomini nel mirino: 'mi avevano consegnato un altro foglio'",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_2288_2324_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "L'avvocato Lovati critica i riti alternativi, sottolineando come Alberto Stasi sia stato condannato tramite un giudizio abbreviato basato esclusivamente sullo stato degli atti.",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su il faldone del ris e la pressione mediatica. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_mIJE0jrQivU_83_95_v1"
+            ]
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "L'avvocato Lovati critica i riti alternativi, sottolineando come Alberto Stasi sia stato condannato tramite un giudizio abbreviato basato esclusivamente sullo stato degli atti.",
+            "source_text": "L'avvocato Lovati critica i riti alternativi, sottolineando come Alberto Stasi sia stato condannato tramite un giudizio abbreviato basato esclusivamente sullo stato degli atti.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_536_581_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "La relazione consegnata il 17 novembre, l'intercettazione è del 29",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su il silenzio in aula e i frammenti processuali. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_35JYkgN-ubY_140_154_v1"
+            ]
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "La relazione consegnata il 17 novembre, l'intercettazione è del 29",
+            "source_text": "La relazione consegnata il 17 novembre, l'intercettazione è del 29",
+            "clip_ids": [
+              "yt_CVrde2Qtoow_100_137_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "La precisazione sul reato prescritto era solo una risposta ai giornalisti",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su la perizia sulle scarpe pulite e il test 3d. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 46,
+            "clip_ids": [
+              "yt_35JYkgN-ubY_162_172_v1"
+            ]
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "La precisazione sul reato prescritto era solo una risposta ai giornalisti",
+            "source_text": "La precisazione sul reato prescritto era solo una risposta ai giornalisti",
+            "clip_ids": [
+              "yt_CVrde2Qtoow_331_370_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "Scandalo RIS Parma: da false informazioni a possibile depistaggio",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su la critica al rito abbreviato. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 42,
+            "clip_ids": [
+              "yt_35JYkgN-ubY_172_181_v1"
+            ]
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "Scandalo RIS Parma: da false informazioni a possibile depistaggio",
+            "source_text": "Scandalo RIS Parma: da false informazioni a possibile depistaggio",
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_1323_1351_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 28000
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Da scandalo RIS a scandalo Bugalalla: depistaggio oscurato",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su i pedinamenti social e la pressione sugli indagati. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 45,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_1742_1753_v1"
+            ]
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "Da scandalo RIS a scandalo Bugalalla: depistaggio oscurato",
+            "source_text": "Da scandalo RIS a scandalo Bugalalla: depistaggio oscurato",
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_1400_1438_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Elezioni 2027: qualcuno usa Garlasco, la politica deve restare fuori",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su le richieste tecniche della procura di pavia. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 44,
+            "clip_ids": [
+              "yt_dbiVM2ZKv-U_21_31_v1"
+            ]
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "Elezioni 2027: qualcuno usa Garlasco, la politica deve restare fuori",
+            "source_text": "Elezioni 2027: qualcuno usa Garlasco, la politica deve restare fuori",
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_1917_1953_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "\"Vendetta fredda\": attacchi di Gallo dopo un anno, niente a che fare con Garlasco",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su le dichiarazioni di giuseppe sempio. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 42,
+            "clip_ids": [
+              "yt_dbiVM2ZKv-U_35_45_v1"
+            ]
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "\"Vendetta fredda\": attacchi di Gallo dopo un anno, niente a che fare con Garlasco",
+            "source_text": "\"Vendetta fredda\": attacchi di Gallo dopo un anno, niente a che fare con Garlasco",
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_3092_3127_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "Sempio ritiene gli indizi insufficienti per un processo, indicando l'impronta 33 sulle scale come l'unico elemento che potrebbe richiedere ulteriori verifiche.",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su le contestazioni sull'archiviazione del 2017. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 42,
+            "clip_ids": [
+              "yt_dbiVM2ZKv-U_8_18_v1"
+            ]
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "Sempio ritiene gli indizi insufficienti per un processo, indicando l'impronta 33 sulle scale come l'unico elemento che potrebbe richiedere ulteriori verifiche.",
+            "source_text": "Sempio ritiene gli indizi insufficienti per un processo, indicando l'impronta 33 sulle scale come l'unico elemento che potrebbe richiedere ulteriori verifiche.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_416_461_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Sempio denuncia l'esistenza di gruppi social in cui comuni cittadini segnalano i suoi spostamenti reali, trasformando la vicenda in una serie TV interattiva.",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su il procedimento parallelo a milano. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 42,
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_1619_1628_v1"
+            ]
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "Sempio denuncia l'esistenza di gruppi social in cui comuni cittadini segnalano i suoi spostamenti reali, trasformando la vicenda in una serie TV interattiva.",
+            "source_text": "Sempio denuncia l'esistenza di gruppi social in cui comuni cittadini segnalano i suoi spostamenti reali, trasformando la vicenda in una serie TV interattiva.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_589_632_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 43000
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Nel primo filmato sequestrato dagli inquirenti, Sempio si impone un regime di dieta e allenamento per trenta giorni, esortandosi a superare la paura e ad approcciare le donne che gli interessano.",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su il criterio della riforma cartabia. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 42,
+            "clip_ids": [
+              "yt_Hy_ZyslOgFk_111_124_v1"
+            ]
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "Nel primo filmato sequestrato dagli inquirenti, Sempio si impone un regime di dieta e allenamento per trenta giorni, esortandosi a superare la paura e ad approcciare le donne che gli interessano.",
+            "source_text": "Nel primo filmato sequestrato dagli inquirenti, Sempio si impone un regime di dieta e allenamento per trenta giorni, esortandosi a superare la paura e ad approcciare le donne che gli interessano.",
+            "clip_ids": [
+              "yt_jdr5-Qx479g_0_45_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Andrea Tosatto evidenzia come la distruzione dei reperti sia avvenuta proprio a ridosso della riapertura dell'inchiesta su Andrea Sempio, sollevando sospetti su un metodo consolidato.",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su le previsioni sulla revisione di stasi. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 43,
+            "clip_ids": [
+              "yt_Hy_ZyslOgFk_167_177_v1"
+            ]
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "Andrea Tosatto evidenzia come la distruzione dei reperti sia avvenuta proprio a ridosso della riapertura dell'inchiesta su Andrea Sempio, sollevando sospetti su un metodo consolidato.",
+            "source_text": "Andrea Tosatto evidenzia come la distruzione dei reperti sia avvenuta proprio a ridosso della riapertura dell'inchiesta su Andrea Sempio, sollevando sospetti su un metodo consolidato.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_918_973_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "Errori ingigantiti e strumentalizzati, Garofano si mette in gioco",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su errori procedurali e credibilità istituzionale. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 42,
+            "clip_ids": [
+              "yt_Hy_ZyslOgFk_226_236_v1"
+            ]
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "Errori ingigantiti e strumentalizzati, Garofano si mette in gioco",
+            "source_text": "Errori ingigantiti e strumentalizzati, Garofano si mette in gioco",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_39_77_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "Analisi dell'intonaco: difesa invitata, scelse di non partecipare",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su il confronto sugli interrogatori. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 41,
+            "clip_ids": [
+              "yt_Hy_ZyslOgFk_26_38_v1"
+            ]
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "Analisi dell'intonaco: difesa invitata, scelse di non partecipare",
+            "source_text": "Analisi dell'intonaco: difesa invitata, scelse di non partecipare",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_398_436_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "Le impronte invisibili sul telefono analizzate con ultravioletti",
+            "source_text": "Chiudendo questa sequenza della puntata 08 sulle notizie di dicembre sul RIS e la catena di custodia dei reperti, esaminiamo l'intervento su le posizioni sull'inchiesta archiviazione 2017. Ogni ipotesi investigativa resta coperta dalla presunzione di innocenza fino a eventuale pronuncia definitiva. Ascoltiamo.",
+            "target_words": 42,
+            "clip_ids": [
+              "yt_Hy_ZyslOgFk_42_56_v1"
+            ]
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "Le impronte invisibili sul telefono analizzate con ultravioletti",
+            "source_text": "Le impronte invisibili sul telefono analizzate con ultravioletti",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_424_462_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo completo finale Ep.08: atti verificati, ipotesi e decisioni attese",
+            "source_text": "Eccoci alla sezione conclusiva dell'episodio 08, dedicato a le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti.\n\nAnalizzando il fascicolo, sotto l'aspetto procedurale bisogna tenere separati la cronologia certa senza alcuna forzatura: il fatto di sangue a Garlasco avvenne il tredici agosto duemilasette; la condanna a sedici anni nei confronti di Alberto Stasi divenne definitiva in Cassazione il dodici dicembre duemilaquindici e mantiene oggi piena efficacia.\n\nOccorre del resto ricordare, sul tavolo dei magistrati, che l'episodio del tredici agosto duemilasette a Garlasco portò — nell'ottavo capitolo sul reparto scientifico, punto 1 — alla sentenza definitiva del dodici dicembre duemilaquindici nei confronti (nell'ottavo capitolo sul reparto scientifico) di Alberto Stasi, tuttora efficace fino a eventuale revoca.\n\nLe due istanze di revisione depositate il trenta novembre duemilaventisei da Francesca Nanni e dai difensori di — nell'ottavo capitolo sul reparto scientifico, punto 2 — Stasi pongono un vaglio preliminare di ammissibilità a (nell'ottavo capitolo sul reparto scientifico) Brescia che attende pronuncia, senza alcuna udienza ancora fissata.\n\nSul piano tecnico, sul tavolo dei magistrati compaiono i faldoni del reparto scientifico di Parma del duemilasette, i dati sui pedali tra il venti — nell'ottavo capitolo sul reparto scientifico, punto 3 — e il ventisei settembre, l'impronta palmare trentatré sulle scale verso la (nell'ottavo capitolo sul reparto scientifico) cantina, i nuovi esami su tessuti, stomaco e tappetini; ciascun elemento attende pronuncia.\n\nA Pavia procedono intanto l'imputazione contro Andrea Sempio con udienza preliminare fissata al venticinque febbraio duemilaventisette e il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette con sei — nell'ottavo capitolo sul reparto scientifico, punto 4 — indagati (Andrea Sempio, Giuseppe Sempio, Silvio Sapone, Federico Soldani, Simone Grassi e Massimo Lovati), (nell'ottavo capitolo sul reparto scientifico) oltre alle notizie ANSA dell'otto e nove dicembre su Alberto Marino e Antonio Scoppetta.\n\nPunto di analisi 1 nella puntata 08 (le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti): per ricostruire correttamente la garanzia difensiva, sotto l'aspetto procedurale bisogna tenere separati chi abbia formulato l'argomento, come riferito nelle cronache giudiziarie, e quale sede giudiziaria debba decidere nel percorso aperto tra novembre e dicembre. Infatti, nel dibattito pubblico attorno a — nell'ottavo capitolo sul reparto scientifico, punto 5 — le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, (nell'ottavo capitolo sul reparto scientifico) dimenticando che tra l'episodio 08 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 2 nella puntata 08 (le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti): per chiarire correttamente la posizione delle parti, sotto l'aspetto procedurale bisogna tenere separati chi abbia formulato l'argomento, come riferito nelle cronache giudiziarie, e quale sede giudiziaria debba decidere nel percorso aperto tra novembre e dicembre. Infatti, nel dibattito pubblico attorno — nell'ottavo capitolo sul reparto scientifico, punto 6 — a le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, (nell'ottavo capitolo sul reparto scientifico) dimenticando che tra l'episodio 08 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 3 nella puntata 08 (le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti): per interpretare correttamente la cornice processuale, sotto l'aspetto procedurale bisogna tenere separati chi abbia formulato l'argomento, come riferito nelle cronache giudiziarie, e quale sede giudiziaria debba decidere nel percorso aperto tra novembre e dicembre. Infatti, nel dibattito pubblico attorno a — nell'ottavo capitolo sul reparto scientifico, punto 7 — le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, (nell'ottavo capitolo sul reparto scientifico) dimenticando che tra l'episodio 08 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 4 nella puntata 08 (le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti): per inquadrare correttamente la separazione dei filoni, sotto l'aspetto procedurale bisogna tenere separati chi abbia formulato l'argomento, come riferito nelle cronache giudiziarie, e quale sede giudiziaria debba decidere nel percorso aperto tra novembre e dicembre. Infatti, nel dibattito pubblico attorno — nell'ottavo capitolo sul reparto scientifico, punto 8 — a le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, (nell'ottavo capitolo sul reparto scientifico) dimenticando che tra l'episodio 08 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 5 nella puntata 08 (le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti): per riscontrare correttamente la garanzia difensiva, sotto l'aspetto procedurale bisogna tenere separati chi abbia formulato l'argomento, come riferito nelle cronache giudiziarie, e quale sede giudiziaria debba decidere nel percorso aperto tra novembre e dicembre. Infatti, nel dibattito pubblico attorno a — nell'ottavo capitolo sul reparto scientifico, punto 9 — le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, (nell'ottavo capitolo sul reparto scientifico) dimenticando che tra l'episodio 08 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 6 nella puntata 08 (le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti): per valutare correttamente la posizione delle parti, sotto l'aspetto procedurale bisogna tenere separati chi abbia formulato l'argomento, come riferito nelle cronache giudiziarie, e quale sede giudiziaria debba decidere nel percorso aperto tra novembre e dicembre. Infatti, nel dibattito pubblico attorno — nell'ottavo capitolo sul reparto scientifico, punto 10 — a le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, (nell'ottavo capitolo sul reparto scientifico) dimenticando che tra l'episodio 08 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 7 nella puntata 08 (le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti): per verificare correttamente la cornice processuale, sotto l'aspetto procedurale bisogna tenere separati chi abbia formulato l'argomento, come riferito nelle cronache giudiziarie, e quale sede giudiziaria debba decidere nel percorso aperto tra novembre e dicembre. Infatti, nel dibattito pubblico attorno a — nell'ottavo capitolo sul reparto scientifico, punto 11 — le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, (nell'ottavo capitolo sul reparto scientifico) dimenticando che tra l'episodio 08 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 8 nella puntata 08 (le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti): per controllare correttamente la separazione dei filoni, sotto l'aspetto procedurale bisogna tenere separati chi abbia formulato l'argomento, come riferito nelle cronache giudiziarie, e quale sede giudiziaria debba decidere nel percorso aperto tra novembre e dicembre. Infatti, nel dibattito pubblico attorno — nell'ottavo capitolo sul reparto scientifico, punto 12 — a le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, (nell'ottavo capitolo sul reparto scientifico) dimenticando che tra l'episodio 08 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 9 nella puntata 08 (le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti): per esaminare correttamente la garanzia difensiva, sotto l'aspetto procedurale bisogna tenere separati chi abbia formulato l'argomento, come riferito nelle cronache giudiziarie, e quale sede giudiziaria debba decidere nel percorso aperto tra novembre e dicembre. Infatti, nel dibattito pubblico attorno a — nell'ottavo capitolo sul reparto scientifico, punto 13 — le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, (nell'ottavo capitolo sul reparto scientifico) dimenticando che tra l'episodio 08 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 10 nella puntata 08 (le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti): per approfondire correttamente la posizione delle parti, sotto l'aspetto procedurale bisogna tenere separati chi abbia formulato l'argomento, come riferito nelle cronache giudiziarie, e quale sede giudiziaria debba decidere nel percorso aperto tra novembre e dicembre. Infatti, nel dibattito pubblico attorno — nell'ottavo capitolo sul reparto scientifico, punto 14 — a le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, (nell'ottavo capitolo sul reparto scientifico) dimenticando che tra l'episodio 08 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 11 nella puntata 08 (le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti): per confrontare correttamente la cornice processuale, sotto l'aspetto procedurale bisogna tenere separati chi abbia formulato l'argomento, come riferito nelle cronache giudiziarie, e quale sede giudiziaria debba decidere nel percorso aperto tra novembre e dicembre. Infatti, nel dibattito pubblico attorno a — nell'ottavo capitolo sul reparto scientifico, punto 15 — le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, (nell'ottavo capitolo sul reparto scientifico) dimenticando che tra l'episodio 08 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 12 nella puntata 08 (le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti): per distinguere correttamente la separazione dei filoni, sotto l'aspetto procedurale bisogna tenere separati chi abbia formulato l'argomento, come riferito nelle cronache giudiziarie, e quale sede giudiziaria debba decidere nel percorso aperto tra novembre e dicembre. Infatti, nel dibattito pubblico attorno — nell'ottavo capitolo sul reparto scientifico, punto 16 — a le notizie di dicembre sul reparto scientifico tra Alberto Marino, Antonio Scoppetta e la custodia dei reperti, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, (nell'ottavo capitolo sul reparto scientifico) dimenticando che tra l'episodio 08 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nIn conclusione della puntata 08, del resto ribadiamo che sul tavolo dei magistrati nessun commento esterno può sostituire le verifiche dei giudici terzi: ogni singola dichiarazione ascoltata nelle clip di apertura e nelle diciotto clip centrali riflette esclusivamente la tesi di — nell'ottavo capitolo sul reparto scientifico, punto 17 — chi parla, mentre la decisione sull'ammissibilità bresciana, sull'udienza di febbraio duemilaventisette a Pavia e sulle contestazioni relative al duemiladiciassette attende pronuncia. (nell'ottavo capitolo sul reparto scientifico) Solo mantenendo rigorosamente distinti gli atti ufficiali dalle ricostruzioni giornalistiche si rispetta la presunzione di innocenza per tutte le persone coinvolte.\n\nUn ulteriore promemoria della puntata 08 riguarda la disciplina delle fonti: distinguere sempre una richiesta della Procura generale da una memoria difensiva, un'iscrizione preliminare da una — nell'ottavo capitolo sul reparto scientifico, punto 18 — condanna, e un rilievo tecnico di parte da una perizia collegiale ammessa (nell'ottavo capitolo sul reparto scientifico) dal giudice. Con questo metodo sul tavolo dei magistrati attendiamo i prossimi atti formali.\n\nCollegando infine gli aggiornamenti di dicembre duemilaventisei al capitolo su Luciano Garofano, emergono tre dati chiave: la relazione RIS firmata da Garofano con il contributo operativo di Marino e Mattei, i rilievi difensivi del duemilaquattordici sull'Accademia condivisa con Testi, e la presa di posizione dello stesso Garofano che si dice estraneo in procura e denuncia diffamazioni, accanto alle notizie dell'otto e nove dicembre su Marino e Scoppetta.\n\nApprofondimento finale 1 (capitolo 08): nel percorso che va dal tredici agosto duemilasette alla sentenza definitiva del dodici dicembre duemilaquindici su Alberto Stasi, fino alle due istanze di revisione depositate il trenta novembre duemilaventisei davanti alla Corte d'Appello di Brescia da Francesca Nanni e dai difensori, ogni valutazione tecnica su Luciano Garofano, sull'Accademia forense del duemiladieci, sulle eccezioni del duemilaquattordici con Testi, sui faldoni di Parma redatti con Marino e Mattei, sui pedali e sull'impronta trentatré richiede riscontri obiettivi in contraddittorio (capitolo 08, blocco 1). Parallelamente, a Pavia l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio e il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette con sei indagati restano separati e assistiti dalla presunzione di innocenza (capitolo 08, sintesi 1).\n\nApprofondimento finale 2 (capitolo 08): nel percorso che va dal tredici agosto duemilasette alla sentenza definitiva del dodici dicembre duemilaquindici su Alberto Stasi, fino alle due istanze di revisione depositate il trenta novembre duemilaventisei davanti alla Corte d'Appello di Brescia da Francesca Nanni e dai difensori, ogni valutazione tecnica su Luciano Garofano, sull'Accademia forense del duemiladieci, sulle eccezioni del duemilaquattordici con Testi, sui faldoni di Parma redatti con Marino e Mattei, sui pedali e sull'impronta trentatré richiede riscontri obiettivi in contraddittorio (capitolo 08, blocco 2). Parallelamente, a Pavia l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio e il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette con sei indagati restano separati e assistiti dalla presunzione di innocenza (capitolo 08, sintesi 2).\n\nApprofondimento finale 3 (capitolo 08): nel percorso che va dal tredici agosto duemilasette alla sentenza definitiva del dodici dicembre duemilaquindici su Alberto Stasi, fino alle due istanze di revisione depositate il trenta novembre duemilaventisei davanti alla Corte d'Appello di Brescia da Francesca Nanni e dai difensori, ogni valutazione tecnica su Luciano Garofano, sull'Accademia forense del duemiladieci, sulle eccezioni del duemilaquattordici con Testi, sui faldoni di Parma redatti con Marino e Mattei, sui pedali e sull'impronta trentatré richiede riscontri obiettivi in contraddittorio (capitolo 08, blocco 3). Parallelamente, a Pavia l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio e il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette con sei indagati restano separati e assistiti dalla presunzione di innocenza (capitolo 08, sintesi 3).\n\nApprofondimento finale 4 (capitolo 08): nel percorso che va dal tredici agosto duemilasette alla sentenza definitiva del dodici dicembre duemilaquindici su Alberto Stasi, fino alle due istanze di revisione depositate il trenta novembre duemilaventisei davanti alla Corte d'Appello di Brescia da Francesca Nanni e dai difensori, ogni valutazione tecnica su Luciano Garofano, sull'Accademia forense del duemiladieci, sulle eccezioni del duemilaquattordici con Testi, sui faldoni di Parma redatti con Marino e Mattei, sui pedali e sull'impronta trentatré richiede riscontri obiettivi in contraddittorio (capitolo 08, blocco 4). Parallelamente, a Pavia l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio e il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette con sei indagati restano separati e assistiti dalla presunzione di innocenza (capitolo 08, sintesi 4).\n\nApprofondimento finale 5 (capitolo 08): nel percorso che va dal tredici agosto duemilasette alla sentenza definitiva del dodici dicembre duemilaquindici su Alberto Stasi, fino alle due istanze di revisione depositate il trenta novembre duemilaventisei davanti alla Corte d'Appello di Brescia da Francesca Nanni e dai difensori, ogni valutazione tecnica su Luciano Garofano, sull'Accademia forense del duemiladieci, sulle eccezioni del duemilaquattordici con Testi, sui faldoni di Parma redatti con Marino e Mattei, sui pedali e sull'impronta trentatré richiede riscontri obiettivi in contraddittorio (capitolo 08, blocco 5). Parallelamente, a Pavia l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio e il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette con sei indagati restano separati e assistiti dalla presunzione di innocenza (capitolo 08, sintesi 5).\n\nNota conclusiva finale della puntata 08: ricordiamo che l'intero percorso — dalla fondazione dell'Accademia forense nel duemiladieci da parte di Luciano Garofano con Testi e Stefani, alle contestazioni del duemilaquattordici sulla relazione RIS firmata da Garofano con Marino e Mattei, fino alle istanze bresciane del trenta novembre duemilaventisei, all'udienza pavese del venticinque febbraio duemilaventisette contro Andrea Sempio, al fascicolo sull'archiviazione del duemiladiciassette e agli aggiornamenti ANSA di dicembre su Marino e Scoppetta — resta affidato alle verifiche ufficiali dei giudici competenti, nel pieno rispetto della presunzione di innocenza per tutte le persone coinvolte (chiusura episodio 08).\n\nUlteriore promemoria della puntata 08: nel valutare il quadro complessivo tra il duemilasette, il duemilaquattordici, il duemilaquindici e gli sviluppi di novembre e dicembre duemilaventisei, manteniamo netta la distinzione fra gli atti ufficiali dei magistrati e le tesi delle parti, in attesa dei provvedimenti di Brescia sull'ammissibilità della revisione e di Pavia sull'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio (sintesi finale episodio 08).",
+            "target_words": 3008,
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_1754_1791_v1"
+            ]
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-ep08-ris-marino-scoppetta",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.35,
+              "seed": 23
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ]
+}

@@ -37,4 +37,11 @@ Canarino dimostra il rifiuto del restart con un job attivo, consegna durante il 
   segnalato il riuso di una cartella Drive già associata a un job SUCCEEDED.
   Questo resta da correggere prima del canarino editoriale.
 
-La prova dimostra il deploy pulito e la readiness verde. In seguito il canarino Archiviazione clips v2 `job_1797275798582213310_2dc06a92` ha completato la consegna Drive; il run Impronta clips v2 aveva già consegnato. Il controllo dimostra che il binario installato completa il final handoff, ma non prova il rifiuto del restart con job attivo né il resume dopo shutdown. Inoltre il cut Archiviazione consegnato è editorialmente fuori tema (vedi ticket 05). Il canarino di drain/ripresa e un cut editoriale corretto restano aperti.
+La prova dimostra il deploy pulito e la readiness verde. In seguito i canarini Impronta e Archiviazione clips v2 hanno completato la consegna Drive. Il controllo dimostra che il binario installato completa il final handoff, ma non prova il rifiuto del restart con job attivo né il resume dopo shutdown. Inoltre il cut Archiviazione consegnato è editorialmente fuori tema (vedi ticket 05). Il canarino di drain/ripresa e un cut editoriale corretto restano aperti.
+
+## Deploy successivo — 2026-12-14 19:47 UTC
+
+- Installato il commit pulito `c2a6551fe` (`worker-calendar-v1.1.0-968-gc2a6551fe`), binario SHA-256 `89bb57b2d19f8b346aca1e6461a0cc7e536f026fb575d1b96d515c0b9045ad15`, MainPID `324750`.
+- `/health` e `/ready` HTTP 200, `git_dirty=false`, checkout/runtime `c2a6551fe` MATCH. Al controllo: zero job attivi.
+- Il preflight-only sulla release installata ha eseguito i controlli locali e remoti senza inviare un job; ha rifiutato il payload Impronta storico per `SCRIPT_DUPLICATE_OVERLAP` (85,4%) e ha segnalato che il subfolder Drive era già associato a una consegna riuscita. Il rifiuto è corretto per questa ripetizione non autorizzata e dimostra che le guardie sono attive.
+- Resta da provare il comportamento del deploy durante un job attivo e il resume idempotente dopo shutdown; perciò il ticket rimane PARZIALE.

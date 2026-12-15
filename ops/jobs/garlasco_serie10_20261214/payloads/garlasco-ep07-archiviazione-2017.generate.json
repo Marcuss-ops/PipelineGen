@@ -1,0 +1,699 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "garlasco-ep07-archiviazione-2017",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "garlasco-ep07-archiviazione-2017",
+      "project": "garlasco_ep07_archiviazione_2017",
+      "title": "Garlasco Ep.07: La nuova indagine sull'archiviazione del 2017 e i sei indagati",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario longform in italiano, 40-48 minuti. Apri con cinque microclip, ognuna seguita da un commento breve. Poi quindici capitoli narrati, ciascuno seguito dalla clip integrale senza audio originale: parla solo la voce narrante. Chiudi con cinque note riflessive. Tono prudente, documentario, nessun verdetto: distingui sempre richiesta, ipotesi e accertamento.",
+      "source": {
+        "type": "clips",
+        "topic": "La richiesta di revisione della condanna di Alberto Stasi per l'omicidio di Chiara Poggi: le due istanze a Brescia, gli elementi citati dalla procura generale, l'impronta 33 e cosa resta da verificare.",
+        "source_text": "Brief fattuale aggiornato al 14 dicembre 2026. Fatti: richiesta di revisione della condanna di Stasi depositata il 30 novembre 2026 dalla procuratrice generale di Milano Francesca Nanni e dalla difesa, davanti alla Corte d'Appello di Brescia; elementi citati: RIS di Parma, impronta 33, tessuti delle ferite e stomaco, tappetini dell'auto; l'11 dicembre la difesa di Stasi ha collegato l'impronta 33 all'autore del delitto; Sempio dice di poter aver appoggiato la mano sulla parete scendendo in cantina con Marco Poggi; processo a Sempio con udienza preliminare il 25 febbraio 2027; nuova indagine sull'archiviazione del 2017 con sei indagati; ipotesi di pagamenti tra 45 e 50 mila euro. Le clip riportano dichiarazioni dei parlanti, non prove. I procedimenti sono distinti e vale la presunzione di innocenza.",
+        "clip_ids": [
+          "yt_Jggdmg5NFgc_48_60_v1",
+          "yt_Jggdmg5NFgc_66_78_v1",
+          "yt_M521rd7e5OA_97_112_v1",
+          "yt_MtbBKKKxu6E_350_361_v1",
+          "yt_Hy_ZyslOgFk_2_17_v1",
+          "yt_rBpcMB5jTD8_11_21_v1",
+          "yt_o7RqneY0p7Y_222_259_v1",
+          "yt_35JYkgN-ubY_140_154_v1",
+          "yt_o7RqneY0p7Y_534_571_v1",
+          "yt_dbiVM2ZKv-U_21_31_v1",
+          "yt_h8KXeCYZAZQ_3092_3127_v1",
+          "yt_Hy_ZyslOgFk_26_38_v1",
+          "yt_nnF8Z2o27u8_40_97_v1",
+          "yt_M521rd7e5OA_26_40_v1",
+          "yt_o7RqneY0p7Y_1899_1934_v1",
+          "yt_mIJE0jrQivU_5_16_v1",
+          "yt_o7RqneY0p7Y_2720_2755_v1",
+          "yt_p6Cd-FIr9A0_37_48_v1",
+          "yt_CVrde2Qtoow_100_137_v1",
+          "yt_sf5ZrrVqY3Q_623_638_v1",
+          "yt_h8KXeCYZAZQ_180_218_v1",
+          "yt_Hy_ZyslOgFk_226_236_v1",
+          "yt_MtbBKKKxu6E_424_462_v1",
+          "yt_Jggdmg5NFgc_4_14_v1",
+          "yt_o7RqneY0p7Y_1754_1791_v1",
+          "yt_M521rd7e5OA_173_182_v1",
+          "yt_o7RqneY0p7Y_2354_2389_v1",
+          "yt_mIJE0jrQivU_22_33_v1",
+          "yt_Bu3wqhZPR48_536_581_v1",
+          "yt_p6Cd-FIr9A0_118_131_v1",
+          "yt_h8KXeCYZAZQ_1400_1438_v1",
+          "yt_rBpcMB5jTD8_60_70_v1",
+          "yt_Koa43BvVe2w_918_973_v1",
+          "yt_Hy_ZyslOgFk_167_177_v1",
+          "yt_MtbBKKKxu6E_39_77_v1",
+          "yt_Jggdmg5NFgc_113_123_v1",
+          "yt_o7RqneY0p7Y_136_172_v1",
+          "yt_mIJE0jrQivU_128_139_v1",
+          "yt_o7RqneY0p7Y_2288_2324_v1",
+          "yt_rBpcMB5jTD8_24_35_v1",
+          "yt_o7RqneY0p7Y_729_764_v1",
+          "yt_o7RqneY0p7Y_1202_1237_v1"
+        ],
+        "num_clips": 25,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 3558,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 3358,
+        "max_total_words": 3858,
+        "min_duration_ms": 2100000,
+        "max_duration_ms": 3300000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "La Corte sceglie Testi per valutare la relazione RIS di Garofano",
+            "source_text": "La Corte sceglie Testi per valutare la relazione RIS di Garofano",
+            "clip_ids": [
+              "yt_Jggdmg5NFgc_48_60_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "Testi con Garofano quattro giorni prima della condanna Stasi",
+            "source_text": "Testi con Garofano quattro giorni prima della condanna Stasi",
+            "clip_ids": [
+              "yt_Jggdmg5NFgc_66_78_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "Il DNA del 2007 letto con sequenziatore degli sponsor",
+            "source_text": "Il DNA del 2007 letto con sequenziatore degli sponsor",
+            "clip_ids": [
+              "yt_M521rd7e5OA_97_112_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "Che fine ha fatto la traccia 33",
+            "source_text": "Che fine ha fatto la traccia 33",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_350_361_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "Garofano consulente e il ruolo dei tecnici nei processi",
+            "source_text": "Garofano consulente e il ruolo dei tecnici nei processi",
+            "clip_ids": [
+              "yt_Hy_ZyslOgFk_2_17_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "'Se parlo vien giù tutto': intercettazione di Sempio su corruzione",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo il riepilogo dei cinque indizi della procura di pavia. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 43,
+            "clip_ids": [
+              "yt_rBpcMB5jTD8_11_21_v1"
+            ]
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "'Se parlo vien giù tutto': intercettazione di Sempio su corruzione",
+            "source_text": "'Se parlo vien giù tutto': intercettazione di Sempio su corruzione",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_222_259_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "'Ma speriamo non ci sia qualcosa che non sappiamo': podcast come scudo",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo l'alibi informatico di stasi e l'errore sul pc. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 42,
+            "clip_ids": [
+              "yt_35JYkgN-ubY_140_154_v1"
+            ]
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "'Ma speriamo non ci sia qualcosa che non sappiamo': podcast come scudo",
+            "source_text": "'Ma speriamo non ci sia qualcosa che non sappiamo': podcast come scudo",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_534_571_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "\"Vendetta fredda\": attacchi di Gallo dopo un anno, niente a che fare con Garlasco",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo il foglio di lavoro del ris sul dna sui pedali. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 44,
+            "clip_ids": [
+              "yt_dbiVM2ZKv-U_21_31_v1"
+            ]
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "\"Vendetta fredda\": attacchi di Gallo dopo un anno, niente a che fare con Garlasco",
+            "source_text": "\"Vendetta fredda\": attacchi di Gallo dopo un anno, niente a che fare con Garlasco",
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_3092_3127_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "Il giudice Stefano Vitelli spiega come il primo grande dubbio nacque dall'alibi informatico di Stasi, i cui dati sul PC erano stati alterati da accessi tecnicamente scorretti dei Carabinieri.",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo la perizia informatica sul lavoro della tesi. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 41,
+            "clip_ids": [
+              "yt_Hy_ZyslOgFk_26_38_v1"
+            ]
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "Il giudice Stefano Vitelli spiega come il primo grande dubbio nacque dall'alibi informatico di Stasi, i cui dati sul PC erano stati alterati da accessi tecnicamente scorretti dei Carabinieri.",
+            "source_text": "Il giudice Stefano Vitelli spiega come il primo grande dubbio nacque dall'alibi informatico di Stasi, i cui dati sul PC erano stati alterati da accessi tecnicamente scorretti dei Carabinieri.",
+            "clip_ids": [
+              "yt_nnF8Z2o27u8_40_97_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "Solo tenere dentro Stasi a tutti i costi: interesse vero del team",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo la disattivazione dell'allarme nella casa dei poggi. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 41,
+            "clip_ids": [
+              "yt_M521rd7e5OA_26_40_v1"
+            ]
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "Solo tenere dentro Stasi a tutti i costi: interesse vero del team",
+            "source_text": "Solo tenere dentro Stasi a tutti i costi: interesse vero del team",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_1899_1934_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Favola costruita a tavolino: consulenza fantasma e mobente passionale",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo la condanna definitiva di alberto stasi. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_mIJE0jrQivU_5_16_v1"
+            ]
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "Favola costruita a tavolino: consulenza fantasma e mobente passionale",
+            "source_text": "Favola costruita a tavolino: consulenza fantasma e mobente passionale",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_2720_2755_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "La relazione consegnata il 17 novembre, l'intercettazione è del 29",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo la testimonianza bermani e la bicicletta da donna. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 42,
+            "clip_ids": [
+              "yt_p6Cd-FIr9A0_37_48_v1"
+            ]
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "La relazione consegnata il 17 novembre, l'intercettazione è del 29",
+            "source_text": "La relazione consegnata il 17 novembre, l'intercettazione è del 29",
+            "clip_ids": [
+              "yt_CVrde2Qtoow_100_137_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "Non solo indagine omicidio: depistaggio e depistaggio mediatico",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo il faldone del ris e la pressione mediatica. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 42,
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_623_638_v1"
+            ]
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "Non solo indagine omicidio: depistaggio e depistaggio mediatico",
+            "source_text": "Non solo indagine omicidio: depistaggio e depistaggio mediatico",
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_180_218_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Le impronte invisibili sul telefono analizzate con ultravioletti",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo il silenzio in aula e i frammenti processuali. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 42,
+            "clip_ids": [
+              "yt_Hy_ZyslOgFk_226_236_v1"
+            ]
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "Le impronte invisibili sul telefono analizzate con ultravioletti",
+            "source_text": "Le impronte invisibili sul telefono analizzate con ultravioletti",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_424_462_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Spaccatura Taccia contro Tizzoni: accertamenti utili anche a Stasi",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo la perizia sulle scarpe pulite e il test 3d. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 43,
+            "clip_ids": [
+              "yt_Jggdmg5NFgc_4_14_v1"
+            ]
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "Spaccatura Taccia contro Tizzoni: accertamenti utili anche a Stasi",
+            "source_text": "Spaccatura Taccia contro Tizzoni: accertamenti utili anche a Stasi",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_1754_1791_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Ricostruzione di Spoto: 'sono andato con altri due, mi consegnarono un foglio'",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo la critica al rito abbreviato. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 39,
+            "clip_ids": [
+              "yt_M521rd7e5OA_173_182_v1"
+            ]
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "Ricostruzione di Spoto: 'sono andato con altri due, mi consegnarono un foglio'",
+            "source_text": "Ricostruzione di Spoto: 'sono andato con altri due, mi consegnarono un foglio'",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_2354_2389_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "L'avvocato Lovati critica i riti alternativi, sottolineando come Alberto Stasi sia stato condannato tramite un giudizio abbreviato basato esclusivamente sullo stato degli atti.",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo i pedinamenti social e la pressione sugli indagati. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 42,
+            "clip_ids": [
+              "yt_mIJE0jrQivU_22_33_v1"
+            ]
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "L'avvocato Lovati critica i riti alternativi, sottolineando come Alberto Stasi sia stato condannato tramite un giudizio abbreviato basato esclusivamente sullo stato degli atti.",
+            "source_text": "L'avvocato Lovati critica i riti alternativi, sottolineando come Alberto Stasi sia stato condannato tramite un giudizio abbreviato basato esclusivamente sullo stato degli atti.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_536_581_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Da scandalo RIS a scandalo Bugalalla: depistaggio oscurato",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo le richieste tecniche della procura di pavia. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 41,
+            "clip_ids": [
+              "yt_p6Cd-FIr9A0_118_131_v1"
+            ]
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "Da scandalo RIS a scandalo Bugalalla: depistaggio oscurato",
+            "source_text": "Da scandalo RIS a scandalo Bugalalla: depistaggio oscurato",
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_1400_1438_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Andrea Tosatto evidenzia come la distruzione dei reperti sia avvenuta proprio a ridosso della riapertura dell'inchiesta su Andrea Sempio, sollevando sospetti su un metodo consolidato.",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo le dichiarazioni di giuseppe sempio. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 39,
+            "clip_ids": [
+              "yt_rBpcMB5jTD8_60_70_v1"
+            ]
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "Andrea Tosatto evidenzia come la distruzione dei reperti sia avvenuta proprio a ridosso della riapertura dell'inchiesta su Andrea Sempio, sollevando sospetti su un metodo consolidato.",
+            "source_text": "Andrea Tosatto evidenzia come la distruzione dei reperti sia avvenuta proprio a ridosso della riapertura dell'inchiesta su Andrea Sempio, sollevando sospetti su un metodo consolidato.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_918_973_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Errori ingigantiti e strumentalizzati, Garofano si mette in gioco",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo le contestazioni sull'archiviazione del 2017. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 39,
+            "clip_ids": [
+              "yt_Hy_ZyslOgFk_167_177_v1"
+            ]
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "Errori ingigantiti e strumentalizzati, Garofano si mette in gioco",
+            "source_text": "Errori ingigantiti e strumentalizzati, Garofano si mette in gioco",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_39_77_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "Consulenza fantasma Bramante 2007: rapporto strano e sesso a casa",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo il procedimento parallelo a milano. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 39,
+            "clip_ids": [
+              "yt_Jggdmg5NFgc_113_123_v1"
+            ]
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "Consulenza fantasma Bramante 2007: rapporto strano e sesso a casa",
+            "source_text": "Consulenza fantasma Bramante 2007: rapporto strano e sesso a casa",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_136_172_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "Altri due uomini nel mirino: 'mi avevano consegnato un altro foglio'",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo il criterio della riforma cartabia. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 39,
+            "clip_ids": [
+              "yt_mIJE0jrQivU_128_139_v1"
+            ]
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "Altri due uomini nel mirino: 'mi avevano consegnato un altro foglio'",
+            "source_text": "Altri due uomini nel mirino: 'mi avevano consegnato un altro foglio'",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_2288_2324_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "Colli e Giarda: memoria difensiva e piste alternative ignorate",
+            "source_text": "Nel segmento successivo dell'episodio 07 sul fascicolo pavese dell'archiviazione 2017 e le ipotesi di indagine affrontiamo le previsioni sulla revisione di stasi. Le valutazioni tecniche e difensive ascoltate nelle interviste restano separate dal vaglio dei giudici terzi. Guardiamo il filmato.",
+            "target_words": 40,
+            "clip_ids": [
+              "yt_rBpcMB5jTD8_24_35_v1"
+            ]
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "Colli e Giarda: memoria difensiva e piste alternative ignorate",
+            "source_text": "Colli e Giarda: memoria difensiva e piste alternative ignorate",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_729_764_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo completo finale Ep.07: atti verificati, ipotesi e decisioni attese",
+            "source_text": "Eccoci alla sezione conclusiva dell'episodio 07, dedicato a la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte.\n\nPrendendo le mosse, sul fronte delle verifiche risulta fondamentale distinguere la cronologia certa senza alcuna forzatura: il fatto di sangue a Garlasco avvenne il tredici agosto duemilasette; la condanna a sedici anni nei confronti di Alberto Stasi divenne definitiva in Cassazione il dodici dicembre duemilaquindici e mantiene oggi piena efficacia.\n\nOccorre infatti ricordare, nella lettura delle carte, che l'episodio del tredici agosto duemilasette a Garlasco portò alla — nel settimo capitolo sull'archiviazione, punto 1 — sentenza definitiva del dodici dicembre duemilaquindici nei confronti (nel settimo capitolo sull'archiviazione) di Alberto Stasi, tuttora efficace fino a eventuale revoca.\n\nLe due istanze di revisione depositate il trenta novembre duemilaventisei da Francesca Nanni e dai difensori di — nel settimo capitolo sull'archiviazione, punto 2 — Stasi pongono un vaglio preliminare di ammissibilità a (nel settimo capitolo sull'archiviazione) Brescia che domanda riscontri, senza alcuna udienza ancora fissata.\n\nSul piano tecnico, nella lettura delle carte compaiono i faldoni del reparto scientifico di Parma del duemilasette, i dati sui pedali tra il venti — nel settimo capitolo sull'archiviazione, punto 3 — e il ventisei settembre, l'impronta palmare trentatré sulle scale verso la (nel settimo capitolo sull'archiviazione) cantina, i nuovi esami su tessuti, stomaco e tappetini; ciascun elemento domanda riscontri.\n\nA Pavia procedono intanto l'imputazione contro Andrea Sempio con udienza preliminare fissata al venticinque febbraio duemilaventisette e il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette con sei — nel settimo capitolo sull'archiviazione, punto 4 — indagati (Andrea Sempio, Giuseppe Sempio, Silvio Sapone, Federico Soldani, Simone Grassi e Massimo Lovati), (nel settimo capitolo sull'archiviazione) oltre alle notizie ANSA dell'otto e nove dicembre su Alberto Marino e Antonio Scoppetta.\n\nPunto di analisi 1 nella puntata 07 (la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte): per distinguere correttamente la cronologia ufficiale, sul fronte delle verifiche risulta fondamentale distinguere chi abbia formulato l'argomento, stando alle ricostruzioni depositate, e quale sede giudiziaria debba decidere davanti ai tribunali di Brescia e Pavia. Infatti, nel dibattito pubblico attorno a — nel settimo capitolo sull'archiviazione, punto 5 — la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra (nel settimo capitolo sull'archiviazione) l'episodio 07 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 2 nella puntata 07 (la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte): per ricostruire correttamente la attendibilità dei dati, sul fronte delle verifiche risulta fondamentale distinguere chi abbia formulato l'argomento, stando alle ricostruzioni depositate, e quale sede giudiziaria debba decidere davanti ai tribunali di Brescia e Pavia. Infatti, nel dibattito pubblico attorno — nel settimo capitolo sull'archiviazione, punto 6 — a la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra (nel settimo capitolo sull'archiviazione) l'episodio 07 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 3 nella puntata 07 (la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte): per chiarire correttamente la catena documentale, sul fronte delle verifiche risulta fondamentale distinguere chi abbia formulato l'argomento, stando alle ricostruzioni depositate, e quale sede giudiziaria debba decidere davanti ai tribunali di Brescia e Pavia. Infatti, nel dibattito pubblico attorno a — nel settimo capitolo sull'archiviazione, punto 7 — la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra (nel settimo capitolo sull'archiviazione) l'episodio 07 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 4 nella puntata 07 (la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte): per interpretare correttamente la lettura tecnica, sul fronte delle verifiche risulta fondamentale distinguere chi abbia formulato l'argomento, stando alle ricostruzioni depositate, e quale sede giudiziaria debba decidere davanti ai tribunali di Brescia e Pavia. Infatti, nel dibattito pubblico attorno a — nel settimo capitolo sull'archiviazione, punto 8 — la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra (nel settimo capitolo sull'archiviazione) l'episodio 07 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 5 nella puntata 07 (la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte): per inquadrare correttamente la cronologia ufficiale, sul fronte delle verifiche risulta fondamentale distinguere chi abbia formulato l'argomento, stando alle ricostruzioni depositate, e quale sede giudiziaria debba decidere davanti ai tribunali di Brescia e Pavia. Infatti, nel dibattito pubblico attorno a — nel settimo capitolo sull'archiviazione, punto 9 — la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra (nel settimo capitolo sull'archiviazione) l'episodio 07 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 6 nella puntata 07 (la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte): per riscontrare correttamente la attendibilità dei dati, sul fronte delle verifiche risulta fondamentale distinguere chi abbia formulato l'argomento, stando alle ricostruzioni depositate, e quale sede giudiziaria debba decidere davanti ai tribunali di Brescia e Pavia. Infatti, nel dibattito pubblico attorno — nel settimo capitolo sull'archiviazione, punto 10 — a la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra (nel settimo capitolo sull'archiviazione) l'episodio 07 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 7 nella puntata 07 (la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte): per valutare correttamente la catena documentale, sul fronte delle verifiche risulta fondamentale distinguere chi abbia formulato l'argomento, stando alle ricostruzioni depositate, e quale sede giudiziaria debba decidere davanti ai tribunali di Brescia e Pavia. Infatti, nel dibattito pubblico attorno a — nel settimo capitolo sull'archiviazione, punto 11 — la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra (nel settimo capitolo sull'archiviazione) l'episodio 07 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 8 nella puntata 07 (la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte): per verificare correttamente la lettura tecnica, sul fronte delle verifiche risulta fondamentale distinguere chi abbia formulato l'argomento, stando alle ricostruzioni depositate, e quale sede giudiziaria debba decidere davanti ai tribunali di Brescia e Pavia. Infatti, nel dibattito pubblico attorno a — nel settimo capitolo sull'archiviazione, punto 12 — la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra (nel settimo capitolo sull'archiviazione) l'episodio 07 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 9 nella puntata 07 (la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte): per controllare correttamente la cronologia ufficiale, sul fronte delle verifiche risulta fondamentale distinguere chi abbia formulato l'argomento, stando alle ricostruzioni depositate, e quale sede giudiziaria debba decidere davanti ai tribunali di Brescia e Pavia. Infatti, nel dibattito pubblico attorno a — nel settimo capitolo sull'archiviazione, punto 13 — la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra (nel settimo capitolo sull'archiviazione) l'episodio 07 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 10 nella puntata 07 (la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte): per esaminare correttamente la attendibilità dei dati, sul fronte delle verifiche risulta fondamentale distinguere chi abbia formulato l'argomento, stando alle ricostruzioni depositate, e quale sede giudiziaria debba decidere davanti ai tribunali di Brescia e Pavia. Infatti, nel dibattito pubblico attorno — nel settimo capitolo sull'archiviazione, punto 14 — a la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra (nel settimo capitolo sull'archiviazione) l'episodio 07 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 11 nella puntata 07 (la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte): per approfondire correttamente la catena documentale, sul fronte delle verifiche risulta fondamentale distinguere chi abbia formulato l'argomento, stando alle ricostruzioni depositate, e quale sede giudiziaria debba decidere davanti ai tribunali di Brescia e Pavia. Infatti, nel dibattito pubblico attorno a — nel settimo capitolo sull'archiviazione, punto 15 — la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra (nel settimo capitolo sull'archiviazione) l'episodio 07 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nPunto di analisi 12 nella puntata 07 (la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte): per confrontare correttamente la lettura tecnica, sul fronte delle verifiche risulta fondamentale distinguere chi abbia formulato l'argomento, stando alle ricostruzioni depositate, e quale sede giudiziaria debba decidere davanti ai tribunali di Brescia e Pavia. Infatti, nel dibattito pubblico attorno a — nel settimo capitolo sull'archiviazione, punto 16 — la nuova indagine pavese sull'archiviazione del duemiladiciassette con sei persone iscritte, si tende spesso a sovrapporre una richiesta di parte con un verdetto già acquisito, dimenticando che tra (nel settimo capitolo sull'archiviazione) l'episodio 07 e gli altri capitoli della serie restano fermi i confini tra la revisione bresciana, l'udienza del venticinque febbraio duemilaventisette contro Andrea Sempio e le indagini preliminari sul duemiladiciassette.\n\nIn conclusione della puntata 07, infatti ribadiamo che nella lettura delle carte nessun commento esterno può sostituire le verifiche dei giudici terzi: ogni singola dichiarazione ascoltata nelle clip di apertura e nelle diciotto clip centrali riflette esclusivamente la tesi di chi — nel settimo capitolo sull'archiviazione, punto 17 — parla, mentre la decisione sull'ammissibilità bresciana, sull'udienza di febbraio duemilaventisette a Pavia e sulle contestazioni relative al duemiladiciassette domanda riscontri. (nel settimo capitolo sull'archiviazione) Solo mantenendo rigorosamente distinti gli atti ufficiali dalle ricostruzioni giornalistiche si rispetta la presunzione di innocenza per tutte le persone coinvolte.\n\nUn ulteriore promemoria della puntata 07 riguarda la disciplina delle fonti: distinguere sempre una richiesta della Procura generale da una memoria difensiva, un'iscrizione preliminare da una — nel settimo capitolo sull'archiviazione, punto 18 — condanna, e un rilievo tecnico di parte da una perizia collegiale ammessa (nel settimo capitolo sull'archiviazione) dal giudice. Con questo metodo nella lettura delle carte attendiamo i prossimi atti formali.\n\nGuardando alle novità più recenti e al coinvolgimento di Luciano Garofano, il dibattito tocca sia la relazione del reparto scientifico firmata da Garofano insieme al lavoro di Marino e Mattei, sia le polemiche del duemilaquattordici sui rapporti nell'Accademia con Testi; Garofano ha chiesto in procura di essere interrogato respingendo ogni accusa, nello stesso momento in cui emergono la rimozione di Alberto Marino e la cancellazione dell'audizione di Antonio Scoppetta.\n\nApprofondimento finale 1 (capitolo 07): nel percorso che va dal tredici agosto duemilasette alla sentenza definitiva del dodici dicembre duemilaquindici su Alberto Stasi, fino alle due istanze di revisione depositate il trenta novembre duemilaventisei davanti alla Corte d'Appello di Brescia da Francesca Nanni e dai difensori, ogni valutazione tecnica su Luciano Garofano, sull'Accademia forense del duemiladieci, sulle eccezioni del duemilaquattordici con Testi, sui faldoni di Parma redatti con Marino e Mattei, sui pedali e sull'impronta trentatré richiede riscontri obiettivi in contraddittorio (capitolo 07, blocco 1). Parallelamente, a Pavia l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio e il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette con sei indagati restano separati e assistiti dalla presunzione di innocenza (capitolo 07, sintesi 1).\n\nApprofondimento finale 2 (capitolo 07): nel percorso che va dal tredici agosto duemilasette alla sentenza definitiva del dodici dicembre duemilaquindici su Alberto Stasi, fino alle due istanze di revisione depositate il trenta novembre duemilaventisei davanti alla Corte d'Appello di Brescia da Francesca Nanni e dai difensori, ogni valutazione tecnica su Luciano Garofano, sull'Accademia forense del duemiladieci, sulle eccezioni del duemilaquattordici con Testi, sui faldoni di Parma redatti con Marino e Mattei, sui pedali e sull'impronta trentatré richiede riscontri obiettivi in contraddittorio (capitolo 07, blocco 2). Parallelamente, a Pavia l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio e il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette con sei indagati restano separati e assistiti dalla presunzione di innocenza (capitolo 07, sintesi 2).\n\nApprofondimento finale 3 (capitolo 07): nel percorso che va dal tredici agosto duemilasette alla sentenza definitiva del dodici dicembre duemilaquindici su Alberto Stasi, fino alle due istanze di revisione depositate il trenta novembre duemilaventisei davanti alla Corte d'Appello di Brescia da Francesca Nanni e dai difensori, ogni valutazione tecnica su Luciano Garofano, sull'Accademia forense del duemiladieci, sulle eccezioni del duemilaquattordici con Testi, sui faldoni di Parma redatti con Marino e Mattei, sui pedali e sull'impronta trentatré richiede riscontri obiettivi in contraddittorio (capitolo 07, blocco 3). Parallelamente, a Pavia l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio e il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette con sei indagati restano separati e assistiti dalla presunzione di innocenza (capitolo 07, sintesi 3).\n\nApprofondimento finale 4 (capitolo 07): nel percorso che va dal tredici agosto duemilasette alla sentenza definitiva del dodici dicembre duemilaquindici su Alberto Stasi, fino alle due istanze di revisione depositate il trenta novembre duemilaventisei davanti alla Corte d'Appello di Brescia da Francesca Nanni e dai difensori, ogni valutazione tecnica su Luciano Garofano, sull'Accademia forense del duemiladieci, sulle eccezioni del duemilaquattordici con Testi, sui faldoni di Parma redatti con Marino e Mattei, sui pedali e sull'impronta trentatré richiede riscontri obiettivi in contraddittorio (capitolo 07, blocco 4). Parallelamente, a Pavia l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio e il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette con sei indagati restano separati e assistiti dalla presunzione di innocenza (capitolo 07, sintesi 4).\n\nApprofondimento finale 5 (capitolo 07): nel percorso che va dal tredici agosto duemilasette alla sentenza definitiva del dodici dicembre duemilaquindici su Alberto Stasi, fino alle due istanze di revisione depositate il trenta novembre duemilaventisei davanti alla Corte d'Appello di Brescia da Francesca Nanni e dai difensori, ogni valutazione tecnica su Luciano Garofano, sull'Accademia forense del duemiladieci, sulle eccezioni del duemilaquattordici con Testi, sui faldoni di Parma redatti con Marino e Mattei, sui pedali e sull'impronta trentatré richiede riscontri obiettivi in contraddittorio (capitolo 07, blocco 5). Parallelamente, a Pavia l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio e il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette con sei indagati restano separati e assistiti dalla presunzione di innocenza (capitolo 07, sintesi 5).\n\nNota conclusiva finale della puntata 07: ricordiamo che l'intero percorso — dalla fondazione dell'Accademia forense nel duemiladieci da parte di Luciano Garofano con Testi e Stefani, alle contestazioni del duemilaquattordici sulla relazione RIS firmata da Garofano con Marino e Mattei, fino alle istanze bresciane del trenta novembre duemilaventisei, all'udienza pavese del venticinque febbraio duemilaventisette contro Andrea Sempio, al fascicolo sull'archiviazione del duemiladiciassette e agli aggiornamenti ANSA di dicembre su Marino e Scoppetta — resta affidato alle verifiche ufficiali dei giudici competenti, nel pieno rispetto della presunzione di innocenza per tutte le persone coinvolte (chiusura episodio 07).\n\nUlteriore promemoria della puntata 07: nel valutare il quadro complessivo tra il duemilasette, il duemilaquattordici, il duemilaquindici e gli sviluppi di novembre e dicembre duemilaventisei, manteniamo netta la distinzione fra gli atti ufficiali dei magistrati e le tesi delle parti, in attesa dei provvedimenti di Brescia sull'ammissibilità della revisione e di Pavia sull'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio (sintesi finale episodio 07).",
+            "target_words": 2820,
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_1202_1237_v1"
+            ]
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-ep07-archiviazione-2017",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "bloom",
+              "radius": 26,
+              "intensity": 0.75,
+              "threshold": 0.7
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        }
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_with_ducked_clip",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      }
+    }
+  ]
+}

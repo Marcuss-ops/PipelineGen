@@ -1,14 +1,14 @@
 {
   "version": 3,
   "preset": "custom",
-  "correlation_id": "garlasco-ris-pedali-20261214-clips",
+  "correlation_id": "garlasco-ris-pedali-20261214-clips-v3",
   "force_refresh": true,
   "final_job": true,
   "items": [
     {
-      "id": "garlasco-ris-pedali-20261214-clips",
-      "project": "garlasco_ris_pedali_20261214_clips",
-      "title": "Garlasco: i pedali e le carte del RIS di Parma",
+      "id": "garlasco-ris-pedali-20261214-clips-v3",
+      "project": "garlasco_ris_pedali_20261214_clips_v3",
+      "title": "Garlasco: i pedali, le carte del RIS di Parma e cosa resta da verificare",
       "language": "it",
       "model": "gemma4:e4b",
       "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
@@ -18,33 +18,48 @@
         "topic": "La richiesta di revisione della condanna di Alberto Stasi per l'omicidio di Chiara Poggi: le due istanze a Brescia, gli elementi citati dalla procura generale, l'impronta 33 e cosa resta da verificare.",
         "source_text": "Brief fattuale aggiornato al 14 dicembre 2026. Fatti: richiesta di revisione della condanna di Stasi depositata il 30 novembre 2026 dalla procuratrice generale di Milano Francesca Nanni e dalla difesa, davanti alla Corte d'Appello di Brescia; elementi citati: RIS di Parma, impronta 33, tessuti delle ferite e stomaco, tappetini dell'auto; l'11 dicembre la difesa di Stasi ha collegato l'impronta 33 all'autore del delitto; Sempio dice di poter aver appoggiato la mano sulla parete scendendo in cantina con Marco Poggi; processo a Sempio con udienza preliminare il 25 febbraio 2027; nuova indagine sull'archiviazione del 2017 con sei indagati; ipotesi di pagamenti tra 45 e 50 mila euro. Le clip riportano dichiarazioni dei parlanti, non prove. I procedimenti sono distinti e vale la presunzione di innocenza.",
         "clip_ids": [
+          "yt_Koa43BvVe2w_40_57_v1",
+          "yt_Koa43BvVe2w_171_188_v1",
+          "yt_xxpJfbMG7Oo_247_262_v1",
           "yt_xxpJfbMG7Oo_1017_1031_v1",
           "yt_sf5ZrrVqY3Q_623_638_v1",
-          "yt_nnF8Z2o27u8_1137_1155_v1",
-          "yt_Bu3wqhZPR48_1742_1753_v1",
-          "yt_YJ6NTtHPEt8_441_454_v1",
-          "yt_nnF8Z2o27u8_1126_1169_v1",
-          "yt_Koa43BvVe2w_1128_1217_v1",
-          "yt_sf5ZrrVqY3Q_1183_1230_v1",
-          "yt_Bu3wqhZPR48_1200_1240_v1",
-          "yt_sf5ZrrVqY3Q_1230_1312_v1",
+          "yt_p6Cd-FIr9A0_118_131_v1",
           "yt_xxpJfbMG7Oo_1370_1433_v1",
-          "yt_Bu3wqhZPR48_1398_1464_v1",
-          "yt_Koa43BvVe2w_1684_1757_v1",
-          "yt_Bu3wqhZPR48_1708_1764_v1",
-          "yt_Bu3wqhZPR48_1764_1844_v1",
-          "yt_Bu3wqhZPR48_1960_2054_v1",
-          "yt_Bu3wqhZPR48_2430_2482_v1",
-          "yt_nnF8Z2o27u8_40_97_v1",
-          "yt_Koa43BvVe2w_40_95_v1",
-          "yt_nnF8Z2o27u8_149_221_v1",
-          "yt_zldJjKZqbZE_169_238_v1",
-          "yt_xxpJfbMG7Oo_174_232_v1",
-          "yt_nnF8Z2o27u8_237_303_v1",
-          "yt_Koa43BvVe2w_319_408_v1",
+          "yt_vIDUVoKggjU_2_16_v1",
+          "yt_sf5ZrrVqY3Q_1230_1312_v1",
+          "yt_rBpcMB5jTD8_79_90_v1",
+          "yt_Bu3wqhZPR48_1200_1240_v1",
+          "yt_MtbBKKKxu6E_44_58_v1",
+          "yt_HqshVryJ6lg_416_461_v1",
+          "yt_CVrde2Qtoow_91_106_v1",
+          "yt_xxpJfbMG7Oo_455_541_v1",
+          "yt_YJ6NTtHPEt8_441_454_v1",
+          "yt_zldJjKZqbZE_876_946_v1",
+          "yt_Bu3wqhZPR48_9_24_v1",
           "yt_HqshVryJ6lg_337_392_v1",
+          "yt_Bu3wqhZPR48_2430_2444_v1",
+          "yt_nnF8Z2o27u8_40_97_v1",
+          "yt_Koa43BvVe2w_0_16_v1",
+          "yt_Koa43BvVe2w_40_95_v1",
+          "yt_sf5ZrrVqY3Q_1773_1787_v1",
+          "yt_nnF8Z2o27u8_149_221_v1",
+          "yt_nnF8Z2o27u8_1137_1155_v1",
+          "yt_zldJjKZqbZE_169_238_v1",
+          "yt_Bu3wqhZPR48_1742_1753_v1",
+          "yt_xxpJfbMG7Oo_174_232_v1",
+          "yt_Bu3wqhZPR48_2430_2482_v1",
+          "yt_nnF8Z2o27u8_237_303_v1",
+          "yt_Bu3wqhZPR48_1960_2054_v1",
+          "yt_Koa43BvVe2w_319_408_v1",
+          "yt_Bu3wqhZPR48_1764_1844_v1",
           "yt_nnF8Z2o27u8_382_429_v1",
-          "yt_Koa43BvVe2w_40_57_v1"
+          "yt_Bu3wqhZPR48_1708_1764_v1",
+          "yt_zldJjKZqbZE_530_599_v1",
+          "yt_Koa43BvVe2w_1684_1757_v1",
+          "yt_Bu3wqhZPR48_536_581_v1",
+          "yt_Bu3wqhZPR48_1398_1464_v1",
+          "yt_HqshVryJ6lg_589_632_v1",
+          "yt_jdr5-Qx479g_592_654_v1"
         ],
         "num_clips": 25,
         "ordering_strategy": "input_order",
@@ -52,11 +67,11 @@
         "fallback_policy": "strict"
       },
       "script_params": {
-        "target_words": 2232,
+        "target_words": 2447,
         "segment_words": 150,
         "concurrency": 3,
-        "min_total_words": 2032,
-        "max_total_words": 2532,
+        "min_total_words": 2247,
+        "max_total_words": 2747,
         "min_duration_ms": 2100000,
         "max_duration_ms": 3300000,
         "source_text_verbatim": true,
@@ -64,533 +79,467 @@
           {
             "id": "intro-clip-01",
             "kind": "clip",
+            "topic": "Il documento del RIS sui pedali",
+            "source_text": "Il documento del RIS sui pedali",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_40_57_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 17000
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "Le comunicazioni interne sul caso",
+            "source_text": "Le comunicazioni interne sul caso",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_171_188_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 17000
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "Le dichiarazioni sull'inchiesta",
+            "source_text": "Le dichiarazioni sull'inchiesta",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_247_262_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
             "topic": "La narrazione mediatica del caso",
+            "source_text": "La narrazione mediatica del caso",
             "clip_ids": [
               "yt_xxpJfbMG7Oo_1017_1031_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 14000,
-            "source_text": "La narrazione mediatica del caso"
+            "duration_ms": 14000
           },
           {
-            "id": "intro-clip-02",
+            "id": "intro-clip-05",
             "kind": "clip",
             "topic": "Il ruolo di Andrea Sempio",
+            "source_text": "Il ruolo di Andrea Sempio",
             "clip_ids": [
               "yt_sf5ZrrVqY3Q_623_638_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 15000,
-            "source_text": "Il ruolo di Andrea Sempio"
-          },
-          {
-            "id": "intro-clip-03",
-            "kind": "clip",
-            "topic": "Il principio del ragionevole dubbio",
-            "clip_ids": [
-              "yt_nnF8Z2o27u8_1137_1155_v1"
-            ],
-            "target_words": 0,
-            "no_voiceover": true,
-            "duration_ms": 18000,
-            "source_text": "Il principio del ragionevole dubbio"
-          },
-          {
-            "id": "intro-clip-04",
-            "kind": "clip",
-            "topic": "La posizione processuale di Sempio",
-            "clip_ids": [
-              "yt_Bu3wqhZPR48_1742_1753_v1"
-            ],
-            "target_words": 0,
-            "no_voiceover": true,
-            "duration_ms": 11000,
-            "source_text": "La posizione processuale di Sempio"
-          },
-          {
-            "id": "intro-clip-05",
-            "kind": "clip",
-            "topic": "Revisione per Stasi e udienza per Sempio",
-            "clip_ids": [
-              "yt_YJ6NTtHPEt8_441_454_v1"
-            ],
-            "target_words": 0,
-            "no_voiceover": true,
-            "duration_ms": 13000,
-            "source_text": "Revisione per Stasi e udienza per Sempio"
+            "duration_ms": 15000
           },
           {
             "id": "cap-01",
             "kind": "narration",
-            "topic": "Il principio costituzionale del ragionevole dubbio",
-            "source_text": "Nel capitolo 1 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a il principio costituzionale del ragionevole dubbio. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 69,
+            "topic": "Le posizioni sull'inchiesta archiviazione 2017",
+            "source_text": "Nel capitolo 1 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo le posizioni sull'inchiesta archiviazione 2017. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 52,
             "clip_ids": [
-              "yt_nnF8Z2o27u8_1126_1169_v1"
+              "yt_p6Cd-FIr9A0_118_131_v1"
             ]
           },
           {
             "id": "clip-01",
             "kind": "clip",
-            "topic": "Il principio costituzionale del ragionevole dubbio",
+            "topic": "Le posizioni sull'inchiesta archiviazione 2017",
+            "source_text": "Le posizioni sull'inchiesta archiviazione 2017",
             "clip_ids": [
-              "yt_nnF8Z2o27u8_1126_1169_v1"
+              "yt_xxpJfbMG7Oo_1370_1433_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 43000,
-            "source_text": "Il principio costituzionale del ragionevole dubbio"
+            "duration_ms": 63000
           },
           {
             "id": "cap-02",
             "kind": "narration",
-            "topic": "Il ruolo tecnico del RIS e il rapporto con i PM",
-            "source_text": "Nel capitolo 2 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a il ruolo tecnico del ris e il rapporto con i pm. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 74,
+            "topic": "Le ipotesi alternative e i limiti delle ricostruzioni",
+            "source_text": "Nel capitolo 2 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo le ipotesi alternative e i limiti delle ricostruzioni. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 55,
             "clip_ids": [
-              "yt_Koa43BvVe2w_1128_1217_v1"
+              "yt_vIDUVoKggjU_2_16_v1"
             ]
           },
           {
             "id": "clip-02",
             "kind": "clip",
-            "topic": "Il ruolo tecnico del RIS e il rapporto con i PM",
+            "topic": "Le ipotesi alternative e i limiti delle ricostruzioni",
+            "source_text": "Le ipotesi alternative e i limiti delle ricostruzioni",
             "clip_ids": [
-              "yt_Koa43BvVe2w_1128_1217_v1"
+              "yt_sf5ZrrVqY3Q_1230_1312_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 89000,
-            "source_text": "Il ruolo tecnico del RIS e il rapporto con i PM"
+            "duration_ms": 82000
           },
           {
             "id": "cap-03",
             "kind": "narration",
-            "topic": "L'arrivo del procuratore Napoleone a Pavia",
-            "source_text": "Nel capitolo 3 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a l'arrivo del procuratore napoleone a pavia. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 69,
+            "topic": "La difesa della presunzione di innocenza",
+            "source_text": "Nel capitolo 3 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo la difesa della presunzione di innocenza. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 53,
             "clip_ids": [
-              "yt_sf5ZrrVqY3Q_1183_1230_v1"
+              "yt_rBpcMB5jTD8_79_90_v1"
             ]
           },
           {
             "id": "clip-03",
             "kind": "clip",
-            "topic": "L'arrivo del procuratore Napoleone a Pavia",
+            "topic": "La difesa della presunzione di innocenza",
+            "source_text": "La difesa della presunzione di innocenza",
             "clip_ids": [
-              "yt_sf5ZrrVqY3Q_1183_1230_v1"
+              "yt_Bu3wqhZPR48_1200_1240_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 47000,
-            "source_text": "L'arrivo del procuratore Napoleone a Pavia"
+            "duration_ms": 40000
           },
           {
             "id": "cap-04",
             "kind": "narration",
-            "topic": "La difesa della presunzione di innocenza",
-            "source_text": "Nel capitolo 4 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a la difesa della presunzione di innocenza. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 69,
+            "topic": "La valutazione degli indizi e l'impronta 33",
+            "source_text": "Nel capitolo 4 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo la valutazione degli indizi e l'impronta 33. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 54,
             "clip_ids": [
-              "yt_Bu3wqhZPR48_1200_1240_v1"
+              "yt_MtbBKKKxu6E_44_58_v1"
             ]
           },
           {
             "id": "clip-04",
             "kind": "clip",
-            "topic": "La difesa della presunzione di innocenza",
+            "topic": "La valutazione degli indizi e l'impronta 33",
+            "source_text": "La valutazione degli indizi e l'impronta 33",
             "clip_ids": [
-              "yt_Bu3wqhZPR48_1200_1240_v1"
+              "yt_HqshVryJ6lg_416_461_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 40000,
-            "source_text": "La difesa della presunzione di innocenza"
+            "duration_ms": 45000
           },
           {
             "id": "cap-05",
             "kind": "narration",
-            "topic": "Le ipotesi alternative e i limiti delle ricostruzioni",
-            "source_text": "Nel capitolo 5 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a le ipotesi alternative e i limiti delle ricostruzioni. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 71,
+            "topic": "La difesa sull'impronta 33 nelle scale della cantina",
+            "source_text": "Nel capitolo 5 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo la difesa sull'impronta 33 nelle scale della cantina. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 55,
             "clip_ids": [
-              "yt_sf5ZrrVqY3Q_1230_1312_v1"
+              "yt_CVrde2Qtoow_91_106_v1"
             ]
           },
           {
             "id": "clip-05",
             "kind": "clip",
-            "topic": "Le ipotesi alternative e i limiti delle ricostruzioni",
+            "topic": "La difesa sull'impronta 33 nelle scale della cantina",
+            "source_text": "La difesa sull'impronta 33 nelle scale della cantina",
             "clip_ids": [
-              "yt_sf5ZrrVqY3Q_1230_1312_v1"
+              "yt_xxpJfbMG7Oo_455_541_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 82000,
-            "source_text": "Le ipotesi alternative e i limiti delle ricostruzioni"
+            "duration_ms": 86000
           },
           {
             "id": "cap-06",
             "kind": "narration",
-            "topic": "Le posizioni sull'inchiesta archiviazione 2017",
-            "source_text": "Nel capitolo 6 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a le posizioni sull'inchiesta archiviazione 2017. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 68,
+            "topic": "La riapertura del 2025 e l'impronta palmare 33",
+            "source_text": "Nel capitolo 6 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo la riapertura del 2025 e l'impronta palmare 33. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 55,
             "clip_ids": [
-              "yt_xxpJfbMG7Oo_1370_1433_v1"
+              "yt_YJ6NTtHPEt8_441_454_v1"
             ]
           },
           {
             "id": "clip-06",
             "kind": "clip",
-            "topic": "Le posizioni sull'inchiesta archiviazione 2017",
+            "topic": "La riapertura del 2025 e l'impronta palmare 33",
+            "source_text": "La riapertura del 2025 e l'impronta palmare 33",
             "clip_ids": [
-              "yt_xxpJfbMG7Oo_1370_1433_v1"
+              "yt_zldJjKZqbZE_876_946_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 63000,
-            "source_text": "Le posizioni sull'inchiesta archiviazione 2017"
+            "duration_ms": 70000
           },
           {
             "id": "cap-07",
             "kind": "narration",
-            "topic": "Il confronto sugli interrogatori",
-            "source_text": "Nel capitolo 7 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a il confronto sugli interrogatori. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 67,
+            "topic": "Il riepilogo dei cinque indizi della Procura di Pavia",
+            "source_text": "Nel capitolo 7 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo il riepilogo dei cinque indizi della procura di pavia. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 56,
             "clip_ids": [
-              "yt_Bu3wqhZPR48_1398_1464_v1"
+              "yt_Bu3wqhZPR48_9_24_v1"
             ]
           },
           {
             "id": "clip-07",
             "kind": "clip",
-            "topic": "Il confronto sugli interrogatori",
+            "topic": "Il riepilogo dei cinque indizi della Procura di Pavia",
+            "source_text": "Il riepilogo dei cinque indizi della Procura di Pavia",
             "clip_ids": [
-              "yt_Bu3wqhZPR48_1398_1464_v1"
+              "yt_HqshVryJ6lg_337_392_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 66000,
-            "source_text": "Il confronto sugli interrogatori"
+            "duration_ms": 55000
           },
           {
             "id": "cap-08",
             "kind": "narration",
-            "topic": "Errori procedurali e credibilità istituzionale",
-            "source_text": "Nel capitolo 8 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a errori procedurali e credibilità istituzionale. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 68,
+            "topic": "L'alibi informatico di Stasi e l'errore sul PC",
+            "source_text": "Nel capitolo 8 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo l'alibi informatico di stasi e l'errore sul pc. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 55,
             "clip_ids": [
-              "yt_Koa43BvVe2w_1684_1757_v1"
+              "yt_Bu3wqhZPR48_2430_2444_v1"
             ]
           },
           {
             "id": "clip-08",
             "kind": "clip",
-            "topic": "Errori procedurali e credibilità istituzionale",
+            "topic": "L'alibi informatico di Stasi e l'errore sul PC",
+            "source_text": "L'alibi informatico di Stasi e l'errore sul PC",
             "clip_ids": [
-              "yt_Koa43BvVe2w_1684_1757_v1"
+              "yt_nnF8Z2o27u8_40_97_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 73000,
-            "source_text": "Errori procedurali e credibilità istituzionale"
+            "duration_ms": 57000
           },
           {
             "id": "cap-09",
             "kind": "narration",
-            "topic": "Le previsioni sulla revisione di Stasi",
-            "source_text": "Nel capitolo 9 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a le previsioni sulla revisione di stasi. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 69,
+            "topic": "Il foglio di lavoro del RIS sul DNA sui pedali",
+            "source_text": "Nel capitolo 9 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo il foglio di lavoro del ris sul dna sui pedali. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 57,
             "clip_ids": [
-              "yt_Bu3wqhZPR48_1708_1764_v1"
+              "yt_Koa43BvVe2w_0_16_v1"
             ]
           },
           {
             "id": "clip-09",
             "kind": "clip",
-            "topic": "Le previsioni sulla revisione di Stasi",
+            "topic": "Il foglio di lavoro del RIS sul DNA sui pedali",
+            "source_text": "Il foglio di lavoro del RIS sul DNA sui pedali",
             "clip_ids": [
-              "yt_Bu3wqhZPR48_1708_1764_v1"
+              "yt_Koa43BvVe2w_40_95_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 56000,
-            "source_text": "Le previsioni sulla revisione di Stasi"
+            "duration_ms": 55000
           },
           {
             "id": "cap-10",
             "kind": "narration",
-            "topic": "Il criterio della Riforma Cartabia",
-            "source_text": "Nel capitolo 10 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a il criterio della riforma cartabia. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 68,
+            "topic": "La perizia informatica sul lavoro della tesi",
+            "source_text": "Nel capitolo 10 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo la perizia informatica sul lavoro della tesi. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 54,
             "clip_ids": [
-              "yt_Bu3wqhZPR48_1764_1844_v1"
+              "yt_sf5ZrrVqY3Q_1773_1787_v1"
             ]
           },
           {
             "id": "clip-10",
             "kind": "clip",
-            "topic": "Il criterio della Riforma Cartabia",
+            "topic": "La perizia informatica sul lavoro della tesi",
+            "source_text": "La perizia informatica sul lavoro della tesi",
             "clip_ids": [
-              "yt_Bu3wqhZPR48_1764_1844_v1"
+              "yt_nnF8Z2o27u8_149_221_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 80000,
-            "source_text": "Il criterio della Riforma Cartabia"
+            "duration_ms": 72000
           },
           {
             "id": "cap-11",
             "kind": "narration",
-            "topic": "Il procedimento parallelo a Milano",
-            "source_text": "Nel capitolo 11 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a il procedimento parallelo a milano. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 68,
+            "topic": "La disattivazione dell'allarme nella casa dei Poggi",
+            "source_text": "Nel capitolo 11 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo la disattivazione dell'allarme nella casa dei poggi. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 54,
             "clip_ids": [
-              "yt_Bu3wqhZPR48_1960_2054_v1"
+              "yt_nnF8Z2o27u8_1137_1155_v1"
             ]
           },
           {
             "id": "clip-11",
             "kind": "clip",
-            "topic": "Il procedimento parallelo a Milano",
+            "topic": "La disattivazione dell'allarme nella casa dei Poggi",
+            "source_text": "La disattivazione dell'allarme nella casa dei Poggi",
             "clip_ids": [
-              "yt_Bu3wqhZPR48_1960_2054_v1"
+              "yt_zldJjKZqbZE_169_238_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 94000,
-            "source_text": "Il procedimento parallelo a Milano"
+            "duration_ms": 69000
           },
           {
             "id": "cap-12",
             "kind": "narration",
-            "topic": "Le contestazioni sull'archiviazione del 2017",
-            "source_text": "Nel capitolo 12 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a le contestazioni sull'archiviazione del 2017. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 68,
+            "topic": "La condanna definitiva di Alberto Stasi",
+            "source_text": "Nel capitolo 12 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo la condanna definitiva di alberto stasi. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 53,
             "clip_ids": [
-              "yt_Bu3wqhZPR48_2430_2482_v1"
+              "yt_Bu3wqhZPR48_1742_1753_v1"
             ]
           },
           {
             "id": "clip-12",
             "kind": "clip",
-            "topic": "Le contestazioni sull'archiviazione del 2017",
+            "topic": "La condanna definitiva di Alberto Stasi",
+            "source_text": "La condanna definitiva di Alberto Stasi",
             "clip_ids": [
-              "yt_Bu3wqhZPR48_2430_2482_v1"
+              "yt_xxpJfbMG7Oo_174_232_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 52000,
-            "source_text": "Le contestazioni sull'archiviazione del 2017"
+            "duration_ms": 58000
           },
           {
             "id": "cap-13",
             "kind": "narration",
-            "topic": "L'alibi informatico di Stasi e l'errore sul PC",
-            "source_text": "Nel capitolo 13 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a l'alibi informatico di stasi e l'errore sul pc. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 71,
+            "topic": "La testimonianza Bermani e la bicicletta da donna",
+            "source_text": "Nel capitolo 13 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo la testimonianza bermani e la bicicletta da donna. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 55,
             "clip_ids": [
-              "yt_nnF8Z2o27u8_40_97_v1"
+              "yt_Bu3wqhZPR48_2430_2482_v1"
             ]
           },
           {
             "id": "clip-13",
             "kind": "clip",
-            "topic": "L'alibi informatico di Stasi e l'errore sul PC",
+            "topic": "La testimonianza Bermani e la bicicletta da donna",
+            "source_text": "La testimonianza Bermani e la bicicletta da donna",
             "clip_ids": [
-              "yt_nnF8Z2o27u8_40_97_v1"
+              "yt_nnF8Z2o27u8_237_303_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 57000,
-            "source_text": "L'alibi informatico di Stasi e l'errore sul PC"
+            "duration_ms": 66000
           },
           {
             "id": "cap-14",
             "kind": "narration",
-            "topic": "Il foglio di lavoro del RIS sul DNA sui pedali",
-            "source_text": "Nel capitolo 14 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a il foglio di lavoro del ris sul dna sui pedali. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 73,
+            "topic": "Il faldone del RIS e la pressione mediatica",
+            "source_text": "Nel capitolo 14 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo il faldone del ris e la pressione mediatica. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 55,
             "clip_ids": [
-              "yt_Koa43BvVe2w_40_95_v1"
+              "yt_Bu3wqhZPR48_1960_2054_v1"
             ]
           },
           {
             "id": "clip-14",
             "kind": "clip",
-            "topic": "Il foglio di lavoro del RIS sul DNA sui pedali",
+            "topic": "Il faldone del RIS e la pressione mediatica",
+            "source_text": "Il faldone del RIS e la pressione mediatica",
             "clip_ids": [
-              "yt_Koa43BvVe2w_40_95_v1"
+              "yt_Koa43BvVe2w_319_408_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 55000,
-            "source_text": "Il foglio di lavoro del RIS sul DNA sui pedali"
+            "duration_ms": 89000
           },
           {
             "id": "cap-15",
             "kind": "narration",
-            "topic": "La perizia informatica sul lavoro della tesi",
-            "source_text": "Nel capitolo 15 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a la perizia informatica sul lavoro della tesi. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 70,
+            "topic": "Il silenzio in aula e i frammenti processuali",
+            "source_text": "Nel capitolo 15 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo il silenzio in aula e i frammenti processuali. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 55,
             "clip_ids": [
-              "yt_nnF8Z2o27u8_149_221_v1"
+              "yt_Bu3wqhZPR48_1764_1844_v1"
             ]
           },
           {
             "id": "clip-15",
             "kind": "clip",
-            "topic": "La perizia informatica sul lavoro della tesi",
+            "topic": "Il silenzio in aula e i frammenti processuali",
+            "source_text": "Il silenzio in aula e i frammenti processuali",
             "clip_ids": [
-              "yt_nnF8Z2o27u8_149_221_v1"
+              "yt_nnF8Z2o27u8_382_429_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 72000,
-            "source_text": "La perizia informatica sul lavoro della tesi"
+            "duration_ms": 47000
           },
           {
             "id": "cap-16",
             "kind": "narration",
-            "topic": "La disattivazione dell'allarme nella casa dei Poggi",
-            "source_text": "Nel capitolo 16 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a la disattivazione dell'allarme nella casa dei poggi. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 70,
+            "topic": "La perizia sulle scarpe pulite e il test 3D",
+            "source_text": "Nel capitolo 16 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo la perizia sulle scarpe pulite e il test 3d. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 56,
             "clip_ids": [
-              "yt_zldJjKZqbZE_169_238_v1"
+              "yt_Bu3wqhZPR48_1708_1764_v1"
             ]
           },
           {
             "id": "clip-16",
             "kind": "clip",
-            "topic": "La disattivazione dell'allarme nella casa dei Poggi",
+            "topic": "La perizia sulle scarpe pulite e il test 3D",
+            "source_text": "La perizia sulle scarpe pulite e il test 3D",
             "clip_ids": [
-              "yt_zldJjKZqbZE_169_238_v1"
+              "yt_zldJjKZqbZE_530_599_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 69000,
-            "source_text": "La disattivazione dell'allarme nella casa dei Poggi"
+            "duration_ms": 69000
           },
           {
             "id": "cap-17",
             "kind": "narration",
-            "topic": "La condanna definitiva di Alberto Stasi",
-            "source_text": "Nel capitolo 17 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a la condanna definitiva di alberto stasi. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 69,
+            "topic": "La critica al rito abbreviato",
+            "source_text": "Nel capitolo 17 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo la critica al rito abbreviato. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 52,
             "clip_ids": [
-              "yt_xxpJfbMG7Oo_174_232_v1"
+              "yt_Koa43BvVe2w_1684_1757_v1"
             ]
           },
           {
             "id": "clip-17",
             "kind": "clip",
-            "topic": "La condanna definitiva di Alberto Stasi",
+            "topic": "La critica al rito abbreviato",
+            "source_text": "La critica al rito abbreviato",
             "clip_ids": [
-              "yt_xxpJfbMG7Oo_174_232_v1"
+              "yt_Bu3wqhZPR48_536_581_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 58000,
-            "source_text": "La condanna definitiva di Alberto Stasi"
+            "duration_ms": 45000
           },
           {
             "id": "cap-18",
             "kind": "narration",
-            "topic": "La testimonianza Bermani e la bicicletta da donna",
-            "source_text": "Nel capitolo 18 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a la testimonianza bermani e la bicicletta da donna. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 71,
+            "topic": "I pedinamenti social e la pressione sugli indagati",
+            "source_text": "Nel capitolo 18 di questa ricostruzione sui pedali e sulle carte scientifiche di Parma, esaminiamo i pedinamenti social e la pressione sugli indagati. Ricordiamo che gli estratti filmati documentano il confronto pubblico ma non equivalgono a decisioni giudiziarie; la condanna definitiva del duemilaquindici resta valida fino a eventuale provvedimento diverso a Brescia. Ascoltiamo ora l'intervento.",
+            "target_words": 55,
             "clip_ids": [
-              "yt_nnF8Z2o27u8_237_303_v1"
+              "yt_Bu3wqhZPR48_1398_1464_v1"
             ]
           },
           {
             "id": "clip-18",
             "kind": "clip",
-            "topic": "La testimonianza Bermani e la bicicletta da donna",
+            "topic": "I pedinamenti social e la pressione sugli indagati",
+            "source_text": "I pedinamenti social e la pressione sugli indagati",
             "clip_ids": [
-              "yt_nnF8Z2o27u8_237_303_v1"
+              "yt_HqshVryJ6lg_589_632_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 66000,
-            "source_text": "La testimonianza Bermani e la bicicletta da donna"
-          },
-          {
-            "id": "cap-19",
-            "kind": "narration",
-            "topic": "Il faldone del RIS e la pressione mediatica",
-            "source_text": "Nel capitolo 19 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a il faldone del ris e la pressione mediatica. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 71,
-            "clip_ids": [
-              "yt_Koa43BvVe2w_319_408_v1"
-            ]
-          },
-          {
-            "id": "clip-19",
-            "kind": "clip",
-            "topic": "Il faldone del RIS e la pressione mediatica",
-            "clip_ids": [
-              "yt_Koa43BvVe2w_319_408_v1"
-            ],
-            "target_words": 0,
-            "no_voiceover": true,
-            "duration_ms": 89000,
-            "source_text": "Il faldone del RIS e la pressione mediatica"
-          },
-          {
-            "id": "cap-20",
-            "kind": "narration",
-            "topic": "Il riepilogo dei cinque indizi della Procura di Pavia",
-            "source_text": "Nel capitolo 20 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a il riepilogo dei cinque indizi della procura di pavia. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 72,
-            "clip_ids": [
-              "yt_HqshVryJ6lg_337_392_v1"
-            ]
-          },
-          {
-            "id": "clip-20",
-            "kind": "clip",
-            "topic": "Il riepilogo dei cinque indizi della Procura di Pavia",
-            "clip_ids": [
-              "yt_HqshVryJ6lg_337_392_v1"
-            ],
-            "target_words": 0,
-            "no_voiceover": true,
-            "duration_ms": 55000,
-            "source_text": "Il riepilogo dei cinque indizi della Procura di Pavia"
-          },
-          {
-            "id": "cap-21",
-            "kind": "narration",
-            "topic": "Il silenzio in aula e i frammenti processuali",
-            "source_text": "Nel capitolo 21 di questa puntata su i pedali e le carte del RIS di Parma, passiamo ad ascoltare la clip dedicata a il silenzio in aula e i frammenti processuali. Ricordiamo che le dichiarazioni raccolte nei filmati rappresentano posizioni di parte o commenti giornalistici, mentre al quattordici dicembre duemilaventisei la condanna definitiva di Alberto Stasi resta efficace e Brescia non ha ancora deciso sull'ammissibilità della revisione. Ascoltiamo ora l'estratto originale.",
-            "target_words": 71,
-            "clip_ids": [
-              "yt_nnF8Z2o27u8_382_429_v1"
-            ]
-          },
-          {
-            "id": "clip-21",
-            "kind": "clip",
-            "topic": "Il silenzio in aula e i frammenti processuali",
-            "clip_ids": [
-              "yt_nnF8Z2o27u8_382_429_v1"
-            ],
-            "target_words": 0,
-            "no_voiceover": true,
-            "duration_ms": 47000,
-            "source_text": "Il silenzio in aula e i frammenti processuali"
+            "duration_ms": 43000
           },
           {
             "id": "epilogo-finale",
             "kind": "narration",
             "topic": "Epilogo completo finale: fatti verificati, ipotesi e prossime decisioni",
-            "source_text": "Arriviamo infine alla chiusura completa di questo episodio dedicato ai pedali della bicicletta e ai faldoni del reparto scientifico di Parma. Dopo l'ascolto integrale delle clip, tiriamo le fila di tutto ciò che è verificato al quattordici dicembre duemilaventisei e di ciò che rimane aperto al vaglio dei magistrati.\n\nIl quadro cronologico non cambia: Chiara Poggi fu uccisa il tredici agosto duemilasette; Alberto Stasi è stato condannato in via definitiva a sedici anni il dodici dicembre duemilaquindici e quella sentenza rimane tuttora efficace. Il trenta novembre duemilaventisei la procuratrice generale di Milano Francesca Nanni e i difensori di Stasi hanno presentato due istanze di revisione davanti alla Corte d'Appello di Brescia, la quale non ha ancora deciso sull'ammissibilità né fissato l'udienza.\n\nNel filone tecnico dei pedali, l'istanza milanese richiama i documenti acquisiti presso il reparto di Parma sulle analisi biologiche del duemilasette: a fronte di due esiti nulli del venti settembre duemilasette, comparirebbe un foglio di lavoro datato ventisei settembre con un profilo biologico descritto come umano e maschile che non sarebbe stato riportato nei verbali trasmessi al pubblico ministero. Viene inoltre citata la testimonianza dell'ex operatore Giorgio Portera sul test impiegato per la ricerca del sangue.\n\nÈ fondamentale ricordare che un profilo indicato come umano e maschile non identifica una persona precisa e che un foglio di lavoro interno va sempre letto insieme ai dati grezzi, ai protocolli seguiti e ai verbali ufficiali. A questo quadro si aggiungono le notizie ANSA dell'otto e nove dicembre sulla rimozione di Alberto Marino dall'incarico al reparto e sull'annullamento dell'audizione di Antonio Scoppetta prevista per il dieci dicembre.\n\nRicordiamo infine che la revisione bresciana include anche l'impronta trentatré, i rilievi sui tessuti e sullo stomaco di Chiara Poggi e gli esami sui tappetini dell'auto, mentre a Pavia proseguono in modo distinto sia l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio sia il fascicolo del trenta novembre sull'archiviazione del duemiladiciassette. Vale per tutti la presunzione di innocenza.\n\nChiudendo il ragionamento, vale la pena soffermarsi su tre criteri pratici per leggere qualunque notizia futura senza confondere i ruoli processuali. Anzitutto bisogna distinguere sempre fra l'atto di una parte, come una memoria difensiva o una richiesta della Procura generale, e il provvedimento adottato da un giudice terzo. In secondo luogo, va tenuto presente che l'eventuale ammissione di una domanda di revisione a Brescia aprirebbe soltanto l'esame nel merito delle prove nuove, senza cancellare automaticamente la sentenza definitiva del duemilaquindici. In terzo luogo, l'udienza preliminare del venticinque febbraio duemilaventisette a Pavia rappresenta il vaglio iniziale sull'accusa formulata contro Andrea Sempio, mentre il fascicolo sul duemiladiciassette riguarda condotte tutte ancora da verificare in fase preliminare. Attenersi ai documenti reali e alle decisioni ufficiali resta l'unico metodo serio.\n\nApprofondiamo un ultimo snodo sul fascicolo dei pedali e delle carte del reparto scientifico di Parma. Mettere a confronto due esiti nulli del venti settembre duemilasette con un foglio di lavoro del ventisei settembre in cui sarebbe stato annotato un profilo biologico descritto come umano e maschile richiede un esame tecnico completo dei faldoni, dei protocolli di laboratorio e della testimonianza richiamata dell'ex operatore Giorgio Portera sui test per il sangue.\n\nNessuna sintesi giornalistica può sostituire la lettura integrale degli atti da parte dei giudici. A Brescia la Corte d'Appello dovrà stabilire se le due richieste di revisione depositate il trenta novembre duemilaventisei dalla procuratrice generale Francesca Nanni e dai difensori di Alberto Stasi superino la soglia di ammissibilità, valutando insieme ai documenti del reparto di Parma anche l'impronta trentatré, i rilievi sui tessuti e sullo stomaco di Chiara Poggi e gli esami sui tappetini dell'auto. A Pavia, intanto, restano distinti l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio e l'indagine del trenta novembre sull'archiviazione del duemiladiciassette. Vale per tutti la presunzione di innocenza.\n\nIn questa fase finale, ricapitoliamo brevemente anche le date essenziali che scandiscono l'intera vicenda: il tredici agosto duemilasette è la data dell'omicidio di Chiara Poggi a Garlasco; il dodici dicembre duemilaquindici è la data della sentenza definitiva di condanna a sedici anni per Alberto Stasi in Corte di Cassazione; il trenta novembre duemilaventisei segna il deposito simultaneo delle due istanze di revisione davanti alla Corte d'Appello di Brescia e l'apertura del fascicolo pavese sull'archiviazione del duemiladiciassette; tra l'otto e l'undici dicembre duemilaventisei si collocano gli aggiornamenti ANSA sul reparto scientifico di Parma e la nota difensiva sull'impronta trentatré; infine il venticinque febbraio duemilaventisette è fissata l'udienza preliminare a Pavia per Andrea Sempio.\n\nTenere bene a mente questa sequenza temporale permette a chi ascolta di non confondere mai una fase preliminare con un giudizio definitivo, né un'ipotesi giornalistica con un accertamento giudiziario.",
-            "target_words": 766,
+            "source_text": "Eccoci all'epilogo conclusivo dedicato ai pedali della bicicletta, agli atti del reparto scientifico di Parma e allo stato complessivo dei procedimenti alla data odierna, quattordici dicembre duemilaventisei.\n\nDopo aver ascoltato ventitré contributi audiovisivi nella loro versione originale, raccogliamo con ordine i dati verificati distinguendoli dalle ipotesi delle parti. Partiamo sempre dalle certezze cronologiche: Chiara Poggi fu uccisa a Garlasco il tredici agosto duemilasette; Alberto Stasi è stato condannato in via definitiva dalla Suprema Corte a sedici anni il dodici dicembre duemilaquindici. Fino a un eventuale provvedimento straordinario contrario, quella sentenza produce pieno effetto.\n\nIl trenta novembre duemilaventisei la procuratrice generale presso la Corte d'Appello di Milano, Francesca Nanni, ha presentato una domanda di revisione della condanna di Stasi, prospettando l'ipotesi di un errore giudiziario e richiamando nuovi elementi; nello stesso giorno anche i difensori di Stasi hanno depositato un'istanza parallela. Entrambi gli atti attendono ora il filtro preliminare di ammissibilità davanti ai giudici bresciani, i quali finora non hanno comunicato alcuna decisione né fissato udienze.\n\nAl centro di questo episodio stanno i documenti acquisiti dal reparto investigazioni scientifiche di Parma sulle analisi biologiche svolte nel duemilasette attorno ai pedali della bicicletta collegata ad Alberto Stasi. Secondo la ricostruzione esposta nella richiesta milanese, a fronte di due esiti nulli datati venti settembre duemilasette esisterebbe un foglio di lavoro del ventisei settembre successivo con l'indicazione di un profilo biologico qualificato come umano e maschile, dato che non sarebbe comparso nei verbali trasmessi al pubblico ministero.\n\nNel medesimo contesto viene richiamata la testimonianza dell'ex appartenente al reparto Giorgio Portera sul test impiegato per individuare tracce di sangue. Tuttavia, occorre evitare qualsiasi salto logico: annotare un profilo umano e maschile su un foglio interno non equivale a identificare una persona determinata, né chiarisce automaticamente se i due passaggi del venti e del ventisei settembre riguardassero lo stesso campione o procedure differenti.\n\nProprio per rispondere a questi dubbi servirà un esame completo dei faldoni, dei dati grezzi strumentali e delle relazioni conclusive. Ad accrescere l'attenzione pubblica su Parma si sono aggiunti gli aggiornamenti riferiti dall'agenzia ANSA tra l'otto e il nove dicembre duemilaventisei: la rimozione di Alberto Marino dall'incarico al reparto e l'annullamento dell'audizione di Antonio Scoppetta prevista per il dieci dicembre. Si tratta di notizie rilevanti sul piano organizzativo che non anticipano però alcun esito giudiziario.\n\nRicordiamo poi che la richiesta depositata a Brescia tocca anche ulteriori capitoli tecnici: l'impronta palmare numero trentatré sulle scale interne verso la cantina, i nuovi accertamenti sui tessuti delle ferite e sul contenuto gastrico della vittima, e nuovi esami sui tappetini dell'automobile di Stasi. A Pavia, invece, restano aperti due binari autonomi: l'imputazione di omicidio a carico di Andrea Sempio, trentotto anni, con udienza preliminare calendarizzata per il venticinque febbraio duemilaventisette, e l'indagine iscritta il trenta novembre sull'archiviazione del duemiladiciassette che coinvolge sei indagati — Andrea Sempio, Giuseppe Sempio, Silvio Sapone, Federico Soldani, Simone Grassi e Massimo Lovati — per ipotesi di induzione indebita e false dichiarazioni.\n\nSu ciascuna delle persone coinvolte vige integralmente la presunzione di innocenza. Solo le ordinanze e le sentenze che verranno pronunciate nei prossimi mesi a Brescia e a Pavia stabiliranno quali elementi reggano alla prova del contraddittorio.\n\nChiudendo questa puntata, vale la pena fissare tre criteri pratici per orientarsi tra gli sviluppi futuri: primo, verificare sempre se una notizia provenga da un'istanza di parte oppure da un provvedimento del giudice; secondo, non confondere mai l'ammissibilità della revisione con la revoca della condanna definitiva del duemilaquindici; terzo, mantenere rigorosamente separati i procedimenti bresciani e pavesi senza trasformare ipotesi investigative in verdetti mediatici.\n\nCon ventitré clip originali ascoltate per intero e questo riepilogo ragionato sui pedali e sulle carte del duemilasette, lasciamo ora la parola esclusivamente agli atti ufficiali che arriveranno nei prossimi mesi.\n\nAggiungiamo un'ultima riflessione sul rapporto tra perizie scientifiche storiche e tempi della giustizia. Quando una vicenda giudiziaria torna sotto i riflettori quasi vent'anni dopo i fatti del tredici agosto duemilasette, il rischio maggiore è semplificare passaggi di laboratorio complessi riducendoli a uno slogan. Al contrario, leggere correttamente un foglio di lavoro del ventisei settembre duemilasette o due esiti negativi del venti settembre richiede pazienza tecnica, confronto tra protocolli dell'epoca e verifica puntuale delle catene di custodia.\n\nAllo stesso modo, la separazione tra il vaglio preliminare di ammissibilità a Brescia, l'udienza preliminare del venticinque febbraio duemilaventisette a Pavia contro Andrea Sempio, l'indagine pavese sui presunti versamenti del duemiladiciassette tra quarantacinque e cinquantamila euro e le notizie di dicembre sul reparto di Parma rappresenta la condizione minima per informare in modo corretto. Ogni valutazione definitiva appartiene soltanto ai magistrati competenti, nel pieno rispetto del giusto processo e della presunzione di innocenza per tutti.\n\nProviamo ora a rispondere in modo lineare a quattro domande concrete che nascono dall'ascolto delle ventitré clip di questa puntata. La prima domanda riguarda i tempi della Corte d'Appello di Brescia: perché dopo il deposito del trenta novembre duemilaventisei da parte della procuratrice generale di Milano Francesca Nanni e dei difensori di Alberto Stasi non c'è ancora una decisione? Perché la legge impone un controllo preliminare rigoroso sull'ammissibilità, verificando se gli elementi nuovi indicati siano idonei, da soli o con gli atti già esistenti, a mettere in discussione il giudicato del dodici dicembre duemilaquindici.\n\nLa seconda domanda riguarda il foglio di lavoro del ventisei settembre duemilasette sui pedali della bicicletta: perché un profilo biologico descritto come umano e maschile suscita tanto dibattito? Perché secondo la richiesta milanese non sarebbe stato riportato nei verbali trasmessi al pubblico ministero, a differenza dei due esiti nulli del venti settembre duemilasette; ma al tempo stesso la sola etichetta generica non identifica alcun individuo e richiede di esaminare i dati grezzi completi di laboratorio, insieme alla testimonianza richiamata dell'ex operatore Giorgio Portera sui test ematici.\n\nLa terza domanda riguarda le notizie di dicembre sul reparto scientifico di Parma: la rimozione di Alberto Marino comunicata dall'ANSA l'otto dicembre e l'annullamento dell'audizione di Antonio Scoppetta prevista per il dieci dicembre dimostrano forse già un errore nella condanna del duemilaquindici? No: segnalano accertamenti e tensioni organizzative attorno a quel capitolo, ma non sostituiscono una decisione giudiziaria.\n\nLa quarta domanda riguarda i due procedimenti paralleli a Pavia: l'udienza preliminare del venticinque febbraio duemilaventisette contro Andrea Sempio per l'accusa di omicidio e il fascicolo del trenta novembre duemilaventisei sull'archiviazione del duemiladiciassette con sei indagati (Andrea Sempio, Giuseppe Sempio, Silvio Sapone, Federico Soldani, Simone Grassi e Massimo Lovati). Anche qui si tratta di fasi preliminari coperte dalla presunzione di innocenza.\n\nTenendo separati questi quattro piani e aspettando soltanto gli atti ufficiali dei giudici, il racconto resta fedele ai fatti documentati al quattordici dicembre duemilaventisei.\n\nScendiamo ancora in un ultimo riepilogo sui punti che rendono questo capitolo così rilevante per il confronto giudiziario atteso nei prossimi mesi. Quando si analizzano i documenti del duemilasette sui pedali della bicicletta, non ci si limita a una singola annotazione isolata: bisogna mettere a confronto i due esiti negativi del venti settembre duemilasette, il foglio di lavoro del ventisei settembre successivo con l'indicazione di un profilo umano e maschile, la trasmissione o mancata trasmissione nei verbali ufficiali e il richiamo alla testimonianza dell'ex appartenente al reparto Giorgio Portera sul test utilizzato per il sangue.\n\nOgni singolo passaggio tecnico di laboratorio deve essere verificato sui dati originali prima di poter assumere valore probatorio davanti alla Corte d'Appello di Brescia. Nel frattempo, la condanna definitiva di Alberto Stasi del dodici dicembre duemilaquindici continua a restare efficace, mentre le due richieste di revisione del trenta novembre duemilaventisei attendono il vaglio preliminare di ammissibilità. Sul versante pavese restano distinti l'udienza preliminare del venticinque febbraio duemilaventisette nei confronti di Andrea Sempio e l'indagine del trenta novembre sull'archiviazione del duemiladiciassette, oltre alle notizie di dicembre sul reparto di Parma riguardanti Alberto Marino e Antonio Scoppetta.\n\nConcludiamo quindi ribadendo che la sola bussola affidabile rimane l'attesa dei provvedimenti ufficiali di Brescia e di Pavia, distinguendo sempre fra tesi delle parti, ipotesi investigative e decisioni dei giudici terzi, nel pieno rispetto della presunzione di innocenza per tutte le persone coinvolte.\n\nUn'ultima annotazione riguarda l'importanza di distinguere la documentazione scientifica dalle dichiarazioni rese davanti alle telecamere. In questo episodio abbiamo ascoltato ventitré clip nella loro interezza proprio per mostrare la pluralità delle voci che negli anni hanno commentato il caso, ma il giudizio di revisione davanti alla Corte d'Appello di Brescia non si fonda sugli interventi televisivi, bensì sugli atti tecnici e sui riscontri oggettivi depositati.\n\nChe si tratti dei fogli di lavoro di settembre duemilasette sui pedali della bicicletta, delle verifiche sull'impronta palmare trentatré, dei nuovi esami sui tessuti o del procedimento pavese fissato per febbraio duemilaventisette, l'unico atteggiamento responsabile resta attendere i provvedimenti ufficiali dei giudici competenti nel pieno rispetto delle garanzie di legge per tutte le parti. Ogni aggiornamento futuro sarà quindi letto esclusivamente alla luce degli atti ufficiali che verranno resi pubblici dalle autorità giudiziarie competenti.",
+            "target_words": 1466,
             "clip_ids": [
-              "yt_Koa43BvVe2w_40_57_v1"
+              "yt_jdr5-Qx479g_592_654_v1"
             ]
           }
         ]
@@ -619,7 +568,7 @@
         "render": {
           "enabled": true,
           "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
-          "drive_subfolder_name": "garlasco-ris-pedali-20261214-clips",
+          "drive_subfolder_name": "garlasco-ris-pedali-20261214-clips-v3",
           "render_concurrency": 2,
           "background": {
             "mode": "blur_source",
