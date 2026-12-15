@@ -57,6 +57,7 @@ func (r *Runner) launchFixedMediaRenders(
 		for _, unit := range RenderUnitsForScene(scene) {
 			unit := unit
 			clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderUnitClipFields(unit)
+			sourceInMS, sourceOutMS, _ := localizedRenderUnitWindow(unit)
 			wg.Add(1)
 			go func() {
 				defer wg.Done()
@@ -74,6 +75,7 @@ func (r *Runner) launchFixedMediaRenders(
 					// duration check rejects the certified render (V1 intro: 9 s
 					// requested, 46 s produced).
 					MaxDurationMS: clipDurationMS,
+					SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
 					FixedMedia:    true,
 					OnRendered:    sink.OnRendered,
 					OnFailed:      sink.OnFailed,

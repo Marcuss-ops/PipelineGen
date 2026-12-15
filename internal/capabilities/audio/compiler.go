@@ -79,6 +79,8 @@ func compilePlan(t CanonicalTimeline, profile CanonicalAudioProfile, bgm, sfx []
 			switch intent.Mode {
 			case AudioVoiceover:
 				e.Type, e.AssetID, role = EventVoiceover, intent.VoiceoverAssetID, TrackVoiceover
+				e.VoiceoverSynthesisFingerprint = intent.VoiceoverSynthesisFingerprint
+				e.VoiceoverArtifactSHA256 = intent.VoiceoverArtifactSHA256
 			case AudioClip:
 				e.Type, e.AssetID, role = EventClip, intent.ClipAssetID, TrackClipAudio
 				// A CLIP_AUDIO intent is explicitly the original source stream;

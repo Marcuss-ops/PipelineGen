@@ -18,6 +18,7 @@ import (
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderqueue"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 )
 
@@ -237,6 +238,15 @@ func newAudioOverlapFixture(t *testing.T) (*executionRun, *audioJoinRepository, 
 	scene := Scene{ID: "scene-0", Index: 0, Text: map[Language]string{"en": "Growth matters more than ever as the story of product design continues to evolve."}, Annotations: overlayScene1Annotations(), Audio: capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover}}
 	vo, err := (&entityTimelineVoiceoverGenerator{}).Generate(context.Background(), VoiceoverInput{SceneID: scene.ID, Text: scene.Text["en"], Language: "en"})
 	require.NoError(t, err)
+	// Final-job audio certification requires the canonical voice profile and
+	// the hash of the bytes: a bare asset ID is no longer a valid reference.
+	voPath := filepath.Join(t.TempDir(), "voiceover.mp3")
+	require.NoError(t, os.WriteFile(voPath, []byte("certified voiceover"), 0o600))
+	voHash, _, hashErr := digest.SHA256File(voPath)
+	require.NoError(t, hashErr)
+	vo.FilePath = voPath
+	vo.SynthesisFingerprint = "test-voice-profile"
+	vo.ArtifactSHA256 = voHash
 	scene.Voiceover = map[Language]AudioReference{"en": vo}
 	result := &GenerateResult{SourceLanguage: "en", Scenes: []Scene{scene}}
 	const id = "run-audio-overlap"

@@ -87,10 +87,16 @@ var (
 )
 
 // Audio compile and validation.
+const EditorialMinDurationUS = audio.EditorialMinDurationUS
+
 var (
 	ValidateFinalAudioReference           = audio.ValidateFinalAudioReference
 	ValidateMasterAudioInvariants         = audio.ValidateMasterAudioInvariants
 	ValidateVoiceoverSourceDurations      = audio.ValidateVoiceoverSourceDurations
+	ValidateVoiceoverSourceIdentity       = audio.ValidateVoiceoverSourceIdentity
+	ValidateEditorialBudget               = audio.ValidateEditorialBudget
+	ValidateAudioLayerSeparation          = audio.ValidateAudioLayerSeparation
+	ValidateFixedMediaAudioCoverage       = audio.ValidateFixedMediaAudioCoverage
 	ValidateChunkedVoiceovers             = audio.ValidateChunkedVoiceovers
 	ValidateChunkedVoiceoversForLanguages = audio.ValidateChunkedVoiceoversForLanguages
 	CompileCanonicalAudioPlan             = audio.CompileCanonicalAudioPlan
@@ -674,6 +680,9 @@ var (
 	sceneRenderSpec                = renderunits.SceneRenderSpec
 	localizedRenderClipFields      = renderunits.LocalizedRenderClipFields
 	localizedRenderUnitClipFields  = renderunits.LocalizedRenderUnitClipFields
+	localizedRenderUnitWindow      = renderunits.LocalizedRenderUnitWindow
+	RenderUnitKeyWithWindow        = renderunits.RenderUnitKeyWithWindow
+	RenderUnitKeyForUnit           = renderunits.RenderUnitKeyForUnit
 	localizedRenderCaptionText     = renderunits.LocalizedRenderCaptionText
 	renderLanguages                = renderunits.RenderLanguages
 	fixedRenderLanguages           = renderunits.FixedRenderLanguages

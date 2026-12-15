@@ -92,15 +92,15 @@ func TestSetTTSConcurrency_ZeroFallsBackToDefault(t *testing.T) {
 	require.Equal(t, 7, runner.ttsConcurrency)
 }
 
-// TestBuildVoiceoverWork_SkipsEmptyAndExisting pins the flattening contract:
-// empty text and already-generated scenes are skipped, language order is
-// deterministic, and work items carry the immutable scene text.
-func TestBuildVoiceoverWork_SkipsEmptyAndExisting(t *testing.T) {
+// TestBuildVoiceoverWorkSkipsEmptyAndIncludesUnverifiedExisting pins the
+// flattening contract: empty text is skipped, but a legacy scene reference
+// without fingerprint/hash/path is not trusted as generated audio.
+func TestBuildVoiceoverWorkSkipsEmptyAndIncludesUnverifiedExisting(t *testing.T) {
 	scenes := []Scene{
 		{
 			ID: "s0", Index: 0,
 			Text:      map[Language]string{"en": "hello", "es": ""},
-			Voiceover: map[Language]AudioReference{"en": {ID: "existing"}},
+			Voiceover: map[Language]AudioReference{"en": {ID: "legacy-existing"}},
 		},
 		{
 			ID: "s1", Index: 1,
@@ -109,13 +109,29 @@ func TestBuildVoiceoverWork_SkipsEmptyAndExisting(t *testing.T) {
 	}
 
 	work := buildVoiceoverWork(scenes, "en", []Language{"es"})
-	// s0/en is already generated (skipped), s0/es is empty (skipped);
-	// only s1/en remains.
-	require.Len(t, work, 1)
-	require.Equal(t, "s1", work[0].sceneID)
-	require.Equal(t, Language("en"), work[0].lang)
-	require.Equal(t, "world", work[0].text)
-	require.Same(t, &scenes[1], work[0].scene, "work item must point at the same scene")
+	// The legacy s0/en reference is not proven and must be regenerated;
+	// s0/es is empty and skipped. s1/en is generated normally.
+	require.Len(t, work, 2)
+	require.Equal(t, "s0", work[0].sceneID)
+	require.Equal(t, "hello", work[0].text)
+	require.Equal(t, "s1", work[1].sceneID)
+	require.Equal(t, Language("en"), work[1].lang)
+	require.Equal(t, "world", work[1].text)
+	require.Same(t, &scenes[1], work[1].scene, "work item must point at the same scene")
+}
+
+func TestBuildVoiceoverWorkSkipsVerifiedExisting(t *testing.T) {
+	scenes := []Scene{{
+		ID: "s0", Index: 0,
+		Text: map[Language]string{"en": "hello"},
+		Voiceover: map[Language]AudioReference{"en": {
+			ID:                   "verified-existing",
+			FilePath:             "/tmp/existing.mp3",
+			SynthesisFingerprint: "canonical-profile",
+			ArtifactSHA256:       "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+		}},
+	}}
+	require.Empty(t, buildVoiceoverWork(scenes, "en", nil))
 }
 
 // TestBuildVoiceoverWork_DispatchesSourceBeforeTargets pins the dispatch
@@ -187,7 +203,11 @@ func (g *countingVoiceoverGenerator) Generate(_ context.Context, in VoiceoverInp
 	g.mu.Lock()
 	g.seen[in.SceneID+"|"+string(in.Language)]++
 	g.mu.Unlock()
-	return AudioReference{ID: "vo-" + in.SceneID + "-" + string(in.Language), FilePath: "/tmp/vo.mp3", Duration: 1}, nil
+	return checkpointTestAudioReference(in, "vo-"+in.SceneID+"-"+string(in.Language)), nil
+}
+
+func (g *countingVoiceoverGenerator) ExpectedSynthesisFingerprint(_ context.Context, in VoiceoverInput) (string, error) {
+	return checkpointTestFingerprint(in), nil
 }
 
 func (g *countingVoiceoverGenerator) counts() map[string]int {

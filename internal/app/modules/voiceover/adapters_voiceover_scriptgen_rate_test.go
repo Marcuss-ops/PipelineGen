@@ -2,6 +2,7 @@ package voiceover
 
 import (
 	"context"
+	"os"
 	"strings"
 	"testing"
 
@@ -30,13 +31,44 @@ func (e *capturingVoiceoverExecutor) Execute(_ context.Context, cmd *voiceover.G
 	if e.result != nil {
 		return e.result, nil
 	}
+	_ = os.WriteFile("/tmp/scriptgen-rate.mp3", []byte("test voice bytes"), 0o600)
 	return &voiceover.VoiceoverItemResult{
-		Status:        voiceover.StatusGenerated,
-		LocalPath:     "/tmp/scriptgen-rate.mp3",
-		DurationMs:    1234,
-		ContentSHA256: "content-hash",
-		ID:            "vo-rate",
+		Status:               voiceover.StatusGenerated,
+		LocalPath:            "/tmp/scriptgen-rate.mp3",
+		DurationMs:           1234,
+		ContentSHA256:        "content-hash",
+		SynthesisFingerprint: "test-fingerprint",
+		ID:                   "vo-rate",
 	}, nil
+}
+
+func (e *capturingVoiceoverExecutor) ResolveSynthesisFingerprint(_ context.Context, cmd *voiceover.GenerateVoiceoverItemCommand) (string, error) {
+	e.cmd = cmd
+	return "canonical-fingerprint", nil
+}
+
+func TestExpectedSynthesisFingerprintUsesResolvedVoiceProfile(t *testing.T) {
+	exec := &capturingVoiceoverExecutor{}
+	g := NewScriptVoiceoverGenerator(exec, t.TempDir(), zap.NewNop())
+	g.ConfigureVoices(map[string]string{"it": "it-IT-GiuseppeMultilingualNeural"})
+	g.ConfigurePitches(map[string]string{"it": "-12Hz"})
+
+	fingerprint, err := g.ExpectedSynthesisFingerprint(context.Background(), scriptgen.VoiceoverInput{
+		SceneID: "scene-canary", Language: "it", Text: "frase stabile di confronto",
+		Project: "garlasco-canary", TTSRate: "1.1x",
+	})
+	if err != nil {
+		t.Fatalf("ExpectedSynthesisFingerprint: %v", err)
+	}
+	if fingerprint != "canonical-fingerprint" {
+		t.Fatalf("fingerprint = %q, want canonical executor fingerprint", fingerprint)
+	}
+	if exec.cmd == nil {
+		t.Fatal("fingerprint resolver did not receive a command")
+	}
+	if exec.cmd.Voice != "it-IT-GiuseppeMultilingualNeural" || exec.cmd.TTSPitch != "-12Hz" || exec.cmd.TTSRate != "+10%" {
+		t.Fatalf("resolved profile = voice:%q pitch:%q rate:%q", exec.cmd.Voice, exec.cmd.TTSPitch, exec.cmd.TTSRate)
+	}
 }
 
 func TestNormalizeTTSRate(t *testing.T) {

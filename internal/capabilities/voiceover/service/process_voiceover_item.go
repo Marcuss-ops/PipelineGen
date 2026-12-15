@@ -307,6 +307,7 @@ func (u *ProcessVoiceoverItemUseCase) Execute(ctx context.Context, item *Generat
 	}
 
 	u.auditCrossRunCache(ctx, item, dest)
+	synthesisFingerprint := voiceoverSynthesisFingerprint(item, dest, u.deps.Pipeline.TTSProvider)
 
 	// Trust item.TextHash from fanout (P0.6 invariant — no re-derive).
 	// ID is derived deterministically from (textHash, language, folderID).
@@ -333,6 +334,9 @@ func (u *ProcessVoiceoverItemUseCase) Execute(ctx context.Context, item *Generat
 		// defensive branch fail-closed if a future implementation drifts.
 		return out, newPipelineError(StageTxCommit, true, err)
 	}
+	if out != nil {
+		out.SynthesisFingerprint = synthesisFingerprint
+	}
 
 	u.deps.Logger.Info("voiceover.processItem: success",
 		zap.String("language", string(item.Language)),
@@ -340,6 +344,35 @@ func (u *ProcessVoiceoverItemUseCase) Execute(ctx context.Context, item *Generat
 		zap.String("id", out.ID),
 		zap.String("drive_link", out.DriveLink))
 	return out, nil
+}
+
+// ResolveSynthesisFingerprint resolves the same canonical cache identity
+// Execute will use, without synthesizing. It is used to validate a
+// checkpointed AudioReference before the scripts runner skips TTS work.
+func (u *ProcessVoiceoverItemUseCase) ResolveSynthesisFingerprint(ctx context.Context, item *GenerateVoiceoverItemCommand) (string, error) {
+	if item == nil {
+		return "", fmt.Errorf("resolve voiceover synthesis fingerprint: nil item")
+	}
+	if err := item.Validate(); err != nil {
+		return "", fmt.Errorf("resolve voiceover synthesis fingerprint: %w", err)
+	}
+	dest, _, err := u.resolveItemDestination(ctx, item)
+	if err != nil {
+		return "", err
+	}
+	if dest.FolderPath == "" && u.deps.Output.OutputDir != "" {
+		dest.FolderPath = u.deps.Output.OutputDir
+	}
+	return voiceoverSynthesisFingerprint(item, dest, u.deps.Pipeline.TTSProvider), nil
+}
+
+func voiceoverSynthesisFingerprint(item *GenerateVoiceoverItemCommand, dest *ResolvedDestination, provider TTSProvider) string {
+	return BuildVoiceoverContentFingerprintV4(
+		item.TextHash, item.Language, item.Voice,
+		providerIdentityForTTS(provider, item.Language),
+		dest.FolderID, item.Timing, item.RemoveSilence,
+		voiceoverPostPolicy(item.TTSRate, item.TTSPitch, item.SilencePolicy),
+	)
 }
 
 // resolveItemDestination resolves the destination for a single item. It

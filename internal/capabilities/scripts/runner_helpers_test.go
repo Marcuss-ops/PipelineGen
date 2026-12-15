@@ -215,8 +215,15 @@ func (v *stubVoiceoverGenerator) Generate(ctx context.Context, input VoiceoverIn
 	// Other fields (URL, Duration, ...) remain settable via stub.ref.
 	ref := v.ref
 	ref.ID = "vo-" + input.SceneID + "-" + string(input.Language)
-	ref.FilePath = "/tmp/voiceover-" + input.SceneID + "-" + string(input.Language) + ".mp3"
+	verified := checkpointTestAudioReference(input, ref.ID)
+	verified.URL = ref.URL
+	verified.Duration = ref.Duration
+	ref = verified
 	return ref, nil
+}
+
+func (v *stubVoiceoverGenerator) ExpectedSynthesisFingerprint(_ context.Context, input VoiceoverInput) (string, error) {
+	return checkpointTestFingerprint(input), nil
 }
 
 func (v *stubVoiceoverGenerator) calls() int {

@@ -320,6 +320,9 @@ func (a *localizedRenderEnqueuerAdapter) localizeInput(in scriptgeneration.Local
 			(in.Render.Subtitles == nil || in.Render.Subtitles.Enabled),
 		SkipDrivePublication: in.SkipDrivePublication,
 		MaxDurationMS:        in.MaxDurationMS,
+		SourceInMS:           in.SourceInMS,
+		SourceOutMS:          in.SourceOutMS,
+		PlacementIndex:       in.PlacementIndex,
 		// A final-job visual is an assembly input, not the deliverable: its
 		// audio is mixed separately into the final mix, so the clip is rendered
 		// video-only under the copy-compatible profile.
@@ -341,7 +344,10 @@ func (a *localizedRenderEnqueuerAdapter) localizeInput(in scriptgeneration.Local
 				SceneID: artifact.SceneID, SceneIndex: in.SceneIndex, Language: scriptgeneration.Language(artifact.Language),
 				RenderJobID: artifact.PlanRevision,
 				Reused:      artifact.Reused, RenderSource: artifact.RenderSource,
-				ClipID: artifact.ClipID, AssetID: artifact.AssetID, SHA256: artifact.SHA256, DurationMS: artifact.DurationMS,
+				ClipID: artifact.ClipID, PlacementIndex: in.PlacementIndex,
+				SourceInUS: in.SourceInMS * 1000, SourceOutUS: in.SourceOutMS * 1000,
+				VariantKey: scriptgeneration.RenderUnitKeyWithWindow(in.SceneID, artifact.ClipID, in.PlacementIndex, in.SourceInMS, in.SourceOutMS),
+				AssetID: artifact.AssetID, SHA256: artifact.SHA256, DurationMS: artifact.DurationMS,
 				FrameCount: artifact.FrameCount, DurationUS: artifact.DurationUS,
 				ProfileID: artifact.ProfileID, CopyEligible: artifact.CopyEligible,
 				FirstFrameKeyframe: artifact.FirstFrameKeyframe, ClosedGOP: artifact.ClosedGOP,

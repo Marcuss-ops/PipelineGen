@@ -96,3 +96,10 @@ type VoiceoverInput struct {
 type VoiceoverGenerator interface {
 	Generate(ctx context.Context, input VoiceoverInput) (contract.AudioReference, error)
 }
+
+// VoiceoverFingerprintResolver reports the exact canonical cache identity
+// that Generate would use, without performing synthesis. The runner uses it
+// to validate AudioReferences restored from durable checkpoints.
+type VoiceoverFingerprintResolver interface {
+	ExpectedSynthesisFingerprint(ctx context.Context, input VoiceoverInput) (string, error)
+}

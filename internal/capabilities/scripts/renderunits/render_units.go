@@ -1,6 +1,7 @@
 package renderunits
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
@@ -257,17 +258,45 @@ func LocalizedRenderUnitClipFields(unit SceneRenderUnit) (clipID, assetID, sha25
 	if clip == nil {
 		return "", "", "", 0
 	}
-	durationMS = clip.DurationUS / 1000
+	sourceInMS, sourceOutMS, durationMS := LocalizedRenderUnitWindow(unit)
+	_ = sourceInMS
+	_ = sourceOutMS
+	if durationMS <= 0 {
+		durationMS = clip.DurationUS / 1000
+	}
 	if durationMS <= 0 && clip.Duration > 0 {
 		durationMS = int64(clip.Duration * 1000)
-	}
-	if durationMS <= 0 && clip.SourceOutMS > clip.SourceInMS {
-		durationMS = clip.SourceOutMS - clip.SourceInMS
 	}
 	if durationMS <= 0 && unit.Scene.DurationMS > 0 {
 		durationMS = unit.Scene.DurationMS
 	}
 	return clip.ID, clip.ID, clip.SHA256, durationMS
+}
+
+// LocalizedRenderUnitWindow returns the source window of one render unit.
+// An explicit source_out_ms wins over the physical clip duration; a zero
+// source_out_ms means "from source_in_ms to the end of the clip" (resolved by
+// the caller), and zero duration means "use the scene window" as before.
+func LocalizedRenderUnitWindow(unit SceneRenderUnit) (sourceInMS, sourceOutMS, durationMS int64) {
+	clip := unit.Clip
+	if clip == nil {
+		return 0, 0, 0
+	}
+	sourceInMS = clip.SourceInMS
+	if sourceInMS < 0 {
+		sourceInMS = 0
+	}
+	sourceOutMS = clip.SourceOutMS
+	if sourceOutMS <= sourceInMS && clip.DurationUS > 0 {
+		sourceOutMS = sourceInMS + clip.DurationUS/1000
+	}
+	if sourceOutMS <= sourceInMS && clip.Duration > 0 {
+		sourceOutMS = sourceInMS + int64(clip.Duration*1000)
+	}
+	if sourceOutMS > sourceInMS {
+		durationMS = sourceOutMS - sourceInMS
+	}
+	return sourceInMS, sourceOutMS, durationMS
 }
 
 // LocalizedRenderCaptionText resolves the caption text for one scene's render
@@ -464,7 +493,11 @@ func FixedMediaRenderUnits(req contract.GenerateRequest, scenes []contract.Scene
 }
 
 func RecordRenderStageProgress(result *contract.GenerateResult, rendered contract.LocalizedRenderResult) {
-	RecordRenderStageStatus(result, rendered.SceneID, rendered.ClipID, string(rendered.Language), job.StageCompleted, "")
+	unit := strings.TrimSpace(rendered.VariantKey)
+	if unit == "" {
+		unit = RenderUnitKeyWithWindow(rendered.SceneID, rendered.ClipID, rendered.PlacementIndex, rendered.SourceInUS/1000, rendered.SourceOutUS/1000)
+	}
+	RecordRenderStageStatusForUnit(result, unit, rendered.Language, job.StageCompleted, "")
 }
 
 // RecordRenderStageFailure projects one failed localized render onto the same
@@ -482,6 +515,12 @@ func RecordRenderStageFailure(result *contract.GenerateResult, failure contract.
 // It is deliberately pure (no receiver, no I/O): the render fan-out calls it
 // while holding localizedRenderMu and from goroutines that have no Runner.
 func RecordRenderStageStatus(result *contract.GenerateResult, sceneID, clipID, language string, status job.StageStatus, errMsg string) {
+	RecordRenderStageStatusForUnit(result, RenderUnitKey(sceneID, clipID), contract.Language(language), status, errMsg)
+}
+
+// RecordRenderStageStatusForUnit writes the stage entry for an explicit
+// placement/window unit key.
+func RecordRenderStageStatusForUnit(result *contract.GenerateResult, unit string, language contract.Language, status job.StageStatus, errMsg string) {
 	if result == nil {
 		return
 	}
@@ -492,8 +531,8 @@ func RecordRenderStageStatus(result *contract.GenerateResult, sceneID, clipID, l
 	progress.Stage = job.StageRender
 	observation := job.StageLanguageStatus{
 		Stage:    job.StageRender,
-		Language: language,
-		Unit:     RenderUnitKey(sceneID, clipID),
+		Language: string(language),
+		Unit:     unit,
 		Status:   status,
 		Error:    errMsg,
 	}
@@ -532,4 +571,30 @@ func RenderUnitKey(sceneID, clipID string) string {
 	default:
 		return sceneID + "/" + clipID
 	}
+}
+
+// RenderUnitKeyWithWindow is the canonical placement+window identity of a
+// render unit. Two placements of the same source clip with different clip
+// index or different source window produce different keys; the same placement
+// and window produce the same key so the artifact can be reused.
+func RenderUnitKeyWithWindow(sceneID, clipID string, clipIndex int, sourceInMS, sourceOutMS int64) string {
+	base := RenderUnitKey(sceneID, clipID)
+	if sourceInMS < 0 {
+		sourceInMS = 0
+	}
+	if sourceOutMS < 0 {
+		sourceOutMS = 0
+	}
+	return fmt.Sprintf("%s/index/%d/in/%d/out/%d", base, clipIndex, sourceInMS, sourceOutMS)
+}
+
+// RenderUnitKeyForUnit returns the canonical key of one SceneRenderUnit.
+func RenderUnitKeyForUnit(unit SceneRenderUnit) string {
+	sceneID := unit.Scene.ID
+	clipID := ""
+	if unit.Clip != nil {
+		clipID = unit.Clip.ID
+	}
+	sourceInMS, sourceOutMS, _ := LocalizedRenderUnitWindow(unit)
+	return RenderUnitKeyWithWindow(sceneID, clipID, unit.ClipIndex, sourceInMS, sourceOutMS)
 }

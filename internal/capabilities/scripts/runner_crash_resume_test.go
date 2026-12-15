@@ -46,11 +46,11 @@ func (g *crashTTSGenerator) Generate(_ context.Context, in VoiceoverInput) (Audi
 	if key == g.failKey && g.calls[key] == 1 {
 		return AudioReference{}, fmt.Errorf("tts provider unavailable (simulated crash)")
 	}
-	return AudioReference{
-		ID:       "vo-" + in.SceneID + "-" + string(in.Language),
-		FilePath: "/tmp/voiceover-" + in.SceneID + "-" + string(in.Language) + ".mp3",
-		Duration: 1.0,
-	}, nil
+	return checkpointTestAudioReference(in, "vo-"+in.SceneID+"-"+string(in.Language)), nil
+}
+
+func (g *crashTTSGenerator) ExpectedSynthesisFingerprint(_ context.Context, in VoiceoverInput) (string, error) {
+	return checkpointTestFingerprint(in), nil
 }
 
 func (g *crashTTSGenerator) callsFor(sceneID, lang string) int {

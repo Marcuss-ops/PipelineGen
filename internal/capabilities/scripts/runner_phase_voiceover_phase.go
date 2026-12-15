@@ -3,6 +3,7 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
+	"strings"
 	"sync"
 
 	"go.uber.org/zap"
@@ -11,6 +12,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -73,6 +75,10 @@ func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contra
 		}
 		result.AudioMetrics.EffectiveTTSRate = effectiveRate
 		result.AudioMetrics.TTSRateSource = rateSource
+		// A durable scene checkpoint may carry audio synthesized with another
+		// voice profile. Validate fingerprint and bytes before treating its ID
+		// as reusable output or attaching it to this run.
+		r.validateCheckpointVoiceovers(ctx, runID, req, routing, result)
 		// A streaming SceneReady coordinator may have completed TTS before
 		// this stage opened. Register those already-materialized assets here;
 		// buildVoiceoverWork will correctly skip synthesis for them.
@@ -200,6 +206,69 @@ func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contra
 	}
 
 	return true
+}
+
+type checkpointVoiceoverFingerprintResolver interface {
+	ExpectedSynthesisFingerprint(context.Context, VoiceoverInput) (string, error)
+}
+
+// validateCheckpointVoiceovers removes unverified checkpoint references so
+// buildVoiceoverWork dispatches synthesis for them. Reuse requires an exact
+// canonical profile fingerprint and byte hash; ID-only legacy references are
+// intentionally treated as misses.
+func (r *Runner) validateCheckpointVoiceovers(ctx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, result *contract.GenerateResult) {
+	if result == nil {
+		return
+	}
+	resolver, supported := r.voiceoverGen.(checkpointVoiceoverFingerprintResolver)
+	for sceneIndex := range result.Scenes {
+		scene := &result.Scenes[sceneIndex]
+		if scene.NativeClip || !scene.ExecutionMode.AllowsTTS() || !scene.ExecutionMode.AllowsGeneratedAudio() {
+			continue
+		}
+		for _, item := range buildVoiceoverLanguageWork(scene.Text, req.SourceLanguage, req.Languages, req.VoiceoverLanguages) {
+			ref, exists := scene.Voiceover[item.Lang]
+			if !exists || strings.TrimSpace(ref.ID) == "" {
+				continue
+			}
+			reason := ""
+			expected := ""
+			if req.ForceRefresh && ref.SynthesisRunID != runID {
+				reason = "force_refresh"
+			} else if !supported {
+				reason = "generator_cannot_resolve_fingerprint"
+			} else if !reusableVoiceoverReference(ref) {
+				reason = "checkpoint_reference_missing_identity_or_bytes"
+			} else {
+				text := sanitizeNarrationForTTS(item.Text)
+				var err error
+				expected, err = resolver.ExpectedSynthesisFingerprint(ctx, VoiceoverInput{
+					RunID: "", SceneID: scene.ID, Language: item.Lang, Text: text,
+					Project: routing.Project, VoiceoverFolderID: routing.VoiceoverFolderID,
+					TTSRate: req.TTSRate, Timing: req.Timing,
+				})
+				if err != nil {
+					reason = "expected_fingerprint_resolution_failed: " + err.Error()
+				} else if expected != ref.SynthesisFingerprint {
+					reason = "synthesis_fingerprint_mismatch"
+				} else {
+					actual, _, hashErr := digest.SHA256File(ref.FilePath)
+					if hashErr != nil {
+						reason = "checkpoint_artifact_unreadable: " + hashErr.Error()
+					} else if actual != ref.ArtifactSHA256 {
+						reason = "checkpoint_artifact_hash_mismatch"
+					}
+				}
+			}
+			if reason != "" {
+				delete(scene.Voiceover, item.Lang)
+				r.log.Warn("discarding unverifiable checkpoint voiceover; synthesis will be regenerated",
+					zap.String("scene_id", scene.ID), zap.String("language", string(item.Lang)),
+					zap.String("reason", reason), zap.String("expected_fingerprint", expected),
+					zap.String("checkpoint_fingerprint", ref.SynthesisFingerprint))
+			}
+		}
+	}
 }
 
 // ── Bounded TTS fan-out + per-item render handoff ──────────────────

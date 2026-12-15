@@ -1,7 +1,11 @@
 package scriptgeneration
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -424,6 +428,53 @@ func TestValidateVoiceoverSourceDurationsFailsClosedOnDrift(t *testing.T) {
 	}
 	if err := ValidateVoiceoverSourceDurations(result, "it", timeline, plan); err == nil {
 		t.Fatal("drifted source_duration_us must fail certification")
+	}
+}
+
+func TestVoiceoverArtifactIdentityIsSealedIntoPlanAndValidated(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "voiceover.m4a")
+	bytes := []byte("tts artifact at requested pitch")
+	if err := os.WriteFile(path, bytes, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(bytes)
+	sha := hex.EncodeToString(sum[:])
+	result := GenerateResult{Scenes: []Scene{{
+		ID: "scene-voice", Index: 0, DurationUS: 5_000_000,
+		Audio: audio.AudioIntent{Mode: audio.AudioVoiceover},
+		Voiceover: map[Language]AudioReference{"it": {
+			ID: "reused-asset-id", FilePath: path, Duration: 4.5,
+			SynthesisFingerprint: "voice-profile-minus-12", ArtifactSHA256: sha,
+		}},
+	}}}
+	_, plan, assets, err := CompileCanonicalAudioPlan(result, "it", audio.DefaultAudioProfile())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := ValidateVoiceoverSourceIdentity(result, "it", plan, assets); err != nil {
+		t.Fatalf("matching source identity should pass: %v", err)
+	}
+	changed := result
+	changed.Scenes = append([]Scene(nil), result.Scenes...)
+	changed.Scenes[0].Voiceover = map[Language]AudioReference{"it": {
+		ID: "reused-asset-id", FilePath: path, Duration: 4.5,
+		SynthesisFingerprint: "voice-profile-minus-18", ArtifactSHA256: sha,
+	}}
+	_, changedPlan, _, err := CompileCanonicalAudioPlan(changed, "it", audio.DefaultAudioProfile())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if plan.PlanSHA256 == changedPlan.PlanSHA256 {
+		t.Fatal("reused asset ID with a different TTS profile must produce a different audio-plan/cache identity")
+	}
+	if err := ValidateVoiceoverSourceIdentity(changed, "it", plan, assets); err == nil {
+		t.Fatal("plan carrying the old fingerprint must not validate against a changed scene reference")
+	}
+	if err := os.WriteFile(path, []byte("different bytes"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := ValidateVoiceoverSourceIdentity(result, "it", plan, assets); err == nil {
+		t.Fatal("modified TTS bytes must fail source identity validation")
 	}
 }
 

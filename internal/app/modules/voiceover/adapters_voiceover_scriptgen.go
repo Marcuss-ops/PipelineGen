@@ -62,6 +62,62 @@ type ScriptVoiceoverGenerator struct {
 	pitches map[string]string
 }
 
+type synthesisFingerprintResolver interface {
+	ResolveSynthesisFingerprint(context.Context, *voiceover.GenerateVoiceoverItemCommand) (string, error)
+}
+
+// ExpectedSynthesisFingerprint resolves the cache identity using the same
+// per-item pipeline and destination routing as Generate. It does not synthesize.
+func (g *ScriptVoiceoverGenerator) ExpectedSynthesisFingerprint(ctx context.Context, input scriptgen.VoiceoverInput) (string, error) {
+	resolver, ok := g.Exec.(synthesisFingerprintResolver)
+	if !ok {
+		return "", fmt.Errorf("voiceover scriptgen: executor cannot resolve canonical synthesis fingerprint")
+	}
+	cmd, err := g.fingerprintCommand(input)
+	if err != nil {
+		return "", err
+	}
+	return resolver.ResolveSynthesisFingerprint(ctx, cmd)
+}
+
+func (g *ScriptVoiceoverGenerator) fingerprintCommand(input scriptgen.VoiceoverInput) (*voiceover.GenerateVoiceoverItemCommand, error) {
+	if input.Text == "" {
+		return nil, fmt.Errorf("voiceover scriptgen: empty text for scene %s language %s", input.SceneID, input.Language)
+	}
+	if input.SceneID == "" {
+		return nil, fmt.Errorf("voiceover scriptgen: empty scene ID")
+	}
+	rate, err := normalizeTTSRate(input.TTSRate)
+	if err != nil {
+		return nil, fmt.Errorf("voiceover scriptgen: invalid TTS rate %q: %w", input.TTSRate, err)
+	}
+	pitch, err := kernelaudio.NormalizeTTSPitch(g.pitchForLanguage(input.Language))
+	if err != nil {
+		return nil, fmt.Errorf("voiceover scriptgen: invalid TTS pitch: %w", err)
+	}
+	voice := g.voiceForLanguage(input.Language)
+	if g.voices != nil && strings.TrimSpace(voice) == "" {
+		return nil, fmt.Errorf("voiceover scriptgen: no configured Edge TTS voice for language %q", input.Language)
+	}
+	timing := input.Timing
+	if timing == nil {
+		def := capabilityaudio.DefaultTimingRequest()
+		timing = &def
+	}
+	cmd := &voiceover.GenerateVoiceoverItemCommand{
+		ParentJobID: "scriptgen", RequestID: "scriptgen_fingerprint_" + string(input.Language),
+		Text: input.Text, Language: voiceover.Language(input.Language), Filename: "fingerprint.mp3",
+		TextHash: voiceover.ComputeTextHash(input.Text), Voice: voice, TTSRate: rate, TTSPitch: pitch,
+		Timing: timing, RemoveSilence: strings.EqualFold(string(input.Language), "it") || strings.EqualFold(string(input.Language), "en"),
+		SilencePolicy: capabilityaudio.DefaultSilenceRemovalPolicy(), ForceSynthesis: input.ForceSynthesis,
+		Project: input.Project, Strategy: asset.StrategyVerify,
+	}
+	if folderID := strings.TrimSpace(input.VoiceoverFolderID); folderID != "" {
+		cmd.Destination = &voiceover.DestinationRequest{Kind: string(voiceover.KindExplicit), FolderID: folderID, Project: input.Project}
+	}
+	return cmd, nil
+}
+
 const (
 	// A TTS failure that the pipeline classified as retryable (connection
 	// reset, provider timeout, transient Drive/upload error) is retried in
@@ -177,29 +233,11 @@ func (g *ScriptVoiceoverGenerator) Generate(
 	ctx context.Context,
 	input scriptgen.VoiceoverInput,
 ) (scriptgen.AudioReference, error) {
-	ttsRate, err := normalizeTTSRate(input.TTSRate)
+	cmd, err := g.fingerprintCommand(input)
 	if err != nil {
-		return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: invalid TTS rate %q: %w", input.TTSRate, err)
+		return scriptgen.AudioReference{}, err
 	}
-	rawPitch := g.pitchForLanguage(input.Language)
-	ttsPitch, pitchErr := kernelaudio.NormalizeTTSPitch(rawPitch)
-	if pitchErr != nil {
-		return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: invalid TTS pitch %q: %w", rawPitch, pitchErr)
-	}
-	if input.Text == "" {
-		return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: empty text for scene %s language %s", input.SceneID, input.Language)
-	}
-	if input.SceneID == "" {
-		return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: empty scene ID")
-	}
-	voice := g.voiceForLanguage(input.Language)
-	// Production wiring always calls ConfigureVoices, even when the YAML
-	// registry is empty or invalid. Once configured, an empty lookup must fail
-	// closed; passing an empty voice would let the Edge bridge silently choose
-	// its emergency default instead of the YAML-selected voice.
-	if g.voices != nil && strings.TrimSpace(voice) == "" {
-		return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: no configured Edge TTS voice for language %q", input.Language)
-	}
+	voice, ttsPitch := cmd.Voice, cmd.TTSPitch
 
 	// Build a safe, attempt-unique filename:
 	// scene_{runID}_{sanitizedProject}_{sanitizedSceneID}_{language}.mp3.
@@ -232,63 +270,8 @@ func (g *ScriptVoiceoverGenerator) Generate(
 		stem = safeRunID + "_" + stem
 	}
 	filename := fmt.Sprintf("scene_%s_%s.mp3", stem, string(input.Language))
-
-	// Timing policy: canonical defaults (best_effort / word / [json]) when
-	// the caller did not supply one. Capture is never implicitly mandatory.
-	timing := input.Timing
-	if timing == nil {
-		def := capabilityaudio.DefaultTimingRequest()
-		timing = &def
-	}
-
-	cmd := &voiceover.GenerateVoiceoverItemCommand{
-		// The runner has its own execution lineage; the voiceover per-item
-		// command only needs non-empty correlation fields. Scene-derived
-		// values keep them deterministic and retry-safe.
-		ParentJobID: "scriptgen",
-		RequestID:   fmt.Sprintf("scriptgen_%s_%s", stem, string(input.Language)),
-		Text:        input.Text,
-		Language:    voiceover.Language(input.Language),
-		Filename:    filename,
-		TextHash:    voiceover.ComputeTextHash(input.Text),
-		Voice:       voice,
-		Timing:      timing,
-		// Project is the canonical semantic project namespace resolved ONCE
-		// by BuildGenerateRequest and forwarded verbatim so the per-item
-		// pipeline reaches VoiceoverPublishCommand.Project (which the
-		// publisher requires). Dropping it here was the P0 routing gap: the
-		// publisher failed AFTER TTS work was already spent. Empty Project
-		// is unreachable here because the runner fails the run before the
-		// voiceover phase when it is missing.
-		Project: input.Project,
-		// English and Italian narration use the same silence cleanup so short
-		// introductions do not leave long dead-air gaps over the source clip.
-		RemoveSilence: strings.EqualFold(string(input.Language), "it") || strings.EqualFold(string(input.Language), "en"),
-		// The cut policy is explicit and versioned. It is folded into the
-		// voiceover cache fingerprint, so changing the threshold cannot
-		// reuse audio cleaned under the previous policy.
-		SilencePolicy: capabilityaudio.DefaultSilenceRemovalPolicy(),
-		// Slower than natural: even the default rate left two E2E-04 scenes
-		// over the 17 chars/s gate, and the shorter scenes also squeezed
-		// entity/location overlays out of the plan. Edge TTS -20% = 0.8x.
-		TTSRate:        ttsRate,
-		TTSPitch:       ttsPitch,
-		ForceSynthesis: input.ForceSynthesis,
-		Strategy:       asset.StrategyVerify,
-	}
-	// Destination is the caller-explicit voiceover folder threaded verbatim
-	// from output.voiceover_folder_id through the routing context. When
-	// present it is marked explicit so neither the group resolver nor the
-	// configured default can replace it downstream; nil (empty folder) means
-	// the per-item pipeline resolves the configured voiceover folder via its
-	// DefaultFolderResolver.
-	if folderID := strings.TrimSpace(input.VoiceoverFolderID); folderID != "" {
-		cmd.Destination = &voiceover.DestinationRequest{
-			Kind:     string(voiceover.KindExplicit),
-			FolderID: folderID,
-			Project:  input.Project,
-		}
-	}
+	cmd.Filename = filename
+	cmd.RequestID = fmt.Sprintf("scriptgen_%s_%s", stem, string(input.Language))
 
 	g.Log.Info("voiceover scriptgen: generating TTS",
 		zap.String("scene_id", input.SceneID),
@@ -353,11 +336,21 @@ func (g *ScriptVoiceoverGenerator) Generate(
 	if assetID == "" {
 		return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: pipeline returned no asset ID for scene %s language %s", input.SceneID, input.Language)
 	}
+	if strings.TrimSpace(result.SynthesisFingerprint) == "" {
+		return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: pipeline returned no synthesis fingerprint for scene %s language %s", input.SceneID, input.Language)
+	}
+	artifactSHA256, _, err := digest.SHA256File(filePath)
+	if err != nil {
+		return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: hash audio artifact for scene %s: %w", input.SceneID, err)
+	}
 	ref := scriptgen.AudioReference{
-		ID:       assetID,
-		URL:      result.DriveLink,
-		FilePath: filePath,
-		Duration: float64(result.DurationMs) / 1000.0,
+		ID:                   assetID,
+		URL:                  result.DriveLink,
+		FilePath:             filePath,
+		Duration:             float64(result.DurationMs) / 1000.0,
+		SynthesisFingerprint: result.SynthesisFingerprint,
+		SynthesisRunID:       input.RunID,
+		ArtifactSHA256:       artifactSHA256,
 		// CacheHit means the per-item pipeline short-circuited on the
 		// cross-run SQLite fingerprint cache — no TTS ran for this item.
 		Cached: result.CacheHit,

@@ -3,6 +3,7 @@ package voiceover
 import (
 	"context"
 	"errors"
+	"os"
 	"testing"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
@@ -20,11 +21,13 @@ func (f *retryVoiceoverExecutor) Execute(_ context.Context, _ *voiceover.Generat
 	if f.calls <= len(f.failures) {
 		return nil, f.failures[f.calls-1]
 	}
+	_ = os.WriteFile("/tmp/audio.mp3", []byte("test audio bytes"), 0o600)
 	return &voiceover.VoiceoverItemResult{
-		Status:        voiceover.StatusCompleted,
-		LocalPath:     "/tmp/audio.mp3",
-		ContentSHA256: "sha256-audio",
-		DurationMs:    1500,
+		Status:               voiceover.StatusCompleted,
+		LocalPath:            "/tmp/audio.mp3",
+		ContentSHA256:        "sha256-audio",
+		DurationMs:           1500,
+		SynthesisFingerprint: "test-fingerprint",
 	}, nil
 }
 

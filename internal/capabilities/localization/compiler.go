@@ -118,6 +118,10 @@ func (c *LocalizedClipCompiler) Compile(ctx context.Context, localized Localized
 	// audio intent — the source's own audio is preserved by the render pass,
 	// never re-synthesized here.
 	durationUS := localized.DurationMS * 1000
+	sourceInUS := localized.SourceInMS * 1000
+	if sourceInUS < 0 {
+		sourceInUS = 0
+	}
 	timeline := audio.CanonicalTimeline{
 		Version:    audio.TimelineVersion,
 		DurationUS: durationUS,
@@ -128,7 +132,7 @@ func (c *LocalizedClipCompiler) Compile(ctx context.Context, localized Localized
 			DurationUS:      durationUS,
 			Video: audio.VideoSegment{
 				AssetID:          localized.SourceAssetID,
-				SourceInUS:       0,
+				SourceInUS:       sourceInUS,
 				SourceDurationUS: durationUS,
 			},
 			Audio: audio.AudioIntent{Mode: audio.AudioSilence},
@@ -142,9 +146,18 @@ func (c *LocalizedClipCompiler) Compile(ctx context.Context, localized Localized
 	if err != nil {
 		return render.RenderPlan{}, fmt.Errorf("localization: compile: frame resolver: %w", err)
 	}
-	durationFrames, err := resolver.FrameCountForDuration(durationUS)
-	if err != nil {
+	if _, err := resolver.FrameCountForDuration(durationUS); err != nil {
 		return render.RenderPlan{}, fmt.Errorf("localization: compile: duration frames: %w", err)
+	}
+	// The manifest frame count describes the WHOLE source asset so a window
+	// that starts after 0 passes render.Validate's in-frame+frame-count bound.
+	assetDurationUS := src.DurationMS * 1000
+	if assetDurationUS < sourceInUS+durationUS {
+		assetDurationUS = sourceInUS + durationUS
+	}
+	assetFrames, err := resolver.FrameCountForDuration(assetDurationUS)
+	if err != nil {
+		return render.RenderPlan{}, fmt.Errorf("localization: compile: source asset frames: %w", err)
 	}
 
 	plan, err := render.Compile(render.CompileInput{
@@ -157,7 +170,7 @@ func (c *LocalizedClipCompiler) Compile(ctx context.Context, localized Localized
 			AssetID:    localized.SourceAssetID,
 			Path:       src.LocalPath,
 			SHA256:     src.SHA256,
-			FrameCount: durationFrames,
+			FrameCount: assetFrames,
 		}},
 		ExecutionPolicy: &render.RenderExecutionPolicy{
 			// A localized clip always burns subtitles into the video, so the

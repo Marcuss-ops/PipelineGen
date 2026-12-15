@@ -38,7 +38,7 @@ func TestDurableResultToDomainCarriesRenderStageProgress(t *testing.T) {
 	require.Len(t, progress.Languages, 1)
 	assert.Equal(t, job.StageRender, progress.Languages[0].Stage)
 	assert.Equal(t, "it", progress.Languages[0].Language)
-	assert.Equal(t, "scene-1/clip-7", progress.Languages[0].Unit)
+	assert.Equal(t, "scene-1/clip-7/index/0/in/0/out/0", progress.Languages[0].Unit)
 	assert.Equal(t, job.StageCompleted, progress.Languages[0].Status)
 	assert.Equal(t, 1, progress.Completed)
 	assert.Equal(t, 1, progress.Total)

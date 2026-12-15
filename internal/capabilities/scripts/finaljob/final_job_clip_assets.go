@@ -106,6 +106,62 @@ func CertifiedLocalizedRenderForClip(result *contract.GenerateResult, SceneID, c
 	return contract.LocalizedRenderResult{}, false
 }
 
+// CertifiedLocalizedRenderForPlacement resolves the certified render of one
+// exact timeline placement: scene + clip + language + placement index +
+// source window. It never falls back to the first render of the same clip.
+// A placement whose stored window is empty (legacy render without window
+// metadata) matches only when the caller requests the whole-source window
+// (sourceInUS == 0 and sourceOutUS == 0).
+func CertifiedLocalizedRenderForPlacement(result *contract.GenerateResult, SceneID, clipID, language string, placementIndex int, sourceInUS, sourceOutUS int64) (contract.LocalizedRenderResult, bool) {
+	if result == nil || strings.TrimSpace(clipID) == "" {
+		return contract.LocalizedRenderResult{}, false
+	}
+	for _, rendered := range certifiedLocalizedRendersForScene(result, SceneID, language) {
+		if !strings.EqualFold(strings.TrimSpace(rendered.ClipID), strings.TrimSpace(clipID)) {
+			continue
+		}
+		if rendered.PlacementIndex != placementIndex {
+			continue
+		}
+		rIn, rOut := rendered.SourceInUS, rendered.SourceOutUS
+		if rIn == 0 && rOut == 0 {
+			// Legacy result: no window metadata means whole-source render.
+			if sourceInUS != 0 || sourceOutUS != 0 {
+				continue
+			}
+			return rendered, true
+		}
+		if rIn == sourceInUS && rOut == sourceOutUS {
+			return rendered, true
+		}
+	}
+	return contract.LocalizedRenderResult{}, false
+}
+
+// CertifiedLocalizedRenderForUniqueWholeClip is the compatibility lookup for
+// older render records that predate placement metadata. It is safe only when
+// the source clip occurs exactly once in the scene and the record describes a
+// whole-source render. Repeated placements must use the exact placement key
+// above so an artifact for one cut can never be bound to another cut.
+func CertifiedLocalizedRenderForUniqueWholeClip(result *contract.GenerateResult, SceneID, clipID, language string) (contract.LocalizedRenderResult, bool) {
+	if result == nil || strings.TrimSpace(clipID) == "" {
+		return contract.LocalizedRenderResult{}, false
+	}
+	var match contract.LocalizedRenderResult
+	count := 0
+	for _, rendered := range certifiedLocalizedRendersForScene(result, SceneID, language) {
+		if !strings.EqualFold(strings.TrimSpace(rendered.ClipID), strings.TrimSpace(clipID)) {
+			continue
+		}
+		if rendered.PlacementIndex != 0 || rendered.SourceInUS != 0 || rendered.SourceOutUS != 0 {
+			continue
+		}
+		match = rendered
+		count++
+	}
+	return match, count == 1
+}
+
 func LocalizedRenderIsCertifiedClip(rendered contract.LocalizedRenderResult) bool {
 	if len(strings.TrimSpace(rendered.SHA256)) != 64 || rendered.DurationMS <= 0 {
 		return false
@@ -164,6 +220,14 @@ const finalJobFixedClipDurationToleranceMS = 50
 // asserting against it rejected every honest subtitle render of a trimmed
 // clip (ticket 33, carte v2f).
 func resolveFinalJobFixedMediaAsset(ctx context.Context, resolver FinalJobAssetResolver, result *contract.GenerateResult, SceneID, clipID, renderLanguage string, requestedDurationMS int64) (map[string]any, error) {
+	return resolveFinalJobFixedMediaAssetForPlacement(ctx, resolver, result, SceneID, clipID, renderLanguage, 0, 0, 0, requestedDurationMS)
+}
+
+// resolveFinalJobFixedMediaAssetForPlacement resolves the certified render of
+// the exact placement (index + source window). When the window is non-zero the
+// placement variant must match; the legacy 6-arg helper keeps the original
+// whole-source lookup for callers without placement metadata.
+func resolveFinalJobFixedMediaAssetForPlacement(ctx context.Context, resolver FinalJobAssetResolver, result *contract.GenerateResult, SceneID, clipID, renderLanguage string, placementIndex int, sourceInMS, sourceOutMS, requestedDurationMS int64) (map[string]any, error) {
 	source, err := resolveFinalJobAsset(ctx, resolver, clipID)
 	if err != nil {
 		return nil, err
@@ -172,9 +236,20 @@ func resolveFinalJobFixedMediaAsset(ctx context.Context, resolver FinalJobAssetR
 	if renderLanguage == "" {
 		return source, nil
 	}
-	rendered, ok := CertifiedLocalizedRenderForClip(result, SceneID, clipID, renderLanguage)
-	if !ok {
-		return source, nil
+	var rendered contract.LocalizedRenderResult
+	var ok bool
+	if placementIndex > 0 || sourceInMS > 0 || sourceOutMS > 0 {
+		rendered, ok = CertifiedLocalizedRenderForPlacement(result, SceneID, clipID, renderLanguage, placementIndex, sourceInMS*1000, sourceOutMS*1000)
+		if !ok {
+			// No render for this exact placement/window: never reuse another
+			// placement's artifact, fall back to the source clip instead.
+			return source, nil
+		}
+	} else {
+		rendered, ok = CertifiedLocalizedRenderForClip(result, SceneID, clipID, renderLanguage)
+		if !ok {
+			return source, nil
+		}
 	}
 	// The requested window is authoritative. The catalog duration is only a
 	// last resort for callers that carry no window at all (a complete-clip

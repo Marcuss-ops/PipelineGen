@@ -47,8 +47,8 @@ func TestRecordRenderStageProgressKeepsClipsOfOneSceneApart(t *testing.T) {
 
 	progress := result.StageProgress[string(job.StageRender)]
 	require.Len(t, progress.Languages, 2)
-	assert.Equal(t, "scene-intro/intro-a", progress.Languages[0].Unit)
-	assert.Equal(t, "scene-intro/intro-b", progress.Languages[1].Unit)
+	assert.Equal(t, "scene-intro/intro-a/index/0/in/0/out/0", progress.Languages[0].Unit)
+	assert.Equal(t, "scene-intro/intro-b/index/0/in/0/out/0", progress.Languages[1].Unit)
 }
 
 // TestRecordRenderStageFailureIsAttributedToItsUnit pins that a failed render

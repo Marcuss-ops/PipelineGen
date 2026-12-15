@@ -274,6 +274,41 @@ func (r *Runner) runAudioCompilePhase(ctx context.Context, runID string, req con
 
 func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, req contract.GenerateRequest, exec ExecutionContext, audioStep ExecutionStep, result *contract.GenerateResult, canonicalTimeline capabilityaudio.CanonicalTimeline, compiledAudioPlan capabilityaudio.CompiledAudioPlan, audioAssets capabilityaudio.ResolvedAudioAssets, compileTimings AudioCompileTimings) bool {
 	audioLanguage := primaryVoiceoverLanguage(req)
+	if req.FinalJob {
+		identityInput := *result
+		if req.FinalJob {
+			identityInput = audioCompileInput(result, req)
+		}
+		if err := ValidateVoiceoverSourceIdentity(identityInput, audioLanguage, compiledAudioPlan, audioAssets); err != nil {
+			cause := fmt.Errorf("voiceover source identity certification failed: %w", err)
+			r.failExecutionStepBestEffort(ctx, exec, audioStep, cause)
+			r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
+			return false
+		}
+		if err := ValidateAudioLayerSeparation(compiledAudioPlan); err != nil {
+			cause := fmt.Errorf("audio layer separation certification failed: %w", err)
+			r.failExecutionStepBestEffort(ctx, exec, audioStep, cause)
+			r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
+			return false
+		}
+		if err := ValidateFixedMediaAudioCoverage(canonicalTimeline, compiledAudioPlan); err != nil {
+			cause := fmt.Errorf("fixed media audio coverage certification failed: %w", err)
+			r.failExecutionStepBestEffort(ctx, exec, audioStep, cause)
+			r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
+			return false
+		}
+		// Longform measured editorial gate: only plans that already declare a
+		// long runtime are judged here, so short canaries and tests keep their
+		// existing acceptance surface.
+		if canonicalTimeline.DurationUS >= EditorialMinDurationUS {
+			if err := ValidateEditorialBudget(compiledAudioPlan); err != nil {
+				cause := fmt.Errorf("editorial budget certification failed: %w", err)
+				r.failExecutionStepBestEffort(ctx, exec, audioStep, cause)
+				r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
+				return false
+			}
+		}
+	}
 	var finalAudio contract.FinalAudioReference
 	var metrics contract.AudioPipelineMetrics
 	// ttsAlreadyInMetrics records that `metrics` was copied from the result (a

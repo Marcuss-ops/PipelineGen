@@ -110,6 +110,10 @@ type VoiceoverItemResult struct {
 	// byte-equivalent with the pre-refactor string field.
 	Language Language
 
+	// SynthesisFingerprint is the canonical V4 content/policy fingerprint
+	// used by the voiceover cache for this artifact.
+	SynthesisFingerprint string `json:"synthesis_fingerprint,omitempty"`
+
 	// Voice is the BCP-47-tied voice name reported by TTSProvider
 	// (empty if TTSProvider did not surface a voice field).
 	Voice string

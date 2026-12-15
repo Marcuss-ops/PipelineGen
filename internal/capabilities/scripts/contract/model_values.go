@@ -155,6 +155,17 @@ type AudioReference struct {
 	URL      string  `json:"url,omitempty"`
 	FilePath string  `json:"file_path,omitempty"`
 	Duration float64 `json:"duration,omitempty"` // seconds
+	// SynthesisFingerprint is the canonical voiceover cache fingerprint for
+	// the exact text and resolved synthesis/post-processing profile. Legacy
+	// references without it are unverifiable and must not be reused on resume.
+	SynthesisFingerprint string `json:"synthesis_fingerprint,omitempty"`
+	// SynthesisRunID distinguishes an artifact freshly produced in the
+	// current durable run from a checkpoint restored from an older run.
+	SynthesisRunID string `json:"synthesis_run_id,omitempty"`
+	// ArtifactSHA256 binds this reference to the bytes at FilePath. It is
+	// separate from SynthesisFingerprint: equal requests may synthesize
+	// nondeterministic bytes, while this digest identifies the actual artifact.
+	ArtifactSHA256 string `json:"artifact_sha256,omitempty"`
 	// Timing is the canonical word-level timing captured in the SAME
 	// synthesis stream that produced the audio (the Edge WordBoundary
 	// payload). It is the SSOT from which the phrase→timestamp projection

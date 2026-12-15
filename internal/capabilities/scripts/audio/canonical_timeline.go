@@ -3,6 +3,7 @@ package audio
 import (
 	"fmt"
 	"math"
+	"os"
 	"strings"
 	"time"
 
@@ -11,6 +12,7 @@ import (
 	scenetimeline "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // The AAC encoder may pad the final m4a by up to a frame or two (~40ms)
@@ -177,6 +179,62 @@ func ValidateVoiceoverSourceDurations(result contract.GenerateResult, language c
 			}
 			if event.SourceDurationUS != allowed {
 				return fmt.Errorf("voiceover source-duration certification: asset %s records source_duration_us=%d but the certified probe is %d within a %d window", event.AssetID, event.SourceDurationUS, probe, window)
+			}
+		}
+	}
+	return nil
+}
+
+// ValidateVoiceoverSourceIdentity certifies that every TTS event in the sealed
+// plan names the same request fingerprint and bytes as its scene reference,
+// and that the renderer's resolved asset table points at those exact bytes.
+// The fingerprint and SHA are part of AudioIntent/AudioEvent, so changing TTS
+// bytes changes the plan hash and cannot hit a stale final-audio cache entry
+// even when a producer reuses an asset ID.
+func ValidateVoiceoverSourceIdentity(result contract.GenerateResult, language contract.Language, plan audio.CompiledAudioPlan, assets audio.ResolvedAudioAssets) error {
+	refs := make(map[string]contract.AudioReference)
+	for _, scene := range result.Scenes {
+		ref, ok := scene.Voiceover[language]
+		if !ok || strings.TrimSpace(ref.ID) == "" {
+			continue
+		}
+		if prior, exists := refs[ref.ID]; exists && (prior.SynthesisFingerprint != ref.SynthesisFingerprint || prior.ArtifactSHA256 != ref.ArtifactSHA256 || prior.FilePath != ref.FilePath) {
+			return fmt.Errorf("voiceover source identity: asset %q has conflicting scene references", ref.ID)
+		}
+		refs[ref.ID] = ref
+	}
+	paths := make(map[string]string, len(assets))
+	for _, asset := range assets {
+		paths[asset.AssetID] = asset.Path
+	}
+	for _, track := range plan.Tracks {
+		for _, event := range track.Events {
+			if event.Type != audio.EventVoiceover {
+				continue
+			}
+			ref, ok := refs[event.AssetID]
+			if !ok {
+				return fmt.Errorf("voiceover source identity: plan event %s references unknown asset %q", event.EventID, event.AssetID)
+			}
+			if strings.TrimSpace(ref.SynthesisFingerprint) == "" || strings.TrimSpace(ref.ArtifactSHA256) == "" || strings.TrimSpace(ref.FilePath) == "" {
+				return fmt.Errorf("voiceover source identity: asset %q lacks fingerprint, SHA-256, or local path", event.AssetID)
+			}
+			if event.VoiceoverSynthesisFingerprint != ref.SynthesisFingerprint || event.VoiceoverArtifactSHA256 != ref.ArtifactSHA256 {
+				return fmt.Errorf("voiceover source identity: plan event %s identity differs from scene asset %q", event.EventID, event.AssetID)
+			}
+			resolvedPath, ok := paths[event.AssetID]
+			if !ok || resolvedPath != ref.FilePath {
+				return fmt.Errorf("voiceover source identity: plan asset %q resolves to %q, want scene path %q", event.AssetID, resolvedPath, ref.FilePath)
+			}
+			if _, err := os.Stat(ref.FilePath); err != nil {
+				return fmt.Errorf("voiceover source identity: asset %q path is unavailable: %w", event.AssetID, err)
+			}
+			actualSHA, _, err := digest.SHA256File(ref.FilePath)
+			if err != nil {
+				return fmt.Errorf("voiceover source identity: hash asset %q: %w", event.AssetID, err)
+			}
+			if actualSHA != ref.ArtifactSHA256 {
+				return fmt.Errorf("voiceover source identity: asset %q SHA-256 changed after synthesis", event.AssetID)
 			}
 		}
 	}
@@ -387,7 +445,8 @@ func BuildCanonicalTimelineAndPrimaryAssets(result contract.GenerateResult, lang
 			}
 			if !hasVoiceoverIntent {
 				if ref, ok := scene.Voiceover[language]; ok && strings.TrimSpace(ref.ID) != "" {
-					intents = []audio.AudioIntent{{Mode: audio.AudioVoiceover, VoiceoverAssetID: ref.ID}}
+					intents = []audio.AudioIntent{{Mode: audio.AudioVoiceover, VoiceoverAssetID: ref.ID,
+						VoiceoverSynthesisFingerprint: ref.SynthesisFingerprint, VoiceoverArtifactSHA256: ref.ArtifactSHA256}}
 				}
 			}
 		}
@@ -404,7 +463,8 @@ func BuildCanonicalTimelineAndPrimaryAssets(result contract.GenerateResult, lang
 			}
 			if !hasVoiceoverIntent {
 				if ref, ok := scene.Voiceover[language]; ok && ref.ID != "" {
-					intents = append(intents, audio.AudioIntent{Mode: audio.AudioVoiceover, VoiceoverAssetID: ref.ID})
+					intents = append(intents, audio.AudioIntent{Mode: audio.AudioVoiceover, VoiceoverAssetID: ref.ID,
+						VoiceoverSynthesisFingerprint: ref.SynthesisFingerprint, VoiceoverArtifactSHA256: ref.ArtifactSHA256})
 				}
 			}
 		}
@@ -416,6 +476,8 @@ func BuildCanonicalTimelineAndPrimaryAssets(result contract.GenerateResult, lang
 					return audio.CanonicalTimeline{}, nil, timings, fmt.Errorf("scene %s voiceover asset is missing", scene.ID)
 				}
 				intent.VoiceoverAssetID = ref.ID
+				intent.VoiceoverSynthesisFingerprint = ref.SynthesisFingerprint
+				intent.VoiceoverArtifactSHA256 = ref.ArtifactSHA256
 				// The scene duration is the canonical placement window, but
 				// the source range must use the actual certified TTS duration.
 				// Asking the executor for the whole scene window can exceed a

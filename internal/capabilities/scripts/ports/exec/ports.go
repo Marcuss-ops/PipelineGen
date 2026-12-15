@@ -48,6 +48,13 @@ type LocalizedRenderInput struct {
 	// source clip and the excess frames are discarded later (a 50s clip used for
 	// a 6–8s context beat was rendered in full, twice). Zero means "no bound".
 	MaxDurationMS int64 `json:"max_duration_ms,omitempty"`
+	// SourceInMS/SourceOutMS are the source window of this placement. They
+	// travel into the localization plan so the render starts at the correct
+	// source time and the variant identity includes the window.
+	SourceInMS  int64 `json:"source_in_ms,omitempty"`
+	SourceOutMS int64 `json:"source_out_ms,omitempty"`
+	// PlacementIndex is the 0-based position of this clip inside the scene.
+	PlacementIndex int `json:"placement_index,omitempty"`
 
 	Render   scriptpkg.VideoRenderSpec `json:"render,omitempty"`
 	Overlays []LocalizedOverlayLineage `json:"-"`

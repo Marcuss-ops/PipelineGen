@@ -99,6 +99,16 @@ type LocalizedClipPlan struct {
 	// DurationMS is the source clip duration in milliseconds. It is the
 	// render window and the post-render drift tolerance reference.
 	DurationMS int64 `json:"duration_ms"`
+	// SourceInMS/SourceOutMS are the source window rendered by this plan.
+	// SourceInMS defaults to 0 (start of the source); SourceOutMS defaults to
+	// SourceInMS+DurationMS. They are fingerprint inputs: the same source with
+	// two different windows is two distinct render variants.
+	SourceInMS  int64 `json:"source_in_ms,omitempty"`
+	SourceOutMS int64 `json:"source_out_ms,omitempty"`
+	// PlacementIndex is the 0-based clip position inside the scene. It is
+	// editorial identity, not render content: two identical placements may
+	// share the same artifact.
+	PlacementIndex int `json:"placement_index,omitempty"`
 
 	// VideoOnly renders the clip as an assembly input: no audio stream in the
 	// container and the VELOX_OVERLAY_VIDEO_ONLY_V3 profile (1/90000 timescale,
@@ -256,6 +266,17 @@ func (p LocalizedClipPlan) Validate() error {
 	}
 	if p.DurationMS <= 0 {
 		return fmt.Errorf("%w: duration_ms must be > 0 (got %d)", ErrInvalidLocalizedClipPlan, p.DurationMS)
+	}
+	if p.SourceInMS < 0 {
+		return fmt.Errorf("%w: source_in_ms must be >= 0 (got %d)", ErrInvalidLocalizedClipPlan, p.SourceInMS)
+	}
+	if p.SourceOutMS > 0 {
+		if p.SourceOutMS <= p.SourceInMS {
+			return fmt.Errorf("%w: source_out_ms (%d) must be greater than source_in_ms (%d)", ErrInvalidLocalizedClipPlan, p.SourceOutMS, p.SourceInMS)
+		}
+		if p.SourceOutMS-p.SourceInMS != p.DurationMS {
+			return fmt.Errorf("%w: source window [%d,%d] does not match duration_ms %d", ErrInvalidLocalizedClipPlan, p.SourceInMS, p.SourceOutMS, p.DurationMS)
+		}
 	}
 	if p.Watermark != nil {
 		if strings.TrimSpace(p.Watermark.AssetID) == "" || strings.TrimSpace(p.Watermark.LocalPath) == "" || !digest.IsCanonicalSHA256(p.Watermark.SHA256) {

@@ -62,6 +62,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 			}
 			for _, unit := range RenderUnitsForScene(*scene) {
 				clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderUnitClipFields(unit)
+				sourceInMS, sourceOutMS, _ := localizedRenderUnitWindow(unit)
 				if clipID == "" {
 					continue
 				}
@@ -94,6 +95,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 						Voiceover: audioRef, SourceLanguage: req.SourceLanguage, SourceText: sourceText,
 						ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256,
 						ClipDurationMS: clipDurationMS, Render: renderSpec,
+						SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
 						FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
 						MaxDurationMS: narratedRenderWindowMS(*scene),
 						ResumeFrom:    r.stagedLocalizedRender(result, sceneID, lang, clipID),

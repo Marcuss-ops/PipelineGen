@@ -411,6 +411,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 					for _, unit := range RenderUnitsForScene(scene) {
 						unit := unit
 						clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderUnitClipFields(unit)
+						sourceInMS, sourceOutMS, _ := localizedRenderUnitWindow(unit)
 						renders.Add(1)
 						go func() {
 							defer renders.Done()
@@ -424,6 +425,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 								SourceLanguage: req.SourceLanguage, SourceText: sourceText,
 								ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256,
 								ClipDurationMS: clipDurationMS, Render: sceneRenderSpec(req, scene),
+								SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
 								MaxDurationMS: narratedRenderUnitWindowMS(scene, len(RenderUnitsForScene(scene))),
 								ResumeFrom:    r.stagedLocalizedRender(result, scene.ID, lang, clipID),
 								OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
@@ -484,6 +486,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 				for _, unit := range RenderUnitsForScene(scene) {
 					unit := unit
 					clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderUnitClipFields(unit)
+					sourceInMS, sourceOutMS, _ := localizedRenderUnitWindow(unit)
 					renders.Add(1)
 					go func() {
 						defer renders.Done()
@@ -497,6 +500,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 							SourceLanguage: req.SourceLanguage, SourceText: text,
 							ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256,
 							ClipDurationMS: clipDurationMS, Render: sceneRenderSpec(req, scene),
+							SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
 							FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
 							MaxDurationMS: narratedRenderUnitWindowMS(scene, len(RenderUnitsForScene(scene))),
 							ResumeFrom:    r.stagedLocalizedRender(result, scene.ID, lang, clipID),

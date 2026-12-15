@@ -44,8 +44,10 @@ type SourceInput struct {
 	SourceLanguage string
 	// SourceSHA256 is the source clip content hash (the plan's SourceSHA256).
 	SourceSHA256 string
-	// DurationMS is the source clip duration in milliseconds.
+	// DurationMS is the render window duration in milliseconds.
 	DurationMS int64
+	// SourceInMS is the start offset of the render window in the source.
+	SourceInMS int64
 	// VideoOnly renders the clip as a final-job assembly input (no audio, V3
 	// video-only profile). It is a fingerprint input: a video-only artifact is
 	// not interchangeable with the same clip rendered for the local lane.
@@ -232,6 +234,8 @@ func (b *LocalizationPlanBuilder) Build(ctx context.Context, source SourceInput,
 			DisableSubtitleBurn:    source.DisableSubtitleBurn,
 			SubtitleStyleHash:      subtitleStyleHash,
 			DurationMS:             source.DurationMS,
+			SourceInMS:             source.SourceInMS,
+			SourceOutMS:            source.SourceInMS + source.DurationMS,
 			VideoOnly:              source.VideoOnly,
 			OutputProfileHash:      source.OutputProfileHash,
 			RendererVersion:        source.RendererVersion,

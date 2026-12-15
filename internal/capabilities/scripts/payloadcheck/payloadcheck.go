@@ -80,6 +80,7 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		// while a new job must not omit or contradict the contract it will be
 		// judged against.
 		out = append(out, durationContractErrors(ref, item.ScriptParams)...)
+		out = append(out, editorialBudgetErrors(item, ref)...)
 		out = append(out, subtitleFontErrors(item, ref)...)
 		out = append(out, mediaModeImageErrors(item, ref)...)
 		// Static entity-image contradictions must fail at SUBMIT, not after

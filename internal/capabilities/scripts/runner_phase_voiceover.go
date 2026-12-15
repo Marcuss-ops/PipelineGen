@@ -54,13 +54,26 @@ func buildVoiceoverWorkForLanguages(scenes []contract.Scene, sourceLanguage cont
 			if text == "" {
 				continue
 			}
-			if existing, ok := scene.Voiceover[item.Lang]; ok && existing.ID != "" {
+			if existing, ok := scene.Voiceover[item.Lang]; ok && reusableVoiceoverReference(existing) {
 				continue
 			}
 			work = append(work, voiceoverWork{scene: scene, sceneID: scene.ID, lang: item.Lang, text: text})
 		}
 	}
 	return work
+}
+
+// reusableVoiceoverReference is the single reuse predicate for scene audio.
+// A bare asset ID is never enough: reuse requires the canonical synthesis
+// fingerprint, the SHA-256 of the bytes and a local path that can be verified.
+// validateCheckpointVoiceovers applies the stricter profile/hash comparison
+// before buildVoiceoverWorkForLanguages is called; this predicate guarantees
+// that a caller which skips validation still cannot reuse an unverified ID.
+func reusableVoiceoverReference(ref contract.AudioReference) bool {
+	return strings.TrimSpace(ref.ID) != "" &&
+		strings.TrimSpace(ref.SynthesisFingerprint) != "" &&
+		strings.TrimSpace(ref.ArtifactSHA256) != "" &&
+		strings.TrimSpace(ref.FilePath) != ""
 }
 
 func (r *Runner) auditVoiceoverDispatch(runID string, req contract.GenerateRequest, result *contract.GenerateResult, work []voiceoverWork) (requested, reused int) {
@@ -73,7 +86,7 @@ func (r *Runner) auditVoiceoverDispatch(runID string, req contract.GenerateReque
 				continue
 			}
 			requested++
-			if ref, ok := scene.Voiceover[item.Lang]; ok && ref.ID != "" {
+			if ref, ok := scene.Voiceover[item.Lang]; ok && reusableVoiceoverReference(ref) {
 				reused++
 			}
 		}

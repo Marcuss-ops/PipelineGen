@@ -1,6 +1,6 @@
 # Misurare riuso di render, TTS e assenza di generazione Gemma
 
-**Stato** — PARZIALE — misure live raccolte; manca il confronto di retry e il contatore Gemma per run
+**Stato** — APERTO — misure per stadio parziali; checkpoint TTS saltato per ID e non certificato per fingerprint
 **Priorità** — P1
 
 ## Evidenza
@@ -18,7 +18,9 @@ Sul job Archiviazione clips v2 `job_1797275798582213310_2dc06a92`, i log runtime
 1. Per job e scena raccogliere separatamente cache sorgente, cache TTS, localizzazione/render, preparazione Master, assemblaggio e upload. Usare contatori e tempi persistiti in `TIMING` e `run_observability`, con motivi di miss e byte trasferiti. Confrontare esecuzione iniziale e ripresa sullo stesso manifest.
 2. Verificare le chiavi di riuso a ogni stadio. Cambio del pitch invalida l’audio dipendente. Cambio del testo o della finestra ricrea solo gli artefatti che dipendono da quei dati. Mantieni sorgente e render compatibili quando digest, taglio, stile, lingua e versione del renderer coincidono. Usare `force_refresh` solo quando serve ricostruire l’artefatto interessato e verificare dove il flag si propaga.
 3. Registrare la provenienza del testo per scena e chiamate al generatore. Nel flusso verbatim controllare separatamente eventuali chiamate per altre attività, come arricchimenti. Provare e2b/e4b solo come benchmark per scene effettivamente generate, con vincoli di qualità.
+4. Distinguere la cache TTS canonica dal riuso della scena materializzata: `runner_phase_voiceover.go` attualmente salta qualsiasi `AudioReference` con ID non vuoto prima di consultare la cache. Aggiungere fingerprint canonico al riferimento/checkpoint e confrontarlo con il profilo atteso. Un riferimento legacy senza fingerprint va rigenerato; `force_refresh` deve bypassare anche il riuso del checkpoint. Non contare il riuso del checkpoint come cache hit TTS DB.
+5. Per ogni resume registrare, per scena, il fingerprint atteso e presente, il SHA-256 del file effettivamente letto, il motivo di hit/miss e il digest dell'eventuale render riutilizzato. Se il file non esiste o il digest non coincide, invalidare soltanto gli artifact dipendenti da quell'audio.
 
 ## Prova di chiusura
 
-Retry identico con hit documentati, variante pitch-only e variante con un solo cambio di clip. Conteggi corrispondenti ai render eseguiti, byte trasferiti e sintesi rifatte. Verbatim con zero invocazioni al generatore di testo delle scene e output identico a testo consegnato. Riprendere il lavoro già tracciato in [perf-waste 05](../perf-waste-20261214/05-metrica-riuso-render-non-raccolta.md) e [perf-waste 08](../perf-waste-20261214/08-fase-script-gemma-somma-parallela.md).
+Retry identico con hit documentati separatamente per cache TTS, checkpoint scena, render localizzato e Master; variante solo pitch e variante con un solo cambio clip; checkpoint creato a pitch incompatibile rifiutato e rigenerato; artifact assente/hash errato invalidato senza rifare il resto. Conteggi corrispondenti ai render eseguiti, byte trasferiti e sintesi rifatte. Verbatim con zero invocazioni al generatore di testo delle scene e output identico a testo consegnato. Riprendere il lavoro già tracciato in [perf-waste 05](../perf-waste-20261214/05-metrica-riuso-render-non-raccolta.md) e [perf-waste 08](../perf-waste-20261214/08-fase-script-gemma-somma-parallela.md).

@@ -1,11 +1,11 @@
 # Durata 35–50 minuti, raccordi brevi ed epilogo unico
 
-**Stato** — PARZIALE — due consegne nel budget con epilogo lungo; terzo episodio e revisione editoriale da completare
+**Stato** — APERTO — la durata tecnica è stata raggiunta in alcune consegne, ma la distribuzione editoriale non rispetta il brief aggiornato
 **Priorità** — P0
 
 ## Evidenza
 
-Il payload iniziale Pedali chiedeva 3.600 parole senza `min_duration_ms`. Il run r2 certifica 466,5 s e viene correttamente fermato contro il minimo storico di 900 s. Il brief poi si sposta su 35–50 minuti per episodio. Le bozze `35m` avevano raccordi di circa 120–140 parole con ampie ripetizioni. La riscrittura dell’Impronta ha anche ridotto l’epilogo da 1.565 a 1.182 parole mentre era richiesto più lungo.
+Il payload iniziale Pedali chiedeva 3.600 parole senza `min_duration_ms`. Il run r2 certifica 466,5 s e viene correttamente fermato contro il minimo storico di 900 s. Il brief poi si sposta su 35–50 minuti per episodio. Le bozze `35m` avevano raccordi di circa 120–140 parole con ampie ripetizioni. Nella serie successiva da dieci episodi gli outro sono fra 1.778 e 3.254 parole. Il brief aggiornato del 15 dicembre chiede circa 25–30 minuti di clip originali pertinenti e udibili, poi circa 10–15 minuti di epilogo unico; i raccordi devono restare brevi. Il numero di clip va aumentato rispetto ai 23 placement audio attuali, ma si decide sul totale dei secondi certificati e non su una soglia rigida di parole o clip. Il tempo non va colmato con una coda TTS da venti minuti.
 
 ## Misura della prima consegna
 
@@ -17,11 +17,13 @@ Il job Archiviazione `job_1797275798582213310_2dc06a92` è stato consegnato (`fi
 
 ## Correzione
 
-1. Bloccare il brief nel payload con `min_duration_ms: 2100000` e `max_duration_ms: 3000000`. Materializzare i testi approvati con `source_text_verbatim: true`. Dare a ciascun raccordo una sola funzione editoriale e scrivere un solo epilogo finale originale e più lungo della versione sostituita.
-2. Misurare due budget. Quello di preflight è una stima testuale, mentre quello di montaggio somma solo estratti effettivamente riprodotti e audio narrato misurato. Una clip visuale sotto parlato occupa lo stesso tempo del parlato. Aggiungere estratti pertinenti con finestre e policy esplicite, in base alla durata mancante. Eliminare i recap ripetuti.
-3. Eseguire il controllo del budget stimato prima del submit e del budget certificato dopo la compilazione audio. Verificare anche sul file consegnato il limite inferiore e superiore, l’ordine di scene e la posizione dell’epilogo. Controllare come il limite superiore è applicato effettivamente da preflight, runner e consegna.
-4. Per ogni episodio mettere a disposizione durata misurata, posizione dell’epilogo e link Drive. Per la stima dei tempi operativi usare `TIMING` e `admin job-timings`, separando l’attesa dal tempo di lavoro.
+1. Mantenere la struttura e le modalità audio/video già approvate. Modificare soltanto i placement di clip e il testo dell'epilogo che risultano fuori budget; non ricostruire i payload da zero.
+2. Per ogni episodio, selezionare più clip pertinenti delle attuali, con audio originale udibile, fino a circa 25–30 minuti complessivi di parlato sorgente. Sommare le durate certificate delle finestre che entrano davvero nel montaggio, senza contare le immagini coperte dal TTS come durata aggiuntiva.
+3. Tenere un solo epilogo finale, dimensionato a circa 10–15 minuti sulla durata TTS realmente sintetizzata. Usare la stima di parole solo in fase di bozza; misurare il file audio prodotto per la decisione finale. Evitare riepiloghi ripetuti e tenere i raccordi brevi, legati alla clip successiva.
+4. Mantenere l'obiettivo complessivo di 35–50 minuti: il budget risultante indicativo è 35–45 minuti più eventuali intro e raccordi. Verificare il limite effettivo in preflight, piano compilato e MP4.
+5. Aggiornare e preflightare i dieci payload senza inviarli in blocco. Dopo il deploy aggiornato, eseguire un solo episodio completo come canary; consegnarlo per la revisione dell'utente prima degli altri nove.
+6. Per ogni canary registrare durata totale MP4, secondi di clip originali, secondi TTS di raccordi, secondi TTS dell'epilogo, conteggio placement, ordine e link Drive.
 
 ## Prova di chiusura
 
-Tre file consegnati tra 35:00 e 50:00 inclusi. Il confronto del testo e un controllo a campione dei raccordi attestano che l’espansione è nell’epilogo e negli estratti. Impronta e Archiviazione rispettano il budget audio, ma l’episodio Archiviazione usa clip di impronta/pedali/alibi non pertinenti al suo brief: la conformità cronologica da sola non chiude il ticket. Pedali non ha consegnato per il fallimento del ticket 15. Sostituire/validare i cut con controllo editoriale. Testare entrambi gli estremi del budget e un controllo negativo con clip solo visuali. Vedi [protezione runtime della durata](../incident-2026-12-09/11-duration-budget-shortfall.md).
+Un canary completo consegnato con circa 25–30 minuti di clip originali pertinenti udibili e circa 10–15 minuti di epilogo finale; durata totale nel budget previsto, raccordi brevi e ordine editoriale verificato. L'utente approva questo singolo episodio prima di avviare gli altri nove. Per la serie, mantenere le stesse misure per ciascun video. Le vecchie consegne con epiloghi da 1.778–3.254 parole non sono automaticamente conformi al nuovo obiettivo. Testare entrambi gli estremi del budget e un controllo negativo con clip solo visuali. Vedi [protezione runtime della durata](../incident-2026-12-09/11-duration-budget-shortfall.md).

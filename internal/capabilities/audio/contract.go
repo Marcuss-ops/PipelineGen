@@ -51,9 +51,14 @@ type VideoSegment struct {
 type AudioIntent struct {
 	Mode             AudioSegmentMode `json:"mode"`
 	VoiceoverAssetID string           `json:"voiceover_asset_id,omitempty"`
-	ClipAssetID      string           `json:"clip_asset_id,omitempty"`
-	SourceInUS       int64            `json:"source_in_us,omitempty"`
-	SourceDurationUS int64            `json:"source_duration_us,omitempty"`
+	// VoiceoverSynthesisFingerprint and VoiceoverArtifactSHA256 bind the
+	// canonical plan (and therefore final-audio cache key) to the exact TTS
+	// request profile and source bytes. Asset IDs alone are not immutable.
+	VoiceoverSynthesisFingerprint string `json:"voiceover_synthesis_fingerprint,omitempty"`
+	VoiceoverArtifactSHA256       string `json:"voiceover_artifact_sha256,omitempty"`
+	ClipAssetID                   string `json:"clip_asset_id,omitempty"`
+	SourceInUS                    int64  `json:"source_in_us,omitempty"`
+	SourceDurationUS              int64  `json:"source_duration_us,omitempty"`
 	// TimelineOffsetUS is serialized without omitempty: a voiceover at the
 	// scene origin must still carry timeline_offset_us=0 explicitly, so the
 	// canonical timeline JSON never silently drops the placement decision.
@@ -160,14 +165,19 @@ const (
 )
 
 type AudioEvent struct {
-	EventID          string         `json:"event_id"`
-	Type             AudioEventType `json:"type"`
-	AssetID          string         `json:"asset_id,omitempty"`
-	TimelineStartUS  int64          `json:"timeline_start_us"`
-	DurationUS       int64          `json:"duration_us"`
-	SourceInUS       int64          `json:"source_in_us,omitempty"`
-	SourceDurationUS int64          `json:"source_duration_us,omitempty"`
-	UseOriginalAudio bool           `json:"use_original_audio,omitempty"`
+	EventID string         `json:"event_id"`
+	Type    AudioEventType `json:"type"`
+	AssetID string         `json:"asset_id,omitempty"`
+	// These fields preserve the exact TTS source identity in the sealed
+	// audio plan so two artifacts with a reused asset ID cannot share a cache
+	// entry or be mistaken for the same voiceover.
+	VoiceoverSynthesisFingerprint string `json:"voiceover_synthesis_fingerprint,omitempty"`
+	VoiceoverArtifactSHA256       string `json:"voiceover_artifact_sha256,omitempty"`
+	TimelineStartUS               int64  `json:"timeline_start_us"`
+	DurationUS                    int64  `json:"duration_us"`
+	SourceInUS                    int64  `json:"source_in_us,omitempty"`
+	SourceDurationUS              int64  `json:"source_duration_us,omitempty"`
+	UseOriginalAudio              bool   `json:"use_original_audio,omitempty"`
 	// ProtectedOriginalAudio is copied from the fixed_media scene contract;
 	// it prevents VO-only removal and clip ducking from mutating the span.
 	ProtectedOriginalAudio bool `json:"protected_original_audio,omitempty"`

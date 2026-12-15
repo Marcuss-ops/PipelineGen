@@ -168,6 +168,11 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 		// held; the render goroutine must receive a value snapshot, never
 		// dereference the mutable scene after this lock is released.
 		clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderClipFields(*item.scene)
+		sourceInMS, sourceOutMS, placementIndex := int64(0), int64(0), 0
+		if units := RenderUnitsForScene(*item.scene); len(units) > 0 {
+			sourceInMS, sourceOutMS, _ = localizedRenderUnitWindow(units[0])
+			placementIndex = units[0].ClipIndex
+		}
 		renderSpec := sceneRenderSpec(req, *item.scene)
 		sceneIndex := item.scene.Index
 		// Only scenes with a visual source clip enter Chronon. Selected stock
@@ -230,6 +235,7 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 					ClipAssetID:    clipAssetID,
 					ClipSHA256:     clipSHA256,
 					ClipDurationMS: clipDurationMS,
+					SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: placementIndex,
 					MaxDurationMS:  sceneRenderWindowMS(item.scene),
 					Render:         renderSpec,
 					FixedMedia:     item.scene.ExecutionMode.IsFixedMedia(),

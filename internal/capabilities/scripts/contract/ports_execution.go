@@ -16,6 +16,13 @@ type LocalizedRenderResult struct {
 	SceneIndex int      `json:"scene_index,omitempty"`
 	Language   Language `json:"language"`
 	ClipID     string   `json:"clip_id"`
+	// PlacementIndex is the 0-based position of this clip inside the scene;
+	// SourceInUS/SourceOutUS are the source window of this placement. Together
+	// with SceneID/ClipID/Language they identify the render variant.
+	PlacementIndex int    `json:"placement_index,omitempty"`
+	SourceInUS     int64  `json:"source_in_us,omitempty"`
+	SourceOutUS    int64  `json:"source_out_us,omitempty"`
+	VariantKey     string `json:"variant_key,omitempty"`
 	// RenderJobID is the render-plan identity of the job that produced these
 	// bytes (localization's plan revision: `<clip>:<language>:overlay-v5:`
 	// + the plan fingerprint prefix — `:` separators because the revision IS

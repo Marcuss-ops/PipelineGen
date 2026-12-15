@@ -279,7 +279,9 @@ func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.Timeli
 		if requestedWindowMS > remainingMS {
 			requestedWindowMS = remainingMS
 		}
-		asset, err := resolveFinalJobFixedMediaAsset(b.ctx, b.resolver, b.result, segment.ID, fixed.AssetID, b.renderLanguage, requestedWindowMS)
+		placementInMS := fixed.SourceInUS / 1000
+		placementOutMS := placementInMS + requestedWindowMS
+		asset, err := resolveFinalJobFixedMediaAssetForPlacement(b.ctx, b.resolver, b.result, segment.ID, fixed.AssetID, b.renderLanguage, i, placementInMS, placementOutMS, requestedWindowMS)
 		if err != nil {
 			return fmt.Errorf("resolve intro clip %s: %w", fixed.AssetID, err)
 		}

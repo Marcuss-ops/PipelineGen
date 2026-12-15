@@ -404,6 +404,11 @@ func (c *sceneReadyCoordinator) dispatchSceneLocalizedRender(scene contract.Scen
 		renderText = renderSourceText
 	}
 	clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderClipFields(scene)
+	sourceInMS, sourceOutMS, placementIndex := int64(0), int64(0), 0
+	if units := RenderUnitsForScene(scene); len(units) > 0 {
+		sourceInMS, sourceOutMS, _ = localizedRenderUnitWindow(units[0])
+		placementIndex = units[0].ClipIndex
+	}
 	renderSpec := sceneRenderSpec(c.req, scene)
 	sceneID, sceneIndex := scene.ID, scene.Index
 	// The voiceover is already sealed here: render exactly its window instead
@@ -421,6 +426,7 @@ func (c *sceneReadyCoordinator) dispatchSceneLocalizedRender(scene contract.Scen
 			SceneID: sceneID, SceneIndex: sceneIndex, Language: lang, Text: renderText,
 			Voiceover: audioRef, SourceLanguage: c.req.SourceLanguage, SourceText: renderSourceText,
 			ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256, ClipDurationMS: clipDurationMS,
+			SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: placementIndex,
 			MaxDurationMS: maxDurationMS,
 			Render:        renderSpec,
 			FixedMedia:    scene.ExecutionMode.IsFixedMedia(),

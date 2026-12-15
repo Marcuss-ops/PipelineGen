@@ -66,6 +66,11 @@ func Fingerprint(plan LocalizedClipPlan) string {
 		subtitleStyleFingerprint(plan),
 		overlayFingerprint(plan),
 		fmt.Sprintf("duration-ms:%d", plan.DurationMS),
+		// Two windows of the same source with the same duration but a
+		// different start composite different bytes and must not share a cache
+		// identity.
+		fmt.Sprintf("source-in-ms:%d", plan.SourceInMS),
+		fmt.Sprintf("source-out-ms:%d", plan.SourceOutMS),
 		// A video-only final-job render has different bytes (no audio track)
 		// from the same window rendered for the local lane: it can never share
 		// a cache identity with it.

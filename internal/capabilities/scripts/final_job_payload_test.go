@@ -1130,7 +1130,7 @@ type fixedMediaSourcePayloadResolver struct{ finalJobPayloadResolver }
 func (fixedMediaSourcePayloadResolver) ResolveFinalJobAsset(ctx context.Context, id string) (FinalJobRuntimeAssetV1, error) {
 	if strings.HasPrefix(id, "intro-source-clip-") {
 		return finalJobTestRuntimeAsset(map[string]any{"asset_id": id, "drive_file_id": id, "url": "velox-drive://" + id,
-			"sha256": strings.Repeat("b", 64), "size_bytes": int64(20), "duration_ms": int64(5000)}), nil
+			"sha256": digest.SHA256String(id), "size_bytes": int64(20), "duration_ms": int64(5000)}), nil
 	}
 	return finalJobPayloadResolver{}.ResolveFinalJobAsset(ctx, id)
 }
@@ -1152,13 +1152,18 @@ func TestBuildFinalJobPayloadsFixedMediaPrefersTheCertifiedRenderedClip(t *testi
 			{ID: "scene-body", Stock: &scriptpkg.StockBinding{FolderID: "folder-1"}},
 		},
 		LocalizedRenders: []LocalizedRenderResult{
-			{SceneID: "scene-intro", Language: "en", ClipID: "intro-source-clip-1", Status: "UPLOADED", AssetID: "derived-intro-render-1", DriveFileID: "intro-render-drive-1", SHA256: strings.Repeat("e", 64), DurationMS: 5_000},
-			{SceneID: "scene-intro", Language: "en", ClipID: "intro-source-clip-2", Status: "UPLOADED", AssetID: "derived-intro-render-2", DriveFileID: "intro-render-drive-2", SHA256: strings.Repeat("f", 64), DurationMS: 5_000},
-			{SceneID: "scene-intro", Language: "en", ClipID: "intro-source-clip-3", Status: "UPLOADED", AssetID: "derived-intro-render-3", DriveFileID: "intro-render-drive-3", SHA256: strings.Repeat("c", 64), DurationMS: 5_000},
+			{SceneID: "scene-intro", Language: "en", ClipID: "intro-source-clip-1", PlacementIndex: 0, SourceInUS: 0, SourceOutUS: 5_000_000, Status: "UPLOADED", AssetID: "derived-intro-render-1", DriveFileID: "intro-render-drive-1", SHA256: strings.Repeat("e", 64), DurationMS: 5_000},
+			{SceneID: "scene-intro", Language: "en", ClipID: "intro-source-clip-2", PlacementIndex: 1, SourceInUS: 0, SourceOutUS: 5_000_000, Status: "UPLOADED", AssetID: "derived-intro-render-2", DriveFileID: "intro-render-drive-2", SHA256: strings.Repeat("f", 64), DurationMS: 5_000},
+			{SceneID: "scene-intro", Language: "en", ClipID: "intro-source-clip-3", PlacementIndex: 2, SourceInUS: 0, SourceOutUS: 5_000_000, Status: "UPLOADED", AssetID: "derived-intro-render-3", DriveFileID: "intro-render-drive-3", SHA256: strings.Repeat("c", 64), DurationMS: 5_000},
 		}, AudioOutput: AudioOutput{CanonicalTimeline: &capabilityaudio.CanonicalTimeline{
 			DurationUS: 15_000_000,
 			Segments: []capabilityaudio.TimelineSegment{{
 				ID: "scene-intro", DurationUS: 15_000_000, FixedMedia: true,
+				AudioIntents: []capabilityaudio.AudioIntent{
+					{Mode: capabilityaudio.AudioClip, ClipAssetID: "intro-source-clip-1", SourceDurationUS: 5_000_000, TimelineDurationUS: 5_000_000},
+					{Mode: capabilityaudio.AudioClip, ClipAssetID: "intro-source-clip-2", SourceDurationUS: 5_000_000, TimelineDurationUS: 5_000_000},
+					{Mode: capabilityaudio.AudioClip, ClipAssetID: "intro-source-clip-3", SourceDurationUS: 5_000_000, TimelineDurationUS: 5_000_000},
+				},
 			}},
 		},
 			FinalAudio: certifiedFinalAudio(15_000)},
