@@ -312,10 +312,16 @@ func LocalizedRenderUnitWindow(unit SceneRenderUnit) (sourceInMS, sourceOutMS, d
 	// is not an editorial source trim: render the complete physical clip and
 	// let the final assembly hold its last frame for the remaining narration.
 	// Explicit caller windows still fail closed when they exceed the asset.
-	if clip.SourceWindowEstimated && clip.DurationUS > 0 {
-		physicalOutMS := sourceInMS + clip.DurationUS/1000
-		if sourceOutMS > physicalOutMS {
-			sourceOutMS = physicalOutMS
+	if clip.SourceWindowEstimated {
+		if clip.DurationUS > 0 {
+			physicalOutMS := sourceInMS + clip.DurationUS/1000
+			if sourceOutMS > physicalOutMS {
+				sourceOutMS = physicalOutMS
+			}
+		} else {
+			// Let the localization adapter resolve the physical source end.
+			// Passing the speech estimate here would turn it into a hard trim.
+			sourceOutMS = 0
 		}
 	}
 	if sourceOutMS <= sourceInMS && clip.DurationUS > 0 {
