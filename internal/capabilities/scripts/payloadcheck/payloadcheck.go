@@ -91,6 +91,7 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		// verdict, not whether the payload contradicts itself.
 		out = append(out, entityImageSurfaceErrors(item, ref)...)
 		out = append(out, requiredEntityImageSurfaceErrors(item, ref)...)
+		out = append(out, introSegmentErrors(item, ref)...)
 	}
 	// The builder's clip-only fallback requires an artifact this payload never
 	// asked anyone to produce; refuse it before TTS/render instead of after 25
@@ -99,6 +100,50 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 	out = append(out, finalJobStockDiversityErrors(env)...)
 	out = append(out, finalJobPhraseOnlyAmbiguityErrors(env)...)
 	return out
+}
+
+// introSegmentErrors refuses an intro/hook declared as a regular
+// script_params.segments entry bound to clips. The 2026-12-14 session burnt
+// four jobs on `hook-01` in segments: with kind clip/narration the segment is
+// not a protected fixed section, so COMPILING_AUDIO failed with "scene hook-01
+// clip audio asset is missing" after script/TTS/render. The supported contract
+// is items[0].intro with playback.audio_mode "original_clip" (or a
+// no_voiceover cutaway carrying a valid audio_mode).
+func introSegmentErrors(item *scriptpkg.GenerationItemV2, ref string) []string {
+	if item == nil {
+		return nil
+	}
+	var out []string
+	for i, seg := range item.ScriptParams.Segments {
+		if len(seg.ClipIDs) == 0 || !isIntroOrHookSegment(seg) {
+			continue
+		}
+		if seg.NoVoiceover && validCutawayAudioMode(seg.AudioMode) {
+			continue
+		}
+		id := strings.TrimSpace(seg.ID)
+		if id == "" {
+			id = fmt.Sprintf("segments[%d]", i)
+		}
+		out = append(out, fmt.Sprintf(
+			"%s: HOOK_SEGMENT_UNSUPPORTED: segment %q (kind=%q) binds clip_ids %v as a generated scene; COMPILING_AUDIO would fail with \"clip audio asset is missing\". Use items[0].intro with playback.audio_mode: \"original_clip\" (or set no_voiceover=true with audio_mode original_clip/silence)",
+			ref, id, strings.TrimSpace(seg.Kind), seg.ClipIDs))
+	}
+	return out
+}
+
+func isIntroOrHookSegment(seg scriptpkg.ScriptSegment) bool {
+	needle := strings.ToLower(strings.TrimSpace(seg.ID) + " " + strings.TrimSpace(seg.Kind))
+	return strings.Contains(needle, "intro") || strings.Contains(needle, "hook")
+}
+
+func validCutawayAudioMode(mode scriptpkg.FixedPlaybackAudioMode) bool {
+	switch mode {
+	case "", scriptpkg.FixedPlaybackOriginalClip, scriptpkg.FixedPlaybackSilence:
+		return true
+	default:
+		return false
+	}
 }
 
 // SubmissionWarnings is SemanticWarnings minus the findings SubmissionErrors
