@@ -1,6 +1,6 @@
 # Ticket 11 — Frammentazione Git/Worktree, `dirty_build` (`/ready` 503), disco al 99%, test `overlayjoin` e falsi positivi `gitleaks`
 
-**Stato:** APERTO — blocco operativo e di igiene dell'ambiente attualmente presente sul server
+**Stato:** PARZIALE — consolidati su `main` i commit di release (`48a965406`, `38df29026`, `cbb282270`), rimossi 3 worktree orfani, `overlayjoin` reso ermetico con stub `statfsAvailableBytes` (test `TestSegmentedInsufficientTempSpaceFailsClosed`), aggiunto `scripts/ops/clean-rebuildable-caches.sh` e isolamento `ci-no-secrets-audit.sh` per scratch `ops/jobs/*` (commit `e08fc27da`); restano i 2 worktree in uso da altri agenti (`PipelineGenRelease`, `/tmp/pipelinegen-garlasco-release`) e la certificazione build-release live.
 **Priorità:** P1 (causa stalli ripetuti, build non attribuibili e perdita di ore nei cicli di deploy)
 **Area:** Release Engineering / Ambiente Host / CI Locale (`scripts/build-release.sh`, `scripts/deploy/deploy-release.sh`, `internal/platform/media/overlayjoin`, `.gitleaks.toml`)
 
@@ -88,7 +88,7 @@ Finché il codice viene spaccato tra worktree sporchi, i test unitari dipendono 
 
 ## 5. Criteri di accettazione e prove di chiusura
 
-- [ ] Un solo checkout pulito di `main` in `refactored/` contiene tutti i commit (incluso `0067bc223` + eventuali delta di 13/14); `git worktree list` mostra solo `refactored/`.
-- [ ] `go test ./internal/platform/media/overlayjoin/...` passa anche con 1 GB libero su `/` grazie all'iniezione di `statfsAvailableBytes` nei test con `fakeFFmpeg`, mantenendo un test esplicito sul caso `insufficient temp space`.
+- [ ] Un solo checkout pulito di `main` in `refactored/` contiene tutti i commit (incluso `0067bc223` + eventuali delta di 13/14); `git worktree list` mostra solo `refactored/`. — commit consolidati; restano 2 worktree in uso da altri agenti (`PipelineGenRelease`, `/tmp/pipelinegen-garlasco-release`)
+- [x] `go test ./internal/platform/media/overlayjoin/...` passa anche con 1 GB libero su `/` grazie all'iniezione di `statfsAvailableBytes` nei test con `fakeFFmpeg`, mantenendo un test esplicito sul caso `insufficient temp space`.
 - [ ] `scripts/build-release.sh` produce sempre insieme `pipelinegen` e `admin` con la stessa SHA embeddata in `/opt/pipelinegen/releases/<sha>/` e `/ready` risponde `200` con `git_dirty: false`.
-- [ ] `make verify-agent` e `gitleaks` non vengono bloccati da file operativi temporanei in `ops/jobs/`.
+- [x] `make verify-agent` e `gitleaks` non vengono bloccati da file operativi temporanei in `ops/jobs/` (gitleaks 0 leaks in `verify-main`).

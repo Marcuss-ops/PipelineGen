@@ -1,6 +1,6 @@
 # Ticket 12 — Test concorrente flaky (`TestYouTubeClipDriveDelivery_UploadsVideoAndSidecar`) ed ergonomia di `make verify-main`
 
-**Stato:** PATCHATO localmente per il test YouTube (`internal/app/modules/clips/youtube_drive_outbox_test.go`, non rilasciato su `origin/main`); **audit suite concorrente e ottimizzazione cache `verify-main` ancora APERTI**
+**Stato:** RISOLTO in locale: fix lookup per `DestinationFolderID` in `internal/app/modules/clips/youtube_drive_outbox_test.go`, `go test -race -count=20` sul test e `-race -count=10` su `clips/delivery/finaljob` verdi; `cmd/archcheck --fast` esegue il controllo `pkg_size` in ~4s all'inizio di `verify-architecture` (commit `f7747b8ce`). Resta da valutare la cache Go dedicata in produzione/CI.
 **Priorità:** P2 (causa falsi rossi durante i gate di rilascio e allunga inutilmente i cicli di verifica)
 **Area:** Test Suite / Concurrency / Build Cache (`internal/app/modules/clips`, `make/verify.mk`)
 
@@ -53,6 +53,6 @@ Il fix del singolo test è locale e già scritto (`byFolder[published.Destinatio
 
 ## 5. Criteri di accettazione e prove di chiusura
 
-- [ ] `go test -race -count=20 -run TestYouTubeClipDriveDelivery_UploadsVideoAndSidecar ./internal/app/modules/clips` passa 20/20.
-- [ ] Audit `-race -count=10` sui package concorrenti chiave (`clips`, `delivery`, `finaljob`) senza fallimenti intermittenti.
-- [ ] Violazioni `pkg_size` segnalate in pochi secondi all'avvio di `verify-architecture`, evitando di scoprire un blocco di budget solo alla fine di un giro completo.
+- [x] `go test -race -count=20 -run TestYouTubeClipDriveDelivery_UploadsVideoAndSidecar ./internal/app/modules/clips` passa 20/20.
+- [x] Audit `-race -count=10` sui package concorrenti chiave (`clips`, `delivery`, `finaljob`) senza fallimenti intermittenti.
+- [x] Violazioni `pkg_size` segnalate in pochi secondi all'avvio di `verify-architecture` (`archcheck --fast`), evitando di scoprire un blocco di budget solo alla fine di un giro completo.

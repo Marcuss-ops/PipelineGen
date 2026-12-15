@@ -1,6 +1,6 @@
 # Ticket 13 — Guardrail operativi anti-spreco (bypass preflight, retry ciechi su errori identici, script ad-hoc e verifiche da soli log)
 
-**Stato:** APERTO — riguarda la disciplina operativa codificata negli script di submit/deploy (`scripts/submit-and-poll.sh`, `scripts/deploy/`, contratti preflight)
+**Stato:** PARZIALE — `submit-and-poll.sh` mantiene obbligatorio `/api/script/preflight` anche con `VELOX_SKIP_LOCAL_PREFLIGHT=1` (che salta solo health/disco/revisione) e ora rifiuta il submit con `git_dirty: true` da `/health` (commit `833c35f75`, test dedicato verde); restano circuit-breaker `--ack-previous-failure`, validazioni preflight `hook-01`/CAS/window e workflow canarino batch.
 **Priorità:** P1 (ha causato la maggior parte delle ore perse tra il 14 e il 15 dicembre)
 **Area:** Operational Guardrails / CLI Tooling (`refactored/scripts/submit-and-poll.sh`, `internal/capabilities/script/handler_preflight.go`, `docs/operations/`)
 
@@ -63,7 +63,7 @@ Affidare la disciplina operativa a **istruzioni testuali nei prompt** non regge 
 
 ## 5. Criteri di accettazione e prove di chiusura
 
-- [ ] `submit-and-poll.sh` non permette più di saltare `/api/script/preflight` né la validazione di contratto con `VELOX_SKIP_LOCAL_PREFLIGHT=1`, e rifiuta il submit se il server gira con `git_dirty: true`.
+- [x] `submit-and-poll.sh` non permette più di saltare `/api/script/preflight` né la validazione di contratto con `VELOX_SKIP_LOCAL_PREFLIGHT=1`, e rifiuta il submit se il server gira con `git_dirty: true`. (testato in `scripts/tests/submit-and-poll_test.sh`)
 - [ ] Circuit-breaker in `submit-and-poll.sh` testato: un secondo submit consecutivo dopo fallimento deterministico identico viene bloccato finché non si corregge il payload e si esplicita `--ack-previous-failure`.
 - [ ] Preflight intercetta configurazioni `hook-01` errate in `segments`, clip senza sottotitoli richiesti, finestre fuori durata e CAS non leggibili in <1s.
 - [ ] Al termine di ogni job `SUCCEEDED`, `submit-and-poll.sh` stampa le misure certificate dal manifest (`duration_video_s`, `duration_audio_s`, `unique_voice_profiles`, `original_clips_s`, `epilogue_tts_s`).
