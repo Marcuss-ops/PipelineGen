@@ -1,0 +1,66 @@
+{
+ "url": "https://www.youtube.com/watch?v=M48QEwyD6gI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "15np7pWsPZgpMQ6qXwrR0-NNiBSKZdZx1",
+  "subfolder_name": "20261215-clips-M48QEwyD6gI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:57",
+   "end": "01:10",
+   "name": "Pistola alla tempia fuori dalla scuola",
+   "category": "hook",
+   "source_title": "Nuova misura cautelare per Massimo Carminati mentre è in carcere",
+   "source_channel": "RaiNews",
+   "summary": "Maxi estorsione fuori dalla scuola del figlio: pistola alla tempia e 1,2 milioni chiesti.",
+   "topics": [
+    "Pistola alla tempia fuori dalla scuola",
+    "estorsione",
+    "imprenditore",
+    "scuola",
+    "figlio",
+    "pistola",
+    "tempia",
+    "1200000",
+    "contanti",
+    "denuncia",
+    "febbraio",
+    "Mondo",
+    "Mezzo"
+   ],
+   "tags": [
+    "estorsione",
+    "imprenditore",
+    "scuola",
+    "figlio",
+    "pistola",
+    "tempia",
+    "1200000",
+    "contanti",
+    "denuncia",
+    "febbraio",
+    "Mondo",
+    "Mezzo"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Massimo Carminati",
+    "Buzzi",
+    "Carrelli",
+    "Vannacci"
+   ]
+  }
+ ]
+}

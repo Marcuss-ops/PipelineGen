@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ZS29-m69XXk",
+ "title": "Garlasco, le intercettazioni dei Sempio sul generale Garofano - Ore 14 del 01/10/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:21",
+   "topic": "Sempio: scelto tra me e gli avvocati",
+   "vector_description": "Sempio scegli avvocati Garofano divergenze impronta 33",
+   "summary": "Sempio racconta lo scontro: Garofano gli avrebbe imposto di scegliere tra lui e gli avvocati."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Messaggi con la parte civile non si fanno",
+   "vector_description": "messaggi parte civile Tizzoni Capra genetista accordo Garofano",
+   "summary": "Non si fa vedere che prendi accordi con la parte civile, il loro genetista Capra."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:21",
+   "end": "02:35",
+   "topic": "Consulenza Garofano ha prosciugato la famiglia",
+   "vector_description": "consulenza Garofano famiglia Sempio vita prosciugata economia costi",
+   "summary": "La famiglia Sempio, travolta dall'inchiesta, è stata prosciugata economicamente anche dalla consulenza Garofano."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:21",
+   "topic": "O me, o cambiate gli avvocati",
+   "vector_description": "o me avvocati Sempio Garofano scegli",
+   "summary": "\"O seguite quello che dico io o cambiate gli avvocati\", avrebbe detto Garofano a Sempio."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Non puoi scrivere al genetista di parte civile",
+   "vector_description": "genetista parte civile Capra accordi Garofano non normale",
+   "summary": "Non è normale scrivere al genetista della parte civile per accordi, dice Sempio."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Sei scemo? La replica di Sempio",
+   "vector_description": "sei scemo replica Sempio Garofano avvocati",
+   "summary": "Io gli ho detto: sei scemo? Racconta Sempio della lite con Garofano."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:09",
+   "end": "03:21",
+   "topic": "Impronta 33 divide le parti",
+   "vector_description": "impronta 33 procedura difesa Sempio strategia",
+   "summary": "La strategia sulla famosa impronta 33 divide le parti."
+  }
+ ]
+}

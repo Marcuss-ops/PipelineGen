@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Ii64QuchZ58",
+ "title": "Barriera - Galimberti - Le Parole della Settimana",
+ "channel": "Rai",
+ "subject": "Umberto Galimberti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:10",
+   "end": "01:24",
+   "topic": "Toccare con la plastica fredda",
+   "vector_description": "plastica fredda calore corpo affettività relazione minimo",
+   "summary": "La plastica fredda: toccare è fredda, toccarsi con la plastica non è il calore del corpo."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:11",
+   "end": "02:24",
+   "topic": "Il bacio sulla mano fa partire il corpo",
+   "vector_description": "bacio mano corpo parla ballerina cigno canto",
+   "summary": "Quando il giovane le ha baciato la mano, la ballerina è partita: il corpo parla."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:10",
+   "end": "01:24",
+   "topic": "La plastica è fredda",
+   "vector_description": "plastica fredda corpo calore",
+   "summary": "Toccare con la plastica non è il calore del corpo."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:11",
+   "end": "02:24",
+   "topic": "Il corpo parla",
+   "vector_description": "corpo parla bacio mano canto cigno",
+   "summary": "Il corpo parla: al bacio sulla mano, lei è partita."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:10",
+   "end": "01:23",
+   "topic": "Meglio qualcosa che niente",
+   "vector_description": "meglio qualcosa niente plastica affettività",
+   "summary": "La plastica è fredda, ma meglio qualcosa che niente."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:09",
+   "end": "03:21",
+   "topic": "Diventato più difficile toccarci",
+   "vector_description": "difficile toccarci vedersi lockdown sentimenti barriera",
+   "summary": "È diventato più difficile vedersi e toccarsi: barriera invisibile sui sentimenti."
+  }
+ ]
+}

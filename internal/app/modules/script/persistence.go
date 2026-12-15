@@ -73,15 +73,29 @@ func (p *GenerationPersistence) Persist(ctx context.Context, input scriptgen.Scr
 		wordCount = input.Result.WordCount
 	}
 
+	episodeID := strings.TrimSpace(input.Request.EpisodeID)
+	if episodeID == "" {
+		itemID := strings.TrimSpace(input.Request.GenerationItemID)
+		if itemID == "" {
+			itemID = strings.TrimSpace(input.Request.IdempotencyKey)
+		}
+		episodeID = scriptpkg.EpisodeID(input.Request.Project, itemID)
+	}
 	plan := &scriptpkg.ResolvedGenerationPlan{
-		ID:            input.Request.IdempotencyKey,
-		Title:         input.Request.Title,
-		Topic:         input.Request.Source.Topic,
-		Language:      string(language),
-		Mode:          string(input.Request.Source.Type),
-		TargetWords:   input.Request.ScriptParams.TargetWords,
-		PromptVersion: input.Request.ScriptParams.PromptVersion,
-		SaveToDB:      true,
+		ID:                         input.Request.IdempotencyKey,
+		Title:                      input.Request.Title,
+		Topic:                      input.Request.Source.Topic,
+		Language:                   string(language),
+		Project:                    input.Request.Project,
+		GenerationItemID:           input.Request.GenerationItemID,
+		EpisodeID:                  episodeID,
+		EpisodeRevision:            scriptpkg.NormalizeEpisodeRevision(input.Request.EpisodeRevision),
+		AllowScriptOverlap:         input.Request.AllowScriptOverlap,
+		ScriptOverlapAuthorization: input.Request.ScriptOverlapAuthorization,
+		Mode:                       string(input.Request.Source.Type),
+		TargetWords:                input.Request.ScriptParams.TargetWords,
+		PromptVersion:              input.Request.ScriptParams.PromptVersion,
+		SaveToDB:                   true,
 	}
 	post, err := p.processor.Process(ctx, plan, documentadapters.ProcessInput{
 		Text:              text,

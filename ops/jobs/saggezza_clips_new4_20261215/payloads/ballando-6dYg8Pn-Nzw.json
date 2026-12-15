@@ -1,0 +1,597 @@
+{
+ "url": "https://www.youtube.com/watch?v=6dYg8Pn-Nzw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N15ZimjGnl2jKnmuyhxrcy_XflDRwtyV",
+  "subfolder_name": "20261215-clips-6dYg8Pn-Nzw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:48",
+   "end": "01:10",
+   "name": "Emozione e voti: dedica mamma o trauma",
+   "category": "interview",
+   "source_title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+   "source_channel": "RaiNews",
+   "summary": "Come si misura l'emozione? La dedica pesa di più se c'è un trauma o una parentela?",
+   "topics": [
+    "Emozione e voti: dedica mamma o trauma",
+    "Ravagnani",
+    "Ballando",
+    "dedica",
+    "emozione",
+    "misurare",
+    "parentela",
+    "mamma",
+    "fidanzato",
+    "amico",
+    "trauma",
+    "dieci",
+    "punti",
+    "giuria"
+   ],
+   "tags": [
+    "Ravagnani",
+    "Ballando",
+    "dedica",
+    "emozione",
+    "misurare",
+    "parentela",
+    "mamma",
+    "fidanzato",
+    "amico",
+    "trauma",
+    "dieci",
+    "punti",
+    "giuria"
+   ],
+   "speakers": [
+    "Ravagnani",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Ravagnani",
+    "Barbara D'Urso",
+    "Alessandro Matri",
+    "Mariotto",
+    "Noemi Bocchi",
+    "Massimo Ghini"
+   ]
+  },
+  {
+   "start": "01:22",
+   "end": "01:50",
+   "name": "La critica senza elementi",
+   "category": "interview",
+   "source_title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+   "source_channel": "RaiNews",
+   "summary": "La critica dice meno emozione, ma non dà elementi su coreografia e passi.",
+   "topics": [
+    "La critica senza elementi",
+    "Ballando",
+    "coreografia",
+    "passi",
+    "emozioni",
+    "critiche",
+    "giurato",
+    "Ravagnani",
+    "poteva",
+    "dire",
+    "più",
+    "elementi",
+    "tecnici"
+   ],
+   "tags": [
+    "Ballando",
+    "coreografia",
+    "passi",
+    "emozioni",
+    "critiche",
+    "giurato",
+    "Ravagnani",
+    "poteva",
+    "dire",
+    "più",
+    "elementi",
+    "tecnici"
+   ],
+   "speakers": [
+    "Ravagnani",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Ravagnani",
+    "Barbara D'Urso",
+    "Alessandro Matri",
+    "Mariotto",
+    "Noemi Bocchi",
+    "Massimo Ghini"
+   ]
+  },
+  {
+   "start": "02:43",
+   "end": "03:09",
+   "name": "D'Urso storia Instagram Matri deontologia",
+   "category": "interview",
+   "source_title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+   "source_channel": "RaiNews",
+   "summary": "La storia Instagram di Barbara D'Urso con Matri non è corretta per un giudice.",
+   "topics": [
+    "D'Urso storia Instagram Matri deontologia",
+    "Barbara",
+    "D'Urso",
+    "storia",
+    "Instagram",
+    "Alessandro",
+    "Matri",
+    "diretta",
+    "Ballando",
+    "deontologia",
+    "giudice",
+    "ruolo",
+    "corretto",
+    "peccato",
+    "crimine"
+   ],
+   "tags": [
+    "Barbara",
+    "D'Urso",
+    "storia",
+    "Instagram",
+    "Alessandro",
+    "Matri",
+    "diretta",
+    "Ballando",
+    "deontologia",
+    "giudice",
+    "ruolo",
+    "corretto",
+    "peccato",
+    "crimine"
+   ],
+   "speakers": [
+    "Ravagnani",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Ravagnani",
+    "Barbara D'Urso",
+    "Alessandro Matri",
+    "Mariotto",
+    "Noemi Bocchi",
+    "Massimo Ghini"
+   ]
+  },
+  {
+   "start": "03:09",
+   "end": "03:24",
+   "name": "Otto vuol dire scarso voto al personaggio",
+   "category": "interview",
+   "source_title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+   "source_channel": "RaiNews",
+   "summary": "Prendere otto in finale vuol dire essere scarso: sospetto voto al personaggio.",
+   "topics": [
+    "Otto vuol dire scarso voto al personaggio",
+    "Ballando",
+    "voti",
+    "otto",
+    "scarso",
+    "bravura",
+    "voto",
+    "personaggio",
+    "cuore",
+    "giurati",
+    "Ravagnani"
+   ],
+   "tags": [
+    "Ballando",
+    "voti",
+    "otto",
+    "scarso",
+    "bravura",
+    "voto",
+    "personaggio",
+    "cuore",
+    "giurati",
+    "Ravagnani"
+   ],
+   "speakers": [
+    "Ravagnani",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Ravagnani",
+    "Barbara D'Urso",
+    "Alessandro Matri",
+    "Mariotto",
+    "Noemi Bocchi",
+    "Massimo Ghini"
+   ]
+  },
+  {
+   "start": "03:44",
+   "end": "04:17",
+   "name": "Tesoretti e classifica rovinata",
+   "category": "interview",
+   "source_title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+   "source_channel": "RaiNews",
+   "summary": "Un solo tesoretto su trenta: il sospetto è rendergli inutili i voti della giuria.",
+   "topics": [
+    "Tesoretti e classifica rovinata",
+    "tesoretti",
+    "Ballando",
+    "tesoretto",
+    "trenta",
+    "Massimo",
+    "Ghini",
+    "zero",
+    "Rossella",
+    "Francesca",
+    "Simona",
+    "rovinare",
+    "classifica",
+    "voti",
+    "giuria"
+   ],
+   "tags": [
+    "tesoretti",
+    "Ballando",
+    "tesoretto",
+    "trenta",
+    "Massimo",
+    "Ghini",
+    "zero",
+    "Rossella",
+    "Francesca",
+    "Simona",
+    "rovinare",
+    "classifica",
+    "voti",
+    "giuria"
+   ],
+   "speakers": [
+    "Ravagnani",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Ravagnani",
+    "Barbara D'Urso",
+    "Alessandro Matri",
+    "Mariotto",
+    "Noemi Bocchi",
+    "Massimo Ghini"
+   ]
+  },
+  {
+   "start": "04:17",
+   "end": "04:53",
+   "name": "Posso essere di più nuova vita",
+   "category": "interview",
+   "source_title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+   "source_channel": "RaiNews",
+   "summary": "Ballando gli fa capire che può essere molto di più di quello che pensava di sé.",
+   "topics": [
+    "Posso essere di più nuova vita",
+    "Ballando",
+    "Ravagnani",
+    "posso",
+    "più",
+    "schemi",
+    "frenarmi",
+    "libero",
+    "espressivo",
+    "emotivo",
+    "nuova",
+    "vita",
+    "pazienza",
+    "tempo",
+    "passi"
+   ],
+   "tags": [
+    "Ballando",
+    "Ravagnani",
+    "posso",
+    "più",
+    "schemi",
+    "frenarmi",
+    "libero",
+    "espressivo",
+    "emotivo",
+    "nuova",
+    "vita",
+    "pazienza",
+    "tempo",
+    "passi"
+   ],
+   "speakers": [
+    "Ravagnani",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Ravagnani",
+    "Barbara D'Urso",
+    "Alessandro Matri",
+    "Mariotto",
+    "Noemi Bocchi",
+    "Massimo Ghini"
+   ]
+  },
+  {
+   "start": "00:59",
+   "end": "01:10",
+   "name": "Quanto vale la dedica al fidanzato",
+   "category": "hook",
+   "source_title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+   "source_channel": "RaiNews",
+   "summary": "La dedica alla mamma vale di più? E se c'è un trauma aggiunge dieci punti?",
+   "topics": [
+    "Quanto vale la dedica al fidanzato",
+    "emozione",
+    "misurare",
+    "parentela",
+    "dedica",
+    "mamma",
+    "fidanzato",
+    "amico",
+    "trauma",
+    "punti",
+    "giuria",
+    "Ballando"
+   ],
+   "tags": [
+    "emozione",
+    "misurare",
+    "parentela",
+    "dedica",
+    "mamma",
+    "fidanzato",
+    "amico",
+    "trauma",
+    "punti",
+    "giuria",
+    "Ballando"
+   ],
+   "speakers": [
+    "Ravagnani",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Ravagnani",
+    "Barbara D'Urso",
+    "Alessandro Matri",
+    "Mariotto",
+    "Noemi Bocchi",
+    "Massimo Ghini"
+   ]
+  },
+  {
+   "start": "02:52",
+   "end": "03:06",
+   "name": "Giudice che pubblica la storia",
+   "category": "hook",
+   "source_title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+   "source_channel": "RaiNews",
+   "summary": "Per un giudice pubblicare quella storia non è corretto, deontologicamente.",
+   "topics": [
+    "Giudice che pubblica la storia",
+    "Barbara",
+    "D'Urso",
+    "Instagram",
+    "Alessandro",
+    "Matri",
+    "deontologia",
+    "giudice",
+    "corretto",
+    "Ballando"
+   ],
+   "tags": [
+    "Barbara",
+    "D'Urso",
+    "Instagram",
+    "Alessandro",
+    "Matri",
+    "deontologia",
+    "giudice",
+    "corretto",
+    "Ballando"
+   ],
+   "speakers": [
+    "Ravagnani",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Ravagnani",
+    "Barbara D'Urso",
+    "Alessandro Matri",
+    "Mariotto",
+    "Noemi Bocchi",
+    "Massimo Ghini"
+   ]
+  },
+  {
+   "start": "04:05",
+   "end": "04:17",
+   "name": "Rovinano la classifica",
+   "category": "hook",
+   "source_title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+   "source_channel": "RaiNews",
+   "summary": "Il sospetto: fare in modo che i voti della giuria non contino nulla.",
+   "topics": [
+    "Rovinano la classifica",
+    "Rossella",
+    "Francesca",
+    "Simona",
+    "fine",
+    "puntata",
+    "rovinare",
+    "classifica",
+    "voti",
+    "giuria",
+    "tesoretti",
+    "Ballando"
+   ],
+   "tags": [
+    "Rossella",
+    "Francesca",
+    "Simona",
+    "fine",
+    "puntata",
+    "rovinare",
+    "classifica",
+    "voti",
+    "giuria",
+    "tesoretti",
+    "Ballando"
+   ],
+   "speakers": [
+    "Ravagnani",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Ravagnani",
+    "Barbara D'Urso",
+    "Alessandro Matri",
+    "Mariotto",
+    "Noemi Bocchi",
+    "Massimo Ghini"
+   ]
+  },
+  {
+   "start": "03:24",
+   "end": "03:33",
+   "name": "Mi devo spogliare addominali",
+   "category": "micro",
+   "source_title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+   "source_channel": "RaiNews",
+   "summary": "Devo inventarmi qualcosa: spogliarmi, non ho mai fatto vedere gli addominali.",
+   "topics": [
+    "Mi devo spogliare addominali",
+    "spogliare",
+    "addominali",
+    "mai",
+    "fatto",
+    "vedere",
+    "colpire",
+    "cuore",
+    "giurati",
+    "Ballando",
+    "Ravagnani"
+   ],
+   "tags": [
+    "spogliare",
+    "addominali",
+    "mai",
+    "fatto",
+    "vedere",
+    "colpire",
+    "cuore",
+    "giurati",
+    "Ballando",
+    "Ravagnani"
+   ],
+   "speakers": [
+    "Ravagnani",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Ravagnani",
+    "Barbara D'Urso",
+    "Alessandro Matri",
+    "Mariotto",
+    "Noemi Bocchi",
+    "Massimo Ghini"
+   ]
+  },
+  {
+   "start": "00:24",
+   "end": "00:32",
+   "name": "Nessuna parentela famosa",
+   "category": "micro",
+   "source_title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+   "source_channel": "RaiNews",
+   "summary": "Non ho carriera in televisione e non ho parenti famosi.",
+   "topics": [
+    "Nessuna parentela famosa",
+    "carriera",
+    "televisione",
+    "parenti",
+    "famosi",
+    "Ballando",
+    "Ravagnani",
+    "dedica",
+    "emozione"
+   ],
+   "tags": [
+    "carriera",
+    "televisione",
+    "parenti",
+    "famosi",
+    "Ballando",
+    "Ravagnani",
+    "dedica",
+    "emozione"
+   ],
+   "speakers": [
+    "Ravagnani",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Ravagnani",
+    "Barbara D'Urso",
+    "Alessandro Matri",
+    "Mariotto",
+    "Noemi Bocchi",
+    "Massimo Ghini"
+   ]
+  },
+  {
+   "start": "04:19",
+   "end": "04:27",
+   "name": "Il primo a frenarmi",
+   "category": "micro",
+   "source_title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+   "source_channel": "RaiNews",
+   "summary": "Sono il primo a frenarmi e a mettermi dentro degli schemi.",
+   "topics": [
+    "Il primo a frenarmi",
+    "Ballando",
+    "posso",
+    "più",
+    "frenarmi",
+    "schemi",
+    "stesso",
+    "Ravagnani"
+   ],
+   "tags": [
+    "Ballando",
+    "posso",
+    "più",
+    "frenarmi",
+    "schemi",
+    "stesso",
+    "Ravagnani"
+   ],
+   "speakers": [
+    "Ravagnani",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Ravagnani",
+    "Barbara D'Urso",
+    "Alessandro Matri",
+    "Mariotto",
+    "Noemi Bocchi",
+    "Massimo Ghini"
+   ]
+  }
+ ]
+}

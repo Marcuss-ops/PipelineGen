@@ -1,0 +1,263 @@
+{
+ "url": "https://www.youtube.com/watch?v=o7PWAT53ytQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261215-clips-o7PWAT53ytQ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:04",
+   "end": "00:43",
+   "name": "Come mai crede agli alieni",
+   "category": "interview",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 1",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Uno studente chiede a Malanga come fa a credere agli alieni: se sono coerente, forse il problema è di chi lo pensa.",
+   "topics": [
+    "Come mai crede agli alieni",
+    "Malanga",
+    "studente",
+    "dottorato",
+    "crede",
+    "agli",
+    "alieni",
+    "coerente",
+    "consapevole",
+    "problema"
+   ],
+   "tags": [
+    "Malanga",
+    "studente",
+    "dottorato",
+    "crede",
+    "agli",
+    "alieni",
+    "coerente",
+    "consapevole",
+    "problema"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Red Ronnie"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:50",
+   "name": "Bibbia letta a 15 anni",
+   "category": "interview",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 1",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "A 15 anni Malanga legge la Bibbia dei fascicoli e la trova il più bel libro di fantascienza; poi Colosimo sugli alieni.",
+   "topics": [
+    "Bibbia letta a 15 anni",
+    "Bibbia",
+    "anni",
+    "fantascienza",
+    "Colosimo",
+    "alieni",
+    "domande"
+   ],
+   "tags": [
+    "Bibbia",
+    "anni",
+    "fantascienza",
+    "Colosimo",
+    "alieni",
+    "domande"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Red Ronnie"
+   ]
+  },
+  {
+   "start": "04:20",
+   "end": "05:00",
+   "name": "Chiedere a loro ciò che sanno",
+   "category": "interview",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 1",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Invece di rifare ricerche per migliaia di anni, chiede agli alieni ciò che già sanno, scrivendo al centro ufologico nazionale.",
+   "topics": [
+    "Chiedere a loro ciò che sanno",
+    "centro",
+    "ufologico",
+    "nazionale",
+    "chiedere",
+    "alieni",
+    "ricerche",
+    "migliaia",
+    "anni"
+   ],
+   "tags": [
+    "centro",
+    "ufologico",
+    "nazionale",
+    "chiedere",
+    "alieni",
+    "ricerche",
+    "migliaia",
+    "anni"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Red Ronnie"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:25",
+   "name": "Il più bel libro di fantascienza",
+   "category": "hook",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 1",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "A 15 anni la Bibbia mi è sembrata il più bel libro di fantascienza che avessi letto.",
+   "topics": [
+    "Il più bel libro di fantascienza",
+    "Bibbia",
+    "anni",
+    "più",
+    "bel",
+    "libro",
+    "fantascienza"
+   ],
+   "tags": [
+    "Bibbia",
+    "anni",
+    "più",
+    "bel",
+    "libro",
+    "fantascienza"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Red Ronnie"
+   ]
+  },
+  {
+   "start": "04:20",
+   "end": "04:33",
+   "name": "Chiediamogli a loro",
+   "category": "hook",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 1",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Chiediamogli le cose che già sanno, invece di rifare tutte le ricerche.",
+   "topics": [
+    "Chiediamogli a loro",
+    "chiediamogli",
+    "cose",
+    "sanno",
+    "centro",
+    "ufologico"
+   ],
+   "tags": [
+    "chiediamogli",
+    "cose",
+    "sanno",
+    "centro",
+    "ufologico"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Red Ronnie"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:23",
+   "name": "La Bibbia come fantascienza",
+   "category": "micro",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 1",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "La Bibbia mi è sembrata il più bel libro di fantascienza.",
+   "topics": [
+    "La Bibbia come fantascienza",
+    "Bibbia",
+    "fantascienza",
+    "anni",
+    "libro"
+   ],
+   "tags": [
+    "Bibbia",
+    "fantascienza",
+    "anni",
+    "libro"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Red Ronnie"
+   ]
+  },
+  {
+   "start": "00:04",
+   "end": "00:17",
+   "name": "L'intervista più facile o difficile",
+   "category": "micro",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 1",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Per Red Ronnie è l'intervista più facile o più difficile: Malanga va come un treno.",
+   "topics": [
+    "L'intervista più facile o difficile",
+    "intervista",
+    "facile",
+    "difficile",
+    "Carmelo",
+    "Bene",
+    "treno",
+    "termini"
+   ],
+   "tags": [
+    "intervista",
+    "facile",
+    "difficile",
+    "Carmelo",
+    "Bene",
+    "treno",
+    "termini"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Red Ronnie"
+   ]
+  }
+ ]
+}

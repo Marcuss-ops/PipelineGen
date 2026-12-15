@@ -1,0 +1,344 @@
+{
+ "url": "https://www.youtube.com/watch?v=zBKIP7NKvtI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-zBKIP7NKvtI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "04:20",
+   "end": "04:56",
+   "name": "Yahweh attestato in Sardegna nuragica",
+   "category": "interview",
+   "source_title": "I genitali degli dèi: i segreti del toro sacro | Mauro Biglino con Gian Matteo Corrias",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Il nome Yahweh è attestato anche nel culto nuragico sardo, nella forma Yod He Vav.",
+   "topics": [
+    "Yahweh attestato in Sardegna nuragica",
+    "Yahweh",
+    "Sardegna",
+    "nuragico",
+    "trigramma",
+    "Yod",
+    "Vav",
+    "culto"
+   ],
+   "tags": [
+    "Yahweh",
+    "Sardegna",
+    "nuragico",
+    "trigramma",
+    "Yod",
+    "Vav",
+    "culto"
+   ],
+   "speakers": [
+    "Gian Matteo Corrias",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Francesca Stavrakopoulou",
+    "Isaia"
+   ]
+  },
+  {
+   "start": "16:41",
+   "end": "17:18",
+   "name": "Statua di toro a Betel e Dan, Osea Samaria",
+   "category": "interview",
+   "source_title": "I genitali degli dèi: i segreti del toro sacro | Mauro Biglino con Gian Matteo Corrias",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Templi di Yahweh a Betel e Dan ospitavano statue di giovane dio toro; Osea parla di culto a Samaria.",
+   "topics": [
+    "Statua di toro a Betel e Dan, Osea Samaria",
+    "Betel",
+    "Dan",
+    "toro",
+    "dorato",
+    "Primo",
+    "Libro",
+    "Osea",
+    "Samaria",
+    "simulacro"
+   ],
+   "tags": [
+    "Betel",
+    "Dan",
+    "toro",
+    "dorato",
+    "Primo",
+    "Libro",
+    "Osea",
+    "Samaria",
+    "simulacro"
+   ],
+   "speakers": [
+    "Gian Matteo Corrias",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Francesca Stavrakopoulou",
+    "Isaia"
+   ]
+  },
+  {
+   "start": "28:23",
+   "end": "29:01",
+   "name": "Isaia 34, potenza sessuale e toro",
+   "category": "interview",
+   "source_title": "I genitali degli dèi: i segreti del toro sacro | Mauro Biglino con Gian Matteo Corrias",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Isaia 34 conferma l'associazione tra potenza sessuale divina e immagine del toro.",
+   "topics": [
+    "Isaia 34, potenza sessuale e toro",
+    "Isaia",
+    "potenza",
+    "sessuale",
+    "toro",
+    "genitali",
+    "dèi"
+   ],
+   "tags": [
+    "Isaia",
+    "potenza",
+    "sessuale",
+    "toro",
+    "genitali",
+    "dèi"
+   ],
+   "speakers": [
+    "Gian Matteo Corrias",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Francesca Stavrakopoulou",
+    "Isaia"
+   ]
+  },
+  {
+   "start": "43:21",
+   "end": "43:53",
+   "name": "Dimensioni abnormi organi genitali divini",
+   "category": "interview",
+   "source_title": "I genitali degli dèi: i segreti del toro sacro | Mauro Biglino con Gian Matteo Corrias",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Corrias cita Stavrakopoulou: i racconti danno a Yahweh dimensioni abnormi degli organi genitali.",
+   "topics": [
+    "Dimensioni abnormi organi genitali divini",
+    "organi",
+    "genitali",
+    "dimensioni",
+    "abnormi",
+    "Stavrakopoulou",
+    "Exeter",
+    "racconti",
+    "mitologici"
+   ],
+   "tags": [
+    "organi",
+    "genitali",
+    "dimensioni",
+    "abnormi",
+    "Stavrakopoulou",
+    "Exeter",
+    "racconti",
+    "mitologici"
+   ],
+   "speakers": [
+    "Gian Matteo Corrias",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Francesca Stavrakopoulou",
+    "Isaia"
+   ]
+  },
+  {
+   "start": "05:40",
+   "end": "06:20",
+   "name": "Grandi nuraghi e culto degli antenati",
+   "category": "interview",
+   "source_title": "I genitali degli dèi: i segreti del toro sacro | Mauro Biglino con Gian Matteo Corrias",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "I grandi nuraghi furono risemantizzati come santuari legati a culto degli antenati e immortalità.",
+   "topics": [
+    "Grandi nuraghi e culto degli antenati",
+    "nuraghi",
+    "culto",
+    "antenati",
+    "ritualità",
+    "incubatoria",
+    "Bronzo",
+    "santuario"
+   ],
+   "tags": [
+    "nuraghi",
+    "culto",
+    "antenati",
+    "ritualità",
+    "incubatoria",
+    "Bronzo",
+    "santuario"
+   ],
+   "speakers": [
+    "Gian Matteo Corrias",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Francesca Stavrakopoulou",
+    "Isaia"
+   ]
+  },
+  {
+   "start": "16:41",
+   "end": "16:56",
+   "name": "Una statua dorata di dio toro",
+   "category": "hook",
+   "source_title": "I genitali degli dèi: i segreti del toro sacro | Mauro Biglino con Gian Matteo Corrias",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Ogni tempio ospitava una statua dorata dalla forma taurina.",
+   "topics": [
+    "Una statua dorata di dio toro",
+    "statua",
+    "dorata",
+    "giovane",
+    "dio",
+    "toro",
+    "Betel",
+    "Dan"
+   ],
+   "tags": [
+    "statua",
+    "dorata",
+    "giovane",
+    "dio",
+    "toro",
+    "Betel",
+    "Dan"
+   ],
+   "speakers": [
+    "Gian Matteo Corrias",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Francesca Stavrakopoulou",
+    "Isaia"
+   ]
+  },
+  {
+   "start": "04:20",
+   "end": "04:26",
+   "name": "Yahweh anche in Sardegna",
+   "category": "hook",
+   "source_title": "I genitali degli dèi: i segreti del toro sacro | Mauro Biglino con Gian Matteo Corrias",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Oltre al nome Yahweh attestato, gli antichi sardi svilupparono un culto specifico.",
+   "topics": [
+    "Yahweh anche in Sardegna",
+    "Yahweh",
+    "Sardegna",
+    "nuragico",
+    "nome",
+    "attestato"
+   ],
+   "tags": [
+    "Yahweh",
+    "Sardegna",
+    "nuragico",
+    "nome",
+    "attestato"
+   ],
+   "speakers": [
+    "Gian Matteo Corrias",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Francesca Stavrakopoulou",
+    "Isaia"
+   ]
+  },
+  {
+   "start": "28:23",
+   "end": "28:31",
+   "name": "Potenza sessuale e immagine del toro",
+   "category": "micro",
+   "source_title": "I genitali degli dèi: i segreti del toro sacro | Mauro Biglino con Gian Matteo Corrias",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Isaia conferma il legame diretto tra potenza sessuale e immagine del toro.",
+   "topics": [
+    "Potenza sessuale e immagine del toro",
+    "Isaia",
+    "potenza",
+    "sessuale",
+    "toro",
+    "conferma"
+   ],
+   "tags": [
+    "Isaia",
+    "potenza",
+    "sessuale",
+    "toro",
+    "conferma"
+   ],
+   "speakers": [
+    "Gian Matteo Corrias",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Francesca Stavrakopoulou",
+    "Isaia"
+   ]
+  },
+  {
+   "start": "43:21",
+   "end": "43:35",
+   "name": "Dimensioni abnormi nei racconti",
+   "category": "micro",
+   "source_title": "I genitali degli dèi: i segreti del toro sacro | Mauro Biglino con Gian Matteo Corrias",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "I racconti mitologici insistono sulle dimensioni abnormi dei suoi organi genitali.",
+   "topics": [
+    "Dimensioni abnormi nei racconti",
+    "dimensioni",
+    "abnormi",
+    "genitali",
+    "Yahweh",
+    "racconti"
+   ],
+   "tags": [
+    "dimensioni",
+    "abnormi",
+    "genitali",
+    "Yahweh",
+    "racconti"
+   ],
+   "speakers": [
+    "Gian Matteo Corrias",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Francesca Stavrakopoulou",
+    "Isaia"
+   ]
+  }
+ ]
+}

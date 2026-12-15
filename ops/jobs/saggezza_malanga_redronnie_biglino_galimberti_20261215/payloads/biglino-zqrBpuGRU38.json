@@ -1,0 +1,199 @@
+{
+ "url": "https://www.youtube.com/watch?v=zqrBpuGRU38",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-zqrBpuGRU38",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:07",
+   "end": "00:46",
+   "name": "Il destino delle religioni",
+   "category": "interview",
+   "source_title": "Il destino delle religioni - Biglino risponde",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino risponde alle domande sul destino delle religioni.",
+   "topics": [
+    "Il destino delle religioni",
+    "destino",
+    "religioni",
+    "Biglino",
+    "domande",
+    "risposte"
+   ],
+   "tags": [
+    "destino",
+    "religioni",
+    "Biglino",
+    "domande",
+    "risposte"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Bibbia",
+    "Religioni"
+   ]
+  },
+  {
+   "start": "03:22",
+   "end": "03:58",
+   "name": "Religioni e verità finale",
+   "category": "interview",
+   "source_title": "Il destino delle religioni - Biglino risponde",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Le religioni si presentano come detentrici della verità finale: è il loro potere.",
+   "topics": [
+    "Religioni e verità finale",
+    "religioni",
+    "verità",
+    "finale",
+    "controllo",
+    "umanità",
+    "Bibbia"
+   ],
+   "tags": [
+    "religioni",
+    "verità",
+    "finale",
+    "controllo",
+    "umanità",
+    "Bibbia"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Bibbia",
+    "Religioni"
+   ]
+  },
+  {
+   "start": "00:07",
+   "end": "00:20",
+   "name": "Che fine faranno le religioni",
+   "category": "hook",
+   "source_title": "Il destino delle religioni - Biglino risponde",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Qual è il destino delle religioni secondo i testi antichi?",
+   "topics": [
+    "Che fine faranno le religioni",
+    "destino",
+    "religioni",
+    "domande",
+    "community"
+   ],
+   "tags": [
+    "destino",
+    "religioni",
+    "domande",
+    "community"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Bibbia",
+    "Religioni"
+   ]
+  },
+  {
+   "start": "03:22",
+   "end": "03:31",
+   "name": "Detentrici della verità finale",
+   "category": "hook",
+   "source_title": "Il destino delle religioni - Biglino risponde",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Si pongono come detentrici della verità finale e promettono di vincere la morte.",
+   "topics": [
+    "Detentrici della verità finale",
+    "verità",
+    "finale",
+    "religioni",
+    "controllo"
+   ],
+   "tags": [
+    "verità",
+    "finale",
+    "religioni",
+    "controllo"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Bibbia",
+    "Religioni"
+   ]
+  },
+  {
+   "start": "00:07",
+   "end": "00:15",
+   "name": "Risponde alle domande",
+   "category": "micro",
+   "source_title": "Il destino delle religioni - Biglino risponde",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino risponde alle vostre domande sulle religioni.",
+   "topics": [
+    "Risponde alle domande",
+    "destino",
+    "religioni",
+    "risposte",
+    "domande"
+   ],
+   "tags": [
+    "destino",
+    "religioni",
+    "risposte",
+    "domande"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Bibbia",
+    "Religioni"
+   ]
+  },
+  {
+   "start": "03:22",
+   "end": "03:31",
+   "name": "Verità finale",
+   "category": "micro",
+   "source_title": "Il destino delle religioni - Biglino risponde",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "La promessa della verità finale le fa durare millenni.",
+   "topics": [
+    "Verità finale",
+    "verità",
+    "finale",
+    "religioni",
+    "morte"
+   ],
+   "tags": [
+    "verità",
+    "finale",
+    "religioni",
+    "morte"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Bibbia",
+    "Religioni"
+   ]
+  }
+ ]
+}

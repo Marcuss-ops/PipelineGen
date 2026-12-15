@@ -1,0 +1,29 @@
+{
+  "group": "ballando",
+  "video_url": "https://www.youtube.com/watch?v=6dYg8Pn-Nzw",
+  "title": "Ballando con le Stelle, Ravagnani contro D'Urso: \"Scorretta sui social\". E punge Bocchi",
+  "channel": "RaiNews",
+  "celebrity": "Ravagnani",
+  "speakers": ["Ravagnani", "giurati Ballando con le Stelle"],
+  "mentioned_people": ["Ravagnani", "Barbara D'Urso", "Alessandro Matri", "Mariotto", "Noemi Bocchi", "Massimo Ghini"],
+  "folder_id": "1N15ZimjGnl2jKnmuyhxrcy_XflDRwtyV",
+  "subfolder_name": "20261215-6dYg8Pn-Nzw",
+  "clips": [
+    {"clip_id": 1, "start": "00:47", "end": "01:10", "topic": "Emozione e voti: dedica mamma o trauma", "vector_description": "Ravagnani Ballando dedica emozione misurare parentela mamma fidanzato amico trauma dieci punti giuria", "summary": "Come si misura l'emozione? La dedica pesa di più se c'è un trauma o una parentela?"},
+    {"clip_id": 2, "start": "01:22", "end": "01:50", "topic": "La critica senza elementi", "vector_description": "Ballando coreografia passi emozioni critiche giurato Ravagnani poteva dire di più elementi tecnici", "summary": "La critica dice meno emozione, ma non dà elementi su coreografia e passi."},
+    {"clip_id": 3, "start": "02:43", "end": "03:09", "topic": "D'Urso storia Instagram Matri deontologia", "vector_description": "Barbara D'Urso storia Instagram Alessandro Matri diretta Ballando deontologia giudice ruolo corretto peccato crimine", "summary": "La storia Instagram di Barbara D'Urso con Matri non è corretta per un giudice."},
+    {"clip_id": 4, "start": "03:09", "end": "03:23", "topic": "Otto vuol dire scarso voto al personaggio", "vector_description": "Ballando voti otto scarso bravura voto personaggio cuore giurati Ravagnani", "summary": "Prendere otto in finale vuol dire essere scarso: sospetto voto al personaggio."},
+    {"clip_id": 5, "start": "03:44", "end": "04:17", "topic": "Tesoretti e classifica rovinata", "vector_description": "tesoretti Ballando un tesoretto trenta Massimo Ghini zero Rossella Francesca Simona rovinare classifica voti giuria", "summary": "Un solo tesoretto su trenta: il sospetto è rendergli inutili i voti della giuria."},
+    {"clip_id": 6, "start": "04:17", "end": "04:53", "topic": "Posso essere di più nuova vita", "vector_description": "Ballando Ravagnani posso essere di più schemi frenarmi libero espressivo emotivo nuova vita pazienza tempo passi", "summary": "Ballando gli fa capire che può essere molto di più di quello che pensava di sé."}
+  ],
+  "hooks": [
+    {"hook_id": 1, "start": "00:58", "end": "01:10", "topic": "Quanto vale la dedica al fidanzato", "vector_description": "emozione misurare parentela dedica mamma fidanzato amico trauma punti giuria Ballando", "summary": "La dedica alla mamma vale di più? E se c'è un trauma aggiunge dieci punti?"},
+    {"hook_id": 2, "start": "02:51", "end": "03:05", "topic": "Giudice che pubblica la storia", "vector_description": "Barbara D'Urso Instagram Alessandro Matri deontologia giudice corretto Ballando", "summary": "Per un giudice pubblicare quella storia non è corretto, deontologicamente."},
+    {"hook_id": 3, "start": "04:05", "end": "04:17", "topic": "Rovinano la classifica", "vector_description": "Rossella Francesca Simona fine puntata rovinare classifica voti giuria tesoretti Ballando", "summary": "Il sospetto: fare in modo che i voti della giuria non contino nulla."}
+  ],
+  "micro": [
+    {"micro_id": 1, "start": "03:24", "end": "03:33", "topic": "Mi devo spogliare addominali", "vector_description": "spogliare addominali mai fatto vedere colpire cuore giurati Ballando Ravagnani", "summary": "Devo inventarmi qualcosa: spogliarmi, non ho mai fatto vedere gli addominali."},
+    {"micro_id": 2, "start": "00:24", "end": "00:32", "topic": "Nessuna parentela famosa", "vector_description": "carriera televisione parenti famosi Ballando Ravagnani dedica emozione", "summary": "Non ho carriera in televisione e non ho parenti famosi."},
+    {"micro_id": 3, "start": "04:19", "end": "04:27", "topic": "Il primo a frenarmi", "vector_description": "Ballando posso essere di più frenarmi schemi me stesso Ravagnani", "summary": "Sono il primo a frenarmi e a mettermi dentro degli schemi."}
+  ]
+}

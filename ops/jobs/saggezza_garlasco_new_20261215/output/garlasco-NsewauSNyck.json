@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=NsewauSNyck",
+ "title": "Garlasco, Luciano Garofano's emails about Stasi's shoes - Storie italiane",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:08",
+   "end": "00:22",
+   "topic": "Email di Garofano sulle scarpe di Stasi",
+   "vector_description": "email Garofano scarpe Stasi RIS impronte suole",
+   "summary": "Le email di Garofano riguardano le scarpe e le impronte di Stasi."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:30",
+   "end": "02:44",
+   "topic": "Misurazioni DNA sui pedali della bici",
+   "vector_description": "misurazioni DNA pedali bicicletta Stasi prelievi RIS tabella",
+   "summary": "La procura chiede al RIS le misurazioni del DNA di tutti i prelievi fatti sui pedali."
+  },
+  {
+   "clip_id": 3,
+   "start": "04:00",
+   "end": "04:15",
+   "topic": "Tabella delle analisi del 26 settembre",
+   "vector_description": "tabella analisi 26 settembre RIS pedali DNA Marino",
+   "summary": "La tabella del 26 settembre riassume le analisi sui pedali della bici di Stasi."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:08",
+   "end": "00:22",
+   "topic": "Le email sulle scarpe di Stasi",
+   "vector_description": "email Garofano scarpe Stasi impronte",
+   "summary": "Email di Garofano sulle scarpe di Stasi al centro del racconto."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:30",
+   "end": "02:44",
+   "topic": "Tutte le misurazioni sui pedali",
+   "vector_description": "misurazioni DNA tutti prelievi pedali bicicletta Stasi",
+   "summary": "Chiesti al RIS tutti i prelievi fatti sui pedali della bicicletta."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:30",
+   "end": "02:41",
+   "topic": "Tutti i prelievi sui pedali",
+   "vector_description": "prelievi pedali DNA misurazioni RIS",
+   "summary": "Servono le misurazioni del DNA di tutti i prelievi sui pedali."
+  },
+  {
+   "micro_id": 2,
+   "start": "04:00",
+   "end": "04:12",
+   "topic": "Analisi del 26 settembre in tabella",
+   "vector_description": "tabella 26 settembre analisi pedali",
+   "summary": "La tabella riporta le analisi del 26 settembre sui pedali."
+  }
+ ]
+}

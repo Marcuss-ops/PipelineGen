@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=1OspaFIw9Nc",
+ "title": "Enoch e i misteri del mondo prima del Diluvio",
+ "channel": "Mauro Biglino Official Channel",
+ "subject": "Mauro Biglino",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:07",
+   "end": "00:39",
+   "topic": "Enoch e il mondo prima del Diluvio",
+   "vector_description": "Enoch misteri mondo prima diluvio Biglino risposte",
+   "summary": "Biglino risponde su Enoch e sui misteri del mondo prima del Diluvio."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:21",
+   "end": "03:54",
+   "topic": "Testi antichi e diluvio",
+   "vector_description": "testi antichi diluvio Enoch racconto",
+   "summary": "I testi antichi raccontano il mondo prima del Diluvio con Enoch testimone."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:07",
+   "end": "00:20",
+   "topic": "I misteri prima del Diluvio",
+   "vector_description": "misteri prima diluvio Enoch",
+   "summary": "Che cosa c'era prima del Diluvio secondo Enoch e i testi antichi."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:21",
+   "end": "03:32",
+   "topic": "Enoch testimone antico",
+   "vector_description": "Enoch testimone diluvio testi",
+   "summary": "Enoch diventa la chiave per leggere il racconto del Diluvio."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:07",
+   "end": "00:20",
+   "topic": "Prima del Diluvio",
+   "vector_description": "prima diluvio Enoch misteri",
+   "summary": "I misteri del mondo prima del Diluvio in Enoch."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:21",
+   "end": "03:32",
+   "topic": "Il racconto del Diluvio",
+   "vector_description": "racconto diluvio Enoch testi antichi",
+   "summary": "Il racconto del Diluvio letto nei testi antichi."
+  }
+ ]
+}

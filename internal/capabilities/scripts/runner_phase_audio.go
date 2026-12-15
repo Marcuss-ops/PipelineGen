@@ -316,7 +316,12 @@ func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, r
 	// subtimings, so adding them again below would double TTSMS/TTSCalls and
 	// list every scene twice.
 	ttsAlreadyInMetrics := false
-	resumeAudio := result.FinalAudio != nil && ValidateFinalAudioReference(*result.FinalAudio, compiledAudioPlan) == nil
+	audioMasterInvalidated := req.Invalidates("audio_master")
+	if audioMasterInvalidated {
+		r.log.Info("audio master invalidation: bypassing checkpoint and plan cache",
+			zap.String("run_id", runID), zap.String("plan_sha256", compiledAudioPlan.PlanSHA256))
+	}
+	resumeAudio := !audioMasterInvalidated && result.FinalAudio != nil && ValidateFinalAudioReference(*result.FinalAudio, compiledAudioPlan) == nil
 	if resumeAudio && r.checkpoints != nil {
 		// Durable checkpoint gate on the idempotency boundary: the
 		// restored reference validates in memory, but reuse is allowed
@@ -353,7 +358,7 @@ func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, r
 		// retry or a revision that leaves the plan untouched must not pay
 		// mix + AAC again. The cache re-hashes the bytes before answering,
 		// and the certification below still runs on the reused reference.
-		if r.finalAudioCacheApplies(req) {
+		if r.finalAudioCacheApplies(req) && !audioMasterInvalidated {
 			cacheStarted := time.Now()
 			if cachedRef, ok := r.finalAudioCache.Take(compiledAudioPlan, r.workspaceTempRoot); ok {
 				cached := finalAudioReferenceFromCache(cachedRef)

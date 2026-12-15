@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=bsNzl7cAEuQ",
+ "title": "Come ricominciare quando la vita ribalta - Galimberti",
+ "channel": "Psicologia - Luca Mazzucchelli",
+ "subject": "Umberto Galimberti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:38",
+   "topic": "Ricominciare dopo un dolore",
+   "vector_description": "ricominciare vita ribalta lutto dolore paralizza percorso",
+   "summary": "Quando la vita ha una débâcle, un lutto, un dolore che paralizza: come si ricomincia?"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:12",
+   "end": "01:51",
+   "topic": "La salvezza è nell'azione",
+   "vector_description": "azione agire senso vita fare artigiano Mauskowski",
+   "summary": "La sola salvezza è l'azione: il senso della vita è nelle cose che hai fatto; l'artigiano sa di essere artigiano facendo."
+  },
+  {
+   "clip_id": 3,
+   "start": "03:10",
+   "end": "03:49",
+   "topic": "Nihilisti attivi contro tristi passivi",
+   "vector_description": "nihilisti attivi tristi passivi futuro droghiamoci ragazzi generazioni",
+   "summary": "I nichilisti attivi agiscono; i tristi passivi dicono tanto il futuro non c'è."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:12",
+   "end": "01:27",
+   "topic": "Devi agire, devi agire",
+   "vector_description": "agire azione salvezza senso vita fare",
+   "summary": "L'unica salvezza consiste nell'azione. Devi agire."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:02",
+   "end": "00:17",
+   "topic": "Quando la vita ti ribalta",
+   "vector_description": "vita ribalta ricominciare dolore lutto",
+   "summary": "Quando la vita ci ribalta, occorre ricominciare."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:12",
+   "end": "01:22",
+   "topic": "Non ripiegarti sul dolore",
+   "vector_description": "ripiegarsi dolore fallimento riflessione meditazione",
+   "summary": "Riflettere vuol dire ripiegarsi: sei già ripiegato dal dolore."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:10",
+   "end": "03:20",
+   "topic": "Nichilisti attivi agiscono",
+   "vector_description": "nichilisti attivi agiscono futuro nostro",
+   "summary": "I nichilisti attivi agiscono perché il futuro è loro."
+  }
+ ]
+}

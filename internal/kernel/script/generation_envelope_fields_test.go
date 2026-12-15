@@ -17,7 +17,7 @@ func TestDecodeEnvelopeV2AcceptsEveryDeclaredField(t *testing.T) {
 	}{
 		{
 			name: "allow_script_overlap",
-			raw:  `{"version":3,"correlation_id":"c1","allow_script_overlap":true,"items":[` + item + `]}`,
+			raw:  `{"version":3,"correlation_id":"c1","allow_script_overlap":true,"script_overlap_authorization":{"operator":"ops","reference":"job-1","reason":"remake"},"items":[` + item + `]}`,
 		},
 		{
 			name: "publishing_targets",
@@ -44,7 +44,7 @@ func TestDecodeEnvelopeV2AcceptsEveryDeclaredField(t *testing.T) {
 func TestGenerationEnvelopeFieldsMatchStruct(t *testing.T) {
 	want := map[string]bool{
 		"version": true, "preset": true, "correlation_id": true,
-		"force_refresh": true, "allow_script_overlap": true, "final_job": true,
+		"force_refresh": true, "invalidation_scope": true, "allow_script_overlap": true, "script_overlap_authorization": true, "final_job": true,
 		"publishing_targets": true, "publication_metadata": true, "items": true,
 	}
 	got := make(map[string]bool, len(generationEnvelopeFields))
@@ -64,11 +64,14 @@ func TestGenerationEnvelopeFieldsMatchStruct(t *testing.T) {
 // The override must survive decoding; silently dropping it would leave the
 // preflight override in effect but the field absent from the persisted plan.
 func TestDecodeEnvelopeV2KeepsAllowScriptOverlap(t *testing.T) {
-	env, err := DecodeEnvelopeV2([]byte(`{"version":3,"correlation_id":"c1","allow_script_overlap":true,"items":[{"source":{"type":"text","topic":"t"},"script_params":{"target_words":800}}]}`))
+	env, err := DecodeEnvelopeV2([]byte(`{"version":3,"correlation_id":"c1","allow_script_overlap":true,"script_overlap_authorization":{"operator":"ops","reference":"job-1","reason":"remake"},"items":[{"source":{"type":"text","topic":"t"},"script_params":{"target_words":800}}]}`))
 	if err != nil {
 		t.Fatalf("decode: %v", err)
 	}
 	if !env.AllowScriptOverlap {
 		t.Fatal("allow_script_overlap was dropped during decode")
+	}
+	if env.ScriptOverlapAuthorization == nil || env.ScriptOverlapAuthorization.Operator != "ops" {
+		t.Fatalf("script_overlap_authorization was dropped during decode: %+v", env.ScriptOverlapAuthorization)
 	}
 }

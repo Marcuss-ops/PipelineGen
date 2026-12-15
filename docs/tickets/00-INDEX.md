@@ -1,6 +1,6 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-14
+**Aggiornato:** 2026-12-15
 **Fonte di verità:** questo file per lo stato; il ticket per l'evidenza.
 **Regola di chiusura:** un ticket `RISOLTO` deve contenere uno SHA (o un
 comando con output) che lo dimostri. Un ticket senza prova resta `APERTO`.
@@ -26,6 +26,25 @@ accessi esterni e l'ordine di lavoro aggiornato.
 [`archive/2026-12-02-03-05/`](archive/2026-12-02-03-05/). Per ogni ticket
 ancora aperto elenca cosa manca, come si chiude e quale prova lo chiude. I
 ticket archiviati non contano come lavoro aperto.
+
+## Ticket del 2026-12-15
+
+- [Postmortem completo sessione Codex del 15 dicembre](postmortem-sessione-20261215/00-INDEX.md)
+  — 13 ticket dettagliati (causa radice, piano passo-passo e cambiamenti
+  strutturali) su tutti i problemi emersi nella sessione
+  `codex-session-01a2756f-930b-7c51-8eb8-f7ef31a0ef74.md`: gate
+  `cmd/archcheck` rosso su `origin/main` (4 `pkg_size`), proiezione
+  `ResolvedScenes` obsoleta in `FinalJobAudioInput`, provenienza byte TTS /
+  pitch / invalidazione selettiva, epilogo 724s su clip 62s scoperto al 98%,
+  onboarding stock rotto (`canonical AssetCommitter`) e pool Drive misti
+  (24/240), 2–3 frame mancanti in coda al final job, debito
+  `percheck_media_identity_no_location_fields`, identità multi-placement e
+  `master_asset_bridge`, mix audio / budget editoriale reale, lineage episodio /
+  `allow_script_overlap`, frammentazione git/worktree / disco 99% / `overlayjoin`
+  / `gitleaks`, flakiness test concorrente YouTube, e guardrail operativi
+  anti-spreco.
+- [Garlasco risoluzione canarino del 15 dicembre](garlasco-risoluzione-20261215/00-INDEX.md)
+  — ticket operativi 01–14 aperti durante la sessione sul canarino Ep.01.
 
 ## Ticket del 2026-12-13
 

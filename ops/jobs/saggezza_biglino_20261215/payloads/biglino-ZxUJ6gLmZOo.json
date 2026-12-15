@@ -1,0 +1,345 @@
+{
+ "url": "https://www.youtube.com/watch?v=ZxUJ6gLmZOo",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-ZxUJ6gLmZOo",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:10",
+   "end": "02:47",
+   "name": "UFO esistono, non sappiamo chi li produce",
+   "category": "interview",
+   "source_title": "Ufo, Rai, Disclosure | Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Ora si dice ufficialmente che gli UFO esistono, ma non sappiamo cosa sono né chi li muove.",
+   "topics": [
+    "UFO esistono, non sappiamo chi li produce",
+    "UFO",
+    "ufficiali",
+    "esistono",
+    "produzione",
+    "leggi",
+    "fisica",
+    "gravità",
+    "Americani"
+   ],
+   "tags": [
+    "UFO",
+    "ufficiali",
+    "esistono",
+    "produzione",
+    "leggi",
+    "fisica",
+    "gravità",
+    "Americani"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Mount Graham",
+    "Guy Consolmagno"
+   ]
+  },
+  {
+   "start": "19:15",
+   "end": "19:54",
+   "name": "Bara non significa creò dal nulla",
+   "category": "interview",
+   "source_title": "Ufo, Rai, Disclosure | Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Per Biglino bara in Genesi 1 non è creazione dal nulla: gli Elohim fecero alcuni interventi.",
+   "topics": [
+    "Bara non significa creò dal nulla",
+    "bara",
+    "Bereshit",
+    "Elohim",
+    "creazione",
+    "traduzione",
+    "inizio",
+    "interventi"
+   ],
+   "tags": [
+    "bara",
+    "Bereshit",
+    "Elohim",
+    "creazione",
+    "traduzione",
+    "inizio",
+    "interventi"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Mount Graham",
+    "Guy Consolmagno"
+   ]
+  },
+  {
+   "start": "22:08",
+   "end": "22:44",
+   "name": "Sette giorni, sette tipi di intervento",
+   "category": "interview",
+   "source_title": "Ufo, Rai, Disclosure | Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "I sette giorni sarebbero sette interventi degli Elohim, verificati come funzionanti.",
+   "topics": [
+    "Sette giorni, sette tipi di intervento",
+    "sette",
+    "giorni",
+    "interventi",
+    "Elohim",
+    "cosa",
+    "buona",
+    "funziona",
+    "Bibbia"
+   ],
+   "tags": [
+    "sette",
+    "giorni",
+    "interventi",
+    "Elohim",
+    "cosa",
+    "buona",
+    "funziona",
+    "Bibbia"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Mount Graham",
+    "Guy Consolmagno"
+   ]
+  },
+  {
+   "start": "23:25",
+   "end": "24:05",
+   "name": "Due più due può fare cinque con gli UFO",
+   "category": "interview",
+   "source_title": "Ufo, Rai, Disclosure | Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Con UFO e alieni la nostra logica può chiudere la ricerca: due più due può fare anche cinque.",
+   "topics": [
+    "Due più due può fare cinque con gli UFO",
+    "UFO",
+    "logica",
+    "due",
+    "più",
+    "cinque",
+    "alieni",
+    "Marte"
+   ],
+   "tags": [
+    "UFO",
+    "logica",
+    "due",
+    "più",
+    "cinque",
+    "alieni",
+    "Marte"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Mount Graham",
+    "Guy Consolmagno"
+   ]
+  },
+  {
+   "start": "03:17",
+   "end": "03:56",
+   "name": "Mount Graham e figli delle stelle",
+   "category": "interview",
+   "source_title": "Ufo, Rai, Disclosure | Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "L'osservatorio sul Mount Graham sorge dove le tradizioni locali parlano di incontri con i figli delle stelle.",
+   "topics": [
+    "Mount Graham e figli delle stelle",
+    "Mount",
+    "Graham",
+    "osservatorio",
+    "esobiologia",
+    "Indiani",
+    "figli",
+    "stelle",
+    "Consolmagno"
+   ],
+   "tags": [
+    "Mount",
+    "Graham",
+    "osservatorio",
+    "esobiologia",
+    "Indiani",
+    "figli",
+    "stelle",
+    "Consolmagno"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Mount Graham",
+    "Guy Consolmagno"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:25",
+   "name": "Esistono, ma non sappiamo cosa sono",
+   "category": "hook",
+   "source_title": "Ufo, Rai, Disclosure | Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Gli hanno detto ufficialmente che esistono, senza dire cosa sono né chi li produce.",
+   "topics": [
+    "Esistono, ma non sappiamo cosa sono",
+    "UFO",
+    "esistono",
+    "sappiamo",
+    "cosa",
+    "chi",
+    "produce",
+    "gravità"
+   ],
+   "tags": [
+    "UFO",
+    "esistono",
+    "sappiamo",
+    "cosa",
+    "chi",
+    "produce",
+    "gravità"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Mount Graham",
+    "Guy Consolmagno"
+   ]
+  },
+  {
+   "start": "19:15",
+   "end": "19:29",
+   "name": "In principio creò Dio, traduzione discussa",
+   "category": "hook",
+   "source_title": "Ufo, Rai, Disclosure | Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "La traduzione In principio creò Dio nasconde il significato tecnico del verbo bara.",
+   "topics": [
+    "In principio creò Dio, traduzione discussa",
+    "bara",
+    "principio",
+    "creò",
+    "Dio",
+    "Elohim",
+    "traduzione",
+    "Genesi"
+   ],
+   "tags": [
+    "bara",
+    "principio",
+    "creò",
+    "Dio",
+    "Elohim",
+    "traduzione",
+    "Genesi"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Mount Graham",
+    "Guy Consolmagno"
+   ]
+  },
+  {
+   "start": "22:08",
+   "end": "22:19",
+   "name": "Sette interventi, ogni volta funziona",
+   "category": "micro",
+   "source_title": "Ufo, Rai, Disclosure | Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Ogni intervento finiva con la verifica: questa cosa è buona, funziona.",
+   "topics": [
+    "Sette interventi, ogni volta funziona",
+    "sette",
+    "giorni",
+    "interventi",
+    "Elohim",
+    "funziona",
+    "Bibbia"
+   ],
+   "tags": [
+    "sette",
+    "giorni",
+    "interventi",
+    "Elohim",
+    "funziona",
+    "Bibbia"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Mount Graham",
+    "Guy Consolmagno"
+   ]
+  },
+  {
+   "start": "23:25",
+   "end": "23:40",
+   "name": "La logica nostra non basta",
+   "category": "micro",
+   "source_title": "Ufo, Rai, Disclosure | Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Le domande classiche sugli alieni nascono dalla nostra logica, non necessariamente dalla loro.",
+   "topics": [
+    "La logica nostra non basta",
+    "logica",
+    "UFO",
+    "alieni",
+    "domande",
+    "classiche",
+    "Marte"
+   ],
+   "tags": [
+    "logica",
+    "UFO",
+    "alieni",
+    "domande",
+    "classiche",
+    "Marte"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Mount Graham",
+    "Guy Consolmagno"
+   ]
+  }
+ ]
+}

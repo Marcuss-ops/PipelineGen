@@ -1,0 +1,26 @@
+{
+  "group": "garlasco",
+  "video_url": "https://www.youtube.com/watch?v=HHf3cejWd4A",
+  "title": "Caso Garlasco: dopo il colonnello Marino, indagato anche l'ex comandante del RIS di Parma Garofano",
+  "channel": "RaiNews",
+  "celebrity": "Garlasco",
+  "speakers": ["voce fuori campo RaiNews"],
+  "mentioned_people": ["Alberto Marino", "Garofano", "Chiara Poggi", "Alberto Stasi"],
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261215-clips-HHf3cejWd4A",
+  "clips": [
+    {"clip_id": 1, "start": "00:02", "end": "00:22", "topic": "Procura Pavia omissioni 2007 Marino indagato", "vector_description": "procura Pavia omissioni investigazioni 2007 depistaggio perquisizioni Parma tenente colonnello Alberto Marino RIS biologia omicidio Chiara Poggi false dichiarazioni PM settembre", "summary": "La procura di Pavia indaga su omissioni e depistaggio del 2007: Marino è indagato per false dichiarazioni."},
+    {"clip_id": 2, "start": "00:22", "end": "00:44", "topic": "Garofano e lo scambio di provette DNA", "vector_description": "colonnello Garofano comandante RIS pensione scambio provette pedali bicicletta Stasi cucchiaino colazione Chiara Poggi DNA assente positivo condanna", "summary": "Stessa accusa per Garofano: al centro lo scambio di provette tra pedali e cucchiaino."},
+    {"clip_id": 3, "start": "00:44", "end": "00:56", "topic": "Tabella RIS assente e sequestro Carabinieri", "vector_description": "tabella RIS procura gennaio 2026 risultati assenti sequestrata settembre Carabinieri sede RIS Garlasco", "summary": "Risultati assenti in una tabella RIS e presenti in quella sequestrata dai Carabinieri."},
+    {"clip_id": 4, "start": "00:57", "end": "01:12", "topic": "Marino diceva solo PC, appunti trovati negli archivi", "vector_description": "Marino dichiarazioni PM analisi cartacee PC smentita archivi RIS appunti pedali bicicletta Garlasco Stasi", "summary": "Marino parlava solo di registrazioni su PC: gli archivi RIS hanno gli appunti sui pedali."},
+    {"clip_id": 5, "start": "01:12", "end": "01:35", "topic": "Dichiarazioni reticenti e contatti anomali", "vector_description": "dichiarazioni reticenti esami negativi quantificazione DNA contatti anomali Marino Garofano 5 gennaio 2026 sequestro documentazione cartacea informatica", "summary": "Dichiarazioni reticenti, contatti anomali e sequestro di tutta la documentazione."}
+  ],
+  "hooks": [
+    {"hook_id": 1, "start": "00:28", "end": "00:42", "topic": "Scambio provette pedali e cucchiaino", "vector_description": "scambio provette pedali bici Stasi cucchiaino colazione Chiara Poggi DNA Garofano RIS", "summary": "Ipotesi scambio provette: pedali della bici di Stasi contro cucchiaino di Chiara."},
+    {"hook_id": 2, "start": "00:59", "end": "01:12", "topic": "Solo PC smentito dagli appunti RIS", "vector_description": "Marino PC analisi cartacee smentita appunti archivi RIS pedali bicicletta dichiarazioni PM", "summary": "Diceva che tutto era su PC: negli archivi RIS ci sono appunti cartacei sui pedali."}
+  ],
+  "micro": [
+    {"micro_id": 1, "start": "00:30", "end": "00:36", "topic": "Pedali contro cucchiaino", "vector_description": "scambio provette pedali bici Stasi cucchiaino colazione Chiara DNA", "summary": "Provetta dei pedali di Stasi scambiata con quella del cucchiaino di Chiara."},
+    {"micro_id": 2, "start": "01:21", "end": "01:32", "topic": "Contatti anomali Marino Garofano", "vector_description": "contatti anomali Marino Garofano 5 gennaio 2026 Carabinieri sequestro documentazione", "summary": "Contatti anomali tra Marino e Garofano il 5 gennaio 2026."}
+  ]
+}

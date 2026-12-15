@@ -96,7 +96,7 @@ func TestFinalJobRenderArtifactRefReclaimedObjectWithoutLocalCopyNamesRemedy(t *
 	sha := strings.Repeat("d", 64)
 	artifact := &contract.RenderArtifact{
 		ID: "fragment-gone", SHA256: sha, StorageKey: sha, SizeBytes: 4096,
-		LocalPath: filepath.Join(t.TempDir(), "missing.mp4"),
+		LocalPath:  filepath.Join(t.TempDir(), "missing.mp4"),
 		DurationUS: 2_000_000, FrameCount: 48, FPSNum: 24, FPSDen: 1,
 	}
 	_, err := finalJobRenderArtifactRef(context.Background(), artifact)

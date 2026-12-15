@@ -1,0 +1,364 @@
+{
+ "url": "https://www.youtube.com/watch?v=sSPFHOstS8c",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+  "subfolder_name": "20261215-clips-sSPFHOstS8c",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:31",
+   "name": "Gelosetta e non saluti nessuno",
+   "category": "interview",
+   "source_title": "Simona Ventura contro Barbara D'Urso: \"Irriconoscente. Non saluta nemmeno\" - La volta buona 25/11/26",
+   "source_channel": "Rai",
+   "summary": "Ventura accusa: sei gelosetta, sei scesa sui social, in trasmissione non saluti nessuno.",
+   "topics": [
+    "Gelosetta e non saluti nessuno",
+    "Simona",
+    "Ventura",
+    "Barbara",
+    "D'Urso",
+    "gelosetta",
+    "terreno",
+    "social",
+    "saluti",
+    "nessuno",
+    "affari",
+    "tuoi",
+    "Ballando",
+    "lite"
+   ],
+   "tags": [
+    "Simona",
+    "Ventura",
+    "Barbara",
+    "D'Urso",
+    "gelosetta",
+    "terreno",
+    "social",
+    "saluti",
+    "nessuno",
+    "affari",
+    "tuoi",
+    "Ballando",
+    "lite"
+   ],
+   "speakers": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli"
+   ],
+   "mentioned_people": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Giovanni Terzi"
+   ]
+  },
+  {
+   "start": "00:35",
+   "end": "01:10",
+   "name": "Ti abbiamo invitato a casa, te lo sei dimenticata",
+   "category": "interview",
+   "source_title": "Simona Ventura contro Barbara D'Urso: \"Irriconoscente. Non saluta nemmeno\" - La volta buona 25/11/26",
+   "source_channel": "Rai",
+   "summary": "Ventura ricorda che Barbara venne a casa loro, la invitarono e le consigliarono Ballando come concorrente.",
+   "topics": [
+    "Ti abbiamo invitato a casa, te lo sei dimenticata",
+    "Simona",
+    "Ventura",
+    "Barbara",
+    "D'Urso",
+    "casa",
+    "nostra",
+    "invitato",
+    "mangiamo",
+    "insieme",
+    "consigliato",
+    "Ballando",
+    "concorrente",
+    "dimenticata",
+    "irriconoscente"
+   ],
+   "tags": [
+    "Simona",
+    "Ventura",
+    "Barbara",
+    "D'Urso",
+    "casa",
+    "nostra",
+    "invitato",
+    "mangiamo",
+    "insieme",
+    "consigliato",
+    "Ballando",
+    "concorrente",
+    "dimenticata",
+    "irriconoscente"
+   ],
+   "speakers": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli"
+   ],
+   "mentioned_people": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Giovanni Terzi"
+   ]
+  },
+  {
+   "start": "01:37",
+   "end": "02:10",
+   "name": "Nemica amatissima grande professionista",
+   "category": "interview",
+   "source_title": "Simona Ventura contro Barbara D'Urso: \"Irriconoscente. Non saluta nemmeno\" - La volta buona 25/11/26",
+   "source_channel": "Rai",
+   "summary": "Ventura: anche prima del Puzzagate diceva che Barbara è una grande professionista, una nemica amatissima.",
+   "topics": [
+    "Nemica amatissima grande professionista",
+    "nemica",
+    "amatissima",
+    "Barbara",
+    "D'Urso",
+    "grande",
+    "professionista",
+    "televisione",
+    "Talk",
+    "Puzzagate",
+    "domande",
+    "lecite",
+    "provocazioni"
+   ],
+   "tags": [
+    "nemica",
+    "amatissima",
+    "Barbara",
+    "D'Urso",
+    "grande",
+    "professionista",
+    "televisione",
+    "Talk",
+    "Puzzagate",
+    "domande",
+    "lecite",
+    "provocazioni"
+   ],
+   "speakers": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli"
+   ],
+   "mentioned_people": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Giovanni Terzi"
+   ]
+  },
+  {
+   "start": "00:31",
+   "end": "00:35",
+   "name": "Qualcuno si è ossessionato da me",
+   "category": "hook",
+   "source_title": "Simona Ventura contro Barbara D'Urso: \"Irriconoscente. Non saluta nemmeno\" - La volta buona 25/11/26",
+   "source_channel": "Rai",
+   "summary": "Barbara D'Urso: credo che qui qualcuno sia ossessionato da me.",
+   "topics": [
+    "Qualcuno si è ossessionato da me",
+    "qualcuno",
+    "ossessionato",
+    "Barbara",
+    "D'Urso",
+    "Ballando",
+    "replica",
+    "Ventura"
+   ],
+   "tags": [
+    "qualcuno",
+    "ossessionato",
+    "Barbara",
+    "D'Urso",
+    "Ballando",
+    "replica",
+    "Ventura"
+   ],
+   "speakers": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli"
+   ],
+   "mentioned_people": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Giovanni Terzi"
+   ]
+  },
+  {
+   "start": "01:22",
+   "end": "01:32",
+   "name": "Io non rispondo più a questo",
+   "category": "hook",
+   "source_title": "Simona Ventura contro Barbara D'Urso: \"Irriconoscente. Non saluta nemmeno\" - La volta buona 25/11/26",
+   "source_channel": "Rai",
+   "summary": "Alla domanda sull'acredine per il no al teatro, Barbara risponde che non risponde più a questo tipo di cose.",
+   "topics": [
+    "Io non rispondo più a questo",
+    "rispondo",
+    "più",
+    "questo",
+    "tipo",
+    "cose",
+    "Barbara",
+    "D'Urso",
+    "acreddine",
+    "teatro",
+    "Ventura"
+   ],
+   "tags": [
+    "rispondo",
+    "più",
+    "questo",
+    "tipo",
+    "cose",
+    "Barbara",
+    "D'Urso",
+    "acreddine",
+    "teatro",
+    "Ventura"
+   ],
+   "speakers": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli"
+   ],
+   "mentioned_people": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Giovanni Terzi"
+   ]
+  },
+  {
+   "start": "02:28",
+   "end": "02:39",
+   "name": "Le shitstorm mi rendono più forte",
+   "category": "micro",
+   "source_title": "Simona Ventura contro Barbara D'Urso: \"Irriconoscente. Non saluta nemmeno\" - La volta buona 25/11/26",
+   "source_channel": "Rai",
+   "summary": "Barbara D'Urso: le shitstorm non fanno né caldo né freddo, anzi divertono e rendono più forte.",
+   "topics": [
+    "Le shitstorm mi rendono più forte",
+    "shitstorm",
+    "fanno",
+    "caldo",
+    "freddo",
+    "divertono",
+    "rendono",
+    "più",
+    "forte",
+    "Barbara",
+    "D'Urso",
+    "Ventura",
+    "senza",
+    "rancore"
+   ],
+   "tags": [
+    "shitstorm",
+    "fanno",
+    "caldo",
+    "freddo",
+    "divertono",
+    "rendono",
+    "più",
+    "forte",
+    "Barbara",
+    "D'Urso",
+    "Ventura",
+    "senza",
+    "rancore"
+   ],
+   "speakers": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli"
+   ],
+   "mentioned_people": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Giovanni Terzi"
+   ]
+  },
+  {
+   "start": "01:03",
+   "end": "01:16",
+   "name": "Fortunate altamente pagate alla Rai",
+   "category": "micro",
+   "source_title": "Simona Ventura contro Barbara D'Urso: \"Irriconoscente. Non saluta nemmeno\" - La volta buona 25/11/26",
+   "source_channel": "Rai",
+   "summary": "Simona Ventura: non salviamo vite, siamo fortunate a lavorare nel maggiore show del sabato sera.",
+   "topics": [
+    "Fortunate altamente pagate alla Rai",
+    "salviamo",
+    "vite",
+    "operiamo",
+    "cuore",
+    "aperto",
+    "fortunate",
+    "lavorare",
+    "maggiore",
+    "show",
+    "sabato",
+    "sera",
+    "Rai",
+    "altamente",
+    "pagate",
+    "Milly",
+    "Carlucci"
+   ],
+   "tags": [
+    "salviamo",
+    "vite",
+    "operiamo",
+    "cuore",
+    "aperto",
+    "fortunate",
+    "lavorare",
+    "maggiore",
+    "show",
+    "sabato",
+    "sera",
+    "Rai",
+    "altamente",
+    "pagate",
+    "Milly",
+    "Carlucci"
+   ],
+   "speakers": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli"
+   ],
+   "mentioned_people": [
+    "Simona Ventura",
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Giovanni Terzi"
+   ]
+  }
+ ]
+}

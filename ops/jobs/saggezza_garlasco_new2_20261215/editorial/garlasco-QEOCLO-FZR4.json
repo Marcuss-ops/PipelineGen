@@ -1,0 +1,70 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=QEOCLO-FZR4",
+ "title": "Pedali della bici di Stasi, Marino spiega la doppia analisi del DNA - Storie italiane 01/10/2026",
+ "channel": "Rai",
+ "celebrity": "Luciano Garofano",
+ "speakers": [
+  "Alberto Marino"
+ ],
+ "mentioned_people": [
+  "Marino",
+  "Stasi"
+ ],
+ "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+ "subfolder_name": "20261215-clips-QEOCLO-FZR4",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Marino spiega la doppia analisi",
+   "vector_description": "Marino spiega doppia analisi DNA pedali Stasi bici",
+   "summary": "Marino spiega la doppia analisi del DNA sui pedali della bici di Stasi."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:50",
+   "end": "01:05",
+   "topic": "Analisi del 19 e del 20 settembre",
+   "vector_description": "analisi 19 20 settembre pedali DNA Marino Portera",
+   "summary": "Si confrontano le analisi del 19 e del 20 settembre sui pedali."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "La doppia analisi sui pedali",
+   "vector_description": "doppia analisi pedali Marino DNA",
+   "summary": "Marino spiega la doppia analisi sui pedali della bici."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:50",
+   "end": "01:05",
+   "topic": "19 e 20 settembre a confronto",
+   "vector_description": "19 20 settembre analisi pedali confronto",
+   "summary": "Le analisi del 19 e del 20 settembre sui pedali a confronto."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Marino spiega la doppia analisi",
+   "vector_description": "Marino doppia analisi DNA pedali",
+   "summary": "Marino racconta la doppia analisi del DNA sui pedali."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:50",
+   "end": "01:02",
+   "topic": "Settembre 2007, i pedali",
+   "vector_description": "settembre 2007 pedali bici Stasi DNA",
+   "summary": "Le analisi di settembre 2007 riguardano i pedali della bici."
+  }
+ ]
+}

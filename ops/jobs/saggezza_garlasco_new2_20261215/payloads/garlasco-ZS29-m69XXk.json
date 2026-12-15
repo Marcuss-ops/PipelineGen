@@ -1,0 +1,268 @@
+{
+ "url": "https://www.youtube.com/watch?v=ZS29-m69XXk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-ZS29-m69XXk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:21",
+   "name": "Sempio: scelto tra me e gli avvocati",
+   "category": "interview",
+   "source_title": "Garlasco, le intercettazioni dei Sempio sul generale Garofano - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Sempio racconta lo scontro: Garofano gli avrebbe imposto di scegliere tra lui e gli avvocati.",
+   "topics": [
+    "Sempio: scelto tra me e gli avvocati",
+    "Sempio",
+    "scegli",
+    "avvocati",
+    "Garofano",
+    "divergenze",
+    "impronta"
+   ],
+   "tags": [
+    "Sempio",
+    "scegli",
+    "avvocati",
+    "Garofano",
+    "divergenze",
+    "impronta"
+   ],
+   "speakers": [
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Sempio",
+    "Garofano",
+    "Tizzoni",
+    "Capra"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "Messaggi con la parte civile non si fanno",
+   "category": "interview",
+   "source_title": "Garlasco, le intercettazioni dei Sempio sul generale Garofano - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Non si fa vedere che prendi accordi con la parte civile, il loro genetista Capra.",
+   "topics": [
+    "Messaggi con la parte civile non si fanno",
+    "messaggi",
+    "parte",
+    "civile",
+    "Tizzoni",
+    "Capra",
+    "genetista",
+    "accordo",
+    "Garofano"
+   ],
+   "tags": [
+    "messaggi",
+    "parte",
+    "civile",
+    "Tizzoni",
+    "Capra",
+    "genetista",
+    "accordo",
+    "Garofano"
+   ],
+   "speakers": [
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Sempio",
+    "Garofano",
+    "Tizzoni",
+    "Capra"
+   ]
+  },
+  {
+   "start": "02:21",
+   "end": "02:35",
+   "name": "Consulenza Garofano ha prosciugato la famiglia",
+   "category": "interview",
+   "source_title": "Garlasco, le intercettazioni dei Sempio sul generale Garofano - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "La famiglia Sempio, travolta dall'inchiesta, è stata prosciugata economicamente anche dalla consulenza Garofano.",
+   "topics": [
+    "Consulenza Garofano ha prosciugato la famiglia",
+    "consulenza",
+    "Garofano",
+    "famiglia",
+    "Sempio",
+    "vita",
+    "prosciugata",
+    "economia",
+    "costi"
+   ],
+   "tags": [
+    "consulenza",
+    "Garofano",
+    "famiglia",
+    "Sempio",
+    "vita",
+    "prosciugata",
+    "economia",
+    "costi"
+   ],
+   "speakers": [
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Sempio",
+    "Garofano",
+    "Tizzoni",
+    "Capra"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:21",
+   "name": "O me, o cambiate gli avvocati",
+   "category": "hook",
+   "source_title": "Garlasco, le intercettazioni dei Sempio sul generale Garofano - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "\"O seguite quello che dico io o cambiate gli avvocati\", avrebbe detto Garofano a Sempio.",
+   "topics": [
+    "O me, o cambiate gli avvocati",
+    "avvocati",
+    "Sempio",
+    "Garofano",
+    "scegli"
+   ],
+   "tags": [
+    "avvocati",
+    "Sempio",
+    "Garofano",
+    "scegli"
+   ],
+   "speakers": [
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Sempio",
+    "Garofano",
+    "Tizzoni",
+    "Capra"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "Non puoi scrivere al genetista di parte civile",
+   "category": "hook",
+   "source_title": "Garlasco, le intercettazioni dei Sempio sul generale Garofano - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Non è normale scrivere al genetista della parte civile per accordi, dice Sempio.",
+   "topics": [
+    "Non puoi scrivere al genetista di parte civile",
+    "genetista",
+    "parte",
+    "civile",
+    "Capra",
+    "accordi",
+    "Garofano",
+    "normale"
+   ],
+   "tags": [
+    "genetista",
+    "parte",
+    "civile",
+    "Capra",
+    "accordi",
+    "Garofano",
+    "normale"
+   ],
+   "speakers": [
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Sempio",
+    "Garofano",
+    "Tizzoni",
+    "Capra"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:18",
+   "name": "Sei scemo? La replica di Sempio",
+   "category": "micro",
+   "source_title": "Garlasco, le intercettazioni dei Sempio sul generale Garofano - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Io gli ho detto: sei scemo? Racconta Sempio della lite con Garofano.",
+   "topics": [
+    "Sei scemo? La replica di Sempio",
+    "sei",
+    "scemo",
+    "replica",
+    "Sempio",
+    "Garofano",
+    "avvocati"
+   ],
+   "tags": [
+    "sei",
+    "scemo",
+    "replica",
+    "Sempio",
+    "Garofano",
+    "avvocati"
+   ],
+   "speakers": [
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Sempio",
+    "Garofano",
+    "Tizzoni",
+    "Capra"
+   ]
+  },
+  {
+   "start": "03:09",
+   "end": "03:21",
+   "name": "Impronta 33 divide le parti",
+   "category": "micro",
+   "source_title": "Garlasco, le intercettazioni dei Sempio sul generale Garofano - Ore 14 del 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "La strategia sulla famosa impronta 33 divide le parti.",
+   "topics": [
+    "Impronta 33 divide le parti",
+    "impronta",
+    "procedura",
+    "difesa",
+    "Sempio",
+    "strategia"
+   ],
+   "tags": [
+    "impronta",
+    "procedura",
+    "difesa",
+    "Sempio",
+    "strategia"
+   ],
+   "speakers": [
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Sempio",
+    "Garofano",
+    "Tizzoni",
+    "Capra"
+   ]
+  }
+ ]
+}

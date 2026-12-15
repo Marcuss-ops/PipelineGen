@@ -1,0 +1,331 @@
+{
+ "url": "https://www.youtube.com/watch?v=HvxpjcnJ8DM",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-HvxpjcnJ8DM",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:40",
+   "end": "02:20",
+   "name": "Alieni sono tra noi, premessa del podcast",
+   "category": "interview",
+   "source_title": "Ep.129 Gli alieni sono tra noi con Mauro Biglino - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Il titolo pone la tesi: gli alieni sono tra noi, e la puntata la discute con Biglino.",
+   "topics": [
+    "Alieni sono tra noi, premessa del podcast",
+    "alieni",
+    "noi",
+    "podcast",
+    "titolo",
+    "discussione"
+   ],
+   "tags": [
+    "alieni",
+    "noi",
+    "podcast",
+    "titolo",
+    "discussione"
+   ],
+   "speakers": [
+    "Muschio Selvaggio",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "18:20",
+   "end": "18:59",
+   "name": "Patriarchi contemporanei fino al diluvio",
+   "category": "interview",
+   "source_title": "Ep.129 Gli alieni sono tra noi con Mauro Biglino - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "I patriarchi in Genesi non vanno sommati uno dopo l'altro: vivevano in contemporanea fino al diluvio.",
+   "topics": [
+    "Patriarchi contemporanei fino al diluvio",
+    "patriarchi",
+    "contemporanei",
+    "sommati",
+    "diluvio",
+    "Genesi",
+    "cronologia",
+    "vite"
+   ],
+   "tags": [
+    "patriarchi",
+    "contemporanei",
+    "sommati",
+    "diluvio",
+    "Genesi",
+    "cronologia",
+    "vite"
+   ],
+   "speakers": [
+    "Muschio Selvaggio",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "33:19",
+   "end": "33:56",
+   "name": "Migliaia di testimoni antichi dei cieli",
+   "category": "interview",
+   "source_title": "Ep.129 Gli alieni sono tra noi con Mauro Biglino - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Migliaia di testimoni antichi raccontano gli stessi eventi, dai testi religiosi all'epica.",
+   "topics": [
+    "Migliaia di testimoni antichi dei cieli",
+    "migliaia",
+    "testimoni",
+    "antichi",
+    "Bibbia",
+    "epica",
+    "prove",
+    "moventi"
+   ],
+   "tags": [
+    "migliaia",
+    "testimoni",
+    "antichi",
+    "Bibbia",
+    "epica",
+    "prove",
+    "moventi"
+   ],
+   "speakers": [
+    "Muschio Selvaggio",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "50:00",
+   "end": "50:40",
+   "name": "Residui di metalli fusi sconosciuti",
+   "category": "interview",
+   "source_title": "Ep.129 Gli alieni sono tra noi con Mauro Biglino - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Loeb trovò residui di metalli fusi e leghe sconosciute dopo l'impatto del 2014 in Pacifico.",
+   "topics": [
+    "Residui di metalli fusi sconosciuti",
+    "metalli",
+    "fusi",
+    "leghe",
+    "sconosciute",
+    "palla",
+    "infuocata",
+    "oceano",
+    "Pacifico",
+    "Loeb"
+   ],
+   "tags": [
+    "metalli",
+    "fusi",
+    "leghe",
+    "sconosciute",
+    "palla",
+    "infuocata",
+    "oceano",
+    "Pacifico",
+    "Loeb"
+   ],
+   "speakers": [
+    "Muschio Selvaggio",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "18:59",
+   "end": "19:37",
+   "name": "Di alieni non parla solo Biglino",
+   "category": "interview",
+   "source_title": "Ep.129 Gli alieni sono tra noi con Mauro Biglino - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Di alieni non parla solo Biglino: ne parla anche Avi Loeb, decano a Harvard.",
+   "topics": [
+    "Di alieni non parla solo Biglino",
+    "alieni",
+    "solo",
+    "Biglino",
+    "Avi",
+    "Loeb",
+    "Harvard",
+    "influenti",
+    "scienza"
+   ],
+   "tags": [
+    "alieni",
+    "solo",
+    "Biglino",
+    "Avi",
+    "Loeb",
+    "Harvard",
+    "influenti",
+    "scienza"
+   ],
+   "speakers": [
+    "Muschio Selvaggio",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "18:20",
+   "end": "18:34",
+   "name": "Vivevano in contemporanea",
+   "category": "hook",
+   "source_title": "Ep.129 Gli alieni sono tra noi con Mauro Biglino - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "I patriarchi non si sommano in sequenza: vivevano quasi tutti insieme fino al diluvio.",
+   "topics": [
+    "Vivevano in contemporanea",
+    "patriarchi",
+    "contemporanea",
+    "diluvio",
+    "Genesi"
+   ],
+   "tags": [
+    "patriarchi",
+    "contemporanea",
+    "diluvio",
+    "Genesi"
+   ],
+   "speakers": [
+    "Muschio Selvaggio",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "50:00",
+   "end": "50:15",
+   "name": "Leghe che noi non conosciamo",
+   "category": "hook",
+   "source_title": "Ep.129 Gli alieni sono tra noi con Mauro Biglino - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Sono leghe che noi non conosciamo sulla Terra, trovate pochi mesi fa.",
+   "topics": [
+    "Leghe che noi non conosciamo",
+    "leghe",
+    "conosciamo",
+    "Terra",
+    "metalli",
+    "fusi",
+    "Pacifico"
+   ],
+   "tags": [
+    "leghe",
+    "conosciamo",
+    "Terra",
+    "metalli",
+    "fusi",
+    "Pacifico"
+   ],
+   "speakers": [
+    "Muschio Selvaggio",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "18:59",
+   "end": "19:14",
+   "name": "Un decano di Harvard ne parla",
+   "category": "micro",
+   "source_title": "Ep.129 Gli alieni sono tra noi con Mauro Biglino - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Ne parla anche Avi Loeb, decano di Harvard tra i più influenti al mondo in scienza.",
+   "topics": [
+    "Un decano di Harvard ne parla",
+    "Avi",
+    "Loeb",
+    "Harvard",
+    "decano",
+    "alieni",
+    "influenti"
+   ],
+   "tags": [
+    "Avi",
+    "Loeb",
+    "Harvard",
+    "decano",
+    "alieni",
+    "influenti"
+   ],
+   "speakers": [
+    "Muschio Selvaggio",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "33:19",
+   "end": "33:34",
+   "name": "Migliaia di testimoni antichi",
+   "category": "micro",
+   "source_title": "Ep.129 Gli alieni sono tra noi con Mauro Biglino - Muschio Selvaggio Podcast",
+   "source_channel": "MuschioSelvaggio",
+   "summary": "Abbiamo migliaia di testimoni antichi, non un solo libro.",
+   "topics": [
+    "Migliaia di testimoni antichi",
+    "testimoni",
+    "antichi",
+    "migliaia",
+    "Bibbia",
+    "epica"
+   ],
+   "tags": [
+    "testimoni",
+    "antichi",
+    "migliaia",
+    "Bibbia",
+    "epica"
+   ],
+   "speakers": [
+    "Muschio Selvaggio",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  }
+ ]
+}

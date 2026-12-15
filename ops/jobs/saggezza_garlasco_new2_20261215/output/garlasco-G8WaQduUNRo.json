@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=G8WaQduUNRo",
+ "title": "Garlasco: chiesta la revisione della condanna per Alberto Stasi - Storie italiane 01/12/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:21",
+   "topic": "Richiesta di revisione a Brescia",
+   "vector_description": "revisione Brescia condanna Stasi elementi nuovi valutazione indizi",
+   "summary": "Presentata richiesta di revisione a Brescia: elementi nuovi o non valutati impongono un approfondimento."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Atti trasmessi dalla Procura di Pavia",
+   "vector_description": "atti Procura Pavia difesa Poggi difesa Stasi memorie Brescia",
+   "summary": "Acquisite memorie dalle difese e gli atti di indagine trasmessi dalla Procura di Pavia."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:10",
+   "end": "02:22",
+   "topic": "Rispetto per l'autorità giudiziaria",
+   "vector_description": "rispetto autorità Brescia stampa divulgazione richiesta",
+   "summary": "La richiesta non è resa nota alla stampa per rispetto dell'autorità giudiziaria di Brescia."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:06",
+   "end": "00:21",
+   "topic": "Si impone un'assoluzione, forse con dubbio",
+   "vector_description": "assoluzione dubbio elementi nuovi condanna Stasi Brescia",
+   "summary": "Se confermati, gli elementi nuovi imporrebbero un'assoluzione, anche con motivazione di dubbio."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:10",
+   "end": "02:22",
+   "topic": "Non si deve sapere dai giornali",
+   "vector_description": "giornali Brescia valutare divulgare rispetto richiesta",
+   "summary": "Non sarebbe serio che Brescia apprenda la richiesta dai giornali, spiega la Procura."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:06",
+   "end": "00:17",
+   "topic": "Assoluzione anche con dubbio",
+   "vector_description": "assoluzione motivazione dubbio Stasi revisione",
+   "summary": "Si imporrebbe un'assoluzione, eventualmente anche con motivazione di dubbio."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:10",
+   "end": "01:22",
+   "topic": "Atti anche di riapertura indagini",
+   "vector_description": "atti riapertura indagini Pavia memorie difese",
+   "summary": "Valutati gli atti di indagine, anche quelli relativi alla riapertura."
+  }
+ ]
+}

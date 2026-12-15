@@ -31,6 +31,7 @@ func SemanticErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		return nil
 	}
 	var out []string
+	out = append(out, scriptOverlapAuthorizationErrors(env)...)
 	for i := range env.Items {
 		out = append(out, itemErrors(&env.Items[i], i)...)
 	}
@@ -66,6 +67,7 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		return nil
 	}
 	var out []string
+	out = append(out, scriptOverlapAuthorizationErrors(env)...)
 	for i := range env.Items {
 		item := &env.Items[i]
 		out = append(out, itemErrors(item, i)...)
@@ -482,4 +484,18 @@ func mediaModeImageWarnings(ref string, item *scriptpkg.GenerationItemV2) []stri
 		return nil
 	}
 	return []string{fmt.Sprintf("%s: IMAGES_ENTITY_ONLY_IN_MEDIA_MODE: media_mode=%s does not acquire generic scene images; only entity images from media_plan.extraction.entity_images can appear. Disable overlay_categories.images or remove the image budget if that is not intended", ref, strings.TrimSpace(string(item.MediaMode)))}
+}
+
+// scriptOverlapAuthorizationErrors enforces the audit proof for an explicit
+// duplicate-overlap override. Decode/Validate already rejects an unproven
+// override; this defensive check keeps payloadcheck and preflight on the same
+// verdict for manually constructed envelopes.
+func scriptOverlapAuthorizationErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
+	if env == nil {
+		return nil
+	}
+	if err := scriptpkg.ValidateScriptOverlapAuthorization(env.AllowScriptOverlap, env.ScriptOverlapAuthorization); err != nil {
+		return []string{err.Error()}
+	}
+	return nil
 }

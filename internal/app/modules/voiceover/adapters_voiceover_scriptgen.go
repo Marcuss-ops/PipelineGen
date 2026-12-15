@@ -351,6 +351,10 @@ func (g *ScriptVoiceoverGenerator) Generate(
 		SynthesisFingerprint: result.SynthesisFingerprint,
 		SynthesisRunID:       input.RunID,
 		ArtifactSHA256:       artifactSHA256,
+		Provider:             "edge-tts",
+		Voice:                voice,
+		Pitch:                ttsPitch,
+		Rate:                 cmd.TTSRate,
 		// CacheHit means the per-item pipeline short-circuited on the
 		// cross-run SQLite fingerprint cache — no TTS ran for this item.
 		Cached: result.CacheHit,

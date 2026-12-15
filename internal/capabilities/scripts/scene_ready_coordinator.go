@@ -422,7 +422,7 @@ func (c *sceneReadyCoordinator) dispatchSceneLocalizedRender(scene contract.Scen
 	go func() {
 		defer c.renderWg.Done()
 		if err := c.runner.enqueueLocalizedRender(c.ctx, LocalizedRenderInput{
-			RunID: c.runID, FinalJob: c.req.FinalJob, ParentJobID: c.exec.JobID, JobID: c.exec.JobID,
+			RunID: c.runID, InvalidateCache: c.req.Invalidates("render"), FinalJob: c.req.FinalJob, ParentJobID: c.exec.JobID, JobID: c.exec.JobID,
 			SceneID: sceneID, SceneIndex: sceneIndex, Language: lang, Text: renderText,
 			Voiceover: audioRef, SourceLanguage: c.req.SourceLanguage, SourceText: renderSourceText,
 			ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256, ClipDurationMS: clipDurationMS,

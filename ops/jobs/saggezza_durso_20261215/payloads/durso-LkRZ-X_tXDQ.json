@@ -1,0 +1,345 @@
+{
+ "url": "https://www.youtube.com/watch?v=LkRZ-X_tXDQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+  "subfolder_name": "20261215-clips-LkRZ-X_tXDQ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "06:13",
+   "end": "06:51",
+   "name": "Contatto col pubblico da 50 anni",
+   "category": "interview",
+   "source_title": "Barbara D'Urso: \"Ho deciso di partecipare a Ballando per il mio pubblico\" - Domenica In 30/11/2025",
+   "source_channel": "Rai",
+   "summary": "Barbara: vivo in diretto contatto col pubblico da 50 anni, da quando ne ho 18 ad adesso 68; mi mancava.",
+   "topics": [
+    "Contatto col pubblico da 50 anni",
+    "contatto",
+    "pubblico",
+    "anni",
+    "vivo",
+    "diretto",
+    "casa",
+    "mancava",
+    "Ballando",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "contatto",
+    "pubblico",
+    "anni",
+    "vivo",
+    "diretto",
+    "casa",
+    "mancava",
+    "Ballando",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "conduttori Domenica In"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "06:51",
+   "end": "07:18",
+   "name": "Ballando è il posto giusto",
+   "category": "interview",
+   "source_title": "Barbara D'Urso: \"Ho deciso di partecipare a Ballando per il mio pubblico\" - Domenica In 30/11/2025",
+   "source_channel": "Rai",
+   "summary": "Per due anni non ha potuto ricollegarsi col pubblico: Ballando è il posto giusto, messaggi positivi a tutti.",
+   "topics": [
+    "Ballando è il posto giusto",
+    "impedito",
+    "ricollegarmi",
+    "due",
+    "anni",
+    "trasmissione",
+    "bella",
+    "importante",
+    "messaggi",
+    "positivi",
+    "giovani",
+    "danza",
+    "posto",
+    "giusto",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "impedito",
+    "ricollegarmi",
+    "due",
+    "anni",
+    "trasmissione",
+    "bella",
+    "importante",
+    "messaggi",
+    "positivi",
+    "giovani",
+    "danza",
+    "posto",
+    "giusto",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "conduttori Domenica In"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "07:20",
+   "end": "07:58",
+   "name": "Con me la Lucarelli non funziona",
+   "category": "interview",
+   "source_title": "Barbara D'Urso: \"Ho deciso di partecipare a Ballando per il mio pubblico\" - Domenica In 30/11/2025",
+   "source_channel": "Rai",
+   "summary": "Barbara: non mi fare come la Lucarelli, con me non funziona; mai pensato di non accettare, felice del percorso.",
+   "topics": [
+    "Con me la Lucarelli non funziona",
+    "Lucarelli",
+    "funziona",
+    "proprio",
+    "mai",
+    "momenti",
+    "detto",
+    "meglio",
+    "accettare",
+    "felice",
+    "percorso",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "Lucarelli",
+    "funziona",
+    "proprio",
+    "mai",
+    "momenti",
+    "detto",
+    "meglio",
+    "accettare",
+    "felice",
+    "percorso",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "conduttori Domenica In"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "07:20",
+   "end": "07:32",
+   "name": "Come la Lucarelli con me non funziona",
+   "category": "hook",
+   "source_title": "Barbara D'Urso: \"Ho deciso di partecipare a Ballando per il mio pubblico\" - Domenica In 30/11/2025",
+   "source_channel": "Rai",
+   "summary": "Non mi fa come la Lucarelli: con me non funziona proprio.",
+   "topics": [
+    "Come la Lucarelli con me non funziona",
+    "Lucarelli",
+    "funziona",
+    "proprio",
+    "Barbara",
+    "D'Urso",
+    "Ballando",
+    "risate"
+   ],
+   "tags": [
+    "Lucarelli",
+    "funziona",
+    "proprio",
+    "Barbara",
+    "D'Urso",
+    "Ballando",
+    "risate"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "conduttori Domenica In"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "06:38",
+   "end": "06:51",
+   "name": "Mi è stato impedito di ricollegarmi",
+   "category": "hook",
+   "source_title": "Barbara D'Urso: \"Ho deciso di partecipare a Ballando per il mio pubblico\" - Domenica In 30/11/2025",
+   "source_channel": "Rai",
+   "summary": "Mi è stato impedito di ricollegarmi con loro in questi due anni: Ballando è il posto giusto.",
+   "topics": [
+    "Mi è stato impedito di ricollegarmi",
+    "impedito",
+    "ricollegarmi",
+    "due",
+    "anni",
+    "Ballando",
+    "posto",
+    "giusto",
+    "perché",
+    "pubblico",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "impedito",
+    "ricollegarmi",
+    "due",
+    "anni",
+    "Ballando",
+    "posto",
+    "giusto",
+    "perché",
+    "pubblico",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "conduttori Domenica In"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "05:37",
+   "end": "05:49",
+   "name": "Vita piena, perché Ballando",
+   "category": "micro",
+   "source_title": "Barbara D'Urso: \"Ho deciso di partecipare a Ballando per il mio pubblico\" - Domenica In 30/11/2025",
+   "source_channel": "Rai",
+   "summary": "Domanda: hai avuto una bella vita piena, sei diventata nonna: cosa ti ha convinto ad accettare Ballando?",
+   "topics": [
+    "Vita piena, perché Ballando",
+    "vita",
+    "piena",
+    "nata",
+    "Londra",
+    "diventata",
+    "nonna",
+    "cosa",
+    "convinto",
+    "accettare",
+    "Ballando",
+    "Barbara",
+    "D'Urso",
+    "intervista"
+   ],
+   "tags": [
+    "vita",
+    "piena",
+    "nata",
+    "Londra",
+    "diventata",
+    "nonna",
+    "cosa",
+    "convinto",
+    "accettare",
+    "Ballando",
+    "Barbara",
+    "D'Urso",
+    "intervista"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "conduttori Domenica In"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "07:45",
+   "end": "07:58",
+   "name": "Mai detto era meglio non accettare",
+   "category": "micro",
+   "source_title": "Barbara D'Urso: \"Ho deciso di partecipare a Ballando per il mio pubblico\" - Domenica In 30/11/2025",
+   "source_channel": "Rai",
+   "summary": "Mai detto che era meglio non accettare: sono felice di essere là, nonostante cose abbastanza bislacche.",
+   "topics": [
+    "Mai detto era meglio non accettare",
+    "mai",
+    "stati",
+    "momenti",
+    "detto",
+    "assolutamente",
+    "felice",
+    "cose",
+    "bislacche",
+    "Barbara",
+    "D'Urso",
+    "Ballando"
+   ],
+   "tags": [
+    "mai",
+    "stati",
+    "momenti",
+    "detto",
+    "assolutamente",
+    "felice",
+    "cose",
+    "bislacche",
+    "Barbara",
+    "D'Urso",
+    "Ballando"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "conduttori Domenica In"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Milly Carlucci",
+    "Selvaggia Lucarelli"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "group": "biglino",
+ "video_url": "https://www.youtube.com/watch?v=lj6AtKVjhpk",
+ "title": "La conoscenza nascosta | Will John intervista Mauro Biglino",
+ "channel": "Mauro Biglino Official Channel",
+ "celebrity": "Mauro Biglino",
+ "speakers": [
+  "Will John",
+  "Mauro Biglino"
+ ],
+ "mentioned_people": [
+  "Yahweh",
+  "Edizioni San Paolo"
+ ],
+ "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+ "subfolder_name": "20261215-clips-lj6AtKVjhpk",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:40",
+   "end": "02:20",
+   "topic": "Incongruenze inviate a Edizioni San Paolo",
+   "vector_description": "incongruenze Edizioni San Paolo Vaticano casa editrice cattolica ragione",
+   "summary": "Biglino mandò incongruenze bibliche a Edizioni San Paolo, che gli rispose che aveva assolutamente ragione."
+  },
+  {
+   "clip_id": 2,
+   "start": "08:20",
+   "end": "09:00",
+   "topic": "Elohim plurale, Yahweh uno di loro per Israele",
+   "vector_description": "Elohim plurale Yahweh Israele affidato popolo Bibbia Dio",
+   "summary": "Elohim indica molti individui; Yahweh è uno di loro, cui fu affidato il popolo di Israele."
+  },
+  {
+   "clip_id": 3,
+   "start": "16:40",
+   "end": "17:20",
+   "topic": "Gesù maestro, opera messianica politica",
+   "vector_description": "Gesù Rabbi maestro opera messianica liberare Israele dominio straniero condanna politica",
+   "summary": "Per Biglino Gesù ebbe opera messianica di liberazione di Israele e fu condannato per motivi politici."
+  },
+  {
+   "clip_id": 4,
+   "start": "30:00",
+   "end": "30:40",
+   "topic": "Conoscenza nascosta e letture letterali",
+   "vector_description": "conoscenza nascosta lettura letterale Bibbia testi incongruenze",
+   "summary": "La conoscenza nascosta emerge leggendo letteralmente i testi e segnalando le incongruenze."
+  },
+  {
+   "clip_id": 5,
+   "start": "02:20",
+   "end": "03:00",
+   "topic": "Altre incongruenze da trovare e inviare",
+   "vector_description": "inviato incongruenze trovare altre cose risposta editrice",
+   "summary": "Dopo la prima risposta, gli fu chiesto di trovare e inviare altre incongruenze."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "08:20",
+   "end": "08:35",
+   "topic": "Elohim non significa Dio",
+   "vector_description": "Elohim non significa Dio plurale individui Yahweh",
+   "summary": "Elohim non significa Dio: è plurale e indica una molteplicità di individui."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:40",
+   "end": "01:55",
+   "topic": "Avevo assolutamente ragione, disse l'editrice",
+   "vector_description": "Edizioni San Paolo assolutamente ragione incongruenze Vaticano",
+   "summary": "La più importante casa editrice cattolica gli rispose che aveva assolutamente ragione."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "08:20",
+   "end": "08:35",
+   "topic": "Yahweh, uno degli Elohim",
+   "vector_description": "Yahweh uno Elohim affidato Israele",
+   "summary": "Yahweh è uno degli Elohim, quello cui fu affidato Israele."
+  },
+  {
+   "micro_id": 2,
+   "start": "16:40",
+   "end": "16:55",
+   "topic": "Condannato per motivi politici",
+   "vector_description": "Gesù condannato politico opera messianica Israele",
+   "summary": "Gesù è stato condannato, in sostanza, per motivi politici."
+  }
+ ]
+}

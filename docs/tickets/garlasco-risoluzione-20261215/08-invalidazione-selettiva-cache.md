@@ -36,3 +36,13 @@ Per evitare vecchi audio con pitch differente è stato usato `force_refresh: tru
 ## Prova di chiusura
 
 Un retry con pitch cambiato rigenera solo TTS e audio master; i render delle clip restano riusati e il job lo dimostra nelle metriche. Un `force_refresh` resta possibile ma è esplicito e registrato. Nessun uso di `force_refresh` per riparare la voce.
+
+## Esito implementazione (15 dicembre 2026)
+
+- Aggiunto `invalidation_scope` all'envelope (`GenerationEnvelopeV2`), validato con scope ammessi `tts`, `render`, `audio_master`, `final_assembly`, `assets`; propagato a `GenerateRequest` con `Invalidates(scope)`.
+- `tts` bypassa la cache TTS: `ForceSynthesis` e la guardia checkpoint voiceover lo trattano come invalidazione mirata, senza toccare source/script/asset cache e senza impostare `force_refresh`.
+- Test: `kernel/script/invalidation_scope_test.go`, `runner_checkpoint_voiceover_test.go`, `builder_force_refresh_test.go` (verdi).
+- Cablati tutti gli scope: `assets` imposta solo `MediaPlan.ForceRefreshAssets`; `audio_master` bypassa checkpoint e cache del master (`runner_phase_audio.go`); `render` propaga `InvalidateCache` a `LocalizedRenderInput`/`LocalizedClipPlan.BypassRenderReuse` e bypassa staged result, checkpoint e cache di riuso (`artifact_checkpoint_resume.go`, `localization/renderer.go`); `final_assembly` archivia il receipt precedente, forza un nuovo tentativo e bypassa il riuso (`final_job_source.go`).
+- Log `scriptgeneration: invalidation policy` con `force_refresh` e `invalidation_scope`; documentazione in `docs/operations/script-generate-payload-schema.md` con esempio cambio pitch.
+- Test aggiunti: `runner_localized_render_skip_drive_test.go` (bypass staged), `localization/renderer_test.go` (bypass reuse), `builder_force_refresh_test.go` (assets mirato). Verificati con `go test ./internal/capabilities/scripts ./internal/capabilities/localization ./internal/capabilities/script ./cmd/velox/... -count=1`.
+- Residuo: contare su un job reale i TTS/render generati vs riusati (canary ticket 09).

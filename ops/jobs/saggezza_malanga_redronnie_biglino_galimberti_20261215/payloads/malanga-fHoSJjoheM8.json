@@ -1,0 +1,237 @@
+{
+ "url": "https://www.youtube.com/watch?v=fHoSJjoheM8",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261215-clips-fHoSJjoheM8",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:44",
+   "name": "Informazione matrice e vita quotidiana",
+   "category": "interview",
+   "source_title": "Malanga, Le Iene e la Matrice Nascosta",
+   "source_channel": "Arte Mysticka",
+   "summary": "Malanga parla dell'informazione matrice e di come via inconscio influenza la vita quotidiana di ogni essere umano.",
+   "topics": [
+    "Informazione matrice e vita quotidiana",
+    "informazione",
+    "matrice",
+    "inconscio",
+    "vita",
+    "fenomenica",
+    "docente"
+   ],
+   "tags": [
+    "informazione",
+    "matrice",
+    "inconscio",
+    "vita",
+    "fenomenica",
+    "docente"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Malanga"
+   ]
+  },
+  {
+   "start": "02:09",
+   "end": "02:48",
+   "name": "Parte spirituale lasciata dormire",
+   "category": "interview",
+   "source_title": "Malanga, Le Iene e la Matrice Nascosta",
+   "source_channel": "Arte Mysticka",
+   "summary": "La parte spirituale e animica è lasciata dormire nel dimenticatoio, mentre prevalgono gli aspetti materiali.",
+   "topics": [
+    "Parte spirituale lasciata dormire",
+    "parte",
+    "spirituale",
+    "animica",
+    "dormiente",
+    "dimenticata",
+    "materiali"
+   ],
+   "tags": [
+    "parte",
+    "spirituale",
+    "animica",
+    "dormiente",
+    "dimenticata",
+    "materiali"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Malanga"
+   ]
+  },
+  {
+   "start": "04:10",
+   "end": "04:50",
+   "name": "Civiltà senza arte e simbologia",
+   "category": "interview",
+   "source_title": "Malanga, Le Iene e la Matrice Nascosta",
+   "source_channel": "Arte Mysticka",
+   "summary": "Non esiste civiltà che si dica tale se non produce arte e simbologia delle cause genitive della vita.",
+   "topics": [
+    "Civiltà senza arte e simbologia",
+    "civiltà",
+    "arte",
+    "simbologia",
+    "cause",
+    "effetti",
+    "inconscio"
+   ],
+   "tags": [
+    "civiltà",
+    "arte",
+    "simbologia",
+    "cause",
+    "effetti",
+    "inconscio"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Malanga"
+   ]
+  },
+  {
+   "start": "02:09",
+   "end": "02:22",
+   "name": "La spirituale resta dormiente",
+   "category": "hook",
+   "source_title": "Malanga, Le Iene e la Matrice Nascosta",
+   "source_channel": "Arte Mysticka",
+   "summary": "La grande parte spirituale la lasciamo dormire lì, nel dimenticatoio.",
+   "topics": [
+    "La spirituale resta dormiente",
+    "spirituale",
+    "dormiente",
+    "dimenticatoio",
+    "prevalgono",
+    "materiali"
+   ],
+   "tags": [
+    "spirituale",
+    "dormiente",
+    "dimenticatoio",
+    "prevalgono",
+    "materiali"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Malanga"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:19",
+   "name": "L'informazione che causa effetti",
+   "category": "hook",
+   "source_title": "Malanga, Le Iene e la Matrice Nascosta",
+   "source_channel": "Arte Mysticka",
+   "summary": "L'informazione matrice che causa con cause genera effetti nella vita quotidiana.",
+   "topics": [
+    "L'informazione che causa effetti",
+    "informazione",
+    "matrice",
+    "cause",
+    "effetti",
+    "vita",
+    "quotidiana"
+   ],
+   "tags": [
+    "informazione",
+    "matrice",
+    "cause",
+    "effetti",
+    "vita",
+    "quotidiana"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Malanga"
+   ]
+  },
+  {
+   "start": "02:09",
+   "end": "02:22",
+   "name": "Prevalgono gli aspetti materiali",
+   "category": "micro",
+   "source_title": "Malanga, Le Iene e la Matrice Nascosta",
+   "source_channel": "Arte Mysticka",
+   "summary": "Facciamo prevalere gli aspetti materiali e contingenti.",
+   "topics": [
+    "Prevalgono gli aspetti materiali",
+    "aspetti",
+    "materiali",
+    "contingenti",
+    "desideri",
+    "quotidiani"
+   ],
+   "tags": [
+    "aspetti",
+    "materiali",
+    "contingenti",
+    "desideri",
+    "quotidiani"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Malanga"
+   ]
+  },
+  {
+   "start": "04:10",
+   "end": "04:22",
+   "name": "Senza arte non c'è civiltà",
+   "category": "micro",
+   "source_title": "Malanga, Le Iene e la Matrice Nascosta",
+   "source_channel": "Arte Mysticka",
+   "summary": "Non esiste civiltà se non produce arte e simbologia.",
+   "topics": [
+    "Senza arte non c'è civiltà",
+    "civiltà",
+    "arte",
+    "simbologia",
+    "cause",
+    "genitive"
+   ],
+   "tags": [
+    "civiltà",
+    "arte",
+    "simbologia",
+    "cause",
+    "genitive"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Malanga"
+   ]
+  }
+ ]
+}

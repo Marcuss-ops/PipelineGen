@@ -234,13 +234,19 @@ type ScriptRecord struct {
 	NarrativeText  string
 	FullDocument   string
 	MetadataJSON   string
-	TimelineJSON   string
-	EntitiesJSON   string
-	ParentScriptID int64
-	Duration       int
-	Version        int
-	CreatedAt      time.Time
-	UpdatedAt      time.Time
+	// EpisodeID is the explicit editorial identity (project + generation item
+	// id) shared by retries of the same episode and distinct across episodes.
+	EpisodeID string
+	// EpisodeRevision is the editorial revision of the approved text. Retries
+	// keep it stable; a rewrite bumps it and is compared as new content.
+	EpisodeRevision string
+	TimelineJSON    string
+	EntitiesJSON    string
+	ParentScriptID  int64
+	Duration        int
+	Version         int
+	CreatedAt       time.Time
+	UpdatedAt       time.Time
 
 	// IdempotencyKey is the 16-hex-char SHA-256 prefix computed by
 	// PersistenceProcessor from the reconciliation tuple

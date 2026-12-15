@@ -1,0 +1,209 @@
+{
+ "url": "https://www.youtube.com/watch?v=Ii64QuchZ58",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+  "subfolder_name": "20261215-clips-Ii64QuchZ58",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:10",
+   "end": "01:24",
+   "name": "Toccare con la plastica fredda",
+   "category": "interview",
+   "source_title": "Barriera - Galimberti - Le Parole della Settimana",
+   "source_channel": "Rai",
+   "summary": "La plastica fredda: toccare è fredda, toccarsi con la plastica non è il calore del corpo.",
+   "topics": [
+    "Toccare con la plastica fredda",
+    "plastica",
+    "fredda",
+    "calore",
+    "corpo",
+    "affettività",
+    "relazione",
+    "minimo"
+   ],
+   "tags": [
+    "plastica",
+    "fredda",
+    "calore",
+    "corpo",
+    "affettività",
+    "relazione",
+    "minimo"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:24",
+   "name": "Il bacio sulla mano fa partire il corpo",
+   "category": "interview",
+   "source_title": "Barriera - Galimberti - Le Parole della Settimana",
+   "source_channel": "Rai",
+   "summary": "Quando il giovane le ha baciato la mano, la ballerina è partita: il corpo parla.",
+   "topics": [
+    "Il bacio sulla mano fa partire il corpo",
+    "bacio",
+    "mano",
+    "corpo",
+    "parla",
+    "ballerina",
+    "cigno",
+    "canto"
+   ],
+   "tags": [
+    "bacio",
+    "mano",
+    "corpo",
+    "parla",
+    "ballerina",
+    "cigno",
+    "canto"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:24",
+   "name": "La plastica è fredda",
+   "category": "hook",
+   "source_title": "Barriera - Galimberti - Le Parole della Settimana",
+   "source_channel": "Rai",
+   "summary": "Toccare con la plastica non è il calore del corpo.",
+   "topics": [
+    "La plastica è fredda",
+    "plastica",
+    "fredda",
+    "corpo",
+    "calore"
+   ],
+   "tags": [
+    "plastica",
+    "fredda",
+    "corpo",
+    "calore"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:24",
+   "name": "Il corpo parla",
+   "category": "hook",
+   "source_title": "Barriera - Galimberti - Le Parole della Settimana",
+   "source_channel": "Rai",
+   "summary": "Il corpo parla: al bacio sulla mano, lei è partita.",
+   "topics": [
+    "Il corpo parla",
+    "corpo",
+    "parla",
+    "bacio",
+    "mano",
+    "canto",
+    "cigno"
+   ],
+   "tags": [
+    "corpo",
+    "parla",
+    "bacio",
+    "mano",
+    "canto",
+    "cigno"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:23",
+   "name": "Meglio qualcosa che niente",
+   "category": "micro",
+   "source_title": "Barriera - Galimberti - Le Parole della Settimana",
+   "source_channel": "Rai",
+   "summary": "La plastica è fredda, ma meglio qualcosa che niente.",
+   "topics": [
+    "Meglio qualcosa che niente",
+    "meglio",
+    "qualcosa",
+    "niente",
+    "plastica",
+    "affettività"
+   ],
+   "tags": [
+    "meglio",
+    "qualcosa",
+    "niente",
+    "plastica",
+    "affettività"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:09",
+   "end": "03:21",
+   "name": "Diventato più difficile toccarci",
+   "category": "micro",
+   "source_title": "Barriera - Galimberti - Le Parole della Settimana",
+   "source_channel": "Rai",
+   "summary": "È diventato più difficile vedersi e toccarsi: barriera invisibile sui sentimenti.",
+   "topics": [
+    "Diventato più difficile toccarci",
+    "difficile",
+    "toccarci",
+    "vedersi",
+    "lockdown",
+    "sentimenti",
+    "barriera"
+   ],
+   "tags": [
+    "difficile",
+    "toccarci",
+    "vedersi",
+    "lockdown",
+    "sentimenti",
+    "barriera"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  }
+ ]
+}

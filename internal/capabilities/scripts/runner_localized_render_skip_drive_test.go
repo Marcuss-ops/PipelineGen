@@ -3,6 +3,8 @@ package scriptgeneration
 import (
 	"context"
 	"testing"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 )
 
 // TestLocalizedRenderSkipsDriveForFinalJobObjectStore pins the only condition
@@ -63,5 +65,23 @@ func TestPrepareLocalizedRenderInputMarksAFinalJobObjectStoreRender(t *testing.T
 				t.Fatal("a final-job render on the object store must skip Drive publication")
 			}
 		})
+	}
+}
+
+// TestPrepareLocalizedRenderInputBypassesStagedResultOnRenderInvalidation pins
+// the checkpoint half of the targeted render invalidation: a staged envelope
+// result is discarded instead of restored, so the render executes fresh.
+func TestPrepareLocalizedRenderInputBypassesStagedResultOnRenderInvalidation(t *testing.T) {
+	r := &Runner{}
+	staged := &contract.LocalizedRenderResult{AssetID: "staged-asset"}
+	in, err := r.prepareLocalizedRenderInput(context.Background(), LocalizedRenderInput{
+		RunID: "run-1", SceneID: "scene-1", ClipID: "clip-1", Language: "it",
+		ResumeFrom: staged, InvalidateCache: true,
+	}, false)
+	if err != nil {
+		t.Fatalf("prepareLocalizedRenderInput: %v", err)
+	}
+	if in.ResumeFrom != nil {
+		t.Fatalf("render invalidation kept the staged result: %+v", in.ResumeFrom)
 	}
 }

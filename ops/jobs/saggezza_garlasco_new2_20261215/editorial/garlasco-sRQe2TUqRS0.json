@@ -1,0 +1,79 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=sRQe2TUqRS0",
+ "title": "Garlasco, svolta: indagato il colonnello del RIS Alberto Marino - Ore 14 del 04/12/26",
+ "channel": "Rai",
+ "celebrity": "Luciano Garofano",
+ "speakers": [
+  "Alberto Marino"
+ ],
+ "mentioned_people": [
+  "Marino",
+  "Pavia",
+  "Stasi"
+ ],
+ "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+ "subfolder_name": "20261215-clips-sRQe2TUqRS0",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Perquisizioni a casa di Marino",
+   "vector_description": "perquisizioni casa Marino RIS Parma Moscova Pavia mattina",
+   "summary": "Si perlustra la casa del tenente colonnello Alberto Marino, poi il reparto investigazioni scientifiche."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Marino indagato per false deposizioni al PM",
+   "vector_description": "Marino indagato false deposizioni PM SIT tabella 38 griglie sbianchettate",
+   "summary": "Marino è indagato per false deposizioni al PM, con la tabella dalle 38 griglie sbianchettate."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:45",
+   "end": "02:00",
+   "topic": "Scambio volontario cucchiaino e pedali",
+   "vector_description": "scambio volontario cucchiaino 29 pedali BP settembre 2007",
+   "summary": "Si indaga se lo scambio cucchiaino-pedali sia stato volontario."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Perquisizioni da stamattina presto",
+   "vector_description": "perquisizioni mattina presto casa Marino RIS",
+   "summary": "Perquisizioni iniziate questa mattina presto a casa di Marino."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Indagato per false deposizioni",
+   "vector_description": "indagato false deposizioni PM tabella sbianchettata griglie",
+   "summary": "Marino indagato per la SIT e la tabella sbianchettata."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:10",
+   "end": "01:22",
+   "topic": "Tabella dalle 38 griglie sbianchettate",
+   "vector_description": "tabella 38 griglie sbianchettate Marino SIT",
+   "summary": "La tabella con le 38 griglie sbianchettate al centro della SIT."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:10",
+   "end": "02:22",
+   "topic": "Il reperto 29, il cucchiaino",
+   "vector_description": "reperto 29 cucchiaino colazione divano cereali Chiara",
+   "summary": "Il reperto 29 è il cucchiaino dell'ultima colazione, sul divano vicino ai cereali."
+  }
+ ]
+}

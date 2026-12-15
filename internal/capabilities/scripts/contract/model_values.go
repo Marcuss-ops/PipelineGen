@@ -43,6 +43,22 @@ type Source struct {
 	Research           scriptpkg.ResearchPolicy    `json:"research,omitempty"`
 }
 
+// Invalidates reports whether the targeted invalidation scope names target.
+// target uses the wire spellings (tts, render, audio_master, final_assembly,
+// assets). An empty scope never invalidates.
+func (r GenerateRequest) Invalidates(target string) bool {
+	target = strings.ToLower(strings.TrimSpace(target))
+	if target == "" {
+		return false
+	}
+	for _, scope := range r.InvalidationScope {
+		if strings.ToLower(strings.TrimSpace(scope)) == target {
+			return true
+		}
+	}
+	return false
+}
+
 // SourceType is the canonical generation-source enum, aliased to the kernel
 // script.SourceType so the kernel remains the single source of truth for the
 // enum contract (including SourceResearch). The constants below re-export the
@@ -159,6 +175,14 @@ type AudioReference struct {
 	// the exact text and resolved synthesis/post-processing profile. Legacy
 	// references without it are unverifiable and must not be reused on resume.
 	SynthesisFingerprint string `json:"synthesis_fingerprint,omitempty"`
+	// Provider, Voice, Pitch and Rate are the human-readable resolved profile
+	// that produced these bytes. The fingerprint binds them cryptographically;
+	// these fields make the delivery manifest readable without reversing the
+	// hash. They are empty on legacy references that predate the profile.
+	Provider string `json:"provider,omitempty"`
+	Voice    string `json:"voice,omitempty"`
+	Pitch    string `json:"pitch,omitempty"`
+	Rate     string `json:"rate,omitempty"`
 	// SynthesisRunID distinguishes an artifact freshly produced in the
 	// current durable run from a checkpoint restored from an older run.
 	SynthesisRunID string `json:"synthesis_run_id,omitempty"`

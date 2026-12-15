@@ -516,6 +516,12 @@ func (r *Runner) ExecuteWithContext(ctx context.Context, runID string, req contr
 	if !r.prepareExecution(ctx, runID, req, &exec) {
 		return
 	}
+	if r.log != nil {
+		r.log.Info("scriptgeneration: invalidation policy",
+			zap.String("run_id", runID),
+			zap.Bool("force_refresh", req.ForceRefresh),
+			zap.Strings("invalidation_scope", append([]string(nil), req.InvalidationScope...)))
+	}
 
 	r.bindJobStage(runID, exec.JobID)
 	r.runExecution(ctx, runID, req, exec)

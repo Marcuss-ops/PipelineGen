@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=gV-lVES4ymE",
+ "title": "Garlasco, Garofano at the Prosecutor's Office: Available for questioning - Storie italiane",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Garofano in Procura, disponibile all'interrogatorio",
+   "vector_description": "Garofano Procura disponibile interrogatorio RIS 2007 Stasi",
+   "summary": "Garofano si rende disponibile a essere sentito in Procura sul suo periodo al RIS."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:09",
+   "end": "01:24",
+   "topic": "Risposta RIS incompleta, mancavano documenti",
+   "vector_description": "RIS risposta incompleta documenti mancanti procura Pavia Marino",
+   "summary": "La prima risposta del RIS alla procura fu incompleta: mancavano alcuni documenti del 2007."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Disponibile a rispondere in Procura",
+   "vector_description": "disponibile interrogatorio Procura Garofano RIS",
+   "summary": "Garofano si dice disponibile per l'interrogatorio in Procura."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:09",
+   "end": "01:24",
+   "topic": "Documenti mancanti nella risposta del RIS",
+   "vector_description": "documenti mancanti incompleta RIS procura Marino tabella",
+   "summary": "Mancavano documenti nella risposta trasmessa alla procura di Pavia."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:09",
+   "end": "01:22",
+   "topic": "Prima risposta incompleta",
+   "vector_description": "risposta incompleta documenti mancanti RIS",
+   "summary": "La risposta era incompleta, mancavano alcuni documenti."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:08",
+   "end": "02:22",
+   "topic": "Tabella sbianchettata inviata il 30 gennaio",
+   "vector_description": "tabella sbianchettata 30 gennaio RIS PM Parma analisi 26 settembre",
+   "summary": "Il 30 gennaio il RIS invia ai PM di Parma la cosiddetta tabella sbianchettata."
+  }
+ ]
+}

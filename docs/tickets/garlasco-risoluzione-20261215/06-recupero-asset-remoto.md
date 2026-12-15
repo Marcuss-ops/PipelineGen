@@ -51,3 +51,12 @@ Un `asset not found` da solo non dice quale dei quattro componenti è responsabi
 ## Prova di chiusura
 
 Per ciascun caso reale (RIS/Pedali `c39f75ec…` ed episodio 03 `final-fragment-fa37…`) la diagnostica indica il componente e il recupero ripubblica o rigenera solo l'artifact mancante. Il final job riprende e consegna lo stesso contenuto editoriale, con manifest che mostra lo stesso SHA recuperato. Nessuna clip sostituita.
+
+## Esito implementazione (15 dicembre 2026)
+
+- `ensureCertifiedFinalJobObjectStored` accetta ora il percorso locale certificato: se l'oggetto manca e i byte locali corrispondono a SHA/size, li ripubblica con lo stesso SHA e prosegue; se assenti restituisce errore con SHA, componente `objectstore` e rimedio.
+- `contract.RenderArtifact` porta `LocalPath`; `finalJobRenderArtifactRef` lo passa alla verifica.
+- Test: `finaljob/final_job_objectstore_recovery_test.go` (republish + ripresa; assenza byte → errore tipizzato) e test esistente reclaimed verde.
+- Aggiunta la correlazione a quattro stati in `finaljob/final_job_asset_diagnose.go` (`DiagnoseFinalJobAsset`): receipt Producer, registry, object store, worker con verdetto e componente responsabile; `DryRunReport.AssetDetails` espone lo stato per asset.
+- Aggiunto il comando `velox diagnose-asset <evidence.json|->` (`cmd/velox/diagnose_asset.go`) ed esempi/test in `finaljob/final_job_asset_diagnose_test.go` e `final_job_plan_dry_run_test.go` (verdi).
+- Residuo operativo: raccolta dell'evidence JSON dal job reale e riconciliazione manuale dell'asset mancante (canary ticket 09).

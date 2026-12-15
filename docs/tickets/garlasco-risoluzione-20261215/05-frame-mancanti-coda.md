@@ -48,3 +48,9 @@ Un job fallisce all'85% perché il segmento finale richiede due o tre frame in p
 ## Prova di chiusura
 
 Per una run fallita si conosce la causa (tabella sopra) e si conserva il dump. Il fix dimostra con test e con un nuovo job che il residuo di 2–3 frame non si ripete, senza aumentare la tolleranza. Il video consegnato ha audio e video allineati fino all'ultimo frame.
+
+## Esito implementazione (15 dicembre 2026)
+
+- Aggiunti test su `FinalJobValidateVideoCoverage` per residui 0/1/2/3 frame a 25 fps e 30000/1001: 0 e il singolo hold passano, ≥2 falliscono; test diagnostica completa (`required_end_frame`, `video_end_frame`, `source_in_us`, `source_duration_us`, `asset_duration_us`, `asset_frames`, `fps`) su sorgente esaurita.
+- Nessuna tolleranza allargata: la validazione resta 0 o 1 frame.
+- Test: `finaljob/final_job_frame_coverage_diagnostics_test.go` (verde).

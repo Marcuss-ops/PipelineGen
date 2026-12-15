@@ -58,6 +58,19 @@ func BuildGenerateRequest(env *scriptpkg.GenerationEnvelopeV2, idempotencyKey st
 	if len(env.Items) == 0 {
 		return contract.GenerateRequest{}, fmt.Errorf("scriptgeneration: envelope has no items")
 	}
+	idempotencyKey = strings.TrimSpace(idempotencyKey)
+	idempotencyKeySource := "explicit"
+	if idempotencyKey == "" {
+		primary := env.Items[0]
+		episodeID := scriptpkg.EpisodeID(primary.Project, primary.ID)
+		revision := scriptpkg.NormalizeEpisodeRevision(primary.EpisodeRevision)
+		if derived := scriptpkg.EpisodeIdempotencyKey(episodeID, revision, digest.SHA256Bytes([]byte(primary.ID+"|"+primary.Title+"|"+primary.Source.Topic+"|"+primary.Source.SourceText)), scriptpkg.NormalizeAttemptKind("", revision), 1); derived != "" {
+			idempotencyKey = derived
+			idempotencyKeySource = "episode"
+		} else {
+			return contract.GenerateRequest{}, fmt.Errorf("scriptgeneration: idempotency key is required when the item has no episode identity")
+		}
+	}
 
 	item, err := normalizeBuilderItem(env, idempotencyKey)
 	if err != nil {
@@ -101,6 +114,20 @@ func BuildGenerateRequest(env *scriptpkg.GenerationEnvelopeV2, idempotencyKey st
 	}
 
 	req := buildGenerateRequestCore(item, env, idempotencyKey, source, languages, sourceLang, mapCfg)
+	req.IdempotencyKeySource = idempotencyKeySource
+	req.GenerationItemID = strings.TrimSpace(item.ID)
+	req.EpisodeID = scriptpkg.EpisodeID(item.Project, item.ID)
+	req.EpisodeRevision = scriptpkg.NormalizeEpisodeRevision(item.EpisodeRevision)
+	req.AttemptKind = scriptpkg.NormalizeAttemptKind(req.AttemptKind, req.EpisodeRevision)
+	if req.AttemptNumber < 1 {
+		req.AttemptNumber = 1
+	}
+	// Targeted invalidation scope "assets" refreshes only the media bindings
+	// (catalog/stock lookup), not the whole pipeline: script and TTS checkpoints
+	// stay valid. ForceRefresh remains the explicit global switch.
+	if req.Invalidates(scriptpkg.InvalidationScopeAssets) {
+		req.MediaPlan.ForceRefreshAssets = true
+	}
 	applyBuilderOutput(&req, item, generateTimeline, audio)
 	req.ScriptParams.Segments = scriptpkg.CloneScriptSegments(item.ScriptParams.Segments)
 	// Channel profile: curated per-channel defaults for the choices this
@@ -556,22 +583,25 @@ func buildGenerateRequestCore(item scriptpkg.GenerationItemV2, env *scriptpkg.Ge
 		OverlayImages:                  append([]scriptpkg.OverlayImageAsset(nil), item.OverlayImages...),
 		IdempotencyKey:                 idempotencyKey,
 		ForceRefresh:                   env.ForceRefresh,
+		InvalidationScope:              append([]string(nil), env.InvalidationScope...),
 		// One flag at the envelope and one in the durable request. Language
 		// fan-out children set FinalJob directly; there is no second
 		// "force remote" spelling for the same Master handoff.
-		FinalJob:            env.FinalJob,
-		PublishingTargets:   clonePublishingTargets(env.PublishingTargets),
-		PublicationMetadata: clonePublicationMetadata(env.PublicationMetadata),
-		Source:              source,
-		MediaMode:           item.MediaMode,
-		StockBindings:       append([]scriptpkg.StockBindingInput(nil), item.Output.StockBindings...),
-		ScriptParams:        item.ScriptParams,
-		MediaPlan:           mediaPlan,
-		ExtractEntities:     item.Output.ExtractEntities,
-		GenerateSceneImages: item.Output.GenerateSceneImages,
-		SourceLanguage:      sourceLang,
-		Languages:           languages,
-		ChannelID:           item.ChannelID,
+		FinalJob:                   env.FinalJob,
+		AllowScriptOverlap:         env.AllowScriptOverlap,
+		ScriptOverlapAuthorization: cloneScriptOverlapAuthorization(env.ScriptOverlapAuthorization),
+		PublishingTargets:          clonePublishingTargets(env.PublishingTargets),
+		PublicationMetadata:        clonePublicationMetadata(env.PublicationMetadata),
+		Source:                     source,
+		MediaMode:                  item.MediaMode,
+		StockBindings:              append([]scriptpkg.StockBindingInput(nil), item.Output.StockBindings...),
+		ScriptParams:               item.ScriptParams,
+		MediaPlan:                  mediaPlan,
+		ExtractEntities:            item.Output.ExtractEntities,
+		GenerateSceneImages:        item.Output.GenerateSceneImages,
+		SourceLanguage:             sourceLang,
+		Languages:                  languages,
+		ChannelID:                  item.ChannelID,
 	}
 	return req
 }
@@ -914,4 +944,12 @@ func backgroundSelectionIsBlank(spec *scriptpkg.VideoBackgroundSpec) bool {
 		return true
 	}
 	return strings.TrimSpace(spec.Mode) == "" && strings.TrimSpace(spec.AssetID) == ""
+}
+
+func cloneScriptOverlapAuthorization(in *scriptpkg.ScriptOverlapAuthorization) *scriptpkg.ScriptOverlapAuthorization {
+	if in == nil {
+		return nil
+	}
+	out := *in
+	return &out
 }

@@ -55,3 +55,10 @@ Quindi la catena fingerprint TTS → checkpoint → piano audio → cache master
 ## Prova di chiusura
 
 Il manifest di un canarino consegnato lega ogni placement TTS al profilo, fingerprint, SHA e durata; il confronto dei quattro stadi localizza la prima divergenza (o dimostra che non c'è); il video finale estratto contiene lo stesso audio certificato nel manifest; ascolto approvato dall'utente. Fino ad allora il ticket resta aperto. I soli log TTS non lo chiudono.
+
+## Esito implementazione (15 dicembre 2026)
+
+- Aggiunta la guardia unica `reusableVoiceoverReference` in `runner_phase_voiceover.go`: il riuso richiede ID, `synthesis_fingerprint`, `artifact_sha256` e `file_path`; una guardia ID-only non salta più la sintesi. `validateCheckpointVoiceovers` usa la stessa guardia.
+- Test: `runner_checkpoint_voiceover_test.go` (profilo/byte diversi, legacy, force_refresh, invalidation_scope, builder senza guardia) e test `ValidateVoiceoverSourceIdentity` in `audio_timeline_test.go`; fixture aggiornate.
+- Il manifest di consegna per-placement (`pipelinegen.delivery-placements.v1`) è ora generato in `contract.DeliveryPlacementManifest` e allegato ai metadata degli artefatti `script_json` e `final_video`: ogni placement narrato porta `scene_id`, `segment_id`, `asset_id`, `provider`, `voice`, `pitch`, `rate`, `synthesis_fingerprint`, `artifact_sha256`, `duration_ms`, `plan_sha256`, `master_audio_sha256`, `final_video_sha256`; i placement di render portano `placement_id`, `source_asset_id`, finestra, `render_job_id`, `render_artifact_id`, `render_sha256`. `AudioReference` porta `Provider`/`Voice`/`Pitch`/`Rate` da `voiceover.Generate`. Test: `contract/delivery_manifest_test.go`, `adapters/processor/artifacts/artifacts_persistence_delivery_manifest_test.go` (verdi).
+- Residuo operativo: la diagnosi a quattro stadi del pitch (A provider, B post-processing, C master BrainRust, D audio estratto con `ffmpeg -vn`) richiede i file/output del job reale e un ascolto umano: non eseguibile in questo ambiente; resta da fare sul canary del ticket 09.

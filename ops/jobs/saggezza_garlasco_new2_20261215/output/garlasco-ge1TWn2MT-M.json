@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ge1TWn2MT-M",
+ "title": "Garlasco, il giallo dei test spariti - Storie italiane 12/10/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:19",
+   "topic": "Non abbiamo nulla da temere",
+   "vector_description": "nulla temere sereni Garlasco 2007 indagini Pavia faro",
+   "summary": "\"Non abbiamo nulla da temere\": la Procura di Pavia accende un faro sulle indagini del 2007."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Spiega il sangue di Chiara sui pedali",
+   "vector_description": "sangue Chiara pedali PM spiega Stasi bicicletta interrogatorio",
+   "summary": "Il PM incalza Stasi: devi spiegarmi che ci faceva il sangue di Chiara su entrambi i pedali."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:18",
+   "end": "02:33",
+   "topic": "Sangue mestruale, Stasi risponde",
+   "vector_description": "sangue mestruale Chiara Stasi non fatto nulla pedali",
+   "summary": "Stasi: non ho fatto nulla a Chiara, non so spiegare il sangue sui pedali."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Cosa ci faceva il sangue sui pedali?",
+   "vector_description": "sangue entrambi pedali bicicletta PM chiede spiegazione",
+   "summary": "Il PM: spiegami che cosa ci faceva il sangue di Chiara su tutti e due i pedali della tua bici."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:05",
+   "end": "00:19",
+   "topic": "Nulla da temere",
+   "vector_description": "nulla temere indagini 2007 Pavia faro Garlasco",
+   "summary": "Non abbiamo nulla da temere, sulle indagini del 2007 sotto esame."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:10",
+   "end": "01:22",
+   "topic": "Non lo so, oltre a quella idea",
+   "vector_description": "non lo so Stasi pedali sangue spiegazione PM",
+   "summary": "Stasi ripete: non lo so, oltre quell'idea non lo so."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:18",
+   "end": "02:33",
+   "topic": "Non ho fatto nulla a Chiara",
+   "vector_description": "non fatto nulla Chiara Stasi pedali sangue",
+   "summary": "Non ho fatto nulla da Chiara, dice Stasi al PM."
+  }
+ ]
+}

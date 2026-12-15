@@ -1,0 +1,76 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=UYhJ9StL3hk",
+ "title": "Garlasco, i Ris travolti dalle critiche - Storie italiane 14/12/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:11",
+   "end": "02:24",
+   "topic": "Tabella sbianchettata 25 settembre 2007",
+   "vector_description": "tabella sbianchettata Marino 25 settembre 2007 test originale procura Pavia",
+   "summary": "Si parla del verbale del 25 settembre 2007 di Marino e della tabella poi modificata, mai consegnata in originale alla nuova procura di Pavia."
+  },
+  {
+   "clip_id": 2,
+   "start": "04:00",
+   "end": "04:14",
+   "topic": "PUP BIS scomparso il 26 settembre",
+   "vector_description": "PUP BIS 26 settembre tabella scomparso analisi Fabbri Capra rodata",
+   "summary": "Il PUP BIS sparisce dalla tabella il 26 e riappare con i dati grezzi acquisiti dal faldone del RIS."
+  },
+  {
+   "clip_id": 3,
+   "start": "05:42",
+   "end": "05:55",
+   "topic": "Campione sparito e difesa Stasi 2026",
+   "vector_description": "campione BUP BIS sparito tabella difesa Stasi 2026 fascicolo cartaceo",
+   "summary": "La difesa Stasi scopre nel settembre 2026, nel fascicolo cartaceo, il campione sparito dalla tabella ufficiale."
+  },
+  {
+   "clip_id": 4,
+   "start": "09:20",
+   "end": "09:33",
+   "topic": "Verbale di quattro righe dalle 9 alle 17",
+   "vector_description": "verbale Fabbri Capra 25 settembre ore 17 quattro righe firma RIS",
+   "summary": "Il verbale del 25 settembre 2007, dalle 9 alle 17, si chiude con poche righe e la firma: il conduttore chiede se è normale."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "02:11",
+   "end": "02:24",
+   "topic": "La tabella mai consegnata in originale",
+   "vector_description": "tabella Marino originale nuova procura Pavia sbianchettata",
+   "summary": "Marino farà i test del giorno dopo e non li consegna in originale alla nuova procura di Pavia."
+  },
+  {
+   "hook_id": 2,
+   "start": "12:34",
+   "end": "12:47",
+   "topic": "Io l'ho visto, lo dovevano sapere anche gli altri",
+   "vector_description": "Capra Io l'ho visto dovevano sapere anche altri pedali DNA",
+   "summary": "Capra dice: io l'ho visto, e lo dovevano sapere anche gli altri consulenti."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "12:34",
+   "end": "12:47",
+   "topic": "Io l'ho visto",
+   "vector_description": "Capra Io l'ho visto analisi pedali",
+   "summary": "Capra conferma: io lo sapevo, io l'ho visto."
+  },
+  {
+   "micro_id": 2,
+   "start": "04:00",
+   "end": "04:12",
+   "topic": "Il PUP BIS non compare in nessun atto",
+   "vector_description": "PUP BIS nessun atto ufficiale relazione tecnica eliminato",
+   "summary": "Il campione non compare in nessun atto ufficiale né relazione tecnica."
+  }
+ ]
+}

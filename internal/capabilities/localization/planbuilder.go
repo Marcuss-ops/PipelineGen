@@ -92,6 +92,10 @@ type SourceInput struct {
 	// the whole fan-out (the caller passes the certified overlay render
 	// references), never re-resolved or re-rendered per language.
 	Overlays []cliprender.OverlayRefSpec
+
+	// BypassRenderReuse forces a fresh render instead of a content-addressed
+	// reuse hit for this plan. Runtime-only, never part of the fingerprint.
+	BypassRenderReuse bool
 }
 
 // TrackRef is a referenced text track: its canonical ID + content hash. The
@@ -252,6 +256,7 @@ func (b *LocalizationPlanBuilder) Build(ctx context.Context, source SourceInput,
 			Effects:                source.Effects,
 			Grid:                   source.Grid,
 			SubtitlesStyle:         subtitlesStyle,
+			BypassRenderReuse:      source.BypassRenderReuse,
 			// Language-independent reuse: the SAME overlay identities land on
 			// every plan, so one certified overlay render per item serves all N
 			// languages.

@@ -30,6 +30,8 @@ const testSchema = `
 		timeline_json TEXT,
 		entities_json TEXT,
 		metadata_json TEXT NOT NULL DEFAULT '{}',
+		episode_id TEXT NOT NULL DEFAULT '',
+		episode_revision TEXT NOT NULL DEFAULT '1',
 		full_document TEXT,
 		model_used TEXT NOT NULL DEFAULT '',
 		ollama_base_url TEXT NOT NULL DEFAULT '',
@@ -749,5 +751,41 @@ func TestSectionCRUD(t *testing.T) {
 	}
 	if next == nil || next.SectionTitle != "Outro" {
 		t.Errorf("expected next=Outro, got %+v", next)
+	}
+}
+
+// Ticket 14 (migration 313): episode_revision persists and roundtrips;
+// an omitted revision stores the default "1".
+func TestSaveScriptEpisodeRevisionRoundtrip(t *testing.T) {
+	repo := newTestRepo(t)
+	ctx := context.Background()
+
+	rec := sampleScriptRecord()
+	rec.EpisodeID = "albano-romina:item-1"
+	rec.EpisodeRevision = "2"
+	id, err := repo.SaveScript(ctx, rec, nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, _, _, err := repo.GetScriptByID(id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.EpisodeRevision != "2" {
+		t.Fatalf("episode_revision = %q, want 2", got.EpisodeRevision)
+	}
+
+	legacy := sampleScriptRecord()
+	legacy.EpisodeRevision = ""
+	id2, err := repo.SaveScript(ctx, legacy, nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got2, _, _, err := repo.GetScriptByID(id2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got2.EpisodeRevision != "1" {
+		t.Fatalf("default episode_revision = %q, want 1", got2.EpisodeRevision)
 	}
 }

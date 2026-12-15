@@ -291,9 +291,22 @@ func (g *SceneTextGenerator) buildPlan(ctx context.Context, req scriptgen.Genera
 // requirements) before source resolution enriches it.
 func newResolvedGenerationPlan(req scriptgen.GenerateRequest, topic, title, renderedPrompt string) *scriptpkg.ResolvedGenerationPlan {
 	gen := req.Generation()
+	itemID := strings.TrimSpace(req.GenerationItemID)
+	if itemID == "" {
+		itemID = strings.TrimSpace(req.IdempotencyKey)
+	}
+	episodeID := strings.TrimSpace(req.EpisodeID)
+	if episodeID == "" {
+		episodeID = scriptpkg.EpisodeID(gen.Project, itemID)
+	}
 	plan := &scriptpkg.ResolvedGenerationPlan{
-		ID:    req.IdempotencyKey,
-		Title: title,
+		ID:                         req.IdempotencyKey,
+		Title:                      title,
+		GenerationItemID:           itemID,
+		EpisodeID:                  episodeID,
+		EpisodeRevision:            scriptpkg.NormalizeEpisodeRevision(req.EpisodeRevision),
+		AllowScriptOverlap:         req.AllowScriptOverlap,
+		ScriptOverlapAuthorization: req.ScriptOverlapAuthorization,
 		// DriveFolderID is the run-scoped artifact root shared by entity-image
 		// materialization and overlay publication. Generated media belongs
 		// under this explicit render/artifact root, never under the script

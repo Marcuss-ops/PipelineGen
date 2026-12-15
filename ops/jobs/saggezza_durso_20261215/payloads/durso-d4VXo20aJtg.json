@@ -1,0 +1,345 @@
+{
+ "url": "https://www.youtube.com/watch?v=d4VXo20aJtg",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+  "subfolder_name": "20261215-clips-d4VXo20aJtg",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:04",
+   "end": "00:30",
+   "name": "Mi sono sentita profondamente umiliata",
+   "category": "interview",
+   "source_title": "Ballando, Barbara D'Urso al Tg1: \"Mi sono sentita umiliata, ma tornerò\" - La volta buona 18/11/2026",
+   "source_channel": "Rai",
+   "summary": "Barbara racconta di essersi sentita umiliata quando Mariotto le ha spruzzato il profumo in faccia.",
+   "topics": [
+    "Mi sono sentita profondamente umiliata",
+    "profondamente",
+    "umiliata",
+    "spruzzato",
+    "profumo",
+    "faccia",
+    "famiglia",
+    "Ballando",
+    "stringersi",
+    "intorno",
+    "proteggere",
+    "Barbara",
+    "D'Urso",
+    "Mariotto"
+   ],
+   "tags": [
+    "profondamente",
+    "umiliata",
+    "spruzzato",
+    "profumo",
+    "faccia",
+    "famiglia",
+    "Ballando",
+    "stringersi",
+    "intorno",
+    "proteggere",
+    "Barbara",
+    "D'Urso",
+    "Mariotto"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Mariotto",
+    "conduttori La volta buona"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ]
+  },
+  {
+   "start": "00:31",
+   "end": "01:09",
+   "name": "Mi sono sentita abbandonata",
+   "category": "interview",
+   "source_title": "Ballando, Barbara D'Urso al Tg1: \"Mi sono sentita umiliata, ma tornerò\" - La volta buona 18/11/2026",
+   "source_channel": "Rai",
+   "summary": "Si è sentita abbandonata: nessuno l'ha chiamata in quei giorni, come se non ci fosse stata protezione.",
+   "topics": [
+    "Mi sono sentita abbandonata",
+    "sentita",
+    "abbandonata",
+    "due",
+    "pesi",
+    "misure",
+    "nessuno",
+    "chiamato",
+    "topi",
+    "puzzette",
+    "Baudo",
+    "Barbara",
+    "D'Urso",
+    "Ballando"
+   ],
+   "tags": [
+    "sentita",
+    "abbandonata",
+    "due",
+    "pesi",
+    "misure",
+    "nessuno",
+    "chiamato",
+    "topi",
+    "puzzette",
+    "Baudo",
+    "Barbara",
+    "D'Urso",
+    "Ballando"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Mariotto",
+    "conduttori La volta buona"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ]
+  },
+  {
+   "start": "01:09",
+   "end": "01:22",
+   "name": "Non mollare mai, sabato sarò lì",
+   "category": "interview",
+   "source_title": "Ballando, Barbara D'Urso al Tg1: \"Mi sono sentita umiliata, ma tornerò\" - La volta buona 18/11/2026",
+   "source_channel": "Rai",
+   "summary": "Barbara: mollare assolutamente no, sabato sarò lì; ognuno interpreta il ruolo a modo suo.",
+   "topics": [
+    "Non mollare mai, sabato sarò lì",
+    "mollare",
+    "assolutamente",
+    "sabato",
+    "sarò",
+    "ognuno",
+    "carattere",
+    "interpretare",
+    "ruolo",
+    "proprio",
+    "modo",
+    "Barbara",
+    "D'Urso",
+    "Ballando"
+   ],
+   "tags": [
+    "mollare",
+    "assolutamente",
+    "sabato",
+    "sarò",
+    "ognuno",
+    "carattere",
+    "interpretare",
+    "ruolo",
+    "proprio",
+    "modo",
+    "Barbara",
+    "D'Urso",
+    "Ballando"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Mariotto",
+    "conduttori La volta buona"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ]
+  },
+  {
+   "start": "00:04",
+   "end": "00:18",
+   "name": "Profumo in faccia, umiliata",
+   "category": "hook",
+   "source_title": "Ballando, Barbara D'Urso al Tg1: \"Mi sono sentita umiliata, ma tornerò\" - La volta buona 18/11/2026",
+   "source_channel": "Rai",
+   "summary": "Mi sono sentita profondamente umiliata: si è girato e mi ha spruzzato il profumo in faccia.",
+   "topics": [
+    "Profumo in faccia, umiliata",
+    "profondamente",
+    "umiliata",
+    "lui",
+    "girato",
+    "spruzzato",
+    "faccia",
+    "Barbara",
+    "D'Urso",
+    "Mariotto",
+    "profumo"
+   ],
+   "tags": [
+    "profondamente",
+    "umiliata",
+    "lui",
+    "girato",
+    "spruzzato",
+    "faccia",
+    "Barbara",
+    "D'Urso",
+    "Mariotto",
+    "profumo"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Mariotto",
+    "conduttori La volta buona"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ]
+  },
+  {
+   "start": "00:18",
+   "end": "00:30",
+   "name": "La famiglia Ballando intorno a me",
+   "category": "hook",
+   "source_title": "Ballando, Barbara D'Urso al Tg1: \"Mi sono sentita umiliata, ma tornerò\" - La volta buona 18/11/2026",
+   "source_channel": "Rai",
+   "summary": "Si aspettava che la famiglia Ballando si stringesse intorno a lei, come aveva fatto per un altro componente.",
+   "topics": [
+    "La famiglia Ballando intorno a me",
+    "famiglia",
+    "Ballando",
+    "protetto",
+    "componente",
+    "settimane",
+    "stringersi",
+    "intorno",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "famiglia",
+    "Ballando",
+    "protetto",
+    "componente",
+    "settimane",
+    "stringersi",
+    "intorno",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Mariotto",
+    "conduttori La volta buona"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ]
+  },
+  {
+   "start": "04:11",
+   "end": "04:24",
+   "name": "Spruzzata disprezzante, statti zitta",
+   "category": "micro",
+   "source_title": "Ballando, Barbara D'Urso al Tg1: \"Mi sono sentita umiliata, ma tornerò\" - La volta buona 18/11/2026",
+   "source_channel": "Rai",
+   "summary": "La spruzzata di profumo è un gesto disprezzante: sembra dire non ti parlo nemmeno, statti zitta e buona.",
+   "topics": [
+    "Spruzzata disprezzante, statti zitta",
+    "spruzzata",
+    "profumo",
+    "qualcosa",
+    "disprezzante",
+    "parlo",
+    "nemmeno",
+    "statti",
+    "zitta",
+    "buona",
+    "Mariotto",
+    "esagerato"
+   ],
+   "tags": [
+    "spruzzata",
+    "profumo",
+    "qualcosa",
+    "disprezzante",
+    "parlo",
+    "nemmeno",
+    "statti",
+    "zitta",
+    "buona",
+    "Mariotto",
+    "esagerato"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Mariotto",
+    "conduttori La volta buona"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ]
+  },
+  {
+   "start": "02:40",
+   "end": "02:53",
+   "name": "Non l'avrebbe fatto a un uomo",
+   "category": "micro",
+   "source_title": "Ballando, Barbara D'Urso al Tg1: \"Mi sono sentita umiliata, ma tornerò\" - La volta buona 18/11/2026",
+   "source_channel": "Rai",
+   "summary": "Un Mariotto non avrebbe spruzzato il profumo in faccia a un uomo: non si fa a nessuno.",
+   "topics": [
+    "Non l'avrebbe fatto a un uomo",
+    "Mariotto",
+    "avrebbe",
+    "spruzzato",
+    "profumo",
+    "faccia",
+    "uomo",
+    "problema",
+    "genere",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "Mariotto",
+    "avrebbe",
+    "spruzzato",
+    "profumo",
+    "faccia",
+    "uomo",
+    "problema",
+    "genere",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Mariotto",
+    "conduttori La volta buona"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ]
+  }
+ ]
+}

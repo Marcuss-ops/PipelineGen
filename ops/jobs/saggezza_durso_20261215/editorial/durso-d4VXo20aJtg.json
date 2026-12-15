@@ -1,0 +1,81 @@
+{
+ "group": "durso",
+ "video_url": "https://www.youtube.com/watch?v=d4VXo20aJtg",
+ "title": "Ballando, Barbara D'Urso al Tg1: \"Mi sono sentita umiliata, ma tornerò\" - La volta buona 18/11/2026",
+ "channel": "Rai",
+ "celebrity": "Barbara D'Urso",
+ "speakers": [
+  "Barbara D'Urso",
+  "Mariotto",
+  "conduttori La volta buona"
+ ],
+ "mentioned_people": [
+  "Barbara D'Urso",
+  "Guillermo Mariotto",
+  "Milly Carlucci"
+ ],
+ "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+ "subfolder_name": "20261215-clips-d4VXo20aJtg",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:30",
+   "topic": "Mi sono sentita profondamente umiliata",
+   "vector_description": "profondamente umiliata spruzzato profumo faccia famiglia Ballando stringersi intorno proteggere Barbara D'Urso Mariotto",
+   "summary": "Barbara racconta di essersi sentita umiliata quando Mariotto le ha spruzzato il profumo in faccia."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:31",
+   "end": "01:09",
+   "topic": "Mi sono sentita abbandonata",
+   "vector_description": "mi sono sentita abbandonata due pesi due misure nessuno ti ha chiamato topi puzzette Baudo Barbara D'Urso Ballando",
+   "summary": "Si è sentita abbandonata: nessuno l'ha chiamata in quei giorni, come se non ci fosse stata protezione."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:09",
+   "end": "01:22",
+   "topic": "Non mollare mai, sabato sarò lì",
+   "vector_description": "mollare assolutamente no sabato sarò lì ognuno carattere interpretare ruolo proprio modo Barbara D'Urso Ballando",
+   "summary": "Barbara: mollare assolutamente no, sabato sarò lì; ognuno interpreta il ruolo a modo suo."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:04",
+   "end": "00:18",
+   "topic": "Profumo in faccia, umiliata",
+   "vector_description": "profondamente umiliata lui si è girato spruzzato in faccia Barbara D'Urso Mariotto profumo",
+   "summary": "Mi sono sentita profondamente umiliata: si è girato e mi ha spruzzato il profumo in faccia."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:18",
+   "end": "00:30",
+   "topic": "La famiglia Ballando intorno a me",
+   "vector_description": "famiglia Ballando protetto componente settimane fa stringersi intorno a me Barbara D'Urso",
+   "summary": "Si aspettava che la famiglia Ballando si stringesse intorno a lei, come aveva fatto per un altro componente."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "04:11",
+   "end": "04:24",
+   "topic": "Spruzzata disprezzante, statti zitta",
+   "vector_description": "spruzzata profumo qualcosa disprezzante non ti parlo nemmeno statti zitta statti buona Mariotto esagerato",
+   "summary": "La spruzzata di profumo è un gesto disprezzante: sembra dire non ti parlo nemmeno, statti zitta e buona."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:40",
+   "end": "02:53",
+   "topic": "Non l'avrebbe fatto a un uomo",
+   "vector_description": "Mariotto non avrebbe spruzzato profumo faccia a un uomo non si fa problema genere Barbara D'Urso",
+   "summary": "Un Mariotto non avrebbe spruzzato il profumo in faccia a un uomo: non si fa a nessuno."
+  }
+ ]
+}

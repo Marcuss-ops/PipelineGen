@@ -1,0 +1,263 @@
+{
+ "url": "https://www.youtube.com/watch?v=sRQe2TUqRS0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-sRQe2TUqRS0",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:04",
+   "end": "00:18",
+   "name": "Perquisizioni a casa di Marino",
+   "category": "interview",
+   "source_title": "Garlasco, svolta: indagato il colonnello del RIS Alberto Marino - Ore 14 del 04/12/26",
+   "source_channel": "Rai",
+   "summary": "Si perlustra la casa del tenente colonnello Alberto Marino, poi il reparto investigazioni scientifiche.",
+   "topics": [
+    "Perquisizioni a casa di Marino",
+    "perquisizioni",
+    "casa",
+    "Marino",
+    "RIS",
+    "Parma",
+    "Moscova",
+    "Pavia",
+    "mattina"
+   ],
+   "tags": [
+    "perquisizioni",
+    "casa",
+    "Marino",
+    "RIS",
+    "Parma",
+    "Moscova",
+    "Pavia",
+    "mattina"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Pavia",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "Marino indagato per false deposizioni al PM",
+   "category": "interview",
+   "source_title": "Garlasco, svolta: indagato il colonnello del RIS Alberto Marino - Ore 14 del 04/12/26",
+   "source_channel": "Rai",
+   "summary": "Marino è indagato per false deposizioni al PM, con la tabella dalle 38 griglie sbianchettate.",
+   "topics": [
+    "Marino indagato per false deposizioni al PM",
+    "Marino",
+    "indagato",
+    "false",
+    "deposizioni",
+    "SIT",
+    "tabella",
+    "griglie",
+    "sbianchettate"
+   ],
+   "tags": [
+    "Marino",
+    "indagato",
+    "false",
+    "deposizioni",
+    "SIT",
+    "tabella",
+    "griglie",
+    "sbianchettate"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Pavia",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "01:46",
+   "end": "01:58",
+   "name": "Scambio volontario cucchiaino e pedali",
+   "category": "interview",
+   "source_title": "Garlasco, svolta: indagato il colonnello del RIS Alberto Marino - Ore 14 del 04/12/26",
+   "source_channel": "Rai",
+   "summary": "Si indaga se lo scambio cucchiaino-pedali sia stato volontario.",
+   "topics": [
+    "Scambio volontario cucchiaino e pedali",
+    "scambio",
+    "volontario",
+    "cucchiaino",
+    "pedali",
+    "settembre",
+    "2007"
+   ],
+   "tags": [
+    "scambio",
+    "volontario",
+    "cucchiaino",
+    "pedali",
+    "settembre",
+    "2007"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Pavia",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "00:04",
+   "end": "00:18",
+   "name": "Perquisizioni da stamattina presto",
+   "category": "hook",
+   "source_title": "Garlasco, svolta: indagato il colonnello del RIS Alberto Marino - Ore 14 del 04/12/26",
+   "source_channel": "Rai",
+   "summary": "Perquisizioni iniziate questa mattina presto a casa di Marino.",
+   "topics": [
+    "Perquisizioni da stamattina presto",
+    "perquisizioni",
+    "mattina",
+    "presto",
+    "casa",
+    "Marino",
+    "RIS"
+   ],
+   "tags": [
+    "perquisizioni",
+    "mattina",
+    "presto",
+    "casa",
+    "Marino",
+    "RIS"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Pavia",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "Indagato per false deposizioni",
+   "category": "hook",
+   "source_title": "Garlasco, svolta: indagato il colonnello del RIS Alberto Marino - Ore 14 del 04/12/26",
+   "source_channel": "Rai",
+   "summary": "Marino indagato per la SIT e la tabella sbianchettata.",
+   "topics": [
+    "Indagato per false deposizioni",
+    "indagato",
+    "false",
+    "deposizioni",
+    "tabella",
+    "sbianchettata",
+    "griglie"
+   ],
+   "tags": [
+    "indagato",
+    "false",
+    "deposizioni",
+    "tabella",
+    "sbianchettata",
+    "griglie"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Pavia",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:22",
+   "name": "Tabella dalle 38 griglie sbianchettate",
+   "category": "micro",
+   "source_title": "Garlasco, svolta: indagato il colonnello del RIS Alberto Marino - Ore 14 del 04/12/26",
+   "source_channel": "Rai",
+   "summary": "La tabella con le 38 griglie sbianchettate al centro della SIT.",
+   "topics": [
+    "Tabella dalle 38 griglie sbianchettate",
+    "tabella",
+    "griglie",
+    "sbianchettate",
+    "Marino",
+    "SIT"
+   ],
+   "tags": [
+    "tabella",
+    "griglie",
+    "sbianchettate",
+    "Marino",
+    "SIT"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Pavia",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "02:07",
+   "end": "02:11",
+   "name": "Il reperto 29, il cucchiaino",
+   "category": "micro",
+   "source_title": "Garlasco, svolta: indagato il colonnello del RIS Alberto Marino - Ore 14 del 04/12/26",
+   "source_channel": "Rai",
+   "summary": "Il reperto 29 è il cucchiaino dell'ultima colazione, sul divano vicino ai cereali.",
+   "topics": [
+    "Il reperto 29, il cucchiaino",
+    "reperto",
+    "cucchiaino",
+    "colazione",
+    "divano",
+    "cereali",
+    "Chiara"
+   ],
+   "tags": [
+    "reperto",
+    "cucchiaino",
+    "colazione",
+    "divano",
+    "cereali",
+    "Chiara"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Pavia",
+    "Stasi"
+   ]
+  }
+ ]
+}

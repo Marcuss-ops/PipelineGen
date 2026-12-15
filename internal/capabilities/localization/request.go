@@ -69,6 +69,10 @@ type LocalizationRequest struct {
 	// RenderConcurrency is the render fan-out parallelism. Zero is
 	// normalized to DefaultRenderConcurrency; negative is rejected.
 	RenderConcurrency int `json:"render_concurrency"`
+
+	// BypassRenderReuse is a runtime-only control that forces fresh renders
+	// instead of content-addressed reuse hits. Never serialized.
+	BypassRenderReuse bool `json:"-"`
 }
 
 // Normalize applies the canonical defaults and BCP-47 canonicalization.

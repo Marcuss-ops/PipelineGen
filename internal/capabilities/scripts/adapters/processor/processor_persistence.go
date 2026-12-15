@@ -203,12 +203,17 @@ func (p *PersistenceProcessor) Process(ctx context.Context, plan *scriptpkg.Reso
 	if specJSONErr != nil {
 		return nil, fmt.Errorf("%w: persistence processor: specscene marshal failed: %w", scriptpkg.ErrPostprocessFailed, specJSONErr)
 	}
-	lineageJSON, lineageErr := json.Marshal(map[string]string{
+	episodeID, episodeRevision := planEpisodeIdentity(persistPlan)
+	lineage := map[string]any{
 		"project":            strings.TrimSpace(persistPlan.Project),
-		"generation_item_id": strings.TrimSpace(persistPlan.ID),
+		"generation_item_id": planGenerationItemID(persistPlan),
+		"episode_id":         episodeID,
+		"episode_revision":   episodeRevision,
 		"language":           strings.TrimSpace(persistPlan.Language),
 		"idempotency_key":    idemKey,
-	})
+	}
+	addOverlapAuthorizationMetadata(lineage, persistPlan)
+	lineageJSON, lineageErr := json.Marshal(lineage)
 	if lineageErr != nil {
 		return nil, fmt.Errorf("%w: persistence processor: lineage marshal failed: %w", scriptpkg.ErrPostprocessFailed, lineageErr)
 	}
@@ -233,9 +238,11 @@ func (p *PersistenceProcessor) Process(ctx context.Context, plan *scriptpkg.Reso
 		// SOLE writer; engine / handlers MUST NOT bypass via direct
 		// SaveScript calls (forbidden by Check 53-style gate
 		// semantics on the persistence seam).
-		SpecScene:      string(specSceneJSON),
-		IdempotencyKey: idemKey,
-		MetadataJSON:   string(lineageJSON),
+		SpecScene:       string(specSceneJSON),
+		IdempotencyKey:  idemKey,
+		EpisodeID:       episodeID,
+		EpisodeRevision: episodeRevision,
+		MetadataJSON:    string(lineageJSON),
 		// Legacy slots left empty under PR 6: newly-inserted rows
 		// start in the canonical shape from row zero. Pre-PR-6 rows
 		// are already backfilled (migration 100) for listable
@@ -366,12 +373,17 @@ func (p *PersistenceProcessor) persistSourceLanguageRow(ctx context.Context, pla
 		return 0, fmt.Errorf("%w: original persistence: specscene marshal failed: %w", scriptpkg.ErrPostprocessFailed, err)
 	}
 	key := computeIdempotencyKey(plan)
-	lineageJSON, err := json.Marshal(map[string]string{
+	episodeID, episodeRevision := planEpisodeIdentity(plan)
+	lineage := map[string]any{
 		"project":            strings.TrimSpace(plan.Project),
-		"generation_item_id": strings.TrimSpace(plan.ID),
+		"generation_item_id": planGenerationItemID(plan),
+		"episode_id":         episodeID,
+		"episode_revision":   episodeRevision,
 		"language":           strings.TrimSpace(plan.Language),
 		"idempotency_key":    key,
-	})
+	}
+	addOverlapAuthorizationMetadata(lineage, plan)
+	lineageJSON, err := json.Marshal(lineage)
 	if err != nil {
 		return 0, fmt.Errorf("%w: original persistence: lineage marshal failed: %w", scriptpkg.ErrPostprocessFailed, err)
 	}
@@ -382,7 +394,9 @@ func (p *PersistenceProcessor) persistSourceLanguageRow(ctx context.Context, pla
 		FinalWordCount: input.WordCount, OutputText: input.Text,
 		NarrativeText: input.Text, FullDocument: input.Text,
 		SpecScene: string(specSceneJSON), IdempotencyKey: key,
-		MetadataJSON: string(lineageJSON), Version: 1,
+		EpisodeID:       episodeID,
+		EpisodeRevision: episodeRevision,
+		MetadataJSON:    string(lineageJSON), Version: 1,
 	}
 	id, err := p.repo.SaveScript(ctx, rec, buildSectionsFromScenes(input.SpecScene.Scenes), nil)
 	if err != nil {
@@ -463,4 +477,40 @@ func sanitizeSpecSceneOutputForPersistence(in scriptpkg.SpecSceneOutput) scriptp
 		out.Scenes[i] = outScene
 	}
 	return out
+}
+
+// planEpisodeIdentity returns the explicit editorial identity and revision of
+// a resolved plan, with a deterministic fallback for legacy plans created
+// before the explicit fields existed. The fallback uses the project and the
+// plan's generation item identity, never a timestamp or run id.
+func planEpisodeIdentity(plan *scriptpkg.ResolvedGenerationPlan) (string, string) {
+	if plan == nil {
+		return "", scriptpkg.DefaultEpisodeRevision
+	}
+	revision := scriptpkg.NormalizeEpisodeRevision(plan.EpisodeRevision)
+	episodeID := strings.TrimSpace(plan.EpisodeID)
+	if episodeID == "" {
+		episodeID = scriptpkg.EpisodeID(plan.Project, planGenerationItemID(plan))
+	}
+	return episodeID, revision
+}
+
+func planGenerationItemID(plan *scriptpkg.ResolvedGenerationPlan) string {
+	if plan == nil {
+		return ""
+	}
+	if itemID := strings.TrimSpace(plan.GenerationItemID); itemID != "" {
+		return itemID
+	}
+	return strings.TrimSpace(plan.ID)
+}
+
+// addOverlapAuthorizationMetadata records the audit proof whenever the plan
+// carries an explicit duplicate-overlap override.
+func addOverlapAuthorizationMetadata(metadata map[string]any, plan *scriptpkg.ResolvedGenerationPlan) {
+	if plan == nil || !plan.AllowScriptOverlap || plan.ScriptOverlapAuthorization == nil {
+		return
+	}
+	metadata["allow_script_overlap"] = true
+	metadata["script_overlap_authorization"] = plan.ScriptOverlapAuthorization
 }

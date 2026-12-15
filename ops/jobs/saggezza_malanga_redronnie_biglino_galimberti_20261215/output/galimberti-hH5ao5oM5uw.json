@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=hH5ao5oM5uw",
+ "title": "Umberto Galimberti al Libro Possibile 2026",
+ "channel": "Il Libro Possibile ",
+ "subject": "Umberto Galimberti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:43",
+   "topic": "Galimberti al Libro Possibile",
+   "vector_description": "Libro Possibile 2026 Galimberti giovani futuro",
+   "summary": "Galimberti ospite al Libro Possibile 2026 sui giovani e il futuro."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:19",
+   "end": "03:59",
+   "topic": "Abbiamo tolto il futuro ai giovani",
+   "vector_description": "tolto futuro giovani Galimberti generazioni vecchi",
+   "summary": "Abbiamo tolto il futuro ai giovani: tre generazioni contro natura."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Al Libro Possibile 2026",
+   "vector_description": "Libro Possibile Galimberti 2026",
+   "summary": "Galimberti al Libro Possibile 2026."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:19",
+   "end": "03:34",
+   "topic": "Il futuro tolto ai giovani",
+   "vector_description": "futuro tolto giovani generazioni",
+   "summary": "Abbiamo tolto il futuro ai giovani, dice Galimberti."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:17",
+   "topic": "Libro Possibile 2026",
+   "vector_description": "Libro Possibile 2026 Galimberti",
+   "summary": "Galimberti al Libro Possibile 2026."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:19",
+   "end": "03:32",
+   "topic": "Contro natura",
+   "vector_description": "tre generazioni contro natura giovani",
+   "summary": "Tre generazioni di ragazzi contro natura."
+  }
+ ]
+}

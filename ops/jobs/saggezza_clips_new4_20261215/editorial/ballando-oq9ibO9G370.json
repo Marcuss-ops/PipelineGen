@@ -1,0 +1,123 @@
+{
+ "group": "ballando",
+ "video_url": "https://www.youtube.com/watch?v=oq9ibO9G370",
+ "title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+ "channel": "RaiNews",
+ "celebrity": "Noemi Bocchi",
+ "speakers": [
+  "Noemi Bocchi",
+  "Francesco Totti",
+  "Giovanni",
+  "giurati Ballando con le Stelle"
+ ],
+ "mentioned_people": [
+  "Noemi Bocchi",
+  "Francesco Totti",
+  "Giovanni",
+  "Mariotto"
+ ],
+ "folder_id": "1N15ZimjGnl2jKnmuyhxrcy_XflDRwtyV",
+ "subfolder_name": "20261215-oq9ibO9G370",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:53",
+   "end": "01:32",
+   "topic": "Dedica Bocchi e Totti nell'angolo",
+   "vector_description": "Noemi Bocchi dedica Giovanni Francesco Totti angolo orecchie bello amore mio moglie difficoltà Ballando",
+   "summary": "Finisce il ballo e Bocchi trova Totti nell'angolo: voleva prenderlo dalle orecchie e dirgli bello amore mio."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:40",
+   "end": "02:00",
+   "topic": "Felice che Francesco condividesse il percorso",
+   "vector_description": "Noemi Bocchi Francesco Totti percorso condiviso felice venire vedermi Ballando finale",
+   "summary": "Bocchi è felice che Totti abbia condiviso un pezzettino del suo percorso."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:00",
+   "end": "02:24",
+   "topic": "Era lì per me mi ha fatto innamorare",
+   "vector_description": "Noemi Bocchi Era lì per me Francesco Totti differenza passato amata umiltà innamorare uomo donna",
+   "summary": "Era lì per me, non per lui: mi ha fatto sentire amata e innamorare di lui."
+  },
+  {
+   "clip_id": 4,
+   "start": "02:51",
+   "end": "03:06",
+   "topic": "Si parlava di Totti e basta",
+   "vector_description": "Noemi Bocchi Totti secondo piano mettersi in mostra edizione Ballando mossa bella giusta critica",
+   "summary": "La mossa è bella, ma si parlava solo di Totti e Bocchi passa in secondo piano."
+  },
+  {
+   "clip_id": 5,
+   "start": "03:36",
+   "end": "03:55",
+   "topic": "Falsare la gara conflitto di interesse",
+   "summary": "Un giudice non può andare in altri programmi a dire che Bocchi deve cambiare faccia.",
+   "vector_description": "gara falsata giudice programmi televisivi cambiare faccia Noemi conflitto interesse imparziale Ballando"
+  },
+  {
+   "clip_id": 6,
+   "start": "04:43",
+   "end": "05:18",
+   "topic": "Vincere la sfida con me stessa",
+   "vector_description": "Noemi Bocchi Giovanni finale vincere sfida me stessa passato ripartire più forte meritato fatica gara",
+   "summary": "Vincere sarebbe vincere una sfida con sé stessa e con tutto il suo passato."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:48",
+   "end": "02:03",
+   "topic": "Volevi venire a vedermi",
+   "vector_description": "Francesco Totti Noemi Bocchi venire vedermi una volta era lì per me Ballando dedica",
+   "summary": "Francesco, volevi venire a vedermi una volta o no? Era lì per me."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:14",
+   "end": "02:24",
+   "topic": "Mi ha fatto innamorare",
+   "vector_description": "Noemi Bocchi Francesco Totti amata umiltà rapporto uomo donna innamorare",
+   "summary": "Mi ha fatto sentire amata e mi ha fatto innamorare di lui."
+  },
+  {
+   "hook_id": 3,
+   "start": "03:36",
+   "end": "03:50",
+   "topic": "Come falsare una gara",
+   "vector_description": "falsare gara giudice cambiare faccia Noemi Bocchi conflitto interesse Ballando",
+   "summary": "Quello che sta succedendo è come falsare una gara."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:25",
+   "end": "01:32",
+   "topic": "Bello amore mio",
+   "vector_description": "Francesco Totti orecchie bello amore mio moglie so troppo difficoltà Noemi Bocchi",
+   "summary": "Prendo le orecchie a Francesco e gli faccio: bello amore mio."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:09",
+   "end": "00:20",
+   "topic": "Mi tremano le gambe",
+   "vector_description": "Noemi Bocchi gambe tremano rilassarsi giorno attesa fine Ballando Giovanni",
+   "summary": "Mi tremano le gambe: aspetto ancora il giorno in cui mi rilasserò."
+  },
+  {
+   "micro_id": 3,
+   "start": "05:12",
+   "end": "05:25",
+   "topic": "Me lo sono meritato",
+   "vector_description": "Noemi Bocchi meritato fatica gara vita senza visto Ballando finale",
+   "summary": "Sarebbe dire: questo me lo sono meritato, dopo tutta la fatica."
+  }
+ ]
+}

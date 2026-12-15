@@ -1,0 +1,255 @@
+{
+ "url": "https://www.youtube.com/watch?v=uiQMlzO3rgM",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261215-clips-uiQMlzO3rgM",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:45",
+   "name": "Angeli immortali senza memoria",
+   "category": "interview",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 3",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Battiato: siamo angeli immortali caduti nelle tenebre senza memoria, destinati a errare fino a guarigione.",
+   "topics": [
+    "Angeli immortali senza memoria",
+    "Battiato",
+    "angeli",
+    "immortali",
+    "memoria",
+    "guarigione",
+    "meditazione",
+    "cantare"
+   ],
+   "tags": [
+    "Battiato",
+    "angeli",
+    "immortali",
+    "memoria",
+    "guarigione",
+    "meditazione",
+    "cantare"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Franco Battiato",
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:50",
+   "name": "Non immortali ma eterni",
+   "category": "interview",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 3",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Non siamo immortali ma eterni: acquisita la consapevolezza totale, l'esperienza finisce e scendiamo dalla giostra.",
+   "topics": [
+    "Non immortali ma eterni",
+    "eterni",
+    "immortali",
+    "esperienza",
+    "consapevolezza",
+    "giostra"
+   ],
+   "tags": [
+    "eterni",
+    "immortali",
+    "esperienza",
+    "consapevolezza",
+    "giostra"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Franco Battiato",
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:49",
+   "name": "L'amore non è bisogno",
+   "category": "interview",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 3",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Se dici ho bisogno di amore, il rapporto è disarmonico: per essere in armonia non devi aver bisogno di nessuno.",
+   "topics": [
+    "L'amore non è bisogno",
+    "amore",
+    "bisogno",
+    "sesso",
+    "armonia",
+    "distacco",
+    "rapporto",
+    "disarmonico"
+   ],
+   "tags": [
+    "amore",
+    "bisogno",
+    "sesso",
+    "armonia",
+    "distacco",
+    "rapporto",
+    "disarmonico"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Franco Battiato",
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "Siamo eterni, non immortali",
+   "category": "hook",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 3",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "C'è una bella differenza: non siamo immortali, siamo eterni.",
+   "topics": [
+    "Siamo eterni, non immortali",
+    "eterni",
+    "immortali",
+    "c'è",
+    "differenza",
+    "giostra",
+    "esperienza"
+   ],
+   "tags": [
+    "eterni",
+    "immortali",
+    "c'è",
+    "differenza",
+    "giostra",
+    "esperienza"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Franco Battiato",
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:20",
+   "name": "Angeli caduti senza memoria",
+   "category": "hook",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 3",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Siamo angeli immortali caduti nelle tenebre senza più memoria.",
+   "topics": [
+    "Angeli caduti senza memoria",
+    "angeli",
+    "caduti",
+    "tenebre",
+    "senza",
+    "memoria",
+    "Battiato"
+   ],
+   "tags": [
+    "angeli",
+    "caduti",
+    "tenebre",
+    "senza",
+    "memoria",
+    "Battiato"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Franco Battiato",
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:22",
+   "name": "Scendiamo da questa giostra",
+   "category": "micro",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 3",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Acquisita la consapevolezza, scendiamo da questa giostra che ci siamo costruiti.",
+   "topics": [
+    "Scendiamo da questa giostra",
+    "giostra",
+    "consapevolezza",
+    "esperienza",
+    "finisce",
+    "scendere"
+   ],
+   "tags": [
+    "giostra",
+    "consapevolezza",
+    "esperienza",
+    "finisce",
+    "scendere"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Franco Battiato",
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:23",
+   "name": "Ho bisogno di amore è disarmonia",
+   "category": "micro",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 3",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Dire ho bisogno di amore vuol dire vivere un rapporto disarmonico.",
+   "topics": [
+    "Ho bisogno di amore è disarmonia",
+    "bisogno",
+    "amore",
+    "disarmonico",
+    "armonia",
+    "nessuno"
+   ],
+   "tags": [
+    "bisogno",
+    "amore",
+    "disarmonico",
+    "armonia",
+    "nessuno"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Franco Battiato",
+    "Corrado Malanga"
+   ]
+  }
+ ]
+}

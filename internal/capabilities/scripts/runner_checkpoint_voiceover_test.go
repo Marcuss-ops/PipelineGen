@@ -88,6 +88,18 @@ func TestValidateCheckpointVoiceoversRequiresMatchingProfileAndBytes(t *testing.
 		require.False(t, exists)
 	})
 
+	t.Run("invalidation_scope tts invalidates checkpoint", func(t *testing.T) {
+		runner := &Runner{voiceoverGen: checkpointFingerprintGenerator{expected: "profile-v1"}, log: zap.NewNop()}
+		scoped := request
+		scoped.InvalidationScope = []string{"tts"}
+		oldRunRef := ref
+		oldRunRef.SynthesisRunID = "previous-run"
+		result := newResult(oldRunRef)
+		runner.validateCheckpointVoiceovers(ctx, "run-1", scoped, routing, result)
+		_, exists := result.Scenes[0].Voiceover["it"]
+		require.False(t, exists)
+	})
+
 	t.Run("force refresh preserves audio already synthesized in this run", func(t *testing.T) {
 		runner := &Runner{voiceoverGen: checkpointFingerprintGenerator{expected: "profile-v1"}, log: zap.NewNop()}
 		force := request

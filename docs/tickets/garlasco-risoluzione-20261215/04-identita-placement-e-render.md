@@ -50,3 +50,14 @@ La stessa sorgente può avere due placement con finestre, audio, sottotitoli o e
 ## Prova di chiusura
 
 Test unitari verdi su renderunits, localization e finaljob. Canarino con una stessa clip in due placement di durata diversa: il video contiene entrambi, con finestre e audio corretti, e il manifest mostra due `render_artifact_id` distinti collegati alla stessa `source_asset_id`. Nessun obbligo di usare clip tutte differenti.
+
+## Esito implementazione (15 dicembre 2026)
+
+- `renderunits`: `SceneRenderUnit`/`RenderUnitKeyWithWindow`/`RenderUnitKeyForUnit` includono indice clip e finestra (`source_in/out_ms`); `RecordRenderStageProgress` usa il `VariantKey`.
+- `localization`: `LocalizedClipPlan` ha `SourceInMS`/`SourceOutMS`/`PlacementIndex`, validati; `Fingerprint` e `localizedRevision` includono la finestra; il compiler imposta `Video.SourceInUS` reale e il manifest frame count dell'asset sorgente intero.
+- `LocalizedRenderResult` ha `PlacementIndex`, `SourceInUS`, `SourceOutUS`, `VariantKey`; `LocalizedRenderInput` propaga la finestra; tutti i fan-out (fixed, script, voiceover, streaming) la popolano.
+- `finaljob`: `CertifiedLocalizedRenderForPlacement` e `resolveFinalJobFixedMediaAssetForPlacement` risolvono per placement+finestra senza fallback al primo render; il builder fixed usa indice e finestra del placement.
+- Test: `renderunits/render_units_window_test.go`, `localization/window_identity_test.go`, `finaljob/final_job_placement_resolution_test.go` (verdi).
+- Dedupe runtime asset in `finaljob/final_job_handoff.go` ora per `(role, asset_id, sha256)` con fallback SHA di `final_audio_sha256`; test `finaljob/final_job_runtime_asset_dedupe_test.go`.
+- Manifest di consegna per-placement (`contract/delivery_manifest.go`) con `placement_id`, `render_job_id`, `render_artifact_id`, `render_sha256` e SHA master/video finale; allegato ai metadata di `script_json` e `final_video` in `artifacts_persistence.go`; test `contract/delivery_manifest_test.go` e `artifacts_persistence_delivery_manifest_test.go` (verdi).
+- Residuo: verifica sul job reale che il manifest allegato corrisponda ai byte scaricati del video finale (canary ticket 09).

@@ -23,11 +23,13 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cli"
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/event"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/toolchain"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outbox"
 )
 
 const (
@@ -129,6 +131,21 @@ func (r *folderOnboardReport) write(path string) error {
 	return nil
 }
 
+// resolveOnboardCanonicalCommitter validates the canonical media backend
+// before any Drive listing or report is written. Without the PostgreSQL
+// committer every queued indexing event would dead-letter, so the command must
+// fail fast with an actionable configuration error.
+func resolveOnboardCanonicalCommitter(root *wiring.ComposeRoot) (persistence.AssetCommitter, error) {
+	if root == nil {
+		return nil, fmt.Errorf("canonical media AssetCommitter is unavailable: composition root is nil; enable PIPELINEGEN_MEDIA_POSTGRES_ENABLED and configure PIPELINEGEN_MEDIA_POSTGRES_DSN before onboarding")
+	}
+	committer, ok := root.CanonicalAssetWriter.(persistence.AssetCommitter)
+	if !ok || committer == nil || root.DB == nil || root.DB.DB == nil {
+		return nil, fmt.Errorf("canonical media AssetCommitter is unavailable; enable PIPELINEGEN_MEDIA_POSTGRES_ENABLED and configure PIPELINEGEN_MEDIA_POSTGRES_DSN before onboarding")
+	}
+	return committer, nil
+}
+
 // RunOnboardFolder is the `admin onboard-folder` command.
 func RunOnboardFolder(args []string) error {
 	fs := flag.NewFlagSet("onboard-folder", flag.ContinueOnError)
@@ -171,6 +188,20 @@ func RunOnboardFolder(args []string) error {
 	if root == nil || root.Drive == nil || root.Drive.Reader == nil || root.Repos == nil || root.Repos.ClipsRepo == nil || root.Outbox == nil || root.Outbox.Dispatcher == nil || root.Outbox.EventsPool == nil || root.Outbox.EventsRepo == nil {
 		return fmt.Errorf("drive reader, clips repository and outbox dispatcher are required")
 	}
+	committer, err := resolveOnboardCanonicalCommitter(root)
+	if err != nil {
+		return err
+	}
+	// Admin composition creates its dispatcher before attaching the canonical
+	// media writer. Rebind the dispatcher just like ingest-stock-folder and
+	// index-drive-clip so indexing uses the same PostgreSQL AssetCommitter as
+	// the running server, instead of dead-lettering every asset.
+	root.Outbox.Dispatcher = outbox.NewDispatcher(
+		root.Outbox.EventsRepo,
+		outbox.NewManager(root.DB.DB, log),
+		log,
+		committer,
+	)
 
 	ctx, cancel := context.WithTimeout(context.Background(), 6*time.Hour)
 	defer cancel()

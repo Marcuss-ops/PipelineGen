@@ -1,0 +1,53 @@
+{
+ "url": "https://www.youtube.com/watch?v=sRQe2TUqRS0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-sRQe2TUqRS0",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:28",
+   "end": "01:43",
+   "name": "Il reperto 29, il cucchiaino",
+   "category": "micro",
+   "source_title": "Garlasco, svolta: indagato il colonnello del RIS Alberto Marino - Ore 14 del 04/12/26",
+   "source_channel": "Rai",
+   "summary": "Il reperto 29 è il cucchiaino dell'ultima colazione, sul divano vicino ai cereali.",
+   "topics": [
+    "Il reperto 29, il cucchiaino",
+    "reperto",
+    "cucchiaino",
+    "colazione",
+    "divano",
+    "cereali",
+    "Chiara"
+   ],
+   "tags": [
+    "reperto",
+    "cucchiaino",
+    "colazione",
+    "divano",
+    "cereali",
+    "Chiara"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Pavia",
+    "Stasi"
+   ]
+  }
+ ]
+}

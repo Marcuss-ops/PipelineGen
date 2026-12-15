@@ -22,9 +22,11 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/google/uuid"
 	"go.uber.org/zap"
 )
@@ -74,13 +76,31 @@ func (s *GenerationRunStarter) Start(ctx context.Context, req contract.GenerateR
 	}
 
 	now := time.Now().UTC()
+	itemID := strings.TrimSpace(req.GenerationItemID)
+	if itemID == "" {
+		itemID = strings.TrimSpace(req.IdempotencyKey)
+	}
+	episodeID := strings.TrimSpace(req.EpisodeID)
+	if episodeID == "" {
+		episodeID = scriptpkg.EpisodeID(req.Project, itemID)
+	}
+	revision := scriptpkg.NormalizeEpisodeRevision(req.EpisodeRevision)
+	attemptNumber := req.AttemptNumber
+	if attemptNumber < 1 {
+		attemptNumber = 1
+	}
 	run := &GenerationRun{
-		ID:           "run_" + uuid.New().String(),
-		Request:      req,
-		Status:       RunStatusPending,
-		CurrentStage: StageNormalizing,
-		CreatedAt:    now,
-		UpdatedAt:    now,
+		ID:                   "run_" + uuid.New().String(),
+		Request:              req,
+		EpisodeID:            episodeID,
+		EpisodeRevision:      revision,
+		AttemptKind:          scriptpkg.NormalizeAttemptKind(req.AttemptKind, revision),
+		AttemptNumber:        attemptNumber,
+		IdempotencyKeySource: strings.TrimSpace(req.IdempotencyKeySource),
+		Status:               RunStatusPending,
+		CurrentStage:         StageNormalizing,
+		CreatedAt:            now,
+		UpdatedAt:            now,
 	}
 	if s.repo != nil {
 		if err := s.repo.Create(ctx, run); err != nil {

@@ -152,7 +152,47 @@ func PersistGeneratedArtifactsWithOptions(
 		}
 	}
 
+	artifacts = attachDeliveryPlacementManifest(artifacts, result)
 	return artifacts, nil
+}
+
+// attachDeliveryPlacementManifest copies the per-placement certification block
+// (voice profile + TTS bytes for every narrated placement, source -> render
+// artifact identity for every render variant) into the artifact metadata of
+// the script and final video entries. The final video SHA is taken from the
+// artifact that is actually being delivered, not from an older receipt.
+func attachDeliveryPlacementManifest(artifacts []job.Artifact, result *domainScript.GenerationResult) []job.Artifact {
+	if result == nil || len(result.DeliveryManifest) == 0 {
+		return artifacts
+	}
+	finalVideoSHA := ""
+	if raw, ok := result.DeliveryManifest["final_video_sha256"].(string); ok {
+		finalVideoSHA = strings.ToLower(strings.TrimSpace(raw))
+	}
+	for _, artifact := range artifacts {
+		if artifact.Kind == job.ArtifactKindFinalVideo && strings.TrimSpace(artifact.SHA256) != "" {
+			finalVideoSHA = strings.ToLower(strings.TrimSpace(artifact.SHA256))
+		}
+	}
+	manifest := make(map[string]any, len(result.DeliveryManifest))
+	for key, value := range result.DeliveryManifest {
+		manifest[key] = value
+	}
+	manifest["final_video_sha256"] = finalVideoSHA
+	for index := range artifacts {
+		switch artifacts[index].Kind {
+		case job.ArtifactKindScriptJSON, job.ArtifactKindFinalVideo:
+			if artifacts[index].ArtifactMetadata == nil {
+				artifacts[index].ArtifactMetadata = make(map[string]any)
+			}
+			copied := make(map[string]any, len(manifest))
+			for key, value := range manifest {
+				copied[key] = value
+			}
+			artifacts[index].ArtifactMetadata["delivery_manifest"] = copied
+		}
+	}
+	return artifacts
 }
 
 // persistScriptJSONArtifact writes the public script.json projection. Local

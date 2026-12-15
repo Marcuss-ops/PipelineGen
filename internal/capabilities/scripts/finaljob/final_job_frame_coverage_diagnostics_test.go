@@ -49,7 +49,7 @@ func TestFinalJobValidateVideoCoverageAllowsAtMostOneHoldFrame(t *testing.T) {
 			if !tc.wantErr && err != nil {
 				t.Fatalf("residual %d frame(s) rejected: %v", tc.residual, err)
 			}
-			if tc.wantErr && err != nil && !strings.Contains(err.Error(), "frames" ) {
+			if tc.wantErr && err != nil && !strings.Contains(err.Error(), "frames") {
 				t.Fatalf("coverage error lacks frame diagnostics: %v", err)
 			}
 		})

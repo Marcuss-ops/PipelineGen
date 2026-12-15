@@ -1,0 +1,261 @@
+{
+ "url": "https://www.youtube.com/watch?v=s7S91UnmOBw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-s7S91UnmOBw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:04",
+   "end": "00:18",
+   "name": "Garofano e Marino nel mirino dei PM",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano e Marino nel mirino dei PM - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano e Marino finiscono nel mirino dei magistrati di Pavia.",
+   "topics": [
+    "Garofano e Marino nel mirino dei PM",
+    "Garofano",
+    "Marino",
+    "mirino",
+    "Pavia",
+    "indagini",
+    "RIS",
+    "2007"
+   ],
+   "tags": [
+    "Garofano",
+    "Marino",
+    "mirino",
+    "Pavia",
+    "indagini",
+    "RIS",
+    "2007"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "Perquisizioni RIS di Parma in corso",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano e Marino nel mirino dei PM - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Le perquisizioni alla casa di Marino e al RIS di Parma proseguono su ordine della Procura di Pavia.",
+   "topics": [
+    "Perquisizioni RIS di Parma in corso",
+    "perquisizioni",
+    "RIS",
+    "Parma",
+    "Marino",
+    "casa",
+    "Moscova",
+    "Pavia",
+    "ordine"
+   ],
+   "tags": [
+    "perquisizioni",
+    "RIS",
+    "Parma",
+    "Marino",
+    "casa",
+    "Moscova",
+    "Pavia",
+    "ordine"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "02:20",
+   "end": "02:35",
+   "name": "Scambio volontario cucchiaino-pedali ipotizzato",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano e Marino nel mirino dei PM - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Si indaga se lo scambio tra cucchiaino della colazione e campione sui pedali sia stato volontario.",
+   "topics": [
+    "Scambio volontario cucchiaino-pedali ipotizzato",
+    "scambio",
+    "volontario",
+    "cucchiaino",
+    "reperto",
+    "pedali",
+    "Umberto"
+   ],
+   "tags": [
+    "scambio",
+    "volontario",
+    "cucchiaino",
+    "reperto",
+    "pedali",
+    "Umberto"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "00:04",
+   "end": "00:18",
+   "name": "Nel mirino dei magistrati",
+   "category": "hook",
+   "source_title": "Garlasco, Garofano e Marino nel mirino dei PM - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano e Marino nel mirino dei PM di Pavia.",
+   "topics": [
+    "Nel mirino dei magistrati",
+    "mirino",
+    "magistrati",
+    "Garofano",
+    "Marino",
+    "RIS"
+   ],
+   "tags": [
+    "mirino",
+    "magistrati",
+    "Garofano",
+    "Marino",
+    "RIS"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "02:20",
+   "end": "02:35",
+   "name": "Scambio volontario tra campioni?",
+   "category": "hook",
+   "source_title": "Garlasco, Garofano e Marino nel mirino dei PM - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Si ipotizza uno scambio volontario tra il cucchiaino e il campione sui pedali.",
+   "topics": [
+    "Scambio volontario tra campioni?",
+    "scambio",
+    "volontario",
+    "campioni",
+    "cucchiaino",
+    "pedali"
+   ],
+   "tags": [
+    "scambio",
+    "volontario",
+    "campioni",
+    "cucchiaino",
+    "pedali"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:21",
+   "name": "Perquisizioni ancora in corso",
+   "category": "micro",
+   "source_title": "Garlasco, Garofano e Marino nel mirino dei PM - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Le perquisizioni sono ancora in corso, iniziate la mattina presto.",
+   "topics": [
+    "Perquisizioni ancora in corso",
+    "perquisizioni",
+    "corso",
+    "casa",
+    "Marino",
+    "RIS",
+    "Parma",
+    "mattina"
+   ],
+   "tags": [
+    "perquisizioni",
+    "corso",
+    "casa",
+    "Marino",
+    "RIS",
+    "Parma",
+    "mattina"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "02:20",
+   "end": "02:31",
+   "name": "Il famoso BP sui pedali",
+   "category": "micro",
+   "source_title": "Garlasco, Garofano e Marino nel mirino dei PM - Ore 14 Sera 10/12/2026",
+   "source_channel": "Rai",
+   "summary": "Il campione repertato a settembre 2007 sui pedali della bici Umberto Dei di Stasi.",
+   "topics": [
+    "Il famoso BP sui pedali",
+    "pedali",
+    "bici",
+    "Umberto",
+    "settembre",
+    "2007",
+    "campione"
+   ],
+   "tags": [
+    "pedali",
+    "bici",
+    "Umberto",
+    "settembre",
+    "2007",
+    "campione"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  }
+ ]
+}

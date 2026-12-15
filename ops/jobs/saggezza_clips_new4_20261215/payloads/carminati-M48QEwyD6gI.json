@@ -1,0 +1,417 @@
+{
+ "url": "https://www.youtube.com/watch?v=M48QEwyD6gI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "15np7pWsPZgpMQ6qXwrR0-NNiBSKZdZx1",
+  "subfolder_name": "20261215-clips-M48QEwyD6gI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:19",
+   "name": "Carminati il padrone arrestato in carcere",
+   "category": "interview",
+   "source_title": "Nuova misura cautelare per Massimo Carminati mentre è in carcere",
+   "source_channel": "RaiNews",
+   "summary": "Lo chiamavano il padrone o er capoccia: Carminati viene di nuovo arrestato in carcere.",
+   "topics": [
+    "Carminati il padrone arrestato in carcere",
+    "Massimo",
+    "Carminati",
+    "padrone",
+    "capoccia",
+    "Cecato",
+    "NAR",
+    "Banda",
+    "Magliana",
+    "condannato",
+    "dieci",
+    "anni",
+    "Mafia",
+    "Capitale",
+    "arrestato",
+    "misura",
+    "cautelare",
+    "carcere"
+   ],
+   "tags": [
+    "Massimo",
+    "Carminati",
+    "padrone",
+    "capoccia",
+    "Cecato",
+    "NAR",
+    "Banda",
+    "Magliana",
+    "condannato",
+    "dieci",
+    "anni",
+    "Mafia",
+    "Capitale",
+    "arrestato",
+    "misura",
+    "cautelare",
+    "carcere"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Massimo Carminati",
+    "Buzzi",
+    "Carrelli",
+    "Vannacci"
+   ]
+  },
+  {
+   "start": "00:19",
+   "end": "00:36",
+   "name": "Ordinanza a Sulmona ed estorsioni dai colloqui",
+   "category": "interview",
+   "source_title": "Nuova misura cautelare per Massimo Carminati mentre è in carcere",
+   "source_channel": "RaiNews",
+   "summary": "L'ordinanza viene notificata a Sulmona: secondo l'accusa ordinava estorsioni dai colloqui in carcere.",
+   "topics": [
+    "Ordinanza a Sulmona ed estorsioni dai colloqui",
+    "ordinanza",
+    "custodia",
+    "cautelare",
+    "cella",
+    "Sulmona",
+    "SCO",
+    "Squadra",
+    "Mobile",
+    "Roma",
+    "estorsioni",
+    "colloqui",
+    "carcere",
+    "figlio",
+    "fratello",
+    "indagati",
+    "otto",
+    "arrestati",
+    "immobiliaristi",
+    "imprenditori",
+    "romani"
+   ],
+   "tags": [
+    "ordinanza",
+    "custodia",
+    "cautelare",
+    "cella",
+    "Sulmona",
+    "SCO",
+    "Squadra",
+    "Mobile",
+    "Roma",
+    "estorsioni",
+    "colloqui",
+    "carcere",
+    "figlio",
+    "fratello",
+    "indagati",
+    "otto",
+    "arrestati",
+    "immobiliaristi",
+    "imprenditori",
+    "romani"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Massimo Carminati",
+    "Buzzi",
+    "Carrelli",
+    "Vannacci"
+   ]
+  },
+  {
+   "start": "00:36",
+   "end": "00:57",
+   "name": "Buzzi Carrelli Superbonus mediazione 4% 50%",
+   "category": "interview",
+   "source_title": "Nuova misura cautelare per Massimo Carminati mentre è in carcere",
+   "source_channel": "RaiNews",
+   "summary": "Business Superbonus: la mediazione da 4% viene pretesa al 50%.",
+   "topics": [
+    "Buzzi Carrelli Superbonus mediazione 4% 50%",
+    "Buzzi",
+    "Carrelli",
+    "Futuro",
+    "Libertà",
+    "Vannacci",
+    "Superbonus",
+    "mediazione",
+    "ditte",
+    "condomini",
+    "ristrutturazione",
+    "contratto",
+    "compenso",
+    "preteso",
+    "50%",
+    "gruppo",
+    "criminale"
+   ],
+   "tags": [
+    "Buzzi",
+    "Carrelli",
+    "Futuro",
+    "Libertà",
+    "Vannacci",
+    "Superbonus",
+    "mediazione",
+    "ditte",
+    "condomini",
+    "ristrutturazione",
+    "contratto",
+    "compenso",
+    "preteso",
+    "50%",
+    "gruppo",
+    "criminale"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Massimo Carminati",
+    "Buzzi",
+    "Carrelli",
+    "Vannacci"
+   ]
+  },
+  {
+   "start": "00:57",
+   "end": "01:12",
+   "name": "Maxi estorsione pistola alla tempia 1,2 milioni",
+   "category": "interview",
+   "source_title": "Nuova misura cautelare per Massimo Carminati mentre è in carcere",
+   "source_channel": "RaiNews",
+   "summary": "Pistola alla tempia fuori dalla scuola del figlio e richiesta di 1,2 milioni in contanti.",
+   "topics": [
+    "Maxi estorsione pistola alla tempia 1,2 milioni",
+    "maxi",
+    "estorsione",
+    "imprenditore",
+    "fuori",
+    "scuola",
+    "figlio",
+    "pistola",
+    "tempia",
+    "richiesta",
+    "1200000",
+    "contanti",
+    "denuncia",
+    "manager",
+    "febbraio",
+    "nuovo",
+    "Mondo",
+    "Mezzo"
+   ],
+   "tags": [
+    "maxi",
+    "estorsione",
+    "imprenditore",
+    "fuori",
+    "scuola",
+    "figlio",
+    "pistola",
+    "tempia",
+    "richiesta",
+    "1200000",
+    "contanti",
+    "denuncia",
+    "manager",
+    "febbraio",
+    "nuovo",
+    "Mondo",
+    "Mezzo"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Massimo Carminati",
+    "Buzzi",
+    "Carrelli",
+    "Vannacci"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:13",
+   "name": "Il padrone continuava a comandare su Roma",
+   "category": "hook",
+   "source_title": "Nuova misura cautelare per Massimo Carminati mentre è in carcere",
+   "source_channel": "RaiNews",
+   "summary": "Avevano quasi paura a nominarlo, ma anche in carcere comandava su Roma.",
+   "topics": [
+    "Il padrone continuava a comandare su Roma",
+    "padrone",
+    "capoccia",
+    "paura",
+    "nominarlo",
+    "carcere",
+    "comandare",
+    "Roma",
+    "Massimo",
+    "Carminati",
+    "Cecato"
+   ],
+   "tags": [
+    "padrone",
+    "capoccia",
+    "paura",
+    "nominarlo",
+    "carcere",
+    "comandare",
+    "Roma",
+    "Massimo",
+    "Carminati",
+    "Cecato"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Massimo Carminati",
+    "Buzzi",
+    "Carrelli",
+    "Vannacci"
+   ]
+  },
+  {
+   "start": "00:57",
+   "end": "01:10",
+   "name": "Pistola alla tempia fuori dalla scuola",
+   "category": "hook",
+   "source_title": "Nuova misura cautelare per Massimo Carminati mentre è in carcere",
+   "source_channel": "RaiNews",
+   "summary": "Maxi estorsione fuori dalla scuola del figlio: pistola alla tempia e 1,2 milioni chiesti.",
+   "topics": [
+    "Pistola alla tempia fuori dalla scuola",
+    "estorsione",
+    "imprenditore",
+    "scuola",
+    "figlio",
+    "pistola",
+    "tempia",
+    "1200000",
+    "contanti",
+    "denuncia",
+    "febbraio",
+    "Mondo",
+    "Mezzo"
+   ],
+   "tags": [
+    "estorsione",
+    "imprenditore",
+    "scuola",
+    "figlio",
+    "pistola",
+    "tempia",
+    "1200000",
+    "contanti",
+    "denuncia",
+    "febbraio",
+    "Mondo",
+    "Mezzo"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Massimo Carminati",
+    "Buzzi",
+    "Carrelli",
+    "Vannacci"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:08",
+   "name": "Lo chiamavano il padrone",
+   "category": "micro",
+   "source_title": "Nuova misura cautelare per Massimo Carminati mentre è in carcere",
+   "source_channel": "RaiNews",
+   "summary": "Lo chiamavano il padrone o er capoccia: quasi paura a nominarlo.",
+   "topics": [
+    "Lo chiamavano il padrone",
+    "padrone",
+    "capoccia",
+    "paura",
+    "nominarlo",
+    "carcere",
+    "comandare",
+    "Roma"
+   ],
+   "tags": [
+    "padrone",
+    "capoccia",
+    "paura",
+    "nominarlo",
+    "carcere",
+    "comandare",
+    "Roma"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Massimo Carminati",
+    "Buzzi",
+    "Carrelli",
+    "Vannacci"
+   ]
+  },
+  {
+   "start": "00:52",
+   "end": "00:57",
+   "name": "Da 4% a 50%",
+   "category": "micro",
+   "source_title": "Nuova misura cautelare per Massimo Carminati mentre è in carcere",
+   "source_channel": "RaiNews",
+   "summary": "Contratto al 4%, ma il compenso preteso diventa il 50%.",
+   "topics": [
+    "Da 4% a 50%",
+    "Superbonus",
+    "contratto",
+    "compenso",
+    "preteso",
+    "50%",
+    "mediazione",
+    "ditte",
+    "condomini"
+   ],
+   "tags": [
+    "Superbonus",
+    "contratto",
+    "compenso",
+    "preteso",
+    "50%",
+    "mediazione",
+    "ditte",
+    "condomini"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Massimo Carminati",
+    "Buzzi",
+    "Carrelli",
+    "Vannacci"
+   ]
+  }
+ ]
+}

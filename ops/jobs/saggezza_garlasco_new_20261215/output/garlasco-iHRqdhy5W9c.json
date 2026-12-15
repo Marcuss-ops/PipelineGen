@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=iHRqdhy5W9c",
+ "title": "Svolta nel caso Garlasco: Garofano sentito in Procura",
+ "channel": "Tg1",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:19",
+   "topic": "Garofano sentito a Pavia per 90 minuti",
+   "vector_description": "Garofano sentito Procura Pavia persona informata RIS Parma 2007 interrogatorio 90 minuti",
+   "summary": "I magistrati di Pavia sentono Garofano come persona informata: guidava il RIS di Parma nel 2007."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:11",
+   "end": "01:24",
+   "topic": "Chiusura indagini e richiesta processo Sempio",
+   "vector_description": "chiusura indagini 28 settembre Sempio processo quattro perizie DNA unghie impronta",
+   "summary": "Mancano tre giorni alla consegna degli atti per chiedere il processo per Andrea Sempio, con quattro perizie."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:09",
+   "end": "02:23",
+   "topic": "Fino a prova contraria c'è una sentenza e un colpevole",
+   "vector_description": "famiglia Poggi silenzio sentenza definitiva colpevole prova contraria",
+   "summary": "La famiglia Poggi resta in silenzio; i legali dicono: fino a prova contraria c'è una sentenza definitiva e un colpevole."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:04",
+   "end": "00:19",
+   "topic": "Convocazione a sorpresa a Pavia",
+   "vector_description": "convocazione sorpresa Pavia Garofano Procura indagini RIS",
+   "summary": "Convocazione a sorpresa in Procura a Pavia, a poche ore dalla chiusura delle indagini."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:11",
+   "end": "01:24",
+   "topic": "Tre giorni alla richiesta di processo",
+   "vector_description": "tre giorni atti processo Sempio perizie DNA",
+   "summary": "A tre giorni dalla consegna, i magistrati sono pronti a chiedere il processo per Sempio."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:09",
+   "end": "02:23",
+   "topic": "C'è una sentenza definitiva",
+   "vector_description": "sentenza definitiva colpevole famiglia Poggi legali",
+   "summary": "Secondo i legali della famiglia c'è una sentenza definitiva e un colpevole, fino a prova contraria."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:11",
+   "end": "03:23",
+   "topic": "Difesa avrà 20 giorni per replicare",
+   "vector_description": "difesa 20 giorni replicare atti fascicolo leggere analizzare",
+   "summary": "La difesa avrà 20 giorni per replicare dopo aver letto gli atti."
+  }
+ ]
+}

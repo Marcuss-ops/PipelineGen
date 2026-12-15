@@ -37,6 +37,13 @@ type scriptOverlapReport struct {
 	// still compared (excluding them would silently disable the gate for the
 	// existing library) but the report says so.
 	LegacyRows int `json:"legacy_rows,omitempty"`
+	// EpisodeID and EpisodeRevision identify the candidate episode and its
+	// editorial revision; only rows with the same pair are technical retries
+	// and are excluded. Another revision of the same episode is compared.
+	EpisodeID       string `json:"episode_id,omitempty"`
+	EpisodeRevision string `json:"episode_revision,omitempty"`
+	// Authorization is the audited proof of an explicit overlap override.
+	Authorization *scriptpkg.ScriptOverlapAuthorization `json:"authorization,omitempty"`
 }
 
 // scriptOverlapMax reads the operator threshold. An unparsable value falls
@@ -136,6 +143,18 @@ func (h *HandlerGenerate) collectScriptOverlap(ctx context.Context, env *scriptp
 	threshold := scriptOverlapMax()
 	sum := &scriptOverlapReport{Threshold: threshold}
 	report.ScriptOverlap = sum
+	overrideAuthorized := false
+	if env.AllowScriptOverlap {
+		if err := scriptpkg.ValidateScriptOverlapAuthorization(env.AllowScriptOverlap, env.ScriptOverlapAuthorization); err != nil {
+			report.Errors = append(report.Errors, err.Error())
+		} else {
+			overrideAuthorized = true
+			sum.Authorization = env.ScriptOverlapAuthorization
+			report.OverlapAuthorization = env.ScriptOverlapAuthorization
+		}
+	} else if env.ScriptOverlapAuthorization != nil {
+		report.Errors = append(report.Errors, "SCRIPT_OVERLAP_AUTHORIZATION_REQUIRED: script_overlap_authorization requires allow_script_overlap=true")
+	}
 	if h.preflightRecentScripts == nil {
 		sum.Reason = "recent-script reader is not wired"
 		sum.Unverified = true
@@ -155,7 +174,11 @@ func (h *HandlerGenerate) collectScriptOverlap(ctx context.Context, env *scriptp
 			continue
 		}
 		project := strings.TrimSpace(item.Project)
-		previous, err := h.preflightRecentScripts.RecentNarratives(ctx, project, strings.TrimSpace(item.Language), 10)
+		episodeID := scriptpkg.EpisodeID(project, item.ID)
+		episodeRevision := scriptpkg.NormalizeEpisodeRevision(item.EpisodeRevision)
+		sum.EpisodeID = episodeID
+		sum.EpisodeRevision = episodeRevision
+		previous, err := h.preflightRecentScripts.RecentNarratives(ctx, project, episodeID, episodeRevision, strings.TrimSpace(item.Language), 10)
 		if err != nil {
 			readerErrs = append(readerErrs, fmt.Sprintf("%v", err))
 			continue
@@ -189,8 +212,10 @@ func (h *HandlerGenerate) collectScriptOverlap(ctx context.Context, env *scriptp
 			message := fmt.Sprintf(
 				"%s: SCRIPT_DUPLICATE_OVERLAP: the text shares %.0f%% of its %d-word shingles with episode %d (%q, %s). Rewrite the shared passages or change the narrative angle; the limit is %.0f%%",
 				label, overlap*100, scriptOverlapShingleSize, past.ScriptID, past.Topic, formatScriptDate(past.CreatedAt), threshold*100)
-			if env.AllowScriptOverlap {
-				report.Warnings = append(report.Warnings, "ALLOWED "+message)
+			if overrideAuthorized {
+				auth := env.ScriptOverlapAuthorization
+				report.Warnings = append(report.Warnings, fmt.Sprintf("ALLOWED %s authorized_by=%s reference=%s reason=%s",
+					message, strings.TrimSpace(auth.Operator), strings.TrimSpace(auth.Reference), strings.TrimSpace(auth.Reason)))
 				continue
 			}
 			report.Errors = append(report.Errors, message)

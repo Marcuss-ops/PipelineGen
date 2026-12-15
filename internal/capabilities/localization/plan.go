@@ -191,6 +191,11 @@ type LocalizedClipPlan struct {
 	// facts to every render boundary.
 	SubtitlesStyle *scriptpkg.VideoVisualStyleSpec `json:"subtitles_style,omitempty"`
 
+	// BypassRenderReuse is a run-scoped control (not a fingerprint input): when
+	// true the renderer skips the content-addressed reuse cache and renders
+	// fresh bytes. Used by the targeted invalidation scope "render".
+	BypassRenderReuse bool `json:"-"`
+
 	// ── Canonical fingerprint ────────────────────────────────────
 	// Fingerprint is the canonical plan digest, computed by the SINGLE
 	// Fingerprint(plan) function. It is persisted on the plan and re-checked

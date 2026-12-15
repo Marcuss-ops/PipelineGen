@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=2Qt9fMfo8T0",
+ "title": "Garlasco, accusations against the RIS: General Garofano speaks out - Domenica In",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:10",
+   "end": "00:25",
+   "topic": "Accuse al RIS, Garofano parla a Domenica In",
+   "vector_description": "accuse RIS Garofano Domenica In difende operato",
+   "summary": "Garofano risponde alle accuse rivolte al RIS e difende l'operato del 2007."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:22",
+   "end": "02:37",
+   "topic": "Nessun interesse a nascondere documenti",
+   "vector_description": "nascondere documenti nessun interesse Garofano RIS pedali",
+   "summary": "Garofano ribadisce: nessun interesse a nascondere documenti importanti."
+  },
+  {
+   "clip_id": 3,
+   "start": "03:51",
+   "end": "04:04",
+   "topic": "Test negativi del 19 e 20 in discussione",
+   "vector_description": "test negativi 19 20 Marino Portera comunicati PM",
+   "summary": "Si discute se i test negativi del 19 e del 20 furono comunicati al pubblico ministero."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:10",
+   "end": "00:25",
+   "topic": "Garofano risponde alle accuse al RIS",
+   "vector_description": "Garofano parla accuse RIS Domenica In",
+   "summary": "Il generale Garofano speaks out sulle accuse al RIS."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:22",
+   "end": "02:37",
+   "topic": "Mai voluto nascondere nulla",
+   "vector_description": "nascondere mai interesse Garofano documenti",
+   "summary": "Nessun interesse da parte loro a nascondere chi che sia, dice Garofano."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:22",
+   "end": "02:33",
+   "topic": "Nessun interesse a nascondere",
+   "vector_description": "nessun interesse nascondere documenti Garofano",
+   "summary": "Non c'era interesse a nascondere documenti così importanti."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:51",
+   "end": "04:01",
+   "topic": "Due negativi non comunicati",
+   "vector_description": "due negativi Marino non comunicati dovere",
+   "summary": "I due negativi di Marino non furono comunicati: era un dovere, gli viene contestato."
+  }
+ ]
+}

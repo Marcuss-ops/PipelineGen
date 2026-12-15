@@ -156,6 +156,12 @@ type GenerationResult struct {
 	// requested_mode, used_mode, fallback_used, model, prompt_version,
 	// planner_version).
 	Provenance *GenerationProvenance `json:"provenance,omitempty"`
+
+	// DeliveryManifest is the runtime-only per-placement certification block
+	// built from the durable capability result. The artifact persister copies
+	// it into the artifact manifest metadata after computing the final video
+	// SHA; it is never serialized into script.json.
+	DeliveryManifest map[string]any `json:"-"`
 }
 
 // GenerationTimings is a temporary read-only compatibility projection. The

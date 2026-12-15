@@ -81,12 +81,25 @@ func (i DryRunIssue) String() string {
 // plan may legitimately carry (an undeclared copy_eligible, for example);
 // Unverified lists the checks this document cannot decide.
 type DryRunReport struct {
-	Segments   int           `json:"segments"`
-	Assets     int           `json:"assets"`
-	Issues     []DryRunIssue `json:"issues,omitempty"`
-	Warnings   []DryRunIssue `json:"warnings,omitempty"`
-	Unverified []string      `json:"unverified,omitempty"`
-	Checks     []string      `json:"checks"`
+	Segments     int                 `json:"segments"`
+	Assets       int                 `json:"assets"`
+	Issues       []DryRunIssue       `json:"issues,omitempty"`
+	Warnings     []DryRunIssue       `json:"warnings,omitempty"`
+	Unverified   []string            `json:"unverified,omitempty"`
+	Checks       []string            `json:"checks"`
+	AssetDetails []DryRunAssetDetail `json:"asset_details,omitempty"`
+}
+
+// DryRunAssetDetail carries the four-state correlation for a plan asset that
+// failed the offline hand-off check. Object store and worker states stay
+// UNVERIFIED here because the dry-run performs no network I/O; the offline
+// receipt (runtime payload) and plan binding are the two states it can prove.
+type DryRunAssetDetail struct {
+	AssetID     string                  `json:"asset_id"`
+	SHA256      string                  `json:"sha256,omitempty"`
+	Verdict     string                  `json:"verdict"`
+	Responsible string                  `json:"responsible_component,omitempty"`
+	States      []AssetCorrelationState `json:"states"`
 }
 
 // OK reports whether the plan can be handed off.
@@ -211,6 +224,7 @@ func DryRunFinalJobPlan(plan FinalJobCompiledPlan, runtimeAssets []kerneljob.Run
 		}
 		if !ok {
 			report.add(DryRunCodeAssetMissing, id, "the compiled plan binds this asset but the runtime payload does not carry it")
+			report.AssetDetails = append(report.AssetDetails, dryRunAssetDetail(id, asset.SHA256, &AssetCorrelationReceipt{Found: false, AssetID: id, SHA256: asset.SHA256}, nil))
 			continue
 		}
 		if len(asset.SHA256) != 64 {
@@ -219,6 +233,7 @@ func DryRunFinalJobPlan(plan FinalJobCompiledPlan, runtimeAssets []kerneljob.Run
 		}
 		if !strings.EqualFold(strings.TrimSpace(runtimeAsset.SHA256), asset.SHA256) {
 			report.add(DryRunCodeAssetSHA, id, "runtime asset SHA-256 %q does not match the plan %q", runtimeAsset.SHA256, asset.SHA256)
+			report.AssetDetails = append(report.AssetDetails, dryRunAssetDetail(id, asset.SHA256, &AssetCorrelationReceipt{Found: true, AssetID: runtimeAsset.AssetID, SHA256: runtimeAsset.SHA256}, &runtimeAsset))
 			continue
 		}
 		if runtimeAsset.SizeBytes <= 0 {
@@ -278,6 +293,24 @@ func DryRunFinalJobPlan(plan FinalJobCompiledPlan, runtimeAssets []kerneljob.Run
 		}
 	}
 	return report
+}
+
+// dryRunAssetDetail projects the offline facts onto the four-state correlation
+// so a MASTER_ASSET_NOT_FOUND issue names the component (producer receipt vs
+// plan binding) instead of a bare "asset missing" line.
+func dryRunAssetDetail(id, sha string, receipt *AssetCorrelationReceipt, runtimeAsset *kerneljob.RuntimeAssetV1) DryRunAssetDetail {
+	input := AssetCorrelationInput{AssetID: id, SHA256: sha, Receipt: receipt}
+	if runtimeAsset != nil {
+		input.Registry = &AssetCorrelationRegistry{LookedUp: true, ByIDFound: true, BySHAFound: true, RegistryAssetID: runtimeAsset.AssetID, RegistrySHA256: runtimeAsset.SHA256}
+	}
+	correlation := DiagnoseFinalJobAsset(input)
+	return DryRunAssetDetail{
+		AssetID:     id,
+		SHA256:      sha,
+		Verdict:     correlation.Verdict,
+		Responsible: correlation.ResponsibleComponent,
+		States:      correlation.States,
+	}
 }
 
 // stockTransportedAssets names the assets the Master copies rather than the

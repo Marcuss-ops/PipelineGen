@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=9kGw6JuWdHY",
+ "title": "Garlasco, Garofano: \"No cover-up, I rule out being investigated\" - Italian Stories 29/09/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Speculazione vergognosa sul RIS",
+   "vector_description": "Garofano speculazione vergognosa insinuazioni operato RIS dati grezzi 2007",
+   "summary": "Garofano definisce vergognosa la speculazione sul lavoro del RIS e sui dati grezzi mancanti del 2007."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:09",
+   "end": "01:23",
+   "topic": "Onestà e scrupolosità dei collaboratori",
+   "vector_description": "Garofano onestà scrupolosità collaboratori comandante RIS Muscio contatti",
+   "summary": "Garofano rivendica onestà propria e dei collaboratori e contatti con la dottoressa Muscio."
+  },
+  {
+   "clip_id": 3,
+   "start": "03:10",
+   "end": "03:25",
+   "topic": "Gravissimo dire combutta per mandare Stasi in galera",
+   "vector_description": "combutta pubblico ministero galera Stasi gravissimo nascondere documenti",
+   "summary": "Garofano: dire che nascondevano documenti per mandare Stasi in galera è gravissimo, una combutta mai esistita."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Vergognosa la speculazione sul nostro operato",
+   "vector_description": "vergognosa speculazione operato RIS insinuazioni Garofano",
+   "summary": "Garofano attacca le insinuazioni sul loro operato come vergognose e ignobili."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:10",
+   "end": "03:25",
+   "topic": "Una combutta con il PM per Stasi",
+   "vector_description": "combutta PM Stasi galera motivo Garofano",
+   "summary": "Nessun motivo per una combutta con il pubblico ministero contro Stasi, dice Garofano."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:09",
+   "end": "01:23",
+   "topic": "Io ero informato e avevo i contatti",
+   "vector_description": "comandante RIS informato contatti Muscio non osservavo tutto",
+   "summary": "Da comandante era informato e aveva i contatti, pur senza osservare tutto."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:10",
+   "end": "02:22",
+   "topic": "Due test negativi di Marino il 20",
+   "vector_description": "Marino due negativi 20 Portera 19 test comunicati dovere",
+   "summary": "Il 19 testa Portera, il 20 Marino fa due negativi e non li comunica: qui Garofano è contestato."
+  }
+ ]
+}

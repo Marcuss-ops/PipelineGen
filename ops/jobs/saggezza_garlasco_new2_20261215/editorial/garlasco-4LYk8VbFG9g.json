@@ -1,0 +1,88 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=4LYk8VbFG9g",
+ "title": "Il caso delle analisi sui pedali: confronto Garofano e De Rensis - Storie italiane 01/10/2026",
+ "channel": "Rai",
+ "celebrity": "Luciano Garofano",
+ "speakers": [
+  "Luciano Garofano"
+ ],
+ "mentioned_people": [
+  "Garofano",
+  "Marino",
+  "Stasi",
+  "De Rensis"
+ ],
+ "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+ "subfolder_name": "20261215-clips-4LYk8VbFG9g",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Confronto sulle analisi dei pedali",
+   "vector_description": "confronto Garofano De Rensis analisi pedali DNA Stasi",
+   "summary": "Il confronto tra Garofano e De Rensis verte sulle analisi dei pedali."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Verbale 25 settembre firmato da Fabbri",
+   "vector_description": "verbale 25 settembre Fabbri firma pedali analisi 2007",
+   "summary": "Il verbale del 25 settembre 2007 è firmato da Fabbri, presente quel giorno."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:20",
+   "end": "02:35",
+   "topic": "Il 26 settembre c'è Capra, non Fabbri",
+   "vector_description": "26 settembre Capra Fabbri assente pedali PUP BIS",
+   "summary": "Il 26 settembre c'è Capra per i Poggi e non Fabbri: il PUP BIS sparisce."
+  },
+  {
+   "clip_id": 4,
+   "start": "03:30",
+   "end": "03:45",
+   "topic": "Tutti gli elementi consegnati il 24 settembre",
+   "vector_description": "elementi 24 settembre PM consegnati negativi Marino Garofano",
+   "summary": "Garofano: gli atti del 24 settembre avevano tutti gli elementi, compresi i negativi."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "02:20",
+   "end": "02:35",
+   "topic": "Il PUP BIS sparisce il 26",
+   "vector_description": "PUP BIS sparisce 26 settembre Capra pedali",
+   "summary": "Il PUP BIS scompare dalla tabella il 26 settembre."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Fabbri firma il verbale del 25",
+   "vector_description": "Fabbri firma verbale 25 settembre",
+   "summary": "Fabbri firma il verbale del 25 settembre 2007."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Confronto Garofano-De Rensis",
+   "vector_description": "confronto Garofano De Rensis pedali",
+   "summary": "Confronto sulle analisi dei pedali tra Garofano e De Rensis."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:20",
+   "end": "02:32",
+   "topic": "Capra il 26, Fabbri assente",
+   "vector_description": "Capra 26 settembre Fabbri assente PUP BIS",
+   "summary": "Il 26 c'è il dottor Capra per la famiglia Poggi, Fabbri non c'è."
+  }
+ ]
+}

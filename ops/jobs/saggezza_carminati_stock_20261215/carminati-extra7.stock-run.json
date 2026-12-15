@@ -1,0 +1,35 @@
+{
+  "direct_urls": [
+    "https://www.youtube.com/watch?v=M48QEwyD6gI",
+    "https://www.youtube.com/watch?v=ZweF98SAHxA",
+    "https://www.youtube.com/watch?v=P_P5b54RSxI",
+    "https://www.youtube.com/watch?v=JkO0XpxcmpQ",
+    "https://www.youtube.com/watch?v=cLwUngiHhN4"
+  ],
+  "source_titles": {
+    "https://www.youtube.com/watch?v=M48QEwyD6gI": "Nuova misura cautelare per Massimo Carminati mentre è in carcere",
+    "https://www.youtube.com/watch?v=ZweF98SAHxA": "Massimo Carminati litiga per strada a Roma",
+    "https://www.youtube.com/watch?v=P_P5b54RSxI": "Nuovo arresto per Carminati, estorsione aggravata dal metodo mafioso - 1mattina News 15/12/2026",
+    "https://www.youtube.com/watch?v=JkO0XpxcmpQ": "Mafia Capitale, blitz dei Ros: la cattura di Massimo Carminati nella sua casa a Sacrofano",
+    "https://www.youtube.com/watch?v=cLwUngiHhN4": "L'incontro tra Massimo Carminati, Michele Senese e Giandomenico De Pau ottimo servizio de La7"
+  },
+  "source_durations": {
+    "https://www.youtube.com/watch?v=M48QEwyD6gI": 71.0,
+    "https://www.youtube.com/watch?v=ZweF98SAHxA": 108.0,
+    "https://www.youtube.com/watch?v=P_P5b54RSxI": 90.0,
+    "https://www.youtube.com/watch?v=JkO0XpxcmpQ": 78.0,
+    "https://www.youtube.com/watch?v=cLwUngiHhN4": 95.0
+  },
+  "target_total_duration_seconds": 150,
+  "target_duration_per_source_seconds": 30,
+  "clips_per_source": 6,
+  "clip_duration_seconds": 5,
+  "download_mode": "sections_only",
+  "drive_folder_id": "1OhvJqaLHQTO943eRoe-OVoi_TijZNedG",
+  "folder_name": "20261215-stock-extra7",
+  "subfolder": "20261215-stock-extra7",
+  "total_minutes": 3,
+  "skip_unavailable_sources": true,
+  "async": true,
+  "persist": true
+}

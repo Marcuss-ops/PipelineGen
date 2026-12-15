@@ -1,0 +1,74 @@
+{
+ "url": "https://www.youtube.com/watch?v=HHf3cejWd4A",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261215-clips-HHf3cejWd4A",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:12",
+   "end": "01:33",
+   "name": "Dichiarazioni reticenti e contatti anomali",
+   "category": "interview",
+   "source_title": "Caso Garlasco: dopo il colonnello Marino, indagato anche l'ex comandante del RIS di Parma Garofano",
+   "source_channel": "RaiNews",
+   "summary": "Dichiarazioni reticenti, contatti anomali e sequestro di tutta la documentazione.",
+   "topics": [
+    "Dichiarazioni reticenti e contatti anomali",
+    "dichiarazioni",
+    "reticenti",
+    "esami",
+    "negativi",
+    "quantificazione",
+    "DNA",
+    "contatti",
+    "anomali",
+    "Marino",
+    "Garofano",
+    "gennaio",
+    "2026",
+    "sequestro",
+    "documentazione",
+    "cartacea",
+    "informatica"
+   ],
+   "tags": [
+    "dichiarazioni",
+    "reticenti",
+    "esami",
+    "negativi",
+    "quantificazione",
+    "DNA",
+    "contatti",
+    "anomali",
+    "Marino",
+    "Garofano",
+    "gennaio",
+    "2026",
+    "sequestro",
+    "documentazione",
+    "cartacea",
+    "informatica"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Alberto Marino",
+    "Garofano",
+    "Chiara Poggi",
+    "Alberto Stasi"
+   ]
+  }
+ ]
+}

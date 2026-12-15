@@ -43,6 +43,11 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 )
 
+// MaxShortFormLines is the hard on-screen line budget for burned captions. It
+// is a contract ceiling, not a default: a caller may ask for fewer lines but
+// never more, so no payload or lane can put a four-line wall back on screen.
+const MaxShortFormLines = 2
+
 // ShortFormPolicy is the readability contract applied to cue windows before
 // they are compiled into an ASS artifact.
 type ShortFormPolicy struct {
@@ -73,7 +78,7 @@ func DefaultShortFormPolicy() ShortFormPolicy {
 		MaxCPS:          22,
 		MinCueMs:        700,
 		MaxCharsPerLine: assWrapChars,
-		MaxLines:        2,
+		MaxLines:        MaxShortFormLines,
 		MaxGapMergeMs:   400,
 	}
 }
@@ -118,6 +123,9 @@ func (p ShortFormPolicy) withDefaults() ShortFormPolicy {
 	}
 	if p.MaxLines <= 0 {
 		p.MaxLines = d.MaxLines
+	}
+	if p.MaxLines > MaxShortFormLines {
+		p.MaxLines = MaxShortFormLines
 	}
 	if p.MaxGapMergeMs <= 0 {
 		p.MaxGapMergeMs = d.MaxGapMergeMs

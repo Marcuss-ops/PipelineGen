@@ -1,8 +1,8 @@
 # Retry tecnico, identità dell'episodio e overlap
 
-**Stato** — PARZIALE — il lineage nuovo è separato per progetto; le righe legacy restano conservative e il retry non è ancora un'operazione distinta
+**Stato** — PARZIALE — lineage e revisione implementati e testati in locale (ticket 13-14); verifica live del retry episodio 03 resta aperta (ticket 09)
 **Priorità** — P1
-**Collegati** — [10 · Retry dello stesso episodio bloccato dallo script del tentativo fallito](../garlasco-longform-20261214/10-overlap-e-retry.md)
+**Collegati** — [10 · Retry dello stesso episodio bloccato dallo script del tentativo fallito](../garlasco-longform-20261214/10-overlap-e-retry.md), [13 · Autorizzazione allow_script_overlap](13-autorizzazione-allow-script-overlap.md), [14 · Revisione editoriale e identità del retry](14-revisione-editoriale-e-identita-retry.md)
 
 ## Sintomo
 
@@ -49,3 +49,16 @@ Un retry tecnico non è un nuovo episodio.
 ## Prova di chiusura
 
 Il retry dell'episodio 03 viene accettato con il copione originale, senza riscrittura; il controllo continua a bloccare un testo copiato da un altro episodio. Le righe legacy sono riconciliate o esplicitamente marcate come ambigue con un percorso operativo registrato.
+
+## Esito verifica (15 dicembre 2026)
+
+- Il filtro `RecentNarratives` esclude righe dello stesso progetto noto, confronta altri progetti e conserva le righe legacy senza progetto; `allow_script_overlap` registra il warning `ALLOWED`.
+- Copertura test verificata: `internal/capabilities/script/preflight_script_overlap_test.go` e `internal/platform/sqlite/scripts/recent_narratives_test.go` (verdi).
+- Implementato `episode_id` esplicito (`project:generation_item_id`) con helper `kernel/script.EpisodeID`, migrazione `312_scripts_episode_id.sql`, colonna in `ScriptRecord`/`RecentNarrative`, scrittura in `processor_persistence.go` e metadati lineage.
+- Il gate `RecentNarratives` ora esclude solo le righe con lo stesso `episode_id` non vuoto; altri episodi dello stesso progetto restano confrontati; le righe legacy senza `episode_id` restano visibili e bloccanti (fallback storico per progetto solo quando il candidato non ha `episode_id`).
+- Aggiunti `ReconcileScriptEpisodeIDs` (dry-run/apply solo con lineage dimostrabile progetto+`generation_item_id`; righe ambigue segnalate e non toccate) e `AssignScriptEpisodeID` (prova registrata: job ID, script ID, operatore, riferimento) in `internal/platform/sqlite/scripts/episode_reconcile.go`, esposti da `velox episodes reconcile|assign --db ...`.
+- Test: `preflight_script_overlap_test.go`, `recent_narratives_test.go`, `episode_reconcile_test.go`; `go test ./internal/capabilities/script/... ./internal/platform/sqlite/scripts/... ./cmd/velox/... -count=1` verde.
+- Residuo tecnico ticket 13: autorizzazione tracciata di `allow_script_overlap` implementata e testata in locale; il solo booleano ora è rifiutato.
+- Residuo tecnico ticket 14: `episode_revision` esplicita, identità su job/run/script, chiave derivata episodio/revisione/attempt e riconciliazione con prova run implementati e testati in locale.
+- Migrazioni 312/313 presenti nel worktree, non applicate live. Serve deploy approvato.
+- Residuo operativo: applicare `reconcile --apply` (o `assign`) sul DB di produzione e verificare il retry reale dell'episodio 03 (ticket 09). Nessun job/binario/servizio avviato in locale.

@@ -1,0 +1,55 @@
+{
+  "sources": [
+    {
+      "video_id": "M48QEwyD6gI",
+      "duration_s": 71,
+      "channel": "RaiNews",
+      "title": "Nuova misura cautelare per Massimo Carminati mentre è in carcere",
+      "url": "https://www.youtube.com/watch?v=M48QEwyD6gI"
+    },
+    {
+      "video_id": "YVqsuj5G0wU",
+      "duration_s": 31,
+      "channel": "Fatti & Avvenimenti TV",
+      "title": "Massimo Carminati minaccia operatore call center",
+      "url": "https://www.youtube.com/watch?v=YVqsuj5G0wU"
+    },
+    {
+      "video_id": "ZweF98SAHxA",
+      "duration_s": 108,
+      "channel": "SEGRETO PUBBLICO ARCHIVIO",
+      "title": "Massimo Carminati litiga per strada a Roma",
+      "url": "https://www.youtube.com/watch?v=ZweF98SAHxA"
+    },
+    {
+      "video_id": "P_P5b54RSxI",
+      "duration_s": 90,
+      "channel": "Rai",
+      "title": "Nuovo arresto per Carminati, estorsione aggravata dal metodo mafioso - 1mattina News 15/12/2026",
+      "url": "https://www.youtube.com/watch?v=P_P5b54RSxI"
+    },
+    {
+      "video_id": "JkO0XpxcmpQ",
+      "duration_s": 78,
+      "channel": "Il Fatto Quotidiano",
+      "title": "Mafia Capitale, blitz dei Ros: la cattura di Massimo Carminati nella sua casa a Sacrofano",
+      "url": "https://www.youtube.com/watch?v=JkO0XpxcmpQ"
+    },
+    {
+      "video_id": "cLwUngiHhN4",
+      "duration_s": 95,
+      "channel": "Murders by neroCrime",
+      "title": "L'incontro tra Massimo Carminati, Michele Senese e Giandomenico De Pau ottimo servizio de La7",
+      "url": "https://www.youtube.com/watch?v=cLwUngiHhN4"
+    }
+  ],
+  "excluded": [
+    {
+      "video_id": "HA2kPTZblwk",
+      "reason": "uploader has not made this video available in your country (yt-dlp probe, 2026-12-15)"
+    }
+  ],
+  "stock_folder_id": "1OhvJqaLHQTO943eRoe-OVoi_TijZNedG",
+  "stock_url": "https://drive.google.com/drive/folders/1OhvJqaLHQTO943eRoe-OVoi_TijZNedG",
+  "first_batch_folder_id": "15slpJ03MBar_8gg3tlKI_9K8g441iXvn"
+}

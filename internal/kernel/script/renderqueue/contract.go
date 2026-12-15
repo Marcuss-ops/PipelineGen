@@ -38,8 +38,8 @@ type RenderArtifact struct {
 	// They never inherit the mirror's structural facts or Drive identity.
 	BatchSegments []OverlayItemRenderReference `json:"batch_segments,omitempty"`
 
-	ID         string `json:"id,omitempty"`
-	Kind       string `json:"kind,omitempty"`
+	ID   string `json:"id,omitempty"`
+	Kind string `json:"kind,omitempty"`
 	// LocalPath is the producer-local copy of the certified bytes, when the
 	// boundary that produced them still has them on disk. It lets the
 	// final-job handoff republish a reclaimed object with the same SHA instead

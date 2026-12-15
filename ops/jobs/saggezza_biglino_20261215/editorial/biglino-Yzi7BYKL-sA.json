@@ -1,0 +1,95 @@
+{
+ "group": "biglino",
+ "video_url": "https://www.youtube.com/watch?v=Yzi7BYKL-sA",
+ "title": "Massimo Mazzucco intervista Mauro Biglino",
+ "channel": "Massimo Mazzucco Recovery",
+ "celebrity": "Mauro Biglino",
+ "speakers": [
+  "Massimo Mazzucco",
+  "Mauro Biglino"
+ ],
+ "mentioned_people": [
+  "Avi Loeb",
+  "Harvard"
+ ],
+ "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+ "subfolder_name": "20261215-clips-Yzi7BYKL-sA",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:40",
+   "end": "02:20",
+   "topic": "Parlare di alieni senza ironia in TV",
+   "vector_description": "UFO alieni TV Rai ironia serietà mainstream credere",
+   "summary": "Per la prima volta in TV mainstream l'argomento UFO fu trattato con serietà, senza ironia."
+  },
+  {
+   "clip_id": 2,
+   "start": "15:00",
+   "end": "15:40",
+   "topic": "Cinque testimoni antichi in tribunale",
+   "vector_description": "testimoni antichi tribunale condannato prove movente migliaia",
+   "summary": "Biglino usa il paragone: in tribunale cinque testimoni bastano; qui ci sono migliaia di testimoni antichi."
+  },
+  {
+   "clip_id": 3,
+   "start": "25:00",
+   "end": "25:40",
+   "topic": "Prove concrete cercate su palla infuocata",
+   "vector_description": "palla infuocata Pacifico 2014 Papua Nuova Guinea leghe sconosciute Avi Loeb",
+   "summary": "Avi Loeb cercò residui di una palla infuocata del 2014 e trovò leghe sconosciute sulla Terra."
+  },
+  {
+   "clip_id": 4,
+   "start": "40:00",
+   "end": "40:40",
+   "topic": "Perché ancora poche prove tangibili",
+   "vector_description": "prove tangibili San Tommaso testimonianze alieni vedere credere",
+   "summary": "Anche con molte testimonianze antiche, mancano prove tangibili del tipo San Tommaso: se non vedo non credo."
+  },
+  {
+   "clip_id": 5,
+   "start": "15:40",
+   "end": "16:20",
+   "topic": "Miti, epica e fantasia del tempo",
+   "vector_description": "miti epica fantasia informazioni tempo testi antichi religiosi",
+   "summary": "I racconti antichi mescolano informazioni del tempo, fantasia ed epica: serve distinguere."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "15:00",
+   "end": "15:15",
+   "topic": "Migliaia di testimoni antichi",
+   "vector_description": "migliaia testimoni antichi Bibbia testi religione",
+   "summary": "Non parla solo Biglino: ci sono migliaia di testimoni antichi nei testi."
+  },
+  {
+   "hook_id": 2,
+   "start": "25:00",
+   "end": "25:15",
+   "topic": "Leghe che non conosciamo sulla Terra",
+   "vector_description": "leghe sconosciute Terra palla infuocata Pacifico",
+   "summary": "I residui trovati sono leghe che non conosciamo sulla Terra."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "15:00",
+   "end": "15:15",
+   "topic": "In tribunale cinque testimoni bastano",
+   "vector_description": "tribunale cinque testimoni condannato",
+   "summary": "Con cinque testimoni che dicono la stessa cosa, in tribunale quella persona viene condannata."
+  },
+  {
+   "micro_id": 2,
+   "start": "40:00",
+   "end": "40:15",
+   "topic": "Se non vedo non credo",
+   "vector_description": "San Tommaso se non vedo non credo prove",
+   "summary": "La richiesta moderna è San Tommaso: prove concrete, tangibili."
+  }
+ ]
+}

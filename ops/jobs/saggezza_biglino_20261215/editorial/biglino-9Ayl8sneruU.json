@@ -1,0 +1,96 @@
+{
+ "group": "biglino",
+ "video_url": "https://www.youtube.com/watch?v=9Ayl8sneruU",
+ "title": "Prima di noi: una civiltà superiore? | Mauro Biglino con Virginia Camerieri",
+ "channel": "Mauro Biglino Official Channel",
+ "celebrity": "Mauro Biglino",
+ "speakers": [
+  "Virginia Camerieri",
+  "Mauro Biglino"
+ ],
+ "mentioned_people": [
+  "Yahweh",
+  "Mosè",
+  "Giacobbe"
+ ],
+ "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+ "subfolder_name": "20261215-clips-9Ayl8sneruU",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "08:20",
+   "end": "09:00",
+   "topic": "Elohim è plurale, non Dio unico",
+   "vector_description": "Elohim plurale Dio teologia assemblea almeno due",
+   "summary": "Elohim è plurale: un'assemblea non la fa uno da solo, almeno due; la teologia lo traduce Dio."
+  },
+  {
+   "clip_id": 2,
+   "start": "13:50",
+   "end": "14:30",
+   "topic": "Mosè chiede chi sei a Yahweh",
+   "vector_description": "Yahweh YHWH Mosè chi sei Elohim nome",
+   "summary": "Mosè chiede a Yahweh chi sei: domanda assurda se fosse un Dio unico; YHWH è il nome da ricordare."
+  },
+  {
+   "clip_id": 3,
+   "start": "23:00",
+   "end": "23:40",
+   "topic": "Esperimenti per fabbricare Homo sapiens",
+   "vector_description": "Elohim esperimenti Homo sapiens Sumeri adamu Adam",
+   "summary": "Gli scienziati oggi rifanno come gli Elohim: esperimenti per fabbricare l'Homo sapiens; i Sumeri parlano di adamu."
+  },
+  {
+   "clip_id": 4,
+   "start": "32:00",
+   "end": "32:40",
+   "topic": "Sistema finanziario descritto in Bibbia",
+   "vector_description": "sistema finanziario Bibbia Yahweh Giacobbe prestiti denaro padrone schiavo",
+   "summary": "Per Biglino il sistema finanziario attuale è descritto in Bibbia: chi presta è padrone, chi riceve è schiavo."
+  },
+  {
+   "clip_id": 5,
+   "start": "33:20",
+   "end": "34:00",
+   "topic": "Leggi finanziarie e casa al tempio",
+   "vector_description": "leggi finanziarie tempio casa sacerdote valutazione Levitico debiti",
+   "summary": "Le leggi di Yahweh sul debito al tempio: la casa valutata dal sacerdote, valutazione non discutibile."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "08:20",
+   "end": "08:35",
+   "topic": "Elohim plurale, non un Dio solo",
+   "vector_description": "Elohim plurale non Dio unico assemblea",
+   "summary": "Se Elohim è al plurale, non può indicare un'unica figura divina."
+  },
+  {
+   "hook_id": 2,
+   "start": "13:50",
+   "end": "14:05",
+   "topic": "Tu chi sei? Mosè a Yahweh",
+   "vector_description": "Mosè Yahweh chi sei YHWH nome",
+   "summary": "Mosè deve spiegare ai suoi chi stanno seguendo: tu chi sei?"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "23:00",
+   "end": "23:15",
+   "topic": "Uomo vuole fare come gli Elohim",
+   "vector_description": "uomo fare come Elohim esperimenti Homo sapiens",
+   "summary": "L'uomo vuole fare come gli Elohim: portare avanti esperimenti per fabbricare l'Homo sapiens."
+  },
+  {
+   "micro_id": 2,
+   "start": "32:15",
+   "end": "32:30",
+   "topic": "Prestare denaro è potere",
+   "vector_description": "prestare denaro padrone schiavo Bibbia finanza",
+   "summary": "Chi presta denaro è padrone, chi riceve denaro in prestito è schiavo."
+  }
+ ]
+}

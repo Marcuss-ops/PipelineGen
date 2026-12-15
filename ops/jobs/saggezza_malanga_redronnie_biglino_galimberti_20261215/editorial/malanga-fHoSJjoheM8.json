@@ -1,0 +1,77 @@
+{
+ "group": "malanga",
+ "video_url": "https://www.youtube.com/watch?v=fHoSJjoheM8",
+ "title": "Malanga, Le Iene e la Matrice Nascosta",
+ "channel": "Arte Mysticka",
+ "celebrity": "Corrado Malanga",
+ "speakers": [
+  "Corrado Malanga"
+ ],
+ "mentioned_people": [
+  "Malanga"
+ ],
+ "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+ "subfolder_name": "20261215-clips-fHoSJjoheM8",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:45",
+   "topic": "Informazione matrice e vita quotidiana",
+   "vector_description": "informazione matrice inconscio vita fenomenica docente",
+   "summary": "Malanga parla dell'informazione matrice e di come via inconscio influenza la vita quotidiana di ogni essere umano."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:10",
+   "end": "02:50",
+   "topic": "Parte spirituale lasciata dormire",
+   "vector_description": "parte spirituale animica dormiente dimenticata materiali",
+   "summary": "La parte spirituale e animica è lasciata dormire nel dimenticatoio, mentre prevalgono gli aspetti materiali."
+  },
+  {
+   "clip_id": 3,
+   "start": "04:10",
+   "end": "04:50",
+   "topic": "Civiltà senza arte e simbologia",
+   "vector_description": "civiltà arte simbologia cause effetti inconscio",
+   "summary": "Non esiste civiltà che si dica tale se non produce arte e simbologia delle cause genitive della vita."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "02:10",
+   "end": "02:25",
+   "topic": "La spirituale resta dormiente",
+   "vector_description": "spirituale dormiente dimenticatoio prevalgono materiali",
+   "summary": "La grande parte spirituale la lasciamo dormire lì, nel dimenticatoio."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "L'informazione che causa effetti",
+   "vector_description": "informazione matrice cause effetti vita quotidiana",
+   "summary": "L'informazione matrice che causa con cause genera effetti nella vita quotidiana."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:10",
+   "end": "02:22",
+   "topic": "Prevalgono gli aspetti materiali",
+   "vector_description": "aspetti materiali contingenti desideri quotidiani",
+   "summary": "Facciamo prevalere gli aspetti materiali e contingenti."
+  },
+  {
+   "micro_id": 2,
+   "start": "04:10",
+   "end": "04:22",
+   "topic": "Senza arte non c'è civiltà",
+   "vector_description": "civiltà arte simbologia cause genitive",
+   "summary": "Non esiste civiltà se non produce arte e simbologia."
+  }
+ ]
+}

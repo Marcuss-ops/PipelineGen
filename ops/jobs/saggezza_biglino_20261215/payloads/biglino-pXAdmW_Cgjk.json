@@ -1,0 +1,597 @@
+{
+ "url": "https://www.youtube.com/watch?v=pXAdmW_Cgjk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-pXAdmW_Cgjk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:00",
+   "end": "00:35",
+   "name": "Governo in nome di Dio, terra promessa",
+   "category": "interview",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino apre con la formula governo in nome di Dio: terra e regole arrivano dall'Assoluto e non si discutono.",
+   "topics": [
+    "Governo in nome di Dio, terra promessa",
+    "governo",
+    "nome",
+    "Dio",
+    "terra",
+    "promessa",
+    "regole",
+    "Assoluto",
+    "Yahweh",
+    "Bibbia",
+    "controllo",
+    "potere"
+   ],
+   "tags": [
+    "governo",
+    "nome",
+    "Dio",
+    "terra",
+    "promessa",
+    "regole",
+    "Assoluto",
+    "Yahweh",
+    "Bibbia",
+    "controllo",
+    "potere"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "07:33",
+   "end": "08:08",
+   "name": "Divergenza di metodo con Hancock",
+   "category": "interview",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "La divergenza con Hancock nasce dal metodo: Biglino legge la Bibbia, Hancock segue ricerca sperimentale e coscienza.",
+   "topics": [
+    "Divergenza di metodo con Hancock",
+    "divergenza",
+    "metodo",
+    "Hancock",
+    "Bibbia",
+    "Homo",
+    "sapiens",
+    "civiltà",
+    "studio",
+    "testi",
+    "ayahuasca"
+   ],
+   "tags": [
+    "divergenza",
+    "metodo",
+    "Hancock",
+    "Bibbia",
+    "Homo",
+    "sapiens",
+    "civiltà",
+    "studio",
+    "testi",
+    "ayahuasca"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "09:35",
+   "end": "10:13",
+   "name": "Elohim, intervento su umanità nei racconti sumeri",
+   "category": "interview",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Nei racconti sumeri da cui deriva la Bibbia, la civiltà nasce grazie all'intervento di esseri chiamati Elohim.",
+   "topics": [
+    "Elohim, intervento su umanità nei racconti sumeri",
+    "Elohim",
+    "Sumeri",
+    "Assiri",
+    "Babilonesi",
+    "Bibbia",
+    "intervento",
+    "civiltà",
+    "conoscenze"
+   ],
+   "tags": [
+    "Elohim",
+    "Sumeri",
+    "Assiri",
+    "Babilonesi",
+    "Bibbia",
+    "intervento",
+    "civiltà",
+    "conoscenze"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "15:55",
+   "end": "16:30",
+   "name": "Siamo tutti uno, all'origine una sorgente",
+   "category": "interview",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Secondo Hancock, comprendere la sorgente comune fermerebbe le guerre tra nazioni e individui.",
+   "topics": [
+    "Siamo tutti uno, all'origine una sorgente",
+    "sorgente",
+    "tutti",
+    "guerre",
+    "stupidità",
+    "umana",
+    "coscienza",
+    "Hancock",
+    "governanti"
+   ],
+   "tags": [
+    "sorgente",
+    "tutti",
+    "guerre",
+    "stupidità",
+    "umana",
+    "coscienza",
+    "Hancock",
+    "governanti"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "30:51",
+   "end": "31:21",
+   "name": "Elohim sopravvissuti a catastrofe globale?",
+   "category": "interview",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino: gli Elohim potrebbero essere umani sopravvissuti a una catastrofe globale, con conoscenze di una civiltà precedente.",
+   "topics": [
+    "Elohim sopravvissuti a catastrofe globale?",
+    "Elohim",
+    "sopravvissuti",
+    "catastrofe",
+    "globale",
+    "civiltà",
+    "perduta",
+    "conoscenze",
+    "avanzate",
+    "figli",
+    "stelle"
+   ],
+   "tags": [
+    "Elohim",
+    "sopravvissuti",
+    "catastrofe",
+    "globale",
+    "civiltà",
+    "perduta",
+    "conoscenze",
+    "avanzate",
+    "figli",
+    "stelle"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "37:13",
+   "end": "37:43",
+   "name": "Pleiadi punto di origine",
+   "category": "interview",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Paul Wallis indica le Pleiadi come possibile origine; nel Talmud Rav Shemuel le conta oltre cento, invisibili a occhio nudo.",
+   "topics": [
+    "Pleiadi punto di origine",
+    "Pleiadi",
+    "Paul",
+    "Wallis",
+    "Draghi",
+    "Eden",
+    "Talmud",
+    "Rav",
+    "Shemuel",
+    "Sirio",
+    "Orione",
+    "Toro"
+   ],
+   "tags": [
+    "Pleiadi",
+    "Paul",
+    "Wallis",
+    "Draghi",
+    "Eden",
+    "Talmud",
+    "Rav",
+    "Shemuel",
+    "Sirio",
+    "Orione",
+    "Toro"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "42:26",
+   "end": "43:01",
+   "name": "Religioni come controllo dell'umanità",
+   "category": "interview",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Le grandi religioni durano millenni perché si pongono come detentrici della verità finale e promettono di vincere la morte.",
+   "topics": [
+    "Religioni come controllo dell'umanità",
+    "religioni",
+    "controllo",
+    "umanità",
+    "verità",
+    "finale",
+    "resurrezione",
+    "reincarnazione",
+    "Buddhismo",
+    "Cristianesimo"
+   ],
+   "tags": [
+    "religioni",
+    "controllo",
+    "umanità",
+    "verità",
+    "finale",
+    "resurrezione",
+    "reincarnazione",
+    "Buddhismo",
+    "Cristianesimo"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "47:35",
+   "end": "48:10",
+   "name": "Giurare sulla Bibbia in nome di Dio",
+   "category": "interview",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Giurare sulla Bibbia sposta l'autorità sull'Assoluto: più facile governare in nome di Dio che in nome proprio.",
+   "topics": [
+    "Giurare sulla Bibbia in nome di Dio",
+    "giurare",
+    "Bibbia",
+    "Dio",
+    "autorità",
+    "legittimazione",
+    "presidenti",
+    "guerre",
+    "nome"
+   ],
+   "tags": [
+    "giurare",
+    "Bibbia",
+    "Dio",
+    "autorità",
+    "legittimazione",
+    "presidenti",
+    "guerre",
+    "nome"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "03:02",
+   "end": "03:10",
+   "name": "La storia va riscritta, collaborare",
+   "category": "hook",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino: la storia va riscritta; i ricercatori indipendenti devono collaborare e non farsi la guerra.",
+   "topics": [
+    "La storia va riscritta, collaborare",
+    "storia",
+    "riscritta",
+    "ricerca",
+    "indipendente",
+    "collaborare",
+    "mainstream",
+    "domande"
+   ],
+   "tags": [
+    "storia",
+    "riscritta",
+    "ricerca",
+    "indipendente",
+    "collaborare",
+    "mainstream",
+    "domande"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "31:44",
+   "end": "31:53",
+   "name": "Dall'alto senza essere extraterrestri",
+   "category": "hook",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Arrivare dall'alto può significare tecnologia superiore già sulla Terra, non per forza extraterrestre.",
+   "topics": [
+    "Dall'alto senza essere extraterrestri",
+    "alto",
+    "tecnologia",
+    "superiore",
+    "extraterrestre",
+    "civiltà",
+    "Terra",
+    "sopravvissuti",
+    "catastrofi"
+   ],
+   "tags": [
+    "alto",
+    "tecnologia",
+    "superiore",
+    "extraterrestre",
+    "civiltà",
+    "Terra",
+    "sopravvissuti",
+    "catastrofi"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "45:24",
+   "end": "45:34",
+   "name": "Re sacerdoti, governare da dietro le quinte",
+   "category": "hook",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "I re sacerdoti avrebbero preso il comando al posto degli Elohim, governando dietro i frontmen delle religioni.",
+   "topics": [
+    "Re sacerdoti, governare da dietro le quinte",
+    "sacerdoti",
+    "comando",
+    "cielo",
+    "Terra",
+    "frontmen",
+    "religione",
+    "gerarchia",
+    "Sumeri"
+   ],
+   "tags": [
+    "sacerdoti",
+    "comando",
+    "cielo",
+    "Terra",
+    "frontmen",
+    "religione",
+    "gerarchia",
+    "Sumeri"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "17:29",
+   "end": "17:38",
+   "name": "Ciascuno il suo percorso, niente dogmi",
+   "category": "micro",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Non imporre nulla: ciascuno segue il suo percorso e mette i risultati a disposizione di tutti.",
+   "topics": [
+    "Ciascuno il suo percorso, niente dogmi",
+    "percorso",
+    "ricerca",
+    "risultati",
+    "tutti",
+    "dogmatismo",
+    "imporre",
+    "idee",
+    "diverso"
+   ],
+   "tags": [
+    "percorso",
+    "ricerca",
+    "risultati",
+    "tutti",
+    "dogmatismo",
+    "imporre",
+    "idee",
+    "diverso"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "09:35",
+   "end": "09:39",
+   "name": "La Bibbia chiama Elohim quegli esseri",
+   "category": "micro",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "La Bibbia chiama Elohim gli esseri a cui i racconti antichi attribuiscono nascita e sviluppo della civiltà.",
+   "topics": [
+    "La Bibbia chiama Elohim quegli esseri",
+    "Bibbia",
+    "Elohim",
+    "esseri",
+    "intervento",
+    "civilizzazione",
+    "umanità",
+    "culture",
+    "tradizioni"
+   ],
+   "tags": [
+    "Bibbia",
+    "Elohim",
+    "esseri",
+    "intervento",
+    "civilizzazione",
+    "umanità",
+    "culture",
+    "tradizioni"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  },
+  {
+   "start": "42:37",
+   "end": "42:49",
+   "name": "Le religioni controllano perché promettono l'aldilà",
+   "category": "micro",
+   "source_title": "Gli Elohim erano i sopravvissuti di una civiltà perduta? | Mauro Biglino | Live da Bath",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Le religioni controllano perché dicono all'uomo che non morirà o che dopo la morte troverà qualcosa.",
+   "topics": [
+    "Le religioni controllano perché promettono l'aldilà",
+    "religioni",
+    "controllano",
+    "verità",
+    "finale",
+    "morte",
+    "resurrezione",
+    "reincarnazione"
+   ],
+   "tags": [
+    "religioni",
+    "controllano",
+    "verità",
+    "finale",
+    "morte",
+    "resurrezione",
+    "reincarnazione"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Elohim",
+    "Graham Hancock",
+    "Paul Wallis",
+    "Nommo"
+   ]
+  }
+ ]
+}

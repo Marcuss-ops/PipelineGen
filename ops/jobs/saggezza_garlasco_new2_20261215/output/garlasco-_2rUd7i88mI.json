@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=_2rUd7i88mI",
+ "title": "Garlasco, la revisione di Stasi: 5 elementi per riscrivere la condanna - Ore 14 Sera 03/12/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:08",
+   "end": "00:22",
+   "topic": "Cinque elementi per riaprire il processo",
+   "vector_description": "cinque elementi revisione Stasi Nanni Tontodonati 16 anni definitivo",
+   "summary": "Cinque elementi, definiti 39 volte nuovi, potrebbero portare a prosciogliere Stasi, condannato in via definitiva."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:11",
+   "end": "01:24",
+   "topic": "DNA maschile sulle unghie di Chiara",
+   "vector_description": "DNA maschile unghie Chiara Albani profilo Y Stasi escluso",
+   "summary": "Il secondo elemento è il DNA maschile sulle unghie: escluso il profilo di Stasi nelle nuove analisi."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:11",
+   "end": "02:26",
+   "topic": "Impronta 33 sulle scale della cantina",
+   "vector_description": "impronta 33 scale cantina corpo Chiara consulenza dattiloscopica",
+   "summary": "Il terzo elemento è l'impronta 33 sulla parete delle scale che portano in cantina, dove venne trovato il corpo."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:08",
+   "end": "00:22",
+   "topic": "32 pagine che riscrivono la storia",
+   "vector_description": "32 pagine Nanni Tontodonati storia giudiziaria Stasi",
+   "summary": "32 pagine, 19 anni dopo, che potrebbero riscrivere la storia giudiziaria di Alberto Stasi."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:11",
+   "end": "01:24",
+   "topic": "Profilo di Stasi escluso sulle unghie",
+   "vector_description": "profilo Stasi escluso unghie DNA maschile Albani Y",
+   "summary": "Nelle nuove analisi genetiche il profilo di Stasi sarebbe escluso dalle unghie di Chiara."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:08",
+   "end": "00:19",
+   "topic": "Condanna definitiva a 16 anni",
+   "vector_description": "condanna definitiva 16 anni Stasi prosciolto elementi nuovi",
+   "summary": "Condanna definitiva a 16 anni, rimessa in discussione dai cinque elementi nuovi."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:11",
+   "end": "03:22",
+   "topic": "Dalle 9:35 al computer per la tesi",
+   "vector_description": "9:35 computer tesi Stasi compatibile condanna orario",
+   "summary": "Stasi dalle 9:35 era al computer a lavorare alla tesi."
+  }
+ ]
+}

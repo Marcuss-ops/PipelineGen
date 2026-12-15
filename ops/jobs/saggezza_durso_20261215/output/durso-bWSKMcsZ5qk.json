@@ -1,0 +1,44 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=bWSKMcsZ5qk",
+ "title": "Barbara d'Urso VS Sergio Vessicchio: \"Salutame a soreta\"",
+ "channel": "Tgcom24",
+ "subject": "Barbara D'Urso",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:37",
+   "end": "01:16",
+   "topic": "Silenzio sui documenti, tesserino restituito",
+   "vector_description": "silenzio documenti rispetto casa tesserino giornalista riconsegnato pubblicità procura ragione presidente ordine giornalisti intervistare Barbara D'Urso Vessicchio",
+   "summary": "Barbara: silenzio e rispetto, il tesserino fu restituito per fare pubblicità; la procura ha dato ragione a me."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:41",
+   "end": "02:20",
+   "topic": "Televisione becera, una vergogna",
+   "vector_description": "non puoi fare figuracce televisione becera ultimi vergogna questa è la verità preparare informata Barbara D'Urso Vessicchio lite",
+   "summary": "Lite durissima: non puoi fare queste figuracce, continui a fare una televisione becera, una vergogna, questa è la verità."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:53",
+   "end": "02:06",
+   "topic": "Una vergogna, questa è la verità",
+   "vector_description": "televisione becera vergogna questa è la verità Barbara D'Urso Vessicchio figuracce",
+   "summary": "Continua a fare una televisione becera, una vergogna: questa è la verità."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:12",
+   "end": "00:24",
+   "topic": "Radiato dall'ordine dei giornalisti",
+   "vector_description": "radiata ordine giornalisti documenti che tu sei radiato accusato Vessicchio Barbara D'Urso lite",
+   "summary": "Vessicchio accusa Barbara di essere radiata; lei risponde coi documenti che lui è radiato."
+  }
+ ]
+}

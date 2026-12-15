@@ -1,0 +1,96 @@
+{
+ "group": "biglino",
+ "video_url": "https://www.youtube.com/watch?v=zBKIP7NKvtI",
+ "title": "I genitali degli dèi: i segreti del toro sacro | Mauro Biglino con Gian Matteo Corrias",
+ "channel": "Mauro Biglino Official Channel",
+ "celebrity": "Mauro Biglino",
+ "speakers": [
+  "Gian Matteo Corrias",
+  "Mauro Biglino"
+ ],
+ "mentioned_people": [
+  "Yahweh",
+  "Francesca Stavrakopoulou",
+  "Isaia"
+ ],
+ "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+ "subfolder_name": "20261215-clips-zBKIP7NKvtI",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "04:20",
+   "end": "05:00",
+   "topic": "Yahweh attestato in Sardegna nuragica",
+   "vector_description": "Yahweh Sardegna nuragico trigramma Yod He Vav culto",
+   "summary": "Il nome Yahweh è attestato anche nel culto nuragico sardo, nella forma Yod He Vav."
+  },
+  {
+   "clip_id": 2,
+   "start": "16:40",
+   "end": "17:20",
+   "topic": "Statua di toro a Betel e Dan, Osea Samaria",
+   "vector_description": "Betel Dan toro dorato Primo Libro Re Osea Samaria simulacro",
+   "summary": "Templi di Yahweh a Betel e Dan ospitavano statue di giovane dio toro; Osea parla di culto a Samaria."
+  },
+  {
+   "clip_id": 3,
+   "start": "28:20",
+   "end": "29:00",
+   "topic": "Isaia 34, potenza sessuale e toro",
+   "vector_description": "Isaia 34 potenza sessuale toro genitali dèi",
+   "summary": "Isaia 34 conferma l'associazione tra potenza sessuale divina e immagine del toro."
+  },
+  {
+   "clip_id": 4,
+   "start": "43:20",
+   "end": "44:00",
+   "topic": "Dimensioni abnormi organi genitali divini",
+   "vector_description": "organi genitali dimensioni abnormi Stavrakopoulou Exeter racconti mitologici",
+   "summary": "Corrias cita Stavrakopoulou: i racconti danno a Yahweh dimensioni abnormi degli organi genitali."
+  },
+  {
+   "clip_id": 5,
+   "start": "05:40",
+   "end": "06:20",
+   "topic": "Grandi nuraghi e culto degli antenati",
+   "vector_description": "nuraghi culto antenati ritualità incubatoria Bronzo santuario",
+   "summary": "I grandi nuraghi furono risemantizzati come santuari legati a culto degli antenati e immortalità."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "16:40",
+   "end": "16:55",
+   "topic": "Una statua dorata di dio toro",
+   "vector_description": "statua dorata giovane dio toro Betel Dan",
+   "summary": "Ogni tempio ospitava una statua dorata dalla forma taurina."
+  },
+  {
+   "hook_id": 2,
+   "start": "04:20",
+   "end": "04:35",
+   "topic": "Yahweh anche in Sardegna",
+   "vector_description": "Yahweh Sardegna nuragico nome attestato",
+   "summary": "Oltre al nome Yahweh attestato, gli antichi sardi svilupparono un culto specifico."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "28:20",
+   "end": "28:35",
+   "topic": "Potenza sessuale e immagine del toro",
+   "vector_description": "Isaia potenza sessuale toro conferma",
+   "summary": "Isaia conferma il legame diretto tra potenza sessuale e immagine del toro."
+  },
+  {
+   "micro_id": 2,
+   "start": "43:20",
+   "end": "43:35",
+   "topic": "Dimensioni abnormi nei racconti",
+   "vector_description": "dimensioni abnormi genitali Yahweh racconti",
+   "summary": "I racconti mitologici insistono sulle dimensioni abnormi dei suoi organi genitali."
+  }
+ ]
+}

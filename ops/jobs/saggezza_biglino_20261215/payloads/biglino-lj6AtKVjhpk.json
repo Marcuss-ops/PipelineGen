@@ -1,0 +1,347 @@
+{
+ "url": "https://www.youtube.com/watch?v=lj6AtKVjhpk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-lj6AtKVjhpk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:39",
+   "end": "02:10",
+   "name": "Incongruenze inviate a Edizioni San Paolo",
+   "category": "interview",
+   "source_title": "La conoscenza nascosta | Will John intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino mandò incongruenze bibliche a Edizioni San Paolo, che gli rispose che aveva assolutamente ragione.",
+   "topics": [
+    "Incongruenze inviate a Edizioni San Paolo",
+    "incongruenze",
+    "Edizioni",
+    "San",
+    "Paolo",
+    "Vaticano",
+    "casa",
+    "editrice",
+    "cattolica",
+    "ragione"
+   ],
+   "tags": [
+    "incongruenze",
+    "Edizioni",
+    "San",
+    "Paolo",
+    "Vaticano",
+    "casa",
+    "editrice",
+    "cattolica",
+    "ragione"
+   ],
+   "speakers": [
+    "Will John",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Edizioni San Paolo"
+   ]
+  },
+  {
+   "start": "08:20",
+   "end": "08:59",
+   "name": "Elohim plurale, Yahweh uno di loro per Israele",
+   "category": "interview",
+   "source_title": "La conoscenza nascosta | Will John intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Elohim indica molti individui; Yahweh è uno di loro, cui fu affidato il popolo di Israele.",
+   "topics": [
+    "Elohim plurale, Yahweh uno di loro per Israele",
+    "Elohim",
+    "plurale",
+    "Yahweh",
+    "Israele",
+    "affidato",
+    "popolo",
+    "Bibbia",
+    "Dio"
+   ],
+   "tags": [
+    "Elohim",
+    "plurale",
+    "Yahweh",
+    "Israele",
+    "affidato",
+    "popolo",
+    "Bibbia",
+    "Dio"
+   ],
+   "speakers": [
+    "Will John",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Edizioni San Paolo"
+   ]
+  },
+  {
+   "start": "16:40",
+   "end": "17:10",
+   "name": "Gesù maestro, opera messianica politica",
+   "category": "interview",
+   "source_title": "La conoscenza nascosta | Will John intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Per Biglino Gesù ebbe opera messianica di liberazione di Israele e fu condannato per motivi politici.",
+   "topics": [
+    "Gesù maestro, opera messianica politica",
+    "Gesù",
+    "Rabbi",
+    "maestro",
+    "opera",
+    "messianica",
+    "liberare",
+    "Israele",
+    "dominio",
+    "straniero",
+    "condanna",
+    "politica"
+   ],
+   "tags": [
+    "Gesù",
+    "Rabbi",
+    "maestro",
+    "opera",
+    "messianica",
+    "liberare",
+    "Israele",
+    "dominio",
+    "straniero",
+    "condanna",
+    "politica"
+   ],
+   "speakers": [
+    "Will John",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Edizioni San Paolo"
+   ]
+  },
+  {
+   "start": "29:56",
+   "end": "30:35",
+   "name": "Conoscenza nascosta e letture letterali",
+   "category": "interview",
+   "source_title": "La conoscenza nascosta | Will John intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "La conoscenza nascosta emerge leggendo letteralmente i testi e segnalando le incongruenze.",
+   "topics": [
+    "Conoscenza nascosta e letture letterali",
+    "conoscenza",
+    "nascosta",
+    "lettura",
+    "letterale",
+    "Bibbia",
+    "testi",
+    "incongruenze"
+   ],
+   "tags": [
+    "conoscenza",
+    "nascosta",
+    "lettura",
+    "letterale",
+    "Bibbia",
+    "testi",
+    "incongruenze"
+   ],
+   "speakers": [
+    "Will John",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Edizioni San Paolo"
+   ]
+  },
+  {
+   "start": "02:20",
+   "end": "02:53",
+   "name": "Altre incongruenze da trovare e inviare",
+   "category": "interview",
+   "source_title": "La conoscenza nascosta | Will John intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Dopo la prima risposta, gli fu chiesto di trovare e inviare altre incongruenze.",
+   "topics": [
+    "Altre incongruenze da trovare e inviare",
+    "inviato",
+    "incongruenze",
+    "trovare",
+    "altre",
+    "cose",
+    "risposta",
+    "editrice"
+   ],
+   "tags": [
+    "inviato",
+    "incongruenze",
+    "trovare",
+    "altre",
+    "cose",
+    "risposta",
+    "editrice"
+   ],
+   "speakers": [
+    "Will John",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Edizioni San Paolo"
+   ]
+  },
+  {
+   "start": "08:20",
+   "end": "08:32",
+   "name": "Elohim non significa Dio",
+   "category": "hook",
+   "source_title": "La conoscenza nascosta | Will John intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Elohim non significa Dio: è plurale e indica una molteplicità di individui.",
+   "topics": [
+    "Elohim non significa Dio",
+    "Elohim",
+    "significa",
+    "Dio",
+    "plurale",
+    "individui",
+    "Yahweh"
+   ],
+   "tags": [
+    "Elohim",
+    "significa",
+    "Dio",
+    "plurale",
+    "individui",
+    "Yahweh"
+   ],
+   "speakers": [
+    "Will John",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Edizioni San Paolo"
+   ]
+  },
+  {
+   "start": "01:39",
+   "end": "01:51",
+   "name": "Avevo assolutamente ragione, disse l'editrice",
+   "category": "hook",
+   "source_title": "La conoscenza nascosta | Will John intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "La più importante casa editrice cattolica gli rispose che aveva assolutamente ragione.",
+   "topics": [
+    "Avevo assolutamente ragione, disse l'editrice",
+    "Edizioni",
+    "San",
+    "Paolo",
+    "assolutamente",
+    "ragione",
+    "incongruenze",
+    "Vaticano"
+   ],
+   "tags": [
+    "Edizioni",
+    "San",
+    "Paolo",
+    "assolutamente",
+    "ragione",
+    "incongruenze",
+    "Vaticano"
+   ],
+   "speakers": [
+    "Will John",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Edizioni San Paolo"
+   ]
+  },
+  {
+   "start": "08:20",
+   "end": "08:32",
+   "name": "Yahweh, uno degli Elohim",
+   "category": "micro",
+   "source_title": "La conoscenza nascosta | Will John intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Yahweh è uno degli Elohim, quello cui fu affidato Israele.",
+   "topics": [
+    "Yahweh, uno degli Elohim",
+    "Yahweh",
+    "Elohim",
+    "affidato",
+    "Israele"
+   ],
+   "tags": [
+    "Yahweh",
+    "Elohim",
+    "affidato",
+    "Israele"
+   ],
+   "speakers": [
+    "Will John",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Edizioni San Paolo"
+   ]
+  },
+  {
+   "start": "16:40",
+   "end": "16:55",
+   "name": "Condannato per motivi politici",
+   "category": "micro",
+   "source_title": "La conoscenza nascosta | Will John intervista Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Gesù è stato condannato, in sostanza, per motivi politici.",
+   "topics": [
+    "Condannato per motivi politici",
+    "Gesù",
+    "condannato",
+    "politico",
+    "opera",
+    "messianica",
+    "Israele"
+   ],
+   "tags": [
+    "Gesù",
+    "condannato",
+    "politico",
+    "opera",
+    "messianica",
+    "Israele"
+   ],
+   "speakers": [
+    "Will John",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Edizioni San Paolo"
+   ]
+  }
+ ]
+}

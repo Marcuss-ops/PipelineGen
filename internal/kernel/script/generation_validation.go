@@ -3,6 +3,7 @@ package script
 import (
 	"strconv"
 	"strings"
+	"time"
 )
 
 // Validate performs structural validation on the envelope.
@@ -31,6 +32,16 @@ func (e *GenerationEnvelopeV2) Validate() error {
 			},
 		}
 	}
+	for _, scope := range e.InvalidationScope {
+		if !IsKnownInvalidationScope(scope) {
+			return &PlanInvalidError{
+				Details: []string{"invalidation_scope: unknown scope " + strconv.Quote(scope) + " (accepted: tts, render, audio_master, final_assembly, assets)"},
+			}
+		}
+	}
+	if err := ValidateScriptOverlapAuthorization(e.AllowScriptOverlap, e.ScriptOverlapAuthorization); err != nil {
+		return &PlanInvalidError{Details: []string{err.Error()}}
+	}
 	if len(e.Items) == 0 {
 		return &PlanInvalidError{
 			Details: []string{"at least one item is required"},
@@ -44,10 +55,46 @@ func (e *GenerationEnvelopeV2) Validate() error {
 	return nil
 }
 
+// ValidateScriptOverlapAuthorization enforces the audit contract for the
+// explicit duplicate-overlap override: the boolean alone is never enough.
+func ValidateScriptOverlapAuthorization(allow bool, auth *ScriptOverlapAuthorization) error {
+	if !allow {
+		if auth != nil {
+			return &PlanInvalidError{Details: []string{"script_overlap_authorization requires allow_script_overlap=true"}}
+		}
+		return nil
+	}
+	if auth == nil {
+		return &PlanInvalidError{Details: []string{"SCRIPT_OVERLAP_AUTHORIZATION_REQUIRED: allow_script_overlap=true requires script_overlap_authorization with operator, reference and reason"}}
+	}
+	missing := make([]string, 0, 3)
+	if strings.TrimSpace(auth.Operator) == "" {
+		missing = append(missing, "operator")
+	}
+	if strings.TrimSpace(auth.Reference) == "" {
+		missing = append(missing, "reference")
+	}
+	if strings.TrimSpace(auth.Reason) == "" {
+		missing = append(missing, "reason")
+	}
+	if len(missing) > 0 {
+		return &PlanInvalidError{Details: []string{"SCRIPT_OVERLAP_AUTHORIZATION_REQUIRED: script_overlap_authorization is missing " + strings.Join(missing, ", ")}}
+	}
+	if value := strings.TrimSpace(auth.AuthorizedAt); value != "" {
+		if _, err := time.Parse(time.RFC3339, value); err != nil {
+			return &PlanInvalidError{Details: []string{"script_overlap_authorization.authorized_at must be RFC3339"}}
+		}
+	}
+	return nil
+}
+
 func validateEnvelopeItem(item *GenerationItemV2, index int, finalJob bool) error {
 	ref := item.ID
 	if ref == "" {
 		ref = "item " + strconv.Itoa(index)
+	}
+	if !ValidEpisodeRevision(strings.TrimSpace(item.EpisodeRevision)) {
+		return &PlanInvalidError{ItemID: item.ID, Details: []string{ref + ": episode_revision must be at most 64 characters without whitespace"}}
 	}
 	if err := validateEnvelopeSource(item, ref, finalJob); err != nil {
 		return err

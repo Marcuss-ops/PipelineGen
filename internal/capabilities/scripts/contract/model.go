@@ -182,6 +182,31 @@ type GenerateRequest struct {
 	// has an associated run. It mirrors the submission-layer intent so
 	// the run ledger does not create duplicates on replay.
 	ForceRefresh bool `json:"force_refresh,omitempty"`
+	// GenerationItemID is the caller-assigned generation item id from the
+	// envelope. It is kept separately from IdempotencyKey so episode identity
+	// stays stable across retries that use a new transport key.
+	GenerationItemID string `json:"generation_item_id,omitempty"`
+	// EpisodeID and EpisodeRevision are the explicit editorial identity and
+	// revision of this run. They are persistent facts on the request, job
+	// payload and run ledger.
+	EpisodeID       string `json:"episode_id,omitempty"`
+	EpisodeRevision string `json:"episode_revision,omitempty"`
+	// AttemptKind distinguishes a technical retry from a new editorial
+	// revision (technical_retry | editorial_revision).
+	AttemptKind string `json:"attempt_kind,omitempty"`
+	// AttemptNumber is the 1-based technical retry number used when deriving
+	// the default idempotency key; zero is normalized to 1.
+	AttemptNumber int `json:"attempt_number,omitempty"`
+	// IdempotencyKeySource records whether the key came from the caller
+	// ("explicit") or was derived from the episode identity ("episode").
+	IdempotencyKeySource string `json:"idempotency_key_source,omitempty"`
+	// AllowScriptOverlap and ScriptOverlapAuthorization are the audited
+	// duplicate-overlap override carried from the envelope.
+	AllowScriptOverlap         bool                                  `json:"allow_script_overlap,omitempty"`
+	ScriptOverlapAuthorization *scriptpkg.ScriptOverlapAuthorization `json:"script_overlap_authorization,omitempty"`
+	// InvalidationScope bypasses only the named artifact caches (tts, render,
+	// audio_master, final_assembly, assets). Empty keeps all caches active.
+	InvalidationScope []string `json:"invalidation_scope,omitempty"`
 	// FinalJob opts this run into the final-render handoff after the canonical
 	// media plan is available: the Master owns the complete video, so the local
 	// lane never assembles it. A run without FinalJob keeps the local lane.

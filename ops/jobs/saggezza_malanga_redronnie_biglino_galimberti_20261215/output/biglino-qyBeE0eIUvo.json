@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=qyBeE0eIUvo",
+ "title": "ISRAELE: IL NUOVO PROGETTO MONDIALE",
+ "channel": "Mauro Biglino Official Channel",
+ "subject": "Mauro Biglino",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:46",
+   "topic": "Israele nuovo progetto mondiale",
+   "vector_description": "Israele nuovo progetto mondiale Biglino lettura Bibbia",
+   "summary": "Biglino legge il tema di Israele come nuovo progetto mondiale nei testi antichi."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:19",
+   "end": "03:55",
+   "topic": "Terra promessa e potere",
+   "vector_description": "terra promessa potere Israele Bibbia governo",
+   "summary": "Terra promessa, potere e governo: il filo biblico secondo Biglino."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:06",
+   "end": "00:17",
+   "topic": "Il nuovo progetto mondiale",
+   "vector_description": "nuovo progetto mondiale Israele",
+   "summary": "Israele e un progetto che riguarda il mondo intero."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:19",
+   "end": "03:29",
+   "topic": "Terra promessa potere governo",
+   "vector_description": "terra promessa potere governo Bibbia",
+   "summary": "La terra promessa è anche una questione di potere e governo."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:06",
+   "end": "00:17",
+   "topic": "Progetto mondiale",
+   "vector_description": "progetto mondiale Israele",
+   "summary": "Un progetto mondiale che parte da Israele e dai suoi testi."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:19",
+   "end": "03:29",
+   "topic": "Terra e potere",
+   "vector_description": "terra promessa potere governo",
+   "summary": "Terra, potere e governo legati al racconto biblico."
+  }
+ ]
+}

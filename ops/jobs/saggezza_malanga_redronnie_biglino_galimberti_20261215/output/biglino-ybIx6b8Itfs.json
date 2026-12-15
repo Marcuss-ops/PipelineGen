@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ybIx6b8Itfs",
+ "title": "Disclosure e testi antichi: il ritorno degli Elohim?",
+ "channel": "Mauro Biglino Official Channel",
+ "subject": "Mauro Biglino",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:08",
+   "end": "00:44",
+   "topic": "Il ritorno degli Elohim",
+   "vector_description": "ritorno Elohim disclosure testi antichi Biglino",
+   "summary": "Disclosure e testi antichi: Biglino chiede se gli Elohim stanno tornando."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:20",
+   "end": "03:59",
+   "topic": "Rivelazione e testi sacri",
+   "vector_description": "rivelazione testi sacri disclosure Elohim",
+   "summary": "La disclosure moderna rilegge i testi sacri come verbali di contatto."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:08",
+   "end": "00:23",
+   "topic": "Gli Elohim stanno tornando",
+   "vector_description": "ritorno Elohim disclosure",
+   "summary": "Disclosure e testi antichi: il ritorno degli Elohim è possibile?"
+  },
+  {
+   "hook_id": 2,
+   "start": "03:20",
+   "end": "03:35",
+   "topic": "Verbali di contatto",
+   "vector_description": "testi sacri verbali contatto disclosure",
+   "summary": "I testi sacri letti come verbali di contatto antico."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:08",
+   "end": "00:17",
+   "topic": "Ritorno degli Elohim",
+   "vector_description": "ritorno Elohim disclosure",
+   "summary": "Il ritorno degli Elohim tra disclosure e testi antichi."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:20",
+   "end": "03:35",
+   "topic": "Testi come verbali",
+   "vector_description": "testi verbali contatto",
+   "summary": "I racconti sacri diventano verbali di un contatto."
+  }
+ ]
+}

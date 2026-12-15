@@ -1,0 +1,282 @@
+{
+ "url": "https://www.youtube.com/watch?v=62MsZzQdbcw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261215-clips-62MsZzQdbcw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:44",
+   "name": "Far West e Le Iene su Malanga",
+   "category": "interview",
+   "source_title": "LA VERSIONE DI MALANGA E L'IMPROVVISA VALANGA MEDIATICA - BN News",
+   "source_channel": "Border Nights",
+   "summary": "Prima Far West di Salvo Sottile, poi Le Iene: Malanga torna al centro anche se non fa più ipnosi da anni.",
+   "topics": [
+    "Far West e Le Iene su Malanga",
+    "Far",
+    "West",
+    "Salvo",
+    "Sottile",
+    "Iene",
+    "Italia1",
+    "Malanga",
+    "ipnosi",
+    "ribalta",
+    "mediatica"
+   ],
+   "tags": [
+    "Far",
+    "West",
+    "Salvo",
+    "Sottile",
+    "Iene",
+    "Italia1",
+    "Malanga",
+    "ipnosi",
+    "ribalta",
+    "mediatica"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Far West",
+    "Le Iene",
+    "Mazzucco"
+   ]
+  },
+  {
+   "start": "02:09",
+   "end": "02:47",
+   "name": "Triade Color Test della famiglia",
+   "category": "interview",
+   "source_title": "LA VERSIONE DI MALANGA E L'IMPROVVISA VALANGA MEDIATICA - BN News",
+   "source_channel": "Border Nights",
+   "summary": "La moglie ottiene la fusione delle tre sfere del Triade Color Test: parte animica, mentale, spirituale.",
+   "topics": [
+    "Triade Color Test della famiglia",
+    "Triade",
+    "Color",
+    "Test",
+    "fusione",
+    "tre",
+    "sfere",
+    "animica",
+    "mentale",
+    "spirituale",
+    "moglie"
+   ],
+   "tags": [
+    "Triade",
+    "Color",
+    "Test",
+    "fusione",
+    "tre",
+    "sfere",
+    "animica",
+    "mentale",
+    "spirituale",
+    "moglie"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Far West",
+    "Le Iene",
+    "Mazzucco"
+   ]
+  },
+  {
+   "start": "04:09",
+   "end": "04:49",
+   "name": "PDF 11 pagine, chiudi gli occhi",
+   "category": "interview",
+   "source_title": "LA VERSIONE DI MALANGA E L'IMPROVVISA VALANGA MEDIATICA - BN News",
+   "source_channel": "Border Nights",
+   "summary": "Il test è un PDF di 11 pagine: leggilo un paio di volte, chiudi gli occhi e fai ciò che c'è scritto.",
+   "topics": [
+    "PDF 11 pagine, chiudi gli occhi",
+    "PDF",
+    "pagine",
+    "chiudi",
+    "occhi",
+    "leggere",
+    "simulazione",
+    "mentale"
+   ],
+   "tags": [
+    "PDF",
+    "pagine",
+    "chiudi",
+    "occhi",
+    "leggere",
+    "simulazione",
+    "mentale"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Far West",
+    "Le Iene",
+    "Mazzucco"
+   ]
+  },
+  {
+   "start": "04:09",
+   "end": "04:23",
+   "name": "Chiudi gli occhi e fai",
+   "category": "hook",
+   "source_title": "LA VERSIONE DI MALANGA E L'IMPROVVISA VALANGA MEDIATICA - BN News",
+   "source_channel": "Border Nights",
+   "summary": "Quando l'hai letto un paio di volte, chiudi gli occhi e fai quello che c'è scritto.",
+   "topics": [
+    "Chiudi gli occhi e fai",
+    "PDF",
+    "chiudi",
+    "occhi",
+    "paio",
+    "volte",
+    "fai",
+    "scritto"
+   ],
+   "tags": [
+    "PDF",
+    "chiudi",
+    "occhi",
+    "paio",
+    "volte",
+    "fai",
+    "scritto"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Far West",
+    "Le Iene",
+    "Mazzucco"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:20",
+   "name": "Valanga mediatica improvvisa",
+   "category": "hook",
+   "source_title": "LA VERSIONE DI MALANGA E L'IMPROVVISA VALANGA MEDIATICA - BN News",
+   "source_channel": "Border Nights",
+   "summary": "A distanza di neanche 3 mesi, dopo Far West se ne occupano anche Le Iene.",
+   "topics": [
+    "Valanga mediatica improvvisa",
+    "valanga",
+    "mediatica",
+    "Far",
+    "West",
+    "Iene",
+    "Malanga"
+   ],
+   "tags": [
+    "valanga",
+    "mediatica",
+    "Far",
+    "West",
+    "Iene",
+    "Malanga"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Far West",
+    "Le Iene",
+    "Mazzucco"
+   ]
+  },
+  {
+   "start": "02:09",
+   "end": "02:23",
+   "name": "Fusione delle tre sfere",
+   "category": "micro",
+   "source_title": "LA VERSIONE DI MALANGA E L'IMPROVVISA VALANGA MEDIATICA - BN News",
+   "source_channel": "Border Nights",
+   "summary": "La moglie riesce a ottenere la fusione delle tre sfere simulate.",
+   "topics": [
+    "Fusione delle tre sfere",
+    "fusione",
+    "tre",
+    "sfere",
+    "Triade",
+    "Color",
+    "Test"
+   ],
+   "tags": [
+    "fusione",
+    "tre",
+    "sfere",
+    "Triade",
+    "Color",
+    "Test"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Far West",
+    "Le Iene",
+    "Mazzucco"
+   ]
+  },
+  {
+   "start": "04:09",
+   "end": "04:22",
+   "name": "Un PDF da leggersi",
+   "category": "micro",
+   "source_title": "LA VERSIONE DI MALANGA E L'IMPROVVISA VALANGA MEDIATICA - BN News",
+   "source_channel": "Border Nights",
+   "summary": "Un PDF da leggersi di 11 pagine, io non c'entro minimamente.",
+   "topics": [
+    "Un PDF da leggersi",
+    "PDF",
+    "pagine",
+    "leggere",
+    "chiudi",
+    "occhi"
+   ],
+   "tags": [
+    "PDF",
+    "pagine",
+    "leggere",
+    "chiudi",
+    "occhi"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga",
+    "Far West",
+    "Le Iene",
+    "Mazzucco"
+   ]
+  }
+ ]
+}

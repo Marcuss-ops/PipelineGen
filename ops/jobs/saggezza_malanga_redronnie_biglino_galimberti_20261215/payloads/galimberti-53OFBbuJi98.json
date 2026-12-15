@@ -1,0 +1,197 @@
+{
+ "url": "https://www.youtube.com/watch?v=53OFBbuJi98",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+  "subfolder_name": "20261215-clips-53OFBbuJi98",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:45",
+   "name": "Come essere felici",
+   "category": "interview",
+   "source_title": "Come essere felici? - Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Galimberti risponde a Marco Montemagno sulla felicità e sul senso della vita.",
+   "topics": [
+    "Come essere felici",
+    "felici",
+    "Galimberti",
+    "felicità",
+    "senso",
+    "vita",
+    "intervista",
+    "Montemagno"
+   ],
+   "tags": [
+    "felici",
+    "Galimberti",
+    "felicità",
+    "senso",
+    "vita",
+    "intervista",
+    "Montemagno"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:58",
+   "name": "Felicità e desiderio",
+   "category": "interview",
+   "source_title": "Come essere felici? - Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "La felicità è legata al desiderio e a ciò che si agisce, non a ciò che si possiede.",
+   "topics": [
+    "Felicità e desiderio",
+    "felicità",
+    "desiderio",
+    "Galimberti",
+    "Montemagno",
+    "ragazzi"
+   ],
+   "tags": [
+    "felicità",
+    "desiderio",
+    "Galimberti",
+    "Montemagno",
+    "ragazzi"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:19",
+   "name": "Come essere felici",
+   "category": "hook",
+   "source_title": "Come essere felici? - Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Come essere felici? La domanda a Galimberti.",
+   "topics": [
+    "Come essere felici",
+    "felici",
+    "Galimberti"
+   ],
+   "tags": [
+    "felici",
+    "Galimberti"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:34",
+   "name": "Desiderio e azione",
+   "category": "hook",
+   "source_title": "Come essere felici? - Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "La felicità sta in ciò che fai e desideri.",
+   "topics": [
+    "Desiderio e azione",
+    "desiderio",
+    "azione",
+    "felicità"
+   ],
+   "tags": [
+    "desiderio",
+    "azione",
+    "felicità"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:17",
+   "name": "Essere felici",
+   "category": "micro",
+   "source_title": "Come essere felici? - Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Essere felici: la domanda di Marco Montemagno.",
+   "topics": [
+    "Essere felici",
+    "felici",
+    "felicità",
+    "Galimberti",
+    "domanda"
+   ],
+   "tags": [
+    "felici",
+    "felicità",
+    "Galimberti",
+    "domanda"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:33",
+   "name": "Ciò che fai, ciò che sei",
+   "category": "micro",
+   "source_title": "Come essere felici? - Umberto Galimberti",
+   "source_channel": "Marco Montemagno",
+   "summary": "Il senso della vita è nelle cose che hai fatto.",
+   "topics": [
+    "Ciò che fai, ciò che sei",
+    "fai",
+    "sei",
+    "senso",
+    "vita",
+    "azione"
+   ],
+   "tags": [
+    "fai",
+    "sei",
+    "senso",
+    "vita",
+    "azione"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Marco Montemagno"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  }
+ ]
+}

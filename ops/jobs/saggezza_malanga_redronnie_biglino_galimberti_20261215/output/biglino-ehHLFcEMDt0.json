@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ehHLFcEMDt0",
+ "title": "Sono sempre stati qui - Biglino con Elisabetta Soro",
+ "channel": "Mauro Biglino Official Channel",
+ "subject": "Mauro Biglino",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:08",
+   "end": "00:42",
+   "topic": "Sono sempre stati qui",
+   "vector_description": "sono sempre stati qui Elohim presenza Biglino Soro",
+   "summary": "Con Elisabetta Soro: gli esseri dei testi antichi sono sempre stati qui, tra noi."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:20",
+   "end": "03:58",
+   "topic": "Presenza nei testi antichi",
+   "vector_description": "presenza testi antichi Elohim sempre stati qui",
+   "summary": "La loro presenza è scritta nei testi antichi, biblici e non solo."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:08",
+   "end": "00:21",
+   "topic": "Sono sempre stati qui",
+   "vector_description": "sempre stati qui esseri testi antichi",
+   "summary": "Gli esseri dei racconti antichi sono sempre stati qui."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:20",
+   "end": "03:33",
+   "topic": "Scritti nei testi",
+   "vector_description": "testi antichi presenza scritta",
+   "summary": "La presenza è documentata nei testi antichi."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:08",
+   "end": "00:15",
+   "topic": "Sempre stati qui",
+   "vector_description": "sempre stati qui presenza",
+   "summary": "Sono sempre stati qui: questa la tesi di partenza."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:20",
+   "end": "03:33",
+   "topic": "Nei testi antichi",
+   "vector_description": "testi antichi presenza Elohim",
+   "summary": "La loro storia è nei testi antichi."
+  }
+ ]
+}

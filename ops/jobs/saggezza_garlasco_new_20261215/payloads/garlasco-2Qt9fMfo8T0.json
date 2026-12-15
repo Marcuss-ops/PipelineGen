@@ -1,0 +1,242 @@
+{
+ "url": "https://www.youtube.com/watch?v=2Qt9fMfo8T0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-2Qt9fMfo8T0",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:10",
+   "end": "00:25",
+   "name": "Accuse al RIS, Garofano parla a Domenica In",
+   "category": "interview",
+   "source_title": "Garlasco, accusations against the RIS: General Garofano speaks out - Domenica In",
+   "source_channel": "Rai",
+   "summary": "Garofano risponde alle accuse rivolte al RIS e difende l'operato del 2007.",
+   "topics": [
+    "Accuse al RIS, Garofano parla a Domenica In",
+    "accuse",
+    "RIS",
+    "Garofano",
+    "Domenica",
+    "difende",
+    "operato"
+   ],
+   "tags": [
+    "accuse",
+    "RIS",
+    "Garofano",
+    "Domenica",
+    "difende",
+    "operato"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "02:22",
+   "end": "02:37",
+   "name": "Nessun interesse a nascondere documenti",
+   "category": "interview",
+   "source_title": "Garlasco, accusations against the RIS: General Garofano speaks out - Domenica In",
+   "source_channel": "Rai",
+   "summary": "Garofano ribadisce: nessun interesse a nascondere documenti importanti.",
+   "topics": [
+    "Nessun interesse a nascondere documenti",
+    "nascondere",
+    "documenti",
+    "nessun",
+    "interesse",
+    "Garofano",
+    "RIS",
+    "pedali"
+   ],
+   "tags": [
+    "nascondere",
+    "documenti",
+    "nessun",
+    "interesse",
+    "Garofano",
+    "RIS",
+    "pedali"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "03:51",
+   "end": "04:04",
+   "name": "Test negativi del 19 e 20 in discussione",
+   "category": "interview",
+   "source_title": "Garlasco, accusations against the RIS: General Garofano speaks out - Domenica In",
+   "source_channel": "Rai",
+   "summary": "Si discute se i test negativi del 19 e del 20 furono comunicati al pubblico ministero.",
+   "topics": [
+    "Test negativi del 19 e 20 in discussione",
+    "test",
+    "negativi",
+    "Marino",
+    "Portera",
+    "comunicati"
+   ],
+   "tags": [
+    "test",
+    "negativi",
+    "Marino",
+    "Portera",
+    "comunicati"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "00:10",
+   "end": "00:25",
+   "name": "Garofano risponde alle accuse al RIS",
+   "category": "hook",
+   "source_title": "Garlasco, accusations against the RIS: General Garofano speaks out - Domenica In",
+   "source_channel": "Rai",
+   "summary": "Il generale Garofano speaks out sulle accuse al RIS.",
+   "topics": [
+    "Garofano risponde alle accuse al RIS",
+    "Garofano",
+    "parla",
+    "accuse",
+    "RIS",
+    "Domenica"
+   ],
+   "tags": [
+    "Garofano",
+    "parla",
+    "accuse",
+    "RIS",
+    "Domenica"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "02:22",
+   "end": "02:37",
+   "name": "Mai voluto nascondere nulla",
+   "category": "hook",
+   "source_title": "Garlasco, accusations against the RIS: General Garofano speaks out - Domenica In",
+   "source_channel": "Rai",
+   "summary": "Nessun interesse da parte loro a nascondere chi che sia, dice Garofano.",
+   "topics": [
+    "Mai voluto nascondere nulla",
+    "nascondere",
+    "mai",
+    "interesse",
+    "Garofano",
+    "documenti"
+   ],
+   "tags": [
+    "nascondere",
+    "mai",
+    "interesse",
+    "Garofano",
+    "documenti"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "02:22",
+   "end": "02:33",
+   "name": "Nessun interesse a nascondere",
+   "category": "micro",
+   "source_title": "Garlasco, accusations against the RIS: General Garofano speaks out - Domenica In",
+   "source_channel": "Rai",
+   "summary": "Non c'era interesse a nascondere documenti così importanti.",
+   "topics": [
+    "Nessun interesse a nascondere",
+    "nessun",
+    "interesse",
+    "nascondere",
+    "documenti",
+    "Garofano"
+   ],
+   "tags": [
+    "nessun",
+    "interesse",
+    "nascondere",
+    "documenti",
+    "Garofano"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "03:51",
+   "end": "04:01",
+   "name": "Due negativi non comunicati",
+   "category": "micro",
+   "source_title": "Garlasco, accusations against the RIS: General Garofano speaks out - Domenica In",
+   "source_channel": "Rai",
+   "summary": "I due negativi di Marino non furono comunicati: era un dovere, gli viene contestato.",
+   "topics": [
+    "Due negativi non comunicati",
+    "due",
+    "negativi",
+    "Marino",
+    "comunicati",
+    "dovere"
+   ],
+   "tags": [
+    "due",
+    "negativi",
+    "Marino",
+    "comunicati",
+    "dovere"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+{
+ "url": "https://www.youtube.com/watch?v=PyAV3S29emI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-PyAV3S29emI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "18:21",
+   "end": "18:59",
+   "name": "Se il libro racconta altro, la fede resta",
+   "category": "interview",
+   "source_title": "MAURO BIGLINO si RACCONTA ! [ PODCAST ] Arcade Boyz",
+   "source_channel": "Arcade Boyz",
+   "summary": "Se il libro racconta un'altra storia, chi ha fede non deve basarla su quel libro; ciò non dice che Dio non esiste.",
+   "topics": [
+    "Se il libro racconta altro, la fede resta",
+    "fede",
+    "libro",
+    "racconta",
+    "altra",
+    "storia",
+    "Dio",
+    "esiste",
+    "conseguenze",
+    "verità",
+    "ispirata"
+   ],
+   "tags": [
+    "fede",
+    "libro",
+    "racconta",
+    "altra",
+    "storia",
+    "Dio",
+    "esiste",
+    "conseguenze",
+    "verità",
+    "ispirata"
+   ],
+   "speakers": [
+    "Arcade Boyz",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "23:19",
+   "end": "23:59",
+   "name": "Facciamo finta che siano veri",
+   "category": "interview",
+   "source_title": "MAURO BIGLINO si RACCONTA ! [ PODCAST ] Arcade Boyz",
+   "source_channel": "Arcade Boyz",
+   "summary": "Trattare epica e mito come veri ha prodotto risultati inattesi, documentati anche da Felice Vinci.",
+   "topics": [
+    "Facciamo finta che siano veri",
+    "facciamo",
+    "finta",
+    "veri",
+    "allegoria",
+    "metafora",
+    "poesia",
+    "epica",
+    "Felice",
+    "Vinci"
+   ],
+   "tags": [
+    "facciamo",
+    "finta",
+    "veri",
+    "allegoria",
+    "metafora",
+    "poesia",
+    "epica",
+    "Felice",
+    "Vinci"
+   ],
+   "speakers": [
+    "Arcade Boyz",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "33:19",
+   "end": "33:59",
+   "name": "Metodo facciamo finta che, onestà intellettuale",
+   "category": "interview",
+   "source_title": "MAURO BIGLINO si RACCONTA ! [ PODCAST ] Arcade Boyz",
+   "source_channel": "Arcade Boyz",
+   "summary": "Per Biglino facciamo finta che è un metodo vero: sulla verità assoluta oggi si può solo ipotizzare.",
+   "topics": [
+    "Metodo facciamo finta che, onestà intellettuale",
+    "facciamo",
+    "finta",
+    "metodo",
+    "verità",
+    "onestà",
+    "intellettuale",
+    "fumetti",
+    "Elohim"
+   ],
+   "tags": [
+    "facciamo",
+    "finta",
+    "metodo",
+    "verità",
+    "onestà",
+    "intellettuale",
+    "fumetti",
+    "Elohim"
+   ],
+   "speakers": [
+    "Arcade Boyz",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "38:21",
+   "end": "39:01",
+   "name": "Fumetto per avvicinare i giovani alla Bibbia",
+   "category": "interview",
+   "source_title": "MAURO BIGLINO si RACCONTA ! [ PODCAST ] Arcade Boyz",
+   "source_channel": "Arcade Boyz",
+   "summary": "Il fumetto serve ad avvicinare i ragazzi alla Bibbia senza i modi dell'oratorio.",
+   "topics": [
+    "Fumetto per avvicinare i giovani alla Bibbia",
+    "fumetto",
+    "ragazzi",
+    "Bibbia",
+    "avvicinare",
+    "giovani",
+    "divulgazione"
+   ],
+   "tags": [
+    "fumetto",
+    "ragazzi",
+    "Bibbia",
+    "avvicinare",
+    "giovani",
+    "divulgazione"
+   ],
+   "speakers": [
+    "Arcade Boyz",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "02:21",
+   "end": "03:01",
+   "name": "Parliamo di cose serie e umane",
+   "category": "interview",
+   "source_title": "MAURO BIGLINO si RACCONTA ! [ PODCAST ] Arcade Boyz",
+   "source_channel": "Arcade Boyz",
+   "summary": "Biglino chiede di lasciare stare il titolo di professore e parlare in modo diretto e umano.",
+   "topics": [
+    "Parliamo di cose serie e umane",
+    "professore",
+    "terminologia",
+    "serie",
+    "pubblico",
+    "giovane",
+    "umano"
+   ],
+   "tags": [
+    "professore",
+    "terminologia",
+    "serie",
+    "pubblico",
+    "giovane",
+    "umano"
+   ],
+   "speakers": [
+    "Arcade Boyz",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "18:21",
+   "end": "18:36",
+   "name": "Il libro racconta un'altra storia",
+   "category": "hook",
+   "source_title": "MAURO BIGLINO si RACCONTA ! [ PODCAST ] Arcade Boyz",
+   "source_channel": "Arcade Boyz",
+   "summary": "Che quel libro racconti un'altra storia non significa che Dio non esista.",
+   "topics": [
+    "Il libro racconta un'altra storia",
+    "libro",
+    "altra",
+    "storia",
+    "Dio",
+    "esiste",
+    "fede"
+   ],
+   "tags": [
+    "libro",
+    "altra",
+    "storia",
+    "Dio",
+    "esiste",
+    "fede"
+   ],
+   "speakers": [
+    "Arcade Boyz",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "33:19",
+   "end": "33:34",
+   "name": "La verità non ce l'abbiamo",
+   "category": "hook",
+   "source_title": "MAURO BIGLINO si RACCONTA ! [ PODCAST ] Arcade Boyz",
+   "source_channel": "Arcade Boyz",
+   "summary": "Su questi temi la verità non ce l'abbiamo: il metodo è fare finta che sia vero e verificare.",
+   "topics": [
+    "La verità non ce l'abbiamo",
+    "verità",
+    "abbiamo",
+    "facciamo",
+    "finta",
+    "metodo",
+    "onestà"
+   ],
+   "tags": [
+    "verità",
+    "abbiamo",
+    "facciamo",
+    "finta",
+    "metodo",
+    "onestà"
+   ],
+   "speakers": [
+    "Arcade Boyz",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "23:19",
+   "end": "23:32",
+   "name": "Facciamo finta che siano veri",
+   "category": "micro",
+   "source_title": "MAURO BIGLINO si RACCONTA ! [ PODCAST ] Arcade Boyz",
+   "source_channel": "Arcade Boyz",
+   "summary": "Da letture trattate come vere è uscito l'inatteso, cose da pelle d'oca.",
+   "topics": [
+    "Facciamo finta che siano veri",
+    "facciamo",
+    "finta",
+    "veri",
+    "mito",
+    "allegoria",
+    "metafora",
+    "inatteso"
+   ],
+   "tags": [
+    "facciamo",
+    "finta",
+    "veri",
+    "mito",
+    "allegoria",
+    "metafora",
+    "inatteso"
+   ],
+   "speakers": [
+    "Arcade Boyz",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "38:21",
+   "end": "38:35",
+   "name": "Capire se il fumetto avvicina alla Bibbia",
+   "category": "micro",
+   "source_title": "MAURO BIGLINO si RACCONTA ! [ PODCAST ] Arcade Boyz",
+   "source_channel": "Arcade Boyz",
+   "summary": "Con il fumetto si fa capire ai ragazzi se si può avvicinare alla Bibbia.",
+   "topics": [
+    "Capire se il fumetto avvicina alla Bibbia",
+    "fumetto",
+    "ragazzi",
+    "Bibbia",
+    "oratorio",
+    "capire",
+    "avvicinare"
+   ],
+   "tags": [
+    "fumetto",
+    "ragazzi",
+    "Bibbia",
+    "oratorio",
+    "capire",
+    "avvicinare"
+   ],
+   "speakers": [
+    "Arcade Boyz",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  }
+ ]
+}

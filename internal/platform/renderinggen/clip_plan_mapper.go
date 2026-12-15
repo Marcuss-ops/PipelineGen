@@ -70,24 +70,48 @@ func marshalStyle(in *scriptpkg.VideoVisualStyleSpec) *styleBlock {
 		HeightPX:     in.HeightPX,
 		ScalePercent: in.ScalePercent,
 	}
-	// An explicit caller stroke wins verbatim (width in render pixels).  The
-	// public clip style historically exposed a drop-shadow only; when no
-	// stroke is declared, derive one from the shadow color so subtitle text
-	// always carries a readable black contour across the semantic-plan
-	// worker boundary.
-	if in.Stroke != nil && strings.TrimSpace(in.Stroke.Color) != "" {
-		out.Stroke = &strokeBlock{Color: in.Stroke.Color, Width: in.Stroke.Width}
+	// An explicit caller stroke always wins, including a width-only stroke:
+	// the ASS writer honours a width without a colour, and dropping it here
+	// collapsed the requested contour to the thin derived keyline (barely
+	// visible, plate or no plate). A missing colour falls back to the shadow
+	// colour, then black. This block is independent of Background below, so a
+	// caption keeps its stroke whether or not it carries a plate.
+	if in.Stroke != nil {
+		strokeColor := strings.TrimSpace(in.Stroke.Color)
+		if strokeColor == "" && in.Shadow != nil {
+			strokeColor = strings.TrimSpace(in.Shadow.Color)
+		}
+		if strokeColor == "" {
+			strokeColor = defaultStrokeColor
+		}
+		width := in.Stroke.Width
+		if width <= 0 {
+			width = derivedKeylineWidth(in)
+		}
+		out.Stroke = &strokeBlock{Color: strokeColor, Width: width}
 	} else if in.Shadow != nil && strings.TrimSpace(in.Shadow.Color) != "" {
 		out.Stroke = &strokeBlock{Color: in.Shadow.Color, Width: derivedKeylineWidth(in)}
 	}
 	if in.Shadow != nil {
-		out.Shadow = &shadowBlock{
+		shadow := &shadowBlock{
 			Color:   in.Shadow.Color,
 			Opacity: in.Shadow.Opacity,
 			BlurPX:  in.Shadow.BlurPX,
 			OffsetX: in.Shadow.OffsetX,
 			OffsetY: in.Shadow.OffsetY,
 		}
+		// A shadow block carrying only a colour used to emit an invisible
+		// shadow. Give it a small readable offset so a declared shadow is a
+		// visible shadow on both plate and plate-free captions.
+		if strings.TrimSpace(shadow.Color) != "" {
+			if shadow.Opacity <= 0 {
+				shadow.Opacity = defaultShadowOpacity
+			}
+			if shadow.BlurPX <= 0 && shadow.OffsetX == 0 && shadow.OffsetY == 0 {
+				shadow.OffsetY = defaultShadowOffsetYPX
+			}
+		}
+		out.Shadow = shadow
 	}
 	if in.TransitionIn != nil {
 		out.TransitionIn = &transitionBlock{

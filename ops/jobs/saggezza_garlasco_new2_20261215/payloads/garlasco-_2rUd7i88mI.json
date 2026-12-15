@@ -1,0 +1,280 @@
+{
+ "url": "https://www.youtube.com/watch?v=_2rUd7i88mI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-_2rUd7i88mI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:08",
+   "end": "00:22",
+   "name": "Cinque elementi per riaprire il processo",
+   "category": "interview",
+   "source_title": "Garlasco, la revisione di Stasi: 5 elementi per riscrivere la condanna - Ore 14 Sera 03/12/2026",
+   "source_channel": "Rai",
+   "summary": "Cinque elementi, definiti 39 volte nuovi, potrebbero portare a prosciogliere Stasi, condannato in via definitiva.",
+   "topics": [
+    "Cinque elementi per riaprire il processo",
+    "cinque",
+    "elementi",
+    "revisione",
+    "Stasi",
+    "Nanni",
+    "Tontodonati",
+    "anni",
+    "definitivo"
+   ],
+   "tags": [
+    "cinque",
+    "elementi",
+    "revisione",
+    "Stasi",
+    "Nanni",
+    "Tontodonati",
+    "anni",
+    "definitivo"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Albani",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:11",
+   "end": "01:24",
+   "name": "DNA maschile sulle unghie di Chiara",
+   "category": "interview",
+   "source_title": "Garlasco, la revisione di Stasi: 5 elementi per riscrivere la condanna - Ore 14 Sera 03/12/2026",
+   "source_channel": "Rai",
+   "summary": "Il secondo elemento è il DNA maschile sulle unghie: escluso il profilo di Stasi nelle nuove analisi.",
+   "topics": [
+    "DNA maschile sulle unghie di Chiara",
+    "DNA",
+    "maschile",
+    "unghie",
+    "Chiara",
+    "Albani",
+    "profilo",
+    "Stasi",
+    "escluso"
+   ],
+   "tags": [
+    "DNA",
+    "maschile",
+    "unghie",
+    "Chiara",
+    "Albani",
+    "profilo",
+    "Stasi",
+    "escluso"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Albani",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:26",
+   "name": "Impronta 33 sulle scale della cantina",
+   "category": "interview",
+   "source_title": "Garlasco, la revisione di Stasi: 5 elementi per riscrivere la condanna - Ore 14 Sera 03/12/2026",
+   "source_channel": "Rai",
+   "summary": "Il terzo elemento è l'impronta 33 sulla parete delle scale che portano in cantina, dove venne trovato il corpo.",
+   "topics": [
+    "Impronta 33 sulle scale della cantina",
+    "impronta",
+    "scale",
+    "cantina",
+    "corpo",
+    "Chiara",
+    "consulenza",
+    "dattiloscopica"
+   ],
+   "tags": [
+    "impronta",
+    "scale",
+    "cantina",
+    "corpo",
+    "Chiara",
+    "consulenza",
+    "dattiloscopica"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Albani",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "00:08",
+   "end": "00:22",
+   "name": "32 pagine che riscrivono la storia",
+   "category": "hook",
+   "source_title": "Garlasco, la revisione di Stasi: 5 elementi per riscrivere la condanna - Ore 14 Sera 03/12/2026",
+   "source_channel": "Rai",
+   "summary": "32 pagine, 19 anni dopo, che potrebbero riscrivere la storia giudiziaria di Alberto Stasi.",
+   "topics": [
+    "32 pagine che riscrivono la storia",
+    "pagine",
+    "Nanni",
+    "Tontodonati",
+    "storia",
+    "giudiziaria",
+    "Stasi"
+   ],
+   "tags": [
+    "pagine",
+    "Nanni",
+    "Tontodonati",
+    "storia",
+    "giudiziaria",
+    "Stasi"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Albani",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:11",
+   "end": "01:24",
+   "name": "Profilo di Stasi escluso sulle unghie",
+   "category": "hook",
+   "source_title": "Garlasco, la revisione di Stasi: 5 elementi per riscrivere la condanna - Ore 14 Sera 03/12/2026",
+   "source_channel": "Rai",
+   "summary": "Nelle nuove analisi genetiche il profilo di Stasi sarebbe escluso dalle unghie di Chiara.",
+   "topics": [
+    "Profilo di Stasi escluso sulle unghie",
+    "profilo",
+    "Stasi",
+    "escluso",
+    "unghie",
+    "DNA",
+    "maschile",
+    "Albani"
+   ],
+   "tags": [
+    "profilo",
+    "Stasi",
+    "escluso",
+    "unghie",
+    "DNA",
+    "maschile",
+    "Albani"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Albani",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "00:08",
+   "end": "00:19",
+   "name": "Condanna definitiva a 16 anni",
+   "category": "micro",
+   "source_title": "Garlasco, la revisione di Stasi: 5 elementi per riscrivere la condanna - Ore 14 Sera 03/12/2026",
+   "source_channel": "Rai",
+   "summary": "Condanna definitiva a 16 anni, rimessa in discussione dai cinque elementi nuovi.",
+   "topics": [
+    "Condanna definitiva a 16 anni",
+    "condanna",
+    "definitiva",
+    "anni",
+    "Stasi",
+    "prosciolto",
+    "elementi",
+    "nuovi"
+   ],
+   "tags": [
+    "condanna",
+    "definitiva",
+    "anni",
+    "Stasi",
+    "prosciolto",
+    "elementi",
+    "nuovi"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Albani",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "03:11",
+   "end": "03:22",
+   "name": "Dalle 9:35 al computer per la tesi",
+   "category": "micro",
+   "source_title": "Garlasco, la revisione di Stasi: 5 elementi per riscrivere la condanna - Ore 14 Sera 03/12/2026",
+   "source_channel": "Rai",
+   "summary": "Stasi dalle 9:35 era al computer a lavorare alla tesi.",
+   "topics": [
+    "Dalle 9:35 al computer per la tesi",
+    "9:35",
+    "computer",
+    "tesi",
+    "Stasi",
+    "compatibile",
+    "condanna",
+    "orario"
+   ],
+   "tags": [
+    "9:35",
+    "computer",
+    "tesi",
+    "Stasi",
+    "compatibile",
+    "condanna",
+    "orario"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Albani",
+    "Pavia"
+   ]
+  }
+ ]
+}

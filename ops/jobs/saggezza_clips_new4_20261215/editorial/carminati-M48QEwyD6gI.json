@@ -1,0 +1,25 @@
+{
+  "group": "carminati",
+  "video_url": "https://www.youtube.com/watch?v=M48QEwyD6gI",
+  "title": "Nuova misura cautelare per Massimo Carminati mentre è in carcere",
+  "channel": "RaiNews",
+  "celebrity": "Massimo Carminati",
+  "speakers": ["voce fuori campo RaiNews"],
+  "mentioned_people": ["Massimo Carminati", "Buzzi", "Carrelli", "Vannacci"],
+  "folder_id": "15np7pWsPZgpMQ6qXwrR0-NNiBSKZdZx1",
+  "subfolder_name": "20261215-clips-M48QEwyD6gI",
+  "clips": [
+    {"clip_id": 1, "start": "00:01", "end": "00:19", "topic": "Carminati il padrone arrestato in carcere", "vector_description": "Massimo Carminati padrone er capoccia Cecato ex NAR Banda della Magliana condannato dieci anni Mafia Capitale arrestato misura cautelare carcere", "summary": "Lo chiamavano il padrone o er capoccia: Carminati viene di nuovo arrestato in carcere."},
+    {"clip_id": 2, "start": "00:19", "end": "00:36", "topic": "Ordinanza a Sulmona ed estorsioni dai colloqui", "vector_description": "ordinanza custodia cautelare cella Sulmona SCO Squadra Mobile Roma estorsioni colloqui carcere figlio fratello indagati otto arrestati immobiliaristi imprenditori romani", "summary": "L'ordinanza viene notificata a Sulmona: secondo l'accusa ordinava estorsioni dai colloqui in carcere."},
+    {"clip_id": 3, "start": "00:36", "end": "00:57", "topic": "Buzzi Carrelli Superbonus mediazione 4% 50%", "vector_description": "Buzzi Carrelli Futuro e Libertà Vannacci Superbonus mediazione ditte condomini ristrutturazione contratto compenso 4% preteso 50% gruppo criminale", "summary": "Business Superbonus: la mediazione da 4% viene pretesa al 50%."},
+    {"clip_id": 4, "start": "00:57", "end": "01:12", "topic": "Maxi estorsione pistola alla tempia 1,2 milioni", "vector_description": "maxi estorsione imprenditore fuori scuola figlio pistola tempia richiesta 1200000 contanti denuncia manager febbraio nuovo Mondo di Mezzo", "summary": "Pistola alla tempia fuori dalla scuola del figlio e richiesta di 1,2 milioni in contanti."}
+  ],
+  "hooks": [
+    {"hook_id": 1, "start": "00:01", "end": "00:12", "topic": "Il padrone continuava a comandare su Roma", "vector_description": "padrone er capoccia paura nominarlo carcere comandare Roma Massimo Carminati Cecato", "summary": "Avevano quasi paura a nominarlo, ma anche in carcere comandava su Roma."},
+    {"hook_id": 2, "start": "00:57", "end": "01:09", "topic": "Pistola alla tempia fuori dalla scuola", "vector_description": "estorsione imprenditore scuola figlio pistola tempia 1200000 contanti denuncia febbraio Mondo di Mezzo", "summary": "Maxi estorsione fuori dalla scuola del figlio: pistola alla tempia e 1,2 milioni chiesti."}
+  ],
+  "micro": [
+    {"micro_id": 1, "start": "00:01", "end": "00:08", "topic": "Lo chiamavano il padrone", "vector_description": "padrone er capoccia paura nominarlo carcere comandare Roma", "summary": "Lo chiamavano il padrone o er capoccia: quasi paura a nominarlo."},
+    {"micro_id": 2, "start": "00:52", "end": "00:57", "topic": "Da 4% a 50%", "vector_description": "Superbonus contratto compenso 4% preteso 50% mediazione ditte condomini", "summary": "Contratto al 4%, ma il compenso preteso diventa il 50%."}
+  ]
+}

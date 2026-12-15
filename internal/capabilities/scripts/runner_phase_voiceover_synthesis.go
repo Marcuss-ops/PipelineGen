@@ -87,7 +87,7 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 				// semantics (missing/invalid timing fails the job instead of
 				// producing plausible-but-wrong timestamps).
 				Timing:         req.Timing,
-				ForceSynthesis: req.ForceRefresh,
+				ForceSynthesis: req.ForceRefresh || req.Invalidates("tts"),
 			})
 			return err
 		})
@@ -220,26 +220,27 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 			go func(item voiceoverWork, audioRef contract.AudioReference) {
 				defer renderWg.Done()
 				if err := r.enqueueLocalizedRender(ctx, LocalizedRenderInput{
-					RunID:          runID,
-					FinalJob:       req.FinalJob,
-					ParentJobID:    exec.JobID,
-					JobID:          exec.JobID,
-					SceneID:        item.sceneID,
-					SceneIndex:     sceneIndex,
-					Language:       item.lang,
-					Text:           renderText,
-					Voiceover:      audioRef,
-					SourceLanguage: req.SourceLanguage,
-					SourceText:     sourceText,
-					ClipID:         clipID,
-					ClipAssetID:    clipAssetID,
-					ClipSHA256:     clipSHA256,
-					ClipDurationMS: clipDurationMS,
-					SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: placementIndex,
-					MaxDurationMS:  sceneRenderWindowMS(item.scene),
-					Render:         renderSpec,
-					FixedMedia:     item.scene.ExecutionMode.IsFixedMedia(),
-					ResumeFrom:     r.stagedLocalizedRender(result, item.sceneID, item.lang, clipID),
+					RunID:           runID,
+					InvalidateCache: req.Invalidates("render"),
+					FinalJob:        req.FinalJob,
+					ParentJobID:     exec.JobID,
+					JobID:           exec.JobID,
+					SceneID:         item.sceneID,
+					SceneIndex:      sceneIndex,
+					Language:        item.lang,
+					Text:            renderText,
+					Voiceover:       audioRef,
+					SourceLanguage:  req.SourceLanguage,
+					SourceText:      sourceText,
+					ClipID:          clipID,
+					ClipAssetID:     clipAssetID,
+					ClipSHA256:      clipSHA256,
+					ClipDurationMS:  clipDurationMS,
+					SourceInMS:      sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: placementIndex,
+					MaxDurationMS: sceneRenderWindowMS(item.scene),
+					Render:        renderSpec,
+					FixedMedia:    item.scene.ExecutionMode.IsFixedMedia(),
+					ResumeFrom:    r.stagedLocalizedRender(result, item.sceneID, item.lang, clipID),
 					OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
 						return r.recordLocalizedRenderReady(ctx, runID, exec, result, rendered)
 					},

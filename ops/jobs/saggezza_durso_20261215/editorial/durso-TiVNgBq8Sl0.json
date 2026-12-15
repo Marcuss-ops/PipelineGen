@@ -1,0 +1,55 @@
+{
+ "group": "durso",
+ "video_url": "https://www.youtube.com/watch?v=TiVNgBq8Sl0",
+ "title": "Sgarbi perde le staffe contro Barbara d'Urso, lei lo zittisce: \"Vai via cafone\"",
+ "channel": "Tgcom24",
+ "celebrity": "Barbara D'Urso",
+ "speakers": [
+  "Barbara D'Urso",
+  "Vittorio Sgarbi"
+ ],
+ "mentioned_people": [
+  "Barbara D'Urso",
+  "Vittorio Sgarbi"
+ ],
+ "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+ "subfolder_name": "20261215-clips-TiVNgBq8Sl0",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:47",
+   "end": "01:18",
+   "topic": "Raccomandata, sai quanti calci nel culo ti do",
+   "vector_description": "Sgarbi Barbara D'Urso raccomandata perch'e lavoro potere rendi conto non è un gioco sai quanti calci nel culo ti do lite diretta",
+   "summary": "Sgarbi attacca Barbara in diretta e lei lo zittisce: sai quanti calci nel culo ti do."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:54",
+   "end": "02:25",
+   "topic": "Non vieni in diretta a raccontare i fatti tuoi",
+   "vector_description": "non vieni qua diretta trasmissione raccontare fatti tuoi chiaro nessuno deve mai permettere vai via tu Barbara D'Urso Sgarbi cafone",
+   "summary": "Barbara: non vieni in diretta a raccontare i fatti tuoi; nessuno deve mai permettere queste cose, vai via tu."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "02:25",
+   "end": "02:31",
+   "topic": "Vai via tu",
+   "vector_description": "vai via tu Barbara D'Urso Sgarbi zittisce diretta cafone",
+   "summary": "Barbara D'Urso a Sgarbi: vai via tu."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:38",
+   "end": "01:47",
+   "topic": "Io non vado via",
+   "vector_description": "io non vado via Barbara D'Urso Sgarbi lite diretta non insultare",
+   "summary": "Barbara ripete: io non vado via, non insultare in diretta."
+  }
+ ]
+}

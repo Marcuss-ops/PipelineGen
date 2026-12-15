@@ -138,6 +138,7 @@ func DurableResultToDomainForLanguage(in *contract.GenerateResult, language stri
 			PlanItems:   in.LocalFinalVideo.PlanItems,
 		}
 	}
+	out.DeliveryManifest = in.DeliveryPlacementManifest(in.FinalVideoSHA256())
 	if in.FinalAudio != nil {
 		fa := in.FinalAudio
 		out.FinalAudio = &domain.FinalAudioArtifact{AssetID: fa.AssetID, Path: fa.Path, DriveFileID: fa.DriveFileID, DriveLink: fa.DriveLink, Container: fa.Container,

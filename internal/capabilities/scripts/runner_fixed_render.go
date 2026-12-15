@@ -62,7 +62,7 @@ func (r *Runner) launchFixedMediaRenders(
 			go func() {
 				defer wg.Done()
 				if err := r.enqueueLocalizedRender(ctx, LocalizedRenderInput{
-					RunID: runID, ParentJobID: exec.JobID, FinalJob: req.FinalJob,
+					RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, FinalJob: req.FinalJob,
 					JobID:   exec.JobID,
 					SceneID: scene.ID, SceneIndex: scene.Index,
 					Language: lang, Text: text,
@@ -75,10 +75,10 @@ func (r *Runner) launchFixedMediaRenders(
 					// duration check rejects the certified render (V1 intro: 9 s
 					// requested, 46 s produced).
 					MaxDurationMS: clipDurationMS,
-					SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
-					FixedMedia:    true,
-					OnRendered:    sink.OnRendered,
-					OnFailed:      sink.OnFailed,
+					SourceInMS:    sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
+					FixedMedia: true,
+					OnRendered: sink.OnRendered,
+					OnFailed:   sink.OnFailed,
 				}); err != nil {
 					// A fixed-media unit that cannot even be enqueued is a failed
 					// unit, never a silently missing render: report it through the

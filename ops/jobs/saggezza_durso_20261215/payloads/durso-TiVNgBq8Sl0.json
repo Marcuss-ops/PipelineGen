@@ -1,0 +1,207 @@
+{
+ "url": "https://www.youtube.com/watch?v=TiVNgBq8Sl0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+  "subfolder_name": "20261215-clips-TiVNgBq8Sl0",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:46",
+   "end": "01:18",
+   "name": "Raccomandata, sai quanti calci nel culo ti do",
+   "category": "interview",
+   "source_title": "Sgarbi perde le staffe contro Barbara d'Urso, lei lo zittisce: \"Vai via cafone\"",
+   "source_channel": "Tgcom24",
+   "summary": "Sgarbi attacca Barbara in diretta e lei lo zittisce: sai quanti calci nel culo ti do.",
+   "topics": [
+    "Raccomandata, sai quanti calci nel culo ti do",
+    "Sgarbi",
+    "Barbara",
+    "D'Urso",
+    "raccomandata",
+    "perch'e",
+    "lavoro",
+    "potere",
+    "rendi",
+    "conto",
+    "gioco",
+    "sai",
+    "quanti",
+    "calci",
+    "culo",
+    "lite",
+    "diretta"
+   ],
+   "tags": [
+    "Sgarbi",
+    "Barbara",
+    "D'Urso",
+    "raccomandata",
+    "perch'e",
+    "lavoro",
+    "potere",
+    "rendi",
+    "conto",
+    "gioco",
+    "sai",
+    "quanti",
+    "calci",
+    "culo",
+    "lite",
+    "diretta"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Vittorio Sgarbi"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Vittorio Sgarbi"
+   ]
+  },
+  {
+   "start": "01:54",
+   "end": "02:26",
+   "name": "Non vieni in diretta a raccontare i fatti tuoi",
+   "category": "interview",
+   "source_title": "Sgarbi perde le staffe contro Barbara d'Urso, lei lo zittisce: \"Vai via cafone\"",
+   "source_channel": "Tgcom24",
+   "summary": "Barbara: non vieni in diretta a raccontare i fatti tuoi; nessuno deve mai permettere queste cose, vai via tu.",
+   "topics": [
+    "Non vieni in diretta a raccontare i fatti tuoi",
+    "vieni",
+    "qua",
+    "diretta",
+    "trasmissione",
+    "raccontare",
+    "fatti",
+    "tuoi",
+    "chiaro",
+    "nessuno",
+    "deve",
+    "mai",
+    "permettere",
+    "vai",
+    "via",
+    "Barbara",
+    "D'Urso",
+    "Sgarbi",
+    "cafone"
+   ],
+   "tags": [
+    "vieni",
+    "qua",
+    "diretta",
+    "trasmissione",
+    "raccontare",
+    "fatti",
+    "tuoi",
+    "chiaro",
+    "nessuno",
+    "deve",
+    "mai",
+    "permettere",
+    "vai",
+    "via",
+    "Barbara",
+    "D'Urso",
+    "Sgarbi",
+    "cafone"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Vittorio Sgarbi"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Vittorio Sgarbi"
+   ]
+  },
+  {
+   "start": "02:26",
+   "end": "02:31",
+   "name": "Vai via tu",
+   "category": "hook",
+   "source_title": "Sgarbi perde le staffe contro Barbara d'Urso, lei lo zittisce: \"Vai via cafone\"",
+   "source_channel": "Tgcom24",
+   "summary": "Barbara D'Urso a Sgarbi: vai via tu.",
+   "topics": [
+    "Vai via tu",
+    "vai",
+    "via",
+    "Barbara",
+    "D'Urso",
+    "Sgarbi",
+    "zittisce",
+    "diretta",
+    "cafone"
+   ],
+   "tags": [
+    "vai",
+    "via",
+    "Barbara",
+    "D'Urso",
+    "Sgarbi",
+    "zittisce",
+    "diretta",
+    "cafone"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Vittorio Sgarbi"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Vittorio Sgarbi"
+   ]
+  },
+  {
+   "start": "01:39",
+   "end": "01:49",
+   "name": "Io non vado via",
+   "category": "micro",
+   "source_title": "Sgarbi perde le staffe contro Barbara d'Urso, lei lo zittisce: \"Vai via cafone\"",
+   "source_channel": "Tgcom24",
+   "summary": "Barbara ripete: io non vado via, non insultare in diretta.",
+   "topics": [
+    "Io non vado via",
+    "vado",
+    "via",
+    "Barbara",
+    "D'Urso",
+    "Sgarbi",
+    "lite",
+    "diretta",
+    "insultare"
+   ],
+   "tags": [
+    "vado",
+    "via",
+    "Barbara",
+    "D'Urso",
+    "Sgarbi",
+    "lite",
+    "diretta",
+    "insultare"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Vittorio Sgarbi"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Vittorio Sgarbi"
+   ]
+  }
+ ]
+}

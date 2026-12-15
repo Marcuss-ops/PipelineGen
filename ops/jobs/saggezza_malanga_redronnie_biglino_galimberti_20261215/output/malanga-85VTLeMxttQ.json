@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=85VTLeMxttQ",
+ "title": "Alieni, Malanga: Sono sulla Terra da migliaia di anni",
+ "channel": "Tag24",
+ "subject": "Corrado Malanga",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:44",
+   "topic": "Alieni sulla Terra da migliaia di anni",
+   "vector_description": "alieni terra migliaia anni sfruttano umanità Malanga",
+   "summary": "Malanga sostiene che gli alieni sono sulla Terra da migliaia di anni e sfruttano l'umanità."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:10",
+   "end": "02:49",
+   "topic": "Testi e prove antiche",
+   "vector_description": "testi antichi prove alieni Malanga intervista",
+   "summary": "Malanga porta testi e prove antiche della presenza aliena sulla Terra."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:06",
+   "end": "00:17",
+   "topic": "Da migliaia di anni qui",
+   "vector_description": "alieni migliaia anni terra sfruttano",
+   "summary": "Sono sulla Terra da migliaia di anni e sfruttano l'umanità."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:10",
+   "end": "02:23",
+   "topic": "Prove nei testi antichi",
+   "vector_description": "testi antichi alieni prove",
+   "summary": "Le prove sarebbero nei testi antichi della storia umana."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:06",
+   "end": "00:17",
+   "topic": "Sfruttano l'umanità",
+   "vector_description": "sfruttano umanità alieni terra",
+   "summary": "Gli alieni sfruttano l'umanità da migliaia di anni."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:04",
+   "end": "01:17",
+   "topic": "Sono sempre stati qui",
+   "vector_description": "sempre stati qui alieni presenza",
+   "summary": "La loro presenza sulla Terra sarebbe antichissima."
+  }
+ ]
+}

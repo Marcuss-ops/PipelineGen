@@ -41,6 +41,10 @@ Usage:
   velox batch record --batch NAME --slot N --job ID --drive-file ID
                  --duration-s N --sha256 HEX [--title TITLE] [--path FILE]
   velox batch status --batch NAME [--path FILE] [--json]
+  velox diagnose-asset <evidence.json|->  (correlate Producer receipt, registry,
+                 object store and worker log for a missing final-job asset)
+  velox episodes reconcile --db PATH [--apply] [--json]
+  velox episodes assign --db PATH --script ID --episode ID --job ID --operator NAME [--proof TEXT]
   velox batch verify [--root DIR]   (schema + slot uniqueness for every ledger)
 
 Environment:

@@ -104,6 +104,12 @@ func TestFinalJobPlanDryRunRefusesAPlanAssetMissingFromThePayload(t *testing.T) 
 	if err := report.Error(); err == nil || !strings.Contains(err.Error(), DryRunCodeAssetMissing) {
 		t.Fatalf("error = %v, want the code in the sentence", err)
 	}
+	if len(report.AssetDetails) != 1 || report.AssetDetails[0].AssetID != "final-audio" {
+		t.Fatalf("asset_details = %+v, want the four-state detail for final-audio", report.AssetDetails)
+	}
+	if detail := report.AssetDetails[0]; detail.Responsible != AssetComponentProducer || len(detail.States) != 4 {
+		t.Fatalf("asset detail = %+v, want producer receipt as the missing state", detail)
+	}
 }
 
 func TestFinalJobPlanDryRunRefusesASHA256Mismatch(t *testing.T) {

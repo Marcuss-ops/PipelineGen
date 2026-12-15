@@ -1,0 +1,71 @@
+{
+ "group": "biglino",
+ "video_url": "https://www.youtube.com/watch?v=Ni_oJH0QM0M",
+ "title": "Il Dio della Bibbia non era il Padre di Gesù",
+ "channel": "Mauro Biglino Official Channel",
+ "celebrity": "Mauro Biglino",
+ "speakers": [
+  "Mauro Biglino"
+ ],
+ "mentioned_people": [
+  "Yahweh",
+  "Gesù",
+  "Bibbia"
+ ],
+ "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+ "subfolder_name": "20261215-clips-Ni_oJH0QM0M",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:45",
+   "topic": "Yahweh non è il Dio unico",
+   "vector_description": "Yahweh Dio unico Israele rivendicazioni Bibbia prive fondamento",
+   "summary": "Biglino: Yahweh non è il Dio unico d'Israele e le rivendicazioni basate sulla Bibbia sono prive di fondamento."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:20",
+   "end": "04:00",
+   "topic": "Coloni e rivendicazioni moderne",
+   "vector_description": "coloni Israele rivendicazioni moderne Bibbia terra promessa",
+   "summary": "Gran parte degli israeliti, anche i coloni di oggi, basa rivendicazioni su quei testi."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Non è il Dio unico d'Israele",
+   "vector_description": "Yahweh non Dio unico Israele Bibbia",
+   "summary": "Yahweh non è il Dio unico d'Israele: le rivendicazioni sono prive di fondamento."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:20",
+   "end": "03:35",
+   "topic": "I coloni di oggi",
+   "vector_description": "coloni oggi israeliti rivendicazioni",
+   "summary": "Anche i coloni che arrivano oggi da quelle rivendicazioni partono."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:17",
+   "topic": "Rivendicazioni senza fondamento",
+   "vector_description": "rivendicazioni prive fondamento Bibbia Yahweh",
+   "summary": "Le rivendicazioni sulla Bibbia sono totalmente prive di fondamento."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:05",
+   "end": "01:17",
+   "topic": "Yahweh non è unico",
+   "vector_description": "Yahweh unico Israele Dio",
+   "summary": "Yahweh non è il Dio unico d'Israele."
+  }
+ ]
+}

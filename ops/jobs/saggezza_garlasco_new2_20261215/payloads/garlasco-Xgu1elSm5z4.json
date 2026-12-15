@@ -1,0 +1,265 @@
+{
+ "url": "https://www.youtube.com/watch?v=Xgu1elSm5z4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-Xgu1elSm5z4",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:21",
+   "name": "Garofano in Procura dai magistrati di Pavia",
+   "category": "interview",
+   "source_title": "Garlasco: Garofano in Procura per dichiarazioni spontanee - Ore 14 del 09/12/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano si presenta in Procura a Pavia per rendere dichiarazioni spontanee.",
+   "topics": [
+    "Garofano in Procura dai magistrati di Pavia",
+    "Garofano",
+    "Procura",
+    "Pavia",
+    "dichiarazioni",
+    "spontanee",
+    "magistrati",
+    "RIS"
+   ],
+   "tags": [
+    "Garofano",
+    "Procura",
+    "Pavia",
+    "dichiarazioni",
+    "spontanee",
+    "magistrati",
+    "RIS"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:11",
+   "end": "01:25",
+   "name": "Le prossime ore decisive per Marino",
+   "category": "interview",
+   "source_title": "Garlasco: Garofano in Procura per dichiarazioni spontanee - Ore 14 del 09/12/2026",
+   "source_channel": "Rai",
+   "summary": "Le prossime ore saranno decisive per Marino, in base a ciò che dirà Garofano.",
+   "topics": [
+    "Le prossime ore decisive per Marino",
+    "ore",
+    "decisive",
+    "Marino",
+    "Garofano",
+    "dichiarazioni",
+    "spontanee",
+    "Pavia",
+    "cambierà"
+   ],
+   "tags": [
+    "ore",
+    "decisive",
+    "Marino",
+    "Garofano",
+    "dichiarazioni",
+    "spontanee",
+    "Pavia",
+    "cambierà"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "02:18",
+   "end": "02:34",
+   "name": "Audit tiepido sostituito da veemenza PM",
+   "category": "interview",
+   "source_title": "Garlasco: Garofano in Procura per dichiarazioni spontanee - Ore 14 del 09/12/2026",
+   "source_channel": "Rai",
+   "summary": "La Procura di Pavia entra con grande veemenza dopo un audit tiepido.",
+   "topics": [
+    "Audit tiepido sostituito da veemenza PM",
+    "audit",
+    "tiepido",
+    "felpato",
+    "Procura",
+    "Pavia",
+    "veemenza",
+    "indagini",
+    "RIS"
+   ],
+   "tags": [
+    "audit",
+    "tiepido",
+    "felpato",
+    "Procura",
+    "Pavia",
+    "veemenza",
+    "indagini",
+    "RIS"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:21",
+   "name": "Dichiarazioni spontanee in Procura",
+   "category": "hook",
+   "source_title": "Garlasco: Garofano in Procura per dichiarazioni spontanee - Ore 14 del 09/12/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano in Procura per dichiarazioni spontanee ai magistrati.",
+   "topics": [
+    "Dichiarazioni spontanee in Procura",
+    "dichiarazioni",
+    "spontanee",
+    "Garofano",
+    "Procura",
+    "Pavia"
+   ],
+   "tags": [
+    "dichiarazioni",
+    "spontanee",
+    "Garofano",
+    "Procura",
+    "Pavia"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:11",
+   "end": "01:25",
+   "name": "Ore decisive per Marino",
+   "category": "hook",
+   "source_title": "Garlasco: Garofano in Procura per dichiarazioni spontanee - Ore 14 del 09/12/2026",
+   "source_channel": "Rai",
+   "summary": "Ore importanti: décideranno il destino di Marino le parole di Garofano.",
+   "topics": [
+    "Ore decisive per Marino",
+    "ore",
+    "decisive",
+    "Marino",
+    "Garofano",
+    "Pavia",
+    "dichiarazioni"
+   ],
+   "tags": [
+    "ore",
+    "decisive",
+    "Marino",
+    "Garofano",
+    "Pavia",
+    "dichiarazioni"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:11",
+   "end": "01:21",
+   "name": "Tutto cambierà con Garofano",
+   "category": "micro",
+   "source_title": "Garlasco: Garofano in Procura per dichiarazioni spontanee - Ore 14 del 09/12/2026",
+   "source_channel": "Rai",
+   "summary": "In base a quel che dirà Garofano, tutto cambierà.",
+   "topics": [
+    "Tutto cambierà con Garofano",
+    "Garofano",
+    "dichiarazioni",
+    "cambierà",
+    "Marino",
+    "ore",
+    "decisive"
+   ],
+   "tags": [
+    "Garofano",
+    "dichiarazioni",
+    "cambierà",
+    "Marino",
+    "ore",
+    "decisive"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "02:18",
+   "end": "02:31",
+   "name": "Veemenza della Procura di Pavia",
+   "category": "micro",
+   "source_title": "Garlasco: Garofano in Procura per dichiarazioni spontanee - Ore 14 del 09/12/2026",
+   "source_channel": "Rai",
+   "summary": "La Procura è entrata con grande veemenza.",
+   "topics": [
+    "Veemenza della Procura di Pavia",
+    "veemenza",
+    "Procura",
+    "Pavia",
+    "audit",
+    "tiepido",
+    "RIS"
+   ],
+   "tags": [
+    "veemenza",
+    "Procura",
+    "Pavia",
+    "audit",
+    "tiepido",
+    "RIS"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  }
+ ]
+}

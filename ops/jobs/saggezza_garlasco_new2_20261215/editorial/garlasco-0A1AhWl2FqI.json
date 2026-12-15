@@ -1,0 +1,78 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=0A1AhWl2FqI",
+ "title": "Garlasco: Garofano si sfoga e difende Marino - Lo stato delle cose 07/12/2026",
+ "channel": "Rai",
+ "celebrity": "Luciano Garofano",
+ "speakers": [
+  "Luciano Garofano"
+ ],
+ "mentioned_people": [
+  "Garofano",
+  "Marino"
+ ],
+ "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+ "subfolder_name": "20261215-clips-0A1AhWl2FqI",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Indagato per informazioni reticenti",
+   "vector_description": "indagato informazioni reticenti PM 25 settembre Garofano non ricordo",
+   "summary": "Garofano: indagato per dichiarazioni del 25 settembre; chiede cose di 20 anni fa, ho detto non ricordo."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Marino ha sempre lavorato con onestà totale",
+   "vector_description": "Marino onestà totale 20 anni Garofano conosco consulente PM",
+   "summary": "Garofano difende Marino: lo conosco da 20 anni, ha sempre lavorato con onestà totale."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:10",
+   "end": "02:25",
+   "topic": "Risultati negativi comunicati, non nascosto l'unico",
+   "vector_description": "risultati negativi pedali comunicati nascosto unico Garofano",
+   "summary": "I risultati negativi sui pedali ce n'erano tanti e li abbiamo comunicati, non nascosto l'unico."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Ha sempre lavorato con onestà totale",
+   "vector_description": "onestà totale Marino 20 anni Garofano difende",
+   "summary": "Marino ha sempre lavorato con onestà totale, dice Garofano."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Non mi ricordo, sono cose di 20 anni fa",
+   "vector_description": "non ricordo 20 anni fa 25 settembre Garofano indagini",
+   "summary": "Mi hanno chiesto di ricordare cose di 20 anni fa: ho detto che non mi ricordo."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Sembra di sì, sono indagato",
+   "vector_description": "indagato sembra sì decreto perquisizione Garofano",
+   "summary": "Sembra di sì, perché è quello che ho capito dal decreto di perquisizione."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:10",
+   "end": "02:22",
+   "topic": "Non abbiamo nascosto l'unico negativo",
+   "vector_description": "nascosto unico negativo pedali tanti comunicati",
+   "summary": "Non è che abbiamo nascosto l'unico negativo: ce n'erano tanti e li abbiamo comunicati."
+  }
+ ]
+}

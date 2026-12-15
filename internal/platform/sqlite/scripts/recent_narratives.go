@@ -11,10 +11,12 @@ import (
 )
 
 // RecentNarratives returns the most recently persisted narratives for the
-// duplicate-overlap gate. Rows from the same known project are excluded as
-// retries of the same logical episode. Other projects and rows predating
-// project metadata remain visible to the conservative cross-episode gate.
-func (r *ScriptRepository) RecentNarratives(ctx context.Context, project, language string, limit int) ([]scriptports.RecentNarrative, error) {
+// duplicate-overlap gate. Rows of the same explicit episode_id AND revision are
+// excluded as technical retries of that approved text; another revision of the
+// same episode and every other episode remain compared. Rows without
+// episode_id stay visible and blocking until reconciled. When the candidate
+// has no episode_id, the legacy fallback excludes the same known project.
+func (r *ScriptRepository) RecentNarratives(ctx context.Context, project, episodeID, episodeRevision, language string, limit int) ([]scriptports.RecentNarrative, error) {
 	if r == nil || r.db == nil {
 		return nil, fmt.Errorf("recent narratives: script repository is not wired")
 	}
@@ -25,22 +27,51 @@ func (r *ScriptRepository) RecentNarratives(ctx context.Context, project, langua
 		limit = 50
 	}
 	project = strings.TrimSpace(project)
+	episodeID = strings.TrimSpace(episodeID)
+	episodeRevision = strings.TrimSpace(episodeRevision)
+	if episodeRevision == "" {
+		episodeRevision = "1"
+	}
 	rows, err := r.db.QueryContext(ctx, `
 		SELECT id, COALESCE(topic, ''), COALESCE(language, ''), COALESCE(narrative_text, ''),
 		       COALESCE(created_at, ''),
+		       CASE WHEN COALESCE(episode_id, '') <> '' THEN episode_id
+		            WHEN json_valid(metadata_json) THEN COALESCE(json_extract(metadata_json, '$.episode_id'), '')
+		            ELSE '' END,
+		       CASE WHEN COALESCE(episode_revision, '') <> '' THEN episode_revision
+		            WHEN json_valid(metadata_json) THEN COALESCE(json_extract(metadata_json, '$.episode_revision'), '1')
+		            ELSE '1' END,
 		       CASE WHEN json_valid(metadata_json)
 		            THEN COALESCE(json_extract(metadata_json, '$.project'), '')
 		            ELSE '' END
 		FROM scripts
 		WHERE is_deleted = 0
 		  AND COALESCE(narrative_text, '') <> ''
-		  AND ($1 = '' OR language = $1)
-		  AND ($2 = '' OR CASE WHEN json_valid(metadata_json)
-		       THEN COALESCE(json_extract(metadata_json, '$.project'), '') ELSE '' END = ''
-		       OR LOWER(CASE WHEN json_valid(metadata_json)
-		       THEN COALESCE(json_extract(metadata_json, '$.project'), '') ELSE '' END) <> LOWER($2))
+		  AND (? = '' OR language = ?)
+		  AND (
+		       (? <> '' AND NOT (
+		            (CASE WHEN COALESCE(episode_id, '') <> '' THEN episode_id
+		                  WHEN json_valid(metadata_json) THEN COALESCE(json_extract(metadata_json, '$.episode_id'), '')
+		                  ELSE '' END) = ?
+		            AND
+		            (CASE WHEN COALESCE(episode_revision, '') <> '' THEN episode_revision
+		                  WHEN json_valid(metadata_json) THEN COALESCE(json_extract(metadata_json, '$.episode_revision'), '1')
+		                  ELSE '1' END) = ?
+		       ))
+		       OR (? = '' AND (? = ''
+		            OR CASE WHEN json_valid(metadata_json)
+		                 THEN COALESCE(json_extract(metadata_json, '$.project'), '')
+		                 ELSE '' END = ''
+		            OR LOWER(CASE WHEN json_valid(metadata_json)
+		                 THEN COALESCE(json_extract(metadata_json, '$.project'), '')
+		                 ELSE '' END) <> LOWER(?)))
+		       )
 		ORDER BY created_at DESC, id DESC
-		LIMIT $3`, strings.TrimSpace(language), project, limit)
+		LIMIT ?`,
+		strings.TrimSpace(language), strings.TrimSpace(language),
+		episodeID, episodeID, episodeRevision,
+		episodeID, project, project,
+		limit)
 	if err != nil {
 		return nil, fmt.Errorf("recent narratives: query: %w", err)
 	}
@@ -53,7 +84,7 @@ func (r *ScriptRepository) RecentNarratives(ctx context.Context, project, langua
 			rec       scriptports.RecentNarrative
 			createdAt string
 		)
-		if err := rows.Scan(&rec.ScriptID, &rec.Topic, &rec.Language, &rec.Text, &createdAt, &rec.Project); err != nil {
+		if err := rows.Scan(&rec.ScriptID, &rec.Topic, &rec.Language, &rec.Text, &createdAt, &rec.EpisodeID, &rec.EpisodeRevision, &rec.Project); err != nil {
 			return nil, fmt.Errorf("recent narratives: scan: %w", err)
 		}
 		if rec.Project == "" {

@@ -1,0 +1,63 @@
+# Ticket 07 — Violazione `percheck_media_identity_no_location_fields` (`RenderArtifact.LocalPath` e 250 debiti preesistenti)
+
+**Stato:** PATCHATO per la regressione (commit `0067bc223`: `RenderArtifact.LocalPath` marcato `json:"-"` con `TestRenderArtifactLocalPathIsRuntimeOnly`); **debito strutturale di 250 struct ancora APERTO**
+**Priorità:** P1 (ogni nuova struct media rischia di rompere `cmd/archcheck` se non si separa identità da localizzazione)
+**Area:** Kernel / Contratti Media / Governance Architetturale (`internal/kernel/script/renderqueue`, `internal/capabilities/delivery`, `internal/platform/drive`, `internal/capabilities/assets`)
+
+---
+
+## 1. Sintomo osservato ed evidenze
+
+Durante `make verify-main` sul worktree di rilascio (`codex-session-01a2756f-930b-7c51-8eb8-f7ef31a0ef74.md`, righe 82568 e 84343):
+```text
+percheck_media_identity_no_location_fields error
+media identity gate GREW from 250 to 251: a struct that carries a content address must not also carry a location or producer-local field (godlike/06, one owner per fact)
+```
+La regressione era stata introdotta aggiungendo `LocalPath` serializzato JSON su `renderqueue.RenderArtifact` accanto al digest `SHA256` / `AssetID`.
+Inoltre, il log di `cmd/archcheck` (righe 82227–82330) espone **250 violazioni preesistenti** nello stesso ratchet (es. `PublishRequest`, `PutFileRequest`, `ReconcileAction`, `Record`, `RegisterClipResult`, `RemoteFinalJobResult`, `StockCandidate`, `View`, `overlayPlannedEntityImage`).
+
+---
+
+## 2. Causa radice
+
+1. **Confusione tra identità immutabile e posizione fisica effimera:** in una pipeline distribuita (Producer locale + Worker remoto + Master + Google Drive + CAS locale), un file locale (`LocalPath`) o un link Drive (`DriveFileID`/`DriveLink`) **non è un'identità**: cambia tra un host e l'altro, scade o viene spostato dal GC. L'unica identità immutabile è `(AssetID, ContentSHA256, SizeBytes)`.
+2. **Scorciatoia nei contratti di passaggio:** invece di risolvere la posizione fisica tramite un `AssetLocator` al momento dell'I/O, molte struct trasportano sia `AssetID`/`SHA256` sia `LocalPath`/`DriveFileID`, creando **due fonti di verità per lo stesso fatto** (se `LocalPath` punta a byte diversi da `SHA256`, o se il checkpoint viene ripreso su un altro host, il sistema si rompe o usa byte sbagliati).
+3. **`json:"-"` è solo un tampone:** impedisce che `LocalPath` finisca sul wire/checkpoint, ma lascia ancora un campo di posizione agganciato allo struct di identità in memoria.
+
+---
+
+## 3. Serve un cambiamento strutturale?
+
+**SÌ — progressivo ma strutturale.**
+Il ratchet `percheck_media_identity_no_location_fields` esiste proprio per impedire nuova crescita del debito. Serve una convenzione chiara e un tipo `ResolvedLocation` separato per eliminare nuovi campi `LocalPath`/`DriveFileID` dai contratti di identità e drenare gradualmente le 250 violazioni esistenti (che alimentano anche `warning_budget`).
+
+---
+
+## 4. Risoluzione passo per passo (per filo e per segno)
+
+### Fase A — Consolidamento immediato (zero regressioni)
+1. Assicurarsi che il fix del commit `0067bc223` (`RenderArtifact.LocalPath` con `json:"-"` + `internal/kernel/script/renderqueue/contract_localpath_test.go`) venga consolidato su `main` (Ticket 11).
+2. Verificare che `go run ./cmd/archcheck` riporti esattamente `250` (mai `> 250`) su `percheck_media_identity_no_location_fields`.
+
+### Fase B — Introduzione del pattern strutturale `ContentRef` vs `LocatedArtifact`
+1. **Separare i tipi nei confini `kernel` / `capabilities`:**
+   - `ContentIdentity` (persistibile, serializzabile JSON, chiave di cache/checkpoint): `AssetID`, `SHA256`, `SizeBytes`, `ProfileID`. **Zero campi `LocalPath`, `DriveFileID`, `DriveLink`, `DownloadLink`.**
+   - `RuntimeLocation` (solo in memoria nel layer `platform` / I/O adapter): `LocalPath`, `DriveFileID`, `HTTPURL`, `VerifiedAt`.
+   - Quando un handler I/O ha bisogno sia dell'identità sia del path, usa un wrapper esplicito di bordo `Located[T]{Identity T, Location RuntimeLocation}` (non aggiungendo `LocalPath` a `T`) oppure risolve il path al volo tramite `AssetLocator.ResolveLocal(ctx, identity.AssetID, identity.SHA256)`.
+2. **Eliminare `RenderArtifact.LocalPath` anche in memoria:**
+   - Sostituire i pochi call-site che leggono `artifact.LocalPath` con una chiamata al `CASStore.PathForDigest(artifact.SHA256)` (o passare un map effimero `localPathsByDigest map[string]string` nel contesto del run locale).
+
+### Fase C — Drenaggio pianificato del debito (250 → 0 per area)
+Aggredire in wave separate (con riduzione automatica del ratchet a ogni wave):
+1. **Wave 1 (Delivery & Drive):** `internal/capabilities/delivery/types.go` (`PublishRequest`), `internal/platform/drive/publisher_types.go` (`PutFileRequest`), `internal/capabilities/assets/sourcing/youtube/usecase/publish_drive.go`.
+2. **Wave 2 (SQLite / Registry repositories):** `voiceovers_repository.go` (`Record` — 4 violazioni in un solo struct), `reconciliation_plan.go`, `sourcing/types.go`.
+3. **Wave 3 (Scripts / FinalJob / Stock):** `RemoteFinalJobResult`, `StockCandidate`, `overlayPlannedEntityImage`.
+
+---
+
+## 5. Criteri di accettazione e prove di chiusura
+
+- [ ] `TestRenderArtifactLocalPathIsRuntimeOnly` presente e verde su `main`; `percheck_media_identity_no_location_fields` ≤ 250.
+- [ ] `RenderArtifact` non trasporta `LocalPath` sul wire/checkpoint e i consumer risolvono i byte tramite digest/CAS.
+- [ ] Documentato il pattern `ContentIdentity` vs `AssetLocator` per evitare future regressioni durante i fix di pipeline.
+- [ ] Ogni wave di pulizia abbassa effettivamente il contatore del ratchet in `cmd/archcheck`.

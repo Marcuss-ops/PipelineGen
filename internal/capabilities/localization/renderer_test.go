@@ -647,3 +647,38 @@ func TestLocalizedClipRenderer_LegacyWatermarkExecutorStillReceivesWatermark(t *
 		t.Fatalf("watermark not passed on legacy path: wm=%+v spec=%+v", executor.gotWM, executor.gotSpec)
 	}
 }
+
+// TestLocalizedClipRenderer_BypassRenderReuseForcesFreshRender pins the
+// targeted invalidation scope "render": the content-addressed reuse cache is
+// skipped even when a certified entry exists, and the executor runs again.
+func TestLocalizedClipRenderer_BypassRenderReuseForcesFreshRender(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "clip-1.es.mp4")
+	payload := []byte("certified-render")
+	if err := os.WriteFile(path, payload, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	facts := validRenderFacts()
+	facts.LocalPath = path
+	facts.SHA256 = digest.SHA256String(string(payload))
+	facts.SizeBytes = int64(len(payload))
+	cache := &memoryRenderReuseCache{}
+	executor := &fakeRenderPlanExecutor{facts: facts}
+	r := newTestRenderer(t, &fakeRendererCompiler{plan: render.RenderPlan{OutputPath: path}}, newTestWire(t, &fakeSubtitleResolver{track: matchingTrack()}, &fakeSubtitleCompiler{asset: validSubtitleAsset()}), executor).WithRenderReuseCache(cache)
+
+	plan := validPlan()
+	if _, err := r.Render(context.Background(), plan); err != nil {
+		t.Fatalf("first render: %v", err)
+	}
+	plan.BypassRenderReuse = true
+	bypassed, err := r.Render(context.Background(), plan)
+	if err != nil {
+		t.Fatalf("bypassed render: %v", err)
+	}
+	if executor.calls != 2 {
+		t.Fatalf("executor calls = %d, want 2 (bypass must not reuse the cached render)", executor.calls)
+	}
+	if bypassed.Reused {
+		t.Fatalf("bypassed render reused cached artifact: %+v", bypassed)
+	}
+}

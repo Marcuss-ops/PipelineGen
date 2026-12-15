@@ -1,0 +1,79 @@
+{
+ "group": "malanga",
+ "video_url": "https://www.youtube.com/watch?v=uiQMlzO3rgM",
+ "title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 3",
+ "channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+ "celebrity": "Red Ronnie",
+ "speakers": [
+  "Red Ronnie",
+  "Corrado Malanga"
+ ],
+ "mentioned_people": [
+  "Franco Battiato",
+  "Corrado Malanga"
+ ],
+ "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+ "subfolder_name": "20261215-clips-uiQMlzO3rgM",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:45",
+   "topic": "Angeli immortali senza memoria",
+   "vector_description": "Battiato angeli immortali memoria guarigione meditazione cantare",
+   "summary": "Battiato: siamo angeli immortali caduti nelle tenebre senza memoria, destinati a errare fino a guarigione."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:10",
+   "end": "01:50",
+   "topic": "Non immortali ma eterni",
+   "vector_description": "eterni non immortali esperienza consapevolezza giostra",
+   "summary": "Non siamo immortali ma eterni: acquisita la consapevolezza totale, l'esperienza finisce e scendiamo dalla giostra."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:10",
+   "end": "02:50",
+   "topic": "L'amore non è bisogno",
+   "vector_description": "amore bisogno sesso armonia distacco rapporto disarmonico",
+   "summary": "Se dici ho bisogno di amore, il rapporto è disarmonico: per essere in armonia non devi aver bisogno di nessuno."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Siamo eterni, non immortali",
+   "vector_description": "eterni non immortali c'è differenza giostra esperienza",
+   "summary": "C'è una bella differenza: non siamo immortali, siamo eterni."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Angeli caduti senza memoria",
+   "vector_description": "angeli caduti tenebre senza memoria Battiato",
+   "summary": "Siamo angeli immortali caduti nelle tenebre senza più memoria."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:10",
+   "end": "01:22",
+   "topic": "Scendiamo da questa giostra",
+   "vector_description": "giostra consapevolezza esperienza finisce scendere",
+   "summary": "Acquisita la consapevolezza, scendiamo da questa giostra che ci siamo costruiti."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:10",
+   "end": "02:22",
+   "topic": "Ho bisogno di amore è disarmonia",
+   "vector_description": "bisogno amore disarmonico armonia nessuno",
+   "summary": "Dire ho bisogno di amore vuol dire vivere un rapporto disarmonico."
+  }
+ ]
+}

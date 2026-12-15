@@ -707,3 +707,31 @@ func TestPersistence_SpecScene_NilScenes_StillProducesJSON(t *testing.T) {
 	// nil slice unmarshals as nil (Go zero value), which is valid.
 	assert.Nil(t, restored.Scenes)
 }
+
+// Ticket 13: an authorized overlap override is recorded as audit proof in
+// the script metadata lineage, together with the episode revision.
+func TestPersistence_RecordsOverlapAuthorizationAndEpisodeRevision(t *testing.T) {
+	t.Parallel()
+	repo := &idemFakeRepo{}
+	proc := NewPersistenceProcessor(repo, zap.NewNop())
+	plan := basePlanForIdem()
+	plan.EpisodeRevision = "2"
+	plan.AllowScriptOverlap = true
+	plan.ScriptOverlapAuthorization = &scriptpkg.ScriptOverlapAuthorization{
+		Operator: "operatore-test", Reference: "job-123/script-42", Reason: "remake identico autorizzato",
+	}
+	result, err := proc.Process(context.Background(), plan, baseProcessInput())
+	require.NoError(t, err)
+	require.NotNil(t, result)
+	require.NotNil(t, repo.lastRec)
+	assert.Equal(t, "project-p5:item-p5", repo.lastRec.EpisodeID)
+	var lineage map[string]any
+	require.NoError(t, json.Unmarshal([]byte(repo.lastRec.MetadataJSON), &lineage))
+	assert.Equal(t, true, lineage["allow_script_overlap"])
+	auth, ok := lineage["script_overlap_authorization"].(map[string]any)
+	require.True(t, ok, "script_overlap_authorization = %#v", lineage["script_overlap_authorization"])
+	assert.Equal(t, "operatore-test", auth["operator"])
+	assert.Equal(t, "job-123/script-42", auth["reference"])
+	assert.Equal(t, "remake identico autorizzato", auth["reason"])
+	assert.Equal(t, "2", lineage["episode_revision"])
+}

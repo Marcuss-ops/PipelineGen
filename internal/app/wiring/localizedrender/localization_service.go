@@ -283,6 +283,7 @@ func (s *LocalizationService) Localize(ctx context.Context, in LocalizeInput) (*
 		Grid:                   in.Grid,
 		SubtitlesStyle:         in.SubtitlesStyle,
 		Overlays:               in.Overlays,
+		BypassRenderReuse:      in.Request.BypassRenderReuse,
 	}
 
 	plans, err := s.plans.Build(ctx, sourceInput, in.Request.Languages)

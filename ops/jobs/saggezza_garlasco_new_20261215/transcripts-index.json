@@ -1,0 +1,93 @@
+[
+ {
+  "group": "garlasco",
+  "url": "https://www.youtube.com/watch?v=UYhJ9StL3hk",
+  "title": "Garlasco, i Ris travolti dalle critiche - Storie italiane 14/12/2026",
+  "video_id": "UYhJ9StL3hk",
+  "ok": true,
+  "language": "it",
+  "cues": 313
+ },
+ {
+  "group": "garlasco",
+  "url": "https://www.youtube.com/watch?v=iHRqdhy5W9c",
+  "title": "Svolta nel caso Garlasco: Garofano sentito in Procura",
+  "video_id": "iHRqdhy5W9c",
+  "ok": true,
+  "language": "it",
+  "cues": 106
+ },
+ {
+  "group": "garlasco",
+  "url": "https://www.youtube.com/watch?v=0iTUbKFQI88",
+  "title": "Garlasco, Garofano (ex capo del Ris e consulente di Sempio) \u00e8 indagato: ecco perch\u00e9",
+  "video_id": "0iTUbKFQI88",
+  "ok": false,
+  "error": "HTTP 404: {\"error\":\"no transcript available for this video\",\"ok\":false,\"reason\":\"no_captions_on_video\",\"video_id\":\"0iTUbKFQI88\"}",
+  "language": null,
+  "cues": 0
+ },
+ {
+  "group": "garlasco",
+  "url": "https://www.youtube.com/watch?v=9kGw6JuWdHY",
+  "title": "Garlasco, Garofano: \"No cover-up, I rule out being investigated\" - Italian Stories 29/09/2026",
+  "video_id": "9kGw6JuWdHY",
+  "ok": true,
+  "language": "it",
+  "cues": 175
+ },
+ {
+  "group": "garlasco",
+  "url": "https://www.youtube.com/watch?v=QBHqElqvrI4",
+  "title": "Garlasco, the unpublished emails from the Parma RIS regarding Stasi's footprints - Ore 14",
+  "video_id": "QBHqElqvrI4",
+  "ok": true,
+  "language": "it",
+  "cues": 356
+ },
+ {
+  "group": "garlasco",
+  "url": "https://www.youtube.com/watch?v=gV-lVES4ymE",
+  "title": "Garlasco, Garofano at the Prosecutor's Office: Available for questioning - Storie italiane",
+  "video_id": "gV-lVES4ymE",
+  "ok": true,
+  "language": "it",
+  "cues": 74
+ },
+ {
+  "group": "garlasco",
+  "url": "https://www.youtube.com/watch?v=NsewauSNyck",
+  "title": "Garlasco, Luciano Garofano's emails about Stasi's shoes - Storie italiane",
+  "video_id": "NsewauSNyck",
+  "ok": true,
+  "language": "it",
+  "cues": 208
+ },
+ {
+  "group": "garlasco",
+  "url": "https://www.youtube.com/watch?v=2Qt9fMfo8T0",
+  "title": "Garlasco, accusations against the RIS: General Garofano speaks out - Domenica In",
+  "video_id": "2Qt9fMfo8T0",
+  "ok": true,
+  "language": "it",
+  "cues": 179
+ },
+ {
+  "group": "garlasco",
+  "url": "https://www.youtube.com/watch?v=Mo8kbFXojUY",
+  "title": "Garlasco, Garofano, former RIS member: \"We didn't make any mistakes\" - Cinque Minuti",
+  "video_id": "Mo8kbFXojUY",
+  "ok": true,
+  "language": "it",
+  "cues": 119
+ },
+ {
+  "group": "garlasco",
+  "url": "https://www.youtube.com/watch?v=VHR5x1pon_k",
+  "title": "Garlasco, the mystery of the phone call between Marino and Garofano - Ore 14",
+  "video_id": "VHR5x1pon_k",
+  "ok": true,
+  "language": "it",
+  "cues": 68
+ }
+]

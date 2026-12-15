@@ -51,3 +51,9 @@ Regola: nessun intervallo con voce TTS e parlato originale non marcato come prot
 ## Prova di chiusura
 
 Canarino con almeno due raccordi e due clip originali: nel piano compilato nessuna sovrapposizione non autorizzata; nel file finale ascolto in cui il narratore parla solo nei raccordi e nell'epilogo, l'originale solo nelle clip; nessun calo o doppia voce alle giunzioni; manifest con i tempi. Ripetere con una clip muta: deve esistere una policy esplicita (silenzio) e non deve produrre voce TTS.
+
+## Esito implementazione (15 dicembre 2026)
+
+- `ValidateAudioLayerSeparation` e `ValidateFixedMediaAudioCoverage` in `scripts/audio/layer_separation.go`, chiamate in `renderAndCertifyFinalAudio` prima del render: verificano policy `voiceover_only`, assenza di eventi clip non protetti, assenza di sovrapposizioni non autorizzate e copertura audio protetta delle scene fixed.
+- `MIX_POLICY_REQUIRED` è nel gate `editorialBudgetErrors` del payloadcheck.
+- Test: `scripts/audio/layer_separation_test.go`, `payloadcheck/editorial_budget_test.go` (verdi).

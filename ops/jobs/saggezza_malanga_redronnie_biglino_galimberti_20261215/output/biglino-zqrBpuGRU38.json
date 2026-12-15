@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=zqrBpuGRU38",
+ "title": "Il destino delle religioni - Biglino risponde",
+ "channel": "Mauro Biglino Official Channel",
+ "subject": "Mauro Biglino",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:07",
+   "end": "00:46",
+   "topic": "Il destino delle religioni",
+   "vector_description": "destino religioni Biglino domande risposte",
+   "summary": "Biglino risponde alle domande sul destino delle religioni."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:22",
+   "end": "03:58",
+   "topic": "Religioni e verità finale",
+   "vector_description": "religioni verità finale controllo umanità Bibbia",
+   "summary": "Le religioni si presentano come detentrici della verità finale: è il loro potere."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:07",
+   "end": "00:20",
+   "topic": "Che fine faranno le religioni",
+   "vector_description": "destino religioni domande community",
+   "summary": "Qual è il destino delle religioni secondo i testi antichi?"
+  },
+  {
+   "hook_id": 2,
+   "start": "03:22",
+   "end": "03:31",
+   "topic": "Detentrici della verità finale",
+   "vector_description": "verità finale religioni controllo",
+   "summary": "Si pongono come detentrici della verità finale e promettono di vincere la morte."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:07",
+   "end": "00:15",
+   "topic": "Risponde alle domande",
+   "vector_description": "destino religioni risposte domande",
+   "summary": "Biglino risponde alle vostre domande sulle religioni."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:22",
+   "end": "03:31",
+   "topic": "Verità finale",
+   "vector_description": "verità finale religioni morte",
+   "summary": "La promessa della verità finale le fa durare millenni."
+  }
+ ]
+}

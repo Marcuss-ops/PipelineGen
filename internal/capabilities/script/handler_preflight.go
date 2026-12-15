@@ -388,6 +388,9 @@ type preflightReport struct {
 	// ScriptOverlap records the duplicate-text verdict (ticket 12). An
 	// unverified verdict is explicit, never a silent pass.
 	ScriptOverlap *scriptOverlapReport `json:"script_overlap,omitempty"`
+	// OverlapAuthorization mirrors the audited override proof at the top
+	// level of the report, when an override was authorized.
+	OverlapAuthorization *scriptpkg.ScriptOverlapAuthorization `json:"overlap_authorization,omitempty"`
 
 	// StockSummary shows the declared stock source and its variety before the
 	// submit, so a pool replaced by two fixed clips is visible metadata.

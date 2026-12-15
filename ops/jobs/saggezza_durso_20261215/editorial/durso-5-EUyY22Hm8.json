@@ -1,0 +1,83 @@
+{
+ "group": "durso",
+ "video_url": "https://www.youtube.com/watch?v=5-EUyY22Hm8",
+ "title": "\"Ballando con le Stelle\": le polemiche tra Ornella Muti e Barbara D'Urso - Domenica In 06/12/2026",
+ "channel": "Rai",
+ "celebrity": "Barbara D'Urso",
+ "speakers": [
+  "Barbara D'Urso",
+  "Ornella Muti",
+  "Pasquale La Rocca",
+  "Mara Venier"
+ ],
+ "mentioned_people": [
+  "Barbara D'Urso",
+  "Ornella Muti",
+  "Pasquale La Rocca",
+  "Mara Venier"
+ ],
+ "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+ "subfolder_name": "20261215-clips-5-EUyY22Hm8",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:28",
+   "end": "01:52",
+   "topic": "Ho sentito un accanimento",
+   "vector_description": "sentito accanimento vincita me stessa pubblico felice ballato Pasquale balli meravigliosi Barbara D'Urso",
+   "summary": "Barbara ammette: ho sentito un accanimento, ma sono felice; la mia vincita è il pubblico."
+  },
+  {
+   "clip_id": 2,
+   "start": "04:25",
+   "end": "04:53",
+   "topic": "Ti metti sempre in paragone con me",
+   "vector_description": "ti metti sempre in paragone con me qualsiasi cosa faccio hai già fatta prima tutorial Ornella Muti Barbara D'Urso",
+   "summary": "Barbara a Ornella al telefono: ti metti sempre in paragone con me, qualsiasi cosa faccio tu l'hai già fatta prima."
+  },
+  {
+   "clip_id": 3,
+   "start": "05:12",
+   "end": "05:48",
+   "topic": "Pasquale oggetto del desiderio",
+   "vector_description": "Pasquale oggetto desiderio gelosia grata sbloccato vita tantissime cose Barbara D'Urso Ornella Muti",
+   "summary": "Ornella: Pasquale è l'oggetto del desiderio; Barbara: gli sono grata, ha sbloccato tantissime cose nella mia vita."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "03:01",
+   "end": "03:13",
+   "topic": "La topline si impara in due giorni",
+   "vector_description": "topline si impara due giorni ricordatevelo siete tutti degli asini Pasquale La Rocca Ballando",
+   "summary": "Pasquale: la topline si impara in due giorni, ricordatevelo, siete tutti degli asini."
+  },
+  {
+   "hook_id": 2,
+   "start": "05:24",
+   "end": "05:36",
+   "topic": "Oggetto del desiderio",
+   "vector_description": "oggetto del desiderio Pasquale La Rocca Barbara D'Urso Ornella Muti gelosia",
+   "summary": "Pasquale è quell'oggetto del desiderio: battuta sulle gelosie a Ballando."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "04:46",
+   "end": "04:59",
+   "topic": "Teatrino prima puntata finte nomi noi",
+   "vector_description": "teatrino prima puntata finite io che te non nostra volontà accanimento sentito verità Barbara D'Urso Ornella Muti",
+   "summary": "In questo teatrino della prima puntata non ce la siamo finite, io e te, e non per nostra volontà."
+  },
+  {
+   "micro_id": 2,
+   "start": "06:15",
+   "end": "06:28",
+   "topic": "Single da anni non me lo ricordo più",
+   "vector_description": "single da quanto anni dieci otto sette non me lo ricordo manco più mancanza compagno Barbara D'Urso",
+   "summary": "Barbara, single da anni: non me lo ricordo manco più da quanto, saranno dieci, otto, sette anni."
+  }
+ ]
+}

@@ -1,0 +1,1451 @@
+{
+  "folder_id": "1af5FidEsOQyPiKvowEvfLdqaph0jOGhE",
+  "project": "garlasco_ep01_metodo_garofano_ris_canary1",
+  "recursive": false,
+  "indexed": 0,
+  "unchanged": 0,
+  "needs_normalization": 0,
+  "errors": 240,
+  "files": [
+    {
+      "drive_file_id": "1ZmZxIBA4Kjci8JeqrluuFzgFvZuILj_D",
+      "name": "clip_024.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1-WCvqYt_sX19DUVZ5rSwVZQmY0bzlRTQ",
+      "name": "clip_023.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1eE1TYQlVYbe-tzt8majkxBucIonrj8Ku",
+      "name": "clip_022.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1BxafFKIlaP9xbjeqBbCEc4tYBCXLMPfH",
+      "name": "clip_021.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1_jwBmQpDzSZf9TzmCWzGeKSbeEy-y7kV",
+      "name": "clip_020.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1OMV0e8gH_L754gqhxOdlUik_13d5VsW9",
+      "name": "clip_019.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "17W7Fbesi_zYSIY1Ms-jFt1SNEcGuYs0O",
+      "name": "clip_018.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1FObBAD7Ufv4i-MAZLT5TXneU5palPxbt",
+      "name": "clip_017.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1hcX_9OGEXGnMJSjUgf0yE0jVcpeuqQBY",
+      "name": "clip_015.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1FWv8v7MvVfXe16YlM_-1Qtzo9NHDih_X",
+      "name": "clip_016.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1HCTetMUrUfhfhYZFRkCcW9soYT8e8LSC",
+      "name": "clip_014.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1wxXk11_1kZGQ_25jcyzaZep41e2mIoyi",
+      "name": "clip_013.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1zWB3QCMTyvtlrwllrodDDDpwYWY_3R9b",
+      "name": "clip_012.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1gIrmlMtLheHqiQcDum7B0ko0flfBLvbF",
+      "name": "clip_011.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1-5KdhZ0l5uXdRaYeBguCyZvuHnOqkGmF",
+      "name": "clip_010.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1Gbo4CYLvu1NGf9_DXPFL2K0OrprkMutU",
+      "name": "clip_009.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1DOkOlTVjDuUDzP_HC_fOeE6ZXhvEQ5gB",
+      "name": "clip_008.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1C3rjmBWEuPn6saTzrYqGgck9fctyhpRE",
+      "name": "clip_007.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1rbhsmHciKKBT5kzINVnCN5rG2RFN3FD-",
+      "name": "clip_006.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "15Fo9STbPv5xAaBz8uBuyuGUF9woGmc_s",
+      "name": "clip_005.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1KYNcJaHy-Iz33mi-jNo3LcjDlz7zamzX",
+      "name": "clip_004.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1Det3p4ZR916mmcoG1ZPJpzW9j5f81hZL",
+      "name": "clip_003.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1fgamNI2EBBVfYOTBYvCVRUnfMekXNFml",
+      "name": "clip_002.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "14VFCfOpMX5lcDKcOPPZuXUntaUUUlh0H",
+      "name": "clip_001.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ul6eT_SuVSaT4EqVVlIQPgGzK9PL9Frs",
+      "name": "clip_027_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "19_AEBbi9kMsuSRMb3oj0u_vusam_sB0j",
+      "name": "clip_025_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1dy_uaPBrwussn-rQuFDRu2zFBRdb0A2F",
+      "name": "clip_026_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1pFmKHJ04xd-h4QwBptnqQiV0R98Bf4k1",
+      "name": "clip_028_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "18EfhXexy_n1F1XvWAb6K2Ixoo9LCEyQR",
+      "name": "clip_030_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1fMe9_96c-qwio1QEfVr4DEcFlNEieT9q",
+      "name": "clip_032_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1n7Uua0z9BeiLMrHSluT9r8Xp0XrW04A6",
+      "name": "clip_029_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1mxZfk_ysGNMq9JDz1JX4pJUBAghyohOJ",
+      "name": "clip_033_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1KhgNu_Tvx458R65vQQPqhPN6ID8a3Dic",
+      "name": "clip_031_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1-z4w59JjhN69G5H03WwhGA2yQU4yKDCJ",
+      "name": "clip_034_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1_SvN_1vh0vSK7fJWalqE59djTh03bl8L",
+      "name": "clip_035_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1CWL6aCti_sRgc0JHVAeD8YpLzZ9SavH_",
+      "name": "clip_036_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1W8q0oUBysMKpHlqX1dPCzO605iKxNP2L",
+      "name": "clip_037_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1nUdjcudY5ZXidPhhmAaFe5yOQtARjZU8",
+      "name": "clip_039_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1-2GTgtjk0dnNHsqnr0OdeIAZiZmvYcCw",
+      "name": "clip_038_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1cLBT1sIE0dzcxksdbRpB5joiQhfWJpmF",
+      "name": "clip_040_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1FkdUjgJEEd70IAgYYtyzyIOuDbOdtHXp",
+      "name": "clip_041_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1XfOIEfY86L5fcDyM0D6E1-67hHTa0vS0",
+      "name": "clip_042_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1gVjO0aawWZHmno_xL3-9UaEmylTFcRnl",
+      "name": "clip_045_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1yPeRgogNvg3IRtbPVnQzDFP6yVWAkiR4",
+      "name": "clip_043_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ULXxBtay9_OtcGOrR1zG1u1dBFuh8d4A",
+      "name": "clip_046_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ZzutkPNw-fgwfC1JPWxtqb9r6lheSh8-",
+      "name": "clip_044_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1INrlYjisUCzfDjW9KJRcZRGKQMHg-nrT",
+      "name": "clip_047_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "13enaLHl6xBCyxER6eEmToy2qSXFdcCu6",
+      "name": "clip_048_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "16e_FYIelrvfLtlo10vr_DXZb0Ln89cXX",
+      "name": "clip_049_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1WUqkdyNCFB_tvhP3iDi-NS6_JnbblKA1",
+      "name": "clip_050_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1JPgRQ0K8NMCyBAeAQBXFNaFxT4XpomIB",
+      "name": "clip_051_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1CJ4ZQRzZy8SsXi5P-C9Nrt0yaKXvjDHw",
+      "name": "clip_052_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1NSQKQnRU58T0c9z2JkC0TGZVwSNnCpd4",
+      "name": "clip_053_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1c3IwWZlLKPx5JSVokD9-vwZVkDhKww49",
+      "name": "clip_058_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "17QgcQMg8v0kjxuZanE18mRrap03NSYzF",
+      "name": "clip_054_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "11QMPnNwcFa8gfNslffzVMrUICnp8d3TS",
+      "name": "clip_055_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1wSV8J88hfO2_uo_PatDh9gpGAoOTGn4R",
+      "name": "clip_059_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1wZYEbJPAK28mzHcBJ9mhvSdMi8Sagci0",
+      "name": "clip_056_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1Fr_-qNgfhWWWwjUq7hTk16IhbOBOauim",
+      "name": "clip_060_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1rbQ6xfAlMW2TaYq9Qa2eXp-PC3Z03CX2",
+      "name": "clip_057_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "19057gIhLAN5aA8z9i4ixb_NxoxFydIBE",
+      "name": "clip_063_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1emdwetl8jcE9u_I2JPdAj896m80yx6AU",
+      "name": "clip_062_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1AynH6UMMcv33AOIwZ6Oe1fWtAn-Vv6Qf",
+      "name": "clip_061_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1fUbmXe0ZbHfJmTA5MshRdpSBgGBE3qEs",
+      "name": "clip_064_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "17voHEBNnphtjZoggc21ibTIuyAns7JV9",
+      "name": "clip_065_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1NpMRRWd7tW5tJ0NvDnp2oCH07ubg1OjC",
+      "name": "clip_066_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1oBV5YKzsNWRSioNKTVpdFNGXKSuqWXuv",
+      "name": "clip_067_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1LkEC9c9a9BCGPks46om7QMXXCVPS73lt",
+      "name": "clip_068_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1y_dxQoWb8H0ycvUZRtLP0RKY-q1401gC",
+      "name": "clip_072_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1qRQBGWzc7OMgABnIMEGNgF6qHdCsH9M_",
+      "name": "clip_069_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1uNWNpyZy4MsLJkFiohlPwbEGzu6VzTVw",
+      "name": "clip_073_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1luKaGm-pk1YFh2ivdhDwdcd3yXVSDQwk",
+      "name": "clip_070_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1JqgqPsCT7jKw6tLRjWTN2CI15y1ZjhWz",
+      "name": "clip_071_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1htLQ2dadCxEB8oAcZZldwADy01_0j8sm",
+      "name": "clip_075_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1gSc_KT6isv2m7oa_uPEkHoMISN7Ka6R6",
+      "name": "clip_074_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1N-2C6ooYdDUlM2zPNe6JWrnLS93tz24a",
+      "name": "clip_076_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1l214FstHpHHPdSBeRc4CSYQV3f2hv42T",
+      "name": "clip_077_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1qD4eJs1OydN7yXtMDq0ft8xSmjRk-u0Y",
+      "name": "clip_078_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1qrp6jUjXd_LWtI409TAWuOqkxGqkQopQ",
+      "name": "clip_079_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "15kw1BDTvEBU6gy3hpBQirP7oZBXRq1Ot",
+      "name": "clip_081_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "15WozWCSlh0M7aAyK-H4cTTi64BnlAoLN",
+      "name": "clip_080_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1nccope0BqUHee4PMgtjYWSrEkxwnEPVM",
+      "name": "clip_084_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1iN3PP-NUNZm1yWrDP76C9eCXnwjS5ix-",
+      "name": "clip_082_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1pExbCMWJpJGrMWtYy0Ad5ht1tdyLgh23",
+      "name": "clip_087_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1rbBojnxzqvGlzVle4TKUyjN6qihqiv4d",
+      "name": "clip_083_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "18ds7hDLsk5AJwOtan9jwakIdB2K-bbfs",
+      "name": "clip_085_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "12YL8qYrsF4I2Y1IkyxSnRbp1x5LThlFd",
+      "name": "clip_086_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1Y_mEAYM_dwv7evvbK4ZZqO_tJlEdFH5H",
+      "name": "clip_088_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1oGlFj5NkYTMUYW77tmrC0-bCa3OYH5t3",
+      "name": "clip_089_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1_wADOG1gCi_8Ai_UZ7pM3lH1YGKxdW0w",
+      "name": "clip_090_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "184X9M5r_XG5grojROVGIlNe6RvjGcoAf",
+      "name": "clip_091_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1Ty2wDIZ7HFLFPfo2vI0AtavIo2UMv0M9",
+      "name": "clip_092_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "178SP7ycep17Ju28x2aGfclz2afqE9HtW",
+      "name": "clip_096_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "18_SNhcWhLz7pd7VPk2SmrXrS6U9G6tIS",
+      "name": "clip_093_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1XseCQ-InQ9Xdj9S-b0H_NxroE8O06HJ2",
+      "name": "clip_094_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1EZT8YPAaLQPCXhWbYKNaZN9O8lgCqoG7",
+      "name": "clip_099_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1gJo0pmbFhdSL8IP0OKoYLEXBA42dXKT2",
+      "name": "clip_095_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ZlKsfLbhETAaYRrAOOwaJjIccAlqHWKl",
+      "name": "clip_097_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1Wa8dmhk88guli2j6egwiqEcgqAbJZ0Zx",
+      "name": "clip_098_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1WDzNgTDpZd9V1eOs4V3D5qSjKb8ehV0X",
+      "name": "clip_100_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1p0j3lNqqHSkW89HfG_1HuvKHxVDp5wkr",
+      "name": "clip_101_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1Px8AKuxrK0aaPPZVNAav-ajVMVf6Lt2P",
+      "name": "clip_102_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1jcViR2voq_sbIJmcRoCfj0PnklR69iPZ",
+      "name": "clip_103_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1DYZVZyJDW0Q_AqzR-G68ITAdRArEv0l4",
+      "name": "clip_104_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1bZdbN5TqSai6n_9BYpz7VdTPtH8dRdpl",
+      "name": "clip_108_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1n2jnW1s0qMyPcFW4PBZsOTlLcKmoeFFk",
+      "name": "clip_105_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1oGQ3U4x4xRaB1_nSbus9doDLYYSLvaKA",
+      "name": "clip_111_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1QRV6g4_MIfmKzmBZ--8VbItMx4D1cuEa",
+      "name": "clip_106_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1W0rzu6zSAr6z960CKfpxHxkO_dAXbJF1",
+      "name": "clip_110_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1uLDRXOk36ctVUfwvc15MkFmCw-nr6GTu",
+      "name": "clip_107_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1NmHSvppyb0zJqmI-VEjuKu6PHEyvEGSI",
+      "name": "clip_109_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1An-R9B3LhaAW8sC1BQHRbkrlfJtwmEjR",
+      "name": "clip_112_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1VU5WC1f5FHFRisDPHSQAbu-Lqb13z4tC",
+      "name": "clip_113_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1YoBTBdb_jIc_uJWlO_Up8HIuStJivNN1",
+      "name": "clip_114_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1gUd-FzREpd_dnhl979-65Cb44WrJKj5x",
+      "name": "clip_115_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1c3jisFDECoqFIm4RmlIxH1fnnA_w4fDN",
+      "name": "clip_116_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1WrKJjJ6j6WTk6WUQbEkvxDoGx-fionqz",
+      "name": "clip_117_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1Rm9XsylLBKC3MLG-WN235-MGpbw3rkjW",
+      "name": "clip_123_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1kddIDmProjEeeW5OY8njtTtw9RPZDlOk",
+      "name": "clip_122_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1vMq_OqBx3M9wu34KfJbHZ8IJnSwwvErN",
+      "name": "clip_118_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1YSvAYGSv4BQOM_Qj7wpU-YLNLk0JuB-7",
+      "name": "clip_119_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1YGfnFBsGe7aMWpq7S5h5_6rSOMQrGtlg",
+      "name": "clip_121_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1iufafIGjmHtvCD7f5my0YZ_17X030tKK",
+      "name": "clip_120_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1v61H2WJkS9-8T7rnThvlOvsaArJU4s2f",
+      "name": "clip_124_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "store Drive clip in CAS: publish CAS file: rename /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/.part-1312711101 /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/fb/fbe98338d687b809e404be8944f5df8b8a5d7f35cdf663a80c565a77fdd60e0b.mp4: permission denied"
+    },
+    {
+      "drive_file_id": "1a6vXbKYhb4KeQDgfyABNOMsV1GpvJ6We",
+      "name": "clip_125_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1fNjtOcR6YfQpWrsMOxqxdr7TkLTIP1A5",
+      "name": "clip_126_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "12NwQZbKL3z9AWu7LkIv_yLdf_Y7ZMtO3",
+      "name": "clip_127_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1VWcu2_1VnDzLHvMnwOOUATT38cUqgmGr",
+      "name": "clip_131_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1-2cz2mxJSgKjJHlhh5zt3SoIikMlW6yB",
+      "name": "clip_128_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1eu80JeW_ytOPh0zC6wKRnlhZyztgFR-I",
+      "name": "clip_129_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1Mnl1ACut5PmrayAcn5aR9-wRT_XvS63g",
+      "name": "clip_132_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1nNPOYKL3e018HmcrofddV3AVnH5QNMQK",
+      "name": "clip_133_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "11_NmKvt5V4QTjbwwSQAbEuRtKK0RVqL2",
+      "name": "clip_130_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1stI6L7cFMpiWCcwhI4G2bkvJksSt6o9k",
+      "name": "clip_135_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1KAALNWPcquQwyYN1ShCR-fcjF6ULY9d6",
+      "name": "clip_134_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1v1B_S_1J-EC40BlJiIVPf7EQig0IYqtz",
+      "name": "clip_137_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1YmHuZy_r4Z90HF0J3YznNy3ZyP89RcsF",
+      "name": "clip_136_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "store Drive clip in CAS: publish CAS file: rename /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/.part-1358601733 /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/61/61e82424bc9772bc040e1bed0a87f7c2e2aa02be5bd9f6dfaa2f628a34784583.mp4: permission denied"
+    },
+    {
+      "drive_file_id": "1iPUTqHCRozyRRxgZsKbwOAX0leBvHEso",
+      "name": "clip_138_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1oxJIRO6N5r0E0CbWQ6dbtD44AAWuWGBI",
+      "name": "clip_139_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1gaWALS9QZC9tIA3mfu1XXZXpdHlP9oqK",
+      "name": "clip_140_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1UUbeIg2SQaqM4V7T7aA_sJ_-ui4TuIQI",
+      "name": "clip_141_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ZfpZAX8lcSxjGWWW4yozVmoHspvnmjb3",
+      "name": "clip_142_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1LFktYzjRjc7qED1eNID3mtv_0L0kIEkr",
+      "name": "clip_147_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1bDJ8m3ZujeWtQwqsl_7kl11yrX8xiL-k",
+      "name": "clip_146_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "14jdq3O5HUF74BOwmWm7pzH5WNTz9W_5-",
+      "name": "clip_143_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1iC_0U3XBYAr2VarMpGerqNI46Vu1esfJ",
+      "name": "clip_144_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1Xrl7WDY7psfn_BLptoFu7OqQmuawahNJ",
+      "name": "clip_145_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ocuS4MkY0wpaCe-af9qO4Rl-jbdTNnT3",
+      "name": "clip_148_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1B6-OFSvkMq1q1DCNVMUZW_JBVf5GTwxM",
+      "name": "clip_150_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "19kRJc4W9vjuuo1QAWe10ScGgAVumFvzI",
+      "name": "clip_149_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1lfsBTg0slgKSNXwrLAibm-IHnkBOc393",
+      "name": "clip_156_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1kXT_oxBiCtBUqJEHQPk-fP0seXcPW48a",
+      "name": "clip_151_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1AvuuybAblvy5fINW4RodnOvyKQbCNLM5",
+      "name": "clip_152_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1D2zTDUSIk191U8vMMSk_dw4CcBleRtjD",
+      "name": "clip_159_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ipZiDMao2qzmQs4m3P1KYVQ-XgF_58Gv",
+      "name": "clip_153_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ZJdmNStDVZuNNMPETFOdEwvlgcPfO3x1",
+      "name": "clip_154_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1fVseQpL7keWcH1pcViezxDruGck5pMN4",
+      "name": "clip_157_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "18SvG8D6aUttSEVnpTqaSL8hq5p4xcrv7",
+      "name": "clip_155_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "store Drive clip in CAS: publish CAS file: rename /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/.part-1971214035 /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/fb/fbcf66d4da4f23aa29d65245724439ca573acba4841a62adaee41b7b0c8360b1.mp4: permission denied"
+    },
+    {
+      "drive_file_id": "1Q0-Yy_NdMNwVr5kvVuY3jsD2WffKECxr",
+      "name": "clip_158_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1pd9Ej0VJnTe7kgTEWbkKDZa-d6NKuEBI",
+      "name": "clip_161_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1w1gw6lW6e8q7X50FhvthibJx5JNMy2lV",
+      "name": "clip_162_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1PYOcDfrmyQH252IH9a8ky7P6_XEcjTC1",
+      "name": "clip_160_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1RJHZwe6hnaVbGQjgDPCJsztPv1zE1ncF",
+      "name": "clip_163_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1qo01h9rE9VoORtRWmP_SUMFVVvXatOM_",
+      "name": "clip_165_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "store Drive clip in CAS: publish CAS file: rename /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/.part-1562681909 /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/18/18cbb783be92741f0424bb4c7ffaa0491186235c00123cf7a161d884e7503040.mp4: permission denied"
+    },
+    {
+      "drive_file_id": "1rZFdSkuCiWaQwSBY9ryTTnRyMyk-koi6",
+      "name": "clip_167_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1GQr3CgIAN1QPKi5wf7hmW2mIxclaOpbd",
+      "name": "clip_164_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1x7QLyxRNvoFi_jjT-56QmJRWFpR2rWla",
+      "name": "clip_168_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1kx3-UPnRrPizW-OjfwoJExHhIYrL4nR-",
+      "name": "clip_166_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1Y3JmYdVtielVQnLE8vjl-d1cS0kdj9Mx",
+      "name": "clip_170_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1gFe2rSFC_Tjwq5j2QbWhVc5joXigQg6w",
+      "name": "clip_169_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1rnHPnB7GUntLLb0kt_uMeS3PRg8HfJzg",
+      "name": "clip_171_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1k_EMkcpITpqHG8RHvaM7f2rwYhjlkqS5",
+      "name": "clip_174_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "19CWwFt8ydprJWnezMbpWMjWZ40PH3__2",
+      "name": "clip_173_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1lBAlsl0PuO2IvvWM2y41OvAuNCNFCi_x",
+      "name": "clip_172_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1xlaOfi7njEMt_AqtHl9ovargFz5ML4k3",
+      "name": "clip_175_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1DR9_juteW24mVPQbmBub7EvXcQsv5Ae2",
+      "name": "clip_176_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1kF4UBEAxNsQrphQlB6QL6fJbPa5NoHqJ",
+      "name": "clip_177_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1O2yc9T3WqgRCUdFn5X8WmLG3218CY07-",
+      "name": "clip_180_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "13ZbleAdz9DYF8MKm_Ntpz8JlxdbaQhGG",
+      "name": "clip_178_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1mhg6lcwS1R_s-tMK_sK0zAowk63LnVI8",
+      "name": "clip_181_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1bucFbtC4C5nDmb7GOlzO9JzZD3XC8Imd",
+      "name": "clip_179_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1pywPDotDrISeu2PCbXKL_Pj-LGgCYv4y",
+      "name": "clip_183_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1dQnVGEMhxat1BQrrf2Ko7Q8ngrTZ3O6F",
+      "name": "clip_182_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1CUeZyHYFDS-jzGkBWyWtnWJwPW3p6e6m",
+      "name": "clip_184_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1757Ie5HOyZRKelU4MMUZYOPO9b09HBcc",
+      "name": "clip_185_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1QX1p9vCUPChv1ztadJ6GUzIX_wcje63-",
+      "name": "clip_186_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1RD6-QkDVWqrzY0aLFFpYmNHjhG4ZumoF",
+      "name": "clip_187_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1CkGibaXujX21DRIlpdcBLYPJaq5Bez1N",
+      "name": "clip_188_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "10xKlPJ9N-uJjGZOYDSwjlM3F24_818ks",
+      "name": "clip_189_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1z6X_CU4oIY_d1Zdbli7tuU8e6nKXqdUk",
+      "name": "clip_195_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "12bXf6iiTmgPhkXvRVGsj1H2HIylsvorP",
+      "name": "clip_190_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1eUvJxHIfOln9i16yOgHD63gQ4_DEOfP-",
+      "name": "clip_193_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1WumLnSA4vU0vAUO9PmKIezozdhHr-Odr",
+      "name": "clip_191_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "17TVIIA87l_Si6CX3mIQxNMv6EzrQZqPO",
+      "name": "clip_192_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1jJ-Giw9ud9AumhHLGogh87Ebbuk7DtPu",
+      "name": "clip_194_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ABCVU6M7zMNPNsnp25VWwyHYa7fFN6Xp",
+      "name": "clip_196_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1FjoClgNsIMMwXxust1h5tj1rTNnBYNu7",
+      "name": "clip_197_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1bG78hfXyr1jdVSOLQA2w77Q1NpLSajtT",
+      "name": "clip_198_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "store Drive clip in CAS: publish CAS file: rename /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/.part-3193089060 /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/61/61ee858ec9a63a7879947dbb27c265a8bda0e3bb0b8a4ea98424a4d99ae18afb.mp4: permission denied"
+    },
+    {
+      "drive_file_id": "18kgbAw1Ga7e-jt_ThFeJBfhFF8KELKD1",
+      "name": "clip_199_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "14jBiOe-8NyRoy_UOeiQ-YeXEtDZfslRx",
+      "name": "clip_200_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "18crzAOgovP6pHnsrjA4PYvdLeIvAD1NB",
+      "name": "clip_201_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "store Drive clip in CAS: publish CAS file: rename /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/.part-1156096787 /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/data/cas/sha256/18/18080e3720b516b0ce590bf248468f032c0a10fa402be3f3ab12357df302400f.mp4: permission denied"
+    },
+    {
+      "drive_file_id": "1Ggm2-JpUvYe7yQgwX4XNlsHKo63Qew9u",
+      "name": "clip_206_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1KdgmDDHl7sjZhJnkZNDA4rRreJw09IF5",
+      "name": "clip_202_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ifS5nZEs82R1bzrSs_LGeEE5aGpFKAFp",
+      "name": "clip_203_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1VlS9oOD162fopw3k-CtKe5KsJG11_1Cs",
+      "name": "clip_205_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1wMSvpfnKbpSybvQnKegM3HqIOaYMTEgS",
+      "name": "clip_204_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "12CVGJawKEqZyGpiI0WMj_Y9ncY-ZDOMZ",
+      "name": "clip_208_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ek7fJ9h9B2G3GBRHygZ4mGt-catMyE4K",
+      "name": "clip_207_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ZEqFNAecGX8dB7dnD5TASBQMiKrYTmi1",
+      "name": "clip_209_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1K4la4kXw9P7EN_5hK79K_HHgFuDgz-zC",
+      "name": "clip_210_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1onvRPEiiPzjvyAZit8ToYK46-V9ugdQm",
+      "name": "clip_212_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1HffM40S96jqJvNTMVejNhvr2XXCeUzl0",
+      "name": "clip_211_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1VQLj78pRd_xrV1P-Kxlthpx4x_AHL_lI",
+      "name": "clip_216_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1tMkEtVKmUAk_qYXnFirC_GelMvTMyF0b",
+      "name": "clip_213_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1gZ1UUfsbhz9gHDFro5ZADGM9KOV72pmE",
+      "name": "clip_219_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1bbPVoTu_w2-hxltzUAuVkA6yOOSzGDhL",
+      "name": "clip_214_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1FvvBsyhKIYl2qCHEW8J0KsFtK74X0aEU",
+      "name": "clip_218_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1WW9cKJV1Yb92V_bKo2zrF-JFRB9hTXsx",
+      "name": "clip_215_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1Rz2_xAREFvHnKoWXa5fW0Q3GbgX_D-Ss",
+      "name": "clip_217_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1MRLLZnHZzv5iglF6QIdbIBG2dbQpLVCz",
+      "name": "clip_220_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1LG8iPoS5Ewn6bl4Nkpt3Bh4XgDnpTb93",
+      "name": "clip_221_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "11mE-XYjVt9HKa6iEzpHt0nl9H5FPlfpF",
+      "name": "clip_222_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1RWHMqSRM4aKnX_oUOzUaUSFDFaU0tS_2",
+      "name": "clip_226_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1vjrtVlyQUplzTmXfloZHiY6_OMI6HvuG",
+      "name": "clip_223_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1hMclzIzU0NtYGBuag35DJmxczNSvTnjF",
+      "name": "clip_224_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1qrG5ICqP1J1HNy5Dx6JFB2A__y04Yb3d",
+      "name": "clip_227_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1VElm0SQdU5D-_TfD5FKB-_mP4r2H0GVQ",
+      "name": "clip_225_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1BweY1fd0VHKr0G6ZWi7mQDDP-ETmXzpm",
+      "name": "clip_228_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1e0EtyL6SWA3-OG9YIm19gHoh_h_UrQES",
+      "name": "clip_229_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1KBmCRGVY_qc5Hin8Ao2zPN3amHoLp_sG",
+      "name": "clip_231_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ibh-fVfxXkuC0qZjjjef2UOoviV7KbNP",
+      "name": "clip_230_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1N9HdJ-Ruat_NfGsRHy29RBRqHsw8RBSa",
+      "name": "clip_233_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1S9mPuJ6yK31XF6G2-opJtfC0RhTuJied",
+      "name": "clip_232_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1vHN8fYp-In_WJHVqxcQA5fWH60AvkhE6",
+      "name": "clip_234_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1s58t1lhGZ0JOW8I4lQJT4J_IAwNkQVGm",
+      "name": "clip_235_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1-ldUJwGZsy6-cyw5BWs3a8LxpuHRR6Rj",
+      "name": "clip_236_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1cBWOAMAmcKzKLzNGDMnucjqYghgjIci9",
+      "name": "clip_237_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1SjdgQeiLiRmlLOxWB671aQ2u6XI-dcIt",
+      "name": "clip_238_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "1ZmeIwKowNGLBOZroJocXFPqfNJF3s3zv",
+      "name": "clip_240_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    },
+    {
+      "drive_file_id": "12eOGESniW4klfzRTKKeM6YlU0pHmVR8-",
+      "name": "clip_239_h264-high-l4.0.mp4",
+      "status": "error",
+      "reason": "save and index drive clip: outbox.Dispatcher: canonical AssetCommitter is required"
+    }
+  ]
+}

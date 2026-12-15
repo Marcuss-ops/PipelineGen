@@ -83,13 +83,22 @@ func TestYouTubeClipDriveDelivery_UploadsVideoAndSidecar(t *testing.T) {
 
 	reqs := pub.all()
 	require.Len(t, reqs, 2, "video + transcript sidecar are delivered by the same event")
-	require.Equal(t, req.FolderID, reqs[0].DestinationFolderID)
-	require.Equal(t, req.Filename, reqs[0].Filename)
-	require.Equal(t, req.Bytes.SHA256, reqs[0].ContentHash)
-	require.Equal(t, req.Bytes.SizeBytes, reqs[0].SizeBytes)
-	require.Equal(t, delivery.ConflictSkip, reqs[0].ConflictPolicy)
-	require.Equal(t, req.Subtitle.FolderID, reqs[1].DestinationFolderID)
-	require.Equal(t, req.Subtitle.Filename, reqs[1].Filename)
+	// The handler uploads the independent video and transcript artifacts
+	// concurrently; assert their destinations by identity rather than relying
+	// on goroutine scheduling to preserve a slice order.
+	byFolder := make(map[string]delivery.PublishRequest, len(reqs))
+	for _, published := range reqs {
+		byFolder[published.DestinationFolderID] = published
+	}
+	videoRequest, ok := byFolder[req.FolderID]
+	require.True(t, ok, "video must be published to its configured folder")
+	require.Equal(t, req.Filename, videoRequest.Filename)
+	require.Equal(t, req.Bytes.SHA256, videoRequest.ContentHash)
+	require.Equal(t, req.Bytes.SizeBytes, videoRequest.SizeBytes)
+	require.Equal(t, delivery.ConflictSkip, videoRequest.ConflictPolicy)
+	subtitleRequest, ok := byFolder[req.Subtitle.FolderID]
+	require.True(t, ok, "transcript sidecar must be published to its configured folder")
+	require.Equal(t, req.Subtitle.Filename, subtitleRequest.Filename)
 
 	require.Len(t, mut.reconciled, 1)
 	require.Equal(t, req.ClipID, mut.reconciled[0].AssetID)

@@ -1,0 +1,205 @@
+{
+ "url": "https://www.youtube.com/watch?v=Mo8kbFXojUY",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-Mo8kbFXojUY",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:08",
+   "end": "00:23",
+   "name": "Non abbiamo fatto errori, dice Garofano",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano, former RIS member: \"We didn't make any mistakes\" - Cinque Minuti",
+   "source_channel": "Rai",
+   "summary": "Garofano afferma: non abbiamo fatto errori nel lavoro del RIS.",
+   "topics": [
+    "Non abbiamo fatto errori, dice Garofano",
+    "abbiamo",
+    "fatto",
+    "errori",
+    "Garofano",
+    "RIS",
+    "difende",
+    "operato"
+   ],
+   "tags": [
+    "abbiamo",
+    "fatto",
+    "errori",
+    "Garofano",
+    "RIS",
+    "difende",
+    "operato"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano"
+   ]
+  },
+  {
+   "start": "01:39",
+   "end": "01:53",
+   "name": "Onestà dei collaboratori rivendicata",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano, former RIS member: \"We didn't make any mistakes\" - Cinque Minuti",
+   "source_channel": "Rai",
+   "summary": "Garofano rivendica onestà e scrupolosità dei suoi collaboratori.",
+   "topics": [
+    "Onestà dei collaboratori rivendicata",
+    "onestà",
+    "collaboratori",
+    "Garofano",
+    "scrupolosità",
+    "RIS",
+    "comandante"
+   ],
+   "tags": [
+    "onestà",
+    "collaboratori",
+    "Garofano",
+    "scrupolosità",
+    "RIS",
+    "comandante"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano"
+   ]
+  },
+  {
+   "start": "00:08",
+   "end": "00:23",
+   "name": "Non abbiamo fatto errori",
+   "category": "hook",
+   "source_title": "Garlasco, Garofano, former RIS member: \"We didn't make any mistakes\" - Cinque Minuti",
+   "source_channel": "Rai",
+   "summary": "Garofano: non abbiamo fatto errori.",
+   "topics": [
+    "Non abbiamo fatto errori",
+    "nessun",
+    "errore",
+    "RIS",
+    "Garofano",
+    "Cinque",
+    "Minuti"
+   ],
+   "tags": [
+    "nessun",
+    "errore",
+    "RIS",
+    "Garofano",
+    "Cinque",
+    "Minuti"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano"
+   ]
+  },
+  {
+   "start": "01:39",
+   "end": "01:53",
+   "name": "Rivendico onestà e scrupolosità",
+   "category": "hook",
+   "source_title": "Garlasco, Garofano, former RIS member: \"We didn't make any mistakes\" - Cinque Minuti",
+   "source_channel": "Rai",
+   "summary": "Rivendico con forza l'onestà dei miei collaboratori e la mia, dice Garofano.",
+   "topics": [
+    "Rivendico onestà e scrupolosità",
+    "onestà",
+    "scrupolosità",
+    "collaboratori",
+    "Garofano"
+   ],
+   "tags": [
+    "onestà",
+    "scrupolosità",
+    "collaboratori",
+    "Garofano"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano"
+   ]
+  },
+  {
+   "start": "00:08",
+   "end": "00:21",
+   "name": "Nessun errore nel nostro operato",
+   "category": "micro",
+   "source_title": "Garlasco, Garofano, former RIS member: \"We didn't make any mistakes\" - Cinque Minuti",
+   "source_channel": "Rai",
+   "summary": "Non abbiamo fatto errori, afferma l'ex capo del RIS.",
+   "topics": [
+    "Nessun errore nel nostro operato",
+    "nessun",
+    "errore",
+    "operato",
+    "RIS",
+    "Garofano"
+   ],
+   "tags": [
+    "nessun",
+    "errore",
+    "operato",
+    "RIS",
+    "Garofano"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano"
+   ]
+  },
+  {
+   "start": "01:39",
+   "end": "01:52",
+   "name": "Onestà e scrupolosità totale",
+   "category": "micro",
+   "source_title": "Garlasco, Garofano, former RIS member: \"We didn't make any mistakes\" - Cinque Minuti",
+   "source_channel": "Rai",
+   "summary": "Onestà e scrupolosità dei collaboratori e del comandante.",
+   "topics": [
+    "Onestà e scrupolosità totale",
+    "onestà",
+    "scrupolosità",
+    "totale",
+    "Garofano",
+    "collaboratori"
+   ],
+   "tags": [
+    "onestà",
+    "scrupolosità",
+    "totale",
+    "Garofano",
+    "collaboratori"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano"
+   ]
+  }
+ ]
+}

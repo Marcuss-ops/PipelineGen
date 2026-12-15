@@ -1,0 +1,95 @@
+{
+ "group": "biglino",
+ "video_url": "https://www.youtube.com/watch?v=6my0xf0wyyw",
+ "title": "INTERVISTA INTEGRALE A MAURO BIGLINO 120 MIN DA NON PERDERE!!!!",
+ "channel": "Il Nuovo Rinascimento Italiano",
+ "celebrity": "Mauro Biglino",
+ "speakers": [
+  "Mauro Biglino"
+ ],
+ "mentioned_people": [
+  "Enoch",
+  "Noè",
+  "Anunnaki"
+ ],
+ "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+ "subfolder_name": "20261215-clips-6my0xf0wyyw",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "03:00",
+   "end": "03:40",
+   "topic": "La Bibbia non parla del Dio trascendente",
+   "vector_description": "Bibbia non parla Dio trascendente spirituale dubbio certezze traduzione",
+   "summary": "Una certezza di Biglino: la Bibbia non parla del Dio trascendente e spirituale dei teologi."
+  },
+  {
+   "clip_id": 2,
+   "start": "18:20",
+   "end": "19:00",
+   "topic": "Sumeri, Anunna lamentano assegnazione terra",
+   "vector_description": "Sumeri Anunna Elohim assegnazione terra lamentati tavolette",
+   "summary": "Nelle tavolette sumero-accadiche gli Anunna si lamentano per l'assegnazione ritenuta insignificante."
+  },
+  {
+   "clip_id": 3,
+   "start": "30:00",
+   "end": "30:40",
+   "topic": "Genesi, Elohim fecero l'uomo con zelem",
+   "vector_description": "Genesi Elohim zelem immagine tagliato fuori Bibbia Salmo",
+   "summary": "In Genesi gli Elohim fecero l'uomo con qualcosa che contiene la loro immagine, lo zelem."
+  },
+  {
+   "clip_id": 4,
+   "start": "50:00",
+   "end": "50:40",
+   "topic": "Enoch camminava con gli Elohim",
+   "vector_description": "Enoch patriarca antidiluviano camminava Elohim Bibbia",
+   "summary": "Di Enoch la Bibbia dice che camminava avanti e indietro con gli Elohim."
+  },
+  {
+   "clip_id": 5,
+   "start": "60:00",
+   "end": "60:40",
+   "topic": "Odore rilassante per gli Elohim dopo sacrifici",
+   "vector_description": "sacrifici odore rilassante Elohim Noè fumo Yahweh si calmò",
+   "summary": "La Bibbia collega fumo dei sacrifici e calma di Yahweh: odore rilassante per gli Elohim, in ebraico."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "03:00",
+   "end": "03:15",
+   "topic": "La Bibbia non parla di Dio trascendente",
+   "vector_description": "Bibbia non parla Dio trascendente spirituale",
+   "summary": "La Bibbia non parla del Dio trascendente: parla di una storia concreta."
+  },
+  {
+   "hook_id": 2,
+   "start": "50:00",
+   "end": "50:15",
+   "topic": "Enoch camminava con gli Elohim",
+   "vector_description": "Enoch camminava Elohim avanti indietro",
+   "summary": "Enoch, patriarca antidiluviano, camminava con gli Elohim."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "60:00",
+   "end": "60:15",
+   "topic": "Annusò il fumo e si calmò",
+   "vector_description": "annusò fumo si calmò Yahweh Noè sacrificio",
+   "summary": "Yahweh annusò il fumo, subito si calmò e disse mai più farò una cosa simile."
+  },
+  {
+   "micro_id": 2,
+   "start": "30:00",
+   "end": "30:15",
+   "topic": "Fatti con lo zelem degli Elohim",
+   "vector_description": "zelem immagine Elohim fatti uomo Genesi",
+   "summary": "Siamo stati fatti con quel qualcosa che contiene l'immagine degli Elohim."
+  }
+ ]
+}

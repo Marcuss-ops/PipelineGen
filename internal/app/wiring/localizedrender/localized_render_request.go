@@ -106,7 +106,7 @@ func (a *localizedRenderEnqueuerAdapter) buildLocalizedRenderRequest(ctx context
 			return localizedRenderRequest{}, err
 		}
 	}
-	request := localization.LocalizationRequest{RenderConcurrency: a.cfg.Concurrency, Languages: []localization.LanguageRequest{{Language: identity.targetLang, Priority: 0}}}
+	request := localization.LocalizationRequest{RenderConcurrency: a.cfg.Concurrency, Languages: []localization.LanguageRequest{{Language: identity.targetLang, Priority: 0}}, BypassRenderReuse: in.InvalidateCache}
 	request.Normalize()
 	return localizedRenderRequest{
 		identity: identity, request: request, generatedSubtitles: generated,
@@ -347,7 +347,7 @@ func (a *localizedRenderEnqueuerAdapter) localizeInput(in scriptgeneration.Local
 				ClipID: artifact.ClipID, PlacementIndex: in.PlacementIndex,
 				SourceInUS: in.SourceInMS * 1000, SourceOutUS: in.SourceOutMS * 1000,
 				VariantKey: scriptgeneration.RenderUnitKeyWithWindow(in.SceneID, artifact.ClipID, in.PlacementIndex, in.SourceInMS, in.SourceOutMS),
-				AssetID: artifact.AssetID, SHA256: artifact.SHA256, DurationMS: artifact.DurationMS,
+				AssetID:    artifact.AssetID, SHA256: artifact.SHA256, DurationMS: artifact.DurationMS,
 				FrameCount: artifact.FrameCount, DurationUS: artifact.DurationUS,
 				ProfileID: artifact.ProfileID, CopyEligible: artifact.CopyEligible,
 				FirstFrameKeyframe: artifact.FirstFrameKeyframe, ClosedGOP: artifact.ClosedGOP,

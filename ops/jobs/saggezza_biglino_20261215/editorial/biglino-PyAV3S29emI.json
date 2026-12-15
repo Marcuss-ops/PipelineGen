@@ -1,0 +1,95 @@
+{
+ "group": "biglino",
+ "video_url": "https://www.youtube.com/watch?v=PyAV3S29emI",
+ "title": "MAURO BIGLINO si RACCONTA ! [ PODCAST ] Arcade Boyz",
+ "channel": "Arcade Boyz",
+ "celebrity": "Mauro Biglino",
+ "speakers": [
+  "Arcade Boyz",
+  "Mauro Biglino"
+ ],
+ "mentioned_people": [
+  "Avi Loeb",
+  "Harvard"
+ ],
+ "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+ "subfolder_name": "20261215-clips-PyAV3S29emI",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "18:20",
+   "end": "19:00",
+   "topic": "Se il libro racconta altro, la fede resta",
+   "vector_description": "fede libro racconta altra storia Dio esiste conseguenze verità ispirata",
+   "summary": "Se il libro racconta un'altra storia, chi ha fede non deve basarla su quel libro; ciò non dice che Dio non esiste."
+  },
+  {
+   "clip_id": 2,
+   "start": "23:20",
+   "end": "24:00",
+   "topic": "Facciamo finta che siano veri",
+   "vector_description": "facciamo finta veri allegoria metafora poesia epica Felice Vinci",
+   "summary": "Trattare epica e mito come veri ha prodotto risultati inattesi, documentati anche da Felice Vinci."
+  },
+  {
+   "clip_id": 3,
+   "start": "33:20",
+   "end": "34:00",
+   "topic": "Metodo facciamo finta che, onestà intellettuale",
+   "vector_description": "facciamo finta che metodo verità onestà intellettuale fumetti Elohim",
+   "summary": "Per Biglino facciamo finta che è un metodo vero: sulla verità assoluta oggi si può solo ipotizzare."
+  },
+  {
+   "clip_id": 4,
+   "start": "38:20",
+   "end": "39:00",
+   "topic": "Fumetto per avvicinare i giovani alla Bibbia",
+   "vector_description": "fumetto ragazzi Bibbia avvicinare giovani divulgazione",
+   "summary": "Il fumetto serve ad avvicinare i ragazzi alla Bibbia senza i modi dell'oratorio."
+  },
+  {
+   "clip_id": 5,
+   "start": "02:20",
+   "end": "03:00",
+   "topic": "Parliamo di cose serie e umane",
+   "vector_description": "professore terminologia serie pubblico giovane umano",
+   "summary": "Biglino chiede di lasciare stare il titolo di professore e parlare in modo diretto e umano."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "18:20",
+   "end": "18:35",
+   "topic": "Il libro racconta un'altra storia",
+   "vector_description": "libro altra storia Dio esiste fede",
+   "summary": "Che quel libro racconti un'altra storia non significa che Dio non esista."
+  },
+  {
+   "hook_id": 2,
+   "start": "33:20",
+   "end": "33:35",
+   "topic": "La verità non ce l'abbiamo",
+   "vector_description": "verità non abbiamo facciamo finta metodo onestà",
+   "summary": "Su questi temi la verità non ce l'abbiamo: il metodo è fare finta che sia vero e verificare."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "23:20",
+   "end": "23:35",
+   "topic": "Facciamo finta che siano veri",
+   "vector_description": "facciamo finta veri mito allegoria metafora inatteso",
+   "summary": "Da letture trattate come vere è uscito l'inatteso, cose da pelle d'oca."
+  },
+  {
+   "micro_id": 2,
+   "start": "38:20",
+   "end": "38:35",
+   "topic": "Capire se il fumetto avvicina alla Bibbia",
+   "vector_description": "fumetto ragazzi Bibbia oratorio capire avvicinare",
+   "summary": "Con il fumetto si fa capire ai ragazzi se si può avvicinare alla Bibbia."
+  }
+ ]
+}

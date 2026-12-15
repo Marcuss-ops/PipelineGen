@@ -1,0 +1,270 @@
+{
+ "url": "https://www.youtube.com/watch?v=ge1TWn2MT-M",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-ge1TWn2MT-M",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:19",
+   "name": "Non abbiamo nulla da temere",
+   "category": "interview",
+   "source_title": "Garlasco, il giallo dei test spariti - Storie italiane 12/10/2026",
+   "source_channel": "Rai",
+   "summary": "\"Non abbiamo nulla da temere\": la Procura di Pavia accende un faro sulle indagini del 2007.",
+   "topics": [
+    "Non abbiamo nulla da temere",
+    "nulla",
+    "temere",
+    "sereni",
+    "Garlasco",
+    "2007",
+    "indagini",
+    "Pavia",
+    "faro"
+   ],
+   "tags": [
+    "nulla",
+    "temere",
+    "sereni",
+    "Garlasco",
+    "2007",
+    "indagini",
+    "Pavia",
+    "faro"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino",
+    "Sempio"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "Spiega il sangue di Chiara sui pedali",
+   "category": "interview",
+   "source_title": "Garlasco, il giallo dei test spariti - Storie italiane 12/10/2026",
+   "source_channel": "Rai",
+   "summary": "Il PM incalza Stasi: devi spiegarmi che ci faceva il sangue di Chiara su entrambi i pedali.",
+   "topics": [
+    "Spiega il sangue di Chiara sui pedali",
+    "sangue",
+    "Chiara",
+    "pedali",
+    "spiega",
+    "Stasi",
+    "bicicletta",
+    "interrogatorio"
+   ],
+   "tags": [
+    "sangue",
+    "Chiara",
+    "pedali",
+    "spiega",
+    "Stasi",
+    "bicicletta",
+    "interrogatorio"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino",
+    "Sempio"
+   ]
+  },
+  {
+   "start": "02:18",
+   "end": "02:33",
+   "name": "Sangue mestruale, Stasi risponde",
+   "category": "interview",
+   "source_title": "Garlasco, il giallo dei test spariti - Storie italiane 12/10/2026",
+   "source_channel": "Rai",
+   "summary": "Stasi: non ho fatto nulla a Chiara, non so spiegare il sangue sui pedali.",
+   "topics": [
+    "Sangue mestruale, Stasi risponde",
+    "sangue",
+    "mestruale",
+    "Chiara",
+    "Stasi",
+    "fatto",
+    "nulla",
+    "pedali"
+   ],
+   "tags": [
+    "sangue",
+    "mestruale",
+    "Chiara",
+    "Stasi",
+    "fatto",
+    "nulla",
+    "pedali"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino",
+    "Sempio"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "Cosa ci faceva il sangue sui pedali?",
+   "category": "hook",
+   "source_title": "Garlasco, il giallo dei test spariti - Storie italiane 12/10/2026",
+   "source_channel": "Rai",
+   "summary": "Il PM: spiegami che cosa ci faceva il sangue di Chiara su tutti e due i pedali della tua bici.",
+   "topics": [
+    "Cosa ci faceva il sangue sui pedali?",
+    "sangue",
+    "entrambi",
+    "pedali",
+    "bicicletta",
+    "chiede",
+    "spiegazione"
+   ],
+   "tags": [
+    "sangue",
+    "entrambi",
+    "pedali",
+    "bicicletta",
+    "chiede",
+    "spiegazione"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino",
+    "Sempio"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:19",
+   "name": "Nulla da temere",
+   "category": "hook",
+   "source_title": "Garlasco, il giallo dei test spariti - Storie italiane 12/10/2026",
+   "source_channel": "Rai",
+   "summary": "Non abbiamo nulla da temere, sulle indagini del 2007 sotto esame.",
+   "topics": [
+    "Nulla da temere",
+    "nulla",
+    "temere",
+    "indagini",
+    "2007",
+    "Pavia",
+    "faro",
+    "Garlasco"
+   ],
+   "tags": [
+    "nulla",
+    "temere",
+    "indagini",
+    "2007",
+    "Pavia",
+    "faro",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino",
+    "Sempio"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:22",
+   "name": "Non lo so, oltre a quella idea",
+   "category": "micro",
+   "source_title": "Garlasco, il giallo dei test spariti - Storie italiane 12/10/2026",
+   "source_channel": "Rai",
+   "summary": "Stasi ripete: non lo so, oltre quell'idea non lo so.",
+   "topics": [
+    "Non lo so, oltre a quella idea",
+    "Stasi",
+    "pedali",
+    "sangue",
+    "spiegazione"
+   ],
+   "tags": [
+    "Stasi",
+    "pedali",
+    "sangue",
+    "spiegazione"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino",
+    "Sempio"
+   ]
+  },
+  {
+   "start": "02:18",
+   "end": "02:33",
+   "name": "Non ho fatto nulla a Chiara",
+   "category": "micro",
+   "source_title": "Garlasco, il giallo dei test spariti - Storie italiane 12/10/2026",
+   "source_channel": "Rai",
+   "summary": "Non ho fatto nulla da Chiara, dice Stasi al PM.",
+   "topics": [
+    "Non ho fatto nulla a Chiara",
+    "fatto",
+    "nulla",
+    "Chiara",
+    "Stasi",
+    "pedali",
+    "sangue"
+   ],
+   "tags": [
+    "fatto",
+    "nulla",
+    "Chiara",
+    "Stasi",
+    "pedali",
+    "sangue"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino",
+    "Sempio"
+   ]
+  }
+ ]
+}

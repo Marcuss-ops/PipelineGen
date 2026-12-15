@@ -90,7 +90,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 				go func(sceneID string, lang contract.Language, text, sourceText string, audioRef contract.AudioReference, sceneIndex int, clipID, clipAssetID, clipSHA256 string, clipDurationMS int64, renderSpec kernelscript.VideoRenderSpec) {
 					defer renderWg.Done()
 					if err := r.enqueueLocalizedRender(ctx, LocalizedRenderInput{
-						RunID: runID, ParentJobID: exec.JobID, JobID: exec.JobID, FinalJob: req.FinalJob,
+						RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, JobID: exec.JobID, FinalJob: req.FinalJob,
 						SceneID: sceneID, SceneIndex: sceneIndex, Language: lang, Text: text,
 						Voiceover: audioRef, SourceLanguage: req.SourceLanguage, SourceText: sourceText,
 						ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256,

@@ -34,16 +34,27 @@ type ResolvedGenerationPlan struct {
 	MotionSeed string `json:"motion_seed,omitempty"`
 
 	// ── Identity ──────────────────────────────────────────────────────
-	Title       string    `json:"title"`
-	Project     string    `json:"project,omitempty"`
-	Topic       string    `json:"topic"`
-	Language    string    `json:"language"`
-	Tone        string    `json:"tone"`
-	Model       string    `json:"model"`
-	Concurrency int       `json:"concurrency,omitempty"`
-	Mode        string    `json:"mode"` // "text", "clip_to_script", "batch"
-	MediaMode   MediaMode `json:"media_mode,omitempty"`
-	AudioMode   string    `json:"audio_mode,omitempty"`
+	Title string `json:"title"`
+	// EpisodeID and EpisodeRevision are the explicit editorial identity of
+	// this script across retries. They are copied from the request/envelope so
+	// the script ledger and TTL metadata do not derive identity from a
+	// per-submission transport key.
+	GenerationItemID string `json:"generation_item_id,omitempty"`
+	EpisodeID        string `json:"episode_id,omitempty"`
+	EpisodeRevision  string `json:"episode_revision,omitempty"`
+	// AllowScriptOverlap and ScriptOverlapAuthorization preserve the audited
+	// override proof on the plan so persistence can record it with the script.
+	AllowScriptOverlap         bool                        `json:"allow_script_overlap,omitempty"`
+	ScriptOverlapAuthorization *ScriptOverlapAuthorization `json:"script_overlap_authorization,omitempty"`
+	Project                    string                      `json:"project,omitempty"`
+	Topic                      string                      `json:"topic"`
+	Language                   string                      `json:"language"`
+	Tone                       string                      `json:"tone"`
+	Model                      string                      `json:"model"`
+	Concurrency                int                         `json:"concurrency,omitempty"`
+	Mode                       string                      `json:"mode"` // "text", "clip_to_script", "batch"
+	MediaMode                  MediaMode                   `json:"media_mode,omitempty"`
+	AudioMode                  string                      `json:"audio_mode,omitempty"`
 	// Timing is the canonical voiceover timing policy resolved for this
 	// item (copied from the caller's audio.timing). nil means the pipeline
 	// applies the canonical defaults (best_effort / word / [json]) —

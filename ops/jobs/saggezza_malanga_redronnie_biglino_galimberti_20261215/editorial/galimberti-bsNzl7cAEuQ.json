@@ -1,0 +1,78 @@
+{
+ "group": "galimberti",
+ "video_url": "https://www.youtube.com/watch?v=bsNzl7cAEuQ",
+ "title": "Come ricominciare quando la vita ribalta - Galimberti",
+ "channel": "Psicologia - Luca Mazzucchelli",
+ "celebrity": "Umberto Galimberti",
+ "speakers": [
+  "Umberto Galimberti",
+  "Luca Mazzucchelli"
+ ],
+ "mentioned_people": [
+  "Galimberti"
+ ],
+ "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+ "subfolder_name": "20261215-clips-bsNzl7cAEuQ",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:45",
+   "topic": "Ricominciare dopo un dolore",
+   "vector_description": "ricominciare vita ribalta lutto dolore paralizza percorso",
+   "summary": "Quando la vita ha una débâcle, un lutto, un dolore che paralizza: come si ricomincia?"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:10",
+   "end": "01:50",
+   "topic": "La salvezza è nell'azione",
+   "vector_description": "azione agire senso vita fare artigiano Mauskowski",
+   "summary": "La sola salvezza è l'azione: il senso della vita è nelle cose che hai fatto; l'artigiano sa di essere artigiano facendo."
+  },
+  {
+   "clip_id": 3,
+   "start": "03:10",
+   "end": "03:50",
+   "topic": "Nihilisti attivi contro tristi passivi",
+   "vector_description": "nihilisti attivi tristi passivi futuro droghiamoci ragazzi generazioni",
+   "summary": "I nichilisti attivi agiscono; i tristi passivi dicono tanto il futuro non c'è."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Devi agire, devi agire",
+   "vector_description": "agire azione salvezza senso vita fare",
+   "summary": "L'unica salvezza consiste nell'azione. Devi agire."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Quando la vita ti ribalta",
+   "vector_description": "vita ribalta ricominciare dolore lutto",
+   "summary": "Quando la vita ci ribalta, occorre ricominciare."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:10",
+   "end": "01:22",
+   "topic": "Non ripiegarti sul dolore",
+   "vector_description": "ripiegarsi dolore fallimento riflessione meditazione",
+   "summary": "Riflettere vuol dire ripiegarsi: sei già ripiegato dal dolore."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:10",
+   "end": "03:22",
+   "topic": "Nichilisti attivi agiscono",
+   "vector_description": "nichilisti attivi agiscono futuro nostro",
+   "summary": "I nichilisti attivi agiscono perché il futuro è loro."
+  }
+ ]
+}

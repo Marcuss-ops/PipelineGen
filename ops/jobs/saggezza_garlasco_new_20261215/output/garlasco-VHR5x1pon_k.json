@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=VHR5x1pon_k",
+ "title": "Garlasco, the mystery of the phone call between Marino and Garofano - Ore 14",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:08",
+   "end": "00:22",
+   "topic": "Telefonata Garofano-Marino il 5 gennaio 2026",
+   "vector_description": "telefonata Garofano Marino 5 gennaio 2026 tabulati limiti",
+   "summary": "Garofano e Marino non si sentivano da anni, poi la telefonata del 5 gennaio 2026 emerge dai tabulati."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:10",
+   "end": "01:24",
+   "topic": "Prima risposta RIS incompleta nell'autunno",
+   "vector_description": "RIS autunno risposta incompleta documenti mancanti procura autunno",
+   "summary": "In autunno il RIS risponde in modo incompleto alla richiesta di documenti della procura."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:10",
+   "end": "02:25",
+   "topic": "Contatti 22 giorni prima della nuova richiesta",
+   "vector_description": "contatti 22 giorni prima procura Pavia documenti mancanti 30 gennaio tabella",
+   "summary": "I contatti riprendono 22 giorni prima che la procura torni a chiedere i documenti mancanti sui pedali."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:08",
+   "end": "00:22",
+   "topic": "Il mistero della telefonata del 5 gennaio",
+   "vector_description": "mistero telefonata 5 gennaio Garofano Marino chi chiama",
+   "summary": "Chi ha chiamato tra Garofano e Marino il 5 gennaio? Non lo sappiamo ancora."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:10",
+   "end": "02:25",
+   "topic": "22 giorni prima della richiesta della Procura",
+   "vector_description": "22 giorni prima procura documenti pedali tabella sbianchettata",
+   "summary": "22 giorni prima che la procura chieda di nuovo i documenti, riprendono i contatti."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:08",
+   "end": "00:20",
+   "topic": "Chi chiama l'altro?",
+   "vector_description": "chi chiama Garofano Marino tabulati auguri",
+   "summary": "Non sappiamo chi dei due abbia chiamato, né se fossero solo auguri."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:10",
+   "end": "02:22",
+   "topic": "Il 30 gennaio la tabella sbianchettata",
+   "vector_description": "30 gennaio tabella sbianchettata RIS PM Parma",
+   "summary": "Il 30 gennaio il RIS invia la tabella sbianchettata ai PM di Parma."
+  }
+ ]
+}

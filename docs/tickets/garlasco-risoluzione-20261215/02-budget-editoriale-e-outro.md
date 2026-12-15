@@ -56,3 +56,11 @@ File: `ops/jobs/garlasco_serie10_20261214/payloads/garlasco-ep01-metodo-garofano
 - Il controllo dei minuti effettivi di clip/outro durante la compilazione del piano non è ancora una guardia di produzione; il preflight usa le durate dichiarate e l'MP4 fornisce la prova effettiva.
 - La quota minima è un controllo secondario: non deve forzare parole extra o allungare l'epilogo. L'accettazione primaria è il budget temporale esplicito dell'utente.
 - Il testo può superare il budget di parole e restare comunque troppo breve/lungo nel TTS: l'accettazione runtime deve basarsi sui millisecondi dell'audio, non sui soli target.
+
+
+## Esito implementazione (15 dicembre 2026)
+
+- `internal/capabilities/scripts/payloadcheck/editorial_budget.go` aggiunge `editorialBudgetErrors` (chiamata da `SubmissionErrors`): `DURATION_CONTRACT_MISSING` per longform, `EPILOGUE_WORD_BUDGET_MISSING`/`EXCEEDED` (1.500–2.300 parole), `RACCORDO_WORD_BUDGET_EXCEEDED` (>45 parole), `CLIP_PLACEMENT_BUDGET_MISSING` (<25 placement), `CLIP_AUDIO_BUDGET_SHORTFALL` (<25 min), `CLIP_SHARE_BELOW_MIN` (<50% della durata minima), `MIX_POLICY_REQUIRED`. I payload brevi restano invariati.
+- `internal/capabilities/scripts/audio/editorial_budget.go` aggiunge `MeasureEditorialBudget` e `ValidateEditorialBudget`: verifica secondi totali 35–50 min, quota clip ≥60%, ≥25 placement distinti, epilogo TTS ≤6 min; è chiamata in `renderAndCertifyFinalAudio` per i piani longform.
+- Test: `payloadcheck/editorial_budget_test.go`, `scripts/audio/editorial_budget_test.go` (verdi).
+- Residuo operativo: correggere in place i payload della serie e misurare i secondi reali sul canarino (ticket 09).

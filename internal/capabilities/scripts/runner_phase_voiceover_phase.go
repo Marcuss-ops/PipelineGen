@@ -233,8 +233,12 @@ func (r *Runner) validateCheckpointVoiceovers(ctx context.Context, runID string,
 			}
 			reason := ""
 			expected := ""
-			if req.ForceRefresh && ref.SynthesisRunID != runID {
-				reason = "force_refresh"
+			if (req.ForceRefresh || req.Invalidates("tts")) && ref.SynthesisRunID != runID {
+				if req.ForceRefresh {
+					reason = "force_refresh"
+				} else {
+					reason = "invalidation_scope_tts"
+				}
 			} else if !supported {
 				reason = "generator_cannot_resolve_fingerprint"
 			} else if !reusableVoiceoverReference(ref) {

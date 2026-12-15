@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ZxUJ6gLmZOo",
+ "title": "Ufo, Rai, Disclosure | Massimo Mazzucco intervista Mauro Biglino",
+ "channel": "Mauro Biglino Official Channel",
+ "subject": "Mauro Biglino",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:10",
+   "end": "02:47",
+   "topic": "UFO esistono, non sappiamo chi li produce",
+   "vector_description": "UFO ufficiali esistono produzione leggi fisica gravità Americani",
+   "summary": "Ora si dice ufficialmente che gli UFO esistono, ma non sappiamo cosa sono né chi li muove."
+  },
+  {
+   "clip_id": 2,
+   "start": "19:15",
+   "end": "19:54",
+   "topic": "Bara non significa creò dal nulla",
+   "vector_description": "bara Bereshit Elohim creazione traduzione inizio interventi",
+   "summary": "Per Biglino bara in Genesi 1 non è creazione dal nulla: gli Elohim fecero alcuni interventi."
+  },
+  {
+   "clip_id": 3,
+   "start": "22:08",
+   "end": "22:44",
+   "topic": "Sette giorni, sette tipi di intervento",
+   "vector_description": "sette giorni interventi Elohim cosa buona funziona Bibbia",
+   "summary": "I sette giorni sarebbero sette interventi degli Elohim, verificati come funzionanti."
+  },
+  {
+   "clip_id": 4,
+   "start": "23:25",
+   "end": "24:05",
+   "topic": "Due più due può fare cinque con gli UFO",
+   "vector_description": "UFO logica due più due cinque alieni Marte",
+   "summary": "Con UFO e alieni la nostra logica può chiudere la ricerca: due più due può fare anche cinque."
+  },
+  {
+   "clip_id": 5,
+   "start": "03:17",
+   "end": "03:56",
+   "topic": "Mount Graham e figli delle stelle",
+   "vector_description": "Mount Graham osservatorio esobiologia Indiani figli stelle Consolmagno",
+   "summary": "L'osservatorio sul Mount Graham sorge dove le tradizioni locali parlano di incontri con i figli delle stelle."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "02:10",
+   "end": "02:25",
+   "topic": "Esistono, ma non sappiamo cosa sono",
+   "vector_description": "UFO esistono non sappiamo cosa sono chi produce gravità",
+   "summary": "Gli hanno detto ufficialmente che esistono, senza dire cosa sono né chi li produce."
+  },
+  {
+   "hook_id": 2,
+   "start": "19:15",
+   "end": "19:29",
+   "topic": "In principio creò Dio, traduzione discussa",
+   "vector_description": "bara principio creò Dio Elohim traduzione Genesi",
+   "summary": "La traduzione In principio creò Dio nasconde il significato tecnico del verbo bara."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "22:08",
+   "end": "22:19",
+   "topic": "Sette interventi, ogni volta funziona",
+   "vector_description": "sette giorni interventi Elohim funziona Bibbia",
+   "summary": "Ogni intervento finiva con la verifica: questa cosa è buona, funziona."
+  },
+  {
+   "micro_id": 2,
+   "start": "23:25",
+   "end": "23:40",
+   "topic": "La logica nostra non basta",
+   "vector_description": "logica UFO alieni domande classiche Marte",
+   "summary": "Le domande classiche sugli alieni nascono dalla nostra logica, non necessariamente dalla loro."
+  }
+ ]
+}

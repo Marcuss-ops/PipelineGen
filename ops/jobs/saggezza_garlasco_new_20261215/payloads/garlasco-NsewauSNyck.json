@@ -1,0 +1,259 @@
+{
+ "url": "https://www.youtube.com/watch?v=NsewauSNyck",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-NsewauSNyck",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:08",
+   "end": "00:22",
+   "name": "Email di Garofano sulle scarpe di Stasi",
+   "category": "interview",
+   "source_title": "Garlasco, Luciano Garofano's emails about Stasi's shoes - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "Le email di Garofano riguardano le scarpe e le impronte di Stasi.",
+   "topics": [
+    "Email di Garofano sulle scarpe di Stasi",
+    "email",
+    "Garofano",
+    "scarpe",
+    "Stasi",
+    "RIS",
+    "impronte",
+    "suole"
+   ],
+   "tags": [
+    "email",
+    "Garofano",
+    "scarpe",
+    "Stasi",
+    "RIS",
+    "impronte",
+    "suole"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino"
+   ]
+  },
+  {
+   "start": "02:30",
+   "end": "02:44",
+   "name": "Misurazioni DNA sui pedali della bici",
+   "category": "interview",
+   "source_title": "Garlasco, Luciano Garofano's emails about Stasi's shoes - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "La procura chiede al RIS le misurazioni del DNA di tutti i prelievi fatti sui pedali.",
+   "topics": [
+    "Misurazioni DNA sui pedali della bici",
+    "misurazioni",
+    "DNA",
+    "pedali",
+    "bicicletta",
+    "Stasi",
+    "prelievi",
+    "RIS",
+    "tabella"
+   ],
+   "tags": [
+    "misurazioni",
+    "DNA",
+    "pedali",
+    "bicicletta",
+    "Stasi",
+    "prelievi",
+    "RIS",
+    "tabella"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino"
+   ]
+  },
+  {
+   "start": "04:00",
+   "end": "04:15",
+   "name": "Tabella delle analisi del 26 settembre",
+   "category": "interview",
+   "source_title": "Garlasco, Luciano Garofano's emails about Stasi's shoes - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "La tabella del 26 settembre riassume le analisi sui pedali della bici di Stasi.",
+   "topics": [
+    "Tabella delle analisi del 26 settembre",
+    "tabella",
+    "analisi",
+    "settembre",
+    "RIS",
+    "pedali",
+    "DNA",
+    "Marino"
+   ],
+   "tags": [
+    "tabella",
+    "analisi",
+    "settembre",
+    "RIS",
+    "pedali",
+    "DNA",
+    "Marino"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino"
+   ]
+  },
+  {
+   "start": "00:08",
+   "end": "00:22",
+   "name": "Le email sulle scarpe di Stasi",
+   "category": "hook",
+   "source_title": "Garlasco, Luciano Garofano's emails about Stasi's shoes - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "Email di Garofano sulle scarpe di Stasi al centro del racconto.",
+   "topics": [
+    "Le email sulle scarpe di Stasi",
+    "email",
+    "Garofano",
+    "scarpe",
+    "Stasi",
+    "impronte"
+   ],
+   "tags": [
+    "email",
+    "Garofano",
+    "scarpe",
+    "Stasi",
+    "impronte"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino"
+   ]
+  },
+  {
+   "start": "02:30",
+   "end": "02:44",
+   "name": "Tutte le misurazioni sui pedali",
+   "category": "hook",
+   "source_title": "Garlasco, Luciano Garofano's emails about Stasi's shoes - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "Chiesti al RIS tutti i prelievi fatti sui pedali della bicicletta.",
+   "topics": [
+    "Tutte le misurazioni sui pedali",
+    "misurazioni",
+    "DNA",
+    "tutti",
+    "prelievi",
+    "pedali",
+    "bicicletta",
+    "Stasi"
+   ],
+   "tags": [
+    "misurazioni",
+    "DNA",
+    "tutti",
+    "prelievi",
+    "pedali",
+    "bicicletta",
+    "Stasi"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino"
+   ]
+  },
+  {
+   "start": "02:30",
+   "end": "02:41",
+   "name": "Tutti i prelievi sui pedali",
+   "category": "micro",
+   "source_title": "Garlasco, Luciano Garofano's emails about Stasi's shoes - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "Servono le misurazioni del DNA di tutti i prelievi sui pedali.",
+   "topics": [
+    "Tutti i prelievi sui pedali",
+    "prelievi",
+    "pedali",
+    "DNA",
+    "misurazioni",
+    "RIS"
+   ],
+   "tags": [
+    "prelievi",
+    "pedali",
+    "DNA",
+    "misurazioni",
+    "RIS"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino"
+   ]
+  },
+  {
+   "start": "04:00",
+   "end": "04:12",
+   "name": "Analisi del 26 settembre in tabella",
+   "category": "micro",
+   "source_title": "Garlasco, Luciano Garofano's emails about Stasi's shoes - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "La tabella riporta le analisi del 26 settembre sui pedali.",
+   "topics": [
+    "Analisi del 26 settembre in tabella",
+    "tabella",
+    "settembre",
+    "analisi",
+    "pedali"
+   ],
+   "tags": [
+    "tabella",
+    "settembre",
+    "analisi",
+    "pedali"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Stasi",
+    "Marino"
+   ]
+  }
+ ]
+}

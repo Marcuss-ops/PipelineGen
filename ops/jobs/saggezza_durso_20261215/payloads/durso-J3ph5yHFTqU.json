@@ -1,0 +1,407 @@
+{
+ "url": "https://www.youtube.com/watch?v=J3ph5yHFTqU",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+  "subfolder_name": "20261215-clips-J3ph5yHFTqU",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:43",
+   "end": "01:10",
+   "name": "Milly intervieni o se ne va lui",
+   "category": "interview",
+   "source_title": "\"Ballando con le Stelle\": lo scontro Barbara D'Urso-Guillermo Mariotto - Domenica In 15/11/2026",
+   "source_channel": "Rai",
+   "summary": "Barbara chiede a Milly di intervenire: o si alza lui e se ne va, o lei parla con la concorrente.",
+   "topics": [
+    "Milly intervieni o se ne va lui",
+    "Milly",
+    "intervieni",
+    "favore",
+    "lui",
+    "alza",
+    "parlo",
+    "concorrente",
+    "Barbara",
+    "D'Urso",
+    "Mariotto",
+    "Ballando"
+   ],
+   "tags": [
+    "Milly",
+    "intervieni",
+    "favore",
+    "lui",
+    "alza",
+    "parlo",
+    "concorrente",
+    "Barbara",
+    "D'Urso",
+    "Mariotto",
+    "Ballando"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci",
+    "Ornella Muti"
+   ]
+  },
+  {
+   "start": "01:21",
+   "end": "01:59",
+   "name": "O io o lui, fai una tua scelta Milly",
+   "category": "interview",
+   "source_title": "\"Ballando con le Stelle\": lo scontro Barbara D'Urso-Guillermo Mariotto - Domenica In 15/11/2026",
+   "source_channel": "Rai",
+   "summary": "Barbara: non consento a nessuno di dire che puzza e spruzzarmi addosso. O io o lui, Milly fai la tua scelta.",
+   "topics": [
+    "O io o lui, fai una tua scelta Milly",
+    "consento",
+    "nessuno",
+    "dire",
+    "puzza",
+    "spruzzarmi",
+    "addosso",
+    "lui",
+    "fai",
+    "tua",
+    "scelta",
+    "Milly",
+    "topi",
+    "profumo",
+    "portato",
+    "spruzzavo",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "consento",
+    "nessuno",
+    "dire",
+    "puzza",
+    "spruzzarmi",
+    "addosso",
+    "lui",
+    "fai",
+    "tua",
+    "scelta",
+    "Milly",
+    "topi",
+    "profumo",
+    "portato",
+    "spruzzavo",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci",
+    "Ornella Muti"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:35",
+   "name": "Nessuno ha creduto ai topi",
+   "category": "interview",
+   "source_title": "\"Ballando con le Stelle\": lo scontro Barbara D'Urso-Guillermo Mariotto - Domenica In 15/11/2026",
+   "source_channel": "Rai",
+   "summary": "Nessuno ha creduto alla storia dei topi e del pifferaio magico: le scuse devono essere dirette a Barbara.",
+   "topics": [
+    "Nessuno ha creduto ai topi",
+    "nessuno",
+    "creduto",
+    "topi",
+    "pifferaio",
+    "magico",
+    "scuse",
+    "dirette",
+    "Guglielmo",
+    "volentieri",
+    "umilmente",
+    "cattivo",
+    "odore",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "nessuno",
+    "creduto",
+    "topi",
+    "pifferaio",
+    "magico",
+    "scuse",
+    "dirette",
+    "Guglielmo",
+    "volentieri",
+    "umilmente",
+    "cattivo",
+    "odore",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci",
+    "Ornella Muti"
+   ]
+  },
+  {
+   "start": "02:59",
+   "end": "03:38",
+   "name": "Atteggiamento inqualificabile inammissibile",
+   "category": "interview",
+   "source_title": "\"Ballando con le Stelle\": lo scontro Barbara D'Urso-Guillermo Mariotto - Domenica In 15/11/2026",
+   "source_channel": "Rai",
+   "summary": "Commento durissimo: atteggiamento inqualificabile e inammissibile, seconda volta in sette puntate che deve scusarsi con Barbara.",
+   "topics": [
+    "Atteggiamento inqualificabile inammissibile",
+    "atteggiamento",
+    "inqualificabile",
+    "inammissibile",
+    "bruttissimo",
+    "momento",
+    "Ballando",
+    "seconda",
+    "volta",
+    "sette",
+    "puntate",
+    "scusarsi",
+    "Barbara",
+    "D'Urso",
+    "termini",
+    "inascoltabili"
+   ],
+   "tags": [
+    "atteggiamento",
+    "inqualificabile",
+    "inammissibile",
+    "bruttissimo",
+    "momento",
+    "Ballando",
+    "seconda",
+    "volta",
+    "sette",
+    "puntate",
+    "scusarsi",
+    "Barbara",
+    "D'Urso",
+    "termini",
+    "inascoltabili"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci",
+    "Ornella Muti"
+   ]
+  },
+  {
+   "start": "01:32",
+   "end": "01:45",
+   "name": "O io o lui",
+   "category": "hook",
+   "source_title": "\"Ballando con le Stelle\": lo scontro Barbara D'Urso-Guillermo Mariotto - Domenica In 15/11/2026",
+   "source_channel": "Rai",
+   "summary": "Barbara a Milly: o io o lui, fai una tua scelta.",
+   "topics": [
+    "O io o lui",
+    "lui",
+    "fai",
+    "tua",
+    "scelta",
+    "Milli",
+    "Barbara",
+    "D'Urso",
+    "Mariotto",
+    "Ballando"
+   ],
+   "tags": [
+    "lui",
+    "fai",
+    "tua",
+    "scelta",
+    "Milli",
+    "Barbara",
+    "D'Urso",
+    "Mariotto",
+    "Ballando"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci",
+    "Ornella Muti"
+   ]
+  },
+  {
+   "start": "00:17",
+   "end": "00:29",
+   "name": "Camomilla per Mariotuccio",
+   "category": "hook",
+   "source_title": "\"Ballando con le Stelle\": lo scontro Barbara D'Urso-Guillermo Mariotto - Domenica In 15/11/2026",
+   "source_channel": "Rai",
+   "summary": "Sfottò in studio: c'è della camomilla per Mariotuccio?",
+   "topics": [
+    "Camomilla per Mariotuccio",
+    "Mariottinino",
+    "camomilla",
+    "Mariotuccio",
+    "Barbara",
+    "D'Urso",
+    "Mariotto",
+    "Ballando",
+    "teatrini"
+   ],
+   "tags": [
+    "Mariottinino",
+    "camomilla",
+    "Mariotuccio",
+    "Barbara",
+    "D'Urso",
+    "Mariotto",
+    "Ballando",
+    "teatrini"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci",
+    "Ornella Muti"
+   ]
+  },
+  {
+   "start": "01:21",
+   "end": "01:32",
+   "name": "Non consento spruzzarmi addosso",
+   "category": "micro",
+   "source_title": "\"Ballando con le Stelle\": lo scontro Barbara D'Urso-Guillermo Mariotto - Domenica In 15/11/2026",
+   "source_channel": "Rai",
+   "summary": "Non consento a nessuno di dire che puzza e di spruzzarmi delle cose addosso.",
+   "topics": [
+    "Non consento spruzzarmi addosso",
+    "consento",
+    "nessuno",
+    "mondo",
+    "dire",
+    "puzza",
+    "spruzzarmi",
+    "cose",
+    "addosso",
+    "Barbara",
+    "D'Urso",
+    "Mariotto"
+   ],
+   "tags": [
+    "consento",
+    "nessuno",
+    "mondo",
+    "dire",
+    "puzza",
+    "spruzzarmi",
+    "cose",
+    "addosso",
+    "Barbara",
+    "D'Urso",
+    "Mariotto"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci",
+    "Ornella Muti"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:22",
+   "name": "Nessuno ha creduto ai topi",
+   "category": "micro",
+   "source_title": "\"Ballando con le Stelle\": lo scontro Barbara D'Urso-Guillermo Mariotto - Domenica In 15/11/2026",
+   "source_channel": "Rai",
+   "summary": "Nessuno ha creduto ai topi e al pifferaio magico.",
+   "topics": [
+    "Nessuno ha creduto ai topi",
+    "nessuno",
+    "creduto",
+    "topi",
+    "pifferaio",
+    "magico",
+    "Barbara",
+    "D'Urso",
+    "Mariotto",
+    "scuse"
+   ],
+   "tags": [
+    "nessuno",
+    "creduto",
+    "topi",
+    "pifferaio",
+    "magico",
+    "Barbara",
+    "D'Urso",
+    "Mariotto",
+    "scuse"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Guillermo Mariotto",
+    "Milly Carlucci",
+    "Ornella Muti"
+   ]
+  }
+ ]
+}

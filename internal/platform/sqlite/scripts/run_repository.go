@@ -14,15 +14,20 @@ import (
 )
 
 type workflowCheckpoint struct {
-	Request      runport.GenerateRequest `json:"request"`
-	Result       *runport.GenerateResult `json:"result,omitempty"`
-	Status       runport.RunStatus       `json:"status"`
-	CurrentStage runport.Stage           `json:"current_stage"`
-	ErrorCode    string                  `json:"error_code,omitempty"`
-	ErrorMessage string                  `json:"error_message,omitempty"`
-	FailedStage  runport.Stage           `json:"failed_stage,omitempty"`
-	AttemptCount int                     `json:"attempt_count"`
-	NextRetryAt  *time.Time              `json:"next_retry_at,omitempty"`
+	Request              runport.GenerateRequest `json:"request"`
+	Result               *runport.GenerateResult `json:"result,omitempty"`
+	Status               runport.RunStatus       `json:"status"`
+	CurrentStage         runport.Stage           `json:"current_stage"`
+	ErrorCode            string                  `json:"error_code,omitempty"`
+	ErrorMessage         string                  `json:"error_message,omitempty"`
+	FailedStage          runport.Stage           `json:"failed_stage,omitempty"`
+	AttemptCount         int                     `json:"attempt_count"`
+	NextRetryAt          *time.Time              `json:"next_retry_at,omitempty"`
+	EpisodeID            string                  `json:"episode_id,omitempty"`
+	EpisodeRevision      string                  `json:"episode_revision,omitempty"`
+	AttemptKind          string                  `json:"attempt_kind,omitempty"`
+	AttemptNumber        int                     `json:"attempt_number,omitempty"`
+	IdempotencyKeySource string                  `json:"idempotency_key_source,omitempty"`
 }
 
 type SQLiteRunRepository struct {
@@ -250,7 +255,7 @@ func (r *SQLiteRunRepository) scan(ctx context.Context, suffix, arg string) (*ru
 	if err != nil {
 		return nil, err
 	}
-	run := &runport.GenerationRun{ID: id, JobID: jobID, Request: cp.Request, Status: cp.Status, CurrentStage: cp.CurrentStage, Result: cp.Result, ErrorCode: cp.ErrorCode, ErrorMessage: cp.ErrorMessage, FailedStage: cp.FailedStage, AttemptCount: cp.AttemptCount, NextRetryAt: cp.NextRetryAt, CreatedAt: createdAt, UpdatedAt: updatedAt}
+	run := &runport.GenerationRun{ID: id, JobID: jobID, Request: cp.Request, Status: cp.Status, CurrentStage: cp.CurrentStage, Result: cp.Result, ErrorCode: cp.ErrorCode, ErrorMessage: cp.ErrorMessage, FailedStage: cp.FailedStage, AttemptCount: cp.AttemptCount, NextRetryAt: cp.NextRetryAt, EpisodeID: cp.EpisodeID, EpisodeRevision: cp.EpisodeRevision, AttemptKind: cp.AttemptKind, AttemptNumber: cp.AttemptNumber, IdempotencyKeySource: cp.IdempotencyKeySource, CreatedAt: createdAt, UpdatedAt: updatedAt}
 	if run.Status == "" {
 		run.Status = scriptStatus(status)
 	}
@@ -261,7 +266,7 @@ func (r *SQLiteRunRepository) scan(ctx context.Context, suffix, arg string) (*ru
 }
 
 func marshalCheckpoint(run *runport.GenerationRun) ([]byte, error) {
-	return json.Marshal(workflowCheckpoint{Request: run.Request, Result: run.Result, Status: run.Status, CurrentStage: run.CurrentStage, ErrorCode: run.ErrorCode, ErrorMessage: run.ErrorMessage, FailedStage: run.FailedStage, AttemptCount: run.AttemptCount, NextRetryAt: run.NextRetryAt})
+	return json.Marshal(workflowCheckpoint{Request: run.Request, Result: run.Result, Status: run.Status, CurrentStage: run.CurrentStage, ErrorCode: run.ErrorCode, ErrorMessage: run.ErrorMessage, FailedStage: run.FailedStage, AttemptCount: run.AttemptCount, NextRetryAt: run.NextRetryAt, EpisodeID: run.EpisodeID, EpisodeRevision: run.EpisodeRevision, AttemptKind: run.AttemptKind, AttemptNumber: run.AttemptNumber, IdempotencyKeySource: run.IdempotencyKeySource})
 }
 func canonicalStatus(s runport.RunStatus) string {
 	if s == runport.RunStatusCompleted {

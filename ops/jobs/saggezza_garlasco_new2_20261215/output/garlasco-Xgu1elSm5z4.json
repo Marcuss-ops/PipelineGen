@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Xgu1elSm5z4",
+ "title": "Garlasco: Garofano in Procura per dichiarazioni spontanee - Ore 14 del 09/12/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:21",
+   "topic": "Garofano in Procura dai magistrati di Pavia",
+   "vector_description": "Garofano Procura Pavia dichiarazioni spontanee magistrati RIS",
+   "summary": "Garofano si presenta in Procura a Pavia per rendere dichiarazioni spontanee."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:11",
+   "end": "01:25",
+   "topic": "Le prossime ore decisive per Marino",
+   "vector_description": "ore decisive Marino Garofano dichiarazioni spontanee Pavia cambierà",
+   "summary": "Le prossime ore saranno decisive per Marino, in base a ciò che dirà Garofano."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:18",
+   "end": "02:34",
+   "topic": "Audit tiepido sostituito da veemenza PM",
+   "vector_description": "audit tiepido felpato Procura Pavia veemenza indagini RIS",
+   "summary": "La Procura di Pavia entra con grande veemenza dopo un audit tiepido."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:21",
+   "topic": "Dichiarazioni spontanee in Procura",
+   "vector_description": "dichiarazioni spontanee Garofano Procura Pavia",
+   "summary": "Garofano in Procura per dichiarazioni spontanee ai magistrati."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:11",
+   "end": "01:25",
+   "topic": "Ore decisive per Marino",
+   "vector_description": "ore decisive Marino Garofano Pavia dichiarazioni",
+   "summary": "Ore importanti: décideranno il destino di Marino le parole di Garofano."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:11",
+   "end": "01:21",
+   "topic": "Tutto cambierà con Garofano",
+   "vector_description": "Garofano dichiarazioni cambierà Marino ore decisive",
+   "summary": "In base a quel che dirà Garofano, tutto cambierà."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:18",
+   "end": "02:31",
+   "topic": "Veemenza della Procura di Pavia",
+   "vector_description": "veemenza Procura Pavia audit tiepido RIS",
+   "summary": "La Procura è entrata con grande veemenza."
+  }
+ ]
+}

@@ -1,0 +1,323 @@
+{
+ "url": "https://www.youtube.com/watch?v=ZPYtGMIxJOI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-ZPYtGMIxJOI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "03:19",
+   "end": "03:58",
+   "name": "Bibbia libro meno letto e più stampato",
+   "category": "interview",
+   "source_title": "Ep.7 S3 | Gli dei della Bibbia con MAURO BIGLINO | PORETCAST",
+   "source_channel": "PoretCast di Giacomo Poretti",
+   "summary": "La Bibbia sarebbe il libro meno letto pur essendo il più stampato: Biglino invita a leggerla come racconto affascinante.",
+   "topics": [
+    "Bibbia libro meno letto e più stampato",
+    "Bibbia",
+    "libro",
+    "meno",
+    "letto",
+    "più",
+    "stampato",
+    "venduto",
+    "leggere",
+    "affascinante"
+   ],
+   "tags": [
+    "Bibbia",
+    "libro",
+    "meno",
+    "letto",
+    "più",
+    "stampato",
+    "venduto",
+    "leggere",
+    "affascinante"
+   ],
+   "speakers": [
+    "Giacomo Poretti",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Gesù",
+    "Paolo"
+   ]
+  },
+  {
+   "start": "18:18",
+   "end": "18:58",
+   "name": "Religione costruita sull'Antico Testamento",
+   "category": "interview",
+   "source_title": "Ep.7 S3 | Gli dei della Bibbia con MAURO BIGLINO | PORETCAST",
+   "source_channel": "PoretCast di Giacomo Poretti",
+   "summary": "Una religione è stata costruita partendo dall'Antico Testamento per darle un fondamento storico.",
+   "topics": [
+    "Religione costruita sull'Antico Testamento",
+    "religione",
+    "Antico",
+    "Testamento",
+    "fondamento",
+    "storico",
+    "Paolo",
+    "Gesù"
+   ],
+   "tags": [
+    "religione",
+    "Antico",
+    "Testamento",
+    "fondamento",
+    "storico",
+    "Paolo",
+    "Gesù"
+   ],
+   "speakers": [
+    "Giacomo Poretti",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Gesù",
+    "Paolo"
+   ]
+  },
+  {
+   "start": "36:41",
+   "end": "37:19",
+   "name": "Libertà dai condizionamenti",
+   "category": "interview",
+   "source_title": "Ep.7 S3 | Gli dei della Bibbia con MAURO BIGLINO | PORETCAST",
+   "source_channel": "PoretCast di Giacomo Poretti",
+   "summary": "La curiosità libera dai condizionamenti della cultura: essere liberi è il concetto centrale discusso.",
+   "topics": [
+    "Libertà dai condizionamenti",
+    "libertà",
+    "condizionamenti",
+    "cultura",
+    "Gesù",
+    "curiosità"
+   ],
+   "tags": [
+    "libertà",
+    "condizionamenti",
+    "cultura",
+    "Gesù",
+    "curiosità"
+   ],
+   "speakers": [
+    "Giacomo Poretti",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Gesù",
+    "Paolo"
+   ]
+  },
+  {
+   "start": "30:00",
+   "end": "30:34",
+   "name": "L'uomo vuole sentirsi dire che non muore",
+   "category": "interview",
+   "source_title": "Ep.7 S3 | Gli dei della Bibbia con MAURO BIGLINO | PORETCAST",
+   "source_channel": "PoretCast di Giacomo Poretti",
+   "summary": "Le religioni hanno capito che l'uomo vuole sentirsi dire che non muore, anche se fisicamente muore.",
+   "topics": [
+    "L'uomo vuole sentirsi dire che non muore",
+    "religioni",
+    "uomo",
+    "muore",
+    "fisicamente",
+    "sentimento",
+    "morte"
+   ],
+   "tags": [
+    "religioni",
+    "uomo",
+    "muore",
+    "fisicamente",
+    "sentimento",
+    "morte"
+   ],
+   "speakers": [
+    "Giacomo Poretti",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Gesù",
+    "Paolo"
+   ]
+  },
+  {
+   "start": "10:01",
+   "end": "10:40",
+   "name": "Frequentare social a una certa età",
+   "category": "interview",
+   "source_title": "Ep.7 S3 | Gli dei della Bibbia con MAURO BIGLINO | PORETCAST",
+   "source_channel": "PoretCast di Giacomo Poretti",
+   "summary": "Per ironia, a una certa età frequentano i social con più prudenza e intelligenza.",
+   "topics": [
+    "Frequentare social a una certa età",
+    "social",
+    "età",
+    "frequentare",
+    "ambienti",
+    "intelligente",
+    "conversazione"
+   ],
+   "tags": [
+    "social",
+    "età",
+    "frequentare",
+    "ambienti",
+    "intelligente",
+    "conversazione"
+   ],
+   "speakers": [
+    "Giacomo Poretti",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Gesù",
+    "Paolo"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:33",
+   "name": "Il libro più stampato e meno letto",
+   "category": "hook",
+   "source_title": "Ep.7 S3 | Gli dei della Bibbia con MAURO BIGLINO | PORETCAST",
+   "source_channel": "PoretCast di Giacomo Poretti",
+   "summary": "La Bibbia è il libro meno letto al mondo pur essendo il più stampato e venduto.",
+   "topics": [
+    "Il libro più stampato e meno letto",
+    "Bibbia",
+    "meno",
+    "letto",
+    "più",
+    "stampato",
+    "mondo"
+   ],
+   "tags": [
+    "Bibbia",
+    "meno",
+    "letto",
+    "più",
+    "stampato",
+    "mondo"
+   ],
+   "speakers": [
+    "Giacomo Poretti",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Gesù",
+    "Paolo"
+   ]
+  },
+  {
+   "start": "30:00",
+   "end": "30:14",
+   "name": "Vuole sentirsi dire che non muore",
+   "category": "hook",
+   "source_title": "Ep.7 S3 | Gli dei della Bibbia con MAURO BIGLINO | PORETCAST",
+   "source_channel": "PoretCast di Giacomo Poretti",
+   "summary": "L'uomo vuol sentirsi dire che non muore: questo sentimento guida le religioni.",
+   "topics": [
+    "Vuole sentirsi dire che non muore",
+    "uomo",
+    "muore",
+    "religioni",
+    "sentimento"
+   ],
+   "tags": [
+    "uomo",
+    "muore",
+    "religioni",
+    "sentimento"
+   ],
+   "speakers": [
+    "Giacomo Poretti",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Gesù",
+    "Paolo"
+   ]
+  },
+  {
+   "start": "18:18",
+   "end": "18:33",
+   "name": "Fondamento storico cercato nell'Antico Testamento",
+   "category": "micro",
+   "source_title": "Ep.7 S3 | Gli dei della Bibbia con MAURO BIGLINO | PORETCAST",
+   "source_channel": "PoretCast di Giacomo Poretti",
+   "summary": "La nuova religione cerca fondamento storico legandosi all'Antico Testamento.",
+   "topics": [
+    "Fondamento storico cercato nell'Antico Testamento",
+    "antico",
+    "testamento",
+    "fondamento",
+    "storico",
+    "religione",
+    "nuova"
+   ],
+   "tags": [
+    "antico",
+    "testamento",
+    "fondamento",
+    "storico",
+    "religione",
+    "nuova"
+   ],
+   "speakers": [
+    "Giacomo Poretti",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Gesù",
+    "Paolo"
+   ]
+  },
+  {
+   "start": "36:41",
+   "end": "36:55",
+   "name": "Liberi dai condizionamenti",
+   "category": "micro",
+   "source_title": "Ep.7 S3 | Gli dei della Bibbia con MAURO BIGLINO | PORETCAST",
+   "source_channel": "PoretCast di Giacomo Poretti",
+   "summary": "Essere liberi dai condizionamenti del mondo e della cultura, questo è il punto.",
+   "topics": [
+    "Liberi dai condizionamenti",
+    "libertà",
+    "condizionamenti",
+    "cultura",
+    "curiosità"
+   ],
+   "tags": [
+    "libertà",
+    "condizionamenti",
+    "cultura",
+    "curiosità"
+   ],
+   "speakers": [
+    "Giacomo Poretti",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Gesù",
+    "Paolo"
+   ]
+  }
+ ]
+}

@@ -48,6 +48,14 @@ type ScriptRecord struct {
 	// `specscene TEXT NOT NULL DEFAULT ''` column; the pre-PR-6 slot
 	// was `timeline_json` which has overlapping but distinct semantics.
 	SpecScene string
+
+	// EpisodeID is the explicit editorial episode identity (project:item_id).
+	// Migrations/sqlite/312_scripts_episode_id.sql. Empty on legacy rows until
+	// reconciled or assigned manually; duplicate checks exclude only the same
+	// non-empty episode_id.
+	EpisodeID string
+	// EpisodeRevision is the editorial revision (migration 313), default "1".
+	EpisodeRevision string
 }
 
 // scriptSectionRow is a private row type for the script_sections table.

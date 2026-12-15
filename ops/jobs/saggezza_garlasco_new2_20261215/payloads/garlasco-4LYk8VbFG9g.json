@@ -1,0 +1,297 @@
+{
+ "url": "https://www.youtube.com/watch?v=4LYk8VbFG9g",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-4LYk8VbFG9g",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:20",
+   "name": "Confronto sulle analisi dei pedali",
+   "category": "interview",
+   "source_title": "Il caso delle analisi sui pedali: confronto Garofano e De Rensis - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Il confronto tra Garofano e De Rensis verte sulle analisi dei pedali.",
+   "topics": [
+    "Confronto sulle analisi dei pedali",
+    "confronto",
+    "Garofano",
+    "Rensis",
+    "analisi",
+    "pedali",
+    "DNA",
+    "Stasi"
+   ],
+   "tags": [
+    "confronto",
+    "Garofano",
+    "Rensis",
+    "analisi",
+    "pedali",
+    "DNA",
+    "Stasi"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "De Rensis"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "Verbale 25 settembre firmato da Fabbri",
+   "category": "interview",
+   "source_title": "Il caso delle analisi sui pedali: confronto Garofano e De Rensis - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Il verbale del 25 settembre 2007 è firmato da Fabbri, presente quel giorno.",
+   "topics": [
+    "Verbale 25 settembre firmato da Fabbri",
+    "verbale",
+    "settembre",
+    "Fabbri",
+    "firma",
+    "pedali",
+    "analisi",
+    "2007"
+   ],
+   "tags": [
+    "verbale",
+    "settembre",
+    "Fabbri",
+    "firma",
+    "pedali",
+    "analisi",
+    "2007"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "De Rensis"
+   ]
+  },
+  {
+   "start": "02:20",
+   "end": "02:34",
+   "name": "Il 26 settembre c'è Capra, non Fabbri",
+   "category": "interview",
+   "source_title": "Il caso delle analisi sui pedali: confronto Garofano e De Rensis - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Il 26 settembre c'è Capra per i Poggi e non Fabbri: il PUP BIS sparisce.",
+   "topics": [
+    "Il 26 settembre c'è Capra, non Fabbri",
+    "settembre",
+    "Capra",
+    "Fabbri",
+    "assente",
+    "pedali",
+    "PUP",
+    "BIS"
+   ],
+   "tags": [
+    "settembre",
+    "Capra",
+    "Fabbri",
+    "assente",
+    "pedali",
+    "PUP",
+    "BIS"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "De Rensis"
+   ]
+  },
+  {
+   "start": "03:30",
+   "end": "03:45",
+   "name": "Tutti gli elementi consegnati il 24 settembre",
+   "category": "interview",
+   "source_title": "Il caso delle analisi sui pedali: confronto Garofano e De Rensis - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano: gli atti del 24 settembre avevano tutti gli elementi, compresi i negativi.",
+   "topics": [
+    "Tutti gli elementi consegnati il 24 settembre",
+    "elementi",
+    "settembre",
+    "consegnati",
+    "negativi",
+    "Marino",
+    "Garofano"
+   ],
+   "tags": [
+    "elementi",
+    "settembre",
+    "consegnati",
+    "negativi",
+    "Marino",
+    "Garofano"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "De Rensis"
+   ]
+  },
+  {
+   "start": "02:20",
+   "end": "02:34",
+   "name": "Il PUP BIS sparisce il 26",
+   "category": "hook",
+   "source_title": "Il caso delle analisi sui pedali: confronto Garofano e De Rensis - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Il PUP BIS scompare dalla tabella il 26 settembre.",
+   "topics": [
+    "Il PUP BIS sparisce il 26",
+    "PUP",
+    "BIS",
+    "sparisce",
+    "settembre",
+    "Capra",
+    "pedali"
+   ],
+   "tags": [
+    "PUP",
+    "BIS",
+    "sparisce",
+    "settembre",
+    "Capra",
+    "pedali"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "De Rensis"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "Fabbri firma il verbale del 25",
+   "category": "hook",
+   "source_title": "Il caso delle analisi sui pedali: confronto Garofano e De Rensis - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Fabbri firma il verbale del 25 settembre 2007.",
+   "topics": [
+    "Fabbri firma il verbale del 25",
+    "Fabbri",
+    "firma",
+    "verbale",
+    "settembre"
+   ],
+   "tags": [
+    "Fabbri",
+    "firma",
+    "verbale",
+    "settembre"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "De Rensis"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:19",
+   "name": "Confronto Garofano-De Rensis",
+   "category": "micro",
+   "source_title": "Il caso delle analisi sui pedali: confronto Garofano e De Rensis - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Confronto sulle analisi dei pedali tra Garofano e De Rensis.",
+   "topics": [
+    "Confronto Garofano-De Rensis",
+    "confronto",
+    "Garofano",
+    "Rensis",
+    "pedali"
+   ],
+   "tags": [
+    "confronto",
+    "Garofano",
+    "Rensis",
+    "pedali"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "De Rensis"
+   ]
+  },
+  {
+   "start": "02:20",
+   "end": "02:31",
+   "name": "Capra il 26, Fabbri assente",
+   "category": "micro",
+   "source_title": "Il caso delle analisi sui pedali: confronto Garofano e De Rensis - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Il 26 c'è il dottor Capra per la famiglia Poggi, Fabbri non c'è.",
+   "topics": [
+    "Capra il 26, Fabbri assente",
+    "Capra",
+    "settembre",
+    "Fabbri",
+    "assente",
+    "PUP",
+    "BIS"
+   ],
+   "tags": [
+    "Capra",
+    "settembre",
+    "Fabbri",
+    "assente",
+    "PUP",
+    "BIS"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "De Rensis"
+   ]
+  }
+ ]
+}

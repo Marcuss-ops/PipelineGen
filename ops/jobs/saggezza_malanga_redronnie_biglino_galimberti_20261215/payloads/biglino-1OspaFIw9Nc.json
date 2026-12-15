@@ -1,0 +1,209 @@
+{
+ "url": "https://www.youtube.com/watch?v=1OspaFIw9Nc",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-1OspaFIw9Nc",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:07",
+   "end": "00:39",
+   "name": "Enoch e il mondo prima del Diluvio",
+   "category": "interview",
+   "source_title": "Enoch e i misteri del mondo prima del Diluvio",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino risponde su Enoch e sui misteri del mondo prima del Diluvio.",
+   "topics": [
+    "Enoch e il mondo prima del Diluvio",
+    "Enoch",
+    "misteri",
+    "mondo",
+    "prima",
+    "diluvio",
+    "Biglino",
+    "risposte"
+   ],
+   "tags": [
+    "Enoch",
+    "misteri",
+    "mondo",
+    "prima",
+    "diluvio",
+    "Biglino",
+    "risposte"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Diluvio",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "03:21",
+   "end": "03:54",
+   "name": "Testi antichi e diluvio",
+   "category": "interview",
+   "source_title": "Enoch e i misteri del mondo prima del Diluvio",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "I testi antichi raccontano il mondo prima del Diluvio con Enoch testimone.",
+   "topics": [
+    "Testi antichi e diluvio",
+    "testi",
+    "antichi",
+    "diluvio",
+    "Enoch",
+    "racconto"
+   ],
+   "tags": [
+    "testi",
+    "antichi",
+    "diluvio",
+    "Enoch",
+    "racconto"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Diluvio",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "00:07",
+   "end": "00:20",
+   "name": "I misteri prima del Diluvio",
+   "category": "hook",
+   "source_title": "Enoch e i misteri del mondo prima del Diluvio",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Che cosa c'era prima del Diluvio secondo Enoch e i testi antichi.",
+   "topics": [
+    "I misteri prima del Diluvio",
+    "misteri",
+    "prima",
+    "diluvio",
+    "Enoch"
+   ],
+   "tags": [
+    "misteri",
+    "prima",
+    "diluvio",
+    "Enoch"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Diluvio",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "03:21",
+   "end": "03:32",
+   "name": "Enoch testimone antico",
+   "category": "hook",
+   "source_title": "Enoch e i misteri del mondo prima del Diluvio",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Enoch diventa la chiave per leggere il racconto del Diluvio.",
+   "topics": [
+    "Enoch testimone antico",
+    "Enoch",
+    "testimone",
+    "diluvio",
+    "testi"
+   ],
+   "tags": [
+    "Enoch",
+    "testimone",
+    "diluvio",
+    "testi"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Diluvio",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "00:07",
+   "end": "00:20",
+   "name": "Prima del Diluvio",
+   "category": "micro",
+   "source_title": "Enoch e i misteri del mondo prima del Diluvio",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "I misteri del mondo prima del Diluvio in Enoch.",
+   "topics": [
+    "Prima del Diluvio",
+    "prima",
+    "diluvio",
+    "Enoch",
+    "misteri"
+   ],
+   "tags": [
+    "prima",
+    "diluvio",
+    "Enoch",
+    "misteri"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Diluvio",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "03:21",
+   "end": "03:32",
+   "name": "Il racconto del Diluvio",
+   "category": "micro",
+   "source_title": "Enoch e i misteri del mondo prima del Diluvio",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Il racconto del Diluvio letto nei testi antichi.",
+   "topics": [
+    "Il racconto del Diluvio",
+    "racconto",
+    "diluvio",
+    "Enoch",
+    "testi",
+    "antichi"
+   ],
+   "tags": [
+    "racconto",
+    "diluvio",
+    "Enoch",
+    "testi",
+    "antichi"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Diluvio",
+    "Bibbia"
+   ]
+  }
+ ]
+}

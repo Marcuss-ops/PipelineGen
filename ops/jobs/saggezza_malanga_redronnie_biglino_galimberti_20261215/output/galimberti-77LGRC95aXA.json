@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=77LGRC95aXA",
+ "title": "In ricordo di Emanuele Severino - Galimberti",
+ "channel": "Casa della Cultura Via Borgogna 3 Milano",
+ "subject": "Umberto Galimberti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:46",
+   "topic": "In ricordo di Severino",
+   "vector_description": "ricordo Severino Galimberti Casa Cultura Milano",
+   "summary": "Galimberti ricorda Emanuele Severino alla Casa della Cultura di Milano."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:20",
+   "end": "03:53",
+   "topic": "L'eredità di Severino",
+   "vector_description": "eredità Severino pensiero Galimberti lezione",
+   "summary": "L'eredità del pensiero di Severino nella lezione di Galimberti."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:06",
+   "end": "00:17",
+   "topic": "Ricordo di Severino",
+   "vector_description": "Severino ricordo Galimberti",
+   "summary": "In ricordo di Emanuele Severino, parla Galimberti."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:20",
+   "end": "03:32",
+   "topic": "Eredità del maestro",
+   "vector_description": "Severino eredità pensiero maestro",
+   "summary": "L'eredità di Severino nel pensiero dei suoi allievi."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:06",
+   "end": "00:17",
+   "topic": "In ricordo di Severino",
+   "vector_description": "ricordo Severino Galimberti",
+   "summary": "Galimberti ricorda il suo maestro Severino."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:20",
+   "end": "03:32",
+   "topic": "Pensiero che resta",
+   "vector_description": "pensiero Severino eredità",
+   "summary": "Il pensiero di Severino resta nella lezione di Galimberti."
+  }
+ ]
+}

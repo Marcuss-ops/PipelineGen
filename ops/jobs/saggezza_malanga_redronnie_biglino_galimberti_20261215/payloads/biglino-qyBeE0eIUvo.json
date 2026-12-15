@@ -1,0 +1,203 @@
+{
+ "url": "https://www.youtube.com/watch?v=qyBeE0eIUvo",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-qyBeE0eIUvo",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:46",
+   "name": "Israele nuovo progetto mondiale",
+   "category": "interview",
+   "source_title": "ISRAELE: IL NUOVO PROGETTO MONDIALE",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino legge il tema di Israele come nuovo progetto mondiale nei testi antichi.",
+   "topics": [
+    "Israele nuovo progetto mondiale",
+    "Israele",
+    "nuovo",
+    "progetto",
+    "mondiale",
+    "Biglino",
+    "lettura",
+    "Bibbia"
+   ],
+   "tags": [
+    "Israele",
+    "nuovo",
+    "progetto",
+    "mondiale",
+    "Biglino",
+    "lettura",
+    "Bibbia"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Israele",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:55",
+   "name": "Terra promessa e potere",
+   "category": "interview",
+   "source_title": "ISRAELE: IL NUOVO PROGETTO MONDIALE",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Terra promessa, potere e governo: il filo biblico secondo Biglino.",
+   "topics": [
+    "Terra promessa e potere",
+    "terra",
+    "promessa",
+    "potere",
+    "Israele",
+    "Bibbia",
+    "governo"
+   ],
+   "tags": [
+    "terra",
+    "promessa",
+    "potere",
+    "Israele",
+    "Bibbia",
+    "governo"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Israele",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:17",
+   "name": "Il nuovo progetto mondiale",
+   "category": "hook",
+   "source_title": "ISRAELE: IL NUOVO PROGETTO MONDIALE",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Israele e un progetto che riguarda il mondo intero.",
+   "topics": [
+    "Il nuovo progetto mondiale",
+    "nuovo",
+    "progetto",
+    "mondiale",
+    "Israele"
+   ],
+   "tags": [
+    "nuovo",
+    "progetto",
+    "mondiale",
+    "Israele"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Israele",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:29",
+   "name": "Terra promessa potere governo",
+   "category": "hook",
+   "source_title": "ISRAELE: IL NUOVO PROGETTO MONDIALE",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "La terra promessa è anche una questione di potere e governo.",
+   "topics": [
+    "Terra promessa potere governo",
+    "terra",
+    "promessa",
+    "potere",
+    "governo",
+    "Bibbia"
+   ],
+   "tags": [
+    "terra",
+    "promessa",
+    "potere",
+    "governo",
+    "Bibbia"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Israele",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:17",
+   "name": "Progetto mondiale",
+   "category": "micro",
+   "source_title": "ISRAELE: IL NUOVO PROGETTO MONDIALE",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Un progetto mondiale che parte da Israele e dai suoi testi.",
+   "topics": [
+    "Progetto mondiale",
+    "progetto",
+    "mondiale",
+    "Israele"
+   ],
+   "tags": [
+    "progetto",
+    "mondiale",
+    "Israele"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Israele",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:29",
+   "name": "Terra e potere",
+   "category": "micro",
+   "source_title": "ISRAELE: IL NUOVO PROGETTO MONDIALE",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Terra, potere e governo legati al racconto biblico.",
+   "topics": [
+    "Terra e potere",
+    "terra",
+    "promessa",
+    "potere",
+    "governo"
+   ],
+   "tags": [
+    "terra",
+    "promessa",
+    "potere",
+    "governo"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Israele",
+    "Bibbia"
+   ]
+  }
+ ]
+}

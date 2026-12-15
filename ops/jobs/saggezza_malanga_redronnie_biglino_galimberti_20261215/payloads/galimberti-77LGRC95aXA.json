@@ -1,0 +1,193 @@
+{
+ "url": "https://www.youtube.com/watch?v=77LGRC95aXA",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+  "subfolder_name": "20261215-clips-77LGRC95aXA",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:46",
+   "name": "In ricordo di Severino",
+   "category": "interview",
+   "source_title": "In ricordo di Emanuele Severino - Galimberti",
+   "source_channel": "Casa della Cultura Via Borgogna 3 Milano",
+   "summary": "Galimberti ricorda Emanuele Severino alla Casa della Cultura di Milano.",
+   "topics": [
+    "In ricordo di Severino",
+    "ricordo",
+    "Severino",
+    "Galimberti",
+    "Casa",
+    "Cultura",
+    "Milano"
+   ],
+   "tags": [
+    "ricordo",
+    "Severino",
+    "Galimberti",
+    "Casa",
+    "Cultura",
+    "Milano"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Emanuele Severino",
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:53",
+   "name": "L'eredità di Severino",
+   "category": "interview",
+   "source_title": "In ricordo di Emanuele Severino - Galimberti",
+   "source_channel": "Casa della Cultura Via Borgogna 3 Milano",
+   "summary": "L'eredità del pensiero di Severino nella lezione di Galimberti.",
+   "topics": [
+    "L'eredità di Severino",
+    "eredità",
+    "Severino",
+    "pensiero",
+    "Galimberti",
+    "lezione"
+   ],
+   "tags": [
+    "eredità",
+    "Severino",
+    "pensiero",
+    "Galimberti",
+    "lezione"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Emanuele Severino",
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:17",
+   "name": "Ricordo di Severino",
+   "category": "hook",
+   "source_title": "In ricordo di Emanuele Severino - Galimberti",
+   "source_channel": "Casa della Cultura Via Borgogna 3 Milano",
+   "summary": "In ricordo di Emanuele Severino, parla Galimberti.",
+   "topics": [
+    "Ricordo di Severino",
+    "Severino",
+    "ricordo",
+    "Galimberti"
+   ],
+   "tags": [
+    "Severino",
+    "ricordo",
+    "Galimberti"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Emanuele Severino",
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:32",
+   "name": "Eredità del maestro",
+   "category": "hook",
+   "source_title": "In ricordo di Emanuele Severino - Galimberti",
+   "source_channel": "Casa della Cultura Via Borgogna 3 Milano",
+   "summary": "L'eredità di Severino nel pensiero dei suoi allievi.",
+   "topics": [
+    "Eredità del maestro",
+    "Severino",
+    "eredità",
+    "pensiero",
+    "maestro"
+   ],
+   "tags": [
+    "Severino",
+    "eredità",
+    "pensiero",
+    "maestro"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Emanuele Severino",
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:17",
+   "name": "In ricordo di Severino",
+   "category": "micro",
+   "source_title": "In ricordo di Emanuele Severino - Galimberti",
+   "source_channel": "Casa della Cultura Via Borgogna 3 Milano",
+   "summary": "Galimberti ricorda il suo maestro Severino.",
+   "topics": [
+    "In ricordo di Severino",
+    "ricordo",
+    "Severino",
+    "Galimberti"
+   ],
+   "tags": [
+    "ricordo",
+    "Severino",
+    "Galimberti"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Emanuele Severino",
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:32",
+   "name": "Pensiero che resta",
+   "category": "micro",
+   "source_title": "In ricordo di Emanuele Severino - Galimberti",
+   "source_channel": "Casa della Cultura Via Borgogna 3 Milano",
+   "summary": "Il pensiero di Severino resta nella lezione di Galimberti.",
+   "topics": [
+    "Pensiero che resta",
+    "pensiero",
+    "Severino",
+    "eredità"
+   ],
+   "tags": [
+    "pensiero",
+    "Severino",
+    "eredità"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Emanuele Severino",
+    "Galimberti"
+   ]
+  }
+ ]
+}

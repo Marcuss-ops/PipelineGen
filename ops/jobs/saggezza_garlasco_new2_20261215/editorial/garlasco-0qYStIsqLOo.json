@@ -1,0 +1,80 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=0qYStIsqLOo",
+ "title": "Garlasco, la Procura riapre il caso: cosa cambia per Stasi - Storie italiane 01/12/2026",
+ "channel": "Rai",
+ "celebrity": "Luciano Garofano",
+ "speakers": [
+  "Francesca Nanni"
+ ],
+ "mentioned_people": [
+  "Stasi",
+  "Nanni",
+  "Tontodonati",
+  "Pavia"
+ ],
+ "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+ "subfolder_name": "20261215-clips-0qYStIsqLOo",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Avete in mano la mia vita, dice Stasi",
+   "vector_description": "Stasi avete mano vita giustizia colpevole innocente revisione Milano Nanni",
+   "summary": "A distanza di oltre 12 anni le parole di Stasi pesano alla luce dell'istanza di revisione della Procura generale di Milano."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "DNA sui pedali frutto di manipolazione",
+   "vector_description": "DNA pedali manipolazione Procura Milano Nanni Stasi bici",
+   "summary": "La Procura generale punta sul DNA sui pedali, che sarebbe frutto di manipolazione."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:35",
+   "end": "01:50",
+   "topic": "Omicidio iniziato dopo le 9:45, alibi tesi",
+   "vector_description": "azione omicida 9:45 mezzora tesi laurea alibi Stasi stomaco colazione",
+   "summary": "L'analisi sul cibo nello stomaco di Chiara colloca l'inizio dopo le 9:45: combacia con l'alibi della tesi di Stasi."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Avete in mano la mia vita",
+   "vector_description": "avete mano vita Stasi giustizia innocente colpevole",
+   "summary": "Stasi: avete in mano la mia vita, spero sia giustizia e non necessità di un colpevole."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "La Procura riapre il caso",
+   "vector_description": "Procura riapre caso DNA pedali manipolazione Milano",
+   "summary": "La Procura generale di Milano chiede di riaprire il caso Stasi."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Spero sia giustizia",
+   "vector_description": "speranza giustizia Stasi innocente trovare colpevole",
+   "summary": "Spero sia guidato da giustizia e non dalla necessità di trovare un colpevole in un innocente."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:35",
+   "end": "01:48",
+   "topic": "Uccisione dopo le 9:45",
+   "vector_description": "uccisione 9:45 mezzora alibi tesi Stasi",
+   "summary": "L'azione omicida iniziò non prima delle 9:45 e durò almeno mezz'ora."
+  }
+ ]
+}

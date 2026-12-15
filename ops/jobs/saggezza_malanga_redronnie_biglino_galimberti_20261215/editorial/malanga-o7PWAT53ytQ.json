@@ -1,0 +1,79 @@
+{
+ "group": "malanga",
+ "video_url": "https://www.youtube.com/watch?v=o7PWAT53ytQ",
+ "title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 1",
+ "channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+ "celebrity": "Red Ronnie",
+ "speakers": [
+  "Red Ronnie",
+  "Corrado Malanga"
+ ],
+ "mentioned_people": [
+  "Corrado Malanga",
+  "Red Ronnie"
+ ],
+ "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+ "subfolder_name": "20261215-clips-o7PWAT53ytQ",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:45",
+   "topic": "Come mai crede agli alieni",
+   "vector_description": "Malanga studente dottorato crede agli alieni coerente consapevole problema",
+   "summary": "Uno studente chiede a Malanga come fa a credere agli alieni: se sono coerente, forse il problema è di chi lo pensa."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:10",
+   "end": "02:50",
+   "topic": "Bibbia letta a 15 anni",
+   "vector_description": "Bibbia 15 anni fantascienza Colosimo alieni domande",
+   "summary": "A 15 anni Malanga legge la Bibbia dei fascicoli e la trova il più bel libro di fantascienza; poi Colosimo sugli alieni."
+  },
+  {
+   "clip_id": 3,
+   "start": "04:20",
+   "end": "05:00",
+   "topic": "Chiedere a loro ciò che sanno",
+   "vector_description": "centro ufologico nazionale chiedere alieni ricerche migliaia anni",
+   "summary": "Invece di rifare ricerche per migliaia di anni, chiede agli alieni ciò che già sanno, scrivendo al centro ufologico nazionale."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "02:10",
+   "end": "02:25",
+   "topic": "Il più bel libro di fantascienza",
+   "vector_description": "Bibbia 15 anni più bel libro fantascienza",
+   "summary": "A 15 anni la Bibbia mi è sembrata il più bel libro di fantascienza che avessi letto."
+  },
+  {
+   "hook_id": 2,
+   "start": "04:20",
+   "end": "04:35",
+   "topic": "Chiediamogli a loro",
+   "vector_description": "chiediamogli a loro cose che sanno centro ufologico",
+   "summary": "Chiediamogli le cose che già sanno, invece di rifare tutte le ricerche."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:10",
+   "end": "02:22",
+   "topic": "La Bibbia come fantascienza",
+   "vector_description": "Bibbia fantascienza 15 anni libro",
+   "summary": "La Bibbia mi è sembrata il più bel libro di fantascienza."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:05",
+   "end": "00:17",
+   "topic": "L'intervista più facile o difficile",
+   "vector_description": "intervista facile difficile Carmelo Bene treno termini",
+   "summary": "Per Red Ronnie è l'intervista più facile o più difficile: Malanga va come un treno."
+  }
+ ]
+}

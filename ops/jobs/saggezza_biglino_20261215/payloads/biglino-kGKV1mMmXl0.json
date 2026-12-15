@@ -1,0 +1,368 @@
+{
+ "url": "https://www.youtube.com/watch?v=kGKV1mMmXl0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-kGKV1mMmXl0",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "03:22",
+   "end": "04:00",
+   "name": "Leggere i testi per quello che dicono",
+   "category": "interview",
+   "source_title": "L’enigma di Maryam, sorella di Aronne | Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino avverte: non usare il Corano per confermare la Bibbia; leggere i testi per ciò che dicono.",
+   "topics": [
+    "Leggere i testi per quello che dicono",
+    "testi",
+    "quello",
+    "dicono",
+    "dati",
+    "interpretazioni",
+    "Corano",
+    "Bibbia",
+    "confermare"
+   ],
+   "tags": [
+    "testi",
+    "quello",
+    "dicono",
+    "dati",
+    "interpretazioni",
+    "Corano",
+    "Bibbia",
+    "confermare"
+   ],
+   "speakers": [
+    "Mauro Biglino",
+    "Gian Matteo Corrias"
+   ],
+   "mentioned_people": [
+    "Maryam",
+    "Aronne",
+    "Zacariah",
+    "Imran",
+    "Amram"
+   ]
+  },
+  {
+   "start": "16:39",
+   "end": "17:14",
+   "name": "Zacariah e il rizq presso Maryam",
+   "category": "interview",
+   "source_title": "L’enigma di Maryam, sorella di Aronne | Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Zacariah trova presso Maryam un rizq da Allah; il versetto non specifica cosa fosse.",
+   "topics": [
+    "Zacariah e il rizq presso Maryam",
+    "Zacariah",
+    "Maryam",
+    "rizq",
+    "sostentamento",
+    "Allah",
+    "versetto",
+    "specifica"
+   ],
+   "tags": [
+    "Zacariah",
+    "Maryam",
+    "rizq",
+    "sostentamento",
+    "Allah",
+    "versetto",
+    "specifica"
+   ],
+   "speakers": [
+    "Mauro Biglino",
+    "Gian Matteo Corrias"
+   ],
+   "mentioned_people": [
+    "Maryam",
+    "Aronne",
+    "Zacariah",
+    "Imran",
+    "Amram"
+   ]
+  },
+  {
+   "start": "36:40",
+   "end": "37:20",
+   "name": "Amram padre di Aronne Mosè e Miryam",
+   "category": "interview",
+   "source_title": "L’enigma di Maryam, sorella di Aronne | Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Amram è padre di Aronne, Mosè e Miryam; Esodo 15 dice Miryam sorella di Aronne.",
+   "topics": [
+    "Amram padre di Aronne Mosè e Miryam",
+    "Amram",
+    "Imran",
+    "Aronne",
+    "Mosè",
+    "Miryam",
+    "Esodo",
+    "Numeri",
+    "sorella"
+   ],
+   "tags": [
+    "Amram",
+    "Imran",
+    "Aronne",
+    "Mosè",
+    "Miryam",
+    "Esodo",
+    "Numeri",
+    "sorella"
+   ],
+   "speakers": [
+    "Mauro Biglino",
+    "Gian Matteo Corrias"
+   ],
+   "mentioned_people": [
+    "Maryam",
+    "Aronne",
+    "Zacariah",
+    "Imran",
+    "Amram"
+   ]
+  },
+  {
+   "start": "43:23",
+   "end": "43:57",
+   "name": "Bambina votata fin dalla nascita",
+   "category": "interview",
+   "source_title": "L’enigma di Maryam, sorella di Aronne | Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Maryam è destinata fin dalla nascita a un ambiente religioso, in una discendenza scelta.",
+   "topics": [
+    "Bambina votata fin dalla nascita",
+    "voto",
+    "madre",
+    "bambina",
+    "ambiente",
+    "religioso",
+    "discendenza",
+    "scelta",
+    "seme"
+   ],
+   "tags": [
+    "voto",
+    "madre",
+    "bambina",
+    "ambiente",
+    "religioso",
+    "discendenza",
+    "scelta",
+    "seme"
+   ],
+   "speakers": [
+    "Mauro Biglino",
+    "Gian Matteo Corrias"
+   ],
+   "mentioned_people": [
+    "Maryam",
+    "Aronne",
+    "Zacariah",
+    "Imran",
+    "Amram"
+   ]
+  },
+  {
+   "start": "28:19",
+   "end": "28:53",
+   "name": "Disputa per custodia con calami aqlam",
+   "category": "interview",
+   "source_title": "L’enigma di Maryam, sorella di Aronne | Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "La disputa per la custodia di Maryam usa calami, aqlam plurale di qalam.",
+   "topics": [
+    "Disputa per custodia con calami aqlam",
+    "aqlam",
+    "qalam",
+    "calami",
+    "scrivere",
+    "custode",
+    "Maryam",
+    "disputa"
+   ],
+   "tags": [
+    "aqlam",
+    "qalam",
+    "calami",
+    "scrivere",
+    "custode",
+    "Maryam",
+    "disputa"
+   ],
+   "speakers": [
+    "Mauro Biglino",
+    "Gian Matteo Corrias"
+   ],
+   "mentioned_people": [
+    "Maryam",
+    "Aronne",
+    "Zacariah",
+    "Imran",
+    "Amram"
+   ]
+  },
+  {
+   "start": "36:40",
+   "end": "36:46",
+   "name": "Miryam, sorella di Aronne",
+   "category": "hook",
+   "source_title": "L’enigma di Maryam, sorella di Aronne | Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Esodo presenta Miryam profetessa, sorella di Aronne, con il tamburello in mano.",
+   "topics": [
+    "Miryam, sorella di Aronne",
+    "Miryam",
+    "sorella",
+    "Aronne",
+    "Esodo",
+    "profetessa",
+    "tamburello"
+   ],
+   "tags": [
+    "Miryam",
+    "sorella",
+    "Aronne",
+    "Esodo",
+    "profetessa",
+    "tamburello"
+   ],
+   "speakers": [
+    "Mauro Biglino",
+    "Gian Matteo Corrias"
+   ],
+   "mentioned_people": [
+    "Maryam",
+    "Aronne",
+    "Zacariah",
+    "Imran",
+    "Amram"
+   ]
+  },
+  {
+   "start": "16:39",
+   "end": "16:48",
+   "name": "Il versetto non dice cosa fosse",
+   "category": "hook",
+   "source_title": "L’enigma di Maryam, sorella di Aronne | Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Le interpretazioni aggiungono frutti fuori stagione: il testo chiama solo rizq.",
+   "topics": [
+    "Il versetto non dice cosa fosse",
+    "rizq",
+    "versetto",
+    "specifica",
+    "sostentamento",
+    "Maryam",
+    "Zacariah"
+   ],
+   "tags": [
+    "rizq",
+    "versetto",
+    "specifica",
+    "sostentamento",
+    "Maryam",
+    "Zacariah"
+   ],
+   "speakers": [
+    "Mauro Biglino",
+    "Gian Matteo Corrias"
+   ],
+   "mentioned_people": [
+    "Maryam",
+    "Aronne",
+    "Zacariah",
+    "Imran",
+    "Amram"
+   ]
+  },
+  {
+   "start": "36:40",
+   "end": "36:46",
+   "name": "Amram padre dei tre",
+   "category": "micro",
+   "source_title": "L’enigma di Maryam, sorella di Aronne | Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Amram, probabile Imran coranico, è padre di Aronne, Mosè e Miryam.",
+   "topics": [
+    "Amram padre dei tre",
+    "Amram",
+    "padre",
+    "Aronne",
+    "Mosè",
+    "Miryam",
+    "Numeri"
+   ],
+   "tags": [
+    "Amram",
+    "padre",
+    "Aronne",
+    "Mosè",
+    "Miryam",
+    "Numeri"
+   ],
+   "speakers": [
+    "Mauro Biglino",
+    "Gian Matteo Corrias"
+   ],
+   "mentioned_people": [
+    "Maryam",
+    "Aronne",
+    "Zacariah",
+    "Imran",
+    "Amram"
+   ]
+  },
+  {
+   "start": "43:23",
+   "end": "43:32",
+   "name": "Scelta fin dalla nascita",
+   "category": "micro",
+   "source_title": "L’enigma di Maryam, sorella di Aronne | Mauro Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Una bambina già scelta fin dalla nascita per un ambiente religioso.",
+   "topics": [
+    "Scelta fin dalla nascita",
+    "scelta",
+    "nascita",
+    "discendenza",
+    "voto",
+    "madre",
+    "seme"
+   ],
+   "tags": [
+    "scelta",
+    "nascita",
+    "discendenza",
+    "voto",
+    "madre",
+    "seme"
+   ],
+   "speakers": [
+    "Mauro Biglino",
+    "Gian Matteo Corrias"
+   ],
+   "mentioned_people": [
+    "Maryam",
+    "Aronne",
+    "Zacariah",
+    "Imran",
+    "Amram"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "url": "https://www.youtube.com/watch?v=G8WaQduUNRo",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-G8WaQduUNRo",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:21",
+   "name": "Richiesta di revisione a Brescia",
+   "category": "interview",
+   "source_title": "Garlasco: chiesta la revisione della condanna per Alberto Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "Presentata richiesta di revisione a Brescia: elementi nuovi o non valutati impongono un approfondimento.",
+   "topics": [
+    "Richiesta di revisione a Brescia",
+    "revisione",
+    "Brescia",
+    "condanna",
+    "Stasi",
+    "elementi",
+    "nuovi",
+    "valutazione",
+    "indizi"
+   ],
+   "tags": [
+    "revisione",
+    "Brescia",
+    "condanna",
+    "Stasi",
+    "elementi",
+    "nuovi",
+    "valutazione",
+    "indizi"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Brescia"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "Atti trasmessi dalla Procura di Pavia",
+   "category": "interview",
+   "source_title": "Garlasco: chiesta la revisione della condanna per Alberto Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "Acquisite memorie dalle difese e gli atti di indagine trasmessi dalla Procura di Pavia.",
+   "topics": [
+    "Atti trasmessi dalla Procura di Pavia",
+    "atti",
+    "Procura",
+    "Pavia",
+    "difesa",
+    "Poggi",
+    "Stasi",
+    "memorie",
+    "Brescia"
+   ],
+   "tags": [
+    "atti",
+    "Procura",
+    "Pavia",
+    "difesa",
+    "Poggi",
+    "Stasi",
+    "memorie",
+    "Brescia"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Brescia"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:22",
+   "name": "Rispetto per l'autorità giudiziaria",
+   "category": "interview",
+   "source_title": "Garlasco: chiesta la revisione della condanna per Alberto Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "La richiesta non è resa nota alla stampa per rispetto dell'autorità giudiziaria di Brescia.",
+   "topics": [
+    "Rispetto per l'autorità giudiziaria",
+    "rispetto",
+    "autorità",
+    "Brescia",
+    "stampa",
+    "divulgazione",
+    "richiesta"
+   ],
+   "tags": [
+    "rispetto",
+    "autorità",
+    "Brescia",
+    "stampa",
+    "divulgazione",
+    "richiesta"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Brescia"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:21",
+   "name": "Si impone un'assoluzione, forse con dubbio",
+   "category": "hook",
+   "source_title": "Garlasco: chiesta la revisione della condanna per Alberto Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "Se confermati, gli elementi nuovi imporrebbero un'assoluzione, anche con motivazione di dubbio.",
+   "topics": [
+    "Si impone un'assoluzione, forse con dubbio",
+    "assoluzione",
+    "dubbio",
+    "elementi",
+    "nuovi",
+    "condanna",
+    "Stasi",
+    "Brescia"
+   ],
+   "tags": [
+    "assoluzione",
+    "dubbio",
+    "elementi",
+    "nuovi",
+    "condanna",
+    "Stasi",
+    "Brescia"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Brescia"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:22",
+   "name": "Non si deve sapere dai giornali",
+   "category": "hook",
+   "source_title": "Garlasco: chiesta la revisione della condanna per Alberto Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "Non sarebbe serio che Brescia apprenda la richiesta dai giornali, spiega la Procura.",
+   "topics": [
+    "Non si deve sapere dai giornali",
+    "giornali",
+    "Brescia",
+    "valutare",
+    "divulgare",
+    "rispetto",
+    "richiesta"
+   ],
+   "tags": [
+    "giornali",
+    "Brescia",
+    "valutare",
+    "divulgare",
+    "rispetto",
+    "richiesta"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Brescia"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:17",
+   "name": "Assoluzione anche con dubbio",
+   "category": "micro",
+   "source_title": "Garlasco: chiesta la revisione della condanna per Alberto Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "Si imporrebbe un'assoluzione, eventualmente anche con motivazione di dubbio.",
+   "topics": [
+    "Assoluzione anche con dubbio",
+    "assoluzione",
+    "motivazione",
+    "dubbio",
+    "Stasi",
+    "revisione"
+   ],
+   "tags": [
+    "assoluzione",
+    "motivazione",
+    "dubbio",
+    "Stasi",
+    "revisione"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Brescia"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:22",
+   "name": "Atti anche di riapertura indagini",
+   "category": "micro",
+   "source_title": "Garlasco: chiesta la revisione della condanna per Alberto Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "Valutati gli atti di indagine, anche quelli relativi alla riapertura.",
+   "topics": [
+    "Atti anche di riapertura indagini",
+    "atti",
+    "riapertura",
+    "indagini",
+    "Pavia",
+    "memorie",
+    "difese"
+   ],
+   "tags": [
+    "atti",
+    "riapertura",
+    "indagini",
+    "Pavia",
+    "memorie",
+    "difese"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Brescia"
+   ]
+  }
+ ]
+}

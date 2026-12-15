@@ -78,11 +78,34 @@ func (r *Runner) submitFinalJob(ctx context.Context, runID string, req GenerateR
 		return false
 	}
 	r.auditFinalJobArtifactReuse(runID, req, result)
+	finalAssemblyInvalidated := req.Invalidates("final_assembly")
+	forcedAttempt := 0
 	receipt := (*RemoteFinalJobResult)(nil)
 	if result != nil {
 		receipt = result.RemoteFinalJob
 	}
-	if receipt == nil {
+	if finalAssemblyInvalidated {
+		// Targeted final-assembly invalidation forces a fresh remote render:
+		// an earlier SUCCEEDED/PREPARED receipt is archived, never reattached,
+		// and the next attempt rotates the idempotency key.
+		if receipt != nil {
+			forcedAttempt = receipt.Attempt + 1
+			if forcedAttempt < 2 {
+				forcedAttempt = 2
+			}
+			if result != nil {
+				result.RemoteFinalJobHistory = append(result.RemoteFinalJobHistory, *receipt)
+			}
+		}
+		if result != nil {
+			result.RemoteFinalJob = nil
+		}
+		receipt = nil
+		if r.log != nil {
+			r.log.Info("final assembly invalidation: forcing a fresh remote final job",
+				zap.String("run_id", runID))
+		}
+	} else if receipt == nil {
 		receipt = r.finalJobDurableReceipt(ctx, runID)
 		if receipt != nil && result != nil {
 			result.RemoteFinalJob = receipt
@@ -100,6 +123,9 @@ func (r *Runner) submitFinalJob(ctx context.Context, runID string, req GenerateR
 		return true
 	}
 	attempt := 1
+	if forcedAttempt > attempt {
+		attempt = forcedAttempt
+	}
 	if receipt != nil {
 		attempt = receipt.Attempt
 		if attempt < 1 {

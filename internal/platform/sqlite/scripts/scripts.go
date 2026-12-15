@@ -27,7 +27,7 @@ func NewScriptRepository(db *sql.DB) *ScriptRepository {
 //
 // PR 6 (June 2026) — added `idempotency_key` + `specscene` to the
 // projection. See migrations/sqlite/100_add_idempotency_key_and_specscene_columns.sql.
-const scriptsSelectColumns = `id, topic, title, duration, language, template, mode, tone, target_words, final_word_count, status, narrative_text, timeline_json, entities_json, metadata_json, full_document, model_used, ollama_base_url, idempotency_key, specscene, created_at, updated_at, version, parent_script_id, is_deleted`
+const scriptsSelectColumns = `id, topic, title, duration, language, template, mode, tone, target_words, final_word_count, status, narrative_text, timeline_json, entities_json, metadata_json, episode_id, episode_revision, full_document, model_used, ollama_base_url, idempotency_key, specscene, created_at, updated_at, version, parent_script_id, is_deleted`
 
 // scanScriptRecord performs the canonical scan over a SELECT row matching
 // scriptsSelectColumns. The argument type is satisfied by *sql.Row (single
@@ -39,7 +39,7 @@ func scanScriptRecord(s interface{ Scan(...any) error }, dst *ScriptRecord) erro
 		&dst.ID, &dst.Topic, &dst.Title, &dst.Duration, &dst.Language,
 		&dst.Template, &dst.Mode, &dst.Tone, &dst.TargetWords, &dst.FinalWordCount,
 		&dst.Status, &dst.NarrativeText, &dst.TimelineJSON, &dst.EntitiesJSON,
-		&dst.MetadataJSON, &dst.FullDocument, &dst.ModelUsed, &dst.OllamaBaseURL,
+		&dst.MetadataJSON, &dst.EpisodeID, &dst.EpisodeRevision, &dst.FullDocument, &dst.ModelUsed, &dst.OllamaBaseURL,
 		&dst.IdempotencyKey, &dst.SpecScene,
 		&dst.CreatedAt, &dst.UpdatedAt, &dst.Version, &dst.ParentScriptID,
 		&dst.IsDeleted,
@@ -58,10 +58,14 @@ func (r *ScriptRepository) SaveScript(ctx context.Context, script *ScriptRecord,
 		version = 1
 	}
 
+	episodeRevision := script.EpisodeRevision
+	if episodeRevision == "" {
+		episodeRevision = "1"
+	}
 	result, err := tx.ExecContext(ctx, `
-		INSERT INTO scripts (topic, title, duration, language, template, mode, tone, target_words, final_word_count, status, narrative_text, timeline_json, entities_json, metadata_json, full_document, model_used, ollama_base_url, version, parent_script_id, is_deleted, idempotency_key, specscene)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-	`, script.Topic, script.Title, script.Duration, script.Language, script.Template, script.Mode, script.Tone, script.TargetWords, script.FinalWordCount, script.Status, script.NarrativeText, script.TimelineJSON, script.EntitiesJSON, script.MetadataJSON, script.FullDocument, script.ModelUsed, script.OllamaBaseURL, version, script.ParentScriptID, script.IsDeleted, script.IdempotencyKey, script.SpecScene)
+		INSERT INTO scripts (topic, title, duration, language, template, mode, tone, target_words, final_word_count, status, narrative_text, timeline_json, entities_json, metadata_json, episode_id, episode_revision, full_document, model_used, ollama_base_url, version, parent_script_id, is_deleted, idempotency_key, specscene)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+	`, script.Topic, script.Title, script.Duration, script.Language, script.Template, script.Mode, script.Tone, script.TargetWords, script.FinalWordCount, script.Status, script.NarrativeText, script.TimelineJSON, script.EntitiesJSON, script.MetadataJSON, script.EpisodeID, episodeRevision, script.FullDocument, script.ModelUsed, script.OllamaBaseURL, version, script.ParentScriptID, script.IsDeleted, script.IdempotencyKey, script.SpecScene)
 	if err != nil {
 		return 0, fmt.Errorf("failed to insert script: %w", err)
 	}

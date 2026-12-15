@@ -87,6 +87,57 @@ func TestMapClipPlanToOverlayPlan_ExplicitStrokeWins(t *testing.T) {
 	}
 }
 
+// TestMapClipPlanToOverlayPlan_WidthOnlyStrokeSurvives pins a width-only stroke
+// (no colour) on the wire. The ASS writer honours it and the plan path used to
+// drop it for the thin derived keyline. It must show up with AND without a
+// subtitle plate — the plate is a separate layer and never gates the contour.
+func TestMapClipPlanToOverlayPlan_WidthOnlyStrokeSurvives(t *testing.T) {
+	for _, withPlate := range []bool{false, true} {
+		name := "no_plate"
+		var plate *scriptpkg.VideoTextBackgroundSpec
+		if withPlate {
+			name = "with_plate"
+			plate = &scriptpkg.VideoTextBackgroundSpec{Color: "#000000"}
+		}
+		t.Run(name, func(t *testing.T) {
+			plan := mapperPlan(t, &scriptpkg.VideoVisualStyleSpec{
+				Font: "Poppins", Color: "#FFFFFF", FontSizePX: 58, Position: "bottom_center",
+				Stroke:     &scriptpkg.VideoStrokeSpec{Width: 3},
+				Background: plate,
+			})
+			raw, err := MapClipPlanToOverlayPlan(plan)
+			if err != nil {
+				t.Fatalf("map plan: %v", err)
+			}
+			s := decodeOverlaySubtitlesStyle(t, raw)
+			if s.Stroke == nil || s.Stroke.Width != 3 || s.Stroke.Color != defaultStrokeColor {
+				t.Fatalf("width-only stroke not carried: %+v", s.Stroke)
+			}
+			if (s.Background != nil) != withPlate {
+				t.Fatalf("plate presence changed on the wire: got %+v, withPlate=%v", s.Background, withPlate)
+			}
+		})
+	}
+}
+
+// TestMapClipPlanToOverlayPlan_DeclaredShadowIsVisible pins that a shadow block
+// carrying only a colour still reaches the worker with a readable offset.
+func TestMapClipPlanToOverlayPlan_DeclaredShadowIsVisible(t *testing.T) {
+	plan := mapperPlan(t, &scriptpkg.VideoVisualStyleSpec{
+		Font: "Poppins", Color: "#FFFFFF", FontSizePX: 58, Position: "bottom_center",
+		Shadow: &scriptpkg.VideoShadowSpec{Color: "#000000"},
+	})
+	raw, err := MapClipPlanToOverlayPlan(plan)
+	if err != nil {
+		t.Fatalf("map plan: %v", err)
+	}
+	s := decodeOverlaySubtitlesStyle(t, raw)
+	if s.Shadow == nil || s.Shadow.Opacity <= 0 ||
+		(s.Shadow.BlurPX <= 0 && s.Shadow.OffsetX == 0 && s.Shadow.OffsetY == 0) {
+		t.Fatalf("declared shadow is invisible on the wire: %+v", s.Shadow)
+	}
+}
+
 // TestMapClipPlanToOverlayPlan_ShadowDerivedStrokeFallback locks the legacy
 // behaviour: a style that declares only a shadow still yields the derived
 // default contour so subtitle text never renders without an edge.

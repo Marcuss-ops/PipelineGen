@@ -1,0 +1,70 @@
+{
+ "group": "biglino",
+ "video_url": "https://www.youtube.com/watch?v=B-fB5iWWG7M",
+ "title": "Mauro Biglino e gli Elohim (Studio Aperto)",
+ "channel": "Istvan Stef",
+ "celebrity": "Mauro Biglino",
+ "speakers": [
+  "Mauro Biglino"
+ ],
+ "mentioned_people": [
+  "Elohim",
+  "Studio Aperto"
+ ],
+ "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+ "subfolder_name": "20261215-clips-B-fB5iWWG7M",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:45",
+   "topic": "Biglino e gli Elohim a Studio Aperto",
+   "vector_description": "Biglino Elohim Studio Aperto intervista televisione",
+   "summary": "Intervista televisiva su Biglino e gli Elohim."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:20",
+   "end": "04:00",
+   "topic": "Gli Elohim nella Bibbia",
+   "vector_description": "Elohim Bibbia esseri intervento umanità",
+   "summary": "Gli Elohim della Bibbia come esseri che intervengono sull'umanità."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Elohim in televisione",
+   "vector_description": "Elohim televisione Studio Aperto Biglino",
+   "summary": "Biglino parla degli Elohim anche in televisione."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:20",
+   "end": "03:35",
+   "topic": "Intervento sull'umanità",
+   "vector_description": "Elohim intervento umanità Bibbia",
+   "summary": "Nei racconti, gli Elohim intervengono sulla nascita della civiltà."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:17",
+   "topic": "Biglino e gli Elohim",
+   "vector_description": "Biglino Elohim Studio Aperto",
+   "summary": "Mauro Biglino e gli Elohim a Studio Aperto."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:20",
+   "end": "03:32",
+   "topic": "La Bibbia li chiama Elohim",
+   "vector_description": "Bibbia chiama Elohim esseri",
+   "summary": "La Bibbia chiama Elohim gli esseri di quei racconti."
+  }
+ ]
+}

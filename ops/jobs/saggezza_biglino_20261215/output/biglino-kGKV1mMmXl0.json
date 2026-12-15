@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=kGKV1mMmXl0",
+ "title": "L’enigma di Maryam, sorella di Aronne | Mauro Biglino",
+ "channel": "Mauro Biglino Official Channel",
+ "subject": "Mauro Biglino",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "03:22",
+   "end": "04:00",
+   "topic": "Leggere i testi per quello che dicono",
+   "vector_description": "testi quello che dicono dati interpretazioni Corano Bibbia non confermare",
+   "summary": "Biglino avverte: non usare il Corano per confermare la Bibbia; leggere i testi per ciò che dicono."
+  },
+  {
+   "clip_id": 2,
+   "start": "16:39",
+   "end": "17:14",
+   "topic": "Zacariah e il rizq presso Maryam",
+   "vector_description": "Zacariah Maryam rizq sostentamento Allah versetto non specifica",
+   "summary": "Zacariah trova presso Maryam un rizq da Allah; il versetto non specifica cosa fosse."
+  },
+  {
+   "clip_id": 3,
+   "start": "36:40",
+   "end": "37:20",
+   "topic": "Amram padre di Aronne Mosè e Miryam",
+   "vector_description": "Amram Imran Aronne Mosè Miryam Esodo Numeri sorella",
+   "summary": "Amram è padre di Aronne, Mosè e Miryam; Esodo 15 dice Miryam sorella di Aronne."
+  },
+  {
+   "clip_id": 4,
+   "start": "43:23",
+   "end": "43:57",
+   "topic": "Bambina votata fin dalla nascita",
+   "vector_description": "voto madre bambina ambiente religioso discendenza scelta seme",
+   "summary": "Maryam è destinata fin dalla nascita a un ambiente religioso, in una discendenza scelta."
+  },
+  {
+   "clip_id": 5,
+   "start": "28:19",
+   "end": "28:53",
+   "topic": "Disputa per custodia con calami aqlam",
+   "vector_description": "aqlam qalam calami scrivere custode Maryam disputa",
+   "summary": "La disputa per la custodia di Maryam usa calami, aqlam plurale di qalam."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "36:40",
+   "end": "36:46",
+   "topic": "Miryam, sorella di Aronne",
+   "vector_description": "Miryam sorella Aronne Esodo profetessa tamburello",
+   "summary": "Esodo presenta Miryam profetessa, sorella di Aronne, con il tamburello in mano."
+  },
+  {
+   "hook_id": 2,
+   "start": "16:39",
+   "end": "16:48",
+   "topic": "Il versetto non dice cosa fosse",
+   "vector_description": "rizq versetto non specifica sostentamento Maryam Zacariah",
+   "summary": "Le interpretazioni aggiungono frutti fuori stagione: il testo chiama solo rizq."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "36:40",
+   "end": "36:46",
+   "topic": "Amram padre dei tre",
+   "vector_description": "Amram padre Aronne Mosè Miryam Numeri",
+   "summary": "Amram, probabile Imran coranico, è padre di Aronne, Mosè e Miryam."
+  },
+  {
+   "micro_id": 2,
+   "start": "43:23",
+   "end": "43:32",
+   "topic": "Scelta fin dalla nascita",
+   "vector_description": "scelta nascita discendenza voto madre seme",
+   "summary": "Una bambina già scelta fin dalla nascita per un ambiente religioso."
+  }
+ ]
+}

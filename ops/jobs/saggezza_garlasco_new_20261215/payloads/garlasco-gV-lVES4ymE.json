@@ -1,0 +1,223 @@
+{
+ "url": "https://www.youtube.com/watch?v=gV-lVES4ymE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-gV-lVES4ymE",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:18",
+   "name": "Garofano in Procura, disponibile all'interrogatorio",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano at the Prosecutor's Office: Available for questioning - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "Garofano si rende disponibile a essere sentito in Procura sul suo periodo al RIS.",
+   "topics": [
+    "Garofano in Procura, disponibile all'interrogatorio",
+    "Garofano",
+    "Procura",
+    "disponibile",
+    "interrogatorio",
+    "RIS",
+    "2007",
+    "Stasi"
+   ],
+   "tags": [
+    "Garofano",
+    "Procura",
+    "disponibile",
+    "interrogatorio",
+    "RIS",
+    "2007",
+    "Stasi"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "01:09",
+   "end": "01:24",
+   "name": "Risposta RIS incompleta, mancavano documenti",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano at the Prosecutor's Office: Available for questioning - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "La prima risposta del RIS alla procura fu incompleta: mancavano alcuni documenti del 2007.",
+   "topics": [
+    "Risposta RIS incompleta, mancavano documenti",
+    "RIS",
+    "risposta",
+    "incompleta",
+    "documenti",
+    "mancanti",
+    "procura",
+    "Pavia",
+    "Marino"
+   ],
+   "tags": [
+    "RIS",
+    "risposta",
+    "incompleta",
+    "documenti",
+    "mancanti",
+    "procura",
+    "Pavia",
+    "Marino"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:18",
+   "name": "Disponibile a rispondere in Procura",
+   "category": "hook",
+   "source_title": "Garlasco, Garofano at the Prosecutor's Office: Available for questioning - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "Garofano si dice disponibile per l'interrogatorio in Procura.",
+   "topics": [
+    "Disponibile a rispondere in Procura",
+    "disponibile",
+    "interrogatorio",
+    "Procura",
+    "Garofano",
+    "RIS"
+   ],
+   "tags": [
+    "disponibile",
+    "interrogatorio",
+    "Procura",
+    "Garofano",
+    "RIS"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "01:09",
+   "end": "01:24",
+   "name": "Documenti mancanti nella risposta del RIS",
+   "category": "hook",
+   "source_title": "Garlasco, Garofano at the Prosecutor's Office: Available for questioning - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "Mancavano documenti nella risposta trasmessa alla procura di Pavia.",
+   "topics": [
+    "Documenti mancanti nella risposta del RIS",
+    "documenti",
+    "mancanti",
+    "incompleta",
+    "RIS",
+    "procura",
+    "Marino",
+    "tabella"
+   ],
+   "tags": [
+    "documenti",
+    "mancanti",
+    "incompleta",
+    "RIS",
+    "procura",
+    "Marino",
+    "tabella"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "01:09",
+   "end": "01:22",
+   "name": "Prima risposta incompleta",
+   "category": "micro",
+   "source_title": "Garlasco, Garofano at the Prosecutor's Office: Available for questioning - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "La risposta era incompleta, mancavano alcuni documenti.",
+   "topics": [
+    "Prima risposta incompleta",
+    "risposta",
+    "incompleta",
+    "documenti",
+    "mancanti",
+    "RIS"
+   ],
+   "tags": [
+    "risposta",
+    "incompleta",
+    "documenti",
+    "mancanti",
+    "RIS"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "02:08",
+   "end": "02:22",
+   "name": "Tabella sbianchettata inviata il 30 gennaio",
+   "category": "micro",
+   "source_title": "Garlasco, Garofano at the Prosecutor's Office: Available for questioning - Storie italiane",
+   "source_channel": "Rai",
+   "summary": "Il 30 gennaio il RIS invia ai PM di Parma la cosiddetta tabella sbianchettata.",
+   "topics": [
+    "Tabella sbianchettata inviata il 30 gennaio",
+    "tabella",
+    "sbianchettata",
+    "gennaio",
+    "RIS",
+    "Parma",
+    "analisi",
+    "settembre"
+   ],
+   "tags": [
+    "tabella",
+    "sbianchettata",
+    "gennaio",
+    "RIS",
+    "Parma",
+    "analisi",
+    "settembre"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  }
+ ]
+}

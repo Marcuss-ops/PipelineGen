@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=J6gAeCD5n7Y",
+ "title": "Intervista a Galimberti: Perché uomini e donne tradiscono?",
+ "channel": "Rinascimento Culturale",
+ "subject": "Umberto Galimberti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:46",
+   "topic": "Perché si tradisce",
+   "vector_description": "tradiscono uomini donne Galimberti amore desiderio",
+   "summary": "Galimberti spiega perché uomini e donne tradiscono: amore, desiderio e mancanza."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:21",
+   "end": "04:00",
+   "topic": "Amore e tradimento oggi",
+   "vector_description": "amore tradimento oggi Galimberti coppia",
+   "summary": "Il tradimento racconta la crisi della coppia e del desiderio oggi."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:06",
+   "end": "00:13",
+   "topic": "Uomini e donne che tradiscono",
+   "vector_description": "tradiscono uomini donne perché",
+   "summary": "Perché uomini e donne tradiscono secondo Galimberti."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:21",
+   "end": "03:34",
+   "topic": "Crisi del desiderio",
+   "vector_description": "desiderio crisi coppia tradimento",
+   "summary": "Il desiderio in crisi alimenta il tradimento."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:06",
+   "end": "00:16",
+   "topic": "Perché tradiscono",
+   "vector_description": "perché tradiscono Galimberti",
+   "summary": "Perché uomini e donne tradiscono: parola a Galimberti."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:21",
+   "end": "03:33",
+   "topic": "Desiderio in crisi",
+   "vector_description": "desiderio crisi tradimento amore",
+   "summary": "La crisi del desiderio è al centro del tradimento."
+  }
+ ]
+}

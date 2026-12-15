@@ -1,0 +1,282 @@
+{
+ "url": "https://www.youtube.com/watch?v=QBHqElqvrI4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-QBHqElqvrI4",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:11",
+   "end": "00:26",
+   "name": "Email RIS di Parma sulle impronte di Stasi",
+   "category": "interview",
+   "source_title": "Garlasco, the unpublished emails from the Parma RIS regarding Stasi's footprints - Ore 14",
+   "source_channel": "Rai",
+   "summary": "Il contributo parte dalle email del RIS di Parma sulle impronte di Stasi.",
+   "topics": [
+    "Email RIS di Parma sulle impronte di Stasi",
+    "email",
+    "RIS",
+    "Parma",
+    "impronte",
+    "Stasi",
+    "Garofano",
+    "Marino",
+    "pedal"
+   ],
+   "tags": [
+    "email",
+    "RIS",
+    "Parma",
+    "impronte",
+    "Stasi",
+    "Garofano",
+    "Marino",
+    "pedal"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "03:21",
+   "end": "03:34",
+   "name": "Marino consumò il campione il 19 e 20",
+   "category": "interview",
+   "source_title": "Garlasco, the unpublished emails from the Parma RIS regarding Stasi's footprints - Ore 14",
+   "source_channel": "Rai",
+   "summary": "Si ipotizza che Marino avesse consumato il campione con le corse del 19 e non potesse ripeterle il 20.",
+   "topics": [
+    "Marino consumò il campione il 19 e 20",
+    "Marino",
+    "consumato",
+    "campione",
+    "laboratorio",
+    "ripetere",
+    "analisi",
+    "pedali"
+   ],
+   "tags": [
+    "Marino",
+    "consumato",
+    "campione",
+    "laboratorio",
+    "ripetere",
+    "analisi",
+    "pedali"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "04:20",
+   "end": "04:34",
+   "name": "Atti consegnati al PM il 24 settembre 2007",
+   "category": "interview",
+   "source_title": "Garlasco, the unpublished emails from the Parma RIS regarding Stasi's footprints - Ore 14",
+   "source_channel": "Rai",
+   "summary": "Il 24 settembre 2007 gli atti al PM avevano, secondo Garofano, tutti gli elementi, compresi i negativi.",
+   "topics": [
+    "Atti consegnati al PM il 24 settembre 2007",
+    "atti",
+    "pubblico",
+    "ministero",
+    "settembre",
+    "2007",
+    "elementi",
+    "negativi",
+    "valutati",
+    "Marino"
+   ],
+   "tags": [
+    "atti",
+    "pubblico",
+    "ministero",
+    "settembre",
+    "2007",
+    "elementi",
+    "negativi",
+    "valutati",
+    "Marino"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "00:11",
+   "end": "00:26",
+   "name": "Le email inedite del RIS di Parma",
+   "category": "hook",
+   "source_title": "Garlasco, the unpublished emails from the Parma RIS regarding Stasi's footprints - Ore 14",
+   "source_channel": "Rai",
+   "summary": "Le email inedite del RIS di Parma riguardano le impronte di Stasi sui pedali.",
+   "topics": [
+    "Le email inedite del RIS di Parma",
+    "email",
+    "inedite",
+    "RIS",
+    "Parma",
+    "impronte",
+    "Stasi"
+   ],
+   "tags": [
+    "email",
+    "inedite",
+    "RIS",
+    "Parma",
+    "impronte",
+    "Stasi"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "04:20",
+   "end": "04:34",
+   "name": "Il 24 settembre atti completi al PM",
+   "category": "hook",
+   "source_title": "Garlasco, the unpublished emails from the Parma RIS regarding Stasi's footprints - Ore 14",
+   "source_channel": "Rai",
+   "summary": "Garofano: gli atti del 24 settembre davano tutti gli elementi necessari, compresi quelli negativi.",
+   "topics": [
+    "Il 24 settembre atti completi al PM",
+    "settembre",
+    "2007",
+    "atti",
+    "elementi",
+    "negativi",
+    "Marino",
+    "Garofano"
+   ],
+   "tags": [
+    "settembre",
+    "2007",
+    "atti",
+    "elementi",
+    "negativi",
+    "Marino",
+    "Garofano"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "03:21",
+   "end": "03:32",
+   "name": "Campione consumato, niente ripetizione",
+   "category": "micro",
+   "source_title": "Garlasco, the unpublished emails from the Parma RIS regarding Stasi's footprints - Ore 14",
+   "source_channel": "Rai",
+   "summary": "Marino avrebbe consumato il campione il 19 e il 20 non poteva ripetere le analisi.",
+   "topics": [
+    "Campione consumato, niente ripetizione",
+    "campione",
+    "consumato",
+    "Marino",
+    "ripetere",
+    "analisi",
+    "impossibilità"
+   ],
+   "tags": [
+    "campione",
+    "consumato",
+    "Marino",
+    "ripetere",
+    "analisi",
+    "impossibilità"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "05:20",
+   "end": "05:32",
+   "name": "DNA del cucchiaino somma umano e microbico",
+   "category": "micro",
+   "source_title": "Garlasco, the unpublished emails from the Parma RIS regarding Stasi's footprints - Ore 14",
+   "source_channel": "Rai",
+   "summary": "Il DNA quantificato dal cucchiaino era somma di DNA umano e microbico, con risultato parziale.",
+   "topics": [
+    "DNA del cucchiaino somma umano e microbico",
+    "cucchiaino",
+    "DNA",
+    "umano",
+    "microbico",
+    "somma",
+    "risultato",
+    "parziale",
+    "quantificazione"
+   ],
+   "tags": [
+    "cucchiaino",
+    "DNA",
+    "umano",
+    "microbico",
+    "somma",
+    "risultato",
+    "parziale",
+    "quantificazione"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Stasi",
+    "Muscio"
+   ]
+  }
+ ]
+}

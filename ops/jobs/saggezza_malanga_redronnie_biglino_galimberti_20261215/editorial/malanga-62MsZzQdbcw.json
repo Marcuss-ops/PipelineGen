@@ -1,0 +1,80 @@
+{
+ "group": "malanga",
+ "video_url": "https://www.youtube.com/watch?v=62MsZzQdbcw",
+ "title": "LA VERSIONE DI MALANGA E L'IMPROVVISA VALANGA MEDIATICA - BN News",
+ "channel": "Border Nights",
+ "celebrity": "Corrado Malanga",
+ "speakers": [
+  "Corrado Malanga"
+ ],
+ "mentioned_people": [
+  "Corrado Malanga",
+  "Far West",
+  "Le Iene",
+  "Mazzucco"
+ ],
+ "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+ "subfolder_name": "20261215-clips-62MsZzQdbcw",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:45",
+   "topic": "Far West e Le Iene su Malanga",
+   "vector_description": "Far West Salvo Sottile Le Iene Italia1 Malanga ipnosi ribalta mediatica",
+   "summary": "Prima Far West di Salvo Sottile, poi Le Iene: Malanga torna al centro anche se non fa più ipnosi da anni."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:10",
+   "end": "02:50",
+   "topic": "Triade Color Test della famiglia",
+   "vector_description": "Triade Color Test fusione tre sfere animica mentale spirituale moglie",
+   "summary": "La moglie ottiene la fusione delle tre sfere del Triade Color Test: parte animica, mentale, spirituale."
+  },
+  {
+   "clip_id": 3,
+   "start": "04:10",
+   "end": "04:50",
+   "topic": "PDF 11 pagine, chiudi gli occhi",
+   "vector_description": "PDF 11 pagine chiudi occhi leggere simulazione mentale",
+   "summary": "Il test è un PDF di 11 pagine: leggilo un paio di volte, chiudi gli occhi e fai ciò che c'è scritto."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "04:10",
+   "end": "04:25",
+   "topic": "Chiudi gli occhi e fai",
+   "vector_description": "PDF chiudi occhi paio volte fai scritto",
+   "summary": "Quando l'hai letto un paio di volte, chiudi gli occhi e fai quello che c'è scritto."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:05",
+   "end": "00:20",
+   "topic": "Valanga mediatica improvvisa",
+   "vector_description": "valanga mediatica Far West Le Iene Malanga",
+   "summary": "A distanza di neanche 3 mesi, dopo Far West se ne occupano anche Le Iene."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:10",
+   "end": "02:22",
+   "topic": "Fusione delle tre sfere",
+   "vector_description": "fusione tre sfere Triade Color Test",
+   "summary": "La moglie riesce a ottenere la fusione delle tre sfere simulate."
+  },
+  {
+   "micro_id": 2,
+   "start": "04:10",
+   "end": "04:22",
+   "topic": "Un PDF da leggersi",
+   "vector_description": "PDF 11 pagine leggere chiudi occhi",
+   "summary": "Un PDF da leggersi di 11 pagine, io non c'entro minimamente."
+  }
+ ]
+}

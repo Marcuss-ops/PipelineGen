@@ -1,0 +1,44 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=7irNL45qZjw",
+ "title": "Ballando, Barbara D'Urso: \"Qualcuno è ossessionato da me\" - La volta buona 26/10/2026",
+ "channel": "Rai",
+ "subject": "Barbara D'Urso",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:18",
+   "end": "00:51",
+   "topic": "Se non c'è la top line lo dico",
+   "vector_description": "Barbara D'Urso Ballando top line ballo Pasquale La Rocca quattro puntate stupendi aspettavo cosa diversa quinta sesta dodicesima",
+   "summary": "Barbara D'Urso dice che se un ballo non ha la top line lo dice, anche se per quattro puntate i balli erano stupendi."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:51",
+   "end": "01:28",
+   "topic": "Non ci credo né al dieci né adesso",
+   "vector_description": "non ci credo dieci adesso non sei tu tira fuori quello che pensi veramente Barbara Pasquale comfort zone vincente Ballando",
+   "summary": "La giurata dice di non credere né al dieci né al voto dopo: Barbara deve tirare fuori quello che pensa davvero."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:28",
+   "end": "01:40",
+   "topic": "Qualcuno è ossessionato da me",
+   "vector_description": "qualcuno ossessionato da me Barbara D'Urso Ballando giurata lite dissing",
+   "summary": "Barbara D'Urso risponde: credo che qui qualcuno sia ossessionato da me."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:16",
+   "end": "01:28",
+   "topic": "Tira fuori quello che pensi veramente",
+   "vector_description": "tira fuori veramente quello che pensi Barbara non ci credo dieci Ballando giurata",
+   "summary": "Frase secca: non ci credo né al dieci né adesso, tira fuori quello che pensi veramente."
+  }
+ ]
+}

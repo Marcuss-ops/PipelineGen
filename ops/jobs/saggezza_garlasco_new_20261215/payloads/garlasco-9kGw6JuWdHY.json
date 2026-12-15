@@ -1,0 +1,280 @@
+{
+ "url": "https://www.youtube.com/watch?v=9kGw6JuWdHY",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-9kGw6JuWdHY",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:18",
+   "name": "Speculazione vergognosa sul RIS",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano: \"No cover-up, I rule out being investigated\" - Italian Stories 29/09/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano definisce vergognosa la speculazione sul lavoro del RIS e sui dati grezzi mancanti del 2007.",
+   "topics": [
+    "Speculazione vergognosa sul RIS",
+    "Garofano",
+    "speculazione",
+    "vergognosa",
+    "insinuazioni",
+    "operato",
+    "RIS",
+    "dati",
+    "grezzi",
+    "2007"
+   ],
+   "tags": [
+    "Garofano",
+    "speculazione",
+    "vergognosa",
+    "insinuazioni",
+    "operato",
+    "RIS",
+    "dati",
+    "grezzi",
+    "2007"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Muscio",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "01:09",
+   "end": "01:23",
+   "name": "Onestà e scrupolosità dei collaboratori",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano: \"No cover-up, I rule out being investigated\" - Italian Stories 29/09/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano rivendica onestà propria e dei collaboratori e contatti con la dottoressa Muscio.",
+   "topics": [
+    "Onestà e scrupolosità dei collaboratori",
+    "Garofano",
+    "onestà",
+    "scrupolosità",
+    "collaboratori",
+    "comandante",
+    "RIS",
+    "Muscio",
+    "contatti"
+   ],
+   "tags": [
+    "Garofano",
+    "onestà",
+    "scrupolosità",
+    "collaboratori",
+    "comandante",
+    "RIS",
+    "Muscio",
+    "contatti"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Muscio",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "03:10",
+   "end": "03:25",
+   "name": "Gravissimo dire combutta per mandare Stasi in galera",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano: \"No cover-up, I rule out being investigated\" - Italian Stories 29/09/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano: dire che nascondevano documenti per mandare Stasi in galera è gravissimo, una combutta mai esistita.",
+   "topics": [
+    "Gravissimo dire combutta per mandare Stasi in galera",
+    "combutta",
+    "pubblico",
+    "ministero",
+    "galera",
+    "Stasi",
+    "gravissimo",
+    "nascondere",
+    "documenti"
+   ],
+   "tags": [
+    "combutta",
+    "pubblico",
+    "ministero",
+    "galera",
+    "Stasi",
+    "gravissimo",
+    "nascondere",
+    "documenti"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Muscio",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:18",
+   "name": "Vergognosa la speculazione sul nostro operato",
+   "category": "hook",
+   "source_title": "Garlasco, Garofano: \"No cover-up, I rule out being investigated\" - Italian Stories 29/09/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano attacca le insinuazioni sul loro operato come vergognose e ignobili.",
+   "topics": [
+    "Vergognosa la speculazione sul nostro operato",
+    "vergognosa",
+    "speculazione",
+    "operato",
+    "RIS",
+    "insinuazioni",
+    "Garofano"
+   ],
+   "tags": [
+    "vergognosa",
+    "speculazione",
+    "operato",
+    "RIS",
+    "insinuazioni",
+    "Garofano"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Muscio",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "03:10",
+   "end": "03:25",
+   "name": "Una combutta con il PM per Stasi",
+   "category": "hook",
+   "source_title": "Garlasco, Garofano: \"No cover-up, I rule out being investigated\" - Italian Stories 29/09/2026",
+   "source_channel": "Rai",
+   "summary": "Nessun motivo per una combutta con il pubblico ministero contro Stasi, dice Garofano.",
+   "topics": [
+    "Una combutta con il PM per Stasi",
+    "combutta",
+    "Stasi",
+    "galera",
+    "motivo",
+    "Garofano"
+   ],
+   "tags": [
+    "combutta",
+    "Stasi",
+    "galera",
+    "motivo",
+    "Garofano"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Muscio",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "01:09",
+   "end": "01:23",
+   "name": "Io ero informato e avevo i contatti",
+   "category": "micro",
+   "source_title": "Garlasco, Garofano: \"No cover-up, I rule out being investigated\" - Italian Stories 29/09/2026",
+   "source_channel": "Rai",
+   "summary": "Da comandante era informato e aveva i contatti, pur senza osservare tutto.",
+   "topics": [
+    "Io ero informato e avevo i contatti",
+    "comandante",
+    "RIS",
+    "informato",
+    "contatti",
+    "Muscio",
+    "osservavo",
+    "tutto"
+   ],
+   "tags": [
+    "comandante",
+    "RIS",
+    "informato",
+    "contatti",
+    "Muscio",
+    "osservavo",
+    "tutto"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Muscio",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:22",
+   "name": "Due test negativi di Marino il 20",
+   "category": "micro",
+   "source_title": "Garlasco, Garofano: \"No cover-up, I rule out being investigated\" - Italian Stories 29/09/2026",
+   "source_channel": "Rai",
+   "summary": "Il 19 testa Portera, il 20 Marino fa due negativi e non li comunica: qui Garofano è contestato.",
+   "topics": [
+    "Due test negativi di Marino il 20",
+    "Marino",
+    "due",
+    "negativi",
+    "Portera",
+    "test",
+    "comunicati",
+    "dovere"
+   ],
+   "tags": [
+    "Marino",
+    "due",
+    "negativi",
+    "Portera",
+    "test",
+    "comunicati",
+    "dovere"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Muscio",
+    "Stasi"
+   ]
+  }
+ ]
+}

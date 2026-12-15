@@ -1,0 +1,601 @@
+{
+ "url": "https://www.youtube.com/watch?v=oq9ibO9G370",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N15ZimjGnl2jKnmuyhxrcy_XflDRwtyV",
+  "subfolder_name": "20261215-clips-oq9ibO9G370",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:54",
+   "end": "01:32",
+   "name": "Dedica Bocchi e Totti nell'angolo",
+   "category": "interview",
+   "source_title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+   "source_channel": "RaiNews",
+   "summary": "Finisce il ballo e Bocchi trova Totti nell'angolo: voleva prenderlo dalle orecchie e dirgli bello amore mio.",
+   "topics": [
+    "Dedica Bocchi e Totti nell'angolo",
+    "Noemi",
+    "Bocchi",
+    "dedica",
+    "Giovanni",
+    "Francesco",
+    "Totti",
+    "angolo",
+    "orecchie",
+    "bello",
+    "amore",
+    "mio",
+    "moglie",
+    "difficoltà",
+    "Ballando"
+   ],
+   "tags": [
+    "Noemi",
+    "Bocchi",
+    "dedica",
+    "Giovanni",
+    "Francesco",
+    "Totti",
+    "angolo",
+    "orecchie",
+    "bello",
+    "amore",
+    "mio",
+    "moglie",
+    "difficoltà",
+    "Ballando"
+   ],
+   "speakers": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "Mariotto"
+   ]
+  },
+  {
+   "start": "01:40",
+   "end": "02:01",
+   "name": "Felice che Francesco condividesse il percorso",
+   "category": "interview",
+   "source_title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+   "source_channel": "RaiNews",
+   "summary": "Bocchi è felice che Totti abbia condiviso un pezzettino del suo percorso.",
+   "topics": [
+    "Felice che Francesco condividesse il percorso",
+    "Noemi",
+    "Bocchi",
+    "Francesco",
+    "Totti",
+    "percorso",
+    "condiviso",
+    "felice",
+    "venire",
+    "vedermi",
+    "Ballando",
+    "finale"
+   ],
+   "tags": [
+    "Noemi",
+    "Bocchi",
+    "Francesco",
+    "Totti",
+    "percorso",
+    "condiviso",
+    "felice",
+    "venire",
+    "vedermi",
+    "Ballando",
+    "finale"
+   ],
+   "speakers": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "Mariotto"
+   ]
+  },
+  {
+   "start": "02:01",
+   "end": "02:24",
+   "name": "Era lì per me mi ha fatto innamorare",
+   "category": "interview",
+   "source_title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+   "source_channel": "RaiNews",
+   "summary": "Era lì per me, non per lui: mi ha fatto sentire amata e innamorare di lui.",
+   "topics": [
+    "Era lì per me mi ha fatto innamorare",
+    "Noemi",
+    "Bocchi",
+    "Francesco",
+    "Totti",
+    "differenza",
+    "passato",
+    "amata",
+    "umiltà",
+    "innamorare",
+    "uomo",
+    "donna"
+   ],
+   "tags": [
+    "Noemi",
+    "Bocchi",
+    "Francesco",
+    "Totti",
+    "differenza",
+    "passato",
+    "amata",
+    "umiltà",
+    "innamorare",
+    "uomo",
+    "donna"
+   ],
+   "speakers": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "Mariotto"
+   ]
+  },
+  {
+   "start": "02:51",
+   "end": "03:06",
+   "name": "Si parlava di Totti e basta",
+   "category": "interview",
+   "source_title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+   "source_channel": "RaiNews",
+   "summary": "La mossa è bella, ma si parlava solo di Totti e Bocchi passa in secondo piano.",
+   "topics": [
+    "Si parlava di Totti e basta",
+    "Noemi",
+    "Bocchi",
+    "Totti",
+    "secondo",
+    "piano",
+    "mettersi",
+    "mostra",
+    "edizione",
+    "Ballando",
+    "mossa",
+    "bella",
+    "giusta",
+    "critica"
+   ],
+   "tags": [
+    "Noemi",
+    "Bocchi",
+    "Totti",
+    "secondo",
+    "piano",
+    "mettersi",
+    "mostra",
+    "edizione",
+    "Ballando",
+    "mossa",
+    "bella",
+    "giusta",
+    "critica"
+   ],
+   "speakers": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "Mariotto"
+   ]
+  },
+  {
+   "start": "03:37",
+   "end": "03:56",
+   "name": "Falsare la gara conflitto di interesse",
+   "category": "interview",
+   "source_title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+   "source_channel": "RaiNews",
+   "summary": "Un giudice non può andare in altri programmi a dire che Bocchi deve cambiare faccia.",
+   "topics": [
+    "Falsare la gara conflitto di interesse",
+    "gara",
+    "falsata",
+    "giudice",
+    "programmi",
+    "televisivi",
+    "cambiare",
+    "faccia",
+    "Noemi",
+    "conflitto",
+    "interesse",
+    "imparziale",
+    "Ballando"
+   ],
+   "tags": [
+    "gara",
+    "falsata",
+    "giudice",
+    "programmi",
+    "televisivi",
+    "cambiare",
+    "faccia",
+    "Noemi",
+    "conflitto",
+    "interesse",
+    "imparziale",
+    "Ballando"
+   ],
+   "speakers": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "Mariotto"
+   ]
+  },
+  {
+   "start": "04:44",
+   "end": "05:19",
+   "name": "Vincere la sfida con me stessa",
+   "category": "interview",
+   "source_title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+   "source_channel": "RaiNews",
+   "summary": "Vincere sarebbe vincere una sfida con sé stessa e con tutto il suo passato.",
+   "topics": [
+    "Vincere la sfida con me stessa",
+    "Noemi",
+    "Bocchi",
+    "Giovanni",
+    "finale",
+    "vincere",
+    "sfida",
+    "stessa",
+    "passato",
+    "ripartire",
+    "più",
+    "forte",
+    "meritato",
+    "fatica",
+    "gara"
+   ],
+   "tags": [
+    "Noemi",
+    "Bocchi",
+    "Giovanni",
+    "finale",
+    "vincere",
+    "sfida",
+    "stessa",
+    "passato",
+    "ripartire",
+    "più",
+    "forte",
+    "meritato",
+    "fatica",
+    "gara"
+   ],
+   "speakers": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "Mariotto"
+   ]
+  },
+  {
+   "start": "01:49",
+   "end": "02:03",
+   "name": "Volevi venire a vedermi",
+   "category": "hook",
+   "source_title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+   "source_channel": "RaiNews",
+   "summary": "Francesco, volevi venire a vedermi una volta o no? Era lì per me.",
+   "topics": [
+    "Volevi venire a vedermi",
+    "Francesco",
+    "Totti",
+    "Noemi",
+    "Bocchi",
+    "venire",
+    "vedermi",
+    "volta",
+    "Ballando",
+    "dedica"
+   ],
+   "tags": [
+    "Francesco",
+    "Totti",
+    "Noemi",
+    "Bocchi",
+    "venire",
+    "vedermi",
+    "volta",
+    "Ballando",
+    "dedica"
+   ],
+   "speakers": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "Mariotto"
+   ]
+  },
+  {
+   "start": "02:14",
+   "end": "02:24",
+   "name": "Mi ha fatto innamorare",
+   "category": "hook",
+   "source_title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+   "source_channel": "RaiNews",
+   "summary": "Mi ha fatto sentire amata e mi ha fatto innamorare di lui.",
+   "topics": [
+    "Mi ha fatto innamorare",
+    "Noemi",
+    "Bocchi",
+    "Francesco",
+    "Totti",
+    "amata",
+    "umiltà",
+    "rapporto",
+    "uomo",
+    "donna",
+    "innamorare"
+   ],
+   "tags": [
+    "Noemi",
+    "Bocchi",
+    "Francesco",
+    "Totti",
+    "amata",
+    "umiltà",
+    "rapporto",
+    "uomo",
+    "donna",
+    "innamorare"
+   ],
+   "speakers": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "Mariotto"
+   ]
+  },
+  {
+   "start": "03:37",
+   "end": "03:51",
+   "name": "Come falsare una gara",
+   "category": "hook",
+   "source_title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+   "source_channel": "RaiNews",
+   "summary": "Quello che sta succedendo è come falsare una gara.",
+   "topics": [
+    "Come falsare una gara",
+    "falsare",
+    "gara",
+    "giudice",
+    "cambiare",
+    "faccia",
+    "Noemi",
+    "Bocchi",
+    "conflitto",
+    "interesse",
+    "Ballando"
+   ],
+   "tags": [
+    "falsare",
+    "gara",
+    "giudice",
+    "cambiare",
+    "faccia",
+    "Noemi",
+    "Bocchi",
+    "conflitto",
+    "interesse",
+    "Ballando"
+   ],
+   "speakers": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "Mariotto"
+   ]
+  },
+  {
+   "start": "01:25",
+   "end": "01:32",
+   "name": "Bello amore mio",
+   "category": "micro",
+   "source_title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+   "source_channel": "RaiNews",
+   "summary": "Prendo le orecchie a Francesco e gli faccio: bello amore mio.",
+   "topics": [
+    "Bello amore mio",
+    "Francesco",
+    "Totti",
+    "orecchie",
+    "bello",
+    "amore",
+    "mio",
+    "moglie",
+    "troppo",
+    "difficoltà",
+    "Noemi",
+    "Bocchi"
+   ],
+   "tags": [
+    "Francesco",
+    "Totti",
+    "orecchie",
+    "bello",
+    "amore",
+    "mio",
+    "moglie",
+    "troppo",
+    "difficoltà",
+    "Noemi",
+    "Bocchi"
+   ],
+   "speakers": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "Mariotto"
+   ]
+  },
+  {
+   "start": "00:09",
+   "end": "00:20",
+   "name": "Mi tremano le gambe",
+   "category": "micro",
+   "source_title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+   "source_channel": "RaiNews",
+   "summary": "Mi tremano le gambe: aspetto ancora il giorno in cui mi rilasserò.",
+   "topics": [
+    "Mi tremano le gambe",
+    "Noemi",
+    "Bocchi",
+    "gambe",
+    "tremano",
+    "rilassarsi",
+    "giorno",
+    "attesa",
+    "fine",
+    "Ballando",
+    "Giovanni"
+   ],
+   "tags": [
+    "Noemi",
+    "Bocchi",
+    "gambe",
+    "tremano",
+    "rilassarsi",
+    "giorno",
+    "attesa",
+    "fine",
+    "Ballando",
+    "Giovanni"
+   ],
+   "speakers": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "Mariotto"
+   ]
+  },
+  {
+   "start": "05:13",
+   "end": "05:25",
+   "name": "Me lo sono meritato",
+   "category": "micro",
+   "source_title": "Noemi Bocchi replica alle critiche su Totti a Ballando: \"Era lì per me\"",
+   "source_channel": "RaiNews",
+   "summary": "Sarebbe dire: questo me lo sono meritato, dopo tutta la fatica.",
+   "topics": [
+    "Me lo sono meritato",
+    "Noemi",
+    "Bocchi",
+    "meritato",
+    "fatica",
+    "gara",
+    "vita",
+    "senza",
+    "visto",
+    "Ballando",
+    "finale"
+   ],
+   "tags": [
+    "Noemi",
+    "Bocchi",
+    "meritato",
+    "fatica",
+    "gara",
+    "vita",
+    "senza",
+    "visto",
+    "Ballando",
+    "finale"
+   ],
+   "speakers": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Noemi Bocchi",
+    "Francesco Totti",
+    "Giovanni",
+    "Mariotto"
+   ]
+  }
+ ]
+}

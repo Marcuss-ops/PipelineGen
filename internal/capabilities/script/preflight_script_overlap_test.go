@@ -15,7 +15,7 @@ type fakeRecentNarratives struct {
 	err  error
 }
 
-func (f fakeRecentNarratives) RecentNarratives(context.Context, string, string, int) ([]scriptports.RecentNarrative, error) {
+func (f fakeRecentNarratives) RecentNarratives(context.Context, string, string, string, string, int) ([]scriptports.RecentNarrative, error) {
 	return f.rows, f.err
 }
 
@@ -83,13 +83,34 @@ func TestCollectScriptOverlapHonoursExplicitOverride(t *testing.T) {
 	}}}}
 	env := overlapEnv(episodeText)
 	env.AllowScriptOverlap = true
+	env.ScriptOverlapAuthorization = &scriptpkg.ScriptOverlapAuthorization{
+		Operator: "operatore-test", Reference: "job-123/script-42", Reason: "remake identico autorizzato",
+	}
 	report := &preflightReport{}
 	h.collectScriptOverlap(context.Background(), env, report)
 	if len(report.Errors) != 0 {
 		t.Fatalf("errors = %v, want none with the explicit override", report.Errors)
 	}
-	if joined := strings.Join(report.Warnings, "\n"); !strings.Contains(joined, "ALLOWED") {
-		t.Fatalf("warnings = %v, want the logged override", report.Warnings)
+	joined := strings.Join(report.Warnings, "\n")
+	if !strings.Contains(joined, "ALLOWED") || !strings.Contains(joined, "authorized_by=operatore-test") || !strings.Contains(joined, "reference=job-123/script-42") {
+		t.Fatalf("warnings = %v, want the audited override", report.Warnings)
+	}
+	if report.OverlapAuthorization == nil || report.OverlapAuthorization.Operator != "operatore-test" {
+		t.Fatalf("report.OverlapAuthorization = %+v", report.OverlapAuthorization)
+	}
+}
+
+func TestCollectScriptOverlapRejectsUnauthorizedOverride(t *testing.T) {
+	h := &HandlerGenerate{preflightRecentScripts: fakeRecentNarratives{rows: []scriptports.RecentNarrative{{
+		ScriptID: 42, Text: episodeText,
+	}}}}
+	env := overlapEnv(episodeText)
+	env.AllowScriptOverlap = true
+	report := &preflightReport{}
+	h.collectScriptOverlap(context.Background(), env, report)
+	joined := strings.Join(report.Errors, "\n")
+	if !strings.Contains(joined, "SCRIPT_OVERLAP_AUTHORIZATION_REQUIRED") || !strings.Contains(joined, "SCRIPT_DUPLICATE_OVERLAP") {
+		t.Fatalf("errors = %v, want an unauthorized-override refusal", report.Errors)
 	}
 }
 

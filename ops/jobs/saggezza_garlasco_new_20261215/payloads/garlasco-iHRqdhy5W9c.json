@@ -1,0 +1,292 @@
+{
+ "url": "https://www.youtube.com/watch?v=iHRqdhy5W9c",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-iHRqdhy5W9c",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:04",
+   "end": "00:19",
+   "name": "Garofano sentito a Pavia per 90 minuti",
+   "category": "interview",
+   "source_title": "Svolta nel caso Garlasco: Garofano sentito in Procura",
+   "source_channel": "Tg1",
+   "summary": "I magistrati di Pavia sentono Garofano come persona informata: guidava il RIS di Parma nel 2007.",
+   "topics": [
+    "Garofano sentito a Pavia per 90 minuti",
+    "Garofano",
+    "sentito",
+    "Procura",
+    "Pavia",
+    "persona",
+    "informata",
+    "RIS",
+    "Parma",
+    "2007",
+    "interrogatorio",
+    "minuti"
+   ],
+   "tags": [
+    "Garofano",
+    "sentito",
+    "Procura",
+    "Pavia",
+    "persona",
+    "informata",
+    "RIS",
+    "Parma",
+    "2007",
+    "interrogatorio",
+    "minuti"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "01:11",
+   "end": "01:24",
+   "name": "Chiusura indagini e richiesta processo Sempio",
+   "category": "interview",
+   "source_title": "Svolta nel caso Garlasco: Garofano sentito in Procura",
+   "source_channel": "Tg1",
+   "summary": "Mancano tre giorni alla consegna degli atti per chiedere il processo per Andrea Sempio, con quattro perizie.",
+   "topics": [
+    "Chiusura indagini e richiesta processo Sempio",
+    "chiusura",
+    "indagini",
+    "settembre",
+    "Sempio",
+    "processo",
+    "quattro",
+    "perizie",
+    "DNA",
+    "unghie",
+    "impronta"
+   ],
+   "tags": [
+    "chiusura",
+    "indagini",
+    "settembre",
+    "Sempio",
+    "processo",
+    "quattro",
+    "perizie",
+    "DNA",
+    "unghie",
+    "impronta"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "02:09",
+   "end": "02:23",
+   "name": "Fino a prova contraria c'è una sentenza e un colpevole",
+   "category": "interview",
+   "source_title": "Svolta nel caso Garlasco: Garofano sentito in Procura",
+   "source_channel": "Tg1",
+   "summary": "La famiglia Poggi resta in silenzio; i legali dicono: fino a prova contraria c'è una sentenza definitiva e un colpevole.",
+   "topics": [
+    "Fino a prova contraria c'è una sentenza e un colpevole",
+    "famiglia",
+    "Poggi",
+    "silenzio",
+    "sentenza",
+    "definitiva",
+    "colpevole",
+    "prova",
+    "contraria"
+   ],
+   "tags": [
+    "famiglia",
+    "Poggi",
+    "silenzio",
+    "sentenza",
+    "definitiva",
+    "colpevole",
+    "prova",
+    "contraria"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "00:04",
+   "end": "00:19",
+   "name": "Convocazione a sorpresa a Pavia",
+   "category": "hook",
+   "source_title": "Svolta nel caso Garlasco: Garofano sentito in Procura",
+   "source_channel": "Tg1",
+   "summary": "Convocazione a sorpresa in Procura a Pavia, a poche ore dalla chiusura delle indagini.",
+   "topics": [
+    "Convocazione a sorpresa a Pavia",
+    "convocazione",
+    "sorpresa",
+    "Pavia",
+    "Garofano",
+    "Procura",
+    "indagini",
+    "RIS"
+   ],
+   "tags": [
+    "convocazione",
+    "sorpresa",
+    "Pavia",
+    "Garofano",
+    "Procura",
+    "indagini",
+    "RIS"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "01:11",
+   "end": "01:24",
+   "name": "Tre giorni alla richiesta di processo",
+   "category": "hook",
+   "source_title": "Svolta nel caso Garlasco: Garofano sentito in Procura",
+   "source_channel": "Tg1",
+   "summary": "A tre giorni dalla consegna, i magistrati sono pronti a chiedere il processo per Sempio.",
+   "topics": [
+    "Tre giorni alla richiesta di processo",
+    "tre",
+    "giorni",
+    "atti",
+    "processo",
+    "Sempio",
+    "perizie",
+    "DNA"
+   ],
+   "tags": [
+    "tre",
+    "giorni",
+    "atti",
+    "processo",
+    "Sempio",
+    "perizie",
+    "DNA"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "02:09",
+   "end": "02:23",
+   "name": "C'è una sentenza definitiva",
+   "category": "micro",
+   "source_title": "Svolta nel caso Garlasco: Garofano sentito in Procura",
+   "source_channel": "Tg1",
+   "summary": "Secondo i legali della famiglia c'è una sentenza definitiva e un colpevole, fino a prova contraria.",
+   "topics": [
+    "C'è una sentenza definitiva",
+    "sentenza",
+    "definitiva",
+    "colpevole",
+    "famiglia",
+    "Poggi",
+    "legali"
+   ],
+   "tags": [
+    "sentenza",
+    "definitiva",
+    "colpevole",
+    "famiglia",
+    "Poggi",
+    "legali"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "03:11",
+   "end": "03:23",
+   "name": "Difesa avrà 20 giorni per replicare",
+   "category": "micro",
+   "source_title": "Svolta nel caso Garlasco: Garofano sentito in Procura",
+   "source_channel": "Tg1",
+   "summary": "La difesa avrà 20 giorni per replicare dopo aver letto gli atti.",
+   "topics": [
+    "Difesa avrà 20 giorni per replicare",
+    "difesa",
+    "giorni",
+    "replicare",
+    "atti",
+    "fascicolo",
+    "leggere",
+    "analizzare"
+   ],
+   "tags": [
+    "difesa",
+    "giorni",
+    "replicare",
+    "atti",
+    "fascicolo",
+    "leggere",
+    "analizzare"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio",
+    "Muscio"
+   ]
+  }
+ ]
+}

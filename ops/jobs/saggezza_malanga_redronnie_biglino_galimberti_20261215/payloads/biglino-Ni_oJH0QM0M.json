@@ -1,0 +1,217 @@
+{
+ "url": "https://www.youtube.com/watch?v=Ni_oJH0QM0M",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-Ni_oJH0QM0M",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:09",
+   "end": "00:44",
+   "name": "Yahweh non è il Dio unico",
+   "category": "interview",
+   "source_title": "Il Dio della Bibbia non era il Padre di Gesù",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino: Yahweh non è il Dio unico d'Israele e le rivendicazioni basate sulla Bibbia sono prive di fondamento.",
+   "topics": [
+    "Yahweh non è il Dio unico",
+    "Yahweh",
+    "Dio",
+    "unico",
+    "Israele",
+    "rivendicazioni",
+    "Bibbia",
+    "prive",
+    "fondamento"
+   ],
+   "tags": [
+    "Yahweh",
+    "Dio",
+    "unico",
+    "Israele",
+    "rivendicazioni",
+    "Bibbia",
+    "prive",
+    "fondamento"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Gesù",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "03:18",
+   "end": "03:50",
+   "name": "Coloni e rivendicazioni moderne",
+   "category": "interview",
+   "source_title": "Il Dio della Bibbia non era il Padre di Gesù",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Gran parte degli israeliti, anche i coloni di oggi, basa rivendicazioni su quei testi.",
+   "topics": [
+    "Coloni e rivendicazioni moderne",
+    "coloni",
+    "Israele",
+    "rivendicazioni",
+    "moderne",
+    "Bibbia",
+    "terra",
+    "promessa"
+   ],
+   "tags": [
+    "coloni",
+    "Israele",
+    "rivendicazioni",
+    "moderne",
+    "Bibbia",
+    "terra",
+    "promessa"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Gesù",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "00:09",
+   "end": "00:21",
+   "name": "Non è il Dio unico d'Israele",
+   "category": "hook",
+   "source_title": "Il Dio della Bibbia non era il Padre di Gesù",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Yahweh non è il Dio unico d'Israele: le rivendicazioni sono prive di fondamento.",
+   "topics": [
+    "Non è il Dio unico d'Israele",
+    "Yahweh",
+    "Dio",
+    "unico",
+    "Israele",
+    "Bibbia"
+   ],
+   "tags": [
+    "Yahweh",
+    "Dio",
+    "unico",
+    "Israele",
+    "Bibbia"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Gesù",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "03:18",
+   "end": "03:24",
+   "name": "I coloni di oggi",
+   "category": "hook",
+   "source_title": "Il Dio della Bibbia non era il Padre di Gesù",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Anche i coloni che arrivano oggi da quelle rivendicazioni partono.",
+   "topics": [
+    "I coloni di oggi",
+    "coloni",
+    "oggi",
+    "israeliti",
+    "rivendicazioni"
+   ],
+   "tags": [
+    "coloni",
+    "oggi",
+    "israeliti",
+    "rivendicazioni"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Gesù",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "00:09",
+   "end": "00:21",
+   "name": "Rivendicazioni senza fondamento",
+   "category": "micro",
+   "source_title": "Il Dio della Bibbia non era il Padre di Gesù",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Le rivendicazioni sulla Bibbia sono totalmente prive di fondamento.",
+   "topics": [
+    "Rivendicazioni senza fondamento",
+    "rivendicazioni",
+    "prive",
+    "fondamento",
+    "Bibbia",
+    "Yahweh"
+   ],
+   "tags": [
+    "rivendicazioni",
+    "prive",
+    "fondamento",
+    "Bibbia",
+    "Yahweh"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Gesù",
+    "Bibbia"
+   ]
+  },
+  {
+   "start": "01:05",
+   "end": "01:18",
+   "name": "Yahweh non è unico",
+   "category": "micro",
+   "source_title": "Il Dio della Bibbia non era il Padre di Gesù",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Yahweh non è il Dio unico d'Israele.",
+   "topics": [
+    "Yahweh non è unico",
+    "Yahweh",
+    "unico",
+    "Israele",
+    "Dio"
+   ],
+   "tags": [
+    "Yahweh",
+    "unico",
+    "Israele",
+    "Dio"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Yahweh",
+    "Gesù",
+    "Bibbia"
+   ]
+  }
+ ]
+}

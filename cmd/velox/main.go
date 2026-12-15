@@ -95,6 +95,10 @@ func run(args []string) int {
 		return cmdPayload(rest)
 	case "batch":
 		return cmdBatch(rest)
+	case "diagnose-asset":
+		return cmdDiagnoseAsset(rest)
+	case "episodes":
+		return cmdEpisodes(rest)
 	default:
 		_, _ = os.Stderr.WriteString("velox: unknown command " + cmd + "\n\n")
 		usage(os.Stderr)

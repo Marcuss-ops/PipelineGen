@@ -1,0 +1,250 @@
+{
+ "url": "https://www.youtube.com/watch?v=0A1AhWl2FqI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-0A1AhWl2FqI",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:21",
+   "name": "Indagato per informazioni reticenti",
+   "category": "interview",
+   "source_title": "Garlasco: Garofano si sfoga e difende Marino - Lo stato delle cose 07/12/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano: indagato per dichiarazioni del 25 settembre; chiede cose di 20 anni fa, ho detto non ricordo.",
+   "topics": [
+    "Indagato per informazioni reticenti",
+    "indagato",
+    "informazioni",
+    "reticenti",
+    "settembre",
+    "Garofano",
+    "ricordo"
+   ],
+   "tags": [
+    "indagato",
+    "informazioni",
+    "reticenti",
+    "settembre",
+    "Garofano",
+    "ricordo"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:24",
+   "name": "Marino ha sempre lavorato con onestà totale",
+   "category": "interview",
+   "source_title": "Garlasco: Garofano si sfoga e difende Marino - Lo stato delle cose 07/12/2026",
+   "source_channel": "Rai",
+   "summary": "Garofano difende Marino: lo conosco da 20 anni, ha sempre lavorato con onestà totale.",
+   "topics": [
+    "Marino ha sempre lavorato con onestà totale",
+    "Marino",
+    "onestà",
+    "totale",
+    "anni",
+    "Garofano",
+    "conosco",
+    "consulente"
+   ],
+   "tags": [
+    "Marino",
+    "onestà",
+    "totale",
+    "anni",
+    "Garofano",
+    "conosco",
+    "consulente"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:25",
+   "name": "Risultati negativi comunicati, non nascosto l'unico",
+   "category": "interview",
+   "source_title": "Garlasco: Garofano si sfoga e difende Marino - Lo stato delle cose 07/12/2026",
+   "source_channel": "Rai",
+   "summary": "I risultati negativi sui pedali ce n'erano tanti e li abbiamo comunicati, non nascosto l'unico.",
+   "topics": [
+    "Risultati negativi comunicati, non nascosto l'unico",
+    "risultati",
+    "negativi",
+    "pedali",
+    "comunicati",
+    "nascosto",
+    "unico",
+    "Garofano"
+   ],
+   "tags": [
+    "risultati",
+    "negativi",
+    "pedali",
+    "comunicati",
+    "nascosto",
+    "unico",
+    "Garofano"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:24",
+   "name": "Ha sempre lavorato con onestà totale",
+   "category": "hook",
+   "source_title": "Garlasco: Garofano si sfoga e difende Marino - Lo stato delle cose 07/12/2026",
+   "source_channel": "Rai",
+   "summary": "Marino ha sempre lavorato con onestà totale, dice Garofano.",
+   "topics": [
+    "Ha sempre lavorato con onestà totale",
+    "onestà",
+    "totale",
+    "Marino",
+    "anni",
+    "Garofano",
+    "difende"
+   ],
+   "tags": [
+    "onestà",
+    "totale",
+    "Marino",
+    "anni",
+    "Garofano",
+    "difende"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:21",
+   "name": "Non mi ricordo, sono cose di 20 anni fa",
+   "category": "hook",
+   "source_title": "Garlasco: Garofano si sfoga e difende Marino - Lo stato delle cose 07/12/2026",
+   "source_channel": "Rai",
+   "summary": "Mi hanno chiesto di ricordare cose di 20 anni fa: ho detto che non mi ricordo.",
+   "topics": [
+    "Non mi ricordo, sono cose di 20 anni fa",
+    "ricordo",
+    "anni",
+    "settembre",
+    "Garofano",
+    "indagini"
+   ],
+   "tags": [
+    "ricordo",
+    "anni",
+    "settembre",
+    "Garofano",
+    "indagini"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:18",
+   "name": "Sembra di sì, sono indagato",
+   "category": "micro",
+   "source_title": "Garlasco: Garofano si sfoga e difende Marino - Lo stato delle cose 07/12/2026",
+   "source_channel": "Rai",
+   "summary": "Sembra di sì, perché è quello che ho capito dal decreto di perquisizione.",
+   "topics": [
+    "Sembra di sì, sono indagato",
+    "indagato",
+    "sembra",
+    "decreto",
+    "perquisizione",
+    "Garofano"
+   ],
+   "tags": [
+    "indagato",
+    "sembra",
+    "decreto",
+    "perquisizione",
+    "Garofano"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:22",
+   "name": "Non abbiamo nascosto l'unico negativo",
+   "category": "micro",
+   "source_title": "Garlasco: Garofano si sfoga e difende Marino - Lo stato delle cose 07/12/2026",
+   "source_channel": "Rai",
+   "summary": "Non è che abbiamo nascosto l'unico negativo: ce n'erano tanti e li abbiamo comunicati.",
+   "topics": [
+    "Non abbiamo nascosto l'unico negativo",
+    "nascosto",
+    "unico",
+    "negativo",
+    "pedali",
+    "tanti",
+    "comunicati"
+   ],
+   "tags": [
+    "nascosto",
+    "unico",
+    "negativo",
+    "pedali",
+    "tanti",
+    "comunicati"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino"
+   ]
+  }
+ ]
+}

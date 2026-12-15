@@ -1,0 +1,213 @@
+{
+ "url": "https://www.youtube.com/watch?v=QEOCLO-FZR4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-QEOCLO-FZR4",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:20",
+   "name": "Marino spiega la doppia analisi",
+   "category": "interview",
+   "source_title": "Pedali della bici di Stasi, Marino spiega la doppia analisi del DNA - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Marino spiega la doppia analisi del DNA sui pedali della bici di Stasi.",
+   "topics": [
+    "Marino spiega la doppia analisi",
+    "Marino",
+    "spiega",
+    "doppia",
+    "analisi",
+    "DNA",
+    "pedali",
+    "Stasi",
+    "bici"
+   ],
+   "tags": [
+    "Marino",
+    "spiega",
+    "doppia",
+    "analisi",
+    "DNA",
+    "pedali",
+    "Stasi",
+    "bici"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "00:49",
+   "end": "01:05",
+   "name": "Analisi del 19 e del 20 settembre",
+   "category": "interview",
+   "source_title": "Pedali della bici di Stasi, Marino spiega la doppia analisi del DNA - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Si confrontano le analisi del 19 e del 20 settembre sui pedali.",
+   "topics": [
+    "Analisi del 19 e del 20 settembre",
+    "analisi",
+    "settembre",
+    "pedali",
+    "DNA",
+    "Marino",
+    "Portera"
+   ],
+   "tags": [
+    "analisi",
+    "settembre",
+    "pedali",
+    "DNA",
+    "Marino",
+    "Portera"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:20",
+   "name": "La doppia analisi sui pedali",
+   "category": "hook",
+   "source_title": "Pedali della bici di Stasi, Marino spiega la doppia analisi del DNA - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Marino spiega la doppia analisi sui pedali della bici.",
+   "topics": [
+    "La doppia analisi sui pedali",
+    "doppia",
+    "analisi",
+    "pedali",
+    "Marino",
+    "DNA"
+   ],
+   "tags": [
+    "doppia",
+    "analisi",
+    "pedali",
+    "Marino",
+    "DNA"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "00:49",
+   "end": "01:05",
+   "name": "19 e 20 settembre a confronto",
+   "category": "hook",
+   "source_title": "Pedali della bici di Stasi, Marino spiega la doppia analisi del DNA - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Le analisi del 19 e del 20 settembre sui pedali a confronto.",
+   "topics": [
+    "19 e 20 settembre a confronto",
+    "settembre",
+    "analisi",
+    "pedali",
+    "confronto"
+   ],
+   "tags": [
+    "settembre",
+    "analisi",
+    "pedali",
+    "confronto"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:18",
+   "name": "Marino spiega la doppia analisi",
+   "category": "micro",
+   "source_title": "Pedali della bici di Stasi, Marino spiega la doppia analisi del DNA - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Marino racconta la doppia analisi del DNA sui pedali.",
+   "topics": [
+    "Marino spiega la doppia analisi",
+    "Marino",
+    "doppia",
+    "analisi",
+    "DNA",
+    "pedali"
+   ],
+   "tags": [
+    "Marino",
+    "doppia",
+    "analisi",
+    "DNA",
+    "pedali"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi"
+   ]
+  },
+  {
+   "start": "00:49",
+   "end": "01:02",
+   "name": "Settembre 2007, i pedali",
+   "category": "micro",
+   "source_title": "Pedali della bici di Stasi, Marino spiega la doppia analisi del DNA - Storie italiane 01/10/2026",
+   "source_channel": "Rai",
+   "summary": "Le analisi di settembre 2007 riguardano i pedali della bici.",
+   "topics": [
+    "Settembre 2007, i pedali",
+    "settembre",
+    "2007",
+    "pedali",
+    "bici",
+    "Stasi",
+    "DNA"
+   ],
+   "tags": [
+    "settembre",
+    "2007",
+    "pedali",
+    "bici",
+    "Stasi",
+    "DNA"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi"
+   ]
+  }
+ ]
+}

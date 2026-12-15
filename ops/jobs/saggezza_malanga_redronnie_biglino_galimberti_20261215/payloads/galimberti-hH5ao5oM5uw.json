@@ -1,0 +1,197 @@
+{
+ "url": "https://www.youtube.com/watch?v=hH5ao5oM5uw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+  "subfolder_name": "20261215-clips-hH5ao5oM5uw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:43",
+   "name": "Galimberti al Libro Possibile",
+   "category": "interview",
+   "source_title": "Umberto Galimberti al Libro Possibile 2026",
+   "source_channel": "Il Libro Possibile ",
+   "summary": "Galimberti ospite al Libro Possibile 2026 sui giovani e il futuro.",
+   "topics": [
+    "Galimberti al Libro Possibile",
+    "Libro",
+    "Possibile",
+    "2026",
+    "Galimberti",
+    "giovani",
+    "futuro"
+   ],
+   "tags": [
+    "Libro",
+    "Possibile",
+    "2026",
+    "Galimberti",
+    "giovani",
+    "futuro"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:59",
+   "name": "Abbiamo tolto il futuro ai giovani",
+   "category": "interview",
+   "source_title": "Umberto Galimberti al Libro Possibile 2026",
+   "source_channel": "Il Libro Possibile ",
+   "summary": "Abbiamo tolto il futuro ai giovani: tre generazioni contro natura.",
+   "topics": [
+    "Abbiamo tolto il futuro ai giovani",
+    "tolto",
+    "futuro",
+    "giovani",
+    "Galimberti",
+    "generazioni",
+    "vecchi"
+   ],
+   "tags": [
+    "tolto",
+    "futuro",
+    "giovani",
+    "Galimberti",
+    "generazioni",
+    "vecchi"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:20",
+   "name": "Al Libro Possibile 2026",
+   "category": "hook",
+   "source_title": "Umberto Galimberti al Libro Possibile 2026",
+   "source_channel": "Il Libro Possibile ",
+   "summary": "Galimberti al Libro Possibile 2026.",
+   "topics": [
+    "Al Libro Possibile 2026",
+    "Libro",
+    "Possibile",
+    "Galimberti",
+    "2026"
+   ],
+   "tags": [
+    "Libro",
+    "Possibile",
+    "Galimberti",
+    "2026"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:34",
+   "name": "Il futuro tolto ai giovani",
+   "category": "hook",
+   "source_title": "Umberto Galimberti al Libro Possibile 2026",
+   "source_channel": "Il Libro Possibile ",
+   "summary": "Abbiamo tolto il futuro ai giovani, dice Galimberti.",
+   "topics": [
+    "Il futuro tolto ai giovani",
+    "futuro",
+    "tolto",
+    "giovani",
+    "generazioni"
+   ],
+   "tags": [
+    "futuro",
+    "tolto",
+    "giovani",
+    "generazioni"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:17",
+   "name": "Libro Possibile 2026",
+   "category": "micro",
+   "source_title": "Umberto Galimberti al Libro Possibile 2026",
+   "source_channel": "Il Libro Possibile ",
+   "summary": "Galimberti al Libro Possibile 2026.",
+   "topics": [
+    "Libro Possibile 2026",
+    "Libro",
+    "Possibile",
+    "2026",
+    "Galimberti"
+   ],
+   "tags": [
+    "Libro",
+    "Possibile",
+    "2026",
+    "Galimberti"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:32",
+   "name": "Contro natura",
+   "category": "micro",
+   "source_title": "Umberto Galimberti al Libro Possibile 2026",
+   "source_channel": "Il Libro Possibile ",
+   "summary": "Tre generazioni di ragazzi contro natura.",
+   "topics": [
+    "Contro natura",
+    "tre",
+    "generazioni",
+    "contro",
+    "natura",
+    "giovani"
+   ],
+   "tags": [
+    "tre",
+    "generazioni",
+    "contro",
+    "natura",
+    "giovani"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  }
+ ]
+}

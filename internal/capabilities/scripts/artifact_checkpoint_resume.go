@@ -52,6 +52,19 @@ func (r *Runner) prepareLocalizedRenderInput(ctx context.Context, in LocalizedRe
 		in.SkipDrivePublication = true
 	}
 
+	// Targeted render invalidation asks for a fresh render: neither the
+	// staged envelope result nor a durable checkpoint may be reused. The
+	// localization reuse cache is bypassed through the same input flag.
+	if in.InvalidateCache {
+		in.ResumeFrom = nil
+		if r != nil && r.log != nil {
+			r.log.Info("localized render invalidation: bypassing staged result and checkpoint reuse",
+				zap.String("run_id", in.RunID), zap.String("scene_id", in.SceneID),
+				zap.String("clip_id", in.ClipID), zap.String("language", string(in.Language)))
+		}
+		return in, nil
+	}
+
 	// A staged envelope result is the legacy recovery path and stays
 	// authoritative. It still receives the fingerprint so the writer records
 	// a v2 row after the upload.

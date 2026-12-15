@@ -1,0 +1,335 @@
+{
+ "url": "https://www.youtube.com/watch?v=6my0xf0wyyw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-6my0xf0wyyw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "03:01",
+   "end": "03:39",
+   "name": "La Bibbia non parla del Dio trascendente",
+   "category": "interview",
+   "source_title": "INTERVISTA INTEGRALE A MAURO BIGLINO 120 MIN DA NON PERDERE!!!!",
+   "source_channel": "Il Nuovo Rinascimento Italiano",
+   "summary": "Una certezza di Biglino: la Bibbia non parla del Dio trascendente e spirituale dei teologi.",
+   "topics": [
+    "La Bibbia non parla del Dio trascendente",
+    "Bibbia",
+    "parla",
+    "Dio",
+    "trascendente",
+    "spirituale",
+    "dubbio",
+    "certezze",
+    "traduzione"
+   ],
+   "tags": [
+    "Bibbia",
+    "parla",
+    "Dio",
+    "trascendente",
+    "spirituale",
+    "dubbio",
+    "certezze",
+    "traduzione"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Noè",
+    "Anunnaki"
+   ]
+  },
+  {
+   "start": "18:21",
+   "end": "18:59",
+   "name": "Sumeri, Anunna lamentano assegnazione terra",
+   "category": "interview",
+   "source_title": "INTERVISTA INTEGRALE A MAURO BIGLINO 120 MIN DA NON PERDERE!!!!",
+   "source_channel": "Il Nuovo Rinascimento Italiano",
+   "summary": "Nelle tavolette sumero-accadiche gli Anunna si lamentano per l'assegnazione ritenuta insignificante.",
+   "topics": [
+    "Sumeri, Anunna lamentano assegnazione terra",
+    "Sumeri",
+    "Anunna",
+    "Elohim",
+    "assegnazione",
+    "terra",
+    "lamentati",
+    "tavolette"
+   ],
+   "tags": [
+    "Sumeri",
+    "Anunna",
+    "Elohim",
+    "assegnazione",
+    "terra",
+    "lamentati",
+    "tavolette"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Noè",
+    "Anunnaki"
+   ]
+  },
+  {
+   "start": "30:00",
+   "end": "30:37",
+   "name": "Genesi, Elohim fecero l'uomo con zelem",
+   "category": "interview",
+   "source_title": "INTERVISTA INTEGRALE A MAURO BIGLINO 120 MIN DA NON PERDERE!!!!",
+   "source_channel": "Il Nuovo Rinascimento Italiano",
+   "summary": "In Genesi gli Elohim fecero l'uomo con qualcosa che contiene la loro immagine, lo zelem.",
+   "topics": [
+    "Genesi, Elohim fecero l'uomo con zelem",
+    "Genesi",
+    "Elohim",
+    "zelem",
+    "immagine",
+    "tagliato",
+    "fuori",
+    "Bibbia",
+    "Salmo"
+   ],
+   "tags": [
+    "Genesi",
+    "Elohim",
+    "zelem",
+    "immagine",
+    "tagliato",
+    "fuori",
+    "Bibbia",
+    "Salmo"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Noè",
+    "Anunnaki"
+   ]
+  },
+  {
+   "start": "50:00",
+   "end": "50:39",
+   "name": "Enoch camminava con gli Elohim",
+   "category": "interview",
+   "source_title": "INTERVISTA INTEGRALE A MAURO BIGLINO 120 MIN DA NON PERDERE!!!!",
+   "source_channel": "Il Nuovo Rinascimento Italiano",
+   "summary": "Di Enoch la Bibbia dice che camminava avanti e indietro con gli Elohim.",
+   "topics": [
+    "Enoch camminava con gli Elohim",
+    "Enoch",
+    "patriarca",
+    "antidiluviano",
+    "camminava",
+    "Elohim",
+    "Bibbia"
+   ],
+   "tags": [
+    "Enoch",
+    "patriarca",
+    "antidiluviano",
+    "camminava",
+    "Elohim",
+    "Bibbia"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Noè",
+    "Anunnaki"
+   ]
+  },
+  {
+   "start": "60:00",
+   "end": "60:39",
+   "name": "Odore rilassante per gli Elohim dopo sacrifici",
+   "category": "interview",
+   "source_title": "INTERVISTA INTEGRALE A MAURO BIGLINO 120 MIN DA NON PERDERE!!!!",
+   "source_channel": "Il Nuovo Rinascimento Italiano",
+   "summary": "La Bibbia collega fumo dei sacrifici e calma di Yahweh: odore rilassante per gli Elohim, in ebraico.",
+   "topics": [
+    "Odore rilassante per gli Elohim dopo sacrifici",
+    "sacrifici",
+    "odore",
+    "rilassante",
+    "Elohim",
+    "Noè",
+    "fumo",
+    "Yahweh",
+    "calmò"
+   ],
+   "tags": [
+    "sacrifici",
+    "odore",
+    "rilassante",
+    "Elohim",
+    "Noè",
+    "fumo",
+    "Yahweh",
+    "calmò"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Noè",
+    "Anunnaki"
+   ]
+  },
+  {
+   "start": "03:01",
+   "end": "03:14",
+   "name": "La Bibbia non parla di Dio trascendente",
+   "category": "hook",
+   "source_title": "INTERVISTA INTEGRALE A MAURO BIGLINO 120 MIN DA NON PERDERE!!!!",
+   "source_channel": "Il Nuovo Rinascimento Italiano",
+   "summary": "La Bibbia non parla del Dio trascendente: parla di una storia concreta.",
+   "topics": [
+    "La Bibbia non parla di Dio trascendente",
+    "Bibbia",
+    "parla",
+    "Dio",
+    "trascendente",
+    "spirituale"
+   ],
+   "tags": [
+    "Bibbia",
+    "parla",
+    "Dio",
+    "trascendente",
+    "spirituale"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Noè",
+    "Anunnaki"
+   ]
+  },
+  {
+   "start": "50:00",
+   "end": "50:16",
+   "name": "Enoch camminava con gli Elohim",
+   "category": "hook",
+   "source_title": "INTERVISTA INTEGRALE A MAURO BIGLINO 120 MIN DA NON PERDERE!!!!",
+   "source_channel": "Il Nuovo Rinascimento Italiano",
+   "summary": "Enoch, patriarca antidiluviano, camminava con gli Elohim.",
+   "topics": [
+    "Enoch camminava con gli Elohim",
+    "Enoch",
+    "camminava",
+    "Elohim",
+    "avanti",
+    "indietro"
+   ],
+   "tags": [
+    "Enoch",
+    "camminava",
+    "Elohim",
+    "avanti",
+    "indietro"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Noè",
+    "Anunnaki"
+   ]
+  },
+  {
+   "start": "60:00",
+   "end": "60:12",
+   "name": "Annusò il fumo e si calmò",
+   "category": "micro",
+   "source_title": "INTERVISTA INTEGRALE A MAURO BIGLINO 120 MIN DA NON PERDERE!!!!",
+   "source_channel": "Il Nuovo Rinascimento Italiano",
+   "summary": "Yahweh annusò il fumo, subito si calmò e disse mai più farò una cosa simile.",
+   "topics": [
+    "Annusò il fumo e si calmò",
+    "annusò",
+    "fumo",
+    "calmò",
+    "Yahweh",
+    "Noè",
+    "sacrificio"
+   ],
+   "tags": [
+    "annusò",
+    "fumo",
+    "calmò",
+    "Yahweh",
+    "Noè",
+    "sacrificio"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Noè",
+    "Anunnaki"
+   ]
+  },
+  {
+   "start": "30:00",
+   "end": "30:14",
+   "name": "Fatti con lo zelem degli Elohim",
+   "category": "micro",
+   "source_title": "INTERVISTA INTEGRALE A MAURO BIGLINO 120 MIN DA NON PERDERE!!!!",
+   "source_channel": "Il Nuovo Rinascimento Italiano",
+   "summary": "Siamo stati fatti con quel qualcosa che contiene l'immagine degli Elohim.",
+   "topics": [
+    "Fatti con lo zelem degli Elohim",
+    "zelem",
+    "immagine",
+    "Elohim",
+    "fatti",
+    "uomo",
+    "Genesi"
+   ],
+   "tags": [
+    "zelem",
+    "immagine",
+    "Elohim",
+    "fatti",
+    "uomo",
+    "Genesi"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Enoch",
+    "Noè",
+    "Anunnaki"
+   ]
+  }
+ ]
+}

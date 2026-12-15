@@ -194,3 +194,37 @@ func TestCompileASSContent_DecodesHTMLEntities(t *testing.T) {
 		t.Fatalf("expected decoded speaker markers, got:\n%s", content)
 	}
 }
+
+// TestCompileASSContent_NeverExceedsTwoLines pins the hard on-screen budget on
+// the writer itself: a lane that skips short-form normalization must still get
+// at most two Dialogue lines, without losing any word.
+func TestCompileASSContent_NeverExceedsTwoLines(t *testing.T) {
+	long := "questo è un testo molto lungo che normalmente si aprirebbe in quattro o cinque righe una sotto l'altra e non si leggerebbe più niente"
+	cues := []detail.TimedCue{{StartMs: 0, EndMs: 7000, Text: long}}
+	content, err := CompileASSContent(cues, "shorts-v1")
+	if err != nil {
+		t.Fatalf("CompileASSContent: %v", err)
+	}
+	lines := 0
+	for _, line := range strings.Split(content, "\n") {
+		if !strings.HasPrefix(line, "Dialogue:") {
+			continue
+		}
+		lines = strings.Count(line, `\N`) + 1
+	}
+	if lines > MaxShortFormLines {
+		t.Fatalf("Dialogue wraps to %d lines, want <= %d:\n%s", lines, MaxShortFormLines, content)
+	}
+	for _, word := range strings.Fields(long) {
+		if !strings.Contains(content, word) {
+			t.Fatalf("bounded wrap dropped word %q:\n%s", word, content)
+		}
+	}
+}
+
+func TestShortFormPolicy_MaxLinesIsCapped(t *testing.T) {
+	p := ShortFormPolicy{MaxLines: 5}.withDefaults()
+	if p.MaxLines != MaxShortFormLines {
+		t.Fatalf("MaxLines = %d, want hard cap %d", p.MaxLines, MaxShortFormLines)
+	}
+}

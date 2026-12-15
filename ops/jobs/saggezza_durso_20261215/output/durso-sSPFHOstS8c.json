@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=sSPFHOstS8c",
+ "title": "Simona Ventura contro Barbara D'Urso: \"Irriconoscente. Non saluta nemmeno\" - La volta buona 25/11/26",
+ "channel": "Rai",
+ "subject": "Barbara D'Urso",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:31",
+   "topic": "Gelosetta e non saluti nessuno",
+   "vector_description": "Simona Ventura Barbara D'Urso gelosetta terreno social non saluti nessuno affari tuoi Ballando lite",
+   "summary": "Ventura accusa: sei gelosetta, sei scesa sui social, in trasmissione non saluti nessuno."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:35",
+   "end": "01:10",
+   "topic": "Ti abbiamo invitato a casa, te lo sei dimenticata",
+   "vector_description": "Simona Ventura Barbara D'Urso casa nostra invitato mangiamo insieme consigliato Ballando concorrente dimenticata irriconoscente",
+   "summary": "Ventura ricorda che Barbara venne a casa loro, la invitarono e le consigliarono Ballando come concorrente."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:37",
+   "end": "02:10",
+   "topic": "Nemica amatissima grande professionista",
+   "vector_description": "nemica amatissima Barbara D'Urso grande professionista televisione TV Talk Puzzagate domande lecite provocazioni",
+   "summary": "Ventura: anche prima del Puzzagate diceva che Barbara è una grande professionista, una nemica amatissima."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:31",
+   "end": "00:35",
+   "topic": "Qualcuno si è ossessionato da me",
+   "vector_description": "qualcuno ossessionato da me Barbara D'Urso Ballando replica Ventura",
+   "summary": "Barbara D'Urso: credo che qui qualcuno sia ossessionato da me."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:22",
+   "end": "01:32",
+   "topic": "Io non rispondo più a questo",
+   "vector_description": "io non rispondo più questo tipo cose Barbara D'Urso acreddine teatro Ventura",
+   "summary": "Alla domanda sull'acredine per il no al teatro, Barbara risponde che non risponde più a questo tipo di cose."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:28",
+   "end": "02:39",
+   "topic": "Le shitstorm mi rendono più forte",
+   "vector_description": "shitstorm fanno né caldo né freddo divertono rendono più forte Barbara D'Urso Ventura senza rancore",
+   "summary": "Barbara D'Urso: le shitstorm non fanno né caldo né freddo, anzi divertono e rendono più forte."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:03",
+   "end": "01:16",
+   "topic": "Fortunate altamente pagate alla Rai",
+   "vector_description": "non salviamo vite non operiamo cuore aperto fortunate lavorare maggiore show sabato sera Rai Uno altamente pagate Milly Carlucci",
+   "summary": "Simona Ventura: non salviamo vite, siamo fortunate a lavorare nel maggiore show del sabato sera."
+  }
+ ]
+}

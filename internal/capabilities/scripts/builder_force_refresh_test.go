@@ -58,3 +58,78 @@ func TestBuildGenerateRequest_ForceRefreshReachesAllGenerationCaches(t *testing.
 		}
 	}
 }
+
+func TestBuildGenerateRequest_InvalidationScopeStaysTargeted(t *testing.T) {
+	env := &scriptpkg.GenerationEnvelopeV2{
+		Version:           3,
+		InvalidationScope: []string{"tts"},
+		Items: []scriptpkg.GenerationItemV2{{
+			ID:       "vidrush-tts-only",
+			Title:    "TTS scope",
+			Language: "it",
+			Source: scriptpkg.SourceSpec{
+				Type:  scriptpkg.SourceText,
+				Topic: "scope test",
+			},
+			ScriptParams: scriptpkg.ScriptSpec{
+				Segments: []scriptpkg.ScriptSegment{
+					{ID: "one", Topic: "one", SourceText: "Testo di prova per la scena uno.", TargetWords: 7},
+				},
+			},
+			MediaPlan: mediadomain.MediaPlanSpec{},
+		}},
+	}
+	got, err := BuildGenerateRequest(env, "vidrush-tts-only-key")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.ForceRefresh {
+		t.Fatal("invalidation_scope must not set ForceRefresh")
+	}
+	if !got.Invalidates("tts") {
+		t.Fatalf("GenerateRequest loses invalidation_scope: %v", got.InvalidationScope)
+	}
+	if got.Invalidates("render") || got.Invalidates("audio_master") {
+		t.Fatalf("tts scope leaked to other artifacts: %v", got.InvalidationScope)
+	}
+	if got.Source.ForceRefresh || got.ScriptParams.ForceRefresh || got.MediaPlan.ForceRefreshExtraction || got.MediaPlan.ForceRefreshAssets {
+		t.Fatalf("targeted scope bypassed non-TTS caches: %+v", got)
+	}
+}
+
+func TestBuildGenerateRequest_InvalidationScopeAssetsRefreshesOnlyAssets(t *testing.T) {
+	env := &scriptpkg.GenerationEnvelopeV2{
+		Version:           3,
+		InvalidationScope: []string{scriptpkg.InvalidationScopeAssets},
+		Items: []scriptpkg.GenerationItemV2{{
+			ID:       "vidrush-assets-only",
+			Title:    "Assets scope",
+			Language: "it",
+			Source: scriptpkg.SourceSpec{
+				Type:  scriptpkg.SourceText,
+				Topic: "scope test",
+			},
+			ScriptParams: scriptpkg.ScriptSpec{
+				Segments: []scriptpkg.ScriptSegment{
+					{ID: "one", Topic: "one", SourceText: "Testo di prova per la scena uno.", TargetWords: 7},
+				},
+			},
+			MediaPlan: mediadomain.MediaPlanSpec{},
+		}},
+	}
+	got, err := BuildGenerateRequest(env, "vidrush-assets-only-key")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.ForceRefresh || got.Source.ForceRefresh || got.ScriptParams.ForceRefresh || got.MediaPlan.ForceRefreshExtraction {
+		t.Fatalf("assets scope must not trigger the global refresh: %+v", got)
+	}
+	if !got.MediaPlan.ForceRefreshAssets {
+		t.Fatal("assets invalidation scope must refresh only media bindings")
+	}
+	for _, scope := range []string{"tts", "render", "audio_master", "final_assembly"} {
+		if got.Invalidates(scope) {
+			t.Fatalf("assets scope leaked to %s: %v", scope, got.InvalidationScope)
+		}
+	}
+}

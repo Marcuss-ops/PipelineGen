@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=LkRZ-X_tXDQ",
+ "title": "Barbara D'Urso: \"Ho deciso di partecipare a Ballando per il mio pubblico\" - Domenica In 30/11/2025",
+ "channel": "Rai",
+ "subject": "Barbara D'Urso",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "06:13",
+   "end": "06:51",
+   "topic": "Contatto col pubblico da 50 anni",
+   "vector_description": "contatto pubblico 18 anni 68 anni 50 anni vivo diretto contatto casa mancava Ballando Barbara D'Urso",
+   "summary": "Barbara: vivo in diretto contatto col pubblico da 50 anni, da quando ne ho 18 ad adesso 68; mi mancava."
+  },
+  {
+   "clip_id": 2,
+   "start": "06:51",
+   "end": "07:18",
+   "topic": "Ballando è il posto giusto",
+   "vector_description": "impedito ricollegarmi loro due anni trasmissione bella importante messaggi positivi giovani danza posto giusto Barbara D'Urso",
+   "summary": "Per due anni non ha potuto ricollegarsi col pubblico: Ballando è il posto giusto, messaggi positivi a tutti."
+  },
+  {
+   "clip_id": 3,
+   "start": "07:20",
+   "end": "07:58",
+   "topic": "Con me la Lucarelli non funziona",
+   "vector_description": "non mi fa come la Lucarelli a me con me non funziona proprio mai momenti detto meglio non accettare felice percorso Barbara D'Urso",
+   "summary": "Barbara: non mi fare come la Lucarelli, con me non funziona; mai pensato di non accettare, felice del percorso."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "07:20",
+   "end": "07:32",
+   "topic": "Come la Lucarelli con me non funziona",
+   "vector_description": "come la Lucarelli a me con me non funziona proprio Barbara D'Urso Ballando risate",
+   "summary": "Non mi fa come la Lucarelli: con me non funziona proprio."
+  },
+  {
+   "hook_id": 2,
+   "start": "06:38",
+   "end": "06:51",
+   "topic": "Mi è stato impedito di ricollegarmi",
+   "vector_description": "mi è stato impedito ricollegarmi loro due anni Ballando posto giusto perché pubblico Barbara D'Urso",
+   "summary": "Mi è stato impedito di ricollegarmi con loro in questi due anni: Ballando è il posto giusto."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "05:37",
+   "end": "05:49",
+   "topic": "Vita piena, perché Ballando",
+   "vector_description": "vita piena nata Londra diventata nonna cosa ti ha convinto accettare Ballando Barbara D'Urso intervista",
+   "summary": "Domanda: hai avuto una bella vita piena, sei diventata nonna: cosa ti ha convinto ad accettare Ballando?"
+  },
+  {
+   "micro_id": 2,
+   "start": "07:45",
+   "end": "07:58",
+   "topic": "Mai detto era meglio non accettare",
+   "vector_description": "mai stati momenti detto no assolutamente felice essere là cose bislacche Barbara D'Urso Ballando",
+   "summary": "Mai detto che era meglio non accettare: sono felice di essere là, nonostante cose abbastanza bislacche."
+  }
+ ]
+}

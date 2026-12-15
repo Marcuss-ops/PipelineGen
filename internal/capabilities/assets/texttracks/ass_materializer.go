@@ -140,7 +140,7 @@ func CompileASSContentWithStyle(cues []detail.TimedCue, styleID string, style *s
 		// Keep every rendered subtitle line within the short-form readability
 		// contract. ASS uses \\N for an explicit line break; the fixed style
 		// alignment/margin below keeps all lines anchored consistently.
-		text = wrapASSText(text, assWrapChars)
+		text = wrapASSTextBounded(text, assWrapChars, MaxShortFormLines)
 		fmt.Fprintf(&sb, "Dialogue: 0,%s,%s,%s,,0,0,0,,%s\n", startStr, endStr, styleID, text)
 		lastEndMs = endMs
 	}
@@ -261,6 +261,35 @@ func assColor(hex string) (string, bool) {
 		return "", false
 	}
 	return fmt.Sprintf("&H00%02X%02X%02X", b, g, r), true
+}
+
+// wrapASSTextBounded is the final on-screen guard for burned captions. The
+// short-form normalizer splits long cues before they reach the writer, but the
+// writer also serves lanes that never normalize (parsed VTT/SRT tracks, registry
+// hits, direct TimedCue callers). Rewrapping at a wider width keeps ALL words
+// while guaranteeing at most maxLines lines instead of letting a four-line wall
+// reach Chronon, whose subtitle box is sized for MaxShortFormLines.
+func wrapASSTextBounded(text string, maxRunes, maxLines int) string {
+	if maxLines <= 0 {
+		maxLines = MaxShortFormLines
+	}
+	if maxRunes <= 0 {
+		return text
+	}
+	width := maxRunes
+	limit := utf8.RuneCountInString(text)
+	for {
+		wrapped := wrapASSText(text, width)
+		if strings.Count(wrapped, `\N`)+1 <= maxLines {
+			return wrapped
+		}
+		// Widen one rune at a time. At width == limit wrapASSText returns the
+		// text unchanged (one line), so the loop always terminates.
+		if width >= limit {
+			return wrapped
+		}
+		width++
+	}
 }
 
 func wrapASSText(text string, maxRunes int) string {

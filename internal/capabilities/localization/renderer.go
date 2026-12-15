@@ -197,7 +197,9 @@ func (r *LocalizedClipRenderer) Render(ctx context.Context, plan LocalizedClipPl
 	// with a different subtitle artifact. Only the GPU half
 	// (compile/submit/settle/probe) is skipped, and only against bytes that hash
 	// to the certified digest.
-	if reused, ok := r.reusedArtifact(ctx, plan, ass); ok {
+	if plan.BypassRenderReuse {
+		recordReuseMiss("bypassed_by_invalidation_scope")
+	} else if reused, ok := r.reusedArtifact(ctx, plan, ass); ok {
 		return reused, nil
 	}
 

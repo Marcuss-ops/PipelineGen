@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ZPYtGMIxJOI",
+ "title": "Ep.7 S3 | Gli dei della Bibbia con MAURO BIGLINO | PORETCAST",
+ "channel": "PoretCast di Giacomo Poretti",
+ "subject": "Mauro Biglino",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "03:19",
+   "end": "03:58",
+   "topic": "Bibbia libro meno letto e più stampato",
+   "vector_description": "Bibbia libro meno letto più stampato venduto leggere affascinante",
+   "summary": "La Bibbia sarebbe il libro meno letto pur essendo il più stampato: Biglino invita a leggerla come racconto affascinante."
+  },
+  {
+   "clip_id": 2,
+   "start": "18:18",
+   "end": "18:58",
+   "topic": "Religione costruita sull'Antico Testamento",
+   "vector_description": "religione Antico Testamento fondamento storico Paolo Gesù",
+   "summary": "Una religione è stata costruita partendo dall'Antico Testamento per darle un fondamento storico."
+  },
+  {
+   "clip_id": 3,
+   "start": "36:41",
+   "end": "37:19",
+   "topic": "Libertà dai condizionamenti",
+   "vector_description": "libertà condizionamenti cultura Gesù curiosità",
+   "summary": "La curiosità libera dai condizionamenti della cultura: essere liberi è il concetto centrale discusso."
+  },
+  {
+   "clip_id": 4,
+   "start": "30:00",
+   "end": "30:34",
+   "topic": "L'uomo vuole sentirsi dire che non muore",
+   "vector_description": "religioni uomo non muore fisicamente sentimento morte",
+   "summary": "Le religioni hanno capito che l'uomo vuole sentirsi dire che non muore, anche se fisicamente muore."
+  },
+  {
+   "clip_id": 5,
+   "start": "10:01",
+   "end": "10:40",
+   "topic": "Frequentare social a una certa età",
+   "vector_description": "social età frequentare ambienti intelligente conversazione",
+   "summary": "Per ironia, a una certa età frequentano i social con più prudenza e intelligenza."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:19",
+   "end": "03:33",
+   "topic": "Il libro più stampato e meno letto",
+   "vector_description": "Bibbia meno letto più stampato mondo",
+   "summary": "La Bibbia è il libro meno letto al mondo pur essendo il più stampato e venduto."
+  },
+  {
+   "hook_id": 2,
+   "start": "30:00",
+   "end": "30:14",
+   "topic": "Vuole sentirsi dire che non muore",
+   "vector_description": "uomo non muore religioni sentimento",
+   "summary": "L'uomo vuol sentirsi dire che non muore: questo sentimento guida le religioni."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "18:18",
+   "end": "18:33",
+   "topic": "Fondamento storico cercato nell'Antico Testamento",
+   "vector_description": "antico testamento fondamento storico religione nuova",
+   "summary": "La nuova religione cerca fondamento storico legandosi all'Antico Testamento."
+  },
+  {
+   "micro_id": 2,
+   "start": "36:41",
+   "end": "36:55",
+   "topic": "Liberi dai condizionamenti",
+   "vector_description": "libertà condizionamenti cultura curiosità",
+   "summary": "Essere liberi dai condizionamenti del mondo e della cultura, questo è il punto."
+  }
+ ]
+}

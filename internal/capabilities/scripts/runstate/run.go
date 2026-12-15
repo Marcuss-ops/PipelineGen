@@ -22,6 +22,18 @@ type GenerationRun struct {
 	// Request is the original generation request.
 	Request contract.GenerateRequest `json:"request"`
 
+	// EpisodeID and EpisodeRevision are the explicit editorial identity and
+	// revision of this run. They survive retries and are exposed by the run
+	// ledger so a technical retry is distinguishable from a new revision.
+	EpisodeID       string `json:"episode_id,omitempty"`
+	EpisodeRevision string `json:"episode_revision,omitempty"`
+	// AttemptKind is technical_retry or editorial_revision.
+	AttemptKind string `json:"attempt_kind,omitempty"`
+	// AttemptNumber is the 1-based technical attempt coordinate.
+	AttemptNumber int `json:"attempt_number,omitempty"`
+	// IdempotencyKeySource records "explicit" or "episode".
+	IdempotencyKeySource string `json:"idempotency_key_source,omitempty"`
+
 	// Status is the high-level lifecycle status.
 	Status RunStatus `json:"status"`
 

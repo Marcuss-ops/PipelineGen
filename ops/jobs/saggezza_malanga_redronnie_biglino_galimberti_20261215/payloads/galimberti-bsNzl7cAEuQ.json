@@ -1,0 +1,252 @@
+{
+ "url": "https://www.youtube.com/watch?v=bsNzl7cAEuQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+  "subfolder_name": "20261215-clips-bsNzl7cAEuQ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:38",
+   "name": "Ricominciare dopo un dolore",
+   "category": "interview",
+   "source_title": "Come ricominciare quando la vita ribalta - Galimberti",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "Quando la vita ha una débâcle, un lutto, un dolore che paralizza: come si ricomincia?",
+   "topics": [
+    "Ricominciare dopo un dolore",
+    "ricominciare",
+    "vita",
+    "ribalta",
+    "lutto",
+    "dolore",
+    "paralizza",
+    "percorso"
+   ],
+   "tags": [
+    "ricominciare",
+    "vita",
+    "ribalta",
+    "lutto",
+    "dolore",
+    "paralizza",
+    "percorso"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "01:12",
+   "end": "01:51",
+   "name": "La salvezza è nell'azione",
+   "category": "interview",
+   "source_title": "Come ricominciare quando la vita ribalta - Galimberti",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "La sola salvezza è l'azione: il senso della vita è nelle cose che hai fatto; l'artigiano sa di essere artigiano facendo.",
+   "topics": [
+    "La salvezza è nell'azione",
+    "azione",
+    "agire",
+    "senso",
+    "vita",
+    "fare",
+    "artigiano",
+    "Mauskowski"
+   ],
+   "tags": [
+    "azione",
+    "agire",
+    "senso",
+    "vita",
+    "fare",
+    "artigiano",
+    "Mauskowski"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:10",
+   "end": "03:49",
+   "name": "Nihilisti attivi contro tristi passivi",
+   "category": "interview",
+   "source_title": "Come ricominciare quando la vita ribalta - Galimberti",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "I nichilisti attivi agiscono; i tristi passivi dicono tanto il futuro non c'è.",
+   "topics": [
+    "Nihilisti attivi contro tristi passivi",
+    "nihilisti",
+    "attivi",
+    "tristi",
+    "passivi",
+    "futuro",
+    "droghiamoci",
+    "ragazzi",
+    "generazioni"
+   ],
+   "tags": [
+    "nihilisti",
+    "attivi",
+    "tristi",
+    "passivi",
+    "futuro",
+    "droghiamoci",
+    "ragazzi",
+    "generazioni"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "01:12",
+   "end": "01:27",
+   "name": "Devi agire, devi agire",
+   "category": "hook",
+   "source_title": "Come ricominciare quando la vita ribalta - Galimberti",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "L'unica salvezza consiste nell'azione. Devi agire.",
+   "topics": [
+    "Devi agire, devi agire",
+    "agire",
+    "azione",
+    "salvezza",
+    "senso",
+    "vita",
+    "fare"
+   ],
+   "tags": [
+    "agire",
+    "azione",
+    "salvezza",
+    "senso",
+    "vita",
+    "fare"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:17",
+   "name": "Quando la vita ti ribalta",
+   "category": "hook",
+   "source_title": "Come ricominciare quando la vita ribalta - Galimberti",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "Quando la vita ci ribalta, occorre ricominciare.",
+   "topics": [
+    "Quando la vita ti ribalta",
+    "vita",
+    "ribalta",
+    "ricominciare",
+    "dolore",
+    "lutto"
+   ],
+   "tags": [
+    "vita",
+    "ribalta",
+    "ricominciare",
+    "dolore",
+    "lutto"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "01:12",
+   "end": "01:22",
+   "name": "Non ripiegarti sul dolore",
+   "category": "micro",
+   "source_title": "Come ricominciare quando la vita ribalta - Galimberti",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "Riflettere vuol dire ripiegarsi: sei già ripiegato dal dolore.",
+   "topics": [
+    "Non ripiegarti sul dolore",
+    "ripiegarsi",
+    "dolore",
+    "fallimento",
+    "riflessione",
+    "meditazione"
+   ],
+   "tags": [
+    "ripiegarsi",
+    "dolore",
+    "fallimento",
+    "riflessione",
+    "meditazione"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:10",
+   "end": "03:20",
+   "name": "Nichilisti attivi agiscono",
+   "category": "micro",
+   "source_title": "Come ricominciare quando la vita ribalta - Galimberti",
+   "source_channel": "Psicologia - Luca Mazzucchelli",
+   "summary": "I nichilisti attivi agiscono perché il futuro è loro.",
+   "topics": [
+    "Nichilisti attivi agiscono",
+    "nichilisti",
+    "attivi",
+    "agiscono",
+    "futuro",
+    "nostro"
+   ],
+   "tags": [
+    "nichilisti",
+    "attivi",
+    "agiscono",
+    "futuro",
+    "nostro"
+   ],
+   "speakers": [
+    "Umberto Galimberti",
+    "Luca Mazzucchelli"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  }
+ ]
+}

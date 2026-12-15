@@ -1,0 +1,341 @@
+{
+ "url": "https://www.youtube.com/watch?v=Yzi7BYKL-sA",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-Yzi7BYKL-sA",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:40",
+   "end": "02:20",
+   "name": "Parlare di alieni senza ironia in TV",
+   "category": "interview",
+   "source_title": "Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Massimo Mazzucco Recovery",
+   "summary": "Per la prima volta in TV mainstream l'argomento UFO fu trattato con serietà, senza ironia.",
+   "topics": [
+    "Parlare di alieni senza ironia in TV",
+    "UFO",
+    "alieni",
+    "Rai",
+    "ironia",
+    "serietà",
+    "mainstream",
+    "credere"
+   ],
+   "tags": [
+    "UFO",
+    "alieni",
+    "Rai",
+    "ironia",
+    "serietà",
+    "mainstream",
+    "credere"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "15:00",
+   "end": "15:40",
+   "name": "Cinque testimoni antichi in tribunale",
+   "category": "interview",
+   "source_title": "Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Massimo Mazzucco Recovery",
+   "summary": "Biglino usa il paragone: in tribunale cinque testimoni bastano; qui ci sono migliaia di testimoni antichi.",
+   "topics": [
+    "Cinque testimoni antichi in tribunale",
+    "testimoni",
+    "antichi",
+    "tribunale",
+    "condannato",
+    "prove",
+    "movente",
+    "migliaia"
+   ],
+   "tags": [
+    "testimoni",
+    "antichi",
+    "tribunale",
+    "condannato",
+    "prove",
+    "movente",
+    "migliaia"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "25:01",
+   "end": "25:40",
+   "name": "Prove concrete cercate su palla infuocata",
+   "category": "interview",
+   "source_title": "Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Massimo Mazzucco Recovery",
+   "summary": "Avi Loeb cercò residui di una palla infuocata del 2014 e trovò leghe sconosciute sulla Terra.",
+   "topics": [
+    "Prove concrete cercate su palla infuocata",
+    "palla",
+    "infuocata",
+    "Pacifico",
+    "2014",
+    "Papua",
+    "Nuova",
+    "Guinea",
+    "leghe",
+    "sconosciute",
+    "Avi",
+    "Loeb"
+   ],
+   "tags": [
+    "palla",
+    "infuocata",
+    "Pacifico",
+    "2014",
+    "Papua",
+    "Nuova",
+    "Guinea",
+    "leghe",
+    "sconosciute",
+    "Avi",
+    "Loeb"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "40:00",
+   "end": "40:40",
+   "name": "Perché ancora poche prove tangibili",
+   "category": "interview",
+   "source_title": "Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Massimo Mazzucco Recovery",
+   "summary": "Anche con molte testimonianze antiche, mancano prove tangibili del tipo San Tommaso: se non vedo non credo.",
+   "topics": [
+    "Perché ancora poche prove tangibili",
+    "prove",
+    "tangibili",
+    "San",
+    "Tommaso",
+    "testimonianze",
+    "alieni",
+    "vedere",
+    "credere"
+   ],
+   "tags": [
+    "prove",
+    "tangibili",
+    "San",
+    "Tommaso",
+    "testimonianze",
+    "alieni",
+    "vedere",
+    "credere"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "15:40",
+   "end": "16:20",
+   "name": "Miti, epica e fantasia del tempo",
+   "category": "interview",
+   "source_title": "Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Massimo Mazzucco Recovery",
+   "summary": "I racconti antichi mescolano informazioni del tempo, fantasia ed epica: serve distinguere.",
+   "topics": [
+    "Miti, epica e fantasia del tempo",
+    "miti",
+    "epica",
+    "fantasia",
+    "informazioni",
+    "tempo",
+    "testi",
+    "antichi",
+    "religiosi"
+   ],
+   "tags": [
+    "miti",
+    "epica",
+    "fantasia",
+    "informazioni",
+    "tempo",
+    "testi",
+    "antichi",
+    "religiosi"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "15:00",
+   "end": "15:15",
+   "name": "Migliaia di testimoni antichi",
+   "category": "hook",
+   "source_title": "Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Massimo Mazzucco Recovery",
+   "summary": "Non parla solo Biglino: ci sono migliaia di testimoni antichi nei testi.",
+   "topics": [
+    "Migliaia di testimoni antichi",
+    "migliaia",
+    "testimoni",
+    "antichi",
+    "Bibbia",
+    "testi",
+    "religione"
+   ],
+   "tags": [
+    "migliaia",
+    "testimoni",
+    "antichi",
+    "Bibbia",
+    "testi",
+    "religione"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "25:01",
+   "end": "25:15",
+   "name": "Leghe che non conosciamo sulla Terra",
+   "category": "hook",
+   "source_title": "Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Massimo Mazzucco Recovery",
+   "summary": "I residui trovati sono leghe che non conosciamo sulla Terra.",
+   "topics": [
+    "Leghe che non conosciamo sulla Terra",
+    "leghe",
+    "sconosciute",
+    "Terra",
+    "palla",
+    "infuocata",
+    "Pacifico"
+   ],
+   "tags": [
+    "leghe",
+    "sconosciute",
+    "Terra",
+    "palla",
+    "infuocata",
+    "Pacifico"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "15:00",
+   "end": "15:15",
+   "name": "In tribunale cinque testimoni bastano",
+   "category": "micro",
+   "source_title": "Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Massimo Mazzucco Recovery",
+   "summary": "Con cinque testimoni che dicono la stessa cosa, in tribunale quella persona viene condannata.",
+   "topics": [
+    "In tribunale cinque testimoni bastano",
+    "tribunale",
+    "cinque",
+    "testimoni",
+    "condannato"
+   ],
+   "tags": [
+    "tribunale",
+    "cinque",
+    "testimoni",
+    "condannato"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  },
+  {
+   "start": "40:00",
+   "end": "40:12",
+   "name": "Se non vedo non credo",
+   "category": "micro",
+   "source_title": "Massimo Mazzucco intervista Mauro Biglino",
+   "source_channel": "Massimo Mazzucco Recovery",
+   "summary": "La richiesta moderna è San Tommaso: prove concrete, tangibili.",
+   "topics": [
+    "Se non vedo non credo",
+    "San",
+    "Tommaso",
+    "vedo",
+    "credo",
+    "prove"
+   ],
+   "tags": [
+    "San",
+    "Tommaso",
+    "vedo",
+    "credo",
+    "prove"
+   ],
+   "speakers": [
+    "Massimo Mazzucco",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Avi Loeb",
+    "Harvard"
+   ]
+  }
+ ]
+}

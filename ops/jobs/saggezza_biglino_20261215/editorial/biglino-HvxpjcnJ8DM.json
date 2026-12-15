@@ -1,0 +1,95 @@
+{
+ "group": "biglino",
+ "video_url": "https://www.youtube.com/watch?v=HvxpjcnJ8DM",
+ "title": "Ep.129 Gli alieni sono tra noi con Mauro Biglino - Muschio Selvaggio Podcast",
+ "channel": "MuschioSelvaggio",
+ "celebrity": "Mauro Biglino",
+ "speakers": [
+  "Muschio Selvaggio",
+  "Mauro Biglino"
+ ],
+ "mentioned_people": [
+  "Avi Loeb",
+  "Harvard"
+ ],
+ "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+ "subfolder_name": "20261215-clips-HvxpjcnJ8DM",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:40",
+   "end": "02:20",
+   "topic": "Alieni sono tra noi, premessa del podcast",
+   "vector_description": "alieni sono tra noi podcast titolo discussione",
+   "summary": "Il titolo pone la tesi: gli alieni sono tra noi, e la puntata la discute con Biglino."
+  },
+  {
+   "clip_id": 2,
+   "start": "18:20",
+   "end": "19:00",
+   "topic": "Patriarchi contemporanei fino al diluvio",
+   "vector_description": "patriarchi contemporanei sommati diluvio Genesi cronologia vite",
+   "summary": "I patriarchi in Genesi non vanno sommati uno dopo l'altro: vivevano in contemporanea fino al diluvio."
+  },
+  {
+   "clip_id": 3,
+   "start": "33:20",
+   "end": "34:00",
+   "topic": "Migliaia di testimoni antichi dei cieli",
+   "vector_description": "migliaia testimoni antichi Bibbia epica prove moventi",
+   "summary": "Migliaia di testimoni antichi raccontano gli stessi eventi, dai testi religiosi all'epica."
+  },
+  {
+   "clip_id": 4,
+   "start": "50:00",
+   "end": "50:40",
+   "topic": "Residui di metalli fusi sconosciuti",
+   "vector_description": "metalli fusi leghe sconosciute palla infuocata oceano Pacifico Loeb",
+   "summary": "Loeb trovò residui di metalli fusi e leghe sconosciute dopo l'impatto del 2014 in Pacifico."
+  },
+  {
+   "clip_id": 5,
+   "start": "19:00",
+   "end": "19:40",
+   "topic": "Di alieni non parla solo Biglino",
+   "vector_description": "alieni non solo Biglino Avi Loeb Harvard influenti scienza",
+   "summary": "Di alieni non parla solo Biglino: ne parla anche Avi Loeb, decano a Harvard."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "18:20",
+   "end": "18:35",
+   "topic": "Vivevano in contemporanea",
+   "vector_description": "patriarchi contemporanea diluvio Genesi",
+   "summary": "I patriarchi non si sommano in sequenza: vivevano quasi tutti insieme fino al diluvio."
+  },
+  {
+   "hook_id": 2,
+   "start": "50:00",
+   "end": "50:15",
+   "topic": "Leghe che noi non conosciamo",
+   "vector_description": "leghe non conosciamo Terra metalli fusi Pacifico",
+   "summary": "Sono leghe che noi non conosciamo sulla Terra, trovate pochi mesi fa."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "19:00",
+   "end": "19:15",
+   "topic": "Un decano di Harvard ne parla",
+   "vector_description": "Avi Loeb Harvard decano alieni influenti",
+   "summary": "Ne parla anche Avi Loeb, decano di Harvard tra i più influenti al mondo in scienza."
+  },
+  {
+   "micro_id": 2,
+   "start": "33:20",
+   "end": "33:35",
+   "topic": "Migliaia di testimoni antichi",
+   "vector_description": "testimoni antichi migliaia Bibbia epica",
+   "summary": "Abbiamo migliaia di testimoni antichi, non un solo libro."
+  }
+ ]
+}

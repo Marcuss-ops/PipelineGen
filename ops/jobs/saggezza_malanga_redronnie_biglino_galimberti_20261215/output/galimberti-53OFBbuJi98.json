@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=53OFBbuJi98",
+ "title": "Come essere felici? - Umberto Galimberti",
+ "channel": "Marco Montemagno",
+ "subject": "Umberto Galimberti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:45",
+   "topic": "Come essere felici",
+   "vector_description": "felici Galimberti felicità senso vita intervista Montemagno",
+   "summary": "Galimberti risponde a Marco Montemagno sulla felicità e sul senso della vita."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:19",
+   "end": "03:58",
+   "topic": "Felicità e desiderio",
+   "vector_description": "felicità desiderio Galimberti Montemagno ragazzi",
+   "summary": "La felicità è legata al desiderio e a ciò che si agisce, non a ciò che si possiede."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:06",
+   "end": "00:19",
+   "topic": "Come essere felici",
+   "vector_description": "come essere felici Galimberti",
+   "summary": "Come essere felici? La domanda a Galimberti."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:19",
+   "end": "03:34",
+   "topic": "Desiderio e azione",
+   "vector_description": "desiderio azione felicità",
+   "summary": "La felicità sta in ciò che fai e desideri."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:06",
+   "end": "00:17",
+   "topic": "Essere felici",
+   "vector_description": "felici felicità Galimberti domanda",
+   "summary": "Essere felici: la domanda di Marco Montemagno."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:19",
+   "end": "03:33",
+   "topic": "Ciò che fai, ciò che sei",
+   "vector_description": "fai sei senso vita azione",
+   "summary": "Il senso della vita è nelle cose che hai fatto."
+  }
+ ]
+}

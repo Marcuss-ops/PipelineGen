@@ -1,0 +1,191 @@
+{
+ "url": "https://www.youtube.com/watch?v=J6gAeCD5n7Y",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+  "subfolder_name": "20261215-clips-J6gAeCD5n7Y",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:46",
+   "name": "Perché si tradisce",
+   "category": "interview",
+   "source_title": "Intervista a Galimberti: Perché uomini e donne tradiscono?",
+   "source_channel": "Rinascimento Culturale",
+   "summary": "Galimberti spiega perché uomini e donne tradiscono: amore, desiderio e mancanza.",
+   "topics": [
+    "Perché si tradisce",
+    "tradiscono",
+    "uomini",
+    "donne",
+    "Galimberti",
+    "amore",
+    "desiderio"
+   ],
+   "tags": [
+    "tradiscono",
+    "uomini",
+    "donne",
+    "Galimberti",
+    "amore",
+    "desiderio"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:21",
+   "end": "04:00",
+   "name": "Amore e tradimento oggi",
+   "category": "interview",
+   "source_title": "Intervista a Galimberti: Perché uomini e donne tradiscono?",
+   "source_channel": "Rinascimento Culturale",
+   "summary": "Il tradimento racconta la crisi della coppia e del desiderio oggi.",
+   "topics": [
+    "Amore e tradimento oggi",
+    "amore",
+    "tradimento",
+    "oggi",
+    "Galimberti",
+    "coppia"
+   ],
+   "tags": [
+    "amore",
+    "tradimento",
+    "oggi",
+    "Galimberti",
+    "coppia"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:13",
+   "name": "Uomini e donne che tradiscono",
+   "category": "hook",
+   "source_title": "Intervista a Galimberti: Perché uomini e donne tradiscono?",
+   "source_channel": "Rinascimento Culturale",
+   "summary": "Perché uomini e donne tradiscono secondo Galimberti.",
+   "topics": [
+    "Uomini e donne che tradiscono",
+    "tradiscono",
+    "uomini",
+    "donne",
+    "perché"
+   ],
+   "tags": [
+    "tradiscono",
+    "uomini",
+    "donne",
+    "perché"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:21",
+   "end": "03:34",
+   "name": "Crisi del desiderio",
+   "category": "hook",
+   "source_title": "Intervista a Galimberti: Perché uomini e donne tradiscono?",
+   "source_channel": "Rinascimento Culturale",
+   "summary": "Il desiderio in crisi alimenta il tradimento.",
+   "topics": [
+    "Crisi del desiderio",
+    "desiderio",
+    "crisi",
+    "coppia",
+    "tradimento"
+   ],
+   "tags": [
+    "desiderio",
+    "crisi",
+    "coppia",
+    "tradimento"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:16",
+   "name": "Perché tradiscono",
+   "category": "micro",
+   "source_title": "Intervista a Galimberti: Perché uomini e donne tradiscono?",
+   "source_channel": "Rinascimento Culturale",
+   "summary": "Perché uomini e donne tradiscono: parola a Galimberti.",
+   "topics": [
+    "Perché tradiscono",
+    "perché",
+    "tradiscono",
+    "Galimberti"
+   ],
+   "tags": [
+    "perché",
+    "tradiscono",
+    "Galimberti"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  },
+  {
+   "start": "03:21",
+   "end": "03:33",
+   "name": "Desiderio in crisi",
+   "category": "micro",
+   "source_title": "Intervista a Galimberti: Perché uomini e donne tradiscono?",
+   "source_channel": "Rinascimento Culturale",
+   "summary": "La crisi del desiderio è al centro del tradimento.",
+   "topics": [
+    "Desiderio in crisi",
+    "desiderio",
+    "crisi",
+    "tradimento",
+    "amore"
+   ],
+   "tags": [
+    "desiderio",
+    "crisi",
+    "tradimento",
+    "amore"
+   ],
+   "speakers": [
+    "Umberto Galimberti"
+   ],
+   "mentioned_people": [
+    "Galimberti"
+   ]
+  }
+ ]
+}

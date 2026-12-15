@@ -1,0 +1,57 @@
+{
+ "url": "https://www.youtube.com/watch?v=Xgu1elSm5z4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-Xgu1elSm5z4",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:18",
+   "end": "02:30",
+   "name": "Audit tiepido sostituito da veemenza PM",
+   "category": "interview",
+   "source_title": "Garlasco: Garofano in Procura per dichiarazioni spontanee - Ore 14 del 09/12/2026",
+   "source_channel": "Rai",
+   "summary": "La Procura di Pavia entra con grande veemenza dopo un audit tiepido.",
+   "topics": [
+    "Audit tiepido sostituito da veemenza PM",
+    "audit",
+    "tiepido",
+    "felpato",
+    "Procura",
+    "Pavia",
+    "veemenza",
+    "indagini",
+    "RIS"
+   ],
+   "tags": [
+    "audit",
+    "tiepido",
+    "felpato",
+    "Procura",
+    "Pavia",
+    "veemenza",
+    "indagini",
+    "RIS"
+   ],
+   "speakers": [
+    "Luciano Garofano"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Pavia"
+   ]
+  }
+ ]
+}

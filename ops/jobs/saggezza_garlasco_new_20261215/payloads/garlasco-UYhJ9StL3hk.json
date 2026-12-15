@@ -1,0 +1,357 @@
+{
+ "url": "https://www.youtube.com/watch?v=UYhJ9StL3hk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-UYhJ9StL3hk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:11",
+   "end": "02:24",
+   "name": "Tabella sbianchettata 25 settembre 2007",
+   "category": "interview",
+   "source_title": "Garlasco, i Ris travolti dalle critiche - Storie italiane 14/12/2026",
+   "source_channel": "Rai",
+   "summary": "Si parla del verbale del 25 settembre 2007 di Marino e della tabella poi modificata, mai consegnata in originale alla nuova procura di Pavia.",
+   "topics": [
+    "Tabella sbianchettata 25 settembre 2007",
+    "tabella",
+    "sbianchettata",
+    "Marino",
+    "settembre",
+    "2007",
+    "test",
+    "originale",
+    "procura",
+    "Pavia"
+   ],
+   "tags": [
+    "tabella",
+    "sbianchettata",
+    "Marino",
+    "settembre",
+    "2007",
+    "test",
+    "originale",
+    "procura",
+    "Pavia"
+   ],
+   "speakers": [
+    "Fabri",
+    "Marino",
+    "Edoardo Lucarelli"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Fabbri",
+    "Capra",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "04:00",
+   "end": "04:14",
+   "name": "PUP BIS scomparso il 26 settembre",
+   "category": "interview",
+   "source_title": "Garlasco, i Ris travolti dalle critiche - Storie italiane 14/12/2026",
+   "source_channel": "Rai",
+   "summary": "Il PUP BIS sparisce dalla tabella il 26 e riappare con i dati grezzi acquisiti dal faldone del RIS.",
+   "topics": [
+    "PUP BIS scomparso il 26 settembre",
+    "PUP",
+    "BIS",
+    "settembre",
+    "tabella",
+    "scomparso",
+    "analisi",
+    "Fabbri",
+    "Capra",
+    "rodata"
+   ],
+   "tags": [
+    "PUP",
+    "BIS",
+    "settembre",
+    "tabella",
+    "scomparso",
+    "analisi",
+    "Fabbri",
+    "Capra",
+    "rodata"
+   ],
+   "speakers": [
+    "Fabri",
+    "Marino",
+    "Edoardo Lucarelli"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Fabbri",
+    "Capra",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "05:42",
+   "end": "05:55",
+   "name": "Campione sparito e difesa Stasi 2026",
+   "category": "interview",
+   "source_title": "Garlasco, i Ris travolti dalle critiche - Storie italiane 14/12/2026",
+   "source_channel": "Rai",
+   "summary": "La difesa Stasi scopre nel settembre 2026, nel fascicolo cartaceo, il campione sparito dalla tabella ufficiale.",
+   "topics": [
+    "Campione sparito e difesa Stasi 2026",
+    "campione",
+    "BUP",
+    "BIS",
+    "sparito",
+    "tabella",
+    "difesa",
+    "Stasi",
+    "2026",
+    "fascicolo",
+    "cartaceo"
+   ],
+   "tags": [
+    "campione",
+    "BUP",
+    "BIS",
+    "sparito",
+    "tabella",
+    "difesa",
+    "Stasi",
+    "2026",
+    "fascicolo",
+    "cartaceo"
+   ],
+   "speakers": [
+    "Fabri",
+    "Marino",
+    "Edoardo Lucarelli"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Fabbri",
+    "Capra",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "09:20",
+   "end": "09:33",
+   "name": "Verbale di quattro righe dalle 9 alle 17",
+   "category": "interview",
+   "source_title": "Garlasco, i Ris travolti dalle critiche - Storie italiane 14/12/2026",
+   "source_channel": "Rai",
+   "summary": "Il verbale del 25 settembre 2007, dalle 9 alle 17, si chiude con poche righe e la firma: il conduttore chiede se è normale.",
+   "topics": [
+    "Verbale di quattro righe dalle 9 alle 17",
+    "verbale",
+    "Fabbri",
+    "Capra",
+    "settembre",
+    "ore",
+    "quattro",
+    "righe",
+    "firma",
+    "RIS"
+   ],
+   "tags": [
+    "verbale",
+    "Fabbri",
+    "Capra",
+    "settembre",
+    "ore",
+    "quattro",
+    "righe",
+    "firma",
+    "RIS"
+   ],
+   "speakers": [
+    "Fabri",
+    "Marino",
+    "Edoardo Lucarelli"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Fabbri",
+    "Capra",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:24",
+   "name": "La tabella mai consegnata in originale",
+   "category": "hook",
+   "source_title": "Garlasco, i Ris travolti dalle critiche - Storie italiane 14/12/2026",
+   "source_channel": "Rai",
+   "summary": "Marino farà i test del giorno dopo e non li consegna in originale alla nuova procura di Pavia.",
+   "topics": [
+    "La tabella mai consegnata in originale",
+    "tabella",
+    "Marino",
+    "originale",
+    "nuova",
+    "procura",
+    "Pavia",
+    "sbianchettata"
+   ],
+   "tags": [
+    "tabella",
+    "Marino",
+    "originale",
+    "nuova",
+    "procura",
+    "Pavia",
+    "sbianchettata"
+   ],
+   "speakers": [
+    "Fabri",
+    "Marino",
+    "Edoardo Lucarelli"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Fabbri",
+    "Capra",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "12:34",
+   "end": "12:47",
+   "name": "Io l'ho visto, lo dovevano sapere anche gli altri",
+   "category": "hook",
+   "source_title": "Garlasco, i Ris travolti dalle critiche - Storie italiane 14/12/2026",
+   "source_channel": "Rai",
+   "summary": "Capra dice: io l'ho visto, e lo dovevano sapere anche gli altri consulenti.",
+   "topics": [
+    "Io l'ho visto, lo dovevano sapere anche gli altri",
+    "Capra",
+    "l'ho",
+    "visto",
+    "dovevano",
+    "sapere",
+    "altri",
+    "pedali",
+    "DNA"
+   ],
+   "tags": [
+    "Capra",
+    "l'ho",
+    "visto",
+    "dovevano",
+    "sapere",
+    "altri",
+    "pedali",
+    "DNA"
+   ],
+   "speakers": [
+    "Fabri",
+    "Marino",
+    "Edoardo Lucarelli"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Fabbri",
+    "Capra",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "12:34",
+   "end": "12:47",
+   "name": "Io l'ho visto",
+   "category": "micro",
+   "source_title": "Garlasco, i Ris travolti dalle critiche - Storie italiane 14/12/2026",
+   "source_channel": "Rai",
+   "summary": "Capra conferma: io lo sapevo, io l'ho visto.",
+   "topics": [
+    "Io l'ho visto",
+    "Capra",
+    "l'ho",
+    "visto",
+    "analisi",
+    "pedali"
+   ],
+   "tags": [
+    "Capra",
+    "l'ho",
+    "visto",
+    "analisi",
+    "pedali"
+   ],
+   "speakers": [
+    "Fabri",
+    "Marino",
+    "Edoardo Lucarelli"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Fabbri",
+    "Capra",
+    "Stasi",
+    "Muscio"
+   ]
+  },
+  {
+   "start": "04:00",
+   "end": "04:12",
+   "name": "Il PUP BIS non compare in nessun atto",
+   "category": "micro",
+   "source_title": "Garlasco, i Ris travolti dalle critiche - Storie italiane 14/12/2026",
+   "source_channel": "Rai",
+   "summary": "Il campione non compare in nessun atto ufficiale né relazione tecnica.",
+   "topics": [
+    "Il PUP BIS non compare in nessun atto",
+    "PUP",
+    "BIS",
+    "nessun",
+    "atto",
+    "ufficiale",
+    "relazione",
+    "tecnica",
+    "eliminato"
+   ],
+   "tags": [
+    "PUP",
+    "BIS",
+    "nessun",
+    "atto",
+    "ufficiale",
+    "relazione",
+    "tecnica",
+    "eliminato"
+   ],
+   "speakers": [
+    "Fabri",
+    "Marino",
+    "Edoardo Lucarelli"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Fabbri",
+    "Capra",
+    "Stasi",
+    "Muscio"
+   ]
+  }
+ ]
+}

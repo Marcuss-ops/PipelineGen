@@ -1,0 +1,215 @@
+{
+ "url": "https://www.youtube.com/watch?v=7irNL45qZjw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+  "subfolder_name": "20261215-clips-7irNL45qZjw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:18",
+   "end": "00:51",
+   "name": "Se non c'è la top line lo dico",
+   "category": "interview",
+   "source_title": "Ballando, Barbara D'Urso: \"Qualcuno è ossessionato da me\" - La volta buona 26/10/2026",
+   "source_channel": "Rai",
+   "summary": "Barbara D'Urso dice che se un ballo non ha la top line lo dice, anche se per quattro puntate i balli erano stupendi.",
+   "topics": [
+    "Se non c'è la top line lo dico",
+    "Barbara",
+    "D'Urso",
+    "Ballando",
+    "top",
+    "line",
+    "ballo",
+    "Pasquale",
+    "Rocca",
+    "quattro",
+    "puntate",
+    "stupendi",
+    "aspettavo",
+    "cosa",
+    "diversa",
+    "quinta",
+    "sesta",
+    "dodicesima"
+   ],
+   "tags": [
+    "Barbara",
+    "D'Urso",
+    "Ballando",
+    "top",
+    "line",
+    "ballo",
+    "Pasquale",
+    "Rocca",
+    "quattro",
+    "puntate",
+    "stupendi",
+    "aspettavo",
+    "cosa",
+    "diversa",
+    "quinta",
+    "sesta",
+    "dodicesima"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli",
+    "Pasquale La Rocca"
+   ]
+  },
+  {
+   "start": "00:51",
+   "end": "01:28",
+   "name": "Non ci credo né al dieci né adesso",
+   "category": "interview",
+   "source_title": "Ballando, Barbara D'Urso: \"Qualcuno è ossessionato da me\" - La volta buona 26/10/2026",
+   "source_channel": "Rai",
+   "summary": "La giurata dice di non credere né al dieci né al voto dopo: Barbara deve tirare fuori quello che pensa davvero.",
+   "topics": [
+    "Non ci credo né al dieci né adesso",
+    "credo",
+    "dieci",
+    "adesso",
+    "sei",
+    "tira",
+    "fuori",
+    "quello",
+    "pensi",
+    "veramente",
+    "Barbara",
+    "Pasquale",
+    "comfort",
+    "zone",
+    "vincente",
+    "Ballando"
+   ],
+   "tags": [
+    "credo",
+    "dieci",
+    "adesso",
+    "sei",
+    "tira",
+    "fuori",
+    "quello",
+    "pensi",
+    "veramente",
+    "Barbara",
+    "Pasquale",
+    "comfort",
+    "zone",
+    "vincente",
+    "Ballando"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli",
+    "Pasquale La Rocca"
+   ]
+  },
+  {
+   "start": "01:28",
+   "end": "01:40",
+   "name": "Qualcuno è ossessionato da me",
+   "category": "hook",
+   "source_title": "Ballando, Barbara D'Urso: \"Qualcuno è ossessionato da me\" - La volta buona 26/10/2026",
+   "source_channel": "Rai",
+   "summary": "Barbara D'Urso risponde: credo che qui qualcuno sia ossessionato da me.",
+   "topics": [
+    "Qualcuno è ossessionato da me",
+    "qualcuno",
+    "ossessionato",
+    "Barbara",
+    "D'Urso",
+    "Ballando",
+    "giurata",
+    "lite",
+    "dissing"
+   ],
+   "tags": [
+    "qualcuno",
+    "ossessionato",
+    "Barbara",
+    "D'Urso",
+    "Ballando",
+    "giurata",
+    "lite",
+    "dissing"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli",
+    "Pasquale La Rocca"
+   ]
+  },
+  {
+   "start": "01:16",
+   "end": "01:28",
+   "name": "Tira fuori quello che pensi veramente",
+   "category": "micro",
+   "source_title": "Ballando, Barbara D'Urso: \"Qualcuno è ossessionato da me\" - La volta buona 26/10/2026",
+   "source_channel": "Rai",
+   "summary": "Frase secca: non ci credo né al dieci né adesso, tira fuori quello che pensi veramente.",
+   "topics": [
+    "Tira fuori quello che pensi veramente",
+    "tira",
+    "fuori",
+    "veramente",
+    "quello",
+    "pensi",
+    "Barbara",
+    "credo",
+    "dieci",
+    "Ballando",
+    "giurata"
+   ],
+   "tags": [
+    "tira",
+    "fuori",
+    "veramente",
+    "quello",
+    "pensi",
+    "Barbara",
+    "credo",
+    "dieci",
+    "Ballando",
+    "giurata"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli",
+    "giurati Ballando con le Stelle"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Selvaggia Lucarelli",
+    "Pasquale La Rocca"
+   ]
+  }
+ ]
+}

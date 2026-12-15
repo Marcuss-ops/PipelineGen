@@ -1,0 +1,69 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=Mo8kbFXojUY",
+ "title": "Garlasco, Garofano, former RIS member: \"We didn't make any mistakes\" - Cinque Minuti",
+ "channel": "Rai",
+ "celebrity": "Luciano Garofano",
+ "speakers": [
+  "Luciano Garofano"
+ ],
+ "mentioned_people": [
+  "Garofano"
+ ],
+ "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+ "subfolder_name": "20261215-clips-Mo8kbFXojUY",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:08",
+   "end": "00:23",
+   "topic": "Non abbiamo fatto errori, dice Garofano",
+   "vector_description": "non abbiamo fatto errori Garofano RIS difende operato",
+   "summary": "Garofano afferma: non abbiamo fatto errori nel lavoro del RIS."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:40",
+   "end": "01:55",
+   "topic": "Onestà dei collaboratori rivendicata",
+   "vector_description": "onestà collaboratori Garofano scrupolosità RIS comandante",
+   "summary": "Garofano rivendica onestà e scrupolosità dei suoi collaboratori."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:08",
+   "end": "00:23",
+   "topic": "Non abbiamo fatto errori",
+   "vector_description": "nessun errore RIS Garofano Cinque Minuti",
+   "summary": "Garofano: non abbiamo fatto errori."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:40",
+   "end": "01:55",
+   "topic": "Rivendico onestà e scrupolosità",
+   "vector_description": "onestà scrupolosità collaboratori Garofano",
+   "summary": "Rivendico con forza l'onestà dei miei collaboratori e la mia, dice Garofano."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:08",
+   "end": "00:20",
+   "topic": "Nessun errore nel nostro operato",
+   "vector_description": "nessun errore operato RIS Garofano",
+   "summary": "Non abbiamo fatto errori, afferma l'ex capo del RIS."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:40",
+   "end": "01:52",
+   "topic": "Onestà e scrupolosità totale",
+   "vector_description": "onestà scrupolosità totale Garofano collaboratori",
+   "summary": "Onestà e scrupolosità dei collaboratori e del comandante."
+  }
+ ]
+}

@@ -202,6 +202,16 @@ type strokeBlock struct {
 	Width float64 `json:"width,omitempty"`
 }
 
+const (
+	// defaultStrokeColor contours a caption when the caller asked for a stroke
+	// but omitted its colour. Black is the ASS writer's historical outline.
+	defaultStrokeColor = "#000000"
+	// defaultShadowOpacity and defaultShadowOffsetYPX make a declared-but-empty
+	// shadow visible instead of emitting an invisible shadow block.
+	defaultShadowOpacity   = 0.6
+	defaultShadowOffsetYPX = 3
+)
+
 type transitionBlock struct {
 	Preset     string `json:"preset,omitempty"`
 	DurationMS int64  `json:"duration_ms,omitempty"`

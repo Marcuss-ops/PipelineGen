@@ -134,6 +134,12 @@ var ErrFinalJobCapabilityMissing = errors.New("remote final job is missing a req
 func FinalJobAudioInput(result contract.GenerateResult, language contract.Language, postPlans ...[]mediadomain.PostSegmentVisualPlan) contract.GenerateResult {
 	scenes := append([]contract.Scene(nil), result.Scenes...)
 	result.Scenes = make([]contract.Scene, 0, len(scenes)+len(postPlans)*2)
+	// This function rewrites scene execution modes and audio intents. Any
+	// ResolvedScenes carried by the input describe the pre-projection scenes,
+	// and in particular may not contain paths materialized by the clip-audio
+	// snapshot below. Let the audio compiler resolve this detached projection
+	// from its current Scenes instead of reusing stale resolved audio paths.
+	result.ResolvedScenes = nil
 	var postSegments []mediadomain.PostSegmentVisualPlan
 	if len(postPlans) > 0 {
 		postSegments = postPlans[0]

@@ -1,0 +1,201 @@
+{
+ "url": "https://www.youtube.com/watch?v=B-fB5iWWG7M",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-B-fB5iWWG7M",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:07",
+   "end": "00:44",
+   "name": "Biglino e gli Elohim a Studio Aperto",
+   "category": "interview",
+   "source_title": "Mauro Biglino e gli Elohim (Studio Aperto)",
+   "source_channel": "Istvan Stef",
+   "summary": "Intervista televisiva su Biglino e gli Elohim.",
+   "topics": [
+    "Biglino e gli Elohim a Studio Aperto",
+    "Biglino",
+    "Elohim",
+    "Studio",
+    "Aperto",
+    "intervista",
+    "televisione"
+   ],
+   "tags": [
+    "Biglino",
+    "Elohim",
+    "Studio",
+    "Aperto",
+    "intervista",
+    "televisione"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Elohim",
+    "Studio Aperto"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:58",
+   "name": "Gli Elohim nella Bibbia",
+   "category": "interview",
+   "source_title": "Mauro Biglino e gli Elohim (Studio Aperto)",
+   "source_channel": "Istvan Stef",
+   "summary": "Gli Elohim della Bibbia come esseri che intervengono sull'umanità.",
+   "topics": [
+    "Gli Elohim nella Bibbia",
+    "Elohim",
+    "Bibbia",
+    "esseri",
+    "intervento",
+    "umanità"
+   ],
+   "tags": [
+    "Elohim",
+    "Bibbia",
+    "esseri",
+    "intervento",
+    "umanità"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Elohim",
+    "Studio Aperto"
+   ]
+  },
+  {
+   "start": "00:07",
+   "end": "00:19",
+   "name": "Elohim in televisione",
+   "category": "hook",
+   "source_title": "Mauro Biglino e gli Elohim (Studio Aperto)",
+   "source_channel": "Istvan Stef",
+   "summary": "Biglino parla degli Elohim anche in televisione.",
+   "topics": [
+    "Elohim in televisione",
+    "Elohim",
+    "televisione",
+    "Studio",
+    "Aperto",
+    "Biglino"
+   ],
+   "tags": [
+    "Elohim",
+    "televisione",
+    "Studio",
+    "Aperto",
+    "Biglino"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Elohim",
+    "Studio Aperto"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:34",
+   "name": "Intervento sull'umanità",
+   "category": "hook",
+   "source_title": "Mauro Biglino e gli Elohim (Studio Aperto)",
+   "source_channel": "Istvan Stef",
+   "summary": "Nei racconti, gli Elohim intervengono sulla nascita della civiltà.",
+   "topics": [
+    "Intervento sull'umanità",
+    "Elohim",
+    "intervento",
+    "umanità",
+    "Bibbia"
+   ],
+   "tags": [
+    "Elohim",
+    "intervento",
+    "umanità",
+    "Bibbia"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Elohim",
+    "Studio Aperto"
+   ]
+  },
+  {
+   "start": "00:07",
+   "end": "00:16",
+   "name": "Biglino e gli Elohim",
+   "category": "micro",
+   "source_title": "Mauro Biglino e gli Elohim (Studio Aperto)",
+   "source_channel": "Istvan Stef",
+   "summary": "Mauro Biglino e gli Elohim a Studio Aperto.",
+   "topics": [
+    "Biglino e gli Elohim",
+    "Biglino",
+    "Elohim",
+    "Studio",
+    "Aperto"
+   ],
+   "tags": [
+    "Biglino",
+    "Elohim",
+    "Studio",
+    "Aperto"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Elohim",
+    "Studio Aperto"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:32",
+   "name": "La Bibbia li chiama Elohim",
+   "category": "micro",
+   "source_title": "Mauro Biglino e gli Elohim (Studio Aperto)",
+   "source_channel": "Istvan Stef",
+   "summary": "La Bibbia chiama Elohim gli esseri di quei racconti.",
+   "topics": [
+    "La Bibbia li chiama Elohim",
+    "Bibbia",
+    "chiama",
+    "Elohim",
+    "esseri"
+   ],
+   "tags": [
+    "Bibbia",
+    "chiama",
+    "Elohim",
+    "esseri"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Elohim",
+    "Studio Aperto"
+   ]
+  }
+ ]
+}

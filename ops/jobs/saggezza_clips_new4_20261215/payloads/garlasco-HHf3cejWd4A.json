@@ -1,0 +1,462 @@
+{
+ "url": "https://www.youtube.com/watch?v=HHf3cejWd4A",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261215-clips-HHf3cejWd4A",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:23",
+   "name": "Procura Pavia omissioni 2007 Marino indagato",
+   "category": "interview",
+   "source_title": "Caso Garlasco: dopo il colonnello Marino, indagato anche l'ex comandante del RIS di Parma Garofano",
+   "source_channel": "RaiNews",
+   "summary": "La procura di Pavia indaga su omissioni e depistaggio del 2007: Marino è indagato per false dichiarazioni.",
+   "topics": [
+    "Procura Pavia omissioni 2007 Marino indagato",
+    "procura",
+    "Pavia",
+    "omissioni",
+    "investigazioni",
+    "2007",
+    "depistaggio",
+    "perquisizioni",
+    "Parma",
+    "tenente",
+    "colonnello",
+    "Alberto",
+    "Marino",
+    "RIS",
+    "biologia",
+    "omicidio",
+    "Chiara",
+    "Poggi",
+    "false",
+    "dichiarazioni",
+    "settembre"
+   ],
+   "tags": [
+    "procura",
+    "Pavia",
+    "omissioni",
+    "investigazioni",
+    "2007",
+    "depistaggio",
+    "perquisizioni",
+    "Parma",
+    "tenente",
+    "colonnello",
+    "Alberto",
+    "Marino",
+    "RIS",
+    "biologia",
+    "omicidio",
+    "Chiara",
+    "Poggi",
+    "false",
+    "dichiarazioni",
+    "settembre"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Alberto Marino",
+    "Garofano",
+    "Chiara Poggi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "00:23",
+   "end": "00:45",
+   "name": "Garofano e lo scambio di provette DNA",
+   "category": "interview",
+   "source_title": "Caso Garlasco: dopo il colonnello Marino, indagato anche l'ex comandante del RIS di Parma Garofano",
+   "source_channel": "RaiNews",
+   "summary": "Stessa accusa per Garofano: al centro lo scambio di provette tra pedali e cucchiaino.",
+   "topics": [
+    "Garofano e lo scambio di provette DNA",
+    "colonnello",
+    "Garofano",
+    "comandante",
+    "RIS",
+    "pensione",
+    "scambio",
+    "provette",
+    "pedali",
+    "bicicletta",
+    "Stasi",
+    "cucchiaino",
+    "colazione",
+    "Chiara",
+    "Poggi",
+    "DNA",
+    "assente",
+    "positivo",
+    "condanna"
+   ],
+   "tags": [
+    "colonnello",
+    "Garofano",
+    "comandante",
+    "RIS",
+    "pensione",
+    "scambio",
+    "provette",
+    "pedali",
+    "bicicletta",
+    "Stasi",
+    "cucchiaino",
+    "colazione",
+    "Chiara",
+    "Poggi",
+    "DNA",
+    "assente",
+    "positivo",
+    "condanna"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Alberto Marino",
+    "Garofano",
+    "Chiara Poggi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "00:45",
+   "end": "00:57",
+   "name": "Tabella RIS assente e sequestro Carabinieri",
+   "category": "interview",
+   "source_title": "Caso Garlasco: dopo il colonnello Marino, indagato anche l'ex comandante del RIS di Parma Garofano",
+   "source_channel": "RaiNews",
+   "summary": "Risultati assenti in una tabella RIS e presenti in quella sequestrata dai Carabinieri.",
+   "topics": [
+    "Tabella RIS assente e sequestro Carabinieri",
+    "tabella",
+    "RIS",
+    "procura",
+    "gennaio",
+    "2026",
+    "risultati",
+    "assenti",
+    "sequestrata",
+    "settembre",
+    "Carabinieri",
+    "sede",
+    "Garlasco"
+   ],
+   "tags": [
+    "tabella",
+    "RIS",
+    "procura",
+    "gennaio",
+    "2026",
+    "risultati",
+    "assenti",
+    "sequestrata",
+    "settembre",
+    "Carabinieri",
+    "sede",
+    "Garlasco"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Alberto Marino",
+    "Garofano",
+    "Chiara Poggi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "00:57",
+   "end": "01:12",
+   "name": "Marino diceva solo PC, appunti trovati negli archivi",
+   "category": "interview",
+   "source_title": "Caso Garlasco: dopo il colonnello Marino, indagato anche l'ex comandante del RIS di Parma Garofano",
+   "source_channel": "RaiNews",
+   "summary": "Marino parlava solo di registrazioni su PC: gli archivi RIS hanno gli appunti sui pedali.",
+   "topics": [
+    "Marino diceva solo PC, appunti trovati negli archivi",
+    "Marino",
+    "dichiarazioni",
+    "analisi",
+    "cartacee",
+    "smentita",
+    "archivi",
+    "RIS",
+    "appunti",
+    "pedali",
+    "bicicletta",
+    "Garlasco",
+    "Stasi"
+   ],
+   "tags": [
+    "Marino",
+    "dichiarazioni",
+    "analisi",
+    "cartacee",
+    "smentita",
+    "archivi",
+    "RIS",
+    "appunti",
+    "pedali",
+    "bicicletta",
+    "Garlasco",
+    "Stasi"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Alberto Marino",
+    "Garofano",
+    "Chiara Poggi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "01:12",
+   "end": "01:36",
+   "name": "Dichiarazioni reticenti e contatti anomali",
+   "category": "interview",
+   "source_title": "Caso Garlasco: dopo il colonnello Marino, indagato anche l'ex comandante del RIS di Parma Garofano",
+   "source_channel": "RaiNews",
+   "summary": "Dichiarazioni reticenti, contatti anomali e sequestro di tutta la documentazione.",
+   "topics": [
+    "Dichiarazioni reticenti e contatti anomali",
+    "dichiarazioni",
+    "reticenti",
+    "esami",
+    "negativi",
+    "quantificazione",
+    "DNA",
+    "contatti",
+    "anomali",
+    "Marino",
+    "Garofano",
+    "gennaio",
+    "2026",
+    "sequestro",
+    "documentazione",
+    "cartacea",
+    "informatica"
+   ],
+   "tags": [
+    "dichiarazioni",
+    "reticenti",
+    "esami",
+    "negativi",
+    "quantificazione",
+    "DNA",
+    "contatti",
+    "anomali",
+    "Marino",
+    "Garofano",
+    "gennaio",
+    "2026",
+    "sequestro",
+    "documentazione",
+    "cartacea",
+    "informatica"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Alberto Marino",
+    "Garofano",
+    "Chiara Poggi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "00:28",
+   "end": "00:43",
+   "name": "Scambio provette pedali e cucchiaino",
+   "category": "hook",
+   "source_title": "Caso Garlasco: dopo il colonnello Marino, indagato anche l'ex comandante del RIS di Parma Garofano",
+   "source_channel": "RaiNews",
+   "summary": "Ipotesi scambio provette: pedali della bici di Stasi contro cucchiaino di Chiara.",
+   "topics": [
+    "Scambio provette pedali e cucchiaino",
+    "scambio",
+    "provette",
+    "pedali",
+    "bici",
+    "Stasi",
+    "cucchiaino",
+    "colazione",
+    "Chiara",
+    "Poggi",
+    "DNA",
+    "Garofano",
+    "RIS"
+   ],
+   "tags": [
+    "scambio",
+    "provette",
+    "pedali",
+    "bici",
+    "Stasi",
+    "cucchiaino",
+    "colazione",
+    "Chiara",
+    "Poggi",
+    "DNA",
+    "Garofano",
+    "RIS"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Alberto Marino",
+    "Garofano",
+    "Chiara Poggi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "01:00",
+   "end": "01:12",
+   "name": "Solo PC smentito dagli appunti RIS",
+   "category": "hook",
+   "source_title": "Caso Garlasco: dopo il colonnello Marino, indagato anche l'ex comandante del RIS di Parma Garofano",
+   "source_channel": "RaiNews",
+   "summary": "Diceva che tutto era su PC: negli archivi RIS ci sono appunti cartacei sui pedali.",
+   "topics": [
+    "Solo PC smentito dagli appunti RIS",
+    "Marino",
+    "analisi",
+    "cartacee",
+    "smentita",
+    "appunti",
+    "archivi",
+    "RIS",
+    "pedali",
+    "bicicletta",
+    "dichiarazioni"
+   ],
+   "tags": [
+    "Marino",
+    "analisi",
+    "cartacee",
+    "smentita",
+    "appunti",
+    "archivi",
+    "RIS",
+    "pedali",
+    "bicicletta",
+    "dichiarazioni"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Alberto Marino",
+    "Garofano",
+    "Chiara Poggi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "00:30",
+   "end": "00:36",
+   "name": "Pedali contro cucchiaino",
+   "category": "micro",
+   "source_title": "Caso Garlasco: dopo il colonnello Marino, indagato anche l'ex comandante del RIS di Parma Garofano",
+   "source_channel": "RaiNews",
+   "summary": "Provetta dei pedali di Stasi scambiata con quella del cucchiaino di Chiara.",
+   "topics": [
+    "Pedali contro cucchiaino",
+    "scambio",
+    "provette",
+    "pedali",
+    "bici",
+    "Stasi",
+    "cucchiaino",
+    "colazione",
+    "Chiara",
+    "DNA"
+   ],
+   "tags": [
+    "scambio",
+    "provette",
+    "pedali",
+    "bici",
+    "Stasi",
+    "cucchiaino",
+    "colazione",
+    "Chiara",
+    "DNA"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Alberto Marino",
+    "Garofano",
+    "Chiara Poggi",
+    "Alberto Stasi"
+   ]
+  },
+  {
+   "start": "01:21",
+   "end": "01:33",
+   "name": "Contatti anomali Marino Garofano",
+   "category": "micro",
+   "source_title": "Caso Garlasco: dopo il colonnello Marino, indagato anche l'ex comandante del RIS di Parma Garofano",
+   "source_channel": "RaiNews",
+   "summary": "Contatti anomali tra Marino e Garofano il 5 gennaio 2026.",
+   "topics": [
+    "Contatti anomali Marino Garofano",
+    "contatti",
+    "anomali",
+    "Marino",
+    "Garofano",
+    "gennaio",
+    "2026",
+    "Carabinieri",
+    "sequestro",
+    "documentazione"
+   ],
+   "tags": [
+    "contatti",
+    "anomali",
+    "Marino",
+    "Garofano",
+    "gennaio",
+    "2026",
+    "Carabinieri",
+    "sequestro",
+    "documentazione"
+   ],
+   "speakers": [
+    "voce fuori campo RaiNews"
+   ],
+   "mentioned_people": [
+    "Alberto Marino",
+    "Garofano",
+    "Chiara Poggi",
+    "Alberto Stasi"
+   ]
+  }
+ ]
+}

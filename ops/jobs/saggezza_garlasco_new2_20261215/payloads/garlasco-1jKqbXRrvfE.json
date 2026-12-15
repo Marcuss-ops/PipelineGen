@@ -1,0 +1,273 @@
+{
+ "url": "https://www.youtube.com/watch?v=1jKqbXRrvfE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-1jKqbXRrvfE",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:19",
+   "name": "Appunto di Marino: risultato negativo",
+   "category": "interview",
+   "source_title": "Garlasco, il test negativo sui pedali della bici di Stasi - Storie italiane 07/10/2026",
+   "source_channel": "Rai",
+   "summary": "L'appunto di Marino sull'analisi del sangue sui pedali riporta un risultato: negativo.",
+   "topics": [
+    "Appunto di Marino: risultato negativo",
+    "appunto",
+    "Marino",
+    "risultato",
+    "negativo",
+    "pedali",
+    "sangue",
+    "test",
+    "combur"
+   ],
+   "tags": [
+    "appunto",
+    "Marino",
+    "risultato",
+    "negativo",
+    "pedali",
+    "sangue",
+    "test",
+    "combur"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:09",
+   "end": "01:22",
+   "name": "Bigliettino del 20 settembre 2007",
+   "category": "interview",
+   "source_title": "Garlasco, il test negativo sui pedali della bici di Stasi - Storie italiane 07/10/2026",
+   "source_channel": "Rai",
+   "summary": "Il bigliettino del 20 settembre: positivo al combur test, negativo all'opti test sul sangue umano.",
+   "topics": [
+    "Bigliettino del 20 settembre 2007",
+    "bigliettino",
+    "settembre",
+    "Marino",
+    "combur",
+    "positivo",
+    "opti",
+    "negativo",
+    "sangue",
+    "umano"
+   ],
+   "tags": [
+    "bigliettino",
+    "settembre",
+    "Marino",
+    "combur",
+    "positivo",
+    "opti",
+    "negativo",
+    "sangue",
+    "umano"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "02:20",
+   "end": "02:34",
+   "name": "Due test negativi andati a processo positivi",
+   "category": "interview",
+   "source_title": "Garlasco, il test negativo sui pedali della bici di Stasi - Storie italiane 07/10/2026",
+   "source_channel": "Rai",
+   "summary": "Due test negativi su tracce importanti sono andati a processo come positivi, dice la Procura.",
+   "topics": [
+    "Due test negativi andati a processo positivi",
+    "due",
+    "test",
+    "negativi",
+    "processo",
+    "positivi",
+    "Procura",
+    "comunicato",
+    "pedali"
+   ],
+   "tags": [
+    "due",
+    "test",
+    "negativi",
+    "processo",
+    "positivi",
+    "Procura",
+    "comunicato",
+    "pedali"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:19",
+   "name": "Il risultato è negativo",
+   "category": "hook",
+   "source_title": "Garlasco, il test negativo sui pedali della bici di Stasi - Storie italiane 07/10/2026",
+   "source_channel": "Rai",
+   "summary": "L'appunto di Marino: il risultato del test sui pedali sarebbe negativo.",
+   "topics": [
+    "Il risultato è negativo",
+    "risultato",
+    "negativo",
+    "appunto",
+    "Marino",
+    "pedali",
+    "sangue"
+   ],
+   "tags": [
+    "risultato",
+    "negativo",
+    "appunto",
+    "Marino",
+    "pedali",
+    "sangue"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:09",
+   "end": "01:22",
+   "name": "Positivo al combur, negativo all'opti",
+   "category": "hook",
+   "source_title": "Garlasco, il test negativo sui pedali della bici di Stasi - Storie italiane 07/10/2026",
+   "source_channel": "Rai",
+   "summary": "Positivo sul sangue in genere, negativo sul sangue umano: il 20 settembre 2007.",
+   "topics": [
+    "Positivo al combur, negativo all'opti",
+    "combur",
+    "positivo",
+    "opti",
+    "negativo",
+    "settembre",
+    "Marino",
+    "sangue",
+    "umano"
+   ],
+   "tags": [
+    "combur",
+    "positivo",
+    "opti",
+    "negativo",
+    "settembre",
+    "Marino",
+    "sangue",
+    "umano"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:19",
+   "name": "Negativo, negativo di questo test",
+   "category": "micro",
+   "source_title": "Garlasco, il test negativo sui pedali della bici di Stasi - Storie italiane 07/10/2026",
+   "source_channel": "Rai",
+   "summary": "Il risultato sarebbe negativo, negativo di questo test.",
+   "topics": [
+    "Negativo, negativo di questo test",
+    "negativo",
+    "test",
+    "Marino",
+    "appunto",
+    "pedali"
+   ],
+   "tags": [
+    "negativo",
+    "test",
+    "Marino",
+    "appunto",
+    "pedali"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "02:20",
+   "end": "02:32",
+   "name": "A processo con i test positivi",
+   "category": "micro",
+   "source_title": "Garlasco, il test negativo sui pedali della bici di Stasi - Storie italiane 07/10/2026",
+   "source_channel": "Rai",
+   "summary": "Test negativi andarono invece a processo con i test positivi.",
+   "topics": [
+    "A processo con i test positivi",
+    "processo",
+    "test",
+    "positivi",
+    "negativi",
+    "Procura",
+    "pedali"
+   ],
+   "tags": [
+    "processo",
+    "test",
+    "positivi",
+    "negativi",
+    "Procura",
+    "pedali"
+   ],
+   "speakers": [
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Marino",
+    "Stasi",
+    "Pavia"
+   ]
+  }
+ ]
+}

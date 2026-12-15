@@ -1,0 +1,195 @@
+{
+ "url": "https://www.youtube.com/watch?v=ybIx6b8Itfs",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-ybIx6b8Itfs",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:08",
+   "end": "00:44",
+   "name": "Il ritorno degli Elohim",
+   "category": "interview",
+   "source_title": "Disclosure e testi antichi: il ritorno degli Elohim?",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Disclosure e testi antichi: Biglino chiede se gli Elohim stanno tornando.",
+   "topics": [
+    "Il ritorno degli Elohim",
+    "ritorno",
+    "Elohim",
+    "disclosure",
+    "testi",
+    "antichi",
+    "Biglino"
+   ],
+   "tags": [
+    "ritorno",
+    "Elohim",
+    "disclosure",
+    "testi",
+    "antichi",
+    "Biglino"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Elohim",
+    "Disclosure"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:59",
+   "name": "Rivelazione e testi sacri",
+   "category": "interview",
+   "source_title": "Disclosure e testi antichi: il ritorno degli Elohim?",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "La disclosure moderna rilegge i testi sacri come verbali di contatto.",
+   "topics": [
+    "Rivelazione e testi sacri",
+    "rivelazione",
+    "testi",
+    "sacri",
+    "disclosure",
+    "Elohim"
+   ],
+   "tags": [
+    "rivelazione",
+    "testi",
+    "sacri",
+    "disclosure",
+    "Elohim"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Elohim",
+    "Disclosure"
+   ]
+  },
+  {
+   "start": "00:08",
+   "end": "00:23",
+   "name": "Gli Elohim stanno tornando",
+   "category": "hook",
+   "source_title": "Disclosure e testi antichi: il ritorno degli Elohim?",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Disclosure e testi antichi: il ritorno degli Elohim è possibile?",
+   "topics": [
+    "Gli Elohim stanno tornando",
+    "ritorno",
+    "Elohim",
+    "disclosure"
+   ],
+   "tags": [
+    "ritorno",
+    "Elohim",
+    "disclosure"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Elohim",
+    "Disclosure"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:35",
+   "name": "Verbali di contatto",
+   "category": "hook",
+   "source_title": "Disclosure e testi antichi: il ritorno degli Elohim?",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "I testi sacri letti come verbali di contatto antico.",
+   "topics": [
+    "Verbali di contatto",
+    "testi",
+    "sacri",
+    "verbali",
+    "contatto",
+    "disclosure"
+   ],
+   "tags": [
+    "testi",
+    "sacri",
+    "verbali",
+    "contatto",
+    "disclosure"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Elohim",
+    "Disclosure"
+   ]
+  },
+  {
+   "start": "00:08",
+   "end": "00:17",
+   "name": "Ritorno degli Elohim",
+   "category": "micro",
+   "source_title": "Disclosure e testi antichi: il ritorno degli Elohim?",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Il ritorno degli Elohim tra disclosure e testi antichi.",
+   "topics": [
+    "Ritorno degli Elohim",
+    "ritorno",
+    "Elohim",
+    "disclosure"
+   ],
+   "tags": [
+    "ritorno",
+    "Elohim",
+    "disclosure"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Elohim",
+    "Disclosure"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:35",
+   "name": "Testi come verbali",
+   "category": "micro",
+   "source_title": "Disclosure e testi antichi: il ritorno degli Elohim?",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "I racconti sacri diventano verbali di un contatto.",
+   "topics": [
+    "Testi come verbali",
+    "testi",
+    "verbali",
+    "contatto"
+   ],
+   "tags": [
+    "testi",
+    "verbali",
+    "contatto"
+   ],
+   "speakers": [
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Elohim",
+    "Disclosure"
+   ]
+  }
+ ]
+}

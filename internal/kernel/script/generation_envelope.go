@@ -49,11 +49,22 @@ type GenerationEnvelopeV2 struct {
 	// an active or completed record.
 	ForceRefresh bool `json:"force_refresh,omitempty"`
 
+	// InvalidationScope bypasses only the named artifact caches. Empty keeps
+	// every cache active. It is distinct from ForceRefresh, which bypasses
+	// every cache. Allowed values: tts, render, audio_master, final_assembly,
+	// assets.
+	InvalidationScope []string `json:"invalidation_scope,omitempty"`
+
 	// AllowScriptOverlap is the explicit operator override for a deliberate
 	// remake: the preflight duplicate gate reports the overlap as a warning
-	// instead of refusing the run. It never disables the gate silently, and
-	// every use is named in the preflight report.
+	// instead of refusing the run. It requires ScriptOverlapAuthorization so
+	// every use records who authorized it, why and which earlier script/job is
+	// the reference. It never disables the gate silently.
 	AllowScriptOverlap bool `json:"allow_script_overlap,omitempty"`
+	// ScriptOverlapAuthorization is the audit proof required when
+	// AllowScriptOverlap is true. Operator, Reference and Reason must be
+	// non-empty; AuthorizedAt is optional RFC3339 UTC.
+	ScriptOverlapAuthorization *ScriptOverlapAuthorization `json:"script_overlap_authorization,omitempty"`
 
 	// FinalJob marks this generation as requesting the final-render handoff.
 	// The complete final video is Master-owned, so a final job ALWAYS hands off
@@ -83,6 +94,37 @@ type GenerationEnvelopeV2 struct {
 	// batch generation, use multiple items — each is independently
 	// normalized, resolved, generated, and postprocessed.
 	Items []GenerationItemV2 `json:"items"`
+}
+
+// ScriptOverlapAuthorization records the operator proof for an explicit
+// script overlap override. It is persisted with the request and reported by
+// preflight so an override cannot be a silent boolean.
+type ScriptOverlapAuthorization struct {
+	Operator     string `json:"operator"`
+	Reference    string `json:"reference"`
+	Reason       string `json:"reason"`
+	AuthorizedAt string `json:"authorized_at,omitempty"`
+}
+
+// Invalidation scope names accepted by `invalidation_scope`.
+const (
+	InvalidationScopeTTS           = "tts"
+	InvalidationScopeRender        = "render"
+	InvalidationScopeAudioMaster   = "audio_master"
+	InvalidationScopeFinalAssembly = "final_assembly"
+	InvalidationScopeAssets        = "assets"
+)
+
+// IsKnownInvalidationScope reports whether scope is an accepted targeted
+// cache-invalidation target.
+func IsKnownInvalidationScope(scope string) bool {
+	switch strings.ToLower(strings.TrimSpace(scope)) {
+	case InvalidationScopeTTS, InvalidationScopeRender, InvalidationScopeAudioMaster,
+		InvalidationScopeFinalAssembly, InvalidationScopeAssets:
+		return true
+	default:
+		return false
+	}
 }
 
 // PublishingTarget is one social destination of a final composite. A caller
@@ -118,6 +160,11 @@ type GenerationItemV2 struct {
 	// results. When non-empty, the matching GenerationResult
 	// carries the same ID.
 	ID string `json:"id,omitempty"`
+	// EpisodeRevision is the explicit editorial revision of this episode.
+	// Empty defaults to "1". A technical retry keeps the same revision and
+	// approved text; a new editorial revision is compared as new content by
+	// the duplicate-overlap gate.
+	EpisodeRevision string `json:"episode_revision,omitempty"`
 	// OverlayCategories is the item-level default for scene category toggles.
 	// Per-segment settings inherit these values unless explicitly overridden.
 	OverlayCategories map[OverlayCategory]Toggle `json:"overlay_categories,omitempty"`

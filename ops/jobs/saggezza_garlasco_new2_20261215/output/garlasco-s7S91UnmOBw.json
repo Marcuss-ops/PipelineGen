@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=s7S91UnmOBw",
+ "title": "Garlasco, Garofano e Marino nel mirino dei PM - Ore 14 Sera 10/12/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:18",
+   "topic": "Garofano e Marino nel mirino dei PM",
+   "vector_description": "Garofano Marino mirino PM Pavia indagini RIS 2007",
+   "summary": "Garofano e Marino finiscono nel mirino dei magistrati di Pavia."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:10",
+   "end": "01:25",
+   "topic": "Perquisizioni RIS di Parma in corso",
+   "vector_description": "perquisizioni RIS Parma Marino casa Moscova Pavia ordine",
+   "summary": "Le perquisizioni alla casa di Marino e al RIS di Parma proseguono su ordine della Procura di Pavia."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:20",
+   "end": "02:35",
+   "topic": "Scambio volontario cucchiaino-pedali ipotizzato",
+   "vector_description": "scambio volontario cucchiaino reperto 29 pedali BP Umberto Dei",
+   "summary": "Si indaga se lo scambio tra cucchiaino della colazione e campione sui pedali sia stato volontario."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:04",
+   "end": "00:18",
+   "topic": "Nel mirino dei magistrati",
+   "vector_description": "mirino magistrati Garofano Marino RIS",
+   "summary": "Garofano e Marino nel mirino dei PM di Pavia."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:20",
+   "end": "02:35",
+   "topic": "Scambio volontario tra campioni?",
+   "vector_description": "scambio volontario campioni cucchiaino pedali BP",
+   "summary": "Si ipotizza uno scambio volontario tra il cucchiaino e il campione sui pedali."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:10",
+   "end": "01:21",
+   "topic": "Perquisizioni ancora in corso",
+   "vector_description": "perquisizioni corso casa Marino RIS Parma mattina",
+   "summary": "Le perquisizioni sono ancora in corso, iniziate la mattina presto."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:20",
+   "end": "02:31",
+   "topic": "Il famoso BP sui pedali",
+   "vector_description": "BP pedali bici Umberto Dei settembre 2007 campione",
+   "summary": "Il campione repertato a settembre 2007 sui pedali della bici Umberto Dei di Stasi."
+  }
+ ]
+}

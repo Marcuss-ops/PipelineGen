@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=B_UXMsLUKUk",
+ "title": "CANALE ITALIA - Versace intervista Biglino",
+ "channel": "Mauro Biglino Official Channel",
+ "subject": "Gianluca Versace",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:44",
+   "topic": "Intervista a Canale Italia",
+   "vector_description": "Canale Italia Versace intervista Biglino Bibbia Elohim",
+   "summary": "Gianluca Versace intervista Biglino su Bibbia ed Elohim."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:19",
+   "end": "03:52",
+   "topic": "Ciò che dice davvero la Bibbia",
+   "vector_description": "Bibbia dice davvero Elohim traduzione testi",
+   "summary": "Biglino torna a ciò che la Bibbia dice davvero, traduzione alla mano."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:16",
+   "topic": "Intervista in TV",
+   "vector_description": "Versace Biglino Canale Italia intervista",
+   "summary": "Biglino ospite a Canale Italia con Gianluca Versace."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:19",
+   "end": "03:32",
+   "topic": "Traduzione alla mano",
+   "vector_description": "traduzione Bibbia davvero dice",
+   "summary": "Ciò che dice davvero la Bibbia, parola per parola."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:16",
+   "topic": "Biglino in intervista",
+   "vector_description": "Biglino intervista Versace",
+   "summary": "Biglino racconta la sua lettura della Bibbia in TV."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:19",
+   "end": "03:32",
+   "topic": "Dice davvero la Bibbia",
+   "vector_description": "Bibbia dice davvero traduzione",
+   "summary": "Bisogna leggere ciò che la Bibbia dice davvero."
+  }
+ ]
+}

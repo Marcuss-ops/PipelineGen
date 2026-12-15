@@ -1,0 +1,288 @@
+{
+ "url": "https://www.youtube.com/watch?v=0qYStIsqLOo",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-0qYStIsqLOo",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:04",
+   "end": "00:19",
+   "name": "Avete in mano la mia vita, dice Stasi",
+   "category": "interview",
+   "source_title": "Garlasco, la Procura riapre il caso: cosa cambia per Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "A distanza di oltre 12 anni le parole di Stasi pesano alla luce dell'istanza di revisione della Procura generale di Milano.",
+   "topics": [
+    "Avete in mano la mia vita, dice Stasi",
+    "Stasi",
+    "avete",
+    "mano",
+    "vita",
+    "giustizia",
+    "colpevole",
+    "innocente",
+    "revisione",
+    "Milano",
+    "Nanni"
+   ],
+   "tags": [
+    "Stasi",
+    "avete",
+    "mano",
+    "vita",
+    "giustizia",
+    "colpevole",
+    "innocente",
+    "revisione",
+    "Milano",
+    "Nanni"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Tontodonati",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "DNA sui pedali frutto di manipolazione",
+   "category": "interview",
+   "source_title": "Garlasco, la Procura riapre il caso: cosa cambia per Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "La Procura generale punta sul DNA sui pedali, che sarebbe frutto di manipolazione.",
+   "topics": [
+    "DNA sui pedali frutto di manipolazione",
+    "DNA",
+    "pedali",
+    "manipolazione",
+    "Procura",
+    "Milano",
+    "Nanni",
+    "Stasi",
+    "bici"
+   ],
+   "tags": [
+    "DNA",
+    "pedali",
+    "manipolazione",
+    "Procura",
+    "Milano",
+    "Nanni",
+    "Stasi",
+    "bici"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Tontodonati",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:36",
+   "end": "01:50",
+   "name": "Omicidio iniziato dopo le 9:45, alibi tesi",
+   "category": "interview",
+   "source_title": "Garlasco, la Procura riapre il caso: cosa cambia per Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "L'analisi sul cibo nello stomaco di Chiara colloca l'inizio dopo le 9:45: combacia con l'alibi della tesi di Stasi.",
+   "topics": [
+    "Omicidio iniziato dopo le 9:45, alibi tesi",
+    "azione",
+    "omicida",
+    "9:45",
+    "mezzora",
+    "tesi",
+    "laurea",
+    "alibi",
+    "Stasi",
+    "stomaco",
+    "colazione"
+   ],
+   "tags": [
+    "azione",
+    "omicida",
+    "9:45",
+    "mezzora",
+    "tesi",
+    "laurea",
+    "alibi",
+    "Stasi",
+    "stomaco",
+    "colazione"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Tontodonati",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "00:04",
+   "end": "00:19",
+   "name": "Avete in mano la mia vita",
+   "category": "hook",
+   "source_title": "Garlasco, la Procura riapre il caso: cosa cambia per Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "Stasi: avete in mano la mia vita, spero sia giustizia e non necessità di un colpevole.",
+   "topics": [
+    "Avete in mano la mia vita",
+    "avete",
+    "mano",
+    "vita",
+    "Stasi",
+    "giustizia",
+    "innocente",
+    "colpevole"
+   ],
+   "tags": [
+    "avete",
+    "mano",
+    "vita",
+    "Stasi",
+    "giustizia",
+    "innocente",
+    "colpevole"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Tontodonati",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:25",
+   "name": "La Procura riapre il caso",
+   "category": "hook",
+   "source_title": "Garlasco, la Procura riapre il caso: cosa cambia per Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "La Procura generale di Milano chiede di riaprire il caso Stasi.",
+   "topics": [
+    "La Procura riapre il caso",
+    "Procura",
+    "riapre",
+    "caso",
+    "DNA",
+    "pedali",
+    "manipolazione",
+    "Milano"
+   ],
+   "tags": [
+    "Procura",
+    "riapre",
+    "caso",
+    "DNA",
+    "pedali",
+    "manipolazione",
+    "Milano"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Tontodonati",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "00:04",
+   "end": "00:18",
+   "name": "Spero sia giustizia",
+   "category": "micro",
+   "source_title": "Garlasco, la Procura riapre il caso: cosa cambia per Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "Spero sia guidato da giustizia e non dalla necessità di trovare un colpevole in un innocente.",
+   "topics": [
+    "Spero sia giustizia",
+    "speranza",
+    "giustizia",
+    "Stasi",
+    "innocente",
+    "trovare",
+    "colpevole"
+   ],
+   "tags": [
+    "speranza",
+    "giustizia",
+    "Stasi",
+    "innocente",
+    "trovare",
+    "colpevole"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Tontodonati",
+    "Pavia"
+   ]
+  },
+  {
+   "start": "01:36",
+   "end": "01:49",
+   "name": "Uccisione dopo le 9:45",
+   "category": "micro",
+   "source_title": "Garlasco, la Procura riapre il caso: cosa cambia per Stasi - Storie italiane 01/12/2026",
+   "source_channel": "Rai",
+   "summary": "L'azione omicida iniziò non prima delle 9:45 e durò almeno mezz'ora.",
+   "topics": [
+    "Uccisione dopo le 9:45",
+    "uccisione",
+    "9:45",
+    "mezzora",
+    "alibi",
+    "tesi",
+    "Stasi"
+   ],
+   "tags": [
+    "uccisione",
+    "9:45",
+    "mezzora",
+    "alibi",
+    "tesi",
+    "Stasi"
+   ],
+   "speakers": [
+    "Francesca Nanni"
+   ],
+   "mentioned_people": [
+    "Stasi",
+    "Nanni",
+    "Tontodonati",
+    "Pavia"
+   ]
+  }
+ ]
+}

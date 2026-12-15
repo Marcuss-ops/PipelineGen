@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Hjp_5esMDJw",
+ "title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 2",
+ "channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+ "subject": "Red Ronnie",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:45",
+   "topic": "Invasione degli Ultracorpi e baccelli",
+   "vector_description": "invasione ultracorpi baccelli alieni posto anima emozione",
+   "summary": "Red Ronnie cita il film del 1956: gli alieni prendono il posto delle persone, senza anima né emozione."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:11",
+   "end": "02:50",
+   "topic": "Il corpo è un cappotto",
+   "vector_description": "corpo cappotto parte animica mentale spirituale contenitore",
+   "summary": "Il corpo è un cappotto che si consuma, mosso dalla parte animica, mentale e spirituale."
+  },
+  {
+   "clip_id": 3,
+   "start": "04:11",
+   "end": "04:50",
+   "topic": "Coscienza è presenza di vita",
+   "vector_description": "coscienza bicchiere morto animale vivo vita esperienza separazione",
+   "summary": "La coscienza è dimostrazione di vita: un bicchiere non ha coscienza, un animale sì. Viviamo per capire la separazione."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "04:11",
+   "end": "04:24",
+   "topic": "La vita è presenza di coscienza",
+   "vector_description": "vita presenza coscienza bicchiere morto animale vivo",
+   "summary": "La coscienza è la dimostrazione della vita: fine."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:11",
+   "end": "02:25",
+   "topic": "Il corpo cappotto che si consuma",
+   "vector_description": "corpo cappotto consuma muove dentro noi",
+   "summary": "Il corpo si consuma come un cappotto, ma si muove perché siamo noi dentro."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "04:11",
+   "end": "04:21",
+   "topic": "Un bicchiere non ha coscienza",
+   "vector_description": "bicchiere coscienza morto animale vivo",
+   "summary": "Un bicchiere non ha coscienza ed è morto; un animale ha coscienza ed è vivo."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:05",
+   "end": "00:16",
+   "topic": "Senza anima né emozione",
+   "vector_description": "baccelli anima emozione ultracorpi",
+   "summary": "Prendono il tuo posto: sei sempre tu, ma senza anima né emozione."
+  }
+ ]
+}

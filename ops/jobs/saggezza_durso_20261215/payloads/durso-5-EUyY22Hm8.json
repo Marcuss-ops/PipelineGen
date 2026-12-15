@@ -1,0 +1,375 @@
+{
+ "url": "https://www.youtube.com/watch?v=5-EUyY22Hm8",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+  "subfolder_name": "20261215-clips-5-EUyY22Hm8",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:28",
+   "end": "01:52",
+   "name": "Ho sentito un accanimento",
+   "category": "interview",
+   "source_title": "\"Ballando con le Stelle\": le polemiche tra Ornella Muti e Barbara D'Urso - Domenica In 06/12/2026",
+   "source_channel": "Rai",
+   "summary": "Barbara ammette: ho sentito un accanimento, ma sono felice; la mia vincita è il pubblico.",
+   "topics": [
+    "Ho sentito un accanimento",
+    "sentito",
+    "accanimento",
+    "vincita",
+    "stessa",
+    "pubblico",
+    "felice",
+    "ballato",
+    "Pasquale",
+    "balli",
+    "meravigliosi",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "sentito",
+    "accanimento",
+    "vincita",
+    "stessa",
+    "pubblico",
+    "felice",
+    "ballato",
+    "Pasquale",
+    "balli",
+    "meravigliosi",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ]
+  },
+  {
+   "start": "04:25",
+   "end": "04:53",
+   "name": "Ti metti sempre in paragone con me",
+   "category": "interview",
+   "source_title": "\"Ballando con le Stelle\": le polemiche tra Ornella Muti e Barbara D'Urso - Domenica In 06/12/2026",
+   "source_channel": "Rai",
+   "summary": "Barbara a Ornella al telefono: ti metti sempre in paragone con me, qualsiasi cosa faccio tu l'hai già fatta prima.",
+   "topics": [
+    "Ti metti sempre in paragone con me",
+    "metti",
+    "sempre",
+    "paragone",
+    "qualsiasi",
+    "cosa",
+    "faccio",
+    "hai",
+    "già",
+    "fatta",
+    "prima",
+    "tutorial",
+    "Ornella",
+    "Muti",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "metti",
+    "sempre",
+    "paragone",
+    "qualsiasi",
+    "cosa",
+    "faccio",
+    "hai",
+    "già",
+    "fatta",
+    "prima",
+    "tutorial",
+    "Ornella",
+    "Muti",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ]
+  },
+  {
+   "start": "05:12",
+   "end": "05:48",
+   "name": "Pasquale oggetto del desiderio",
+   "category": "interview",
+   "source_title": "\"Ballando con le Stelle\": le polemiche tra Ornella Muti e Barbara D'Urso - Domenica In 06/12/2026",
+   "source_channel": "Rai",
+   "summary": "Ornella: Pasquale è l'oggetto del desiderio; Barbara: gli sono grata, ha sbloccato tantissime cose nella mia vita.",
+   "topics": [
+    "Pasquale oggetto del desiderio",
+    "Pasquale",
+    "oggetto",
+    "desiderio",
+    "gelosia",
+    "grata",
+    "sbloccato",
+    "vita",
+    "tantissime",
+    "cose",
+    "Barbara",
+    "D'Urso",
+    "Ornella",
+    "Muti"
+   ],
+   "tags": [
+    "Pasquale",
+    "oggetto",
+    "desiderio",
+    "gelosia",
+    "grata",
+    "sbloccato",
+    "vita",
+    "tantissime",
+    "cose",
+    "Barbara",
+    "D'Urso",
+    "Ornella",
+    "Muti"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ]
+  },
+  {
+   "start": "03:01",
+   "end": "03:13",
+   "name": "La topline si impara in due giorni",
+   "category": "hook",
+   "source_title": "\"Ballando con le Stelle\": le polemiche tra Ornella Muti e Barbara D'Urso - Domenica In 06/12/2026",
+   "source_channel": "Rai",
+   "summary": "Pasquale: la topline si impara in due giorni, ricordatevelo, siete tutti degli asini.",
+   "topics": [
+    "La topline si impara in due giorni",
+    "topline",
+    "impara",
+    "due",
+    "giorni",
+    "ricordatevelo",
+    "siete",
+    "tutti",
+    "degli",
+    "asini",
+    "Pasquale",
+    "Rocca",
+    "Ballando"
+   ],
+   "tags": [
+    "topline",
+    "impara",
+    "due",
+    "giorni",
+    "ricordatevelo",
+    "siete",
+    "tutti",
+    "degli",
+    "asini",
+    "Pasquale",
+    "Rocca",
+    "Ballando"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ]
+  },
+  {
+   "start": "05:24",
+   "end": "05:36",
+   "name": "Oggetto del desiderio",
+   "category": "hook",
+   "source_title": "\"Ballando con le Stelle\": le polemiche tra Ornella Muti e Barbara D'Urso - Domenica In 06/12/2026",
+   "source_channel": "Rai",
+   "summary": "Pasquale è quell'oggetto del desiderio: battuta sulle gelosie a Ballando.",
+   "topics": [
+    "Oggetto del desiderio",
+    "oggetto",
+    "desiderio",
+    "Pasquale",
+    "Rocca",
+    "Barbara",
+    "D'Urso",
+    "Ornella",
+    "Muti",
+    "gelosia"
+   ],
+   "tags": [
+    "oggetto",
+    "desiderio",
+    "Pasquale",
+    "Rocca",
+    "Barbara",
+    "D'Urso",
+    "Ornella",
+    "Muti",
+    "gelosia"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ]
+  },
+  {
+   "start": "04:46",
+   "end": "04:59",
+   "name": "Teatrino prima puntata finte nomi noi",
+   "category": "micro",
+   "source_title": "\"Ballando con le Stelle\": le polemiche tra Ornella Muti e Barbara D'Urso - Domenica In 06/12/2026",
+   "source_channel": "Rai",
+   "summary": "In questo teatrino della prima puntata non ce la siamo finite, io e te, e non per nostra volontà.",
+   "topics": [
+    "Teatrino prima puntata finte nomi noi",
+    "teatrino",
+    "prima",
+    "puntata",
+    "finite",
+    "nostra",
+    "volontà",
+    "accanimento",
+    "sentito",
+    "verità",
+    "Barbara",
+    "D'Urso",
+    "Ornella",
+    "Muti"
+   ],
+   "tags": [
+    "teatrino",
+    "prima",
+    "puntata",
+    "finite",
+    "nostra",
+    "volontà",
+    "accanimento",
+    "sentito",
+    "verità",
+    "Barbara",
+    "D'Urso",
+    "Ornella",
+    "Muti"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ]
+  },
+  {
+   "start": "06:15",
+   "end": "06:28",
+   "name": "Single da anni non me lo ricordo più",
+   "category": "micro",
+   "source_title": "\"Ballando con le Stelle\": le polemiche tra Ornella Muti e Barbara D'Urso - Domenica In 06/12/2026",
+   "source_channel": "Rai",
+   "summary": "Barbara, single da anni: non me lo ricordo manco più da quanto, saranno dieci, otto, sette anni.",
+   "topics": [
+    "Single da anni non me lo ricordo più",
+    "single",
+    "quanto",
+    "anni",
+    "dieci",
+    "otto",
+    "sette",
+    "ricordo",
+    "manco",
+    "più",
+    "mancanza",
+    "compagno",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "single",
+    "quanto",
+    "anni",
+    "dieci",
+    "otto",
+    "sette",
+    "ricordo",
+    "manco",
+    "più",
+    "mancanza",
+    "compagno",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Ornella Muti",
+    "Pasquale La Rocca",
+    "Mara Venier"
+   ]
+  }
+ ]
+}

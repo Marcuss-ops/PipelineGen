@@ -1,0 +1,276 @@
+{
+ "url": "https://www.youtube.com/watch?v=VHR5x1pon_k",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VWuLse3zHSKTwaRgWzjTzmwemuezBay0",
+  "subfolder_name": "20261215-clips-VHR5x1pon_k",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:08",
+   "end": "00:22",
+   "name": "Telefonata Garofano-Marino il 5 gennaio 2026",
+   "category": "interview",
+   "source_title": "Garlasco, the mystery of the phone call between Marino and Garofano - Ore 14",
+   "source_channel": "Rai",
+   "summary": "Garofano e Marino non si sentivano da anni, poi la telefonata del 5 gennaio 2026 emerge dai tabulati.",
+   "topics": [
+    "Telefonata Garofano-Marino il 5 gennaio 2026",
+    "telefonata",
+    "Garofano",
+    "Marino",
+    "gennaio",
+    "2026",
+    "tabulati",
+    "limiti"
+   ],
+   "tags": [
+    "telefonata",
+    "Garofano",
+    "Marino",
+    "gennaio",
+    "2026",
+    "tabulati",
+    "limiti"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:24",
+   "name": "Prima risposta RIS incompleta nell'autunno",
+   "category": "interview",
+   "source_title": "Garlasco, the mystery of the phone call between Marino and Garofano - Ore 14",
+   "source_channel": "Rai",
+   "summary": "In autunno il RIS risponde in modo incompleto alla richiesta di documenti della procura.",
+   "topics": [
+    "Prima risposta RIS incompleta nell'autunno",
+    "RIS",
+    "autunno",
+    "risposta",
+    "incompleta",
+    "documenti",
+    "mancanti",
+    "procura"
+   ],
+   "tags": [
+    "RIS",
+    "autunno",
+    "risposta",
+    "incompleta",
+    "documenti",
+    "mancanti",
+    "procura"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:25",
+   "name": "Contatti 22 giorni prima della nuova richiesta",
+   "category": "interview",
+   "source_title": "Garlasco, the mystery of the phone call between Marino and Garofano - Ore 14",
+   "source_channel": "Rai",
+   "summary": "I contatti riprendono 22 giorni prima che la procura torni a chiedere i documenti mancanti sui pedali.",
+   "topics": [
+    "Contatti 22 giorni prima della nuova richiesta",
+    "contatti",
+    "giorni",
+    "prima",
+    "procura",
+    "Pavia",
+    "documenti",
+    "mancanti",
+    "gennaio",
+    "tabella"
+   ],
+   "tags": [
+    "contatti",
+    "giorni",
+    "prima",
+    "procura",
+    "Pavia",
+    "documenti",
+    "mancanti",
+    "gennaio",
+    "tabella"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio"
+   ]
+  },
+  {
+   "start": "00:08",
+   "end": "00:22",
+   "name": "Il mistero della telefonata del 5 gennaio",
+   "category": "hook",
+   "source_title": "Garlasco, the mystery of the phone call between Marino and Garofano - Ore 14",
+   "source_channel": "Rai",
+   "summary": "Chi ha chiamato tra Garofano e Marino il 5 gennaio? Non lo sappiamo ancora.",
+   "topics": [
+    "Il mistero della telefonata del 5 gennaio",
+    "mistero",
+    "telefonata",
+    "gennaio",
+    "Garofano",
+    "Marino",
+    "chi",
+    "chiama"
+   ],
+   "tags": [
+    "mistero",
+    "telefonata",
+    "gennaio",
+    "Garofano",
+    "Marino",
+    "chi",
+    "chiama"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:25",
+   "name": "22 giorni prima della richiesta della Procura",
+   "category": "hook",
+   "source_title": "Garlasco, the mystery of the phone call between Marino and Garofano - Ore 14",
+   "source_channel": "Rai",
+   "summary": "22 giorni prima che la procura chieda di nuovo i documenti, riprendono i contatti.",
+   "topics": [
+    "22 giorni prima della richiesta della Procura",
+    "giorni",
+    "prima",
+    "procura",
+    "documenti",
+    "pedali",
+    "tabella",
+    "sbianchettata"
+   ],
+   "tags": [
+    "giorni",
+    "prima",
+    "procura",
+    "documenti",
+    "pedali",
+    "tabella",
+    "sbianchettata"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio"
+   ]
+  },
+  {
+   "start": "00:08",
+   "end": "00:20",
+   "name": "Chi chiama l'altro?",
+   "category": "micro",
+   "source_title": "Garlasco, the mystery of the phone call between Marino and Garofano - Ore 14",
+   "source_channel": "Rai",
+   "summary": "Non sappiamo chi dei due abbia chiamato, né se fossero solo auguri.",
+   "topics": [
+    "Chi chiama l'altro?",
+    "chi",
+    "chiama",
+    "Garofano",
+    "Marino",
+    "tabulati",
+    "auguri"
+   ],
+   "tags": [
+    "chi",
+    "chiama",
+    "Garofano",
+    "Marino",
+    "tabulati",
+    "auguri"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:22",
+   "name": "Il 30 gennaio la tabella sbianchettata",
+   "category": "micro",
+   "source_title": "Garlasco, the mystery of the phone call between Marino and Garofano - Ore 14",
+   "source_channel": "Rai",
+   "summary": "Il 30 gennaio il RIS invia la tabella sbianchettata ai PM di Parma.",
+   "topics": [
+    "Il 30 gennaio la tabella sbianchettata",
+    "gennaio",
+    "tabella",
+    "sbianchettata",
+    "RIS",
+    "Parma"
+   ],
+   "tags": [
+    "gennaio",
+    "tabella",
+    "sbianchettata",
+    "RIS",
+    "Parma"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Alberto Marino"
+   ],
+   "mentioned_people": [
+    "Garofano",
+    "Marino",
+    "Sempio"
+   ]
+  }
+ ]
+}

@@ -101,10 +101,18 @@ func AppendFinalJobRuntimeAsset(dst *[]any, seen map[string]bool, role string, r
 	if id == "" {
 		id = FinalJobStringValue(ref["asset_id"])
 	}
-	if id == "" || seen[role+":"+id] {
+	// Runtime identity is (asset_id, sha256): two variants may share a
+	// friendly asset id with different bytes, while the same id and same
+	// SHA-256 is one Master asset.
+	sha := strings.ToLower(strings.TrimSpace(FinalJobStringValue(ref["sha256"])))
+	key := role + ":" + id
+	if sha != "" {
+		key += ":" + sha
+	}
+	if id == "" || seen[key] {
 		return
 	}
-	seen[role+":"+id] = true
+	seen[key] = true
 	item := make(map[string]any, len(ref)+1)
 	for key, value := range ref {
 		// Keep worker-local cache and stock paths out of the remote FINALIZE
@@ -136,7 +144,22 @@ func appendFinalJobRuntimeAssetTyped(dst *[]finaljob.RuntimeAssetV1, seen map[st
 	} else if id == "" {
 		id = assetID
 	}
-	if id == "" || seen[role+":"+id] {
+	// Dedupe by the immutable Master identity (asset_id, sha256), not by
+	// clip_id or by the friendly id alone: a different variant with a new
+	// SHA-256 must travel as its own runtime asset.
+	sha := strings.ToLower(strings.TrimSpace(FinalJobStringValue(ref["sha256"])))
+	if sha == "" {
+		sha = strings.ToLower(strings.TrimSpace(FinalJobStringValue(ref["final_audio_sha256"])))
+	}
+	identity := assetID
+	if identity == "" {
+		identity = id
+	}
+	key := role + ":" + identity
+	if sha != "" {
+		key += ":" + sha
+	}
+	if key == role+":" || seen[key] {
 		return nil
 	}
 	item := make(map[string]any, len(ref)+1)
@@ -154,7 +177,7 @@ func appendFinalJobRuntimeAssetTyped(dst *[]finaljob.RuntimeAssetV1, seen map[st
 	if err != nil {
 		return fmt.Errorf("encode final_job runtime asset %q: %w", id, err)
 	}
-	seen[role+":"+id] = true
+	seen[key] = true
 	*dst = append(*dst, asset)
 	return nil
 }

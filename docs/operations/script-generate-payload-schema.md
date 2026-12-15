@@ -1334,6 +1334,21 @@ preflight:
   (`mode=segment-v1`). The hit is re-validated against the current gates before
   use; `force_refresh` bypasses the cache. This is what lets a one-scene fix
   reuse the other 89 scenes instead of regenerating the whole script.
+- **Invalidazione mirata (`invalidation_scope`) vs `force_refresh`.** L'envelope
+  accetta `invalidation_scope: ["tts" | "render" | "audio_master" |
+  "final_assembly" | "assets"]`. Ogni scope bypassa solo la cache indicata:
+  `tts` rigenera la sintesi vocale; `render` bypassa checkpoint e cache di riuso
+  dei render localizzati; `audio_master` bypassa checkpoint e cache del master
+  audio; `final_assembly` ignora il receipt del final job e forza un nuovo
+  submit; `assets` imposta solo `ForceRefreshAssets`. Gli altri checkpoint
+  restano validi. `force_refresh` resta l'interruttore globale che invalida
+  tutte le cache: usarlo solo per rigenerazione totale. Il runner registra
+  `force_refresh` e `invalidation_scope` nella voce `scriptgeneration:
+  invalidation policy`.
+  Esempio cambio pitch (`-12Hz` → `-18Hz`): il fingerprint V4 cambia, quindi
+  `tts` e `audio_master` vanno rigenerati; i render video non dipendono
+  dall'audio TTS e restano riusati. Inviare `invalidation_scope: ["tts",
+  "audio_master"]`, non `force_refresh: true`.
 - `BEATS_PLANNED` (warning) — `script_params.auto_beats=true` accepts a segment
   above 220 words and names the plan the generator will run (for example
   `900 → [220 220 220 240]`). Each beat is one model call with progressive
@@ -1386,6 +1401,100 @@ present.
    `map_type`, `map_camera_animation` and `map_label_animation` are rejected
    by path in version 3 (see [Contract versions](#contract-versions)); the
    same body still decodes under `version: 2`.
+
+## Script overlap authorization and episode revision (tickets 13-14)
+
+These are envelope/item authorization and editorial-identity rules for
+script generation. They do not add a service, cache or scheduler.
+
+### Authorized `allow_script_overlap`
+
+- `allow_script_overlap=true` alone is **rejected**. It must carry
+  `script_overlap_authorization` with non-empty `operator`, `reference` and
+  `reason`. `authorized_at` is optional and must be RFC3339 when present.
+- An authorization without `allow_script_overlap=true` is also rejected;
+  orphan authorizations are not accepted silently.
+- Validation/preflight/payloadcheck fail before submit. With a complete
+  authorization, preflight passes as a warning naming
+  `authorized_by=<operator> reference=<reference> reason=<reason>`.
+- Use this only for a motivated identical remake. Do not use it to bypass
+  the overlap gate between distinct episodes.
+- The proof is kept in the job payload, `GenerationRun.Request`, and script
+  ledger metadata (`allow_script_overlap`, `script_overlap_authorization`).
+
+Valid:
+
+```json
+{
+  "version": 3,
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "marcuss-ops",
+    "reference": "garlasco-ep01-canary-pre-ticket13",
+    "reason": "Canary stock ep01 identical remake with prior authorization",
+    "authorized_at": "2026-12-15T10:00:00Z"
+  },
+  "items": [{
+    "id": "garlasco-ep01",
+    "episode_revision": "1",
+    "source": {"type": "text", "source_text": "..."}
+  }]
+}
+```
+
+Invalid:
+
+```json
+{
+  "version": 3,
+  "allow_script_overlap": true,
+  "items": [{
+    "id": "garlasco-ep01",
+    "source": {"type": "text", "source_text": "..."}
+  }]
+}
+```
+
+Historical payloads under `ops/jobs/` with `allow_script_overlap=true` but no
+authorization will now be rejected. Correct them explicitly before resend;
+do not remove the override just to hide the error. The active canary payloads
+`garlasco-ep01-metodo-garofano-ris-canary2-stock.generate.json` and
+`garlasco-ep01-metodo-garofano-ris-canary3-stockorig.generate.json` already
+carry the explicit authorization above.
+
+### Episode identity, revision, attempt and idempotency
+
+- Each item may carry `episode_revision`. It is an explicit editorial
+  revision string, default `"1"` when omitted, normalized and bounded.
+- The episode identity is derived as `project:generation_item_id`; do not
+  invent an arbitrary `episode_id` in the payload.
+- A technical retry keeps the same `episode_revision`. A new editorial
+  revision must be explicit and is compared by the overlap gate as new
+  content. `RecentNarratives` excludes only the same
+  `episode_id` + `episode_revision` pair; legacy rows without episode
+  identity stay visible and blocking.
+- When the caller gives no idempotency key, the derived key uses episode +
+  revision + approved-payload hash + attempt kind/number
+  (`IdempotencyKeySource="episode"`); an explicit caller key remains
+  `IdempotencyKeySource="explicit"`.
+- Attempt kind is normalized from the revision context: same revision =
+  technical retry; a new revision = editorial revision. A technical retry
+  without a new revision can still be ambiguous when run/metadata proof is
+  missing; reconciliation leaves ambiguous rows untouched.
+- Migrations `312_scripts_episode_id.sql` and
+  `313_scripts_episode_revision.sql` add the ledger columns/indexes.
+  Legacy reconciliation may use `scripts.metadata_json` and proof from
+  `run_observability.workflow_payload_json` (`source=job_run`, run/job ids);
+  conflicting identity/revision stays ambiguous. These migrations are in
+  the worktree; they are not claimed applied live without an approved deploy.
+
+### Operator flow
+
+Use `scripts/submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT]`
+for script jobs. It checks disk/health, calls `/api/script/preflight`,
+submits, then polls the same job. Run preflight first for canary payloads;
+do not submit while jobs are active or while the canary is not approved.
+No job, binary or service was started to verify these local contract changes.
 
 ## Related
 

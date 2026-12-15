@@ -1,0 +1,201 @@
+{
+ "url": "https://www.youtube.com/watch?v=85VTLeMxttQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261215-clips-85VTLeMxttQ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:44",
+   "name": "Alieni sulla Terra da migliaia di anni",
+   "category": "interview",
+   "source_title": "Alieni, Malanga: Sono sulla Terra da migliaia di anni",
+   "source_channel": "Tag24",
+   "summary": "Malanga sostiene che gli alieni sono sulla Terra da migliaia di anni e sfruttano l'umanità.",
+   "topics": [
+    "Alieni sulla Terra da migliaia di anni",
+    "alieni",
+    "terra",
+    "migliaia",
+    "anni",
+    "sfruttano",
+    "umanità",
+    "Malanga"
+   ],
+   "tags": [
+    "alieni",
+    "terra",
+    "migliaia",
+    "anni",
+    "sfruttano",
+    "umanità",
+    "Malanga"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:49",
+   "name": "Testi e prove antiche",
+   "category": "interview",
+   "source_title": "Alieni, Malanga: Sono sulla Terra da migliaia di anni",
+   "source_channel": "Tag24",
+   "summary": "Malanga porta testi e prove antiche della presenza aliena sulla Terra.",
+   "topics": [
+    "Testi e prove antiche",
+    "testi",
+    "antichi",
+    "prove",
+    "alieni",
+    "Malanga",
+    "intervista"
+   ],
+   "tags": [
+    "testi",
+    "antichi",
+    "prove",
+    "alieni",
+    "Malanga",
+    "intervista"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:17",
+   "name": "Da migliaia di anni qui",
+   "category": "hook",
+   "source_title": "Alieni, Malanga: Sono sulla Terra da migliaia di anni",
+   "source_channel": "Tag24",
+   "summary": "Sono sulla Terra da migliaia di anni e sfruttano l'umanità.",
+   "topics": [
+    "Da migliaia di anni qui",
+    "alieni",
+    "migliaia",
+    "anni",
+    "terra",
+    "sfruttano"
+   ],
+   "tags": [
+    "alieni",
+    "migliaia",
+    "anni",
+    "terra",
+    "sfruttano"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "02:10",
+   "end": "02:23",
+   "name": "Prove nei testi antichi",
+   "category": "hook",
+   "source_title": "Alieni, Malanga: Sono sulla Terra da migliaia di anni",
+   "source_channel": "Tag24",
+   "summary": "Le prove sarebbero nei testi antichi della storia umana.",
+   "topics": [
+    "Prove nei testi antichi",
+    "testi",
+    "antichi",
+    "alieni",
+    "prove"
+   ],
+   "tags": [
+    "testi",
+    "antichi",
+    "alieni",
+    "prove"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:17",
+   "name": "Sfruttano l'umanità",
+   "category": "micro",
+   "source_title": "Alieni, Malanga: Sono sulla Terra da migliaia di anni",
+   "source_channel": "Tag24",
+   "summary": "Gli alieni sfruttano l'umanità da migliaia di anni.",
+   "topics": [
+    "Sfruttano l'umanità",
+    "sfruttano",
+    "umanità",
+    "alieni",
+    "terra"
+   ],
+   "tags": [
+    "sfruttano",
+    "umanità",
+    "alieni",
+    "terra"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "01:04",
+   "end": "01:17",
+   "name": "Sono sempre stati qui",
+   "category": "micro",
+   "source_title": "Alieni, Malanga: Sono sulla Terra da migliaia di anni",
+   "source_channel": "Tag24",
+   "summary": "La loro presenza sulla Terra sarebbe antichissima.",
+   "topics": [
+    "Sono sempre stati qui",
+    "sempre",
+    "stati",
+    "qui",
+    "alieni",
+    "presenza"
+   ],
+   "tags": [
+    "sempre",
+    "stati",
+    "qui",
+    "alieni",
+    "presenza"
+   ],
+   "speakers": [
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  }
+ ]
+}

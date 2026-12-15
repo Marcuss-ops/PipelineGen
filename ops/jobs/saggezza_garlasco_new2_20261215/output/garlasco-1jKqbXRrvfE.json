@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=1jKqbXRrvfE",
+ "title": "Garlasco, il test negativo sui pedali della bici di Stasi - Storie italiane 07/10/2026",
+ "channel": "Rai",
+ "subject": "Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:19",
+   "topic": "Appunto di Marino: risultato negativo",
+   "vector_description": "appunto Marino risultato negativo pedali sangue test combur",
+   "summary": "L'appunto di Marino sull'analisi del sangue sui pedali riporta un risultato: negativo."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:09",
+   "end": "01:22",
+   "topic": "Bigliettino del 20 settembre 2007",
+   "vector_description": "bigliettino 20 settembre Marino combur positivo opti negativo sangue umano",
+   "summary": "Il bigliettino del 20 settembre: positivo al combur test, negativo all'opti test sul sangue umano."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:20",
+   "end": "02:34",
+   "topic": "Due test negativi andati a processo positivi",
+   "vector_description": "due test negativi processo positivi Procura comunicato pedali",
+   "summary": "Due test negativi su tracce importanti sono andati a processo come positivi, dice la Procura."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:19",
+   "topic": "Il risultato è negativo",
+   "vector_description": "risultato negativo appunto Marino pedali sangue",
+   "summary": "L'appunto di Marino: il risultato del test sui pedali sarebbe negativo."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:09",
+   "end": "01:22",
+   "topic": "Positivo al combur, negativo all'opti",
+   "vector_description": "combur positivo opti negativo 20 settembre Marino sangue umano",
+   "summary": "Positivo sul sangue in genere, negativo sul sangue umano: il 20 settembre 2007."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:19",
+   "topic": "Negativo, negativo di questo test",
+   "vector_description": "negativo test Marino appunto pedali",
+   "summary": "Il risultato sarebbe negativo, negativo di questo test."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:20",
+   "end": "02:32",
+   "topic": "A processo con i test positivi",
+   "vector_description": "processo test positivi negativi Procura pedali",
+   "summary": "Test negativi andarono invece a processo con i test positivi."
+  }
+ ]
+}

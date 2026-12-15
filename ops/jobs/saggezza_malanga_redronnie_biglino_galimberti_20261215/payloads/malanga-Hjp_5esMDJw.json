@@ -1,0 +1,254 @@
+{
+ "url": "https://www.youtube.com/watch?v=Hjp_5esMDJw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+  "subfolder_name": "20261215-clips-Hjp_5esMDJw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:45",
+   "name": "Invasione degli Ultracorpi e baccelli",
+   "category": "interview",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 2",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Red Ronnie cita il film del 1956: gli alieni prendono il posto delle persone, senza anima né emozione.",
+   "topics": [
+    "Invasione degli Ultracorpi e baccelli",
+    "invasione",
+    "ultracorpi",
+    "baccelli",
+    "alieni",
+    "posto",
+    "anima",
+    "emozione"
+   ],
+   "tags": [
+    "invasione",
+    "ultracorpi",
+    "baccelli",
+    "alieni",
+    "posto",
+    "anima",
+    "emozione"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:50",
+   "name": "Il corpo è un cappotto",
+   "category": "interview",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 2",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Il corpo è un cappotto che si consuma, mosso dalla parte animica, mentale e spirituale.",
+   "topics": [
+    "Il corpo è un cappotto",
+    "corpo",
+    "cappotto",
+    "parte",
+    "animica",
+    "mentale",
+    "spirituale",
+    "contenitore"
+   ],
+   "tags": [
+    "corpo",
+    "cappotto",
+    "parte",
+    "animica",
+    "mentale",
+    "spirituale",
+    "contenitore"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "04:11",
+   "end": "04:50",
+   "name": "Coscienza è presenza di vita",
+   "category": "interview",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 2",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "La coscienza è dimostrazione di vita: un bicchiere non ha coscienza, un animale sì. Viviamo per capire la separazione.",
+   "topics": [
+    "Coscienza è presenza di vita",
+    "coscienza",
+    "bicchiere",
+    "morto",
+    "animale",
+    "vivo",
+    "vita",
+    "esperienza",
+    "separazione"
+   ],
+   "tags": [
+    "coscienza",
+    "bicchiere",
+    "morto",
+    "animale",
+    "vivo",
+    "vita",
+    "esperienza",
+    "separazione"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "04:11",
+   "end": "04:24",
+   "name": "La vita è presenza di coscienza",
+   "category": "hook",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 2",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "La coscienza è la dimostrazione della vita: fine.",
+   "topics": [
+    "La vita è presenza di coscienza",
+    "vita",
+    "presenza",
+    "coscienza",
+    "bicchiere",
+    "morto",
+    "animale",
+    "vivo"
+   ],
+   "tags": [
+    "vita",
+    "presenza",
+    "coscienza",
+    "bicchiere",
+    "morto",
+    "animale",
+    "vivo"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "02:11",
+   "end": "02:25",
+   "name": "Il corpo cappotto che si consuma",
+   "category": "hook",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 2",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Il corpo si consuma come un cappotto, ma si muove perché siamo noi dentro.",
+   "topics": [
+    "Il corpo cappotto che si consuma",
+    "corpo",
+    "cappotto",
+    "consuma",
+    "muove",
+    "dentro",
+    "noi"
+   ],
+   "tags": [
+    "corpo",
+    "cappotto",
+    "consuma",
+    "muove",
+    "dentro",
+    "noi"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "04:11",
+   "end": "04:21",
+   "name": "Un bicchiere non ha coscienza",
+   "category": "micro",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 2",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Un bicchiere non ha coscienza ed è morto; un animale ha coscienza ed è vivo.",
+   "topics": [
+    "Un bicchiere non ha coscienza",
+    "bicchiere",
+    "coscienza",
+    "morto",
+    "animale",
+    "vivo"
+   ],
+   "tags": [
+    "bicchiere",
+    "coscienza",
+    "morto",
+    "animale",
+    "vivo"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:16",
+   "name": "Senza anima né emozione",
+   "category": "micro",
+   "source_title": "RED RONNIE INTERVISTA CORRADO MALANGA - PT 2",
+   "source_channel": "AUDIOBOOK - Corrado Malanga Experience Com",
+   "summary": "Prendono il tuo posto: sei sempre tu, ma senza anima né emozione.",
+   "topics": [
+    "Senza anima né emozione",
+    "baccelli",
+    "anima",
+    "emozione",
+    "ultracorpi"
+   ],
+   "tags": [
+    "baccelli",
+    "anima",
+    "emozione",
+    "ultracorpi"
+   ],
+   "speakers": [
+    "Red Ronnie",
+    "Corrado Malanga"
+   ],
+   "mentioned_people": [
+    "Corrado Malanga"
+   ]
+  }
+ ]
+}

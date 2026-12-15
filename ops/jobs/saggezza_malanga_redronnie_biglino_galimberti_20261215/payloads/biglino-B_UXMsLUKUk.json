@@ -1,0 +1,209 @@
+{
+ "url": "https://www.youtube.com/watch?v=B_UXMsLUKUk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Yro3fvTYtVljrf3ND_zba3-oB_mAEJJM",
+  "subfolder_name": "20261215-clips-B_UXMsLUKUk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:44",
+   "name": "Intervista a Canale Italia",
+   "category": "interview",
+   "source_title": "CANALE ITALIA - Versace intervista Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Gianluca Versace intervista Biglino su Bibbia ed Elohim.",
+   "topics": [
+    "Intervista a Canale Italia",
+    "Canale",
+    "Italia",
+    "Versace",
+    "intervista",
+    "Biglino",
+    "Bibbia",
+    "Elohim"
+   ],
+   "tags": [
+    "Canale",
+    "Italia",
+    "Versace",
+    "intervista",
+    "Biglino",
+    "Bibbia",
+    "Elohim"
+   ],
+   "speakers": [
+    "Gianluca Versace",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Bibbia",
+    "Elohim"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:52",
+   "name": "Ciò che dice davvero la Bibbia",
+   "category": "interview",
+   "source_title": "CANALE ITALIA - Versace intervista Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino torna a ciò che la Bibbia dice davvero, traduzione alla mano.",
+   "topics": [
+    "Ciò che dice davvero la Bibbia",
+    "Bibbia",
+    "dice",
+    "davvero",
+    "Elohim",
+    "traduzione",
+    "testi"
+   ],
+   "tags": [
+    "Bibbia",
+    "dice",
+    "davvero",
+    "Elohim",
+    "traduzione",
+    "testi"
+   ],
+   "speakers": [
+    "Gianluca Versace",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Bibbia",
+    "Elohim"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:16",
+   "name": "Intervista in TV",
+   "category": "hook",
+   "source_title": "CANALE ITALIA - Versace intervista Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino ospite a Canale Italia con Gianluca Versace.",
+   "topics": [
+    "Intervista in TV",
+    "Versace",
+    "Biglino",
+    "Canale",
+    "Italia",
+    "intervista"
+   ],
+   "tags": [
+    "Versace",
+    "Biglino",
+    "Canale",
+    "Italia",
+    "intervista"
+   ],
+   "speakers": [
+    "Gianluca Versace",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Bibbia",
+    "Elohim"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:32",
+   "name": "Traduzione alla mano",
+   "category": "hook",
+   "source_title": "CANALE ITALIA - Versace intervista Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Ciò che dice davvero la Bibbia, parola per parola.",
+   "topics": [
+    "Traduzione alla mano",
+    "traduzione",
+    "Bibbia",
+    "davvero",
+    "dice"
+   ],
+   "tags": [
+    "traduzione",
+    "Bibbia",
+    "davvero",
+    "dice"
+   ],
+   "speakers": [
+    "Gianluca Versace",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Bibbia",
+    "Elohim"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:16",
+   "name": "Biglino in intervista",
+   "category": "micro",
+   "source_title": "CANALE ITALIA - Versace intervista Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Biglino racconta la sua lettura della Bibbia in TV.",
+   "topics": [
+    "Biglino in intervista",
+    "Biglino",
+    "intervista",
+    "Versace"
+   ],
+   "tags": [
+    "Biglino",
+    "intervista",
+    "Versace"
+   ],
+   "speakers": [
+    "Gianluca Versace",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Bibbia",
+    "Elohim"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:32",
+   "name": "Dice davvero la Bibbia",
+   "category": "micro",
+   "source_title": "CANALE ITALIA - Versace intervista Biglino",
+   "source_channel": "Mauro Biglino Official Channel",
+   "summary": "Bisogna leggere ciò che la Bibbia dice davvero.",
+   "topics": [
+    "Dice davvero la Bibbia",
+    "Bibbia",
+    "dice",
+    "davvero",
+    "traduzione"
+   ],
+   "tags": [
+    "Bibbia",
+    "dice",
+    "davvero",
+    "traduzione"
+   ],
+   "speakers": [
+    "Gianluca Versace",
+    "Mauro Biglino"
+   ],
+   "mentioned_people": [
+    "Bibbia",
+    "Elohim"
+   ]
+  }
+ ]
+}

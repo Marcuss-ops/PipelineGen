@@ -1,0 +1,90 @@
+{
+ "group": "durso",
+ "video_url": "https://www.youtube.com/watch?v=J3ph5yHFTqU",
+ "title": "\"Ballando con le Stelle\": lo scontro Barbara D'Urso-Guillermo Mariotto - Domenica In 15/11/2026",
+ "channel": "Rai",
+ "celebrity": "Barbara D'Urso",
+ "speakers": [
+  "Barbara D'Urso",
+  "Guillermo Mariotto",
+  "Milly Carlucci"
+ ],
+ "mentioned_people": [
+  "Barbara D'Urso",
+  "Guillermo Mariotto",
+  "Milly Carlucci",
+  "Ornella Muti"
+ ],
+ "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+ "subfolder_name": "20261215-clips-J3ph5yHFTqU",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:43",
+   "end": "01:10",
+   "topic": "Milly intervieni o se ne va lui",
+   "vector_description": "Milly intervieni per favore lui si alza se ne va io parlo con la concorrente Barbara D'Urso Mariotto Ballando",
+   "summary": "Barbara chiede a Milly di intervenire: o si alza lui e se ne va, o lei parla con la concorrente."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:21",
+   "end": "01:59",
+   "topic": "O io o lui, fai una tua scelta Milly",
+   "vector_description": "non consento nessuno dire che puzza spruzzarmi addosso o io o lui fai tua scelta Milly topi profumo portato spruzzavo Barbara D'Urso",
+   "summary": "Barbara: non consento a nessuno di dire che puzza e spruzzarmi addosso. O io o lui, Milly fai la tua scelta."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:11",
+   "end": "02:35",
+   "topic": "Nessuno ha creduto ai topi",
+   "vector_description": "nessuno ha creduto topi pifferaio magico scuse dirette Guglielmo volentieri umilmente cattivo odore Barbara D'Urso",
+   "summary": "Nessuno ha creduto alla storia dei topi e del pifferaio magico: le scuse devono essere dirette a Barbara."
+  },
+  {
+   "clip_id": 4,
+   "start": "02:59",
+   "end": "03:38",
+   "topic": "Atteggiamento inqualificabile inammissibile",
+   "vector_description": "atteggiamento inqualificabile inammissibile bruttissimo momento Ballando seconda volta sette puntate scusarsi Barbara D'Urso termini inascoltabili",
+   "summary": "Commento durissimo: atteggiamento inqualificabile e inammissibile, seconda volta in sette puntate che deve scusarsi con Barbara."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:32",
+   "end": "01:45",
+   "topic": "O io o lui",
+   "vector_description": "o io o lui fai una tua scelta Milli Barbara D'Urso Mariotto Ballando",
+   "summary": "Barbara a Milly: o io o lui, fai una tua scelta."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:17",
+   "end": "00:29",
+   "topic": "Camomilla per Mariotuccio",
+   "vector_description": "Mariottinino camomilla per Mariotuccio Barbara D'Urso Mariotto Ballando teatrini",
+   "summary": "Sfottò in studio: c'è della camomilla per Mariotuccio?"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:21",
+   "end": "01:32",
+   "topic": "Non consento spruzzarmi addosso",
+   "vector_description": "non consento nessuno al mondo dire che puzza spruzzarmi cose addosso Barbara D'Urso Mariotto",
+   "summary": "Non consento a nessuno di dire che puzza e di spruzzarmi delle cose addosso."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:11",
+   "end": "02:22",
+   "topic": "Nessuno ha creduto ai topi",
+   "vector_description": "nessuno ha creduto topi pifferaio magico Barbara D'Urso Mariotto scuse",
+   "summary": "Nessuno ha creduto ai topi e al pifferaio magico."
+  }
+ ]
+}

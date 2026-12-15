@@ -1,0 +1,215 @@
+{
+ "url": "https://www.youtube.com/watch?v=bWSKMcsZ5qk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+  "subfolder_name": "20261215-clips-bWSKMcsZ5qk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:37",
+   "end": "01:16",
+   "name": "Silenzio sui documenti, tesserino restituito",
+   "category": "interview",
+   "source_title": "Barbara d'Urso VS Sergio Vessicchio: \"Salutame a soreta\"",
+   "source_channel": "Tgcom24",
+   "summary": "Barbara: silenzio e rispetto, il tesserino fu restituito per fare pubblicità; la procura ha dato ragione a me.",
+   "topics": [
+    "Silenzio sui documenti, tesserino restituito",
+    "silenzio",
+    "documenti",
+    "rispetto",
+    "casa",
+    "tesserino",
+    "giornalista",
+    "riconsegnato",
+    "pubblicità",
+    "procura",
+    "ragione",
+    "presidente",
+    "ordine",
+    "giornalisti",
+    "intervistare",
+    "Barbara",
+    "D'Urso",
+    "Vessicchio"
+   ],
+   "tags": [
+    "silenzio",
+    "documenti",
+    "rispetto",
+    "casa",
+    "tesserino",
+    "giornalista",
+    "riconsegnato",
+    "pubblicità",
+    "procura",
+    "ragione",
+    "presidente",
+    "ordine",
+    "giornalisti",
+    "intervistare",
+    "Barbara",
+    "D'Urso",
+    "Vessicchio"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Sergio Vessicchio"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Sergio Vessicchio",
+    "Ordine dei giornalisti"
+   ]
+  },
+  {
+   "start": "01:41",
+   "end": "02:20",
+   "name": "Televisione becera, una vergogna",
+   "category": "interview",
+   "source_title": "Barbara d'Urso VS Sergio Vessicchio: \"Salutame a soreta\"",
+   "source_channel": "Tgcom24",
+   "summary": "Lite durissima: non puoi fare queste figuracce, continui a fare una televisione becera, una vergogna, questa è la verità.",
+   "topics": [
+    "Televisione becera, una vergogna",
+    "puoi",
+    "fare",
+    "figuracce",
+    "televisione",
+    "becera",
+    "ultimi",
+    "vergogna",
+    "questa",
+    "verità",
+    "preparare",
+    "informata",
+    "Barbara",
+    "D'Urso",
+    "Vessicchio",
+    "lite"
+   ],
+   "tags": [
+    "puoi",
+    "fare",
+    "figuracce",
+    "televisione",
+    "becera",
+    "ultimi",
+    "vergogna",
+    "questa",
+    "verità",
+    "preparare",
+    "informata",
+    "Barbara",
+    "D'Urso",
+    "Vessicchio",
+    "lite"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Sergio Vessicchio"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Sergio Vessicchio",
+    "Ordine dei giornalisti"
+   ]
+  },
+  {
+   "start": "01:53",
+   "end": "02:06",
+   "name": "Una vergogna, questa è la verità",
+   "category": "hook",
+   "source_title": "Barbara d'Urso VS Sergio Vessicchio: \"Salutame a soreta\"",
+   "source_channel": "Tgcom24",
+   "summary": "Continua a fare una televisione becera, una vergogna: questa è la verità.",
+   "topics": [
+    "Una vergogna, questa è la verità",
+    "televisione",
+    "becera",
+    "vergogna",
+    "questa",
+    "verità",
+    "Barbara",
+    "D'Urso",
+    "Vessicchio",
+    "figuracce"
+   ],
+   "tags": [
+    "televisione",
+    "becera",
+    "vergogna",
+    "questa",
+    "verità",
+    "Barbara",
+    "D'Urso",
+    "Vessicchio",
+    "figuracce"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Sergio Vessicchio"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Sergio Vessicchio",
+    "Ordine dei giornalisti"
+   ]
+  },
+  {
+   "start": "00:12",
+   "end": "00:24",
+   "name": "Radiato dall'ordine dei giornalisti",
+   "category": "micro",
+   "source_title": "Barbara d'Urso VS Sergio Vessicchio: \"Salutame a soreta\"",
+   "source_channel": "Tgcom24",
+   "summary": "Vessicchio accusa Barbara di essere radiata; lei risponde coi documenti che lui è radiato.",
+   "topics": [
+    "Radiato dall'ordine dei giornalisti",
+    "radiata",
+    "ordine",
+    "giornalisti",
+    "documenti",
+    "sei",
+    "radiato",
+    "accusato",
+    "Vessicchio",
+    "Barbara",
+    "D'Urso",
+    "lite"
+   ],
+   "tags": [
+    "radiata",
+    "ordine",
+    "giornalisti",
+    "documenti",
+    "sei",
+    "radiato",
+    "accusato",
+    "Vessicchio",
+    "Barbara",
+    "D'Urso",
+    "lite"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Sergio Vessicchio"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Sergio Vessicchio",
+    "Ordine dei giornalisti"
+   ]
+  }
+ ]
+}
