@@ -44,7 +44,10 @@ type RenderArtifact struct {
 	// boundary that produced them still has them on disk. It lets the
 	// final-job handoff republish a reclaimed object with the same SHA instead
 	// of failing or re-rendering the artifact.
-	LocalPath  string `json:"local_path,omitempty"`
+	// LocalPath is process-local recovery input. It is never checkpointed or
+	// sent across a boundary: a later process must resolve StorageKey from the
+	// shared artifact store rather than trust a producer filesystem path.
+	LocalPath  string `json:"-"`
 	StorageKey string `json:"storage_key,omitempty"`
 	URL        string `json:"url,omitempty"`
 	SHA256     string `json:"sha256,omitempty"`
