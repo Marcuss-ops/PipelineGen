@@ -190,7 +190,7 @@ func (r *Runner) runAudioCompilePhase(ctx context.Context, runID string, req con
 				sfxPool, sfxFamilyPools := r.soundEffectPools(ctx, runID)
 				canonicalTimeline, compiledAudioPlan, audioAssets, compileTimings, err = CompileCanonicalAudioPlanAudioOnlyWithIntentsPool(ctx, audioInput, audioLanguage, capabilityaudio.DefaultAudioProfile(), audioSource, policy, req.BackgroundMusic, req.SoundEffects, req.ClipStartSoundEffects, req.RandomSFXOnClipStart, req.OverlayGroupSFX, sfxPool, sfxFamilyPools)
 			} else {
-				canonicalTimeline, compiledAudioPlan, audioAssets, compileTimings, err = CompileCanonicalAudioPlanAudioOnly(audioInput, audioLanguage, capabilityaudio.DefaultAudioProfile())
+				canonicalTimeline, compiledAudioPlan, audioAssets, compileTimings, err = CompileCanonicalAudioPlanAudioOnlyWithMixPolicy(audioInput, audioLanguage, capabilityaudio.DefaultAudioProfile(), policy)
 			}
 			if err != nil {
 				cause := fmt.Errorf("compile canonical audio plan failed: %w", err)
@@ -698,25 +698,6 @@ func (r *Runner) projectAudioOverlayPlan(ctx context.Context, runID string, req 
 		return r.joinOverlayPlanProjection(ctx, runID, req, exec, step, result, branch)
 	}
 	return r.compileAudioOverlayPlan(ctx, runID, req, exec, step, result)
-}
-
-func resultWithoutClipAudioIntents(result contract.GenerateResult) contract.GenerateResult {
-	result.ResolvedScenes = nil
-	result.Scenes = append([]contract.Scene(nil), result.Scenes...)
-	for i := range result.Scenes {
-		scene := &result.Scenes[i]
-		intents := make([]capabilityaudio.AudioIntent, 0, len(scene.AudioIntents))
-		for _, intent := range scene.AudioIntents {
-			if intent.Mode != capabilityaudio.AudioClip || intent.ProtectedOriginalAudio || intent.StockOriginalAudio {
-				intents = append(intents, intent)
-			}
-		}
-		scene.AudioIntents = intents
-		if scene.Audio.Mode == capabilityaudio.AudioClip && !scene.Audio.ProtectedOriginalAudio && !scene.Audio.StockOriginalAudio {
-			scene.Audio.Mode = capabilityaudio.AudioVoiceover
-		}
-	}
-	return result
 }
 
 // DurationShortfallAtRuntimeCode is the error code of a run whose certified

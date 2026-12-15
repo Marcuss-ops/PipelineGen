@@ -3,6 +3,7 @@ package scriptgeneration
 import (
 	"testing"
 
+	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -116,6 +117,24 @@ func TestSceneRenderSpec_StockVisualIsUntouched(t *testing.T) {
 	narrated := Scene{ID: "scene-stock-vo", Stock: &scriptpkg.StockBinding{AssetID: "stock-asset"}, Voiceover: map[Language]AudioReference{"en": {ID: "vo-1"}}}
 	if spec := sceneRenderSpec(req, narrated); spec.Subtitles != nil && spec.Subtitles.Enabled {
 		t.Fatal("narrated stock visual must bypass subtitle rendering")
+	}
+}
+
+func TestSceneRenderSpec_VoiceoverOnlyDoesNotBurnMutedClipCaptions(t *testing.T) {
+	req := GenerateRequest{
+		AudioConfig: AudioConfig{MixPolicy: capabilityaudio.MixVoiceoverOnly},
+		Render: scriptpkg.VideoRenderSpec{
+			Subtitles: &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"},
+		},
+	}
+	scene := Scene{
+		ID:        "cap-01",
+		Clip:      visualClip("yt_clip_01"),
+		Voiceover: map[Language]AudioReference{"it": {ID: "vo-cap-01", FilePath: "/tmp/vo-cap-01.m4a"}},
+	}
+	spec := sceneRenderSpec(req, scene)
+	if spec.Subtitles == nil || spec.Subtitles.Enabled {
+		t.Fatalf("muted YouTube speech must not contribute subtitle burn under VOICEOVER_ONLY: %+v", spec.Subtitles)
 	}
 }
 

@@ -148,14 +148,24 @@ func PrepareClipAudioSnapshot(ctx context.Context, result *contract.GenerateResu
 	if result == nil {
 		return nil, 0, nil
 	}
-	needsFixedAudio := false
+	needsOriginalClipAudio := false
 	for i := range result.Scenes {
-		if result.Scenes[i].ExecutionMode.IsFixedMedia() {
-			needsFixedAudio = true
+		scene := result.Scenes[i]
+		clips := scene.Clips
+		if len(clips) == 0 && scene.Clip != nil {
+			clips = []*contract.ClipReference{scene.Clip}
+		}
+		for _, clip := range clips {
+			if clip != nil && sceneNeedsClipAudio(scene, clip.ID, policy) {
+				needsOriginalClipAudio = true
+				break
+			}
+		}
+		if needsOriginalClipAudio {
 			break
 		}
 	}
-	if policy.Normalize() != capabilityaudio.MixVoiceoverWithDuckedClip && !needsFixedAudio {
+	if !needsOriginalClipAudio {
 		return nil, 0, nil
 	}
 	started := time.Now()
@@ -177,7 +187,7 @@ func PrepareClipAudioSnapshot(ctx context.Context, result *contract.GenerateResu
 			clips = []*contract.ClipReference{scene.Clip}
 		}
 		for _, clip := range clips {
-			if clip == nil || strings.TrimSpace(clip.ID) == "" || !SceneUsesClipAudio(*scene, clip.ID) {
+			if clip == nil || strings.TrimSpace(clip.ID) == "" || !sceneNeedsClipAudio(*scene, clip.ID, policy) {
 				continue
 			}
 			fixed := scene.ExecutionMode.IsFixedMedia()
@@ -494,4 +504,12 @@ func SceneUsesClipAudio(scene contract.Scene, clipID string) bool {
 		}
 	}
 	return scene.Audio.Mode == capabilityaudio.AudioClip && scene.Audio.ClipAssetID == clipID
+}
+
+// sceneNeedsClipAudio follows the tracks that survive the selected mix policy.
+// VOICEOVER_ONLY still carries explicitly protected original audio (for
+// no_voiceover clips and stock audio); those paths must be materialized before
+// canonical compilation even when the scene itself is not fixed media.
+func sceneNeedsClipAudio(scene contract.Scene, clipID string, policy capabilityaudio.AudioMixPolicy) bool {
+	return scriptaudio.SceneNeedsClipAudio(scene, clipID, policy)
 }

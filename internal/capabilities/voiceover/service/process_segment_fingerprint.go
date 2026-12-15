@@ -141,7 +141,11 @@ func (p VoiceoverPostPolicy) Fingerprint() string {
 	// never use a tone offset keep reusing the audio cached before this
 	// contract existed. Any explicit tone invalidates only its own rows.
 	if pitch := strings.TrimSpace(p.Pitch); pitch != "" {
-		fingerprint += ";pitch=" + pitch
+		// Pitch-normalization-v1 is part of the artifact identity. The provider
+		// pitch alone does not hold the median F0 steady across short Edge TTS
+		// calls; the postprocessor now normalizes Giuseppe's Italian chunks to
+		// the same measured target before hashing/publishing them.
+		fingerprint += ";pitch=" + pitch + ";pitch-normalization-v1=it-giuseppe-f0-163hz"
 	}
 	return fingerprint
 }

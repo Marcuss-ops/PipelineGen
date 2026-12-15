@@ -2,6 +2,17 @@
 
 Aggiornare questa checklist subito dopo ogni passaggio. È la fonte di stato per il lavoro canarino; gli altri nove video restano fermi fino all'approvazione dell'utente.
 
+## Revisione richiesta dall'utente: usare i dieci job già consegnati come baseline
+
+- [x] Confrontare il vecchio payload Ep.01 con il canarino esteso: da 23 scene clip / 19:38 a 32 / 25:16.
+- [x] Preparare `canary3-refined` mantenendo i trattamenti dei job precedenti, con epilogo ridotto da 1.810 a 1.663 parole e 2.149 parole totali.
+- [x] Impostare `force_refresh: true` e registrare l'autorizzazione auditabile per il remake dello script già consegnato.
+- [x] Implementare normalizzazione post-TTS del median F0 a 163 Hz per la voce italiana Giuseppe; aggiornare fingerprint e coprire worker persistente e fallback legacy.
+- [x] Compilare i package audio, voiceover e renderunits; compilare il server in `/tmp/pipelinegen-garlasco-canary3` senza installarlo o riavviare il servizio; `git diff --check` pulito.
+- [x] Eseguire il preflight API read-only: gli asset risultano tutti risolti; la policy richiede `voiceover_only`; il runtime attivo rifiuta `script_overlap_authorization` perché non ha il contratto del checkout corrente.
+- [ ] Rilasciare il checkout aggiornato con il workflow attribuibile e pulito; poi ripetere il preflight fino a `ok: true`.
+- [ ] Inviare solo il nuovo canarino Ep.01 e verificare video, clip audio, epilogo e F0 sui byte.
+
 ## Diagnosi e preparazione
 
 - [x] Leggere lo schema payload e il workflow standard di generazione.

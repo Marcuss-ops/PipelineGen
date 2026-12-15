@@ -294,6 +294,37 @@ func TestCompileCanonicalAudioPlanAudioOnlyKeepsDuckedClipAudio(t *testing.T) {
 	}
 }
 
+func TestCompileCanonicalAudioPlanAudioOnlyHonorsVoiceoverOnlyAndSkipsOrdinaryClipAsset(t *testing.T) {
+	ordinary := audio.AudioIntent{Mode: audio.AudioClip, ClipAssetID: "ordinary-clip", UseOriginalAudio: true}
+	voiceover := audio.AudioIntent{Mode: audio.AudioVoiceover, VoiceoverAssetID: "vo-bridge"}
+	protected := audio.AudioIntent{Mode: audio.AudioClip, ClipAssetID: "protected-clip", SourceDurationUS: 2_000_000, TimelineDurationUS: 2_000_000, UseOriginalAudio: true, ProtectedOriginalAudio: true}
+	result := GenerateResult{Scenes: []Scene{
+		{
+			ID: "narrated-bridge", Index: 0, DurationUS: 2_000_000,
+			Clip: &ClipReference{ID: "ordinary-clip"}, Audio: ordinary, AudioIntents: []audio.AudioIntent{voiceover, ordinary},
+			Voiceover: map[Language]AudioReference{"it": {ID: "vo-bridge", FilePath: "/audio/vo-bridge.m4a", Duration: 2}},
+		},
+		{
+			ID: "original-clip", Index: 1, DurationUS: 2_000_000,
+			Clip:  &ClipReference{ID: "protected-clip", AudioPath: "/media/protected-clip.mp4"},
+			Audio: protected, AudioIntents: []audio.AudioIntent{protected},
+		},
+	}}
+
+	timeline, plan, assets, _, err := CompileCanonicalAudioPlanAudioOnlyWithMixPolicy(result, "it", audio.DefaultAudioProfile(), audio.MixVoiceoverOnly)
+	if err != nil {
+		t.Fatalf("compile VOICEOVER_ONLY audio: %v", err)
+	}
+	require.Equal(t, audio.MixVoiceoverOnly, plan.MixPolicy)
+	require.Len(t, assets, 2)
+	require.Equal(t, "vo-bridge", assets[0].AssetID)
+	require.Equal(t, "protected-clip", assets[1].AssetID)
+	require.Len(t, eventsForRole(plan, audio.TrackClipAudio), 1)
+	require.Equal(t, "protected-clip", eventsForRole(plan, audio.TrackClipAudio)[0].AssetID)
+	require.Len(t, timeline.Segments[0].AudioIntents, 1)
+	require.Equal(t, audio.AudioVoiceover, timeline.Segments[0].AudioIntents[0].Mode)
+}
+
 func TestCompileCanonicalAudioPlanRepresentsFreezeTailInTimeline(t *testing.T) {
 	// A clip shorter than its narration must freeze on its last frame: the
 	// canonical timeline carries an explicit synthetic freeze tail instead of

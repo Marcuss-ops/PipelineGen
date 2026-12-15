@@ -126,7 +126,7 @@ func ResolveScenes(scenes []contract.Scene, language contract.Language, mode aud
 			return nil, err
 		}
 		intents = fitAudioIntentsToScene(intents, durationUS)
-		videos, err := resolvedVideos(scene, intents)
+		videos, err := resolvedVideos(scene, intents, !clipBound)
 		if err != nil {
 			return nil, err
 		}
@@ -280,7 +280,7 @@ func checkedUS(value, multiplier int64, field string) (int64, error) {
 	return value * multiplier, nil
 }
 
-func resolvedVideos(scene contract.Scene, intents []audio.AudioIntent) ([]audio.VideoSegment, error) {
+func resolvedVideos(scene contract.Scene, intents []audio.AudioIntent, skipUnusable bool) ([]audio.VideoSegment, error) {
 	clips := scene.Clips
 	if len(clips) == 0 && scene.Clip != nil {
 		clips = []*contract.ClipReference{scene.Clip}
@@ -301,6 +301,9 @@ func resolvedVideos(scene contract.Scene, intents []audio.AudioIntent) ([]audio.
 		}
 		inUS, durationUS := clipVisualWindowUS(clip, intents)
 		if durationUS <= 0 {
+			if skipUnusable {
+				continue
+			}
 			return nil, fmt.Errorf("scene %s clip %s has no usable duration", scene.ID, clip.ID)
 		}
 		if clip.DurationUS > 0 && (inUS < 0 || inUS > clip.DurationUS || durationUS > clip.DurationUS-inUS+40_000) {

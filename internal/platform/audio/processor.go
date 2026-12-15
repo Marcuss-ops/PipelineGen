@@ -388,6 +388,9 @@ func (p *Processor) postprocessSynthesizedAudio(ctx context.Context, input *Audi
 				result.Status = "cleaned"
 			}
 		}
+		if err := normalizeNarratorPitch(ctx, input, result); err != nil {
+			return fmt.Errorf("normalize narrator pitch: %w", err)
+		}
 
 		// Compute MD5 hash — byte-identical with the legacy path
 		// (processor.go::generateLegacy uses md5.New()).
@@ -567,6 +570,9 @@ func (p *Processor) generateLegacy(ctx context.Context, input *AudioInput, safeN
 			result.LocalPath = cleanedPath
 			result.Status = "cleaned"
 		}
+	}
+	if err := normalizeNarratorPitch(ctx, input, result); err != nil {
+		return nil, fmt.Errorf("normalize narrator pitch: %w", err)
 	}
 	// The cleaned file is the asset returned to callers. Re-probe it after
 	// silence removal so downstream timeline compilation never uses the

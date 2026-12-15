@@ -1,10 +1,13 @@
 package scriptgeneration
 
 import (
+	"context"
+	"os"
 	"testing"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/clips"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -46,5 +49,56 @@ func TestFinalJobAudioInputRecompilesFixedClipAudioPath(t *testing.T) {
 	}
 	if len(assets) != 1 || assets[0].AssetID != clipID || assets[0].Path != clipPath {
 		t.Fatalf("resolved audio assets = %+v, want %s at %s", assets, clipID, clipPath)
+	}
+}
+
+func TestFinalJobAudioInputMaterializesProtectedClipUnderVoiceoverOnly(t *testing.T) {
+	const clipID = "intro-clip-01"
+	clipPath := t.TempDir() + "/intro-clip-01.mp4"
+	if err := os.WriteFile(clipPath, []byte("fixture"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	intent := capabilityaudio.AudioIntent{
+		Mode: capabilityaudio.AudioClip, ClipAssetID: clipID,
+		SourceDurationUS: 5_000_000, TimelineDurationUS: 5_000_000,
+		UseOriginalAudio: true, ProtectedOriginalAudio: true,
+	}
+	clip := &contract.ClipReference{ID: clipID, DurationUS: 5_000_000}
+	result := contract.GenerateResult{Scenes: []contract.Scene{{
+		ID: "intro-clip-01", Index: 0, DurationUS: 5_000_000,
+		ExecutionMode: scriptpkg.SceneExecutionFixedMedia,
+		Clip:          clip, Clips: []*contract.ClipReference{clip},
+		Audio: intent, AudioIntents: []capabilityaudio.AudioIntent{intent},
+	}}}
+
+	// FinalJobAudioInput changes this fixed scene to the generated audio lane,
+	// while retaining the protected AudioClip intent. The clip starts without
+	// an AudioPath, matching the production failure that used to skip prepare.
+	input := finalJobAudioInput(result, "it")
+	if input.Scenes[0].ExecutionMode.IsFixedMedia() || input.Scenes[0].Clip.AudioPath != "" {
+		t.Fatalf("fixture must reach prepare with generated mode and empty audio path: mode=%q path=%q", input.Scenes[0].ExecutionMode, input.Scenes[0].Clip.AudioPath)
+	}
+	snapshot, _, err := clips.PrepareClipAudioSnapshot(context.Background(), &input, clipAudioPrepareStub{path: clipPath}, capabilityaudio.MixVoiceoverOnly)
+	if err != nil {
+		t.Fatalf("prepare protected clip audio: %v", err)
+	}
+	if snapshot == nil || snapshot.Facts() != 1 {
+		t.Fatalf("prepared clip facts = %v, want one", snapshot)
+	}
+	if err := snapshot.ApplyTo(&input); err != nil {
+		t.Fatalf("apply clip audio snapshot: %v", err)
+	}
+	if input.Scenes[0].Clip.AudioPath != clipPath {
+		t.Fatalf("materialized clip audio path = %q, want %q", input.Scenes[0].Clip.AudioPath, clipPath)
+	}
+	_, plan, assets, _, err := scriptaudio.CompileCanonicalAudioPlanAudioOnlyWithMixPolicy(input, "it", capabilityaudio.DefaultAudioProfile(), capabilityaudio.MixVoiceoverOnly)
+	if err != nil {
+		t.Fatalf("compile VOICEOVER_ONLY audio: %v", err)
+	}
+	if len(assets) != 1 || assets[0].AssetID != clipID || assets[0].Path != clipPath {
+		t.Fatalf("compiled audio assets = %+v, want %s at %s", assets, clipID, clipPath)
+	}
+	if err := scriptaudio.ValidateAudioLayerSeparation(plan); err != nil {
+		t.Fatalf("validate VOICEOVER_ONLY layer separation: %v", err)
 	}
 }

@@ -63,7 +63,7 @@ func TestResolvedVideoRejectsSourceWindowOutsidePhysicalClip(t *testing.T) {
 		ID: "7BVZlFKYz3k_main_07_part01", DurationUS: 60_010_000,
 		SourceInMS: 50_000, SourceOutMS: 70_000,
 	}}}
-	_, err := resolvedVideos(scene, nil)
+	_, err := resolvedVideos(scene, nil, false)
 	if err == nil {
 		t.Fatal("out-of-bounds physical source window unexpectedly passed")
 	}

@@ -470,9 +470,18 @@ func (e *Execution) parallelFanOut() bool {
 			// final-job fix), so their clip audio belongs in the same
 			// TTS-overlap prefetch as every other lane. Skipping it here only
 			// moved the downloads into audio_compile after TTS had finished.
-			var clipIDs []string
-			for _, s := range e.snapshot {
-				clipIDs = append(clipIDs, s.ClipIDs...)
+			var scenes []contract.Scene
+			if e.result != nil {
+				scenes = e.result.Scenes
+			}
+			clipIDs := scriptaudio.RequiredClipAudioIDs(scenes, e.req.MixPolicy)
+			// VOICEOVER_DUCKED_CLIP historically prefetches every clip in the
+			// scene-text projection. Preserve that eager lane while the shared
+			// selector supplies protected original tracks for VOICEOVER_ONLY.
+			if e.req.MixPolicy.Normalize() == capabilityaudio.MixVoiceoverWithDuckedClip {
+				for _, s := range e.snapshot {
+					clipIDs = append(clipIDs, s.ClipIDs...)
+				}
 			}
 			// Final-job post-segment clips are audio sources as well as visual
 			// placements. Prefetch them alongside the scene clips so the coda

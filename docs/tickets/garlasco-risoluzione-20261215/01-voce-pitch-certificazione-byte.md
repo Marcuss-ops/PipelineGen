@@ -27,6 +27,12 @@ Quindi la catena fingerprint TTS → checkpoint → piano audio → cache master
 4. La causa reale del pitch anomalo nei dieci video non è localizzata sui byte. Serve il test a quattro stadi descritto sotto.
 5. `force_refresh` globale è usato come riparazione, ma invalida tutte le cache (vedi ticket 08).
 
+## Normalizzazione pitch per il canarino (15 dicembre 2026)
+
+Per il remake richiesto è stato aggiunto un postprocess che misura il median F0 di ogni chunk italiano Giuseppe e applica Rubber Band a tempo invariato per portarlo a 163 Hz. Il fingerprint dei chunk con pitch esplicito include `pitch-normalization-v1=it-giuseppe-f0-163hz`, così gli artifact precedenti non vengono riusati. La normalizzazione copre il worker persistente e il fallback legacy.
+
+`go build ./internal/platform/audio ./internal/capabilities/voiceover/service` è riuscito. La verifica acustica sul nuovo TTS, sul master e sulla traccia estratta dall'MP4 non è ancora avvenuta: nessun canarino nuovo è stato inviato, perché il preflight del runtime `8872fa722` non riconosce ancora il campo di autorizzazione overlap richiesto dal checkout aggiornato.
+
 ## Correzione completa
 
 1. **Unificare la guardia di riuso.** In `runner_phase_voiceover.go`, sostituire il controllo `existing.ID != ""` con una funzione unica, ad esempio `voiceoverReferenceReusable(ctx, ref, expectedFingerprint, filePath)` che richiede: `ID != ""`, `SynthesisFingerprint == expected`, `ArtifactSHA256 != ""`, `FilePath != ""`, hash del file uguale, e (con `force_refresh`) `SynthesisRunID == runID`. Deve essere la stessa funzione usata da `validateCheckpointVoiceovers`. In alternativa, eliminare lo skip nel builder e lasciare che la pool decida il riuso tramite la guardia. Aggiungere un commento che vieti altri skip basati sul solo ID.

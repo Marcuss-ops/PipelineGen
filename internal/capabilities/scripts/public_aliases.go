@@ -90,27 +90,29 @@ var (
 const EditorialMinDurationUS = audio.EditorialMinDurationUS
 
 var (
-	ValidateFinalAudioReference           = audio.ValidateFinalAudioReference
-	ValidateMasterAudioInvariants         = audio.ValidateMasterAudioInvariants
-	ValidateVoiceoverSourceDurations      = audio.ValidateVoiceoverSourceDurations
-	ValidateVoiceoverSourceIdentity       = audio.ValidateVoiceoverSourceIdentity
-	ValidateEditorialBudget               = audio.ValidateEditorialBudget
-	ValidateAudioLayerSeparation          = audio.ValidateAudioLayerSeparation
-	ValidateFixedMediaAudioCoverage       = audio.ValidateFixedMediaAudioCoverage
-	ValidateChunkedVoiceovers             = audio.ValidateChunkedVoiceovers
-	ValidateChunkedVoiceoversForLanguages = audio.ValidateChunkedVoiceoversForLanguages
-	CompileCanonicalAudioPlan             = audio.CompileCanonicalAudioPlan
-	CompileCanonicalAudioPlanWithTimings  = audio.CompileCanonicalAudioPlanWithTimings
-	CompileCanonicalAudioPlanAudioOnly    = audio.CompileCanonicalAudioPlanAudioOnly
-	CompileCanonicalTimeline              = audio.CompileCanonicalTimeline
+	ValidateFinalAudioReference                     = audio.ValidateFinalAudioReference
+	ValidateMasterAudioInvariants                   = audio.ValidateMasterAudioInvariants
+	ValidateVoiceoverSourceDurations                = audio.ValidateVoiceoverSourceDurations
+	ValidateVoiceoverSourceIdentity                 = audio.ValidateVoiceoverSourceIdentity
+	ValidateEditorialBudget                         = audio.ValidateEditorialBudget
+	ValidateAudioLayerSeparation                    = audio.ValidateAudioLayerSeparation
+	ValidateFixedMediaAudioCoverage                 = audio.ValidateFixedMediaAudioCoverage
+	ValidateChunkedVoiceovers                       = audio.ValidateChunkedVoiceovers
+	ValidateChunkedVoiceoversForLanguages           = audio.ValidateChunkedVoiceoversForLanguages
+	CompileCanonicalAudioPlan                       = audio.CompileCanonicalAudioPlan
+	CompileCanonicalAudioPlanWithTimings            = audio.CompileCanonicalAudioPlanWithTimings
+	CompileCanonicalAudioPlanAudioOnly              = audio.CompileCanonicalAudioPlanAudioOnly
+	CompileCanonicalAudioPlanAudioOnlyWithMixPolicy = audio.CompileCanonicalAudioPlanAudioOnlyWithMixPolicy
+	CompileCanonicalTimeline                        = audio.CompileCanonicalTimeline
 )
 
 // Package-internal seams whose callers stayed in the root: the audio
 // subpackage exports them because it owns the behaviour, while the root
 // keeps the original unexported names so no call site moved.
 var (
-	compileResolvedSceneTimeline           = audio.CompileResolvedSceneTimeline
-	buildCanonicalTimelineAndPrimaryAssets = audio.BuildCanonicalTimelineAndPrimaryAssets
+	compileResolvedSceneTimeline                        = audio.CompileResolvedSceneTimeline
+	buildCanonicalTimelineAndPrimaryAssets              = audio.BuildCanonicalTimelineAndPrimaryAssets
+	buildCanonicalTimelineAndPrimaryAssetsWithMixPolicy = audio.BuildCanonicalTimelineAndPrimaryAssetsWithMixPolicy
 )
 
 // Audio asset prefetch.

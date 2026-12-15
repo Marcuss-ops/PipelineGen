@@ -47,7 +47,7 @@ Riferimenti primari:
 
 | Ticket | Stato corrente | Cosa resta per chiuderlo |
 | --- | --- | --- |
-| 01 Voce/pitch | Parziale; fingerprint/SHA arrivano al piano/master e resume valida il checkpoint | Manifest e misura/ascolto degli artifact grezzo, post-processato, master e MP4 del canarino |
+| 01 Voce/pitch | Normalizzazione F0 a 163 Hz implementata e compilata localmente | Deploy, misura/ascolto degli artifact TTS, master e MP4 del nuovo canarino |
 | 02 Budget | Implementato e testato; canarino dichiara 25:16 di clip originali e un outro da 1.810 parole | Verificare sul piano e sull'MP4 i 25–30 min clip e i 10–15 min outro reali |
 | 03 Mix | Guardie di separazione layer implementate e testate | Verificare nel piano e all'ascolto che le clip protette siano udibili senza doppia voce |
 | 04 Placement/render | Identità per finestra e placement, lookup esatto e test; fixture fixed-media corretta | Certificazione end-to-end del riuso sorgente con finestre diverse |
@@ -55,7 +55,7 @@ Riferimenti primari:
 | 06 Asset bridge | Documentazione del recupero e test oggetto locale ripubblicabile | Recupero live dei due artifact storici, se ancora riproducibile |
 | 07 Retry/overlap | Controllo stesso progetto corretto; test del pacchetto script verde | Verifica retry reale del medesimo episodio con testo invariato e riconciliazione legacy |
 | 08 Cache selettiva | Fingerprint profilo TTS e hash piano/master implementati | Misurare hit/miss e invalidazione non globale sul canarino |
-| 09 Canary | Payload stock2 pronto; preflight positivo; job fallito in `COMPILING_AUDIO` prima della correzione del ticket 12 | Test/build/install del codice aggiornato, retry Ep.01 e verifica audiovisiva |
+| 09 Canary | `canary2-stock` rifiutato dall'utente; `canary3-refined` pronto; preflight live bloccato dal runtime non aggiornato | Rilascio tracciato, preflight aggiornato, invio del solo Ep.01 e verifica audiovisiva |
 | 10 Copertura stock | Sotto-pool di un file certificato, preflight positivo e render 50/50; originale immutato | Retry dopo ticket 12; misurare continuità del piano stock e sottotitoli |
 | 11 Onboarding stock | Dispatcher canonicale collegato nel codice; indicizzazione del file canarino riuscita via `ingest-stock-folder` con media PostgreSQL abilitato | Build e verifica mirata del comando `onboard-folder` |
 | 12 Proiezione audio | `FinalJobAudioInput` invalida `ResolvedScenes`; test mirato verde | Test di regressione audio, binario aggiornato e canarino Ep.01 riuscito |

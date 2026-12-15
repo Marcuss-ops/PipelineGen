@@ -11,6 +11,8 @@ import (
 	"time"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 )
 
 // ── stubs ─────────────────────────────────────────────────────────────
@@ -125,6 +127,30 @@ func TestPrefetchAudioAssetsResolvesEverythingAndServesCacheHits(t *testing.T) {
 	}
 	if clips.callCount() != 3 {
 		t.Fatalf("fall-through did not call the real source: calls=%d", clips.callCount())
+	}
+}
+
+func TestProtectedOriginalClipUnderVoiceoverOnlyIsSelectedAndPrefetched(t *testing.T) {
+	intent := capabilityaudio.AudioIntent{
+		Mode: capabilityaudio.AudioClip, ClipAssetID: "protected-intro",
+		UseOriginalAudio: true, ProtectedOriginalAudio: true,
+	}
+	scenes := []contract.Scene{
+		{ID: "intro", Clip: &contract.ClipReference{ID: "protected-intro"}, Audio: intent, AudioIntents: []capabilityaudio.AudioIntent{intent}},
+		{ID: "narration", Clip: &contract.ClipReference{ID: "narrated-clip"}, Audio: capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover}},
+	}
+	ids := scriptaudio.RequiredClipAudioIDs(scenes, capabilityaudio.MixVoiceoverOnly)
+	if len(ids) != 1 || ids[0] != "protected-intro" {
+		t.Fatalf("required clip audio IDs = %v, want only protected-intro", ids)
+	}
+
+	clips := &prefetchClipStub{}
+	res, err := PrefetchAudioAssets(context.Background(), nil, nil, nil, ids, clips, capabilityaudio.MixVoiceoverOnly)
+	if err != nil {
+		t.Fatalf("prefetch protected original audio: %v", err)
+	}
+	if res.ClipAudioRequested != 1 || res.ClipAudioReady != 1 || clips.callCount() != 1 {
+		t.Fatalf("protected clip was not prefetched: requested=%d ready=%d calls=%d", res.ClipAudioRequested, res.ClipAudioReady, clips.callCount())
 	}
 }
 

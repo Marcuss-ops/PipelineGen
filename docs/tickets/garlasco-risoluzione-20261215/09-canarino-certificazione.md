@@ -1,6 +1,6 @@
 # Canarino longform: Episodio 1
 
-**Stato** — IN CORSO — payload canary2-stock preflight positivo; job fermato da proiezione audio stale, fix applicato e da verificare su binario aggiornato
+**Stato** — IN CORSO — il canary2-stock è stato giudicato non valido dall'utente; payload canary3-refined preparato ma non inviato: il preflight del server attivo rifiuta l'autorizzazione overlap del checkout aggiornato
 **Priorità** — P0
 **Collegati** — [01 · Intro multiclip](../garlasco-longform-20261214/01-intro-multiclip.md), [04 · Identità TTS](../garlasco-longform-20261214/04-voce-pitch-mix.md), [16 · Piano e criteri d'accettazione](../garlasco-longform-20261214/16-piano-di-lavoro-e-accettazione.md)
 
@@ -8,9 +8,25 @@
 
 Su richiesta dell'utente si procede un episodio alla volta e direttamente con il primo video completo. Gli altri nove payload e job restano fermi fino alla sua approvazione dell'Episodio 1.
 
-## Payload
+## Revisione della baseline richiesta dall'utente (15 dicembre 2026)
+
+L'utente ha precisato che i dieci episodi consegnati la sera precedente erano una baseline valida. Il canary2-stock non è un esempio da seguire: il suo risultato è stato rifiutato perché i clip originali non erano trattati correttamente, le didascalie non corrispondevano alla voce e il voiceover aveva pitch variabile. Il nuovo canarino riprende quindi la struttura e il trattamento dei dieci job precedenti e applica solo le tre correzioni richieste: più copertura di clip originali, epilogo più breve e pitch stabile.
+
+Payload aggiornato: `ops/jobs/garlasco_serie10_20261214/payloads/garlasco-ep01-metodo-garofano-ris-canary3-refined.generate.json`.
+
+- 32 scene clip con audio originale, 1.516 secondi (25:16); il vecchio Episodio 1 ne aveva 23 per 1.178 secondi (19:38).
+- 19 segmenti narrati; epilogo ridotto da 1.810 a 1.663 parole, con obiettivo totale aggiornato a 2.149 parole.
+- `force_refresh: true`, come nei job consegnati, per rigenerare i chunk TTS.
+- Voce/pitch: normalizzazione post-TTS del median F0 a 163 Hz per `it-IT-GiuseppeMultilingualNeural`, con invalidazione della cache e copertura anche del fallback legacy. La compilazione dei package audio e voiceover è riuscita; la misura sui byte del nuovo canarino è ancora da eseguire.
+- Il preflight live ha confermato tutti i 51 asset clip, ma rifiuta la policy `voiceover_with_ducked_clip` e richiede `voiceover_only`. Il payload segue tale vincolo live.
+- Il preflight live rileva l'overlap atteso col precedente Episodio 1 (script 365, job `job_1797277822284139887_cebad6e2`). Il payload registra l'autorizzazione di remake richiesta dall'utente. Il runtime attivo (commit `8872fa722`) rifiuta però `script_overlap_authorization` come campo JSON sconosciuto: il preflight non passa e il job non è stato inviato.
+- Il rilascio è bloccato dal worktree sporco e dal disallineamento checkout/runtime; non sostituire il binario live né aggirare il preflight. Dopo un rilascio attribuibile, ripetere il preflight e solo se `ok:true` inviare questo payload.
+
+## Payload storico canary2-stock (non valido; solo registro dell'incidente)
 
 `ops/jobs/garlasco_serie10_20261214/payloads/garlasco-ep01-metodo-garofano-ris-canary2-stock.generate.json`
+
+Questo payload è stato tentato prima della precisazione dell'utente del 15 dicembre. I criteri e gli esiti sottostanti documentano quel tentativo e non descrivono il payload canary3-refined corrente.
 
 È derivato dal payload dell'Episodio 1; non ricostruisce da zero il workflow. Mantiene audio combinato, BGM esplicita, sottotitoli, sfondo e chromatic aberration. Le correzioni circoscritte sono: più audio clip originale, raccordi brevi, epilogo finale sostanziale da 10–15 minuti e `voiceover_only` per eliminare gli audio clip accidentali sotto le scene narrate. Le scene marcate `no_voiceover` sono fixed media protette dal compilatore e conservano l'audio originale.
 

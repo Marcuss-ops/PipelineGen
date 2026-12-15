@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -152,6 +153,16 @@ func isClipRenderAsset(id string) bool {
 // timed transcript subtitles even when it has no editorial display caption.
 func SceneRenderSpec(req contract.GenerateRequest, scene contract.Scene) kernelscript.VideoRenderSpec {
 	spec := req.Render
+	// VOICEOVER_ONLY replaces the source clip speech with the generated
+	// narrator. The clip's database subtitle track belongs to that muted source
+	// speaker, so burning it would mislabel the narrator. The localized clip
+	// request has no TTS cue surface today; leave this burn disabled rather than
+	// emitting captions that contradict the audible speaker.
+	if req.MixPolicy.Normalize() == capabilityaudio.MixVoiceoverOnly && sceneHasVoiceover(scene) && spec.Subtitles != nil {
+		subtitles := *spec.Subtitles
+		subtitles.Enabled = false
+		spec.Subtitles = &subtitles
+	}
 	// A fixed intro/outro keeps the request's visual treatment (frame, grid,
 	// watermark, background, effects): the localized render IS the clip the
 	// final assembly shows, so stripping the treatment here would ship the raw
@@ -189,6 +200,15 @@ func SceneRenderSpec(req contract.GenerateRequest, scene contract.Scene) kernels
 		}
 	}
 	return spec
+}
+
+func sceneHasVoiceover(scene contract.Scene) bool {
+	for _, ref := range scene.Voiceover {
+		if strings.TrimSpace(ref.ID) != "" || strings.TrimSpace(ref.FilePath) != "" {
+			return true
+		}
+	}
+	return false
 }
 
 // SceneClipOwnsCaption reports whether the scene's visual clip is footage the

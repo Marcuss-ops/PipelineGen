@@ -127,14 +127,10 @@ func CompileCanonicalAudioPlanAudioOnlyWithIntentsPool(
 	sfxPool []string,
 	familyPools map[string][]string,
 ) (audio.CanonicalTimeline, audio.CompiledAudioPlan, audio.ResolvedAudioAssets, audiocontract.CompileTimings, error) {
-	// Audio-only narration runs may be compiled before clip materialization.
-	// With VOICEOVER_ONLY there is deliberately no dependency on a local clip
-	// audio path: the master is narration + optional BGM, while the rendered
-	// MP4 clips keep their own source audio contract independently.
-	if policy == audio.MixVoiceoverOnly {
-		result = resultWithoutClipAudioIntents(result)
-	}
-	timeline, primaryAssets, timings, err := buildCanonicalTimelineAndPrimaryAssets(result, language, false)
+	// The same selector used by the no-intents audio-only path removes
+	// ordinary clip intents before timeline resolution and asset lookup, while
+	// retaining protected and stock original tracks under VOICEOVER_ONLY.
+	timeline, primaryAssets, timings, err := buildCanonicalTimelineAndPrimaryAssetsWithMixPolicy(result, language, false, policy)
 	if err != nil {
 		return audio.CanonicalTimeline{}, audio.CompiledAudioPlan{}, nil, timings, err
 	}

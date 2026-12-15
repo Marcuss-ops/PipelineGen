@@ -341,23 +341,27 @@ func CompileCanonicalAudioPlanWithTimings(result contract.GenerateResult, langua
 // video/source windows are excluded, so a long evidence clip never stretches
 // a VO-governed scene.
 func CompileCanonicalAudioPlanAudioOnly(result contract.GenerateResult, language contract.Language, profile audio.CanonicalAudioProfile) (audio.CanonicalTimeline, audio.CompiledAudioPlan, audio.ResolvedAudioAssets, AudioCompileTimings, error) {
-	return compileCanonicalAudioPlanWithTimings(result, language, profile, false)
+	return CompileCanonicalAudioPlanAudioOnlyWithMixPolicy(result, language, profile, audio.MixVoiceoverWithDuckedClip)
+}
+
+// CompileCanonicalAudioPlanAudioOnlyWithMixPolicy builds the VO-governed
+// canonical audio timeline using the request's explicit mix policy. In
+// VOICEOVER_ONLY ordinary clip audio is removed before asset resolution;
+// protected and stock original audio remain and must have local bytes.
+func CompileCanonicalAudioPlanAudioOnlyWithMixPolicy(result contract.GenerateResult, language contract.Language, profile audio.CanonicalAudioProfile, policy audio.AudioMixPolicy) (audio.CanonicalTimeline, audio.CompiledAudioPlan, audio.ResolvedAudioAssets, AudioCompileTimings, error) {
+	return compileCanonicalAudioPlanWithTimingsAndPolicy(result, language, profile, false, policy)
 }
 
 func compileCanonicalAudioPlanWithTimings(result contract.GenerateResult, language contract.Language, profile audio.CanonicalAudioProfile, includeClipAudio bool) (audio.CanonicalTimeline, audio.CompiledAudioPlan, audio.ResolvedAudioAssets, AudioCompileTimings, error) {
-	timeline, assets, timings, err := BuildCanonicalTimelineAndPrimaryAssets(result, language, includeClipAudio)
+	return compileCanonicalAudioPlanWithTimingsAndPolicy(result, language, profile, includeClipAudio, audio.MixVoiceoverWithDuckedClip)
+}
+
+func compileCanonicalAudioPlanWithTimingsAndPolicy(result contract.GenerateResult, language contract.Language, profile audio.CanonicalAudioProfile, includeClipAudio bool, policy audio.AudioMixPolicy) (audio.CanonicalTimeline, audio.CompiledAudioPlan, audio.ResolvedAudioAssets, AudioCompileTimings, error) {
+	timeline, assets, timings, err := BuildCanonicalTimelineAndPrimaryAssetsWithMixPolicy(result, language, includeClipAudio, policy)
 	if err != nil {
 		return audio.CanonicalTimeline{}, audio.CompiledAudioPlan{}, nil, timings, err
 	}
-	// The combined timeline is narration-first: the voiceover sits at unity
-	// and the original clip audio is ducked underneath it. The decision is
-	// recorded on the plan (mix_policy) so the mixer and renderer agree.
 	planStarted := time.Now()
-	// The combined timeline is narration-first: the voiceover sits at unity
-	// and the original clip audio is ducked underneath it — for the audio-only
-	// master just as for the video-bound master. The decision is recorded on
-	// the plan (mix_policy) so the mixer and renderer agree.
-	policy := audio.MixVoiceoverWithDuckedClip
 	plan, err := audio.CompileWithMixPolicy(timeline, profile, policy)
 	timings.AudioPlanCompileMS = time.Since(planStarted).Milliseconds()
 	if err != nil {
@@ -372,9 +376,38 @@ func compileCanonicalAudioPlanWithTimings(result contract.GenerateResult, langua
 // path: the intent pipeline (BGM/SFX layers + automation) is layered onto
 // exactly this timeline, never a second, divergent one.
 func BuildCanonicalTimelineAndPrimaryAssets(result contract.GenerateResult, language contract.Language, includeClipAudio bool) (audio.CanonicalTimeline, audio.ResolvedAudioAssets, AudioCompileTimings, error) {
+	return BuildCanonicalTimelineAndPrimaryAssetsWithMixPolicy(result, language, includeClipAudio, audio.MixVoiceoverWithDuckedClip)
+}
+
+// BuildCanonicalTimelineAndPrimaryAssetsWithMixPolicy removes clip intents
+// that the selected policy will discard before resolving their assets. This
+// keeps asset requirements in lockstep with the compiled mix: VOICEOVER_ONLY
+// still resolves protected/stock original tracks, but never asks for ordinary
+// clip audio that cannot appear in the resulting plan.
+func BuildCanonicalTimelineAndPrimaryAssetsWithMixPolicy(result contract.GenerateResult, language contract.Language, includeClipAudio bool, policy audio.AudioMixPolicy) (audio.CanonicalTimeline, audio.ResolvedAudioAssets, AudioCompileTimings, error) {
 	var timings AudioCompileTimings
 	if len(result.Scenes) == 0 {
 		return audio.CanonicalTimeline{}, nil, timings, fmt.Errorf("canonical timeline requires scenes")
+	}
+	if policy.Normalize() == audio.MixVoiceoverOnly {
+		result.Scenes = append([]contract.Scene(nil), result.Scenes...)
+		for i := range result.Scenes {
+			scene := &result.Scenes[i]
+			kept := make([]audio.AudioIntent, 0, len(scene.AudioIntents))
+			for _, intent := range scene.AudioIntents {
+				if intent.Mode == audio.AudioClip && !intent.ProtectedOriginalAudio && !intent.StockOriginalAudio {
+					continue
+				}
+				kept = append(kept, intent)
+			}
+			scene.AudioIntents = kept
+			if scene.Audio.Mode == audio.AudioClip && !scene.Audio.ProtectedOriginalAudio && !scene.Audio.StockOriginalAudio {
+				scene.Audio = audio.AudioIntent{Mode: audio.AudioSilence}
+				if len(kept) > 0 {
+					scene.Audio = kept[0]
+				}
+			}
+		}
 	}
 	resolved, err := ResolvedScenesFor(result, language, includeClipAudio)
 	if err != nil {
@@ -429,6 +462,16 @@ func BuildCanonicalTimelineAndPrimaryAssets(result contract.GenerateResult, lang
 	prepareStarted := time.Now()
 	for i, scene := range result.Scenes {
 		intents := timeline.Segments[i].EffectiveAudioIntents()
+		if policy.Normalize() == audio.MixVoiceoverOnly {
+			kept := intents[:0]
+			for _, intent := range intents {
+				if intent.Mode == audio.AudioClip && !intent.ProtectedOriginalAudio && !intent.StockOriginalAudio {
+					continue
+				}
+				kept = append(kept, intent)
+			}
+			intents = kept
+		}
 		// A pure-text scene can receive its voiceover after the initial scene
 		// projection has been built. In that case ResolveScenes correctly
 		// defaults the segment to SILENCE, but the generated TTS reference is

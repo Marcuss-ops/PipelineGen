@@ -89,6 +89,75 @@ func dedupeIDsBy(ids []string, normalize func(string) string) []string {
 	return out
 }
 
+// SceneNeedsClipAudio reports whether a scene's clip audio survives the mix
+// policy and therefore must be materialized before canonical compilation.
+// Keep this policy decision shared by prefetch and the synchronous prepare
+// path: protected original audio remains required under VOICEOVER_ONLY.
+func SceneNeedsClipAudio(scene contract.Scene, clipID string, policy capabilityaudio.AudioMixPolicy) bool {
+	if strings.TrimSpace(clipID) == "" {
+		return false
+	}
+	usesClipAudio := false
+	protected := false
+	for _, intent := range scene.AudioIntents {
+		if intent.Mode != capabilityaudio.AudioClip || intent.ClipAssetID != clipID {
+			continue
+		}
+		usesClipAudio = true
+		protected = protected || intent.ProtectedOriginalAudio || intent.StockOriginalAudio
+	}
+	if scene.Audio.Mode == capabilityaudio.AudioClip && scene.Audio.ClipAssetID == clipID {
+		usesClipAudio = true
+		protected = protected || scene.Audio.ProtectedOriginalAudio || scene.Audio.StockOriginalAudio
+	}
+	if !usesClipAudio {
+		return false
+	}
+	return policy.Normalize() == capabilityaudio.MixVoiceoverWithDuckedClip || scene.ExecutionMode.IsFixedMedia() || protected
+}
+
+// RequiredClipAudioIDs returns the unique physical clip sources whose audio
+// survives this run's policy. Callers may append fixed post-segment sources
+// separately because those are not represented by GenerateResult.Scenes.
+func RequiredClipAudioIDs(scenes []contract.Scene, policy capabilityaudio.AudioMixPolicy) []string {
+	var ids []string
+	for _, scene := range scenes {
+		seen := make(map[string]struct{})
+		var candidates []string
+		clips := scene.Clips
+		if len(clips) == 0 && scene.Clip != nil {
+			clips = []*contract.ClipReference{scene.Clip}
+		}
+		for _, clip := range clips {
+			if clip != nil {
+				candidates = append(candidates, clip.ID)
+			}
+		}
+		for _, intent := range scene.AudioIntents {
+			if intent.Mode == capabilityaudio.AudioClip {
+				candidates = append(candidates, intent.ClipAssetID)
+			}
+		}
+		if scene.Audio.Mode == capabilityaudio.AudioClip {
+			candidates = append(candidates, scene.Audio.ClipAssetID)
+		}
+		for _, id := range candidates {
+			id = strings.TrimSpace(id)
+			if id == "" {
+				continue
+			}
+			if _, ok := seen[id]; ok {
+				continue
+			}
+			seen[id] = struct{}{}
+			if SceneNeedsClipAudio(scene, id, policy) {
+				ids = append(ids, id)
+			}
+		}
+	}
+	return dedupeIDs(ids)
+}
+
 // audioPrefetchCache is a concurrency-safe cache used by the
 // prefetch adapters. Write once (during prefetch), read many
 // (during audio compile).
@@ -203,7 +272,10 @@ func PrefetchAudioAssets(
 	clipIDs = dedupeIDs(clipIDs)
 
 	needsAudio := len(bgmIDs) > 0 || len(sfxIDs) > 0
-	needsClipAudio := policy.Normalize() == capabilityaudio.MixVoiceoverWithDuckedClip && len(clipIDs) > 0
+	// clipIDs is the caller's explicit result from RequiredClipAudioIDs (plus
+	// any fixed post-segment sources). Do not apply a second policy filter here:
+	// it would drop protected clips that survive VOICEOVER_ONLY.
+	needsClipAudio := len(clipIDs) > 0
 
 	result := &contract.AudioPrefetchResult{
 		BGMRequested:       len(bgmIDs),
@@ -224,7 +296,7 @@ func PrefetchAudioAssets(
 		return nil, fmt.Errorf("audio prefetch: BGM/SFX intents require an audio asset source")
 	}
 	if needsClipAudio && clipAudioSource == nil {
-		return nil, fmt.Errorf("audio prefetch: VOICEOVER_DUCKED_CLIP requires a clip audio source")
+		return nil, fmt.Errorf("audio prefetch: required original clip audio requires a clip audio source")
 	}
 
 	started := time.Now()
