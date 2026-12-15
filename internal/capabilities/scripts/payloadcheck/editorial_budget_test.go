@@ -24,14 +24,14 @@ func canaryEditorialItem(clipCount int, clipDurationMS int64, epilogueWords int)
 }
 
 func TestEditorialBudgetAcceptsUserRequestedLongformShape(t *testing.T) {
-	item := canaryEditorialItem(32, 48_000, 1810) // 25m36s original clip audio.
+	item := canaryEditorialItem(32, 48_000, 1100) // 25m36s original clip audio.
 	if got := editorialBudgetErrors(item, "canary"); len(got) != 0 {
-		t.Fatalf("errors = %v, want requested 25m+ clips and 10–15m epilogue to pass", got)
+		t.Fatalf("errors = %v, want requested 25m+ clips and 6–9m epilogue to pass", got)
 	}
 }
 
 func TestEditorialBudgetRejectsShortClipAudioAndEpilogue(t *testing.T) {
-	item := canaryEditorialItem(25, 45_000, 900)
+	item := canaryEditorialItem(25, 45_000, 800)
 	got := strings.Join(editorialBudgetErrors(item, "short"), "\n")
 	for _, want := range []string{"CLIP_AUDIO_BUDGET_SHORTFALL", "EPILOGUE_WORD_BUDGET_MISSING"} {
 		if !strings.Contains(got, want) {
