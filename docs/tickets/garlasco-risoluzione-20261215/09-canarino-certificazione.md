@@ -22,6 +22,10 @@ Payload aggiornato: `ops/jobs/garlasco_serie10_20261214/payloads/garlasco-ep01-m
 - Il preflight live rileva l'overlap atteso col precedente Episodio 1 (script 365, job `job_1797277822284139887_cebad6e2`). Il payload registra l'autorizzazione di remake richiesta dall'utente. Il runtime attivo (commit `8872fa722`) rifiuta però `script_overlap_authorization` come campo JSON sconosciuto: il preflight non passa e il job non è stato inviato.
 - Il rilascio è bloccato dal worktree sporco e dal disallineamento checkout/runtime; non sostituire il binario live né aggirare il preflight. Dopo un rilascio attribuibile, ripetere il preflight e solo se `ok:true` inviare questo payload.
 
+### Primo rilascio e stop su `cap-06`
+
+Il commit `2245dfe7e` è stato compilato in worktree pulita e installato con identità binaria verificata; preflight live positivo. Il job `job_1797347366413557356_55d1c2ac` si è fermato in `GENERATING_VOICEOVERS` su `cap-06`: l'`audio_post` del taglio silenzi ha ricevuto un edit terminale 10.667 ms oltre la durata del file pitch-shiftato. Il percorso scriptgen ora non taglia silenzi: i timing parola richiesti restano legati ai byte sintetizzati, come già previsto dal fanout scene. Da rilanciare con un nuovo commit/binario e una nuova chiave idempotente.
+
 ## Payload storico canary2-stock (non valido; solo registro dell'incidente)
 
 `ops/jobs/garlasco_serie10_20261214/payloads/garlasco-ep01-metodo-garofano-ris-canary2-stock.generate.json`

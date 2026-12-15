@@ -10,8 +10,10 @@ Aggiornare questa checklist subito dopo ogni passaggio. È la fonte di stato per
 - [x] Implementare normalizzazione post-TTS del median F0 a 163 Hz per la voce italiana Giuseppe; aggiornare fingerprint e coprire worker persistente e fallback legacy.
 - [x] Compilare i package audio, voiceover e renderunits; compilare il server in `/tmp/pipelinegen-garlasco-canary3` senza installarlo o riavviare il servizio; `git diff --check` pulito.
 - [x] Eseguire il preflight API read-only: gli asset risultano tutti risolti; la policy richiede `voiceover_only`; il runtime attivo rifiuta `script_overlap_authorization` perché non ha il contratto del checkout corrente.
+- [x] Rilasciare il commit `2245dfe7e`, ottenere preflight `ok:true` e avviare il solo canarino: `job_1797347366413557356_55d1c2ac` si è fermato su `cap-06` in `audio_post` perché il taglio silenzio superava la durata probata di 10.667 ms.
+- [x] Correggere la causa nel percorso scriptgen: mantenere l'audio TTS senza taglio silenzi, coerente col contratto dei timing parola e con il fanout scene già esistente.
 - [ ] Rilasciare il checkout aggiornato con il workflow attribuibile e pulito; poi ripetere il preflight fino a `ok: true`.
-- [ ] Inviare solo il nuovo canarino Ep.01 e verificare video, clip audio, epilogo e F0 sui byte.
+- [ ] Ricostruire/installare il binario dal commit correttivo, ripetere il preflight e inviare Ep.01 con una nuova chiave; verificare video, clip audio, epilogo e F0 sui byte.
 
 ## Diagnosi e preparazione
 

@@ -108,7 +108,12 @@ func (g *ScriptVoiceoverGenerator) fingerprintCommand(input scriptgen.VoiceoverI
 		ParentJobID: "scriptgen", RequestID: "scriptgen_fingerprint_" + string(input.Language),
 		Text: input.Text, Language: voiceover.Language(input.Language), Filename: "fingerprint.mp3",
 		TextHash: voiceover.ComputeTextHash(input.Text), Voice: voice, TTSRate: rate, TTSPitch: pitch,
-		Timing: timing, RemoveSilence: strings.EqualFold(string(input.Language), "it") || strings.EqualFold(string(input.Language), "en"),
+		// Scene voiceover timings are captured against the exact synthesized
+		// bytes. Do not run the silence-removal edit pass here: codec padding can
+		// put its terminal edit just past the probed duration, and trimming would
+		// require remapping the already-required word boundaries. Keep this in
+		// sync with voiceover_scene_fanout's no-trim contract.
+		Timing: timing, RemoveSilence: false,
 		SilencePolicy: capabilityaudio.DefaultSilenceRemovalPolicy(), ForceSynthesis: input.ForceSynthesis,
 		Project: input.Project, Strategy: asset.StrategyVerify,
 	}
