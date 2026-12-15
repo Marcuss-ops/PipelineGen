@@ -100,7 +100,7 @@ func EpisodeIdempotencyKey(episodeID, revision, payloadSHA256, attemptKind strin
 		attemptNumber = 1
 	}
 	return "ep_" + digest.SHA256String(
-		episodeID + "|" + revision + "|" + payloadSHA256 + "|" +
-			NormalizeAttemptKind(attemptKind, revision) + "|" + strconv.Itoa(attemptNumber),
+		episodeID+"|"+revision+"|"+payloadSHA256+"|"+
+			NormalizeAttemptKind(attemptKind, revision)+"|"+strconv.Itoa(attemptNumber),
 	)
 }
