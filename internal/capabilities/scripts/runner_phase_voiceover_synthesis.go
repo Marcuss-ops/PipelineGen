@@ -3,6 +3,7 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -237,7 +238,7 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 					ClipSHA256:      clipSHA256,
 					ClipDurationMS:  clipDurationMS,
 					SourceInMS:      sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: placementIndex,
-					MaxDurationMS: sceneRenderWindowMS(item.scene),
+					MaxDurationMS: timeline.SceneRenderWindowMS(item.scene),
 					Render:        renderSpec,
 					FixedMedia:    item.scene.ExecutionMode.IsFixedMedia(),
 					ResumeFrom:    r.stagedLocalizedRender(result, item.sceneID, item.lang, clipID),

@@ -3,6 +3,7 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	"strings"
 	"sync"
 	"time"
@@ -426,7 +427,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 								ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256,
 								ClipDurationMS: clipDurationMS, Render: sceneRenderSpec(req, scene),
 								SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
-								MaxDurationMS: narratedRenderUnitWindowMS(scene, len(RenderUnitsForScene(scene))),
+								MaxDurationMS: timeline.NarratedRenderUnitWindowMS(scene, len(RenderUnitsForScene(scene))),
 								ResumeFrom:    r.stagedLocalizedRender(result, scene.ID, lang, clipID),
 								OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
 									return r.recordLocalizedRenderReady(ctx, runID, exec, result, rendered)
@@ -502,7 +503,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 							ClipDurationMS: clipDurationMS, Render: sceneRenderSpec(req, scene),
 							SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
 							FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
-							MaxDurationMS: narratedRenderUnitWindowMS(scene, len(RenderUnitsForScene(scene))),
+							MaxDurationMS: timeline.NarratedRenderUnitWindowMS(scene, len(RenderUnitsForScene(scene))),
 							ResumeFrom:    r.stagedLocalizedRender(result, scene.ID, lang, clipID),
 							OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
 								return r.recordLocalizedRenderReady(ctx, runID, exec, result, rendered)

@@ -1,6 +1,7 @@
 package vidrush
 
 import (
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/vidrush/providers"
 	"time"
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -38,7 +39,7 @@ func providerEnabledForVidRush(plan *scriptpkg.ResolvedGenerationPlan, provider 
 	if plan == nil {
 		return false
 	}
-	return providerAllowed(plan.MediaPlan.ProviderPolicy, provider)
+	return providers.ProviderAllowed(plan.MediaPlan.ProviderPolicy, provider)
 }
 
 func imageAcquireBudget(plan *scriptpkg.ResolvedGenerationPlan, slack int) int {

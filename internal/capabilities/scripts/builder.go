@@ -23,6 +23,7 @@ package scriptgeneration
 import (
 	"errors"
 	"fmt"
+	channelapply "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/channelapply"
 	"log"
 	"sort"
 	"strings"
@@ -788,18 +789,6 @@ func defaultRenderSubfolderName(title, topic, idempotencyKey string) string {
 // This lives beside the builder because it is the same pure, zero-I/O request
 // transformation surface: it mutates only the in-memory GenerateRequest.
 
-// videoBackgroundModeAsset is the canonical clip-background mode literal owned
-// by the cliprender capability (none | blur_source | asset).
-const videoBackgroundModeAsset = "asset"
-
-const (
-	// overlayBackgroundPlateKind is the media family of every curated editorial
-	// background plate (the video-background-v1 contract normalizes them all to
-	// video-only MP4), so a plate selected for the overlay render carries the
-	// same kind as one selected for the clip render.
-	overlayBackgroundPlateKind = "video"
-)
-
 // resolveBackgroundReference converts a human channel label (or a friendly
 // asset id such as "Boxe") into the canonical registry alias before the
 // generic render normalizer applies its mode defaults. This keeps payloads
@@ -819,11 +808,11 @@ func resolveBackgroundReference(render *scriptpkg.VideoRenderSpec) error {
 		if assetID != "" && !strings.EqualFold(assetID, asset.ID) {
 			return fmt.Errorf("background profile %q conflicts with asset_id %q", profile, assetID)
 		}
-		if mode := strings.ToLower(strings.TrimSpace(background.Mode)); mode != "" && mode != videoBackgroundModeAsset {
+		if mode := strings.ToLower(strings.TrimSpace(background.Mode)); mode != "" && mode != channelapply.VideoBackgroundModeAsset {
 			return fmt.Errorf("background profile %q cannot be used with mode %q", profile, background.Mode)
 		}
 		background.AssetID = asset.ID
-		background.Mode = videoBackgroundModeAsset
+		background.Mode = channelapply.VideoBackgroundModeAsset
 		background.Profile = ""
 		return nil
 	}
@@ -833,7 +822,7 @@ func resolveBackgroundReference(render *scriptpkg.VideoRenderSpec) error {
 	if asset, ok := mediaregistry.ResolveEditorialBackgroundReference(assetID); ok {
 		background.AssetID = asset.ID
 		if strings.TrimSpace(background.Mode) == "" {
-			background.Mode = videoBackgroundModeAsset
+			background.Mode = channelapply.VideoBackgroundModeAsset
 		}
 	}
 	return nil
@@ -901,7 +890,7 @@ func applyBackgroundSelection(req *contract.GenerateRequest, policy mediaregistr
 	if req.Render.Background == nil {
 		req.Render.Background = &scriptpkg.VideoBackgroundSpec{}
 	}
-	req.Render.Background.Mode = videoBackgroundModeAsset
+	req.Render.Background.Mode = channelapply.VideoBackgroundModeAsset
 	req.Render.Background.AssetID = plate.ID
 	return nil
 }

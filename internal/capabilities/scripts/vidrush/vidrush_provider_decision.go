@@ -1,6 +1,7 @@
 package vidrush
 
 import (
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/vidrush/providers"
 	"strings"
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -50,7 +51,7 @@ func providerEnabledByHardPolicy(plan *scriptpkg.ResolvedGenerationPlan, provide
 	if plan == nil {
 		return false
 	}
-	return providerAllowed(plan.MediaPlan.ProviderPolicy, provider)
+	return providers.ProviderAllowed(plan.MediaPlan.ProviderPolicy, provider)
 }
 
 func effectiveProviderEnabled(plan *scriptpkg.ResolvedGenerationPlan, decision SegmentProviderDecision, provider string) bool {

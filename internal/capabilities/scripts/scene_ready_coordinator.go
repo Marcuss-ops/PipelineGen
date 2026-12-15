@@ -3,6 +3,7 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	"strings"
 	"sync"
 	"time"
@@ -414,7 +415,7 @@ func (c *sceneReadyCoordinator) dispatchSceneLocalizedRender(scene contract.Scen
 	// The voiceover is already sealed here: render exactly its window instead
 	// of the whole source clip (contesto-* used 6–8s of a 48–50s clip and the
 	// worker rendered every frame).
-	maxDurationMS := narratedRenderWindowMS(scene)
+	maxDurationMS := timeline.NarratedRenderWindowMS(scene)
 	c.mu.Lock()
 	c.rendersDispatched++
 	c.mu.Unlock()

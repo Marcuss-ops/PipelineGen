@@ -16,6 +16,7 @@ package wiring
 import (
 	"fmt"
 
+	searchwiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/search"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/admin"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/ingest"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/clipfolder"
@@ -50,7 +51,7 @@ func registerSystem(registry *module.Registry, log *zap.Logger, cfg *config.Conf
 		driveUploaderAdapter = root.Drive.DriveUploader
 	}
 	capability := capsystem.NewModule(
-		doctorConfigFrom(cfg),
+		searchwiring.DoctorConfigFrom(cfg),
 		log,
 		toolCheckerAdapter,
 		processRunnerAdapter,

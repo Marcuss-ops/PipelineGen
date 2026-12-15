@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	"strings"
 	"sync"
 
@@ -97,7 +98,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 						ClipDurationMS: clipDurationMS, Render: renderSpec,
 						SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
 						FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
-						MaxDurationMS: narratedRenderWindowMS(*scene),
+						MaxDurationMS: timeline.NarratedRenderWindowMS(*scene),
 						ResumeFrom:    r.stagedLocalizedRender(result, sceneID, lang, clipID),
 						OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
 							return r.recordLocalizedRenderReady(ctx, runID, exec, result, rendered)

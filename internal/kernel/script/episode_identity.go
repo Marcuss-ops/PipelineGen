@@ -1,10 +1,10 @@
 package script
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
 	"strconv"
 	"strings"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // DefaultEpisodeRevision is the canonical first editorial revision of an
@@ -99,9 +99,8 @@ func EpisodeIdempotencyKey(episodeID, revision, payloadSHA256, attemptKind strin
 	if attemptNumber < 1 {
 		attemptNumber = 1
 	}
-	sum := sha256.Sum256([]byte(
+	return "ep_" + digest.SHA256String(
 		episodeID + "|" + revision + "|" + payloadSHA256 + "|" +
 			NormalizeAttemptKind(attemptKind, revision) + "|" + strconv.Itoa(attemptNumber),
-	))
-	return "ep_" + hex.EncodeToString(sum[:])
+	)
 }

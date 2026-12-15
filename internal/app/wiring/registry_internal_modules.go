@@ -6,6 +6,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring/buildbundle"
 	"strings"
 
+	assetsmod "github.com/Marcuss-ops/PipelineGen/internal/app/modules/assets"
 	searchwiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/search"
 	youtubewiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/youtube"
 	wiringmedia "github.com/Marcuss-ops/PipelineGen/internal/app/wiring/media"
@@ -74,7 +75,7 @@ func registerInternalModules(ctx context.Context, registry *module.Registry, log
 		// as indexed document vectors. Ollama is a chat/legacy embedder and
 		// must not silently create a second vector space.
 		textEmb := embeddings.NewHTTPTextEmbedderWithTimeout(cfg.ClipIndexer.ServerURL, cfg.ClipIndexer.EmbedTimeout())
-		embeddingReg = newEmbeddingRegistryAdapter(embeddings.NewTextEmbedderAdapter(textEmb), nil)
+		embeddingReg = searchwiring.NewEmbeddingRegistryAdapter(embeddings.NewTextEmbedderAdapter(textEmb), nil)
 	}
 
 	var deliveryPort search.AssetDeliveryService
@@ -284,7 +285,7 @@ func registerYouTubeClip(registry *module.Registry, log *zap.Logger, cfg *config
 			// T1.3: pre-extraction dedup probe on the media SSOT. Nil when
 			// media PostgreSQL is disabled → GET /api/clips/exists answers
 			// 503 (fail-closed), never a silent "not registered".
-			ExistencePort: newYouTubeClipExistencePort(root.MediaPostgres),
+			ExistencePort: assetsmod.NewYouTubeClipExistencePort(root.MediaPostgres),
 			// Transcript endpoint: re-packages the SAME SubtitleFetcher the
 			// acquisition chain uses (VTT-only yt-dlp fetch, canonical
 			// ParseVTTFile). Nil when the domain bundle built without it →
