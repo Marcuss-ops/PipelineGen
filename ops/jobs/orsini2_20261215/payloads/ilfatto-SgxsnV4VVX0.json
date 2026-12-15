@@ -1,0 +1,369 @@
+{
+ "url": "https://www.youtube.com/watch?v=SgxsnV4VVX0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-SgxsnV4VVX0 - Putin wins elections by a landslide. Follow the live stream with Alessandro Orsi",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:58",
+   "end": "01:34",
+   "name": "Russia Unita controlla 343 seggi, vittoria di Putin",
+   "category": "interview",
+   "source_title": "Putin wins elections by a landslide. Follow the live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Russia Unita si appresta a controllare 343 seggi: la vittoria elettorale di Putin è un successo.",
+   "topics": [
+    "Russia Unita controlla 343 seggi, vittoria di Putin",
+    "Russia",
+    "Unita",
+    "343",
+    "seggi",
+    "vittoria",
+    "elettorale",
+    "Putin",
+    "Duma",
+    "elezioni",
+    "landslide"
+   ],
+   "tags": [
+    "Russia",
+    "Unita",
+    "343",
+    "seggi",
+    "vittoria",
+    "elettorale",
+    "Putin",
+    "Duma",
+    "elezioni",
+    "landslide"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "02:56",
+   "end": "03:30",
+   "name": "Voto per la Duma conferma, diritto di parlare in TV",
+   "category": "interview",
+   "source_title": "Putin wins elections by a landslide. Follow the live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Il voto per la Duma conferma la linea; in Italia manca il diritto di parlare in televisione.",
+   "topics": [
+    "Voto per la Duma conferma, diritto di parlare in TV",
+    "Duma",
+    "voto",
+    "conferma",
+    "diritto",
+    "parlare",
+    "televisione",
+    "NATO",
+    "Zelensky",
+    "Orsini"
+   ],
+   "tags": [
+    "Duma",
+    "voto",
+    "conferma",
+    "diritto",
+    "parlare",
+    "televisione",
+    "NATO",
+    "Zelensky",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "14:30",
+   "end": "15:04",
+   "name": "27.000 soldati al mese tra morti e feriti",
+   "category": "interview",
+   "source_title": "Putin wins elections by a landslide. Follow the live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La Russia perde 27.000 soldati al mese tra morti e feriti nella guerra in Ucraina.",
+   "topics": [
+    "27.000 soldati al mese tra morti e feriti",
+    "27000",
+    "soldati",
+    "mese",
+    "morti",
+    "feriti",
+    "Russia",
+    "Ucraina",
+    "guerra",
+    "perdite"
+   ],
+   "tags": [
+    "27000",
+    "soldati",
+    "mese",
+    "morti",
+    "feriti",
+    "Russia",
+    "Ucraina",
+    "guerra",
+    "perdite"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "20:09",
+   "end": "20:44",
+   "name": "La Cina ritratta come nemico, guerra per Taiwan",
+   "category": "interview",
+   "source_title": "Putin wins elections by a landslide. Follow the live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Nei documenti di Bruxelles del giugno 2021 la Cina è ritratta come nemico in vista di una guerra per Taiwan.",
+   "topics": [
+    "La Cina ritratta come nemico, guerra per Taiwan",
+    "Cina",
+    "nemico",
+    "Bruxelles",
+    "giugno",
+    "2021",
+    "Taiwan",
+    "guerra",
+    "Stati",
+    "Uniti",
+    "documento",
+    "NATO"
+   ],
+   "tags": [
+    "Cina",
+    "nemico",
+    "Bruxelles",
+    "giugno",
+    "2021",
+    "Taiwan",
+    "guerra",
+    "Stati",
+    "Uniti",
+    "documento",
+    "NATO"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "01:34",
+   "end": "01:47",
+   "name": "Successo della vittoria elettorale di Putin",
+   "category": "hook",
+   "source_title": "Putin wins elections by a landslide. Follow the live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Il successo della vittoria elettorale di Putin analizzato in diretta.",
+   "topics": [
+    "Successo della vittoria elettorale di Putin",
+    "successo",
+    "vittoria",
+    "elettorale",
+    "Putin",
+    "seggi",
+    "Duma",
+    "Russia",
+    "Unita"
+   ],
+   "tags": [
+    "successo",
+    "vittoria",
+    "elettorale",
+    "Putin",
+    "seggi",
+    "Duma",
+    "Russia",
+    "Unita"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "10:35",
+   "end": "10:49",
+   "name": "Base permanente NATO, consenso nucleare dei russi",
+   "category": "hook",
+   "source_title": "Putin wins elections by a landslide. Follow the live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Una base permanente della NATO avrebbe il consenso dei russi sulle armi nucleari.",
+   "topics": [
+    "Base permanente NATO, consenso nucleare dei russi",
+    "base",
+    "permanente",
+    "NATO",
+    "consenso",
+    "russi",
+    "nucleari",
+    "armi",
+    "Orsini"
+   ],
+   "tags": [
+    "base",
+    "permanente",
+    "NATO",
+    "consenso",
+    "russi",
+    "nucleari",
+    "armi",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "05:08",
+   "end": "05:21",
+   "name": "Vilfredo Pareto e le classi dirigenti",
+   "category": "micro",
+   "source_title": "Putin wins elections by a landslide. Follow the live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Vilfredo Pareto: le classi dirigenti e le frustrazioni non compensate.",
+   "topics": [
+    "Vilfredo Pareto e le classi dirigenti",
+    "Vilfredo",
+    "Pareto",
+    "classi",
+    "dirigenti",
+    "frustrazioni",
+    "compensate",
+    "teoria",
+    "Orsini"
+   ],
+   "tags": [
+    "Vilfredo",
+    "Pareto",
+    "classi",
+    "dirigenti",
+    "frustrazioni",
+    "compensate",
+    "teoria",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "26:54",
+   "end": "27:08",
+   "name": "Discorso di interessi, costruire con un miliardo",
+   "category": "micro",
+   "source_title": "Putin wins elections by a landslide. Follow the live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Un discorso di interessi: un miliardo di euro per costruire armi e investire nella morte.",
+   "topics": [
+    "Discorso di interessi, costruire con un miliardo",
+    "interessi",
+    "miliardo",
+    "euro",
+    "costruire",
+    "armi",
+    "morte",
+    "sterminio",
+    "Orsini"
+   ],
+   "tags": [
+    "interessi",
+    "miliardo",
+    "euro",
+    "costruire",
+    "armi",
+    "morte",
+    "sterminio",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+{
+ "url": "https://www.youtube.com/watch?v=c2xW46HteIs",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-c2xW46HteIs - Heading Toward a Nuclear Attack in Ukraine? Live with Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:34",
+   "end": "01:09",
+   "name": "Attacco nucleare contro l'Ucraina senza mediazione",
+   "category": "interview",
+   "source_title": "Heading Toward a Nuclear Attack in Ukraine? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Un attacco nucleare contro l'Ucraina senza nessuna mediazione diplomatica: la risposta del ministro cinese.",
+   "topics": [
+    "Attacco nucleare contro l'Ucraina senza mediazione",
+    "attacco",
+    "nucleare",
+    "Ucraina",
+    "senza",
+    "mediazione",
+    "diplomatica",
+    "ministro",
+    "cinesi",
+    "Parlamento"
+   ],
+   "tags": [
+    "attacco",
+    "nucleare",
+    "Ucraina",
+    "senza",
+    "mediazione",
+    "diplomatica",
+    "ministro",
+    "cinesi",
+    "Parlamento"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "12:26",
+   "end": "13:01",
+   "name": "Testate nucleari se la CIA, scena dell'Ucraina bombardata",
+   "category": "interview",
+   "source_title": "Heading Toward a Nuclear Attack in Ukraine? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Sulle testate nucleari in Ucraina e la scena dell'Ucraina che bombarda usando l'uranio.",
+   "topics": [
+    "Testate nucleari se la CIA, scena dell'Ucraina bombardata",
+    "testate",
+    "nucleari",
+    "Ucraina",
+    "CIA",
+    "scena",
+    "bombardando",
+    "uranio",
+    "Orsini"
+   ],
+   "tags": [
+    "testate",
+    "nucleari",
+    "Ucraina",
+    "CIA",
+    "scena",
+    "bombardando",
+    "uranio",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "18:04",
+   "end": "18:37",
+   "name": "Casa Bianca, assetto geopolitico e bambini uccisi in Donbas",
+   "category": "interview",
+   "source_title": "Heading Toward a Nuclear Attack in Ukraine? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "L'assetto geopolitico in Europa con la CIA e i bambini uccisi nel Donbas.",
+   "topics": [
+    "Casa Bianca, assetto geopolitico e bambini uccisi in Donbas",
+    "Casa",
+    "Bianca",
+    "assetto",
+    "geopolitico",
+    "Europa",
+    "bambini",
+    "uccisi",
+    "Donbas",
+    "CIA",
+    "Ucraina"
+   ],
+   "tags": [
+    "Casa",
+    "Bianca",
+    "assetto",
+    "geopolitico",
+    "Europa",
+    "bambini",
+    "uccisi",
+    "Donbas",
+    "CIA",
+    "Ucraina"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "23:53",
+   "end": "24:27",
+   "name": "Putiniani da una parte, dall'altra falliti corrotti",
+   "category": "interview",
+   "source_title": "Heading Toward a Nuclear Attack in Ukraine? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "'Putiniani' da una parte e dall'altra un gruppo di falliti e corrotti che governa l'Italia.",
+   "topics": [
+    "Putiniani da una parte, dall'altra falliti corrotti",
+    "putiniani",
+    "falliti",
+    "corrotti",
+    "gruppo",
+    "governare",
+    "Italia",
+    "dibattito",
+    "Orsini"
+   ],
+   "tags": [
+    "putiniani",
+    "falliti",
+    "corrotti",
+    "gruppo",
+    "governare",
+    "Italia",
+    "dibattito",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "03:52",
+   "end": "04:07",
+   "name": "La Cina come nemico collettivo",
+   "category": "hook",
+   "source_title": "Heading Toward a Nuclear Attack in Ukraine? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La Cina trattata come nemico collettivo, con l'invito a tutta l'Europa.",
+   "topics": [
+    "La Cina come nemico collettivo",
+    "Cina",
+    "nemico",
+    "collettivo",
+    "invita",
+    "tutta",
+    "Europa",
+    "Stati",
+    "Uniti",
+    "documento"
+   ],
+   "tags": [
+    "Cina",
+    "nemico",
+    "collettivo",
+    "invita",
+    "tutta",
+    "Europa",
+    "Stati",
+    "Uniti",
+    "documento"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "10:19",
+   "end": "10:32",
+   "name": "Va avanti è colpa della Cina",
+   "category": "hook",
+   "source_title": "Heading Toward a Nuclear Attack in Ukraine? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "'Va avanti è colpa della Cina': prova di quanto sia corrotta la classe politica italiana.",
+   "topics": [
+    "Va avanti è colpa della Cina",
+    "colpa",
+    "Cina",
+    "corrotti",
+    "classe",
+    "politica",
+    "italiana",
+    "prova",
+    "Orsini"
+   ],
+   "tags": [
+    "colpa",
+    "Cina",
+    "corrotti",
+    "classe",
+    "politica",
+    "italiana",
+    "prova",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "04:19",
+   "end": "04:32",
+   "name": "A Gaza abbiamo un genocidio",
+   "category": "micro",
+   "source_title": "Heading Toward a Nuclear Attack in Ukraine? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "A Gaza abbiamo un genocidio, ricorda Orsini citando i suoi libri.",
+   "topics": [
+    "A Gaza abbiamo un genocidio",
+    "Gaza",
+    "genocidio",
+    "Israele",
+    "Orsini",
+    "querelle",
+    "temerarie"
+   ],
+   "tags": [
+    "Gaza",
+    "genocidio",
+    "Israele",
+    "Orsini",
+    "querelle",
+    "temerarie"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "29:41",
+   "end": "29:54",
+   "name": "Affermato nel 2014, haffermato",
+   "category": "micro",
+   "source_title": "Heading Toward a Nuclear Attack in Ukraine? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Ciò che era stato affermato nel 2014, ricostruito da Orsini.",
+   "topics": [
+    "Affermato nel 2014, haffermato",
+    "2014",
+    "affermato",
+    "NATO",
+    "espansione",
+    "Ucraina",
+    "Orsini",
+    "libro"
+   ],
+   "tags": [
+    "2014",
+    "affermato",
+    "NATO",
+    "espansione",
+    "Ucraina",
+    "Orsini",
+    "libro"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  }
+ ]
+}

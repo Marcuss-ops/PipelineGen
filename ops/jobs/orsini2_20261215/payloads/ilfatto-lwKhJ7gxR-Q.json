@@ -1,0 +1,363 @@
+{
+ "url": "https://www.youtube.com/watch?v=lwKhJ7gxR-Q",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-lwKhJ7gxR-Q - Trump isn't stopping Putin: what's really going on? Live with Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "04:32",
+   "end": "05:08",
+   "name": "Trump non sta fermando, mai rilasciato invio armi",
+   "category": "interview",
+   "source_title": "Trump isn't stopping Putin: what's really going on? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Trump non sta fermando Putin: non ha mai rilasciato l'invio di armi e non risulta il piano di invadere la Polonia.",
+   "topics": [
+    "Trump non sta fermando, mai rilasciato invio armi",
+    "Trump",
+    "sta",
+    "fermando",
+    "Putin",
+    "mai",
+    "rilasciato",
+    "armi",
+    "Polonia",
+    "invadere",
+    "documenti"
+   ],
+   "tags": [
+    "Trump",
+    "sta",
+    "fermando",
+    "Putin",
+    "mai",
+    "rilasciato",
+    "armi",
+    "Polonia",
+    "invadere",
+    "documenti"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "11:57",
+   "end": "12:31",
+   "name": "Strategia della Casa Bianca dal 2017 al 2021",
+   "category": "interview",
+   "source_title": "Trump isn't stopping Putin: what's really going on? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La strategia di fondo della Casa Bianca dal 2017 al 2021, durante il primo mandato di Trump.",
+   "topics": [
+    "Strategia della Casa Bianca dal 2017 al 2021",
+    "Casa",
+    "Bianca",
+    "strategia",
+    "2017",
+    "2021",
+    "primo",
+    "mandato",
+    "Trump",
+    "documenti",
+    "controllo"
+   ],
+   "tags": [
+    "Casa",
+    "Bianca",
+    "strategia",
+    "2017",
+    "2021",
+    "primo",
+    "mandato",
+    "Trump",
+    "documenti",
+    "controllo"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "14:29",
+   "end": "15:04",
+   "name": "500 milioni di dollari per comprare armi da girare a Kiev",
+   "category": "interview",
+   "source_title": "Trump isn't stopping Putin: what's really going on? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "500 milioni di dollari per comprare armi da girare all'Ucraina attraverso il meccanismo Pool.",
+   "topics": [
+    "500 milioni di dollari per comprare armi da girare a Kiev",
+    "500",
+    "milioni",
+    "dollari",
+    "armi",
+    "comprare",
+    "girare",
+    "Ucraina",
+    "meccanismo",
+    "Pool",
+    "Trump"
+   ],
+   "tags": [
+    "500",
+    "milioni",
+    "dollari",
+    "armi",
+    "comprare",
+    "girare",
+    "Ucraina",
+    "meccanismo",
+    "Pool",
+    "Trump"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "20:00",
+   "end": "20:35",
+   "name": "Meloni e Draghi contrari, novembre gruppo Ramstein",
+   "category": "interview",
+   "source_title": "Trump isn't stopping Putin: what's really going on? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Meloni e Mario Draghi erano contrari: nel novembre del gruppo Ramstein la partita delle armi.",
+   "topics": [
+    "Meloni e Draghi contrari, novembre gruppo Ramstein",
+    "Meloni",
+    "Draghi",
+    "contrari",
+    "novembre",
+    "Ramstein",
+    "Ucraina",
+    "armi",
+    "Trump",
+    "Pool"
+   ],
+   "tags": [
+    "Meloni",
+    "Draghi",
+    "contrari",
+    "novembre",
+    "Ramstein",
+    "Ucraina",
+    "armi",
+    "Trump",
+    "Pool"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "01:29",
+   "end": "01:44",
+   "name": "Trump, Unione Europea e Inghilterra divisi",
+   "category": "hook",
+   "source_title": "Trump isn't stopping Putin: what's really going on? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Trump non sta fermando Putin, con Unione Europea e Inghilterra profondamente divise.",
+   "topics": [
+    "Trump, Unione Europea e Inghilterra divisi",
+    "Trump",
+    "ferma",
+    "Putin",
+    "Unione",
+    "Europea",
+    "Inghilterra",
+    "divisi",
+    "Ucraina",
+    "chiudere"
+   ],
+   "tags": [
+    "Trump",
+    "ferma",
+    "Putin",
+    "Unione",
+    "Europea",
+    "Inghilterra",
+    "divisi",
+    "Ucraina",
+    "chiudere"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "06:56",
+   "end": "07:10",
+   "name": "Voglio la demilitarizzazione, non solo territori",
+   "category": "hook",
+   "source_title": "Trump isn't stopping Putin: what's really going on? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "'I territoriali non bastano, io voglio la demilitarizzazione' dell'Ucraina per poter trattare.",
+   "topics": [
+    "Voglio la demilitarizzazione, non solo territori",
+    "territori",
+    "bastano",
+    "demilitarizzazione",
+    "Ucraina",
+    "voglio",
+    "trattare",
+    "diplomatici"
+   ],
+   "tags": [
+    "territori",
+    "bastano",
+    "demilitarizzazione",
+    "Ucraina",
+    "voglio",
+    "trattare",
+    "diplomatici"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "13:30",
+   "end": "13:44",
+   "name": "Meloni non inviare armi",
+   "category": "micro",
+   "source_title": "Trump isn't stopping Putin: what's really going on? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Detto a Meloni di non inviare armi: dollari di armamenti statunitensi in gioco.",
+   "topics": [
+    "Meloni non inviare armi",
+    "Meloni",
+    "inviare",
+    "armi",
+    "dollari",
+    "armamenti",
+    "statunitensi",
+    "Trump"
+   ],
+   "tags": [
+    "Meloni",
+    "inviare",
+    "armi",
+    "dollari",
+    "armamenti",
+    "statunitensi",
+    "Trump"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "23:45",
+   "end": "23:58",
+   "name": "Ripete pappagallescamente frasi",
+   "category": "micro",
+   "source_title": "Trump isn't stopping Putin: what's really going on? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Frasi ripetute pappagallescamente dai conduttori televisivi.",
+   "topics": [
+    "Ripete pappagallescamente frasi",
+    "pappagallescamente",
+    "frasi",
+    "conduttori",
+    "televisivi",
+    "ripetono",
+    "Orsini"
+   ],
+   "tags": [
+    "pappagallescamente",
+    "frasi",
+    "conduttori",
+    "televisivi",
+    "ripetono",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  }
+ ]
+}

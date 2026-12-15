@@ -1,0 +1,417 @@
+{
+ "url": "https://www.youtube.com/watch?v=QxrvWK5YIk8",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-QxrvWK5YIk8 - Zelensky desperate without Patriots. The live stream wi",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "21:15",
+   "end": "21:49",
+   "name": "Zelensky disperato NATO ribadisce ingresso Ucraina membro",
+   "category": "interview",
+   "source_title": "Zelensky desperate without Patriots. The live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Due ragioni: collasso ucraino e promessa NATO di ingresso.",
+   "topics": [
+    "Zelensky disperato NATO ribadisce ingresso Ucraina membro",
+    "Zelensky",
+    "disperato",
+    "collasso",
+    "NATO",
+    "Ucraina",
+    "membro",
+    "ribadisce",
+    "guerra",
+    "avanti",
+    "fermarla"
+   ],
+   "tags": [
+    "Zelensky",
+    "disperato",
+    "collasso",
+    "NATO",
+    "Ucraina",
+    "membro",
+    "ribadisce",
+    "guerra",
+    "avanti",
+    "fermarla"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "13:21",
+   "end": "13:57",
+   "name": "Trump 3 giorni perche non ha munizioni per 40 giorni Iran",
+   "category": "interview",
+   "source_title": "Zelensky desperate without Patriots. The live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Perché 3 giorni? Trump non ha munizioni per una guerra lunga.",
+   "topics": [
+    "Trump 3 giorni perche non ha munizioni per 40 giorni Iran",
+    "Trump",
+    "bombardamento",
+    "Iran",
+    "giorni",
+    "munizioni",
+    "guerra",
+    "alta",
+    "intensità",
+    "contrattacco"
+   ],
+   "tags": [
+    "Trump",
+    "bombardamento",
+    "Iran",
+    "giorni",
+    "munizioni",
+    "guerra",
+    "alta",
+    "intensità",
+    "contrattacco"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "15:51",
+   "end": "16:25",
+   "name": "Trump senza munizioni perso elezioni controllo Camera",
+   "category": "interview",
+   "source_title": "Zelensky desperate without Patriots. The live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini elenca le sconfitte di Trump: munizioni, elezioni, Camera.",
+   "topics": [
+    "Trump senza munizioni perso elezioni controllo Camera",
+    "Trump",
+    "munizionamento",
+    "problema",
+    "elezioni",
+    "perse",
+    "Camera",
+    "controllo",
+    "guerra",
+    "Iran",
+    "nuova",
+    "alta",
+    "intensità"
+   ],
+   "tags": [
+    "Trump",
+    "munizionamento",
+    "problema",
+    "elezioni",
+    "perse",
+    "Camera",
+    "controllo",
+    "guerra",
+    "Iran",
+    "nuova",
+    "alta",
+    "intensità"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "31:15",
+   "end": "31:51",
+   "name": "Patriot Germania gia consegnati tempi ricostituzione Pistorius",
+   "category": "interview",
+   "source_title": "Zelensky desperate without Patriots. The live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Sui Patriot tedeschi arrivati ma con tempi di ricostituzione lunghi.",
+   "topics": [
+    "Patriot Germania gia consegnati tempi ricostituzione Pistorius",
+    "Patriot",
+    "Germania",
+    "consegnati",
+    "missili",
+    "guidati",
+    "tempi",
+    "ricostituzione",
+    "Pistorius",
+    "problema",
+    "riferito"
+   ],
+   "tags": [
+    "Patriot",
+    "Germania",
+    "consegnati",
+    "missili",
+    "guidati",
+    "tempi",
+    "ricostituzione",
+    "Pistorius",
+    "problema",
+    "riferito"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "15:51",
+   "end": "16:05",
+   "name": "Trump ha perso elezioni e controllo della Camera",
+   "category": "hook",
+   "source_title": "Zelensky desperate without Patriots. The live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook sulle sconfitte di Trump.",
+   "topics": [
+    "Trump ha perso elezioni e controllo della Camera",
+    "Trump",
+    "perso",
+    "elezioni",
+    "Camera",
+    "controllo",
+    "munizioni",
+    "guerra",
+    "Iran"
+   ],
+   "tags": [
+    "Trump",
+    "perso",
+    "elezioni",
+    "Camera",
+    "controllo",
+    "munizioni",
+    "guerra",
+    "Iran"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "21:15",
+   "end": "21:29",
+   "name": "Seconda ragione NATO promette Ucraina membro",
+   "category": "hook",
+   "source_title": "Zelensky desperate without Patriots. The live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook sulla seconda ragione di Orsini.",
+   "topics": [
+    "Seconda ragione NATO promette Ucraina membro",
+    "NATO",
+    "ribadisce",
+    "Ucraina",
+    "membro",
+    "seconda",
+    "ragione",
+    "guerra",
+    "continua",
+    "disperata"
+   ],
+   "tags": [
+    "NATO",
+    "ribadisce",
+    "Ucraina",
+    "membro",
+    "seconda",
+    "ragione",
+    "guerra",
+    "continua",
+    "disperata"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "12:05",
+   "end": "12:16",
+   "name": "Trump in condizione disperata nessuna soluzione",
+   "category": "micro",
+   "source_title": "Zelensky desperate without Patriots. The live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: Trump senza soluzione tra USA e Israele.",
+   "topics": [
+    "Trump in condizione disperata nessuna soluzione",
+    "Trump",
+    "condizione",
+    "disperata",
+    "nessuna",
+    "soluzione",
+    "sudditanza",
+    "Israele",
+    "dichiarazione",
+    "enorme"
+   ],
+   "tags": [
+    "Trump",
+    "condizione",
+    "disperata",
+    "nessuna",
+    "soluzione",
+    "sudditanza",
+    "Israele",
+    "dichiarazione",
+    "enorme"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "16:40",
+   "end": "16:52",
+   "name": "Vera posta predominio in Medio Oriente",
+   "category": "micro",
+   "source_title": "Zelensky desperate without Patriots. The live stream with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: la vera posta è il predominio regionale.",
+   "topics": [
+    "Vera posta predominio in Medio Oriente",
+    "Iran",
+    "bombardano",
+    "bomba",
+    "atomica",
+    "indiretta",
+    "predominio",
+    "Medio",
+    "Oriente",
+    "Stati",
+    "Uniti",
+    "Israele",
+    "conservare"
+   ],
+   "tags": [
+    "Iran",
+    "bombardano",
+    "bomba",
+    "atomica",
+    "indiretta",
+    "predominio",
+    "Medio",
+    "Oriente",
+    "Stati",
+    "Uniti",
+    "Israele",
+    "conservare"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  }
+ ]
+}

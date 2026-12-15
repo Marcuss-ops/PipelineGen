@@ -1,0 +1,76 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=eR-MV115mTo",
+ "title": "SAFE: Is Italy preparing for war? Live with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "03:44",
+   "end": "04:19",
+   "topic": "500 aerei americani, allargamento NATO in Svezia",
+   "vector_description": "500 aerei americani decollati allargamento NATO Svezia F-16 Stati Uniti notizia",
+   "summary": "500 aerei americani decollati per l'allargamento NATO: la Svezia è entrata e l'F-16 americano è il segnale."
+  },
+  {
+   "clip_id": 2,
+   "start": "05:24",
+   "end": "05:58",
+   "topic": "SAFE Security Action for Europe spiegato",
+   "vector_description": "SAFE Security Action for Europe sociologia Max Weber notizia Stati Uniti",
+   "summary": "SAFE spiegato: Security Action for Europe, con la sociologia comprendente di Max Weber."
+  },
+  {
+   "clip_id": 3,
+   "start": "14:49",
+   "end": "15:24",
+   "topic": "15 miliardi UE per radicare la guerra dei russi",
+   "vector_description": "15 miliardi euro Unione Europea radicare guerra russi speculare morte",
+   "summary": "15 miliardi di euro per radicare la guerra, in modo speculare alla morte dei russi."
+  },
+  {
+   "clip_id": 4,
+   "start": "19:44",
+   "end": "20:17",
+   "topic": "Stato finale della Germania, vertice di Arkhyz",
+   "vector_description": "Germania stato finale firmato vertice Arkhyz Germania Est testate nucleari",
+   "summary": "Lo stato finale della Germania firmato: il vertice di Arkhyz e le testate nucleari."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "11:06",
+   "end": "11:19",
+   "topic": "Leyen ha dichiarato che radicare gli italiani nella morte",
+   "vector_description": "von der Leyen radicare italiani morte dichiarato guerra peggiorando",
+   "summary": "Ursula von der Leyen ha dichiarato di radicare gli italiani nella morte in una guerra che peggiora."
+  },
+  {
+   "hook_id": 2,
+   "start": "07:38",
+   "end": "07:53",
+   "topic": "Difesa italiana e Ucraina paese stracorroto",
+   "vector_description": "Difesa italiana Ucraina paese stracorroto spalancare porte NATO",
+   "summary": "La Difesa italiana e l'Ucraina, paese stracorrotissimo: come spalancare le porte alla NATO."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "15:56",
+   "end": "16:09",
+   "topic": "Vilfredo Pareto, sociologia politica",
+   "vector_description": "Vilfredo Pareto sociologia politica 27 stati Unione Europea",
+   "summary": "Vilfredo Pareto e sociologia politica: l'Unione Europea si compone di 27 stati."
+  },
+  {
+   "micro_id": 2,
+   "start": "21:59",
+   "end": "22:12",
+   "topic": "Discorso ridicolo sulle nucleari americane",
+   "vector_description": "discorso ridicolo Stati Uniti nucleari americane Ucraina potenti",
+   "summary": "Il discorso sulle nucleari americane in Ucraina è ridicolo: le più potenti."
+  }
+ ]
+}

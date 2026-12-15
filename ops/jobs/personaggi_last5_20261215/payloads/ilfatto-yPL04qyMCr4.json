@@ -1,0 +1,283 @@
+{
+ "url": "https://www.youtube.com/watch?v=yPL04qyMCr4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-yPL04qyMCr4 - L'Iran verso missili infiniti? La diretta con Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:14",
+   "end": "02:46",
+   "name": "Assumere il controllo dei cieli, due missili intercettori per bersaglio",
+   "category": "interview",
+   "source_title": "L'Iran verso missili infiniti? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "L'Iran mira ad assumere il controllo dei cieli: due missili intercettori per ogni missile balistico.",
+   "topics": [
+    "Assumere il controllo dei cieli, due missili intercettori per bersaglio",
+    "controllo",
+    "cieli",
+    "Iran",
+    "due",
+    "missili",
+    "intercettori",
+    "ogni",
+    "bersaglio",
+    "balistico",
+    "programma",
+    "Orsini"
+   ],
+   "tags": [
+    "controllo",
+    "cieli",
+    "Iran",
+    "due",
+    "missili",
+    "intercettori",
+    "ogni",
+    "bersaglio",
+    "balistico",
+    "programma",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "03:32",
+   "end": "04:05",
+   "name": "6.000 missili balistici entro il 2027",
+   "category": "interview",
+   "source_title": "L'Iran verso missili infiniti? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Le agenzie stimavano 6.000 missili balistici iraniani entro il 2027, a questo ritmo.",
+   "topics": [
+    "6.000 missili balistici entro il 2027",
+    "6000",
+    "missili",
+    "balistici",
+    "entro",
+    "2027",
+    "ritmo",
+    "impianti",
+    "Iran",
+    "distruggere",
+    "intelligence",
+    "Orsini"
+   ],
+   "tags": [
+    "6000",
+    "missili",
+    "balistici",
+    "entro",
+    "2027",
+    "ritmo",
+    "impianti",
+    "Iran",
+    "distruggere",
+    "intelligence",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "08:50",
+   "end": "09:24",
+   "name": "Sblocco dei 12 miliardi di dollari di fondi iraniani congelati",
+   "category": "interview",
+   "source_title": "L'Iran verso missili infiniti? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Lo sblocco dei 12 miliardi di dollari di fondi iraniani congelati, secondo Garibabadi.",
+   "topics": [
+    "Sblocco dei 12 miliardi di dollari di fondi iraniani congelati",
+    "miliardi",
+    "dollari",
+    "fondi",
+    "iraniani",
+    "congelati",
+    "sblocco",
+    "Garibabadi",
+    "viceministro",
+    "esteri",
+    "Iran",
+    "Orsini"
+   ],
+   "tags": [
+    "miliardi",
+    "dollari",
+    "fondi",
+    "iraniani",
+    "congelati",
+    "sblocco",
+    "Garibabadi",
+    "viceministro",
+    "esteri",
+    "Iran",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "01:38",
+   "end": "01:51",
+   "name": "Se ci liberiamo dell'uranio lo consegniamo nelle mani giuste",
+   "category": "hook",
+   "source_title": "L'Iran verso missili infiniti? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "'Se noi ci liberiamo dell'uranio lo consegniamo direttamente nelle mani...'",
+   "topics": [
+    "Se ci liberiamo dell'uranio lo consegniamo nelle mani giuste",
+    "liberiamo",
+    "uranio",
+    "consegniamo",
+    "direttamente",
+    "arricchiremo",
+    "missilistico",
+    "programma",
+    "Orsini"
+   ],
+   "tags": [
+    "liberiamo",
+    "uranio",
+    "consegniamo",
+    "direttamente",
+    "arricchiremo",
+    "missilistico",
+    "programma",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "02:04",
+   "end": "02:18",
+   "name": "10.000 missili entro il 2028",
+   "category": "hook",
+   "source_title": "L'Iran verso missili infiniti? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "10.000 missili entro il 2028 nel programma iraniano.",
+   "topics": [
+    "10.000 missili entro il 2028",
+    "10000",
+    "missili",
+    "entro",
+    "2028",
+    "Iran",
+    "programma",
+    "controllo",
+    "cieli",
+    "Orsini"
+   ],
+   "tags": [
+    "10000",
+    "missili",
+    "entro",
+    "2028",
+    "Iran",
+    "programma",
+    "controllo",
+    "cieli",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "06:39",
+   "end": "06:52",
+   "name": "Rotta marittima almeno per 60 giorni",
+   "category": "micro",
+   "source_title": "L'Iran verso missili infiniti? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "La rotta marittima almeno per 60 giorni, nell'accordo preliminare Iran Stati Uniti.",
+   "topics": [
+    "Rotta marittima almeno per 60 giorni",
+    "rotta",
+    "marittima",
+    "giorni",
+    "Hormuz",
+    "iraniano",
+    "ambasciatore",
+    "preliminare"
+   ],
+   "tags": [
+    "rotta",
+    "marittima",
+    "giorni",
+    "Hormuz",
+    "iraniano",
+    "ambasciatore",
+    "preliminare"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  }
+ ]
+}

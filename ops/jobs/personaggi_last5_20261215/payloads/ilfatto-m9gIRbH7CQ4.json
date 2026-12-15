@@ -1,0 +1,269 @@
+{
+ "url": "https://www.youtube.com/watch?v=m9gIRbH7CQ4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-m9gIRbH7CQ4 - Putin attaccherà la Polonia? La diretta con Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:58",
+   "end": "02:31",
+   "name": "Gli italiani pensano che la NATO combatta una guerra",
+   "category": "interview",
+   "source_title": "Putin attaccherà la Polonia? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Gli italiani hanno acquisito la convinzione che la NATO stia combattendo una guerra: è un errore storico.",
+   "topics": [
+    "Gli italiani pensano che la NATO combatta una guerra",
+    "italiani",
+    "NATO",
+    "combatte",
+    "guerra",
+    "acquisita",
+    "convinzione",
+    "errore",
+    "storico",
+    "Orsini"
+   ],
+   "tags": [
+    "italiani",
+    "NATO",
+    "combatte",
+    "guerra",
+    "acquisita",
+    "convinzione",
+    "errore",
+    "storico",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "07:30",
+   "end": "08:02",
+   "name": "Merz: l'Ucraina disponeva di armi con gittata...",
+   "category": "interview",
+   "source_title": "Putin attaccherà la Polonia? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Friedrich Merz aveva affermato che l'Ucraina disponeva di armi: paesi semi demilitarizzati.",
+   "topics": [
+    "Merz: l'Ucraina disponeva di armi con gittata...",
+    "Merz",
+    "cancelliere",
+    "tedesco",
+    "Ucraina",
+    "disponeva",
+    "armi",
+    "gittata",
+    "semi",
+    "demilitarizzato",
+    "Orsini"
+   ],
+   "tags": [
+    "Merz",
+    "cancelliere",
+    "tedesco",
+    "Ucraina",
+    "disponeva",
+    "armi",
+    "gittata",
+    "semi",
+    "demilitarizzato",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "19:26",
+   "end": "19:59",
+   "name": "Perché un milione di soldati russi... esperimento mentale",
+   "category": "interview",
+   "source_title": "Putin attaccherà la Polonia? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Facciamo un esperimento mentale: perché un milione di soldati russi erano inferociti per l'espansione?",
+   "topics": [
+    "Perché un milione di soldati russi... esperimento mentale",
+    "milione",
+    "soldati",
+    "russi",
+    "esperimento",
+    "mentale",
+    "documentazione",
+    "storica",
+    "inferociti",
+    "espansione",
+    "Orsini"
+   ],
+   "tags": [
+    "milione",
+    "soldati",
+    "russi",
+    "esperimento",
+    "mentale",
+    "documentazione",
+    "storica",
+    "inferociti",
+    "espansione",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "10:44",
+   "end": "10:58",
+   "name": "Ridurrebbe le sue capacità offensive",
+   "category": "hook",
+   "source_title": "Putin attaccherà la Polonia? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Ridurrebbe le sue capacità offensive, con la condizione di colpire Kaliningrad.",
+   "topics": [
+    "Ridurrebbe le sue capacità offensive",
+    "capacità",
+    "offensive",
+    "ridurrebbe",
+    "colpire",
+    "Kaliningrad",
+    "missili",
+    "attacco",
+    "Orsini"
+   ],
+   "tags": [
+    "capacità",
+    "offensive",
+    "ridurrebbe",
+    "colpire",
+    "Kaliningrad",
+    "missili",
+    "attacco",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "20:58",
+   "end": "21:12",
+   "name": "Inferociti per l'espansione della NATO",
+   "category": "hook",
+   "source_title": "Putin attaccherà la Polonia? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Erano inferociti per l'espansione della NATO, dice la documentazione storica.",
+   "topics": [
+    "Inferociti per l'espansione della NATO",
+    "inferociti",
+    "espansione",
+    "NATO",
+    "documentazione",
+    "storica",
+    "Orsini"
+   ],
+   "tags": [
+    "inferociti",
+    "espansione",
+    "NATO",
+    "documentazione",
+    "storica",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "02:13",
+   "end": "02:28",
+   "name": "Errore storico",
+   "category": "micro",
+   "source_title": "Putin attaccherà la Polonia? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Un errore storico nella convinzione degli italiani sulla NATO.",
+   "topics": [
+    "Errore storico",
+    "errore",
+    "storico",
+    "italiani",
+    "convinzione",
+    "NATO",
+    "guerra",
+    "Orsini"
+   ],
+   "tags": [
+    "errore",
+    "storico",
+    "italiani",
+    "convinzione",
+    "NATO",
+    "guerra",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  }
+ ]
+}

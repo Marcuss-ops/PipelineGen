@@ -1,0 +1,241 @@
+{
+ "url": "https://www.youtube.com/watch?v=9Tt617XI8tQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1tsQmRFrMjIgVbSO4iQ2bicYymtpXDlNt",
+  "subfolder_name": "20261215-clips-9Tt617XI8tQ - Roberto Saviano, da Roberto a Saviano (1 di 2) - One More Time",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "08:40",
+   "end": "09:14",
+   "name": "Mia madre piena d'amore, sua paura verso di me",
+   "category": "interview",
+   "source_title": "Roberto Saviano, da Roberto a Saviano (1 di 2) - One More Time",
+   "source_channel": "",
+   "summary": "Mia madre è piena d'amore verso di me; e la paura che mia madre aveva.",
+   "topics": [
+    "Mia madre piena d'amore, sua paura verso di me",
+    "madre",
+    "piena",
+    "amore",
+    "paura",
+    "bambino",
+    "Saviano",
+    "famiglia",
+    "Ligure"
+   ],
+   "tags": [
+    "madre",
+    "piena",
+    "amore",
+    "paura",
+    "bambino",
+    "Saviano",
+    "famiglia",
+    "Ligure"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "11:51",
+   "end": "12:26",
+   "name": "Il privilegio di avere un nonno accanto",
+   "category": "interview",
+   "source_title": "Roberto Saviano, da Roberto a Saviano (1 di 2) - One More Time",
+   "source_channel": "",
+   "summary": "Il privilegio di avere un nonno accanto, tra fortunati e sfortunati.",
+   "topics": [
+    "Il privilegio di avere un nonno accanto",
+    "nonno",
+    "accanto",
+    "privilegio",
+    "fortunati",
+    "sfortunati",
+    "Saviano",
+    "infanzia"
+   ],
+   "tags": [
+    "nonno",
+    "accanto",
+    "privilegio",
+    "fortunati",
+    "sfortunati",
+    "Saviano",
+    "infanzia"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "27:41",
+   "end": "28:13",
+   "name": "Bambini isolati, situazione non più rimediabile",
+   "category": "interview",
+   "source_title": "Roberto Saviano, da Roberto a Saviano (1 di 2) - One More Time",
+   "source_channel": "",
+   "summary": "Ho capito che non era più rimediabile: bambini isolati, gioco in connessione con il padre.",
+   "topics": [
+    "Bambini isolati, situazione non più rimediabile",
+    "bambini",
+    "isolati",
+    "rimediabile",
+    "gioco",
+    "connessione",
+    "padre",
+    "Saviano"
+   ],
+   "tags": [
+    "bambini",
+    "isolati",
+    "rimediabile",
+    "gioco",
+    "connessione",
+    "padre",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "05:30",
+   "end": "05:44",
+   "name": "Mio padre, l'ho vissuto",
+   "category": "hook",
+   "source_title": "Roberto Saviano, da Roberto a Saviano (1 di 2) - One More Time",
+   "source_channel": "",
+   "summary": "L'ho vissuto, nel senso che mio padre...",
+   "topics": [
+    "Mio padre, l'ho vissuto",
+    "padre",
+    "vissuto",
+    "Saviano",
+    "infanzia",
+    "casa"
+   ],
+   "tags": [
+    "padre",
+    "vissuto",
+    "Saviano",
+    "infanzia",
+    "casa"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "03:28",
+   "end": "03:39",
+   "name": "A 6 anni il pianoforte",
+   "category": "hook",
+   "source_title": "Roberto Saviano, da Roberto a Saviano (1 di 2) - One More Time",
+   "source_channel": "",
+   "summary": "A 6 anni sono il pianoforte, poi inizio...",
+   "topics": [
+    "A 6 anni il pianoforte",
+    "sei",
+    "anni",
+    "pianoforte",
+    "inizio",
+    "Saviano",
+    "piccolo"
+   ],
+   "tags": [
+    "sei",
+    "anni",
+    "pianoforte",
+    "inizio",
+    "Saviano",
+    "piccolo"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "06:59",
+   "end": "07:12",
+   "name": "Mazza di plastica, giocatore che ti ha dato di più",
+   "category": "micro",
+   "source_title": "Roberto Saviano, da Roberto a Saviano (1 di 2) - One More Time",
+   "source_channel": "",
+   "summary": "La mazza di plastica e il giocatore che ti ha dato di più.",
+   "topics": [
+    "Mazza di plastica, giocatore che ti ha dato di più",
+    "mazza",
+    "plastica",
+    "giocatore",
+    "risate",
+    "Saviano",
+    "gioco"
+   ],
+   "tags": [
+    "mazza",
+    "plastica",
+    "giocatore",
+    "risate",
+    "Saviano",
+    "gioco"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  }
+ ]
+}

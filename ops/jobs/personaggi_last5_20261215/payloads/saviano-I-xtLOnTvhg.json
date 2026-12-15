@@ -1,0 +1,245 @@
+{
+ "url": "https://www.youtube.com/watch?v=I-xtLOnTvhg",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1tsQmRFrMjIgVbSO4iQ2bicYymtpXDlNt",
+  "subfolder_name": "20261215-clips-I-xtLOnTvhg - Roberto Saviano: le idee, la vita, la scorta",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "11:59",
+   "end": "12:34",
+   "name": "Solo l'obolo dello Stato più le imprese finanziatrici dei giornali",
+   "category": "interview",
+   "source_title": "Roberto Saviano: le idee, la vita, la scorta",
+   "source_channel": "",
+   "summary": "Solo l'obolo dello Stato, poi ci sono i finanziatori: le imprese che finanziano i giornali.",
+   "topics": [
+    "Solo l'obolo dello Stato più le imprese finanziatrici dei giornali",
+    "obolo",
+    "finanziatore",
+    "impresa",
+    "giornale",
+    "interlocuzione",
+    "governo",
+    "Saviano"
+   ],
+   "tags": [
+    "obolo",
+    "finanziatore",
+    "impresa",
+    "giornale",
+    "interlocuzione",
+    "governo",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "27:48",
+   "end": "28:20",
+   "name": "Legalità e antimafia possono piacere anche alla destra",
+   "category": "interview",
+   "source_title": "Roberto Saviano: le idee, la vita, la scorta",
+   "source_channel": "",
+   "summary": "Legalità e antimafia possono tranquillamente essere di destra: non sono proprietà di nessuno.",
+   "topics": [
+    "Legalità e antimafia possono piacere anche alla destra",
+    "legalità",
+    "antimafia",
+    "destra",
+    "possono",
+    "appartenere",
+    "Saviano",
+    "politici"
+   ],
+   "tags": [
+    "legalità",
+    "antimafia",
+    "destra",
+    "possono",
+    "appartenere",
+    "Saviano",
+    "politici"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "34:54",
+   "end": "35:27",
+   "name": "Azione capillare di competenza contro le organizzazioni criminali",
+   "category": "interview",
+   "source_title": "Roberto Saviano: le idee, la vita, la scorta",
+   "source_channel": "",
+   "summary": "Non basta arrestare tutti: serve un'azione capillare di competenza contro le organizzazioni criminali.",
+   "topics": [
+    "Azione capillare di competenza contro le organizzazioni criminali",
+    "azione",
+    "capillare",
+    "competenza",
+    "repressione",
+    "arrestando",
+    "tutti",
+    "organizzazioni",
+    "criminali",
+    "Saviano"
+   ],
+   "tags": [
+    "azione",
+    "capillare",
+    "competenza",
+    "repressione",
+    "arrestando",
+    "tutti",
+    "organizzazioni",
+    "criminali",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "29:17",
+   "end": "29:30",
+   "name": "Quando avevo 16 anni inizio a occuparmi di queste cose",
+   "category": "hook",
+   "source_title": "Roberto Saviano: le idee, la vita, la scorta",
+   "source_channel": "",
+   "summary": "Quando avevo 16 anni ho iniziato a occuparmi di queste cose.",
+   "topics": [
+    "Quando avevo 16 anni inizio a occuparmi di queste cose",
+    "anni",
+    "inizio",
+    "occuparmi",
+    "antimafia",
+    "Saviano",
+    "ragazzo"
+   ],
+   "tags": [
+    "anni",
+    "inizio",
+    "occuparmi",
+    "antimafia",
+    "Saviano",
+    "ragazzo"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "37:53",
+   "end": "38:00",
+   "name": "Vertici delle organizzazioni criminali",
+   "category": "hook",
+   "source_title": "Roberto Saviano: le idee, la vita, la scorta",
+   "source_channel": "",
+   "summary": "I vertici appunto delle organizzazioni criminali.",
+   "topics": [
+    "Vertici delle organizzazioni criminali",
+    "vertici",
+    "organizzazioni",
+    "criminali",
+    "cittadini",
+    "ingenui",
+    "Saviano"
+   ],
+   "tags": [
+    "vertici",
+    "organizzazioni",
+    "criminali",
+    "cittadini",
+    "ingenui",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "06:18",
+   "end": "06:28",
+   "name": "Astemio ma ogni tanto faccio le cose",
+   "category": "micro",
+   "source_title": "Roberto Saviano: le idee, la vita, la scorta",
+   "source_channel": "",
+   "summary": "Astemio, ma ogni tanto faccio le cose.",
+   "topics": [
+    "Astemio ma ogni tanto faccio le cose",
+    "astemio",
+    "tanto",
+    "cose",
+    "Saviano",
+    "Breaking",
+    "Italy"
+   ],
+   "tags": [
+    "astemio",
+    "tanto",
+    "cose",
+    "Saviano",
+    "Breaking",
+    "Italy"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  }
+ ]
+}

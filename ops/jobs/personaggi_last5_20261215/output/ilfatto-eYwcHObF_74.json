@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=eYwcHObF_74",
+ "title": "Putin più determinato che mai. La diretta con Alessandro Orsini",
+ "channel": "",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:48",
+   "end": "02:21",
+   "topic": "Manipolare gli italiani, un solo livello di narrazione",
+   "vector_description": "manipolare italiani un solo livello narrazione bombardare case palazzi guerra Orsini",
+   "summary": "La narrazione è che esista un solo livello: o bombardi case e palazzi o non sei coinvolto nella guerra."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:44",
+   "end": "04:18",
+   "topic": "Meloni, Tajani e Crosetto fanno il gioco di Trump",
+   "vector_description": "Meloni Tajani Crosetto gioco Trump voli logistici armi Livorno Orsini",
+   "summary": "Meloni, Tajani e Crosetto fanno il loro gioco; i voli logistici passano per il porto di Livorno."
+  },
+  {
+   "clip_id": 3,
+   "start": "17:07",
+   "end": "17:41",
+   "topic": "Cosa ha detto Putin sulla guerra in Ucraina",
+   "vector_description": "Putin detto guerra Ucraina ragionamento dati Alexander Orsini",
+   "summary": "Ci puoi dire cosa ha detto Putin sulla guerra in Ucraina? I dati riportati."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:37",
+   "end": "00:50",
+   "topic": "Ruth, basi americane in Italia",
+   "vector_description": "basi americane Italia Ruth decollati aerei tutti giorni Orsini",
+   "summary": "Intanto Ruth: basi americane in Italia, aerei decollati tutti i giorni."
+  },
+  {
+   "hook_id": 2,
+   "start": "05:00",
+   "end": "05:14",
+   "topic": "Caso dei SAMP/T, cosa ha fatto Crosetto",
+   "vector_description": "SAMP-T caso Crosetto Emirati Arabi proteggersi Iran Orsini",
+   "summary": "Il caso dei SAMP/T: cosa ha fatto Crosetto perché gli Emirati potessero proteggersi."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "11:46",
+   "end": "12:00",
+   "topic": "Mortificazione di Giorgia Meloni",
+   "vector_description": "mortificazione Giorgia Meloni bambini iraniani centinaia Orsini",
+   "summary": "La mortificazione che Giorgia Meloni ha subito, con centinaia di bambini iraniani."
+  }
+ ]
+}

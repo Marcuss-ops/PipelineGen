@@ -1,0 +1,433 @@
+{
+ "url": "https://www.youtube.com/watch?v=giRXh0DuaGs",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-giRXh0DuaGs - Putin is preparing for nuclear war. The live broadcast ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "20:25",
+   "end": "21:01",
+   "name": "Dottrina nucleare russa testate anche su Francia",
+   "category": "interview",
+   "source_title": "Putin is preparing for nuclear war. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini spiega la dottrina nucleare russa e perché le testate riguarderebbero anche la Francia.",
+   "topics": [
+    "Dottrina nucleare russa testate anche su Francia",
+    "dottrina",
+    "nucleare",
+    "Russia",
+    "novembre",
+    "2024",
+    "testate",
+    "nucleari",
+    "Francia",
+    "Ucraina",
+    "missile",
+    "Germania",
+    "industria",
+    "Putin",
+    "minaccia",
+    "Europa"
+   ],
+   "tags": [
+    "dottrina",
+    "nucleare",
+    "Russia",
+    "novembre",
+    "2024",
+    "testate",
+    "nucleari",
+    "Francia",
+    "Ucraina",
+    "missile",
+    "Germania",
+    "industria",
+    "Putin",
+    "minaccia",
+    "Europa"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "22:54",
+   "end": "23:30",
+   "name": "Zelensky ricatta l Occidente con la soglia nucleare",
+   "category": "interview",
+   "source_title": "Putin is preparing for nuclear war. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La soglia del 19 novembre 2024 e la dichiarazione di Zelensky sulla dottrina russa.",
+   "topics": [
+    "Zelensky ricatta l Occidente con la soglia nucleare",
+    "Zelensky",
+    "dottrina",
+    "nucleare",
+    "Russia",
+    "soglia",
+    "utilizzo",
+    "armi",
+    "tattiche",
+    "Rutte",
+    "NATO",
+    "integrazione",
+    "Ucraina",
+    "dicembre"
+   ],
+   "tags": [
+    "Zelensky",
+    "dottrina",
+    "nucleare",
+    "Russia",
+    "soglia",
+    "utilizzo",
+    "armi",
+    "tattiche",
+    "Rutte",
+    "NATO",
+    "integrazione",
+    "Ucraina",
+    "dicembre"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "14:34",
+   "end": "15:09",
+   "name": "Russia puo caricare 15 testate nucleari potenza reale",
+   "category": "interview",
+   "source_title": "Putin is preparing for nuclear war. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini dimensiona la potenza nucleare russa tra propaganda e capacità reali.",
+   "topics": [
+    "Russia puo caricare 15 testate nucleari potenza reale",
+    "Russia",
+    "potenza",
+    "nucleare",
+    "testate",
+    "missile",
+    "apparato",
+    "militare",
+    "arsenale",
+    "strategico",
+    "Crimea",
+    "Donbass"
+   ],
+   "tags": [
+    "Russia",
+    "potenza",
+    "nucleare",
+    "testate",
+    "missile",
+    "apparato",
+    "militare",
+    "arsenale",
+    "strategico",
+    "Crimea",
+    "Donbass"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "25:00",
+   "end": "25:35",
+   "name": "Draghi Boston pareggio confuso controffensiva giugno 2023",
+   "category": "interview",
+   "source_title": "Putin is preparing for nuclear war. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Il lapsus Draghi-Biden e la controffensiva del giugno 2023 raccontata da Orsini.",
+   "topics": [
+    "Draghi Boston pareggio confuso controffensiva giugno 2023",
+    "Draghi",
+    "Boston",
+    "giugno",
+    "2023",
+    "controffensiva",
+    "ucraina",
+    "pareggio",
+    "confuso",
+    "Biden",
+    "respingere",
+    "sconfitta"
+   ],
+   "tags": [
+    "Draghi",
+    "Boston",
+    "giugno",
+    "2023",
+    "controffensiva",
+    "ucraina",
+    "pareggio",
+    "confuso",
+    "Biden",
+    "respingere",
+    "sconfitta"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "18:46",
+   "end": "19:01",
+   "name": "Testate nucleari non solo Ucraina ma anche Francia",
+   "category": "hook",
+   "source_title": "Putin is preparing for nuclear war. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La frase che fa ridere in studio sulla portata delle testate russe.",
+   "topics": [
+    "Testate nucleari non solo Ucraina ma anche Francia",
+    "testate",
+    "nucleari",
+    "Russia",
+    "Francia",
+    "Ucraina",
+    "solo",
+    "nucleare",
+    "risate"
+   ],
+   "tags": [
+    "testate",
+    "nucleari",
+    "Russia",
+    "Francia",
+    "Ucraina",
+    "solo",
+    "nucleare",
+    "risate"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "20:50",
+   "end": "21:05",
+   "name": "Non è Putin pazzo questione molto più complessa",
+   "category": "hook",
+   "source_title": "Putin is preparing for nuclear war. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini contro la lettura più semplice: non pazzia ma dottrina.",
+   "topics": [
+    "Non è Putin pazzo questione molto più complessa",
+    "Putin",
+    "pazzo",
+    "minaccia",
+    "Europa",
+    "armi",
+    "nucleari",
+    "questione",
+    "complessa",
+    "dottrina",
+    "Russia",
+    "preciso"
+   ],
+   "tags": [
+    "Putin",
+    "pazzo",
+    "minaccia",
+    "Europa",
+    "armi",
+    "nucleari",
+    "questione",
+    "complessa",
+    "dottrina",
+    "Russia",
+    "preciso"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "30:25",
+   "end": "30:37",
+   "name": "Ingresso Ucraina NATO dichiarato il 1 dicembre",
+   "category": "micro",
+   "source_title": "Putin is preparing for nuclear war. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: la data NATO sull'ingresso dell'Ucraina.",
+   "topics": [
+    "Ingresso Ucraina NATO dichiarato il 1 dicembre",
+    "integrazione",
+    "Ucraina",
+    "NATO",
+    "dicembre",
+    "Rutte",
+    "processo",
+    "ingresso",
+    "ufficiale",
+    "dichiarazione"
+   ],
+   "tags": [
+    "integrazione",
+    "Ucraina",
+    "NATO",
+    "dicembre",
+    "Rutte",
+    "processo",
+    "ingresso",
+    "ufficiale",
+    "dichiarazione"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "30:50",
+   "end": "31:02",
+   "name": "Quando avrò conquistato tutto il Donbass deciderò",
+   "category": "micro",
+   "source_title": "Putin is preparing for nuclear war. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: Putin risponde a Rutte sul Donbass.",
+   "topics": [
+    "Quando avrò conquistato tutto il Donbass deciderò",
+    "Putin",
+    "conquistato",
+    "Donbass",
+    "deciderò",
+    "cosa",
+    "fare",
+    "risposta",
+    "Rutte",
+    "NATO"
+   ],
+   "tags": [
+    "Putin",
+    "conquistato",
+    "Donbass",
+    "deciderò",
+    "cosa",
+    "fare",
+    "risposta",
+    "Rutte",
+    "NATO"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  }
+ ]
+}

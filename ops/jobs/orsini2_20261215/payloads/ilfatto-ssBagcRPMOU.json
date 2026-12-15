@@ -1,0 +1,351 @@
+{
+ "url": "https://www.youtube.com/watch?v=ssBagcRPMOU",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-ssBagcRPMOU - Kyiv under bombardment, Putin advances in Donbas. Live with Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "19:07",
+   "end": "19:41",
+   "name": "Dottrina nucleare russa, falsa narrazione in Italia",
+   "category": "interview",
+   "source_title": "Kyiv under bombardment, Putin advances in Donbas. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Da anni in Italia circola una falsa versione sulla dottrina nucleare russa: bisogna stare molto attenti.",
+   "topics": [
+    "Dottrina nucleare russa, falsa narrazione in Italia",
+    "dottrina",
+    "nucleare",
+    "russa",
+    "falsa",
+    "Italia",
+    "circola",
+    "anni",
+    "reali",
+    "attenzione",
+    "Orsini"
+   ],
+   "tags": [
+    "dottrina",
+    "nucleare",
+    "russa",
+    "falsa",
+    "Italia",
+    "circola",
+    "anni",
+    "reali",
+    "attenzione",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "19:35",
+   "end": "20:11",
+   "name": "Crosetto e Zelensky, Putin si rivolse a Giorgia Meloni",
+   "category": "interview",
+   "source_title": "Kyiv under bombardment, Putin advances in Donbas. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Crosetto riceve Zelensky e Putin si rivolge a Giorgia Meloni parlando dei territori occupati.",
+   "topics": [
+    "Crosetto e Zelensky, Putin si rivolse a Giorgia Meloni",
+    "Crosetto",
+    "Zelensky",
+    "presidenza",
+    "Putin",
+    "Giorgia",
+    "Meloni",
+    "disse",
+    "territori",
+    "occupati"
+   ],
+   "tags": [
+    "Crosetto",
+    "Zelensky",
+    "presidenza",
+    "Putin",
+    "Giorgia",
+    "Meloni",
+    "disse",
+    "territori",
+    "occupati"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "23:48",
+   "end": "24:21",
+   "name": "Operazione Kursk 6 agosto 2024, documento non nucleare",
+   "category": "interview",
+   "source_title": "Kyiv under bombardment, Putin advances in Donbas. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "L'operazione del 6 agosto 2024 documentata: si sarebbe risolta in pochi giorni.",
+   "topics": [
+    "Operazione Kursk 6 agosto 2024, documento non nucleare",
+    "Kursk",
+    "agosto",
+    "2024",
+    "documento",
+    "nucleare",
+    "operazione",
+    "risolta",
+    "giorni"
+   ],
+   "tags": [
+    "Kursk",
+    "agosto",
+    "2024",
+    "documento",
+    "nucleare",
+    "operazione",
+    "risolta",
+    "giorni"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "26:25",
+   "end": "26:58",
+   "name": "Orore assoluto, attacco nucleare contro l'Inghilterra guardate",
+   "category": "interview",
+   "source_title": "Kyiv under bombardment, Putin advances in Donbas. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Un documento congiunto avverte: guardate, state molto attenti a un attacco nucleare contro l'Inghilterra.",
+   "topics": [
+    "Orore assoluto, attacco nucleare contro l'Inghilterra guardate",
+    "attacco",
+    "nucleare",
+    "Inghilterra",
+    "guardate",
+    "molto",
+    "attenti",
+    "congiunto",
+    "documento"
+   ],
+   "tags": [
+    "attacco",
+    "nucleare",
+    "Inghilterra",
+    "guardate",
+    "molto",
+    "attenti",
+    "congiunto",
+    "documento"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "16:19",
+   "end": "16:32",
+   "name": "Affinché dia missili Patriot",
+   "category": "hook",
+   "source_title": "Kyiv under bombardment, Putin advances in Donbas. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Affinché dia i missili Patriot all'Ucraina, anche ad Arabia Saudita e altre destinazioni.",
+   "topics": [
+    "Affinché dia missili Patriot",
+    "missili",
+    "Patriot",
+    "dia",
+    "Ucraina",
+    "Arabia",
+    "Saudita",
+    "Orsini"
+   ],
+   "tags": [
+    "missili",
+    "Patriot",
+    "dia",
+    "Ucraina",
+    "Arabia",
+    "Saudita",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "06:58",
+   "end": "07:12",
+   "name": "Trump nella rete del ragno",
+   "category": "hook",
+   "source_title": "Kyiv under bombardment, Putin advances in Donbas. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Trump nella rete del ragno, nel paragone con Obama e l'arricchimento personale.",
+   "topics": [
+    "Trump nella rete del ragno",
+    "Trump",
+    "rete",
+    "ragno",
+    "accordo",
+    "Obama",
+    "paragone",
+    "arricchimento"
+   ],
+   "tags": [
+    "Trump",
+    "rete",
+    "ragno",
+    "accordo",
+    "Obama",
+    "paragone",
+    "arricchimento"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "00:30",
+   "end": "00:43",
+   "name": "Cosa sta accadendo in diretta",
+   "category": "micro",
+   "source_title": "Kyiv under bombardment, Putin advances in Donbas. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Apertura: cosa sta accadendo e in cosa consista la puntata di Sicurezza.",
+   "topics": [
+    "Cosa sta accadendo in diretta",
+    "cosa",
+    "sta",
+    "accadendo",
+    "nuova",
+    "puntata",
+    "Sicurezza",
+    "Orsini"
+   ],
+   "tags": [
+    "cosa",
+    "sta",
+    "accadendo",
+    "nuova",
+    "puntata",
+    "Sicurezza",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "28:17",
+   "end": "28:29",
+   "name": "Usando giornalisti, persone per paura",
+   "category": "micro",
+   "source_title": "Kyiv under bombardment, Putin advances in Donbas. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Molte persone, per paura, usano i giornalisti: corrotti del governo.",
+   "topics": [
+    "Usando giornalisti, persone per paura",
+    "giornalisti",
+    "paura",
+    "corrotti",
+    "governo",
+    "usando",
+    "Orsini"
+   ],
+   "tags": [
+    "giornalisti",
+    "paura",
+    "corrotti",
+    "governo",
+    "usando",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "url": "https://www.youtube.com/watch?v=e65QBOxpyWo",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1tsQmRFrMjIgVbSO4iQ2bicYymtpXDlNt",
+  "subfolder_name": "20261215-clips-e65QBOxpyWo - Le origini della Camorra di oggi: Mario Calabresi intervista Roberto Saviano | V",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:57",
+   "end": "02:33",
+   "name": "La camorra si trasforma, dal contrabbando di sigarette alle moto",
+   "category": "interview",
+   "source_title": "Le origini della Camorra di oggi: Mario Calabresi intervista Roberto Saviano | VIVAVOCE",
+   "source_channel": "",
+   "summary": "La camorra si trasforma: dal contrabbando di sigarette verso Grecia e Turchia.",
+   "topics": [
+    "La camorra si trasforma, dal contrabbando di sigarette alle moto",
+    "camorra",
+    "trasforma",
+    "contrabbando",
+    "sigarette",
+    "Grecia",
+    "Turchia",
+    "navi",
+    "Saviano",
+    "Calabresi"
+   ],
+   "tags": [
+    "camorra",
+    "trasforma",
+    "contrabbando",
+    "sigarette",
+    "Grecia",
+    "Turchia",
+    "navi",
+    "Saviano",
+    "Calabresi"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "17:52",
+   "end": "18:26",
+   "name": "Raffaele Cutolo, il manicomio criminale di Aversa",
+   "category": "interview",
+   "source_title": "Le origini della Camorra di oggi: Mario Calabresi intervista Roberto Saviano | VIVAVOCE",
+   "source_channel": "",
+   "summary": "Raffaele Cutolo e il manicomio criminale di Aversa, da cui poi evaderà.",
+   "topics": [
+    "Raffaele Cutolo, il manicomio criminale di Aversa",
+    "Raffaele",
+    "Cutolo",
+    "manicomio",
+    "Aversa",
+    "evaso",
+    "siciliani",
+    "Saviano"
+   ],
+   "tags": [
+    "Raffaele",
+    "Cutolo",
+    "manicomio",
+    "Aversa",
+    "evaso",
+    "siciliani",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "33:25",
+   "end": "33:59",
+   "name": "La camorra di sangue, il rituale di affiliazione",
+   "category": "interview",
+   "source_title": "Le origini della Camorra di oggi: Mario Calabresi intervista Roberto Saviano | VIVAVOCE",
+   "source_channel": "",
+   "summary": "Il rituale di affiliazione e la camorra di sangue: 'Napoli comandi tu?' gli dice Gambina.",
+   "topics": [
+    "La camorra di sangue, il rituale di affiliazione",
+    "camorra",
+    "sangue",
+    "rituale",
+    "affiliazione",
+    "gambina",
+    "comando",
+    "Napoli",
+    "Saviano"
+   ],
+   "tags": [
+    "camorra",
+    "sangue",
+    "rituale",
+    "affiliazione",
+    "gambina",
+    "comando",
+    "Napoli",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "00:04",
+   "end": "00:17",
+   "name": "Quanto ci puoi guadagnare da un'operazione del genere",
+   "category": "hook",
+   "source_title": "Le origini della Camorra di oggi: Mario Calabresi intervista Roberto Saviano | VIVAVOCE",
+   "source_channel": "",
+   "summary": "Il primo passaggio è quanto ci puoi guadagnare da un'operazione del genere.",
+   "topics": [
+    "Quanto ci puoi guadagnare da un'operazione del genere",
+    "guadagnare",
+    "operazione",
+    "primo",
+    "passaggio",
+    "Saviano",
+    "camorra"
+   ],
+   "tags": [
+    "guadagnare",
+    "operazione",
+    "primo",
+    "passaggio",
+    "Saviano",
+    "camorra"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "16:34",
+   "end": "16:48",
+   "name": "Prendersi il porto di Napoli per aiutare i siciliani",
+   "category": "hook",
+   "source_title": "Le origini della Camorra di oggi: Mario Calabresi intervista Roberto Saviano | VIVAVOCE",
+   "source_channel": "",
+   "summary": "Potersi prendere il porto di Napoli per aiutare nella lotta ai siciliani.",
+   "topics": [
+    "Prendersi il porto di Napoli per aiutare i siciliani",
+    "porto",
+    "Napoli",
+    "prendersi",
+    "siciliani",
+    "aiutare",
+    "lotta",
+    "Saviano"
+   ],
+   "tags": [
+    "porto",
+    "Napoli",
+    "prendersi",
+    "siciliani",
+    "aiutare",
+    "lotta",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "35:59",
+   "end": "36:13",
+   "name": "Facevano l'uncinetto in carcere",
+   "category": "micro",
+   "source_title": "Le origini della Camorra di oggi: Mario Calabresi intervista Roberto Saviano | VIVAVOCE",
+   "source_channel": "",
+   "summary": "Facevano l'uncinetto: incredibile.",
+   "topics": [
+    "Facevano l'uncinetto in carcere",
+    "uncinetto",
+    "carcere",
+    "incredibile",
+    "Saviano"
+   ],
+   "tags": [
+    "uncinetto",
+    "carcere",
+    "incredibile",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  }
+ ]
+}

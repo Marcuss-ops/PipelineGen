@@ -1,0 +1,395 @@
+{
+ "url": "https://www.youtube.com/watch?v=nxcJ3PG_fhQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+  "subfolder_name": "20261215-clips-nxcJ3PG_fhQ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:25",
+   "end": "01:01",
+   "name": "Questo è gaslighting, stai cercando di confondere",
+   "category": "interview",
+   "source_title": "Ballando con le stelle: scontro tra D'Urso e Lucarelli - La volta buona 25/11/2025",
+   "source_channel": "Rai",
+   "summary": "'Questo è gaslighting: stai cercando di confondere.' Barbara contesta le domande fatte a Pasquale invece che a lei.",
+   "topics": [
+    "Questo è gaslighting, stai cercando di confondere",
+    "gas",
+    "lighting",
+    "confondere",
+    "domande",
+    "Pasquale",
+    "rispondi",
+    "Barbara",
+    "sei",
+    "nascondi",
+    "dietro"
+   ],
+   "tags": [
+    "gas",
+    "lighting",
+    "confondere",
+    "domande",
+    "Pasquale",
+    "rispondi",
+    "Barbara",
+    "sei",
+    "nascondi",
+    "dietro"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto",
+    "Ivan Zazzaroni"
+   ]
+  },
+  {
+   "start": "01:01",
+   "end": "01:39",
+   "name": "La domanda di Lucarelli: vi lamentate, non vi sentite valorizzati?",
+   "category": "interview",
+   "source_title": "Ballando con le stelle: scontro tra D'Urso e Lucarelli - La volta buona 25/11/2025",
+   "source_channel": "Rai",
+   "summary": "La domanda: vi lamentate dei nostri giudizi, non vi sentite valorizzati? Barbara: i voti sono alti, ma la motivazione spesso non c'entra con l'esibizione.",
+   "topics": [
+    "La domanda di Lucarelli: vi lamentate, non vi sentite valorizzati?",
+    "lamentate",
+    "valorizzati",
+    "capiti",
+    "voti",
+    "alti",
+    "motivazione",
+    "esibizione",
+    "Barbara",
+    "Pasquale",
+    "Lucarelli"
+   ],
+   "tags": [
+    "lamentate",
+    "valorizzati",
+    "capiti",
+    "voti",
+    "alti",
+    "motivazione",
+    "esibizione",
+    "Barbara",
+    "Pasquale",
+    "Lucarelli"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto",
+    "Ivan Zazzaroni"
+   ]
+  },
+  {
+   "start": "05:27",
+   "end": "06:02",
+   "name": "Purgatorio televisivo e demolizione psicologica sui social",
+   "category": "interview",
+   "source_title": "Ballando con le stelle: scontro tra D'Urso e Lucarelli - La volta buona 25/11/2025",
+   "source_channel": "Rai",
+   "summary": "Lucarelli la incalza sulla storia condivisa sui social: demolizione psicologica lenta e logorante, purgatorio televisivo; 'Spiegaci che cosa vuol dire'.",
+   "topics": [
+    "Purgatorio televisivo e demolizione psicologica sui social",
+    "purgatorio",
+    "televisivo",
+    "demolizione",
+    "psicologica",
+    "lenta",
+    "logorante",
+    "social",
+    "giornalista",
+    "Barbara",
+    "D'Urso",
+    "Lucarelli"
+   ],
+   "tags": [
+    "purgatorio",
+    "televisivo",
+    "demolizione",
+    "psicologica",
+    "lenta",
+    "logorante",
+    "social",
+    "giornalista",
+    "Barbara",
+    "D'Urso",
+    "Lucarelli"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto",
+    "Ivan Zazzaroni"
+   ]
+  },
+  {
+   "start": "07:21",
+   "end": "07:55",
+   "name": "Sei scostumata, così mi ha insegnato mio padre",
+   "category": "interview",
+   "source_title": "Ballando con le stelle: scontro tra D'Urso e Lucarelli - La volta buona 25/11/2025",
+   "source_channel": "Rai",
+   "summary": "Scontro verbale: 'se interrompi sei scostumata, sei scostumata. Così mi ha insegnato mio padre.' Zazzaroni dice di non aver mai letto niente sui concorrenti.",
+   "topics": [
+    "Sei scostumata, così mi ha insegnato mio padre",
+    "scostumata",
+    "interrompi",
+    "bolla",
+    "fantasia",
+    "insegnato",
+    "mio",
+    "padre",
+    "Zazzaroni",
+    "rosicando",
+    "Barbara",
+    "Lucarelli"
+   ],
+   "tags": [
+    "scostumata",
+    "interrompi",
+    "bolla",
+    "fantasia",
+    "insegnato",
+    "mio",
+    "padre",
+    "Zazzaroni",
+    "rosicando",
+    "Barbara",
+    "Lucarelli"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto",
+    "Ivan Zazzaroni"
+   ]
+  },
+  {
+   "start": "07:46",
+   "end": "07:58",
+   "name": "Stai rosicando, finalmente l'abbiamo detto",
+   "category": "hook",
+   "source_title": "Ballando con le stelle: scontro tra D'Urso e Lucarelli - La volta buona 25/11/2025",
+   "source_channel": "Rai",
+   "summary": "'Stai rosicando, quindi stai rosicando. Finalmente l'abbiamo detto.'",
+   "topics": [
+    "Stai rosicando, finalmente l'abbiamo detto",
+    "stai",
+    "rosicando",
+    "finalmente",
+    "detto",
+    "basta",
+    "nascondersi",
+    "dietro",
+    "Pasquale",
+    "Barbara",
+    "Lucarelli"
+   ],
+   "tags": [
+    "stai",
+    "rosicando",
+    "finalmente",
+    "detto",
+    "basta",
+    "nascondersi",
+    "dietro",
+    "Pasquale",
+    "Barbara",
+    "Lucarelli"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto",
+    "Ivan Zazzaroni"
+   ]
+  },
+  {
+   "start": "00:04",
+   "end": "00:17",
+   "name": "Perché ti nascondi dietro Pasquale?",
+   "category": "hook",
+   "source_title": "Ballando con le stelle: scontro tra D'Urso e Lucarelli - La volta buona 25/11/2025",
+   "source_channel": "Rai",
+   "summary": "Apertura dello scontro: 'Barbara, sei tu? Perché ti nascondi dietro Pasquale? E perché non ci rispondi?'",
+   "topics": [
+    "Perché ti nascondi dietro Pasquale?",
+    "Barbara",
+    "sei",
+    "colonna",
+    "portante",
+    "coppia",
+    "nascondi",
+    "dietro",
+    "Pasquale",
+    "rispondi"
+   ],
+   "tags": [
+    "Barbara",
+    "sei",
+    "colonna",
+    "portante",
+    "coppia",
+    "nascondi",
+    "dietro",
+    "Pasquale",
+    "rispondi"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto",
+    "Ivan Zazzaroni"
+   ]
+  },
+  {
+   "start": "02:42",
+   "end": "02:56",
+   "name": "Vorrei che mi guardassi, non mi hai guardata mai",
+   "category": "micro",
+   "source_title": "Ballando con le stelle: scontro tra D'Urso e Lucarelli - La volta buona 25/11/2025",
+   "source_channel": "Rai",
+   "summary": "'Vorrei che mi guardassi quando parli' — 'Non mi hai guardata mai' e hai ammesso di guardare la telecamera.",
+   "topics": [
+    "Vorrei che mi guardassi, non mi hai guardata mai",
+    "guardassi",
+    "parli",
+    "guardata",
+    "mai",
+    "telecamera",
+    "Pasquale",
+    "Barbara",
+    "Lucarelli",
+    "Mariotto"
+   ],
+   "tags": [
+    "guardassi",
+    "parli",
+    "guardata",
+    "mai",
+    "telecamera",
+    "Pasquale",
+    "Barbara",
+    "Lucarelli",
+    "Mariotto"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto",
+    "Ivan Zazzaroni"
+   ]
+  },
+  {
+   "start": "04:09",
+   "end": "04:21",
+   "name": "Non è un personaggio, è un ruolo",
+   "category": "micro",
+   "source_title": "Ballando con le stelle: scontro tra D'Urso e Lucarelli - La volta buona 25/11/2025",
+   "source_channel": "Rai",
+   "summary": "'Non è un personaggio, lei è così, dice quello che pensa. Non è un personaggio, ma è un ruolo.'",
+   "topics": [
+    "Non è un personaggio, è un ruolo",
+    "personaggio",
+    "ruolo",
+    "Lucarelli",
+    "dice",
+    "quello",
+    "pensa",
+    "complimento",
+    "l'una",
+    "l'altra",
+    "Barbara"
+   ],
+   "tags": [
+    "personaggio",
+    "ruolo",
+    "Lucarelli",
+    "dice",
+    "quello",
+    "pensa",
+    "complimento",
+    "l'una",
+    "l'altra",
+    "Barbara"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Selvaggia Lucarelli",
+    "Guillermo Mariotto",
+    "Ivan Zazzaroni"
+   ]
+  }
+ ]
+}

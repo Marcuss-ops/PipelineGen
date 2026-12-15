@@ -1,0 +1,95 @@
+{
+ "group": "ilfatto",
+ "video_url": "https://www.youtube.com/watch?v=hhb8ZPIYHG4",
+ "title": "Putin's fury and Zelensky's winter. Live analysis with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "celebrity": "Alessandro Orsini",
+ "speakers": [
+  "Alessandro Orsini",
+  "conduttore Il Fatto Quotidiano"
+ ],
+ "mentioned_people": [
+  "Alessandro Orsini",
+  "Vladimir Putin",
+  "Volodymyr Zelensky",
+  "Donald Trump",
+  "NATO",
+  "Joe Biden",
+  "Mark Rutte",
+  "Giorgia Meloni",
+  "Guido Crosetto",
+  "Giuseppe Cavo Dragone"
+ ],
+ "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+ "subfolder_name": "20261215-clips-hhb8ZPIYHG4 - Putin's fury and Zelensky's winter. Live analysis with ",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "16:40",
+   "end": "17:15",
+   "topic": "Non esiste trattativa condizioni Occidente pesantissime",
+   "vector_description": "trattativa Russia non esiste condizioni Occidente pesantissime predispone negoziato Putin",
+   "summary": "Per Orsini una vera trattativa con la Russia non esiste."
+  },
+  {
+   "clip_id": 2,
+   "start": "17:05",
+   "end": "17:40",
+   "topic": "NATO deve ridiscutere ingresso ufficiale Ucraina",
+   "vector_description": "NATO discussione ingresso ufficiale Ucraina dichiarazione intervista Trump situazione tragica",
+   "summary": "Orsini legge la dichiarazione NATO sul processo di ingresso ucraino."
+  },
+  {
+   "clip_id": 3,
+   "start": "18:20",
+   "end": "18:55",
+   "topic": "Situazione Trump piuttosto tragica sviluppi",
+   "vector_description": "Trump situazione tragica verosimile sviluppi guerra Ucraina negoziato condizioni",
+   "summary": "Il quadro di Trump in difficoltà tra guerra e negoziato."
+  },
+  {
+   "clip_id": 4,
+   "start": "25:50",
+   "end": "26:25",
+   "topic": "Oltre 80% ebrei israeliani favorevole genocidio sondaggio",
+   "vector_description": "sondaggio 80% ebrei israeliani genocidio 47% pulizia etnica lobby israeliana negare sterminio",
+   "summary": "Orsini cita il sondaggio e accusa la lobby di negare lo sterminio."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "16:40",
+   "end": "16:55",
+   "topic": "Non esiste una trattativa per la Russia",
+   "vector_description": "non esiste trattativa Russia condizioni Occidente pesantissime",
+   "summary": "Hook secco: per Orsini la trattativa non esiste."
+  },
+  {
+   "hook_id": 2,
+   "start": "28:45",
+   "end": "29:00",
+   "topic": "Politici corrotti della lobby israeliana dicono menzogne",
+   "vector_description": "politici corrotti lobby israeliana menzogne governo massacrando palestinesi",
+   "summary": "Micro-hook sulla lobby israeliana in politica italiana."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "29:35",
+   "end": "29:47",
+   "topic": "Genocidio sforzo immane macchina statale",
+   "vector_description": "genocidio impresa immane macchina statale popolo palestinese Gaza sforzo",
+   "summary": "Micro: il genocidio come sforzo immane dello Stato."
+  },
+  {
+   "micro_id": 2,
+   "start": "22:30",
+   "end": "22:42",
+   "topic": "Netanyahu troppo moderato dice il ministro estremista",
+   "vector_description": "ministro Difesa Israele Netanyahu moderato estremista palestinesi sterminare",
+   "summary": "Micro: l'estremista che trovava Netanyahu troppo moderato."
+  }
+ ]
+}

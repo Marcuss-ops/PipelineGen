@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=9FHlllwVmaE",
+ "title": "The cognitive war against Italy. Live with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "08:21",
+   "end": "08:54",
+   "topic": "Gigantesca guerra cognitiva contro gli italiani",
+   "vector_description": "guerra cognitiva italiani guerra Ucraina non ci riguarda lamentarsi manipolazione opinione pubblica Neanderthal",
+   "summary": "Orsini descrive la guerra cognitiva scatenata contro gli italiani."
+  },
+  {
+   "clip_id": 2,
+   "start": "12:30",
+   "end": "13:06",
+   "topic": "Verità sostanziale guerra massacra imprese italiane fallimento colossale",
+   "vector_description": "verità sostanziale guerra Ucraina massacra imprese italiane disoccupati futuro paese fallimento colossale",
+   "summary": "La verità sostanziale: la guerra massacra l'Italia."
+  },
+  {
+   "clip_id": 3,
+   "start": "12:54",
+   "end": "13:31",
+   "topic": "Sconfitta strategica NATO Ucraina sventrata Europa in ginocchio",
+   "vector_description": "sconfitta strategica NATO Ucraina distrutta regioni ricche sbocco mare Europa ginocchio senza armi",
+   "summary": "Ucraina sventrata ed Europa in ginocchio senza armi."
+  },
+  {
+   "clip_id": 4,
+   "start": "35:24",
+   "end": "36:01",
+   "topic": "Sfida pubblica Cavo Dragone smontare dall inizio alla fine",
+   "vector_description": "Cavo Dragone sfida pubblica confronto smontare società libera Italia preoccupato NATO cessate fuoco",
+   "summary": "Orsini sfida pubblicamente Cavo Dragone a un confronto."
+  },
+  {
+   "clip_id": 5,
+   "start": "35:50",
+   "end": "36:24",
+   "topic": "NATO si oppose a trattative primavera 2022 con Putin",
+   "vector_description": "NATO opposizione trattative primavera 2022 Putin accordo cessate fuoco Casa Bianca documentato",
+   "summary": "La NATO avrebbe bloccato trattative e cessate il fuoco nel 2022."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "12:30",
+   "end": "12:45",
+   "topic": "Guerra in Ucraina fallimento colossale verità sostanziale",
+   "vector_description": "guerra Ucraina fallimento colossale verità sostanziale imprese italiane massacro",
+   "summary": "Hook sulla verità sostanziale di Orsini."
+  },
+  {
+   "hook_id": 2,
+   "start": "08:21",
+   "end": "08:35",
+   "topic": "Gigantesca guerra cognitiva contro gli italiani",
+   "vector_description": "gigantesca guerra cognitiva contro italiani di che vi lamentate",
+   "summary": "Hook sulla guerra cognitiva."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:55",
+   "end": "03:08",
+   "topic": "Cavo Dragone lezioni magistrali risate",
+   "vector_description": "Cavo Dragone capo NATO lezioni magistrali in giro risate crepapelle",
+   "summary": "Micro: Orsini ride sul successo di Cavo Dragone."
+  },
+  {
+   "micro_id": 2,
+   "start": "26:15",
+   "end": "26:27",
+   "topic": "Putin chiede ciò che può ottenere con la forza",
+   "vector_description": "Putin chiede Donbass Zaporizhzhia Kherson forza Europa Ucraina NATO realismo",
+   "summary": "Micro: gli obiettivi russi elencati da Orsini."
+  }
+ ]
+}

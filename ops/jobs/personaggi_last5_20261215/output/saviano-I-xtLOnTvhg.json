@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=I-xtLOnTvhg",
+ "title": "Roberto Saviano: le idee, la vita, la scorta",
+ "channel": "",
+ "subject": "Roberto Saviano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "11:59",
+   "end": "12:34",
+   "topic": "Solo l'obolo dello Stato più le imprese finanziatrici dei giornali",
+   "vector_description": "obolo Stato finanziatore impresa giornale interlocuzione governo Saviano",
+   "summary": "Solo l'obolo dello Stato, poi ci sono i finanziatori: le imprese che finanziano i giornali."
+  },
+  {
+   "clip_id": 2,
+   "start": "27:48",
+   "end": "28:20",
+   "topic": "Legalità e antimafia possono piacere anche alla destra",
+   "vector_description": "legalità antimafia destra possono appartenere Saviano politici",
+   "summary": "Legalità e antimafia possono tranquillamente essere di destra: non sono proprietà di nessuno."
+  },
+  {
+   "clip_id": 3,
+   "start": "34:54",
+   "end": "35:27",
+   "topic": "Azione capillare di competenza contro le organizzazioni criminali",
+   "vector_description": "azione capillare competenza repressione arrestando tutti organizzazioni criminali Saviano",
+   "summary": "Non basta arrestare tutti: serve un'azione capillare di competenza contro le organizzazioni criminali."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "29:17",
+   "end": "29:30",
+   "topic": "Quando avevo 16 anni inizio a occuparmi di queste cose",
+   "vector_description": "16 anni inizio occuparmi antimafia Saviano ragazzo",
+   "summary": "Quando avevo 16 anni ho iniziato a occuparmi di queste cose."
+  },
+  {
+   "hook_id": 2,
+   "start": "37:53",
+   "end": "38:00",
+   "topic": "Vertici delle organizzazioni criminali",
+   "vector_description": "vertici organizzazioni criminali cittadini ingenui Saviano",
+   "summary": "I vertici appunto delle organizzazioni criminali."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "06:18",
+   "end": "06:28",
+   "topic": "Astemio ma ogni tanto faccio le cose",
+   "vector_description": "astemio tanto cose Saviano Breaking Italy",
+   "summary": "Astemio, ma ogni tanto faccio le cose."
+  }
+ ]
+}

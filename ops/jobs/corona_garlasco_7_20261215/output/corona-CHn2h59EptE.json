@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=CHn2h59EptE",
+ "title": "FALSISSIMO EP 17 - SPECIALE GARLASCO PARTE 4 - È TUTTA UNA FICTION",
+ "channel": "FABRIZIO CORONA",
+ "subject": "Fabrizio Corona",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "37:04",
+   "end": "37:41",
+   "topic": "A Lovati Bugiardo casa venduta per risarcimento Poggi",
+   "vector_description": "Lovati bugiardo questione Lovati Stasi accusato pagati avvocato casa venduta risarcimento famiglia Poggi Chiara",
+   "summary": "Corona attacca Lovati: la casa serviva per il risarcimento alla famiglia Poggi, non per pagarlo."
+  },
+  {
+   "clip_id": 2,
+   "start": "42:30",
+   "end": "43:06",
+   "topic": "Processo si risolve con confessioni santuario Bozzole",
+   "vector_description": "processo confessioni indagini santuario Bozzole Don Gregorio Vitali anni 90 esorcismo Sempio Lovati sogno",
+   "summary": "Corona lega la teoria del sogno alla storia del santuario delle Bozzole."
+  },
+  {
+   "clip_id": 3,
+   "start": "46:16",
+   "end": "46:50",
+   "topic": "Fascicolo Vaticano frequentatori Bozzole negano tutti",
+   "vector_description": "fascicolo Vaticano santuario Bozzole frequentatori negano Marchetto fotografie prostituzione induzione sfruttamento reato",
+   "summary": "Corona elenca chi nega di aver frequentato Bozzole nonostante le fotografie."
+  },
+  {
+   "clip_id": 4,
+   "start": "46:40",
+   "end": "47:15",
+   "topic": "Bertani morto suicida amico Sempio foto Facebook chiave",
+   "vector_description": "Michele Bertani suicida amico Sempio foto Facebook giorni prima morte bicicletta coltello magazzino Marchetto",
+   "summary": "Corona tiene su Bertani, l'amico di Sempio trovato morto, e le sue foto prima della fine."
+  },
+  {
+   "clip_id": 5,
+   "start": "05:25",
+   "end": "06:01",
+   "topic": "Brunetto invita Lovati per trattarlo male devia inchiesta",
+   "vector_description": "Brunetto Lovati avvocato distruggendo inchiesta deviare persona morta rispettata Garlasco",
+   "summary": "Corona descrive la puntata in cui Lovati viene accusato di deviare l'inchiesta."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "37:04",
+   "end": "37:17",
+   "topic": "Bugiardo! Hai mentito su Lovati e Stasi",
+   "vector_description": "bugiardo hai mentito Lovati Stasi innocente casa pagata risarcimento",
+   "summary": "L'apostrofe piu dura di Corona a Lovati."
+  },
+  {
+   "hook_id": 2,
+   "start": "42:30",
+   "end": "42:44",
+   "topic": "Si risolve con confessioni non indagini",
+   "vector_description": "processo confessioni non indagini Bozzole Sempio sogno Lovati teoria",
+   "summary": "La tesi shock: servono confessioni, non indagini."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "47:04",
+   "end": "47:17",
+   "topic": "Da 0 a 18 anni tutte le cazzate insieme",
+   "vector_description": "Sempio amico Bertani 0 a 18 anni cazzate insieme impiccato tutti negano famiglia K",
+   "summary": "Micro: Sempio ricorda l'amico Bertani e le cazzate da ragazzi."
+  },
+  {
+   "micro_id": 2,
+   "start": "13:44",
+   "end": "13:57",
+   "topic": "Gestisci i contenuti come fiction televisiva",
+   "vector_description": "fiction televisiva prodotto cinema trasmissione processo Sempio Lovati balcone",
+   "summary": "Micro: Corona accusa la trasmissione di fare fiction."
+  }
+ ]
+}

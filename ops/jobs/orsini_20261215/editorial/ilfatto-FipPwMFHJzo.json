@@ -1,0 +1,103 @@
+{
+ "group": "ilfatto",
+ "video_url": "https://www.youtube.com/watch?v=FipPwMFHJzo",
+ "title": "A desperate Zelensky threatens Europe. Live with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "celebrity": "Alessandro Orsini",
+ "speakers": [
+  "Alessandro Orsini",
+  "conduttore Il Fatto Quotidiano"
+ ],
+ "mentioned_people": [
+  "Alessandro Orsini",
+  "Vladimir Putin",
+  "Volodymyr Zelensky",
+  "Donald Trump",
+  "NATO",
+  "Joe Biden",
+  "Mark Rutte",
+  "Giorgia Meloni",
+  "Guido Crosetto",
+  "Giuseppe Cavo Dragone"
+ ],
+ "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+ "subfolder_name": "20261215-clips-FipPwMFHJzo - A desperate Zelensky threatens Europe. Live with Alessa",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:15",
+   "end": "01:50",
+   "topic": "Falso Zelensky mai proposto fine guerra senza NATO",
+   "vector_description": "Zelensky mai proposto fine guerra cessate fuoco senza rinuncia NATO contratti europei falso totale",
+   "summary": "Orsini definisce falsa la tesi sulle proposte di pace di Zelensky."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:55",
+   "end": "03:30",
+   "topic": "Nessuna concessione a Putin scontro con Trump diplomazia",
+   "vector_description": "Zelensky Unione Europea nessuna concessione Putin diplomazia scontro Trump concessioni fermare guerra",
+   "summary": "Lo scontro con Trump nasce sulle concessioni a Putin."
+  },
+  {
+   "clip_id": 3,
+   "start": "03:45",
+   "end": "04:20",
+   "topic": "Crosetto governo fantoccio Casa Bianca niente proposte",
+   "vector_description": "Crosetto governo fantoccio Casa Bianca autorizzazione proposte fermare guerra approvazione",
+   "summary": "Crosetto non potrebbe proporre nulla senza la Casa Bianca."
+  },
+  {
+   "clip_id": 4,
+   "start": "15:25",
+   "end": "16:00",
+   "topic": "Opinione pubblica italiana influenzata da ragionamento logico",
+   "vector_description": "opinione pubblica italiana influenzata esterno Crosetto ragionamento logico propaganda russa bersagliato",
+   "summary": "Per Orsini gli italiani ragionano, non subiscono propaganda russa."
+  },
+  {
+   "clip_id": 5,
+   "start": "05:00",
+   "end": "05:35",
+   "topic": "Paragrafo 11 Ucraina diventerà membro NATO luglio 2023",
+   "vector_description": "luglio 2023 paragrafo 11 Ucraina membro NATO posizione Zelensky Crosetto proposte fermare guerra falso",
+   "summary": "Il documento del luglio 2023 inchioda la posizione NATO."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:15",
+   "end": "01:30",
+   "topic": "Assolutamente falso Zelensky proposte di fine guerra",
+   "vector_description": "assolutamente falso totale Zelensky proposte fine guerra cessate fuoco NATO",
+   "summary": "Hook secco sulla falsità delle proposte."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:45",
+   "end": "04:00",
+   "topic": "Crosetto non può proposte senza Casa Bianca",
+   "vector_description": "Crosetto governo fantoccio Casa Bianca proposte guerra autorizzazione",
+   "summary": "Hook su Crosetto e la Casa Bianca."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "05:00",
+   "end": "05:12",
+   "topic": "Ucraina diventerà membro della NATO scritto",
+   "vector_description": "Ucraina diventerà membro NATO scritto guerra corso paragrafo 11 luglio 2023",
+   "summary": "Micro: il paragrafo 11 del luglio 2023."
+  },
+  {
+   "micro_id": 2,
+   "start": "32:05",
+   "end": "32:17",
+   "topic": "A Maurizio si può solo ridere in faccia",
+   "vector_description": "Maurizio ridere in faccia personaggi tragedia fanno ridere Fatto Quotidiano",
+   "summary": "Micro: su Maurizio si può solo ridere."
+  }
+ ]
+}

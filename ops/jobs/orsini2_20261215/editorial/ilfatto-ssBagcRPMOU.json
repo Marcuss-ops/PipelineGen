@@ -1,0 +1,91 @@
+{
+ "group": "ilfatto",
+ "video_url": "https://www.youtube.com/watch?v=ssBagcRPMOU",
+ "title": "Kyiv under bombardment, Putin advances in Donbas. Live with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "celebrity": "Alessandro Orsini",
+ "speakers": [
+  "Alessandro Orsini"
+ ],
+ "mentioned_people": [
+  "Alessandro Orsini",
+  "Vladimir Putin",
+  "Volodymyr Zelensky",
+  "Donald Trump",
+  "Giorgia Meloni",
+  "Guido Crosetto",
+  "Ursula von der Leyen"
+ ],
+ "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+ "subfolder_name": "20261215-clips-ssBagcRPMOU - Kyiv under bombardment, Putin advances in Donbas. Live with Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "19:06",
+   "end": "19:41",
+   "topic": "Dottrina nucleare russa, falsa narrazione in Italia",
+   "vector_description": "dottrina nucleare russa falsa Italia circola anni reali attenzione Orsini",
+   "summary": "Da anni in Italia circola una falsa versione sulla dottrina nucleare russa: bisogna stare molto attenti."
+  },
+  {
+   "clip_id": 2,
+   "start": "19:35",
+   "end": "20:10",
+   "topic": "Crosetto e Zelensky, Putin si rivolse a Giorgia Meloni",
+   "vector_description": "Crosetto Zelensky presidenza Putin Giorgia Meloni disse territori occupati",
+   "summary": "Crosetto riceve Zelensky e Putin si rivolge a Giorgia Meloni parlando dei territori occupati."
+  },
+  {
+   "clip_id": 3,
+   "start": "23:47",
+   "end": "24:22",
+   "topic": "Operazione Kursk 6 agosto 2024, documento non nucleare",
+   "vector_description": "Kursk 6 agosto 2024 documento non nucleare operazione risolta giorni",
+   "summary": "L'operazione del 6 agosto 2024 documentata: si sarebbe risolta in pochi giorni."
+  },
+  {
+   "clip_id": 4,
+   "start": "26:24",
+   "end": "26:59",
+   "topic": "Orore assoluto, attacco nucleare contro l'Inghilterra guardate",
+   "vector_description": "attacco nucleare Inghilterra guardate stato molto attenti congiunto documento",
+   "summary": "Un documento congiunto avverte: guardate, state molto attenti a un attacco nucleare contro l'Inghilterra."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "16:18",
+   "end": "16:32",
+   "topic": "Affinché dia missili Patriot",
+   "vector_description": "missili Patriot dia Ucraina Arabia Saudita Orsini",
+   "summary": "Affinché dia i missili Patriot all'Ucraina, anche ad Arabia Saudita e altre destinazioni."
+  },
+  {
+   "hook_id": 2,
+   "start": "06:58",
+   "end": "07:12",
+   "topic": "Trump nella rete del ragno",
+   "vector_description": "Trump rete ragno accordo Obama paragone arricchimento",
+   "summary": "Trump nella rete del ragno, nel paragone con Obama e l'arricchimento personale."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:30",
+   "end": "00:43",
+   "topic": "Cosa sta accadendo in diretta",
+   "vector_description": "cosa sta accadendo nuova puntata Sicurezza Orsini",
+   "summary": "Apertura: cosa sta accadendo e in cosa consista la puntata di Sicurezza."
+  },
+  {
+   "micro_id": 2,
+   "start": "28:17",
+   "end": "28:30",
+   "topic": "Usando giornalisti, persone per paura",
+   "vector_description": "giornalisti paura corrotti governo usando Orsini",
+   "summary": "Molte persone, per paura, usano i giornalisti: corrotti del governo."
+  }
+ ]
+}

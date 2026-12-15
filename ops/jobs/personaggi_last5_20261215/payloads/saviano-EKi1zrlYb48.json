@@ -1,0 +1,243 @@
+{
+ "url": "https://www.youtube.com/watch?v=EKi1zrlYb48",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1tsQmRFrMjIgVbSO4iQ2bicYymtpXDlNt",
+  "subfolder_name": "20261215-clips-EKi1zrlYb48 - L’origine della malavita in Italia e nel mondo - chiacchierata lunga con Roberto",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "06:24",
+   "end": "07:02",
+   "name": "Rituale di affiliazione, un documento concluso",
+   "category": "interview",
+   "source_title": "L’origine della malavita in Italia e nel mondo - chiacchierata lunga con Roberto Saviano",
+   "source_channel": "",
+   "summary": "Il rituale di affiliazione come documento concluso: Cosa Nostra unitaria.",
+   "topics": [
+    "Rituale di affiliazione, un documento concluso",
+    "rituale",
+    "affiliazione",
+    "documento",
+    "concluso",
+    "Cosa",
+    "Nostra",
+    "unitaria",
+    "Saviano"
+   ],
+   "tags": [
+    "rituale",
+    "affiliazione",
+    "documento",
+    "concluso",
+    "Cosa",
+    "Nostra",
+    "unitaria",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "16:50",
+   "end": "17:24",
+   "name": "Mafia russa e altre mafie, cugini con cui mantieni rapporti",
+   "category": "interview",
+   "source_title": "L’origine della malavita in Italia e nel mondo - chiacchierata lunga con Roberto Saviano",
+   "source_channel": "",
+   "summary": "C'è la mafia russa, la mafia...: cugini con cui mantieni i rapporti.",
+   "topics": [
+    "Mafia russa e altre mafie, cugini con cui mantieni rapporti",
+    "mafia",
+    "russa",
+    "cugini",
+    "rapporti",
+    "mantieni",
+    "Saviano",
+    "Geopop",
+    "mondo"
+   ],
+   "tags": [
+    "mafia",
+    "russa",
+    "cugini",
+    "rapporti",
+    "mantieni",
+    "Saviano",
+    "Geopop",
+    "mondo"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "35:45",
+   "end": "36:19",
+   "name": "La rivoluzione di Raffaele Cutolo negli anni 80",
+   "category": "interview",
+   "source_title": "L’origine della malavita in Italia e nel mondo - chiacchierata lunga con Roberto Saviano",
+   "source_channel": "",
+   "summary": "La rivoluzione di Raffaele Cutolo negli anni 80.",
+   "topics": [
+    "La rivoluzione di Raffaele Cutolo negli anni 80",
+    "rivoluzione",
+    "Raffaele",
+    "Cutolo",
+    "anni",
+    "ottanta",
+    "Saviano"
+   ],
+   "tags": [
+    "rivoluzione",
+    "Raffaele",
+    "Cutolo",
+    "anni",
+    "ottanta",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "29:40",
+   "end": "29:51",
+   "name": "Una cosa gigantesca, mostruosa",
+   "category": "hook",
+   "source_title": "L’origine della malavita in Italia e nel mondo - chiacchierata lunga con Roberto Saviano",
+   "source_channel": "",
+   "summary": "Una cosa gigantesca, mostruosa, sulla quale è fondamentale...",
+   "topics": [
+    "Una cosa gigantesca, mostruosa",
+    "gigantesca",
+    "mostruosa",
+    "cosa",
+    "Saviano",
+    "patate",
+    "fondamentale"
+   ],
+   "tags": [
+    "gigantesca",
+    "mostruosa",
+    "cosa",
+    "Saviano",
+    "patate",
+    "fondamentale"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "04:10",
+   "end": "04:23",
+   "name": "Io lo battezzo con ferri e catene",
+   "category": "hook",
+   "source_title": "L’origine della malavita in Italia e nel mondo - chiacchierata lunga con Roberto Saviano",
+   "source_channel": "",
+   "summary": "Io lo battezzo con ferri e catene: vent'anni a Favignana.",
+   "topics": [
+    "Io lo battezzo con ferri e catene",
+    "ferri",
+    "catene",
+    "battezzo",
+    "vent'anni",
+    "Favignana",
+    "Saviano"
+   ],
+   "tags": [
+    "ferri",
+    "catene",
+    "battezzo",
+    "vent'anni",
+    "Favignana",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "30:59",
+   "end": "31:13",
+   "name": "Le sigarette peggiori erano state prodotte per il...",
+   "category": "micro",
+   "source_title": "L’origine della malavita in Italia e nel mondo - chiacchierata lunga con Roberto Saviano",
+   "source_channel": "",
+   "summary": "Le sigarette peggiori erano state prodotte per... con Michele Zazza.",
+   "topics": [
+    "Le sigarette peggiori erano state prodotte per il...",
+    "sigarette",
+    "peggiori",
+    "prodotte",
+    "Saviano",
+    "Zazza",
+    "Michele"
+   ],
+   "tags": [
+    "sigarette",
+    "peggiori",
+    "prodotte",
+    "Saviano",
+    "Zazza",
+    "Michele"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  }
+ ]
+}

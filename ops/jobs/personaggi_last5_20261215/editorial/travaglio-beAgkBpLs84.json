@@ -1,0 +1,73 @@
+{
+ "group": "travaglio",
+ "video_url": "https://www.youtube.com/watch?v=beAgkBpLs84",
+ "title": "'Storia della prossima guerra mondiale'. Il nuovo libro di Marco Travaglio e Alessandro Barbero",
+ "channel": "",
+ "celebrity": "Marco Travaglio",
+ "speakers": [
+  "Marco Travaglio"
+ ],
+ "mentioned_people": [
+  "Marco Travaglio",
+  "Alessandro Barbero",
+  "Indro Montanelli",
+  "Daniele Luttazzi",
+  "Emmanuel Carrere"
+ ],
+ "folder_id": "1Onq_wGYtQ16ElNHZNOiR3rAEUjMSSW_8",
+ "subfolder_name": "20261215-clips-beAgkBpLs84 - 'Storia della prossima guerra mondiale'. Il nuovo libro di Marco Travaglio e Ale",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "06:00",
+   "end": "06:34",
+   "topic": "Le opinioni pubbliche contagiate dalla propaganda di guerra",
+   "vector_description": "opinioni pubbliche contagiate propaganda guerra somiglianze oggi Barbero Travaglio",
+   "summary": "Le opinioni pubbliche furono contagiate: quante somiglianze con quello che viviamo oggi."
+  },
+  {
+   "clip_id": 2,
+   "start": "14:54",
+   "end": "15:28",
+   "topic": "Questo conflitto è l'ultimo atto, i palestinesi",
+   "vector_description": "conflitto ultimo atto palestinesi guerra civile otto anni Barbero Travaglio",
+   "summary": "Questo conflitto come ultimo atto, nel racconto che arriva ai palestinesi."
+  },
+  {
+   "clip_id": 3,
+   "start": "26:44",
+   "end": "27:18",
+   "topic": "Si vis pacem para bellum è una mistificazione storica",
+   "vector_description": "si vis pacem para bellum mistificazione storica romani guerre Barbero",
+   "summary": "'Si vis pacem para bellum' è una mistificazione storica: i romani non fecero altro che guerre."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "13:26",
+   "end": "13:40",
+   "topic": "Guerra civile durata 8 anni, sovrapposte",
+   "vector_description": "guerra civile otto anni sovrapposte conflitti Barbero Travaglio",
+   "summary": "Quando c'era la guerra civile durata 8 anni, con conflitti sovrapposti."
+  },
+  {
+   "hook_id": 2,
+   "start": "34:34",
+   "end": "34:48",
+   "topic": "Smonta questa impostura, la Cecoslovacchia",
+   "vector_description": "impostura Cecoslovacchia Polonia Parlamento Europeo equiparano Travaglio Barbero",
+   "summary": "Smonta questa impostura che finge: Cecoslovacchia, Polonia, Parlamento Europeo."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "Storia della Prossima Guerra Mondiale",
+   "vector_description": "Storia prossima guerra mondiale Barbero Travaglio libro nuovo",
+   "summary": "Il nuovo libro di Barbero e Travaglio sulla prossima guerra mondiale."
+  }
+ ]
+}

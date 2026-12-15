@@ -1,0 +1,92 @@
+{
+ "group": "durso",
+ "video_url": "https://www.youtube.com/watch?v=nxcJ3PG_fhQ",
+ "title": "Ballando con le stelle: scontro tra D'Urso e Lucarelli - La volta buona 25/11/2025",
+ "channel": "Rai",
+ "celebrity": "Barbara D'Urso",
+ "speakers": [
+  "Barbara D'Urso",
+  "Pasquale La Rocca",
+  "Selvaggia Lucarelli",
+  "Guillermo Mariotto"
+ ],
+ "mentioned_people": [
+  "Barbara D'Urso",
+  "Pasquale La Rocca",
+  "Selvaggia Lucarelli",
+  "Guillermo Mariotto",
+  "Ivan Zazzaroni"
+ ],
+ "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+ "subfolder_name": "20261215-clips-nxcJ3PG_fhQ",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:24",
+   "end": "01:00",
+   "topic": "Questo è gaslighting, stai cercando di confondere",
+   "vector_description": "gas lighting confondere domande Pasquale rispondi Barbara sei tu nascondi dietro Pasquale",
+   "summary": "'Questo è gaslighting: stai cercando di confondere.' Barbara contesta le domande fatte a Pasquale invece che a lei."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:00",
+   "end": "01:38",
+   "topic": "La domanda di Lucarelli: vi lamentate, non vi sentite valorizzati?",
+   "vector_description": "lamentate valorizzati capiti voti alti motivazione esibizione Barbara Pasquale Lucarelli",
+   "summary": "La domanda: vi lamentate dei nostri giudizi, non vi sentite valorizzati? Barbara: i voti sono alti, ma la motivazione spesso non c'entra con l'esibizione."
+  },
+  {
+   "clip_id": 3,
+   "start": "05:27",
+   "end": "06:03",
+   "topic": "Purgatorio televisivo e demolizione psicologica sui social",
+   "vector_description": "purgatorio televisivo demolizione psicologica lenta logorante social giornalista Barbara D'Urso Lucarelli",
+   "summary": "Lucarelli la incalza sulla storia condivisa sui social: demolizione psicologica lenta e logorante, purgatorio televisivo; 'Spiegaci che cosa vuol dire'."
+  },
+  {
+   "clip_id": 4,
+   "start": "07:21",
+   "end": "07:55",
+   "topic": "Sei scostumata, così mi ha insegnato mio padre",
+   "vector_description": "scostumata interrompi bolla fantasia insegnato mio padre Zazzaroni rosicando Barbara Lucarelli",
+   "summary": "Scontro verbale: 'se interrompi sei scostumata, sei scostumata. Così mi ha insegnato mio padre.' Zazzaroni dice di non aver mai letto niente sui concorrenti."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "07:46",
+   "end": "07:58",
+   "topic": "Stai rosicando, finalmente l'abbiamo detto",
+   "vector_description": "stai rosicando finalmente detto basta nascondersi dietro Pasquale Barbara Lucarelli",
+   "summary": "'Stai rosicando, quindi stai rosicando. Finalmente l'abbiamo detto.'"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "Perché ti nascondi dietro Pasquale?",
+   "vector_description": "Barbara sei tu colonna portante coppia nascondi dietro Pasquale rispondi",
+   "summary": "Apertura dello scontro: 'Barbara, sei tu? Perché ti nascondi dietro Pasquale? E perché non ci rispondi?'"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:42",
+   "end": "02:54",
+   "topic": "Vorrei che mi guardassi, non mi hai guardata mai",
+   "vector_description": "guardassi quando parli guardata mai telecamera Pasquale Barbara Lucarelli Mariotto",
+   "summary": "'Vorrei che mi guardassi quando parli' — 'Non mi hai guardata mai' e hai ammesso di guardare la telecamera."
+  },
+  {
+   "micro_id": 2,
+   "start": "04:08",
+   "end": "04:21",
+   "topic": "Non è un personaggio, è un ruolo",
+   "vector_description": "personaggio ruolo Lucarelli dice quello che pensa complimento né l'una né l'altra Barbara",
+   "summary": "'Non è un personaggio, lei è così, dice quello che pensa. Non è un personaggio, ma è un ruolo.'"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "group": "ilfatto",
+ "video_url": "https://www.youtube.com/watch?v=t8CgW4fnDLE",
+ "title": "Ukraine, the war will get worse. Live with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "celebrity": "Alessandro Orsini",
+ "speakers": [
+  "Alessandro Orsini",
+  "conduttore Il Fatto Quotidiano"
+ ],
+ "mentioned_people": [
+  "Alessandro Orsini",
+  "Vladimir Putin",
+  "Volodymyr Zelensky",
+  "Donald Trump",
+  "NATO",
+  "Joe Biden",
+  "Mark Rutte",
+  "Giorgia Meloni",
+  "Guido Crosetto",
+  "Giuseppe Cavo Dragone"
+ ],
+ "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+ "subfolder_name": "20261215-clips-t8CgW4fnDLE - Ukraine, the war will get worse. Live with Alessandro O",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:15",
+   "end": "01:50",
+   "topic": "Ucraina senza Patriot soldati risorse richieste disperate",
+   "vector_description": "Ucraina meno Patriot finiti soldati risorse richieste disperate Zelensky Russia mobilita",
+   "summary": "Orsini oppone la mobilitazione russa all'esaurimento ucraino."
+  },
+  {
+   "clip_id": 2,
+   "start": "05:00",
+   "end": "05:35",
+   "topic": "Zelensky vuole trascinare guerra sa che la perdera",
+   "vector_description": "Zelensky guerra trascinarsi interesse perderà dinamica chiara non teorizzata certo assoluto",
+   "summary": "Orsini: Zelensky sa che perderà ma vuole trascinare la guerra."
+  },
+  {
+   "clip_id": 3,
+   "start": "17:30",
+   "end": "18:05",
+   "topic": "Obiettivo USA ingresso Ucraina NATO da Obama a Trump",
+   "vector_description": "Stati Uniti obiettivo lungo periodo ingresso Ucraina NATO Obama Biden Trump delegazione richiesta",
+   "summary": "L'obiettivo americano resta l'Ucraina nella NATO da Obama in poi."
+  },
+  {
+   "clip_id": 4,
+   "start": "25:00",
+   "end": "25:35",
+   "topic": "Situazione disperata Trump Iran meglio di Trump",
+   "vector_description": "Trump disperata Iran strategia meglio Stati Uniti guerra alta intensità accordo impossibile",
+   "summary": "Sul fronte Iran, per Orsini, Trump è in situazione disperata."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "05:00",
+   "end": "05:15",
+   "topic": "Zelensky sa che perderà ma trascina la guerra",
+   "vector_description": "Zelensky interesse guerra trascinarsi perderà certamente vincitore perdente",
+   "summary": "Hook sulla consapevolezza di Zelensky."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:15",
+   "end": "01:30",
+   "topic": "Ucraina ha finito i Patriot richieste disperate",
+   "vector_description": "Ucraina Patriot finiti soldati risorse minimo richieste disperate Zelensky",
+   "summary": "Hook sui Patriot finiti."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "27:05",
+   "end": "27:17",
+   "topic": "Non sono riusciti a distruggere nucleare iraniano",
+   "vector_description": "Iran programma nucleare non distrutto accordo trilaterale Xi Trump Putin nessuna decisione",
+   "summary": "Micro: sul nucleare iraniano nessuna decisione trilaterale."
+  },
+  {
+   "micro_id": 2,
+   "start": "32:05",
+   "end": "32:17",
+   "topic": "Meloni complice genocidio palestinese libro Gaza Meloni",
+   "vector_description": "Giorgia Meloni complice genocidio popolo palestinese libro Gaza Meloni documentato",
+   "summary": "Micro: l'accusa a Meloni dal libro di Orsini."
+  }
+ ]
+}

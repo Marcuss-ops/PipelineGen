@@ -1,0 +1,74 @@
+{
+ "group": "gratteri",
+ "video_url": "https://www.youtube.com/watch?v=Gci5T17a2JA",
+ "title": "Luca Sommi dialoga con Nicola Gratteri.",
+ "channel": "",
+ "celebrity": "Nicola Gratteri",
+ "speakers": [
+  "Nicola Gratteri"
+ ],
+ "mentioned_people": [
+  "Nicola Gratteri",
+  "Giovanni Falcone",
+  "Paolo Borselliti",
+  "Luca Sommi",
+  "Andrea Scanzi",
+  "Marco Lillo"
+ ],
+ "folder_id": "1oW6xyqgA9Q-vb2K0eucM4bwCiZrwDqFS",
+ "subfolder_name": "20261215-clips-Gci5T17a2JA - Luca Sommi dialoga con Nicola Gratteri.",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "17:33",
+   "end": "18:08",
+   "topic": "Se fosse per il coraggio, il sangue arriverebbe a mare",
+   "vector_description": "coraggio ammazzare sangue mare mafie omicidi scesi non bisogno uccidere Gratteri",
+   "summary": "Gratteri: oggi le mafie non hanno più bisogno di ammazzare, gli omicidi sono scesi."
+  },
+  {
+   "clip_id": 2,
+   "start": "21:59",
+   "end": "22:34",
+   "topic": "Politica debole e povera, mafia e politica controllano il territorio",
+   "vector_description": "politica debole povera soldi mafia politica controllo territorio Borsellino Gratteri",
+   "summary": "Per Borsellino mafia e politica vivono sul controllo del territorio; oggi la politica è debole ed è povera."
+  },
+  {
+   "clip_id": 3,
+   "start": "26:11",
+   "end": "26:45",
+   "topic": "Mafie di oggi in 26 minuti tre transazioni e Bitcoin",
+   "vector_description": "mafie oggi 26 minuti tre transazioni Bitcoin estrazione telefono Gratteri",
+   "summary": "Le mafie di oggi sanno fare tre transazioni in 26 minuti e persino estrarre Bitcoin."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "35:26",
+   "end": "35:40",
+   "topic": "Quando grido alle intercettazioni, cosa dice la politica",
+   "vector_description": "intercettazioni politica grido Gratteri destra sinistra opposizioni",
+   "summary": "Che cosa sta dicendo la politica quando Gratteri grida alle intercettazioni?"
+  },
+  {
+   "hook_id": 2,
+   "start": "09:09",
+   "end": "09:23",
+   "topic": "Piani di attentati scoperti negli anni",
+   "vector_description": "piani attentati scoperti anni impensabili Gratteri scorta",
+   "summary": "Negli anni sono stati scoperti diversi piani di attentati impensabili."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "29:32",
+   "end": "29:45",
+   "topic": "280 milioni immediatamente spendibili in una sola operazione",
+   "vector_description": "280 milioni operazione spendibili fondo unico euro Gratteri",
+   "summary": "Un'operazione sola ha prodotto 280 milioni immediatamente spendibili."
+  }
+ ]
+}

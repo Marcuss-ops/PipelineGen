@@ -1,0 +1,481 @@
+{
+ "url": "https://www.youtube.com/watch?v=FipPwMFHJzo",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-FipPwMFHJzo - A desperate Zelensky threatens Europe. Live with Alessa",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:14",
+   "end": "01:51",
+   "name": "Falso Zelensky mai proposto fine guerra senza NATO",
+   "category": "interview",
+   "source_title": "A desperate Zelensky threatens Europe. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini definisce falsa la tesi sulle proposte di pace di Zelensky.",
+   "topics": [
+    "Falso Zelensky mai proposto fine guerra senza NATO",
+    "Zelensky",
+    "mai",
+    "proposto",
+    "fine",
+    "guerra",
+    "cessate",
+    "fuoco",
+    "senza",
+    "rinuncia",
+    "NATO",
+    "contratti",
+    "europei",
+    "falso",
+    "totale"
+   ],
+   "tags": [
+    "Zelensky",
+    "mai",
+    "proposto",
+    "fine",
+    "guerra",
+    "cessate",
+    "fuoco",
+    "senza",
+    "rinuncia",
+    "NATO",
+    "contratti",
+    "europei",
+    "falso",
+    "totale"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "02:54",
+   "end": "03:30",
+   "name": "Nessuna concessione a Putin scontro con Trump diplomazia",
+   "category": "interview",
+   "source_title": "A desperate Zelensky threatens Europe. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Lo scontro con Trump nasce sulle concessioni a Putin.",
+   "topics": [
+    "Nessuna concessione a Putin scontro con Trump diplomazia",
+    "Zelensky",
+    "Unione",
+    "Europea",
+    "nessuna",
+    "concessione",
+    "Putin",
+    "diplomazia",
+    "scontro",
+    "Trump",
+    "concessioni",
+    "fermare",
+    "guerra"
+   ],
+   "tags": [
+    "Zelensky",
+    "Unione",
+    "Europea",
+    "nessuna",
+    "concessione",
+    "Putin",
+    "diplomazia",
+    "scontro",
+    "Trump",
+    "concessioni",
+    "fermare",
+    "guerra"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "03:45",
+   "end": "04:21",
+   "name": "Crosetto governo fantoccio Casa Bianca niente proposte",
+   "category": "interview",
+   "source_title": "A desperate Zelensky threatens Europe. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Crosetto non potrebbe proporre nulla senza la Casa Bianca.",
+   "topics": [
+    "Crosetto governo fantoccio Casa Bianca niente proposte",
+    "Crosetto",
+    "governo",
+    "fantoccio",
+    "Casa",
+    "Bianca",
+    "autorizzazione",
+    "proposte",
+    "fermare",
+    "guerra",
+    "approvazione"
+   ],
+   "tags": [
+    "Crosetto",
+    "governo",
+    "fantoccio",
+    "Casa",
+    "Bianca",
+    "autorizzazione",
+    "proposte",
+    "fermare",
+    "guerra",
+    "approvazione"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "15:26",
+   "end": "16:01",
+   "name": "Opinione pubblica italiana influenzata da ragionamento logico",
+   "category": "interview",
+   "source_title": "A desperate Zelensky threatens Europe. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Per Orsini gli italiani ragionano, non subiscono propaganda russa.",
+   "topics": [
+    "Opinione pubblica italiana influenzata da ragionamento logico",
+    "opinione",
+    "pubblica",
+    "italiana",
+    "influenzata",
+    "esterno",
+    "Crosetto",
+    "ragionamento",
+    "logico",
+    "propaganda",
+    "russa",
+    "bersagliato"
+   ],
+   "tags": [
+    "opinione",
+    "pubblica",
+    "italiana",
+    "influenzata",
+    "esterno",
+    "Crosetto",
+    "ragionamento",
+    "logico",
+    "propaganda",
+    "russa",
+    "bersagliato"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "05:01",
+   "end": "05:35",
+   "name": "Paragrafo 11 Ucraina diventerà membro NATO luglio 2023",
+   "category": "interview",
+   "source_title": "A desperate Zelensky threatens Europe. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Il documento del luglio 2023 inchioda la posizione NATO.",
+   "topics": [
+    "Paragrafo 11 Ucraina diventerà membro NATO luglio 2023",
+    "luglio",
+    "2023",
+    "paragrafo",
+    "Ucraina",
+    "membro",
+    "NATO",
+    "posizione",
+    "Zelensky",
+    "Crosetto",
+    "proposte",
+    "fermare",
+    "guerra",
+    "falso"
+   ],
+   "tags": [
+    "luglio",
+    "2023",
+    "paragrafo",
+    "Ucraina",
+    "membro",
+    "NATO",
+    "posizione",
+    "Zelensky",
+    "Crosetto",
+    "proposte",
+    "fermare",
+    "guerra",
+    "falso"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "01:14",
+   "end": "01:28",
+   "name": "Assolutamente falso Zelensky proposte di fine guerra",
+   "category": "hook",
+   "source_title": "A desperate Zelensky threatens Europe. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook secco sulla falsità delle proposte.",
+   "topics": [
+    "Assolutamente falso Zelensky proposte di fine guerra",
+    "assolutamente",
+    "falso",
+    "totale",
+    "Zelensky",
+    "proposte",
+    "fine",
+    "guerra",
+    "cessate",
+    "fuoco",
+    "NATO"
+   ],
+   "tags": [
+    "assolutamente",
+    "falso",
+    "totale",
+    "Zelensky",
+    "proposte",
+    "fine",
+    "guerra",
+    "cessate",
+    "fuoco",
+    "NATO"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "03:45",
+   "end": "03:59",
+   "name": "Crosetto non può proposte senza Casa Bianca",
+   "category": "hook",
+   "source_title": "A desperate Zelensky threatens Europe. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook su Crosetto e la Casa Bianca.",
+   "topics": [
+    "Crosetto non può proposte senza Casa Bianca",
+    "Crosetto",
+    "governo",
+    "fantoccio",
+    "Casa",
+    "Bianca",
+    "proposte",
+    "guerra",
+    "autorizzazione"
+   ],
+   "tags": [
+    "Crosetto",
+    "governo",
+    "fantoccio",
+    "Casa",
+    "Bianca",
+    "proposte",
+    "guerra",
+    "autorizzazione"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "05:01",
+   "end": "05:12",
+   "name": "Ucraina diventerà membro della NATO scritto",
+   "category": "micro",
+   "source_title": "A desperate Zelensky threatens Europe. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: il paragrafo 11 del luglio 2023.",
+   "topics": [
+    "Ucraina diventerà membro della NATO scritto",
+    "Ucraina",
+    "diventerà",
+    "membro",
+    "NATO",
+    "scritto",
+    "guerra",
+    "corso",
+    "paragrafo",
+    "luglio",
+    "2023"
+   ],
+   "tags": [
+    "Ucraina",
+    "diventerà",
+    "membro",
+    "NATO",
+    "scritto",
+    "guerra",
+    "corso",
+    "paragrafo",
+    "luglio",
+    "2023"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "32:05",
+   "end": "32:16",
+   "name": "A Maurizio si può solo ridere in faccia",
+   "category": "micro",
+   "source_title": "A desperate Zelensky threatens Europe. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: su Maurizio si può solo ridere.",
+   "topics": [
+    "A Maurizio si può solo ridere in faccia",
+    "Maurizio",
+    "ridere",
+    "faccia",
+    "personaggi",
+    "tragedia",
+    "fanno",
+    "Fatto",
+    "Quotidiano"
+   ],
+   "tags": [
+    "Maurizio",
+    "ridere",
+    "faccia",
+    "personaggi",
+    "tragedia",
+    "fanno",
+    "Fatto",
+    "Quotidiano"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  }
+ ]
+}

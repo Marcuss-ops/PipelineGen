@@ -1,0 +1,76 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=yzZ2NLBRdPY",
+ "title": "The future of the war in Ukraine. Live with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:24",
+   "end": "01:58",
+   "topic": "18 marzo, la concezione del cessato il fuoco in Ucraina",
+   "vector_description": "18 marzo cessato il fuoco Ucraina fallimento parti accusarono febbraio 2022",
+   "summary": "Il 18 marzo e la concezione del cessato il fuoco: le parti si accusarono e il negoziato è iniziato il 24 febbraio 2022."
+  },
+  {
+   "clip_id": 2,
+   "start": "12:43",
+   "end": "13:16",
+   "topic": "Baker e Kohl 10 febbraio, accordo totale mai scritto",
+   "vector_description": "Baker Kohl 10 febbraio accordo totale NATO Est documenti segretati Putin non si fida",
+   "summary": "James Baker e Kohl, 10 febbraio: accordo totale documentato nei segretati, ma Putin non si fida senza impegno scritto."
+  },
+  {
+   "clip_id": 3,
+   "start": "16:35",
+   "end": "17:10",
+   "topic": "La NATO non può accettare, telefonata di Johnson a Putin",
+   "vector_description": "NATO non può accettare Boris Johnson telefonata Putin corrotti falliti allargamento",
+   "summary": "La NATO non può accettare un testo scritto così; la telefonata di Johnson a Putin al centro della ricostruzione."
+  },
+  {
+   "clip_id": 4,
+   "start": "23:13",
+   "end": "23:47",
+   "topic": "Superiorità russa, colpire infrastruttura petrolifera",
+   "vector_description": "superiorità Russia settimane infrastruttura petrolifera sconfiggere Russia attacchi",
+   "summary": "Grazie alla superiorità militare la Russia colpisce l'infrastruttura petrolifera ucraina."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "06:57",
+   "end": "07:11",
+   "topic": "Testate nucleari francesi in Ucraina, possibilità esiste",
+   "vector_description": "testate nucleari Francia invio Ucraina comandi francesi colpire possibilità",
+   "summary": "Sull'invio di testate nucleari francesi in Ucraina: la possibilità esiste."
+  },
+  {
+   "hook_id": 2,
+   "start": "14:14",
+   "end": "14:29",
+   "topic": "Fermi tutti, mettiamo tutto per iscritto",
+   "vector_description": "fermi tutti mettiamo scritto Putin guerra Ucraina impegno",
+   "summary": "'Fermi tutti. Adesso mettiamo tutto per iscritto', dice Putin sulla guerra in Ucraina."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "26:44",
+   "end": "26:58",
+   "topic": "Attacco nucleare devastante, pericolo per tutti",
+   "vector_description": "attacco nucleare devastante pericolo tutti noi Orsini",
+   "summary": "Un attacco nucleare devastante è un pericolo per tutti noi."
+  },
+  {
+   "micro_id": 2,
+   "start": "29:23",
+   "end": "29:36",
+   "topic": "La categoria del putiniano",
+   "vector_description": "categoria putiniano Fatto Quotidiano ragionamento razionale Orsini",
+   "summary": "La categoria del 'putiniano' usata contro chi ragiona razionalmente."
+  }
+ ]
+}

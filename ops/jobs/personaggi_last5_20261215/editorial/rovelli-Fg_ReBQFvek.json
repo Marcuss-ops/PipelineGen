@@ -1,0 +1,73 @@
+{
+ "group": "rovelli",
+ "video_url": "https://www.youtube.com/watch?v=Fg_ReBQFvek",
+ "title": "No Atom Exists Alone. Not You | Carlo Rovelli, Theoretical Physicist",
+ "channel": "",
+ "celebrity": "Carlo Rovelli",
+ "speakers": [
+  "Carlo Rovelli"
+ ],
+ "mentioned_people": [
+  "Carlo Rovelli",
+  "Luciano Fontana",
+  "Werner Heisenberg",
+  "Erwin Schrodinger",
+  "Nagarjuna"
+ ],
+ "folder_id": "1VubTiyWAivAwft_oZvhisnLvLgBvLu0c",
+ "subfolder_name": "20261215-clips-Fg_ReBQFvek - No Atom Exists Alone. Not You | Carlo Rovelli, Theoretical Physicist",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "09:23",
+   "end": "09:57",
+   "topic": "Oggetti indipendenti, le cose dovrebbero essere chiare",
+   "vector_description": "oggetti indipendenti cose chiare meccanica quantistica Rovelli particella melatonina",
+   "summary": "Gli oggetti indipendenti rispetto alla meccanica quantistica: le cose dovrebbero essere chiare."
+  },
+  {
+   "clip_id": 2,
+   "start": "11:05",
+   "end": "11:39",
+   "topic": "Guardare una particella, dov'è l'elettrone?",
+   "vector_description": "guardare particella elettrone dov'è vedrai sbagliato cereali mele Rovelli",
+   "summary": "Guardare una particella: 'Dov'è l'elettrone?' Quello che vedrai..."
+  },
+  {
+   "clip_id": 3,
+   "start": "13:25",
+   "end": "13:59",
+   "topic": "Il Big Bang era piccolo, tale visione",
+   "vector_description": "Big Bang piccolo tale visione studio Rovelli tempo breve",
+   "summary": "Il Big Bang era piccolo: il tempo è molto breve."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "Penso che noi abbiamo torto",
+   "vector_description": "noi abbiamo torto penso Rovelli inizio",
+   "summary": "Penso che noi abbiamo torto quando..."
+  },
+  {
+   "hook_id": 2,
+   "start": "08:02",
+   "end": "08:16",
+   "topic": "Riguardo alla meccanica quantistica",
+   "vector_description": "meccanica quantistica riguardo Rovelli oggetti indipendenti",
+   "summary": "Riguardo alla meccanica quantistica, io e molti altri..."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "10:47",
+   "end": "11:01",
+   "topic": "Elettrone, dov'è?",
+   "vector_description": "elettrone dov'è particella guardare Rovelli",
+   "summary": "'Dov'è?' riferito all'elettrone guardato come particella."
+  }
+ ]
+}

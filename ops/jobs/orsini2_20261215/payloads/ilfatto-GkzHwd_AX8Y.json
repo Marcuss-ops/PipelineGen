@@ -1,0 +1,349 @@
+{
+ "url": "https://www.youtube.com/watch?v=GkzHwd_AX8Y",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-GkzHwd_AX8Y - How NATO deceived Russia. Live with Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "09:43",
+   "end": "10:19",
+   "name": "La NATO le ha rispettate, prima volta, dissimula",
+   "category": "interview",
+   "source_title": "How NATO deceived Russia. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Dopo aver aderito al Partenariato per la pace la NATO indusse Yeltsin: è molto abile a dissimulare.",
+   "topics": [
+    "La NATO le ha rispettate, prima volta, dissimula",
+    "NATO",
+    "rispettate",
+    "prima",
+    "abile",
+    "dissimulare",
+    "Partenariato",
+    "pace",
+    "Yeltsin",
+    "indusse"
+   ],
+   "tags": [
+    "NATO",
+    "rispettate",
+    "prima",
+    "abile",
+    "dissimulare",
+    "Partenariato",
+    "pace",
+    "Yeltsin",
+    "indusse"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "12:47",
+   "end": "13:21",
+   "name": "Indurre Eltsin, trasformare gli eserciti",
+   "category": "interview",
+   "source_title": "How NATO deceived Russia. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Indurre Eltsin a trasformare i loro eserciti in eserciti cooperanti; poi Finlandia e Svezia entrano nella NATO.",
+   "topics": [
+    "Indurre Eltsin, trasformare gli eserciti",
+    "Eltsin",
+    "eserciti",
+    "cooperazione",
+    "trasformiamo",
+    "NATO",
+    "Finlandia",
+    "Svezia"
+   ],
+   "tags": [
+    "Eltsin",
+    "eserciti",
+    "cooperazione",
+    "trasformiamo",
+    "NATO",
+    "Finlandia",
+    "Svezia"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "15:36",
+   "end": "16:11",
+   "name": "Non pensavano assolutamente di entrare nella NATO",
+   "category": "interview",
+   "source_title": "How NATO deceived Russia. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Paesi che non pensavano assolutamente di entrare nella NATO diventano di fatto membri: non è la verità sostanziale dei fatti.",
+   "topics": [
+    "Non pensavano assolutamente di entrare nella NATO",
+    "pensavano",
+    "entrare",
+    "NATO",
+    "membro",
+    "fatto",
+    "politico",
+    "corrotto",
+    "verità",
+    "sostanziale"
+   ],
+   "tags": [
+    "pensavano",
+    "entrare",
+    "NATO",
+    "membro",
+    "fatto",
+    "politico",
+    "corrotto",
+    "verità",
+    "sostanziale"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "20:47",
+   "end": "21:21",
+   "name": "Disinformazione massiccia contro l'Ucraina",
+   "category": "interview",
+   "source_title": "How NATO deceived Russia. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La risposta alla domanda: disinformazione massiccia sulla guerra in Ucraina e sulla NATO.",
+   "topics": [
+    "Disinformazione massiccia contro l'Ucraina",
+    "disinformazione",
+    "massiccia",
+    "Ucraina",
+    "risposta",
+    "domanda",
+    "Trump",
+    "NATO",
+    "analisi"
+   ],
+   "tags": [
+    "disinformazione",
+    "massiccia",
+    "Ucraina",
+    "risposta",
+    "domanda",
+    "Trump",
+    "NATO",
+    "analisi"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "02:39",
+   "end": "02:52",
+   "name": "Se gli ucraini avanzano, nuovo sfondamento Bielorussia",
+   "category": "hook",
+   "source_title": "How NATO deceived Russia. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Se gli ucraini avanzano, un nuovo sfondamento dalla Bielorussia può bersagliare qualunque parte.",
+   "topics": [
+    "Se gli ucraini avanzano, nuovo sfondamento Bielorussia",
+    "ucraini",
+    "avanzare",
+    "sfondamento",
+    "Bielorussia",
+    "bersagliare",
+    "qualunque",
+    "parte",
+    "guerra"
+   ],
+   "tags": [
+    "ucraini",
+    "avanzare",
+    "sfondamento",
+    "Bielorussia",
+    "bersagliare",
+    "qualunque",
+    "parte",
+    "guerra"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "11:02",
+   "end": "11:17",
+   "name": "NATO indusse Yeltsin al Partenariato",
+   "category": "hook",
+   "source_title": "How NATO deceived Russia. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "All'inizio Yeltsin, quando gli...: la NATO lo indusse al Partenariato per la pace.",
+   "topics": [
+    "NATO indusse Yeltsin al Partenariato",
+    "Yeltsin",
+    "Partenariato",
+    "pace",
+    "NATO",
+    "indusse",
+    "ministro",
+    "Difesa"
+   ],
+   "tags": [
+    "Yeltsin",
+    "Partenariato",
+    "pace",
+    "NATO",
+    "indusse",
+    "ministro",
+    "Difesa"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "00:53",
+   "end": "01:08",
+   "name": "La diplomazia è morta, piano linea fortificata",
+   "category": "micro",
+   "source_title": "How NATO deceived Russia. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La constatazione che la diplomazia è morta, con un piano di linea fortificata.",
+   "topics": [
+    "La diplomazia è morta, piano linea fortificata",
+    "diplomazia",
+    "piano",
+    "linea",
+    "fortificata",
+    "constatazione",
+    "Orsini"
+   ],
+   "tags": [
+    "diplomazia",
+    "piano",
+    "linea",
+    "fortificata",
+    "constatazione",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "27:40",
+   "end": "27:53",
+   "name": "Rovesciare il regime e prendere il paese",
+   "category": "micro",
+   "source_title": "How NATO deceived Russia. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "'Io bombardo, proviamo, se poi le cose... rovescio il regime e prendo il paese'.",
+   "topics": [
+    "Rovesciare il regime e prendere il paese",
+    "rovescio",
+    "regime",
+    "prendo",
+    "paese",
+    "bombardamenti",
+    "popolazione",
+    "piazza"
+   ],
+   "tags": [
+    "rovescio",
+    "regime",
+    "prendo",
+    "paese",
+    "bombardamenti",
+    "popolazione",
+    "piazza"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  }
+ ]
+}

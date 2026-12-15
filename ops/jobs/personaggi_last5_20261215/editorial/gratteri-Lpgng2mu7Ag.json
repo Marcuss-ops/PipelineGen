@@ -1,0 +1,74 @@
+{
+ "group": "gratteri",
+ "video_url": "https://www.youtube.com/watch?v=Lpgng2mu7Ag",
+ "title": "Gratteri: come le mafie si mimetizzano tra noi",
+ "channel": "",
+ "celebrity": "Nicola Gratteri",
+ "speakers": [
+  "Nicola Gratteri"
+ ],
+ "mentioned_people": [
+  "Nicola Gratteri",
+  "Giovanni Falcone",
+  "Paolo Borselliti",
+  "Luca Sommi",
+  "Andrea Scanzi",
+  "Marco Lillo"
+ ],
+ "folder_id": "1oW6xyqgA9Q-vb2K0eucM4bwCiZrwDqFS",
+ "subfolder_name": "20261215-clips-Lpgng2mu7Ag - Gratteri: come le mafie si mimetizzano tra noi",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "03:52",
+   "end": "04:26",
+   "topic": "I dipendenti voteranno per il candidato scelto dal capo mafia",
+   "vector_description": "dipendenti voteranno candidato capo mafia voti controllare Gratteri mafie nord",
+   "summary": "I dipendenti voteranno per il candidato prescelto dal capo mafia: le mafie al Nord controllano i voti."
+  },
+  {
+   "clip_id": 2,
+   "start": "04:57",
+   "end": "05:31",
+   "topic": "Per guadagnare è importante riciclare il denaro",
+   "vector_description": "guadagnare riciclare denaro Sporco 1000 commerciante Scandicci Gratteri",
+   "summary": "Guadagnare è importante, ma riciclare è fondamentale: il passaggio dei 1000 euro."
+  },
+  {
+   "clip_id": 3,
+   "start": "20:13",
+   "end": "20:47",
+   "topic": "Le mafie vivono tra di noi, somigliano tantissimo",
+   "vector_description": "mafie vivono tra noi somigliano tantissimo giacca Gratteri",
+   "summary": "Le mafie vivono tra di noi e somigliano tantissimo alla società che le circonda."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "Le mafie esistono e si trasformano",
+   "vector_description": "mafie esistono trasformano interagiamo Gratteri lezione",
+   "summary": "Oggi che dire? Le mafie esistono, le mafie si trasformano."
+  },
+  {
+   "hook_id": 2,
+   "start": "13:49",
+   "end": "14:03",
+   "topic": "Le mafie sono al Nord",
+   "vector_description": "mafie nord Lombardia Milano affari Gratteri",
+   "summary": "Le mafie sono al Nord perché lì si fanno gli affari."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "21:48",
+   "end": "22:01",
+   "topic": "Un chilo di cocaina nella foresta costa minimo tanto",
+   "vector_description": "cocaina foresta chilo minimo tonnellate Sud America Gratteri",
+   "summary": "Un chilo di cocaina nella foresta costa minimo; le mafie di serie A ne portano tonnellate."
+  }
+ ]
+}

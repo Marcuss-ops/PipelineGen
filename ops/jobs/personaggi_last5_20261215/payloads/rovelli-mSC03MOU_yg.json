@@ -1,0 +1,249 @@
+{
+ "url": "https://www.youtube.com/watch?v=mSC03MOU_yg",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VubTiyWAivAwft_oZvhisnLvLgBvLu0c",
+  "subfolder_name": "20261215-clips-mSC03MOU_yg - Carlo Rovelli presenta \"Buchi bianchi\"",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "05:18",
+   "end": "05:55",
+   "name": "Vita morale etica, cosa significa",
+   "category": "interview",
+   "source_title": "Carlo Rovelli presenta \"Buchi bianchi\"",
+   "source_channel": "",
+   "summary": "È un libro un po' diverso: vita, morale, etica, cosa significa?",
+   "topics": [
+    "Vita morale etica, cosa significa",
+    "vita",
+    "morale",
+    "etica",
+    "cosa",
+    "significa",
+    "Rovelli",
+    "libro",
+    "diverso"
+   ],
+   "tags": [
+    "vita",
+    "morale",
+    "etica",
+    "cosa",
+    "significa",
+    "Rovelli",
+    "libro",
+    "diverso"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "13:54",
+   "end": "14:29",
+   "name": "Nei miei libri parlo di...",
+   "category": "interview",
+   "source_title": "Carlo Rovelli presenta \"Buchi bianchi\"",
+   "source_channel": "",
+   "summary": "Questo è il motivo per cui nei miei libri parlo di...",
+   "topics": [
+    "Nei miei libri parlo di...",
+    "miei",
+    "libri",
+    "parlo",
+    "Rovelli",
+    "motivo",
+    "bene",
+    "parola",
+    "Dirò"
+   ],
+   "tags": [
+    "miei",
+    "libri",
+    "parlo",
+    "Rovelli",
+    "motivo",
+    "bene",
+    "parola",
+    "Dirò"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "17:03",
+   "end": "17:37",
+   "name": "Probabilità e...",
+   "category": "interview",
+   "source_title": "Carlo Rovelli presenta \"Buchi bianchi\"",
+   "source_channel": "",
+   "summary": "C'è un'altra idea ancora più stravagante: probabilità e...",
+   "topics": [
+    "Probabilità e...",
+    "probabilità",
+    "Rovelli",
+    "idea",
+    "stravagante",
+    "ancora",
+    "più"
+   ],
+   "tags": [
+    "probabilità",
+    "Rovelli",
+    "idea",
+    "stravagante",
+    "ancora",
+    "più"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "03:10",
+   "end": "03:23",
+   "name": "Divulgatore, una cosa molto difficile",
+   "category": "hook",
+   "source_title": "Carlo Rovelli presenta \"Buchi bianchi\"",
+   "source_channel": "",
+   "summary": "Soprattutto sul terreno della fisica: divulgatore è una cosa molto difficile.",
+   "topics": [
+    "Divulgatore, una cosa molto difficile",
+    "divulgatore",
+    "difficile",
+    "cosa",
+    "fisica",
+    "terreno",
+    "studi",
+    "ispanici",
+    "Rovelli"
+   ],
+   "tags": [
+    "divulgatore",
+    "difficile",
+    "cosa",
+    "fisica",
+    "terreno",
+    "studi",
+    "ispanici",
+    "Rovelli"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "04:42",
+   "end": "04:54",
+   "name": "Un libro un po' diverso da quello...",
+   "category": "hook",
+   "source_title": "Carlo Rovelli presenta \"Buchi bianchi\"",
+   "source_channel": "",
+   "summary": "È un libro un po' diverso dagli altri.",
+   "topics": [
+    "Un libro un po' diverso da quello...",
+    "libro",
+    "diverso",
+    "poco",
+    "Rovelli",
+    "vita",
+    "morale",
+    "etica"
+   ],
+   "tags": [
+    "libro",
+    "diverso",
+    "poco",
+    "Rovelli",
+    "vita",
+    "morale",
+    "etica"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "00:07",
+   "end": "00:18",
+   "name": "Buonasera a tutti",
+   "category": "micro",
+   "source_title": "Carlo Rovelli presenta \"Buchi bianchi\"",
+   "source_channel": "",
+   "summary": "Buonasera insegnanti e a tutti, diamo il benvenuto.",
+   "topics": [
+    "Buonasera a tutti",
+    "buonasera",
+    "tutti",
+    "Rovelli",
+    "presentazione",
+    "Buchi",
+    "bianchi"
+   ],
+   "tags": [
+    "buonasera",
+    "tutti",
+    "Rovelli",
+    "presentazione",
+    "Buchi",
+    "bianchi"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  }
+ ]
+}

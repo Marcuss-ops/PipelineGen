@@ -1,0 +1,95 @@
+{
+ "group": "ilfatto",
+ "video_url": "https://www.youtube.com/watch?v=QxrvWK5YIk8",
+ "title": "Zelensky desperate without Patriots. The live stream with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "celebrity": "Alessandro Orsini",
+ "speakers": [
+  "Alessandro Orsini",
+  "conduttore Il Fatto Quotidiano"
+ ],
+ "mentioned_people": [
+  "Alessandro Orsini",
+  "Vladimir Putin",
+  "Volodymyr Zelensky",
+  "Donald Trump",
+  "NATO",
+  "Joe Biden",
+  "Mark Rutte",
+  "Giorgia Meloni",
+  "Guido Crosetto",
+  "Giuseppe Cavo Dragone"
+ ],
+ "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+ "subfolder_name": "20261215-clips-QxrvWK5YIk8 - Zelensky desperate without Patriots. The live stream wi",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "21:15",
+   "end": "21:50",
+   "topic": "Zelensky disperato NATO ribadisce ingresso Ucraina membro",
+   "vector_description": "Zelensky disperato collasso NATO Ucraina membro ribadisce guerra avanti fermarla",
+   "summary": "Due ragioni: collasso ucraino e promessa NATO di ingresso."
+  },
+  {
+   "clip_id": 2,
+   "start": "13:20",
+   "end": "13:55",
+   "topic": "Trump 3 giorni perche non ha munizioni per 40 giorni Iran",
+   "vector_description": "Trump bombardamento Iran 3 giorni munizioni guerra 40 giorni alta intensità contrattacco",
+   "summary": "Perché 3 giorni? Trump non ha munizioni per una guerra lunga."
+  },
+  {
+   "clip_id": 3,
+   "start": "15:50",
+   "end": "16:25",
+   "topic": "Trump senza munizioni perso elezioni controllo Camera",
+   "vector_description": "Trump munizionamento problema elezioni perse Camera controllo guerra Iran nuova alta intensità",
+   "summary": "Orsini elenca le sconfitte di Trump: munizioni, elezioni, Camera."
+  },
+  {
+   "clip_id": 4,
+   "start": "31:15",
+   "end": "31:50",
+   "topic": "Patriot Germania gia consegnati tempi ricostituzione Pistorius",
+   "vector_description": "Patriot Germania consegnati missili guidati tempi ricostituzione Pistorius problema riferito",
+   "summary": "Sui Patriot tedeschi arrivati ma con tempi di ricostituzione lunghi."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "15:50",
+   "end": "16:05",
+   "topic": "Trump ha perso elezioni e controllo della Camera",
+   "vector_description": "Trump perso elezioni Camera controllo munizioni guerra Iran",
+   "summary": "Hook sulle sconfitte di Trump."
+  },
+  {
+   "hook_id": 2,
+   "start": "21:15",
+   "end": "21:30",
+   "topic": "Seconda ragione NATO promette Ucraina membro",
+   "vector_description": "NATO ribadisce Ucraina membro seconda ragione guerra continua disperata",
+   "summary": "Hook sulla seconda ragione di Orsini."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "12:05",
+   "end": "12:17",
+   "topic": "Trump in condizione disperata nessuna soluzione",
+   "vector_description": "Trump condizione disperata nessuna soluzione sudditanza Israele dichiarazione enorme",
+   "summary": "Micro: Trump senza soluzione tra USA e Israele."
+  },
+  {
+   "micro_id": 2,
+   "start": "16:40",
+   "end": "16:52",
+   "topic": "Vera posta predominio in Medio Oriente",
+   "vector_description": "Iran bombardano bomba atomica indiretta predominio Medio Oriente Stati Uniti Israele conservare",
+   "summary": "Micro: la vera posta è il predominio regionale."
+  }
+ ]
+}

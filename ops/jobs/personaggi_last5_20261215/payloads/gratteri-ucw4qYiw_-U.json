@@ -1,0 +1,269 @@
+{
+ "url": "https://www.youtube.com/watch?v=ucw4qYiw_-U",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1oW6xyqgA9Q-vb2K0eucM4bwCiZrwDqFS",
+  "subfolder_name": "20261215-clips-ucw4qYiw_-U - Luca Sommi intervista Nicola Gratteri",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "03:12",
+   "end": "03:46",
+   "name": "Separazione carriere e intercettazioni, riforme che non servono",
+   "category": "interview",
+   "source_title": "Luca Sommi intervista Nicola Gratteri",
+   "source_channel": "",
+   "summary": "Gratteri: riforme che non hanno a che vedere con i bisogni della gente, dalla separazione delle carriere alle intercettazioni.",
+   "topics": [
+    "Separazione carriere e intercettazioni, riforme che non servono",
+    "separazione",
+    "carriere",
+    "intercettazioni",
+    "riforme",
+    "servono",
+    "esigenze",
+    "gente",
+    "Gratteri",
+    "Nordio"
+   ],
+   "tags": [
+    "separazione",
+    "carriere",
+    "intercettazioni",
+    "riforme",
+    "servono",
+    "esigenze",
+    "gente",
+    "Gratteri",
+    "Nordio"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "05:22",
+   "end": "05:56",
+   "name": "Queste si chiamano aggressioni, il ministro omette gli ispettori",
+   "category": "interview",
+   "source_title": "Luca Sommi intervista Nicola Gratteri",
+   "source_channel": "",
+   "summary": "'Questi si chiamano aggressioni': il ministro non ha mandato gli ispettori e ha omesso le prove.",
+   "topics": [
+    "Queste si chiamano aggressioni, il ministro omette gli ispettori",
+    "aggressioni",
+    "ministro",
+    "ispettori",
+    "omesso",
+    "prove",
+    "termini",
+    "sei",
+    "mesi",
+    "Gratteri"
+   ],
+   "tags": [
+    "aggressioni",
+    "ministro",
+    "ispettori",
+    "omesso",
+    "prove",
+    "termini",
+    "sei",
+    "mesi",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "10:18",
+   "end": "10:50",
+   "name": "I PM già superpoliziotti, obbligatorietà dell'azione penale",
+   "category": "interview",
+   "source_title": "Luca Sommi intervista Nicola Gratteri",
+   "source_channel": "",
+   "summary": "Nel sistema attuale il PM è già un superpoliziotto senza reale responsabilità; con l'obbligatorietà dell'azione penale il giudice decide nel processo.",
+   "topics": [
+    "I PM già superpoliziotti, obbligatorietà dell'azione penale",
+    "pubblico",
+    "ministero",
+    "super",
+    "poliziotto",
+    "obbligatorietà",
+    "azione",
+    "penale",
+    "indagini",
+    "costi",
+    "procure"
+   ],
+   "tags": [
+    "pubblico",
+    "ministero",
+    "super",
+    "poliziotto",
+    "obbligatorietà",
+    "azione",
+    "penale",
+    "indagini",
+    "costi",
+    "procure"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "07:23",
+   "end": "07:35",
+   "name": "Separazione carriere, arbitro e giocatore insieme",
+   "category": "hook",
+   "source_title": "Luca Sommi intervista Nicola Gratteri",
+   "source_channel": "",
+   "summary": "Sulla separazione delle carriere: arbitro e giocatore fanno parte della stessa squadra.",
+   "topics": [
+    "Separazione carriere, arbitro e giocatore insieme",
+    "separazione",
+    "carriere",
+    "arbitro",
+    "giocatore",
+    "stessa",
+    "parte",
+    "Gratteri",
+    "riforma"
+   ],
+   "tags": [
+    "separazione",
+    "carriere",
+    "arbitro",
+    "giocatore",
+    "stessa",
+    "parte",
+    "Gratteri",
+    "riforma"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:15",
+   "name": "Braccio di ferro politica e magistratura",
+   "category": "hook",
+   "source_title": "Luca Sommi intervista Nicola Gratteri",
+   "source_channel": "",
+   "summary": "In Italia si parla da tanto di braccio di ferro tra politica e magistratura.",
+   "topics": [
+    "Braccio di ferro politica e magistratura",
+    "braccio",
+    "ferro",
+    "politica",
+    "magistratura",
+    "polemiche",
+    "magistrati",
+    "Gratteri"
+   ],
+   "tags": [
+    "braccio",
+    "ferro",
+    "politica",
+    "magistratura",
+    "polemiche",
+    "magistrati",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "09:55",
+   "end": "10:06",
+   "name": "La separazione carriere diventi un superpoliziotto",
+   "category": "micro",
+   "source_title": "Luca Sommi intervista Nicola Gratteri",
+   "source_channel": "",
+   "summary": "Con la riforma il PM diventa un superpoliziotto, dice Gratteri.",
+   "topics": [
+    "La separazione carriere diventi un superpoliziotto",
+    "separazione",
+    "carriere",
+    "super",
+    "poliziotto",
+    "sistema",
+    "attuale",
+    "Gratteri"
+   ],
+   "tags": [
+    "separazione",
+    "carriere",
+    "super",
+    "poliziotto",
+    "sistema",
+    "attuale",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  }
+ ]
+}

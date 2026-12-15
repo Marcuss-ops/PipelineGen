@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=qm2kMsXrdHs",
+ "title": "Nicola Gratteri alla Festa del Fatto. Segui l'intervista con Marco Lillo e Valeria Pacelli",
+ "channel": "",
+ "subject": "Nicola Gratteri",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "09:19",
+   "end": "09:53",
+   "topic": "Procura di Napoli e campagna referendaria, risultati",
+   "vector_description": "Procura Napoli risultati campagna referendaria cinque stelle no PD spoglio Gratteri",
+   "summary": "I risultati della Procura di Napoli durante la campagna referendaria: i 5 Stelle per il no, il PD diviso."
+  },
+  {
+   "clip_id": 2,
+   "start": "16:51",
+   "end": "17:25",
+   "topic": "Hanno smontato parola per parola la riforma",
+   "vector_description": "smontato parola per parola riforma Costituzione difeso Gratteri Festa Fatto",
+   "summary": "Hanno smontato parola per parola la riforma e difeso la Costituzione, racconta Gratteri."
+  },
+  {
+   "clip_id": 3,
+   "start": "26:04",
+   "end": "26:38",
+   "topic": "450 ordinanze di custodia cautelare in più della media nazionale",
+   "vector_description": "450 ordinanze custodia cautelare media nazionale 51 dati 2022 Gratteri",
+   "summary": "Nel 2022: 450 ordinanze di custodia cautelare in più, contro la media nazionale di 51."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "07:31",
+   "end": "07:46",
+   "topic": "Riconquista della credibilità degli italiani",
+   "vector_description": "riconquista credibilità maggioranza italiani magistratura Gratteri",
+   "summary": "La riconquista della credibilità da parte della maggioranza degli italiani."
+  },
+  {
+   "hook_id": 2,
+   "start": "13:19",
+   "end": "13:32",
+   "topic": "Il giorno dello spoglio referendario",
+   "vector_description": "spoglio referendario mattina inventavano cose Gratteri",
+   "summary": "Il giorno dello spoglio e le cose inventate ogni mattina."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "11:09",
+   "end": "11:19",
+   "topic": "Grato allo scandalo che Gratteri ha provocato",
+   "vector_description": "grato scandalo Gratteri provocato gente dice",
+   "summary": "'Ma che è successo?' La gente commenta lo scandalo."
+  }
+ ]
+}

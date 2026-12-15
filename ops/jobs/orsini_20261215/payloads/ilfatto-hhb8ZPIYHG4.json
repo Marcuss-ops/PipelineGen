@@ -1,0 +1,401 @@
+{
+ "url": "https://www.youtube.com/watch?v=hhb8ZPIYHG4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-hhb8ZPIYHG4 - Putin's fury and Zelensky's winter. Live analysis with ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "16:40",
+   "end": "17:16",
+   "name": "Non esiste trattativa condizioni Occidente pesantissime",
+   "category": "interview",
+   "source_title": "Putin's fury and Zelensky's winter. Live analysis with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Per Orsini una vera trattativa con la Russia non esiste.",
+   "topics": [
+    "Non esiste trattativa condizioni Occidente pesantissime",
+    "trattativa",
+    "Russia",
+    "esiste",
+    "condizioni",
+    "Occidente",
+    "pesantissime",
+    "predispone",
+    "negoziato",
+    "Putin"
+   ],
+   "tags": [
+    "trattativa",
+    "Russia",
+    "esiste",
+    "condizioni",
+    "Occidente",
+    "pesantissime",
+    "predispone",
+    "negoziato",
+    "Putin"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "17:05",
+   "end": "17:41",
+   "name": "NATO deve ridiscutere ingresso ufficiale Ucraina",
+   "category": "interview",
+   "source_title": "Putin's fury and Zelensky's winter. Live analysis with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini legge la dichiarazione NATO sul processo di ingresso ucraino.",
+   "topics": [
+    "NATO deve ridiscutere ingresso ufficiale Ucraina",
+    "NATO",
+    "discussione",
+    "ingresso",
+    "ufficiale",
+    "Ucraina",
+    "dichiarazione",
+    "intervista",
+    "Trump",
+    "situazione",
+    "tragica"
+   ],
+   "tags": [
+    "NATO",
+    "discussione",
+    "ingresso",
+    "ufficiale",
+    "Ucraina",
+    "dichiarazione",
+    "intervista",
+    "Trump",
+    "situazione",
+    "tragica"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "18:20",
+   "end": "18:55",
+   "name": "Situazione Trump piuttosto tragica sviluppi",
+   "category": "interview",
+   "source_title": "Putin's fury and Zelensky's winter. Live analysis with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Il quadro di Trump in difficoltà tra guerra e negoziato.",
+   "topics": [
+    "Situazione Trump piuttosto tragica sviluppi",
+    "Trump",
+    "situazione",
+    "tragica",
+    "verosimile",
+    "sviluppi",
+    "guerra",
+    "Ucraina",
+    "negoziato",
+    "condizioni"
+   ],
+   "tags": [
+    "Trump",
+    "situazione",
+    "tragica",
+    "verosimile",
+    "sviluppi",
+    "guerra",
+    "Ucraina",
+    "negoziato",
+    "condizioni"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "25:49",
+   "end": "26:25",
+   "name": "Oltre 80% ebrei israeliani favorevole genocidio sondaggio",
+   "category": "interview",
+   "source_title": "Putin's fury and Zelensky's winter. Live analysis with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini cita il sondaggio e accusa la lobby di negare lo sterminio.",
+   "topics": [
+    "Oltre 80% ebrei israeliani favorevole genocidio sondaggio",
+    "sondaggio",
+    "80%",
+    "ebrei",
+    "israeliani",
+    "genocidio",
+    "47%",
+    "pulizia",
+    "etnica",
+    "lobby",
+    "israeliana",
+    "negare",
+    "sterminio"
+   ],
+   "tags": [
+    "sondaggio",
+    "80%",
+    "ebrei",
+    "israeliani",
+    "genocidio",
+    "47%",
+    "pulizia",
+    "etnica",
+    "lobby",
+    "israeliana",
+    "negare",
+    "sterminio"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "16:40",
+   "end": "16:55",
+   "name": "Non esiste una trattativa per la Russia",
+   "category": "hook",
+   "source_title": "Putin's fury and Zelensky's winter. Live analysis with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook secco: per Orsini la trattativa non esiste.",
+   "topics": [
+    "Non esiste una trattativa per la Russia",
+    "esiste",
+    "trattativa",
+    "Russia",
+    "condizioni",
+    "Occidente",
+    "pesantissime"
+   ],
+   "tags": [
+    "esiste",
+    "trattativa",
+    "Russia",
+    "condizioni",
+    "Occidente",
+    "pesantissime"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "28:45",
+   "end": "29:00",
+   "name": "Politici corrotti della lobby israeliana dicono menzogne",
+   "category": "hook",
+   "source_title": "Putin's fury and Zelensky's winter. Live analysis with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro-hook sulla lobby israeliana in politica italiana.",
+   "topics": [
+    "Politici corrotti della lobby israeliana dicono menzogne",
+    "politici",
+    "corrotti",
+    "lobby",
+    "israeliana",
+    "menzogne",
+    "governo",
+    "massacrando",
+    "palestinesi"
+   ],
+   "tags": [
+    "politici",
+    "corrotti",
+    "lobby",
+    "israeliana",
+    "menzogne",
+    "governo",
+    "massacrando",
+    "palestinesi"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "29:35",
+   "end": "29:47",
+   "name": "Genocidio sforzo immane macchina statale",
+   "category": "micro",
+   "source_title": "Putin's fury and Zelensky's winter. Live analysis with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: il genocidio come sforzo immane dello Stato.",
+   "topics": [
+    "Genocidio sforzo immane macchina statale",
+    "genocidio",
+    "impresa",
+    "immane",
+    "macchina",
+    "statale",
+    "popolo",
+    "palestinese",
+    "Gaza",
+    "sforzo"
+   ],
+   "tags": [
+    "genocidio",
+    "impresa",
+    "immane",
+    "macchina",
+    "statale",
+    "popolo",
+    "palestinese",
+    "Gaza",
+    "sforzo"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "22:29",
+   "end": "22:43",
+   "name": "Netanyahu troppo moderato dice il ministro estremista",
+   "category": "micro",
+   "source_title": "Putin's fury and Zelensky's winter. Live analysis with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: l'estremista che trovava Netanyahu troppo moderato.",
+   "topics": [
+    "Netanyahu troppo moderato dice il ministro estremista",
+    "ministro",
+    "Difesa",
+    "Israele",
+    "Netanyahu",
+    "moderato",
+    "estremista",
+    "palestinesi",
+    "sterminare"
+   ],
+   "tags": [
+    "ministro",
+    "Difesa",
+    "Israele",
+    "Netanyahu",
+    "moderato",
+    "estremista",
+    "palestinesi",
+    "sterminare"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  }
+ ]
+}

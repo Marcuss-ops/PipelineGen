@@ -1,0 +1,403 @@
+{
+ "url": "https://www.youtube.com/watch?v=mog-ixxQlPY",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+  "subfolder_name": "20261215-clips-mog-ixxQlPY",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:43",
+   "end": "01:19",
+   "name": "Vedere il cuore di Barbara nei giudizi sul tango",
+   "category": "interview",
+   "source_title": "Il giudizio sul Tango di Barbara D'Urso e Pasquale La Rocca - Ballando con le Stelle 04/10/2025",
+   "source_channel": "Rai",
+   "summary": "La giuria parla del tango e della complicità tra Barbara e Pasquale: si vuole vedere il cuore di Barbara.",
+   "topics": [
+    "Vedere il cuore di Barbara nei giudizi sul tango",
+    "cuore",
+    "Barbara",
+    "D'Urso",
+    "tango",
+    "giudizi",
+    "Rossella",
+    "complicità",
+    "ballo",
+    "Ballando",
+    "Stelle",
+    "Pasquale",
+    "Rocca"
+   ],
+   "tags": [
+    "cuore",
+    "Barbara",
+    "D'Urso",
+    "tango",
+    "giudizi",
+    "Rossella",
+    "complicità",
+    "ballo",
+    "Ballando",
+    "Stelle",
+    "Pasquale",
+    "Rocca"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra",
+    "Guillermo Mariotto",
+    "Fabio Canino",
+    "Ivan Zazzaroni",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "02:37",
+   "end": "03:12",
+   "name": "La soddisfazione di ballare con Pasquale e lasciarsi andare",
+   "category": "interview",
+   "source_title": "Il giudizio sul Tango di Barbara D'Urso e Pasquale La Rocca - Ballando con le Stelle 04/10/2025",
+   "source_channel": "Rai",
+   "summary": "Barbara racconta la soddisfazione di ballare con Pasquale e l'invito a lasciarsi andare, dopo aver raccontato la sua storia.",
+   "topics": [
+    "La soddisfazione di ballare con Pasquale e lasciarsi andare",
+    "soddisfazione",
+    "ballare",
+    "Pasquale",
+    "Rocca",
+    "lasciarti",
+    "andare",
+    "storia",
+    "raccontata",
+    "invito",
+    "Barbara",
+    "D'Urso",
+    "tango"
+   ],
+   "tags": [
+    "soddisfazione",
+    "ballare",
+    "Pasquale",
+    "Rocca",
+    "lasciarti",
+    "andare",
+    "storia",
+    "raccontata",
+    "invito",
+    "Barbara",
+    "D'Urso",
+    "tango"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra",
+    "Guillermo Mariotto",
+    "Fabio Canino",
+    "Ivan Zazzaroni",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "06:05",
+   "end": "06:39",
+   "name": "Barbara in terza persona, tutti se la dimenticano",
+   "category": "interview",
+   "source_title": "Il giudizio sul Tango di Barbara D'Urso e Pasquale La Rocca - Ballando con le Stelle 04/10/2025",
+   "source_channel": "Rai",
+   "summary": "Momento intenso del tango: tutto nero, tutto forte; Barbara in terza persona e Pasquale dice che se la dimenticano tutti.",
+   "topics": [
+    "Barbara in terza persona, tutti se la dimenticano",
+    "tutto",
+    "nero",
+    "forte",
+    "Santa",
+    "Barbara",
+    "liberate",
+    "terza",
+    "persona",
+    "D'Urso",
+    "dimenticano",
+    "tutti",
+    "Pasquale",
+    "fuoco",
+    "dentro",
+    "napoletana"
+   ],
+   "tags": [
+    "tutto",
+    "nero",
+    "forte",
+    "Santa",
+    "Barbara",
+    "liberate",
+    "terza",
+    "persona",
+    "D'Urso",
+    "dimenticano",
+    "tutti",
+    "Pasquale",
+    "fuoco",
+    "dentro",
+    "napoletana"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra",
+    "Guillermo Mariotto",
+    "Fabio Canino",
+    "Ivan Zazzaroni",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "13:31",
+   "end": "14:05",
+   "name": "Se fossi stata conduttrice sarei stata contenta, performance migliore",
+   "category": "interview",
+   "source_title": "Il giudizio sul Tango di Barbara D'Urso e Pasquale La Rocca - Ballando con le Stelle 04/10/2025",
+   "source_channel": "Rai",
+   "summary": "Barbara risponde sul 'se fossi stata conduttrice' e la giuria riconosce la performance migliore della serata.",
+   "topics": [
+    "Se fossi stata conduttrice sarei stata contenta, performance migliore",
+    "conduttrice",
+    "contenta",
+    "sacrificio",
+    "performance",
+    "migliore",
+    "stasera",
+    "giuria",
+    "Barbara",
+    "D'Urso",
+    "Pasquale",
+    "tango"
+   ],
+   "tags": [
+    "conduttrice",
+    "contenta",
+    "sacrificio",
+    "performance",
+    "migliore",
+    "stasera",
+    "giuria",
+    "Barbara",
+    "D'Urso",
+    "Pasquale",
+    "tango"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra",
+    "Guillermo Mariotto",
+    "Fabio Canino",
+    "Ivan Zazzaroni",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "08:44",
+   "end": "08:58",
+   "name": "C'è stata un'imperfezione, lui perde l'equilibrio",
+   "category": "hook",
+   "source_title": "Il giudizio sul Tango di Barbara D'Urso e Pasquale La Rocca - Ballando con le Stelle 04/10/2025",
+   "source_channel": "Rai",
+   "summary": "La giuria nota un'imperfezione: Pasquale perde l'equilibrio durante il tango.",
+   "topics": [
+    "C'è stata un'imperfezione, lui perde l'equilibrio",
+    "imperfezione",
+    "equilibrio",
+    "Pasquale",
+    "perde",
+    "tango",
+    "Barbara",
+    "D'Urso",
+    "giuria"
+   ],
+   "tags": [
+    "imperfezione",
+    "equilibrio",
+    "Pasquale",
+    "perde",
+    "tango",
+    "Barbara",
+    "D'Urso",
+    "giuria"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra",
+    "Guillermo Mariotto",
+    "Fabio Canino",
+    "Ivan Zazzaroni",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "15:31",
+   "end": "15:43",
+   "name": "Ho rosicato, non è così",
+   "category": "hook",
+   "source_title": "Il giudizio sul Tango di Barbara D'Urso e Pasquale La Rocca - Ballando con le Stelle 04/10/2025",
+   "source_channel": "Rai",
+   "summary": "Barbara: ho rosicato nelle prove 100 volte, ma non è così; parla di se stessa in gara.",
+   "topics": [
+    "Ho rosicato, non è così",
+    "rosicato",
+    "prove",
+    "100",
+    "volte",
+    "stessa",
+    "Barbara",
+    "D'Urso",
+    "Ballando",
+    "Pasquale"
+   ],
+   "tags": [
+    "rosicato",
+    "prove",
+    "100",
+    "volte",
+    "stessa",
+    "Barbara",
+    "D'Urso",
+    "Ballando",
+    "Pasquale"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra",
+    "Guillermo Mariotto",
+    "Fabio Canino",
+    "Ivan Zazzaroni",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "13:04",
+   "end": "13:19",
+   "name": "Di Barbara, di Barbara D'Urso, di me",
+   "category": "micro",
+   "source_title": "Il giudizio sul Tango di Barbara D'Urso e Pasquale La Rocca - Ballando con le Stelle 04/10/2025",
+   "source_channel": "Rai",
+   "summary": "Barbara si corregge in diretta: di me, di Barbara D'Urso, scusami, scusami.",
+   "topics": [
+    "Di Barbara, di Barbara D'Urso, di me",
+    "Barbara",
+    "D'Urso",
+    "scusami",
+    "terza",
+    "persona",
+    "conduttrice"
+   ],
+   "tags": [
+    "Barbara",
+    "D'Urso",
+    "scusami",
+    "terza",
+    "persona",
+    "conduttrice"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra",
+    "Guillermo Mariotto",
+    "Fabio Canino",
+    "Ivan Zazzaroni",
+    "Selvaggia Lucarelli"
+   ]
+  },
+  {
+   "start": "16:21",
+   "end": "16:34",
+   "name": "Voti: Zazaroni, Canino, Mariotto",
+   "category": "micro",
+   "source_title": "Il giudizio sul Tango di Barbara D'Urso e Pasquale La Rocca - Ballando con le Stelle 04/10/2025",
+   "source_channel": "Rai",
+   "summary": "Proclamazione voti della giuria per Barbara e Pasquale, tra gli applausi.",
+   "topics": [
+    "Voti: Zazaroni, Canino, Mariotto",
+    "voti",
+    "Zazzaroni",
+    "Canino",
+    "Mariotto",
+    "Barbara",
+    "Pasquale",
+    "applauso"
+   ],
+   "tags": [
+    "voti",
+    "Zazzaroni",
+    "Canino",
+    "Mariotto",
+    "Barbara",
+    "Pasquale",
+    "applauso"
+   ],
+   "speakers": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca",
+    "Rossella Erra",
+    "Guillermo Mariotto",
+    "Fabio Canino",
+    "Ivan Zazzaroni",
+    "Selvaggia Lucarelli"
+   ]
+  }
+ ]
+}

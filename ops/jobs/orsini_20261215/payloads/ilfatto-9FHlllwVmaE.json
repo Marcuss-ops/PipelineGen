@@ -1,0 +1,477 @@
+{
+ "url": "https://www.youtube.com/watch?v=9FHlllwVmaE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-9FHlllwVmaE - The cognitive war against Italy. Live with Alessandro O",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "08:21",
+   "end": "08:54",
+   "name": "Gigantesca guerra cognitiva contro gli italiani",
+   "category": "interview",
+   "source_title": "The cognitive war against Italy. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini descrive la guerra cognitiva scatenata contro gli italiani.",
+   "topics": [
+    "Gigantesca guerra cognitiva contro gli italiani",
+    "guerra",
+    "cognitiva",
+    "italiani",
+    "Ucraina",
+    "riguarda",
+    "lamentarsi",
+    "manipolazione",
+    "opinione",
+    "pubblica",
+    "Neanderthal"
+   ],
+   "tags": [
+    "guerra",
+    "cognitiva",
+    "italiani",
+    "Ucraina",
+    "riguarda",
+    "lamentarsi",
+    "manipolazione",
+    "opinione",
+    "pubblica",
+    "Neanderthal"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "12:30",
+   "end": "13:06",
+   "name": "Verità sostanziale guerra massacra imprese italiane fallimento colossale",
+   "category": "interview",
+   "source_title": "The cognitive war against Italy. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La verità sostanziale: la guerra massacra l'Italia.",
+   "topics": [
+    "Verità sostanziale guerra massacra imprese italiane fallimento colossale",
+    "verità",
+    "sostanziale",
+    "guerra",
+    "Ucraina",
+    "massacra",
+    "imprese",
+    "italiane",
+    "disoccupati",
+    "futuro",
+    "paese",
+    "fallimento",
+    "colossale"
+   ],
+   "tags": [
+    "verità",
+    "sostanziale",
+    "guerra",
+    "Ucraina",
+    "massacra",
+    "imprese",
+    "italiane",
+    "disoccupati",
+    "futuro",
+    "paese",
+    "fallimento",
+    "colossale"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "12:54",
+   "end": "13:31",
+   "name": "Sconfitta strategica NATO Ucraina sventrata Europa in ginocchio",
+   "category": "interview",
+   "source_title": "The cognitive war against Italy. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Ucraina sventrata ed Europa in ginocchio senza armi.",
+   "topics": [
+    "Sconfitta strategica NATO Ucraina sventrata Europa in ginocchio",
+    "sconfitta",
+    "strategica",
+    "NATO",
+    "Ucraina",
+    "distrutta",
+    "regioni",
+    "ricche",
+    "sbocco",
+    "mare",
+    "Europa",
+    "ginocchio",
+    "senza",
+    "armi"
+   ],
+   "tags": [
+    "sconfitta",
+    "strategica",
+    "NATO",
+    "Ucraina",
+    "distrutta",
+    "regioni",
+    "ricche",
+    "sbocco",
+    "mare",
+    "Europa",
+    "ginocchio",
+    "senza",
+    "armi"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "35:24",
+   "end": "36:01",
+   "name": "Sfida pubblica Cavo Dragone smontare dall inizio alla fine",
+   "category": "interview",
+   "source_title": "The cognitive war against Italy. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini sfida pubblicamente Cavo Dragone a un confronto.",
+   "topics": [
+    "Sfida pubblica Cavo Dragone smontare dall inizio alla fine",
+    "Cavo",
+    "Dragone",
+    "sfida",
+    "pubblica",
+    "confronto",
+    "smontare",
+    "società",
+    "libera",
+    "Italia",
+    "preoccupato",
+    "NATO",
+    "cessate",
+    "fuoco"
+   ],
+   "tags": [
+    "Cavo",
+    "Dragone",
+    "sfida",
+    "pubblica",
+    "confronto",
+    "smontare",
+    "società",
+    "libera",
+    "Italia",
+    "preoccupato",
+    "NATO",
+    "cessate",
+    "fuoco"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "35:50",
+   "end": "36:24",
+   "name": "NATO si oppose a trattative primavera 2022 con Putin",
+   "category": "interview",
+   "source_title": "The cognitive war against Italy. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La NATO avrebbe bloccato trattative e cessate il fuoco nel 2022.",
+   "topics": [
+    "NATO si oppose a trattative primavera 2022 con Putin",
+    "NATO",
+    "opposizione",
+    "trattative",
+    "primavera",
+    "2022",
+    "Putin",
+    "accordo",
+    "cessate",
+    "fuoco",
+    "Casa",
+    "Bianca",
+    "documentato"
+   ],
+   "tags": [
+    "NATO",
+    "opposizione",
+    "trattative",
+    "primavera",
+    "2022",
+    "Putin",
+    "accordo",
+    "cessate",
+    "fuoco",
+    "Casa",
+    "Bianca",
+    "documentato"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "12:30",
+   "end": "12:45",
+   "name": "Guerra in Ucraina fallimento colossale verità sostanziale",
+   "category": "hook",
+   "source_title": "The cognitive war against Italy. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook sulla verità sostanziale di Orsini.",
+   "topics": [
+    "Guerra in Ucraina fallimento colossale verità sostanziale",
+    "guerra",
+    "Ucraina",
+    "fallimento",
+    "colossale",
+    "verità",
+    "sostanziale",
+    "imprese",
+    "italiane",
+    "massacro"
+   ],
+   "tags": [
+    "guerra",
+    "Ucraina",
+    "fallimento",
+    "colossale",
+    "verità",
+    "sostanziale",
+    "imprese",
+    "italiane",
+    "massacro"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "08:21",
+   "end": "08:35",
+   "name": "Gigantesca guerra cognitiva contro gli italiani",
+   "category": "hook",
+   "source_title": "The cognitive war against Italy. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook sulla guerra cognitiva.",
+   "topics": [
+    "Gigantesca guerra cognitiva contro gli italiani",
+    "gigantesca",
+    "guerra",
+    "cognitiva",
+    "contro",
+    "italiani",
+    "lamentate"
+   ],
+   "tags": [
+    "gigantesca",
+    "guerra",
+    "cognitiva",
+    "contro",
+    "italiani",
+    "lamentate"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "02:55",
+   "end": "03:08",
+   "name": "Cavo Dragone lezioni magistrali risate",
+   "category": "micro",
+   "source_title": "The cognitive war against Italy. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: Orsini ride sul successo di Cavo Dragone.",
+   "topics": [
+    "Cavo Dragone lezioni magistrali risate",
+    "Cavo",
+    "Dragone",
+    "capo",
+    "NATO",
+    "lezioni",
+    "magistrali",
+    "giro",
+    "risate",
+    "crepapelle"
+   ],
+   "tags": [
+    "Cavo",
+    "Dragone",
+    "capo",
+    "NATO",
+    "lezioni",
+    "magistrali",
+    "giro",
+    "risate",
+    "crepapelle"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "26:15",
+   "end": "26:27",
+   "name": "Putin chiede ciò che può ottenere con la forza",
+   "category": "micro",
+   "source_title": "The cognitive war against Italy. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: gli obiettivi russi elencati da Orsini.",
+   "topics": [
+    "Putin chiede ciò che può ottenere con la forza",
+    "Putin",
+    "chiede",
+    "Donbass",
+    "Zaporizhzhia",
+    "Kherson",
+    "forza",
+    "Europa",
+    "Ucraina",
+    "NATO",
+    "realismo"
+   ],
+   "tags": [
+    "Putin",
+    "chiede",
+    "Donbass",
+    "Zaporizhzhia",
+    "Kherson",
+    "forza",
+    "Europa",
+    "Ucraina",
+    "NATO",
+    "realismo"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  }
+ ]
+}

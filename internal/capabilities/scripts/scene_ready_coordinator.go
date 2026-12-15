@@ -361,9 +361,8 @@ func (c *sceneReadyCoordinator) applySceneVoiceovers(out *contract.Scene, outcom
 		}
 		voiceoverCalls++
 		out.Voiceover[res.lang] = res.audioRef
-		if res.lang == c.req.SourceLanguage && out.Clip == nil && !out.ExecutionMode.IsFixedMedia() {
-			out.Audio = capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover, VoiceoverAssetID: res.audioRef.ID}
-			out.AudioIntents = []capabilityaudio.AudioIntent{out.Audio}
+		if res.lang == c.req.SourceLanguage {
+			attachSceneVoiceoverIntent(out, res.audioRef)
 		}
 		if err := c.dispatchSceneLocalizedRender(*out, res.lang, res.audioRef); err != nil {
 			return err

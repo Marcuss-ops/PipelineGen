@@ -1,0 +1,243 @@
+{
+ "url": "https://www.youtube.com/watch?v=f68Nnod1AZE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1tsQmRFrMjIgVbSO4iQ2bicYymtpXDlNt",
+  "subfolder_name": "20261215-clips-f68Nnod1AZE - Tintoria #259 Roberto Saviano",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "16:36",
+   "end": "17:10",
+   "name": "Pianoforte da bambino e scacchi, Bobby Fischer mio mito",
+   "category": "interview",
+   "source_title": "Tintoria #259 Roberto Saviano",
+   "source_channel": "",
+   "summary": "Da bambino suonavo il pianoforte; Bobby Fischer era uno dei miei grandi miti.",
+   "topics": [
+    "Pianoforte da bambino e scacchi, Bobby Fischer mio mito",
+    "pianoforte",
+    "bambino",
+    "scacchi",
+    "Bobby",
+    "Fischer",
+    "mito",
+    "partita",
+    "Saviano"
+   ],
+   "tags": [
+    "pianoforte",
+    "bambino",
+    "scacchi",
+    "Bobby",
+    "Fischer",
+    "mito",
+    "partita",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "21:06",
+   "end": "21:40",
+   "name": "Io non ero forte, giocatori e pallanuoto serie A1",
+   "category": "interview",
+   "source_title": "Tintoria #259 Roberto Saviano",
+   "source_channel": "",
+   "summary": "Io non ero forte: il provino col Volturno e la pallanuoto di serie A1 con Polacci.",
+   "topics": [
+    "Io non ero forte, giocatori e pallanuoto serie A1",
+    "forte",
+    "pallanuoto",
+    "Polacci",
+    "serie",
+    "allenatori",
+    "Saviano",
+    "ragazzino"
+   ],
+   "tags": [
+    "forte",
+    "pallanuoto",
+    "Polacci",
+    "serie",
+    "allenatori",
+    "Saviano",
+    "ragazzino"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "33:59",
+   "end": "34:32",
+   "name": "Quando hai scritto il libro all'inizio",
+   "category": "interview",
+   "source_title": "Tintoria #259 Roberto Saviano",
+   "source_channel": "",
+   "summary": "Quando hai scritto il libro all'inizio: il primo libro e gli articoli.",
+   "topics": [
+    "Quando hai scritto il libro all'inizio",
+    "libro",
+    "inizio",
+    "scritto",
+    "primo",
+    "articoli",
+    "Saviano",
+    "giovani"
+   ],
+   "tags": [
+    "libro",
+    "inizio",
+    "scritto",
+    "primo",
+    "articoli",
+    "Saviano",
+    "giovani"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:17",
+   "name": "Sta per venire Roberto Saviano",
+   "category": "hook",
+   "source_title": "Tintoria #259 Roberto Saviano",
+   "source_channel": "",
+   "summary": "Sta per venire Roberto Saviano: apertura di Tintoria.",
+   "topics": [
+    "Sta per venire Roberto Saviano",
+    "Roberto",
+    "Saviano",
+    "sta",
+    "venire",
+    "Tintoria",
+    "podcast"
+   ],
+   "tags": [
+    "Roberto",
+    "Saviano",
+    "sta",
+    "venire",
+    "Tintoria",
+    "podcast"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "18:31",
+   "end": "18:44",
+   "name": "Partita Fisher-Passky in Islanda",
+   "category": "hook",
+   "source_title": "Tintoria #259 Roberto Saviano",
+   "source_channel": "",
+   "summary": "La partita Fisher-Pasky in Islanda, con grande passione.",
+   "topics": [
+    "Partita Fisher-Passky in Islanda",
+    "Fisher",
+    "Passky",
+    "Islanda",
+    "grande",
+    "passione",
+    "partita",
+    "Saviano"
+   ],
+   "tags": [
+    "Fisher",
+    "Passky",
+    "Islanda",
+    "grande",
+    "passione",
+    "partita",
+    "Saviano"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  },
+  {
+   "start": "35:13",
+   "end": "35:28",
+   "name": "Vivevo in quartieri terribili",
+   "category": "micro",
+   "source_title": "Tintoria #259 Roberto Saviano",
+   "source_channel": "",
+   "summary": "Ero... vivevo in quartieri terribili.",
+   "topics": [
+    "Vivevo in quartieri terribili",
+    "quartieri",
+    "terribili",
+    "vivevo",
+    "Saviano",
+    "libro"
+   ],
+   "tags": [
+    "quartieri",
+    "terribili",
+    "vivevo",
+    "Saviano",
+    "libro"
+   ],
+   "speakers": [
+    "Roberto Saviano"
+   ],
+   "mentioned_people": [
+    "Roberto Saviano",
+    "Mario Calabresi",
+    "Raffaele Cutolo",
+    "Paolo Di Lauro",
+    "Michele Zazza"
+   ]
+  }
+ ]
+}

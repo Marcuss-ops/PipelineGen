@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=4IpzXmpMbzM",
+ "title": "Putin devasta Kiev. La diretta con Alessandro Orsini",
+ "channel": "",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:49",
+   "end": "03:22",
+   "topic": "Italia stato satellite, la Russia avanza sul campo di battaglia",
+   "vector_description": "Italia stato satellite campo battaglia Russia avanza grandi media ridicolo Orsini",
+   "summary": "L'Italia è uno stato satellite; la Russia avanza lentamente sul campo di battaglia."
+  },
+  {
+   "clip_id": 2,
+   "start": "05:56",
+   "end": "06:31",
+   "topic": "Referendum 1 dicembre 1991 Ucraina indipendente",
+   "vector_description": "dicembre 1991 Ucraina referendum votarono indipendenza Gorbaciov decentrare poteri Orsini",
+   "summary": "Il 1 dicembre 1991 gli ucraini votarono per l'indipendenza, con Gorbaciov che voleva decentrare i poteri."
+  },
+  {
+   "clip_id": 3,
+   "start": "07:44",
+   "end": "08:18",
+   "topic": "Bombardamenti record, la narrazione della grande stampa",
+   "vector_description": "bombardamenti record narrazione grande stampa Biden stessa Russia arrendersi Orsini",
+   "summary": "I bombardamenti record e la narrazione della grande stampa, la stessa di Biden, che prometteva la resa russa."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:50",
+   "end": "01:03",
+   "topic": "Risarcirti per averti diffamato",
+   "vector_description": "risarcirti diffamato Martina Orsini satellite prova sostegno",
+   "summary": "'Risarcirti per averti diffamato': l'episodio in apertura con Orsini."
+  },
+  {
+   "hook_id": 2,
+   "start": "09:46",
+   "end": "10:01",
+   "topic": "Biden disse per...",
+   "vector_description": "Biden disse notizia presa Draghi Boston giugno 2023 contrario Orsini",
+   "summary": "Biden disse... e il discorso di Draghi a Boston del 7 giugno 2023."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "04:45",
+   "end": "04:58",
+   "topic": "Accordi di Belavezha dell'8 dicembre",
+   "vector_description": "Belavezha accordi otto dicembre Russa Ucraina Bielorussia Orsini",
+   "summary": "Gli accordi di Belavezha dell'8 dicembre tra Russia, Ucraina e Bielorussia."
+  }
+ ]
+}

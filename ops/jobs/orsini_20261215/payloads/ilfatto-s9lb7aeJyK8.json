@@ -1,0 +1,441 @@
+{
+ "url": "https://www.youtube.com/watch?v=s9lb7aeJyK8",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-s9lb7aeJyK8 - Russia-Ukraine: When will the war end? Live with Alessa",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "19:34",
+   "end": "20:11",
+   "name": "Zelensky ricatta Trump a Fox News minaccia diesel",
+   "category": "interview",
+   "source_title": "Russia-Ukraine: When will the war end? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini racconta il ricatto di Zelensky a Trump su Fox News.",
+   "topics": [
+    "Zelensky ricatta Trump a Fox News minaccia diesel",
+    "Zelensky",
+    "ricattato",
+    "Trump",
+    "Fox",
+    "News",
+    "domenica",
+    "primo",
+    "novembre",
+    "minaccia",
+    "prezzo",
+    "diesel",
+    "Stati",
+    "Uniti",
+    "bombardare",
+    "Russia"
+   ],
+   "tags": [
+    "Zelensky",
+    "ricattato",
+    "Trump",
+    "Fox",
+    "News",
+    "domenica",
+    "primo",
+    "novembre",
+    "minaccia",
+    "prezzo",
+    "diesel",
+    "Stati",
+    "Uniti",
+    "bombardare",
+    "Russia"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "20:00",
+   "end": "20:35",
+   "name": "Trump vuole stop bombardamenti prezzo diesel impenna USA",
+   "category": "interview",
+   "source_title": "Russia-Ukraine: When will the war end? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Il legame tra diesel USA e bombardamenti russi in Ucraina.",
+   "topics": [
+    "Trump vuole stop bombardamenti prezzo diesel impenna USA",
+    "Trump",
+    "prezzo",
+    "diesel",
+    "impenna",
+    "Stati",
+    "Uniti",
+    "bombardare",
+    "territorio",
+    "russo",
+    "infrastruttura",
+    "energetica"
+   ],
+   "tags": [
+    "Trump",
+    "prezzo",
+    "diesel",
+    "impenna",
+    "Stati",
+    "Uniti",
+    "bombardare",
+    "territorio",
+    "russo",
+    "infrastruttura",
+    "energetica"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "26:39",
+   "end": "27:15",
+   "name": "Soluzione solo militare sul campo niente diplomazia Ucraina",
+   "category": "interview",
+   "source_title": "Russia-Ukraine: When will the war end? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Per Orsini la soluzione è solo militare salvo resa ucraina.",
+   "topics": [
+    "Soluzione solo militare sul campo niente diplomazia Ucraina",
+    "soluzione",
+    "militare",
+    "campo",
+    "battaglia",
+    "nessuna",
+    "diplomatica",
+    "Ucraina",
+    "condizioni",
+    "Putin",
+    "Zelensky",
+    "accetta"
+   ],
+   "tags": [
+    "soluzione",
+    "militare",
+    "campo",
+    "battaglia",
+    "nessuna",
+    "diplomatica",
+    "Ucraina",
+    "condizioni",
+    "Putin",
+    "Zelensky",
+    "accetta"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "22:56",
+   "end": "23:31",
+   "name": "NATO senza armi controffensiva Zelensky aspetta Trump",
+   "category": "interview",
+   "source_title": "Russia-Ukraine: When will the war end? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Zelensky avrebbe atteso Trump senza armi per contrattaccare.",
+   "topics": [
+    "NATO senza armi controffensiva Zelensky aspetta Trump",
+    "NATO",
+    "senza",
+    "armi",
+    "controffensiva",
+    "analoga",
+    "Zelensky",
+    "Trump",
+    "potere",
+    "strategia",
+    "sconfitta",
+    "Russia",
+    "campo",
+    "battaglia"
+   ],
+   "tags": [
+    "NATO",
+    "senza",
+    "armi",
+    "controffensiva",
+    "analoga",
+    "Zelensky",
+    "Trump",
+    "potere",
+    "strategia",
+    "sconfitta",
+    "Russia",
+    "campo",
+    "battaglia"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "26:39",
+   "end": "26:54",
+   "name": "Soluzione soltanto militare sul campo di battaglia",
+   "category": "hook",
+   "source_title": "Russia-Ukraine: When will the war end? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook sulla soluzione militare.",
+   "topics": [
+    "Soluzione soltanto militare sul campo di battaglia",
+    "soluzione",
+    "soltanto",
+    "militare",
+    "campo",
+    "battaglia",
+    "diplomazia",
+    "Ucraina",
+    "Putin",
+    "condizioni"
+   ],
+   "tags": [
+    "soluzione",
+    "soltanto",
+    "militare",
+    "campo",
+    "battaglia",
+    "diplomazia",
+    "Ucraina",
+    "Putin",
+    "condizioni"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "20:51",
+   "end": "21:05",
+   "name": "Notizia falsa Zelensky proposte di pace a Putin",
+   "category": "hook",
+   "source_title": "Russia-Ukraine: When will the war end? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook sulla notizia falsa delle proposte di pace.",
+   "topics": [
+    "Notizia falsa Zelensky proposte di pace a Putin",
+    "Zelensky",
+    "proposte",
+    "pace",
+    "Putin",
+    "notizia",
+    "falsa",
+    "mai",
+    "fatto",
+    "proposta",
+    "fine",
+    "guerra"
+   ],
+   "tags": [
+    "Zelensky",
+    "proposte",
+    "pace",
+    "Putin",
+    "notizia",
+    "falsa",
+    "mai",
+    "fatto",
+    "proposta",
+    "fine",
+    "guerra"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "19:11",
+   "end": "19:23",
+   "name": "Rutte NATO produce in 12 mesi da Los Angeles",
+   "category": "micro",
+   "source_title": "Russia-Ukraine: When will the war end? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: la frase di Rutte sulla produzione NATO.",
+   "topics": [
+    "Rutte NATO produce in 12 mesi da Los Angeles",
+    "Rutte",
+    "Commissione",
+    "Affari",
+    "Esteri",
+    "Parlamento",
+    "Europeo",
+    "NATO",
+    "produce",
+    "mesi",
+    "Los",
+    "Angeles"
+   ],
+   "tags": [
+    "Rutte",
+    "Commissione",
+    "Affari",
+    "Esteri",
+    "Parlamento",
+    "Europeo",
+    "NATO",
+    "produce",
+    "mesi",
+    "Los",
+    "Angeles"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "24:35",
+   "end": "24:47",
+   "name": "Russia basta cessate fuoco via diplomatica perdite folli",
+   "category": "micro",
+   "source_title": "Russia-Ukraine: When will the war end? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: alla Russia basterebbe il cessate il fuoco.",
+   "topics": [
+    "Russia basta cessate fuoco via diplomatica perdite folli",
+    "Russia",
+    "cessate",
+    "fuoco",
+    "via",
+    "diplomatica",
+    "perdite",
+    "folli",
+    "fine",
+    "guerra",
+    "atteggiamento"
+   ],
+   "tags": [
+    "Russia",
+    "cessate",
+    "fuoco",
+    "via",
+    "diplomatica",
+    "perdite",
+    "folli",
+    "fine",
+    "guerra",
+    "atteggiamento"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  }
+ ]
+}

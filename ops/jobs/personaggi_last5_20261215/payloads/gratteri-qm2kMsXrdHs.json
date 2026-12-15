@@ -1,0 +1,257 @@
+{
+ "url": "https://www.youtube.com/watch?v=qm2kMsXrdHs",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1oW6xyqgA9Q-vb2K0eucM4bwCiZrwDqFS",
+  "subfolder_name": "20261215-clips-qm2kMsXrdHs - Nicola Gratteri alla Festa del Fatto. Segui l'intervista con Marco Lillo e Valer",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "09:19",
+   "end": "09:53",
+   "name": "Procura di Napoli e campagna referendaria, risultati",
+   "category": "interview",
+   "source_title": "Nicola Gratteri alla Festa del Fatto. Segui l'intervista con Marco Lillo e Valeria Pacelli",
+   "source_channel": "",
+   "summary": "I risultati della Procura di Napoli durante la campagna referendaria: i 5 Stelle per il no, il PD diviso.",
+   "topics": [
+    "Procura di Napoli e campagna referendaria, risultati",
+    "Procura",
+    "Napoli",
+    "risultati",
+    "campagna",
+    "referendaria",
+    "cinque",
+    "stelle",
+    "spoglio",
+    "Gratteri"
+   ],
+   "tags": [
+    "Procura",
+    "Napoli",
+    "risultati",
+    "campagna",
+    "referendaria",
+    "cinque",
+    "stelle",
+    "spoglio",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "16:51",
+   "end": "17:25",
+   "name": "Hanno smontato parola per parola la riforma",
+   "category": "interview",
+   "source_title": "Nicola Gratteri alla Festa del Fatto. Segui l'intervista con Marco Lillo e Valeria Pacelli",
+   "source_channel": "",
+   "summary": "Hanno smontato parola per parola la riforma e difeso la Costituzione, racconta Gratteri.",
+   "topics": [
+    "Hanno smontato parola per parola la riforma",
+    "smontato",
+    "parola",
+    "riforma",
+    "Costituzione",
+    "difeso",
+    "Gratteri",
+    "Festa",
+    "Fatto"
+   ],
+   "tags": [
+    "smontato",
+    "parola",
+    "riforma",
+    "Costituzione",
+    "difeso",
+    "Gratteri",
+    "Festa",
+    "Fatto"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "26:04",
+   "end": "26:38",
+   "name": "450 ordinanze di custodia cautelare in più della media nazionale",
+   "category": "interview",
+   "source_title": "Nicola Gratteri alla Festa del Fatto. Segui l'intervista con Marco Lillo e Valeria Pacelli",
+   "source_channel": "",
+   "summary": "Nel 2022: 450 ordinanze di custodia cautelare in più, contro la media nazionale di 51.",
+   "topics": [
+    "450 ordinanze di custodia cautelare in più della media nazionale",
+    "450",
+    "ordinanze",
+    "custodia",
+    "cautelare",
+    "media",
+    "nazionale",
+    "dati",
+    "2022",
+    "Gratteri"
+   ],
+   "tags": [
+    "450",
+    "ordinanze",
+    "custodia",
+    "cautelare",
+    "media",
+    "nazionale",
+    "dati",
+    "2022",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "07:31",
+   "end": "07:46",
+   "name": "Riconquista della credibilità degli italiani",
+   "category": "hook",
+   "source_title": "Nicola Gratteri alla Festa del Fatto. Segui l'intervista con Marco Lillo e Valeria Pacelli",
+   "source_channel": "",
+   "summary": "La riconquista della credibilità da parte della maggioranza degli italiani.",
+   "topics": [
+    "Riconquista della credibilità degli italiani",
+    "riconquista",
+    "credibilità",
+    "maggioranza",
+    "italiani",
+    "magistratura",
+    "Gratteri"
+   ],
+   "tags": [
+    "riconquista",
+    "credibilità",
+    "maggioranza",
+    "italiani",
+    "magistratura",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "13:19",
+   "end": "13:32",
+   "name": "Il giorno dello spoglio referendario",
+   "category": "hook",
+   "source_title": "Nicola Gratteri alla Festa del Fatto. Segui l'intervista con Marco Lillo e Valeria Pacelli",
+   "source_channel": "",
+   "summary": "Il giorno dello spoglio e le cose inventate ogni mattina.",
+   "topics": [
+    "Il giorno dello spoglio referendario",
+    "spoglio",
+    "referendario",
+    "mattina",
+    "inventavano",
+    "cose",
+    "Gratteri"
+   ],
+   "tags": [
+    "spoglio",
+    "referendario",
+    "mattina",
+    "inventavano",
+    "cose",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "11:09",
+   "end": "11:19",
+   "name": "Grato allo scandalo che Gratteri ha provocato",
+   "category": "micro",
+   "source_title": "Nicola Gratteri alla Festa del Fatto. Segui l'intervista con Marco Lillo e Valeria Pacelli",
+   "source_channel": "",
+   "summary": "'Ma che è successo?' La gente commenta lo scandalo.",
+   "topics": [
+    "Grato allo scandalo che Gratteri ha provocato",
+    "grato",
+    "scandalo",
+    "Gratteri",
+    "provocato",
+    "gente",
+    "dice"
+   ],
+   "tags": [
+    "grato",
+    "scandalo",
+    "Gratteri",
+    "provocato",
+    "gente",
+    "dice"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "group": "saviano",
+ "video_url": "https://www.youtube.com/watch?v=f68Nnod1AZE",
+ "title": "Tintoria #259 Roberto Saviano",
+ "channel": "",
+ "celebrity": "Roberto Saviano",
+ "speakers": [
+  "Roberto Saviano"
+ ],
+ "mentioned_people": [
+  "Roberto Saviano",
+  "Mario Calabresi",
+  "Raffaele Cutolo",
+  "Paolo Di Lauro",
+  "Michele Zazza"
+ ],
+ "folder_id": "1tsQmRFrMjIgVbSO4iQ2bicYymtpXDlNt",
+ "subfolder_name": "20261215-clips-f68Nnod1AZE - Tintoria #259 Roberto Saviano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "16:36",
+   "end": "17:10",
+   "topic": "Pianoforte da bambino e scacchi, Bobby Fischer mio mito",
+   "vector_description": "pianoforte bambino scacchi Bobby Fischer mito partita Saviano",
+   "summary": "Da bambino suonavo il pianoforte; Bobby Fischer era uno dei miei grandi miti."
+  },
+  {
+   "clip_id": 2,
+   "start": "21:06",
+   "end": "21:40",
+   "topic": "Io non ero forte, giocatori e pallanuoto serie A1",
+   "vector_description": "forte pallanuoto Polacci serie A1 allenatori Saviano ragazzino",
+   "summary": "Io non ero forte: il provino col Volturno e la pallanuoto di serie A1 con Polacci."
+  },
+  {
+   "clip_id": 3,
+   "start": "33:59",
+   "end": "34:33",
+   "topic": "Quando hai scritto il libro all'inizio",
+   "vector_description": "libro inizio scritto primo libro articoli Saviano giovani",
+   "summary": "Quando hai scritto il libro all'inizio: il primo libro e gli articoli."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "Sta per venire Roberto Saviano",
+   "vector_description": "Roberto Saviano sta venire Tintoria podcast",
+   "summary": "Sta per venire Roberto Saviano: apertura di Tintoria."
+  },
+  {
+   "hook_id": 2,
+   "start": "18:30",
+   "end": "18:44",
+   "topic": "Partita Fisher-Passky in Islanda",
+   "vector_description": "Fisher Passky Islanda grande passione partita Saviano",
+   "summary": "La partita Fisher-Pasky in Islanda, con grande passione."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "35:12",
+   "end": "35:26",
+   "topic": "Vivevo in quartieri terribili",
+   "vector_description": "quartieri terribili vivevo Saviano libro",
+   "summary": "Ero... vivevo in quartieri terribili."
+  }
+ ]
+}

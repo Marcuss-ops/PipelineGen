@@ -1,0 +1,273 @@
+{
+ "url": "https://www.youtube.com/watch?v=eYwcHObF_74",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-eYwcHObF_74 - Putin più determinato che mai. La diretta con Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:48",
+   "end": "02:21",
+   "name": "Manipolare gli italiani, un solo livello di narrazione",
+   "category": "interview",
+   "source_title": "Putin più determinato che mai. La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "La narrazione è che esista un solo livello: o bombardi case e palazzi o non sei coinvolto nella guerra.",
+   "topics": [
+    "Manipolare gli italiani, un solo livello di narrazione",
+    "manipolare",
+    "italiani",
+    "solo",
+    "livello",
+    "narrazione",
+    "bombardare",
+    "case",
+    "palazzi",
+    "guerra",
+    "Orsini"
+   ],
+   "tags": [
+    "manipolare",
+    "italiani",
+    "solo",
+    "livello",
+    "narrazione",
+    "bombardare",
+    "case",
+    "palazzi",
+    "guerra",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "03:44",
+   "end": "04:18",
+   "name": "Meloni, Tajani e Crosetto fanno il gioco di Trump",
+   "category": "interview",
+   "source_title": "Putin più determinato che mai. La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Meloni, Tajani e Crosetto fanno il loro gioco; i voli logistici passano per il porto di Livorno.",
+   "topics": [
+    "Meloni, Tajani e Crosetto fanno il gioco di Trump",
+    "Meloni",
+    "Tajani",
+    "Crosetto",
+    "gioco",
+    "Trump",
+    "voli",
+    "logistici",
+    "armi",
+    "Livorno",
+    "Orsini"
+   ],
+   "tags": [
+    "Meloni",
+    "Tajani",
+    "Crosetto",
+    "gioco",
+    "Trump",
+    "voli",
+    "logistici",
+    "armi",
+    "Livorno",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "17:07",
+   "end": "17:41",
+   "name": "Cosa ha detto Putin sulla guerra in Ucraina",
+   "category": "interview",
+   "source_title": "Putin più determinato che mai. La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Ci puoi dire cosa ha detto Putin sulla guerra in Ucraina? I dati riportati.",
+   "topics": [
+    "Cosa ha detto Putin sulla guerra in Ucraina",
+    "Putin",
+    "detto",
+    "guerra",
+    "Ucraina",
+    "ragionamento",
+    "dati",
+    "Alexander",
+    "Orsini"
+   ],
+   "tags": [
+    "Putin",
+    "detto",
+    "guerra",
+    "Ucraina",
+    "ragionamento",
+    "dati",
+    "Alexander",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "00:37",
+   "end": "00:50",
+   "name": "Ruth, basi americane in Italia",
+   "category": "hook",
+   "source_title": "Putin più determinato che mai. La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Intanto Ruth: basi americane in Italia, aerei decollati tutti i giorni.",
+   "topics": [
+    "Ruth, basi americane in Italia",
+    "basi",
+    "americane",
+    "Italia",
+    "Ruth",
+    "decollati",
+    "aerei",
+    "tutti",
+    "giorni",
+    "Orsini"
+   ],
+   "tags": [
+    "basi",
+    "americane",
+    "Italia",
+    "Ruth",
+    "decollati",
+    "aerei",
+    "tutti",
+    "giorni",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "05:00",
+   "end": "05:14",
+   "name": "Caso dei SAMP/T, cosa ha fatto Crosetto",
+   "category": "hook",
+   "source_title": "Putin più determinato che mai. La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Il caso dei SAMP/T: cosa ha fatto Crosetto perché gli Emirati potessero proteggersi.",
+   "topics": [
+    "Caso dei SAMP/T, cosa ha fatto Crosetto",
+    "SAMP-T",
+    "caso",
+    "Crosetto",
+    "Emirati",
+    "Arabi",
+    "proteggersi",
+    "Iran",
+    "Orsini"
+   ],
+   "tags": [
+    "SAMP-T",
+    "caso",
+    "Crosetto",
+    "Emirati",
+    "Arabi",
+    "proteggersi",
+    "Iran",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "11:46",
+   "end": "12:00",
+   "name": "Mortificazione di Giorgia Meloni",
+   "category": "micro",
+   "source_title": "Putin più determinato che mai. La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "La mortificazione che Giorgia Meloni ha subito, con centinaia di bambini iraniani.",
+   "topics": [
+    "Mortificazione di Giorgia Meloni",
+    "mortificazione",
+    "Giorgia",
+    "Meloni",
+    "bambini",
+    "iraniani",
+    "centinaia",
+    "Orsini"
+   ],
+   "tags": [
+    "mortificazione",
+    "Giorgia",
+    "Meloni",
+    "bambini",
+    "iraniani",
+    "centinaia",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  }
+ ]
+}

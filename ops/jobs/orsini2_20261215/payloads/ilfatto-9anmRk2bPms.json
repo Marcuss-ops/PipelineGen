@@ -1,0 +1,365 @@
+{
+ "url": "https://www.youtube.com/watch?v=9anmRk2bPms",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-9anmRk2bPms - Putin's Nuclear Threat. Live with Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "05:14",
+   "end": "05:44",
+   "name": "Trump vuole fermare la guerra, vende armi come Biden",
+   "category": "interview",
+   "source_title": "Putin's Nuclear Threat. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Trump come Biden vende armi ai paesi NATO; intanto rifiuta la proposta di Zelensky e l'Ucraina continua a colpire.",
+   "topics": [
+    "Trump vuole fermare la guerra, vende armi come Biden",
+    "Trump",
+    "fermare",
+    "guerra",
+    "vende",
+    "armi",
+    "paesi",
+    "NATO",
+    "Biden",
+    "Zelensky",
+    "rifiuto",
+    "proposta",
+    "Orsini"
+   ],
+   "tags": [
+    "Trump",
+    "fermare",
+    "guerra",
+    "vende",
+    "armi",
+    "paesi",
+    "NATO",
+    "Biden",
+    "Zelensky",
+    "rifiuto",
+    "proposta",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "11:19",
+   "end": "11:58",
+   "name": "Evoluzione della dottrina nucleare russa",
+   "category": "interview",
+   "source_title": "Putin's Nuclear Threat. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Analisi dell'evoluzione della dottrina nucleare russa e della minaccia NATO con tutte le armi a disposizione.",
+   "topics": [
+    "Evoluzione della dottrina nucleare russa",
+    "dottrina",
+    "nucleare",
+    "russa",
+    "evoluzione",
+    "NATO",
+    "armi",
+    "minaccia",
+    "Putin",
+    "Orsini"
+   ],
+   "tags": [
+    "dottrina",
+    "nucleare",
+    "russa",
+    "evoluzione",
+    "NATO",
+    "armi",
+    "minaccia",
+    "Putin",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "19:10",
+   "end": "19:44",
+   "name": "Battaglia bombardando il territorio, fallimento colossale",
+   "category": "interview",
+   "source_title": "Putin's Nuclear Threat. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La strategia di bombardare il territorio emerge come fallimento colossale: servono diplomazia, non armi all'infinito.",
+   "topics": [
+    "Battaglia bombardando il territorio, fallimento colossale",
+    "battaglia",
+    "bombardando",
+    "territorio",
+    "fallimento",
+    "colossale",
+    "guerra",
+    "Ucraina",
+    "armi",
+    "infinito",
+    "diplomazia"
+   ],
+   "tags": [
+    "battaglia",
+    "bombardando",
+    "territorio",
+    "fallimento",
+    "colossale",
+    "guerra",
+    "Ucraina",
+    "armi",
+    "infinito",
+    "diplomazia"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "23:11",
+   "end": "23:44",
+   "name": "Report ONU: almeno 15.172 civili uccisi",
+   "category": "interview",
+   "source_title": "Putin's Nuclear Threat. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Un report ONU recente conta almeno 15.172 civili uccisi e bambini feriti in guerra.",
+   "topics": [
+    "Report ONU: almeno 15.172 civili uccisi",
+    "ONU",
+    "report",
+    "civili",
+    "uccisi",
+    "feriti",
+    "bambini",
+    "guerra",
+    "Ucraina",
+    "escalation"
+   ],
+   "tags": [
+    "ONU",
+    "report",
+    "civili",
+    "uccisi",
+    "feriti",
+    "bambini",
+    "guerra",
+    "Ucraina",
+    "escalation"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "21:15",
+   "end": "21:27",
+   "name": "Investire di più nella diplomazia",
+   "category": "hook",
+   "source_title": "Putin's Nuclear Threat. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "'Dobbiamo investire di più nella diplomazia', non armi all'infinito.",
+   "topics": [
+    "Investire di più nella diplomazia",
+    "investire",
+    "diplomazia",
+    "armi",
+    "infinito",
+    "maggioranza",
+    "cittadini",
+    "Orsini"
+   ],
+   "tags": [
+    "investire",
+    "diplomazia",
+    "armi",
+    "infinito",
+    "maggioranza",
+    "cittadini",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "12:35",
+   "end": "12:48",
+   "name": "La prima volta che lui fa capire",
+   "category": "hook",
+   "source_title": "Putin's Nuclear Threat. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La prima volta che Putin fa capire il cambio nella dottrina nucleare.",
+   "topics": [
+    "La prima volta che lui fa capire",
+    "prima",
+    "volta",
+    "capire",
+    "Putin",
+    "dottrina",
+    "nucleare",
+    "NATO",
+    "Orsini"
+   ],
+   "tags": [
+    "prima",
+    "volta",
+    "capire",
+    "Putin",
+    "dottrina",
+    "nucleare",
+    "NATO",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "25:45",
+   "end": "25:58",
+   "name": "Proteggere la vita dei bambini",
+   "category": "micro",
+   "source_title": "Putin's Nuclear Threat. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Proteggere la vita dei bambini feriti in guerra.",
+   "topics": [
+    "Proteggere la vita dei bambini",
+    "proteggere",
+    "vita",
+    "bambini",
+    "guerra",
+    "feriti",
+    "Orsini"
+   ],
+   "tags": [
+    "proteggere",
+    "vita",
+    "bambini",
+    "guerra",
+    "feriti",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:18",
+   "name": "Ben ritrovati a Sicurezza con Orsini",
+   "category": "micro",
+   "source_title": "Putin's Nuclear Threat. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Apertura live Sicurezza con Alessandro Orsini sul Fatto Quotidiano.",
+   "topics": [
+    "Ben ritrovati a Sicurezza con Orsini",
+    "ben",
+    "ritrovati",
+    "Sicurezza",
+    "Alessandro",
+    "Orsini",
+    "Fatto",
+    "Quotidiano",
+    "live"
+   ],
+   "tags": [
+    "ben",
+    "ritrovati",
+    "Sicurezza",
+    "Alessandro",
+    "Orsini",
+    "Fatto",
+    "Quotidiano",
+    "live"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  }
+ ]
+}

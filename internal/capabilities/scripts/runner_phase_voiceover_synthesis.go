@@ -19,6 +19,43 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 )
 
+// attachSceneVoiceoverIntent seals synthesized narration into the scene's
+// canonical audio intents while retaining any source clip intent. Clip-bound
+// narration scenes need both facts: voiceover_only filters ordinary clip
+// audio later, while ducked-clip mixes keep it underneath the narrator.
+func attachSceneVoiceoverIntent(scene *contract.Scene, audioRef contract.AudioReference) bool {
+	if scene == nil || strings.TrimSpace(audioRef.ID) == "" || scene.ExecutionMode.IsFixedMedia() {
+		return false
+	}
+	intents := append([]capabilityaudio.AudioIntent(nil), scene.AudioIntents...)
+	if len(intents) == 0 && scene.Audio.Mode != "" {
+		intents = append(intents, scene.Audio)
+	}
+	for i := range intents {
+		if intents[i].Mode != capabilityaudio.AudioVoiceover {
+			continue
+		}
+		intents[i].VoiceoverAssetID = audioRef.ID
+		scene.AudioIntents = intents
+		if scene.Audio.Mode == capabilityaudio.AudioVoiceover {
+			scene.Audio = intents[i]
+		}
+		return true
+	}
+	kept := intents[:0]
+	for _, intent := range intents {
+		if intent.Mode != capabilityaudio.AudioSilence {
+			kept = append(kept, intent)
+		}
+	}
+	voiceover := capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover, VoiceoverAssetID: audioRef.ID}
+	scene.AudioIntents = append(kept, voiceover)
+	if scene.Audio.Mode == "" || scene.Audio.Mode == capabilityaudio.AudioSilence {
+		scene.Audio = voiceover
+	}
+	return true
+}
+
 // markSceneTTSWindow records the per-scene speech-synthesis window on the
 // durable scene. Several language workers can synthesize the same scene in
 // parallel, so the scene owns the union of their windows (earliest start,
@@ -131,10 +168,8 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 		// final. Multi-language workers share the scene: the union of their
 		// windows keeps the value deterministic regardless of completion order.
 		markSceneTTSWindow(item.scene, startedAt, time.Now().UTC())
-		if item.lang == req.SourceLanguage && item.scene.Clip == nil && !item.scene.ExecutionMode.IsFixedMedia() {
-			item.scene.Audio = capabilityaudio.AudioIntent{Mode: capabilityaudio.AudioVoiceover, VoiceoverAssetID: audioRef.ID}
-			item.scene.AudioIntents = []capabilityaudio.AudioIntent{item.scene.Audio}
-			// §7.3 trace: this clip-less scene's audio intents are final here.
+		if item.lang == req.SourceLanguage && attachSceneVoiceoverIntent(item.scene, audioRef) {
+			// §7.3 trace: this scene's voiceover audio intent is final here.
 			audioSealedAt = time.Now().UTC()
 		}
 		// A multi-language fan-out writes several references into this shared

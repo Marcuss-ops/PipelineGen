@@ -1,0 +1,91 @@
+{
+ "group": "ilfatto",
+ "video_url": "https://www.youtube.com/watch?v=LetO-hHwkZI",
+ "title": "Houthi: l'Italia è in guerra contro l'Iran? La diretta con Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "celebrity": "Alessandro Orsini",
+ "speakers": [
+  "Alessandro Orsini"
+ ],
+ "mentioned_people": [
+  "Alessandro Orsini",
+  "Vladimir Putin",
+  "Volodymyr Zelensky",
+  "Donald Trump",
+  "Giorgia Meloni",
+  "Guido Crosetto",
+  "Ursula von der Leyen"
+ ],
+ "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+ "subfolder_name": "20261215-clips-LetO-hHwkZI - Houthi: l'Italia è in guerra contro l'Iran? La diretta con Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "20:28",
+   "end": "21:02",
+   "topic": "Crosetto usa la Difesa contro Il Fatto e Orsini",
+   "vector_description": "Crosetto ministero Difesa social Travaglio Il Fatto Quotidiano Orsini attaccare",
+   "summary": "Orsini denuncia: la Difesa usata come pagina personale per attaccare Marco Travaglio, Il Fatto Quotidiano o Orsini."
+  },
+  {
+   "clip_id": 2,
+   "start": "22:45",
+   "end": "23:20",
+   "topic": "Soldati italiani bersagliati dai missili dell'Iran",
+   "vector_description": "soldati italiani missili Iran bersagliati rischio Arabia Saudita SAMP-T",
+   "summary": "I soldati italiani rischiano di essere bersagliati dai missili dell'Iran; mandiamo i SAMP-T in Arabia Saudita."
+  },
+  {
+   "clip_id": 3,
+   "start": "26:03",
+   "end": "26:37",
+   "topic": "Crosetto ha mandato i nostri soldati in Iran",
+   "vector_description": "Crosetto soldati Iran missili massacrare popolo iraniano Orsini",
+   "summary": "'Crosetto ha mandato i nostri soldati' in un contesto in cui l'Iran non può più massacrare il popolo iraniano."
+  },
+  {
+   "clip_id": 4,
+   "start": "14:13",
+   "end": "14:47",
+   "topic": "Ignazio La Russa, sanzioni alla Russia ma non a Israele?",
+   "vector_description": "Ignazio La Russa sanzioni Russia non Israele Fratelli d'Italia Meloni",
+   "summary": "La domanda: sanzioni durissime alla Russia ma non a Israele? Il caso La Russa discusso da Orsini."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "06:56",
+   "end": "07:10",
+   "topic": "Come corrompe la lobby israeliana",
+   "vector_description": "lobby israeliana corrompe slogan sedicenni giovani minaccia Orsini",
+   "summary": "'La lobby israeliana, come corrompe': slogan finalizzati a confondere e proteggere i sedicenni."
+  },
+  {
+   "hook_id": 2,
+   "start": "25:15",
+   "end": "25:29",
+   "topic": "L'Iran lancia contro l'Arabia Saudita",
+   "vector_description": "Iran lancia Arabia Saudita missili soldati italiani rischio Orsini",
+   "summary": "L'Iran lancia contro l'Arabia Saudita: soldati italiani a rischio."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "24:06",
+   "end": "24:19",
+   "topic": "Condannati a vivere nella menzogna",
+   "vector_description": "menzogna potere politico condannati vivere Orsini",
+   "summary": "'Condannati a vivere nella menzogna' pubblica da parte del potere politico."
+  },
+  {
+   "micro_id": 2,
+   "start": "18:33",
+   "end": "18:46",
+   "topic": "Discorsi oltraggio ai giovani di Fratelli d'Italia",
+   "vector_description": "oltraggio discorsi giovani Fratelli d'Italia applaudito Orsini",
+   "summary": "Certi discorsi sono un oltraggio, applauditi dai giovani di Fratelli d'Italia."
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "url": "https://www.youtube.com/watch?v=Fg_ReBQFvek",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VubTiyWAivAwft_oZvhisnLvLgBvLu0c",
+  "subfolder_name": "20261215-clips-Fg_ReBQFvek - No Atom Exists Alone. Not You | Carlo Rovelli, Theoretical Physicist",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "09:23",
+   "end": "09:57",
+   "name": "Oggetti indipendenti, le cose dovrebbero essere chiare",
+   "category": "interview",
+   "source_title": "No Atom Exists Alone. Not You | Carlo Rovelli, Theoretical Physicist",
+   "source_channel": "",
+   "summary": "Gli oggetti indipendenti rispetto alla meccanica quantistica: le cose dovrebbero essere chiare.",
+   "topics": [
+    "Oggetti indipendenti, le cose dovrebbero essere chiare",
+    "oggetti",
+    "indipendenti",
+    "cose",
+    "chiare",
+    "meccanica",
+    "quantistica",
+    "Rovelli",
+    "particella",
+    "melatonina"
+   ],
+   "tags": [
+    "oggetti",
+    "indipendenti",
+    "cose",
+    "chiare",
+    "meccanica",
+    "quantistica",
+    "Rovelli",
+    "particella",
+    "melatonina"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "11:05",
+   "end": "11:40",
+   "name": "Guardare una particella, dov'è l'elettrone?",
+   "category": "interview",
+   "source_title": "No Atom Exists Alone. Not You | Carlo Rovelli, Theoretical Physicist",
+   "source_channel": "",
+   "summary": "Guardare una particella: 'Dov'è l'elettrone?' Quello che vedrai...",
+   "topics": [
+    "Guardare una particella, dov'è l'elettrone?",
+    "guardare",
+    "particella",
+    "elettrone",
+    "dov'è",
+    "vedrai",
+    "sbagliato",
+    "cereali",
+    "mele",
+    "Rovelli"
+   ],
+   "tags": [
+    "guardare",
+    "particella",
+    "elettrone",
+    "dov'è",
+    "vedrai",
+    "sbagliato",
+    "cereali",
+    "mele",
+    "Rovelli"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "13:25",
+   "end": "13:58",
+   "name": "Il Big Bang era piccolo, tale visione",
+   "category": "interview",
+   "source_title": "No Atom Exists Alone. Not You | Carlo Rovelli, Theoretical Physicist",
+   "source_channel": "",
+   "summary": "Il Big Bang era piccolo: il tempo è molto breve.",
+   "topics": [
+    "Il Big Bang era piccolo, tale visione",
+    "Big",
+    "Bang",
+    "piccolo",
+    "tale",
+    "visione",
+    "studio",
+    "Rovelli",
+    "tempo",
+    "breve"
+   ],
+   "tags": [
+    "Big",
+    "Bang",
+    "piccolo",
+    "tale",
+    "visione",
+    "studio",
+    "Rovelli",
+    "tempo",
+    "breve"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "00:03",
+   "end": "00:16",
+   "name": "Penso che noi abbiamo torto",
+   "category": "hook",
+   "source_title": "No Atom Exists Alone. Not You | Carlo Rovelli, Theoretical Physicist",
+   "source_channel": "",
+   "summary": "Penso che noi abbiamo torto quando...",
+   "topics": [
+    "Penso che noi abbiamo torto",
+    "noi",
+    "abbiamo",
+    "torto",
+    "penso",
+    "Rovelli",
+    "inizio"
+   ],
+   "tags": [
+    "noi",
+    "abbiamo",
+    "torto",
+    "penso",
+    "Rovelli",
+    "inizio"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "08:03",
+   "end": "08:16",
+   "name": "Riguardo alla meccanica quantistica",
+   "category": "hook",
+   "source_title": "No Atom Exists Alone. Not You | Carlo Rovelli, Theoretical Physicist",
+   "source_channel": "",
+   "summary": "Riguardo alla meccanica quantistica, io e molti altri...",
+   "topics": [
+    "Riguardo alla meccanica quantistica",
+    "meccanica",
+    "quantistica",
+    "riguardo",
+    "Rovelli",
+    "oggetti",
+    "indipendenti"
+   ],
+   "tags": [
+    "meccanica",
+    "quantistica",
+    "riguardo",
+    "Rovelli",
+    "oggetti",
+    "indipendenti"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "10:47",
+   "end": "11:01",
+   "name": "Elettrone, dov'è?",
+   "category": "micro",
+   "source_title": "No Atom Exists Alone. Not You | Carlo Rovelli, Theoretical Physicist",
+   "source_channel": "",
+   "summary": "'Dov'è?' riferito all'elettrone guardato come particella.",
+   "topics": [
+    "Elettrone, dov'è?",
+    "elettrone",
+    "dov'è",
+    "particella",
+    "guardare",
+    "Rovelli"
+   ],
+   "tags": [
+    "elettrone",
+    "dov'è",
+    "particella",
+    "guardare",
+    "Rovelli"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  }
+ ]
+}

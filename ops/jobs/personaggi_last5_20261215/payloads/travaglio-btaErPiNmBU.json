@@ -1,0 +1,261 @@
+{
+ "url": "https://www.youtube.com/watch?v=btaErPiNmBU",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Onq_wGYtQ16ElNHZNOiR3rAEUjMSSW_8",
+  "subfolder_name": "20261215-clips-btaErPiNmBU - NEMICO PUBBLICO N.1! 🎯 MARCO TRAVAGLIO passa dal BSMT!",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "46:03",
+   "end": "46:38",
+   "name": "Biden trascinava alla terza guerra mondiale, Trump pacificatore",
+   "category": "interview",
+   "source_title": "NEMICO PUBBLICO N.1! 🎯 MARCO TRAVAGLIO passa dal BSMT!",
+   "source_channel": "",
+   "summary": "Biden ci stava trascinando alla terza guerra mondiale, Trump s'è fissato di fare il pacificatore.",
+   "topics": [
+    "Biden trascinava alla terza guerra mondiale, Trump pacificatore",
+    "Biden",
+    "trascinava",
+    "terza",
+    "guerra",
+    "mondiale",
+    "Trump",
+    "pacificatore",
+    "tappeto",
+    "rosso",
+    "elogi",
+    "Travaglio"
+   ],
+   "tags": [
+    "Biden",
+    "trascinava",
+    "terza",
+    "guerra",
+    "mondiale",
+    "Trump",
+    "pacificatore",
+    "tappeto",
+    "rosso",
+    "elogi",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "52:22",
+   "end": "52:38",
+   "name": "Kit di sopravvivenza per 72 ore della commissaria belga",
+   "category": "interview",
+   "source_title": "NEMICO PUBBLICO N.1! 🎯 MARCO TRAVAGLIO passa dal BSMT!",
+   "source_channel": "",
+   "summary": "Il kit di sopravvivenza per 72 ore della commissaria belga, raccontato da Travaglio.",
+   "topics": [
+    "Kit di sopravvivenza per 72 ore della commissaria belga",
+    "kit",
+    "sopravvivenza",
+    "ore",
+    "commissaria",
+    "belga",
+    "squilibrata",
+    "Travaglio"
+   ],
+   "tags": [
+    "kit",
+    "sopravvivenza",
+    "ore",
+    "commissaria",
+    "belga",
+    "squilibrata",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "30:52",
+   "end": "31:23",
+   "name": "Sivispacem parabellum, corsa agli armamenti",
+   "category": "interview",
+   "source_title": "NEMICO PUBBLICO N.1! 🎯 MARCO TRAVAGLIO passa dal BSMT!",
+   "source_channel": "",
+   "summary": "È sempre la corsa agli armamenti; nessuno ci crede veramente a 'si vis pacem parabellum'.",
+   "topics": [
+    "Sivispacem parabellum, corsa agli armamenti",
+    "corsa",
+    "armamenti",
+    "nessuno",
+    "crede",
+    "vis",
+    "pacem",
+    "parabellum",
+    "Travaglio"
+   ],
+   "tags": [
+    "corsa",
+    "armamenti",
+    "nessuno",
+    "crede",
+    "vis",
+    "pacem",
+    "parabellum",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "85:57",
+   "end": "86:11",
+   "name": "Quella dei Girotondi, l'unica opposizione di fatto",
+   "category": "hook",
+   "source_title": "NEMICO PUBBLICO N.1! 🎯 MARCO TRAVAGLIO passa dal BSMT!",
+   "source_channel": "",
+   "summary": "Quella dei Girotondi era l'unica opposizione di fatto, in attesa del centrosinistra.",
+   "topics": [
+    "Quella dei Girotondi, l'unica opposizione di fatto",
+    "girotondi",
+    "unica",
+    "opposizione",
+    "fatto",
+    "centrosinistra",
+    "clima",
+    "Travaglio"
+   ],
+   "tags": [
+    "girotondi",
+    "unica",
+    "opposizione",
+    "fatto",
+    "centrosinistra",
+    "clima",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "30:39",
+   "end": "30:52",
+   "name": "Trump e la negoziazione sulle due crisi atomiche",
+   "category": "hook",
+   "source_title": "NEMICO PUBBLICO N.1! 🎯 MARCO TRAVAGLIO passa dal BSMT!",
+   "source_channel": "",
+   "summary": "Un presidente che cerca di negoziare sulle due crisi che potrebbero scatenare una guerra atomica.",
+   "topics": [
+    "Trump e la negoziazione sulle due crisi atomiche",
+    "Trump",
+    "negoziare",
+    "due",
+    "crisi",
+    "guerra",
+    "atomica",
+    "presidente",
+    "Travaglio"
+   ],
+   "tags": [
+    "Trump",
+    "negoziare",
+    "due",
+    "crisi",
+    "guerra",
+    "atomica",
+    "presidente",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "12:54",
+   "end": "13:06",
+   "name": "Primo caso al mondo a ottenere soldi senza pubblicità",
+   "category": "micro",
+   "source_title": "NEMICO PUBBLICO N.1! 🎯 MARCO TRAVAGLIO passa dal BSMT!",
+   "source_channel": "",
+   "summary": "Forse il primo caso al mondo: si finanziava senza pubblicità.",
+   "topics": [
+    "Primo caso al mondo a ottenere soldi senza pubblicità",
+    "primo",
+    "caso",
+    "mondo",
+    "pubblicità",
+    "pagina",
+    "comprare",
+    "Travaglio",
+    "Fatto"
+   ],
+   "tags": [
+    "primo",
+    "caso",
+    "mondo",
+    "pubblicità",
+    "pagina",
+    "comprare",
+    "Travaglio",
+    "Fatto"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  }
+ ]
+}

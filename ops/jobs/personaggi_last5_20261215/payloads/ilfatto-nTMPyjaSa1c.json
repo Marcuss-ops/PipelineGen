@@ -1,0 +1,257 @@
+{
+ "url": "https://www.youtube.com/watch?v=nTMPyjaSa1c",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-nTMPyjaSa1c - Ucraina nuova superpotenza militare? La diretta con Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:10",
+   "end": "01:44",
+   "name": "Ucraina un miliardo di euro, Unione Europea corrotta",
+   "category": "interview",
+   "source_title": "Ucraina nuova superpotenza militare? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Ucraina e un solo miliardo di euro: le questioni sono due, secondo Orsini.",
+   "topics": [
+    "Ucraina un miliardo di euro, Unione Europea corrotta",
+    "Ucraina",
+    "miliardo",
+    "euro",
+    "Unione",
+    "Europea",
+    "corrotta",
+    "questioni",
+    "due",
+    "Orsini"
+   ],
+   "tags": [
+    "Ucraina",
+    "miliardo",
+    "euro",
+    "Unione",
+    "Europea",
+    "corrotta",
+    "questioni",
+    "due",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "15:29",
+   "end": "16:02",
+   "name": "Operative, dalle decisioni politiche",
+   "category": "interview",
+   "source_title": "Ucraina nuova superpotenza militare? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Dalle decisioni politiche alle operazioni: la strategia dell'Unione Europea nei confronti dell'Ucraina.",
+   "topics": [
+    "Operative, dalle decisioni politiche",
+    "operative",
+    "decisioni",
+    "politiche",
+    "Unione",
+    "Europea",
+    "confronti",
+    "strategia",
+    "Orsini"
+   ],
+   "tags": [
+    "operative",
+    "decisioni",
+    "politiche",
+    "Unione",
+    "Europea",
+    "confronti",
+    "strategia",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "16:02",
+   "end": "16:35",
+   "name": "L'Ucraina acquisterà aerei, titolo di un articolo",
+   "category": "interview",
+   "source_title": "Ucraina nuova superpotenza militare? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Si intitola 'L'Ucraina acquisterà aerei': l'approvazione per la produzione.",
+   "topics": [
+    "L'Ucraina acquisterà aerei, titolo di un articolo",
+    "Ucraina",
+    "acquisterà",
+    "aerei",
+    "articolo",
+    "titolo",
+    "approvazione",
+    "produzione",
+    "Orsini"
+   ],
+   "tags": [
+    "Ucraina",
+    "acquisterà",
+    "aerei",
+    "articolo",
+    "titolo",
+    "approvazione",
+    "produzione",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "08:41",
+   "end": "08:54",
+   "name": "È un attacco contro Giorgia Meloni",
+   "category": "hook",
+   "source_title": "Ucraina nuova superpotenza militare? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "È un attacco contro Giorgia Meloni, tutto quello che noi diciamo in Italia.",
+   "topics": [
+    "È un attacco contro Giorgia Meloni",
+    "attacco",
+    "contro",
+    "Giorgia",
+    "Meloni",
+    "noi",
+    "diciamo",
+    "Italia",
+    "Orsini"
+   ],
+   "tags": [
+    "attacco",
+    "contro",
+    "Giorgia",
+    "Meloni",
+    "noi",
+    "diciamo",
+    "Italia",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "18:09",
+   "end": "18:22",
+   "name": "Ucraina potrebbe iniziare in Francia già lunedì",
+   "category": "hook",
+   "source_title": "Ucraina nuova superpotenza militare? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "L'Ucraina potrebbe iniziare in Francia già lunedì, con diversi alleati.",
+   "topics": [
+    "Ucraina potrebbe iniziare in Francia già lunedì",
+    "Ucraina",
+    "iniziare",
+    "Francia",
+    "lunedì",
+    "alleati",
+    "punto",
+    "Orsini"
+   ],
+   "tags": [
+    "Ucraina",
+    "iniziare",
+    "Francia",
+    "lunedì",
+    "alleati",
+    "punto",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "06:06",
+   "end": "06:18",
+   "name": "Stato satellite",
+   "category": "micro",
+   "source_title": "Ucraina nuova superpotenza militare? La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Si parla dello stato satellite dell'Italia.",
+   "topics": [
+    "Stato satellite",
+    "satellite",
+    "fondamentalmente",
+    "Orsini",
+    "Italia"
+   ],
+   "tags": [
+    "satellite",
+    "fondamentalmente",
+    "Orsini",
+    "Italia"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  }
+ ]
+}

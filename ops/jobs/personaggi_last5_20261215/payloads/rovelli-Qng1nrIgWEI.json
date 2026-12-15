@@ -1,0 +1,257 @@
+{
+ "url": "https://www.youtube.com/watch?v=Qng1nrIgWEI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VubTiyWAivAwft_oZvhisnLvLgBvLu0c",
+  "subfolder_name": "20261215-clips-Qng1nrIgWEI - La realtà non esiste? L’interpretazione relazionale di Rovelli",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:38",
+   "name": "Buonasera insegnanti, parliamo a tutti",
+   "category": "interview",
+   "source_title": "La realtà non esiste? L’interpretazione relazionale di Rovelli",
+   "source_channel": "",
+   "summary": "Apertura: buonasera insegnanti, diamo il benvenuto a tutti.",
+   "topics": [
+    "Buonasera insegnanti, parliamo a tutti",
+    "buonasera",
+    "insegnanti",
+    "parliamo",
+    "tutti",
+    "Rovelli",
+    "interpretazione",
+    "relazionale",
+    "realtà"
+   ],
+   "tags": [
+    "buonasera",
+    "insegnanti",
+    "parliamo",
+    "tutti",
+    "Rovelli",
+    "interpretazione",
+    "relazionale",
+    "realtà"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "28:40",
+   "end": "29:13",
+   "name": "Proposte del 2020 sui collegamenti fra sistemi",
+   "category": "interview",
+   "source_title": "La realtà non esiste? L’interpretazione relazionale di Rovelli",
+   "source_channel": "",
+   "summary": "Nel 2020 sono state formulate proposte più esplicite sui collegamenti fra gli oggetti.",
+   "topics": [
+    "Proposte del 2020 sui collegamenti fra sistemi",
+    "proposte",
+    "2020",
+    "collegamenti",
+    "laboratori",
+    "legame",
+    "fisico",
+    "Rovelli",
+    "sistemi"
+   ],
+   "tags": [
+    "proposte",
+    "2020",
+    "collegamenti",
+    "laboratori",
+    "legame",
+    "fisico",
+    "Rovelli",
+    "sistemi"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "44:33",
+   "end": "45:08",
+   "name": "Alcuni esiti possono avere probabilità nulla nel modello ideale",
+   "category": "interview",
+   "source_title": "La realtà non esiste? L’interpretazione relazionale di Rovelli",
+   "source_channel": "",
+   "summary": "Alcuni esiti possono avere probabilità nulla nel modello ideale considerato.",
+   "topics": [
+    "Alcuni esiti possono avere probabilità nulla nel modello ideale",
+    "probabilità",
+    "nulla",
+    "modello",
+    "ideale",
+    "esiti",
+    "Rovelli",
+    "esperimento",
+    "scegliere",
+    "preferenza",
+    "pubblico"
+   ],
+   "tags": [
+    "probabilità",
+    "nulla",
+    "modello",
+    "ideale",
+    "esiti",
+    "Rovelli",
+    "esperimento",
+    "scegliere",
+    "preferenza",
+    "pubblico"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "52:13",
+   "end": "52:28",
+   "name": "Qual è la risposta alla vita, all'universo, tutto quanto?",
+   "category": "hook",
+   "source_title": "La realtà non esiste? L’interpretazione relazionale di Rovelli",
+   "source_channel": "",
+   "summary": "Qual è la risposta alla vita, all'universo, tutto quanto?",
+   "topics": [
+    "Qual è la risposta alla vita, all'universo, tutto quanto?",
+    "risposta",
+    "vita",
+    "universo",
+    "tutto",
+    "quanto",
+    "Rovelli",
+    "paradosso"
+   ],
+   "tags": [
+    "risposta",
+    "vita",
+    "universo",
+    "tutto",
+    "quanto",
+    "Rovelli",
+    "paradosso"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "47:20",
+   "end": "47:34",
+   "name": "Il momento in cui le cose sembravano particolarmente semplici",
+   "category": "hook",
+   "source_title": "La realtà non esiste? L’interpretazione relazionale di Rovelli",
+   "source_channel": "",
+   "summary": "Il momento in cui le cose sembravano particolarmente semplici non...",
+   "topics": [
+    "Il momento in cui le cose sembravano particolarmente semplici",
+    "momento",
+    "cose",
+    "sembravano",
+    "semplici",
+    "particolarmente",
+    "Rovelli",
+    "giacca",
+    "Firenze"
+   ],
+   "tags": [
+    "momento",
+    "cose",
+    "sembravano",
+    "semplici",
+    "particolarmente",
+    "Rovelli",
+    "giacca",
+    "Firenze"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "54:54",
+   "end": "55:05",
+   "name": "Nel 2015 il gruppo di Shalm ha pubblicato un esperimento",
+   "category": "micro",
+   "source_title": "La realtà non esiste? L’interpretazione relazionale di Rovelli",
+   "source_channel": "",
+   "summary": "Nel 2015 il gruppo di Shalm e colleghi ha pubblicato un esperimento.",
+   "topics": [
+    "Nel 2015 il gruppo di Shalm ha pubblicato un esperimento",
+    "Shalm",
+    "2015",
+    "gruppo",
+    "esperimento",
+    "collegamenti",
+    "Rovelli"
+   ],
+   "tags": [
+    "Shalm",
+    "2015",
+    "gruppo",
+    "esperimento",
+    "collegamenti",
+    "Rovelli"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=oq_etVGj0tw",
+ "title": "Zelensky stares into the abyss. Live with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "09:35",
+   "end": "10:09",
+   "topic": "Trump uomo che gestisce sconfitta strategica non traditore",
+   "vector_description": "Trump non traditore uomo gestisce sconfitta strategica Ucraina fraintendimenti chiarire",
+   "summary": "Primo fraintendimento: Trump gestisce la sconfitta, non tradisce."
+  },
+  {
+   "clip_id": 2,
+   "start": "10:51",
+   "end": "11:27",
+   "topic": "Zelensky disperato chiede congelare i combattimenti",
+   "vector_description": "Zelensky disperato congelare combattimenti perché giornalista chiede soluzione",
+   "summary": "Zelensky, disperato, chiede il congelamento dei combattimenti."
+  },
+  {
+   "clip_id": 3,
+   "start": "20:49",
+   "end": "21:24",
+   "topic": "Trump smette Patriot Ucraina giro per guadagnarci",
+   "vector_description": "Trump Patriot smesso inviare Ucraina giro guadagnare missili munizioni difficoltà Zelensky",
+   "summary": "Trump avrebbe fermato i Patriot per un giro di guadagno."
+  },
+  {
+   "clip_id": 4,
+   "start": "18:19",
+   "end": "18:53",
+   "topic": "Trattato pesantissimo Putin incontra solo a trattato pronto",
+   "vector_description": "trattato pesantissimo Zelensky dovrà ingoiare Putin incontra solo trattato pace pronto",
+   "summary": "Putin incontrerà Zelensky solo a trattato pronto."
+  },
+  {
+   "clip_id": 5,
+   "start": "25:01",
+   "end": "25:34",
+   "topic": "Propaganda NATO strategia studiata a tavolino Russia",
+   "vector_description": "propaganda NATO Italia strategia studiata tavolino Russia ritratto violazioni accordo",
+   "summary": "Contro la propaganda NATO in Italia sulla strategia russa."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "09:35",
+   "end": "09:50",
+   "topic": "Trump non traditore gestisce la sconfitta strategica",
+   "vector_description": "Trump non traditore sconfitta strategica gestisce Ucraina",
+   "summary": "Hook sul vero ruolo di Trump."
+  },
+  {
+   "hook_id": 2,
+   "start": "10:51",
+   "end": "11:06",
+   "topic": "Zelensky disperato congelare i combattimenti",
+   "vector_description": "Zelensky disperato congelare combattimenti chiede perché",
+   "summary": "Hook su Zelensky disperato."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "17:05",
+   "end": "17:17",
+   "topic": "Nodi numerosi nessuna fine conflitto in poche settimane",
+   "vector_description": "nodi sciogliere numerosi fine conflitto settimane poche documento testuale",
+   "summary": "Micro: la fine della guerra non è vicina."
+  },
+  {
+   "micro_id": 2,
+   "start": "21:16",
+   "end": "21:28",
+   "topic": "Difficolta Zelensky missili Patriot munizioni grandi",
+   "vector_description": "Zelensky difficoltà Trump missili Patriot munizioni grande giro",
+   "summary": "Micro: le difficoltà ucraine sui Patriot."
+  }
+ ]
+}

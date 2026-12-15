@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=-Kc53aJl3ds",
+ "title": "Garlasco: Gli Audio inediti tra Fabrizio Corona e Paola Cappa, la manipolazione della stampa",
+ "channel": "Bugalalla Crime",
+ "subject": "Fabrizio Corona",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "05:49",
+   "end": "06:24",
+   "topic": "Computer Chiara stessa conversazioni video dati da Stasi",
+   "vector_description": "computer Chiara Poggi conversazioni video Alberto Stasi avvocato Tizzoni Rita Preda consulente Paolo Reale Marco Poggi",
+   "summary": "Gli audio collegano il computer di Chiara alle conversazioni e ai video ricevuti da Stasi."
+  },
+  {
+   "clip_id": 2,
+   "start": "60:24",
+   "end": "61:01",
+   "topic": "Paola: andare dalla cugina non fa assassina",
+   "vector_description": "Paola Cappa cugine amiche andare a trovare cugina assassina Chiara iniezione foto stampa",
+   "summary": "Paola respinge l'accusa: frequentare la vittima non rende assassini."
+  },
+  {
+   "clip_id": 3,
+   "start": "131:15",
+   "end": "131:51",
+   "topic": "Paola K chiede esclusive al padre Ermanno",
+   "vector_description": "Paola K Ermanno K esclusive giornale fotografie Chiara Poggi comunicazioni zii conseguenze registrazioni Paolo",
+   "summary": "Paola chiede al padre le esclusive e minaccia conseguenze se non le ottiene."
+  },
+  {
+   "clip_id": 4,
+   "start": "59:34",
+   "end": "60:11",
+   "topic": "Famiglia K pronta a dire tutto in procura pulitissimi",
+   "vector_description": "famiglia K procura dire tutto niente da nascondere pulitissimi telecamere Corona contatto",
+   "summary": "Ai microfoni i Cappa si dichiarano pronti a parlare in procura e senza nulla da nascondere."
+  },
+  {
+   "clip_id": 5,
+   "start": "123:20",
+   "end": "123:55",
+   "topic": "GIP trova inverosimili spiegazioni telefono 118 solo indizi",
+   "vector_description": "GIP spiegazioni inverosimili telefonata 118 scavalcamento volto indizi prove colpevole vero Garlasco",
+   "summary": "Il commento distingue indizi e prove e critica le spiegazioni sulla telefonata al 118."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "60:24",
+   "end": "60:38",
+   "topic": "Perché vado da mia cugina divento assassina?",
+   "vector_description": "cugina amica assassina Paola Cappa Chiara Poggi visita non colpevole",
+   "summary": "La frase più netta di Paola contro l'accusa di omicidio."
+  },
+  {
+   "hook_id": 2,
+   "start": "131:20",
+   "end": "131:34",
+   "topic": "Paola vuole esclusive, conseguenze se no",
+   "vector_description": "Paola K esclusive padre Ermanno fotografie Chiara conseguenze giornale",
+   "summary": "L'hook sulla richiesta di esclusive di Paola al padre."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "55:26",
+   "end": "55:37",
+   "topic": "Se è stato lui lo dica se no venga fuori",
+   "vector_description": "se fosse stato lui lo crollato ragazzo mai crollato dichiarazioni finire questa storia",
+   "summary": "Micro: Paola chiede che la storia finisca, vero colpevole o innocente."
+  },
+  {
+   "micro_id": 2,
+   "start": "65:50",
+   "end": "66:02",
+   "topic": "Paola-Erica tragedia genitori in Africa",
+   "vector_description": "Paola Erica tragedia genitori Africa amiche inculate Stefania foto gemelle Chiara",
+   "summary": "Micro: inizio telefonata di Paola a Erica il 26 agosto 2007."
+  }
+ ]
+}

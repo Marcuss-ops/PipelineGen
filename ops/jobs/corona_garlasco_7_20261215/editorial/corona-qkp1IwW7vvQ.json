@@ -1,0 +1,125 @@
+{
+ "group": "corona",
+ "video_url": "https://www.youtube.com/watch?v=qkp1IwW7vvQ",
+ "title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+ "channel": "FABRIZIO CORONA",
+ "celebrity": "Fabrizio Corona",
+ "speakers": [
+  "Fabrizio Corona"
+ ],
+ "mentioned_people": [
+  "Alberto Stasi",
+  "Chiara Poggi",
+  "Andrea Sempio",
+  "Garofano",
+  "Venditti",
+  "Sapone",
+  "Carabinieri",
+  "Lovati",
+  "genitori di Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261215-clips-qkp1IwW7vvQ - FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "06:15",
+   "end": "06:50",
+   "topic": "Stasi innocente vergogna Italia errori sentenza fondamentali",
+   "vector_description": "Stasi innocente sentenza stessi errori fondamentali detenzione galera vergogna Italia sistema giustizia",
+   "summary": "Corona apre: Stasi non merita il carcere per gli errori scritti nella sentenza."
+  },
+  {
+   "clip_id": 2,
+   "start": "08:20",
+   "end": "08:55",
+   "topic": "Sentenza si smentisce da sola ricostruzione 9:35 computer tesi",
+   "vector_description": "sentenza smentisce se stessa ricostruzione ore 9:35 rientro computer tesi Alberto Stasi innocente",
+   "summary": "Corona legge la sua ricostruzione: la sentenza contraddice se stessa."
+  },
+  {
+   "clip_id": 3,
+   "start": "13:45",
+   "end": "14:20",
+   "topic": "Anni galera ingiusta prove non tengono Stasi entrato ore dopo",
+   "vector_description": "anni galera ingiusti mancanza professionalità giustizia prove atti giuridici Stasi entrato casa Poggi ore dopo",
+   "summary": "Corona sostiene che Stasi sarebbe entrato in casa ore dopo il delitto."
+  },
+  {
+   "clip_id": 4,
+   "start": "18:20",
+   "end": "18:55",
+   "topic": "Scontrino Sempio prova che aveva bisogno di alibi",
+   "vector_description": "scontrino Sempio prova bisogno alibi non alibi condanna parcheggio Vigevano 10:18 Sarzanini",
+   "summary": "Lo scontrino non e un alibi: e la prova che un alibi serviva."
+  },
+  {
+   "clip_id": 5,
+   "start": "22:30",
+   "end": "23:05",
+   "topic": "Interrogatorio Sempio non registrato colpevole piu strano",
+   "vector_description": "interrogatorio Sempio non registrato vicenda strana colpevole elementi processuali fascicolo alibi vecchio",
+   "summary": "Corona sottolinea il nodo: l'interrogatorio di Sempio non e stato registrato."
+  },
+  {
+   "clip_id": 6,
+   "start": "54:10",
+   "end": "54:45",
+   "topic": "Relazione DNA 27 gennaio mai depositata pagata",
+   "vector_description": "DNA prelievo relazione 27 gennaio mai depositata consegnata atti incontro pagata quanto Garofano",
+   "summary": "La relazione del 27 gennaio sul DNA non risulta mai depositata."
+  },
+  {
+   "clip_id": 7,
+   "start": "1:12:55",
+   "end": "1:13:30",
+   "topic": "Colpevoli Garofano Venditti Sapone Carabinieri genitori Sempio Lovati",
+   "vector_description": "colpevoli Garofano Venditti Sapone Carabinieri genitori Sempio tramite Lovati corruzione ultima inchiesta Stasi innocente sentenze",
+   "summary": "Chiusura: Corona nomina i colpevoli dell'ultima inchiesta."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "08:20",
+   "end": "08:35",
+   "topic": "Stasi è innocente perché la sentenza si smentisce",
+   "vector_description": "Stasi innocente sentenza smentisce se stessa perché ricostruzione orario computer",
+   "summary": "Il titolo della ricostruzione di Corona in una frase."
+  },
+  {
+   "hook_id": 2,
+   "start": "18:15",
+   "end": "18:40",
+   "topic": "Non è un alibi è la prova che serviva un alibi",
+   "vector_description": "scontrino Sempio non è alibi prova serviva alibi condanna",
+   "summary": "L'hook sullo scontrino più citato del caso."
+  },
+  {
+   "hook_id": 3,
+   "start": "06:15",
+   "end": "06:30",
+   "topic": "Vergogna dell Italia Stasi in galera da innocente",
+   "vector_description": "vergogna Italia Stasi galera innocente errori sentenza detenzione anni",
+   "summary": "L'hook sulla vergogna del sistema giustizia."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "09:10",
+   "end": "09:22",
+   "topic": "Alle 9:35 già a casa accende il computer tesi",
+   "vector_description": "9:35 casa computer tesi sette anni dopo diritto minuti sentenza ricostruzione",
+   "summary": "Micro: l'orario della sentenza che condanna Stasi."
+  },
+  {
+   "micro_id": 2,
+   "start": "22:55",
+   "end": "23:07",
+   "topic": "Alibi con scontrino parcheggio Vigevano 10:18",
+   "vector_description": "alibi Sempio scontrino parcheggio Vigevano 10:18 fine possibile fascicolo",
+   "summary": "Micro: lo scontrino delle 10:18 a Vigevano."
+  }
+ ]
+}

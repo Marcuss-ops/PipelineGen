@@ -1,0 +1,73 @@
+{
+ "group": "travaglio",
+ "video_url": "https://www.youtube.com/watch?v=a5cliWGNCig",
+ "title": "Intervista a Marco Travaglio: la guerra, il giornalismo, la democrazia",
+ "channel": "",
+ "celebrity": "Marco Travaglio",
+ "speakers": [
+  "Marco Travaglio"
+ ],
+ "mentioned_people": [
+  "Marco Travaglio",
+  "Alessandro Barbero",
+  "Indro Montanelli",
+  "Daniele Luttazzi",
+  "Emmanuel Carrere"
+ ],
+ "folder_id": "1Onq_wGYtQ16ElNHZNOiR3rAEUjMSSW_8",
+ "subfolder_name": "20261215-clips-a5cliWGNCig - Intervista a Marco Travaglio: la guerra, il giornalismo, la democrazia",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "11:09",
+   "end": "11:44",
+   "topic": "Il mondo è cambiato in 12 anni, scrivo come parlo",
+   "vector_description": "mondo cambiato 12 anni scrivo come parlo orecchio lettori Travaglio",
+   "summary": "Il mondo è cambiato in questi 12 anni; Travaglio spiega di scrivere come parla."
+  },
+  {
+   "clip_id": 2,
+   "start": "23:24",
+   "end": "23:58",
+   "topic": "Non sono pagato per attaccare, cottimo sugli attacchi al governo",
+   "vector_description": "pagato attaccare governo cottimo attacchi pregiudizio lettori Travaglio",
+   "summary": "Non sono pagato per attaccare: lo dice a chi dà ragione al suo pregiudizio."
+  },
+  {
+   "clip_id": 3,
+   "start": "32:23",
+   "end": "32:57",
+   "topic": "Più armi nel mondo, sistema globale di ingerenza",
+   "vector_description": "più armi sistema globale ingerenza Panama Nicaragua Cuba Travaglio",
+   "summary": "Più armi nel mondo e un sistema globale: da Panama al Nicaragua a Cuba."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "08:22",
+   "end": "08:36",
+   "topic": "Tutto quello che faccio",
+   "vector_description": "tutto quello che faccio Travaglio intervista Breaking Italy",
+   "summary": "Apertura con Travaglio: 'tutto quello che faccio'."
+  },
+  {
+   "hook_id": 2,
+   "start": "20:38",
+   "end": "20:52",
+   "topic": "L'importanza di rompere gli schemi",
+   "vector_description": "rompere schemi analizzarli lettori pregiudizio Travaglio",
+   "summary": "L'importanza di rompere gli schemi e analizzare se hanno qualcosa da dire."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "33:02",
+   "end": "33:15",
+   "topic": "C'è un sistema globale",
+   "vector_description": "sistema globale armi ingerenza Travaglio",
+   "summary": "C'è un sistema globale di ingerenza e armi."
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "group": "ilfatto",
+ "video_url": "https://www.youtube.com/watch?v=SgxsnV4VVX0",
+ "title": "Putin wins elections by a landslide. Follow the live stream with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "celebrity": "Alessandro Orsini",
+ "speakers": [
+  "Alessandro Orsini"
+ ],
+ "mentioned_people": [
+  "Alessandro Orsini",
+  "Vladimir Putin",
+  "Volodymyr Zelensky",
+  "Donald Trump",
+  "Giorgia Meloni",
+  "Guido Crosetto",
+  "Ursula von der Leyen"
+ ],
+ "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+ "subfolder_name": "20261215-clips-SgxsnV4VVX0 - Putin wins elections by a landslide. Follow the live stream with Alessandro Orsi",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:58",
+   "end": "01:33",
+   "topic": "Russia Unita controlla 343 seggi, vittoria di Putin",
+   "vector_description": "Russia Unita 343 seggi vittoria elettorale Putin Duma elezioni landslide",
+   "summary": "Russia Unita si appresta a controllare 343 seggi: la vittoria elettorale di Putin è un successo."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:56",
+   "end": "03:30",
+   "topic": "Voto per la Duma conferma, diritto di parlare in TV",
+   "vector_description": "Duma voto conferma diritto parlare televisione NATO Zelensky Orsini",
+   "summary": "Il voto per la Duma conferma la linea; in Italia manca il diritto di parlare in televisione."
+  },
+  {
+   "clip_id": 3,
+   "start": "14:30",
+   "end": "15:04",
+   "topic": "27.000 soldati al mese tra morti e feriti",
+   "vector_description": "27000 soldati mese morti feriti Russia Ucraina guerra perdite",
+   "summary": "La Russia perde 27.000 soldati al mese tra morti e feriti nella guerra in Ucraina."
+  },
+  {
+   "clip_id": 4,
+   "start": "20:09",
+   "end": "20:43",
+   "topic": "La Cina ritratta come nemico, guerra per Taiwan",
+   "vector_description": "Cina nemico Bruxelles giugno 2021 Taiwan guerra Stati Uniti documento NATO",
+   "summary": "Nei documenti di Bruxelles del giugno 2021 la Cina è ritratta come nemico in vista di una guerra per Taiwan."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:33",
+   "end": "01:47",
+   "topic": "Successo della vittoria elettorale di Putin",
+   "vector_description": "successo vittoria elettorale Putin seggi Duma Russia Unita",
+   "summary": "Il successo della vittoria elettorale di Putin analizzato in diretta."
+  },
+  {
+   "hook_id": 2,
+   "start": "10:35",
+   "end": "10:49",
+   "topic": "Base permanente NATO, consenso nucleare dei russi",
+   "vector_description": "base permanente NATO consenso russi nucleari armi Orsini",
+   "summary": "Una base permanente della NATO avrebbe il consenso dei russi sulle armi nucleari."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "05:09",
+   "end": "05:22",
+   "topic": "Vilfredo Pareto e le classi dirigenti",
+   "vector_description": "Vilfredo Pareto classi dirigenti frustrazioni compensate teoria Orsini",
+   "summary": "Vilfredo Pareto: le classi dirigenti e le frustrazioni non compensate."
+  },
+  {
+   "micro_id": 2,
+   "start": "26:54",
+   "end": "27:08",
+   "topic": "Discorso di interessi, costruire con un miliardo",
+   "vector_description": "interessi miliardo euro costruire armi morte sterminio Orsini",
+   "summary": "Un discorso di interessi: un miliardo di euro per costruire armi e investire nella morte."
+  }
+ ]
+}

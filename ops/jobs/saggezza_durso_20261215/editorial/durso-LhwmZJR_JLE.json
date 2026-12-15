@@ -1,0 +1,82 @@
+{
+ "group": "durso",
+ "video_url": "https://www.youtube.com/watch?v=LhwmZJR_JLE",
+ "title": "Lite tra Barbara D'Urso e Pasquale La Rocca in sala prove a \"Ballando\" - La volta buona 15/12/2026",
+ "channel": "Rai",
+ "celebrity": "Barbara D'Urso",
+ "speakers": [
+  "Barbara D'Urso",
+  "Pasquale La Rocca"
+ ],
+ "mentioned_people": [
+  "Barbara D'Urso",
+  "Pasquale La Rocca",
+  "Wanda Nara",
+  "Raffaele Paganini",
+  "Guillermo Mariotto"
+ ],
+ "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+ "subfolder_name": "20261215-clips-LhwmZJR_JLE",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:38",
+   "topic": "Lite in sala prove: 22 pirolette con Raffaele Paganini",
+   "vector_description": "sala prove lite 20 volte giovane Wanda Raffaele Paganini pirolette 22 seguito paragone Pasquale Barbara",
+   "summary": "Lite in sala prove: 'Te l'ho detto già 20 volte'; Barbara: sono molto più giovane di Wanda, con Raffaele Paganini faceva 22 pirolette."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:16",
+   "end": "01:53",
+   "topic": "Scritto cose false, voglio andare in finale anche ultima",
+   "vector_description": "cose false volò alto ritirata finale ultima ballo altissimo futuristiche due corpi vibrano Barbara Pasquale",
+   "summary": "'Sono state scritte alcune cose false, ma io non do importanza perché volo alto e non mi sarei ritirata. Voglio andare in finale, arrivare ultima, ma voglio andare in finale.' Coppia direttamente in finale."
+  },
+  {
+   "clip_id": 3,
+   "start": "06:14",
+   "end": "06:50",
+   "topic": "Vecchio lupo: il tango al momento giusto è strategia",
+   "vector_description": "vecchio lupo ballo giusto momento strategia tango argentino puntata finalista bussola antico Mariotto Pasquale",
+   "summary": "Pasquale, vecchio lupo, sa quando tirare fuori il ballo giusto: spararsi il tango argentino alla seconda o terza puntata con una finalista in mano è strategia; Mariotto lo trova più antico."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:15",
+   "end": "00:29",
+   "topic": "Con Raffaele Paganini manco te lo sogni",
+   "vector_description": "Raffaele Paganini manco sogni pirolette 22 seguito Barbara Pasquale Wanda",
+   "summary": "'Sapessi che ho fatto io con Raffaele Paganini che tu manco te lo sogni. Raffaele a me ne faceva 22 di seguito.'"
+  },
+  {
+   "hook_id": 2,
+   "start": "01:27",
+   "end": "01:42",
+   "topic": "Voglio andare in finale, arrivare ultima",
+   "vector_description": "voglio andare finale arrivare ultima non ritirata volò alto Barbara D'Urso",
+   "summary": "Barbara: voglio andare in finale, arrivare ultima, ma voglio andare in finale."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "05:17",
+   "end": "05:28",
+   "topic": "Ognuno ha gli ex che si merita",
+   "vector_description": "ex Wanda Raffaele Paganini merita lui Wanda io Raffaele Paganini risate",
+   "summary": "'Ognuno ha gli ex che si merita. Lui Wanda, io Raffaele Paganini.'"
+  },
+  {
+   "micro_id": 2,
+   "start": "06:03",
+   "end": "06:15",
+   "topic": "Si è svegliato Pasquale La Rocca",
+   "vector_description": "Raimondo svegliato Pasquale La Rocca dormire vecchio lupo ballo giusto",
+   "summary": "'Raimondo, Raimondo, si è svegliato Pasquale La Rocca. Ma io penso che non si fosse mai messo a dormire.'"
+  }
+ ]
+}

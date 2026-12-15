@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=b-Y54OWpqbY",
+ "title": "The diesel war: Trump threatens Ukraine. Live with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "08:22",
+   "end": "08:54",
+   "topic": "Trump compra diesel russo delegazione ucraina ritirata",
+   "vector_description": "Trump Putin accordo diesel russo delegazione Ucraina Zelensky ritiro immediato abboccamento alzati",
+   "summary": "Trump compra diesel da Putin e la delegazione ucraina si ritira."
+  },
+  {
+   "clip_id": 2,
+   "start": "12:31",
+   "end": "13:05",
+   "topic": "Trump compra diesel da Putin perché gli serve gas anche",
+   "vector_description": "Trump compra diesel Putin serve gas comprerebbe gas conti realtà Ucraina umiliante devastante",
+   "summary": "I conti con la realtà: a Trump serve il diesel russo."
+  },
+  {
+   "clip_id": 3,
+   "start": "13:44",
+   "end": "14:20",
+   "topic": "Ucraina senza Patriot uscire dalla guerra complicato",
+   "vector_description": "Ucraina Patriot missili finiti uscita guerra complicata condizioni inaccettabili umilianti iper tragica",
+   "summary": "Uscire dalla guerra diventa sempre più complicato per Kiev."
+  },
+  {
+   "clip_id": 4,
+   "start": "28:44",
+   "end": "29:21",
+   "topic": "47% ebrei israeliani genocidio Gaza sondaggio 28 maggio 2025",
+   "vector_description": "47% ebrei israeliani genocidio Gaza uomo donna bambino sondaggio 28 maggio 2025 Suarez metà",
+   "summary": "Il sondaggio sul 47% favorevole al genocidio a Gaza."
+  },
+  {
+   "clip_id": 5,
+   "start": "19:10",
+   "end": "19:44",
+   "topic": "Processo magistratura condannato o assolto motivazioni",
+   "vector_description": "magistratura processo condannato assolto motivazioni DDL Parlamento dire sociologico storicamente diverso",
+   "summary": "Orsini sul futuro processo e sul DDL diventato legge."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "12:31",
+   "end": "12:45",
+   "topic": "Trump compra diesel da Putin perché gli serve",
+   "vector_description": "Trump compra diesel Putin perché serve gas comprerebbe anche gas",
+   "summary": "Hook sui conti con la realtà."
+  },
+  {
+   "hook_id": 2,
+   "start": "08:22",
+   "end": "08:36",
+   "topic": "Delegazione Ucraina si alza e se ne va",
+   "vector_description": "delegazione Ucraina ritiro immediato Trump diesel Putin abboccamento alzati",
+   "summary": "Hook sull'abbandono della delegazione."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "17:05",
+   "end": "17:17",
+   "topic": "Storicamente diversi sociologicamente sì DDL legge",
+   "vector_description": "DDL legge Parlamento sociologico storicamente diverso equiparati fenomeni risposta sì",
+   "summary": "Micro: il distinguo storico-sociologico sul DDL."
+  },
+  {
+   "micro_id": 2,
+   "start": "29:36",
+   "end": "29:48",
+   "topic": "47% favorevole pulizia etnica genocidio",
+   "vector_description": "47% ebrei israeliani pulizia etnica genocidio sondaggio arez 28 maggio",
+   "summary": "Micro: il dato del 47% nel sondaggio."
+  }
+ ]
+}

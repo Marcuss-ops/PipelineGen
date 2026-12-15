@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=HMv2sddRTfE",
+ "title": "Putin destroys Ukraine. The live broadcast with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "15:25",
+   "end": "16:01",
+   "topic": "Russia ha gia ottenuto Ucraina fuori dalla NATO",
+   "vector_description": "Russia obiettivi politici Ucraina non entrerà NATO bombardata finché esiste possibilità ingresso",
+   "summary": "Orsini: primo obiettivo russo già ottenuto, Ucraina fuori dalla NATO."
+  },
+  {
+   "clip_id": 2,
+   "start": "21:15",
+   "end": "21:51",
+   "topic": "NATO senza armi non puo dare a Zelensky cio che serve",
+   "vector_description": "NATO senza armi Zelensky armi lungo periodo breve periodo industria militare Russia sovrastante",
+   "summary": "La NATO non riesce a rifornire Zelensky di ciò che gli serve."
+  },
+  {
+   "clip_id": 3,
+   "start": "24:11",
+   "end": "24:45",
+   "topic": "Europa militarmente irrilevante industria russa sovrastante",
+   "vector_description": "Europa militarmente irrilevante punto industria militare Russia sovrastante NATO Putin evidente",
+   "summary": "Orsini elenca i punti: Europa irrilevante, industria russa superiore."
+  },
+  {
+   "clip_id": 4,
+   "start": "24:35",
+   "end": "25:10",
+   "topic": "Iran sconfitta strategica pesantissima USA senza munizioni",
+   "vector_description": "Iran sconfitta strategica Stati Uniti senza munizioni guerra lungo periodo 40 giorni alta intensità",
+   "summary": "L'Iran avrebbe inflitto agli USA una sconfitta strategica pesantissima."
+  },
+  {
+   "clip_id": 5,
+   "start": "32:30",
+   "end": "33:05",
+   "topic": "Bomba atomica iraniana Medio Oriente meno insanguinato",
+   "vector_description": "Iran bomba atomica deterrenza nucleare Medio Oriente giusto insanguinato deterrenza",
+   "summary": "Orsini difende la deterrenza nucleare iraniana come stabilizzante."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "24:11",
+   "end": "24:24",
+   "topic": "L Europa è militarmente irrilevante punto",
+   "vector_description": "Europa militarmente irrilevante punto industria Russia sovrastante NATO",
+   "summary": "Hook numerato di Orsini sull'irrilevanza militare europea."
+  },
+  {
+   "hook_id": 2,
+   "start": "15:25",
+   "end": "15:40",
+   "topic": "Ucraina non entrerà nella NATO obiettivo già strappato",
+   "vector_description": "Ucraina non entrerà NATO obiettivo conseguito Russia bombardata possibilità ingresso",
+   "summary": "Hook sul traguardo russo già raggiunto."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "06:14",
+   "end": "06:28",
+   "topic": "Zelensky santo dissentire era putinismo",
+   "vector_description": "Meloni Crosetto Zelensky santo dissentire putinismo prova certa bugiardo",
+   "summary": "Micro: quando dissentire su Zelensky era putinismo."
+  },
+  {
+   "micro_id": 2,
+   "start": "31:40",
+   "end": "31:52",
+   "topic": "Potere assoluto USA Israele conseguenza genocidio Gaza",
+   "vector_description": "Stati Uniti Israele potere assoluto Medio Oriente genocidio Gaza teoria liberale bene",
+   "summary": "Micro: potere assoluto in Medio Oriente e Gaza."
+  }
+ ]
+}

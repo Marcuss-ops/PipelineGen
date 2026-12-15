@@ -1,0 +1,237 @@
+{
+ "url": "https://www.youtube.com/watch?v=EiqnSLzZTAk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VubTiyWAivAwft_oZvhisnLvLgBvLu0c",
+  "subfolder_name": "20261215-clips-EiqnSLzZTAk - Conversazione con Carlo Rovelli. Sull'uguaglianza di tutte le cose",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "18:02",
+   "end": "18:34",
+   "name": "La correlazione non implica causalità",
+   "category": "interview",
+   "source_title": "Conversazione con Carlo Rovelli. Sull'uguaglianza di tutte le cose",
+   "source_channel": "",
+   "summary": "La correlazione non implica causalità. Partiamo dalla fine, dall'ultima.",
+   "topics": [
+    "La correlazione non implica causalità",
+    "correlazione",
+    "implica",
+    "causalità",
+    "Rovelli",
+    "tempo",
+    "cause"
+   ],
+   "tags": [
+    "correlazione",
+    "implica",
+    "causalità",
+    "Rovelli",
+    "tempo",
+    "cause"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "21:56",
+   "end": "22:29",
+   "name": "Non ci sono le cause, non c'è il tempo",
+   "category": "interview",
+   "source_title": "Conversazione con Carlo Rovelli. Sull'uguaglianza di tutte le cose",
+   "source_channel": "",
+   "summary": "Non ci sono le cause, non c'è il tempo: servono le nozioni adeguate a quel dominio.",
+   "topics": [
+    "Non ci sono le cause, non c'è il tempo",
+    "cause",
+    "tempo",
+    "nozioni",
+    "adeguate",
+    "Rovelli",
+    "bicicletta",
+    "CERN"
+   ],
+   "tags": [
+    "cause",
+    "tempo",
+    "nozioni",
+    "adeguate",
+    "Rovelli",
+    "bicicletta",
+    "CERN"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "36:06",
+   "end": "36:39",
+   "name": "Pluralità di lingue oltre quello che io penso",
+   "category": "interview",
+   "source_title": "Conversazione con Carlo Rovelli. Sull'uguaglianza di tutte le cose",
+   "source_channel": "",
+   "summary": "Abbiamo una pluralità di lingue che va molto al di là di quello che io...",
+   "topics": [
+    "Pluralità di lingue oltre quello che io penso",
+    "pluralità",
+    "lingue",
+    "oltre",
+    "Rovelli",
+    "molto",
+    "avanti"
+   ],
+   "tags": [
+    "pluralità",
+    "lingue",
+    "oltre",
+    "Rovelli",
+    "molto",
+    "avanti"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "11:20",
+   "end": "11:34",
+   "name": "La scienza usa equazioni e rigore logico",
+   "category": "hook",
+   "source_title": "Conversazione con Carlo Rovelli. Sull'uguaglianza di tutte le cose",
+   "source_channel": "",
+   "summary": "Mentre la scienza usa equazioni, usa rigore logico...",
+   "topics": [
+    "La scienza usa equazioni e rigore logico",
+    "scienza",
+    "equazioni",
+    "rigore",
+    "logico",
+    "Rovelli",
+    "metafore",
+    "grafiche"
+   ],
+   "tags": [
+    "scienza",
+    "equazioni",
+    "rigore",
+    "logico",
+    "Rovelli",
+    "metafore",
+    "grafiche"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "09:17",
+   "end": "09:31",
+   "name": "Parlo di Nagarjuna",
+   "category": "hook",
+   "source_title": "Conversazione con Carlo Rovelli. Sull'uguaglianza di tutte le cose",
+   "source_channel": "",
+   "summary": "Si parla di Nagarjuna con metafore molto grafiche.",
+   "topics": [
+    "Parlo di Nagarjuna",
+    "Nagarjuna",
+    "metafore",
+    "grafiche",
+    "spirituali",
+    "Rovelli"
+   ],
+   "tags": [
+    "Nagarjuna",
+    "metafore",
+    "grafiche",
+    "spirituali",
+    "Rovelli"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "23:01",
+   "end": "23:14",
+   "name": "Porto la bicicletta al CERN ogni giorno",
+   "category": "micro",
+   "source_title": "Conversazione con Carlo Rovelli. Sull'uguaglianza di tutte le cose",
+   "source_channel": "",
+   "summary": "La porto al CERN ogni giorno, scherza Rovelli sulla bicicletta.",
+   "topics": [
+    "Porto la bicicletta al CERN ogni giorno",
+    "bicicletta",
+    "porto",
+    "CERN",
+    "ogni",
+    "giorno",
+    "Rovelli"
+   ],
+   "tags": [
+    "bicicletta",
+    "porto",
+    "CERN",
+    "ogni",
+    "giorno",
+    "Rovelli"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "group": "ilfatto",
+ "video_url": "https://www.youtube.com/watch?v=s9lb7aeJyK8",
+ "title": "Russia-Ukraine: When will the war end? Live with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "celebrity": "Alessandro Orsini",
+ "speakers": [
+  "Alessandro Orsini",
+  "conduttore Il Fatto Quotidiano"
+ ],
+ "mentioned_people": [
+  "Alessandro Orsini",
+  "Vladimir Putin",
+  "Volodymyr Zelensky",
+  "Donald Trump",
+  "NATO",
+  "Joe Biden",
+  "Mark Rutte",
+  "Giorgia Meloni",
+  "Guido Crosetto",
+  "Giuseppe Cavo Dragone"
+ ],
+ "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+ "subfolder_name": "20261215-clips-s9lb7aeJyK8 - Russia-Ukraine: When will the war end? Live with Alessa",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "19:35",
+   "end": "20:10",
+   "topic": "Zelensky ricatta Trump a Fox News minaccia diesel",
+   "vector_description": "Zelensky ricattato Trump Fox News domenica primo novembre minaccia prezzo diesel Stati Uniti bombardare Russia",
+   "summary": "Orsini racconta il ricatto di Zelensky a Trump su Fox News."
+  },
+  {
+   "clip_id": 2,
+   "start": "20:00",
+   "end": "20:35",
+   "topic": "Trump vuole stop bombardamenti prezzo diesel impenna USA",
+   "vector_description": "Trump prezzo diesel impenna Stati Uniti bombardare territorio russo infrastruttura energetica",
+   "summary": "Il legame tra diesel USA e bombardamenti russi in Ucraina."
+  },
+  {
+   "clip_id": 3,
+   "start": "26:40",
+   "end": "27:15",
+   "topic": "Soluzione solo militare sul campo niente diplomazia Ucraina",
+   "vector_description": "soluzione militare campo battaglia nessuna soluzione diplomatica Ucraina condizioni Putin Zelensky non accetta",
+   "summary": "Per Orsini la soluzione è solo militare salvo resa ucraina."
+  },
+  {
+   "clip_id": 4,
+   "start": "22:55",
+   "end": "23:30",
+   "topic": "NATO senza armi controffensiva Zelensky aspetta Trump",
+   "vector_description": "NATO senza armi controffensiva analoga Zelensky Trump potere strategia sconfitta Russia campo battaglia",
+   "summary": "Zelensky avrebbe atteso Trump senza armi per contrattaccare."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "26:40",
+   "end": "26:55",
+   "topic": "Soluzione soltanto militare sul campo di battaglia",
+   "vector_description": "soluzione soltanto militare campo battaglia diplomazia Ucraina Putin condizioni",
+   "summary": "Hook sulla soluzione militare."
+  },
+  {
+   "hook_id": 2,
+   "start": "20:50",
+   "end": "21:05",
+   "topic": "Notizia falsa Zelensky proposte di pace a Putin",
+   "vector_description": "Zelensky proposte pace Putin notizia falsa mai fatto proposta fine guerra",
+   "summary": "Hook sulla notizia falsa delle proposte di pace."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "19:10",
+   "end": "19:22",
+   "topic": "Rutte NATO produce in 12 mesi da Los Angeles",
+   "vector_description": "Rutte Commissione Affari Esteri Parlamento Europeo NATO produce 12 mesi Los Angeles",
+   "summary": "Micro: la frase di Rutte sulla produzione NATO."
+  },
+  {
+   "micro_id": 2,
+   "start": "24:35",
+   "end": "24:47",
+   "topic": "Russia basta cessate fuoco via diplomatica perdite folli",
+   "vector_description": "Russia cessate fuoco via diplomatica perdite folli fine guerra atteggiamento",
+   "summary": "Micro: alla Russia basterebbe il cessate il fuoco."
+  }
+ ]
+}

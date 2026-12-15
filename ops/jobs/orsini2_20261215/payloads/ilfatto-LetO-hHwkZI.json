@@ -1,0 +1,355 @@
+{
+ "url": "https://www.youtube.com/watch?v=LetO-hHwkZI",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-LetO-hHwkZI - Houthi: l'Italia è in guerra contro l'Iran? La diretta con Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "20:29",
+   "end": "21:01",
+   "name": "Crosetto usa la Difesa contro Il Fatto e Orsini",
+   "category": "interview",
+   "source_title": "Houthi: l'Italia è in guerra contro l'Iran? La diretta con Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini denuncia: la Difesa usata come pagina personale per attaccare Marco Travaglio, Il Fatto Quotidiano o Orsini.",
+   "topics": [
+    "Crosetto usa la Difesa contro Il Fatto e Orsini",
+    "Crosetto",
+    "ministero",
+    "Difesa",
+    "social",
+    "Travaglio",
+    "Fatto",
+    "Quotidiano",
+    "Orsini",
+    "attaccare"
+   ],
+   "tags": [
+    "Crosetto",
+    "ministero",
+    "Difesa",
+    "social",
+    "Travaglio",
+    "Fatto",
+    "Quotidiano",
+    "Orsini",
+    "attaccare"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "22:45",
+   "end": "23:20",
+   "name": "Soldati italiani bersagliati dai missili dell'Iran",
+   "category": "interview",
+   "source_title": "Houthi: l'Italia è in guerra contro l'Iran? La diretta con Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "I soldati italiani rischiano di essere bersagliati dai missili dell'Iran; mandiamo i SAMP-T in Arabia Saudita.",
+   "topics": [
+    "Soldati italiani bersagliati dai missili dell'Iran",
+    "soldati",
+    "italiani",
+    "missili",
+    "Iran",
+    "bersagliati",
+    "rischio",
+    "Arabia",
+    "Saudita",
+    "SAMP-T"
+   ],
+   "tags": [
+    "soldati",
+    "italiani",
+    "missili",
+    "Iran",
+    "bersagliati",
+    "rischio",
+    "Arabia",
+    "Saudita",
+    "SAMP-T"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "26:04",
+   "end": "26:36",
+   "name": "Crosetto ha mandato i nostri soldati in Iran",
+   "category": "interview",
+   "source_title": "Houthi: l'Italia è in guerra contro l'Iran? La diretta con Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "'Crosetto ha mandato i nostri soldati' in un contesto in cui l'Iran non può più massacrare il popolo iraniano.",
+   "topics": [
+    "Crosetto ha mandato i nostri soldati in Iran",
+    "Crosetto",
+    "soldati",
+    "Iran",
+    "missili",
+    "massacrare",
+    "popolo",
+    "iraniano",
+    "Orsini"
+   ],
+   "tags": [
+    "Crosetto",
+    "soldati",
+    "Iran",
+    "missili",
+    "massacrare",
+    "popolo",
+    "iraniano",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "14:13",
+   "end": "14:47",
+   "name": "Ignazio La Russa, sanzioni alla Russia ma non a Israele?",
+   "category": "interview",
+   "source_title": "Houthi: l'Italia è in guerra contro l'Iran? La diretta con Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La domanda: sanzioni durissime alla Russia ma non a Israele? Il caso La Russa discusso da Orsini.",
+   "topics": [
+    "Ignazio La Russa, sanzioni alla Russia ma non a Israele?",
+    "Ignazio",
+    "Russa",
+    "sanzioni",
+    "Russia",
+    "Israele",
+    "Fratelli",
+    "d'Italia",
+    "Meloni"
+   ],
+   "tags": [
+    "Ignazio",
+    "Russa",
+    "sanzioni",
+    "Russia",
+    "Israele",
+    "Fratelli",
+    "d'Italia",
+    "Meloni"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "06:57",
+   "end": "07:10",
+   "name": "Come corrompe la lobby israeliana",
+   "category": "hook",
+   "source_title": "Houthi: l'Italia è in guerra contro l'Iran? La diretta con Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "'La lobby israeliana, come corrompe': slogan finalizzati a confondere e proteggere i sedicenni.",
+   "topics": [
+    "Come corrompe la lobby israeliana",
+    "lobby",
+    "israeliana",
+    "corrompe",
+    "slogan",
+    "sedicenni",
+    "giovani",
+    "minaccia",
+    "Orsini"
+   ],
+   "tags": [
+    "lobby",
+    "israeliana",
+    "corrompe",
+    "slogan",
+    "sedicenni",
+    "giovani",
+    "minaccia",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "25:15",
+   "end": "25:29",
+   "name": "L'Iran lancia contro l'Arabia Saudita",
+   "category": "hook",
+   "source_title": "Houthi: l'Italia è in guerra contro l'Iran? La diretta con Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "L'Iran lancia contro l'Arabia Saudita: soldati italiani a rischio.",
+   "topics": [
+    "L'Iran lancia contro l'Arabia Saudita",
+    "Iran",
+    "lancia",
+    "Arabia",
+    "Saudita",
+    "missili",
+    "soldati",
+    "italiani",
+    "rischio",
+    "Orsini"
+   ],
+   "tags": [
+    "Iran",
+    "lancia",
+    "Arabia",
+    "Saudita",
+    "missili",
+    "soldati",
+    "italiani",
+    "rischio",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "24:07",
+   "end": "24:19",
+   "name": "Condannati a vivere nella menzogna",
+   "category": "micro",
+   "source_title": "Houthi: l'Italia è in guerra contro l'Iran? La diretta con Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "'Condannati a vivere nella menzogna' pubblica da parte del potere politico.",
+   "topics": [
+    "Condannati a vivere nella menzogna",
+    "menzogna",
+    "potere",
+    "politico",
+    "condannati",
+    "vivere",
+    "Orsini"
+   ],
+   "tags": [
+    "menzogna",
+    "potere",
+    "politico",
+    "condannati",
+    "vivere",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "18:34",
+   "end": "18:46",
+   "name": "Discorsi oltraggio ai giovani di Fratelli d'Italia",
+   "category": "micro",
+   "source_title": "Houthi: l'Italia è in guerra contro l'Iran? La diretta con Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Certi discorsi sono un oltraggio, applauditi dai giovani di Fratelli d'Italia.",
+   "topics": [
+    "Discorsi oltraggio ai giovani di Fratelli d'Italia",
+    "oltraggio",
+    "discorsi",
+    "giovani",
+    "Fratelli",
+    "d'Italia",
+    "applaudito",
+    "Orsini"
+   ],
+   "tags": [
+    "oltraggio",
+    "discorsi",
+    "giovani",
+    "Fratelli",
+    "d'Italia",
+    "applaudito",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  }
+ ]
+}

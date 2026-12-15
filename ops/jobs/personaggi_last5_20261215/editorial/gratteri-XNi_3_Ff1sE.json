@@ -1,0 +1,74 @@
+{
+ "group": "gratteri",
+ "video_url": "https://www.youtube.com/watch?v=XNi_3_Ff1sE",
+ "title": "Andrea Scanzi intervista Nicola Gratteri | La Gaberiana 2025",
+ "channel": "",
+ "celebrity": "Nicola Gratteri",
+ "speakers": [
+  "Nicola Gratteri"
+ ],
+ "mentioned_people": [
+  "Nicola Gratteri",
+  "Giovanni Falcone",
+  "Paolo Borselliti",
+  "Luca Sommi",
+  "Andrea Scanzi",
+  "Marco Lillo"
+ ],
+ "folder_id": "1oW6xyqgA9Q-vb2K0eucM4bwCiZrwDqFS",
+ "subfolder_name": "20261215-clips-XNi_3_Ff1sE - Andrea Scanzi intervista Nicola Gratteri | La Gaberiana 2025",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "13:22",
+   "end": "13:57",
+   "topic": "Indagine settimana scorsa, sequestrato materiale dei mafiosi",
+   "vector_description": "indagine settimana scorsa sequestrato euro costruzione israeliana intercettazioni Gratteri",
+   "summary": "Gratteri racconta un'indagine della settimana scorsa con sequestri milionari e intercettazioni."
+  },
+  {
+   "clip_id": 2,
+   "start": "15:29",
+   "end": "16:04",
+   "topic": "Intercettazione a strascico e sputtanamento della vita privata",
+   "vector_description": "intercettazione strascico sputtanamento vita privata difensori legge Gratteri",
+   "summary": "Lo 'sputtanamento' delle intercettazioni che riguardano la vita privata degli indagati."
+  },
+  {
+   "clip_id": 3,
+   "start": "21:21",
+   "end": "21:56",
+   "topic": "La prova del pedofilo nel telefono, 4-5 giorni di ritardo",
+   "vector_description": "prova pedofilo telefono perdere giorni acquisizione difficile Gratteri GIP",
+   "summary": "Nel telefono si trova la prova del pedofilo: i tempi di acquisizione rischiano di far perdere 4-5 giorni."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "08:14",
+   "end": "08:28",
+   "topic": "Separazione carriere, che c'entra con la giustizia?",
+   "vector_description": "separazione carriere salto giustizia politica arretra Nordio Gratteri",
+   "summary": "Separazione delle carriere: che c'entra questo salto con la giustizia?"
+  },
+  {
+   "hook_id": 2,
+   "start": "07:31",
+   "end": "07:45",
+   "topic": "Cinque magistrati all'ufficio ispettivo, si è aggiunto Nordio",
+   "vector_description": "cinque magistrati ufficio ispettivo Nordio aggiunto Gratteri Scanzi",
+   "summary": "Cinque magistrati all'ufficio ispettivo e poi si aggiunge Nordio."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "03:29",
+   "end": "03:42",
+   "topic": "La gente non denuncia perché non si fida",
+   "vector_description": "gente non denuncia fiducia forze ordine Gratteri",
+   "summary": "La gente spesso non denuncia perché non si fida."
+  }
+ ]
+}

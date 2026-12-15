@@ -1,0 +1,245 @@
+{
+ "url": "https://www.youtube.com/watch?v=UVEyRtBlEcs",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Onq_wGYtQ16ElNHZNOiR3rAEUjMSSW_8",
+  "subfolder_name": "20261215-clips-UVEyRtBlEcs - Ep.17 S3 | Neutri sono solo il morto e il c***one con MARCO TRAVAGLIO | PORETCAS",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:09",
+   "end": "02:44",
+   "name": "Parcheggiato nelle linee blu, ospite più basso del mondo",
+   "category": "interview",
+   "source_title": "Ep.17 S3 | Neutri sono solo il morto e il c***one con MARCO TRAVAGLIO | PORETCAST powered by Illumia",
+   "source_channel": "",
+   "summary": "Apertura comica con Giacomo Poretti: parcheggiato nelle linee blu, l'ospite più basso del mondo.",
+   "topics": [
+    "Parcheggiato nelle linee blu, ospite più basso del mondo",
+    "parcheggiato",
+    "linee",
+    "blu",
+    "ospite",
+    "basso",
+    "mondo",
+    "Poretti",
+    "Travaglio",
+    "Elon",
+    "Musk"
+   ],
+   "tags": [
+    "parcheggiato",
+    "linee",
+    "blu",
+    "ospite",
+    "basso",
+    "mondo",
+    "Poretti",
+    "Travaglio",
+    "Elon",
+    "Musk"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "05:02",
+   "end": "05:37",
+   "name": "Problema dei rassegnati sull'aereo, l'unico che chiedeva il conto",
+   "category": "interview",
+   "source_title": "Ep.17 S3 | Neutri sono solo il morto e il c***one con MARCO TRAVAGLIO | PORETCAST powered by Illumia",
+   "source_channel": "",
+   "summary": "Il problema dei rassegnati: sull'aereo l'unico che chiedeva il conto.",
+   "topics": [
+    "Problema dei rassegnati sull'aereo, l'unico che chiedeva il conto",
+    "rassegnati",
+    "aereo",
+    "unico",
+    "chiedeva",
+    "conto",
+    "problema",
+    "Travaglio",
+    "Poretti"
+   ],
+   "tags": [
+    "rassegnati",
+    "aereo",
+    "unico",
+    "chiedeva",
+    "conto",
+    "problema",
+    "Travaglio",
+    "Poretti"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "08:02",
+   "end": "08:36",
+   "name": "La necessità del digitale",
+   "category": "interview",
+   "source_title": "Ep.17 S3 | Neutri sono solo il morto e il c***one con MARCO TRAVAGLIO | PORETCAST powered by Illumia",
+   "source_channel": "",
+   "summary": "Travaglio sulla necessità del digitale, intervistato da Poretti.",
+   "topics": [
+    "La necessità del digitale",
+    "necessità",
+    "digitale",
+    "capisco",
+    "perfettamente",
+    "Travaglio",
+    "PoretCast"
+   ],
+   "tags": [
+    "necessità",
+    "digitale",
+    "capisco",
+    "perfettamente",
+    "Travaglio",
+    "PoretCast"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "00:03",
+   "end": "00:17",
+   "name": "Cosa pensi di Elon Musk",
+   "category": "hook",
+   "source_title": "Ep.17 S3 | Neutri sono solo il morto e il c***one con MARCO TRAVAGLIO | PORETCAST powered by Illumia",
+   "source_channel": "",
+   "summary": "Cosa pensi di Elon Musk, personaggio al centro di interessi contrapposti?",
+   "topics": [
+    "Cosa pensi di Elon Musk",
+    "Elon",
+    "Musk",
+    "personaggio",
+    "centro",
+    "interessi",
+    "Travaglio",
+    "Poretti"
+   ],
+   "tags": [
+    "Elon",
+    "Musk",
+    "personaggio",
+    "centro",
+    "interessi",
+    "Travaglio",
+    "Poretti"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "01:22",
+   "end": "01:34",
+   "name": "Ne parlano come di un'anomalia",
+   "category": "hook",
+   "source_title": "Ep.17 S3 | Neutri sono solo il morto e il c***one con MARCO TRAVAGLIO | PORETCAST powered by Illumia",
+   "source_channel": "",
+   "summary": "Ne parlano come di un'anomalia, ma è al centro degli interessi.",
+   "topics": [
+    "Ne parlano come di un'anomalia",
+    "anomalia",
+    "parlano",
+    "Musk",
+    "centro",
+    "interessi",
+    "Travaglio"
+   ],
+   "tags": [
+    "anomalia",
+    "parlano",
+    "Musk",
+    "centro",
+    "interessi",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "06:51",
+   "end": "07:05",
+   "name": "Eravamo in 16 a lavorare insieme",
+   "category": "micro",
+   "source_title": "Ep.17 S3 | Neutri sono solo il morto e il c***one con MARCO TRAVAGLIO | PORETCAST powered by Illumia",
+   "source_channel": "",
+   "summary": "Lavoravamo in 16 e molti di noi non riuscivano.",
+   "topics": [
+    "Eravamo in 16 a lavorare insieme",
+    "lavoravamo",
+    "molti",
+    "riuscivano",
+    "Travaglio"
+   ],
+   "tags": [
+    "lavoravamo",
+    "molti",
+    "riuscivano",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=giRXh0DuaGs",
+ "title": "Putin is preparing for nuclear war. The live broadcast with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "20:25",
+   "end": "21:01",
+   "topic": "Dottrina nucleare russa testate anche su Francia",
+   "vector_description": "dottrina nucleare Russia 19 novembre 2024 testate nucleari Francia Ucraina missile Germania industria ucraina Putin minaccia Europa",
+   "summary": "Orsini spiega la dottrina nucleare russa e perché le testate riguarderebbero anche la Francia."
+  },
+  {
+   "clip_id": 2,
+   "start": "22:54",
+   "end": "23:30",
+   "topic": "Zelensky ricatta l Occidente con la soglia nucleare",
+   "vector_description": "Zelensky dottrina nucleare Russia soglia utilizzo armi tattiche Rutte NATO integrazione Ucraina dicembre",
+   "summary": "La soglia del 19 novembre 2024 e la dichiarazione di Zelensky sulla dottrina russa."
+  },
+  {
+   "clip_id": 3,
+   "start": "14:34",
+   "end": "15:09",
+   "topic": "Russia puo caricare 15 testate nucleari potenza reale",
+   "vector_description": "Russia potenza nucleare 15 testate missile apparato militare arsenale strategico Crimea Donbass",
+   "summary": "Orsini dimensiona la potenza nucleare russa tra propaganda e capacità reali."
+  },
+  {
+   "clip_id": 4,
+   "start": "25:00",
+   "end": "25:35",
+   "topic": "Draghi Boston pareggio confuso controffensiva giugno 2023",
+   "vector_description": "Draghi Boston 5 giugno 2023 controffensiva ucraina pareggio confuso Biden respingere sconfitta",
+   "summary": "Il lapsus Draghi-Biden e la controffensiva del giugno 2023 raccontata da Orsini."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "18:46",
+   "end": "19:01",
+   "topic": "Testate nucleari non solo Ucraina ma anche Francia",
+   "vector_description": "testate nucleari Russia Francia Ucraina non solo stato non nucleare risate",
+   "summary": "La frase che fa ridere in studio sulla portata delle testate russe."
+  },
+  {
+   "hook_id": 2,
+   "start": "20:50",
+   "end": "21:05",
+   "topic": "Non è Putin pazzo questione molto più complessa",
+   "vector_description": "Putin pazzo minaccia Europa armi nucleari questione complessa dottrina Russia preciso",
+   "summary": "Orsini contro la lettura più semplice: non pazzia ma dottrina."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "30:25",
+   "end": "30:37",
+   "topic": "Ingresso Ucraina NATO dichiarato il 1 dicembre",
+   "vector_description": "integrazione Ucraina NATO 1 dicembre Rutte processo ingresso ufficiale dichiarazione",
+   "summary": "Micro: la data NATO sull'ingresso dell'Ucraina."
+  },
+  {
+   "micro_id": 2,
+   "start": "30:50",
+   "end": "31:02",
+   "topic": "Quando avrò conquistato tutto il Donbass deciderò",
+   "vector_description": "Putin conquistato Donbass deciderò cosa fare risposta Rutte NATO",
+   "summary": "Micro: Putin risponde a Rutte sul Donbass."
+  }
+ ]
+}

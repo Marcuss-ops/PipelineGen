@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=dlgQiyG8m78",
+ "title": "Ballando, Barbara D'Urso: \"Così ho respinto polemiche e cattiverie\" - Porta a porta 16/12/2025",
+ "channel": "Rai 1",
+ "subject": "Barbara D'Urso",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:23",
+   "end": "01:57",
+   "topic": "Per me era tutto meraviglioso, orgogliosissima, polemiche respinte",
+   "vector_description": "meraviglioso orgogliosissima grata squadra polemiche settimana rimanere sopra ballo Barbara D'Urso Porta a porta",
+   "summary": "Barbara: per me era tutto meraviglioso, sono orgogliosissima; con le polemiche della settimana l'importante è restare sopra e dedicarsi al ballo."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:54",
+   "end": "02:32",
+   "topic": "Pasquale maestro pazzesco, troppe punture stasera",
+   "vector_description": "Pasquale maestro pazzesco insegnato punture coreografia stasera Barbara D'Urso",
+   "summary": "Ringrazia Pasquale, maestro pazzesco che le ha insegnato tante cose; stasera troppe punture, niente coreografia con lui."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:47",
+   "end": "03:23",
+   "topic": "Regina dello studio, obbedire e essere giudicata è innaturale",
+   "vector_description": "regina studio controllo mosca giudicata innaturale sacrificio obbedito volentieri ordini fiducia Barbara D'Urso",
+   "summary": "Da regina di uno studio dove non volava una mosca, obbedire ed essere giudicata è innaturale: sacrificio, poi obbedienza volentieri per stima e fiducia."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:02",
+   "end": "01:17",
+   "topic": "Giudicata da chi non ti amava, ho avuto un piccolo sospetto",
+   "vector_description": "giudicata persone non amavano piccolo sospetto forse mi sbaglio Barbara D'Urso regina telecamera",
+   "summary": "'Che impressione ti ha fatto essere giudicata da persone che palesemente non ti amavano?' Barbara: ho avuto questo piccolo sospetto, forse mi sbaglio."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:17",
+   "end": "01:27",
+   "topic": "Forse mi sbaglio, mi hanno amato tutti",
+   "vector_description": "mi sbaglio amato tutti indistintamente applauso Barbara D'Urso",
+   "summary": "Barbara: forse mi sbaglio; secondo me mi hanno amato tutti, indistintamente."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:24",
+   "end": "02:38",
+   "topic": "Coppia che litiga a pentole addosso e si ama forsennatamente",
+   "vector_description": "coppia litiga pentole addosso ama forsennatamente passione bello noioso Barbara Pasquale",
+   "summary": "La loro coppia: litiga a pentole addosso, poi si ama forsennatamente; quando c'è passione diventa tutto più bello."
+  }
+ ]
+}

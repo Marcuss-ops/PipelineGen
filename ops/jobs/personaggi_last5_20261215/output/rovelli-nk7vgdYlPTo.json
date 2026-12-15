@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=nk7vgdYlPTo",
+ "title": "Carlo Rovelli presenta \"L'eguaglianza di tutte le cose\", in dialogo con Luciano Fontana",
+ "channel": "",
+ "subject": "Carlo Rovelli",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "16:36",
+   "end": "17:12",
+   "topic": "Ragazzo di 23 anni solo sull'isola del mare",
+   "vector_description": "ragazzo 23 anni solo isola mare atomi difficoltà capire Rovelli Fontana",
+   "summary": "Immaginate questo ragazzo di 23 anni da solo in quest'isola del mare."
+  },
+  {
+   "clip_id": 2,
+   "start": "19:24",
+   "end": "19:59",
+   "topic": "Schrodinger ritrova una matematica equivalente a Heisenberg",
+   "vector_description": "Schrodinger anno dopo matematica equivalente Heisenberg Rovelli oggetti libri penne",
+   "summary": "Schrödinger, che l'anno dopo ritrova una matematica equivalente a quella di Heisenberg."
+  },
+  {
+   "clip_id": 3,
+   "start": "24:09",
+   "end": "24:43",
+   "topic": "Nessun taglio fondamentale separa gli oggetti",
+   "vector_description": "nessun taglio fondamentale separa oggetti una volta per tutte Rovelli registrazione",
+   "summary": "Nessun taglio fondamentale separa, una volta per tutte, gli oggetti."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "15:31",
+   "end": "15:44",
+   "topic": "Dalla difficoltà di capire come funzionavano gli atomi",
+   "vector_description": "difficoltà capire atomi funzionavano meccanica Rovelli",
+   "summary": "Dalla difficoltà di capire come funzionavano gli atomi..."
+  },
+  {
+   "hook_id": 2,
+   "start": "21:32",
+   "end": "21:43",
+   "topic": "Rovelli riconosce le formulazioni di Heisenberg e Schrödinger",
+   "vector_description": "Heisenberg Schrodinger formulazioni riconosce Rovelli correlazione essenziale",
+   "summary": "Rovelli riconosce che le formulazioni di Heisenberg e Schrödinger... La correlazione è essenziale."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "22:20",
+   "end": "22:35",
+   "topic": "La correlazione è essenziale",
+   "vector_description": "correlazione essenziale Rovelli Heisenberg Schrodinger",
+   "summary": "La correlazione è essenziale."
+  }
+ ]
+}

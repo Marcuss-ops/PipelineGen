@@ -1,0 +1,265 @@
+{
+ "url": "https://www.youtube.com/watch?v=XNi_3_Ff1sE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1oW6xyqgA9Q-vb2K0eucM4bwCiZrwDqFS",
+  "subfolder_name": "20261215-clips-XNi_3_Ff1sE - Andrea Scanzi intervista Nicola Gratteri | La Gaberiana 2025",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "13:22",
+   "end": "13:57",
+   "name": "Indagine settimana scorsa, sequestrato materiale dei mafiosi",
+   "category": "interview",
+   "source_title": "Andrea Scanzi intervista Nicola Gratteri | La Gaberiana 2025",
+   "source_channel": "",
+   "summary": "Gratteri racconta un'indagine della settimana scorsa con sequestri milionari e intercettazioni.",
+   "topics": [
+    "Indagine settimana scorsa, sequestrato materiale dei mafiosi",
+    "indagine",
+    "settimana",
+    "scorsa",
+    "sequestrato",
+    "euro",
+    "costruzione",
+    "israeliana",
+    "intercettazioni",
+    "Gratteri"
+   ],
+   "tags": [
+    "indagine",
+    "settimana",
+    "scorsa",
+    "sequestrato",
+    "euro",
+    "costruzione",
+    "israeliana",
+    "intercettazioni",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "15:30",
+   "end": "16:04",
+   "name": "Intercettazione a strascico e sputtanamento della vita privata",
+   "category": "interview",
+   "source_title": "Andrea Scanzi intervista Nicola Gratteri | La Gaberiana 2025",
+   "source_channel": "",
+   "summary": "Lo 'sputtanamento' delle intercettazioni che riguardano la vita privata degli indagati.",
+   "topics": [
+    "Intercettazione a strascico e sputtanamento della vita privata",
+    "intercettazione",
+    "strascico",
+    "sputtanamento",
+    "vita",
+    "privata",
+    "difensori",
+    "legge",
+    "Gratteri"
+   ],
+   "tags": [
+    "intercettazione",
+    "strascico",
+    "sputtanamento",
+    "vita",
+    "privata",
+    "difensori",
+    "legge",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "21:22",
+   "end": "21:56",
+   "name": "La prova del pedofilo nel telefono, 4-5 giorni di ritardo",
+   "category": "interview",
+   "source_title": "Andrea Scanzi intervista Nicola Gratteri | La Gaberiana 2025",
+   "source_channel": "",
+   "summary": "Nel telefono si trova la prova del pedofilo: i tempi di acquisizione rischiano di far perdere 4-5 giorni.",
+   "topics": [
+    "La prova del pedofilo nel telefono, 4-5 giorni di ritardo",
+    "prova",
+    "pedofilo",
+    "telefono",
+    "perdere",
+    "giorni",
+    "acquisizione",
+    "difficile",
+    "Gratteri",
+    "GIP"
+   ],
+   "tags": [
+    "prova",
+    "pedofilo",
+    "telefono",
+    "perdere",
+    "giorni",
+    "acquisizione",
+    "difficile",
+    "Gratteri",
+    "GIP"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "08:15",
+   "end": "08:29",
+   "name": "Separazione carriere, che c'entra con la giustizia?",
+   "category": "hook",
+   "source_title": "Andrea Scanzi intervista Nicola Gratteri | La Gaberiana 2025",
+   "source_channel": "",
+   "summary": "Separazione delle carriere: che c'entra questo salto con la giustizia?",
+   "topics": [
+    "Separazione carriere, che c'entra con la giustizia?",
+    "separazione",
+    "carriere",
+    "salto",
+    "giustizia",
+    "politica",
+    "arretra",
+    "Nordio",
+    "Gratteri"
+   ],
+   "tags": [
+    "separazione",
+    "carriere",
+    "salto",
+    "giustizia",
+    "politica",
+    "arretra",
+    "Nordio",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "07:32",
+   "end": "07:45",
+   "name": "Cinque magistrati all'ufficio ispettivo, si è aggiunto Nordio",
+   "category": "hook",
+   "source_title": "Andrea Scanzi intervista Nicola Gratteri | La Gaberiana 2025",
+   "source_channel": "",
+   "summary": "Cinque magistrati all'ufficio ispettivo e poi si aggiunge Nordio.",
+   "topics": [
+    "Cinque magistrati all'ufficio ispettivo, si è aggiunto Nordio",
+    "cinque",
+    "magistrati",
+    "ufficio",
+    "ispettivo",
+    "Nordio",
+    "aggiunto",
+    "Gratteri",
+    "Scanzi"
+   ],
+   "tags": [
+    "cinque",
+    "magistrati",
+    "ufficio",
+    "ispettivo",
+    "Nordio",
+    "aggiunto",
+    "Gratteri",
+    "Scanzi"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "03:30",
+   "end": "03:41",
+   "name": "La gente non denuncia perché non si fida",
+   "category": "micro",
+   "source_title": "Andrea Scanzi intervista Nicola Gratteri | La Gaberiana 2025",
+   "source_channel": "",
+   "summary": "La gente spesso non denuncia perché non si fida.",
+   "topics": [
+    "La gente non denuncia perché non si fida",
+    "gente",
+    "denuncia",
+    "fiducia",
+    "forze",
+    "ordine",
+    "Gratteri"
+   ],
+   "tags": [
+    "gente",
+    "denuncia",
+    "fiducia",
+    "forze",
+    "ordine",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  }
+ ]
+}

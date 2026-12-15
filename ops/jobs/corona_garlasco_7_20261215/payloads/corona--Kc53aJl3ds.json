@@ -1,0 +1,503 @@
+{
+ "url": "https://www.youtube.com/watch?v=-Kc53aJl3ds",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261215-clips--Kc53aJl3ds - Garlasco: Gli Audio inediti tra Fabrizio Corona e Paola Capp",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "05:49",
+   "end": "06:24",
+   "name": "Computer Chiara stessa conversazioni video dati da Stasi",
+   "category": "interview",
+   "source_title": "Garlasco: Gli Audio inediti tra Fabrizio Corona e Paola Cappa, la manipolazione della stampa",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Gli audio collegano il computer di Chiara alle conversazioni e ai video ricevuti da Stasi.",
+   "topics": [
+    "Computer Chiara stessa conversazioni video dati da Stasi",
+    "computer",
+    "Chiara",
+    "Poggi",
+    "conversazioni",
+    "video",
+    "Alberto",
+    "Stasi",
+    "avvocato",
+    "Tizzoni",
+    "Rita",
+    "Preda",
+    "consulente",
+    "Paolo",
+    "Reale",
+    "Marco"
+   ],
+   "tags": [
+    "computer",
+    "Chiara",
+    "Poggi",
+    "conversazioni",
+    "video",
+    "Alberto",
+    "Stasi",
+    "avvocato",
+    "Tizzoni",
+    "Rita",
+    "Preda",
+    "consulente",
+    "Paolo",
+    "Reale",
+    "Marco"
+   ],
+   "speakers": [
+    "Fabrizio Corona (audio)",
+    "Paola Cappa (audio)",
+    "Ermanno Cappa (audio)",
+    "Bugalalla Crime conduttore"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona",
+    "Paola Cappa",
+    "Ermanno Cappa",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Paolo Reale",
+    "avvocato Tizzoni",
+    "Rita Preda",
+    "Erica",
+    "Stefania Cappa"
+   ]
+  },
+  {
+   "start": "60:24",
+   "end": "61:01",
+   "name": "Paola: andare dalla cugina non fa assassina",
+   "category": "interview",
+   "source_title": "Garlasco: Gli Audio inediti tra Fabrizio Corona e Paola Cappa, la manipolazione della stampa",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Paola respinge l'accusa: frequentare la vittima non rende assassini.",
+   "topics": [
+    "Paola: andare dalla cugina non fa assassina",
+    "Paola",
+    "Cappa",
+    "cugine",
+    "amiche",
+    "andare",
+    "trovare",
+    "cugina",
+    "assassina",
+    "Chiara",
+    "iniezione",
+    "foto",
+    "stampa"
+   ],
+   "tags": [
+    "Paola",
+    "Cappa",
+    "cugine",
+    "amiche",
+    "andare",
+    "trovare",
+    "cugina",
+    "assassina",
+    "Chiara",
+    "iniezione",
+    "foto",
+    "stampa"
+   ],
+   "speakers": [
+    "Fabrizio Corona (audio)",
+    "Paola Cappa (audio)",
+    "Ermanno Cappa (audio)",
+    "Bugalalla Crime conduttore"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona",
+    "Paola Cappa",
+    "Ermanno Cappa",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Paolo Reale",
+    "avvocato Tizzoni",
+    "Rita Preda",
+    "Erica",
+    "Stefania Cappa"
+   ]
+  },
+  {
+   "start": "131:15",
+   "end": "131:51",
+   "name": "Paola K chiede esclusive al padre Ermanno",
+   "category": "interview",
+   "source_title": "Garlasco: Gli Audio inediti tra Fabrizio Corona e Paola Cappa, la manipolazione della stampa",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Paola chiede al padre le esclusive e minaccia conseguenze se non le ottiene.",
+   "topics": [
+    "Paola K chiede esclusive al padre Ermanno",
+    "Paola",
+    "Ermanno",
+    "esclusive",
+    "giornale",
+    "fotografie",
+    "Chiara",
+    "Poggi",
+    "comunicazioni",
+    "zii",
+    "conseguenze",
+    "registrazioni",
+    "Paolo"
+   ],
+   "tags": [
+    "Paola",
+    "Ermanno",
+    "esclusive",
+    "giornale",
+    "fotografie",
+    "Chiara",
+    "Poggi",
+    "comunicazioni",
+    "zii",
+    "conseguenze",
+    "registrazioni",
+    "Paolo"
+   ],
+   "speakers": [
+    "Fabrizio Corona (audio)",
+    "Paola Cappa (audio)",
+    "Ermanno Cappa (audio)",
+    "Bugalalla Crime conduttore"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona",
+    "Paola Cappa",
+    "Ermanno Cappa",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Paolo Reale",
+    "avvocato Tizzoni",
+    "Rita Preda",
+    "Erica",
+    "Stefania Cappa"
+   ]
+  },
+  {
+   "start": "59:34",
+   "end": "60:11",
+   "name": "Famiglia K pronta a dire tutto in procura pulitissimi",
+   "category": "interview",
+   "source_title": "Garlasco: Gli Audio inediti tra Fabrizio Corona e Paola Cappa, la manipolazione della stampa",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Ai microfoni i Cappa si dichiarano pronti a parlare in procura e senza nulla da nascondere.",
+   "topics": [
+    "Famiglia K pronta a dire tutto in procura pulitissimi",
+    "famiglia",
+    "procura",
+    "dire",
+    "tutto",
+    "niente",
+    "nascondere",
+    "pulitissimi",
+    "telecamere",
+    "Corona",
+    "contatto"
+   ],
+   "tags": [
+    "famiglia",
+    "procura",
+    "dire",
+    "tutto",
+    "niente",
+    "nascondere",
+    "pulitissimi",
+    "telecamere",
+    "Corona",
+    "contatto"
+   ],
+   "speakers": [
+    "Fabrizio Corona (audio)",
+    "Paola Cappa (audio)",
+    "Ermanno Cappa (audio)",
+    "Bugalalla Crime conduttore"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona",
+    "Paola Cappa",
+    "Ermanno Cappa",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Paolo Reale",
+    "avvocato Tizzoni",
+    "Rita Preda",
+    "Erica",
+    "Stefania Cappa"
+   ]
+  },
+  {
+   "start": "123:20",
+   "end": "123:55",
+   "name": "GIP trova inverosimili spiegazioni telefono 118 solo indizi",
+   "category": "interview",
+   "source_title": "Garlasco: Gli Audio inediti tra Fabrizio Corona e Paola Cappa, la manipolazione della stampa",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Il commento distingue indizi e prove e critica le spiegazioni sulla telefonata al 118.",
+   "topics": [
+    "GIP trova inverosimili spiegazioni telefono 118 solo indizi",
+    "GIP",
+    "spiegazioni",
+    "inverosimili",
+    "telefonata",
+    "118",
+    "scavalcamento",
+    "volto",
+    "indizi",
+    "prove",
+    "colpevole",
+    "vero",
+    "Garlasco"
+   ],
+   "tags": [
+    "GIP",
+    "spiegazioni",
+    "inverosimili",
+    "telefonata",
+    "118",
+    "scavalcamento",
+    "volto",
+    "indizi",
+    "prove",
+    "colpevole",
+    "vero",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Fabrizio Corona (audio)",
+    "Paola Cappa (audio)",
+    "Ermanno Cappa (audio)",
+    "Bugalalla Crime conduttore"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona",
+    "Paola Cappa",
+    "Ermanno Cappa",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Paolo Reale",
+    "avvocato Tizzoni",
+    "Rita Preda",
+    "Erica",
+    "Stefania Cappa"
+   ]
+  },
+  {
+   "start": "60:24",
+   "end": "60:38",
+   "name": "Perché vado da mia cugina divento assassina?",
+   "category": "hook",
+   "source_title": "Garlasco: Gli Audio inediti tra Fabrizio Corona e Paola Cappa, la manipolazione della stampa",
+   "source_channel": "Bugalalla Crime",
+   "summary": "La frase più netta di Paola contro l'accusa di omicidio.",
+   "topics": [
+    "Perché vado da mia cugina divento assassina?",
+    "cugina",
+    "amica",
+    "assassina",
+    "Paola",
+    "Cappa",
+    "Chiara",
+    "Poggi",
+    "visita",
+    "colpevole"
+   ],
+   "tags": [
+    "cugina",
+    "amica",
+    "assassina",
+    "Paola",
+    "Cappa",
+    "Chiara",
+    "Poggi",
+    "visita",
+    "colpevole"
+   ],
+   "speakers": [
+    "Fabrizio Corona (audio)",
+    "Paola Cappa (audio)",
+    "Ermanno Cappa (audio)",
+    "Bugalalla Crime conduttore"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona",
+    "Paola Cappa",
+    "Ermanno Cappa",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Paolo Reale",
+    "avvocato Tizzoni",
+    "Rita Preda",
+    "Erica",
+    "Stefania Cappa"
+   ]
+  },
+  {
+   "start": "131:20",
+   "end": "131:34",
+   "name": "Paola vuole esclusive, conseguenze se no",
+   "category": "hook",
+   "source_title": "Garlasco: Gli Audio inediti tra Fabrizio Corona e Paola Cappa, la manipolazione della stampa",
+   "source_channel": "Bugalalla Crime",
+   "summary": "L'hook sulla richiesta di esclusive di Paola al padre.",
+   "topics": [
+    "Paola vuole esclusive, conseguenze se no",
+    "Paola",
+    "esclusive",
+    "padre",
+    "Ermanno",
+    "fotografie",
+    "Chiara",
+    "conseguenze",
+    "giornale"
+   ],
+   "tags": [
+    "Paola",
+    "esclusive",
+    "padre",
+    "Ermanno",
+    "fotografie",
+    "Chiara",
+    "conseguenze",
+    "giornale"
+   ],
+   "speakers": [
+    "Fabrizio Corona (audio)",
+    "Paola Cappa (audio)",
+    "Ermanno Cappa (audio)",
+    "Bugalalla Crime conduttore"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona",
+    "Paola Cappa",
+    "Ermanno Cappa",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Paolo Reale",
+    "avvocato Tizzoni",
+    "Rita Preda",
+    "Erica",
+    "Stefania Cappa"
+   ]
+  },
+  {
+   "start": "55:26",
+   "end": "55:37",
+   "name": "Se è stato lui lo dica se no venga fuori",
+   "category": "micro",
+   "source_title": "Garlasco: Gli Audio inediti tra Fabrizio Corona e Paola Cappa, la manipolazione della stampa",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Micro: Paola chiede che la storia finisca, vero colpevole o innocente.",
+   "topics": [
+    "Se è stato lui lo dica se no venga fuori",
+    "fosse",
+    "lui",
+    "crollato",
+    "ragazzo",
+    "mai",
+    "dichiarazioni",
+    "finire",
+    "questa",
+    "storia"
+   ],
+   "tags": [
+    "fosse",
+    "lui",
+    "crollato",
+    "ragazzo",
+    "mai",
+    "dichiarazioni",
+    "finire",
+    "questa",
+    "storia"
+   ],
+   "speakers": [
+    "Fabrizio Corona (audio)",
+    "Paola Cappa (audio)",
+    "Ermanno Cappa (audio)",
+    "Bugalalla Crime conduttore"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona",
+    "Paola Cappa",
+    "Ermanno Cappa",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Paolo Reale",
+    "avvocato Tizzoni",
+    "Rita Preda",
+    "Erica",
+    "Stefania Cappa"
+   ]
+  },
+  {
+   "start": "65:50",
+   "end": "66:02",
+   "name": "Paola-Erica tragedia genitori in Africa",
+   "category": "micro",
+   "source_title": "Garlasco: Gli Audio inediti tra Fabrizio Corona e Paola Cappa, la manipolazione della stampa",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Micro: inizio telefonata di Paola a Erica il 26 agosto 2007.",
+   "topics": [
+    "Paola-Erica tragedia genitori in Africa",
+    "Paola",
+    "Erica",
+    "tragedia",
+    "genitori",
+    "Africa",
+    "amiche",
+    "inculate",
+    "Stefania",
+    "foto",
+    "gemelle",
+    "Chiara"
+   ],
+   "tags": [
+    "Paola",
+    "Erica",
+    "tragedia",
+    "genitori",
+    "Africa",
+    "amiche",
+    "inculate",
+    "Stefania",
+    "foto",
+    "gemelle",
+    "Chiara"
+   ],
+   "speakers": [
+    "Fabrizio Corona (audio)",
+    "Paola Cappa (audio)",
+    "Ermanno Cappa (audio)",
+    "Bugalalla Crime conduttore"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona",
+    "Paola Cappa",
+    "Ermanno Cappa",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Paolo Reale",
+    "avvocato Tizzoni",
+    "Rita Preda",
+    "Erica",
+    "Stefania Cappa"
+   ]
+  }
+ ]
+}

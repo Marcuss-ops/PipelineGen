@@ -1,0 +1,76 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=lwKhJ7gxR-Q",
+ "title": "Trump isn't stopping Putin: what's really going on? Live with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "04:32",
+   "end": "05:08",
+   "topic": "Trump non sta fermando, mai rilasciato invio armi",
+   "vector_description": "Trump non sta fermando Putin mai rilasciato armi Polonia invadere documenti",
+   "summary": "Trump non sta fermando Putin: non ha mai rilasciato l'invio di armi e non risulta il piano di invadere la Polonia."
+  },
+  {
+   "clip_id": 2,
+   "start": "11:57",
+   "end": "12:31",
+   "topic": "Strategia della Casa Bianca dal 2017 al 2021",
+   "vector_description": "Casa Bianca strategia 2017 2021 primo mandato Trump documenti controllo",
+   "summary": "La strategia di fondo della Casa Bianca dal 2017 al 2021, durante il primo mandato di Trump."
+  },
+  {
+   "clip_id": 3,
+   "start": "14:29",
+   "end": "15:04",
+   "topic": "500 milioni di dollari per comprare armi da girare a Kiev",
+   "vector_description": "500 milioni dollari armi comprare girare Ucraina meccanismo Pool Trump",
+   "summary": "500 milioni di dollari per comprare armi da girare all'Ucraina attraverso il meccanismo Pool."
+  },
+  {
+   "clip_id": 4,
+   "start": "20:00",
+   "end": "20:35",
+   "topic": "Meloni e Draghi contrari, novembre gruppo Ramstein",
+   "vector_description": "Meloni Draghi contrari novembre Ramstein Ucraina armi Trump Pool",
+   "summary": "Meloni e Mario Draghi erano contrari: nel novembre del gruppo Ramstein la partita delle armi."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:29",
+   "end": "01:44",
+   "topic": "Trump, Unione Europea e Inghilterra divisi",
+   "vector_description": "Trump non ferma Putin Unione Europea Inghilterra divisi Ucraina chiudere",
+   "summary": "Trump non sta fermando Putin, con Unione Europea e Inghilterra profondamente divise."
+  },
+  {
+   "hook_id": 2,
+   "start": "06:56",
+   "end": "07:10",
+   "topic": "Voglio la demilitarizzazione, non solo territori",
+   "vector_description": "territori non bastano demilitarizzazione Ucraina voglio trattare diplomatici",
+   "summary": "'I territoriali non bastano, io voglio la demilitarizzazione' dell'Ucraina per poter trattare."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "13:30",
+   "end": "13:44",
+   "topic": "Meloni non inviare armi",
+   "vector_description": "Meloni non inviare armi dollari armamenti statunitensi Trump",
+   "summary": "Detto a Meloni di non inviare armi: dollari di armamenti statunitensi in gioco."
+  },
+  {
+   "micro_id": 2,
+   "start": "23:45",
+   "end": "23:58",
+   "topic": "Ripete pappagallescamente frasi",
+   "vector_description": "pappagallescamente frasi conduttori televisivi ripetono Orsini",
+   "summary": "Frasi ripetute pappagallescamente dai conduttori televisivi."
+  }
+ ]
+}

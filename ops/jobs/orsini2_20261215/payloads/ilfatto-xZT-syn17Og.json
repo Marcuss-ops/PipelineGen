@@ -1,0 +1,349 @@
+{
+ "url": "https://www.youtube.com/watch?v=xZT-syn17Og",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-xZT-syn17Og - Putin's fury over Kyiv. The live broadcast with Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "03:03",
+   "end": "03:38",
+   "name": "Quantità impressionante di missili russi",
+   "category": "interview",
+   "source_title": "Putin's fury over Kyiv. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La quantità impressionante di missili e i problemi se Putin cannoneggia la difesa aerea ucraina.",
+   "topics": [
+    "Quantità impressionante di missili russi",
+    "missili",
+    "quantità",
+    "impressionante",
+    "Russia",
+    "Ucraina",
+    "cannoneggiare",
+    "difesa",
+    "aerea"
+   ],
+   "tags": [
+    "missili",
+    "quantità",
+    "impressionante",
+    "Russia",
+    "Ucraina",
+    "cannoneggiare",
+    "difesa",
+    "aerea"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "06:15",
+   "end": "06:51",
+   "name": "Leggerò tre documenti, Putin si oppone al cessate il fuoco",
+   "category": "interview",
+   "source_title": "Putin's fury over Kyiv. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini leggerà tre documenti: Putin si oppone al cessate il fuoco da superpotenza militare.",
+   "topics": [
+    "Leggerò tre documenti, Putin si oppone al cessate il fuoco",
+    "tre",
+    "documenti",
+    "Putin",
+    "oppone",
+    "cessate",
+    "fuoco",
+    "superpotenza",
+    "militare",
+    "russo"
+   ],
+   "tags": [
+    "tre",
+    "documenti",
+    "Putin",
+    "oppone",
+    "cessate",
+    "fuoco",
+    "superpotenza",
+    "militare",
+    "russo"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "19:54",
+   "end": "20:31",
+   "name": "Bombardamenti di Trump, Jake Sullivan consigliere",
+   "category": "interview",
+   "source_title": "Putin's fury over Kyiv. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Il giorno dei bombardamenti di Trump: Jake Sullivan, consigliere per la sicurezza nazionale.",
+   "topics": [
+    "Bombardamenti di Trump, Jake Sullivan consigliere",
+    "bombardamenti",
+    "Trump",
+    "Jake",
+    "Sullivan",
+    "consigliere",
+    "sicurezza",
+    "nazionale",
+    "Estonia",
+    "manutenzione"
+   ],
+   "tags": [
+    "bombardamenti",
+    "Trump",
+    "Jake",
+    "Sullivan",
+    "consigliere",
+    "sicurezza",
+    "nazionale",
+    "Estonia",
+    "manutenzione"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "24:06",
+   "end": "24:42",
+   "name": "Crosetto governo fantoccio della Casa Bianca",
+   "category": "interview",
+   "source_title": "Putin's fury over Kyiv. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "'È un governo fantoccio della Casa Bianca': Crosetto e il Corriere della Sera.",
+   "topics": [
+    "Crosetto governo fantoccio della Casa Bianca",
+    "Crosetto",
+    "governo",
+    "fantoccio",
+    "Casa",
+    "Bianca",
+    "proteggere",
+    "palestinesi",
+    "Corriere",
+    "Sera"
+   ],
+   "tags": [
+    "Crosetto",
+    "governo",
+    "fantoccio",
+    "Casa",
+    "Bianca",
+    "proteggere",
+    "palestinesi",
+    "Corriere",
+    "Sera"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "21:34",
+   "end": "21:47",
+   "name": "Soltanto uno a difesa di Roma",
+   "category": "hook",
+   "source_title": "Putin's fury over Kyiv. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Soltanto uno a difesa di Roma: i sistemi Patriot e le difese missilistiche.",
+   "topics": [
+    "Soltanto uno a difesa di Roma",
+    "difesa",
+    "Roma",
+    "Patriot",
+    "sistemi",
+    "missilistici",
+    "Ucraina"
+   ],
+   "tags": [
+    "difesa",
+    "Roma",
+    "Patriot",
+    "sistemi",
+    "missilistici",
+    "Ucraina"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "08:15",
+   "end": "08:28",
+   "name": "Sistemi missilistici Patriot efficaci",
+   "category": "hook",
+   "source_title": "Putin's fury over Kyiv. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Sistemi missilistici Patriot efficaci, come sostiene anche il governo Meloni.",
+   "topics": [
+    "Sistemi missilistici Patriot efficaci",
+    "sistemi",
+    "missilistici",
+    "Patriot",
+    "efficaci",
+    "governo",
+    "Meloni",
+    "convinti"
+   ],
+   "tags": [
+    "sistemi",
+    "missilistici",
+    "Patriot",
+    "efficaci",
+    "governo",
+    "Meloni",
+    "convinti"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "00:03",
+   "end": "00:17",
+   "name": "Ben ritrovati a Sicurezza con Orsini",
+   "category": "micro",
+   "source_title": "Putin's fury over Kyiv. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Apertura dell'appuntamento con Sicurezza e Alessandro Orsini.",
+   "topics": [
+    "Ben ritrovati a Sicurezza con Orsini",
+    "ben",
+    "ritrovati",
+    "Sicurezza",
+    "Alessandro",
+    "Orsini",
+    "Fatto",
+    "Quotidiano"
+   ],
+   "tags": [
+    "ben",
+    "ritrovati",
+    "Sicurezza",
+    "Alessandro",
+    "Orsini",
+    "Fatto",
+    "Quotidiano"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "23:42",
+   "end": "23:55",
+   "name": "Il cuore dei miei studi sulla manipolazione",
+   "category": "micro",
+   "source_title": "Putin's fury over Kyiv. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Il cuore degli studi di Orsini sulla manipolazione, tra Crosetto e le interviste.",
+   "topics": [
+    "Il cuore dei miei studi sulla manipolazione",
+    "cuore",
+    "studi",
+    "manipolazione",
+    "Orsini",
+    "Crosetto",
+    "intervista"
+   ],
+   "tags": [
+    "cuore",
+    "studi",
+    "manipolazione",
+    "Orsini",
+    "Crosetto",
+    "intervista"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  }
+ ]
+}

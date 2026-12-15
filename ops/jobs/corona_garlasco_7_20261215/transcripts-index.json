@@ -1,0 +1,72 @@
+[
+ {
+  "group": "corona",
+  "url": "https://www.youtube.com/watch?v=bHZNiiCAA4c",
+  "title": "",
+  "video_id": "bHZNiiCAA4c",
+  "ok": true,
+  "language": "it",
+  "cues": 2143,
+  "cached": true
+ },
+ {
+  "group": "corona",
+  "url": "https://www.youtube.com/watch?v=-Kc53aJl3ds",
+  "title": "",
+  "video_id": "-Kc53aJl3ds",
+  "ok": true,
+  "language": "it",
+  "cues": 3749,
+  "cached": true
+ },
+ {
+  "group": "corona",
+  "url": "https://www.youtube.com/watch?v=4VgY1zHqU3M",
+  "title": "",
+  "video_id": "4VgY1zHqU3M",
+  "ok": true,
+  "language": "it",
+  "cues": 83,
+  "cached": true
+ },
+ {
+  "group": "corona",
+  "url": "https://www.youtube.com/watch?v=CHn2h59EptE",
+  "title": "",
+  "video_id": "CHn2h59EptE",
+  "ok": true,
+  "language": "it",
+  "cues": 1787,
+  "cached": true
+ },
+ {
+  "group": "corona",
+  "url": "https://www.youtube.com/watch?v=WBS2YDn7mBw",
+  "title": "",
+  "video_id": "WBS2YDn7mBw",
+  "ok": true,
+  "language": "it",
+  "cues": 1168,
+  "cached": true
+ },
+ {
+  "group": "corona",
+  "url": "https://www.youtube.com/watch?v=qkp1IwW7vvQ",
+  "title": "",
+  "video_id": "qkp1IwW7vvQ",
+  "ok": true,
+  "language": "it",
+  "cues": 566,
+  "cached": true
+ },
+ {
+  "group": "corona",
+  "url": "https://www.youtube.com/watch?v=1qv_6ahLno0",
+  "title": "",
+  "video_id": "1qv_6ahLno0",
+  "ok": false,
+  "error": "HTTP 502: {\"error\":\"subtitles.FetchSegmentSubtitles: fetch: subtitles: yt-dlp failed: command /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/scripts/yt-dlp-pipeline failed: exit status 1 (stdo",
+  "language": null,
+  "cues": 0
+ }
+]

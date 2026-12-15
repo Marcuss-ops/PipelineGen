@@ -1,0 +1,93 @@
+{
+ "group": "durso",
+ "video_url": "https://www.youtube.com/watch?v=mog-ixxQlPY",
+ "title": "Il giudizio sul Tango di Barbara D'Urso e Pasquale La Rocca - Ballando con le Stelle 04/10/2025",
+ "channel": "Rai",
+ "celebrity": "Barbara D'Urso",
+ "speakers": [
+  "Barbara D'Urso",
+  "Pasquale La Rocca",
+  "Rossella Erra"
+ ],
+ "mentioned_people": [
+  "Barbara D'Urso",
+  "Pasquale La Rocca",
+  "Rossella Erra",
+  "Guillermo Mariotto",
+  "Fabio Canino",
+  "Ivan Zazzaroni",
+  "Selvaggia Lucarelli"
+ ],
+ "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+ "subfolder_name": "20261215-clips-mog-ixxQlPY",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:43",
+   "end": "01:18",
+   "topic": "Vedere il cuore di Barbara nei giudizi sul tango",
+   "vector_description": "cuore Barbara D'Urso tango giudizi Rossella complicità ballo Ballando con le Stelle Pasquale La Rocca",
+   "summary": "La giuria parla del tango e della complicità tra Barbara e Pasquale: si vuole vedere il cuore di Barbara."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:36",
+   "end": "03:12",
+   "topic": "La soddisfazione di ballare con Pasquale e lasciarsi andare",
+   "vector_description": "soddisfazione ballare Pasquale La Rocca lasciarti andare storia raccontata invito Barbara D'Urso tango",
+   "summary": "Barbara racconta la soddisfazione di ballare con Pasquale e l'invito a lasciarsi andare, dopo aver raccontato la sua storia."
+  },
+  {
+   "clip_id": 3,
+   "start": "06:05",
+   "end": "06:41",
+   "topic": "Barbara in terza persona, tutti se la dimenticano",
+   "vector_description": "tutto nero tutto forte Santa Barbara liberate terza persona Barbara D'Urso dimenticano tutti Pasquale fuoco dentro napoletana",
+   "summary": "Momento intenso del tango: tutto nero, tutto forte; Barbara in terza persona e Pasquale dice che se la dimenticano tutti."
+  },
+  {
+   "clip_id": 4,
+   "start": "13:30",
+   "end": "14:04",
+   "topic": "Se fossi stata conduttrice sarei stata contenta, performance migliore",
+   "vector_description": "conduttrice contenta sacrificio performance migliore stasera giuria Barbara D'Urso Pasquale tango",
+   "summary": "Barbara risponde sul 'se fossi stata conduttrice' e la giuria riconosce la performance migliore della serata."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "08:44",
+   "end": "08:59",
+   "topic": "C'è stata un'imperfezione, lui perde l'equilibrio",
+   "vector_description": "imperfezione equilibrio Pasquale perde equilibrio tango Barbara D'Urso giuria",
+   "summary": "La giuria nota un'imperfezione: Pasquale perde l'equilibrio durante il tango."
+  },
+  {
+   "hook_id": 2,
+   "start": "15:30",
+   "end": "15:44",
+   "topic": "Ho rosicato, non è così",
+   "vector_description": "rosicato prove 100 volte me stessa Barbara D'Urso Ballando Pasquale",
+   "summary": "Barbara: ho rosicato nelle prove 100 volte, ma non è così; parla di se stessa in gara."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "13:04",
+   "end": "13:17",
+   "topic": "Di Barbara, di Barbara D'Urso, di me",
+   "vector_description": "di me Barbara D'Urso scusami terza persona conduttrice",
+   "summary": "Barbara si corregge in diretta: di me, di Barbara D'Urso, scusami, scusami."
+  },
+  {
+   "micro_id": 2,
+   "start": "16:21",
+   "end": "16:35",
+   "topic": "Voti: Zazaroni, Canino, Mariotto",
+   "vector_description": "voti Zazzaroni Canino Mariotto 7 Barbara Pasquale applauso",
+   "summary": "Proclamazione voti della giuria per Barbara e Pasquale, tra gli applausi."
+  }
+ ]
+}

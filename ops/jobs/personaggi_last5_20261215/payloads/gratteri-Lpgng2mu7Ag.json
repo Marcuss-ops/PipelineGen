@@ -1,0 +1,259 @@
+{
+ "url": "https://www.youtube.com/watch?v=Lpgng2mu7Ag",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1oW6xyqgA9Q-vb2K0eucM4bwCiZrwDqFS",
+  "subfolder_name": "20261215-clips-Lpgng2mu7Ag - Gratteri: come le mafie si mimetizzano tra noi",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "03:53",
+   "end": "04:25",
+   "name": "I dipendenti voteranno per il candidato scelto dal capo mafia",
+   "category": "interview",
+   "source_title": "Gratteri: come le mafie si mimetizzano tra noi",
+   "source_channel": "",
+   "summary": "I dipendenti voteranno per il candidato prescelto dal capo mafia: le mafie al Nord controllano i voti.",
+   "topics": [
+    "I dipendenti voteranno per il candidato scelto dal capo mafia",
+    "dipendenti",
+    "voteranno",
+    "candidato",
+    "capo",
+    "mafia",
+    "voti",
+    "controllare",
+    "Gratteri",
+    "mafie",
+    "nord"
+   ],
+   "tags": [
+    "dipendenti",
+    "voteranno",
+    "candidato",
+    "capo",
+    "mafia",
+    "voti",
+    "controllare",
+    "Gratteri",
+    "mafie",
+    "nord"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "04:58",
+   "end": "05:31",
+   "name": "Per guadagnare è importante riciclare il denaro",
+   "category": "interview",
+   "source_title": "Gratteri: come le mafie si mimetizzano tra noi",
+   "source_channel": "",
+   "summary": "Guadagnare è importante, ma riciclare è fondamentale: il passaggio dei 1000 euro.",
+   "topics": [
+    "Per guadagnare è importante riciclare il denaro",
+    "guadagnare",
+    "riciclare",
+    "denaro",
+    "Sporco",
+    "1000",
+    "commerciante",
+    "Scandicci",
+    "Gratteri"
+   ],
+   "tags": [
+    "guadagnare",
+    "riciclare",
+    "denaro",
+    "Sporco",
+    "1000",
+    "commerciante",
+    "Scandicci",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "20:13",
+   "end": "20:46",
+   "name": "Le mafie vivono tra di noi, somigliano tantissimo",
+   "category": "interview",
+   "source_title": "Gratteri: come le mafie si mimetizzano tra noi",
+   "source_channel": "",
+   "summary": "Le mafie vivono tra di noi e somigliano tantissimo alla società che le circonda.",
+   "topics": [
+    "Le mafie vivono tra di noi, somigliano tantissimo",
+    "mafie",
+    "vivono",
+    "noi",
+    "somigliano",
+    "tantissimo",
+    "giacca",
+    "Gratteri"
+   ],
+   "tags": [
+    "mafie",
+    "vivono",
+    "noi",
+    "somigliano",
+    "tantissimo",
+    "giacca",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "00:04",
+   "end": "00:17",
+   "name": "Le mafie esistono e si trasformano",
+   "category": "hook",
+   "source_title": "Gratteri: come le mafie si mimetizzano tra noi",
+   "source_channel": "",
+   "summary": "Oggi che dire? Le mafie esistono, le mafie si trasformano.",
+   "topics": [
+    "Le mafie esistono e si trasformano",
+    "mafie",
+    "esistono",
+    "trasformano",
+    "interagiamo",
+    "Gratteri",
+    "lezione"
+   ],
+   "tags": [
+    "mafie",
+    "esistono",
+    "trasformano",
+    "interagiamo",
+    "Gratteri",
+    "lezione"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "13:49",
+   "end": "14:04",
+   "name": "Le mafie sono al Nord",
+   "category": "hook",
+   "source_title": "Gratteri: come le mafie si mimetizzano tra noi",
+   "source_channel": "",
+   "summary": "Le mafie sono al Nord perché lì si fanno gli affari.",
+   "topics": [
+    "Le mafie sono al Nord",
+    "mafie",
+    "nord",
+    "Lombardia",
+    "Milano",
+    "affari",
+    "Gratteri"
+   ],
+   "tags": [
+    "mafie",
+    "nord",
+    "Lombardia",
+    "Milano",
+    "affari",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "21:48",
+   "end": "22:01",
+   "name": "Un chilo di cocaina nella foresta costa minimo tanto",
+   "category": "micro",
+   "source_title": "Gratteri: come le mafie si mimetizzano tra noi",
+   "source_channel": "",
+   "summary": "Un chilo di cocaina nella foresta costa minimo; le mafie di serie A ne portano tonnellate.",
+   "topics": [
+    "Un chilo di cocaina nella foresta costa minimo tanto",
+    "cocaina",
+    "foresta",
+    "chilo",
+    "minimo",
+    "tonnellate",
+    "Sud",
+    "America",
+    "Gratteri"
+   ],
+   "tags": [
+    "cocaina",
+    "foresta",
+    "chilo",
+    "minimo",
+    "tonnellate",
+    "Sud",
+    "America",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  }
+ ]
+}

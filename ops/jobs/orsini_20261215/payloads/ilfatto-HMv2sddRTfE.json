@@ -1,0 +1,475 @@
+{
+ "url": "https://www.youtube.com/watch?v=HMv2sddRTfE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-HMv2sddRTfE - Putin destroys Ukraine. The live broadcast with Alessan",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "15:25",
+   "end": "16:01",
+   "name": "Russia ha gia ottenuto Ucraina fuori dalla NATO",
+   "category": "interview",
+   "source_title": "Putin destroys Ukraine. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini: primo obiettivo russo già ottenuto, Ucraina fuori dalla NATO.",
+   "topics": [
+    "Russia ha gia ottenuto Ucraina fuori dalla NATO",
+    "Russia",
+    "obiettivi",
+    "politici",
+    "Ucraina",
+    "entrerà",
+    "NATO",
+    "bombardata",
+    "finché",
+    "esiste",
+    "possibilità",
+    "ingresso"
+   ],
+   "tags": [
+    "Russia",
+    "obiettivi",
+    "politici",
+    "Ucraina",
+    "entrerà",
+    "NATO",
+    "bombardata",
+    "finché",
+    "esiste",
+    "possibilità",
+    "ingresso"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "21:15",
+   "end": "21:51",
+   "name": "NATO senza armi non puo dare a Zelensky cio che serve",
+   "category": "interview",
+   "source_title": "Putin destroys Ukraine. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La NATO non riesce a rifornire Zelensky di ciò che gli serve.",
+   "topics": [
+    "NATO senza armi non puo dare a Zelensky cio che serve",
+    "NATO",
+    "senza",
+    "armi",
+    "Zelensky",
+    "lungo",
+    "periodo",
+    "breve",
+    "industria",
+    "militare",
+    "Russia",
+    "sovrastante"
+   ],
+   "tags": [
+    "NATO",
+    "senza",
+    "armi",
+    "Zelensky",
+    "lungo",
+    "periodo",
+    "breve",
+    "industria",
+    "militare",
+    "Russia",
+    "sovrastante"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "24:11",
+   "end": "24:45",
+   "name": "Europa militarmente irrilevante industria russa sovrastante",
+   "category": "interview",
+   "source_title": "Putin destroys Ukraine. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini elenca i punti: Europa irrilevante, industria russa superiore.",
+   "topics": [
+    "Europa militarmente irrilevante industria russa sovrastante",
+    "Europa",
+    "militarmente",
+    "irrilevante",
+    "punto",
+    "industria",
+    "militare",
+    "Russia",
+    "sovrastante",
+    "NATO",
+    "Putin",
+    "evidente"
+   ],
+   "tags": [
+    "Europa",
+    "militarmente",
+    "irrilevante",
+    "punto",
+    "industria",
+    "militare",
+    "Russia",
+    "sovrastante",
+    "NATO",
+    "Putin",
+    "evidente"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "24:35",
+   "end": "25:10",
+   "name": "Iran sconfitta strategica pesantissima USA senza munizioni",
+   "category": "interview",
+   "source_title": "Putin destroys Ukraine. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "L'Iran avrebbe inflitto agli USA una sconfitta strategica pesantissima.",
+   "topics": [
+    "Iran sconfitta strategica pesantissima USA senza munizioni",
+    "Iran",
+    "sconfitta",
+    "strategica",
+    "Stati",
+    "Uniti",
+    "senza",
+    "munizioni",
+    "guerra",
+    "lungo",
+    "periodo",
+    "giorni",
+    "alta",
+    "intensità"
+   ],
+   "tags": [
+    "Iran",
+    "sconfitta",
+    "strategica",
+    "Stati",
+    "Uniti",
+    "senza",
+    "munizioni",
+    "guerra",
+    "lungo",
+    "periodo",
+    "giorni",
+    "alta",
+    "intensità"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "32:30",
+   "end": "33:05",
+   "name": "Bomba atomica iraniana Medio Oriente meno insanguinato",
+   "category": "interview",
+   "source_title": "Putin destroys Ukraine. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini difende la deterrenza nucleare iraniana come stabilizzante.",
+   "topics": [
+    "Bomba atomica iraniana Medio Oriente meno insanguinato",
+    "Iran",
+    "bomba",
+    "atomica",
+    "deterrenza",
+    "nucleare",
+    "Medio",
+    "Oriente",
+    "giusto",
+    "insanguinato"
+   ],
+   "tags": [
+    "Iran",
+    "bomba",
+    "atomica",
+    "deterrenza",
+    "nucleare",
+    "Medio",
+    "Oriente",
+    "giusto",
+    "insanguinato"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "24:11",
+   "end": "24:24",
+   "name": "L Europa è militarmente irrilevante punto",
+   "category": "hook",
+   "source_title": "Putin destroys Ukraine. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook numerato di Orsini sull'irrilevanza militare europea.",
+   "topics": [
+    "L Europa è militarmente irrilevante punto",
+    "Europa",
+    "militarmente",
+    "irrilevante",
+    "punto",
+    "industria",
+    "Russia",
+    "sovrastante",
+    "NATO"
+   ],
+   "tags": [
+    "Europa",
+    "militarmente",
+    "irrilevante",
+    "punto",
+    "industria",
+    "Russia",
+    "sovrastante",
+    "NATO"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "15:25",
+   "end": "15:40",
+   "name": "Ucraina non entrerà nella NATO obiettivo già strappato",
+   "category": "hook",
+   "source_title": "Putin destroys Ukraine. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook sul traguardo russo già raggiunto.",
+   "topics": [
+    "Ucraina non entrerà nella NATO obiettivo già strappato",
+    "Ucraina",
+    "entrerà",
+    "NATO",
+    "obiettivo",
+    "conseguito",
+    "Russia",
+    "bombardata",
+    "possibilità",
+    "ingresso"
+   ],
+   "tags": [
+    "Ucraina",
+    "entrerà",
+    "NATO",
+    "obiettivo",
+    "conseguito",
+    "Russia",
+    "bombardata",
+    "possibilità",
+    "ingresso"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "06:14",
+   "end": "06:28",
+   "name": "Zelensky santo dissentire era putinismo",
+   "category": "micro",
+   "source_title": "Putin destroys Ukraine. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: quando dissentire su Zelensky era putinismo.",
+   "topics": [
+    "Zelensky santo dissentire era putinismo",
+    "Meloni",
+    "Crosetto",
+    "Zelensky",
+    "santo",
+    "dissentire",
+    "putinismo",
+    "prova",
+    "certa",
+    "bugiardo"
+   ],
+   "tags": [
+    "Meloni",
+    "Crosetto",
+    "Zelensky",
+    "santo",
+    "dissentire",
+    "putinismo",
+    "prova",
+    "certa",
+    "bugiardo"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "31:40",
+   "end": "31:52",
+   "name": "Potere assoluto USA Israele conseguenza genocidio Gaza",
+   "category": "micro",
+   "source_title": "Putin destroys Ukraine. The live broadcast with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: potere assoluto in Medio Oriente e Gaza.",
+   "topics": [
+    "Potere assoluto USA Israele conseguenza genocidio Gaza",
+    "Stati",
+    "Uniti",
+    "Israele",
+    "potere",
+    "assoluto",
+    "Medio",
+    "Oriente",
+    "genocidio",
+    "Gaza",
+    "teoria",
+    "liberale",
+    "bene"
+   ],
+   "tags": [
+    "Stati",
+    "Uniti",
+    "Israele",
+    "potere",
+    "assoluto",
+    "Medio",
+    "Oriente",
+    "genocidio",
+    "Gaza",
+    "teoria",
+    "liberale",
+    "bene"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  }
+ ]
+}

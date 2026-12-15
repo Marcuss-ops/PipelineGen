@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=EKi1zrlYb48",
+ "title": "L’origine della malavita in Italia e nel mondo - chiacchierata lunga con Roberto Saviano",
+ "channel": "",
+ "subject": "Roberto Saviano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "06:24",
+   "end": "07:02",
+   "topic": "Rituale di affiliazione, un documento concluso",
+   "vector_description": "rituale affiliazione documento concluso Cosa Nostra unitaria Saviano",
+   "summary": "Il rituale di affiliazione come documento concluso: Cosa Nostra unitaria."
+  },
+  {
+   "clip_id": 2,
+   "start": "16:50",
+   "end": "17:24",
+   "topic": "Mafia russa e altre mafie, cugini con cui mantieni rapporti",
+   "vector_description": "mafia russa cugini rapporti mantieni Saviano Geopop mondo",
+   "summary": "C'è la mafia russa, la mafia...: cugini con cui mantieni i rapporti."
+  },
+  {
+   "clip_id": 3,
+   "start": "35:45",
+   "end": "36:19",
+   "topic": "La rivoluzione di Raffaele Cutolo negli anni 80",
+   "vector_description": "rivoluzione Raffaele Cutolo anni ottanta ottanta Saviano",
+   "summary": "La rivoluzione di Raffaele Cutolo negli anni 80."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "29:40",
+   "end": "29:51",
+   "topic": "Una cosa gigantesca, mostruosa",
+   "vector_description": "gigantesca mostruosa cosa Saviano patate fondamentale",
+   "summary": "Una cosa gigantesca, mostruosa, sulla quale è fondamentale..."
+  },
+  {
+   "hook_id": 2,
+   "start": "04:10",
+   "end": "04:23",
+   "topic": "Io lo battezzo con ferri e catene",
+   "vector_description": "ferri catene battezzo vent'anni Favignana Saviano",
+   "summary": "Io lo battezzo con ferri e catene: vent'anni a Favignana."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "30:59",
+   "end": "31:13",
+   "topic": "Le sigarette peggiori erano state prodotte per il...",
+   "vector_description": "sigarette peggiori prodotte Saviano Zazza Michele",
+   "summary": "Le sigarette peggiori erano state prodotte per... con Michele Zazza."
+  }
+ ]
+}

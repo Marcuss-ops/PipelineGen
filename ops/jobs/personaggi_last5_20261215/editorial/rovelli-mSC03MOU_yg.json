@@ -1,0 +1,73 @@
+{
+ "group": "rovelli",
+ "video_url": "https://www.youtube.com/watch?v=mSC03MOU_yg",
+ "title": "Carlo Rovelli presenta \"Buchi bianchi\"",
+ "channel": "",
+ "celebrity": "Carlo Rovelli",
+ "speakers": [
+  "Carlo Rovelli"
+ ],
+ "mentioned_people": [
+  "Carlo Rovelli",
+  "Luciano Fontana",
+  "Werner Heisenberg",
+  "Erwin Schrodinger",
+  "Nagarjuna"
+ ],
+ "folder_id": "1VubTiyWAivAwft_oZvhisnLvLgBvLu0c",
+ "subfolder_name": "20261215-clips-mSC03MOU_yg - Carlo Rovelli presenta \"Buchi bianchi\"",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "05:21",
+   "end": "05:55",
+   "topic": "Vita morale etica, cosa significa",
+   "vector_description": "vita morale etica cosa significa Rovelli libro diverso",
+   "summary": "È un libro un po' diverso: vita, morale, etica, cosa significa?"
+  },
+  {
+   "clip_id": 2,
+   "start": "13:54",
+   "end": "14:28",
+   "topic": "Nei miei libri parlo di...",
+   "vector_description": "miei libri parlo Rovelli motivo bene parola Che Dirò",
+   "summary": "Questo è il motivo per cui nei miei libri parlo di..."
+  },
+  {
+   "clip_id": 3,
+   "start": "17:02",
+   "end": "17:36",
+   "topic": "Probabilità e...",
+   "vector_description": "probabilità Rovelli idea stravagante ancora più",
+   "summary": "C'è un'altra idea ancora più stravagante: probabilità e..."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "03:09",
+   "end": "03:23",
+   "topic": "Divulgatore, una cosa molto difficile",
+   "vector_description": "divulgatore difficile cosa fisica terreno studi ispanici Rovelli",
+   "summary": "Soprattutto sul terreno della fisica: divulgatore è una cosa molto difficile."
+  },
+  {
+   "hook_id": 2,
+   "start": "04:44",
+   "end": "04:58",
+   "topic": "Un libro un po' diverso da quello...",
+   "vector_description": "libro diverso poco Rovelli vita morale etica",
+   "summary": "È un libro un po' diverso dagli altri."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:19",
+   "topic": "Buonasera a tutti",
+   "vector_description": "buonasera tutti Rovelli presentazione Buchi bianchi",
+   "summary": "Buonasera insegnanti e a tutti, diamo il benvenuto."
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "url": "https://www.youtube.com/watch?v=eR-MV115mTo",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-eR-MV115mTo - SAFE: Is Italy preparing for war? Live with Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "03:44",
+   "end": "04:19",
+   "name": "500 aerei americani, allargamento NATO in Svezia",
+   "category": "interview",
+   "source_title": "SAFE: Is Italy preparing for war? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "500 aerei americani decollati per l'allargamento NATO: la Svezia è entrata e l'F-16 americano è il segnale.",
+   "topics": [
+    "500 aerei americani, allargamento NATO in Svezia",
+    "500",
+    "aerei",
+    "americani",
+    "decollati",
+    "allargamento",
+    "NATO",
+    "Svezia",
+    "F-16",
+    "Stati",
+    "Uniti",
+    "notizia"
+   ],
+   "tags": [
+    "500",
+    "aerei",
+    "americani",
+    "decollati",
+    "allargamento",
+    "NATO",
+    "Svezia",
+    "F-16",
+    "Stati",
+    "Uniti",
+    "notizia"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "05:24",
+   "end": "05:58",
+   "name": "SAFE Security Action for Europe spiegato",
+   "category": "interview",
+   "source_title": "SAFE: Is Italy preparing for war? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "SAFE spiegato: Security Action for Europe, con la sociologia comprendente di Max Weber.",
+   "topics": [
+    "SAFE Security Action for Europe spiegato",
+    "SAFE",
+    "Security",
+    "Action",
+    "for",
+    "Europe",
+    "sociologia",
+    "Max",
+    "Weber",
+    "notizia",
+    "Stati",
+    "Uniti"
+   ],
+   "tags": [
+    "SAFE",
+    "Security",
+    "Action",
+    "for",
+    "Europe",
+    "sociologia",
+    "Max",
+    "Weber",
+    "notizia",
+    "Stati",
+    "Uniti"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "14:49",
+   "end": "15:24",
+   "name": "15 miliardi UE per radicare la guerra dei russi",
+   "category": "interview",
+   "source_title": "SAFE: Is Italy preparing for war? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "15 miliardi di euro per radicare la guerra, in modo speculare alla morte dei russi.",
+   "topics": [
+    "15 miliardi UE per radicare la guerra dei russi",
+    "miliardi",
+    "euro",
+    "Unione",
+    "Europea",
+    "radicare",
+    "guerra",
+    "russi",
+    "speculare",
+    "morte"
+   ],
+   "tags": [
+    "miliardi",
+    "euro",
+    "Unione",
+    "Europea",
+    "radicare",
+    "guerra",
+    "russi",
+    "speculare",
+    "morte"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "19:44",
+   "end": "20:17",
+   "name": "Stato finale della Germania, vertice di Arkhyz",
+   "category": "interview",
+   "source_title": "SAFE: Is Italy preparing for war? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Lo stato finale della Germania firmato: il vertice di Arkhyz e le testate nucleari.",
+   "topics": [
+    "Stato finale della Germania, vertice di Arkhyz",
+    "Germania",
+    "finale",
+    "firmato",
+    "vertice",
+    "Arkhyz",
+    "Est",
+    "testate",
+    "nucleari"
+   ],
+   "tags": [
+    "Germania",
+    "finale",
+    "firmato",
+    "vertice",
+    "Arkhyz",
+    "Est",
+    "testate",
+    "nucleari"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "11:06",
+   "end": "11:19",
+   "name": "Leyen ha dichiarato che radicare gli italiani nella morte",
+   "category": "hook",
+   "source_title": "SAFE: Is Italy preparing for war? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Ursula von der Leyen ha dichiarato di radicare gli italiani nella morte in una guerra che peggiora.",
+   "topics": [
+    "Leyen ha dichiarato che radicare gli italiani nella morte",
+    "von",
+    "der",
+    "Leyen",
+    "radicare",
+    "italiani",
+    "morte",
+    "dichiarato",
+    "guerra",
+    "peggiorando"
+   ],
+   "tags": [
+    "von",
+    "der",
+    "Leyen",
+    "radicare",
+    "italiani",
+    "morte",
+    "dichiarato",
+    "guerra",
+    "peggiorando"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "07:38",
+   "end": "07:53",
+   "name": "Difesa italiana e Ucraina paese stracorroto",
+   "category": "hook",
+   "source_title": "SAFE: Is Italy preparing for war? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La Difesa italiana e l'Ucraina, paese stracorrotissimo: come spalancare le porte alla NATO.",
+   "topics": [
+    "Difesa italiana e Ucraina paese stracorroto",
+    "Difesa",
+    "italiana",
+    "Ucraina",
+    "paese",
+    "stracorroto",
+    "spalancare",
+    "porte",
+    "NATO"
+   ],
+   "tags": [
+    "Difesa",
+    "italiana",
+    "Ucraina",
+    "paese",
+    "stracorroto",
+    "spalancare",
+    "porte",
+    "NATO"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "15:56",
+   "end": "16:09",
+   "name": "Vilfredo Pareto, sociologia politica",
+   "category": "micro",
+   "source_title": "SAFE: Is Italy preparing for war? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Vilfredo Pareto e sociologia politica: l'Unione Europea si compone di 27 stati.",
+   "topics": [
+    "Vilfredo Pareto, sociologia politica",
+    "Vilfredo",
+    "Pareto",
+    "sociologia",
+    "politica",
+    "stati",
+    "Unione",
+    "Europea"
+   ],
+   "tags": [
+    "Vilfredo",
+    "Pareto",
+    "sociologia",
+    "politica",
+    "stati",
+    "Unione",
+    "Europea"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "21:59",
+   "end": "22:12",
+   "name": "Discorso ridicolo sulle nucleari americane",
+   "category": "micro",
+   "source_title": "SAFE: Is Italy preparing for war? Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Il discorso sulle nucleari americane in Ucraina è ridicolo: le più potenti.",
+   "topics": [
+    "Discorso ridicolo sulle nucleari americane",
+    "discorso",
+    "ridicolo",
+    "Stati",
+    "Uniti",
+    "nucleari",
+    "americane",
+    "Ucraina",
+    "potenti"
+   ],
+   "tags": [
+    "discorso",
+    "ridicolo",
+    "Stati",
+    "Uniti",
+    "nucleari",
+    "americane",
+    "Ucraina",
+    "potenti"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "url": "https://www.youtube.com/watch?v=nk7vgdYlPTo",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1VubTiyWAivAwft_oZvhisnLvLgBvLu0c",
+  "subfolder_name": "20261215-clips-nk7vgdYlPTo - Carlo Rovelli presenta \"L'eguaglianza di tutte le cose\", in dialogo con Luciano ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "16:36",
+   "end": "17:12",
+   "name": "Ragazzo di 23 anni solo sull'isola del mare",
+   "category": "interview",
+   "source_title": "Carlo Rovelli presenta \"L'eguaglianza di tutte le cose\", in dialogo con Luciano Fontana",
+   "source_channel": "",
+   "summary": "Immaginate questo ragazzo di 23 anni da solo in quest'isola del mare.",
+   "topics": [
+    "Ragazzo di 23 anni solo sull'isola del mare",
+    "ragazzo",
+    "anni",
+    "solo",
+    "isola",
+    "mare",
+    "atomi",
+    "difficoltà",
+    "capire",
+    "Rovelli",
+    "Fontana"
+   ],
+   "tags": [
+    "ragazzo",
+    "anni",
+    "solo",
+    "isola",
+    "mare",
+    "atomi",
+    "difficoltà",
+    "capire",
+    "Rovelli",
+    "Fontana"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "19:24",
+   "end": "19:59",
+   "name": "Schrodinger ritrova una matematica equivalente a Heisenberg",
+   "category": "interview",
+   "source_title": "Carlo Rovelli presenta \"L'eguaglianza di tutte le cose\", in dialogo con Luciano Fontana",
+   "source_channel": "",
+   "summary": "Schrödinger, che l'anno dopo ritrova una matematica equivalente a quella di Heisenberg.",
+   "topics": [
+    "Schrodinger ritrova una matematica equivalente a Heisenberg",
+    "Schrodinger",
+    "anno",
+    "dopo",
+    "matematica",
+    "equivalente",
+    "Heisenberg",
+    "Rovelli",
+    "oggetti",
+    "libri",
+    "penne"
+   ],
+   "tags": [
+    "Schrodinger",
+    "anno",
+    "dopo",
+    "matematica",
+    "equivalente",
+    "Heisenberg",
+    "Rovelli",
+    "oggetti",
+    "libri",
+    "penne"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "24:09",
+   "end": "24:43",
+   "name": "Nessun taglio fondamentale separa gli oggetti",
+   "category": "interview",
+   "source_title": "Carlo Rovelli presenta \"L'eguaglianza di tutte le cose\", in dialogo con Luciano Fontana",
+   "source_channel": "",
+   "summary": "Nessun taglio fondamentale separa, una volta per tutte, gli oggetti.",
+   "topics": [
+    "Nessun taglio fondamentale separa gli oggetti",
+    "nessun",
+    "taglio",
+    "fondamentale",
+    "separa",
+    "oggetti",
+    "volta",
+    "tutte",
+    "Rovelli",
+    "registrazione"
+   ],
+   "tags": [
+    "nessun",
+    "taglio",
+    "fondamentale",
+    "separa",
+    "oggetti",
+    "volta",
+    "tutte",
+    "Rovelli",
+    "registrazione"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "15:31",
+   "end": "15:44",
+   "name": "Dalla difficoltà di capire come funzionavano gli atomi",
+   "category": "hook",
+   "source_title": "Carlo Rovelli presenta \"L'eguaglianza di tutte le cose\", in dialogo con Luciano Fontana",
+   "source_channel": "",
+   "summary": "Dalla difficoltà di capire come funzionavano gli atomi...",
+   "topics": [
+    "Dalla difficoltà di capire come funzionavano gli atomi",
+    "difficoltà",
+    "capire",
+    "atomi",
+    "funzionavano",
+    "meccanica",
+    "Rovelli"
+   ],
+   "tags": [
+    "difficoltà",
+    "capire",
+    "atomi",
+    "funzionavano",
+    "meccanica",
+    "Rovelli"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "21:32",
+   "end": "21:43",
+   "name": "Rovelli riconosce le formulazioni di Heisenberg e Schrödinger",
+   "category": "hook",
+   "source_title": "Carlo Rovelli presenta \"L'eguaglianza di tutte le cose\", in dialogo con Luciano Fontana",
+   "source_channel": "",
+   "summary": "Rovelli riconosce che le formulazioni di Heisenberg e Schrödinger... La correlazione è essenziale.",
+   "topics": [
+    "Rovelli riconosce le formulazioni di Heisenberg e Schrödinger",
+    "Heisenberg",
+    "Schrodinger",
+    "formulazioni",
+    "riconosce",
+    "Rovelli",
+    "correlazione",
+    "essenziale"
+   ],
+   "tags": [
+    "Heisenberg",
+    "Schrodinger",
+    "formulazioni",
+    "riconosce",
+    "Rovelli",
+    "correlazione",
+    "essenziale"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  },
+  {
+   "start": "22:20",
+   "end": "22:35",
+   "name": "La correlazione è essenziale",
+   "category": "micro",
+   "source_title": "Carlo Rovelli presenta \"L'eguaglianza di tutte le cose\", in dialogo con Luciano Fontana",
+   "source_channel": "",
+   "summary": "La correlazione è essenziale.",
+   "topics": [
+    "La correlazione è essenziale",
+    "correlazione",
+    "essenziale",
+    "Rovelli",
+    "Heisenberg",
+    "Schrodinger"
+   ],
+   "tags": [
+    "correlazione",
+    "essenziale",
+    "Rovelli",
+    "Heisenberg",
+    "Schrodinger"
+   ],
+   "speakers": [
+    "Carlo Rovelli"
+   ],
+   "mentioned_people": [
+    "Carlo Rovelli",
+    "Luciano Fontana",
+    "Werner Heisenberg",
+    "Erwin Schrodinger",
+    "Nagarjuna"
+   ]
+  }
+ ]
+}

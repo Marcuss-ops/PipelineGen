@@ -1,0 +1,73 @@
+{
+ "group": "rovelli",
+ "video_url": "https://www.youtube.com/watch?v=EiqnSLzZTAk",
+ "title": "Conversazione con Carlo Rovelli. Sull'uguaglianza di tutte le cose",
+ "channel": "",
+ "celebrity": "Carlo Rovelli",
+ "speakers": [
+  "Carlo Rovelli"
+ ],
+ "mentioned_people": [
+  "Carlo Rovelli",
+  "Luciano Fontana",
+  "Werner Heisenberg",
+  "Erwin Schrodinger",
+  "Nagarjuna"
+ ],
+ "folder_id": "1VubTiyWAivAwft_oZvhisnLvLgBvLu0c",
+ "subfolder_name": "20261215-clips-EiqnSLzZTAk - Conversazione con Carlo Rovelli. Sull'uguaglianza di tutte le cose",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "18:02",
+   "end": "18:36",
+   "topic": "La correlazione non implica causalità",
+   "vector_description": "correlazione non implica causalità Rovelli tempo cause",
+   "summary": "La correlazione non implica causalità. Partiamo dalla fine, dall'ultima."
+  },
+  {
+   "clip_id": 2,
+   "start": "21:56",
+   "end": "22:30",
+   "topic": "Non ci sono le cause, non c'è il tempo",
+   "vector_description": "cause tempo non ci sono nozioni adeguate Rovelli bicicletta CERN",
+   "summary": "Non ci sono le cause, non c'è il tempo: servono le nozioni adeguate a quel dominio."
+  },
+  {
+   "clip_id": 3,
+   "start": "36:05",
+   "end": "36:39",
+   "topic": "Pluralità di lingue oltre quello che io penso",
+   "vector_description": "pluralità lingue oltre Rovelli va molto avanti",
+   "summary": "Abbiamo una pluralità di lingue che va molto al di là di quello che io..."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "11:20",
+   "end": "11:34",
+   "topic": "La scienza usa equazioni e rigore logico",
+   "vector_description": "scienza equazioni rigore logico Rovelli metafore grafiche",
+   "summary": "Mentre la scienza usa equazioni, usa rigore logico..."
+  },
+  {
+   "hook_id": 2,
+   "start": "09:17",
+   "end": "09:31",
+   "topic": "Parlo di Nagarjuna",
+   "vector_description": "Nagarjuna metafore grafiche spirituali Rovelli",
+   "summary": "Si parla di Nagarjuna con metafore molto grafiche."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "23:01",
+   "end": "23:15",
+   "topic": "Porto la bicicletta al CERN ogni giorno",
+   "vector_description": "bicicletta porto CERN ogni giorno Rovelli",
+   "summary": "La porto al CERN ogni giorno, scherza Rovelli sulla bicicletta."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=JCy5gQWUkBU",
+ "title": "Marco Travaglio ed Emmanuel Carrère -  Festa del Fatto Quotidiano 2026",
+ "channel": "",
+ "subject": "Marco Travaglio",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "31:00",
+   "end": "31:34",
+   "topic": "Poco dopo l'elezione di Trump, Macron sale vestito di tutto punto",
+   "vector_description": "Macron vestito tutto punto presidente Trump elezione primo Travaglio Carrere",
+   "summary": "Poco dopo l'elezione di Trump, Macron sale vestito di tutto punto come si veste il presidente."
+  },
+  {
+   "clip_id": 2,
+   "start": "25:59",
+   "end": "26:33",
+   "topic": "Forse non tutti i giornalisti sono giornalisti",
+   "vector_description": "giornalisti giornalisti lavoro modello Travaglio Carrere scrittura",
+   "summary": "Forse non tutti i giornalisti sono giornalisti: ma per me faccio questo lavoro."
+  },
+  {
+   "clip_id": 3,
+   "start": "36:48",
+   "end": "37:22",
+   "topic": "Dichiararlo da noi non si fa altro che...",
+   "vector_description": "dichiararlo non si fa altro set intelligente cieco Travaglio Carrere",
+   "summary": "Il confronto con Carrère alla Festa del Fatto: cosa temo e cosa dichiaro."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:16",
+   "topic": "Ve l'avevamo promesso, di nuovo qui",
+   "vector_description": "promesso di nuovo qui Travaglio Carrere Festa Fatto",
+   "summary": "Eccoci, ve l'avevamo promesso: di nuovo qui con Travaglio e Carrère."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:12",
+   "end": "03:25",
+   "topic": "Trump si sveglia e fa un reset",
+   "vector_description": "Trump sveglia reset svegliato Macron Travaglio",
+   "summary": "Trump si sveglia e fa una sorta di reset, racconta Travaglio ridendo."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "34:44",
+   "end": "34:58",
+   "topic": "L'inizio con l'elezione di Trump",
+   "vector_description": "elezione Trump inizio risate Orlando simile sola eccezione",
+   "summary": "Era l'inizio, con l'elezione di Trump."
+  }
+ ]
+}

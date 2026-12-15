@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=yPL04qyMCr4",
+ "title": "L'Iran verso missili infiniti? La diretta con Alessandro Orsini",
+ "channel": "",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:14",
+   "end": "02:46",
+   "topic": "Assumere il controllo dei cieli, due missili intercettori per bersaglio",
+   "vector_description": "controllo cieli Iran due missili intercettori ogni bersaglio balistico programma Orsini",
+   "summary": "L'Iran mira ad assumere il controllo dei cieli: due missili intercettori per ogni missile balistico."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:32",
+   "end": "04:05",
+   "topic": "6.000 missili balistici entro il 2027",
+   "vector_description": "6000 missili balistici entro 2027 ritmo impianti Iran distruggere intelligence Orsini",
+   "summary": "Le agenzie stimavano 6.000 missili balistici iraniani entro il 2027, a questo ritmo."
+  },
+  {
+   "clip_id": 3,
+   "start": "08:50",
+   "end": "09:24",
+   "topic": "Sblocco dei 12 miliardi di dollari di fondi iraniani congelati",
+   "vector_description": "12 miliardi dollari fondi iraniani congelati sblocco Garibabadi viceministro esteri Iran Orsini",
+   "summary": "Lo sblocco dei 12 miliardi di dollari di fondi iraniani congelati, secondo Garibabadi."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:38",
+   "end": "01:51",
+   "topic": "Se ci liberiamo dell'uranio lo consegniamo nelle mani giuste",
+   "vector_description": "liberiamo uranio consegniamo direttamente arricchiremo missilistico programma Orsini",
+   "summary": "'Se noi ci liberiamo dell'uranio lo consegniamo direttamente nelle mani...'"
+  },
+  {
+   "hook_id": 2,
+   "start": "02:04",
+   "end": "02:18",
+   "topic": "10.000 missili entro il 2028",
+   "vector_description": "10000 missili entro 2028 Iran programma controllo cieli Orsini",
+   "summary": "10.000 missili entro il 2028 nel programma iraniano."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "06:39",
+   "end": "06:52",
+   "topic": "Rotta marittima almeno per 60 giorni",
+   "vector_description": "rotta marittima 60 giorni Hormuz iraniano ambasciatore preliminare",
+   "summary": "La rotta marittima almeno per 60 giorni, nell'accordo preliminare Iran Stati Uniti."
+  }
+ ]
+}

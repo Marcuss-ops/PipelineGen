@@ -1,0 +1,249 @@
+{
+ "url": "https://www.youtube.com/watch?v=a5cliWGNCig",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Onq_wGYtQ16ElNHZNOiR3rAEUjMSSW_8",
+  "subfolder_name": "20261215-clips-a5cliWGNCig - Intervista a Marco Travaglio: la guerra, il giornalismo, la democrazia",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "11:09",
+   "end": "11:43",
+   "name": "Il mondo è cambiato in 12 anni, scrivo come parlo",
+   "category": "interview",
+   "source_title": "Intervista a Marco Travaglio: la guerra, il giornalismo, la democrazia",
+   "source_channel": "",
+   "summary": "Il mondo è cambiato in questi 12 anni; Travaglio spiega di scrivere come parla.",
+   "topics": [
+    "Il mondo è cambiato in 12 anni, scrivo come parlo",
+    "mondo",
+    "cambiato",
+    "anni",
+    "scrivo",
+    "parlo",
+    "orecchio",
+    "lettori",
+    "Travaglio"
+   ],
+   "tags": [
+    "mondo",
+    "cambiato",
+    "anni",
+    "scrivo",
+    "parlo",
+    "orecchio",
+    "lettori",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "23:25",
+   "end": "23:59",
+   "name": "Non sono pagato per attaccare, cottimo sugli attacchi al governo",
+   "category": "interview",
+   "source_title": "Intervista a Marco Travaglio: la guerra, il giornalismo, la democrazia",
+   "source_channel": "",
+   "summary": "Non sono pagato per attaccare: lo dice a chi dà ragione al suo pregiudizio.",
+   "topics": [
+    "Non sono pagato per attaccare, cottimo sugli attacchi al governo",
+    "pagato",
+    "attaccare",
+    "governo",
+    "cottimo",
+    "attacchi",
+    "pregiudizio",
+    "lettori",
+    "Travaglio"
+   ],
+   "tags": [
+    "pagato",
+    "attaccare",
+    "governo",
+    "cottimo",
+    "attacchi",
+    "pregiudizio",
+    "lettori",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "32:23",
+   "end": "32:57",
+   "name": "Più armi nel mondo, sistema globale di ingerenza",
+   "category": "interview",
+   "source_title": "Intervista a Marco Travaglio: la guerra, il giornalismo, la democrazia",
+   "source_channel": "",
+   "summary": "Più armi nel mondo e un sistema globale: da Panama al Nicaragua a Cuba.",
+   "topics": [
+    "Più armi nel mondo, sistema globale di ingerenza",
+    "più",
+    "armi",
+    "sistema",
+    "globale",
+    "ingerenza",
+    "Panama",
+    "Nicaragua",
+    "Cuba",
+    "Travaglio"
+   ],
+   "tags": [
+    "più",
+    "armi",
+    "sistema",
+    "globale",
+    "ingerenza",
+    "Panama",
+    "Nicaragua",
+    "Cuba",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "08:23",
+   "end": "08:35",
+   "name": "Tutto quello che faccio",
+   "category": "hook",
+   "source_title": "Intervista a Marco Travaglio: la guerra, il giornalismo, la democrazia",
+   "source_channel": "",
+   "summary": "Apertura con Travaglio: 'tutto quello che faccio'.",
+   "topics": [
+    "Tutto quello che faccio",
+    "tutto",
+    "quello",
+    "faccio",
+    "Travaglio",
+    "intervista",
+    "Breaking",
+    "Italy"
+   ],
+   "tags": [
+    "tutto",
+    "quello",
+    "faccio",
+    "Travaglio",
+    "intervista",
+    "Breaking",
+    "Italy"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "20:38",
+   "end": "20:48",
+   "name": "L'importanza di rompere gli schemi",
+   "category": "hook",
+   "source_title": "Intervista a Marco Travaglio: la guerra, il giornalismo, la democrazia",
+   "source_channel": "",
+   "summary": "L'importanza di rompere gli schemi e analizzare se hanno qualcosa da dire.",
+   "topics": [
+    "L'importanza di rompere gli schemi",
+    "rompere",
+    "schemi",
+    "analizzarli",
+    "lettori",
+    "pregiudizio",
+    "Travaglio"
+   ],
+   "tags": [
+    "rompere",
+    "schemi",
+    "analizzarli",
+    "lettori",
+    "pregiudizio",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "33:03",
+   "end": "33:16",
+   "name": "C'è un sistema globale",
+   "category": "micro",
+   "source_title": "Intervista a Marco Travaglio: la guerra, il giornalismo, la democrazia",
+   "source_channel": "",
+   "summary": "C'è un sistema globale di ingerenza e armi.",
+   "topics": [
+    "C'è un sistema globale",
+    "sistema",
+    "globale",
+    "armi",
+    "ingerenza",
+    "Travaglio"
+   ],
+   "tags": [
+    "sistema",
+    "globale",
+    "armi",
+    "ingerenza",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=c2xW46HteIs",
+ "title": "Heading Toward a Nuclear Attack in Ukraine? Live with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:34",
+   "end": "01:09",
+   "topic": "Attacco nucleare contro l'Ucraina senza mediazione",
+   "vector_description": "attacco nucleare Ucraina senza mediazione diplomatica ministro cinesi Parlamento",
+   "summary": "Un attacco nucleare contro l'Ucraina senza nessuna mediazione diplomatica: la risposta del ministro cinese."
+  },
+  {
+   "clip_id": 2,
+   "start": "12:26",
+   "end": "13:01",
+   "topic": "Testate nucleari se la CIA, scena dell'Ucraina bombardata",
+   "vector_description": "testate nucleari Ucraina CIA scena bombardando uranio Orsini",
+   "summary": "Sulle testate nucleari in Ucraina e la scena dell'Ucraina che bombarda usando l'uranio."
+  },
+  {
+   "clip_id": 3,
+   "start": "18:04",
+   "end": "18:37",
+   "topic": "Casa Bianca, assetto geopolitico e bambini uccisi in Donbas",
+   "vector_description": "Casa Bianca assetto geopolitico Europa bambini uccisi Donbas CIA Ucraina",
+   "summary": "L'assetto geopolitico in Europa con la CIA e i bambini uccisi nel Donbas."
+  },
+  {
+   "clip_id": 4,
+   "start": "23:53",
+   "end": "24:27",
+   "topic": "Putiniani da una parte, dall'altra falliti corrotti",
+   "vector_description": "putiniani falliti corrotti gruppo governare Italia dibattito Orsini",
+   "summary": "'Putiniani' da una parte e dall'altra un gruppo di falliti e corrotti che governa l'Italia."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:52",
+   "end": "04:07",
+   "topic": "La Cina come nemico collettivo",
+   "vector_description": "Cina nemico collettivo invita tutta Europa Stati Uniti documento",
+   "summary": "La Cina trattata come nemico collettivo, con l'invito a tutta l'Europa."
+  },
+  {
+   "hook_id": 2,
+   "start": "10:19",
+   "end": "10:32",
+   "topic": "Va avanti è colpa della Cina",
+   "vector_description": "colpa Cina corrotti classe politica italiana prova Orsini",
+   "summary": "'Va avanti è colpa della Cina': prova di quanto sia corrotta la classe politica italiana."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "04:19",
+   "end": "04:32",
+   "topic": "A Gaza abbiamo un genocidio",
+   "vector_description": "Gaza genocidio Israele Orsini querelle temerarie",
+   "summary": "A Gaza abbiamo un genocidio, ricorda Orsini citando i suoi libri."
+  },
+  {
+   "micro_id": 2,
+   "start": "29:41",
+   "end": "29:54",
+   "topic": "Affermato nel 2014, haffermato",
+   "vector_description": "2014 affermato NATO espansione Ucraina Orsini libro",
+   "summary": "Ciò che era stato affermato nel 2014, ricostruito da Orsini."
+  }
+ ]
+}

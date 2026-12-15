@@ -1,0 +1,367 @@
+{
+ "url": "https://www.youtube.com/watch?v=4VgY1zHqU3M",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261215-clips-4VgY1zHqU3M - Corona: «Ho le prove che non è stato Stasi»",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:51",
+   "end": "01:26",
+   "name": "Sempio indagato da 6 anni procuratore sa colpevole",
+   "category": "interview",
+   "source_title": "Corona: «Ho le prove che non è stato Stasi»",
+   "source_channel": "AGTW",
+   "summary": "Corona: Sempio e indagato da anni perche il procuratore avrebbe gia le prove.",
+   "topics": [
+    "Sempio indagato da 6 anni procuratore sa colpevole",
+    "Sempio",
+    "indagato",
+    "sei",
+    "anni",
+    "revisione",
+    "processo",
+    "accettata",
+    "procuratore",
+    "Napoleone",
+    "prove",
+    "colpevole",
+    "Pavia"
+   ],
+   "tags": [
+    "Sempio",
+    "indagato",
+    "sei",
+    "anni",
+    "revisione",
+    "processo",
+    "accettata",
+    "procuratore",
+    "Napoleone",
+    "prove",
+    "colpevole",
+    "Pavia"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "famiglia Poggi",
+    "avvocato Tizzoni",
+    "procuratore Napoleone",
+    "super testimone",
+    "Davide Paretti",
+    "avvocato De Sattes",
+    "famiglia Stasi"
+   ]
+  },
+  {
+   "start": "01:14",
+   "end": "01:50",
+   "name": "Super testimone respinto dalla famiglia Poggi 850mila",
+   "category": "interview",
+   "source_title": "Corona: «Ho le prove che non è stato Stasi»",
+   "source_channel": "AGTW",
+   "summary": "Corona racconta il super testimone respinto e ipotizza due motivi gravi.",
+   "topics": [
+    "Super testimone respinto dalla famiglia Poggi 850mila",
+    "super",
+    "testimone",
+    "famiglia",
+    "Poggi",
+    "avvocato",
+    "Tizzoni",
+    "colpevole",
+    "Stasi",
+    "850mila",
+    "armi",
+    "fiume",
+    "tre",
+    "fratello"
+   ],
+   "tags": [
+    "super",
+    "testimone",
+    "famiglia",
+    "Poggi",
+    "avvocato",
+    "Tizzoni",
+    "colpevole",
+    "Stasi",
+    "850mila",
+    "armi",
+    "fiume",
+    "tre",
+    "fratello"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "famiglia Poggi",
+    "avvocato Tizzoni",
+    "procuratore Napoleone",
+    "super testimone",
+    "Davide Paretti",
+    "avvocato De Sattes",
+    "famiglia Stasi"
+   ]
+  },
+  {
+   "start": "02:30",
+   "end": "03:04",
+   "name": "Corona: procuratore capo ha prove da anni intercettazioni illegali inutilizzabili",
+   "category": "interview",
+   "source_title": "Corona: «Ho le prove che non è stato Stasi»",
+   "source_channel": "AGTW",
+   "summary": "Corona chiude: le intercettazioni illegali non si possono usare per legge.",
+   "topics": [
+    "Corona: procuratore capo ha prove da anni intercettazioni illegali inutilizzabili",
+    "procuratore",
+    "capo",
+    "Pavia",
+    "prove",
+    "anni",
+    "intercettazioni",
+    "illegali",
+    "utilizzabili",
+    "legge",
+    "italiana",
+    "processo",
+    "interrogatori"
+   ],
+   "tags": [
+    "procuratore",
+    "capo",
+    "Pavia",
+    "prove",
+    "anni",
+    "intercettazioni",
+    "illegali",
+    "utilizzabili",
+    "legge",
+    "italiana",
+    "processo",
+    "interrogatori"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "famiglia Poggi",
+    "avvocato Tizzoni",
+    "procuratore Napoleone",
+    "super testimone",
+    "Davide Paretti",
+    "avvocato De Sattes",
+    "famiglia Stasi"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:14",
+   "name": "Prove certe: veri colpevoli non Stasi più di quattro",
+   "category": "hook",
+   "source_title": "Corona: «Ho le prove che non è stato Stasi»",
+   "source_channel": "AGTW",
+   "summary": "L'apertura: dopo 3 anni di indagini i colpevoli non sarebbero Stasi.",
+   "topics": [
+    "Prove certe: veri colpevoli non Stasi più di quattro",
+    "indagini",
+    "abusive",
+    "tre",
+    "anni",
+    "veri",
+    "colpevoli",
+    "Stasi",
+    "più",
+    "quattro",
+    "prove",
+    "oggettive",
+    "Corona"
+   ],
+   "tags": [
+    "indagini",
+    "abusive",
+    "tre",
+    "anni",
+    "veri",
+    "colpevoli",
+    "Stasi",
+    "più",
+    "quattro",
+    "prove",
+    "oggettive",
+    "Corona"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "famiglia Poggi",
+    "avvocato Tizzoni",
+    "procuratore Napoleone",
+    "super testimone",
+    "Davide Paretti",
+    "avvocato De Sattes",
+    "famiglia Stasi"
+   ]
+  },
+  {
+   "start": "02:55",
+   "end": "03:09",
+   "name": "Intercettazioni illegali non si possono usare punto",
+   "category": "hook",
+   "source_title": "Corona: «Ho le prove che non è stato Stasi»",
+   "source_channel": "AGTW",
+   "summary": "La frase secca finale di Corona sulle intercettazioni illegali.",
+   "topics": [
+    "Intercettazioni illegali non si possono usare punto",
+    "intercettazioni",
+    "carpite",
+    "illegalmente",
+    "utilizzabili",
+    "legge",
+    "italiana",
+    "punto",
+    "fine",
+    "notizia"
+   ],
+   "tags": [
+    "intercettazioni",
+    "carpite",
+    "illegalmente",
+    "utilizzabili",
+    "legge",
+    "italiana",
+    "punto",
+    "fine",
+    "notizia"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "famiglia Poggi",
+    "avvocato Tizzoni",
+    "procuratore Napoleone",
+    "super testimone",
+    "Davide Paretti",
+    "avvocato De Sattes",
+    "famiglia Stasi"
+   ]
+  },
+  {
+   "start": "02:30",
+   "end": "02:43",
+   "name": "Non lo dico per spettacolarizzare a 51 anni",
+   "category": "micro",
+   "source_title": "Corona: «Ho le prove che non è stato Stasi»",
+   "source_channel": "AGTW",
+   "summary": "Micro: Corona dice di non cercare spettacolo, ha gia abbastanza.",
+   "topics": [
+    "Non lo dico per spettacolarizzare a 51 anni",
+    "spettacolarizzare",
+    "immagine",
+    "anni",
+    "smettere",
+    "lavorare",
+    "passione",
+    "prove",
+    "certe"
+   ],
+   "tags": [
+    "spettacolarizzare",
+    "immagine",
+    "anni",
+    "smettere",
+    "lavorare",
+    "passione",
+    "prove",
+    "certe"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "famiglia Poggi",
+    "avvocato Tizzoni",
+    "procuratore Napoleone",
+    "super testimone",
+    "Davide Paretti",
+    "avvocato De Sattes",
+    "famiglia Stasi"
+   ]
+  },
+  {
+   "start": "00:26",
+   "end": "00:38",
+   "name": "Fonte certa procura di Pavia procuratore Napoleone",
+   "category": "micro",
+   "source_title": "Corona: «Ho le prove che non è stato Stasi»",
+   "source_channel": "AGTW",
+   "summary": "Micro: Corona cita la fonte in procura di Pavia.",
+   "topics": [
+    "Fonte certa procura di Pavia procuratore Napoleone",
+    "fonte",
+    "certa",
+    "procura",
+    "Pavia",
+    "procuratore",
+    "Napoleone",
+    "prove",
+    "tre",
+    "anni",
+    "utilizzabili"
+   ],
+   "tags": [
+    "fonte",
+    "certa",
+    "procura",
+    "Pavia",
+    "procuratore",
+    "Napoleone",
+    "prove",
+    "tre",
+    "anni",
+    "utilizzabili"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "famiglia Poggi",
+    "avvocato Tizzoni",
+    "procuratore Napoleone",
+    "super testimone",
+    "Davide Paretti",
+    "avvocato De Sattes",
+    "famiglia Stasi"
+   ]
+  }
+ ]
+}

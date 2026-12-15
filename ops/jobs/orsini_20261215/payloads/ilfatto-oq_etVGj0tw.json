@@ -1,0 +1,443 @@
+{
+ "url": "https://www.youtube.com/watch?v=oq_etVGj0tw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-oq_etVGj0tw - Zelensky stares into the abyss. Live with Alessandro Or",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "09:35",
+   "end": "10:09",
+   "name": "Trump uomo che gestisce sconfitta strategica non traditore",
+   "category": "interview",
+   "source_title": "Zelensky stares into the abyss. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Primo fraintendimento: Trump gestisce la sconfitta, non tradisce.",
+   "topics": [
+    "Trump uomo che gestisce sconfitta strategica non traditore",
+    "Trump",
+    "traditore",
+    "uomo",
+    "gestisce",
+    "sconfitta",
+    "strategica",
+    "Ucraina",
+    "fraintendimenti",
+    "chiarire"
+   ],
+   "tags": [
+    "Trump",
+    "traditore",
+    "uomo",
+    "gestisce",
+    "sconfitta",
+    "strategica",
+    "Ucraina",
+    "fraintendimenti",
+    "chiarire"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "10:51",
+   "end": "11:27",
+   "name": "Zelensky disperato chiede congelare i combattimenti",
+   "category": "interview",
+   "source_title": "Zelensky stares into the abyss. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Zelensky, disperato, chiede il congelamento dei combattimenti.",
+   "topics": [
+    "Zelensky disperato chiede congelare i combattimenti",
+    "Zelensky",
+    "disperato",
+    "congelare",
+    "combattimenti",
+    "perché",
+    "giornalista",
+    "chiede",
+    "soluzione"
+   ],
+   "tags": [
+    "Zelensky",
+    "disperato",
+    "congelare",
+    "combattimenti",
+    "perché",
+    "giornalista",
+    "chiede",
+    "soluzione"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "20:49",
+   "end": "21:24",
+   "name": "Trump smette Patriot Ucraina giro per guadagnarci",
+   "category": "interview",
+   "source_title": "Zelensky stares into the abyss. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Trump avrebbe fermato i Patriot per un giro di guadagno.",
+   "topics": [
+    "Trump smette Patriot Ucraina giro per guadagnarci",
+    "Trump",
+    "Patriot",
+    "smesso",
+    "inviare",
+    "Ucraina",
+    "giro",
+    "guadagnare",
+    "missili",
+    "munizioni",
+    "difficoltà",
+    "Zelensky"
+   ],
+   "tags": [
+    "Trump",
+    "Patriot",
+    "smesso",
+    "inviare",
+    "Ucraina",
+    "giro",
+    "guadagnare",
+    "missili",
+    "munizioni",
+    "difficoltà",
+    "Zelensky"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "18:19",
+   "end": "18:53",
+   "name": "Trattato pesantissimo Putin incontra solo a trattato pronto",
+   "category": "interview",
+   "source_title": "Zelensky stares into the abyss. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Putin incontrerà Zelensky solo a trattato pronto.",
+   "topics": [
+    "Trattato pesantissimo Putin incontra solo a trattato pronto",
+    "trattato",
+    "pesantissimo",
+    "Zelensky",
+    "dovrà",
+    "ingoiare",
+    "Putin",
+    "incontra",
+    "solo",
+    "pace",
+    "pronto"
+   ],
+   "tags": [
+    "trattato",
+    "pesantissimo",
+    "Zelensky",
+    "dovrà",
+    "ingoiare",
+    "Putin",
+    "incontra",
+    "solo",
+    "pace",
+    "pronto"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "25:01",
+   "end": "25:34",
+   "name": "Propaganda NATO strategia studiata a tavolino Russia",
+   "category": "interview",
+   "source_title": "Zelensky stares into the abyss. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Contro la propaganda NATO in Italia sulla strategia russa.",
+   "topics": [
+    "Propaganda NATO strategia studiata a tavolino Russia",
+    "propaganda",
+    "NATO",
+    "Italia",
+    "strategia",
+    "studiata",
+    "tavolino",
+    "Russia",
+    "ritratto",
+    "violazioni",
+    "accordo"
+   ],
+   "tags": [
+    "propaganda",
+    "NATO",
+    "Italia",
+    "strategia",
+    "studiata",
+    "tavolino",
+    "Russia",
+    "ritratto",
+    "violazioni",
+    "accordo"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "09:35",
+   "end": "09:50",
+   "name": "Trump non traditore gestisce la sconfitta strategica",
+   "category": "hook",
+   "source_title": "Zelensky stares into the abyss. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook sul vero ruolo di Trump.",
+   "topics": [
+    "Trump non traditore gestisce la sconfitta strategica",
+    "Trump",
+    "traditore",
+    "sconfitta",
+    "strategica",
+    "gestisce",
+    "Ucraina"
+   ],
+   "tags": [
+    "Trump",
+    "traditore",
+    "sconfitta",
+    "strategica",
+    "gestisce",
+    "Ucraina"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "10:51",
+   "end": "11:06",
+   "name": "Zelensky disperato congelare i combattimenti",
+   "category": "hook",
+   "source_title": "Zelensky stares into the abyss. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook su Zelensky disperato.",
+   "topics": [
+    "Zelensky disperato congelare i combattimenti",
+    "Zelensky",
+    "disperato",
+    "congelare",
+    "combattimenti",
+    "chiede",
+    "perché"
+   ],
+   "tags": [
+    "Zelensky",
+    "disperato",
+    "congelare",
+    "combattimenti",
+    "chiede",
+    "perché"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "17:05",
+   "end": "17:17",
+   "name": "Nodi numerosi nessuna fine conflitto in poche settimane",
+   "category": "micro",
+   "source_title": "Zelensky stares into the abyss. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: la fine della guerra non è vicina.",
+   "topics": [
+    "Nodi numerosi nessuna fine conflitto in poche settimane",
+    "nodi",
+    "sciogliere",
+    "numerosi",
+    "fine",
+    "conflitto",
+    "settimane",
+    "poche",
+    "documento",
+    "testuale"
+   ],
+   "tags": [
+    "nodi",
+    "sciogliere",
+    "numerosi",
+    "fine",
+    "conflitto",
+    "settimane",
+    "poche",
+    "documento",
+    "testuale"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "21:16",
+   "end": "21:28",
+   "name": "Difficolta Zelensky missili Patriot munizioni grandi",
+   "category": "micro",
+   "source_title": "Zelensky stares into the abyss. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: le difficoltà ucraine sui Patriot.",
+   "topics": [
+    "Difficolta Zelensky missili Patriot munizioni grandi",
+    "Zelensky",
+    "difficoltà",
+    "Trump",
+    "missili",
+    "Patriot",
+    "munizioni",
+    "grande",
+    "giro"
+   ],
+   "tags": [
+    "Zelensky",
+    "difficoltà",
+    "Trump",
+    "missili",
+    "Patriot",
+    "munizioni",
+    "grande",
+    "giro"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  }
+ ]
+}

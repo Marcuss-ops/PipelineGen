@@ -1,0 +1,85 @@
+{
+ "group": "corona",
+ "video_url": "https://www.youtube.com/watch?v=4VgY1zHqU3M",
+ "title": "Corona: «Ho le prove che non è stato Stasi»",
+ "channel": "AGTW",
+ "celebrity": "Fabrizio Corona",
+ "speakers": [
+  "Fabrizio Corona"
+ ],
+ "mentioned_people": [
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "famiglia Poggi",
+  "avvocato Tizzoni",
+  "procuratore Napoleone",
+  "super testimone",
+  "Davide Paretti",
+  "avvocato De Sattes",
+  "famiglia Stasi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261215-clips-4VgY1zHqU3M - Corona: «Ho le prove che non è stato Stasi»",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:50",
+   "end": "01:25",
+   "topic": "Sempio indagato da 6 anni procuratore sa colpevole",
+   "vector_description": "Sempio indagato sei anni revisione processo non accettata procuratore Napoleone prove colpevole Pavia",
+   "summary": "Corona: Sempio e indagato da anni perche il procuratore avrebbe gia le prove."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:15",
+   "end": "01:50",
+   "topic": "Super testimone respinto dalla famiglia Poggi 850mila",
+   "vector_description": "super testimone famiglia Poggi avvocato Tizzoni colpevole non Stasi 850mila armi fiume tre fratello",
+   "summary": "Corona racconta il super testimone respinto e ipotizza due motivi gravi."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:30",
+   "end": "03:05",
+   "topic": "Corona: procuratore capo ha prove da anni intercettazioni illegali inutilizzabili",
+   "vector_description": "procuratore capo Pavia prove anni intercettazioni illegali non utilizzabili legge italiana processo interrogatori",
+   "summary": "Corona chiude: le intercettazioni illegali non si possono usare per legge."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:00",
+   "end": "00:15",
+   "topic": "Prove certe: veri colpevoli non Stasi più di quattro",
+   "vector_description": "indagini abusive tre anni veri colpevoli non Stasi più di quattro prove oggettive Corona",
+   "summary": "L'apertura: dopo 3 anni di indagini i colpevoli non sarebbero Stasi."
+  },
+  {
+   "hook_id": 2,
+   "start": "02:55",
+   "end": "03:10",
+   "topic": "Intercettazioni illegali non si possono usare punto",
+   "vector_description": "intercettazioni carpite illegalmente non utilizzabili legge italiana punto fine notizia",
+   "summary": "La frase secca finale di Corona sulle intercettazioni illegali."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:30",
+   "end": "02:42",
+   "topic": "Non lo dico per spettacolarizzare a 51 anni",
+   "vector_description": "spettacolarizzare immagine 51 anni smettere lavorare passione prove certe",
+   "summary": "Micro: Corona dice di non cercare spettacolo, ha gia abbastanza."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:25",
+   "end": "00:37",
+   "topic": "Fonte certa procura di Pavia procuratore Napoleone",
+   "vector_description": "fonte certa procura Pavia procuratore Napoleone prove tre anni non utilizzabili",
+   "summary": "Micro: Corona cita la fonte in procura di Pavia."
+  }
+ ]
+}

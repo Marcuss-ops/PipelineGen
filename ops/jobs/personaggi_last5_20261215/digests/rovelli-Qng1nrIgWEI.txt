@@ -1,0 +1,1226 @@
+[00:00] Io penso che la risposta giusta è che la parola osservato
+[00:06] è fuorviante, bisogna dire c'è un'interazione.
+[00:10] I quanti si comportano diversamente se interagiscono con qualcos'altro.
+[00:19] Perché la gente sa molto meno di meccanica quantistica?
+[00:23] Beh, direi per diversi motivi.
+[00:29] Anzi no, forse perché la meccanica quantistica è più complicata,
+[00:32] semplicemente più complicata.
+[00:34] E quindi ci confonde di più, è più difficile
+[00:38] chiarirla. Io ho scritto questo libro di meccanica quantistica dopo avevo
+[00:43] scritto tutti gli altri miei libri, perché anche io avevo paura di entrare in
+[00:47] questo tema. Però è anche una cosa di età, e credo che nei
+[00:52] programmi di scuola da diversi anni è entrato
+[00:57] qualche pezzettino di meccanica quantistica.
+[01:00] Per cui secondo me se chiede ai ragazzi giovani qualcosa di meccanica
+[01:04] quantistica invece lo sanno dire.
+[01:06] Per esempio le particelle sono delle palline ma anche delle onde.
+[01:11] E' una cosa che la gente sa.
+[01:14] Non l'ha capita nessuno. Sono passati cent'anni e ancora siamo tutti confusi
+[01:19] su questa cosa qua.
+[01:23] Tutte le cose si comportano in maniera strana.
+[01:27] Gli elettroni sono quelli con cui lavoriamo più facilmente e questa
+[01:33] stranezza si vede per le cose piccole, per quello si parla di particelle
+[01:36] elementari. Si comportano in maniera strana.
+[01:40] Certamente sono delle palline, perché quando vediamo Gli elettroni o anche i
+[01:45] fotoni, la luce arrivare su uno schermo arrivano delle palline una alla volta.
+[01:50] Quindi sono delle entità corpuscolari.
+[01:53] Però sono buffe. Proviamo a fare
+[01:56] un'analogia.
+[02:00] Se si comportassero così le cose grandi, noi potremmo vedere una cosa così.
+[02:07] Immagini una stanza con due porte.
+[02:11] E' della gente che entra.
+[02:13] E noi guardiamo la gente che entra da una porta e vediamo che sono tutti degli
+[02:18] uomini biondi. Poi guardiamo chi entra dall'altra porta e vediamo che sono
+[02:23] tutti degli uomini biondi.
+[02:26] Chiudiamo una porta, guardiamo dall'altra parte e vediamo uscire degli uomini
+[02:29] biondi. Chiudiamo l'altra porta, guardiamo dall'altra parte e vediamo uscire
+[02:33] degli uomini biondi. Tutto questo è perfettamente ragionevole.
+[02:36] Adesso lasciamo tutte e due le porte aperte.
+[02:39] E guardiamo dall'altra parte che arriva e vediamo arrivare degli uomini bruni.
+[02:45] Cioè, ma quello che capelli neri è da dove viene?
+[02:46] Allora, guardiamo una porta e passano solo biondi.
+[02:48] Guardiamo altra porta e passano solo biondi.
+[02:51] All'altra parte arrivano bruni.
+[02:54] Ma i bruni non sono passati da una porta, perché da una parte sono passati
+[02:57] solo i biondi. Non sono passati altra porta perché di lì passano solo biondi.
+[03:02] Da dove sono passati i bruni?
+[03:04] Da tutte e due le porte insieme.
+[03:06] Questo fanno gli elettroni, questo fanno le particelle piccole, si si si
+[03:10] separano, passano per due posti nello stesso tempo e quando si
+[03:15] rincontrano sono diverse sia da quelle che passano a parte e quella che passano
+[03:21] dall'altra.
+[03:22] Non ha senso. Uno guarda questi esperimenti che si possono fare in
+[03:26] laboratorio. Io sono un fisico teorico, lavoro con la penna e la carta.
+[03:30] Però, qualche volta nella mia vita, e lo racconto nel libro, sono entrato in
+[03:34] questi laboratori a vedere, a metterci le mani.
+[03:38] Ci sono proprio i fasci di fotoni che passano di qui, passano di là.
+[03:42] Uno dice, chiudo con una mano un fascio e arrivano tutti bianchi.
+[03:45] Chiudo con un'altra mano il fascio e arrivano tutti bianchi.
+[03:48] Lascia aperto e arrivano neri.
+[03:50] E' neri da dove vengono? E' da tutti e due, quelli che passano insieme.
+[03:55] Per quello si dice che sono delle onde, perché le onde sono diffuse, un'onda
+[03:58] passa un po' qui, un po' là.
+[04:00] Ma non sono delle onde, perché vediamo sempre delle palline.
+[04:03] Questo è una gran confusione.
+[04:04] Questo aspetto onda -palline è una gran confusione.
+[04:08] E il bello di questa storia è che usando
+[04:14] queste idee Si descrive la realtà e si predice esattamente, io
+[04:20] posso predire se dall'altra parte arriverà un uomo biondo, un uomo blu, posso
+[04:25] fare i conti, ma non so perché.
+[04:27] Meccanica quantistica è come una specie di scatola magica che ci permette di
+[04:30] fare delle previsioni, ma non capiamo come.
+[04:35] Ci permette di fare i computer, di fare l'energia atomica, le
+[04:40] bombe atomiche.
+[04:45] La gran parte della tecnologia attuale E' basata su questa teoria, quindi in
+[04:49] realtà questa teoria non è poi così esoterica.
+[04:54] La usano gli ingegneri, la usano gli stiofisici, la usano i biologi, la usano
+[04:57] i chimici, tutti sanno fare i conti con questa teoria.
+[05:05] Però se cerco di capire come funziona questa scatola magica delle
+[05:10] predizioni, non lo capisco.
+[05:15] Sì, questa è la scienza in generale, è anche il bello della scienza.
+[05:19] Impariamo delle cose che sono delle cose vere, non delle cose false.
+[05:24] È vero che la terra gira intorno al sole, non il contrario.
+[05:27] È vero che la terra è rotonda.
+[05:29] È vero che le cose sono fatte di atomi.
+[05:31] È vero che le particelle hanno queste strane proprietà per cui si si
+[05:36] diffondono e poi si rincontrano.
+[05:37] Tutto vero. Però non arriviamo mai A un
+[05:43] momento in cui diciamo ho capito tutto della realtà, costruiamo delle immagini
+[05:49] migliori della realtà e queste
+[05:54] funzionano sempre meglio,
+[05:58] ma noi sappiamo che c'è qualcosa altro da scoprire che ancora non sappiamo.
+[06:03] E questo secondo me è il fascino della scienza.
+[06:05] Siamo sempre comunque di fronte ad un aspetto misterioso, di fronte al limite
+[06:09] del nostro sapere, di fronte al limite della nostra conoscenza.
+[06:13] Rovelli ha appena tenuto insieme due affermazioni che sembrano tirare in
+[06:18] direzioni opposte. La meccanica quantistica permette di fare previsioni
+[06:22] controllabili, eppure il modo in cui dobbiamo immaginare ciò che accade resta
+[06:26] discusso. Per capire questa differenza, torniamo alla stanza con le due porte.
+[06:32] I capelli biondi e bruni sono una metafora: nessun esperimento trasforma
+[06:36] davvero il colore dei capelli.
+[06:38] Quello che cambia, quando diventano disponibili due percorsi, è la
+[06:42] distribuzione dei risultati.
+[06:43] E questa differenza si può esprimere con un esempio preciso, senza attribuire
+[06:48] intenzioni a un elettrone.
+[06:50] Immaginiamo una sorgente che invia un fotone alla volta verso un dispositivo
+[06:54] con due percorsi. Alla fine ci sono dei rivelatori.
+[06:57] Un singolo fotone produce un evento localizzato: un rivelatore registra
+[07:02] qualcosa in una posizione determinata.
+[07:04] Ripetendo molte volte la stessa preparazione, raccogliamo una
+[07:07] distribuzione di questi eventi.
+[07:09] La distribuzione è ciò su cui confrontiamo le probabilità previste dalla
+[07:13] teoria. Il punto sullo schermo, preso da solo, non ci racconta una traiettoria
+[07:18] completa attraverso l'apparato.
+[07:20] Ci dice dove è avvenuta quella registrazione.
+[07:23] Se trattassimo i percorsi come due alternative classiche esclusive, potremmo
+[07:27] pensare di sommare le probabilità.
+[07:30] Una parte dei fotoni sarebbe passata da qui, gli altri da lì, e il risultato
+[07:34] complessivo sarebbe la somma delle due popolazioni.
+[07:37] La meccanica quantistica richiede un passaggio diverso.
+[07:40] Alle alternative coerenti associa delle ampiezze, che possono rinforzarsi o
+[07:45] cancellarsi. Prima si combinano le ampiezze e poi si calcola la probabilità.
+[07:50] L'ordine delle operazioni cambia il risultato.
+[07:52] È questo il contenuto fisico che la metafora delle due porte cerca di rendere
+[07:56] sorprendente. Un modo per vederlo nello schema è disegnare due frecce.
+[08:01] Rappresentano ampiezze, non percorsi filmati e nemmeno piccoli oggetti
+[08:05] nascosti dentro il fotone.
+[08:07] Se le frecce puntano nella stessa direzione, la somma è grande.
+[08:11] Se sono opposte, possono cancellarsi.
+[08:14] Cambiando la fase relativa fra i due percorsi, cambiamo questa combinazione e
+[08:18] quindi le probabilità ai rivelatori.
+[08:21] In un punto l'arrivo può diventare più frequente, in un altro meno frequente.
+[08:25] La somma complessiva delle probabilità resta uno.
+[08:28] La cancellazione in un'uscita non significa che l'energia sia scomparsa.
+[08:32] Questo chiarisce anche perché una sovrapposizione non equivale semplicemente
+[08:36] a non sapere quale strada sia stata presa.
+[08:39] Una moneta coperta può essere testa oppure croce, mentre noi ignoriamo quale.
+[08:44] La nostra ignoranza non genera da sola un termine di interferenza.
+[08:48] Una preparazione quantistica coerente, invece, può produrre risultati diversi
+[08:52] da quelli di una miscela classica delle alternative.
+[08:56] La distinzione si manifesta quando scegliamo una misura capace di rivelarla.
+[09:00] Se guardiamo soltanto un tipo di risultato, due preparazioni diverse
+[09:04] potrebbero anche sembrare uguali.
+[09:06] Servono domande sperimentali adatte per distinguerle.
+[09:10] Ora aggiungiamo un rivelatore di percorso.
+[09:12] Affinché possa dirci qualcosa, deve interagire con il sistema.
+[09:16] La sua registrazione deve risultare diversa a seconda del percorso.
+[09:20] In questo modo il fotone e il dispositivo diventano correlati.
+[09:24] Non abbiamo semplicemente aggiunto una persona che osserva dall'esterno:
+[09:28] abbiamo modificato la situazione fisica.
+[09:31] Se la distinzione fra le due tracce diventa completa e non la cancelliamo o
+[09:35] ricombiniamo opportunamente, l'interferenza nei risultati considerati
+[09:38] viene meno. Se la distinzione è parziale, il rapporto fra informazione sul
+[09:43] percorso e interferenza richiede una descrizione più graduale.
+[09:47] La parola “guardare” può nascondere proprio questo passaggio.
+[09:51] Possiamo lasciare il laboratorio, registrare i dati automaticamente e
+[09:54] leggerli il giorno dopo. Il dispositivo avrà comunque interagito e lasciato
+[09:58] delle tracce. L'apertura del file sul computer non è il momento magico in cui
+[10:03] la natura scopre che qualcuno si interessa a lei.
+[10:06] Per spiegare l'esperimento dobbiamo descrivere preparazione, interazioni e
+[10:10] registrazioni. La questione di quale significato attribuire allo stato
+[10:14] quantistico è ulteriore, ed è su quella che Rovelli proporrà la propria
+[10:18] lettura. Anche “particella” e “onda” vanno maneggiate con attenzione.
+[10:24] Un evento localizzato assomiglia a ciò che ci aspettiamo da una particella;
+[10:28] una distribuzione con interferenza ricorda il comportamento delle onde.
+[10:33] Ma sommare due immagini familiari non produce automaticamente un modello
+[10:37] corretto. Se immaginiamo una pallina che a volte si traveste da onda d'acqua,
+[10:42] introduciamo proprietà che l'esperimento non ha stabilito.
+[10:45] La teoria fornisce una struttura matematica per mettere in relazione le
+[10:50] probabilità delle registrazioni.
+[10:52] Le immagini intuitive possono aiutarci, purché sappiamo quale parte
+[10:56] dell'esperimento stanno rappresentando.
+[10:59] Pensiamo allora a che cosa significa “misurare una particella”.
+[11:03] Dobbiamo specificare una grandezza: la posizione, una componente dello spin,
+[11:08] l'energia o un'altra proprietà.
+[11:11] Dobbiamo specificare anche come il sistema è stato preparato e con quale
+[11:15] apparato lo facciamo interagire.
+[11:17] Una domanda generica come “dov'è davvero, prima di ogni possibile misura?”
+[11:21] contiene già un'ipotesi su quali proprietà esistano indipendentemente dalla
+[11:26] situazione fisica. Alcune interpretazioni accettano una parte di questa
+[11:30] ipotesi, altre la riformulano.
+[11:32] La capacità di fare i conti non chiude da sola il confronto fra queste
+[11:35] letture. Quando Rovelli dice che la scatola delle previsioni funziona, quindi,
+[11:40] sta richiamando una differenza concreta.
+[11:43] Possiamo mettere alla prova una probabilità su molte ripetizioni,
+[11:47] confrontare procedure, correggere errori sistematici e scoprire che un modello
+[11:51] fallisce.
+[11:53] La discussione sul significato del modello non rende arbitrari questi
+[11:56] controlli. E, allo stesso tempo, il successo di una previsione non dimostra
+[12:01] automaticamente ogni immagine del mondo che qualcuno le associa.
+[12:05] Tenere distinti i due livelli permette di prendere sul serio sia la precisione
+[12:09] della fisica sia le domande ancora aperte.
+[12:12] Possiamo rendere visibile questa differenza confrontando due grafici
+[12:16] costruiti con lo stesso numero di eventi.
+[12:19] Nel primo, ciascun percorso è aperto separatamente e le distribuzioni vengono
+[12:24] sommate con i pesi adatti.
+[12:26] Nel secondo, entrambi partecipano alla stessa preparazione coerente.
+[12:30] Se il secondo grafico presenta massimi e minimi assenti nel primo, non basta
+[12:35] spiegare il risultato dicendo che non conosciamo la strada di ogni fotone.
+[12:39] Dobbiamo rendere conto anche di quella differenza fra distribuzioni.
+[12:44] È un confronto fra procedure, non un'immagine della coscienza che agisce
+[12:47] sulla materia. La domanda iniziale comincia così a diventare più precisa.
+[12:53] Una misura produce una correlazione fisica che ci consente di registrare un
+[12:57] risultato per una grandezza definita.
+[12:59] La teoria permette di calcolare le probabilità di quei risultati.
+[13:03] Per capire quale realtà attribuire al sistema e al suo stato prima e dopo
+[13:07] l'interazione, dobbiamo dichiarare il quadro interpretativo.
+[13:10] È il passo successivo della conversazione.
+[13:13] Rovelli riparte proprio dai limiti del nostro sapere e da come una descrizione
+[13:17] può mostrarci molto, senza diventare una veduta completa e definitiva di
+[13:21] tutto.
+[13:22] E io penso in fondo questa è la vita vera di tutti
+[13:28] noi anche fuori della scienza.
+[13:30] No, io credo che chi pensa di sapere tutto si illude, sbaglia e chi è
+[13:35] consapevole di quanto non sappiamo che ha maggiore maggiore chiarezza.
+[13:40] Guardare le cose a punto di vista scientifica è come guardarle dalla cima di
+[13:44] una montagna. Diciamo voi lì siete immersi nelle favolose montagne italiane.
+[13:52] Heisenberg, il protagonista iniziale del libro, amava la montagna
+[13:56] infinitamente e ha scritto delle frasi bellissime sulla montagna
+[14:02] e sulla fisica, dicendo, sull'area fisica è come arrampicarsi sulla cima delle
+[14:07] montagne. Quando si arriva lassù, dove non ci sono più gli alberi, non c'è
+[14:13] più i prati, alla fine c'è solo roccia, vento, aria, c'è una Un mondo terzo,
+[14:19] assoluto, semplice, eppure si vede il mondo intero dall'alto.
+[14:22] Questa visione vasta, estrema, semplificata,
+[14:29] ma non è che vediamo tutto, vediamo un po' di più.
+[14:34] Heisenberg amava tantissimo la montagna e la meccanica
+[14:39] quantistica nasce Delle grandi passeggiate in montagna, in realtà.
+[14:43] Quindi penso, lo dico anche per promuovere le passeggiate in montagna e le
+[14:47] arrampicate in montagna. Heisenberg era molto giovane, ha 23 anni, era stato
+[14:53] chiamato a Copenhagen dal vecchio Bohr.
+[14:55] Bohr era un grandissimo padre di tutti questi giovani che studiavano
+[15:01] la meccanica quantistica.
+[15:03] Bohr aveva capito che Heisenberg era brillantissimo, l'ha invitato a
+[15:08] Copenhagen e Bohr
+[15:12] Heisenberg hanno passato molto tempo a discutere di fisica, durante una
+[15:16] lavagna nei dipartimenti di fisica, ma molto tempo a camminare in montagna
+[15:20] insieme, facevano del lungo e passeggiati in montagna, parlando dei problemi
+[15:25] dell'atomo, dei problemi delle elettroniche, dei problemi delle
+[15:27] particelle, dei problemi filosofici suscitati
+[15:32] dalla difficoltà di capire come funzionavano gli atomi, e da queste lunghe
+[15:37] passeggiate
+[15:39] Tra l'erzo, queste lunghe passeggiate con l'oldie maestro, il giovane
+[15:43] Heisenberg si immerge in questo problema e poi sarà lui a fare il
+[15:48] salto cruciale che fa a Helgoland, Elgola dell'Elisola,
+[15:54] dove lui capisce begging come fare a mettere in piedi le matematiche
+[15:59] da meccanica quantistica.
+[16:01] E la cosa che racconta all'inizio del libro, ancora sulla montagna, è questa,
+[16:07] il giorno di giugno in cui
+[16:12] i suoi conti cominciano a funzionare, si entusiasma, calcola, calcola, dice sì
+[16:18] sì forse ho capito un modo di far venire tutti i conti, trovare la matematica
+[16:23] che prevede tutte queste proprietà degli atomi che non si capivano.
+[16:28] Si agita, fa un sapore d'errore perché è agitato, per cui il conto continua
+[16:32] nella notte, finalmente alle tre di notte vengono fuori tutti i numeri giusti.
+[16:37] Cosa fa? Immaginate questo ragazzo di 23 anni da solo in quest'isola del mare
+[16:41] del nord,
+[16:43] chiude i libri, esce nella notte, l'isola è piena di rocce, dei
+[16:49] grandi pilastri rocciosi altissimi e si arrampica su uno di questi
+[16:54] pilastri a picco sul mare E aspetta il sorgere del sole
+[16:59] sul mare emozionato perché sa
+[17:05] di essere il primo che ha visto un nuovo strato di realtà.
+[17:10] No, sto dicendo esattamente il cuore di quello che io cerco di dire nel
+[17:15] libro e di quello che io penso è l'idea centrale che
+[17:21] Heisenberg ha capito.
+[17:25] Questo è proprio il cuore dell'interpretazione della teoria
+[17:29] quantistica, della fisica quantistica.
+[17:31] Spesso si dice che quello che lui ha capito è che quello che conta sono le
+[17:35] osservazioni e non la realtà, ma le osservazioni
+[17:39] E' una butta parola osservazione, perché presume che ci sia un uomo, una
+[17:43] donna, uno scienziato che fa un osservazione, invece la realtà c'è anche
+[17:47] se non ci sono uomini, donne, osservazioni.
+[17:49] Io credo che il cuore di quello che ha capito è che questi atomi, queste
+[17:53] particelle, questi elettroni, in fondo tutte le cose sono il modo in cui si
+[17:58] manifestano all'esterno, sono il modo in cui interagiscono con qualcun altro.
+[18:01] Non necessariamente con un osservatore o un fisico che fa una misura, ma con
+[18:05] qualunque altro pezzo di realtà con cui interagiscono.
+[18:09] E quindi questo è il centro della meccanica quantistica, io credo.
+[18:14] Non dobbiamo pensare il mondo come degli oggetti separati che stanno là,
+[18:18] ciascuno con le sue proprietà.
+[18:19] Dobbiamo pensare il mondo come il modo in cui gli oggetti si influenzano l'un
+[18:23] l'altro, cioè le relazioni, l'insieme delle relazioni, del manifestarsi delle
+[18:27] cose l'una dall'altra. Questo è il messaggio della meccanica quantistica.
+[18:32] Questo è la cosa che abbiamo capito, io credo.
+[18:34] Il mondo non è fatto di sostanza con proprietà, è fatto di una rete di
+[18:39] influenze reciproche e i nodi di questa rete sono quelli che chiamiamo
+[18:44] oggetti.
+[18:45] Sì, esistono due versioni del quanto con due matematiche che sono
+[18:50] apparentemente molto diverse e che però si mostra, si è mostrato poco dopo,
+[18:55] che la matematica sono equivalenti, sono due descrizioni della stessa
+[18:59] struttura.
+[19:01] Per cui i conti che si fanno con una teoria, i conti che si fanno con l'altra
+[19:04] teoria, danno esattamente gli stessi risultati.
+[19:06] Quindi dal punto di vista matematica sono due modi di descrivere la stessa
+[19:10] cosa. Dal punto di vista concettuale, che è quello che conta, diciamo, come
+[19:15] noi vediamo il mondo, mentre Heisenberg descrive
+[19:20] l'interazione delle cose uno con l'altra,
+[19:25] Schrödinger, che l'anno dopo ritrova una matematica equivalente,
+[19:30] introduce questa onda, l'onda famosa, le particelle sono onde, tutto è onde,
+[19:36] e io credo, io sono convinto, e questo è un po' il cuore della discussione
+[19:41] contemporanea sulla meccanica quantistica che io descrivo nel libro, io credo
+[19:46] che questa idea sia
+[19:50] matematicamente è un altro modo di fare i conti, va bene, ma dal punto di
+[19:52] vista intuitivo ci confonde invece che chiarire le cose.
+[19:55] Cioè noi non dobbiamo pensare che le cose sono onde, le cose non sono onde.
+[19:59] L'onda è un modo per fare i conti.
+[20:05] Questo, e lo racconto nel libro,
+[20:09] è un po' il centro dell'attuale discussione sulla meccanica
+[20:14] quantistica, cioè la teoria funziona, ma direi i fisici si dividono, e i
+[20:18] filosofi, perché anche i filosofi se ne occupano molto, in due campi.
+[20:23] Quelli che dicono, ok, ok, tutto un'onda e dovremmo capire come da quest'onda
+[20:26] poi vengono fuori gli oggetti, i libri, le penne, è complicato ma
+[20:32] dovremmo riuscirci, e quelli che invece dicono, no, no, non ci sono l'onda, ci
+[20:35] sono i libri e le penne, ma questi libri e penne Sono il modo in cui
+[20:40] interagiscono su delle altre cose.
+[20:46] Il libro mio argomenta per questa seconda interpretazione contro l'idea di
+[20:51] Schrödinger, quindi un po' un libro contro Schrödinger, con tutto il rispetto
+[20:54] immenso del grandissimo matematico, grandissimo pensatore, grandissimo fisico
+[20:59] che è stato Schrödinger. E poi nel libro
+[21:03] discuto, cerco di allargare il discorso e
+[21:08] Mi chiedo che cosa questo ripensare il mondo in termini di
+[21:13] relazioni ci dice non solo sulle particelle ma su tutto,
+[21:19] sul modo di pensare a noi stessi, sul modo di pensare alle relazioni fra le
+[21:23] persone, la società, le cose, la filosofia in generale.
+[21:26] Il passaggio che abbiamo appena ascoltato contiene una scelta interpretativa
+[21:30] molto netta. Rovelli riconosce che le formulazioni di Heisenberg e Schrödinger
+[21:35] sono matematicamente equivalenti, ma preferisce un modo di pensare centrato
+[21:40] sulle interazioni. Quando presenta la funzione d'onda come uno strumento per
+[21:44] fare i conti, sta difendendo questa lettura.
+[21:48] Non sta annunciando un esperimento che abbia dimostrato, da solo, che ogni
+[21:51] altra interpretazione sia sbagliata.
+[21:53] Questa distinzione ci permette di capire la proposta relazionale senza
+[21:57] trasformarla in uno slogan.
+[22:00] Partiamo da un modello di misura con due risultati possibili.
+[22:03] Prepariamo un sistema in modo che una certa misura possa dare uno oppure due.
+[22:07] L'apparato parte da uno stato pronto.
+[22:10] Dopo una buona interazione di misura, se il sistema è nella condizione
+[22:14] associata al primo risultato, l'indicatore deve registrare uno; se è nella
+[22:19] seconda condizione, deve registrare due.
+[22:21] La correlazione è essenziale.
+[22:25] Un indicatore che segna sempre uno, qualunque cosa accada al sistema, non sta
+[22:29] misurando quella grandezza.
+[22:31] Anche un dispositivo che produce numeri a caso, senza legame con il sistema,
+[22:36] non realizza la misura che avevamo progettato.
+[22:38] Fin qui l'idea è comprensibile anche in termini classici.
+[22:42] La difficoltà nasce quando il sistema è preparato in una sovrapposizione delle
+[22:46] due condizioni e descriviamo quantisticamente anche l'apparato.
+[22:50] L'evoluzione lineare associa allora l'alternativa uno alla registrazione uno,
+[22:55] e l'alternativa due alla registrazione due.
+[22:58] Nella descrizione complessiva compaiono entrambe le correlazioni.
+[23:02] Il formalismo non consente semplicemente di sostituire quella somma con il
+[23:06] ramo che ci piace. Da qui nasce una forma del problema della misura: come
+[23:10] mettere insieme l'evoluzione quantistica del tutto e il risultato determinato
+[23:15] che ciascuna registrazione ci presenta?
+[23:18] È utile distinguere subito un risultato da uno stato.
+[23:21] Il risultato è il valore registrato: per esempio uno.
+[23:26] Lo stato è lo strumento matematico che utilizziamo per prevedere risultati di
+[23:30] misure successive, data una certa preparazione e una certa storia fisica.
+[23:36] Confondere i due livelli porta a immagini poco chiare, come se sul display
+[23:40] dovessimo leggere simultaneamente tutti i termini della funzione d'onda.
+[23:44] Un display produce registrazioni.
+[23:47] Una sovrapposizione descrive relazioni fra possibilità e interferenze
+[23:51] osservabili in misure appropriate.
+[23:53] Il problema interpretativo riguarda il significato di questa descrizione, non
+[23:57] un display che mostri numeri indistinti.
+[23:59] Nell'articolo con cui presenta la meccanica quantistica relazionale, Rovelli
+[24:04] prende sul serio l'idea che anche l'apparato sia un sistema fisico.
+[24:08] Nessun taglio fondamentale separa, una volta per tutte, gli oggetti
+[24:12] quantistici da una classe speciale di osservatori.
+[24:15] Il sistema misurato può avere un valore determinato rispetto all'apparato con
+[24:19] cui ha interagito e, nello stesso tempo, essere descritto insieme all'apparato
+[24:24] da un terzo sistema che non ha ancora partecipato a quella interazione.
+[24:29] Il punto controverso non è l'esistenza di due persone con opinioni diverse.
+[24:33] È la possibilità di attribuire descrizioni diverse in relazione a interazioni
+[24:37] fisiche diverse. Possiamo immaginare un laboratorio isolato, con un sistema e
+[24:43] un dispositivo al suo interno.
+[24:44] Per il dispositivo si è realizzata una certa registrazione.
+[24:48] Un osservatore esterno che tratta l'intero laboratorio come sistema
+[24:52] quantistico può usare una descrizione complessiva che conserva le correlazioni
+[24:57] fra le alternative. L'isolamento perfetto di un laboratorio grande è
+[25:01] un'idealizzazione molto forte.
+[25:04] Serve a formulare il problema con chiarezza, non a raccontare un esperimento
+[25:07] già eseguito con esseri umani isolati in una sovrapposizione controllata.
+[25:12] I ragionamenti sull'amico di Wigner appartengono a questa famiglia di
+[25:15] situazioni ideali. La risposta relazionale consiste nel rendere esplicito a
+[25:20] quale sistema si riferisca una descrizione.
+[25:23] Dire soltanto “il risultato è uno” lascia sottinteso un riferimento che, in
+[25:28] questa interpretazione, non può essere eliminato in ogni circostanza.
+[25:33] Questo non significa che si possano inventare liberamente risultati
+[25:36] incompatibili. Le interazioni e il formalismo limitano ciò che ogni sistema
+[25:41] può registrare e prevedere.
+[25:43] Anche confrontare due registrazioni è un processo fisico: bisogna leggere un
+[25:47] indicatore, trasmettere un segnale, conservare una memoria.
+[25:51] Il confronto non avviene da un punto di vista esterno all'universo.
+[25:55] Qui l'analogia con la velocità, che Rovelli usa per spiegare l'idea, è utile
+[25:59] ma limitata. La velocità di un treno ha senso rispetto a una banchina o a un
+[26:04] altro treno. Nessuno pensa che la banchina debba avere una mente.
+[26:08] Dire che una descrizione è relazionale non la rende psicologica.
+[26:13] Però la meccanica quantistica aggiunge difficoltà proprie: sovrapposizioni,
+[26:18] osservabili incompatibili e interferenza non si riducono alla semplice scelta
+[26:23] di un riferimento spaziale.
+[26:24] L'analogia chiarisce la parola “relazione”; non sostituisce la struttura
+[26:28] della teoria quantistica.
+[26:31] Rovelli insiste inoltre sul fatto che le cose si manifestino interagendo.
+[26:35] Per interpretare questa frase correttamente, conviene chiedersi quale
+[26:39] proprietà sia in discussione.
+[26:41] La teoria relazionale non ci obbliga a immaginare che ogni collisione registri
+[26:45] ogni possibile caratteristica di un oggetto.
+[26:48] Un'interazione può correlare alcune variabili, senza fornirci un apparato
+[26:53] capace di leggere tutte le altre.
+[26:55] Un rivelatore progettato per una certa misura ha una struttura, un
+[26:59] accoppiamento e limiti di precisione.
+[27:01] Per una registrazione di laboratorio utile servono anche stabilità, controllo
+[27:06] e una procedura che permetta di riconoscere il risultato.
+[27:10] La funzione d'onda entra in questa lettura come un modo di organizzare le
+[27:13] informazioni fisicamente disponibili per le previsioni.
+[27:17] La parola “informazione” può ingannare quanto la parola “osservatore”.
+[27:21] Non indica necessariamente un messaggio compreso da qualcuno.
+[27:24] Due variabili correlate contengono informazione l'una sull'altra in un senso
+[27:29] fisico e statistico: conoscere il valore di una restringe le possibilità
+[27:34] dell'altra. Il termometro non deve capire il concetto di temperatura per
+[27:39] registrare una variazione.
+[27:41] Questa immagine classica non prova la teoria relazionale, ma aiuta a evitare
+[27:45] di attribuire coscienza alle sue definizioni.
+[27:49] Dire che la funzione d'onda ha un ruolo predittivo, poi, non significa che i
+[27:53] calcoli siano facoltativi o che ogni previsione sia soltanto una prospettiva
+[27:57] personale. Le ampiezze, le regole di evoluzione e le probabilità devono
+[28:02] continuare a rendere conto dei fenomeni.
+[28:04] La proposta riguarda ciò che il formalismo dice della realtà, e quali elementi
+[28:09] vogliamo considerare fondamentali.
+[28:11] Altre interpretazioni attribuiscono un diverso ruolo allo stato quantistico o
+[28:16] aggiungono una struttura ulteriore.
+[28:18] Il fatto che condividano molte previsioni rende il confronto più impegnativo:
+[28:23] il successo comune del calcolo non basta a scegliere automaticamente fra le
+[28:27] loro immagini del mondo. Esiste anche un dibattito interno alla lettura
+[28:31] relazionale, soprattutto su come mettere in rapporto prospettive e
+[28:35] registrazioni. Nella discussione successiva a questa conversazione del
+[28:40] duemilaventi sono state formulate proposte più esplicite sui collegamenti fra
+[28:44] prospettive. Le menzioniamo come contesto editoriale successivo, senza
+[28:49] attribuirle a parole pronunciate qui.
+[28:51] Per il nostro percorso basta trattenere il problema: bisogna spiegare come una
+[28:56] realtà descritta attraverso relazioni permetta comunque il confronto delle
+[29:00] registrazioni su cui si basa la pratica scientifica.
+[29:04] Seguiamo il confronto fra le registrazioni un passo più da vicino.
+[29:09] Nel modello ideale, se il primo dispositivo ha misurato una certa
+[29:12] grandezza e la sua memoria resta integra, un secondo dispositivo può essere
+[29:17] accoppiato a quella memoria per leggerla.
+[29:19] Una lettura corretta deve produrre una correlazione: l'indicazione del secondo
+[29:24] strumento deve corrispondere a quella conservata nel primo.
+[29:28] Il confronto richiede dunque una nuova interazione descritta dalla teoria.
+[29:33] Non possiamo saltarla e fingere di confrontare risultati da un luogo privo di
+[29:37] qualsiasi legame fisico con il laboratorio.
+[29:41] Bisogna anche specificare quale esperimento compia il sistema esterno.
+[29:45] Leggere una memoria stabile e tentare di misurare una proprietà collettiva
+[29:49] sensibile all'interferenza dell'intero laboratorio sono procedure diverse.
+[29:54] Un'idealizzazione che permetta la seconda richiede un controllo molto più
+[29:58] forte dei gradi di libertà coinvolti.
+[30:00] Non possiamo mescolare le conseguenze delle due procedure come se fossero
+[30:04] letture simultanee e innocue dello stesso registro.
+[30:07] Parte della difficoltà degli esperimenti mentali nasce proprio dal tenere
+[30:11] traccia di queste possibilità senza scambiarle.
+[30:14] Nel linguaggio della proposta relazionale, rendere esplicito il riferimento
+[30:18] significa quindi assumere un impegno fisico.
+[30:21] Dobbiamo poter dire quale interazione rende pertinente una certa attribuzione
+[30:25] e quale interazione permetterebbe di controllarne le conseguenze.
+[30:29] Non basta aggiungere alla fine di ogni frase le parole “secondo me”.
+[30:32] Un'opinione può cambiare senza che cambi l'apparato; una registrazione è
+[30:38] invece legata a una storia di processi.
+[30:41] La proposta chiede di ripensare il carattere assoluto dei fatti, mantenendo i
+[30:45] vincoli che rendono possibili le previsioni e i confronti.
+[30:49] Questa è anche una ragione per non trasformare il dialogo in una disputa fra
+[30:52] chi crede agli oggetti e chi crede soltanto ai numeri.
+[30:56] Nella discussione di Rovelli, la penna e il libro restano esempi di sistemi
+[31:00] fisici che interagiscono.
+[31:02] La questione riguarda come attribuire loro proprietà e come collegare una
+[31:06] descrizione complessiva alle registrazioni.
+[31:09] La parola “relazionale” deve fare questo lavoro esplicativo, altrimenti
+[31:13] rischia di diventare soltanto un'etichetta.
+[31:17] Il valore della proposta si vede meglio quando la mettiamo accanto alle
+[31:20] alternative. Abbiamo un risultato sperimentale, una struttura matematica che
+[31:25] lo prevede e una discussione su che cosa considerare reale.
+[31:29] Mescolare questi tre piani farebbe sembrare che preferire una filosofia basti
+[31:33] a cambiare l'esito di un rivelatore.
+[31:36] Rovelli sta invece proponendo un modo preciso di leggere una teoria condivisa.
+[31:40] Nel prossimo passaggio lo sentiremo prendere posizione su altri mondi
+[31:43] possibili. La domanda richiamava anche lo scrittore Philip Dick, che Rovelli
+[31:48] cita prima di esprimere le proprie obiezioni.
+[31:51] Le sue obiezioni andranno ascoltate come argomenti di questa discussione,
+[31:56] mantenendo distinta la forza delle prove dalla sua preferenza interpretativa.
+[32:00] Dick è un straordinario scrittore, non ci sono di dubbio, con una
+[32:06] strepitosa fantasia, capacità di inventare mondi, di pescare nell'animo umano.
+[32:13] L'idea di altri mondi,
+[32:17] di universi alternativi a quello in cui siamo, è un'idea che prese seriamente
+[32:22] da diversi scienziati, sia
+[32:25] motivata dal cercare di Dare un senso alla meccanica quantistica
+[32:31] sia motivata da altre ragioni scientifiche.
+[32:37] È un'idea possibile, io non la trovo convincente.
+[32:41] Non mi sembra che gli argomenti a sostegno
+[32:45] di quest'idea siano forti, anzi
+[32:51] mi sembra molto deboli.
+[32:55] È un po facile quando le cose sono strane,
+[33:00] Aggiungere degli altri mondi idealmente per cercare di renderle non
+[33:05] strane.
+[33:08] Ma non ci spiega niente secondo me.
+[33:11] Io non sono convinto dell'esistenza di altri mondi.
+[33:13] Ovviamente non lo so, non lo sa nessuno, che ne sappiamo noi.
+[33:17] Magari esistono miliardi di altri universi, ciascuno uguale un
+[33:23] po' diverso. Potrebbe essere, ma allora potrebbe essere tutto.
+[33:27] Quindi non è che lo escludo a
+[33:29] Sì, è corretto. C'è una particella che è caratterizzata dal fatto che in
+[33:33] qualunque momento sta in un posto e si muove con una certa velocità.
+[33:37] La particella è una cosa che sta là e si muove.
+[33:40] Possiamo seguire il traiettore.
+[33:41] La grande idea di Heisenberg è che non pensiamo necessariamente alla
+[33:46] particella così. La particella, quando sbatte contro qualcos'altro, ha una
+[33:52] posizione e sta arrivando a una certa velocità.
+[33:58] Quando non interagisce con nient'altro,
+[34:03] non dobbiamo necessariamente pensarla come particella.
+[34:07] E la descrizione Oon del Schrödinger è un modo di descrivere cosa fa fra
+[34:11] un'interazione e l'altra.
+[34:12] Quindi è esatto quello che dice.
+[34:15] Quello che ha fatto Heisenberg è assolutamente straordinario, cioè a
+[34:17] pensarci. Un modo di dirlo è questo.
+[34:23] Dal tempo di Newton si sapeva come descrivere come si muovono le cose.
+[34:27] E si muovono soggetta delle forze.
+[34:30] Questa penna è la forza di gravità, la tira giù e casca, e delle
+[34:35] equazioni che dicono come si muovono le cose.
+[34:39] Allora, siccome si studiavano gli atomi da 30 anni e 40 anni, e si era
+[34:45] capito che ci sono gli elettroni che più o meno girano intorno al nucleo,
+[34:49] tutti cercavano le forze sugli elettroni, le equazioni del moto di questo
+[34:54] elettrone. Si sapeva che c'era la forza elettrica che attira l'elettrone al
+[34:58] nucleo, ma siccome si comportavano strano gli elettroni, saltavano su certe
+[35:03] orbite, stavano su certe orbite non alte, tutti cercavano le altre equazioni,
+[35:08] le altre forze che descrivesse come si muoverano.
+[35:11] Arriva Heisenberg, 23 anni, e dice su quest'isola da solo
+[35:19] L'isola soffriva di allergia, per cui era andato in quest'isola dove non ci
+[35:23] sono alberi, perché così lì non soffriva di allergia, però lui era anche
+[35:27] innamorato di pirati e l'isola era un
+[35:33] Un notorio covo storico di pirati, tra cui un pirata che è molto famoso
+[35:38] nel nord, che aveva il suo covo in quest'isola, famoso perché è stato
+[35:44] decapitato, poi dopo decapitato ha fatto una lunga passeggiata, insomma una
+[35:47] lunga storia di questo pirata.
+[35:49] Quindi io credo che Heisenberg è dato anche l'affascinato da questa storia di
+[35:52] pirati, c'è qualcosa di piratesco nel modo di comportarsi di Heisenberg.
+[35:55] E Heisenberg ha questa idea incredibile che dice, ma lasciamo
+[36:01] stare di trovare una nuova equazione del moto.
+[36:04] No, lasciamo stare e trovare una nuova forza.
+[36:06] No, stiamo tutti cercando una nuova forza, lasciate perdere.
+[36:10] Sappiamo già le forze, la forza elettrica, ok?
+[36:14] Invece l'elettrone non lo descrivo più come una particella, lo descrivo
+[36:18] solamente in termini di come influisce qualcosa di esterno e
+[36:23] quindi di quello che succede quando salta da un'orbita all'altro e
+[36:29] produce questa luce che noi vediamo.
+[36:34] Si inventa una matematica che descrive tutti i possibili salti che può fare.
+[36:39] Invece di assegnare all'elettrone una posizione, una velocità, assegna
+[36:44] all'elettrone una tabella di numeri che hanno a che vedere con tutti i
+[36:49] possibili salti che può fare.
+[36:50] Sono passati cent'anni e ancora sostanzialmente usiamo queste tabelle di
+[36:54] numeri, si chiamano operatori adesso, hanno dei nomi più pretenziosi, che si è
+[37:00] inventato questo ragazzo [età non chiara] sull'isola senza alberi per fare i
+[37:05] conti. Questo computer, attraverso cui stiamo parlando, è stato costruito con
+[37:09] dei circuiti elettronici calcolati usando operatori che sono tabelline di
+[37:14] numeri che si è inventato Heisenberg su quell'isola.
+[37:17] E' affascinante.
+[37:18] Sì, sì, è giusto. E quanti sono pacchetti d'energia, però non sono
+[37:24] palline, questo è il punto, non è che sono semplici palline,
+[37:29] si spargono e si riconcentrano e l'energia la prendono da dove sono generati.
+[37:35] Per esempio,
+[37:38] i fotoni, che sono quanti di luce, hanno una loro energia che quando
+[37:43] vengono prodotti da un atomo, che noi vediamo, io vedo una cosa, vedo un pixel
+[37:47] dello schermo perché lo schermo, cioè dell'energia la dà al fotone, il fotone
+[37:52] viaggia, si diffonde come un onda e si riconcentra in mio occhio.
+[37:55] Quindi l'energia viene portata in giro da questi quanti, la prendono quando
+[38:01] nascono perché tutto nasce dall'interazione con qualcos'altro
+[38:05] L'energia è sempre quella
+[38:11] Il fotone che nasce e viene assorbito ci riporta a una domanda concreta: che
+[38:15] cosa viene trasferito quando due sistemi interagiscono?
+[38:18] Rovelli ha appena parlato di energia, dopo aver discusso traiettorie,
+[38:23] transizioni e interpretazioni.
+[38:25] Questi temi sono collegati, ma non sono intercambiabili.
+[38:28] La conservazione dell'energia, per esempio, non dipende dal fatto che
+[38:32] preferiamo la lettura relazionale ai molti mondi.
+[38:35] E il calcolo di un'energia trasferita non ci dice, da solo, quale ontologia
+[38:40] dobbiamo adottare. Pensiamo a un atomo in una condizione energetica eccitata.
+[38:45] Se passa a una condizione di energia inferiore emettendo luce, l'energia del
+[38:49] fotone è collegata alla differenza tra le energie coinvolte.
+[38:53] La frequenza della luce e la sua energia sono legate dalla costante di Planck.
+[38:57] In una descrizione ideale, scriviamo che l'energia del fotone è uguale alla
+[39:01] costante di Planck moltiplicata per la frequenza.
+[39:04] Quando descriviamo un processo reale completo, dobbiamo tenere conto anche
+[39:07] degli altri contributi, come il rinculo e l'ambiente.
+[39:11] La relazione elementare serve a capire quale quantità stiamo confrontando.
+[39:16] Un rivelatore può assorbire quel fotone e produrre una registrazione.
+[39:20] L'energia non arriva dall'attenzione dello sperimentatore.
+[39:23] Proviene dal processo fisico che ha preparato ed emesso la luce, e viene
+[39:27] trasferita nelle interazioni successive.
+[39:29] Per leggere un segnale macroscopico, inoltre, un apparato può usare una
+[39:33] propria alimentazione per amplificare un evento iniziale.
+[39:36] Il segnale grande sullo schermo non deve necessariamente avere tutta la sua
+[39:40] energia nel singolo fotone incidente.
+[39:43] Il fotone può innescare una catena di processi.
+[39:46] Confondere l'innesco con l'alimentazione dell'intero dispositivo renderebbe
+[39:50] poco chiaro che cosa stiamo misurando.
+[39:52] Anche la parola “salto” richiede attenzione.
+[39:56] Nel racconto storico di Rovelli indica il passaggio fra stati associati a
+[40:00] energie diverse e il ruolo delle transizioni nella costruzione della
+[40:03] teoria. Non è la ripresa rallentata di una pallina che percorre una scala.
+[40:07] Nel linguaggio quantistico, lo stato e le probabilità delle transizioni
+[40:12] descrivono ciò che possiamo prevedere nei processi considerati.
+[40:16] Quando rappresentiamo due livelli con due righe, stiamo disegnando uno schema
+[40:20] delle energie, non una fotografia di due mensole nello spazio attorno al
+[40:25] nucleo. Questa distinzione spiega la scelta di Heisenberg così come Rovelli la
+[40:30] racconta. Invece di insistere su una traiettoria classica non osservata, si
+[40:35] concentra sulle quantità legate alle transizioni e sui rapporti fra esse.
+[40:40] Nel nostro schema una tabella collega stati iniziali e finali.
+[40:44] Una casella rappresenta un elemento matematico dell'operatore, non la
+[40:48] probabilità di una pallina che salta da una stanza all'altra.
+[40:51] Il valore dell'elemento e la probabilità del processo sono collegati
+[40:55] attraverso le regole del formalismo.
+[40:57] Cambiare linguaggio ha conseguenze su ciò che cerchiamo di ricostruire
+[41:01] intuitivamente, anche quando le previsioni possono essere formulate in modi
+[41:05] equivalenti. Arriviamo così alle alternative interpretative.
+[41:10] Nel passaggio sui molti mondi Rovelli esprime una preferenza: non trova
+[41:14] convincente spiegare le stranezze introducendo altri mondi.
+[41:18] Per valutare la sua obiezione bisogna distinguere almeno due usi della parola
+[41:22] “mondi”. Un conto sono ipotesi cosmologiche su regioni o universi
+[41:26] ulteriori. Un altro è la lettura di Everett, nella quale si prende sul serio
+[41:31] una descrizione quantistica universale e si cerca di comprendere i risultati
+[41:36] determinati attraverso la struttura delle sue correlazioni.
+[41:40] Non sono automaticamente la stessa proposta, anche se nel linguaggio comune
+[41:44] vengono raccolte sotto un'etichetta simile.
+[41:46] Nella lettura a molti mondi la questione non viene risolta semplicemente
+[41:50] dichiarando che tutte le fantasie possibili accadono da qualche parte.
+[41:54] I sostenitori devono spiegare come dalla dinamica e dalla struttura dei rami
+[41:58] emergano le registrazioni che conosciamo e il ruolo delle probabilità.
+[42:03] Nella lettura relazionale la difficoltà si sposta sul significato dei fatti
+[42:07] relativi e sul rapporto fra prospettive.
+[42:10] Entrambe le letture devono rendere conto della stessa pratica sperimentale.
+[42:14] Non è corretto presentare le domande difficili di una soltanto, lasciando
+[42:18] l'altra come se non avesse problemi propri.
+[42:21] Un'altra famiglia di proposte, come la teoria di Bohm, introduce una struttura
+[42:25] diversa per descrivere il comportamento del sistema.
+[42:29] Ci sono poi modelli di collasso fisico che modificano la dinamica rispetto
+[42:32] alla teoria quantistica standard.
+[42:35] Il punto da conservare è la differenza fra una discussione sul significato di
+[42:39] una struttura matematica e una proposta che cambia le sue previsioni.
+[42:43] Se due descrizioni prevedono esattamente gli stessi risultati nelle condizioni
+[42:47] controllate, quell'esperimento non può scegliere fra loro.
+[42:50] Se una modifica produce una differenza osservabile, possiamo progettare un
+[42:55] confronto adatto a metterla alla prova.
+[42:58] Questo non rende la discussione interpretativa inutile.
+[43:01] Chiedere che cosa significhi uno stato, quali entità assumere e come siano
+[43:05] possibili registrazioni condivise aiuta a chiarire gli impegni della teoria.
+[43:11] Ma non possiamo far passare un criterio di semplicità concettuale per una
+[43:14] misura di laboratorio. Un'interpretazione può apparire più parsimoniosa a un
+[43:19] autore e meno soddisfacente a un altro.
+[43:21] Per sostenere una preferenza bisogna dichiarare quali difficoltà risolve,
+[43:25] quali assunzioni introduce e quali domande lascia aperte.
+[43:29] Anche l'espressione “tutto è possibile” va evitata.
+[43:32] La meccanica quantistica assegna probabilità vincolate da uno stato
+[43:36] preparato, da una dinamica e da una misura.
+[43:39] Alcuni esiti possono avere probabilità nulla nel modello ideale considerato.
+[43:43] Una sovrapposizione non è un permesso di ottenere qualsiasi cosa con qualsiasi
+[43:48] frequenza. E l'incertezza di un singolo esito non cancella la precisione delle
+[43:53] previsioni statistiche. È proprio la distribuzione dei risultati a permettere
+[43:58] un controllo severo della teoria.
+[44:00] Torniamo allora alla misura.
+[44:02] Se un apparato registra l'energia trasferita, possiamo confrontare una
+[44:06] frequenza, una preparazione e una risposta del rivelatore.
+[44:10] Possiamo studiare quanto è efficiente, quali segnali scambia per eventi e
+[44:15] quali contributi dell'ambiente entrano nel risultato.
+[44:18] Sono domande sperimentali.
+[44:20] Quando chiediamo invece se lo stato rappresenti un'entità reale universale, un
+[44:25] insieme di possibilità relativo a un altro sistema o una descrizione da
+[44:28] completare con altre variabili, abbiamo cambiato livello di domanda.
+[44:33] Dobbiamo segnalarlo per evitare che il pubblico scambi una preferenza
+[44:36] metafisica per una nuova lettura dello strumento.
+[44:39] La posizione di Rovelli diventa così più comprensibile e anche più discutibile
+[44:44] nel senso utile del termine.
+[44:46] Si può seguire il suo argomento e chiedergli come gestisca il confronto fra
+[44:50] prospettive, senza negare l'interferenza o la conservazione dell'energia.
+[44:55] Si può preferire un'altra interpretazione senza cancellare i risultati da
+[44:58] spiegare. La discussione resta scientificamente interessante quando
+[45:02] conserva questi vincoli, anziché ridursi a una scelta fra immagini suggestive.
+[45:07] Un esempio spettroscopico rende concreta la differenza.
+[45:11] Registriamo molte emissioni e misuriamo come si distribuisce la luce in
+[45:15] frequenza. Possiamo verificare se un modello dei livelli e delle transizioni
+[45:19] riproduca i segnali osservati, tenendo conto dei limiti dello strumento e del
+[45:23] processo. Il disegno di una riga di energia ci aiuta a organizzare il calcolo.
+[45:29] Non mostra da quale sentiero geometrico sia passato l'elettrone durante il
+[45:32] processo. Chiedere alla figura di raccontare anche quel sentiero significa
+[45:37] aggiungere un'informazione che non era contenuta nel grafico.
+[45:41] Quando cambiamo domanda dobbiamo quindi cambiare anche il criterio della
+[45:44] risposta. Per controllare una frequenza servono una procedura e dei dati.
+[45:49] Per discutere se la funzione d'onda sia un'entità fondamentale dobbiamo
+[45:53] confrontare argomenti e assunzioni, oltre alle previsioni disponibili.
+[45:58] Il secondo compito può orientare nuove idee e nuovi esperimenti.
+[46:02] Presentarlo come se fosse già concluso dal primo impedirebbe però di capire
+[46:06] dove si trovi il vero disaccordo.
+[46:09] Il prossimo passaggio allarga il discorso al rapporto fra sapere specialistico
+[46:13] e cultura comune. Rovelli comincia correggendo una premessa storica della
+[46:18] domanda: il periodo in cui la descrizione fisica sembrava particolarmente
+[46:22] semplice, nel suo ragionamento, è quello del successo della fisica classica.
+[46:27] Questa precisazione ci sarà utile.
+[46:29] Le parole con cui raccontiamo una teoria possono cambiare profondamente,
+[46:33] mentre resta il compito di dire quali risultati conosciamo e quali conclusioni
+[46:37] stiamo aggiungendo.
+[46:38] Per prima cosa, quando c'è un capitolo del libro che comincia, si intitola
+[46:43] proprio un capitoletta, c'era un tempo in cui le cose sembravano più semplici,
+[46:49] in quel capitolo che parlo anche di Dante, del mondo visto al tempo di Dante,
+[46:52] ma il tempo in cui mi riferisco quando le cose sembravano più semplici non è
+[46:55] quello di Dante,
+[46:58] è nel 1800 -1700 quando la scienza
+[47:03] newtoniana aveva trionfato in maniera straordinaria,
+[47:08] la fine del XIX secolo, e sembrava che la fisica newtoniana ci
+[47:14] avesse dato un po' la chiave per capire tutta la realtà in maniera molto
+[47:17] chiara, molto trasparente.
+[47:19] Quindi il momento in cui le cose sembravano particolarmente semplici non
+[47:24] era la fine medioevo e la fine del XIX secolo.
+[47:28] Perché dico questo? Perché anche in quel periodo lì, io Mi riferisco però
+[47:34] al sapere scientifico sul mondo.
+[47:39] La domanda che lei mi ha fatto è la relazione fra questo sapere scientifico e
+[47:44] quello che la gente pensa in generale.
+[47:46] Io penso che questa relazione non è particolarmente strana oggi.
+[47:50] Andiamo al tempo di Dante.
+[47:52] Diciamo, chiunque abbia letto il paradiso sa quanto Dante
+[47:58] si interrogava Sulla complessità del mondo, sulle ragioni delle cose,
+[48:03] c'è un sapere. Dante è una persona estremamente colta, con una
+[48:09] grandissima conoscenza, diciamo, sulla scienza, sulla teologia, sulla
+[48:12] filosofia del suo tempo, e
+[48:18] racconta una complessità del mondo che non è certo quella di chi
+[48:24] gli cuciva la giacca a Firenze.
+[48:28] Quando era ragazzino o a Verona o a Manto o dove diavolo è stato in giro in
+[48:34] tutta la sua vita,
+[48:36] poi c'è uno scarto fra
+[48:42] il sapere che l'umanità nel suo insieme ha sulle cose in tutti i vari aspetti
+[48:47] e quello che la maggior parte della gente sa, che c'è sempre stato.
+[48:50] C'era il tempo di Dante, c'era il tempo di Copernico, c'era
+[48:54] il tempo di Newton, c'era nella fine del 1900.
+[48:57] Quando era la fine del 1900 i fisici hanno detto che hanno capito tutto.
+[49:01] Capivano in termini di equazioni di Maxwell, di campi magnetici e elettrici,
+[49:06] che la gente comune aveva un'idea molto vaga di cosa fossero.
+[49:10] Quindi io non credo che la discrepanza attuale sia maggiore
+[49:16] quella che state in passato.
+[49:18] Anzi, di noi più, cioè le meccane realistiche si insegna a scuola oggi.
+[49:22] Le basi le meccane realistiche si insegna a scuola.
+[49:24] L'idea è grosso modo della relatività.
+[49:27] La gente le conosce magari non sa fare i conti, giustamente, ma non è
+[49:31] importanza se per far i conti, no?
+[49:35] Il copernico ci ha insegnato che la terra ruota su se stessa e gira intorno al
+[49:40] sole. Quella è la cosa centrale che ci ha insegnato.
+[49:43] La maggior parte della gente non sa fare i conti sull'orbita di Marte usando
+[49:48] tecniche di Copernico o di Keplero.
+[49:51] Ci sono gli specialisti che fanno queste cose qua.
+[49:54] Pian piano il sapere colto influisce su quello che la gente pensa
+[49:59] in generale e questo avviene moltissimo, io credo, perché noi non
+[50:05] pensiamo il mondo come si pensava al tempo idante, come si pensava
+[50:09] nell'antichità, perché C'è un soppere che cresce e che si diffonde e
+[50:14] quindi io credo siamo in c'è una discrepanza ovviamente fra quello che
+[50:19] sappia uno specialista sai quello che sanno tutti così come c'è una
+[50:22] discrepanza fra la musica che fa un compositore e quello che ascolta la gente
+[50:27] però pian piano le idee nuove l'arte nuova le forme nuove la filosofia
+[50:32] nuova influenzano il modo di pensare tutti quanti per cui ecco la risposta
+[50:38] direi
+[50:41] Il rapporto fra il sapere colto e quello che tutta la gente sa è vivo, è
+[50:45] vivace, non c'è una spaccatura.
+[50:47] Ovviamente ci vuole del tempo e i miei libri sono un piccola goccetta che
+[50:53] cercano di contribuire a questo passaggio.
+[50:57] E' come quando Copernico ha scoperto che la terra non è il centro
+[51:01] dell'universo. Cent'anni nessuno se ne ha accorto, lo sapevano in cinque.
+[51:05] A un certo punto se ne occupava uno cheplero, Galileo e altre venti persone in
+[51:09] giro per il mondo. Galileo Copernico era morto da cent'anni, centocinquanta.
+[51:15] Pian piano tutti quanti hanno imparato, ed è fondamentale che tutti l'abbiano
+[51:20] imparato, perché ha cambiato il nostro modo di pensare il mondo.
+[51:23] La scienza cambia il nostro modo di pensare il mondo.
+[51:25] Darwin ha cambiato il nostro modo di pensare il mondo.
+[51:27] Scoperta Egliatomi ha cambiato il nostro modo di pensare il mondo.
+[51:30] Io penso che la meccanica quantistica cambierà il nostro modo di pensare il
+[51:34] mondo, man mano che è meglio digerita, più conosciuta e anche più discussa
+[51:40] in tutta la cultura in generale.
+[51:42] E una cosa che scrivo del libro è che spero che questo libro sia un pochino
+[51:46] anche, contribuisca a spargere nella cultura generale, anche umanistica,
+[51:52] il miele intossicante di questo incredibile sapere che abbiamo scoperto
+[51:57] sullo strutturo della realtà.
+[51:59] C'è un romanzo di fantascienza che è un po' un romanzo cult in ambienti
+[52:05] scientifici in cui l'umanità è arrivata a un grande momento di sapere
+[52:09] costruisce un super computer e fa questa domanda.
+[52:12] Qual è la risposta alla vita, all'universo, tutto quanto?
+[52:16] Il computer lavora per anni e finalmente produce la risposta e la risposta è
+[52:22] 42.
+[52:23] Il passaggio di Rovelli sul rapporto fra scienza e cultura riguarda anche il
+[52:27] nostro modo di porre le domande.
+[52:30] Possiamo usare parole come “realtà”, “osservazione” e “conoscenza” dando per
+[52:35] scontato che abbiano un significato unico.
+[52:37] In laboratorio, però, dobbiamo trasformare una domanda in una procedura: che
+[52:42] cosa prepariamo, quali interazioni controlliamo, quale grandezza registriamo
+[52:47] e con quali criteri confrontiamo i risultati?
+[52:50] Se saltiamo questo passaggio, rischiamo di discutere una frase senza sapere
+[52:54] quale esperimento dovrebbe chiarirla.
+[52:57] Riprendiamo una domanda semplice: la particella aveva già un certo valore
+[53:01] prima della misura? La risposta dipende da quale proprietà stiamo
+[53:05] considerando, da come è stato preparato il sistema e da quale significato
+[53:10] attribuiamo a “aveva già”.
+[53:12] La teoria quantistica non ci autorizza a trasferire a tutte le grandezze,
+[53:16] contemporaneamente, l'immagine classica di proprietà definite che lo strumento
+[53:21] si limita a leggere. Alcune misure hanno conseguenze diverse a seconda
+[53:25] dell'ordine in cui vengono eseguite.
+[53:28] Specificare la procedura evita di nascondere questa differenza dietro un
+[53:32] unico verbo. Possiamo mostrarlo con un sistema ideale a due risultati.
+[53:36] Prepariamolo in modo che una misura lungo un certo asse dia sempre il
+[53:41] risultato più. Ripetendo la stessa misura ideale, senza altre interazioni
+[53:46] rilevanti, quel risultato resta prevedibile.
+[53:49] Se in mezzo inseriamo una misura lungo un asse diverso, cambiamo la
+[53:52] situazione. Tornando al primo asse, possiamo trovare una distribuzione diversa
+[53:58] degli esiti. Non basta dire che il secondo strumento ha urtato il sistema come
+[54:02] farebbe una mano maldestra.
+[54:04] Bisogna descrivere l'accoppiamento e applicare le regole delle misure
+[54:07] considerate. La scelta della domanda fisica emerge così nella costruzione
+[54:12] dell'apparato. Lo strumento non interroga genericamente “la realtà” per
+[54:17] ricevere una risposta su tutto.
+[54:18] Fa interagire certe variabili con un indicatore.
+[54:22] La qualità di una misura include la calibrazione, la precisione, la stabilità
+[54:27] e la capacità di distinguere il segnale dal rumore.
+[54:30] Un risultato inatteso può indicare un errore nella preparazione o
+[54:34] nell'apparato, un limite del modello oppure un fenomeno nuovo.
+[54:38] Per scegliere fra queste possibilità servono controlli ulteriori, non soltanto
+[54:43] una frase sull'imprevedibilità dei quanti.
+[54:46] Un caso in cui la differenza fra previsione e interpretazione diventa
+[54:50] particolarmente importante riguarda i test di Bell.
+[54:54] Nel duemilaquindici il gruppo di Shalm e colleghi ha pubblicato un esperimento
+[54:58] con coppie di fotoni entangled, separazione spazio-temporale degli eventi
+[55:02] rilevanti e rivelatori ad alta efficienza.
+[55:05] Il risultato viola una disuguaglianza di Bell nel quadro delle assunzioni
+[55:09] controllate dal test. È un vincolo sperimentale molto importante sulle
+[55:14] descrizioni locali-realistiche considerate.
+[55:18] Non è un referendum con cui i fotoni avrebbero scelto l'interpretazione
+[55:22] relazionale al posto di tutte le altre.
+[55:25] Queste correlazioni non vanno nemmeno trasformate in un telegrafo istantaneo.
+[55:29] Immaginiamo due stazioni lontane che registrano risultati.
+[55:33] In un esempio ideale le frequenze locali possono restare identiche mentre,
+[55:38] confrontando i dati delle due stazioni, emergono correlazioni diverse a
+[55:42] seconda delle misure scelte.
+[55:43] Chi legge soltanto i risultati di una stazione non può ricavare a piacere il
+[55:48] messaggio che l'altra vorrebbe inviare.
+[55:51] Per mettere insieme i registri serve una comunicazione ordinaria.
+[55:56] Una correlazione non è automaticamente un segnale controllabile fra i due
+[55:59] luoghi. L'esempio delle monete coordinate può aiutarci a capire che una
+[56:04] correlazione da sola non equivale a un messaggio, ma non deve essere usato per
+[56:09] spiegare via l'entanglement.
+[56:11] Le correlazioni quantistiche sottoposte ai test di Bell non si riducono
+[56:16] semplicemente a monete con colori predisposti localmente e indipendentemente
+[56:20] dalle scelte di misura. Proprio per questo un paragone classico va
+[56:25] accompagnato dal suo limite.
+[56:27] Le analogie servono a isolare una domanda; se le trattiamo come modelli
+[56:31] completi rischiano di farci perdere il fenomeno da spiegare.
+[56:35] Che cosa aggiunge allora Rovelli?
+[56:37] La sua interpretazione prova a descrivere risultati e stati senza assumere uno
+[56:42] stato assoluto indipendente da ogni sistema.
+[56:45] Ma il passaggio dalla violazione sperimentale di una disuguaglianza a
+[56:49] questa ontologia non è una deduzione obbligata in un solo passo.
+[56:53] Il risultato sperimentale restringe le possibilità compatibili con determinate
+[56:57] assunzioni. Il lavoro interpretativo consiste anche nel discutere quali
+[57:01] assunzioni mantenere e quali riformulare.
+[57:04] Presentare l'intero dibattito come se fosse già chiuso toglierebbe valore
+[57:08] proprio alla cautela che abbiamo ascoltato nella conversazione.
+[57:12] Questa cautela non significa che tutte le risposte si equivalgano.
+[57:15] Una proposta che sbaglia sistematicamente le previsioni è in difficoltà
+[57:19] rispetto ai dati. Una lettura che non chiarisce quale sistema abbia registrato
+[57:23] che cosa può incontrare un problema concettuale.
+[57:27] Una spiegazione che richiede condizioni non realizzate nell'esperimento non
+[57:30] descrive quel caso. Sono obiezioni diverse, e mantenerle distinte consente un
+[57:35] confronto più serio. Possiamo essere molto sicuri di un risultato e continuare
+[57:40] a discutere la descrizione più adeguata del suo significato.
+[57:45] Quando Rovelli parla della diffusione lenta delle idee scientifiche nella
+[57:48] cultura, questo è uno dei punti da conservare.
+[57:51] Rendere un argomento comprensibile richiede togliere alcuni dettagli, ma non
+[57:56] confondere i livelli di evidenza.
+[57:58] Dire “l'osservatore crea la realtà” è una frase breve, facile da ricordare e
+[58:03] molto ambigua. Può far pensare che un atto mentale decida se un oggetto
+[58:07] esista. Per capire se stiamo parlando di una teoria fisica dobbiamo chiedere
+[58:12] quali interazioni, registrazioni e probabilità quella frase rappresenti.
+[58:17] Se non sappiamo rispondere, la semplicità dello slogan ha nascosto il
+[58:21] problema. Una domanda migliore è: quale sistema interagisce con quale altro
+[58:26] sistema, quale grandezza viene correlata a un indicatore e rispetto a chi
+[58:30] stiamo descrivendo il risultato?
+[58:32] Questa formulazione rende visibili gli elementi fisici del discorso
+[58:35] relazionale. Non risolve per magia le sue difficoltà, ma ci permette di
+[58:39] individuarle. In particolare, possiamo chiedere come due registrazioni vengano
+[58:44] confrontate e quando possano essere considerate stabili.
+[58:48] Sono le domande che distinguono una proposta precisa dall'affermazione
+[58:51] generica che ognuno avrebbe una propria realtà arbitraria.
+[58:55] Nel test citato, l'alta efficienza dei rivelatori e la separazione
+[58:59] spazio-temporale affrontano difficoltà specifiche dei confronti di Bell.
+[59:04] Se registrassimo soltanto una piccola parte degli eventi, dovremmo
+[59:07] preoccuparci di come la selezione influenzi il campione.
+[59:10] Se le scelte e le registrazioni potessero influenzarsi attraverso segnali
+[59:14] ordinari nei tempi rilevanti, sarebbe diverso il vincolo imposto a una
+[59:19] spiegazione locale. Il valore del disegno sperimentale sta nel controllare
+[59:23] queste possibilità, insieme alle altre assunzioni dichiarate.
+[59:27] La parola “quantistico” non sostituisce nessuno di questi controlli.
+[59:32] Anche i risultati vengono valutati statisticamente.
+[59:35] La presenza di fluttuazioni in una serie finita non rende ogni andamento
+[59:39] compatibile con ogni modello.
+[59:41] Dobbiamo confrontare quanto osserviamo con ciò che quel modello permette nelle
+[59:45] condizioni stabilite. Una spiegazione divulgativa può omettere i dettagli del
+[59:50] calcolo statistico, ma deve conservare questa logica: il risultato ha forza
+[59:55] perché un'alternativa viene sottoposta a un controllo preciso, non perché
+[59:59] appare misterioso. È con questa attenzione al linguaggio che possiamo tornare
+[60:03] alla conversazione. Dal pubblico è arrivata una domanda sul fatto che i
+[60:08] quanti cambierebbero comportamento quando vengono osservati.
+[60:11] Rovelli risponde cominciando a distinguere i significati della parola
+[60:15] “osservati”. Dopo l'esempio dei due percorsi e il confronto fra
+[60:19] interpretazioni, la sua precisazione diventa più concreta: bisogna capire che
+[60:24] cosa sia accaduto fisicamente, prima di attribuire alla presenza di qualcuno
+[60:29] un ruolo speciale.
+[60:30] Sì e no, dipende da cosa si intende se osservati, diciamo sui
+[60:35] libri, su molti libri di fisica questa frase è scritta, diciamo i
+[60:41] quanti cambiano comportamento se osservati, l'osservazione influisce su
+[60:46] come si comportano le cose,
+[60:49] è giusto ma è fuorviante, fuorviante perché sembra
+[60:55] che, la domanda è chi è l'osservatore?
+[60:58] Che poi è la domanda con cui si Chiude il primo capitolo del mio libro e anche
+[61:01] il secondo capitolo del mio libro.
+[61:03] Cioè, che vuol dire osservati?
+[61:04] Vuol dire che c'è una mente che osserva?
+[61:07] Vuol dire che c'è un uomo che osserva?
+[61:09] O un gatto? Un topo? Una farfallina?
+[61:13] Filo d'erba che osserva? Cioè, cosa vuol dire osservato?
+[61:18] Io penso che la risposta giusta è che la parola osservato
+[61:24] è fuorviante, bisogna dire c'è un'interazione.
+[61:28] I quanti si comportano diversamente se interagiscono con qualcos'altro.
+[61:33] Un esempio particolare di osservazione è io che li guardo.
+[61:37] Un altro esempio di interazione è un sasso che passa di là.
+[61:43] Il punto è che le cose vanno pensate sempre e solo
+[61:48] in termini di come interagiscono con qualcuno con qualcos'altro invece che
+[61:54] cose che hanno sempre le loro proprietà di per sé.
+[61:57] Sì, l'ho letto e come. L'ho letto, letto, riletto e riletto ancora e mi ha
+[62:01] lasciato sbalordito, mi ha fatto pensare, ho letto dei commenti.
+[62:05] Mi ribo c'è un po' di tutto.
+[62:06] C'è filosofia buddista, ci sono le discussioni fra i marxisti
+[62:11] all'inizio del ventesimo secco alla fabbogna novellene, si parla di
+[62:17] coscienza, diciamo c'è un
+[62:21] l'ultima parte del libro allarga il discorso All'impatto di cosa vuol dire
+[62:26] pensare il mondo in termini di relazione invece che di cose.
+[62:31] Il motivo per cui c'è un intero capitolo su questo pensatore buddista
+[62:34] Nagarjuna non è un pensatore buddista, è uno dei grandi, è poco conosciuto da
+[62:40] noi, io non lo conoscevo fino a non molto tempo fa, ma è uno dei principali
+[62:44] filosofi indiani della filosofia buddista,
+[62:50] è un classico assoluto che è stato studiato, commentato, su cui ci sono
+[62:57] In diversi mi avevano detto leggilo, leggilo, leggilo perché è rilevante.
+[63:03] Io ero molto restio perché a me le tentative di
+[63:08] confondere un po' la scienza occidentale col pensiero orientale
+[63:13] mi hanno sempre lasciato un po' un po' sospettoso.
+[63:17] Però ho deciso di leggerlo e l'ho trovato straordinario, straordinario come
+[63:21] idee e estremamente utile.
+[63:24] Per aiutarci a pensare alla stranezza del mondo di quanti.
+[63:29] Non ovviamente perché Nagarjuna conoscesse nulla del mondo di quanti, scriveva
+[63:33] molti secoli fa, ma perché ha un modo di pensare al mondo
+[63:39] esattamente in termini di relazioni.
+[63:42] L'idea principale del suo libro è che non esistono cose in
+[63:48] sé.
+[63:49] Le cose esistono solo Il rapporto con qualcos'altro.
+[63:53] C'è un modo di mettere nel linguaggio tecnico che usa le cose
+[63:58] sono vuote. Vuote significa vuote di essenza propria.
+[64:03] Le cose esistono in quanto si specchiano nelle altre cose e quindi il mondo è
+[64:07] questo gioco di specchiamenti reciproci e non c'è una sostanza
+[64:12] fondamentale. Cioè quello che io ho imparato da Nagarjuna è quest'idea che
+[64:18] dobbiamo andare A trovare il punto di partenza ultimo da cui tutto
+[64:23] segue,
+[64:26] 42,
+[64:27] è una domanda sbagliata, cioè è la domanda che è sbagliata.
+[64:32] C'è la complessità del mondo e le capiamo le cose in termini l'uno dell'altro,
+[64:35] possiamo semplificare, capire meglio, è vero che tutto è fatto di atomi, è
+[64:40] vero che eccetera eccetera, ma l'idea che
+[64:45] Dietro a tutta questa realtà ci sia qualche cosa di semplice, che sia la
+[64:49] materia, che sia lo spirito, che sia le osservazioni, che sia Dio,
+[64:56] che sia i protocolli
+[65:00] elementari dell'empirismo logico, tutto quello che volete.
+[65:06] È un'io sbagliata. Non c'è bisogno di un punto di partenza, possiamo vivere
+[65:10] nella complessità di tutto questo.
+[65:14] A me da Nagarjuna, questa è la lettura che ho fatto in Nagarjuna, ci sono
+[65:17] tante letture diverse, mi ha colpito a fondo e credo ho imparato
+[65:22] molte cose, diciamo a me ha cambiato il mio modo di vedere il mondo, è un
+[65:26] grandissimo pensatore.
+[65:27] Rovelli ha risposto a un equivoco preciso: nella descrizione quantistica,
+[65:32] osservare non richiede che una persona guardi.
+[65:36] Il punto fisico è l'interazione.
+[65:38] Quando un apparato acquisisce informazione su una grandezza, il suo stato
+[65:42] cambia in modo correlato a quello del sistema.
+[65:45] Un essere umano potrà leggere il risultato più tardi.
+[65:49] La presenza di una coscienza non compare fra gli ingredienti necessari del
+[65:52] calcolo. Riprendiamo il caso dei due percorsi.
+[65:56] Possiamo preparare un esperimento in cui le due alternative contribuiscono
+[66:00] alla distribuzione degli arrivi.
+[66:03] Possiamo anche aggiungere un dispositivo che lasci tracce distinguibili del
+[66:07] percorso. Nel secondo caso, se trascuriamo quelle tracce e guardiamo soltanto
+[66:12] gli arrivi, l'interferenza fra le alternative può essere ridotta o
+[66:17] scomparire. Per stabilire che cosa accade dobbiamo descrivere il dispositivo,
+[66:22] il suo accoppiamento con la particella e quanto siano distinguibili i suoi
+[66:26] stati finali. Dire che qualcuno ha osservato nasconde tutti questi dettagli.
+[66:32] È utile immaginare una memoria molto semplice.
+[66:35] Se il sistema segue una certa alternativa, la memoria finisce in uno stato; se
+[66:40] segue l'altra, finisce in uno stato diverso.
+[66:42] Nella descrizione complessiva, le alternative del sistema sono correlate
+[66:47] agli stati della memoria.
+[66:48] Se questi ultimi sono perfettamente distinguibili, ignorarli elimina dalla
+[66:53] distribuzione osservata sul solo sistema i termini di interferenza fra quelle
+[66:57] alternative. Non serve che qualcuno abbia già aperto la memoria.
+[67:01] Conta che l'informazione sia stata registrata fisicamente.
+[67:05] Questo esempio richiede una precisazione.
+[67:07] Una qualsiasi collisione non è automaticamente una buona misura della
+[67:11] grandezza che ci interessa.
+[67:13] Per costruire uno strumento servono un'interazione appropriata, una risposta
+[67:17] controllabile, una calibrazione e un risultato sufficientemente stabile da
+[67:22] poter essere confrontato con altri risultati.
+[67:24] Un urto può disturbare il sistema senza fornirci una lettura utile.
+[67:29] L'idea relazionale estende il ruolo di sistema osservatore oltre gli strumenti
+[67:33] di laboratorio; il lavoro sperimentale deve comunque spiegare perché quel
+[67:37] particolare apparato misura proprio quella particolare grandezza.
+[67:41] Pensiamo a un rivelatore che amplifica un evento microscopico.
+[67:45] Un primo processo produce una piccola variazione, che viene trasformata in un
+[67:50] segnale elettrico e poi in un dato conservato.
+[67:53] L'energia del segnale macroscopico può provenire in gran parte
+[67:56] dall'alimentazione dello strumento.
+[67:58] Non dobbiamo immaginare che un singolo fotone contenga già l'energia di ogni
+[68:02] lampadina e di ogni circuito che si accenderanno in seguito.
+[68:06] La catena di amplificazione rende leggibile un evento attraverso una
+[68:10] successione di interazioni fisiche.
+[68:12] L'ambiente rende questa catena ancora più importante.
+[68:15] Uno strumento reale interagisce con moltissime altre cose: aria, radiazione,
+[68:21] supporti e componenti elettronici.
+[68:24] Le correlazioni con queste parti possono rendere estremamente difficile
+[68:27] osservare nuovamente interferenza fra alternative macroscopiche.
+[68:31] È il terreno della decoerenza.
+[68:34] Per il sistema che stiamo esaminando, certi comportamenti diventano molto
+[68:39] simili a quelli di una miscela classica.
+[68:42] Questo aiuta a spiegare perché alcuni registri siano robusti e perché non
+[68:46] vediamo facilmente sovrapposizioni di indicazioni diverse sul quadrante.
+[68:51] La decoerenza, presa da sola, non autorizza però una frase come: è stato
+[68:55] dimostrato che tutti i problemi della misura sono risolti.
+[68:59] La soppressione pratica dei termini di interferenza nella descrizione ridotta
+[69:03] è un risultato preciso. Il significato di un unico esito e il rapporto fra una
+[69:09] descrizione complessiva e quella di un sottosistema restano legati al quadro
+[69:14] interpretativo. Nella proposta di Rovelli, i fatti sono relativi alle
+[69:18] interazioni fra sistemi; la stabilità di molti fatti della nostra esperienza
+[69:22] viene collegata anche alla decoerenza.
+[69:25] Va presentata come parte della sua lettura, distinguendola dal solo risultato
+[69:29] matematico sulla perdita di interferenza osservabile.
+[69:33] Che cosa resta allora della parola informazione?
+[69:37] In questo contesto, prima di pensare a un messaggio capito da qualcuno,
+[69:41] possiamo pensare a una correlazione fisica.
+[69:44] Conoscere lo stato di una memoria permette di prevedere qualcosa sul sistema
+[69:48] cui è stata accoppiata. Anche una memoria che nessuno leggerà può essere
+[69:53] correlata al sistema. Il significato umano del dato, la sua interpretazione
+[69:59] e il suo eventuale uso vengono dopo.
+[70:02] La teoria non richiede che il rivelatore comprenda il segnale.
+[70:06] Questa distinzione protegge anche da un'altra scorciatoia.
+[70:10] Una misura quantistica non è semplicemente una fotografia che disturba un
+[70:14] oggetto già descritto in tutti i particolari dalla nostra ignoranza.
+[70:18] La teoria pone vincoli specifici sulle preparazioni, sulle osservabili e sulle
+[70:23] probabilità. In alcuni casi il disturbo è importante; ridurre ogni peculiarità
+[70:29] quantistica a una spinta involontaria della macchina lascerebbe fuori proprio
+[70:33] la struttura delle correlazioni e dell'interferenza che abbiamo discusso.
+[70:37] Nella seconda parte del passaggio, Rovelli accosta il proprio modo di pensare
+[70:42] alle relazioni a un incontro filosofico: la lettura di Nagarjuna.
+[70:46] Qui dobbiamo cambiare registro con chiarezza.
+[70:50] Una riflessione filosofica può aiutare un fisico a riconoscere una domanda o a
+[70:54] criticare un'abitudine concettuale.
+[70:57] Questo non rende un testo antico una formulazione anticipata della meccanica
+[71:02] quantistica. Non gli attribuisce previsioni sulle distribuzioni dei
+[71:06] rivelatori, né sostituisce il controllo sperimentale.
+[71:09] L'accostamento raccontato da Rovelli riguarda il tentativo di non considerare
+[71:14] ogni cosa come dotata di proprietà intrinseche del tutto indipendenti dalle
+[71:18] relazioni. È un'affinità concettuale che il relatore trova feconda.
+[71:23] Per valutarla non basta la somiglianza di una parola: bisogna chiedersi che
+[71:27] cosa significhino i termini nei diversi contesti e dove l'analogia smetta di
+[71:32] funzionare. La teoria fisica deve continuare a specificare grandezze,
+[71:37] procedure e probabilità. La riflessione filosofica pone anche domande di altro
+[71:41] tipo e ha una storia propria.
+[71:44] Possiamo quindi tenere insieme tre livelli senza confonderli: gli esperimenti
+[71:48] sulle correlazioni, una lettura dei fatti quantistici come relativi e un
+[71:53] confronto filosofico sulle relazioni.
+[71:56] I primi non verificano automaticamente tutto ciò che viene detto negli altri
+[71:59] due. Il valore del confronto sta anche nel rendere visibili le nostre
+[72:03] premesse, così da poterle discutere apertamente.
+[72:06] La prossima domanda cambia ancora il terreno.
+[72:10] Il confronto proposto è fra teoria delle stringhe e gravità quantistica a
+[72:14] loop. Chiede a Rovelli delle teorie con cui si cerca di far convivere gravità
+[72:18] e quanti. Da qui in avanti dobbiamo distinguere una lettura della meccanica
+[72:23] quantistica da una proposta su una fisica ancora da verificare.
+[72:28] Rovelli prenderà posizione e parlerà anche dei limiti di ciò che sappiamo:
+[72:32] sarà essenziale ascoltare entrambi gli aspetti.
+[72:35] No, non mi convince, come sanno le persone che un pochino hanno seguito
+[72:40] il tipo di scienza che io ho fatto.
+[72:44] E' un bellissimo tentativo di fare una teoria
+[72:50] completa del mondo intero, diciamo anti Nagarjuna se volete, di trovare
+[72:56] di cosa è fatta la sostanza finale del mondo e le equazioni fondamentali del
+[73:01] mondo che negli anni 80 Del secolo scorso ha suscitato un
+[73:06] grandissimo entusiasmo e la speranza di risolvere una serie di
+[73:12] questioni aperte alla base della fisica fondamentale.
+[73:16] Capire perché ci sono le particelle di base che ci sono, perché hanno quelle
+[73:19] simmetrie lì, da dove vengono le costante che ci sono nelle equazioni fisiche
+[73:24] della fisica delle particelle che abbiamo, eccetera eccetera.
+[73:30] Trovare un'unica teoria singola.
+[73:32] E'
+[73:35] molto cresciuta, ha fatto una serie di tentativi di
+[73:40] predizioni. Cosa che si aspettava chi
+[73:45] lavorava nelle teorie delle stringhe, che sono risultati tutti sbagliati.
+[73:50] C'è una costante cosmologica negativa, invece è stata positiva, l'esistenza
+[73:54] delle particelle supersimmetriche al CERN, che tutti si
+[73:59] aspettavano in quel mondo, invece non sono saltate fuori.
+[74:04] Adesso c'è meno entusiasmo, c'è ancora chi ci lavora.
+[74:07] È ancora considerata una possibile teoria del mondo, però l'entusiasmo è molto
+[74:12] diminuito. A me non mi ha mai convinto.
+[74:14] Io ho lavorato in una delle direzioni alternative alla teoria delle stringhe,
+[74:20] che è la gravità quantistica.
+[74:21] La domanda era teoria delle stringhe verso gravità quantistica, in particolare
+[74:26] la gravità quantistica a loop è la teoria in cui loop sono gli anelli, in cui
+[74:31] io ho lavorato un po' tutta la mia vita, il cuore della mia ricerca
+[74:35] scientifica. E'
+[74:39] una teoria molto meno ambiziosa della teoria dell'estate.
+[74:41] La teoria dell'estate vuole trovare la teoria del tutto.
+[74:43] La gravità quantistica è semplicemente,
+[74:47] e facciamo il passo che siamo capaci di fare, e cioè
+[74:52] capire le proprietà quantistiche, per cui abbiamo occupato le meccaniche
+[74:56] quantistiche, dello spazio e del tempo, cioè mettere insieme le scoperte di
+[75:01] Einstein con la meccanica quantistica.
+[75:02] Questo è stato il mio lavoro.
+[75:04] La teoria su cui ho lavorato con tanti colleghi è la gravità quantistica a
+[75:09] loop, non so se è giusta, se è vera, spero di sì, diciamo ci credo fermamente
+[75:15] senza ombra di dubbio due giorni su sette alla settimana, gli altri cinque di
+[75:20] dubbi e spero prima di morire che arrivino delle indicazioni
+[75:26] sperimentali con misure in cosmologia, osservazioni sui
+[75:31] buchi neri, che ci dicano che La teoria della gravità quantistica a cui lavoro
+[75:36] è giusta, è un passo avanti per comprendere il mondo.
+[75:41] una teoria, visto che siamo parli di meccanica quantistica, dei quanti, non
+[75:46] della luce, i fotoni, non i quanti dell'elettrone che è un quanto del campo
+[75:50] di Dirac.
+[75:53] Ma dei quanti di spazio, perché lo spazio in cui siamo immersi ha i suoi
+[75:57] quanti. Anche se quantistico c'è lo spazio del fatto del palline che sono
+[76:01] anche onde di spazio e la gravità quantistica a loop è la matematica di
+[76:06] questi quanti di spazio.
+[76:07] Nel passaggio che abbiamo appena ascoltato, Rovelli ha ammesso di non
+[76:11] sapere se la teoria alla quale lavora sia giusta.
+[76:15] Questa incertezza è una parte essenziale della risposta.
+[76:18] Un ricercatore può trovare convincente una strada senza sapere se sia quella
+[76:22] giusta. Per capire questo passaggio conviene separare due progetti che il nome
+[76:26] del relatore rende facile sovrapporre: la lettura relazionale della meccanica
+[76:31] quantistica e la ricerca sulla gravità quantistica.
+[76:34] La lettura relazionale riguarda il significato degli stati e dei fatti nella
+[76:38] teoria quantistica. Nell'esposizione che abbiamo seguito, i valori delle
+[76:42] grandezze si riferiscono alle interazioni fra sistemi.
+[76:46] Non dobbiamo presentare questa idea, da sola, come una nuova formula già
+[76:50] verificata che modifica le normali previsioni degli esperimenti descritti.
+[76:55] Il confronto verte anche su quali concetti siano necessari e su come leggere
+[76:59] una teoria che funziona. La ricerca sulla gravità quantistica affronta un
+[77:03] problema diverso. Abbiamo una teoria quantistica dei processi microscopici e
+[77:08] una descrizione relativistica della gravità e dello spazio-tempo.
+[77:12] Cercare un quadro che le faccia convivere in situazioni dove entrambe sono
+[77:15] necessarie può richiedere nuova struttura teorica e nuove previsioni.
+[77:20] La gravità quantistica a loop è una delle linee di ricerca alle quali Rovelli
+[77:24] ha contribuito. Non è un altro nome per l'interpretazione relazionale.
+[77:28] Questa distinzione cambia il modo in cui ascoltiamo una frase sulle proprietà
+[77:32] dello spazio. Un'ipotesi su una struttura quantizzata della geometria deve
+[77:37] essere valutata nel suo quadro teorico e nel rapporto con osservazioni
+[77:41] possibili. Non possiamo trasferirle automaticamente l'enorme conferma
+[77:46] sperimentale della meccanica quantistica usata nei laboratori.
+[77:49] Confermare una teoria in un dominio non conferma tutte le estensioni che
+[77:54] provano a portarla in un dominio diverso.
+[77:56] Vale anche per i giudizi sulle teorie concorrenti.
+[78:00] L'incontro che abbiamo citato risale al novembre del duemilaventi.
+[78:04] Le critiche di Rovelli alla teoria delle stringhe sono la posizione che
+[78:08] esprime in quel contesto.
+[78:10] Non le trasformiamo in un verdetto sperimentale generale e aggiornato su un
+[78:14] intero campo di ricerca. Per formulare un giudizio di quel tipo servirebbero
+[78:18] una proposta precisa, le sue previsioni, i dati pertinenti e il confronto con
+[78:23] gli sviluppi successivi. Questo ci riporta alla domanda del titolo: che cosa
+[78:28] succede quando misuriamo una particella?
+[78:30] Una risposta concreta comincia dal laboratorio.
+[78:34] Prepariamo un sistema, scegliamo quale grandezza studiare, lo facciamo
+[78:37] interagire con un apparato e otteniamo un registro.
+[78:41] Ripetendo l'esperimento in condizioni definite, possiamo confrontare le
+[78:44] frequenze degli esiti con le probabilità calcolate dalla teoria.
+[78:48] Il risultato di un singolo evento e la distribuzione di molti eventi sono due
+[78:52] aspetti distinti della stessa indagine.
+[78:55] Prima della misura, la teoria ci permette di rappresentare la preparazione
+[78:59] attraverso uno stato. Non dobbiamo leggere automaticamente quello stato come
+[79:03] un elenco di tutti i valori classici che la particella possiederebbe già.
+[79:07] Né dobbiamo concludere che una particella sia priva di qualsiasi proprietà
+[79:11] fino all'arrivo di una persona.
+[79:13] La domanda corretta specifica la grandezza, la preparazione e la relazione
+[79:18] fisica che stiamo considerando.
+[79:20] Le parole generiche, in questo caso, ci fanno perdere informazione.
+[79:24] Nel caso dei due percorsi, per esempio, una preparazione coerente può produrre
+[79:30] interferenza. Un apparato capace di lasciare tracce distinguibili del percorso
+[79:35] cambia le correlazioni rilevanti e quindi le previsioni per ciò che osserviamo
+[79:39] sul solo sistema. L'alternativa non è fra una persona attenta e una distratta.
+[79:45] È fra diverse configurazioni fisiche dell'esperimento, descritte con le
+[79:49] rispettive interazioni. Rovelli propone di leggere i fatti quantistici come
+[79:53] relativi ai sistemi che hanno interagito.
+[79:55] L'apparato può svolgere il ruolo di osservatore anche senza un essere vivente.
+[80:01] Un'altra descrizione, riferita a un sistema esterno, può trattare diversamente
+[80:05] il sistema composto prima di interagirvi.
+[80:08] Qui si concentra una parte della difficoltà interpretativa: capire come
+[80:12] parlare dei risultati, delle descrizioni e dei loro confronti senza introdurre
+[80:17] un punto di vista assoluto privilegiato.
+[80:20] Non ne segue che ogni opinione abbia il proprio risultato o che le previsioni
+[80:24] siano facoltative. Per confrontare registri servono altre interazioni e una
+[80:29] descrizione coerente delle condizioni.
+[80:32] Le letture proposte della teoria devono rendere conto delle regolarità
+[80:36] osservate e affrontare i propri problemi concettuali.
+[80:40] Discuterle richiede più precisione, non meno.
+[80:44] Possiamo conservare una mappa molto semplice del percorso.
+[80:47] L'interferenza e le correlazioni sono fenomeni sperimentali.
+[80:52] Il calcolo delle probabilità appartiene alla struttura della teoria.
+[80:56] La lettura relazionale è una proposta sul significato fisico di questa
+[81:00] struttura. La ricerca sulla gravità quantistica apre un'altra domanda, sulla
+[81:06] teoria capace di descrivere anche il regime in cui la geometria deve essere
+[81:09] trattata quantisticamente.
+[81:12] Ogni passaggio ha i propri criteri di controllo e il proprio grado di
+[81:15] certezza. La forza della domanda iniziale sta proprio qui.
+[81:20] Misurare sembra un gesto quotidiano: leggere un numero, vedere un punto,
+[81:26] conservare un segnale. Seguendolo fino alle interazioni elementari,
+[81:30] incontriamo il problema di che cosa quel numero descriva e rispetto a quale
+[81:34] sistema abbia significato.
+[81:37] Il contributo di Rovelli è una risposta precisa a questo problema, da
+[81:40] comprendere e discutere insieme alle sue ragioni e ai suoi limiti.
+[81:44] Gli esperimenti ci danno un terreno comune.
+[81:48] L'interpretazione chiede di esplicitare come pensiamo quel terreno.

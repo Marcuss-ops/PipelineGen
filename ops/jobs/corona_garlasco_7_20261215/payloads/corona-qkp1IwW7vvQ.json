@@ -1,0 +1,617 @@
+{
+ "url": "https://www.youtube.com/watch?v=qkp1IwW7vvQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261215-clips-qkp1IwW7vvQ - FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "06:17",
+   "end": "06:50",
+   "name": "Stasi innocente vergogna Italia errori sentenza fondamentali",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Corona apre: Stasi non merita il carcere per gli errori scritti nella sentenza.",
+   "topics": [
+    "Stasi innocente vergogna Italia errori sentenza fondamentali",
+    "Stasi",
+    "innocente",
+    "sentenza",
+    "stessi",
+    "errori",
+    "fondamentali",
+    "detenzione",
+    "galera",
+    "vergogna",
+    "Italia",
+    "sistema",
+    "giustizia"
+   ],
+   "tags": [
+    "Stasi",
+    "innocente",
+    "sentenza",
+    "stessi",
+    "errori",
+    "fondamentali",
+    "detenzione",
+    "galera",
+    "vergogna",
+    "Italia",
+    "sistema",
+    "giustizia"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "Lovati",
+    "genitori di Sempio"
+   ]
+  },
+  {
+   "start": "08:24",
+   "end": "08:52",
+   "name": "Sentenza si smentisce da sola ricostruzione 9:35 computer tesi",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Corona legge la sua ricostruzione: la sentenza contraddice se stessa.",
+   "topics": [
+    "Sentenza si smentisce da sola ricostruzione 9:35 computer tesi",
+    "sentenza",
+    "smentisce",
+    "stessa",
+    "ricostruzione",
+    "ore",
+    "9:35",
+    "rientro",
+    "computer",
+    "tesi",
+    "Alberto",
+    "Stasi",
+    "innocente"
+   ],
+   "tags": [
+    "sentenza",
+    "smentisce",
+    "stessa",
+    "ricostruzione",
+    "ore",
+    "9:35",
+    "rientro",
+    "computer",
+    "tesi",
+    "Alberto",
+    "Stasi",
+    "innocente"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "Lovati",
+    "genitori di Sempio"
+   ]
+  },
+  {
+   "start": "13:47",
+   "end": "14:19",
+   "name": "Anni galera ingiusta prove non tengono Stasi entrato ore dopo",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Corona sostiene che Stasi sarebbe entrato in casa ore dopo il delitto.",
+   "topics": [
+    "Anni galera ingiusta prove non tengono Stasi entrato ore dopo",
+    "anni",
+    "galera",
+    "ingiusti",
+    "mancanza",
+    "professionalità",
+    "giustizia",
+    "prove",
+    "atti",
+    "giuridici",
+    "Stasi",
+    "entrato",
+    "casa",
+    "Poggi",
+    "ore",
+    "dopo"
+   ],
+   "tags": [
+    "anni",
+    "galera",
+    "ingiusti",
+    "mancanza",
+    "professionalità",
+    "giustizia",
+    "prove",
+    "atti",
+    "giuridici",
+    "Stasi",
+    "entrato",
+    "casa",
+    "Poggi",
+    "ore",
+    "dopo"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "Lovati",
+    "genitori di Sempio"
+   ]
+  },
+  {
+   "start": "18:18",
+   "end": "18:55",
+   "name": "Scontrino Sempio prova che aveva bisogno di alibi",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Lo scontrino non e un alibi: e la prova che un alibi serviva.",
+   "topics": [
+    "Scontrino Sempio prova che aveva bisogno di alibi",
+    "scontrino",
+    "Sempio",
+    "prova",
+    "bisogno",
+    "alibi",
+    "condanna",
+    "parcheggio",
+    "Vigevano",
+    "10:18",
+    "Sarzanini"
+   ],
+   "tags": [
+    "scontrino",
+    "Sempio",
+    "prova",
+    "bisogno",
+    "alibi",
+    "condanna",
+    "parcheggio",
+    "Vigevano",
+    "10:18",
+    "Sarzanini"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "Lovati",
+    "genitori di Sempio"
+   ]
+  },
+  {
+   "start": "22:29",
+   "end": "23:05",
+   "name": "Interrogatorio Sempio non registrato colpevole piu strano",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Corona sottolinea il nodo: l'interrogatorio di Sempio non e stato registrato.",
+   "topics": [
+    "Interrogatorio Sempio non registrato colpevole piu strano",
+    "interrogatorio",
+    "Sempio",
+    "registrato",
+    "vicenda",
+    "strana",
+    "colpevole",
+    "elementi",
+    "processuali",
+    "fascicolo",
+    "alibi",
+    "vecchio"
+   ],
+   "tags": [
+    "interrogatorio",
+    "Sempio",
+    "registrato",
+    "vicenda",
+    "strana",
+    "colpevole",
+    "elementi",
+    "processuali",
+    "fascicolo",
+    "alibi",
+    "vecchio"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "Lovati",
+    "genitori di Sempio"
+   ]
+  },
+  {
+   "start": "54:10",
+   "end": "54:41",
+   "name": "Relazione DNA 27 gennaio mai depositata pagata",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "La relazione del 27 gennaio sul DNA non risulta mai depositata.",
+   "topics": [
+    "Relazione DNA 27 gennaio mai depositata pagata",
+    "DNA",
+    "prelievo",
+    "relazione",
+    "gennaio",
+    "mai",
+    "depositata",
+    "consegnata",
+    "atti",
+    "incontro",
+    "pagata",
+    "quanto",
+    "Garofano"
+   ],
+   "tags": [
+    "DNA",
+    "prelievo",
+    "relazione",
+    "gennaio",
+    "mai",
+    "depositata",
+    "consegnata",
+    "atti",
+    "incontro",
+    "pagata",
+    "quanto",
+    "Garofano"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "Lovati",
+    "genitori di Sempio"
+   ]
+  },
+  {
+   "start": "72:52",
+   "end": "73:27",
+   "name": "Colpevoli Garofano Venditti Sapone Carabinieri genitori Sempio Lovati",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Chiusura: Corona nomina i colpevoli dell'ultima inchiesta.",
+   "topics": [
+    "Colpevoli Garofano Venditti Sapone Carabinieri genitori Sempio Lovati",
+    "colpevoli",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "genitori",
+    "Sempio",
+    "tramite",
+    "Lovati",
+    "corruzione",
+    "ultima",
+    "inchiesta",
+    "Stasi",
+    "innocente",
+    "sentenze"
+   ],
+   "tags": [
+    "colpevoli",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "genitori",
+    "Sempio",
+    "tramite",
+    "Lovati",
+    "corruzione",
+    "ultima",
+    "inchiesta",
+    "Stasi",
+    "innocente",
+    "sentenze"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "Lovati",
+    "genitori di Sempio"
+   ]
+  },
+  {
+   "start": "08:24",
+   "end": "08:38",
+   "name": "Stasi è innocente perché la sentenza si smentisce",
+   "category": "hook",
+   "source_title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Il titolo della ricostruzione di Corona in una frase.",
+   "topics": [
+    "Stasi è innocente perché la sentenza si smentisce",
+    "Stasi",
+    "innocente",
+    "sentenza",
+    "smentisce",
+    "stessa",
+    "perché",
+    "ricostruzione",
+    "orario",
+    "computer"
+   ],
+   "tags": [
+    "Stasi",
+    "innocente",
+    "sentenza",
+    "smentisce",
+    "stessa",
+    "perché",
+    "ricostruzione",
+    "orario",
+    "computer"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "Lovati",
+    "genitori di Sempio"
+   ]
+  },
+  {
+   "start": "18:18",
+   "end": "18:25",
+   "name": "Non è un alibi è la prova che serviva un alibi",
+   "category": "hook",
+   "source_title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "L'hook sullo scontrino più citato del caso.",
+   "topics": [
+    "Non è un alibi è la prova che serviva un alibi",
+    "scontrino",
+    "Sempio",
+    "alibi",
+    "prova",
+    "serviva",
+    "condanna"
+   ],
+   "tags": [
+    "scontrino",
+    "Sempio",
+    "alibi",
+    "prova",
+    "serviva",
+    "condanna"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "Lovati",
+    "genitori di Sempio"
+   ]
+  },
+  {
+   "start": "06:17",
+   "end": "06:29",
+   "name": "Vergogna dell Italia Stasi in galera da innocente",
+   "category": "hook",
+   "source_title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "L'hook sulla vergogna del sistema giustizia.",
+   "topics": [
+    "Vergogna dell Italia Stasi in galera da innocente",
+    "vergogna",
+    "Italia",
+    "Stasi",
+    "galera",
+    "innocente",
+    "errori",
+    "sentenza",
+    "detenzione",
+    "anni"
+   ],
+   "tags": [
+    "vergogna",
+    "Italia",
+    "Stasi",
+    "galera",
+    "innocente",
+    "errori",
+    "sentenza",
+    "detenzione",
+    "anni"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "Lovati",
+    "genitori di Sempio"
+   ]
+  },
+  {
+   "start": "09:12",
+   "end": "09:22",
+   "name": "Alle 9:35 già a casa accende il computer tesi",
+   "category": "micro",
+   "source_title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Micro: l'orario della sentenza che condanna Stasi.",
+   "topics": [
+    "Alle 9:35 già a casa accende il computer tesi",
+    "9:35",
+    "casa",
+    "computer",
+    "tesi",
+    "sette",
+    "anni",
+    "dopo",
+    "diritto",
+    "minuti",
+    "sentenza",
+    "ricostruzione"
+   ],
+   "tags": [
+    "9:35",
+    "casa",
+    "computer",
+    "tesi",
+    "sette",
+    "anni",
+    "dopo",
+    "diritto",
+    "minuti",
+    "sentenza",
+    "ricostruzione"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "Lovati",
+    "genitori di Sempio"
+   ]
+  },
+  {
+   "start": "22:52",
+   "end": "23:06",
+   "name": "Alibi con scontrino parcheggio Vigevano 10:18",
+   "category": "micro",
+   "source_title": "FALSISSIMO EP 16 - SPECIALE GARLASCO PARTE TRE",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Micro: lo scontrino delle 10:18 a Vigevano.",
+   "topics": [
+    "Alibi con scontrino parcheggio Vigevano 10:18",
+    "alibi",
+    "Sempio",
+    "scontrino",
+    "parcheggio",
+    "Vigevano",
+    "10:18",
+    "fine",
+    "possibile",
+    "fascicolo"
+   ],
+   "tags": [
+    "alibi",
+    "Sempio",
+    "scontrino",
+    "parcheggio",
+    "Vigevano",
+    "10:18",
+    "fine",
+    "possibile",
+    "fascicolo"
+   ],
+   "speakers": [
+    "Fabrizio Corona"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Garofano",
+    "Venditti",
+    "Sapone",
+    "Carabinieri",
+    "Lovati",
+    "genitori di Sempio"
+   ]
+  }
+ ]
+}

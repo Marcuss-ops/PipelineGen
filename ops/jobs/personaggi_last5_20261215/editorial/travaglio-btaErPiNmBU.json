@@ -1,0 +1,73 @@
+{
+ "group": "travaglio",
+ "video_url": "https://www.youtube.com/watch?v=btaErPiNmBU",
+ "title": "NEMICO PUBBLICO N.1! 🎯 MARCO TRAVAGLIO passa dal BSMT!",
+ "channel": "",
+ "celebrity": "Marco Travaglio",
+ "speakers": [
+  "Marco Travaglio"
+ ],
+ "mentioned_people": [
+  "Marco Travaglio",
+  "Alessandro Barbero",
+  "Indro Montanelli",
+  "Daniele Luttazzi",
+  "Emmanuel Carrere"
+ ],
+ "folder_id": "1Onq_wGYtQ16ElNHZNOiR3rAEUjMSSW_8",
+ "subfolder_name": "20261215-clips-btaErPiNmBU - NEMICO PUBBLICO N.1! 🎯 MARCO TRAVAGLIO passa dal BSMT!",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "46:03",
+   "end": "46:37",
+   "topic": "Biden trascinava alla terza guerra mondiale, Trump pacificatore",
+   "vector_description": "Biden trascinava terza guerra mondiale Trump pacificatore tappeto rosso elogi Travaglio",
+   "summary": "Biden ci stava trascinando alla terza guerra mondiale, Trump s'è fissato di fare il pacificatore."
+  },
+  {
+   "clip_id": 2,
+   "start": "52:22",
+   "end": "52:36",
+   "topic": "Kit di sopravvivenza per 72 ore della commissaria belga",
+   "vector_description": "kit sopravvivenza 72 ore commissaria belga squilibrata Travaglio",
+   "summary": "Il kit di sopravvivenza per 72 ore della commissaria belga, raccontato da Travaglio."
+  },
+  {
+   "clip_id": 3,
+   "start": "30:51",
+   "end": "31:25",
+   "topic": "Sivispacem parabellum, corsa agli armamenti",
+   "vector_description": "corsa armamenti nessuno crede si vis pacem parabellum Travaglio",
+   "summary": "È sempre la corsa agli armamenti; nessuno ci crede veramente a 'si vis pacem parabellum'."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "85:56",
+   "end": "86:10",
+   "topic": "Quella dei Girotondi, l'unica opposizione di fatto",
+   "vector_description": "girotondi unica opposizione fatto centrosinistra clima Travaglio",
+   "summary": "Quella dei Girotondi era l'unica opposizione di fatto, in attesa del centrosinistra."
+  },
+  {
+   "hook_id": 2,
+   "start": "30:40",
+   "end": "30:54",
+   "topic": "Trump e la negoziazione sulle due crisi atomiche",
+   "vector_description": "Trump negoziare due crisi guerra atomica presidente Travaglio",
+   "summary": "Un presidente che cerca di negoziare sulle due crisi che potrebbero scatenare una guerra atomica."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "12:54",
+   "end": "13:08",
+   "topic": "Primo caso al mondo a ottenere soldi senza pubblicità",
+   "vector_description": "primo caso mondo pubblicità pagina comprare Travaglio Fatto",
+   "summary": "Forse il primo caso al mondo: si finanziava senza pubblicità."
+  }
+ ]
+}

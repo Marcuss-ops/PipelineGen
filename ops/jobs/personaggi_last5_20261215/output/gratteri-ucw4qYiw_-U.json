@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ucw4qYiw_-U",
+ "title": "Luca Sommi intervista Nicola Gratteri",
+ "channel": "",
+ "subject": "Nicola Gratteri",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "03:12",
+   "end": "03:46",
+   "topic": "Separazione carriere e intercettazioni, riforme che non servono",
+   "vector_description": "separazione carriere intercettazioni riforme non servono esigenze gente Gratteri Nordio",
+   "summary": "Gratteri: riforme che non hanno a che vedere con i bisogni della gente, dalla separazione delle carriere alle intercettazioni."
+  },
+  {
+   "clip_id": 2,
+   "start": "05:22",
+   "end": "05:56",
+   "topic": "Queste si chiamano aggressioni, il ministro omette gli ispettori",
+   "vector_description": "aggressioni ministro ispettori omesso prove termini sei mesi Gratteri",
+   "summary": "'Questi si chiamano aggressioni': il ministro non ha mandato gli ispettori e ha omesso le prove."
+  },
+  {
+   "clip_id": 3,
+   "start": "10:18",
+   "end": "10:50",
+   "topic": "I PM già superpoliziotti, obbligatorietà dell'azione penale",
+   "vector_description": "pubblico ministero super poliziotto obbligatorietà azione penale indagini costi procure",
+   "summary": "Nel sistema attuale il PM è già un superpoliziotto senza reale responsabilità; con l'obbligatorietà dell'azione penale il giudice decide nel processo."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "07:23",
+   "end": "07:35",
+   "topic": "Separazione carriere, arbitro e giocatore insieme",
+   "vector_description": "separazione carriere arbitro giocatore stessa parte Gratteri riforma",
+   "summary": "Sulla separazione delle carriere: arbitro e giocatore fanno parte della stessa squadra."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:02",
+   "end": "00:15",
+   "topic": "Braccio di ferro politica e magistratura",
+   "vector_description": "braccio ferro politica magistratura polemiche magistrati Gratteri",
+   "summary": "In Italia si parla da tanto di braccio di ferro tra politica e magistratura."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "09:55",
+   "end": "10:06",
+   "topic": "La separazione carriere diventi un superpoliziotto",
+   "vector_description": "separazione carriere super poliziotto sistema attuale Gratteri",
+   "summary": "Con la riforma il PM diventa un superpoliziotto, dice Gratteri."
+  }
+ ]
+}

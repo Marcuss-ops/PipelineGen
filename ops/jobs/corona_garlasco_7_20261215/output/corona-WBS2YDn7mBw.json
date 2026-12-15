@@ -1,0 +1,92 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=WBS2YDn7mBw",
+ "title": "FALSISSIMO EP 10 - TUTTA LA VERITÀ SU GARLASCO - PARTE 2",
+ "channel": "FABRIZIO CORONA",
+ "subject": "Fabrizio Corona",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:30",
+   "end": "03:04",
+   "topic": "Stasi innocente nell immaginario sorelle K colpevoli impuniti",
+   "vector_description": "Stasi innocente immaginario collettivo anni galera sorelle K Sempio colpevoli impuniti gogna mediatica",
+   "summary": "Corona prevede che Stasi restera innocente nell'immaginario e K e Sempio colpevoli impuniti."
+  },
+  {
+   "clip_id": 2,
+   "start": "05:00",
+   "end": "05:34",
+   "topic": "Tre esclusive super testimone Brusca Jin Tizzoni",
+   "vector_description": "tre esclusive super testimone Brusca Jin Tizzoni Iene botta risposta prove casa impronte mano",
+   "summary": "Corona riepiloga le tre esclusive della puntata precedente."
+  },
+  {
+   "clip_id": 3,
+   "start": "15:01",
+   "end": "15:34",
+   "topic": "Marchetto disallarma magazzino bicicletta verbale Bermani",
+   "vector_description": "Marchetto magazzino padre Stasi bicicletta disallarma verbale Bermani descrizione errore gravissimo destituito",
+   "summary": "Corona racconta Marchetto che disallarma il magazzino e vede la bicicletta."
+  },
+  {
+   "clip_id": 4,
+   "start": "25:24",
+   "end": "25:59",
+   "topic": "Unico indagato Sempio non si presenta a Pavia",
+   "vector_description": "unico indagato Sempio DNA impronte tutti Stefania non indagata procura Pavia non si presenta sparito mercoledi",
+   "summary": "Corona aggiorna: unico indagato Sempio, che non si presenta in procura."
+  },
+  {
+   "clip_id": 5,
+   "start": "34:12",
+   "end": "34:46",
+   "topic": "Esclusiva Don Vitali curava anoressia computer Chiara ricerche",
+   "vector_description": "Don Gregorio Vitali esorcismo anoressia esclusiva stampa computer Chiara Poggi ricerche esorcismo Paola K legame",
+   "summary": "Corona annuncia l'esclusiva: Don Vitali curava anche l'anoressia."
+  },
+  {
+   "clip_id": 6,
+   "start": "42:05",
+   "end": "42:40",
+   "topic": "Messaggi rabbia Maria Rosa telefonata collega famiglia K Bozzole",
+   "vector_description": "messaggi rabbia Maria Rosa Poggi muori male stuprare ricoverare telefonata controllo rabbia famiglia K omicidio Chiara Bozzole",
+   "summary": "Corona collega i messaggi di rabbia alla famiglia K e al santuario."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "02:55",
+   "end": "03:09",
+   "topic": "Stasi innocente colpevoli impuniti gogna per sempre",
+   "vector_description": "Stasi innocente galera sorelle K Sempio colpevoli impuniti gogna mediatica per sempre",
+   "summary": "La profezia di Corona su Stasi e sui colpevoli impuniti."
+  },
+  {
+   "hook_id": 2,
+   "start": "25:24",
+   "end": "25:38",
+   "topic": "Unico indagato Sempio sparito da mercoledì",
+   "vector_description": "unico indagato Sempio procura Pavia non si presenta casa mercoledi DNA impronte",
+   "summary": "L'hook sull'unico indagato che non si presenta."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "34:36",
+   "end": "34:46",
+   "topic": "Prima esclusiva curava l anoressia",
+   "vector_description": "esclusiva Don Vitali curava anoressia esorcismo computer Chiara ricerche",
+   "summary": "Micro: l'esclusiva sull'anoressia annunciata da Corona."
+  },
+  {
+   "micro_id": 2,
+   "start": "27:05",
+   "end": "27:17",
+   "topic": "Secondo colpevole innocente in galera preoccupazione",
+   "vector_description": "secondo colpevole innocente galera impronta prova simile procura Lovati paura",
+   "summary": "Micro: la preoccupazione di Lovati per un secondo innocente in galera."
+  }
+ ]
+}

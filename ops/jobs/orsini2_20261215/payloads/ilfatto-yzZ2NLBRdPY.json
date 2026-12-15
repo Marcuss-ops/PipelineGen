@@ -1,0 +1,363 @@
+{
+ "url": "https://www.youtube.com/watch?v=yzZ2NLBRdPY",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-yzZ2NLBRdPY - The future of the war in Ukraine. Live with Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:24",
+   "end": "01:58",
+   "name": "18 marzo, la concezione del cessato il fuoco in Ucraina",
+   "category": "interview",
+   "source_title": "The future of the war in Ukraine. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Il 18 marzo e la concezione del cessato il fuoco: le parti si accusarono e il negoziato è iniziato il 24 febbraio 2022.",
+   "topics": [
+    "18 marzo, la concezione del cessato il fuoco in Ucraina",
+    "marzo",
+    "cessato",
+    "fuoco",
+    "Ucraina",
+    "fallimento",
+    "parti",
+    "accusarono",
+    "febbraio",
+    "2022"
+   ],
+   "tags": [
+    "marzo",
+    "cessato",
+    "fuoco",
+    "Ucraina",
+    "fallimento",
+    "parti",
+    "accusarono",
+    "febbraio",
+    "2022"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "12:43",
+   "end": "13:16",
+   "name": "Baker e Kohl 10 febbraio, accordo totale mai scritto",
+   "category": "interview",
+   "source_title": "The future of the war in Ukraine. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "James Baker e Kohl, 10 febbraio: accordo totale documentato nei segretati, ma Putin non si fida senza impegno scritto.",
+   "topics": [
+    "Baker e Kohl 10 febbraio, accordo totale mai scritto",
+    "Baker",
+    "Kohl",
+    "febbraio",
+    "accordo",
+    "totale",
+    "NATO",
+    "Est",
+    "documenti",
+    "segretati",
+    "Putin",
+    "fida"
+   ],
+   "tags": [
+    "Baker",
+    "Kohl",
+    "febbraio",
+    "accordo",
+    "totale",
+    "NATO",
+    "Est",
+    "documenti",
+    "segretati",
+    "Putin",
+    "fida"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "16:35",
+   "end": "17:10",
+   "name": "La NATO non può accettare, telefonata di Johnson a Putin",
+   "category": "interview",
+   "source_title": "The future of the war in Ukraine. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La NATO non può accettare un testo scritto così; la telefonata di Johnson a Putin al centro della ricostruzione.",
+   "topics": [
+    "La NATO non può accettare, telefonata di Johnson a Putin",
+    "NATO",
+    "può",
+    "accettare",
+    "Boris",
+    "Johnson",
+    "telefonata",
+    "Putin",
+    "corrotti",
+    "falliti",
+    "allargamento"
+   ],
+   "tags": [
+    "NATO",
+    "può",
+    "accettare",
+    "Boris",
+    "Johnson",
+    "telefonata",
+    "Putin",
+    "corrotti",
+    "falliti",
+    "allargamento"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "23:13",
+   "end": "23:47",
+   "name": "Superiorità russa, colpire infrastruttura petrolifera",
+   "category": "interview",
+   "source_title": "The future of the war in Ukraine. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Grazie alla superiorità militare la Russia colpisce l'infrastruttura petrolifera ucraina.",
+   "topics": [
+    "Superiorità russa, colpire infrastruttura petrolifera",
+    "superiorità",
+    "Russia",
+    "settimane",
+    "infrastruttura",
+    "petrolifera",
+    "sconfiggere",
+    "attacchi"
+   ],
+   "tags": [
+    "superiorità",
+    "Russia",
+    "settimane",
+    "infrastruttura",
+    "petrolifera",
+    "sconfiggere",
+    "attacchi"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "06:57",
+   "end": "07:11",
+   "name": "Testate nucleari francesi in Ucraina, possibilità esiste",
+   "category": "hook",
+   "source_title": "The future of the war in Ukraine. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Sull'invio di testate nucleari francesi in Ucraina: la possibilità esiste.",
+   "topics": [
+    "Testate nucleari francesi in Ucraina, possibilità esiste",
+    "testate",
+    "nucleari",
+    "Francia",
+    "invio",
+    "Ucraina",
+    "comandi",
+    "francesi",
+    "colpire",
+    "possibilità"
+   ],
+   "tags": [
+    "testate",
+    "nucleari",
+    "Francia",
+    "invio",
+    "Ucraina",
+    "comandi",
+    "francesi",
+    "colpire",
+    "possibilità"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "14:14",
+   "end": "14:29",
+   "name": "Fermi tutti, mettiamo tutto per iscritto",
+   "category": "hook",
+   "source_title": "The future of the war in Ukraine. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "'Fermi tutti. Adesso mettiamo tutto per iscritto', dice Putin sulla guerra in Ucraina.",
+   "topics": [
+    "Fermi tutti, mettiamo tutto per iscritto",
+    "fermi",
+    "tutti",
+    "mettiamo",
+    "scritto",
+    "Putin",
+    "guerra",
+    "Ucraina",
+    "impegno"
+   ],
+   "tags": [
+    "fermi",
+    "tutti",
+    "mettiamo",
+    "scritto",
+    "Putin",
+    "guerra",
+    "Ucraina",
+    "impegno"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "26:44",
+   "end": "26:58",
+   "name": "Attacco nucleare devastante, pericolo per tutti",
+   "category": "micro",
+   "source_title": "The future of the war in Ukraine. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Un attacco nucleare devastante è un pericolo per tutti noi.",
+   "topics": [
+    "Attacco nucleare devastante, pericolo per tutti",
+    "attacco",
+    "nucleare",
+    "devastante",
+    "pericolo",
+    "tutti",
+    "noi",
+    "Orsini"
+   ],
+   "tags": [
+    "attacco",
+    "nucleare",
+    "devastante",
+    "pericolo",
+    "tutti",
+    "noi",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  },
+  {
+   "start": "29:23",
+   "end": "29:36",
+   "name": "La categoria del putiniano",
+   "category": "micro",
+   "source_title": "The future of the war in Ukraine. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "La categoria del 'putiniano' usata contro chi ragiona razionalmente.",
+   "topics": [
+    "La categoria del putiniano",
+    "categoria",
+    "putiniano",
+    "Fatto",
+    "Quotidiano",
+    "ragionamento",
+    "razionale",
+    "Orsini"
+   ],
+   "tags": [
+    "categoria",
+    "putiniano",
+    "Fatto",
+    "Quotidiano",
+    "ragionamento",
+    "razionale",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Ursula von der Leyen"
+   ]
+  }
+ ]
+}

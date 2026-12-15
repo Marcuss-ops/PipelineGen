@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=nTMPyjaSa1c",
+ "title": "Ucraina nuova superpotenza militare? La diretta con Alessandro Orsini",
+ "channel": "",
+ "subject": "Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:10",
+   "end": "01:44",
+   "topic": "Ucraina un miliardo di euro, Unione Europea corrotta",
+   "vector_description": "Ucraina un miliardo euro Unione Europea corrotta questioni due Orsini",
+   "summary": "Ucraina e un solo miliardo di euro: le questioni sono due, secondo Orsini."
+  },
+  {
+   "clip_id": 2,
+   "start": "15:29",
+   "end": "16:02",
+   "topic": "Operative, dalle decisioni politiche",
+   "vector_description": "operative decisioni politiche Unione Europea confronti strategia Orsini",
+   "summary": "Dalle decisioni politiche alle operazioni: la strategia dell'Unione Europea nei confronti dell'Ucraina."
+  },
+  {
+   "clip_id": 3,
+   "start": "16:02",
+   "end": "16:35",
+   "topic": "L'Ucraina acquisterà aerei, titolo di un articolo",
+   "vector_description": "Ucraina acquisterà aerei articolo titolo approvazione produzione Orsini",
+   "summary": "Si intitola 'L'Ucraina acquisterà aerei': l'approvazione per la produzione."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "08:41",
+   "end": "08:54",
+   "topic": "È un attacco contro Giorgia Meloni",
+   "vector_description": "attacco contro Giorgia Meloni noi diciamo Italia Orsini",
+   "summary": "È un attacco contro Giorgia Meloni, tutto quello che noi diciamo in Italia."
+  },
+  {
+   "hook_id": 2,
+   "start": "18:09",
+   "end": "18:22",
+   "topic": "Ucraina potrebbe iniziare in Francia già lunedì",
+   "vector_description": "Ucraina iniziare Francia lunedì alleati punto Orsini",
+   "summary": "L'Ucraina potrebbe iniziare in Francia già lunedì, con diversi alleati."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "06:06",
+   "end": "06:18",
+   "topic": "Stato satellite",
+   "vector_description": "stato satellite fondamentalmente Orsini Italia",
+   "summary": "Si parla dello stato satellite dell'Italia."
+  }
+ ]
+}

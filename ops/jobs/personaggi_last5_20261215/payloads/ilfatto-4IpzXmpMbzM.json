@@ -1,0 +1,279 @@
+{
+ "url": "https://www.youtube.com/watch?v=4IpzXmpMbzM",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-4IpzXmpMbzM - Putin devasta Kiev. La diretta con Alessandro Orsini",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:49",
+   "end": "03:22",
+   "name": "Italia stato satellite, la Russia avanza sul campo di battaglia",
+   "category": "interview",
+   "source_title": "Putin devasta Kiev. La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "L'Italia è uno stato satellite; la Russia avanza lentamente sul campo di battaglia.",
+   "topics": [
+    "Italia stato satellite, la Russia avanza sul campo di battaglia",
+    "Italia",
+    "satellite",
+    "campo",
+    "battaglia",
+    "Russia",
+    "avanza",
+    "grandi",
+    "media",
+    "ridicolo",
+    "Orsini"
+   ],
+   "tags": [
+    "Italia",
+    "satellite",
+    "campo",
+    "battaglia",
+    "Russia",
+    "avanza",
+    "grandi",
+    "media",
+    "ridicolo",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "05:56",
+   "end": "06:31",
+   "name": "Referendum 1 dicembre 1991 Ucraina indipendente",
+   "category": "interview",
+   "source_title": "Putin devasta Kiev. La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Il 1 dicembre 1991 gli ucraini votarono per l'indipendenza, con Gorbaciov che voleva decentrare i poteri.",
+   "topics": [
+    "Referendum 1 dicembre 1991 Ucraina indipendente",
+    "dicembre",
+    "1991",
+    "Ucraina",
+    "referendum",
+    "votarono",
+    "indipendenza",
+    "Gorbaciov",
+    "decentrare",
+    "poteri",
+    "Orsini"
+   ],
+   "tags": [
+    "dicembre",
+    "1991",
+    "Ucraina",
+    "referendum",
+    "votarono",
+    "indipendenza",
+    "Gorbaciov",
+    "decentrare",
+    "poteri",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "07:44",
+   "end": "08:18",
+   "name": "Bombardamenti record, la narrazione della grande stampa",
+   "category": "interview",
+   "source_title": "Putin devasta Kiev. La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "I bombardamenti record e la narrazione della grande stampa, la stessa di Biden, che prometteva la resa russa.",
+   "topics": [
+    "Bombardamenti record, la narrazione della grande stampa",
+    "bombardamenti",
+    "record",
+    "narrazione",
+    "grande",
+    "stampa",
+    "Biden",
+    "stessa",
+    "Russia",
+    "arrendersi",
+    "Orsini"
+   ],
+   "tags": [
+    "bombardamenti",
+    "record",
+    "narrazione",
+    "grande",
+    "stampa",
+    "Biden",
+    "stessa",
+    "Russia",
+    "arrendersi",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "00:50",
+   "end": "01:03",
+   "name": "Risarcirti per averti diffamato",
+   "category": "hook",
+   "source_title": "Putin devasta Kiev. La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "'Risarcirti per averti diffamato': l'episodio in apertura con Orsini.",
+   "topics": [
+    "Risarcirti per averti diffamato",
+    "risarcirti",
+    "diffamato",
+    "Martina",
+    "Orsini",
+    "satellite",
+    "prova",
+    "sostegno"
+   ],
+   "tags": [
+    "risarcirti",
+    "diffamato",
+    "Martina",
+    "Orsini",
+    "satellite",
+    "prova",
+    "sostegno"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "09:46",
+   "end": "10:01",
+   "name": "Biden disse per...",
+   "category": "hook",
+   "source_title": "Putin devasta Kiev. La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Biden disse... e il discorso di Draghi a Boston del 7 giugno 2023.",
+   "topics": [
+    "Biden disse per...",
+    "Biden",
+    "disse",
+    "notizia",
+    "presa",
+    "Draghi",
+    "Boston",
+    "giugno",
+    "2023",
+    "contrario",
+    "Orsini"
+   ],
+   "tags": [
+    "Biden",
+    "disse",
+    "notizia",
+    "presa",
+    "Draghi",
+    "Boston",
+    "giugno",
+    "2023",
+    "contrario",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  },
+  {
+   "start": "04:45",
+   "end": "04:58",
+   "name": "Accordi di Belavezha dell'8 dicembre",
+   "category": "micro",
+   "source_title": "Putin devasta Kiev. La diretta con Alessandro Orsini",
+   "source_channel": "",
+   "summary": "Gli accordi di Belavezha dell'8 dicembre tra Russia, Ucraina e Bielorussia.",
+   "topics": [
+    "Accordi di Belavezha dell'8 dicembre",
+    "Belavezha",
+    "accordi",
+    "otto",
+    "dicembre",
+    "Russa",
+    "Ucraina",
+    "Bielorussia",
+    "Orsini"
+   ],
+   "tags": [
+    "Belavezha",
+    "accordi",
+    "otto",
+    "dicembre",
+    "Russa",
+    "Ucraina",
+    "Bielorussia",
+    "Orsini"
+   ],
+   "speakers": [
+    "Alessandro Orsini"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "Giorgia Meloni",
+    "Guido Crosetto"
+   ]
+  }
+ ]
+}

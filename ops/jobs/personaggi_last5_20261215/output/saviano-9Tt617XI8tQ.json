@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=9Tt617XI8tQ",
+ "title": "Roberto Saviano, da Roberto a Saviano (1 di 2) - One More Time",
+ "channel": "",
+ "subject": "Roberto Saviano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "08:40",
+   "end": "09:14",
+   "topic": "Mia madre piena d'amore, sua paura verso di me",
+   "vector_description": "madre piena amore paura bambino Saviano famiglia Ligure",
+   "summary": "Mia madre è piena d'amore verso di me; e la paura che mia madre aveva."
+  },
+  {
+   "clip_id": 2,
+   "start": "11:51",
+   "end": "12:26",
+   "topic": "Il privilegio di avere un nonno accanto",
+   "vector_description": "nonno accanto privilegio fortunati sfortunati Saviano infanzia",
+   "summary": "Il privilegio di avere un nonno accanto, tra fortunati e sfortunati."
+  },
+  {
+   "clip_id": 3,
+   "start": "27:41",
+   "end": "28:13",
+   "topic": "Bambini isolati, situazione non più rimediabile",
+   "vector_description": "bambini isolati rimediabile gioco connessione padre Saviano",
+   "summary": "Ho capito che non era più rimediabile: bambini isolati, gioco in connessione con il padre."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "05:30",
+   "end": "05:44",
+   "topic": "Mio padre, l'ho vissuto",
+   "vector_description": "padre vissuto Saviano infanzia casa",
+   "summary": "L'ho vissuto, nel senso che mio padre..."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:28",
+   "end": "03:39",
+   "topic": "A 6 anni il pianoforte",
+   "vector_description": "sei anni pianoforte inizio Saviano piccolo",
+   "summary": "A 6 anni sono il pianoforte, poi inizio..."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "06:59",
+   "end": "07:12",
+   "topic": "Mazza di plastica, giocatore che ti ha dato di più",
+   "vector_description": "mazza plastica giocatore risate Saviano gioco",
+   "summary": "La mazza di plastica e il giocatore che ti ha dato di più."
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "url": "https://www.youtube.com/watch?v=beAgkBpLs84",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Onq_wGYtQ16ElNHZNOiR3rAEUjMSSW_8",
+  "subfolder_name": "20261215-clips-beAgkBpLs84 - 'Storia della prossima guerra mondiale'. Il nuovo libro di Marco Travaglio e Ale",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "06:01",
+   "end": "06:33",
+   "name": "Le opinioni pubbliche contagiate dalla propaganda di guerra",
+   "category": "interview",
+   "source_title": "'Storia della prossima guerra mondiale'. Il nuovo libro di Marco Travaglio e Alessandro Barbero",
+   "source_channel": "",
+   "summary": "Le opinioni pubbliche furono contagiate: quante somiglianze con quello che viviamo oggi.",
+   "topics": [
+    "Le opinioni pubbliche contagiate dalla propaganda di guerra",
+    "opinioni",
+    "pubbliche",
+    "contagiate",
+    "propaganda",
+    "guerra",
+    "somiglianze",
+    "oggi",
+    "Barbero",
+    "Travaglio"
+   ],
+   "tags": [
+    "opinioni",
+    "pubbliche",
+    "contagiate",
+    "propaganda",
+    "guerra",
+    "somiglianze",
+    "oggi",
+    "Barbero",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "14:54",
+   "end": "15:29",
+   "name": "Questo conflitto è l'ultimo atto, i palestinesi",
+   "category": "interview",
+   "source_title": "'Storia della prossima guerra mondiale'. Il nuovo libro di Marco Travaglio e Alessandro Barbero",
+   "source_channel": "",
+   "summary": "Questo conflitto come ultimo atto, nel racconto che arriva ai palestinesi.",
+   "topics": [
+    "Questo conflitto è l'ultimo atto, i palestinesi",
+    "conflitto",
+    "ultimo",
+    "atto",
+    "palestinesi",
+    "guerra",
+    "civile",
+    "otto",
+    "anni",
+    "Barbero",
+    "Travaglio"
+   ],
+   "tags": [
+    "conflitto",
+    "ultimo",
+    "atto",
+    "palestinesi",
+    "guerra",
+    "civile",
+    "otto",
+    "anni",
+    "Barbero",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "26:45",
+   "end": "27:18",
+   "name": "Si vis pacem para bellum è una mistificazione storica",
+   "category": "interview",
+   "source_title": "'Storia della prossima guerra mondiale'. Il nuovo libro di Marco Travaglio e Alessandro Barbero",
+   "source_channel": "",
+   "summary": "'Si vis pacem para bellum' è una mistificazione storica: i romani non fecero altro che guerre.",
+   "topics": [
+    "Si vis pacem para bellum è una mistificazione storica",
+    "vis",
+    "pacem",
+    "para",
+    "bellum",
+    "mistificazione",
+    "storica",
+    "romani",
+    "guerre",
+    "Barbero"
+   ],
+   "tags": [
+    "vis",
+    "pacem",
+    "para",
+    "bellum",
+    "mistificazione",
+    "storica",
+    "romani",
+    "guerre",
+    "Barbero"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "13:26",
+   "end": "13:38",
+   "name": "Guerra civile durata 8 anni, sovrapposte",
+   "category": "hook",
+   "source_title": "'Storia della prossima guerra mondiale'. Il nuovo libro di Marco Travaglio e Alessandro Barbero",
+   "source_channel": "",
+   "summary": "Quando c'era la guerra civile durata 8 anni, con conflitti sovrapposti.",
+   "topics": [
+    "Guerra civile durata 8 anni, sovrapposte",
+    "guerra",
+    "civile",
+    "otto",
+    "anni",
+    "sovrapposte",
+    "conflitti",
+    "Barbero",
+    "Travaglio"
+   ],
+   "tags": [
+    "guerra",
+    "civile",
+    "otto",
+    "anni",
+    "sovrapposte",
+    "conflitti",
+    "Barbero",
+    "Travaglio"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "34:34",
+   "end": "34:48",
+   "name": "Smonta questa impostura, la Cecoslovacchia",
+   "category": "hook",
+   "source_title": "'Storia della prossima guerra mondiale'. Il nuovo libro di Marco Travaglio e Alessandro Barbero",
+   "source_channel": "",
+   "summary": "Smonta questa impostura che finge: Cecoslovacchia, Polonia, Parlamento Europeo.",
+   "topics": [
+    "Smonta questa impostura, la Cecoslovacchia",
+    "impostura",
+    "Cecoslovacchia",
+    "Polonia",
+    "Parlamento",
+    "Europeo",
+    "equiparano",
+    "Travaglio",
+    "Barbero"
+   ],
+   "tags": [
+    "impostura",
+    "Cecoslovacchia",
+    "Polonia",
+    "Parlamento",
+    "Europeo",
+    "equiparano",
+    "Travaglio",
+    "Barbero"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:15",
+   "name": "Storia della Prossima Guerra Mondiale",
+   "category": "micro",
+   "source_title": "'Storia della prossima guerra mondiale'. Il nuovo libro di Marco Travaglio e Alessandro Barbero",
+   "source_channel": "",
+   "summary": "Il nuovo libro di Barbero e Travaglio sulla prossima guerra mondiale.",
+   "topics": [
+    "Storia della Prossima Guerra Mondiale",
+    "Storia",
+    "prossima",
+    "guerra",
+    "mondiale",
+    "Barbero",
+    "Travaglio",
+    "libro",
+    "nuovo"
+   ],
+   "tags": [
+    "Storia",
+    "prossima",
+    "guerra",
+    "mondiale",
+    "Barbero",
+    "Travaglio",
+    "libro",
+    "nuovo"
+   ],
+   "speakers": [
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Marco Travaglio",
+    "Alessandro Barbero",
+    "Indro Montanelli",
+    "Daniele Luttazzi",
+    "Emmanuel Carrere"
+   ]
+  }
+ ]
+}

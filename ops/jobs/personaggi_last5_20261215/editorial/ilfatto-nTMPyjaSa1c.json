@@ -1,0 +1,74 @@
+{
+ "group": "ilfatto",
+ "video_url": "https://www.youtube.com/watch?v=nTMPyjaSa1c",
+ "title": "Ucraina nuova superpotenza militare? La diretta con Alessandro Orsini",
+ "channel": "",
+ "celebrity": "Alessandro Orsini",
+ "speakers": [
+  "Alessandro Orsini"
+ ],
+ "mentioned_people": [
+  "Alessandro Orsini",
+  "Vladimir Putin",
+  "Volodymyr Zelensky",
+  "Donald Trump",
+  "Giorgia Meloni",
+  "Guido Crosetto"
+ ],
+ "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+ "subfolder_name": "20261215-clips-nTMPyjaSa1c - Ucraina nuova superpotenza militare? La diretta con Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:09",
+   "end": "01:43",
+   "topic": "Ucraina un miliardo di euro, Unione Europea corrotta",
+   "vector_description": "Ucraina un miliardo euro Unione Europea corrotta questioni due Orsini",
+   "summary": "Ucraina e un solo miliardo di euro: le questioni sono due, secondo Orsini."
+  },
+  {
+   "clip_id": 2,
+   "start": "15:29",
+   "end": "16:03",
+   "topic": "Operative, dalle decisioni politiche",
+   "vector_description": "operative decisioni politiche Unione Europea confronti strategia Orsini",
+   "summary": "Dalle decisioni politiche alle operazioni: la strategia dell'Unione Europea nei confronti dell'Ucraina."
+  },
+  {
+   "clip_id": 3,
+   "start": "16:02",
+   "end": "16:36",
+   "topic": "L'Ucraina acquisterà aerei, titolo di un articolo",
+   "vector_description": "Ucraina acquisterà aerei articolo titolo approvazione produzione Orsini",
+   "summary": "Si intitola 'L'Ucraina acquisterà aerei': l'approvazione per la produzione."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "08:41",
+   "end": "08:55",
+   "topic": "È un attacco contro Giorgia Meloni",
+   "vector_description": "attacco contro Giorgia Meloni noi diciamo Italia Orsini",
+   "summary": "È un attacco contro Giorgia Meloni, tutto quello che noi diciamo in Italia."
+  },
+  {
+   "hook_id": 2,
+   "start": "18:09",
+   "end": "18:23",
+   "topic": "Ucraina potrebbe iniziare in Francia già lunedì",
+   "vector_description": "Ucraina iniziare Francia lunedì alleati punto Orsini",
+   "summary": "L'Ucraina potrebbe iniziare in Francia già lunedì, con diversi alleati."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "06:05",
+   "end": "06:19",
+   "topic": "Stato satellite",
+   "vector_description": "stato satellite fondamentalmente Orsini Italia",
+   "summary": "Si parla dello stato satellite dell'Italia."
+  }
+ ]
+}

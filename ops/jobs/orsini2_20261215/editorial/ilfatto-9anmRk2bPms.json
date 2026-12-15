@@ -1,0 +1,91 @@
+{
+ "group": "ilfatto",
+ "video_url": "https://www.youtube.com/watch?v=9anmRk2bPms",
+ "title": "Putin's Nuclear Threat. Live with Alessandro Orsini",
+ "channel": "Il Fatto Quotidiano",
+ "celebrity": "Alessandro Orsini",
+ "speakers": [
+  "Alessandro Orsini"
+ ],
+ "mentioned_people": [
+  "Alessandro Orsini",
+  "Vladimir Putin",
+  "Volodymyr Zelensky",
+  "Donald Trump",
+  "Giorgia Meloni",
+  "Guido Crosetto",
+  "Ursula von der Leyen"
+ ],
+ "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+ "subfolder_name": "20261215-clips-9anmRk2bPms - Putin's Nuclear Threat. Live with Alessandro Orsini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "05:15",
+   "end": "05:44",
+   "topic": "Trump vuole fermare la guerra, vende armi come Biden",
+   "vector_description": "Trump fermare guerra vende armi paesi NATO Trump Biden Zelensky rifiuto proposta Orsini",
+   "summary": "Trump come Biden vende armi ai paesi NATO; intanto rifiuta la proposta di Zelensky e l'Ucraina continua a colpire."
+  },
+  {
+   "clip_id": 2,
+   "start": "11:19",
+   "end": "11:56",
+   "topic": "Evoluzione della dottrina nucleare russa",
+   "vector_description": "dottrina nucleare russa evoluzione NATO armi minaccia Putin Orsini",
+   "summary": "Analisi dell'evoluzione della dottrina nucleare russa e della minaccia NATO con tutte le armi a disposizione."
+  },
+  {
+   "clip_id": 3,
+   "start": "19:10",
+   "end": "19:45",
+   "topic": "Battaglia bombardando il territorio, fallimento colossale",
+   "vector_description": "battaglia bombardando territorio fallimento colossale guerra Ucraina armi infinito diplomazia",
+   "summary": "La strategia di bombardare il territorio emerge come fallimento colossale: servono diplomazia, non armi all'infinito."
+  },
+  {
+   "clip_id": 4,
+   "start": "23:10",
+   "end": "23:45",
+   "topic": "Report ONU: almeno 15.172 civili uccisi",
+   "vector_description": "ONU report civili uccisi feriti bambini guerra Ucraina escalation",
+   "summary": "Un report ONU recente conta almeno 15.172 civili uccisi e bambini feriti in guerra."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "21:14",
+   "end": "21:28",
+   "topic": "Investire di più nella diplomazia",
+   "vector_description": "investire diplomazia armi infinito maggioranza cittadini Orsini",
+   "summary": "'Dobbiamo investire di più nella diplomazia', non armi all'infinito."
+  },
+  {
+   "hook_id": 2,
+   "start": "12:34",
+   "end": "12:48",
+   "topic": "La prima volta che lui fa capire",
+   "vector_description": "prima volta fa capire Putin dottrina nucleare NATO Orsini",
+   "summary": "La prima volta che Putin fa capire il cambio nella dottrina nucleare."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "25:44",
+   "end": "25:58",
+   "topic": "Proteggere la vita dei bambini",
+   "vector_description": "proteggere vita bambini guerra feriti Orsini",
+   "summary": "Proteggere la vita dei bambini feriti in guerra."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Ben ritrovati a Sicurezza con Orsini",
+   "vector_description": "ben ritrovati Sicurezza Alessandro Orsini Il Fatto Quotidiano live",
+   "summary": "Apertura live Sicurezza con Alessandro Orsini sul Fatto Quotidiano."
+  }
+ ]
+}

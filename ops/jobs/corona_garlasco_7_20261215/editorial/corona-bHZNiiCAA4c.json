@@ -1,0 +1,110 @@
+{
+ "group": "corona",
+ "video_url": "https://www.youtube.com/watch?v=bHZNiiCAA4c",
+ "title": "Garlasco News: Corona incontra Andrea Sempio e noi i suoi file nascosti - Marco Poggi intercettato",
+ "channel": "Bugalalla Crime",
+ "celebrity": "Fabrizio Corona",
+ "speakers": [
+  "Bugalalla Crime conduttore",
+  "Marco Poggi (audio intercettato)",
+  "Giuseppe Poggi (audio intercettato)"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "Marco Poggi",
+  "Giuseppe Poggi",
+  "Fabrizio Corona",
+  "Carabinieri",
+  "Rocchetti"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261215-clips-bHZNiiCAA4c - Garlasco News: Corona incontra Andrea Sempio e noi i suoi fi",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "34:35",
+   "end": "35:10",
+   "topic": "Intercettazione Marco Poggi 14 maggio 2025 nuova indagine",
+   "vector_description": "intercettazione telefonica Marco Poggi genitori 14 maggio 2025 nota riepilogativa nuova indagine Garlasco Indagini Comuni audio Carabinieri",
+   "summary": "Bugalalla presenta l'audio dell'intercettazione tra Marco Poggi e i genitori del 14 maggio 2025."
+  },
+  {
+   "clip_id": 2,
+   "start": "35:50",
+   "end": "36:25",
+   "topic": "Poggi: indagine da zero come se Stasi non esistesse",
+   "vector_description": "famiglia Poggi intercettazione indagine da zero processo condannato Alberto Stasi non esiste accertamenti dopo 18 anni",
+   "summary": "I Poggi contestano la nuova indagine: come se il processo e la condanna non fossero mai esistiti."
+  },
+  {
+   "clip_id": 3,
+   "start": "39:10",
+   "end": "39:45",
+   "topic": "Poggi credeva DNA non attribuibile a Sempio imminente smentita",
+   "vector_description": "DNA Sempio famiglia Poggi 14 maggio 2025 convinzione non attribuibile prove DNA risulterà negativo indagine finisce",
+   "summary": "I Poggi erano convinti che il DNA non fosse di Sempio; Bugalalla mostra che la convinzione crolla."
+  },
+  {
+   "clip_id": 4,
+   "start": "40:00",
+   "end": "40:35",
+   "topic": "Scoperto DNA di Sempio Poggi restano fermi niente in mano",
+   "vector_description": "DNA Sempio scoperto famiglia Poggi convinzioni invariate niente in mano Carabinieri intercettazioni Capra Fredy",
+   "summary": "Nonostante il DNA riconducibile a Sempio, per Bugalalla i Poggi restano fermi sulle stesse posizioni."
+  },
+  {
+   "clip_id": 5,
+   "start": "1:02:30",
+   "end": "1:03:05",
+   "topic": "Poggi contro nuova indagine per tenere Stasi in carcere",
+   "vector_description": "famiglia Poggi lotta contro nuova indagine Carabinieri intercettazioni Alberto Stasi carcere proteggere Sempio manipolazione opinione pubblica",
+   "summary": "I Poggi, secondo Bugalalla, remano contro la nuova indagine per tenere Stasi in carcere e proteggere Sempio."
+  },
+  {
+   "clip_id": 6,
+   "start": "1:19:35",
+   "end": "1:20:10",
+   "topic": "Coincidenza Altamira Sempio sentenza Cassazione Stasi",
+   "vector_description": "Carabinieri coincidenza Sempio pittura rupestre grotte Altamira 13 dicembre 2015 sentenza Cassazione Alberto Stasi",
+   "summary": "I Carabinieri notano una coincidenza ripetuta: Sempio pubblica Altamira anche nel giorno della sentenza di Cassazione."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "39:35",
+   "end": "39:50",
+   "topic": "Quando scopriranno che quel DNA non è di Sempio",
+   "vector_description": "DNA non è di Sempio famiglia Poggi attesa smentita nuova indagine Garlasco",
+   "summary": "La frase dei Poggi prima della svolta sul DNA di Sempio."
+  },
+  {
+   "hook_id": 2,
+   "start": "34:35",
+   "end": "34:50",
+   "topic": "Audio intercettazione Marco Poggi maggio 2025",
+   "vector_description": "intercettazione Marco Poggi 14 maggio 2025 audio nuova indagine nota Carabinieri",
+   "summary": "L'annuncio dell'audio inedito dell'intercettazione Poggi."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "35:00",
+   "end": "35:12",
+   "topic": "Un bel casino qui sono matti",
+   "vector_description": "intercettazione Poggi un bel casino sono matti indagine da zero",
+   "summary": "Micro: i Poggi commentano la nuova indagine come un casino."
+  },
+  {
+   "micro_id": 2,
+   "start": "1:02:30",
+   "end": "1:02:42",
+   "topic": "Tenere Alberto in carcere a tutti i costi",
+   "vector_description": "tenere Alberto Stasi carcere tutti i costi proteggere Sempio nuova indagine",
+   "summary": "Micro: la tesi di Bugalalla in una frase sui Poggi."
+  }
+ ]
+}

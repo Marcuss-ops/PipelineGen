@@ -1,0 +1,545 @@
+{
+ "url": "https://www.youtube.com/watch?v=WBS2YDn7mBw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261215-clips-WBS2YDn7mBw - FALSISSIMO EP 10 - TUTTA LA VERITÀ SU GARLASCO - PARTE 2",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:30",
+   "end": "03:04",
+   "name": "Stasi innocente nell immaginario sorelle K colpevoli impuniti",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 10 - TUTTA LA VERITÀ SU GARLASCO - PARTE 2",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Corona prevede che Stasi restera innocente nell'immaginario e K e Sempio colpevoli impuniti.",
+   "topics": [
+    "Stasi innocente nell immaginario sorelle K colpevoli impuniti",
+    "Stasi",
+    "innocente",
+    "immaginario",
+    "collettivo",
+    "anni",
+    "galera",
+    "sorelle",
+    "Sempio",
+    "colpevoli",
+    "impuniti",
+    "gogna",
+    "mediatica"
+   ],
+   "tags": [
+    "Stasi",
+    "innocente",
+    "immaginario",
+    "collettivo",
+    "anni",
+    "galera",
+    "sorelle",
+    "Sempio",
+    "colpevoli",
+    "impuniti",
+    "gogna",
+    "mediatica"
+   ],
+   "speakers": [
+    "Fabrizio Corona",
+    "avvocato Lovati (audio)"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Paola Cappa",
+    "Stefania Cappa",
+    "famiglia Cappa",
+    "Maria Rosa Poggi",
+    "Don Gregorio Vitali",
+    "santuario Bozzole"
+   ]
+  },
+  {
+   "start": "05:00",
+   "end": "05:34",
+   "name": "Tre esclusive super testimone Brusca Jin Tizzoni",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 10 - TUTTA LA VERITÀ SU GARLASCO - PARTE 2",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Corona riepiloga le tre esclusive della puntata precedente.",
+   "topics": [
+    "Tre esclusive super testimone Brusca Jin Tizzoni",
+    "tre",
+    "esclusive",
+    "super",
+    "testimone",
+    "Brusca",
+    "Jin",
+    "Tizzoni",
+    "Iene",
+    "botta",
+    "risposta",
+    "prove",
+    "casa",
+    "impronte",
+    "mano"
+   ],
+   "tags": [
+    "tre",
+    "esclusive",
+    "super",
+    "testimone",
+    "Brusca",
+    "Jin",
+    "Tizzoni",
+    "Iene",
+    "botta",
+    "risposta",
+    "prove",
+    "casa",
+    "impronte",
+    "mano"
+   ],
+   "speakers": [
+    "Fabrizio Corona",
+    "avvocato Lovati (audio)"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Paola Cappa",
+    "Stefania Cappa",
+    "famiglia Cappa",
+    "Maria Rosa Poggi",
+    "Don Gregorio Vitali",
+    "santuario Bozzole"
+   ]
+  },
+  {
+   "start": "15:01",
+   "end": "15:34",
+   "name": "Marchetto disallarma magazzino bicicletta verbale Bermani",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 10 - TUTTA LA VERITÀ SU GARLASCO - PARTE 2",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Corona racconta Marchetto che disallarma il magazzino e vede la bicicletta.",
+   "topics": [
+    "Marchetto disallarma magazzino bicicletta verbale Bermani",
+    "Marchetto",
+    "magazzino",
+    "padre",
+    "Stasi",
+    "bicicletta",
+    "disallarma",
+    "verbale",
+    "Bermani",
+    "descrizione",
+    "errore",
+    "gravissimo",
+    "destituito"
+   ],
+   "tags": [
+    "Marchetto",
+    "magazzino",
+    "padre",
+    "Stasi",
+    "bicicletta",
+    "disallarma",
+    "verbale",
+    "Bermani",
+    "descrizione",
+    "errore",
+    "gravissimo",
+    "destituito"
+   ],
+   "speakers": [
+    "Fabrizio Corona",
+    "avvocato Lovati (audio)"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Paola Cappa",
+    "Stefania Cappa",
+    "famiglia Cappa",
+    "Maria Rosa Poggi",
+    "Don Gregorio Vitali",
+    "santuario Bozzole"
+   ]
+  },
+  {
+   "start": "25:24",
+   "end": "25:59",
+   "name": "Unico indagato Sempio non si presenta a Pavia",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 10 - TUTTA LA VERITÀ SU GARLASCO - PARTE 2",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Corona aggiorna: unico indagato Sempio, che non si presenta in procura.",
+   "topics": [
+    "Unico indagato Sempio non si presenta a Pavia",
+    "unico",
+    "indagato",
+    "Sempio",
+    "DNA",
+    "impronte",
+    "tutti",
+    "Stefania",
+    "indagata",
+    "procura",
+    "Pavia",
+    "presenta",
+    "sparito",
+    "mercoledi"
+   ],
+   "tags": [
+    "unico",
+    "indagato",
+    "Sempio",
+    "DNA",
+    "impronte",
+    "tutti",
+    "Stefania",
+    "indagata",
+    "procura",
+    "Pavia",
+    "presenta",
+    "sparito",
+    "mercoledi"
+   ],
+   "speakers": [
+    "Fabrizio Corona",
+    "avvocato Lovati (audio)"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Paola Cappa",
+    "Stefania Cappa",
+    "famiglia Cappa",
+    "Maria Rosa Poggi",
+    "Don Gregorio Vitali",
+    "santuario Bozzole"
+   ]
+  },
+  {
+   "start": "34:12",
+   "end": "34:46",
+   "name": "Esclusiva Don Vitali curava anoressia computer Chiara ricerche",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 10 - TUTTA LA VERITÀ SU GARLASCO - PARTE 2",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Corona annuncia l'esclusiva: Don Vitali curava anche l'anoressia.",
+   "topics": [
+    "Esclusiva Don Vitali curava anoressia computer Chiara ricerche",
+    "Don",
+    "Gregorio",
+    "Vitali",
+    "esorcismo",
+    "anoressia",
+    "esclusiva",
+    "stampa",
+    "computer",
+    "Chiara",
+    "Poggi",
+    "ricerche",
+    "Paola",
+    "legame"
+   ],
+   "tags": [
+    "Don",
+    "Gregorio",
+    "Vitali",
+    "esorcismo",
+    "anoressia",
+    "esclusiva",
+    "stampa",
+    "computer",
+    "Chiara",
+    "Poggi",
+    "ricerche",
+    "Paola",
+    "legame"
+   ],
+   "speakers": [
+    "Fabrizio Corona",
+    "avvocato Lovati (audio)"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Paola Cappa",
+    "Stefania Cappa",
+    "famiglia Cappa",
+    "Maria Rosa Poggi",
+    "Don Gregorio Vitali",
+    "santuario Bozzole"
+   ]
+  },
+  {
+   "start": "42:05",
+   "end": "42:40",
+   "name": "Messaggi rabbia Maria Rosa telefonata collega famiglia K Bozzole",
+   "category": "interview",
+   "source_title": "FALSISSIMO EP 10 - TUTTA LA VERITÀ SU GARLASCO - PARTE 2",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Corona collega i messaggi di rabbia alla famiglia K e al santuario.",
+   "topics": [
+    "Messaggi rabbia Maria Rosa telefonata collega famiglia K Bozzole",
+    "messaggi",
+    "rabbia",
+    "Maria",
+    "Rosa",
+    "Poggi",
+    "muori",
+    "male",
+    "stuprare",
+    "ricoverare",
+    "telefonata",
+    "controllo",
+    "famiglia",
+    "omicidio",
+    "Chiara",
+    "Bozzole"
+   ],
+   "tags": [
+    "messaggi",
+    "rabbia",
+    "Maria",
+    "Rosa",
+    "Poggi",
+    "muori",
+    "male",
+    "stuprare",
+    "ricoverare",
+    "telefonata",
+    "controllo",
+    "famiglia",
+    "omicidio",
+    "Chiara",
+    "Bozzole"
+   ],
+   "speakers": [
+    "Fabrizio Corona",
+    "avvocato Lovati (audio)"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Paola Cappa",
+    "Stefania Cappa",
+    "famiglia Cappa",
+    "Maria Rosa Poggi",
+    "Don Gregorio Vitali",
+    "santuario Bozzole"
+   ]
+  },
+  {
+   "start": "02:55",
+   "end": "03:09",
+   "name": "Stasi innocente colpevoli impuniti gogna per sempre",
+   "category": "hook",
+   "source_title": "FALSISSIMO EP 10 - TUTTA LA VERITÀ SU GARLASCO - PARTE 2",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "La profezia di Corona su Stasi e sui colpevoli impuniti.",
+   "topics": [
+    "Stasi innocente colpevoli impuniti gogna per sempre",
+    "Stasi",
+    "innocente",
+    "galera",
+    "sorelle",
+    "Sempio",
+    "colpevoli",
+    "impuniti",
+    "gogna",
+    "mediatica",
+    "sempre"
+   ],
+   "tags": [
+    "Stasi",
+    "innocente",
+    "galera",
+    "sorelle",
+    "Sempio",
+    "colpevoli",
+    "impuniti",
+    "gogna",
+    "mediatica",
+    "sempre"
+   ],
+   "speakers": [
+    "Fabrizio Corona",
+    "avvocato Lovati (audio)"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Paola Cappa",
+    "Stefania Cappa",
+    "famiglia Cappa",
+    "Maria Rosa Poggi",
+    "Don Gregorio Vitali",
+    "santuario Bozzole"
+   ]
+  },
+  {
+   "start": "25:24",
+   "end": "25:38",
+   "name": "Unico indagato Sempio sparito da mercoledì",
+   "category": "hook",
+   "source_title": "FALSISSIMO EP 10 - TUTTA LA VERITÀ SU GARLASCO - PARTE 2",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "L'hook sull'unico indagato che non si presenta.",
+   "topics": [
+    "Unico indagato Sempio sparito da mercoledì",
+    "unico",
+    "indagato",
+    "Sempio",
+    "procura",
+    "Pavia",
+    "presenta",
+    "casa",
+    "mercoledi",
+    "DNA",
+    "impronte"
+   ],
+   "tags": [
+    "unico",
+    "indagato",
+    "Sempio",
+    "procura",
+    "Pavia",
+    "presenta",
+    "casa",
+    "mercoledi",
+    "DNA",
+    "impronte"
+   ],
+   "speakers": [
+    "Fabrizio Corona",
+    "avvocato Lovati (audio)"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Paola Cappa",
+    "Stefania Cappa",
+    "famiglia Cappa",
+    "Maria Rosa Poggi",
+    "Don Gregorio Vitali",
+    "santuario Bozzole"
+   ]
+  },
+  {
+   "start": "34:36",
+   "end": "34:46",
+   "name": "Prima esclusiva curava l anoressia",
+   "category": "micro",
+   "source_title": "FALSISSIMO EP 10 - TUTTA LA VERITÀ SU GARLASCO - PARTE 2",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Micro: l'esclusiva sull'anoressia annunciata da Corona.",
+   "topics": [
+    "Prima esclusiva curava l anoressia",
+    "esclusiva",
+    "Don",
+    "Vitali",
+    "curava",
+    "anoressia",
+    "esorcismo",
+    "computer",
+    "Chiara",
+    "ricerche"
+   ],
+   "tags": [
+    "esclusiva",
+    "Don",
+    "Vitali",
+    "curava",
+    "anoressia",
+    "esorcismo",
+    "computer",
+    "Chiara",
+    "ricerche"
+   ],
+   "speakers": [
+    "Fabrizio Corona",
+    "avvocato Lovati (audio)"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Paola Cappa",
+    "Stefania Cappa",
+    "famiglia Cappa",
+    "Maria Rosa Poggi",
+    "Don Gregorio Vitali",
+    "santuario Bozzole"
+   ]
+  },
+  {
+   "start": "27:05",
+   "end": "27:17",
+   "name": "Secondo colpevole innocente in galera preoccupazione",
+   "category": "micro",
+   "source_title": "FALSISSIMO EP 10 - TUTTA LA VERITÀ SU GARLASCO - PARTE 2",
+   "source_channel": "FABRIZIO CORONA",
+   "summary": "Micro: la preoccupazione di Lovati per un secondo innocente in galera.",
+   "topics": [
+    "Secondo colpevole innocente in galera preoccupazione",
+    "secondo",
+    "colpevole",
+    "innocente",
+    "galera",
+    "impronta",
+    "prova",
+    "simile",
+    "procura",
+    "Lovati",
+    "paura"
+   ],
+   "tags": [
+    "secondo",
+    "colpevole",
+    "innocente",
+    "galera",
+    "impronta",
+    "prova",
+    "simile",
+    "procura",
+    "Lovati",
+    "paura"
+   ],
+   "speakers": [
+    "Fabrizio Corona",
+    "avvocato Lovati (audio)"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Chiara Poggi",
+    "Andrea Sempio",
+    "Paola Cappa",
+    "Stefania Cappa",
+    "famiglia Cappa",
+    "Maria Rosa Poggi",
+    "Don Gregorio Vitali",
+    "santuario Bozzole"
+   ]
+  }
+ ]
+}

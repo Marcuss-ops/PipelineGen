@@ -1,0 +1,549 @@
+{
+ "url": "https://www.youtube.com/watch?v=bHZNiiCAA4c",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261215-clips-bHZNiiCAA4c - Garlasco News: Corona incontra Andrea Sempio e noi i suoi fi",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "34:36",
+   "end": "35:09",
+   "name": "Intercettazione Marco Poggi 14 maggio 2025 nuova indagine",
+   "category": "interview",
+   "source_title": "Garlasco News: Corona incontra Andrea Sempio e noi i suoi file nascosti - Marco Poggi intercettato",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Bugalalla presenta l'audio dell'intercettazione tra Marco Poggi e i genitori del 14 maggio 2025.",
+   "topics": [
+    "Intercettazione Marco Poggi 14 maggio 2025 nuova indagine",
+    "intercettazione",
+    "telefonica",
+    "Marco",
+    "Poggi",
+    "genitori",
+    "maggio",
+    "2025",
+    "nota",
+    "riepilogativa",
+    "nuova",
+    "indagine",
+    "Garlasco",
+    "Indagini",
+    "Comuni",
+    "audio",
+    "Carabinieri"
+   ],
+   "tags": [
+    "intercettazione",
+    "telefonica",
+    "Marco",
+    "Poggi",
+    "genitori",
+    "maggio",
+    "2025",
+    "nota",
+    "riepilogativa",
+    "nuova",
+    "indagine",
+    "Garlasco",
+    "Indagini",
+    "Comuni",
+    "audio",
+    "Carabinieri"
+   ],
+   "speakers": [
+    "Bugalalla Crime conduttore",
+    "Marco Poggi (audio intercettato)",
+    "Giuseppe Poggi (audio intercettato)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Marco Poggi",
+    "Giuseppe Poggi",
+    "Fabrizio Corona",
+    "Carabinieri",
+    "Rocchetti"
+   ]
+  },
+  {
+   "start": "35:50",
+   "end": "36:25",
+   "name": "Poggi: indagine da zero come se Stasi non esistesse",
+   "category": "interview",
+   "source_title": "Garlasco News: Corona incontra Andrea Sempio e noi i suoi file nascosti - Marco Poggi intercettato",
+   "source_channel": "Bugalalla Crime",
+   "summary": "I Poggi contestano la nuova indagine: come se il processo e la condanna non fossero mai esistiti.",
+   "topics": [
+    "Poggi: indagine da zero come se Stasi non esistesse",
+    "famiglia",
+    "Poggi",
+    "intercettazione",
+    "indagine",
+    "zero",
+    "processo",
+    "condannato",
+    "Alberto",
+    "Stasi",
+    "esiste",
+    "accertamenti",
+    "dopo",
+    "anni"
+   ],
+   "tags": [
+    "famiglia",
+    "Poggi",
+    "intercettazione",
+    "indagine",
+    "zero",
+    "processo",
+    "condannato",
+    "Alberto",
+    "Stasi",
+    "esiste",
+    "accertamenti",
+    "dopo",
+    "anni"
+   ],
+   "speakers": [
+    "Bugalalla Crime conduttore",
+    "Marco Poggi (audio intercettato)",
+    "Giuseppe Poggi (audio intercettato)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Marco Poggi",
+    "Giuseppe Poggi",
+    "Fabrizio Corona",
+    "Carabinieri",
+    "Rocchetti"
+   ]
+  },
+  {
+   "start": "39:11",
+   "end": "39:44",
+   "name": "Poggi credeva DNA non attribuibile a Sempio imminente smentita",
+   "category": "interview",
+   "source_title": "Garlasco News: Corona incontra Andrea Sempio e noi i suoi file nascosti - Marco Poggi intercettato",
+   "source_channel": "Bugalalla Crime",
+   "summary": "I Poggi erano convinti che il DNA non fosse di Sempio; Bugalalla mostra che la convinzione crolla.",
+   "topics": [
+    "Poggi credeva DNA non attribuibile a Sempio imminente smentita",
+    "DNA",
+    "Sempio",
+    "famiglia",
+    "Poggi",
+    "maggio",
+    "2025",
+    "convinzione",
+    "attribuibile",
+    "prove",
+    "risulterà",
+    "negativo",
+    "indagine",
+    "finisce"
+   ],
+   "tags": [
+    "DNA",
+    "Sempio",
+    "famiglia",
+    "Poggi",
+    "maggio",
+    "2025",
+    "convinzione",
+    "attribuibile",
+    "prove",
+    "risulterà",
+    "negativo",
+    "indagine",
+    "finisce"
+   ],
+   "speakers": [
+    "Bugalalla Crime conduttore",
+    "Marco Poggi (audio intercettato)",
+    "Giuseppe Poggi (audio intercettato)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Marco Poggi",
+    "Giuseppe Poggi",
+    "Fabrizio Corona",
+    "Carabinieri",
+    "Rocchetti"
+   ]
+  },
+  {
+   "start": "40:02",
+   "end": "40:35",
+   "name": "Scoperto DNA di Sempio Poggi restano fermi niente in mano",
+   "category": "interview",
+   "source_title": "Garlasco News: Corona incontra Andrea Sempio e noi i suoi file nascosti - Marco Poggi intercettato",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Nonostante il DNA riconducibile a Sempio, per Bugalalla i Poggi restano fermi sulle stesse posizioni.",
+   "topics": [
+    "Scoperto DNA di Sempio Poggi restano fermi niente in mano",
+    "DNA",
+    "Sempio",
+    "scoperto",
+    "famiglia",
+    "Poggi",
+    "convinzioni",
+    "invariate",
+    "niente",
+    "mano",
+    "Carabinieri",
+    "intercettazioni",
+    "Capra",
+    "Fredy"
+   ],
+   "tags": [
+    "DNA",
+    "Sempio",
+    "scoperto",
+    "famiglia",
+    "Poggi",
+    "convinzioni",
+    "invariate",
+    "niente",
+    "mano",
+    "Carabinieri",
+    "intercettazioni",
+    "Capra",
+    "Fredy"
+   ],
+   "speakers": [
+    "Bugalalla Crime conduttore",
+    "Marco Poggi (audio intercettato)",
+    "Giuseppe Poggi (audio intercettato)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Marco Poggi",
+    "Giuseppe Poggi",
+    "Fabrizio Corona",
+    "Carabinieri",
+    "Rocchetti"
+   ]
+  },
+  {
+   "start": "62:31",
+   "end": "63:05",
+   "name": "Poggi contro nuova indagine per tenere Stasi in carcere",
+   "category": "interview",
+   "source_title": "Garlasco News: Corona incontra Andrea Sempio e noi i suoi file nascosti - Marco Poggi intercettato",
+   "source_channel": "Bugalalla Crime",
+   "summary": "I Poggi, secondo Bugalalla, remano contro la nuova indagine per tenere Stasi in carcere e proteggere Sempio.",
+   "topics": [
+    "Poggi contro nuova indagine per tenere Stasi in carcere",
+    "famiglia",
+    "Poggi",
+    "lotta",
+    "contro",
+    "nuova",
+    "indagine",
+    "Carabinieri",
+    "intercettazioni",
+    "Alberto",
+    "Stasi",
+    "carcere",
+    "proteggere",
+    "Sempio",
+    "manipolazione",
+    "opinione",
+    "pubblica"
+   ],
+   "tags": [
+    "famiglia",
+    "Poggi",
+    "lotta",
+    "contro",
+    "nuova",
+    "indagine",
+    "Carabinieri",
+    "intercettazioni",
+    "Alberto",
+    "Stasi",
+    "carcere",
+    "proteggere",
+    "Sempio",
+    "manipolazione",
+    "opinione",
+    "pubblica"
+   ],
+   "speakers": [
+    "Bugalalla Crime conduttore",
+    "Marco Poggi (audio intercettato)",
+    "Giuseppe Poggi (audio intercettato)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Marco Poggi",
+    "Giuseppe Poggi",
+    "Fabrizio Corona",
+    "Carabinieri",
+    "Rocchetti"
+   ]
+  },
+  {
+   "start": "79:35",
+   "end": "80:10",
+   "name": "Coincidenza Altamira Sempio sentenza Cassazione Stasi",
+   "category": "interview",
+   "source_title": "Garlasco News: Corona incontra Andrea Sempio e noi i suoi file nascosti - Marco Poggi intercettato",
+   "source_channel": "Bugalalla Crime",
+   "summary": "I Carabinieri notano una coincidenza ripetuta: Sempio pubblica Altamira anche nel giorno della sentenza di Cassazione.",
+   "topics": [
+    "Coincidenza Altamira Sempio sentenza Cassazione Stasi",
+    "Carabinieri",
+    "coincidenza",
+    "Sempio",
+    "pittura",
+    "rupestre",
+    "grotte",
+    "Altamira",
+    "dicembre",
+    "2015",
+    "sentenza",
+    "Cassazione",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "Carabinieri",
+    "coincidenza",
+    "Sempio",
+    "pittura",
+    "rupestre",
+    "grotte",
+    "Altamira",
+    "dicembre",
+    "2015",
+    "sentenza",
+    "Cassazione",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Bugalalla Crime conduttore",
+    "Marco Poggi (audio intercettato)",
+    "Giuseppe Poggi (audio intercettato)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Marco Poggi",
+    "Giuseppe Poggi",
+    "Fabrizio Corona",
+    "Carabinieri",
+    "Rocchetti"
+   ]
+  },
+  {
+   "start": "39:35",
+   "end": "39:49",
+   "name": "Quando scopriranno che quel DNA non è di Sempio",
+   "category": "hook",
+   "source_title": "Garlasco News: Corona incontra Andrea Sempio e noi i suoi file nascosti - Marco Poggi intercettato",
+   "source_channel": "Bugalalla Crime",
+   "summary": "La frase dei Poggi prima della svolta sul DNA di Sempio.",
+   "topics": [
+    "Quando scopriranno che quel DNA non è di Sempio",
+    "DNA",
+    "Sempio",
+    "famiglia",
+    "Poggi",
+    "attesa",
+    "smentita",
+    "nuova",
+    "indagine",
+    "Garlasco"
+   ],
+   "tags": [
+    "DNA",
+    "Sempio",
+    "famiglia",
+    "Poggi",
+    "attesa",
+    "smentita",
+    "nuova",
+    "indagine",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Bugalalla Crime conduttore",
+    "Marco Poggi (audio intercettato)",
+    "Giuseppe Poggi (audio intercettato)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Marco Poggi",
+    "Giuseppe Poggi",
+    "Fabrizio Corona",
+    "Carabinieri",
+    "Rocchetti"
+   ]
+  },
+  {
+   "start": "34:36",
+   "end": "34:50",
+   "name": "Audio intercettazione Marco Poggi maggio 2025",
+   "category": "hook",
+   "source_title": "Garlasco News: Corona incontra Andrea Sempio e noi i suoi file nascosti - Marco Poggi intercettato",
+   "source_channel": "Bugalalla Crime",
+   "summary": "L'annuncio dell'audio inedito dell'intercettazione Poggi.",
+   "topics": [
+    "Audio intercettazione Marco Poggi maggio 2025",
+    "intercettazione",
+    "Marco",
+    "Poggi",
+    "maggio",
+    "2025",
+    "audio",
+    "nuova",
+    "indagine",
+    "nota",
+    "Carabinieri"
+   ],
+   "tags": [
+    "intercettazione",
+    "Marco",
+    "Poggi",
+    "maggio",
+    "2025",
+    "audio",
+    "nuova",
+    "indagine",
+    "nota",
+    "Carabinieri"
+   ],
+   "speakers": [
+    "Bugalalla Crime conduttore",
+    "Marco Poggi (audio intercettato)",
+    "Giuseppe Poggi (audio intercettato)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Marco Poggi",
+    "Giuseppe Poggi",
+    "Fabrizio Corona",
+    "Carabinieri",
+    "Rocchetti"
+   ]
+  },
+  {
+   "start": "34:59",
+   "end": "35:11",
+   "name": "Un bel casino qui sono matti",
+   "category": "micro",
+   "source_title": "Garlasco News: Corona incontra Andrea Sempio e noi i suoi file nascosti - Marco Poggi intercettato",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Micro: i Poggi commentano la nuova indagine come un casino.",
+   "topics": [
+    "Un bel casino qui sono matti",
+    "intercettazione",
+    "Poggi",
+    "bel",
+    "casino",
+    "matti",
+    "indagine",
+    "zero"
+   ],
+   "tags": [
+    "intercettazione",
+    "Poggi",
+    "bel",
+    "casino",
+    "matti",
+    "indagine",
+    "zero"
+   ],
+   "speakers": [
+    "Bugalalla Crime conduttore",
+    "Marco Poggi (audio intercettato)",
+    "Giuseppe Poggi (audio intercettato)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Marco Poggi",
+    "Giuseppe Poggi",
+    "Fabrizio Corona",
+    "Carabinieri",
+    "Rocchetti"
+   ]
+  },
+  {
+   "start": "62:31",
+   "end": "62:42",
+   "name": "Tenere Alberto in carcere a tutti i costi",
+   "category": "micro",
+   "source_title": "Garlasco News: Corona incontra Andrea Sempio e noi i suoi file nascosti - Marco Poggi intercettato",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Micro: la tesi di Bugalalla in una frase sui Poggi.",
+   "topics": [
+    "Tenere Alberto in carcere a tutti i costi",
+    "tenere",
+    "Alberto",
+    "Stasi",
+    "carcere",
+    "tutti",
+    "costi",
+    "proteggere",
+    "Sempio",
+    "nuova",
+    "indagine"
+   ],
+   "tags": [
+    "tenere",
+    "Alberto",
+    "Stasi",
+    "carcere",
+    "tutti",
+    "costi",
+    "proteggere",
+    "Sempio",
+    "nuova",
+    "indagine"
+   ],
+   "speakers": [
+    "Bugalalla Crime conduttore",
+    "Marco Poggi (audio intercettato)",
+    "Giuseppe Poggi (audio intercettato)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Marco Poggi",
+    "Giuseppe Poggi",
+    "Fabrizio Corona",
+    "Carabinieri",
+    "Rocchetti"
+   ]
+  }
+ ]
+}

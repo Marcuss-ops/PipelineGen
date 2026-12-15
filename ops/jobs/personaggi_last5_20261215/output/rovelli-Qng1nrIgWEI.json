@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Qng1nrIgWEI",
+ "title": "La realtà non esiste? L’interpretazione relazionale di Rovelli",
+ "channel": "",
+ "subject": "Carlo Rovelli",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:38",
+   "topic": "Buonasera insegnanti, parliamo a tutti",
+   "vector_description": "buonasera insegnanti parliamo tutti Rovelli interpretazione relazionale realtà",
+   "summary": "Apertura: buonasera insegnanti, diamo il benvenuto a tutti."
+  },
+  {
+   "clip_id": 2,
+   "start": "28:40",
+   "end": "29:13",
+   "topic": "Proposte del 2020 sui collegamenti fra sistemi",
+   "vector_description": "proposte 2020 collegamenti laboratori legame fisico Rovelli sistemi",
+   "summary": "Nel 2020 sono state formulate proposte più esplicite sui collegamenti fra gli oggetti."
+  },
+  {
+   "clip_id": 3,
+   "start": "44:33",
+   "end": "45:08",
+   "topic": "Alcuni esiti possono avere probabilità nulla nel modello ideale",
+   "vector_description": "probabilità nulla modello ideale esiti Rovelli esperimento scegliere preferenza pubblico",
+   "summary": "Alcuni esiti possono avere probabilità nulla nel modello ideale considerato."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "52:13",
+   "end": "52:28",
+   "topic": "Qual è la risposta alla vita, all'universo, tutto quanto?",
+   "vector_description": "risposta vita universo tutto quanto Rovelli 42 paradosso",
+   "summary": "Qual è la risposta alla vita, all'universo, tutto quanto?"
+  },
+  {
+   "hook_id": 2,
+   "start": "47:20",
+   "end": "47:34",
+   "topic": "Il momento in cui le cose sembravano particolarmente semplici",
+   "vector_description": "momento cose sembravano semplici particolarmente Rovelli giacca Firenze",
+   "summary": "Il momento in cui le cose sembravano particolarmente semplici non..."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "54:54",
+   "end": "55:05",
+   "topic": "Nel 2015 il gruppo di Shalm ha pubblicato un esperimento",
+   "vector_description": "Shalm 2015 gruppo esperimento collegamenti Rovelli",
+   "summary": "Nel 2015 il gruppo di Shalm e colleghi ha pubblicato un esperimento."
+  }
+ ]
+}

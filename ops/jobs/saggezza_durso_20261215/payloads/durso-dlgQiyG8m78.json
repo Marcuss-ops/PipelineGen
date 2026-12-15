@@ -1,0 +1,271 @@
+{
+ "url": "https://www.youtube.com/watch?v=dlgQiyG8m78",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1w7gEoQs7rFtbw39WVY4gNmfSAGovjFbY",
+  "subfolder_name": "20261215-clips-dlgQiyG8m78",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:23",
+   "end": "01:57",
+   "name": "Per me era tutto meraviglioso, orgogliosissima, polemiche respinte",
+   "category": "interview",
+   "source_title": "Ballando, Barbara D'Urso: \"Così ho respinto polemiche e cattiverie\" - Porta a porta 16/12/2025",
+   "source_channel": "Rai 1",
+   "summary": "Barbara: per me era tutto meraviglioso, sono orgogliosissima; con le polemiche della settimana l'importante è restare sopra e dedicarsi al ballo.",
+   "topics": [
+    "Per me era tutto meraviglioso, orgogliosissima, polemiche respinte",
+    "meraviglioso",
+    "orgogliosissima",
+    "grata",
+    "squadra",
+    "polemiche",
+    "settimana",
+    "rimanere",
+    "sopra",
+    "ballo",
+    "Barbara",
+    "D'Urso",
+    "Porta"
+   ],
+   "tags": [
+    "meraviglioso",
+    "orgogliosissima",
+    "grata",
+    "squadra",
+    "polemiche",
+    "settimana",
+    "rimanere",
+    "sopra",
+    "ballo",
+    "Barbara",
+    "D'Urso",
+    "Porta"
+   ],
+   "speakers": [
+    "Barbara D'Urso"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca"
+   ]
+  },
+  {
+   "start": "01:54",
+   "end": "02:32",
+   "name": "Pasquale maestro pazzesco, troppe punture stasera",
+   "category": "interview",
+   "source_title": "Ballando, Barbara D'Urso: \"Così ho respinto polemiche e cattiverie\" - Porta a porta 16/12/2025",
+   "source_channel": "Rai 1",
+   "summary": "Ringrazia Pasquale, maestro pazzesco che le ha insegnato tante cose; stasera troppe punture, niente coreografia con lui.",
+   "topics": [
+    "Pasquale maestro pazzesco, troppe punture stasera",
+    "Pasquale",
+    "maestro",
+    "pazzesco",
+    "insegnato",
+    "punture",
+    "coreografia",
+    "stasera",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "Pasquale",
+    "maestro",
+    "pazzesco",
+    "insegnato",
+    "punture",
+    "coreografia",
+    "stasera",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca"
+   ]
+  },
+  {
+   "start": "02:47",
+   "end": "03:23",
+   "name": "Regina dello studio, obbedire e essere giudicata è innaturale",
+   "category": "interview",
+   "source_title": "Ballando, Barbara D'Urso: \"Così ho respinto polemiche e cattiverie\" - Porta a porta 16/12/2025",
+   "source_channel": "Rai 1",
+   "summary": "Da regina di uno studio dove non volava una mosca, obbedire ed essere giudicata è innaturale: sacrificio, poi obbedienza volentieri per stima e fiducia.",
+   "topics": [
+    "Regina dello studio, obbedire e essere giudicata è innaturale",
+    "regina",
+    "studio",
+    "controllo",
+    "mosca",
+    "giudicata",
+    "innaturale",
+    "sacrificio",
+    "obbedito",
+    "volentieri",
+    "ordini",
+    "fiducia",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "regina",
+    "studio",
+    "controllo",
+    "mosca",
+    "giudicata",
+    "innaturale",
+    "sacrificio",
+    "obbedito",
+    "volentieri",
+    "ordini",
+    "fiducia",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca"
+   ]
+  },
+  {
+   "start": "01:02",
+   "end": "01:17",
+   "name": "Giudicata da chi non ti amava, ho avuto un piccolo sospetto",
+   "category": "hook",
+   "source_title": "Ballando, Barbara D'Urso: \"Così ho respinto polemiche e cattiverie\" - Porta a porta 16/12/2025",
+   "source_channel": "Rai 1",
+   "summary": "'Che impressione ti ha fatto essere giudicata da persone che palesemente non ti amavano?' Barbara: ho avuto questo piccolo sospetto, forse mi sbaglio.",
+   "topics": [
+    "Giudicata da chi non ti amava, ho avuto un piccolo sospetto",
+    "giudicata",
+    "persone",
+    "amavano",
+    "piccolo",
+    "sospetto",
+    "forse",
+    "sbaglio",
+    "Barbara",
+    "D'Urso",
+    "regina",
+    "telecamera"
+   ],
+   "tags": [
+    "giudicata",
+    "persone",
+    "amavano",
+    "piccolo",
+    "sospetto",
+    "forse",
+    "sbaglio",
+    "Barbara",
+    "D'Urso",
+    "regina",
+    "telecamera"
+   ],
+   "speakers": [
+    "Barbara D'Urso"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca"
+   ]
+  },
+  {
+   "start": "01:17",
+   "end": "01:27",
+   "name": "Forse mi sbaglio, mi hanno amato tutti",
+   "category": "micro",
+   "source_title": "Ballando, Barbara D'Urso: \"Così ho respinto polemiche e cattiverie\" - Porta a porta 16/12/2025",
+   "source_channel": "Rai 1",
+   "summary": "Barbara: forse mi sbaglio; secondo me mi hanno amato tutti, indistintamente.",
+   "topics": [
+    "Forse mi sbaglio, mi hanno amato tutti",
+    "sbaglio",
+    "amato",
+    "tutti",
+    "indistintamente",
+    "applauso",
+    "Barbara",
+    "D'Urso"
+   ],
+   "tags": [
+    "sbaglio",
+    "amato",
+    "tutti",
+    "indistintamente",
+    "applauso",
+    "Barbara",
+    "D'Urso"
+   ],
+   "speakers": [
+    "Barbara D'Urso"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca"
+   ]
+  },
+  {
+   "start": "02:24",
+   "end": "02:38",
+   "name": "Coppia che litiga a pentole addosso e si ama forsennatamente",
+   "category": "micro",
+   "source_title": "Ballando, Barbara D'Urso: \"Così ho respinto polemiche e cattiverie\" - Porta a porta 16/12/2025",
+   "source_channel": "Rai 1",
+   "summary": "La loro coppia: litiga a pentole addosso, poi si ama forsennatamente; quando c'è passione diventa tutto più bello.",
+   "topics": [
+    "Coppia che litiga a pentole addosso e si ama forsennatamente",
+    "coppia",
+    "litiga",
+    "pentole",
+    "addosso",
+    "ama",
+    "forsennatamente",
+    "passione",
+    "bello",
+    "noioso",
+    "Barbara",
+    "Pasquale"
+   ],
+   "tags": [
+    "coppia",
+    "litiga",
+    "pentole",
+    "addosso",
+    "ama",
+    "forsennatamente",
+    "passione",
+    "bello",
+    "noioso",
+    "Barbara",
+    "Pasquale"
+   ],
+   "speakers": [
+    "Barbara D'Urso"
+   ],
+   "mentioned_people": [
+    "Barbara D'Urso",
+    "Pasquale La Rocca"
+   ]
+  }
+ ]
+}

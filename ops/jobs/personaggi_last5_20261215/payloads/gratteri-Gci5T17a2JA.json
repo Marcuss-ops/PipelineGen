@@ -1,0 +1,269 @@
+{
+ "url": "https://www.youtube.com/watch?v=Gci5T17a2JA",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1oW6xyqgA9Q-vb2K0eucM4bwCiZrwDqFS",
+  "subfolder_name": "20261215-clips-Gci5T17a2JA - Luca Sommi dialoga con Nicola Gratteri.",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "17:34",
+   "end": "18:05",
+   "name": "Se fosse per il coraggio, il sangue arriverebbe a mare",
+   "category": "interview",
+   "source_title": "Luca Sommi dialoga con Nicola Gratteri.",
+   "source_channel": "",
+   "summary": "Gratteri: oggi le mafie non hanno più bisogno di ammazzare, gli omicidi sono scesi.",
+   "topics": [
+    "Se fosse per il coraggio, il sangue arriverebbe a mare",
+    "coraggio",
+    "ammazzare",
+    "sangue",
+    "mare",
+    "mafie",
+    "omicidi",
+    "scesi",
+    "bisogno",
+    "uccidere",
+    "Gratteri"
+   ],
+   "tags": [
+    "coraggio",
+    "ammazzare",
+    "sangue",
+    "mare",
+    "mafie",
+    "omicidi",
+    "scesi",
+    "bisogno",
+    "uccidere",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "21:59",
+   "end": "22:33",
+   "name": "Politica debole e povera, mafia e politica controllano il territorio",
+   "category": "interview",
+   "source_title": "Luca Sommi dialoga con Nicola Gratteri.",
+   "source_channel": "",
+   "summary": "Per Borsellino mafia e politica vivono sul controllo del territorio; oggi la politica è debole ed è povera.",
+   "topics": [
+    "Politica debole e povera, mafia e politica controllano il territorio",
+    "politica",
+    "debole",
+    "povera",
+    "soldi",
+    "mafia",
+    "controllo",
+    "territorio",
+    "Borsellino",
+    "Gratteri"
+   ],
+   "tags": [
+    "politica",
+    "debole",
+    "povera",
+    "soldi",
+    "mafia",
+    "controllo",
+    "territorio",
+    "Borsellino",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "26:12",
+   "end": "26:45",
+   "name": "Mafie di oggi in 26 minuti tre transazioni e Bitcoin",
+   "category": "interview",
+   "source_title": "Luca Sommi dialoga con Nicola Gratteri.",
+   "source_channel": "",
+   "summary": "Le mafie di oggi sanno fare tre transazioni in 26 minuti e persino estrarre Bitcoin.",
+   "topics": [
+    "Mafie di oggi in 26 minuti tre transazioni e Bitcoin",
+    "mafie",
+    "oggi",
+    "minuti",
+    "tre",
+    "transazioni",
+    "Bitcoin",
+    "estrazione",
+    "telefono",
+    "Gratteri"
+   ],
+   "tags": [
+    "mafie",
+    "oggi",
+    "minuti",
+    "tre",
+    "transazioni",
+    "Bitcoin",
+    "estrazione",
+    "telefono",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "35:27",
+   "end": "35:42",
+   "name": "Quando grido alle intercettazioni, cosa dice la politica",
+   "category": "hook",
+   "source_title": "Luca Sommi dialoga con Nicola Gratteri.",
+   "source_channel": "",
+   "summary": "Che cosa sta dicendo la politica quando Gratteri grida alle intercettazioni?",
+   "topics": [
+    "Quando grido alle intercettazioni, cosa dice la politica",
+    "intercettazioni",
+    "politica",
+    "grido",
+    "Gratteri",
+    "destra",
+    "sinistra",
+    "opposizioni"
+   ],
+   "tags": [
+    "intercettazioni",
+    "politica",
+    "grido",
+    "Gratteri",
+    "destra",
+    "sinistra",
+    "opposizioni"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "09:10",
+   "end": "09:22",
+   "name": "Piani di attentati scoperti negli anni",
+   "category": "hook",
+   "source_title": "Luca Sommi dialoga con Nicola Gratteri.",
+   "source_channel": "",
+   "summary": "Negli anni sono stati scoperti diversi piani di attentati impensabili.",
+   "topics": [
+    "Piani di attentati scoperti negli anni",
+    "piani",
+    "attentati",
+    "scoperti",
+    "anni",
+    "impensabili",
+    "Gratteri",
+    "scorta"
+   ],
+   "tags": [
+    "piani",
+    "attentati",
+    "scoperti",
+    "anni",
+    "impensabili",
+    "Gratteri",
+    "scorta"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  },
+  {
+   "start": "29:32",
+   "end": "29:40",
+   "name": "280 milioni immediatamente spendibili in una sola operazione",
+   "category": "micro",
+   "source_title": "Luca Sommi dialoga con Nicola Gratteri.",
+   "source_channel": "",
+   "summary": "Un'operazione sola ha prodotto 280 milioni immediatamente spendibili.",
+   "topics": [
+    "280 milioni immediatamente spendibili in una sola operazione",
+    "280",
+    "milioni",
+    "operazione",
+    "spendibili",
+    "fondo",
+    "unico",
+    "euro",
+    "Gratteri"
+   ],
+   "tags": [
+    "280",
+    "milioni",
+    "operazione",
+    "spendibili",
+    "fondo",
+    "unico",
+    "euro",
+    "Gratteri"
+   ],
+   "speakers": [
+    "Nicola Gratteri"
+   ],
+   "mentioned_people": [
+    "Nicola Gratteri",
+    "Giovanni Falcone",
+    "Paolo Borselliti",
+    "Luca Sommi",
+    "Andrea Scanzi",
+    "Marco Lillo"
+   ]
+  }
+ ]
+}

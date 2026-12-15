@@ -1,0 +1,423 @@
+{
+ "url": "https://www.youtube.com/watch?v=t8CgW4fnDLE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+  "subfolder_name": "20261215-clips-t8CgW4fnDLE - Ukraine, the war will get worse. Live with Alessandro O",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:16",
+   "end": "01:51",
+   "name": "Ucraina senza Patriot soldati risorse richieste disperate",
+   "category": "interview",
+   "source_title": "Ukraine, the war will get worse. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini oppone la mobilitazione russa all'esaurimento ucraino.",
+   "topics": [
+    "Ucraina senza Patriot soldati risorse richieste disperate",
+    "Ucraina",
+    "meno",
+    "Patriot",
+    "finiti",
+    "soldati",
+    "risorse",
+    "richieste",
+    "disperate",
+    "Zelensky",
+    "Russia",
+    "mobilita"
+   ],
+   "tags": [
+    "Ucraina",
+    "meno",
+    "Patriot",
+    "finiti",
+    "soldati",
+    "risorse",
+    "richieste",
+    "disperate",
+    "Zelensky",
+    "Russia",
+    "mobilita"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "05:00",
+   "end": "05:35",
+   "name": "Zelensky vuole trascinare guerra sa che la perdera",
+   "category": "interview",
+   "source_title": "Ukraine, the war will get worse. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Orsini: Zelensky sa che perderà ma vuole trascinare la guerra.",
+   "topics": [
+    "Zelensky vuole trascinare guerra sa che la perdera",
+    "Zelensky",
+    "guerra",
+    "trascinarsi",
+    "interesse",
+    "perderà",
+    "dinamica",
+    "chiara",
+    "teorizzata",
+    "certo",
+    "assoluto"
+   ],
+   "tags": [
+    "Zelensky",
+    "guerra",
+    "trascinarsi",
+    "interesse",
+    "perderà",
+    "dinamica",
+    "chiara",
+    "teorizzata",
+    "certo",
+    "assoluto"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "17:30",
+   "end": "18:05",
+   "name": "Obiettivo USA ingresso Ucraina NATO da Obama a Trump",
+   "category": "interview",
+   "source_title": "Ukraine, the war will get worse. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "L'obiettivo americano resta l'Ucraina nella NATO da Obama in poi.",
+   "topics": [
+    "Obiettivo USA ingresso Ucraina NATO da Obama a Trump",
+    "Stati",
+    "Uniti",
+    "obiettivo",
+    "lungo",
+    "periodo",
+    "ingresso",
+    "Ucraina",
+    "NATO",
+    "Obama",
+    "Biden",
+    "Trump",
+    "delegazione",
+    "richiesta"
+   ],
+   "tags": [
+    "Stati",
+    "Uniti",
+    "obiettivo",
+    "lungo",
+    "periodo",
+    "ingresso",
+    "Ucraina",
+    "NATO",
+    "Obama",
+    "Biden",
+    "Trump",
+    "delegazione",
+    "richiesta"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "25:01",
+   "end": "25:35",
+   "name": "Situazione disperata Trump Iran meglio di Trump",
+   "category": "interview",
+   "source_title": "Ukraine, the war will get worse. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Sul fronte Iran, per Orsini, Trump è in situazione disperata.",
+   "topics": [
+    "Situazione disperata Trump Iran meglio di Trump",
+    "Trump",
+    "disperata",
+    "Iran",
+    "strategia",
+    "meglio",
+    "Stati",
+    "Uniti",
+    "guerra",
+    "alta",
+    "intensità",
+    "accordo",
+    "impossibile"
+   ],
+   "tags": [
+    "Trump",
+    "disperata",
+    "Iran",
+    "strategia",
+    "meglio",
+    "Stati",
+    "Uniti",
+    "guerra",
+    "alta",
+    "intensità",
+    "accordo",
+    "impossibile"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "05:00",
+   "end": "05:15",
+   "name": "Zelensky sa che perderà ma trascina la guerra",
+   "category": "hook",
+   "source_title": "Ukraine, the war will get worse. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook sulla consapevolezza di Zelensky.",
+   "topics": [
+    "Zelensky sa che perderà ma trascina la guerra",
+    "Zelensky",
+    "interesse",
+    "guerra",
+    "trascinarsi",
+    "perderà",
+    "certamente",
+    "vincitore",
+    "perdente"
+   ],
+   "tags": [
+    "Zelensky",
+    "interesse",
+    "guerra",
+    "trascinarsi",
+    "perderà",
+    "certamente",
+    "vincitore",
+    "perdente"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "01:16",
+   "end": "01:30",
+   "name": "Ucraina ha finito i Patriot richieste disperate",
+   "category": "hook",
+   "source_title": "Ukraine, the war will get worse. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Hook sui Patriot finiti.",
+   "topics": [
+    "Ucraina ha finito i Patriot richieste disperate",
+    "Ucraina",
+    "Patriot",
+    "finiti",
+    "soldati",
+    "risorse",
+    "minimo",
+    "richieste",
+    "disperate",
+    "Zelensky"
+   ],
+   "tags": [
+    "Ucraina",
+    "Patriot",
+    "finiti",
+    "soldati",
+    "risorse",
+    "minimo",
+    "richieste",
+    "disperate",
+    "Zelensky"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "27:04",
+   "end": "27:17",
+   "name": "Non sono riusciti a distruggere nucleare iraniano",
+   "category": "micro",
+   "source_title": "Ukraine, the war will get worse. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: sul nucleare iraniano nessuna decisione trilaterale.",
+   "topics": [
+    "Non sono riusciti a distruggere nucleare iraniano",
+    "Iran",
+    "programma",
+    "nucleare",
+    "distrutto",
+    "accordo",
+    "trilaterale",
+    "Trump",
+    "Putin",
+    "nessuna",
+    "decisione"
+   ],
+   "tags": [
+    "Iran",
+    "programma",
+    "nucleare",
+    "distrutto",
+    "accordo",
+    "trilaterale",
+    "Trump",
+    "Putin",
+    "nessuna",
+    "decisione"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  },
+  {
+   "start": "32:04",
+   "end": "32:17",
+   "name": "Meloni complice genocidio palestinese libro Gaza Meloni",
+   "category": "micro",
+   "source_title": "Ukraine, the war will get worse. Live with Alessandro Orsini",
+   "source_channel": "Il Fatto Quotidiano",
+   "summary": "Micro: l'accusa a Meloni dal libro di Orsini.",
+   "topics": [
+    "Meloni complice genocidio palestinese libro Gaza Meloni",
+    "Giorgia",
+    "Meloni",
+    "complice",
+    "genocidio",
+    "popolo",
+    "palestinese",
+    "libro",
+    "Gaza",
+    "documentato"
+   ],
+   "tags": [
+    "Giorgia",
+    "Meloni",
+    "complice",
+    "genocidio",
+    "popolo",
+    "palestinese",
+    "libro",
+    "Gaza",
+    "documentato"
+   ],
+   "speakers": [
+    "Alessandro Orsini",
+    "conduttore Il Fatto Quotidiano"
+   ],
+   "mentioned_people": [
+    "Alessandro Orsini",
+    "Vladimir Putin",
+    "Volodymyr Zelensky",
+    "Donald Trump",
+    "NATO",
+    "Joe Biden",
+    "Mark Rutte",
+    "Giorgia Meloni",
+    "Guido Crosetto",
+    "Giuseppe Cavo Dragone"
+   ]
+  }
+ ]
+}
