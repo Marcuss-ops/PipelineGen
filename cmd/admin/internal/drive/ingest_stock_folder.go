@@ -510,6 +510,10 @@ func (ing *stockFolderIngest) identityTarget(ctx context.Context, file stockFile
 // Editorial metadata (people, places, transcript) stays whatever the operator
 // adds later; the bitstream facts are measured, not declared.
 func (ing *stockFolderIngest) manifestFor(file stockFile) *indexClipManifest {
+	parentFolderID := strings.TrimSpace(file.parentID)
+	if parentFolderID == "" {
+		parentFolderID = strings.TrimSpace(ing.opts.folderID)
+	}
 	stem := strings.TrimSuffix(file.info.Name, filepath.Ext(file.info.Name))
 	name := strings.TrimSpace(strings.NewReplacer("_", " ", "-", " ").Replace(stem))
 	if name == "" {
@@ -545,6 +549,8 @@ func (ing *stockFolderIngest) manifestFor(file stockFile) *indexClipManifest {
 	}
 	return &indexClipManifest{
 		DriveFileID: file.info.ID,
+		FolderID:    parentFolderID,
+		FolderPath:  strings.Trim(filepath.ToSlash(relDir), ". /"),
 		Name:        name,
 		Description: description,
 		Tags:        tagList,

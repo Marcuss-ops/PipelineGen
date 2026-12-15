@@ -55,6 +55,12 @@ type indexClipManifest struct {
 	// "topfive_fish").
 	Group string `json:"group"`
 
+	// FolderID and FolderPath are canonical Drive-tree placement values.
+	// They are populated by stock folder ingestion from the actual parent
+	// returned by Drive, never inferred from a file name.
+	FolderID   string `json:"folder_id,omitempty"`
+	FolderPath string `json:"folder_path,omitempty"`
+
 	// LocalSubdir overrides the local storage subdirectory. If empty,
 	// the command defaults to Category.
 	LocalSubdir string `json:"local_subdir,omitempty"`

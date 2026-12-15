@@ -105,6 +105,9 @@ func TestManifestForDescribesTheDriveLocation(t *testing.T) {
 	if manifest.Name != "5mi4ZM kKPU main 02 part01" {
 		t.Fatalf("name = %q", manifest.Name)
 	}
+	if manifest.FolderID != "folder-lib" || manifest.FolderPath != "5mi4ZM_kKPU" {
+		t.Fatalf("folder placement = %q/%q, want folder-lib/5mi4ZM_kKPU", manifest.FolderID, manifest.FolderPath)
+	}
 	if manifest.LocalSubdir != filepath.Join("stock", "5mi4ZM_kKPU") {
 		t.Fatalf("local_subdir = %q, want the library subfolder preserved", manifest.LocalSubdir)
 	}
@@ -130,6 +133,9 @@ func TestManifestForRootLevelFileUsesTheRootSubdir(t *testing.T) {
 	manifest := ing.manifestFor(stockFile{info: drive.DriveFileInfo{ID: "d", Name: "clip.mp4"}})
 	if manifest.LocalSubdir != "stock" {
 		t.Fatalf("local_subdir = %q, want stock", manifest.LocalSubdir)
+	}
+	if manifest.FolderID != "f" || manifest.FolderPath != "" {
+		t.Fatalf("root folder placement = %q/%q, want f/empty", manifest.FolderID, manifest.FolderPath)
 	}
 	if manifest.Group != "g" || manifest.Category != "stock" || manifest.Source != "clip_drive" {
 		t.Fatalf("manifest = %+v", manifest)

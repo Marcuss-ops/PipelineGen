@@ -405,6 +405,12 @@ func indexDriveClip(
 	clip.SetDriveLink("https://drive.google.com/file/d/" + driveID + "/view")
 	clip.SetDownloadLink("https://drive.google.com/uc?export=download&id=" + driveID)
 	clip.SetLocalPath(localPath)
+	if folderID := strings.TrimSpace(manifest.FolderID); folderID != "" {
+		clip.SetFolderID(folderID)
+	}
+	if folderPath := strings.TrimSpace(manifest.FolderPath); folderPath != "" {
+		clip.SetFolderPath(folderPath)
+	}
 	clip.SetContentHash(hash)
 	// Physical facts are written as numbers, through the canonical setters.
 	// A string here was readable only by MetadataInt (not GetMetadataInt), so
