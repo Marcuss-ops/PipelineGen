@@ -27,9 +27,9 @@ usa un asset non assembly-ready.
   transcodificati nel profilo `assembly-ready` (H.264 closed-GOP 2 s, 24 fps,
   1920x1080) e pubblicati come file nuovi nella sottocartella Drive
   `_normalized/` della cartella sorgente. Il nome è content-addressed; i
-  metadata includono `source_asset_id`, `source_drive_file_id`,
-  `normalization_mode=derived`, `normalization_profile=assembly_ready_v1`,
-  `copy_eligible=true`, `normalized_sha256`. Gli originali non vengono mai
+  metadata includono `provider.source_asset_id`, `provider.source_drive_file_id`,
+  `provider.normalization_mode=derived`, `provider.normalization_profile=assembly_ready_v1`,
+  `provider.copy_eligible=true`, `provider.normalized_sha256`. Gli originali non vengono mai
   sovrascritti.
 - `--normalize-mode=off` / `--normalize=false`: solo audit/indicizzazione, senza
   derivati (compatibilità con i comandi storici).

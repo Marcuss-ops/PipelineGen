@@ -55,7 +55,7 @@ La patch attuale in `onboard_folder.go` (che aggiunge `resolveOnboardCanonicalCo
 2. **Normalizzazione non distruttiva (`--normalize-mode=derived`):**
    - Aggiungere a `ingest-stock-folder` / `onboard-folder` la modalità non distruttiva di default:
      - gli originali su Drive **non vengono mai sovrascritti**;
-     - ogni file fuori profilo (es. i 216 MP4) viene transcodificato al profilo `assembly-ready` (H.264 closed-GOP 2s, 24fps, 1920x1080) e salvato nel CAS / object store locale (o in una sottocartella derivata `_normalized/` se richiesto) registrando `media_assets.source_asset_id = <originale>` e `copy_eligible = true`.
+     - ogni file fuori profilo (es. i 216 MP4) viene transcodificato al profilo `assembly-ready` (H.264 closed-GOP 2s, 24fps, 1920x1080) e salvato nel CAS / object store locale (o in una sottocartella derivata `_normalized/` se richiesto) registrando `provider.source_asset_id = <originale>` e `provider.copy_eligible = true` nei metadata dell'asset derivato.
    - Riservare la sovrascrittura in-place solo a un flag esplicito `--allow-inplace-overwrite`.
 
 ### Fase C — Verifica
@@ -74,4 +74,4 @@ La patch attuale in `onboard_folder.go` (che aggiunge `resolveOnboardCanonicalCo
 - [x] `admin onboard-folder` fallisce in <1s (exit 2) se Postgres media DB non è configurato, prima di scansionare Drive. (`cmd/admin/internal/drive/media_prerequisites.go`; test `cmd/admin/internal/drive` verdi)
 - [ ] `admin onboard-folder` sul binario rilasciato indicizza con 0 errori i 24 file `assembly-ready` della cartella utente senza toccare i 216 file fuori profilo. (verifica live bloccata: richiede deploy + Drive/PostgreSQL)
 - [x] Preflight e selettore stock accettano la cartella utente direttamente filtrando i 24 file certificati (eliminando il workaround della cartella a 1 solo file). (`handler_stock_pool.go` warning `STOCK_POOL_PARTIAL`, errore solo con 0 certificati; `stockpool.Verdict` in `remote_final_job_resolve.go`; test `handler_preflight_pool_test.go`, `handler_generate_stock_gate_test.go`)
-- [x] Documentata e implementata la modalità di normalizzazione non distruttiva per abilitare in seguito anche i restanti 216 file. (`ingest_stock_folder.go`/`onboard_folder.go` default `--normalize-mode=derived`, `publishDerived`, metadata `source_asset_id`/`copy_eligible`, test `ingest_stock_folder_test.go`; doc [`stock-pool-mixed-and-derived-normalization.md`](../../operations/stock-pool-mixed-and-derived-normalization.md))
+- [x] Documentata e implementata la modalità di normalizzazione non distruttiva per abilitare in seguito anche i restanti 216 file. (`ingest_stock_folder.go`/`onboard_folder.go` default `--normalize-mode=derived`, `publishDerived`, metadata namespaced `provider.source_asset_id`/`provider.copy_eligible`, test `ingest_stock_folder_test.go`; doc [`stock-pool-mixed-and-derived-normalization.md`](../../operations/stock-pool-mixed-and-derived-normalization.md))

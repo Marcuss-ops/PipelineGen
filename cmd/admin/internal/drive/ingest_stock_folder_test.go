@@ -294,10 +294,10 @@ func TestManifestForDerivedRegistersSourceAndCopyEligible(t *testing.T) {
 		t.Fatalf("manifest invalid: %v", err)
 	}
 	for key, want := range map[string]string{
-		"source_asset_id":      "original-1",
-		"source_drive_file_id": "original-1",
-		"normalization_mode":   "derived",
-		"copy_eligible":        "true",
+		derivedMetadataSourceAssetID:     "original-1",
+		derivedMetadataSourceDriveFileID: "original-1",
+		derivedMetadataNormalizationMode: "derived",
+		derivedMetadataCopyEligible:      "true",
 	} {
 		if got := manifest.Metadata[key]; got != want {
 			t.Errorf("metadata[%q] = %q, want %q", key, got, want)

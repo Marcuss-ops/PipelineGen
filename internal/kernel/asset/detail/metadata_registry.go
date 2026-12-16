@@ -80,7 +80,13 @@ type MetadataKeySpec struct {
 // key requires a producer in the same change; removing the last
 // entry is a fail-closed configuration error, not a valid state.
 var allowedMetadataKeys = []MetadataKeySpec{
+	{Key: "provider.copy_eligible", Owner: "cmd/admin/internal/drive/", Type: "string", Doc: "Marks a derived normalized stock asset as eligible for assembly-ready selection (\"true\")."},
+	{Key: "provider.normalization_mode", Owner: "cmd/admin/internal/drive/", Type: "string", Doc: "Records how a derived stock asset was produced (\"derived\") without modifying the original Drive file."},
+	{Key: "provider.normalization_profile", Owner: "cmd/admin/internal/drive/", Type: "string", Doc: "Names the assembly-ready profile applied to a derived normalized stock copy."},
+	{Key: "provider.normalized_sha256", Owner: "cmd/admin/internal/drive/", Type: "string", Doc: "SHA-256 of the derived normalized stock copy before Drive upload."},
 	{Key: "provider.size_stale", Owner: "internal/app/modules/script/", Type: "string", Doc: "Marks the saved asset size as stale (\"true\" or \"1\") after an in-place Drive replacement, so the catalogue-first resolver re-reads the measured size."},
+	{Key: "provider.source_asset_id", Owner: "cmd/admin/internal/drive/", Type: "string", Doc: "Catalog asset ID of the original Drive file from which a derived stock copy was normalized."},
+	{Key: "provider.source_drive_file_id", Owner: "cmd/admin/internal/drive/", Type: "string", Doc: "Drive file ID of the original untouched file from which a derived stock copy was normalized."},
 	{Key: "youtube.channel_id", Owner: "internal/capabilities/assets/youtube/", Type: "string", Doc: "Canonical YouTube channel ID — the {channel_id} segment of https://www.youtube.com/channel/{channel_id}."},
 	{Key: "youtube.video_id", Owner: "internal/capabilities/assets/youtube/", Type: "string", Doc: "Canonical YouTube video ID — the {video_id} segment of https://youtu.be/{video_id}."},
 }

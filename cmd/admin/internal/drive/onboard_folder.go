@@ -331,13 +331,13 @@ func applyDerivedOnboardMetadata(manifest *indexClipManifest, derived stockFile)
 		manifest.Metadata = map[string]string{}
 	}
 	sourceID := strings.TrimSpace(derived.sourceDriveID)
-	manifest.Metadata["source_asset_id"] = sourceID
-	manifest.Metadata["source_drive_file_id"] = sourceID
-	manifest.Metadata["normalization_mode"] = "derived"
-	manifest.Metadata["normalization_profile"] = "assembly_ready_v1"
-	manifest.Metadata["copy_eligible"] = "true"
+	manifest.Metadata[derivedMetadataSourceAssetID] = sourceID
+	manifest.Metadata[derivedMetadataSourceDriveFileID] = sourceID
+	manifest.Metadata[derivedMetadataNormalizationMode] = "derived"
+	manifest.Metadata[derivedMetadataNormalizationProfile] = "assembly_ready_v1"
+	manifest.Metadata[derivedMetadataCopyEligible] = "true"
 	if sha := strings.TrimSpace(derived.normalizedSHA); sha != "" {
-		manifest.Metadata["normalized_sha256"] = sha
+		manifest.Metadata[derivedMetadataNormalizedSHA256] = sha
 	}
 	manifest.Tags = append(manifest.Tags, "normalized")
 }
