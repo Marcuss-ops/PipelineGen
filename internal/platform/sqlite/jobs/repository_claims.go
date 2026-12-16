@@ -63,8 +63,7 @@ func (r *SQLiteStore) ClaimNext(ctx context.Context, workerID string, leaseTTL t
 
 	// Find the best candidate (queued only — ClaimNext in the domain interface
 	// is the atomic claim + start, so we select from queued).
-	query := `SELECT ` + jobColumns + ` FROM jobs
-		WHERE status = 'QUEUED' AND (available_at IS NULL OR available_at <= ?) ` + claimOrderClause + ` LIMIT 1`
+	var query string
 	args := []any{availableAt}
 	if len(types) > 0 {
 		placeholders := make([]string, len(types))

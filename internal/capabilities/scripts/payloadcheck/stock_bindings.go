@@ -34,7 +34,7 @@ func stockBindingErrors(item *scriptpkg.GenerationItemV2, ref string) []string {
 			continue
 		}
 		segmentID := strings.TrimSpace(binding.SegmentID)
-		target := -1
+		var target int
 		switch {
 		case segmentID != "":
 			pos, declared := position[segmentID]

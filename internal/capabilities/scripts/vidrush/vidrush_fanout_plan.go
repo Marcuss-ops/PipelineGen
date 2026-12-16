@@ -268,16 +268,6 @@ func sceneScopedImageQueriesForTypes(segment scriptpkg.VidRushSegmentResult, ent
 	return plausibleSceneImageQueries(queries)
 }
 
-func hasLinkedMononymIdentity(segment scriptpkg.VidRushSegmentResult, name string) bool {
-	for surface, id := range segment.Insights.ImageEntityCanonicalIDs {
-		if normalizeEntityMatch(surface) == normalizeEntityMatch(name) &&
-			strings.HasPrefix(strings.ToLower(strings.TrimSpace(id)), "wd:") {
-			return true
-		}
-	}
-	return false
-}
-
 // vidRushForbiddenProviders lists provider values that MUST be rejected
 // regardless of provenance. This gate enforces the VidRush provider separation
 var vidRushForbiddenProviders = map[string]bool{

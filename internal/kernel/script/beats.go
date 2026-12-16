@@ -13,12 +13,6 @@ package script
 // (SEGMENT_TARGET_TOO_LARGE) and the default beat size.
 const DefaultBeatWords = 220
 
-// beatRemainderSlack is how far the FINAL beat may exceed maxWords. Splitting
-// 900 words into beats of exactly 220 would need five calls (180 words each);
-// accepting a last beat of up to 110% keeps the call count minimal — the model
-// cost driver — without asking the model for a materially bigger block.
-const beatRemainderSlack = 110
-
 // PlanBeats splits totalWords into consecutive beats of ~maxWords words.
 //
 //	PlanBeats(900, 220) -> [220, 220, 220, 240]

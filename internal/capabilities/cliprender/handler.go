@@ -121,14 +121,15 @@ func (h *Handler) WithStyleCatalog(catalog *StyleCatalog) *Handler {
 // into the typed request blocks. It runs BEFORE Normalize/Validate and before
 // any job is created, so an unknown style is a 400 and the persisted payload
 // always carries the fully-resolved, versioned configuration.
-func (h *Handler) applyStyle(req *RenderRequest) error {
-	if req == nil {
-		return fmt.Errorf("%w: request is nil", ErrInvalidRequest)
-	}
+func (h *Handler) applyStyle(req RenderRequest) (RenderRequest, error) {
 	if strings.TrimSpace(req.StyleID) != "" && h.styleCatalogErr != nil {
-		return fmt.Errorf("style catalog unavailable: %w", h.styleCatalogErr)
+		return req, fmt.Errorf("style catalog unavailable: %w", h.styleCatalogErr)
 	}
-	return ResolveRequestStyle(req, h.styleCatalog)
+	resolved, err := ResolveRequestStyle(&req, h.styleCatalog)
+	if err != nil {
+		return req, err
+	}
+	return *resolved, nil
 }
 
 // WithDestinationFolderResolverWired records whether the worker can create a
@@ -268,7 +269,8 @@ func (h *Handler) Render(c *gin.Context) {
 		})
 		return
 	}
-	if err := h.applyStyle(&req); err != nil {
+	resolved, err := h.applyStyle(req)
+	if err != nil {
 		c.JSON(http.StatusBadRequest, renderResponse{
 			Status:    StatusError,
 			Error:     err.Error(),
@@ -276,6 +278,7 @@ func (h *Handler) Render(c *gin.Context) {
 		})
 		return
 	}
+	req = resolved
 
 	req.Normalize()
 	if err := req.Validate(); err != nil {

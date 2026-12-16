@@ -77,12 +77,6 @@ func requiring(spec clipEffectSpec, fields ...string) clipEffectSpec {
 	return spec
 }
 
-// requiringAny pins parameter groups where one member is enough.
-func requiringAny(spec clipEffectSpec, groups ...[]string) clipEffectSpec {
-	spec.requiredAny = groups
-	return spec
-}
-
 // clipEffectSpecs is the closed catalog of supported effect types. Checks run
 // in declaration order, so the first violated bound produces the same error the
 // hand-written validator produced.

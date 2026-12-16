@@ -33,8 +33,14 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.26.11'
+          go-version: '1.26.12'
           cache: true
+
+      - name: Install ripgrep (cutover gate dependency)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ripgrep
+          command -v rg
 
       - name: Run `make verify-main` (fail-closed)
         # Mirror the local-mirror contract: the Makefile owns the graph
@@ -58,7 +64,7 @@ jobs:
     - name: Set up Go
       uses: actions/setup-go@v6
       with:
-        go-version: '1.26.11'
+        go-version: '1.26.12'
         cache: true
 
     - name: Set up Node
@@ -151,23 +157,23 @@ jobs:
     - name: Set up Go
       uses: actions/setup-go@v6
       with:
-        go-version: '1.26.11'
+        go-version: '1.26.12'
         cache: true
 
     - name: Verify Go toolchain contract
       run: make go-version-check
 
-    - name: Install golangci-lint
-      uses: golangci/golangci-lint-action@v9
-      with:
-        # v2.15.0 is the first release in this line that bundles
-        # honnef.co/go/tools v0.8.2; v2.13.2/v2.14.0 ship v0.8.1, where
-        # staticcheck's SA4023 analyzer panics (nil *ir.Function source) on
-        # package artifactsinfra. Bumping the analyzer bundle fixes the crash;
-        # suppressing SA4023 would have hidden the check instead.
-        version: v2.15.0
+    - name: Install golangci-lint (pinned v2.15.0)
+      # v2.15.0 is the first release in this line that bundles
+      # honnef.co/go/tools v0.8.2; v2.13.2/v2.14.0 ship v0.8.1, where
+      # staticcheck's SA4023 analyzer panics (nil *ir.Function source) on
+      # package artifactsinfra. Bumping the analyzer bundle fixes the crash;
+      # suppressing SA4023 would have hidden the check instead.
+      run: |
+        go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
+        echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
-    - name: Run golangci-lint
+    - name: Run golangci-lint analysis
       run: golangci-lint run --timeout=5m
 
   vuln:
@@ -182,7 +188,7 @@ jobs:
     - name: Set up Go
       uses: actions/setup-go@v6
       with:
-        go-version: '1.26.11'
+        go-version: '1.26.12'
         cache: true
 
     - name: Verify Go toolchain contract
@@ -278,7 +284,7 @@ jobs:
     - name: Set up Go
       uses: actions/setup-go@v6
       with:
-        go-version: '1.26.11'
+        go-version: '1.26.12'
         cache: true
 
     - name: Verify Go toolchain contract
@@ -323,7 +329,7 @@ jobs:
     - name: Set up Go
       uses: actions/setup-go@v6
       with:
-        go-version: '1.26.11'
+        go-version: '1.26.12'
         cache: true
 
     - name: Verify the shared contract

@@ -187,7 +187,7 @@ func cmdGC(args []string) int {
 			fmt.Fprintf(os.Stderr, "velox gc: cannot take the sweep lock: %v\n", lockErr)
 			return exitFailure
 		}
-		defer sweepLock.Close()
+		defer func() { _ = sweepLock.Close() }()
 	}
 	cutoff := time.Now().Add(-olderThan)
 	// A worker deletes its workspace when the run terminates, so a workspace

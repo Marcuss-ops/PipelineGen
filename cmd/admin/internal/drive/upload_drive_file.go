@@ -33,7 +33,7 @@ func identifyLocalFile(path string) (uploadIdentity, error) {
 	if err != nil {
 		return uploadIdentity{}, err
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	st, err := f.Stat()
 	if err != nil {
 		return uploadIdentity{}, err
@@ -184,7 +184,7 @@ func RunUploadDriveFile(args []string) error {
 			return fmt.Errorf("verify Drive MD5: %w", err)
 		}
 		if !strings.EqualFold(strings.TrimSpace(remote), identity.MD5) {
-			return fmt.Errorf("Drive MD5 %q does not match local %q", remote, identity.MD5)
+			return fmt.Errorf("drive MD5 %q does not match local %q", remote, identity.MD5)
 		}
 		verified = true
 	}

@@ -111,7 +111,6 @@ var (
 // keeps the original unexported names so no call site moved.
 var (
 	compileResolvedSceneTimeline                        = audio.CompileResolvedSceneTimeline
-	buildCanonicalTimelineAndPrimaryAssets              = audio.BuildCanonicalTimelineAndPrimaryAssets
 	buildCanonicalTimelineAndPrimaryAssetsWithMixPolicy = audio.BuildCanonicalTimelineAndPrimaryAssetsWithMixPolicy
 )
 
@@ -706,7 +705,6 @@ var (
 	recordRenderExpectations        = renderunits.RecordExpectations
 	renderSetSatisfiesExpectation   = renderunits.RenderSetSatisfiesExpectation
 	dedupeLocalizedRenders          = renderunits.DedupeLocalizedRenders
-	pruneCertifiedRenderFailures    = renderunits.PruneCertifiedRenderFailures
 	certifyLocalizedRenderSet       = renderunits.CertifyLocalizedRenderSet
 	renderFailureIDs                = renderunits.RenderFailureIDs
 	recomputeLocalizedRenderMetrics = renderunits.RecomputeLocalizedRenderMetrics

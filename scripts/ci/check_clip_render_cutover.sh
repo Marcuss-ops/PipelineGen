@@ -16,17 +16,45 @@ set -euo pipefail
 #   - Rust: cuda_native, scale_cuda, overlay_cuda, hwupload_cuda,
 #     render_backend, the removed GPU graph builders, and any reference to
 #     the chronon3d binary/engine (Rust must never invoke or embed Chronon)
-ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+#
+# Fail-closed contract: missing tools, missing paths and rg errors (exit > 1)
+# are failures, never "no match" PASS. rg exit 1 means no match only.
+ROOT="${CLIP_RENDER_CUTOVER_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
 cd "$ROOT"
+
+for tool in rg sed dirname; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "CLIP_RENDER_CUTOVER=FAIL: required tool '$tool' is not available" >&2
+    exit 2
+  fi
+done
 
 fail=0
 production_paths=(internal/app internal/capabilities internal/platform cmd)
 
+# run_rg <pattern> [rg args...]
+# stdout: matches (only for exit 0); return 0 = match, 1 = no match, 2 = error.
+run_rg() {
+  local pattern=$1
+  shift
+  local output status=0
+  output=$(rg -n "$pattern" "$@" 2>&1) || status=$?
+  if (( status == 0 )); then
+    printf '%s\n' "$output"
+    return 0
+  fi
+  if (( status == 1 )); then
+    return 1
+  fi
+  printf 'rg error (exit %d): %s\n' "$status" "$output" >&2
+  return 2
+}
+
 check_absent() {
   local pattern=$1
   local label=$2
-  local hits
-  hits=$(rg -n "$pattern" "${production_paths[@]}" \
+  local hits rc=0
+  hits=$(run_rg "$pattern" "${production_paths[@]}" \
     --glob '*.go' \
     --glob '!**/*_test.go' \
     --glob '!internal/platform/renderinggen/queue_client.go' \
@@ -36,11 +64,13 @@ check_absent() {
     --glob '!internal/capabilities/cliprender/backend.go' \
     --glob '!internal/capabilities/cliprender/worker_result.go' \
     --glob '!internal/capabilities/cliprender/worker.go' \
-    --glob '!internal/platform/media/rustexec/protocol.go' \
-    || true)
-  if [[ -n "$hits" ]]; then
+    --glob '!internal/platform/media/rustexec/protocol.go') || rc=$?
+  if (( rc == 2 )); then
+    echo "FAIL: $label (search error)"
+    fail=1
+  elif (( rc == 0 )); then
     echo "FAIL: $label"
-    echo "$hits" | sed 's/^/  /'
+    printf '%s\n' "$hits" | sed 's/^/  /'
     fail=1
   else
     echo "PASS: $label"
@@ -52,37 +82,26 @@ check_absent() {
 check_absent_strict() {
   local pattern=$1
   local label=$2
-  local hits
-  hits=$(rg -n "$pattern" "${production_paths[@]}" --glob '*.go' --glob '!**/*_test.go' || true)
-  if [[ -n "$hits" ]]; then
+  local hits rc=0
+  hits=$(run_rg "$pattern" "${production_paths[@]}" --glob '*.go' --glob '!**/*_test.go') || rc=$?
+  if (( rc == 2 )); then
+    echo "FAIL: $label (search error)"
+    fail=1
+  elif (( rc == 0 )); then
     echo "FAIL: $label"
-    echo "$hits" | sed 's/^/  /'
+    printf '%s\n' "$hits" | sed 's/^/  /'
     fail=1
   else
     echo "PASS: $label"
   fi
 }
 
-# check_absent_rust enforces the boundary inside the Rust muscles: the GPU
-# compositing symbols must never reappear and the Rust code must never
-# reference the chronon3d binary/engine (Rust executes the software baseline;
-# Chronon is reached only through the RenderingGen queue from Go).
-check_absent_rust() {
-  local pattern=$1
-  local label=$2
-  local hits
-  hits=$(rg -n -i "$pattern" rust \
-    --glob '!target/**' \
-    --glob '!**/Cargo.lock' \
-    || true)
-  if [[ -n "$hits" ]]; then
-    echo "FAIL: $label"
-    echo "$hits" | sed 's/^/  /'
-    fail=1
-  else
-    echo "PASS: $label"
-  fi
-}
+# The PipelineGen Rust workspace was removed in 4efe1b68f (Rust muscles are
+# owned and certified in the BrainRust repository; PipelineGen consumes the
+# published release through mediaexec.v2). There is no rust/ tree to scan here;
+# the previous unconditional scan silently passed when rg was missing and
+# failed with a search error when rg was present. The BrainRust boundary stays
+# enforced by its own CI and the PipelineGen consumer contract gate.
 
 legacy_local_files=(
   internal/app/wiring/chronon_clip_renderer.go
@@ -103,10 +122,14 @@ done
 # reference to an FFmpeg overlay compositor in production is a regression that
 # would reintroduce a second full transcode — rejected outright.
 check_ffmpeg_overlay_compositor_callers() {
-  if rg -q 'NewFFmpegOverlayCompositor|FFmpegOverlayCompositor|OverlayCompositor' \
-    "${production_paths[@]}" --glob '*.go' --glob '!**/*_test.go'; then
-    rg -n 'NewFFmpegOverlayCompositor|FFmpegOverlayCompositor|OverlayCompositor' \
-      "${production_paths[@]}" --glob '*.go' --glob '!**/*_test.go' | sed 's/^/  /'
+  local hits rc=0
+  hits=$(run_rg 'NewFFmpegOverlayCompositor|FFmpegOverlayCompositor|OverlayCompositor' \
+    "${production_paths[@]}" --glob '*.go' --glob '!**/*_test.go') || rc=$?
+  if (( rc == 2 )); then
+    echo 'FAIL: FFmpeg overlay compositor search error'
+    fail=1
+  elif (( rc == 0 )); then
+    printf '%s\n' "$hits" | sed 's/^/  /'
     echo 'FAIL: FFmpeg overlay compositor reference (a second transcode path) was reintroduced'
     fail=1
   else
@@ -120,15 +143,24 @@ check_absent 'NewClipRendererWithExecutor|\.RenderClip\(' 'direct Rust RenderCli
 check_absent 'BackendFFmpegFallback|ffmpeg_fallback' 'production FFmpeg clip fallback selector'
 check_absent_strict 'BackendCudaNative|cuda_native' 'PATH B CUDA hybrid backend (demolished — must not exist anywhere)'
 check_ffmpeg_overlay_compositor_callers
-check_absent_rust 'chronon3d|CHRONON_' 'Rust must never reference the Chronon engine/binary'
-check_absent_rust 'cuda_native|scale_cuda|overlay_cuda|hwupload_cuda|render_backend|append_video_args_cuda|build_gpu_filter_graph|gpu_native_eligible|has_alpha_pixel_format' 'Rust GPU compositing machinery (demolished with PATH B)'
 
-if [[ ! -f internal/app/modules/clips/runtime.go ]] || \
-   ! rg -q 'RenderingGenExecutor' internal/app/modules/clips/runtime.go; then
-  echo 'FAIL: shared RenderingGen clip runtime is missing'
+runtime_file=internal/app/modules/clips/runtime.go
+if [[ ! -f "$runtime_file" ]]; then
+  echo "FAIL: shared RenderingGen clip runtime is missing ($runtime_file)"
   fail=1
 else
-  echo 'PASS: shared RenderingGen clip runtime is present'
+  hits=''
+  rc=0
+  hits=$(run_rg 'RenderingGenExecutor' "$runtime_file") || rc=$?
+  if (( rc == 2 )); then
+    echo 'FAIL: shared RenderingGen clip runtime search error'
+    fail=1
+  elif (( rc != 0 )) || [[ -z "$hits" ]]; then
+    echo 'FAIL: shared RenderingGen clip runtime is missing'
+    fail=1
+  else
+    echo 'PASS: shared RenderingGen clip runtime is present'
+  fi
 fi
 
 if (( fail )); then

@@ -509,7 +509,7 @@ func probeLocalLocation(details *asset.Details) error {
 	if err != nil {
 		return fmt.Errorf("creator-local source %q not readable by the Producer service: %w", path, err)
 	}
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 	info, err = file.Stat()
 	if err != nil {
 		return fmt.Errorf("creator-local source %q cannot be inspected after open: %w", path, err)

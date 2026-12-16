@@ -261,6 +261,16 @@ func (m *RenderMetricsV2) SetEngineRenderFPS(fps float64) {
 	m.renderFPSMeasured = true
 }
 
+// SetSpeedFactor records the compatibility speed pair. SpeedFactor is the
+// canonical field; RealtimeFactor stays its identical alias for wire readers.
+func (m *RenderMetricsV2) SetSpeedFactor(v float64) {
+	if m == nil {
+		return
+	}
+	m.SpeedFactor = v
+	m.RealtimeFactor = v
+}
+
 // EngineMeasuredRenderFPS reports whether RenderFPS was recorded as an
 // engine measurement (SetEngineRenderFPS) rather than derived by Compute.
 func (m *RenderMetricsV2) EngineMeasuredRenderFPS() bool {

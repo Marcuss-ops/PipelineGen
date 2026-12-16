@@ -333,7 +333,6 @@ func lintTimeline(items []capmodel.OverlayItem, policy LintPolicy) []LintIssue {
 		end      int64
 		hasMedia bool
 		startUS  bool
-		endUS    bool
 	}
 	windows := make([]window, 0, len(items))
 	for _, item := range items {

@@ -312,7 +312,8 @@ func (h *Handler) decodeBatchRenderRequest(c *gin.Context) (*BatchRenderRequest,
 func (h *Handler) normalizeBatchItems(c *gin.Context, items []RenderRequest) ([]string, bool) {
 	perItemFP := make([]string, len(items))
 	for i := range items {
-		if err := h.applyStyle(&items[i]); err != nil {
+		resolved, err := h.applyStyle(items[i])
+		if err != nil {
 			c.JSON(http.StatusBadRequest, renderResponse{
 				Status:    StatusError,
 				Error:     fmt.Sprintf("item %d: %v", i, err),
@@ -320,6 +321,7 @@ func (h *Handler) normalizeBatchItems(c *gin.Context, items []RenderRequest) ([]
 			})
 			return nil, false
 		}
+		items[i] = resolved
 		items[i].Normalize()
 		if err := items[i].Validate(); err != nil {
 			c.JSON(http.StatusBadRequest, renderResponse{

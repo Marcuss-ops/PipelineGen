@@ -489,39 +489,41 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 		},
 		ClipsSearcher: clipsSearcher,
 		Preflight: scriptapi.PreflightDeps{
-			Assets:    preflightAssets,
-			Subtitles: preflightSubtitles,
-			Stock:     preflightStock,
-			Folders:   preflightStockFolders,
+			Assets:  preflightAssets,
+			Stock:   preflightStock,
+			Folders: preflightStockFolders,
 			Delivery: scriptapi.DeliveryPreflightPorts{
 				Publishing:   preflightPublishing,
 				DriveFolders: preflightDriveFolders,
 			},
-			ClipSemantic: preflightClipSemantic,
-			Semantic: scriptpreflight.NewSemanticProbe(
-				cfg.External.RustSemanticEnginePath,
-				cfg.External.FfmpegPath,
-				log,
-			),
-			RecentScripts: func() scriptports.RecentNarrativeReader {
-				if root.Repos == nil || root.Repos.ScriptsRepo == nil {
-					return nil
-				}
-				return root.Repos.ScriptsRepo
-			}(),
 			Background: scriptpreflight.NewBackgroundAvailabilityGate(
 				root.Drive.Reader,
 				cfg.Storage.FullPath("cas/sha256"),
 				cfg.Storage.BackgroundsPaths()...,
 			),
-			VoiceForLanguage: func(language string) string {
-				base := voicelanguage.Base(language)
-				for _, spec := range cfg.Media.Multilingual.Languages {
-					if voicelanguage.Base(spec.Code) == base {
-						return spec.EdgeTTSVoice
+			Script: scriptapi.ScriptPreflightPorts{
+				Subtitles:    preflightSubtitles,
+				ClipSemantic: preflightClipSemantic,
+				Semantic: scriptpreflight.NewSemanticProbe(
+					cfg.External.RustSemanticEnginePath,
+					cfg.External.FfmpegPath,
+					log,
+				),
+				RecentScripts: func() scriptports.RecentNarrativeReader {
+					if root.Repos == nil || root.Repos.ScriptsRepo == nil {
+						return nil
 					}
-				}
-				return ""
+					return root.Repos.ScriptsRepo
+				}(),
+				VoiceForLanguage: func(language string) string {
+					base := voicelanguage.Base(language)
+					for _, spec := range cfg.Media.Multilingual.Languages {
+						if voicelanguage.Base(spec.Code) == base {
+							return spec.EdgeTTSVoice
+						}
+					}
+					return ""
+				},
 			},
 		},
 		AdminToken:  adminToken,

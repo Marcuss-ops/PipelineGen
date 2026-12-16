@@ -113,7 +113,7 @@ func (r *folderOnboardReport) write(path string) error {
 		return fmt.Errorf("create report temp: %w", err)
 	}
 	name := tmp.Name()
-	defer os.Remove(name)
+	defer func() { _ = os.Remove(name) }()
 	enc := json.NewEncoder(tmp)
 	enc.SetIndent("", "  ")
 	if err := enc.Encode(r); err != nil {

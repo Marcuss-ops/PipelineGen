@@ -57,7 +57,7 @@ func cmdDiagnoseAsset(args []string) int {
 		fmt.Fprintf(os.Stderr, "velox diagnose-asset: encode report: %v\n", err)
 		return exitFailure
 	}
-	fmt.Fprintln(os.Stdout, string(encoded))
+	_, _ = fmt.Fprintln(os.Stdout, string(encoded))
 	if report.ResponsibleComponent != "" {
 		return exitFailure
 	}

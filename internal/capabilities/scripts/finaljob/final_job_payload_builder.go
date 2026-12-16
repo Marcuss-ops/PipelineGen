@@ -12,7 +12,6 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
-	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 )
 
 // finalJobSceneBuilder owns one pass over the canonical timeline. It keeps the
@@ -420,7 +419,7 @@ func (b *finalJobSceneBuilder) appendExpandedStockPoolScene(segment capabilityau
 	missesSincePlacement := 0
 	var lastErr error
 	delivery := finalJobPlanDelivery()
-	minFrameUS := kerneljob.FrameDurationUSAtFPS(1, int64(delivery.FPS.Num), int64(delivery.FPS.Den))
+	minFrameUS := finaljob.FrameDurationUSAtFPS(1, int64(delivery.FPS.Num), int64(delivery.FPS.Den))
 	minFrameMS := (minFrameUS + 999) / 1000
 	for remaining > 0 {
 		if placed > 0 && remaining < minFrameMS {
@@ -430,7 +429,6 @@ func (b *finalJobSceneBuilder) appendExpandedStockPoolScene(segment capabilityau
 			last := &b.remoteScenes[len(b.remoteScenes)-1]
 			last.DurationSeconds += float64(remaining) / 1000
 			b.plannedDurationMS += remaining
-			remaining = 0
 			break
 		}
 		if missesSincePlacement >= len(files) {
@@ -545,7 +543,7 @@ func (b *finalJobSceneBuilder) stockPoolAsset(id string) (map[string]any, int64,
 	// entry before plan compilation; the caller will try the next certified
 	// file instead of handing the Master a source window it cannot packet-copy.
 	delivery := finalJobPlanDelivery()
-	minFrameUS := kerneljob.FrameDurationUSAtFPS(1, int64(delivery.FPS.Num), int64(delivery.FPS.Den))
+	minFrameUS := finaljob.FrameDurationUSAtFPS(1, int64(delivery.FPS.Num), int64(delivery.FPS.Den))
 	if visibleMS*1000 < minFrameUS {
 		err = fmt.Errorf("final_job stock pool file %q has no complete output frame after the safety margin (visible %dms)", id, visibleMS)
 		b.rememberInvalidStockPoolAsset(id, err)

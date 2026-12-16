@@ -38,7 +38,7 @@ func ensureMediaClipFoldersSchema(ctx context.Context, db *sql.DB, ddl string) e
 	if err != nil {
 		return fmt.Errorf("acquire bootstrap connection: %w", err)
 	}
-	defer conn.Close()
+	defer func() { _ = conn.Close() }()
 
 	if _, err := conn.ExecContext(ctx, `SELECT pg_advisory_lock(hashtext($1))`, mediaBootstrapLockKey); err != nil {
 		return fmt.Errorf("take bootstrap advisory lock: %w", err)

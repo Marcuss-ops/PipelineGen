@@ -46,7 +46,7 @@ func Load(path string) (bool, error) {
 		}
 		return false, fmt.Errorf("read env file %s: %w", path, err)
 	}
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 
 	var problems []string
 	scanner := bufio.NewScanner(file)

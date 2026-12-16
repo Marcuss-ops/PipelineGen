@@ -2,7 +2,6 @@ package cliprender
 
 // style_resolver.go expands a catalog style and the named subtitle preset into
 // the typed request blocks, with an explicit precedence:
-//
 //  1. contract defaults (applied later by Normalize)
 //  2. versioned catalog preset
 //  3. caller's EXPLICIT fields (presence-aware: false/0/[]/null are values)
@@ -11,9 +10,7 @@ package cliprender
 // Presence matters: `"grid": null`, `"enabled": false` and
 // `"foreground_scale_percent": 0` must override the preset, while an absent key
 // must inherit it. Each spec records its decoded keys for exactly that reason.
-//
-// Arrays are REPLACED wholesale, never appended: a style that declares two
-// effects and a caller that declares one must end with one, not three.
+// Arrays are REPLACED wholesale, never appended.
 
 import (
 	"fmt"
@@ -23,48 +20,63 @@ import (
 )
 
 // ResolveRequestStyle expands req's style_id/style_version (if any) and its
-// subtitle style_id into the request's typed blocks. It mutates req, sets
-// req.Style provenance, and never validates: callers run Validate afterwards
+// subtitle style_id into the typed blocks of a resolved clone, leaving the
+// caller's request untouched. It never validates: callers run Validate after it
 // so the expanded document passes the same gate as a hand-written one.
 //
 // A request that already carries Style came from a previous resolution (a job
 // payload); re-applying it would let a catalog edit change an in-flight job.
 // The HTTP boundary rejects a caller-supplied style block before calling this;
 // worker replays simply never call it.
-func ResolveRequestStyle(req *RenderRequest, catalog *StyleCatalog) error {
+func ResolveRequestStyle(req *RenderRequest, catalog *StyleCatalog) (*RenderRequest, error) {
 	if req == nil {
-		return fmt.Errorf("%w: request is nil", ErrInvalidRequest)
+		return nil, fmt.Errorf("%w: request is nil", ErrInvalidRequest)
 	}
-	styleID := strings.ToLower(strings.TrimSpace(req.StyleID))
+	resolved := cloneRenderRequest(req)
+	styleID := strings.ToLower(strings.TrimSpace(resolved.StyleID))
 	var style ClipStyle
 	if styleID == "" {
-		if req.StyleVersion != 0 {
-			return fmt.Errorf("%w: style_version requires style_id", ErrInvalidRequest)
+		if resolved.StyleVersion != 0 {
+			return nil, fmt.Errorf("%w: style_version requires style_id", ErrInvalidRequest)
 		}
-		if req.Style != nil {
-			return fmt.Errorf("%w: style is server-populated; use style_id/style_version", ErrInvalidRequest)
+		if resolved.Style != nil {
+			return nil, fmt.Errorf("%w: style is server-populated; use style_id/style_version", ErrInvalidRequest)
 		}
 	} else {
-		resolved, err := catalog.Resolve(styleID, req.StyleVersion)
+		resolvedStyle, err := catalog.Resolve(styleID, resolved.StyleVersion)
 		if err != nil {
-			return err
+			return nil, err
 		}
-		style = resolved
-		applyClipStyle(req, style)
-		req.Style = &StyleRef{ID: style.ID, Version: style.Version, Digest: style.Digest}
+		style = resolvedStyle
+		applyClipStyle(resolved, style)
+		resolved.Style = &StyleRef{ID: style.ID, Version: style.Version, Digest: style.Digest}
 	}
 
-	resolveSubtitleTypography(req, style)
-	return nil
+	resolveSubtitleTypography(resolved, style)
+	return resolved, nil
+}
+
+func cloneRenderRequest(req *RenderRequest) *RenderRequest {
+	out := *req
+	out.Background, out.Output, out.Subtitles = cloneRequestBlock(req.Background), cloneRequestBlock(req.Output), cloneRequestBlock(req.Subtitles)
+	return &out
+}
+
+func cloneRequestBlock[T any](in *T) *T {
+	if in == nil {
+		return nil
+	}
+	value := *in
+	return &value
 }
 
 // applyClipStyle overlays one catalog preset UNDER the caller's explicit keys.
-func applyClipStyle(req *RenderRequest, style ClipStyle) {
+func applyClipStyle(draft *RenderRequest, style ClipStyle) {
 	if style.Background != nil {
-		if req.Background == nil {
-			req.Background = &BackgroundSpec{}
+		if draft.Background == nil {
+			draft.Background = &BackgroundSpec{}
 		}
-		background := req.Background
+		background := draft.Background
 		if !blockKeyPresent(background.present, "mode", background.Mode != "") {
 			background.Mode = style.Background.Mode
 		}
@@ -89,10 +101,10 @@ func applyClipStyle(req *RenderRequest, style ClipStyle) {
 	}
 
 	if style.Output != nil {
-		if req.Output == nil {
-			req.Output = &OutputSpec{}
+		if draft.Output == nil {
+			draft.Output = &OutputSpec{}
 		}
-		output := req.Output
+		output := draft.Output
 		if !blockKeyPresent(output.present, "foreground_scale_percent", output.ForegroundScalePercent != 0) && style.Output.ForegroundScalePercent != nil {
 			output.ForegroundScalePercent = *style.Output.ForegroundScalePercent
 		}
@@ -110,17 +122,17 @@ func applyClipStyle(req *RenderRequest, style ClipStyle) {
 		// The request-level light_leak has no presence map, so nil means
 		// "the caller did not select one" and the preset fills it. A caller
 		// that declared a motion always wins over the catalog.
-		if req.LightLeak == nil && style.Output.LightLeak != nil {
+		if draft.LightLeak == nil && style.Output.LightLeak != nil {
 			leak := *style.Output.LightLeak
-			req.LightLeak = &leak
+			draft.LightLeak = &leak
 		}
 	}
 
 	if style.Subtitles != nil {
-		if req.Subtitles == nil {
-			req.Subtitles = &SubtitlesSpec{}
+		if draft.Subtitles == nil {
+			draft.Subtitles = &SubtitlesSpec{}
 		}
-		subtitles := req.Subtitles
+		subtitles := draft.Subtitles
 		if !blockKeyPresent(subtitles.present, "enabled", subtitles.Enabled) {
 			// A declared subtitle block means "subtitles are part of this
 			// style"; the caller can still say false explicitly.
@@ -140,8 +152,8 @@ func applyClipStyle(req *RenderRequest, style ClipStyle) {
 // resolveSubtitleTypography makes the burned ASS and the plan's text layer use
 // the same font/size/weight/color. Before this step, style_id only influenced
 // the sidecar while the burn used hard-coded defaults.
-func resolveSubtitleTypography(req *RenderRequest, style ClipStyle) {
-	subtitles := req.Subtitles
+func resolveSubtitleTypography(draft *RenderRequest, style ClipStyle) {
+	subtitles := draft.Subtitles
 	if subtitles == nil || !subtitles.Enabled {
 		return
 	}

@@ -17,7 +17,16 @@ import (
 func init() {
 	// Unit tests exercise retry logic without real backoff sleeps.
 	transcriptRetryBackoff = []time.Duration{0, 0}
-	transcriptRetrySleep = func(_ time.Duration) {}
+	transcriptRetrySleep = func(context.Context, time.Duration) error { return nil }
+}
+
+func withRetryTiming(t *testing.T, backoff []time.Duration, sleep func(context.Context, time.Duration) error) {
+	t.Helper()
+	oldBackoff, oldSleep := transcriptRetryBackoff, transcriptRetrySleep
+	transcriptRetryBackoff, transcriptRetrySleep = backoff, sleep
+	t.Cleanup(func() {
+		transcriptRetryBackoff, transcriptRetrySleep = oldBackoff, oldSleep
+	})
 }
 
 type flakySubtitleFetcher struct {
@@ -115,6 +124,99 @@ func TestTranscript404StructuredError(t *testing.T) {
 	require.Equal(t, float64(404), body["http_status"])
 	require.Equal(t, float64(1), body["attempts"])
 	require.Equal(t, false, body["retryable"])
+}
+
+func TestTranscriptRetryBackoffScheduleAndAttemptLimit(t *testing.T) {
+	var delays []time.Duration
+	withRetryTiming(t, []time.Duration{time.Second, 3 * time.Second}, func(_ context.Context, delay time.Duration) error {
+		delays = append(delays, delay)
+		return nil
+	})
+	fetcher := &flakySubtitleFetcher{
+		failures: 10,
+		err:      errors.New("subtitles: yt-dlp failed: timeout"),
+	}
+	h := NewYouTubeClipHandler(&recordingYouTubeClipService{}, zap.NewNop(), nil, nil, nil, nil, nil, nil)
+	h.transcript = fetcher
+
+	_, attempts, err := h.fetchTranscriptWithRetry(context.Background(), "vid", "", 0, 0)
+	require.Error(t, err)
+	require.Equal(t, 3, attempts)
+	require.Equal(t, 3, fetcher.calls)
+	require.Equal(t, []time.Duration{time.Second, 3 * time.Second}, delays)
+}
+
+func TestTranscriptRetryPermanentErrorIsNotRetried(t *testing.T) {
+	withRetryTiming(t, []time.Duration{time.Second}, func(context.Context, time.Duration) error {
+		t.Fatal("permanent error must not enter backoff")
+		return nil
+	})
+	fetcher := &flakySubtitleFetcher{
+		failures: 10,
+		err:      errors.New("subtitles: yt-dlp failed: sign in to confirm you are not a bot"),
+	}
+	h := NewYouTubeClipHandler(&recordingYouTubeClipService{}, zap.NewNop(), nil, nil, nil, nil, nil, nil)
+	h.transcript = fetcher
+
+	_, attempts, err := h.fetchTranscriptWithRetry(context.Background(), "vid", "", 0, 0)
+	require.Error(t, err)
+	require.Equal(t, 1, attempts)
+	require.Equal(t, 1, fetcher.calls)
+	_, _, retryable := classifyTranscriptError(err)
+	require.False(t, retryable)
+}
+
+func TestTranscriptRetryStopsOnContextCancellationDuringBackoff(t *testing.T) {
+	fetcher := &flakySubtitleFetcher{
+		failures: 10,
+		err:      errors.New("subtitles: yt-dlp failed: timeout"),
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	sleeps := 0
+	withRetryTiming(t, []time.Duration{time.Hour}, func(ctx context.Context, _ time.Duration) error {
+		sleeps++
+		cancel()
+		return ctx.Err()
+	})
+	h := NewYouTubeClipHandler(&recordingYouTubeClipService{}, zap.NewNop(), nil, nil, nil, nil, nil, nil)
+	h.transcript = fetcher
+
+	_, attempts, err := h.fetchTranscriptWithRetry(ctx, "vid", "", 0, 0)
+	require.Error(t, err)
+	require.Equal(t, 1, attempts)
+	require.Equal(t, 1, fetcher.calls)
+	require.Equal(t, 1, sleeps)
+	require.ErrorIs(t, ctx.Err(), context.Canceled)
+}
+
+func TestTranscriptRetryDoesNotFetchWhenContextAlreadyCanceled(t *testing.T) {
+	fetcher := &flakySubtitleFetcher{
+		failures: 10,
+		err:      errors.New("subtitles: yt-dlp failed: timeout"),
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	withRetryTiming(t, []time.Duration{time.Second}, func(context.Context, time.Duration) error {
+		t.Fatal("a canceled request must not back off")
+		return nil
+	})
+	h := NewYouTubeClipHandler(&recordingYouTubeClipService{}, zap.NewNop(), nil, nil, nil, nil, nil, nil)
+	h.transcript = fetcher
+
+	_, attempts, err := h.fetchTranscriptWithRetry(ctx, "vid", "", 0, 0)
+	require.ErrorIs(t, err, context.Canceled)
+	require.Equal(t, 0, attempts)
+	require.Equal(t, 0, fetcher.calls)
+}
+
+func TestTranscriptRetrySleepHonorsContextCancellation(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	started := time.Now()
+	err := sleepForTranscriptRetry(ctx, time.Hour)
+	require.ErrorIs(t, err, context.Canceled)
+	require.Less(t, time.Since(started), time.Second)
 }
 
 type translationAwareFetcher struct {

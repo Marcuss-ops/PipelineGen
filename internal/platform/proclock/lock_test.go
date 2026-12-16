@@ -29,8 +29,8 @@ func TestAcquireIsExclusive(t *testing.T) {
 
 	second, err := Acquire(path)
 	if err == nil {
-		second.Close()
-		first.Close()
+		_ = second.Close()
+		_ = first.Close()
 		t.Fatal("second Acquire succeeded while the first lock was held")
 	}
 	if !errors.Is(err, ErrAlreadyRunning) {

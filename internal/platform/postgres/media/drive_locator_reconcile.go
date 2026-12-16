@@ -99,7 +99,7 @@ func loadDriveIdentitySHAsForUpdate(ctx context.Context, tx *sql.Tx, locator str
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	var out []driveIdentitySHA
 	for rows.Next() {
 		var row driveIdentitySHA

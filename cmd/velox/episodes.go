@@ -58,7 +58,7 @@ func cmdEpisodes(args []string) int {
 			return exitFailure
 		}
 		encoded, _ := json.MarshalIndent(report, "", "  ")
-		fmt.Fprintln(os.Stdout, string(encoded))
+		_, _ = fmt.Fprintln(os.Stdout, string(encoded))
 		return exitOK
 	case "assign":
 		scriptID, err := strconv.ParseInt(strings.TrimSpace(fs.get("script", "")), 10, 64)
@@ -81,7 +81,7 @@ func cmdEpisodes(args []string) int {
 		payload, _ := json.MarshalIndent(map[string]any{
 			"script_id": scriptID, "episode_id": episodeID, "job_id": jobID, "operator": operator, "proof": proof,
 		}, "", "  ")
-		fmt.Fprintln(os.Stdout, string(payload))
+		_, _ = fmt.Fprintln(os.Stdout, string(payload))
 		return exitOK
 	default:
 		fmt.Fprintf(os.Stderr, "velox episodes: unknown subcommand %q\n", sub)

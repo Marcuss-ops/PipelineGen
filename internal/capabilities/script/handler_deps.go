@@ -94,15 +94,15 @@ func NewScriptFlowHandler(deps ScriptFlowDeps) *ScriptFlowHandler {
 		deps.Generate.ResearchPreflight,
 	)
 	gen.SetAssetPreflight(deps.Preflight.Assets)
-	gen.SetSubtitlePreflight(deps.Preflight.Subtitles)
+	gen.SetSubtitlePreflight(deps.Preflight.Script.Subtitles)
 	gen.SetStockPreflight(deps.Preflight.Stock, deps.Preflight.Folders)
 	gen.SetPublishingPreflight(deps.Preflight.Delivery.Publishing)
 	gen.SetDriveSubfolderPreflight(deps.Preflight.Delivery.DriveFolders)
 	gen.SetBackgroundPreflight(deps.Preflight.Background)
-	gen.SetSemanticProbe(deps.Preflight.Semantic)
-	gen.SetRecentScriptsPreflight(deps.Preflight.RecentScripts)
-	gen.SetVoiceLanguagePreflight(deps.Preflight.VoiceForLanguage)
-	gen.SetClipSemanticPreflight(deps.Preflight.ClipSemantic)
+	gen.SetSemanticProbe(deps.Preflight.Script.Semantic)
+	gen.SetRecentScriptsPreflight(deps.Preflight.Script.RecentScripts)
+	gen.SetVoiceLanguagePreflight(deps.Preflight.Script.VoiceForLanguage)
+	gen.SetClipSemanticPreflight(deps.Preflight.Script.ClipSemantic)
 
 	return &ScriptFlowHandler{
 		log:           log,

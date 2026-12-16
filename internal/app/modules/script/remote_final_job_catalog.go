@@ -35,7 +35,7 @@ func (a *RemoteFinalJobAdapter) PublishingCatalog(log *zap.Logger) (PublishingCa
 	switch mode := finalJobSocialCatalogSource(); mode {
 	case "", "master":
 		if a == nil || a.client == nil || strings.TrimSpace(a.client.BaseURL) == "" || strings.TrimSpace(a.client.Token) == "" {
-			return nil, fmt.Errorf("Master social catalog requires the configured final-job handoff client")
+			return nil, fmt.Errorf("master social catalog requires the configured final-job handoff client")
 		}
 		return newMasterSocialCatalog(a.client.BaseURL, a.client.Token, log)
 	case "instaedit":

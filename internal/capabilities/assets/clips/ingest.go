@@ -79,14 +79,15 @@ type IngestDeps struct {
 // 6 fields removed July 2026 (dead code — UploadVideoClip was migrated
 // to uploadUC.Execute).
 type IngestHandler struct {
-	dispatcher   appclips.ClipIndexDispatcherPort
-	assetTreeSvc *assettree.Service
-	jobsSvc      jobs.Service
-	clipsRepo    appclips.ClipRepositoryPort
-	enrichUC     *appclips.EnrichUseCase
-	uploadUC     *appupload.UseCase
-	aiStockUC    *aistock.UseCase
-	log          *zap.Logger
+	dispatcher     appclips.ClipIndexDispatcherPort
+	assetTreeSvc   *assettree.Service
+	jobsSvc        jobs.Service
+	clipsRepo      appclips.ClipRepositoryPort
+	enrichUC       *appclips.EnrichUseCase
+	uploadUC       *appupload.UseCase
+	aiStockUC      *aistock.UseCase
+	log            *zap.Logger
+	maxUploadBytes int64
 }
 
 // NewIngestHandler constructs an IngestHandler with the supplied
@@ -95,14 +96,15 @@ type IngestHandler struct {
 // orchestrator Deps shape.
 func NewIngestHandler(d IngestDeps) *IngestHandler {
 	return &IngestHandler{
-		dispatcher:   d.Dispatcher,
-		assetTreeSvc: d.AssetTreeSvc,
-		jobsSvc:      d.JobsSvc,
-		clipsRepo:    d.ClipsRepo,
-		enrichUC:     d.EnrichUC,
-		uploadUC:     d.UploadUC,
-		aiStockUC:    d.AIStockUC,
-		log:          d.Log,
+		dispatcher:     d.Dispatcher,
+		assetTreeSvc:   d.AssetTreeSvc,
+		jobsSvc:        d.JobsSvc,
+		clipsRepo:      d.ClipsRepo,
+		enrichUC:       d.EnrichUC,
+		uploadUC:       d.UploadUC,
+		aiStockUC:      d.AIStockUC,
+		log:            d.Log,
+		maxUploadBytes: defaultMaxUploadRequestBytes,
 	}
 }
 

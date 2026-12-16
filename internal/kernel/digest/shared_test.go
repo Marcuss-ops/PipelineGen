@@ -12,7 +12,8 @@ import (
 // four construction sites each called NewVerifier and could hash one 20 MB
 // source once per layer.
 func TestSharedIsOneInstance(t *testing.T) {
-	if Shared() == nil || Shared() != Shared() {
+	shared := Shared()
+	if shared == nil || shared != Shared() {
 		t.Fatal("Shared() must return one stable, non-nil verifier")
 	}
 	if fresh := NewVerifier(nil); fresh == Shared() {

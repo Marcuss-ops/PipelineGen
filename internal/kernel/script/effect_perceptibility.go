@@ -58,7 +58,6 @@ func radius(e VideoClipEffectSpec) float64       { return e.Radius }
 func intensity(e VideoClipEffectSpec) float64    { return e.Intensity }
 func size(e VideoClipEffectSpec) float64         { return float64(e.Size) }
 func blockSize(e VideoClipEffectSpec) float64    { return float64(e.BlockSize) }
-func angle(e VideoClipEffectSpec) float64        { return e.Angle }
 func absAngle(e VideoClipEffectSpec) float64     { return math.Abs(e.Angle) }
 func absCurvature(e VideoClipEffectSpec) float64 { return math.Abs(e.Curvature) }
 func scaleDelta(e VideoClipEffectSpec) float64   { return math.Abs(e.Scale - 1) }

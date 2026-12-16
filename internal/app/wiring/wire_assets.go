@@ -317,7 +317,22 @@ func buildRegisterBundle(
 	// media SSOT handle; nil (media PostgreSQL disabled) leaves the legacy split
 	// path in place, which the register service already treats as its fallback.
 	registerAtomicWriter := assetswiring.CanonicalRegisterAtomicWriter(deps.MediaPostgres, log)
-	registerSvc := assetswiring.NewAssetRegisterService(cfg, log, sourcingClipStore, textTrackRepo, driveUploader, lifecycle, deps.Core.Services.AssetTreeService, providerRegistry, clipEnricher, dispatcher, deps.Delivery.Publisher, jobs.Service, registerAtomicWriter, materializeFanOut)
+	registerSvc := assetswiring.NewAssetRegisterService(assetswiring.AssetRegisterParams{
+		Config:            cfg,
+		Log:               log,
+		SourcingClips:     sourcingClipStore,
+		TextTrackRepo:     textTrackRepo,
+		DriveUploader:     driveUploader,
+		FileLifecycle:     lifecycle,
+		AssetTreeService:  deps.Core.Services.AssetTreeService,
+		ProviderRegistry:  providerRegistry,
+		ClipEnricher:      clipEnricher,
+		Dispatcher:        dispatcher,
+		Publisher:         deps.Delivery.Publisher,
+		Jobs:              jobs.Service,
+		AtomicWriter:      registerAtomicWriter,
+		MaterializeFanOut: materializeFanOut,
+	})
 
 	driveChecker := func() error {
 		if driveUploader == nil {

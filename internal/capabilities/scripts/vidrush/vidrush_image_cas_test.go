@@ -57,7 +57,7 @@ func TestVerifyVidRushImageFileDoesNotMutateCAS(t *testing.T) {
 	}
 	if verified.LocalPath != path {
 		verifiedPath := verified.LocalPath
-		defer os.Remove(verifiedPath)
+		defer func() { _ = os.Remove(verifiedPath) }()
 	}
 	afterSHA, afterSize, err := digest.SHA256File(path)
 	if err != nil {

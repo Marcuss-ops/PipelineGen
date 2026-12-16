@@ -181,11 +181,7 @@ func publishPipeline(ctx context.Context, runner core.StepRunner, events <-chan 
 		return nil
 	}
 
-	for {
-		if streamClosed && nextCommit == totalProcessed {
-			break
-		}
-
+	for !streamClosed || nextCommit != totalProcessed {
 		select {
 		case event, ok := <-events:
 			if !ok {

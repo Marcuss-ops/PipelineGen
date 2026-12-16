@@ -3,7 +3,7 @@
 # PipelineGen multi-target Dockerfile.
 #
 # Multi-stage build with three runtime targets:
-#   1) builder         — shared Go compiler (golang:1.26-bookworm, CGO enabled).
+#   1) builder         — shared Go compiler (golang:1.26.12-bookworm, CGO enabled).
 #   2) server-runtime  — HTTP server only (ca-certificates + curl).
 #   3) worker-runtime  — background job executor (ffmpeg + yt-dlp + Python/Whisper).
 #   4) admin-runtime   — one-shot admin CLI (sqlite3 + jq + python3).
@@ -16,7 +16,7 @@
 # never use.
 
 # ─── builder ─────────────────────────────────────────────────────
-FROM --platform=$BUILDPLATFORM golang:1.26-bookworm AS builder
+FROM --platform=$BUILDPLATFORM golang:1.26.12-bookworm AS builder
 ARG TARGETOS=linux
 ARG TARGETPLATFORM
 ARG VERSION=dev

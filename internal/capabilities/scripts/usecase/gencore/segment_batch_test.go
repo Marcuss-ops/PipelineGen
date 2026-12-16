@@ -168,7 +168,6 @@ func TestEngineGenerate_BatchMismatchStopsAtRepairLimit(t *testing.T) {
 // test can prove the retry asked for a larger budget.
 type batchFailingGenerator struct {
 	mu          sync.Mutex
-	topics      []string
 	numPredicts []any
 	failures    int
 }

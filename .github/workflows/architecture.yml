@@ -5,6 +5,12 @@
 # Scope: the `governance` job (push + PR on main) reproduces the active
 # architecture catalogs and generates the commit-bound cmd/archcheck report.
 #
+# The report step runs even when an earlier gate fails (`!cancelled()`), so the
+# artifact is still available for diagnosis, but the job stays failed because
+# the earlier gate failed. A valid report with violations (archcheck exit 1) is
+# distinguished from a report that could not be generated (exit 2 or missing/
+# corrupt JSON), validated against git HEAD, and still fails the job.
+#
 # REMOVED 2026-09-12 — the `finalize` job (self-mutating maintainer). It ran
 # `python3 scripts/admin/architecture_p1_finalize.py`, which does not exist in
 # the tree, then `gofmt -w` over ~20 paths deleted by the
@@ -48,7 +54,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.26.11'
+          go-version: '1.26.12'
           cache: true
 
       - name: Build Docker Go binaries
@@ -71,20 +77,35 @@ jobs:
         run: go test ./pkg/architecturecatalog ./cmd/archcheck/policy ./cmd/archcheck
 
       - name: Generate commit-bound architecture report
+        id: archcheck-report
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set +e
-          go run ./cmd/archcheck --root=. --policy=architecture/policy.yaml --phase=0 > "${RUNNER_TEMP}/archcheck-report.json"
+          go run ./cmd/archcheck --root=. --policy=architecture/policy.yaml --phase=0 > "${RUNNER_TEMP}/archcheck-report.json" 2> "${RUNNER_TEMP}/archcheck-report.err"
           rc=$?
           set -e
-          if [ "$rc" -eq 2 ]; then
-            echo "archcheck could not load or parse the repository"
+          if [ -s "${RUNNER_TEMP}/archcheck-report.err" ]; then
+            cat "${RUNNER_TEMP}/archcheck-report.err" >&2
+          fi
+          if [ "$rc" -gt 1 ] || [ ! -s "${RUNNER_TEMP}/archcheck-report.json" ]; then
+            echo "::error::archcheck report could not be generated (exit $rc); see diagnostics above"
             exit 2
           fi
-          jq -e --arg sha "$(git rev-parse HEAD)" '.git_commit_sha == $sha' "${RUNNER_TEMP}/archcheck-report.json"
+          if ! jq -e --arg sha "$(git rev-parse HEAD)" '.git_commit_sha == $sha' "${RUNNER_TEMP}/archcheck-report.json" >/dev/null; then
+            echo "::error::archcheck report is missing, not valid JSON, or not bound to commit $(git rev-parse HEAD)"
+            exit 2
+          fi
+          if [ "$rc" -eq 1 ]; then
+            echo "::error::archcheck generated a valid commit-bound report with blocking violations (exit 1)"
+            echo "report_status=violations" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          echo "archcheck generated a valid commit-bound report (exit 0)"
+          echo "report_status=clean" >> "$GITHUB_OUTPUT"
 
       - name: Upload full architecture report
-        if: always()
+        if: ${{ !cancelled() && steps.archcheck-report.outputs.report_status != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: architecture-report-${{ github.sha }}

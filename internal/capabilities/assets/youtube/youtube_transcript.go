@@ -63,8 +63,23 @@ type TranscriptResponse struct {
 // sleeping.
 var transcriptRetryBackoff = []time.Duration{time.Second, 3 * time.Second}
 
-// transcriptRetrySleep is injectable for tests.
-var transcriptRetrySleep = time.Sleep
+// transcriptRetrySleep is injectable for tests and honors context
+// cancellation while waiting between attempts.
+var transcriptRetrySleep = sleepForTranscriptRetry
+
+func sleepForTranscriptRetry(ctx context.Context, delay time.Duration) error {
+	if delay <= 0 {
+		return nil
+	}
+	timer := time.NewTimer(delay)
+	defer timer.Stop()
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-timer.C:
+		return nil
+	}
+}
 
 func parsePreferOriginal(raw string) bool {
 	switch strings.ToLower(strings.TrimSpace(raw)) {
@@ -77,7 +92,10 @@ func parsePreferOriginal(raw string) bool {
 
 // fetchTranscriptWithRetry calls the subtitle source with retry/backoff on
 // retryable (transient acquisition) errors and returns the attempt count.
-func (h *YouTubeClipHandler) fetchTranscriptWithRetry(ctx context.Context, videoID, language string, startSec, endSec int) (*detail.ResolvedTextBundle, error, int) {
+func (h *YouTubeClipHandler) fetchTranscriptWithRetry(ctx context.Context, videoID, language string, startSec, endSec int) (*detail.ResolvedTextBundle, int, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, 0, err
+	}
 	var withLang transcriptLanguageSource
 	if language != "" {
 		withLang, _ = h.transcript.(transcriptLanguageSource)
@@ -93,23 +111,19 @@ func (h *YouTubeClipHandler) fetchTranscriptWithRetry(ctx context.Context, video
 			bundle, err = h.transcript.FetchSegmentSubtitles(ctx, videoID, startSec, endSec)
 		}
 		if err == nil {
-			return bundle, nil, attempts
+			return bundle, attempts, nil
 		}
 		_, _, retryable := classifyTranscriptError(err)
 		if !retryable || i >= len(transcriptRetryBackoff) {
-			return nil, err, attempts
+			return nil, attempts, err
+		}
+		if ctx.Err() != nil {
+			return nil, attempts, err
 		}
 		delay := transcriptRetryBackoff[i]
 		if delay > 0 {
-			if ctx.Err() != nil {
-				return nil, err, attempts
-			}
-			timer := time.NewTimer(delay)
-			select {
-			case <-ctx.Done():
-				timer.Stop()
-				return nil, err, attempts
-			case <-timer.C:
+			if sleepErr := transcriptRetrySleep(ctx, delay); sleepErr != nil {
+				return nil, attempts, err
 			}
 		}
 	}
@@ -153,12 +167,12 @@ func (h *YouTubeClipHandler) GetTranscript(c *gin.Context) {
 
 	language := strings.TrimSpace(c.Query("language"))
 	preferOriginal := parsePreferOriginal(c.Query("prefer_original"))
-	bundle, err, attempts := h.fetchTranscriptWithRetry(c.Request.Context(), videoID, language, startSec, endSec)
+	bundle, attempts, err := h.fetchTranscriptWithRetry(c.Request.Context(), videoID, language, startSec, endSec)
 	if err == nil && bundle != nil && !bundle.IsEmpty() && language != "" &&
 		preferOriginal && !bundle.IsOriginal {
 		// The requested language produced a translation: try the original
 		// track before settling for a translation (ticket 09).
-		origBundle, origErr, origAttempts := h.fetchTranscriptWithRetry(
+		origBundle, origAttempts, origErr := h.fetchTranscriptWithRetry(
 			c.Request.Context(), videoID, "", startSec, endSec)
 		attempts += origAttempts
 		if origErr == nil && origBundle != nil && !origBundle.IsEmpty() && origBundle.IsOriginal {

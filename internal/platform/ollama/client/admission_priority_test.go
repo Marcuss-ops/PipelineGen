@@ -46,8 +46,8 @@ func TestAdmissionForegroundJumpsQueuedBackground(t *testing.T) {
 		t.Fatal("foreground request did not win the free slot")
 	}
 	select {
-	case <-backgroundDone:
-		t.Fatal("background request acquired while foreground was waiting")
+	case err := <-backgroundDone:
+		t.Fatalf("background request acquired while foreground was waiting: %v", err)
 	case <-time.After(50 * time.Millisecond):
 	}
 	// The foreground holder releases; only now may background proceed.
@@ -94,8 +94,8 @@ func TestAdmissionBackgroundCannotTakeFreeSlotWhileForegroundWaits(t *testing.T)
 		t.Fatal("foreground waiter was not granted")
 	}
 	select {
-	case <-backgroundDone:
-		t.Fatal("background request took a slot while foreground was waiting")
+	case err := <-backgroundDone:
+		t.Fatalf("background request took a slot while foreground was waiting: %v", err)
 	case <-time.After(50 * time.Millisecond):
 	}
 	admission.release()

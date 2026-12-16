@@ -81,9 +81,11 @@ func TestResolveRequestStyleExpandsAndHonoursExplicitOverrides(t *testing.T) {
 		// A Go literal has no presence map; a non-zero value counts as explicit.
 		Output: &OutputSpec{ForegroundScalePercent: 90},
 	}
-	if err := ResolveRequestStyle(req, catalog); err != nil {
+	resolved, err := ResolveRequestStyle(req, catalog)
+	if err != nil {
 		t.Fatalf("ResolveRequestStyle: %v", err)
 	}
+	req = resolved
 	if req.Style == nil || req.Style.ID != "clean-blur" || req.Style.Version != 1 || req.Style.Digest == "" {
 		t.Fatalf("style provenance = %+v", req.Style)
 	}
@@ -128,9 +130,11 @@ func TestResolveRequestStylePresenceDisablesPresetParts(t *testing.T) {
 	if err := decoder.Decode(&req); err != nil {
 		t.Fatalf("decode: %v", err)
 	}
-	if err := ResolveRequestStyle(&req, catalog); err != nil {
+	resolved, err := ResolveRequestStyle(&req, catalog)
+	if err != nil {
 		t.Fatalf("ResolveRequestStyle: %v", err)
 	}
+	req = *resolved
 	if req.Output.Grid != nil {
 		t.Errorf("explicit grid:null must remove the preset grid, got %+v", req.Output.Grid)
 	}
@@ -151,7 +155,7 @@ func TestResolveRequestStyleRejectsUnknownStyle(t *testing.T) {
 		t.Fatalf("LoadStyleCatalog: %v", err)
 	}
 	req := &RenderRequest{SourceAssetID: "clip:x", StyleID: "does-not-exist"}
-	if err := ResolveRequestStyle(req, catalog); err == nil {
+	if _, err := ResolveRequestStyle(req, catalog); err == nil {
 		t.Fatal("unknown style_id must fail before the render")
 	}
 }

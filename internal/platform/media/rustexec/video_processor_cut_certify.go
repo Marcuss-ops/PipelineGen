@@ -71,7 +71,7 @@ func certifyStockCutItem(ctx context.Context, certifier stockClipCertifier, path
 	if err != nil {
 		return 0, "", fmt.Errorf("re-read certified stock clip %s: %w", path, err)
 	}
-	defer file.Close()
+	defer func() { _ = file.Close() }()
 	sha, err := digest.SHA256Reader(file)
 	if err != nil {
 		return 0, "", fmt.Errorf("hash certified stock clip %s: %w", path, err)

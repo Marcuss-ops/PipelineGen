@@ -105,7 +105,8 @@ func TestMaterializeBatch_FlushWithNilContextUsesBackground(t *testing.T) {
 	batch := newMaterializeBatch(port, "video-1")
 	batch.Add("clip-a", "en", "text a")
 
-	batch.Flush(nil) // must not panic on a nil context
+	var nilCtx context.Context
+	batch.Flush(nilCtx) // must not panic on a nil context
 
 	if len(port.batches) != 1 {
 		t.Fatalf("expected the batch to be enqueued, got %d", len(port.batches))

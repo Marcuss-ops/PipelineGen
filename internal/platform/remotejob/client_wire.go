@@ -179,20 +179,7 @@ func deliveriesFrom(wire []jobDeliveryWire) []Delivery {
 	}
 	deliveries := make([]Delivery, 0, len(wire))
 	for _, item := range wire {
-		deliveries = append(deliveries, Delivery{
-			DeliveryID:    item.DeliveryID,
-			DestinationID: item.DestinationID,
-			PublicationID: item.PublicationID,
-			Status:        item.Status,
-			RemoteID:      item.RemoteID,
-			RemoteURL:     item.RemoteURL,
-			AttemptCount:  item.AttemptCount,
-			MaxAttempts:   item.MaxAttempts,
-			ErrorCode:     item.ErrorCode,
-			ErrorMessage:  item.ErrorMessage,
-			UpdatedAt:     item.UpdatedAt,
-			CompletedAt:   item.CompletedAt,
-		})
+		deliveries = append(deliveries, Delivery(item))
 	}
 	return deliveries
 }

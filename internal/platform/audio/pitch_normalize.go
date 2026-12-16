@@ -49,7 +49,7 @@ func normalizeNarratorPitch(ctx context.Context, input *AudioInput, result *Audi
 	}
 
 	tempPath := filepath.Join(filepath.Dir(result.LocalPath), ".pitch-normalized-"+filepath.Base(result.LocalPath)+".mp3")
-	defer os.Remove(tempPath)
+	defer func() { _ = os.Remove(tempPath) }()
 	if err := audiopitch.NormalizePitch(ctx, result.LocalPath, tempPath, ratio); err != nil {
 		return err
 	}

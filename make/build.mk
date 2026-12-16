@@ -71,20 +71,24 @@ go-version-guard: go-version-check
 
 go-version-check:
 	@REQ=$$(awk '/^go [0-9]/ {print $$2}' go.mod); \
+	TOOLCHAIN=$$(awk '/^toolchain go[0-9]/ {sub(/^toolchain go/, ""); print}' go.mod); \
+	REQ_EFFECTIVE=$${TOOLCHAIN:-$$REQ}; \
 	HOST=$$($(GO) version | awk '{print $$3}' | sed 's/^go//'); \
-	REQ_MIN=$$(echo "$$REQ" | awk -F. '{print $$1"."$$2}'); \
+	REQ_MIN=$$(echo "$$REQ_EFFECTIVE" | awk -F. '{print $$1"."$$2}'); \
 	HOST_MIN=$$(echo "$$HOST" | awk -F. '{print $$1"."$$2}'); \
-	if [ "$$(printf '%s\n%s\n' "$$REQ_MIN" "$$HOST_MIN" | sort -V | head -n1)" = "$$HOST_MIN" ] && [ "$$REQ_MIN" != "$$HOST_MIN" ]; then \
-	    echo "❌ Go version mismatch: go.mod requires $$REQ, host has $$HOST"; \
+	if [ "$$HOST_MIN" != "$$REQ_MIN" ]; then \
+	    echo "❌ Go version mismatch: go.mod requires Go $$REQ_EFFECTIVE ($$REQ_MIN.x), host has $$HOST"; \
 	    echo "Remediation options:"; \
 	    echo "  1. Re-run with: make build GO=/path/to/required-go (or set GO in your shell rc)"; \
-	    echo "  2. Install the required toolchain: go install golang.org/dl/go$$REQ@latest && go$$REQ download"; \
-	    echo "  3. Update the 'go' directive in go.mod if the requirement changed"; \
+	    echo "  2. Install the required toolchain: go install golang.org/dl/go$$REQ_EFFECTIVE@latest && go$$REQ_EFFECTIVE download"; \
+	    echo "  3. Update the 'go'/'toolchain' directive in go.mod if the requirement changed"; \
 	    exit 1; \
-	elif [ "$$(printf '%s\n%s\n' "$$REQ" "$$HOST" | sort -V | head -n1)" = "$$HOST" ] && [ "$$REQ" != "$$HOST" ]; then \
-	    echo "⚠️  Host Go ($$HOST) patch is older than go.mod ($$REQ) — still compatible, but consider upgrading."; \
+	elif [ "$$(printf '%s\n%s\n' "$$REQ_EFFECTIVE" "$$HOST" | sort -V | head -n1)" != "$$REQ_EFFECTIVE" ]; then \
+	    echo "❌ Go patch mismatch: go.mod requires $$REQ_EFFECTIVE, host has $$HOST"; \
+	    echo "   Install the required toolchain or run with GOTOOLCHAIN=auto"; \
+	    exit 1; \
 	else \
-	    echo "✅ Go version $$HOST meets requirement $$REQ"; \
+	    echo "✅ Go version $$HOST meets requirement $$REQ_EFFECTIVE"; \
 	fi
 
 # Web Admin removed 2026-08-25 — no embedded frontend remains.

@@ -84,7 +84,7 @@ func candidateNarrationText(item *scriptpkg.GenerationItemV2) string {
 // shingles, which the caller reports as unverified rather than as 0% overlap.
 func normalizedShingles(text string, n int) map[string]struct{} {
 	fields := strings.FieldsFunc(strings.ToLower(text), func(r rune) bool {
-		return !(r >= 'a' && r <= 'z') && !(r >= '0' && r <= '9') && r < 0x80
+		return (r < 'a' || r > 'z') && (r < '0' || r > '9') && r < 0x80
 	})
 	if n <= 0 || len(fields) < n {
 		return nil
@@ -233,13 +233,6 @@ func displayLanguage(language string) string {
 		return trimmed
 	}
 	return "(no language)"
-}
-
-func displayProject(project string) string {
-	if strings.TrimSpace(project) == "" {
-		return "(unknown project)"
-	}
-	return project
 }
 
 func formatScriptDate(created time.Time) string {

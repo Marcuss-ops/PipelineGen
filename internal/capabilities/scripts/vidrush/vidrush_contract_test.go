@@ -109,7 +109,7 @@ func TestVerifyVidRushImageFileConvertsGIFToTempWithoutMutatingSource(t *testing
 	if verified.LocalPath == file.Name() {
 		t.Fatal("converted image must be written to a temporary path, not the source")
 	}
-	defer os.Remove(verified.LocalPath)
+	defer func() { _ = os.Remove(verified.LocalPath) }()
 	after, err := os.ReadFile(file.Name())
 	if err != nil {
 		t.Fatal(err)

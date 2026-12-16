@@ -42,8 +42,8 @@ func segmentCacheKey(plan *scriptpkg.ResolvedGenerationPlan, segment scriptpkg.S
 	h := digest.NewSHA256()
 	write := func(parts ...string) {
 		for _, part := range parts {
-			io.WriteString(h, strings.TrimSpace(part))
-			io.WriteString(h, "\x00")
+			_, _ = io.WriteString(h, strings.TrimSpace(part))
+			_, _ = io.WriteString(h, "\x00")
 		}
 	}
 	model, language := "", ""

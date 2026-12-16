@@ -49,7 +49,7 @@ func (ing *stockFolderIngest) deriveNormalized(ctx context.Context, file stockFi
 		_ = os.Remove(tempPath)
 		return stockFile{}, err
 	}
-	defer os.Remove(tempPath)
+	defer func() { _ = os.Remove(tempPath) }()
 	return ing.publishDerived(ctx, file, tempPath)
 }
 

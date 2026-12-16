@@ -69,7 +69,7 @@ func NewClient(baseURL, token string) (*Client, error) {
 	baseURL = strings.TrimRight(strings.TrimSpace(baseURL), "/")
 	token = strings.TrimSpace(token)
 	if baseURL == "" || token == "" {
-		return nil, fmt.Errorf("Master social catalog requires a base URL and an M2M token")
+		return nil, fmt.Errorf("master social catalog requires a base URL and an M2M token")
 	}
 	parsed, err := url.Parse(baseURL)
 	if err != nil || parsed.Host == "" || (parsed.Scheme != "https" && parsed.Scheme != "http") {
@@ -155,7 +155,7 @@ func (c *Client) ResolveChannel(ctx context.Context, workspaceID int64, platform
 // preflight reports it, and both must agree on WHICH row the selection named.
 func (c *Client) matchChannel(ctx context.Context, workspaceID int64, platform, channelName string) (*channel, error) {
 	if c == nil {
-		return nil, fmt.Errorf("Master social catalog client is nil")
+		return nil, fmt.Errorf("master social catalog client is nil")
 	}
 	if workspaceID <= 0 {
 		return nil, fmt.Errorf("publishing workspace_id is required")
@@ -165,7 +165,7 @@ func (c *Client) matchChannel(ctx context.Context, workspaceID int64, platform, 
 	case "", "youtube":
 		platform = "youtube"
 	default:
-		return nil, fmt.Errorf("Master social catalog does not serve platform %q (supported: youtube)", platform)
+		return nil, fmt.Errorf("master social catalog does not serve platform %q (supported: youtube)", platform)
 	}
 	name := strings.TrimSpace(channelName)
 	if name == "" {
@@ -182,7 +182,7 @@ func (c *Client) matchChannel(ctx context.Context, workspaceID int64, platform, 
 		return nil, fmt.Errorf("decode Master social catalog: %w", err)
 	}
 	if response.WorkspaceID != 0 && response.WorkspaceID != workspaceID {
-		return nil, fmt.Errorf("Master social catalog answered for workspace %d, not %d", response.WorkspaceID, workspaceID)
+		return nil, fmt.Errorf("master social catalog answered for workspace %d, not %d", response.WorkspaceID, workspaceID)
 	}
 
 	matches := make([]*channel, 0, 1)

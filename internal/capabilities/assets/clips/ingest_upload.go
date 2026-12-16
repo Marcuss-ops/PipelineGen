@@ -1,8 +1,11 @@
 package clips
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"net/http"
 	"path/filepath"
 	"strings"
 
@@ -47,9 +50,41 @@ type UploadVideoClipResponse struct {
 //   - category:   category
 //   - group:      Drive subfolder group name
 //   - folder_id:  Drive folder ID (if omitted, uses configured default root)
+const defaultMaxUploadRequestBytes int64 = 500 << 20
+
+// abortUploadIfContextDone refuses to parse or dispatch an upload whose
+// client is already gone. A canceled/timed-out request must not allocate temp
+// files or start the use case.
+func abortUploadIfContextDone(c *gin.Context) bool {
+	err := c.Request.Context().Err()
+	if err == nil {
+		return false
+	}
+	status := http.StatusRequestTimeout
+	if errors.Is(err, context.Canceled) {
+		status = 499
+	}
+	apiutil.Error(c, status, "upload aborted: "+err.Error())
+	return true
+}
+
 func (ih *IngestHandler) UploadVideoClip(c *gin.Context) {
-	// 1. Parse multipart form (max 500MB)
-	if err := c.Request.ParseMultipartForm(500 << 20); err != nil {
+	if abortUploadIfContextDone(c) {
+		return
+	}
+	// 1. Parse multipart form (hard request body limit, max 500MB by default)
+	limit := ih.maxUploadBytes
+	if limit <= 0 {
+		limit = defaultMaxUploadRequestBytes
+	}
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, limit)
+	if err := c.Request.ParseMultipartForm(limit); err != nil {
+		var maxErr *http.MaxBytesError
+		if errors.As(err, &maxErr) {
+			apiutil.Error(c, http.StatusRequestEntityTooLarge,
+				fmt.Sprintf("upload exceeds the %d byte limit", limit))
+			return
+		}
 		apiutil.BadRequest(c, fmt.Sprintf("failed to parse multipart form: %v", err))
 		return
 	}
@@ -100,6 +135,9 @@ func (ih *IngestHandler) UploadVideoClip(c *gin.Context) {
 	// ffprobe, dispatcher, tree, job enqueue). Handler is thin
 	// transport only — if the use case is nil (test fixture wiring
 	// gap), surface a clear error.
+	if abortUploadIfContextDone(c) {
+		return
+	}
 	uc := ih.uploadUC
 	if uc == nil {
 		apiutil.InternalError(c, fmt.Errorf("upload use case not wired"))

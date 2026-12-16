@@ -274,23 +274,67 @@ type Materialization struct {
 	}
 }
 
-// TestScanMediaIdentity_OwnersExempt: the canonical location type owns the
-// provider/file-id/link facts and must be able to declare them.
+// TestScanMediaIdentity_OwnersExempt: the canonical owners are exempt by
+// exact struct name, so the declared owner may keep its identity+location pair.
 func TestScanMediaIdentity_OwnersExempt(t *testing.T) {
 	withMediaIdentityBaseline(t, 0)
 	root := t.TempDir()
-	mediaIdentityFixture(t, root, "internal/capabilities/finalization/types_asset_location.go", `package finalization
+	mediaIdentityFixture(t, root, "internal/platform/remotejob/client_prewarm.go", `package remotejob
 
-type AssetLocation struct {
-	Provider     string
-	DriveFileID  string
-	DownloadLink string
+type AssetPrewarmItem struct {
+	SHA256      string `+"`json:\"sha256\"`"+`
+	DriveFileID string `+"`json:\"drive_file_id,omitempty\"`"+`
 }
 `)
 
 	violations, warnings := scanMediaIdentityFixture(t, root)
 	if len(violations) != 0 || len(warnings) != 0 {
-		t.Fatalf("the location owner must be exempt; violations=%+v warnings=%v", violations, warnings)
+		t.Fatalf("the declared owner struct must be exempt; violations=%+v warnings=%v", violations, warnings)
+	}
+}
+
+// TestScanMediaIdentity_ExemptionIsPerStructNotPerFile pins that an exemption
+// covers only the named struct: another struct added to the same owner file
+// must still fail the ratchet.
+func TestScanMediaIdentity_ExemptionIsPerStructNotPerFile(t *testing.T) {
+	withMediaIdentityBaseline(t, 0)
+	root := t.TempDir()
+	mediaIdentityFixture(t, root, "internal/platform/remotejob/client_prewarm.go", `package remotejob
+
+type AssetPrewarmItem struct {
+	SHA256      string `+"`json:\"sha256\"`"+`
+	DriveFileID string `+"`json:\"drive_file_id,omitempty\"`"+`
+}
+
+type Bad struct {
+	AssetID   string `+"`json:\"asset_id\"`"+`
+	LocalPath string `+"`json:\"local_path\"`"+`
+}
+`)
+
+	violations, warnings := scanMediaIdentityFixture(t, root)
+	if len(violations) != 1 {
+		t.Fatalf("expected exactly 1 violation for the non-exempt struct, got %d (%+v)", len(violations), violations)
+	}
+	joined := strings.Join(warnings, "\n")
+	if !strings.Contains(joined, "Bad") || !strings.Contains(joined, "LocalPath") {
+		t.Fatalf("residue must name the non-exempt struct Bad and LocalPath; got:\n%s", joined)
+	}
+	if strings.Contains(joined, "AssetPrewarmItem") {
+		t.Fatalf("the exempt struct must not appear in residue; got:\n%s", joined)
+	}
+}
+
+// TestScanMediaIdentity_RealExemptionMapIsStructScoped verifies the real map
+// never grants a file-wide exemption.
+func TestScanMediaIdentity_RealExemptionMapIsStructScoped(t *testing.T) {
+	for file, structs := range mediaIdentityNoLocationExemptStructs {
+		if len(structs) == 0 {
+			t.Errorf("exemption map entry %q has no struct names", file)
+		}
+	}
+	if len(mediaIdentityNoLocationExemptStructs) == 0 {
+		t.Fatal("real exemption map must not be empty")
 	}
 }
 

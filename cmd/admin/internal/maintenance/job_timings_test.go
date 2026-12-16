@@ -16,7 +16,7 @@ func TestRecentScriptJobIDsFiltersProjectAndOrdersNewestFirst(t *testing.T) {
 	if err != nil {
 		t.Fatalf("open: %v", err)
 	}
-	defer db.Close()
+	defer func() { _ = db.Close() }()
 	if _, err := db.Exec(`CREATE TABLE jobs (
 		id TEXT PRIMARY KEY, type TEXT NOT NULL, project TEXT, created_at TEXT NOT NULL)`); err != nil {
 		t.Fatalf("create: %v", err)

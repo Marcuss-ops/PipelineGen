@@ -58,22 +58,38 @@ import (
 // independent media.clip job; yt-dlp + cut + Drive upload happen off-thread.
 // The media.clip handler is registered here (inline) so ytSvc.Register is
 // reachable from the worker dispatch path.
-func NewAssetRegisterService(
-	cfg *config.Config,
-	log *zap.Logger,
-	sourcingClips sourcing.ClipStorePort,
-	textTrackRepo detail.TextTrackRepository,
-	driveUploader *driveutil.Uploader,
-	lifecycle driveutil.FileLifecycle,
-	assetTreeSvc *assettree.Service,
-	providerRegistry *providers.Registry,
-	clipEnricher appclips.ClipEnricher,
-	dispatcher *outbox.Dispatcher,
-	publisher delivery.Publisher,
-	jobsSvc *appjobs.Service,
-	atomicWriter localized.LocalizedClipWriter,
-	materializeFanOut *texttracks.MaterializeFanOut,
-) *sourcing.Service {
+type AssetRegisterParams struct {
+	Config            *config.Config
+	Log               *zap.Logger
+	SourcingClips     sourcing.ClipStorePort
+	TextTrackRepo     detail.TextTrackRepository
+	DriveUploader     *driveutil.Uploader
+	FileLifecycle     driveutil.FileLifecycle
+	AssetTreeService  *assettree.Service
+	ProviderRegistry  *providers.Registry
+	ClipEnricher      appclips.ClipEnricher
+	Dispatcher        *outbox.Dispatcher
+	Publisher         delivery.Publisher
+	Jobs              *appjobs.Service
+	AtomicWriter      localized.LocalizedClipWriter
+	MaterializeFanOut *texttracks.MaterializeFanOut
+}
+
+func NewAssetRegisterService(params AssetRegisterParams) *sourcing.Service {
+	cfg := params.Config
+	log := params.Log
+	sourcingClips := params.SourcingClips
+	textTrackRepo := params.TextTrackRepo
+	driveUploader := params.DriveUploader
+	lifecycle := params.FileLifecycle
+	assetTreeSvc := params.AssetTreeService
+	providerRegistry := params.ProviderRegistry
+	clipEnricher := params.ClipEnricher
+	dispatcher := params.Dispatcher
+	publisher := params.Publisher
+	jobsSvc := params.Jobs
+	atomicWriter := params.AtomicWriter
+	materializeFanOut := params.MaterializeFanOut
 	// Build the YouTube sub-service with v2 adapters (June 2026, P0-1 / commit 1).
 	// The 2 v2 adapters absorb 6 legacy ports (IndexDispatcher + AssetTree +
 	// Jobs + Search + Config + legacy Enrichment) into the YouTubeService's

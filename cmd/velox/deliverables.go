@@ -41,8 +41,6 @@ type deliverable struct {
 
 const deliverablesVersion = 1
 
-var errDeliverablesIncomplete = errors.New("deliverables incomplete")
-
 // repoRoot walks up from the working directory until it finds go.mod. The
 // ledger lives beside the job payloads, not in the operator's cwd.
 func repoRoot() (string, error) {

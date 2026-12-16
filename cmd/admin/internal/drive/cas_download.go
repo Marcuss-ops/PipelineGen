@@ -61,10 +61,10 @@ func downloadDriveClipToCAS(casDir string, src io.Reader, ext string, expectedSi
 		return "", "", 0, fmt.Errorf("stream Drive clip: %w", err)
 	}
 	if size <= 0 {
-		return "", "", 0, fmt.Errorf("Drive clip is empty")
+		return "", "", 0, fmt.Errorf("drive clip is empty")
 	}
 	if expectedSize > 0 && size != expectedSize {
-		return "", "", 0, fmt.Errorf("Drive clip size %d does not match metadata size %d", size, expectedSize)
+		return "", "", 0, fmt.Errorf("drive clip size %d does not match metadata size %d", size, expectedSize)
 	}
 	if err := tmp.Sync(); err != nil {
 		return "", "", 0, fmt.Errorf("fsync CAS temp file: %w", err)

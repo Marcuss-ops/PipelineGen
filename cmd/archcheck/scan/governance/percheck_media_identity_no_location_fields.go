@@ -78,7 +78,7 @@
 // Exempt zones:
 //   - **/*_test.go — regression-guard surface.
 //   - cmd/archcheck/ — the scanner's own source and the report tooling.
-//   - mediaIdentityNoLocationExemptFiles — the canonical OWNERS of each fact
+//   - mediaIdentityNoLocationExemptStructs — the canonical OWNERS of each fact
 //     (the location type must be able to hold a location).
 //
 // Matched rule_id: percheck_media_identity_no_location_fields
@@ -181,35 +181,34 @@ var mediaIdentityLocationFields = map[string]bool{
 	"DownloadLink": true,
 }
 
-// mediaIdentityNoLocationExemptFiles are the canonical OWNERS of each fact,
-// which must be able to declare the fact they own: the location type owns
-// provider/file-id/link fields and carries no identity of its own.
-var mediaIdentityNoLocationExemptFiles = map[string]bool{
-	"internal/capabilities/finalization/types_asset_location.go":    true,
-	"internal/capabilities/finalization/types_verified_artifact.go": true,
-	// The velox deliverables ledger is the canonical OWNER of the delivery
-	// record: one slot persists the artifact SHA-256 (which bytes were
-	// delivered) and the Drive file id (where they were delivered). The two
-	// facts are the ledger's reason to exist, not a second identity source;
-	// no decision derives the content address from the location.
-	"cmd/velox/deliverables.go": true,
-	// The overlay wire DTOs are the canonical OWNER of the deployed Master
-	// overlay contract (2026-11-27, CS27-01): the manifest's asset block and
-	// entries carry the provider file id next to the content address because
-	// the wire has always carried both, and the Producer must read that exact
-	// shape (OverlayAssetV1/OverlayRowV1) instead of a map it could not check.
-	// Typing the wire here did not create a second source of truth; it made the
-	// one the Master already sends inspectable. The location fields stay owned
-	// by the wire owner and never feed a decision on identity.
-	"internal/kernel/script/finaljob/contract.go": true,
-	// The Producer-side asset.prewarm.v1 DTO mirrors the Master's wire
-	// contract: a prewarm item must name both the content identity (sha256)
-	// and exactly one provider locator (Drive file id or HTTPS source URI) for
-	// the worker to verify the bytes. It is a transport shape, not a durable
-	// identity record; the Master owns the contract and the Producer cannot
-	// resolve a source without both facts. No decision derives the identity
-	// from the locator.
-	"internal/platform/remotejob/client_prewarm.go": true,
+// mediaIdentityNoLocationExemptStructs are the canonical OWNERS of each fact,
+// keyed by file and exact struct name. Exempting a struct (not the whole file)
+// keeps every other struct in the same file under the gate. The owners are:
+//   - finalization location/verified-artifact types (canonical location owner);
+//   - the velox deliverables ledger (persists SHA-256 + Drive file id per slot);
+//   - the deployed Master overlay wire DTOs (OverlayAssetV1/OverlayRowV1) and
+//     RuntimeAssetV1, whose wire shape the Producer must read as emitted;
+//   - the Producer-side asset.prewarm.v1 item (identity + provider locator).
+//
+// No decision derives the content address from the locator in any of them.
+var mediaIdentityNoLocationExemptStructs = map[string]map[string]bool{
+	"internal/capabilities/finalization/types_asset_location.go": {
+		"AssetLocation": true,
+	},
+	"internal/capabilities/finalization/types_verified_artifact.go": {
+		"VerifiedArtifact": true,
+	},
+	"cmd/velox/deliverables.go": {
+		"deliverable": true,
+	},
+	"internal/kernel/script/finaljob/contract.go": {
+		"OverlayAssetV1": true,
+		"OverlayRowV1":   true,
+		"RuntimeAssetV1": true,
+	},
+	"internal/platform/remotejob/client_prewarm.go": {
+		"AssetPrewarmItem": true,
+	},
 }
 
 // mediaIdentityNoLocationStructRe matches a struct type declaration opener.
@@ -282,14 +281,15 @@ func ScanMediaIdentityNoLocationFields(root string, _ *policy.Policy, r *report.
 		if !mediaIdentityInScope(relSlash) {
 			return nil
 		}
-		if mediaIdentityNoLocationExemptFiles[relSlash] {
-			return nil
-		}
+		exemptStructs := mediaIdentityNoLocationExemptStructs[relSlash]
 		found := scanMediaIdentityFile(path)
 		for i := range found {
+			if exemptStructs[found[i].Struct] {
+				continue
+			}
 			found[i].File = relSlash
+			offenses = append(offenses, found[i])
 		}
-		offenses = append(offenses, found...)
 		return nil
 	})
 

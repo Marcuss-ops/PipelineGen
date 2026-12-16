@@ -139,7 +139,7 @@ func metricsFromChrononMetrics(n map[string]float64, frameCount int, durationUS 
 	// RealtimeFactor is the deprecated compatibility spelling of SpeedFactor;
 	// the two are documented as identical aliases, so a writer must fill both.
 	if v, ok := metric("chronon_summary_realtime_factor"); ok {
-		m.SpeedFactor, m.RealtimeFactor = v, v
+		m.SetSpeedFactor(v)
 	}
 	// ProcessingXRT is deliberately NOT derived here: RenderWallMS is owned
 	// by the clip.render worker (filled after Render returns), so the XRT of

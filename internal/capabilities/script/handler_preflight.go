@@ -223,6 +223,12 @@ type PreflightDeps struct {
 	Folders    StockFolderPreflightReader
 	Delivery   DeliveryPreflightPorts
 	Background BackgroundAvailabilityReader
+	Script     ScriptPreflightPorts
+}
+
+// ScriptPreflightPorts bundles the script-generation preflight adapters so the
+// dependency bag stays within the mandatory-port cap (max_struct_deps).
+type ScriptPreflightPorts struct {
 	// Semantic proves the configured semantic engine answers a minimal
 	// fixture in the payload language. nil keeps the route contract-only.
 	Semantic SemanticEngineProbe

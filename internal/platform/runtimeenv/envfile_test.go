@@ -22,11 +22,11 @@ func TestLoadNeverImportsCredentials(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, key := range []string{"VELOX_ENV_TEST_PATH", "VELOX_ADMIN_TOKEN", "AWS_SECRET_ACCESS_KEY", "SOME_PASSWORD"} {
-		os.Unsetenv(key)
+		_ = os.Unsetenv(key)
 	}
 	t.Cleanup(func() {
 		for _, key := range []string{"VELOX_ENV_TEST_PATH", "VELOX_ADMIN_TOKEN", "AWS_SECRET_ACCESS_KEY", "SOME_PASSWORD"} {
-			os.Unsetenv(key)
+			_ = os.Unsetenv(key)
 		}
 	})
 
@@ -73,11 +73,11 @@ func TestLoadSetsMissingVariablesAndKeepsOverrides(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Setenv("VELOX_ENV_TEST_ALPHA", "from-shell")
-	os.Unsetenv("VELOX_ENV_TEST_BETA")
-	os.Unsetenv("VELOX_ENV_TEST_GAMMA")
+	_ = os.Unsetenv("VELOX_ENV_TEST_BETA")
+	_ = os.Unsetenv("VELOX_ENV_TEST_GAMMA")
 	t.Cleanup(func() {
-		os.Unsetenv("VELOX_ENV_TEST_BETA")
-		os.Unsetenv("VELOX_ENV_TEST_GAMMA")
+		_ = os.Unsetenv("VELOX_ENV_TEST_BETA")
+		_ = os.Unsetenv("VELOX_ENV_TEST_GAMMA")
 	})
 
 	loaded, err := Load(path)

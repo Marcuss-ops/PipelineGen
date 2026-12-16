@@ -14,7 +14,6 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/texttracks"
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
-	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"github.com/Marcuss-ops/PipelineGen/pkg/cacheutil"
 )
 
@@ -130,7 +129,7 @@ func (c *ClipRenderSubtitleCompiler) Compile(ctx context.Context, in cliprender.
 		return nil, fmt.Errorf("create subtitle output dir %q: %w", in.OutputDir, err)
 	}
 	localPath := filepath.Join(in.OutputDir, "subtitles.ass")
-	sha := digest.SHA256String(content)
+	var sha string
 	artifactCacheHit := false
 	// One read validates and hashes the existing file. Equal bytes that do not
 	// validate can only be a legacy/partial artifact from an older writer:

@@ -241,9 +241,14 @@ verify-integration: go-version-check
 	@$(MAKE) verify-go-tests
 	@echo "✅ Integration verification passed"
 
+# verify-clip-render-cutover-selftest — hermetic negative tests for the
+# cutover gate itself (missing tool/path and forbidden symbol must fail).
+verify-clip-render-cutover-selftest:
+	@bash scripts/ci/test-check-clip-render-cutover.sh
+
 # verify-architecture — governance and architecture checks. Kept separate
 # so architecture drift surfaces under its own target.
-verify-architecture: queue-module-check
+verify-architecture: queue-module-check verify-clip-render-cutover-selftest
 	@bash scripts/ci/check_clip_render_cutover.sh && \
 	$(GO) run ./cmd/archcheck --fast && \
 	$(GO) run ./cmd/architecture-aggregate --dry-run && \

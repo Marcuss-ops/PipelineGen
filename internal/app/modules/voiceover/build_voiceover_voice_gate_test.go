@@ -12,7 +12,6 @@ import (
 
 type countingTTS struct {
 	calls int
-	voice string
 }
 
 func (c *countingTTS) Synthesize(context.Context, voiceover.TTSInput) (voiceover.TTSOutput, error) {

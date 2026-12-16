@@ -208,7 +208,7 @@ func listAmbiguousDriveLocators(ctx context.Context, db *sql.DB, only map[string
 	if err != nil {
 		return nil, fmt.Errorf("query ambiguous Drive locators: %w", err)
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	var out []string
 	for rows.Next() {
 		var id string
@@ -255,7 +255,7 @@ func loadDriveIdentityRows(ctx context.Context, q interface {
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	var out []driveIdentityRow
 	for rows.Next() {
 		var r driveIdentityRow
