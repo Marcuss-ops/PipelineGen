@@ -1,0 +1,72 @@
+{
+ "url": "https://www.youtube.com/watch?v=GFTvB4IUHGk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261216-clips-GFTvB4IUHGk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:07",
+   "end": "00:18",
+   "name": "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una",
+   "category": "hook",
+   "source_title": "Garlasco, i genitori di Chiara Poggi rompono il silenzio - Ore 14 del 05/10/2026",
+   "source_channel": "Rai",
+   "summary": "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una richiesta semplice, quasi impossibile.",
+   "topics": [
+    "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una",
+    "anni",
+    "dopo",
+    "rita",
+    "preda",
+    "giuseppe",
+    "poggi",
+    "tornano",
+    "parlare",
+    "chiara",
+    "fanno",
+    "richiesta",
+    "semplice",
+    "hook",
+    "Garlasco"
+   ],
+   "tags": [
+    "anni",
+    "dopo",
+    "rita",
+    "preda",
+    "giuseppe",
+    "poggi",
+    "tornano",
+    "parlare",
+    "chiara",
+    "fanno",
+    "richiesta",
+    "semplice",
+    "hook",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Chiara Poggi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=gH37Fc4EBfE",
+ "title": "Delitto Garlasco, le contraddizioni di Marco Poggi - Ore 14 Sera 07/05/2026",
+ "channel": "Rai",
+ "celebrity": "Marco Poggi",
+ "speakers": [
+  "Marco Poggi",
+  "Marco Poggi"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Andrea Sempio",
+  "Marco Poggi",
+  "Alberto Stasi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-gH37Fc4EBfE",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:29",
+   "topic": "Fratello minore di Chiara Poggi, amico storico di Andrea Sempio, in queste nuove",
+   "vector_description": "fratello chiara poggi sempio inquirenti minore amico storico andrea queste nuove indagini Marco Poggi Marco Poggi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Fratello minore di Chiara Poggi, amico storico di Andrea Sempio, in queste nuove indagini sul delitto di Garlasco Marco Poggi è stato convocato per tre volte davanti agli inquirenti e a sorpresa nelle carte dell'inchiesta come svela in esclusiva il TG1, il fratello di Chiara viene definito ostile e alle prese con una costante difesa d'ufficio di Sempio, al…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:30",
+   "end": "00:58",
+   "topic": "Inquirenti avrebbero notato una modificazione del contenuto delle sue testimonianze",
+   "vector_description": "prima marco nuova sempio inquirenti avrebbero notato modificazione contenuto testimonianze nell arco Marco Poggi Marco Poggi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "inquirenti avrebbero notato una modificazione del contenuto delle sue testimonianze nell'arco di 18 anni e confermate fino a due mesi prima. La prima volta che Marco viene ascoltato dall'inizio di questa nuova inchiesta è a marzo del 2025, pochi giorni prima che la notizia della nuova indagine su Sempio irrompesse sulla stampa. Siamo a Mestre, città dove…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:59",
+   "end": "01:28",
+   "topic": "In questa prima SIT, Marco non avrebbe menzionato la cantina fra i luoghi frequentati",
+   "vector_description": "avrebbe cantina sempio ragazzi prima marco menzionato luoghi frequentati dall amico dagli Marco Poggi Marco Poggi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "ragazzi. In questa prima SIT, Marco non avrebbe menzionato la cantina fra i luoghi frequentati dall'amico né dagli altri della compagnia. Il 20 maggio un'altra convocazione, sempre nella città veneta, in contemporanea si svolge l'audizione di Stasi e avrebbe dovuto svolgersi anche l'interrogatorio di Sempio, poi disertato. Stavolta la Procura di Pavia cala…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:29",
+   "end": "01:57",
+   "topic": "Sempio, Marco risponde a monosillabi poi aggiunge Io capisco che state facendo il",
+   "vector_description": "sempio marco risponde monosillabi aggiunge capisco facendo vostro lavoro però situazione influenzando Marco Poggi Marco Poggi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Sempio, Marco risponde a monosillabi poi aggiunge Io capisco che state facendo il vostro lavoro, però in questa situazione mi state influenzando. Non so cosa rispondere, perché se do una risposta poi questo scrive Non riesco neanche a finire la frase. In quell'occasione a Marco viene chiesto anche se Sempio fosse a conoscenza dell'esistenza di video intimi…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:15",
+   "topic": "Fratello minore di Chiara Poggi, amico storico di Andrea Sempio, in queste nuove",
+   "vector_description": "fratello chiara poggi sempio minore amico storico andrea queste nuove indagini delitto hook Marco Poggi Garlasco",
+   "summary": "Fratello minore di Chiara Poggi, amico storico di Andrea Sempio, in queste nuove indagini sul delitto di Garlasco Marco Poggi è stato convocato per tre volte davanti agli inquirenti e a sorpresa nelle carte dell'inchiesta come svela in esclusiva il TG1, il fratello di Chiara viene definito ostile e "
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:29",
+   "end": "01:37",
+   "topic": "Sempio, Marco risponde a monosillabi poi aggiunge Io capisco che state facendo il",
+   "vector_description": "sempio marco risponde monosillabi aggiunge capisco facendo vostro lavoro però situazione influenzando micro Marco Poggi Garlasco",
+   "summary": "Sempio, Marco risponde a monosillabi poi aggiunge Io capisco che state facendo il vostro lavoro, però in questa situazione mi state influenzando."
+  }
+ ]
+}

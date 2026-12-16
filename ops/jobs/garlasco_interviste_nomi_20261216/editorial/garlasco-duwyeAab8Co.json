@@ -1,0 +1,73 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=duwyeAab8Co",
+ "title": "Garlasco, scontro in diretta a Zona Bianca: De Rensis e Bocellari contestano Maiolo in diretta",
+ "channel": "Breaking News Italia",
+ "celebrity": "Rete 4 Zona Bianca",
+ "speakers": [
+  "Rete 4 Zona Bianca",
+  "Antonio De Rensis"
+ ],
+ "mentioned_people": [
+  "Alberto Stasi",
+  "Zona Bianca",
+  "Chiara Poggi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-duwyeAab8Co",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:34",
+   "topic": "Ciao a tutti da Nat e benvenuti sul canale",
+   "vector_description": "maiolo momenti boccellari ciao tutti benvenuti canale forte tensione durante puntata zona Rete 4 / Zona Bianca / De Rensis-Bocellari Antonio De Rensis Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Ciao a tutti da Nat e benvenuti sul canale. Momenti di forte tensione durante la puntata di Zona Bianca dedicata al caso Garlasco. Nel corso del dibattito televisivo si è acceso più volte lo scontro tra Tiziana Maiolo e gli avvocati di Alberto Stasi, Antonio De Renzis e Giada Boccellari. Uno dei momenti più discussi è arrivato quando Boccellari ha chiesto…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:36",
+   "end": "01:09",
+   "topic": "Un avvocato che segue direttamente il caso",
+   "vector_description": "boccellari avvocato segue direttamente caso risposta provocato replica immediata secondo legale quella Rete 4 / Zona Bianca / De Rensis-Bocellari Antonio De Rensis Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "un avvocato che segue direttamente il caso. Una risposta che ha provocato la replica immediata di Boccellari. Secondo la legale, quella precisazione dimostrerebbe una conoscenza non completa delle carte. Ma non è finita qui. La tensione è aumentata ulteriormente poco dopo. Boccellari ha sostenuto infatti di dover ripetere un concetto già affrontato perché…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:12",
+   "end": "01:45",
+   "topic": "Maiolo e richiamando gli atti processuali per sostenere le proprie argomentazioni",
+   "vector_description": "maiolo atti volta durante dibattito richiamando processuali sostenere proprie argomentazioni secondo quanto Rete 4 / Zona Bianca / De Rensis-Bocellari Antonio De Rensis Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Maiolo e richiamando gli atti processuali per sostenere le proprie argomentazioni. Secondo quanto riportato, Maiolo avrebbe definito Boccellari una maestrina e accusato De Renzis di comportamenti scorretti ogni volta che i due legali la contraddicevano durante il dibattito. Il risultato, ovviamente, è stato un confronto molto acceso nel quale il tema…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:48",
+   "end": "02:22",
+   "topic": "Dall'argomento principale agli scontri tra gli ospiti",
+   "vector_description": "show ormai talk dall argomento principale agli scontri ospiti discussioni conoscenza degli Rete 4 / Zona Bianca / De Rensis-Bocellari Antonio De Rensis Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "dall'argomento principale agli scontri tra gli ospiti. Le discussioni sulla conoscenza degli atti, le accuse reciproche e le polemiche sul comportamento in studio hanno finito per occupare gran parte della scena lasciando in secondo piano il tema che avrebbe dovuto essere al centro della serata. Una dinamica ormai ricorrente nei talk show dove spesso il…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:14",
+   "topic": "Ciao a tutti da Nat e benvenuti sul canale",
+   "vector_description": "ciao tutti benvenuti canale hook Antonio De Rensis Garlasco",
+   "summary": "Ciao a tutti da Nat e benvenuti sul canale."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:48",
+   "end": "01:56",
+   "topic": "Dall'argomento principale agli scontri tra gli ospiti",
+   "vector_description": "dall argomento principale agli scontri ospiti micro Antonio De Rensis Garlasco",
+   "summary": "dall'argomento principale agli scontri tra gli ospiti."
+  }
+ ]
+}

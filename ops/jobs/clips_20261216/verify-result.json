@@ -1,0 +1,646 @@
+{
+ "ok": true,
+ "jobs_total": 16,
+ "jobs_ok": 16,
+ "segments_total": 181,
+ "issues": [],
+ "jobs": {
+  "broke-BEzS8jPxOw0": {
+   "job_id": "job_1797407550470683801_443a9bff",
+   "video_id": "BEzS8jPxOw0",
+   "expected": 10,
+   "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+   "subfolder_name": "20261216-clips-BEzS8jPxOw0 - 50 Finally Got Revenge on Floyd Mayweather",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 10,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 10,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "18FXOuK_WzgyI5syLHYuoY8kKqnMePDJn",
+   "drive_folder_path": "20261216-clips-BEzS8jPxOw0 - 50 Finally Got Revenge on Floyd Mayweather"
+  },
+  "broke-BTcjVlMhkn4": {
+   "job_id": "job_1797407551480617525_ad02fce9",
+   "video_id": "BTcjVlMhkn4",
+   "expected": 11,
+   "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+   "subfolder_name": "20261216-clips-BTcjVlMhkn4 - Floyd Mayweather Allegedly Completely Broke After Making a Billion",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 11,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 11,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1yVkCl295rnm0nBfdGuDVoEna6kkV2iQz",
+   "drive_folder_path": "20261216-clips-BTcjVlMhkn4 - Floyd Mayweather Allegedly Completely Broke After Making a Billion"
+  },
+  "broke-CQM2H2YUGW4": {
+   "job_id": "job_1797407552489191191_29a0796e",
+   "video_id": "CQM2H2YUGW4",
+   "expected": 8,
+   "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+   "subfolder_name": "20261216-clips-CQM2H2YUGW4 - DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 8,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 8,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1DePmFvpNe_DYlEoYMtJ7R5lZXmgMeMAd",
+   "drive_folder_path": "20261216-clips-CQM2H2YUGW4 - DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke"
+  },
+  "broke-G1donS7Mo_8": {
+   "job_id": "job_1797407553506760980_b157318e",
+   "video_id": "G1donS7Mo_8",
+   "expected": 11,
+   "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+   "subfolder_name": "20261216-clips-G1donS7Mo_8 - Is Floyd Popped - Mayweather Page Hacked & 50 Cent Buying his Watch",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 11,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 11,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1LAf_ULscsupWKLAB8zjlkq5ehioVpld4",
+   "drive_folder_path": "20261216-clips-G1donS7Mo_8 - Is Floyd Popped - Mayweather Page Hacked _ 50 Cent Buying his Watch"
+  },
+  "broke-KTHUxAJPhqg": {
+   "job_id": "job_1797407554515586650_39386cf2",
+   "video_id": "KTHUxAJPhqg",
+   "expected": 9,
+   "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+   "subfolder_name": "20261216-clips-KTHUxAJPhqg - Floyd Mayweather Is Broke - Gambled 7 Figures a Month",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1lR_x7xoJr8lnjP6Edy-629CbztjsGhF8",
+   "drive_folder_path": "20261216-clips-KTHUxAJPhqg - Floyd Mayweather Is Broke - Gambled 7 Figures a Month"
+  },
+  "broke-rPnwADbvdyo": {
+   "job_id": "job_1797407555524875340_572128e0",
+   "video_id": "rPnwADbvdyo",
+   "expected": 9,
+   "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+   "subfolder_name": "20261216-clips-rPnwADbvdyo - Floyd Mayweather Chapter 7 Bankruptcy $16 Million Debt",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1mI1wBHdGrH107xNkrqPgcBka6bblVL7I",
+   "drive_folder_path": "20261216-clips-rPnwADbvdyo - Floyd Mayweather Chapter 7 Bankruptcy _16 Million Debt"
+  },
+  "charleston-QFMZCV7amM4": {
+   "job_id": "job_1797407556549078003_6ab7db65",
+   "video_id": "QFMZCV7amM4",
+   "expected": 7,
+   "folder_id": "19nQpX4O7p6ScljDAFU3FOdqdbVTUk5MW",
+   "subfolder_name": "20261216-clips-QFMZCV7amM4 - Charleston White - They Had to Kill Mo3, He was a Monster (Part 5)",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 7,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 7,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1Ue8ZDb1QwpuERlnC66g9u_oIUy2YM9Xy",
+   "drive_folder_path": "20261216-clips-QFMZCV7amM4 - Charleston White - They Had to Kill Mo3_ He was a Monster _Part 5_"
+  },
+  "charleston-byG2_0gACAg": {
+   "job_id": "job_1797407557559791777_35d20f59",
+   "video_id": "byG2_0gACAg",
+   "expected": 7,
+   "folder_id": "19nQpX4O7p6ScljDAFU3FOdqdbVTUk5MW",
+   "subfolder_name": "20261216-clips-byG2_0gACAg - Charleston White on Beef with Say Cheese TV's Shawn Cotton",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 7,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 7,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1etsjOvrY7uspxKstgAsxAY8PL557zT6D",
+   "drive_folder_path": "20261216-clips-byG2_0gACAg - Charleston White on Beef with Say Cheese TV_s Shawn Cotton"
+  },
+  "charleston-taY0baNAJxg": {
+   "job_id": "job_1797407558570042148_181c5077",
+   "video_id": "taY0baNAJxg",
+   "expected": 8,
+   "folder_id": "19nQpX4O7p6ScljDAFU3FOdqdbVTUk5MW",
+   "subfolder_name": "20261216-clips-taY0baNAJxg - Charleston White - Adin Ross Called Cops on Me After I Accused Him of Illuminati",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 8,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 8,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1p_wlAF9LDJO850zBo7D0gRwePexsRUEM",
+   "drive_folder_path": "20261216-clips-taY0baNAJxg - Charleston White - Adin Ross Called Cops on Me After I Accused Him of Illuminati"
+  },
+  "fredo-T7A1yiy1p7k": {
+   "job_id": "job_1797407559580791265_ca1d386b",
+   "video_id": "T7A1yiy1p7k",
+   "expected": 8,
+   "folder_id": "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD",
+   "subfolder_name": "20261216-clips-T7A1yiy1p7k - Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 8,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 8,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1_oPTE3KngxuLVnYmqaTPA7igo03_g0sz",
+   "drive_folder_path": "20261216-clips-T7A1yiy1p7k - Fredo Bang on Being Sober_ Guns in Videos_ Dating Young Thug_s Sister"
+  },
+  "fredo-guH_BTLInOc": {
+   "job_id": "job_1797407560597249257_29765fca",
+   "video_id": "guH_BTLInOc",
+   "expected": 9,
+   "folder_id": "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD",
+   "subfolder_name": "20261216-clips-guH_BTLInOc - Fredo Bang on NBA Youngboy, Gee Money, Louis BadAzz (Full Interview)",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1CtqQVGHcHljhLIDeaD6Zk3Ivxf1OSTia",
+   "drive_folder_path": "20261216-clips-guH_BTLInOc - Fredo Bang on NBA Youngboy_ Gee Money_ Louis BadAzz _Full Interview_"
+  },
+  "poetik-TTnIBGOl43o": {
+   "job_id": "job_1797407562210104215_b132f210",
+   "video_id": "TTnIBGOl43o",
+   "expected": 9,
+   "folder_id": "16YmDZ_fwvX0sPcIq6dEgcobPOpZy71uW",
+   "subfolder_name": "20261216-clips-TTnIBGOl43o - KevOnStage Finally Responds To DJ Vlad",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1FXT557xWhKps0OXt2nI2U-VhuP7IIBGl",
+   "drive_folder_path": "20261216-clips-TTnIBGOl43o - KevOnStage Finally Responds To DJ Vlad"
+  },
+  "poetik-fmdLjlYVD_Q": {
+   "job_id": "job_1797407563328619922_f5c7a8f4",
+   "video_id": "fmdLjlYVD_Q",
+   "expected": 8,
+   "folder_id": "1s5dNl6a5PvmtoKcWxtYqeorneTFGzJ6l",
+   "subfolder_name": "20261216-clips-fmdLjlYVD_Q - More Confirmation Sauce Walka Will Do Life In Prison",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 8,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 8,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "11yAfNI9P6HWqNEp_hlkiquP3GS9ESrfJ",
+   "drive_folder_path": "20261216-clips-fmdLjlYVD_Q - More Confirmation Sauce Walka Will Do Life In Prison"
+  },
+  "rai-_L1Nv60gnJA": {
+   "job_id": "job_1797407564341151796_d6dac97a",
+   "video_id": "_L1Nv60gnJA",
+   "expected": 9,
+   "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+   "subfolder_name": "20261216-clips-_L1Nv60gnJA",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1uJ6MJeqTEbqPKwux_5ffdHhJVuWepKST",
+   "drive_folder_path": "20261216-clips-_L1Nv60gnJA"
+  },
+  "yaya-eaAHXmTPJEA": {
+   "job_id": "job_1797407565357251877_d67c5b38",
+   "video_id": "eaAHXmTPJEA",
+   "expected": 10,
+   "folder_id": "1oUoO6E4b-t2LVOzfMsmpPO4Aw6j16-9i",
+   "subfolder_name": "20261216-clips-eaAHXmTPJEA - Yaya Mayweather on Growing Up a Mayweather, NBA Youngboy",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 10,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 10,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1-hfqPYD8KAe3SyQNNDVbia9PBdi2il8n",
+   "drive_folder_path": "20261216-clips-eaAHXmTPJEA - Yaya Mayweather on Growing Up a Mayweather_ NBA Youngboy"
+  },
+  "yaya-eaAHXmTPJEA-more": {
+   "job_id": "job_1797409910607305589_86dc98a4",
+   "video_id": "eaAHXmTPJEA",
+   "expected": 48,
+   "folder_id": "1oUoO6E4b-t2LVOzfMsmpPO4Aw6j16-9i",
+   "subfolder_name": "20261216-clips-eaAHXmTPJEA - Yaya Mayweather on Growing Up a Mayweather, NBA Youngboy",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 48,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 48,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1-hfqPYD8KAe3SyQNNDVbia9PBdi2il8n",
+   "drive_folder_path": "20261216-clips-eaAHXmTPJEA - Yaya Mayweather on Growing Up a Mayweather_ NBA Youngboy"
+  }
+ },
+ "folders": {
+  "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo|20261216-clips-BEzS8jPxOw0 - 50 Finally Got Revenge on Floyd Mayweather": {
+   "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+   "subfolder_name": "20261216-clips-BEzS8jPxOw0 - 50 Finally Got Revenge on Floyd Mayweather",
+   "drive_folder_id": "18FXOuK_WzgyI5syLHYuoY8kKqnMePDJn",
+   "expected": 10,
+   "jobs": [
+    "broke-BEzS8jPxOw0"
+   ],
+   "search_count": 10,
+   "unique_assets": 10,
+   "duplicates": 0,
+   "assembly_ready": 10,
+   "search_indexed": 10,
+   "per_video": {
+    "BEzS8jPxOw0": 10
+   },
+   "drive_files": 10
+  },
+  "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo|20261216-clips-BTcjVlMhkn4 - Floyd Mayweather Allegedly Completely Broke After Making a Billion": {
+   "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+   "subfolder_name": "20261216-clips-BTcjVlMhkn4 - Floyd Mayweather Allegedly Completely Broke After Making a Billion",
+   "drive_folder_id": "1yVkCl295rnm0nBfdGuDVoEna6kkV2iQz",
+   "expected": 11,
+   "jobs": [
+    "broke-BTcjVlMhkn4"
+   ],
+   "search_count": 11,
+   "unique_assets": 11,
+   "duplicates": 0,
+   "assembly_ready": 11,
+   "search_indexed": 11,
+   "per_video": {
+    "BTcjVlMhkn4": 11
+   },
+   "drive_files": 11
+  },
+  "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo|20261216-clips-CQM2H2YUGW4 - DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke": {
+   "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+   "subfolder_name": "20261216-clips-CQM2H2YUGW4 - DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke",
+   "drive_folder_id": "1DePmFvpNe_DYlEoYMtJ7R5lZXmgMeMAd",
+   "expected": 8,
+   "jobs": [
+    "broke-CQM2H2YUGW4"
+   ],
+   "search_count": 8,
+   "unique_assets": 8,
+   "duplicates": 0,
+   "assembly_ready": 8,
+   "search_indexed": 8,
+   "per_video": {
+    "CQM2H2YUGW4": 8
+   },
+   "drive_files": 8
+  },
+  "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo|20261216-clips-G1donS7Mo_8 - Is Floyd Popped - Mayweather Page Hacked & 50 Cent Buying his Watch": {
+   "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+   "subfolder_name": "20261216-clips-G1donS7Mo_8 - Is Floyd Popped - Mayweather Page Hacked & 50 Cent Buying his Watch",
+   "drive_folder_id": "1LAf_ULscsupWKLAB8zjlkq5ehioVpld4",
+   "expected": 11,
+   "jobs": [
+    "broke-G1donS7Mo_8"
+   ],
+   "search_count": 11,
+   "unique_assets": 11,
+   "duplicates": 0,
+   "assembly_ready": 11,
+   "search_indexed": 11,
+   "per_video": {
+    "G1donS7Mo_8": 11
+   },
+   "drive_files": 11
+  },
+  "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo|20261216-clips-KTHUxAJPhqg - Floyd Mayweather Is Broke - Gambled 7 Figures a Month": {
+   "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+   "subfolder_name": "20261216-clips-KTHUxAJPhqg - Floyd Mayweather Is Broke - Gambled 7 Figures a Month",
+   "drive_folder_id": "1lR_x7xoJr8lnjP6Edy-629CbztjsGhF8",
+   "expected": 9,
+   "jobs": [
+    "broke-KTHUxAJPhqg"
+   ],
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "per_video": {
+    "KTHUxAJPhqg": 9
+   },
+   "drive_files": 9
+  },
+  "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo|20261216-clips-rPnwADbvdyo - Floyd Mayweather Chapter 7 Bankruptcy $16 Million Debt": {
+   "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+   "subfolder_name": "20261216-clips-rPnwADbvdyo - Floyd Mayweather Chapter 7 Bankruptcy $16 Million Debt",
+   "drive_folder_id": "1mI1wBHdGrH107xNkrqPgcBka6bblVL7I",
+   "expected": 9,
+   "jobs": [
+    "broke-rPnwADbvdyo"
+   ],
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "per_video": {
+    "rPnwADbvdyo": 9
+   },
+   "drive_files": 9
+  },
+  "19nQpX4O7p6ScljDAFU3FOdqdbVTUk5MW|20261216-clips-QFMZCV7amM4 - Charleston White - They Had to Kill Mo3, He was a Monster (Part 5)": {
+   "folder_id": "19nQpX4O7p6ScljDAFU3FOdqdbVTUk5MW",
+   "subfolder_name": "20261216-clips-QFMZCV7amM4 - Charleston White - They Had to Kill Mo3, He was a Monster (Part 5)",
+   "drive_folder_id": "1Ue8ZDb1QwpuERlnC66g9u_oIUy2YM9Xy",
+   "expected": 7,
+   "jobs": [
+    "charleston-QFMZCV7amM4"
+   ],
+   "search_count": 7,
+   "unique_assets": 7,
+   "duplicates": 0,
+   "assembly_ready": 7,
+   "search_indexed": 7,
+   "per_video": {
+    "QFMZCV7amM4": 7
+   },
+   "drive_files": 7
+  },
+  "19nQpX4O7p6ScljDAFU3FOdqdbVTUk5MW|20261216-clips-byG2_0gACAg - Charleston White on Beef with Say Cheese TV's Shawn Cotton": {
+   "folder_id": "19nQpX4O7p6ScljDAFU3FOdqdbVTUk5MW",
+   "subfolder_name": "20261216-clips-byG2_0gACAg - Charleston White on Beef with Say Cheese TV's Shawn Cotton",
+   "drive_folder_id": "1etsjOvrY7uspxKstgAsxAY8PL557zT6D",
+   "expected": 7,
+   "jobs": [
+    "charleston-byG2_0gACAg"
+   ],
+   "search_count": 7,
+   "unique_assets": 7,
+   "duplicates": 0,
+   "assembly_ready": 7,
+   "search_indexed": 7,
+   "per_video": {
+    "byG2_0gACAg": 7
+   },
+   "drive_files": 7
+  },
+  "19nQpX4O7p6ScljDAFU3FOdqdbVTUk5MW|20261216-clips-taY0baNAJxg - Charleston White - Adin Ross Called Cops on Me After I Accused Him of Illuminati": {
+   "folder_id": "19nQpX4O7p6ScljDAFU3FOdqdbVTUk5MW",
+   "subfolder_name": "20261216-clips-taY0baNAJxg - Charleston White - Adin Ross Called Cops on Me After I Accused Him of Illuminati",
+   "drive_folder_id": "1p_wlAF9LDJO850zBo7D0gRwePexsRUEM",
+   "expected": 8,
+   "jobs": [
+    "charleston-taY0baNAJxg"
+   ],
+   "search_count": 8,
+   "unique_assets": 8,
+   "duplicates": 0,
+   "assembly_ready": 8,
+   "search_indexed": 8,
+   "per_video": {
+    "taY0baNAJxg": 8
+   },
+   "drive_files": 8
+  },
+  "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD|20261216-clips-T7A1yiy1p7k - Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister": {
+   "folder_id": "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD",
+   "subfolder_name": "20261216-clips-T7A1yiy1p7k - Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister",
+   "drive_folder_id": "1_oPTE3KngxuLVnYmqaTPA7igo03_g0sz",
+   "expected": 8,
+   "jobs": [
+    "fredo-T7A1yiy1p7k"
+   ],
+   "search_count": 8,
+   "unique_assets": 8,
+   "duplicates": 0,
+   "assembly_ready": 8,
+   "search_indexed": 8,
+   "per_video": {
+    "T7A1yiy1p7k": 8
+   },
+   "drive_files": 8
+  },
+  "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD|20261216-clips-guH_BTLInOc - Fredo Bang on NBA Youngboy, Gee Money, Louis BadAzz (Full Interview)": {
+   "folder_id": "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD",
+   "subfolder_name": "20261216-clips-guH_BTLInOc - Fredo Bang on NBA Youngboy, Gee Money, Louis BadAzz (Full Interview)",
+   "drive_folder_id": "1CtqQVGHcHljhLIDeaD6Zk3Ivxf1OSTia",
+   "expected": 9,
+   "jobs": [
+    "fredo-guH_BTLInOc"
+   ],
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "per_video": {
+    "guH_BTLInOc": 9
+   },
+   "drive_files": 9
+  },
+  "16YmDZ_fwvX0sPcIq6dEgcobPOpZy71uW|20261216-clips-TTnIBGOl43o - KevOnStage Finally Responds To DJ Vlad": {
+   "folder_id": "16YmDZ_fwvX0sPcIq6dEgcobPOpZy71uW",
+   "subfolder_name": "20261216-clips-TTnIBGOl43o - KevOnStage Finally Responds To DJ Vlad",
+   "drive_folder_id": "1FXT557xWhKps0OXt2nI2U-VhuP7IIBGl",
+   "expected": 9,
+   "jobs": [
+    "poetik-TTnIBGOl43o"
+   ],
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "per_video": {
+    "TTnIBGOl43o": 9
+   },
+   "drive_files": 9
+  },
+  "1s5dNl6a5PvmtoKcWxtYqeorneTFGzJ6l|20261216-clips-fmdLjlYVD_Q - More Confirmation Sauce Walka Will Do Life In Prison": {
+   "folder_id": "1s5dNl6a5PvmtoKcWxtYqeorneTFGzJ6l",
+   "subfolder_name": "20261216-clips-fmdLjlYVD_Q - More Confirmation Sauce Walka Will Do Life In Prison",
+   "drive_folder_id": "11yAfNI9P6HWqNEp_hlkiquP3GS9ESrfJ",
+   "expected": 8,
+   "jobs": [
+    "poetik-fmdLjlYVD_Q"
+   ],
+   "search_count": 8,
+   "unique_assets": 8,
+   "duplicates": 0,
+   "assembly_ready": 8,
+   "search_indexed": 8,
+   "per_video": {
+    "fmdLjlYVD_Q": 8
+   },
+   "drive_files": 8
+  },
+  "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI|20261216-clips-_L1Nv60gnJA": {
+   "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+   "subfolder_name": "20261216-clips-_L1Nv60gnJA",
+   "drive_folder_id": "1uJ6MJeqTEbqPKwux_5ffdHhJVuWepKST",
+   "expected": 9,
+   "jobs": [
+    "rai-_L1Nv60gnJA"
+   ],
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "per_video": {
+    "_L1Nv60gnJA": 9
+   },
+   "drive_files": 9
+  },
+  "1oUoO6E4b-t2LVOzfMsmpPO4Aw6j16-9i|20261216-clips-eaAHXmTPJEA - Yaya Mayweather on Growing Up a Mayweather, NBA Youngboy": {
+   "folder_id": "1oUoO6E4b-t2LVOzfMsmpPO4Aw6j16-9i",
+   "subfolder_name": "20261216-clips-eaAHXmTPJEA - Yaya Mayweather on Growing Up a Mayweather, NBA Youngboy",
+   "drive_folder_id": "1-hfqPYD8KAe3SyQNNDVbia9PBdi2il8n",
+   "expected": 58,
+   "jobs": [
+    "yaya-eaAHXmTPJEA",
+    "yaya-eaAHXmTPJEA-more"
+   ],
+   "search_count": 58,
+   "unique_assets": 58,
+   "duplicates": 0,
+   "assembly_ready": 58,
+   "search_indexed": 58,
+   "per_video": {
+    "eaAHXmTPJEA": 58
+   },
+   "drive_files": 58
+  }
+ },
+ "inventory": {
+  "BEzS8jPxOw0": {
+   "expected": 10,
+   "matched": 10,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "BTcjVlMhkn4": {
+   "expected": 11,
+   "matched": 11,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "CQM2H2YUGW4": {
+   "expected": 8,
+   "matched": 8,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "G1donS7Mo_8": {
+   "expected": 11,
+   "matched": 11,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "KTHUxAJPhqg": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "rPnwADbvdyo": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "QFMZCV7amM4": {
+   "expected": 7,
+   "matched": 7,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "byG2_0gACAg": {
+   "expected": 7,
+   "matched": 7,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "taY0baNAJxg": {
+   "expected": 8,
+   "matched": 8,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "T7A1yiy1p7k": {
+   "expected": 8,
+   "matched": 8,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "guH_BTLInOc": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "TTnIBGOl43o": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "fmdLjlYVD_Q": {
+   "expected": 8,
+   "matched": 8,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "_L1Nv60gnJA": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "eaAHXmTPJEA": {
+   "expected": 58,
+   "matched": 58,
+   "bad_index_state": 0,
+   "not_ready": 0
+  }
+ }
+}

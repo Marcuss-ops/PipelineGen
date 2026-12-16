@@ -1,0 +1,73 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=z9op1FyoeMY",
+ "title": "Garlasco: parla Angela Taccia, legale di Andrea Sempio - Ore 14 Sera 28/05/2026",
+ "channel": "Rai",
+ "celebrity": "Avvocato Sempio",
+ "speakers": [
+  "Avvocato Sempio",
+  "Angela Taccia"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "Ore 14"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-z9op1FyoeMY",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:37",
+   "topic": "Benvenuta al TV2 di Milano, l'avvocato Angela Tacchia, grazie per aver accettato il",
+   "vector_description": "avvocato sempio benvenuta milano angela tacchia grazie aver accettato nostro invito forse Avvocato Sempio / Angela Taccia Angela Taccia Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Benvenuta al TV2 di Milano, l'avvocato Angela Tacchia, grazie per aver accettato il nostro invito, avvocato. voi. Io ho detto che forse oggi è stata una giornata non facile per la difesa di Sempio. Sempio. È così? Beh, da un anno e mezzo che sono giornate, diciamo, frizzantine. E quando mi è stato girato il comunicato stampa, dopo penso neanche 3 minuti ho…"
+  },
+  {
+   "clip_id": 2,
+   "start": "03:22",
+   "end": "03:54",
+   "topic": "Il reale assassino di Chiara Poggi prima delle prove, vogliono accertarmi adesso lo",
+   "vector_description": "pericolosità sociale adesso perché chiuse indagini reale assassino chiara poggi prima prove Avvocato Sempio / Angela Taccia Angela Taccia Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "il reale assassino di Chiara Poggi prima delle prove, vogliono accertarmi adesso lo stato cioè, eh, di salute psichiatrico di Andrea Sempio? Anche la pericolosità sociale? Ah, ma appunto, la pericolosità sociale ma perché? Chiuse, in teoria, perché le indagini concretamente non finiscono mai, e questa è la dimostrazione chiuse le indagini, cosa succede? Che…"
+  },
+  {
+   "clip_id": 3,
+   "start": "06:41",
+   "end": "07:13",
+   "topic": "Vedete in presente come saremmo più belli con le luci, che adesso stanno ripartendo",
+   "vector_description": "andrea guardare suoi materiale vedete presente saremmo belli luci adesso stanno ripartendo Avvocato Sempio / Angela Taccia Angela Taccia Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "vedete in presente come saremmo più belli con le luci, che adesso stanno ripartendo. Se io posso tornare eh su sulla conoscenza che lei ha di Andrea A di Andrea Sempio. Noi Andrea non lo conoscevamo fino a quando non c'è stata la Discovery e quindi abbiamo cominciato anche noi a guardare in queste carte anche noi a guardare nei suoi ricordi nei suoi diari,…"
+  },
+  {
+   "clip_id": 4,
+   "start": "10:02",
+   "end": "10:34",
+   "topic": "Difenderlo, io non penso proprio che Andrea Sempio abbia leso qualche dignità o onore",
+   "vector_description": "proprio nostri ospiti funziona tutto caduto visto difenderlo penso andrea sempio abbia Avvocato Sempio / Angela Taccia Angela Taccia Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "difenderlo, io non penso proprio che Andrea Sempio abbia leso qualche dignità o onore. un accordo adulti consenzienti Certo, fanno quello che vogliono. non c'è problema. Allora, ehm, queste altre domande, ovviamente, adesso arrivano i nostri i nostri ospiti. Intanto proprio stiamo cristallizzare poi se mi dite se funziona tutto. No non funziona tutto, va…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:15",
+   "topic": "Benvenuta al TV2 di Milano, l'avvocato Angela Tacchia, grazie per aver accettato il",
+   "vector_description": "avvocato benvenuta milano angela tacchia grazie aver accettato nostro invito hook Angela Taccia Garlasco",
+   "summary": "Benvenuta al TV2 di Milano, l'avvocato Angela Tacchia, grazie per aver accettato il nostro invito, avvocato."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "10:02",
+   "end": "10:10",
+   "topic": "Difenderlo, io non penso proprio che Andrea Sempio abbia leso qualche dignità o onore",
+   "vector_description": "difenderlo penso proprio andrea sempio abbia leso qualche dignità onore micro Angela Taccia Garlasco",
+   "summary": "difenderlo, io non penso proprio che Andrea Sempio abbia leso qualche dignità o onore."
+  }
+ ]
+}

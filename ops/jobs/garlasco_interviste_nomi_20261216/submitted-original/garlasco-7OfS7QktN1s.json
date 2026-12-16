@@ -1,0 +1,317 @@
+{
+ "url": "https://www.youtube.com/watch?v=7OfS7QktN1s",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261216-clips-7OfS7QktN1s",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:08",
+   "name": "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che",
+   "category": "interview",
+   "source_title": "GARLASCO, GILETTI: «ESCLUSIVO, CHE COSA SI SONO DETTI GAROFANO E MARINO? QUESTA SERA UN DOCUMENTO»",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che intercorre tra il generale Garofano e il",
+   "topics": [
+    "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che",
+    "sera",
+    "cose",
+    "caso",
+    "garlasco",
+    "parleremo",
+    "telefonata",
+    "intercorre",
+    "generale",
+    "garofano",
+    "tenente",
+    "Massimo",
+    "Giletti",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "sera",
+    "cose",
+    "caso",
+    "garlasco",
+    "parleremo",
+    "telefonata",
+    "intercorre",
+    "generale",
+    "garofano",
+    "tenente",
+    "Massimo",
+    "Giletti",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Massimo Giletti",
+    "Massimo Giletti"
+   ],
+   "mentioned_people": [
+    "Rai",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:08",
+   "end": "00:15",
+   "name": "Generale Garofano e il tenente colonnello Marino",
+   "category": "interview",
+   "source_title": "GARLASCO, GILETTI: «ESCLUSIVO, CHE COSA SI SONO DETTI GAROFANO E MARINO? QUESTA SERA UN DOCUMENTO»",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "generale Garofano e il tenente colonnello Marino. È una telefonata particolare, è avvenuta il 5 gennaio del",
+   "topics": [
+    "Generale Garofano e il tenente colonnello Marino",
+    "generale",
+    "garofano",
+    "tenente",
+    "colonnello",
+    "marino",
+    "telefonata",
+    "particolare",
+    "avvenuta",
+    "gennaio",
+    "Massimo",
+    "Giletti",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "generale",
+    "garofano",
+    "tenente",
+    "colonnello",
+    "marino",
+    "telefonata",
+    "particolare",
+    "avvenuta",
+    "gennaio",
+    "Massimo",
+    "Giletti",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Massimo Giletti",
+    "Massimo Giletti"
+   ],
+   "mentioned_people": [
+    "Rai",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:15",
+   "end": "00:20",
+   "name": "Che cosa si sono detti?",
+   "category": "interview",
+   "source_title": "GARLASCO, GILETTI: «ESCLUSIVO, CHE COSA SI SONO DETTI GAROFANO E MARINO? QUESTA SERA UN DOCUMENTO»",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "2026. 2026. Che cosa si sono detti? Perché, secondo la Procura, è una telefonata da",
+   "topics": [
+    "Che cosa si sono detti?",
+    "detti",
+    "perché",
+    "secondo",
+    "procura",
+    "telefonata",
+    "attenzionare",
+    "Massimo",
+    "Giletti",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "detti",
+    "perché",
+    "secondo",
+    "procura",
+    "telefonata",
+    "attenzionare",
+    "Massimo",
+    "Giletti",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Massimo Giletti",
+    "Massimo Giletti"
+   ],
+   "mentioned_people": [
+    "Rai",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:22",
+   "end": "00:31",
+   "name": "Questa sera, attraverso un documento esclusivo, vi racconteremo che cosa è successo",
+   "category": "interview",
+   "source_title": "GARLASCO, GILETTI: «ESCLUSIVO, CHE COSA SI SONO DETTI GAROFANO E MARINO? QUESTA SERA UN DOCUMENTO»",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "attenzionare. attenzionare. Questa sera, attraverso un documento esclusivo, vi racconteremo che cosa è",
+   "topics": [
+    "Questa sera, attraverso un documento esclusivo, vi racconteremo che cosa è successo",
+    "attenzionare",
+    "sera",
+    "attraverso",
+    "documento",
+    "esclusivo",
+    "racconteremo",
+    "successo",
+    "Massimo",
+    "Giletti",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "attenzionare",
+    "sera",
+    "attraverso",
+    "documento",
+    "esclusivo",
+    "racconteremo",
+    "successo",
+    "Massimo",
+    "Giletti",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Massimo Giletti",
+    "Massimo Giletti"
+   ],
+   "mentioned_people": [
+    "Rai",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:08",
+   "name": "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che",
+   "category": "hook",
+   "source_title": "GARLASCO, GILETTI: «ESCLUSIVO, CHE COSA SI SONO DETTI GAROFANO E MARINO? QUESTA SERA UN DOCUMENTO»",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che intercorre tra il generale Garofano e il tenente",
+   "topics": [
+    "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che",
+    "sera",
+    "cose",
+    "caso",
+    "garlasco",
+    "parleremo",
+    "telefonata",
+    "intercorre",
+    "generale",
+    "garofano",
+    "tenente",
+    "hook",
+    "Massimo",
+    "Giletti"
+   ],
+   "tags": [
+    "sera",
+    "cose",
+    "caso",
+    "garlasco",
+    "parleremo",
+    "telefonata",
+    "intercorre",
+    "generale",
+    "garofano",
+    "tenente",
+    "hook",
+    "Massimo",
+    "Giletti"
+   ],
+   "speakers": [
+    "Massimo Giletti",
+    "Massimo Giletti"
+   ],
+   "mentioned_people": [
+    "Rai",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:22",
+   "end": "00:30",
+   "name": "Attenzionare",
+   "category": "micro",
+   "source_title": "GARLASCO, GILETTI: «ESCLUSIVO, CHE COSA SI SONO DETTI GAROFANO E MARINO? QUESTA SERA UN DOCUMENTO»",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "attenzionare.",
+   "topics": [
+    "Attenzionare",
+    "attenzionare",
+    "micro",
+    "Massimo",
+    "Giletti",
+    "Garlasco"
+   ],
+   "tags": [
+    "attenzionare",
+    "micro",
+    "Massimo",
+    "Giletti",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Massimo Giletti",
+    "Massimo Giletti"
+   ],
+   "mentioned_people": [
+    "Rai",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  }
+ ]
+}

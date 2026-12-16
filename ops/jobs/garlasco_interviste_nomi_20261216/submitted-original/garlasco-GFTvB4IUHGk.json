@@ -1,0 +1,349 @@
+{
+ "url": "https://www.youtube.com/watch?v=GFTvB4IUHGk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261216-clips-GFTvB4IUHGk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:07",
+   "end": "00:20",
+   "name": "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una",
+   "category": "interview",
+   "source_title": "Garlasco, i genitori di Chiara Poggi rompono il silenzio - Ore 14 del 05/10/2026",
+   "source_channel": "Rai",
+   "summary": "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una richiesta semplice, quasi impossibile. Vorremmo solo che la storia fosse finita. Dopo 19 anni Chiara ha il diritto di riposare in pace. La nuova inchiesta di Pavia quella che vede Andrea Sempio al centro delle indagini non ha cambiato la loro convinzione. Per i genitori…",
+   "topics": [
+    "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una",
+    "chiara",
+    "anni",
+    "dopo",
+    "rita",
+    "preda",
+    "giuseppe",
+    "poggi",
+    "tornano",
+    "parlare",
+    "fanno",
+    "richiesta",
+    "semplice",
+    "Genitori",
+    "Garlasco",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "chiara",
+    "anni",
+    "dopo",
+    "rita",
+    "preda",
+    "giuseppe",
+    "poggi",
+    "tornano",
+    "parlare",
+    "fanno",
+    "richiesta",
+    "semplice",
+    "Genitori",
+    "Garlasco",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "00:21",
+   "end": "00:41",
+   "name": "Delle indagini non ha cambiato la loro convinzione",
+   "category": "interview",
+   "source_title": "Garlasco, i genitori di Chiara Poggi rompono il silenzio - Ore 14 del 05/10/2026",
+   "source_channel": "Rai",
+   "summary": "delle indagini non ha cambiato la loro convinzione. Per i genitori di Chiara il colpevole resta Alberto Stasi. La giustizia ci ha dato un colpevole ed è Stasi. Finché la giustizia non ci dirà un altro nome per noi è lui. Ma c'è una frase che lascia aperta una porta. Se la giustizia ci darà un nuovo colpevole",
+   "topics": [
+    "Delle indagini non ha cambiato la loro convinzione",
+    "colpevole",
+    "giustizia",
+    "stasi",
+    "indagini",
+    "cambiato",
+    "convinzione",
+    "genitori",
+    "chiara",
+    "resta",
+    "alberto",
+    "dato",
+    "finché",
+    "Poggi",
+    "Garlasco"
+   ],
+   "tags": [
+    "colpevole",
+    "giustizia",
+    "stasi",
+    "indagini",
+    "cambiato",
+    "convinzione",
+    "genitori",
+    "chiara",
+    "resta",
+    "alberto",
+    "dato",
+    "finché",
+    "Poggi",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "00:41",
+   "end": "01:00",
+   "name": "Sul DNA trovato sulle unghie di Chiara e sull'impronta 33 elementi attribuiti dai PM a",
+   "category": "interview",
+   "source_title": "Garlasco, i genitori di Chiara Poggi rompono il silenzio - Ore 14 del 05/10/2026",
+   "source_channel": "Rai",
+   "summary": "prenderemo atto. Sul DNA trovato sulle unghie di Chiara e sull'impronta 33 elementi attribuiti dai PM a Sempio, i Poggi non si sbilanciano. Sono cose tecniche, ci sono periti che litigano tra loro. Facciano gli accertamenti che devono fare. Ma c'è una ferita che per loro è ancora aperta. La sensazione che con la nuova indagine",
+   "topics": [
+    "Sul DNA trovato sulle unghie di Chiara e sull'impronta 33 elementi attribuiti dai PM a",
+    "prenderemo",
+    "atto",
+    "trovato",
+    "unghie",
+    "chiara",
+    "sull",
+    "impronta",
+    "elementi",
+    "attribuiti",
+    "sempio",
+    "poggi",
+    "sbilanciano",
+    "Genitori",
+    "Garlasco",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "prenderemo",
+    "atto",
+    "trovato",
+    "unghie",
+    "chiara",
+    "sull",
+    "impronta",
+    "elementi",
+    "attribuiti",
+    "sempio",
+    "poggi",
+    "sbilanciano",
+    "Genitori",
+    "Garlasco",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "01:02",
+   "end": "01:20",
+   "name": "Poi quelle intercettazioni delle loro conversazioni private finite negli atti e",
+   "category": "interview",
+   "source_title": "Garlasco, i genitori di Chiara Poggi rompono il silenzio - Ore 14 del 05/10/2026",
+   "source_channel": "Rai",
+   "summary": "poi quelle intercettazioni delle loro conversazioni private finite negli atti e raccontate in TV. Ci siamo sentiti umiliati. E allora Giuseppe e Rita tornano al ricordo della loro figlia, una ragazza giudiziosa, riservata, che voleva diventare manager. L'ultima immagine che il padre conserva è quella",
+   "topics": [
+    "Poi quelle intercettazioni delle loro conversazioni private finite negli atti e",
+    "quelle",
+    "intercettazioni",
+    "conversazioni",
+    "private",
+    "finite",
+    "negli",
+    "atti",
+    "raccontate",
+    "sentiti",
+    "umiliati",
+    "giuseppe",
+    "rita",
+    "Genitori",
+    "Chiara",
+    "Poggi",
+    "Garlasco",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "quelle",
+    "intercettazioni",
+    "conversazioni",
+    "private",
+    "finite",
+    "negli",
+    "atti",
+    "raccontate",
+    "sentiti",
+    "umiliati",
+    "giuseppe",
+    "rita",
+    "Genitori",
+    "Chiara",
+    "Poggi",
+    "Garlasco",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "00:07",
+   "end": "00:20",
+   "name": "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una",
+   "category": "hook",
+   "source_title": "Garlasco, i genitori di Chiara Poggi rompono il silenzio - Ore 14 del 05/10/2026",
+   "source_channel": "Rai",
+   "summary": "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una richiesta semplice, quasi impossibile.",
+   "topics": [
+    "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una",
+    "anni",
+    "dopo",
+    "rita",
+    "preda",
+    "giuseppe",
+    "poggi",
+    "tornano",
+    "parlare",
+    "chiara",
+    "fanno",
+    "richiesta",
+    "semplice",
+    "hook",
+    "Garlasco"
+   ],
+   "tags": [
+    "anni",
+    "dopo",
+    "rita",
+    "preda",
+    "giuseppe",
+    "poggi",
+    "tornano",
+    "parlare",
+    "chiara",
+    "fanno",
+    "richiesta",
+    "semplice",
+    "hook",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "01:02",
+   "end": "01:10",
+   "name": "Poi quelle intercettazioni delle loro conversazioni private finite negli atti e",
+   "category": "micro",
+   "source_title": "Garlasco, i genitori di Chiara Poggi rompono il silenzio - Ore 14 del 05/10/2026",
+   "source_channel": "Rai",
+   "summary": "poi quelle intercettazioni delle loro conversazioni private finite negli atti e raccontate in TV.",
+   "topics": [
+    "Poi quelle intercettazioni delle loro conversazioni private finite negli atti e",
+    "quelle",
+    "intercettazioni",
+    "conversazioni",
+    "private",
+    "finite",
+    "negli",
+    "atti",
+    "raccontate",
+    "micro",
+    "Chiara",
+    "Poggi",
+    "Garlasco"
+   ],
+   "tags": [
+    "quelle",
+    "intercettazioni",
+    "conversazioni",
+    "private",
+    "finite",
+    "negli",
+    "atti",
+    "raccontate",
+    "micro",
+    "Chiara",
+    "Poggi",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Chiara Poggi"
+   ]
+  }
+ ]
+}

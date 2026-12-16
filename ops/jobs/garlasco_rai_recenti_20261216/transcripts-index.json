@@ -1,0 +1,47 @@
+[
+ {
+  "group": "garlasco",
+  "video_id": "lU7ixPfVoAw",
+  "ok": true,
+  "language": "it",
+  "cues": 31,
+  "chars": 1172,
+  "duration_s": 68
+ },
+ {
+  "group": "garlasco",
+  "video_id": "yzN_iub7JGo",
+  "ok": true,
+  "language": "it",
+  "cues": 170,
+  "chars": 6015,
+  "duration_s": 472
+ },
+ {
+  "group": "garlasco",
+  "video_id": "WQg_v_4tzQM",
+  "ok": true,
+  "language": "it",
+  "cues": 27,
+  "chars": 1064,
+  "duration_s": 65
+ },
+ {
+  "group": "garlasco",
+  "video_id": "D2Arcq3sZKw",
+  "ok": true,
+  "language": "it",
+  "cues": 48,
+  "chars": 1813,
+  "duration_s": 115
+ },
+ {
+  "group": "garlasco",
+  "video_id": "3sd22hENcLE",
+  "ok": true,
+  "language": "it",
+  "cues": 193,
+  "chars": 6511,
+  "duration_s": 508
+ }
+]

@@ -1,0 +1,73 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=MF1K4_1iQss",
+ "title": "Giallo di Garlasco: il giudice Vitelli e il peso del dubbio- Storie italiane 19/10/2026",
+ "channel": "Rai",
+ "celebrity": "Giudice Stefano Vitelli",
+ "speakers": [
+  "Giudice Stefano Vitelli",
+  "Stefano Vitelli"
+ ],
+ "mentioned_people": [
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "Antonio De Rensis",
+  "Chiara Poggi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-MF1K4_1iQss",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:01",
+   "end": "00:32",
+   "topic": "Sapete chi la risolve?",
+   "vector_description": "risolve baudelaire dell sapete poeta francese poesia uomo mare paragona profondità animo Giudice 1 - Stefano Vitelli Stefano Vitelli Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Sapete chi la risolve? Baudelaire. La risolve un poeta francese. Nella poesia \"L'uomo e il mare\" Baudelaire paragona le profondità dell'animo umano agli abissi dell'oceano. Per evitare l'errore, astenetevi dal"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:03",
+   "end": "01:36",
+   "topic": "Indiretto, ma molto affascinante per dire \"Pronunciamo un'assoluzione per ragionevole",
+   "vector_description": "ragionevole dubbio buongiorno telespettatori indiretto molto affascinante dire pronunciamo assoluzione benedetto antonio Giudice 1 - Stefano Vitelli Stefano Vitelli Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "indiretto, ma molto affascinante per dire \"Pronunciamo un'assoluzione per ragionevole dubbio\". Questo benedetto ragionevole dubbio. Antonio De Rensis, buongiorno, grazie. Buongiorno a lei e a tutti i telespettatori. telespettatori. Il ragionevole dubbio è il fondamento di ogni democrazia. Noi lo abbiamo ereditato un po' tardi, no? Il nostro ordinamento,…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:08",
+   "end": "02:41",
+   "topic": "11 anni di carcere e con tutto quello che sta emergendo turba",
+   "vector_description": "turba caso eccetera anni carcere tutto emergendo assolutamente stiamo occupando prima liliana Giudice 1 - Stefano Vitelli Stefano Vitelli Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "11 anni di carcere e con tutto quello che sta emergendo turba. turba. Turba, assolutamente. Noi ci stiamo occupando prima del caso di Liliana Resinovich, anche del caso David Rossi lei l'avrà sentito, abbiamo aperto fra l'altro con delle dichiarazioni molto importante e di MPS che ha dichiarato denunce eccetera, eccetera. Bisogna fare attenzione da una…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:09",
+   "end": "03:40",
+   "topic": "Ho una serie di domande da farle anche sul generale Garofano",
+   "vector_description": "perché stasi fidanzata serie domande farle generale garofano sentite sincerarsi condizioni primo Giudice 1 - Stefano Vitelli Stefano Vitelli Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "ho una serie di domande da farle anche sul generale Garofano. Sentite. Ma perché Stasi non va a sincerarsi delle condizioni della fidanzata? Perché Stasi nel primo contatto con il mondo esterno chiama la fidanzata come una persona, in maniera apparentemente può risultare fredda e"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:01",
+   "end": "00:13",
+   "topic": "Sapete chi la risolve?",
+   "vector_description": "sapete risolve hook Stefano Vitelli Garlasco",
+   "summary": "Sapete chi la risolve?"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "03:09",
+   "end": "03:17",
+   "topic": "Ho una serie di domande da farle anche sul generale Garofano",
+   "vector_description": "serie domande farle generale garofano micro Stefano Vitelli Garlasco",
+   "summary": "ho una serie di domande da farle anche sul generale Garofano."
+  }
+ ]
+}

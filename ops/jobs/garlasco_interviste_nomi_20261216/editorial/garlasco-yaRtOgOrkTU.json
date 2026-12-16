@@ -1,0 +1,74 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=yaRtOgOrkTU",
+ "title": "MASSIMO GILETTI: «GARLASCO, FAREMO ASCOLTARE UN PERSONAGGIO AL CENTRO DEL CICLONE»",
+ "channel": "AGENZIA ITALIA NEWS",
+ "celebrity": "Massimo Giletti",
+ "speakers": [
+  "Massimo Giletti",
+  "Massimo Giletti"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "Angela Taccia",
+  "Rai"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-yaRtOgOrkTU",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:13",
+   "topic": "Come sapete il caso del delitto di Chiara Poggi, il caso di Garlasco, continua a tenere",
+   "vector_description": "caso garlasco sapete delitto chiara poggi continua tenere banco settimana notizie novità Massimo Giletti Massimo Giletti Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Come sapete il caso del delitto di Chiara Poggi, il caso di Garlasco, continua a tenere banco, ogni settimana ci sono notizie, novità riflessioni, punti interrogativi. Io vi voglio solo anticipare che noi ci occuperemo del caso di Garlasco in"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:14",
+   "end": "00:27",
+   "topic": "Occuperemo del caso di Garlasco in un modo particolare",
+   "vector_description": "occuperemo caso garlasco modo particolare faremo confronto avvocato angela taccia difende amica Massimo Giletti Massimo Giletti Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "occuperemo del caso di Garlasco in un modo particolare. Faremo un confronto tra l'avvocato Angela Taccia che difende l'amica storica di Andrea Sempio e con Antonio De Renzis che"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:28",
+   "end": "00:41",
+   "topic": "Parte, come ormai sapete tutti, è illegale insieme a Giusy Avvocellari di Alberto Stasi",
+   "vector_description": "parte ormai sapete tutti illegale insieme giusy avvocellari alberto stasi revisione farà Massimo Giletti Massimo Giletti Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "parte, come ormai sapete tutti, è illegale insieme a Giusy Avvocellari di Alberto Stasi. La revisione si farà verranno presentate le carte, Andrea Sempio sarà poi davvero rinviato"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:46",
+   "end": "01:00",
+   "topic": "Cercare di capire qualcosa di più dietro Andrea, dietro Alberto, umanamente anche",
+   "vector_description": "dietro cercare capire qualcosa andrea alberto umanamente lunedì sera cose probabilmente saremo Massimo Giletti Massimo Giletti Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Cercare di capire qualcosa di più dietro Andrea, dietro Alberto, umanamente anche. Ecco, lunedì sera allo stato delle cose, 21:15 Rai 3 e poi probabilmente saremo anche in grado,"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:12",
+   "topic": "Come sapete il caso del delitto di Chiara Poggi, il caso di Garlasco, continua a tenere",
+   "vector_description": "caso sapete delitto chiara poggi garlasco continua tenere banco settimana notizie novità hook Massimo Giletti Garlasco",
+   "summary": "Come sapete il caso del delitto di Chiara Poggi, il caso di Garlasco, continua a tenere banco, ogni settimana ci sono notizie, novità riflessioni, punti interrogativi."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:46",
+   "end": "00:54",
+   "topic": "Cercare di capire qualcosa di più dietro Andrea, dietro Alberto, umanamente anche",
+   "vector_description": "dietro cercare capire qualcosa andrea alberto umanamente micro Massimo Giletti Garlasco",
+   "summary": "Cercare di capire qualcosa di più dietro Andrea, dietro Alberto, umanamente anche."
+  }
+ ]
+}

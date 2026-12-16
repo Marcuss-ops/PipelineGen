@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=XVcRtGfctOw",
+ "title": "Esclusivo Garlasco: \"Distrutte prove senza l'autorizzazione dei pm\"",
+ "channel": "Tg1",
+ "subject": "Telegiornali TG1",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:20",
+   "topic": "Distrutti nel 2016, 6 anni prima del via libera dei giudici",
+   "vector_description": "prima reperti distrutti anni libera giudici soluzioni liquide definite eluati caso garlasco Telegiornali / TG1 Garlasco Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "distrutti nel 2016, 6 anni prima del via libera dei giudici. Sono le soluzioni liquide definite eluati del caso Garlasco, ricavate da tracce e reperti al centro dell'indagine sull'omicidio di Chiara Poggi. Stando alle carte in possesso del TG1, i reperti vengono smaltiti dal colonnello Marino del RIS di Parma nel maggio 2016, prima che l'autorità…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:21",
+   "end": "00:42",
+   "topic": "L'autorizzazione, che invece arriverà solo a febbraio 2022",
+   "vector_description": "autorizzazione invece arriverà solo febbraio eppure stesso mettere verbale tutti eluati sarebbero Telegiornali / TG1 Garlasco Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "l'autorizzazione, che invece arriverà solo a febbraio 2022. Eppure, nel 2007 era stato lo stesso RIS a mettere a verbale che tutti gli eluati sarebbero stati conservati e poi messi a disposizione dell'autorità giudiziaria. Scorrendo le carte, bisogna arrivare a settembre 2021 perché la Corte d'Assise d'Appello disponga la distruzione di"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:45",
+   "end": "01:07",
+   "topic": "La difesa Stasi si oppone poche settimane dopo, chiedendo di conservarne alcuni per",
+   "vector_description": "stasi difesa oppone poche settimane dopo chiedendo conservarne alcuni eventuali futuri esami Telegiornali / TG1 Garlasco Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "La difesa Stasi si oppone poche settimane dopo, chiedendo di conservarne alcuni per eventuali futuri esami. Nel gennaio 2022, la Corte accoglie in parte l'opposizione, disponendo la restituzione a Stasi delle sue biciclette, ma autorizzando la distruzione dei reperti. Passano altri 3 anni. Nel 2025, con la nuova inchiesta la Procura di Pavia decide di"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:07",
+   "end": "01:28",
+   "topic": "Chiarezza anche sulla sorte degli eluati della traccia 33 e si rivolge al RIS di Parma",
+   "vector_description": "parma stesso marino chiarezza sorte degli eluati traccia rivolge chiedendo storico punto Telegiornali / TG1 Garlasco Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "chiarezza anche sulla sorte degli eluati della traccia 33 e si rivolge al RIS di Parma chiedendo lo storico. Ed è a questo punto che emerge la distruzione del 2016. Il colonnello Donghi, oggi a capo del RIS di Parma, chiede prima allo stesso Marino e poi accerta, secondo il racconto di due militari dell'epoca, che fu lo stesso Marino a dare l'ordine"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:15",
+   "topic": "Distrutti nel 2016, 6 anni prima del via libera dei giudici",
+   "vector_description": "distrutti anni prima libera giudici hook Garlasco Garlasco",
+   "summary": "distrutti nel 2016, 6 anni prima del via libera dei giudici."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:07",
+   "end": "01:16",
+   "topic": "Chiarezza anche sulla sorte degli eluati della traccia 33 e si rivolge al RIS di Parma",
+   "vector_description": "chiarezza sorte degli eluati traccia rivolge parma chiedendo storico micro Garlasco Garlasco",
+   "summary": "chiarezza anche sulla sorte degli eluati della traccia 33 e si rivolge al RIS di Parma chiedendo lo storico."
+  }
+ ]
+}

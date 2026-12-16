@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Canonical wait monitor for clip jobs (ticket 06).
+
+- Dynamic default timeout: max(600, 2 * (300 + total_segments * 15)) seconds.
+- Polls GET /api/jobs/<id>/full, tolerating transient network errors.
+- Exit codes: 0 all SUCCEEDED, 1 args/network-persistent or job FAILED/CANCELLED,
+  2 timeout with pending jobs (use `--resume`, never resubmit).
+- Writes `wait-result.json` and supports `--resume` to keep monitoring only
+  the pending jobs.
+
+Usage (inside scripts/with-velox-auth):
+  python3 ops/tools/clips_wait.py \
+    --jobs-json ops/jobs/<job>/jobs.json \
+    --payload-dir ops/jobs/<job>/payloads \
+    --json-out wait-result.json [--timeout-s 1800] [--poll-s 15] [--resume]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import sys
+import time
+import urllib.error
+import urllib.request
+
+TERMINAL_STATUSES = {"SUCCEEDED", "FAILED", "CANCELLED"}
+
+
+def default_timeout_for(payload_dir: pathlib.Path, names: list[str]) -> int:
+    total = 0
+    for name in names:
+        p = payload_dir / f"{name}.json"
+        if p.exists():
+            try:
+                total += len(json.loads(p.read_text()).get("segments") or [])
+            except Exception:
+                pass
+    return int(max(600, 2 * (300 + total * 15)))
+
+
+class VeloxJobClient:
+    def __init__(self, base: str, token: str, timeout: int = 60):
+        self.base = base.rstrip("/")
+        self.token = token
+        self.timeout = timeout
+
+    def job_full(self, job_id: str) -> dict:
+        req = urllib.request.Request(
+            f"{self.base}/api/jobs/{job_id}/full",
+            headers={"X-Velox-Admin-Token": self.token},
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            return json.loads(r.read().decode())
+
+
+def _job_state(data: dict) -> dict:
+    res = data.get("result") or {}
+    dl = res.get("delivery") or {}
+    status = data.get("status") or "UNKNOWN"
+    terminal = status in TERMINAL_STATUSES or bool(dl.get("terminal"))
+    return {
+        "status": status,
+        "terminal": terminal,
+        "drive": dl.get("drive") or {},
+        "index": dl.get("index") or {},
+        "error": data.get("error"),
+    }
+
+
+def wait_jobs(job_specs: list[dict], client, *, timeout_s: float, poll_s: float,
+              json_out: pathlib.Path | None = None,
+              done_initial: list[dict] | None = None,
+              sleep_fn=time.sleep, clock_fn=time.monotonic,
+              print_fn=print) -> tuple[int, dict]:
+    """Monitor `job_specs` [{name, job_id}] until terminal or timeout.
+
+    Returns (exit_code, result_dict).
+    """
+    t0 = clock_fn()
+    pending = {s["name"]: s for s in job_specs}
+    states = {s["name"]: {"name": s["name"], "job_id": s["job_id"], "status": "PENDING"}
+              for s in job_specs}
+    done = {d["name"]: d for d in (done_initial or [])}
+    last_key = {}
+    timed_out = False
+    poll_errors = {}
+
+    while True:
+        for name in list(pending.keys()):
+            spec = pending[name]
+            try:
+                data = client.job_full(spec["job_id"])
+                poll_errors[name] = 0
+            except Exception as exc:  # noqa: BLE001 - keep polling on transient errors
+                poll_errors[name] = poll_errors.get(name, 0) + 1
+                if poll_errors[name] == 1:
+                    print_fn(f"poll error {name} ({spec['job_id']}): "
+                             f"{type(exc).__name__}: {exc}")
+                continue
+            st = _job_state(data)
+            entry = {
+                "name": name, "job_id": spec["job_id"], "status": st["status"],
+                "terminal": st["terminal"], "drive": st["drive"],
+                "index": st["index"], "error": st["error"],
+            }
+            states[name] = entry
+            key = (st["status"], json.dumps(st["drive"], sort_keys=True),
+                   json.dumps(st["index"], sort_keys=True), st["terminal"])
+            if last_key.get(name) != key:
+                elapsed = int(clock_fn() - t0)
+                print_fn(f"t={elapsed}s {name} status={st['status']} "
+                         f"drive={st['drive']} index={st['index']} "
+                         f"terminal={st['terminal']} err={st['error']}")
+                last_key[name] = key
+            if st["terminal"]:
+                done[name] = entry
+                del pending[name]
+
+        if not pending:
+            break
+        elapsed = clock_fn() - t0
+        if elapsed >= timeout_s:
+            timed_out = True
+            break
+        sleep_for = min(poll_s, max(0.01, timeout_s - elapsed))
+        sleep_fn(sleep_for)
+
+    elapsed = round(clock_fn() - t0, 1)
+    done_list = list(done.values())
+    pending_list = [states[n] for n in pending]
+    failed = [d for d in done_list if d.get("status") in ("FAILED", "CANCELLED")]
+    if timed_out:
+        status = "TIMEOUT"
+        code = 2
+        print_fn(f"TIMEOUT after {elapsed}s; pending: "
+                 f"{[(p['name'], p.get('status')) for p in pending_list]}; "
+                 f"done: {[d['name'] for d in done_list]}")
+    elif failed:
+        status = "FAILED"
+        code = 1
+        print_fn(f"FAILED jobs: {[(f['name'], f['status'], f.get('error')) for f in failed]}")
+    else:
+        status = "OK"
+        code = 0
+        print_fn(f"ALL DONE elapsed {elapsed}s; jobs={len(done_list)}")
+
+    result = {
+        "status": status,
+        "elapsed_s": elapsed,
+        "exit_code": code,
+        "done": done_list,
+        "pending": pending_list,
+        "jobs": {**states, **done},
+    }
+    if json_out is not None:
+        json_out.parent.mkdir(parents=True, exist_ok=True)
+        json_out.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
+    return code, result
+
+
+def _load_jobs(jobs_json: pathlib.Path, job_ids: list[str]) -> list[dict]:
+    if job_ids:
+        return [{"name": jid, "job_id": jid} for jid in job_ids]
+    if not jobs_json.exists():
+        raise FileNotFoundError(f"jobs.json non trovato: {jobs_json}")
+    data = json.loads(jobs_json.read_text())
+    if not isinstance(data, dict):
+        raise ValueError("jobs.json deve essere un oggetto nome -> job_id")
+    return [{"name": name, "job_id": jid} for name, jid in data.items()]
+
+
+def main(argv=None, default_job_dir=None) -> int:
+    parser = argparse.ArgumentParser(description="Canonical clip jobs wait monitor")
+    parser.add_argument("--job-dir", default=str(default_job_dir or ""))
+    parser.add_argument("--jobs-json", default="")
+    parser.add_argument("--payload-dir", default="")
+    parser.add_argument("--job-id", action="append", default=[])
+    parser.add_argument("--timeout-s", type=float, default=0)
+    parser.add_argument("--poll-s", type=float, default=15)
+    parser.add_argument("--json-out", default="wait-result.json")
+    parser.add_argument("--resume", nargs="?", const="", default=None,
+                        help="riprende solo i job pending dal file risultato")
+    parser.add_argument("--base", default=os.environ.get("VELOX_BASE_URL", "http://127.0.0.1:8000"))
+    parser.add_argument("--token", default=os.environ.get("VELOX_ADMIN_TOKEN", ""))
+    args = parser.parse_args(argv)
+
+    job_dir = pathlib.Path(args.job_dir) if args.job_dir else pathlib.Path(".")
+    jobs_json = pathlib.Path(args.jobs_json) if args.jobs_json else job_dir / "jobs.json"
+    payload_dir = pathlib.Path(args.payload_dir) if args.payload_dir else job_dir / "payloads"
+    json_out = pathlib.Path(args.json_out) if args.json_out else None
+
+    if not args.token:
+        print("VELOX_ADMIN_TOKEN mancante (usa scripts/with-velox-auth)", file=sys.stderr)
+        return 1
+
+    done_initial = []
+    try:
+        job_specs = _load_jobs(jobs_json, args.job_id)
+    except (FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
+        print(f"ERRORE argomenti: {exc}", file=sys.stderr)
+        return 1
+
+    if args.resume is not None:
+        resume_path = pathlib.Path(args.resume) if args.resume else (
+            json_out or pathlib.Path("wait-result.json"))
+        if not resume_path.exists():
+            print(f"ERRORE resume: file non trovato {resume_path}", file=sys.stderr)
+            return 1
+        try:
+            prev = json.loads(resume_path.read_text())
+        except Exception as exc:
+            print(f"ERRORE resume: {exc}", file=sys.stderr)
+            return 1
+        pending = prev.get("pending") or []
+        if not pending:
+            print("resume: nessun job pending")
+            return 0
+        done_initial = list(prev.get("done") or [])
+        job_specs = [{"name": p["name"], "job_id": p["job_id"]} for p in pending]
+
+    timeout_s = args.timeout_s
+    if timeout_s <= 0:
+        timeout_s = default_timeout_for(payload_dir, [s["name"] for s in job_specs])
+
+    client = VeloxJobClient(args.base, args.token)
+    code, _ = wait_jobs(
+        job_specs, client, timeout_s=timeout_s, poll_s=args.poll_s,
+        json_out=json_out, done_initial=done_initial,
+    )
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

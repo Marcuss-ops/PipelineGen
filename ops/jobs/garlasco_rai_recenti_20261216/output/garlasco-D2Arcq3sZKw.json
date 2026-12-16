@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=D2Arcq3sZKw",
+ "title": "Garlasco, il Generale Garofano domani in Procura - Ore 14 del 15/12/2026",
+ "channel": "Rai",
+ "subject": "Garlasco / Luciano Garofano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:27",
+   "topic": "Salve, buon pomeriggio",
+   "vector_description": "procura pomeriggio luciano garofano salve buon mattinata notizie smentite conferme nuove merito Garlasco / Luciano Garofano Luciano Garofano Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Salve, buon pomeriggio. È stata una mattinata di notizie smentite e conferme nuove in merito alla convocazione del generale Luciano Garofano. Possiamo dirvi che domani sarebbe atteso nel pomeriggio al secondo piano della Procura che vedete alle mie spalle ovvero la Procura di Pavia. Ricordiamo che il 9 dicembre scorso era stato lo stesso Luciano Garofano a…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:31",
+   "end": "00:54",
+   "topic": "Era arrivato accompagnato da due dei suoi legali che hanno depositato atti e documenti",
+   "vector_description": "sarà domani sentito interrogato arrivato accompagnato suoi legali depositato atti documenti bene Garlasco / Luciano Garofano Luciano Garofano Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "interrogato. Era arrivato accompagnato da due dei suoi legali che hanno depositato atti e documenti. Bene, sarà ascoltato invece nella giornata di domani in un ruolo diverso rispetto a quello in cui era stato sentito già in questa Procura il 25 settembre scorso ovvero come persona informata dei fatti. Domani sarà sentito questa volta da indagato proprio in…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:02",
+   "end": "01:23",
+   "topic": "Quella di domani sarà una giornata particolarmente importante qui a Pavia perché, come",
+   "vector_description": "domani sarà consulente difesa stasi quella giornata particolarmente importante pavia perché anticipa Garlasco / Luciano Garofano Luciano Garofano Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Ma quella di domani sarà una giornata particolarmente importante qui a Pavia perché, come anticipa anticipavi, domani mattina sarà ascoltato anche Francesco Maria Avato, medico legale ed ex consulente della difesa di Alberto Stasi. Ieri è stato il turno di Matteo Fabri, genetista anche lui ex consulente della difesa Stasi. 3 ore di faccia"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:33",
+   "end": "01:53",
+   "topic": "Possiamo dire che ha confermato quello che ha sempre sostenuto pubblicamente ovvero di",
+   "vector_description": "molto importanti possiamo dire confermato sempre sostenuto pubblicamente ovvero venuto conoscenza quelle Garlasco / Luciano Garofano Luciano Garofano Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "possiamo dire che ha confermato quello che ha sempre sostenuto pubblicamente ovvero di non essere mai venuto a conoscenza di quelle due analisi negative risultanti dal dalle dai pedali della bicicletta di Alberto Stasi. Dunque sono ore molto importanti, sono giornate molto importanti in cui sembra che la Procura stia davvero lavorando a testa"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:17",
+   "topic": "Salve, buon pomeriggio (2)",
+   "vector_description": "pomeriggio salve buon mattinata notizie smentite conferme nuove merito convocazione generale luciano hook Luciano Garofano Garlasco",
+   "summary": "Salve, buon pomeriggio. È stata una mattinata di notizie smentite e conferme nuove in merito alla convocazione del generale Luciano Garofano. Possiamo dirvi che domani sarebbe atteso nel pomeriggio al secondo piano della Procura che vedete alle mie spalle"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:33",
+   "end": "01:41",
+   "topic": "Possiamo dire che ha confermato quello che ha sempre sostenuto pubblicamente ovvero di (2)",
+   "vector_description": "possiamo dire confermato sempre sostenuto pubblicamente ovvero venuto conoscenza quelle analisi negative micro Luciano Garofano Garlasco",
+   "summary": "possiamo dire che ha confermato quello che ha sempre sostenuto pubblicamente ovvero di non essere mai venuto a conoscenza di quelle due analisi negative risultanti dal dalle dai pedali"
+  }
+ ]
+}

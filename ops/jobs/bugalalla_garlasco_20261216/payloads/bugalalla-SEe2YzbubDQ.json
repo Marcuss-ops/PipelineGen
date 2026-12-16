@@ -1,0 +1,849 @@
+{
+ "url": "https://www.youtube.com/watch?v=SEe2YzbubDQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261216-clips-SEe2YzbubDQ - Garlasco Speciale: Oltre 200 foto inedite",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:08",
+   "end": "00:46",
+   "name": "200 foto inedite e 233 file cancellati: nuova ricostruzione del 13 agosto 2007",
+   "category": "interview",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Dopo 19 anni dal delitto, Bugalalla mostra foto inedite del 12-13 agosto 2007, immagini cancellate recuperate con metadati e materiale del caso giudicato.",
+   "topics": [
+    "200 foto inedite e 233 file cancellati: nuova ricostruzione del 13 agosto 2007",
+    "foto",
+    "inedite",
+    "Chiara",
+    "Poggi",
+    "agosto",
+    "2007",
+    "Canon",
+    "digitale",
+    "analogica",
+    "negativi",
+    "file",
+    "cancellati",
+    "recuperati",
+    "metadati",
+    "Bugalalla",
+    "Garlasco"
+   ],
+   "tags": [
+    "foto",
+    "inedite",
+    "Chiara",
+    "Poggi",
+    "agosto",
+    "2007",
+    "Canon",
+    "digitale",
+    "analogica",
+    "negativi",
+    "file",
+    "cancellati",
+    "recuperati",
+    "metadati",
+    "Bugalalla",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "04:43",
+   "end": "05:19",
+   "name": "Fotogramma 24: Marco Poggi col padre al Rifugio Biella",
+   "category": "interview",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Il fotogramma 24 su pellicola mostra Marco Poggi con il padre davanti al Rifugio Biella; Biasibetti è seduto a lato mentre parla al telefono.",
+   "topics": [
+    "Fotogramma 24: Marco Poggi col padre al Rifugio Biella",
+    "fotogramma",
+    "Marco",
+    "Poggi",
+    "padre",
+    "rifugio",
+    "Biella",
+    "Biasibetti",
+    "telefono",
+    "agosto",
+    "2007",
+    "negativo",
+    "pellicola",
+    "ultima",
+    "foto",
+    "rullino"
+   ],
+   "tags": [
+    "fotogramma",
+    "Marco",
+    "Poggi",
+    "padre",
+    "rifugio",
+    "Biella",
+    "Biasibetti",
+    "telefono",
+    "agosto",
+    "2007",
+    "negativo",
+    "pellicola",
+    "ultima",
+    "foto",
+    "rullino"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "07:04",
+   "end": "07:42",
+   "name": "75 foto Canon, 18 necrologi e 233 file cancellati recuperati",
+   "category": "interview",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Dalla Canon digitale dei Poggi emergono 75 fotografie più 18 necrologi; 233 file in sette cartelle cancellate sono stati recuperati.",
+   "topics": [
+    "75 foto Canon, 18 necrologi e 233 file cancellati recuperati",
+    "fotografie",
+    "Canon",
+    "necrologi",
+    "233",
+    "file",
+    "sette",
+    "cartelle",
+    "cancellate",
+    "recuperate",
+    "memoria",
+    "fotocamera",
+    "Garlasco",
+    "Chiara",
+    "Poggi"
+   ],
+   "tags": [
+    "fotografie",
+    "Canon",
+    "necrologi",
+    "233",
+    "file",
+    "sette",
+    "cartelle",
+    "cancellate",
+    "recuperate",
+    "memoria",
+    "fotocamera",
+    "Garlasco",
+    "Chiara",
+    "Poggi"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "08:31",
+   "end": "09:08",
+   "name": "SIT Rita Preda: 'Vorrei che i sospetti su Alberto cadessero'",
+   "category": "interview",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Nella SIT del 14 agosto 2007 Rita Preda dichiara di volere che i sospetti su Alberto Stasi cadano, anche se sa che lui è l'ultimo ad aver visto Chiara viva.",
+   "topics": [
+    "SIT Rita Preda: 'Vorrei che i sospetti su Alberto cadessero'",
+    "SIT",
+    "Rita",
+    "Preda",
+    "agosto",
+    "2007",
+    "Carabinieri",
+    "Vigevano",
+    "sospetti",
+    "Alberto",
+    "Stasi",
+    "cadessero",
+    "difenderlo",
+    "Chiara",
+    "Poggi"
+   ],
+   "tags": [
+    "SIT",
+    "Rita",
+    "Preda",
+    "agosto",
+    "2007",
+    "Carabinieri",
+    "Vigevano",
+    "sospetti",
+    "Alberto",
+    "Stasi",
+    "cadessero",
+    "difenderlo",
+    "Chiara",
+    "Poggi"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "11:39",
+   "end": "12:17",
+   "name": "Marco Poggi era in montagna: la teoria alternativa non regge",
+   "category": "interview",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Con documentazione fotografica e SIT, Bugalalla sostiene che la teoria secondo cui Marco Poggi non era in montagna il 13 agosto 2007 non può più essere sostenuta.",
+   "topics": [
+    "Marco Poggi era in montagna: la teoria alternativa non regge",
+    "Marco",
+    "Poggi",
+    "montagna",
+    "rifugio",
+    "Biella",
+    "escursione",
+    "SIT",
+    "documentazione",
+    "fotografica",
+    "teoria",
+    "sostenibile",
+    "Garlasco",
+    "agosto"
+   ],
+   "tags": [
+    "Marco",
+    "Poggi",
+    "montagna",
+    "rifugio",
+    "Biella",
+    "escursione",
+    "SIT",
+    "documentazione",
+    "fotografica",
+    "teoria",
+    "sostenibile",
+    "Garlasco",
+    "agosto"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "15:35",
+   "end": "16:13",
+   "name": "Tabulati: chiamata di 114 secondi al Rifugio Biella",
+   "category": "interview",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Dai tabulati parziali, alle 14:46 Rita Preda riceve una chiamata dal marito al Rifugio Biella e resta al telefono per 114 secondi.",
+   "topics": [
+    "Tabulati: chiamata di 114 secondi al Rifugio Biella",
+    "tabulati",
+    "telefonici",
+    "Rita",
+    "Preda",
+    "Giuseppe",
+    "Poggi",
+    "rifugio",
+    "Biella",
+    "114",
+    "secondi",
+    "14:46",
+    "chiamata",
+    "copertura",
+    "cellulare",
+    "Garlasco"
+   ],
+   "tags": [
+    "tabulati",
+    "telefonici",
+    "Rita",
+    "Preda",
+    "Giuseppe",
+    "Poggi",
+    "rifugio",
+    "Biella",
+    "114",
+    "secondi",
+    "14:46",
+    "chiamata",
+    "copertura",
+    "cellulare",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "20:12",
+   "end": "20:49",
+   "name": "Le incongruenze della relazione Reale: prefisso 334 e SMS diventati uno",
+   "category": "interview",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Bugalalla evidenzia incongruenze nella relazione Reale: un numero con prefisso 334 indicato come Giuseppe Poggi e due SMS che diventano uno.",
+   "topics": [
+    "Le incongruenze della relazione Reale: prefisso 334 e SMS diventati uno",
+    "relazione",
+    "tecnica",
+    "Paolo",
+    "Reale",
+    "incongruenze",
+    "prefisso",
+    "334",
+    "333",
+    "SMS",
+    "diventati",
+    "tabulati",
+    "Giuseppe",
+    "Poggi",
+    "Rita",
+    "Preda",
+    "Garlasco"
+   ],
+   "tags": [
+    "relazione",
+    "tecnica",
+    "Paolo",
+    "Reale",
+    "incongruenze",
+    "prefisso",
+    "334",
+    "333",
+    "SMS",
+    "diventati",
+    "tabulati",
+    "Giuseppe",
+    "Poggi",
+    "Rita",
+    "Preda",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "24:03",
+   "end": "24:40",
+   "name": "Codice Agcom: contraddittorio e pari opportunità ignorati",
+   "category": "interview",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Bugalalla cita il codice Agcom che impone contraddittorio e pari opportunità nei programmi su processi e indagini, accusando Le Iene di non averla mai contattata.",
+   "topics": [
+    "Codice Agcom: contraddittorio e pari opportunità ignorati",
+    "codice",
+    "Agcom",
+    "RTI",
+    "Mediaset",
+    "contraddittorio",
+    "pari",
+    "opportunità",
+    "presunzione",
+    "innocenza",
+    "Iene",
+    "Bruzzone",
+    "Bugalalla"
+   ],
+   "tags": [
+    "codice",
+    "Agcom",
+    "RTI",
+    "Mediaset",
+    "contraddittorio",
+    "pari",
+    "opportunità",
+    "presunzione",
+    "innocenza",
+    "Iene",
+    "Bruzzone",
+    "Bugalalla"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "27:53",
+   "end": "28:30",
+   "name": "Recupero forense: cartelle, miniature, frammenti e un video",
+   "category": "interview",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Dal recupero dei file cancellati emergono cartelle, miniature, fotogrammi indice, immagini ricomposte, frammenti e un video.",
+   "topics": [
+    "Recupero forense: cartelle, miniature, frammenti e un video",
+    "recupero",
+    "forense",
+    "supporti",
+    "copia",
+    "cartelle",
+    "miniature",
+    "fotogrammi",
+    "indice",
+    "frammenti",
+    "immagini",
+    "video",
+    "memoria",
+    "fotocamera"
+   ],
+   "tags": [
+    "recupero",
+    "forense",
+    "supporti",
+    "copia",
+    "cartelle",
+    "miniature",
+    "fotogrammi",
+    "indice",
+    "frammenti",
+    "immagini",
+    "video",
+    "memoria",
+    "fotocamera"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "30:03",
+   "end": "30:41",
+   "name": "La frase: 'Bugalalla Crime deve essere finita entro la settimana'",
+   "category": "interview",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Bugalalla legge la frase secondo cui il suo canale dovrebbe essere finito entro la settimana e poi perseguitato per 20 anni.",
+   "topics": [
+    "La frase: 'Bugalalla Crime deve essere finita entro la settimana'",
+    "Bugalalla",
+    "Crime",
+    "finita",
+    "entro",
+    "settimana",
+    "perseguitata",
+    "anni",
+    "frase",
+    "testuale",
+    "minaccia",
+    "Garlasco"
+   ],
+   "tags": [
+    "Bugalalla",
+    "Crime",
+    "finita",
+    "entro",
+    "settimana",
+    "perseguitata",
+    "anni",
+    "frase",
+    "testuale",
+    "minaccia",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "00:08",
+   "end": "00:22",
+   "name": "Dopo 19 anni ancora foto inedite",
+   "category": "hook",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Dopo 19 anni dal delitto di Chiara Poggi c'è ancora materiale inedito da mostrare.",
+   "topics": [
+    "Dopo 19 anni ancora foto inedite",
+    "dopo",
+    "anni",
+    "foto",
+    "inedite",
+    "Chiara",
+    "Poggi",
+    "Bugalalla",
+    "Garlasco"
+   ],
+   "tags": [
+    "dopo",
+    "anni",
+    "foto",
+    "inedite",
+    "Chiara",
+    "Poggi",
+    "Bugalalla",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "08:31",
+   "end": "08:45",
+   "name": "Vorrei che i sospetti su Alberto cadessero",
+   "category": "hook",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Nella SIT Rita Preda dice: vorrei che i sospetti che avete su Alberto cadessero.",
+   "topics": [
+    "Vorrei che i sospetti su Alberto cadessero",
+    "sospetti",
+    "Alberto",
+    "Stasi",
+    "cadessero",
+    "Rita",
+    "Preda",
+    "SIT",
+    "Garlasco"
+   ],
+   "tags": [
+    "sospetti",
+    "Alberto",
+    "Stasi",
+    "cadessero",
+    "Rita",
+    "Preda",
+    "SIT",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "30:03",
+   "end": "30:18",
+   "name": "Bugalalla Crime deve essere finita entro la settimana",
+   "category": "hook",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "La frase citata da Bugalalla: il canale deve essere finito entro la settimana.",
+   "topics": [
+    "Bugalalla Crime deve essere finita entro la settimana",
+    "Bugalalla",
+    "Crime",
+    "finita",
+    "settimana",
+    "minaccia",
+    "Garlasco"
+   ],
+   "tags": [
+    "Bugalalla",
+    "Crime",
+    "finita",
+    "settimana",
+    "minaccia",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "16:26",
+   "end": "16:39",
+   "name": "I Carabinieri chiamano Rita alle 15:30",
+   "category": "micro",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Ore 15:30, i Carabinieri di Garlasco contattano Rita Preda per informarla del decesso della figlia.",
+   "topics": [
+    "I Carabinieri chiamano Rita alle 15:30",
+    "Carabinieri",
+    "Garlasco",
+    "15:30",
+    "Rita",
+    "Preda",
+    "decesso",
+    "figlia"
+   ],
+   "tags": [
+    "Carabinieri",
+    "Garlasco",
+    "15:30",
+    "Rita",
+    "Preda",
+    "decesso",
+    "figlia"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "21:47",
+   "end": "21:58",
+   "name": "Chi ha chiamato casa K alle 17:27?",
+   "category": "micro",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Chi ha chiamato casa K alle 17:27? Il numero con prefisso 334 resta un mistero.",
+   "topics": [
+    "Chi ha chiamato casa K alle 17:27?",
+    "chiamata",
+    "17:27",
+    "casa",
+    "prefisso",
+    "334",
+    "Garlasco",
+    "Rita",
+    "Preda"
+   ],
+   "tags": [
+    "chiamata",
+    "17:27",
+    "casa",
+    "prefisso",
+    "334",
+    "Garlasco",
+    "Rita",
+    "Preda"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  },
+  {
+   "start": "27:07",
+   "end": "27:20",
+   "name": "Nel 2023 ci sono quasi riusciti",
+   "category": "micro",
+   "source_title": "Garlasco Speciale: Oltre 200 foto inedite, che permettono una nuova ricostruzione del 13 Agosto 2007",
+   "source_channel": "Bugalalla Crime",
+   "summary": "Queste leggi per loro non esistono e preferiscono letteralmente uccidere. Nel 2023 ci sono quasi riusciti.",
+   "topics": [
+    "Nel 2023 ci sono quasi riusciti",
+    "2023",
+    "quasi",
+    "riusciti",
+    "leggi",
+    "uccidere",
+    "Bugalalla",
+    "Garlasco"
+   ],
+   "tags": [
+    "2023",
+    "quasi",
+    "riusciti",
+    "leggi",
+    "uccidere",
+    "Bugalalla",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Francesca Bugamelli (Bugalalla)"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Marco Poggi",
+    "Rita Preda",
+    "Giuseppe Poggi",
+    "Andrea Sempio",
+    "Paolo Reale",
+    "Biasibetti",
+    "Roberta Bruzzone",
+    "Le Iene"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "group": "bugalalla",
+  "video_id": "GNxDNM72Hk4",
+  "ok": true,
+  "language": "it",
+  "cues": 1313,
+  "chars": 47428,
+  "duration_s": 3221
+ },
+ {
+  "group": "bugalalla",
+  "video_id": "KY2REyCqGBI",
+  "ok": true,
+  "language": "it",
+  "cues": 1673,
+  "chars": 58921,
+  "duration_s": 4325
+ },
+ {
+  "group": "bugalalla",
+  "video_id": "SEe2YzbubDQ",
+  "ok": true,
+  "language": "it",
+  "cues": 741,
+  "chars": 26278,
+  "duration_s": 1867
+ }
+]

@@ -1,0 +1,72 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=JfytWNzrDCk",
+ "title": "Garlasco, i genitori di Chiara Poggi in esclusiva a Tgcom24",
+ "channel": "Tgcom24",
+ "celebrity": "Genitori Chiara Poggi",
+ "speakers": [
+  "Genitori Chiara Poggi",
+  "Chiara Poggi"
+ ],
+ "mentioned_people": [
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "Chiara Poggi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-JfytWNzrDCk",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:35",
+   "topic": "Signori Poggi, Alberto Stasi dopo soli 10 anni in galera, comincia ad assaporare una",
+   "vector_description": "vita normale figlia sarebbe momento arrivato adesso riprende signori poggi alberto stasi Genitori / Chiara Poggi Chiara Poggi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Signori Poggi, Alberto Stasi dopo soli 10 anni in galera, comincia ad assaporare una prima forma di ritorno alla vita normale. Vostra figlia Chiara alla vita non ci tornerà più. in questi giorni, cioè anche se sapevo che sarebbe un momento all'altro sarebbe arrivato questo momento, però adesso che è arrivato non posso fare a meno di pensare che lui riprende…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:51",
+   "end": "02:25",
+   "topic": "Fatto che aveva su delle scarpe sono non sporche, quindi con le impronte non nella",
+   "vector_description": "bianco visto corpo ricorda volto uccisa scarpe sporche impronte casa avrebbe potuto Genitori / Chiara Poggi Chiara Poggi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "fatto che aveva su delle scarpe sono non sporche, quindi con le impronte non nella casa, poi lui non avrebbe potuto camminare in quel modo fino al punto dove dice di avere visto il corpo. Comunque penso che siano agli atti e poi signora, c'è il fatto che lui ricorda di avere visto il volto di sua figlia bianco. Non era bianco. Non era bianco. Certo che se…"
+  },
+  {
+   "clip_id": 3,
+   "start": "03:39",
+   "end": "04:11",
+   "topic": "Fronte a un nuovo processo",
+   "vector_description": "nuovo tutto processo esiste milano fronte vuol dire aprire nuovamente ferita chiudere Genitori / Chiara Poggi Chiara Poggi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "fronte a un nuovo processo. Un nuovo processo vuol dire aprire nuovamente una ferita che non si può mai chiudere per dei genitori. Sì, poi questa volta è molto ci sembra di essere peggio di vivere una situazione peggiore di 18 anni fa. trascurano tutto quello che è stato fatto prima, come se non si fosse mai indagato. Non esiste più quello. È tutto quello è…"
+  },
+  {
+   "clip_id": 4,
+   "start": "05:28",
+   "end": "06:02",
+   "topic": "Andasse a chiedere il perché alla famiglia Poggi, come se fossero dei delinquenti, gli",
+   "vector_description": "qualcosa prendere sacco dell immondizia chiaro impressione andasse chiedere perché famiglia poggi Genitori / Chiara Poggi Chiara Poggi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "andasse a chiedere il perché alla famiglia Poggi, come se fossero dei delinquenti, gli vanno a prendere di notte dei carabinieri che hanno dei che hanno devono avere dei comportamenti corretti, il sacco dell'immondizia. Qual era lo scopo di prendere quel sacco dell'immondizia? Ritengo che questo comportamento ci sia qualcosa che non so di non chiaro e…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:15",
+   "topic": "Signori Poggi, Alberto Stasi dopo soli 10 anni in galera, comincia ad assaporare una",
+   "vector_description": "signori poggi alberto stasi dopo soli anni galera comincia assaporare prima forma hook Chiara Poggi Garlasco",
+   "summary": "Signori Poggi, Alberto Stasi dopo soli 10 anni in galera, comincia ad assaporare una prima forma di ritorno alla vita normale."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "05:28",
+   "end": "05:36",
+   "topic": "Andasse a chiedere il perché alla famiglia Poggi, come se fossero dei delinquenti, gli",
+   "vector_description": "andasse chiedere perché famiglia poggi fossero delinquenti vanno prendere notte carabinieri devono micro Chiara Poggi Garlasco",
+   "summary": "andasse a chiedere il perché alla famiglia Poggi, come se fossero dei delinquenti, gli vanno a prendere di notte dei carabinieri che hanno dei che hanno devono avere dei comportamenti corretti, il sacco dell'immondizia."
+  }
+ ]
+}

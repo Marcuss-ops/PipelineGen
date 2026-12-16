@@ -1,0 +1,73 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=7OfS7QktN1s",
+ "title": "GARLASCO, GILETTI: «ESCLUSIVO, CHE COSA SI SONO DETTI GAROFANO E MARINO? QUESTA SERA UN DOCUMENTO»",
+ "channel": "AGENZIA ITALIA NEWS",
+ "celebrity": "Massimo Giletti",
+ "speakers": [
+  "Massimo Giletti",
+  "Massimo Giletti"
+ ],
+ "mentioned_people": [
+  "Rai",
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-7OfS7QktN1s",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:07",
+   "topic": "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che",
+   "vector_description": "sera cose caso garlasco parleremo telefonata intercorre generale garofano tenente Massimo Giletti Massimo Giletti Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che intercorre tra il generale Garofano e il"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:08",
+   "end": "00:14",
+   "topic": "Generale Garofano e il tenente colonnello Marino",
+   "vector_description": "generale garofano tenente colonnello marino telefonata particolare avvenuta gennaio Massimo Giletti Massimo Giletti Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "generale Garofano e il tenente colonnello Marino. È una telefonata particolare, è avvenuta il 5 gennaio del"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:15",
+   "end": "00:21",
+   "topic": "Che cosa si sono detti?",
+   "vector_description": "detti perché secondo procura telefonata attenzionare Massimo Giletti Massimo Giletti Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "2026. 2026. Che cosa si sono detti? Perché, secondo la Procura, è una telefonata da"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:22",
+   "end": "00:31",
+   "topic": "Questa sera, attraverso un documento esclusivo, vi racconteremo che cosa è successo",
+   "vector_description": "attenzionare sera attraverso documento esclusivo racconteremo successo Massimo Giletti Massimo Giletti Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "attenzionare. attenzionare. Questa sera, attraverso un documento esclusivo, vi racconteremo che cosa è"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:07",
+   "topic": "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che",
+   "vector_description": "sera cose caso garlasco parleremo telefonata intercorre generale garofano tenente hook Massimo Giletti Garlasco",
+   "summary": "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che intercorre tra il generale Garofano e il tenente"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:22",
+   "end": "00:30",
+   "topic": "Attenzionare",
+   "vector_description": "attenzionare micro Massimo Giletti Garlasco",
+   "summary": "attenzionare."
+  }
+ ]
+}

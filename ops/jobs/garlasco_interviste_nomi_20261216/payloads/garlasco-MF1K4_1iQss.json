@@ -1,0 +1,351 @@
+{
+ "url": "https://www.youtube.com/watch?v=MF1K4_1iQss",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261216-clips-MF1K4_1iQss",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:01",
+   "end": "00:32",
+   "name": "Sapete chi la risolve?",
+   "category": "interview",
+   "source_title": "Giallo di Garlasco: il giudice Vitelli e il peso del dubbio- Storie italiane 19/10/2026",
+   "source_channel": "Rai",
+   "summary": "Sapete chi la risolve? Baudelaire. La risolve un poeta francese. Nella poesia \"L'uomo e il mare\" Baudelaire paragona le profondità dell'animo umano agli abissi dell'oceano. Per evitare l'errore, astenetevi dal",
+   "topics": [
+    "Sapete chi la risolve?",
+    "risolve",
+    "baudelaire",
+    "dell",
+    "sapete",
+    "poeta",
+    "francese",
+    "poesia",
+    "uomo",
+    "mare",
+    "paragona",
+    "profondità",
+    "animo",
+    "Giudice",
+    "Stefano",
+    "Vitelli",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "risolve",
+    "baudelaire",
+    "dell",
+    "sapete",
+    "poeta",
+    "francese",
+    "poesia",
+    "uomo",
+    "mare",
+    "paragona",
+    "profondità",
+    "animo",
+    "Giudice",
+    "Stefano",
+    "Vitelli",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Giudice Stefano Vitelli",
+    "Stefano Vitelli"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Antonio De Rensis",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "01:03",
+   "end": "01:36",
+   "name": "Indiretto, ma molto affascinante per dire \"Pronunciamo un'assoluzione per ragionevole",
+   "category": "interview",
+   "source_title": "Giallo di Garlasco: il giudice Vitelli e il peso del dubbio- Storie italiane 19/10/2026",
+   "source_channel": "Rai",
+   "summary": "indiretto, ma molto affascinante per dire \"Pronunciamo un'assoluzione per ragionevole dubbio\". Questo benedetto ragionevole dubbio. Antonio De Rensis, buongiorno, grazie. Buongiorno a lei e a tutti i telespettatori. telespettatori. Il ragionevole dubbio è il fondamento di ogni democrazia. Noi lo abbiamo ereditato un po' tardi, no? Il nostro ordinamento,…",
+   "topics": [
+    "Indiretto, ma molto affascinante per dire \"Pronunciamo un'assoluzione per ragionevole",
+    "ragionevole",
+    "dubbio",
+    "buongiorno",
+    "telespettatori",
+    "indiretto",
+    "molto",
+    "affascinante",
+    "dire",
+    "pronunciamo",
+    "assoluzione",
+    "benedetto",
+    "antonio",
+    "Giudice",
+    "Stefano",
+    "Vitelli",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "ragionevole",
+    "dubbio",
+    "buongiorno",
+    "telespettatori",
+    "indiretto",
+    "molto",
+    "affascinante",
+    "dire",
+    "pronunciamo",
+    "assoluzione",
+    "benedetto",
+    "antonio",
+    "Giudice",
+    "Stefano",
+    "Vitelli",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Giudice Stefano Vitelli",
+    "Stefano Vitelli"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Antonio De Rensis",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "02:08",
+   "end": "02:41",
+   "name": "11 anni di carcere e con tutto quello che sta emergendo turba",
+   "category": "interview",
+   "source_title": "Giallo di Garlasco: il giudice Vitelli e il peso del dubbio- Storie italiane 19/10/2026",
+   "source_channel": "Rai",
+   "summary": "11 anni di carcere e con tutto quello che sta emergendo turba. turba. Turba, assolutamente. Noi ci stiamo occupando prima del caso di Liliana Resinovich, anche del caso David Rossi lei l'avrà sentito, abbiamo aperto fra l'altro con delle dichiarazioni molto importante e di MPS che ha dichiarato denunce eccetera, eccetera. Bisogna fare attenzione da una…",
+   "topics": [
+    "11 anni di carcere e con tutto quello che sta emergendo turba",
+    "turba",
+    "caso",
+    "eccetera",
+    "anni",
+    "carcere",
+    "tutto",
+    "emergendo",
+    "assolutamente",
+    "stiamo",
+    "occupando",
+    "prima",
+    "liliana",
+    "Giudice",
+    "Stefano",
+    "Vitelli",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "turba",
+    "caso",
+    "eccetera",
+    "anni",
+    "carcere",
+    "tutto",
+    "emergendo",
+    "assolutamente",
+    "stiamo",
+    "occupando",
+    "prima",
+    "liliana",
+    "Giudice",
+    "Stefano",
+    "Vitelli",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Giudice Stefano Vitelli",
+    "Stefano Vitelli"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Antonio De Rensis",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "03:09",
+   "end": "03:40",
+   "name": "Ho una serie di domande da farle anche sul generale Garofano",
+   "category": "interview",
+   "source_title": "Giallo di Garlasco: il giudice Vitelli e il peso del dubbio- Storie italiane 19/10/2026",
+   "source_channel": "Rai",
+   "summary": "ho una serie di domande da farle anche sul generale Garofano. Sentite. Ma perché Stasi non va a sincerarsi delle condizioni della fidanzata? Perché Stasi nel primo contatto con il mondo esterno chiama la fidanzata come una persona, in maniera apparentemente può risultare fredda e",
+   "topics": [
+    "Ho una serie di domande da farle anche sul generale Garofano",
+    "perché",
+    "stasi",
+    "fidanzata",
+    "serie",
+    "domande",
+    "farle",
+    "generale",
+    "garofano",
+    "sentite",
+    "sincerarsi",
+    "condizioni",
+    "primo",
+    "Giudice",
+    "Stefano",
+    "Vitelli",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto"
+   ],
+   "tags": [
+    "perché",
+    "stasi",
+    "fidanzata",
+    "serie",
+    "domande",
+    "farle",
+    "generale",
+    "garofano",
+    "sentite",
+    "sincerarsi",
+    "condizioni",
+    "primo",
+    "Giudice",
+    "Stefano",
+    "Vitelli",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto"
+   ],
+   "speakers": [
+    "Giudice Stefano Vitelli",
+    "Stefano Vitelli"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Antonio De Rensis",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "00:01",
+   "end": "00:13",
+   "name": "Sapete chi la risolve?",
+   "category": "hook",
+   "source_title": "Giallo di Garlasco: il giudice Vitelli e il peso del dubbio- Storie italiane 19/10/2026",
+   "source_channel": "Rai",
+   "summary": "Sapete chi la risolve?",
+   "topics": [
+    "Sapete chi la risolve?",
+    "sapete",
+    "risolve",
+    "hook",
+    "Stefano",
+    "Vitelli",
+    "Garlasco"
+   ],
+   "tags": [
+    "sapete",
+    "risolve",
+    "hook",
+    "Stefano",
+    "Vitelli",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Giudice Stefano Vitelli",
+    "Stefano Vitelli"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Antonio De Rensis",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "03:09",
+   "end": "03:18",
+   "name": "Ho una serie di domande da farle anche sul generale Garofano",
+   "category": "micro",
+   "source_title": "Giallo di Garlasco: il giudice Vitelli e il peso del dubbio- Storie italiane 19/10/2026",
+   "source_channel": "Rai",
+   "summary": "ho una serie di domande da farle anche sul generale Garofano.",
+   "topics": [
+    "Ho una serie di domande da farle anche sul generale Garofano",
+    "serie",
+    "domande",
+    "farle",
+    "generale",
+    "garofano",
+    "micro",
+    "Stefano",
+    "Vitelli",
+    "Garlasco"
+   ],
+   "tags": [
+    "serie",
+    "domande",
+    "farle",
+    "generale",
+    "garofano",
+    "micro",
+    "Stefano",
+    "Vitelli",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Giudice Stefano Vitelli",
+    "Stefano Vitelli"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Antonio De Rensis",
+    "Chiara Poggi"
+   ]
+  }
+ ]
+}

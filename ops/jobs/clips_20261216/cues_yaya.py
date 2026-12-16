@@ -1,20 +1,15 @@
 #!/usr/bin/env python3
-import json, sys, pathlib
+"""Thin legacy wrapper -> ops/tools/clip_cues.py (Yaya transcript)."""
+import pathlib
+import sys
+
 HERE = pathlib.Path(__file__).resolve().parent
-d = json.load(open(HERE / "transcripts/yaya/eaAHXmTPJEA.json"))
+sys.path.insert(0, str(HERE.parents[1] / "tools"))
+from clip_cues import main as cue_main  # noqa: E402
 
-def ts(ms):
-    s = ms / 1000
-    return f"{int(s // 60):02d}:{s % 60:05.2f}"
-
-ranges = []
-for a in sys.argv[1:]:
-    x, y = a.split("-")
-    ranges.append((float(x), float(y)))
-for a, b in ranges:
-    print(f"--- {a}-{b}")
-    for c in d["cues"]:
-        s = c["start_ms"] / 1000
-        e = c["end_ms"] / 1000
-        if s >= a and e <= b:
-            print(f"[{ts(c['start_ms'])}-{ts(c['end_ms'])}] {c['text'].strip()}")
+if __name__ == "__main__":
+    tpath = HERE / "transcripts/yaya/eaAHXmTPJEA.json"
+    rc = 0
+    for rng in sys.argv[1:]:
+        rc = max(rc, cue_main(["--transcript", str(tpath), "range", rng]))
+    sys.exit(rc)

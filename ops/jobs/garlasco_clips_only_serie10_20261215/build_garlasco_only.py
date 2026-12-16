@@ -15,6 +15,13 @@ PAYLOADS_DIR = ROOT / "payloads"
 TARGET_CLIP_AUDIO_MS = 1_560_000  # 26.0 min (> 25 min CLIP_AUDIO_BUDGET_SHORTFALL)
 MIN_BODY_PAIRS = 21  # 5 intro + 21 body = 26 original clip placements (>= 25)
 BAD_VIDEO_PREFIXES = ("yt_HHf3cejWd4A_",)  # truncated audio streams in source files
+CORONA_VIDS = {"bHZNiiCAA4c", "-Kc53aJl3ds", "4VgY1zHqU3M", "CHn2h59EptE", "WBS2YDn7mBw", "qkp1IwW7vvQ", "PfYm8NltfT0"}
+
+def is_corona(c: dict) -> bool:
+    if c.get("video_id") in CORONA_VIDS:
+        return True
+    txt = f"{c.get('title', '')} {c.get('name', '')}".lower()
+    return "corona" in txt or "falsissimo" in txt
 
 STYLE_OVERRIDES = {
     5: {
@@ -166,10 +173,13 @@ def pick_clip(
     keywords: list[str],
     min_dur_ms: int,
     prefer_long: bool,
+    exclude_corona: bool = False,
 ) -> dict:
     candidates = [
         c for c in catalog
-        if c["asset_id"] not in used_in_ep and (c.get("duration_ms") or 0) >= min_dur_ms
+        if c["asset_id"] not in used_in_ep
+        and (c.get("duration_ms") or 0) >= min_dur_ms
+        and (not exclude_corona or not is_corona(c))
     ]
     if not candidates:
         raise RuntimeError(f"No unused-in-episode clip with duration >= {min_dur_ms}ms")
@@ -207,11 +217,11 @@ def main() -> None:
 
     global_use_count: dict[str, int] = {}
 
-    # 1. Pick 50 unique Garofano/RIS/Marino intro clips (5 per episode, 100% unique globally)
+    # 1. Pick 50 unique Garofano/RIS/Marino intro clips (5 per episode, 100% unique globally; non-Corona for ep 06..10)
     gar_keywords = ["garofano", "marino", "ris", "accademia", "mattei"]
     gar_candidates = [
         c for c in catalog
-        if any(kw in f"{c.get('title', '')} {c.get('name', '')}".lower() for kw in gar_keywords)
+        if not is_corona(c) and any(kw in f"{c.get('title', '')} {c.get('name', '')}".lower() for kw in gar_keywords)
     ]
     gar_candidates.sort(
         key=lambda c: (0 if (c.get("duration_ms") or 0) <= 22000 else 1, -score_clip(c, gar_keywords), c.get("duration_ms") or 0)
@@ -233,11 +243,12 @@ def main() -> None:
 
     # 2. Deal (cap, clip) pairs round-robin until every episode reaches TARGET_CLIP_AUDIO_MS (26.0m) and MIN_BODY_PAIRS (21)
     while any(a["clip_ms"] < TARGET_CLIP_AUDIO_MS or len(a["pairs"]) < MIN_BODY_PAIRS for a in ep_allocs):
-        for alloc in ep_allocs:
+        for ep_idx, alloc in enumerate(ep_allocs, start=1):
             if alloc["clip_ms"] >= TARGET_CLIP_AUDIO_MS and len(alloc["pairs"]) >= MIN_BODY_PAIRS:
                 continue
-            cap_c = pick_clip(catalog, alloc["used"], global_use_count, alloc["ep"]["keywords"], 15000, prefer_long=False)
-            clip_c = pick_clip(catalog, alloc["used"], global_use_count, alloc["ep"]["keywords"], 20000, prefer_long=True)
+            no_cor = ep_idx >= 6
+            cap_c = pick_clip(catalog, alloc["used"], global_use_count, alloc["ep"]["keywords"], 15000, prefer_long=False, exclude_corona=no_cor)
+            clip_c = pick_clip(catalog, alloc["used"], global_use_count, alloc["ep"]["keywords"], 20000, prefer_long=True, exclude_corona=no_cor)
             alloc["pairs"].append((cap_c, clip_c))
             alloc["clip_ms"] += clip_c["duration_ms"]
 
@@ -345,7 +356,10 @@ def main() -> None:
         }
 
         out_path = PAYLOADS_DIR / f"{slug}.generate.json"
-        out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+        if idx >= 6:
+            out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+        else:
+            print(f"  [kept 01..05 untouched] {out_path.name}")
         manifest.append({
             "episode": idx,
             "slug": slug,

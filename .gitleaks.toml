@@ -42,6 +42,7 @@ paths = [
 ]
 regexes = [
   "1Qatr7H-NoKiolIFh6SIrhM19nlYWdOPj",  # cmd/admin/internal/cleanup/cleanup_delete_folders.go:76 — Google Drive folder IDs (resource identifiers in the cleanup allowlist), not credentials
+  "garlasco-rai-recenti-20261216",  # ops/jobs/garlasco_rai_recenti_20261216/submit.py:15 — deterministic job idempotency key prefix in an ops job submit script, not a credential
   "a1b2c3d4e5f6789012345678901234567890123456789012345678901234abcd",  # internal/capabilities/assets/providers/stock/enrichment/outbox_emitter_test.go:120 — synthetic test idempotency keys (a1b2..../bbbb.... literals)
   "a1b2c3d4e5f6789012345678901234567890123456789012345678901234abcd",  # internal/capabilities/assets/providers/stock/enrichment/outbox_emitter_test.go:251 — synthetic test idempotency keys (a1b2..../bbbb.... literals)
   "bbbbccccddddeeeeffff0000111122223333444455556666777788889999aaaa",  # internal/capabilities/assets/providers/stock/enrichment/outbox_emitter_test.go:255 — synthetic test idempotency keys (a1b2..../bbbb.... literals)

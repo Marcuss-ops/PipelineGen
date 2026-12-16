@@ -1,6 +1,6 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-15
+**Aggiornato:** 2026-12-16
 **Fonte di verità:** questo file per lo stato; il ticket per l'evidenza.
 **Regola di chiusura:** un ticket `RISOLTO` deve contenere uno SHA (o un
 comando con output) che lo dimostri. Un ticket senza prova resta `APERTO`.
@@ -26,6 +26,18 @@ accessi esterni e l'ordine di lavoro aggiornato.
 [`archive/2026-12-02-03-05/`](archive/2026-12-02-03-05/). Per ogni ticket
 ancora aperto elenca cosa manca, come si chiude e quale prova lo chiude. I
 ticket archiviati non contano come lavoro aperto.
+
+## Ticket del 2026-12-16
+
+- [Postmortem sessione clip del 16 dicembre](postmortem-sessione-20261216/00-INDEX.md) — **Stato chiusura 2026-12-16: 9/9 RISOLTI**
+  — 9 ticket su tutti i problemi della sessione clip (batch 15 job, extra Yaya
+  e 3 video Bugalalla): builder duplicato e hook da 16 s oltre il limite 15 s,
+  metadati canale YouTube troncati con `--flat-playlist`, trascrizioni HTTP 502
+  senza retry/fallback, aggiunta clip a video già processato senza flusso
+  append/dedupe, interviste lunghe senza soglia di copertura, monitoraggio batch
+  con timeout 540 s ed exit 0 su job running, helper cue ad hoc e quoting
+  annidato, verifica Drive/indice duplicata e fragile per job split, trascrizioni
+  auto-tradotte preferite all'originale.
 
 ## Ticket del 2026-12-15
 

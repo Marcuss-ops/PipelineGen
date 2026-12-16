@@ -1,6 +1,6 @@
 # Clip batch 2026-12-16
 
-Stato: **completato** — 15/15 job `SUCCEEDED`, file caricati e indicizzati su Drive.
+Stato: **completato** — 16/16 job `SUCCEEDED`, file caricati e indicizzati su Drive.
 
 - Payload: `payloads/<gruppo>-<vid>.json`
 - Output JSON editoriali: `output/<gruppo>-<vid>.json` (`clips`, `hook_clips`, `micro_clips`)
@@ -27,6 +27,9 @@ Stato: **completato** — 15/15 job `SUCCEEDED`, file caricati e indicizzati su 
 | Video | Job | Segmenti | Cartella Drive |
 |---|---|---|---|
 | `eaAHXmTPJEA` | `job_1797407565357251877_d67c5b38` | 10 | `1-hfqPYD8KAe3SyQNNDVbia9PBdi2il8n` |
+| `eaAHXmTPJEA` (extra) | `job_1797409910607305589_86dc98a4` | 48 | `1-hfqPYD8KAe3SyQNNDVbia9PBdi2il8n` |
+
+Extra Yaya (stessa cartella, `editorial/yaya-eaAHXmTPJEA-more.json`): 34 clip principali, 7 hook, 7 micro. Totale Yaya: 40 clip, 9 hook, 9 micro = 58 file; `output/yaya-eaAHXmTPJEA.json` è il JSON unito.
 
 ### Poetik Flakko
 | Video | Destinazione | Job | Segmenti | Cartella Drive |
@@ -53,16 +56,26 @@ Stato: **completato** — 15/15 job `SUCCEEDED`, file caricati e indicizzati su 
 
 ## Verifica
 
-`python3 verify.py`: **TOTAL OK 15/15** — per ogni job `uploaded` = `indexed` = segmenti attesi, `failed=0`, `terminal=true`.
+`python3 verify.py`: **TOTAL OK 16/16** — per ogni job `uploaded` = `indexed` = segmenti attesi, `failed=0`, `terminal=true`.
 
 Conteggio file `20261216-clips-*` su Drive (drive-ls ricorsivo):
-- broke 58/58, charleston 22/22, yaya 10/10, fredo 17/17, poetik Sauca Walka 8/8, poetik VladTvVsKevOnStage 9/9, rai 9/9.
+- broke 58/58, charleston 22/22, yaya 58/58, fredo 17/17, poetik Sauca Walka 8/8, poetik VladTvVsKevOnStage 9/9, rai 9/9.
 
-`python3 verify_indexed.py`: **133/133 clip indicizzate e ricercabili** (`index_state=INDEXED` nell'inventario operator, `assembly_ready=true`, enumerazione `/api/media/search` per cartella = segmenti attesi).
+`python3 verify_indexed.py`: **181/181 clip indicizzate e ricercabili** (`index_state=INDEXED` nell'inventario operator, `assembly_ready=true`, enumerazione `/api/media/search` per cartella = segmenti attesi).
 
 ## Note ed esclusioni
 
-- I video senza trascritto disponibile (API trascritti HTTP 502: `ZRA20yMldxU`, `kDIZDyVOFmk`, `iPlslbUbxd8`, `w4pZWhvKz7g`; per Charleston restano esclusi anche i video lunghi senza trascritto) non sono stati processati.
+- I 4 video Charleston White che il 2026-12-16 avevano dato HTTP 502 (`ZRA20yMldxU`, `kDIZDyVOFmk`, `iPlslbUbxd8`, `w4pZWhvKz7g`) sono stati ri-trascritti con `ops/tools/clips_fetch_transcripts.py`, salvati in `transcripts/charleston/` e registrati in `transcripts-index.json` (19/19 ok, traccia originale inglese). Nel batch iniziale non erano stati processati in clip; in questa sessione non sono stati aggiunti payload.
 - Per Yaya non è stata trovata un'intervista VladTV: usata l'intervista NoJumper `eaAHXmTPJEA`.
-- Trascritti Charleston/Yaya/Fredo in parte auto-tradotti: riassunti mantenuti prudenti.
+- Audit trascritti (`ops/tools/audit_transcripts.py`): 15/15 file del batch sono traccia originale (`is_original=true`, `translated=false`); i 4 Charleston recuperati portano il totale a 19/19.
 - Nessun commit/push eseguito.
+
+## Strumenti canonici (2026-12-16)
+
+- Builder: `python3 ops/tools/clips_payload_builder.py --job-dir <job> [--dry-run] [--validate-job]` (wrapper `build_payloads.py`).
+- Verifica: `./scripts/with-velox-auth python3 ops/tools/clips_verify.py --job-dir <job> --drive --output-json verify-result.json` (wrapper `verify.py`/`verify_indexed.py`); esito salvato in `verify-result.json`.
+- Monitor: `./scripts/with-velox-auth python3 ops/tools/clips_wait.py --job-dir <job> --resume` (wrapper `wait_all.py`/`wait_job.py`); exit 2 = timeout, riprendere con `--resume`.
+- Trascrizioni: `./scripts/with-velox-auth python3 ops/tools/clips_fetch_transcripts.py --job-dir <job> [--retry-failed] [--fallback-audio]`; audit `python3 ops/tools/audit_transcripts.py --job-dir <job>`.
+- Cue: `python3 ops/tools/clip_cues.py --transcript <file> range MM:SS-MM:SS` / `find` / `validate-editorial`.
+- Append Yaya: `python3 ops/tools/clips_payload_builder.py --job-dir ops/jobs/clips_20261216 --video-id eaAHXmTPJEA --append --editorial editorial/yaya-eaAHXmTPJEA-more.json --dry-run` (esistenti 10 + nuovi 48 = 58, 0 sovrapposizioni).
+- Copertura: `python3 ops/tools/clips_audit_coverage.py --job-dir <job> --video-id <vid> --editorial <file>`; soglie e override documentati in `docs/operations/media-clip-discovery-and-review.md` §5.

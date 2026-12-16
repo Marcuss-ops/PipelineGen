@@ -1,0 +1,136 @@
+{
+ "ok": true,
+ "jobs_total": 3,
+ "jobs_ok": 3,
+ "segments_total": 65,
+ "issues": [],
+ "jobs": {
+  "bugalalla-SEe2YzbubDQ": {
+   "job_id": "job_1797410804423010337_42128f31",
+   "video_id": "SEe2YzbubDQ",
+   "expected": 16,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-SEe2YzbubDQ - Garlasco Speciale: Oltre 200 foto inedite",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 16,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 16,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "18DLowyx68lpuPNxAjSDeXRM4rTh0TM8S",
+   "drive_folder_path": "20261216-clips-SEe2YzbubDQ - Garlasco Speciale_ Oltre 200 foto inedite"
+  },
+  "bugalalla-GNxDNM72Hk4": {
+   "job_id": "job_1797410804449490297_6d6916c3",
+   "video_id": "GNxDNM72Hk4",
+   "expected": 19,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-GNxDNM72Hk4 - Speciale Esclusivo Versione 2: Il Tribunale blocca Le Iene",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 19,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 19,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1BTR1w1rgf6AEQ79FU0kmXhTgPYPqWZHB",
+   "drive_folder_path": "20261216-clips-GNxDNM72Hk4 - Speciale Esclusivo Versione 2_ Il Tribunale blocca Le Iene"
+  },
+  "bugalalla-KY2REyCqGBI": {
+   "job_id": "job_1797410804500434420_dd5f3ba6",
+   "video_id": "KY2REyCqGBI",
+   "expected": 30,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-KY2REyCqGBI - Garlasco News: La Casta dei Consulenti",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 30,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 30,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1UCtBwAKflQ0AnJ-IV7TmS-p4URbCoERB",
+   "drive_folder_path": "20261216-clips-KY2REyCqGBI - Garlasco News_ La Casta dei Consulenti"
+  }
+ },
+ "folders": {
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-SEe2YzbubDQ - Garlasco Speciale: Oltre 200 foto inedite": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-SEe2YzbubDQ - Garlasco Speciale: Oltre 200 foto inedite",
+   "drive_folder_id": "18DLowyx68lpuPNxAjSDeXRM4rTh0TM8S",
+   "expected": 16,
+   "jobs": [
+    "bugalalla-SEe2YzbubDQ"
+   ],
+   "search_count": 16,
+   "unique_assets": 16,
+   "duplicates": 0,
+   "assembly_ready": 16,
+   "search_indexed": 16,
+   "per_video": {
+    "SEe2YzbubDQ": 16
+   },
+   "drive_files": 16
+  },
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-GNxDNM72Hk4 - Speciale Esclusivo Versione 2: Il Tribunale blocca Le Iene": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-GNxDNM72Hk4 - Speciale Esclusivo Versione 2: Il Tribunale blocca Le Iene",
+   "drive_folder_id": "1BTR1w1rgf6AEQ79FU0kmXhTgPYPqWZHB",
+   "expected": 19,
+   "jobs": [
+    "bugalalla-GNxDNM72Hk4"
+   ],
+   "search_count": 19,
+   "unique_assets": 19,
+   "duplicates": 0,
+   "assembly_ready": 19,
+   "search_indexed": 19,
+   "per_video": {
+    "GNxDNM72Hk4": 19
+   },
+   "drive_files": 19
+  },
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-KY2REyCqGBI - Garlasco News: La Casta dei Consulenti": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-KY2REyCqGBI - Garlasco News: La Casta dei Consulenti",
+   "drive_folder_id": "1UCtBwAKflQ0AnJ-IV7TmS-p4URbCoERB",
+   "expected": 30,
+   "jobs": [
+    "bugalalla-KY2REyCqGBI"
+   ],
+   "search_count": 30,
+   "unique_assets": 30,
+   "duplicates": 0,
+   "assembly_ready": 30,
+   "search_indexed": 30,
+   "per_video": {
+    "KY2REyCqGBI": 30
+   },
+   "drive_files": 30
+  }
+ },
+ "inventory": {
+  "SEe2YzbubDQ": {
+   "expected": 16,
+   "matched": 16,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "GNxDNM72Hk4": {
+   "expected": 19,
+   "matched": 19,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "KY2REyCqGBI": {
+   "expected": 30,
+   "matched": 30,
+   "bad_index_state": 0,
+   "not_ready": 0
+  }
+ }
+}

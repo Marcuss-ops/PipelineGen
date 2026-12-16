@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=GFTvB4IUHGk",
+ "title": "Garlasco, i genitori di Chiara Poggi rompono il silenzio - Ore 14 del 05/10/2026",
+ "channel": "Rai",
+ "subject": "Genitori Chiara Poggi",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:07",
+   "end": "00:20",
+   "topic": "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una",
+   "vector_description": "chiara anni dopo rita preda giuseppe poggi tornano parlare fanno richiesta semplice Genitori / Chiara Poggi Chiara Poggi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una richiesta semplice, quasi impossibile. Vorremmo solo che la storia fosse finita. Dopo 19 anni Chiara ha il diritto di riposare in pace. La nuova inchiesta di Pavia quella che vede Andrea Sempio al centro delle indagini non ha cambiato la loro convinzione. Per i genitori…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:21",
+   "end": "00:41",
+   "topic": "Delle indagini non ha cambiato la loro convinzione",
+   "vector_description": "colpevole giustizia stasi indagini cambiato convinzione genitori chiara resta alberto dato finché Genitori / Chiara Poggi Chiara Poggi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "delle indagini non ha cambiato la loro convinzione. Per i genitori di Chiara il colpevole resta Alberto Stasi. La giustizia ci ha dato un colpevole ed è Stasi. Finché la giustizia non ci dirà un altro nome per noi è lui. Ma c'è una frase che lascia aperta una porta. Se la giustizia ci darà un nuovo colpevole"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:41",
+   "end": "01:00",
+   "topic": "Sul DNA trovato sulle unghie di Chiara e sull'impronta 33 elementi attribuiti dai PM a",
+   "vector_description": "prenderemo atto trovato unghie chiara sull impronta elementi attribuiti sempio poggi sbilanciano Genitori / Chiara Poggi Chiara Poggi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "prenderemo atto. Sul DNA trovato sulle unghie di Chiara e sull'impronta 33 elementi attribuiti dai PM a Sempio, i Poggi non si sbilanciano. Sono cose tecniche, ci sono periti che litigano tra loro. Facciano gli accertamenti che devono fare. Ma c'è una ferita che per loro è ancora aperta. La sensazione che con la nuova indagine"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:02",
+   "end": "01:20",
+   "topic": "Poi quelle intercettazioni delle loro conversazioni private finite negli atti e",
+   "vector_description": "quelle intercettazioni conversazioni private finite negli atti raccontate sentiti umiliati giuseppe rita Genitori / Chiara Poggi Chiara Poggi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "poi quelle intercettazioni delle loro conversazioni private finite negli atti e raccontate in TV. Ci siamo sentiti umiliati. E allora Giuseppe e Rita tornano al ricordo della loro figlia, una ragazza giudiziosa, riservata, che voleva diventare manager. L'ultima immagine che il padre conserva è quella"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:07",
+   "end": "00:20",
+   "topic": "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una",
+   "vector_description": "anni dopo rita preda giuseppe poggi tornano parlare chiara fanno richiesta semplice hook Chiara Poggi Garlasco",
+   "summary": "19 anni dopo Rita Preda e Giuseppe Poggi tornano a parlare di Chiara e lo fanno con una richiesta semplice, quasi impossibile."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:02",
+   "end": "01:10",
+   "topic": "Poi quelle intercettazioni delle loro conversazioni private finite negli atti e",
+   "vector_description": "quelle intercettazioni conversazioni private finite negli atti raccontate micro Chiara Poggi Garlasco",
+   "summary": "poi quelle intercettazioni delle loro conversazioni private finite negli atti e raccontate in TV."
+  }
+ ]
+}

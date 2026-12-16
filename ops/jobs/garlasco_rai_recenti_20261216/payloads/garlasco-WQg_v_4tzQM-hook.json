@@ -1,0 +1,127 @@
+{
+ "url": "https://www.youtube.com/watch?v=WQg_v_4tzQM",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261216-clips-WQg_v_4tzQM",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:03",
+   "end": "00:14",
+   "name": "Matteo Fabbri, ex consulente di Alberto Stasi, ha parlato per tre ore davanti ai (2)",
+   "category": "hook",
+   "source_title": "Delitto di Garlasco, nuove ombre sulle analisi del DNA - 1mattina News 15/12/2026",
+   "source_channel": "Rai",
+   "summary": "Matteo Fabbri, ex consulente di Alberto Stasi, ha parlato per tre ore davanti ai magistrati di Pavia. Sentito come persona informata sui fatti, avrebbe ripercorso tutte le tappe delle indagini del 2007 sull'omicidio di Chiara Poggi. Uno dei passaggi centrali sarebbero le",
+   "topics": [
+    "Matteo Fabbri, ex consulente di Alberto Stasi, ha parlato per tre ore davanti ai (2)",
+    "matteo",
+    "fabbri",
+    "consulente",
+    "alberto",
+    "stasi",
+    "parlato",
+    "davanti",
+    "magistrati",
+    "pavia",
+    "sentito",
+    "persona",
+    "informata",
+    "hook",
+    "Garlasco"
+   ],
+   "tags": [
+    "matteo",
+    "fabbri",
+    "consulente",
+    "alberto",
+    "stasi",
+    "parlato",
+    "davanti",
+    "magistrati",
+    "pavia",
+    "sentito",
+    "persona",
+    "informata",
+    "hook",
+    "Garlasco"
+   ],
+   "speakers": [
+    "I Genetisti / analisi DNA",
+    "Matteo Fabbri"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Matteo Fabbri",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:53",
+   "end": "01:00",
+   "name": "Quel dato non venne mai comunicato alla difesa di Stasi e ai magistrati (2)",
+   "category": "micro",
+   "source_title": "Delitto di Garlasco, nuove ombre sulle analisi del DNA - 1mattina News 15/12/2026",
+   "source_channel": "Rai",
+   "summary": "umano. Ma quel dato non venne mai comunicato alla difesa di Stasi e ai magistrati. Elementi emersi oggi con la nuova inchiesta della Procura di Pavia che punta a ricostruire tutta la catena",
+   "topics": [
+    "Quel dato non venne mai comunicato alla difesa di Stasi e ai magistrati (2)",
+    "umano",
+    "quel",
+    "dato",
+    "venne",
+    "comunicato",
+    "difesa",
+    "stasi",
+    "magistrati",
+    "elementi",
+    "emersi",
+    "oggi",
+    "nuova",
+    "micro",
+    "Matteo",
+    "Fabbri",
+    "Garlasco"
+   ],
+   "tags": [
+    "umano",
+    "quel",
+    "dato",
+    "venne",
+    "comunicato",
+    "difesa",
+    "stasi",
+    "magistrati",
+    "elementi",
+    "emersi",
+    "oggi",
+    "nuova",
+    "micro",
+    "Matteo",
+    "Fabbri",
+    "Garlasco"
+   ],
+   "speakers": [
+    "I Genetisti / analisi DNA",
+    "Matteo Fabbri"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Matteo Fabbri",
+    "Andrea Sempio"
+   ]
+  }
+ ]
+}

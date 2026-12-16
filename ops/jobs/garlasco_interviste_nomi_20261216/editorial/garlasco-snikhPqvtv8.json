@@ -1,0 +1,73 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=snikhPqvtv8",
+ "title": "Garlasco: \"Gli errori del passato\", parla Giada Bocellari avvocato di Stasi - Linea di Confine",
+ "channel": "Rai",
+ "celebrity": "Giada Bocellari",
+ "speakers": [
+  "Giada Bocellari",
+  "Giada Bocellari"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "Giada Bocellari"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-snikhPqvtv8",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:35",
+   "topic": "Per cui sono molto contento che sia qui con noi e ringrazio per essere con noi",
+   "vector_description": "sempre molto contento ringrazio avvocato giada bocellari pochissimo tempo vorrei chiarirle posizione Avv. Giada Bocellari Giada Bocellari Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "per cui sono molto contento che sia qui con noi e ringrazio per essere con noi l'avvocato Giada Bocellari, so che ha pochissimo tempo. Vorrei chiarirle una posizione su tutte che è la mia. Io mi sono sempre sono sempre stato convinto del fatto che è con l'impianto che ci che c'era all'epoca contro Alberto Stasi fosse difficile per un paese che vuole…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:53",
+   "end": "01:25",
+   "topic": "Intanto buongiorno a tutti e grazie per l'invito",
+   "vector_description": "tutti intanto buongiorno grazie invito ovviamente risposta senso diritto dovremmo capaci accettare Avv. Giada Bocellari Giada Bocellari Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Intanto buongiorno a tutti e grazie per l'invito. Allora, ovviamente la risposta è no, nel senso che in uno stato di diritto dovremmo tutti essere capaci di accettare il fatto che un omicidio possa restare irrisolto e questo dovrebbe essere, no? Quindi nel momento in cui Stasi è a processo, non ci sono prove oltre ogni ragionevole dubbio, doveva essere…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:38",
+   "end": "02:11",
+   "topic": "Provincia, che diciamo porta un po' tutti noi, credo, no?",
+   "vector_description": "diciamo subentra provincia porta tutti credo identificarci situazione potenziale tranquillità comunque nessun Avv. Giada Bocellari Giada Bocellari Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "provincia, che diciamo porta un po' tutti noi, credo, no? Ad identificarci in una situazione potenziale di tranquillità, dove comunque non c'era nessun motivo apparente per perché questo omicidio venisse commesso, è difficile da accettare il fatto che non si riesca ad individuare il colpevole e quindi subentra e da lì poi tutto il problema del processo…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:27",
+   "end": "02:59",
+   "topic": "Come accaduto e ad identificare il bersaglio sbagliato",
+   "vector_description": "crimine accaduto identificare bersaglio sbagliato problema oggi distanza quasi anni ritroviamo probabilmente Avv. Giada Bocellari Giada Bocellari Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "crimine, no? Come accaduto e ad identificare il bersaglio sbagliato. E questo è il problema quindi oggi, a distanza di quasi 20 anni, ci ritroviamo probabilmente per gli errori del passato commessi sin dall'inizio a dover rivalutare tutto da capo e che è quello che ha fatto la Procura della Repubblica di Pavia in questo specifico caso con un'ipotesi…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:14",
+   "topic": "Per cui sono molto contento che sia qui con noi e ringrazio per essere con noi",
+   "vector_description": "molto contento ringrazio avvocato giada bocellari pochissimo tempo hook Giada Bocellari Garlasco",
+   "summary": "per cui sono molto contento che sia qui con noi e ringrazio per essere con noi l'avvocato Giada Bocellari, so che ha pochissimo tempo."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:27",
+   "end": "02:35",
+   "topic": "Crimine, no?",
+   "vector_description": "crimine micro Giada Bocellari Garlasco",
+   "summary": "crimine, no?"
+  }
+ ]
+}

@@ -1,0 +1,341 @@
+{
+ "url": "https://www.youtube.com/watch?v=sNMLIvyLSWc",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261216-clips-sNMLIvyLSWc",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:04",
+   "end": "00:36",
+   "name": "Non l'ho uccisa io",
+   "category": "interview",
+   "source_title": "GARLASCO, ANDREA SEMPIO SU RETE 4: “NON HO UCCISO IO CHIARA” #garlasco",
+   "source_channel": "“Amarcorda” di Andrea Corda ",
+   "summary": "Non l'ho uccisa io. Con queste parole Andrea Sempio, intervenuto nella puntata di Rete 4 di 10 minuti, il programma condotto eccezionalmente da Alessandro Sallusti in sostituzione di Nicola Porro per le vacanze estive. Andrea Sempio ha detto chiaramente ha risposto alla domanda esplicita del giornalista Alessandro Sallusti dicendo che non ha ucciso lui…",
+   "topics": [
+    "Non l'ho uccisa io",
+    "andrea",
+    "sempio",
+    "alessandro",
+    "sallusti",
+    "uccisa",
+    "queste",
+    "parole",
+    "intervenuto",
+    "puntata",
+    "rete",
+    "minuti",
+    "programma",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "andrea",
+    "sempio",
+    "alessandro",
+    "sallusti",
+    "uccisa",
+    "queste",
+    "parole",
+    "intervenuto",
+    "puntata",
+    "rete",
+    "minuti",
+    "programma",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Rete 4",
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "01:38",
+   "end": "02:11",
+   "name": "Poi dei pizzini nell'abitazione eh della famiglia di Andrea Semio, segnatamente del",
+   "category": "interview",
+   "source_title": "GARLASCO, ANDREA SEMPIO SU RETE 4: “NON HO UCCISO IO CHIARA” #garlasco",
+   "source_channel": "“Amarcorda” di Andrea Corda ",
+   "summary": "poi dei pizzini nell'abitazione eh della famiglia di Andrea Semio, segnatamente del padre Giuseppe Sempio. Pizzini in cui si parlava di ipotetiche cifre da devolvere al PM venditi per cagionare per provocare la cosiddetta archiviazione dell'indagine a carico del figlio, ovvero di Andrea Sempio. Ma l'indagine è nuovamente è ripetutamente piombata su Andrea…",
+   "topics": [
+    "Poi dei pizzini nell'abitazione eh della famiglia di Andrea Semio, segnatamente del",
+    "andrea",
+    "sempio",
+    "pizzini",
+    "indagine",
+    "seguito",
+    "nell",
+    "abitazione",
+    "famiglia",
+    "semio",
+    "segnatamente",
+    "padre",
+    "giuseppe",
+    "Rete",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "andrea",
+    "sempio",
+    "pizzini",
+    "indagine",
+    "seguito",
+    "nell",
+    "abitazione",
+    "famiglia",
+    "semio",
+    "segnatamente",
+    "padre",
+    "giuseppe",
+    "Rete",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Rete 4",
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "03:16",
+   "end": "03:48",
+   "name": "Soprattutto Andrea Sempio è diventato il principale indiziato, il principale indagato",
+   "category": "interview",
+   "source_title": "GARLASCO, ANDREA SEMPIO SU RETE 4: “NON HO UCCISO IO CHIARA” #garlasco",
+   "source_channel": "“Amarcorda” di Andrea Corda ",
+   "summary": "soprattutto Andrea Sempio è diventato il principale indiziato, il principale indagato. Ora dobbiamo sgombrare il campo da equivoci ed evitare che si possa sostituire, tra virgolette un mostro con un altro mostro, per cui la sostituzione di Alberto Stasi come mostro sostituito da Andrea Sempio facendo di Andrea Sempio un nuovo mostro è sicuramente sbagliata.…",
+   "topics": [
+    "Soprattutto Andrea Sempio è diventato il principale indiziato, il principale indagato",
+    "andrea",
+    "sempio",
+    "mostro",
+    "principale",
+    "soprattutto",
+    "diventato",
+    "indiziato",
+    "indagato",
+    "dobbiamo",
+    "sgombrare",
+    "campo",
+    "equivoci",
+    "Rete",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "andrea",
+    "sempio",
+    "mostro",
+    "principale",
+    "soprattutto",
+    "diventato",
+    "indiziato",
+    "indagato",
+    "dobbiamo",
+    "sgombrare",
+    "campo",
+    "equivoci",
+    "Rete",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Rete 4",
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "04:54",
+   "end": "05:27",
+   "name": "L'unica cosa certa è che Alberto Stasi non sembra più essere al 100%, oltre ogni",
+   "category": "interview",
+   "source_title": "GARLASCO, ANDREA SEMPIO SU RETE 4: “NON HO UCCISO IO CHIARA” #garlasco",
+   "source_channel": "“Amarcorda” di Andrea Corda ",
+   "summary": "L'unica cosa certa è che Alberto Stasi non sembra più essere al 100%, oltre ogni ragionevole dubbio come l'omicida colui che ha commesso l'omicidio dell'ex fidanzata Chiara Poggi. Se così fosse ovvero siia se fosse acclarata la non colpevolezza di Alberto Stasi significherebbe che saremmo al cospetto di un ennesimo caso di errore giudiziario. Oltre 30.000…",
+   "topics": [
+    "L'unica cosa certa è che Alberto Stasi non sembra più essere al 100%, oltre ogni",
+    "alberto",
+    "stasi",
+    "oltre",
+    "fosse",
+    "unica",
+    "certa",
+    "sembra",
+    "ragionevole",
+    "dubbio",
+    "omicida",
+    "colui",
+    "commesso",
+    "Rete",
+    "Andrea",
+    "Sempio",
+    "Garlasco",
+    "Chiara",
+    "Poggi"
+   ],
+   "tags": [
+    "alberto",
+    "stasi",
+    "oltre",
+    "fosse",
+    "unica",
+    "certa",
+    "sembra",
+    "ragionevole",
+    "dubbio",
+    "omicida",
+    "colui",
+    "commesso",
+    "Rete",
+    "Andrea",
+    "Sempio",
+    "Garlasco",
+    "Chiara",
+    "Poggi"
+   ],
+   "speakers": [
+    "Rete 4",
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:04",
+   "end": "00:17",
+   "name": "Non l'ho uccisa io",
+   "category": "hook",
+   "source_title": "GARLASCO, ANDREA SEMPIO SU RETE 4: “NON HO UCCISO IO CHIARA” #garlasco",
+   "source_channel": "“Amarcorda” di Andrea Corda ",
+   "summary": "Non l'ho uccisa io.",
+   "topics": [
+    "Non l'ho uccisa io",
+    "uccisa",
+    "hook",
+    "Andrea",
+    "Sempio",
+    "Garlasco"
+   ],
+   "tags": [
+    "uccisa",
+    "hook",
+    "Andrea",
+    "Sempio",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Rete 4",
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "04:54",
+   "end": "05:03",
+   "name": "L'unica cosa certa è che Alberto Stasi non sembra più essere al 100%, oltre ogni",
+   "category": "micro",
+   "source_title": "GARLASCO, ANDREA SEMPIO SU RETE 4: “NON HO UCCISO IO CHIARA” #garlasco",
+   "source_channel": "“Amarcorda” di Andrea Corda ",
+   "summary": "L'unica cosa certa è che Alberto Stasi non sembra più essere al 100%, oltre ogni ragionevole dubbio come l'omicida colui che ha commesso l'omicidio dell'ex fidanzata Chiara Poggi.",
+   "topics": [
+    "L'unica cosa certa è che Alberto Stasi non sembra più essere al 100%, oltre ogni",
+    "unica",
+    "certa",
+    "alberto",
+    "stasi",
+    "sembra",
+    "oltre",
+    "ragionevole",
+    "dubbio",
+    "omicida",
+    "colui",
+    "commesso",
+    "omicidio",
+    "micro",
+    "Andrea",
+    "Sempio",
+    "Garlasco"
+   ],
+   "tags": [
+    "unica",
+    "certa",
+    "alberto",
+    "stasi",
+    "sembra",
+    "oltre",
+    "ragionevole",
+    "dubbio",
+    "omicida",
+    "colui",
+    "commesso",
+    "omicidio",
+    "micro",
+    "Andrea",
+    "Sempio",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Rete 4",
+    "Andrea Sempio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=0Xj12Bcqta0",
+ "title": "Delitto Garlasco, i dubbi sulla testimonianza di Marco Muschitta - Storie italiane 03/12/2025",
+ "channel": "Rai",
+ "subject": "Marco Muschitta",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:33",
+   "topic": "Allora, ascoltate bene perché adesso mandiamo il lettering del verbale di Moschitta che",
+   "vector_description": "certo punto perché verbale dopo sbagliato vede macchina ascoltate bene adesso mandiamo Marco Muschitta Marco Muschitta Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Allora, ascoltate bene perché adesso mandiamo il lettering del verbale di Moschitta che è stato un testimone considerato inattendibile perché ad un certo punto, dopo tutto il suo racconto dettagliatissimo, ha iniziato a chiedere scusa a dire \"No, mi sono sbagliato dopo ore di verbale\". dice ad un certo punto dice no, \"No, mi sono sbagliato, sono uno…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:58",
+   "end": "02:31",
+   "topic": "Sì, sì, assolutamente sì",
+   "vector_description": "quella assolutamente avvocato rensis bicicletta bermani nera chiaramente riteniamo inattendibile intanto vede Marco Muschitta Marco Muschitta Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Sì, sì, assolutamente sì. Eh chiaramente poi, come dice l'avvocato De Rensis, lo riteniamo assolutamente inattendibile. Intanto vede una bicicletta, come poi dirà anche la Bermani, eh una bicicletta nera da donna, proprio come quella che la Bermani ha visto appoggiata al cancello di Casa Poggi quella mattina. Eh, la macchina nera, come ricordava eh il…"
+  },
+  {
+   "clip_id": 3,
+   "start": "03:58",
+   "end": "04:29",
+   "topic": "Una macchina sgommare, andare via dal da via Pascoli",
+   "vector_description": "macchina sgommare quella andare pascoli tess abbiamo avevamo sentita chiama annoni sente Marco Muschitta Marco Muschitta Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "una macchina sgommare, andare via dal da via Pascoli. Quella macchina ero io quella tess noi l'abbiamo già l'avevamo già sentita, si chiama Annoni che sente questa macchina sgommata sgommare, ma alle 11:45. Quindi lei dice Muschitta non è attendibile. No, questo è all'inizio del verbale. Questo alla faccia dell'inattendibile. Marchetto, perché Cassese parla…"
+  },
+  {
+   "clip_id": 4,
+   "start": "05:54",
+   "end": "06:26",
+   "topic": "Particolare, poi una frase sconclusionata Io quando la sento quando la sento mi creda",
+   "vector_description": "sento dico pubblico rispetto particolare frase sconclusionata creda stessi facendo cruciverba cioè Marco Muschitta Marco Muschitta Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "particolare, poi una frase sconclusionata Io quando la sento quando la sento mi creda, è come se io stessi facendo il cruciverba. Sì cioè Barthi, capito? Ecco perché ogni tanto arrivo e poi me perdo. Dunque, no, ma se lei mi ascolta con la sua attenzione lo so, lo so, ma io lo dico anche per il pubblico che ci son Ma io lo dico anche allora io rispetto io…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:15",
+   "topic": "Allora, ascoltate bene perché adesso mandiamo il lettering del verbale di Moschitta che",
+   "vector_description": "perché verbale dopo ascoltate bene adesso mandiamo lettering moschitta testimone considerato inattendibile hook Marco Muschitta Garlasco",
+   "summary": "Allora, ascoltate bene perché adesso mandiamo il lettering del verbale di Moschitta che è stato un testimone considerato inattendibile perché ad un certo punto, dopo tutto il suo racconto dettagliatissimo, ha iniziato a chiedere scusa a dire \"No, mi sono sbagliato dopo ore di verbale\"."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "05:54",
+   "end": "06:03",
+   "topic": "Particolare, poi una frase sconclusionata Io quando la sento quando la sento mi creda",
+   "vector_description": "sento particolare frase sconclusionata creda stessi facendo cruciverba micro Marco Muschitta Garlasco",
+   "summary": "particolare, poi una frase sconclusionata Io quando la sento quando la sento mi creda, è come se io stessi facendo il cruciverba."
+  }
+ ]
+}

@@ -20,13 +20,24 @@
 | 04 | [Epilogo 724s legato a clip da 62s fallito al 98%](04-epilogo-durata-oltre-sorgente-e-copertura-visiva.md) | 50/51 render sprecati; preflight non intercetta `estimated_tts > source_duration_ms` | **P0** | APERTO nel codice (aggirato via stock nel payload) | **SÌ (obbligatorio)** |
 | 05 | [Onboarding stock rotto, CLI senza Postgres media e pool Drive misti](05-onboarding-stock-committer-e-pool-misti.md) | `onboard-folder` fallisce su 240/240 file (`canonical AssetCommitter is required`); 216/240 file non assembly-ready richiedono sovrascrittura in-place | **P0** | PARZIALE (patch CLI non rilasciata; pool misto aperto) | **SÌ (obbligatorio)** |
 | 06 | [`final_job` V2: 2–3 frame mancanti in coda](06-finaljob-frame-mancanti-coda-quantizzazione.md) | `segment-0091 needs 2/3 more frames but source has no spare frames` all'85% | **P0** | APERTO (solo diagnostica aggiunta) | **SÌ (obbligatorio)** |
-| 07 | [Violazione `percheck_media_identity_no_location_fields`](07-media-identity-vs-location-debito-architetturale.md) | `RenderArtifact.LocalPath` ha rotto il ratchet (250→251); 250 struct mescolano identità e path | **P1** | PATCHATO (regressione rimossa; `RenderArtifact.LocalPath` eliminato; Wave 1+2: ratchet 250→164, restano 164 struct) | **SÌ (progressivo)** |
+| 07 | [Violazione `percheck_media_identity_no_location_fields`](07-media-identity-vs-location-debito-architetturale.md) | `RenderArtifact.LocalPath` ha rotto il ratchet (250→251); 250 struct mescolano identità e path | **P1** | PATCHATO (regressione rimossa; `RenderArtifact.LocalPath` eliminato; Wave 1+2: ratchet 250→164, restano 164 campi in 99 struct: ticket 14–17) | **SÌ (progressivo)** |
 | 08 | [Identità multi-placement, `master_asset_bridge` e intro multi-clip](08-identita-placement-asset-bridge-e-intro-multiclip.md) | Collisione stessa clip con finestre diverse, `asset not found` su `video.source.certify.v1`, intro multi-durata | **P0** | PARZIALE (fix parziali da certificare live) | **SÌ (obbligatorio)** |
 | 09 | [Mix audio, doppia voce ducked e budget editoriale reale](09-mix-audio-alternanza-e-budget-editoriale-reale.md) | `voiceover_with_ducked_clip` sovrappone parlato a Giuseppe; epiloghi 1.800–3.250 parole; stime parole ≠ durata MP4 | **P0** | PARZIALE (guardie nel codice; manca prova live) | **SÌ (obbligatorio)** |
 | 10 | [Lineage episodio, overlap invertito e `allow_script_overlap`](10-lineage-episodio-retry-overlap-e-audit.md) | Retry bloccato dallo stesso progetto; `episode_id` non propagato a job/run/idempotenza; override non auditabile | **P1** | PARZIALE (patch non rilasciate) | **SÌ (obbligatorio)** |
 | 11 | [Frammentazione git/worktree, `dirty_build`, disco al 99% e `gitleaks`](11-frammentazione-worktree-release-disco-e-gitleaks.md) | Codice spaccato fra `refactored/` dirty e `PipelineGenRelease`; `/ready` 503 `dirty_build`; disco al 4% blocca deploy e test `overlayjoin` | **P1** | APERTO | **SÌ (obbligatorio)** |
 | 12 | [Test concorrente flaky e lentezza/cache di `make verify-main`](12-test-concorrente-flaky-e-ergonomia-verify-main.md) | `TestYouTubeClipDriveDelivery_UploadsVideoAndSidecar` fallisce per ordine goroutine; cache fredda rallenta i gate | **P2** | PATCHATO (non rilasciato; audit suite aperto) | **PARZIALE** |
 | 13 | [Guardrail operativi anti-spreco (bypass preflight, retry ciechi, restart)](13-guardrail-operativi-preflight-retry-e-canarino.md) | Bypass sistematico del preflight locale, 4 job bruciati su `hook-01`, script Python ad-hoc, chiusure da soli log | **P1** | APERTO | **SÌ (guardrail nel codice)** |
+
+---
+
+## Follow-up aperti dopo Wave 1+2 (2026-12-16)
+
+| # | Ticket | Problema | Priorità | Stato attuale |
+| --- | --- | --- | --- | --- |
+| 14 | [Drenaggio residuo `percheck_media_identity_no_location_fields`](14-media-identity-residuo-164-indice-e-piano.md) | 164 campi location in 99 struct su 82 file; piano wave 3–6 (164 → 127 → 78 → 15 → 0) | **P1** | APERTO (piano pronto) |
+| 15 | [91 campi location su payload JSON/wire](15-media-identity-wire-json-91.md) | 55 struct con tag JSON esplicito: separare `ContentRef` da `Location` o rimuovere | **P1** | APERTO |
+| 16 | [73 campi location untagged](16-media-identity-runtime-untagged-73.md) | 44 struct interne/checkpoint: `Located[T]`/`AssetLocator`, `json:"-"` solo se process-local | **P1** | APERTO |
+| 17 | [Governance: esenzioni, vocabolario, follow-up Wave 1+2](17-media-identity-governance-esenzioni-followup.md) | Esenzioni per file intero, `DriveFolderID` fuori vocabolario, 86 campi `json:"-"` non tracciati | **P1** | APERTO |
 
 ---
 
@@ -41,6 +52,6 @@ Per sbloccare davvero il rilascio e arrivare a produrre il canarino Ep.01 certif
    - aggiungere il gate preflight `estimated_tts > source_duration_ms`;
    - unificare il wiring `CanonicalAssetWriter` + supporto pool stock misti non distruttivi;
    - eliminare lo scarto 2–3 frame in coda con griglia frame-quantized.
-4. **Consolidamento identità, voce, audio e lineage ([Ticket 03](03-voce-pitch-tts-provenienza-byte-e-cache.md), [Ticket 07](07-media-identity-vs-location-debito-architetturale.md), [Ticket 08](08-identita-placement-asset-bridge-e-intro-multiclip.md), [Ticket 09](09-mix-audio-alternanza-e-budget-editoriale-reale.md), [Ticket 10](10-lineage-episodio-retry-overlap-e-audit.md)):** completare e portare su `main` i fix già scritti + le correzioni strutturali mancanti.
+4. **Consolidamento identità, voce, audio e lineage ([Ticket 03](03-voce-pitch-tts-provenienza-byte-e-cache.md), [Ticket 07](07-media-identity-vs-location-debito-architetturale.md), [Ticket 08](08-identita-placement-asset-bridge-e-intro-multiclip.md), [Ticket 09](09-mix-audio-alternanza-e-budget-editoriale-reale.md), [Ticket 10](10-lineage-episodio-retry-overlap-e-audit.md)):** completare e portare su `main` i fix già scritti + le correzioni strutturali mancanti; per il residuo `media-identity` seguire il piano dei ticket 14–17.
 5. **Stabilizzazione suite e guardrail ([Ticket 12](12-test-concorrente-flaky-e-ergonomia-verify-main.md), [Ticket 13](13-guardrail-operativi-preflight-retry-e-canarino.md)):** eliminare la flakiness concorrente e introdurre circuit-breaker / rimozione bypass distruttivi in `submit-and-poll.sh`.
 6. **Release immutabile + Canarino Ep.01 unico:** `make verify-main` verde → push standard → `scripts/build-release.sh` → `scripts/deploy/deploy-release.sh <sha> --drain` → verifica `/ready` (`git_dirty: false`) → invio **solo Ep.01** → certificazione sui byte (SHA, f0/ascolto voce, durate reali 25–30m clip + 10–15m epilogo, zero frame mancanti). Solo dopo approvazione dell'utente sbloccare gli altri 9 episodi.

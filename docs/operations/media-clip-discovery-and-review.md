@@ -177,6 +177,26 @@ When a clip needs a look (glitch, chromatic aberration, bloom, grid, plate):
 A job folder produced by extraction therefore shows raw clips in Drive. That is
 the contract, not a failed effect.
 
+## 5. Batch clip editoriali: strumenti canonici (2026-12-16)
+
+Tutti gli strumenti condivisi vivono in `ops/tools/`; le cartelle job contengono
+solo dati (editorial, transcripts, sources, output) e wrapper minimi.
+
+- **Discovery ultimi N video di un canale:** `python3 ops/tools/latest_channel_videos.py --channel <url> --limit N --out sources.json --group <g> --folder-id <id> --celebrity <nome> --path <path>`. Usa `--flat-playlist` solo per gli ID e poi i metadati completi per video; `--check sources.json` valida titoli non troncati, date `YYYYMMDD`, durate e ordine. Non usare `--flat-playlist` per titoli/date/durate.
+- **Trascrizioni:** `./scripts/with-velox-auth python3 ops/tools/clips_fetch_transcripts.py --job-dir ops/jobs/<job> [--retry-failed] [--fallback-audio] [--allow-translated]`. Preferisce sempre la traccia originale (`is_original: true`, nessun ordine fisso `it`→`en`); salva `translated: true` solo con `--allow-translated` o in fallback etichettato; i fallimenti finiscono in `transcripts-index.json` con `error_class`, `attempts`, `http_status`, `retryable`. `--fallback-audio` scarica l'audio e usa il daemon Whisper (`whisper_asr`). Audit: `python3 ops/tools/audit_transcripts.py --job-dir ops/jobs/<job>`. Regola: mai selezionare clip da una traduzione se esiste l'originale.
+- **Builder payload/output:** `python3 ops/tools/clips_payload_builder.py --job-dir ops/jobs/<job> [--dry-run] [--validate-job]`. Limiti clip 40 s (o `max_clip`), hook/micro 15 s, minimo 4 s, applicati **dopo** l'arrotondamento `MM:SS` in modo fail-closed (nessun payload scritto se un segmento viola i limiti). Gate di copertura attivo per i batch nuovi: override solo con `--allow-low-coverage --override-reason "<motivo>"`, registrato in `output/<batch>.coverage-override.json`. I batch già consegnati non vengono bloccati in rebuild.
+- **Audit copertura:** `python3 ops/tools/clips_audit_coverage.py --job-dir ops/jobs/<job> --video-id <vid> --editorial <file>` (accetta anche output editoriali). Soglie e buckets documentati nel ticket 05; exit 1 se `COVERAGE_INSUFFICIENT`.
+- **Aggiunta clip a video già processato (append):** `python3 ops/tools/clips_payload_builder.py --job-dir ops/jobs/<job> --video-id <vid> --append --editorial editorial/<gruppo>-<vid>-more.json --dry-run` (togliere `--dry-run` per scrivere). Numera gli ID da `max+1`, rifiuta sovrapposizioni > 2 s e topic duplicati (override esplicito `--allow-overlap`), scrive `output/<batch>-more.json`, `output/<gruppo>-<vid>.json` unito e `.base.json`. Usare una **nuova** idempotency key per il job append e la stessa `folder_id` + `subfolder_name`; se un job fallisce non risottomettere l'intero batch: contare gli asset già presenti e inviare solo il residuo.
+- **Monitor dei job:** `./scripts/with-velox-auth python3 ops/tools/clips_wait.py --jobs-json ops/jobs/<job>/jobs.json --payload-dir ops/jobs/<job>/payloads --json-out wait-result.json [--timeout-s N] [--poll-s 15]`. Timeout dinamico (`max(600, 2*(300+segmenti*15))`). Exit 0 = tutti `SUCCEEDED`, 1 = argomenti/errore o job `FAILED/CANCELLED`, 2 = timeout con job pending: riprendere con `--resume`, **non** risottomettere.
+- **Verifica consegna:** `./scripts/with-velox-auth python3 ops/tools/clips_verify.py --job-dir ops/jobs/<job> --drive --output-json verify-result.json`. Aggrega per cartella i job che condividono `folder_id` + `subfolder_name` (append), controlla job full, `/api/media/search` ricorsivo paginato, inventario `INDEXED`, `assembly_ready`, unicità asset e conteggio file Drive (`SKIPPED_DRIVE` non è verde). Exit 0/1/2 (verde/mismatch/errore API).
+- **Cue e validazione editoriale:** `python3 ops/tools/clip_cues.py --transcript <file> range MM:SS-MM:SS [--contained]`, `find "frase"`, `around MM:SS --window 15`, `validate-editorial <editorial.json>`. I range usano l'overlap (non serve che la cue sia tutta dentro); senza `:` i valori sono secondi.
+
+### Quoting sicuro con `with-velox-auth`
+
+- Preferire file di script o comandi diretti: `./scripts/with-velox-auth python3 ops/tools/<tool>.py ...` oppure `./scripts/with-velox-auth bash ops/jobs/<job>/script.sh`.
+- Per uno snippet breve usare `python3 -c '...'` con quote singole esterne: `./scripts/with-velox-auth python3 -c 'import os; print(bool(os.environ["VELOX_ADMIN_TOKEN"]))'`.
+- **Vietato** il pattern `with-velox-auth bash -c '... python3 - <<'"'"'PY'"'"' ...'` su più livelli, soprattutto con f-string contenenti quote o backslash: il quote stripping e il `SyntaxError: f-string expression part cannot include a backslash` sono già costati debug in sessione. Se serve un heredoc, scrivere un file temporaneo o uno script nel job e invocarlo; non mettere backslash in espressioni f-string dentro heredoc (usare variabili intermedie o `.format()`).
+
 ## Endpoint reference
 
 | Task | Endpoint / command | Notes |

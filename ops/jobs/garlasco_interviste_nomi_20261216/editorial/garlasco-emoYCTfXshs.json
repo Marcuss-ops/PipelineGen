@@ -1,0 +1,72 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=emoYCTfXshs",
+ "title": "Delitto di Garlasco, testimonianze interessanti a Ore 14 serale",
+ "channel": "Roberta Bruzzone - Psicologa e Criminologa ",
+ "celebrity": "Roberta Bruzzone",
+ "speakers": [
+  "Roberta Bruzzone",
+  "Roberta Bruzzone"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-emoYCTfXshs",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:32",
+   "topic": "Iniziato tutto per caso, sono andato a trovare un mio carissimo amico malato di tumore",
+   "vector_description": "ragazza raccontato mamma iniziato tutto caso andato trovare carissimo amico malato tumore Roberta Bruzzone Roberta Bruzzone Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "iniziato tutto per caso, sono andato a trovare un mio carissimo amico malato di tumore all'ospedale di Vigevano e ho trovato lì una ragazza che era una sua parente e questa ragazza mi ha raccontato ciò che sua mamma che abitava lì vicino alla casa dei nonni paterni de due gemelle, ha raccontato quanto io ho poi detto agli inquirenti. E la ragazza che cosa…"
+  },
+  {
+   "clip_id": 2,
+   "start": "03:32",
+   "end": "04:04",
+   "topic": "In questo articolo sono dette tante falsità",
+   "vector_description": "capire voglio signora rita stare diciamo articolo dette tante falsità vedremo dire Roberta Bruzzone Roberta Bruzzone Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "In questo articolo sono dette tante falsità. Vedremo. Non voglio dire di più per il momento. Chiamati per verificare questa informazione, cioè voglio capire. Si fa c'è la dottoressa Abruzzone. Signora Rita, signora Rita, buonasera. Sa che io le sono da sempre molto vicina. Volevo capire una cosa, ma proprio per un discorso di narrazione giornalistica perché…"
+  },
+  {
+   "clip_id": 3,
+   "start": "07:01",
+   "end": "07:33",
+   "topic": "Argine per chiudere",
+   "vector_description": "dentro camino tirato argine chiudere acqua abbassare livello trovare tutto specialmente fondo Roberta Bruzzone Roberta Bruzzone Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "argine per chiudere. Poi hanno tirato su un po' di acqua per abbassare il livello. Lì dentro può trovare di tutto specialmente là fondo dove dicono che hanno trovato qualcosa. Lì c'era uno che faceva il meccanico. È morto, han venduto, han smattellato l'officina. Chissà la roba che han buttato dentro. Atrezzi da camino ce ne saranno dentro. Iosa. Tutti…"
+  },
+  {
+   "clip_id": 4,
+   "start": "10:30",
+   "end": "11:03",
+   "topic": "Avrebbe dovuto essere indagata per avere tutte le garanzie difensive in un accertamento",
+   "vector_description": "perché tipo cioè investigativa avrebbe dovuto indagata tutte garanzie difensive accertamento gioco Roberta Bruzzone Roberta Bruzzone Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "avrebbe dovuto essere indagata per avere tutte le garanzie difensive in un accertamento di questo tipo. Cioè, che gioco è? Questo mi domando io, perché andare ad allargare così tanto lo spettro. Questo era un discorso legato a Stefania K che non conosce neanche Sepempio, non aveva nessun tipo di contatto con Sepio, cioè nell'ipotesi investigativa centrale…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:14",
+   "topic": "Iniziato tutto per caso, sono andato a trovare un mio carissimo amico malato di tumore",
+   "vector_description": "ragazza raccontato iniziato tutto caso andato trovare carissimo amico malato tumore ospedale hook Roberta Bruzzone Garlasco",
+   "summary": "iniziato tutto per caso, sono andato a trovare un mio carissimo amico malato di tumore all'ospedale di Vigevano e ho trovato lì una ragazza che era una sua parente e questa ragazza mi ha raccontato ciò che sua mamma che abitava lì vicino alla casa dei nonni paterni de due gemelle, ha raccontato quan"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "10:30",
+   "end": "10:38",
+   "topic": "Avrebbe dovuto essere indagata per avere tutte le garanzie difensive in un accertamento",
+   "vector_description": "avrebbe dovuto indagata tutte garanzie difensive accertamento tipo micro Roberta Bruzzone Garlasco",
+   "summary": "avrebbe dovuto essere indagata per avere tutte le garanzie difensive in un accertamento di questo tipo."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=pKKQ0esWcPk",
+ "title": "Garlasco, come era il rapporto tra Chiara e le gemelle Cappa? - Ore 14 del 28/11/2025",
+ "channel": "Rai",
+ "subject": "Le Gemelle Cappa",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:38",
+   "topic": "Un rapporto riscoperto di recente, fatto di confidenze e complicità fra ragazze secondo",
+   "vector_description": "chiara rapporto secondo riscoperto recente confidenze complicità ragazze racconti sorelle distanza siderale Le Gemelle Cappa Gemelle Cappa Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Un rapporto riscoperto di recente, fatto di confidenze e complicità fra ragazze secondo i racconti delle sorelle K. Una distanza siderale, incompatibilità di caratteri e stili di vita, secondo la versione di Alberto Stasi e delle amiche di Chiara. Com'erano davvero i rapporti fra Chiara Pogi e le sue cugine, le gemelle K? Paola in quei giorni di agosto era…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:56",
+   "end": "01:29",
+   "topic": "Agosto nel pomeriggio e di averla sentita domenica 12 agosto a mezzogiorno perché",
+   "vector_description": "agosto perché giorno casa pomeriggio averla sentita domenica mezzogiorno avrebbero dovuto vedersi Le Gemelle Cappa Gemelle Cappa Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "agosto nel pomeriggio e di averla sentita domenica 12 agosto a mezzogiorno perché avrebbero dovuto vedersi il giorno successivo. Un incontro che non avverrà mai perché quel giorno Chiara sarà uccisa. Quella mattina Stefania la trascorre a casa a prepararsi per un esame. Fra le 7:00 e le 9:30 ripassa diritto penale. Dalle 9:30 alle 10:15. I tabulati lo…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:49",
+   "end": "02:22",
+   "topic": "Chiara riteneva che forse le cugine fossero un po' invidiose di lei",
+   "vector_description": "chiara stefania buoni riteneva forse cugine fossero invidiose sensazione condivisa collega riferisce Le Gemelle Cappa Gemelle Cappa Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "buoni. Chiara riteneva che forse le cugine fossero un po' invidiose di lei. Una sensazione condivisa anche da una collega di Chiara che lo riferisce agli inquirenti. Lo stile di vita di Paola e Stefania era troppo distante dal suo, ma è soprattutto Alberto Stasi a riferire ai carabinieri un particolare. Chiara mi ha detto che la cugina Stefania le aveva…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:42",
+   "end": "03:15",
+   "topic": "Questa intimità, mi chiedo se tutte queste telefonate, cioè i tabulati almeno di delle",
+   "vector_description": "queste telefonate cioè telefonata quella pare intimità chiedo tutte tabulati almeno cugine Le Gemelle Cappa Gemelle Cappa Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Questa intimità, mi chiedo se tutte queste telefonate, cioè i tabulati almeno di delle cugine K saranno stati controllati, cioè ci sarà stata una verifica tra queste telefonate fatte a Chiara, la telefonata di quella mattina con l'amica, mi immagino che ci sia stato mezzogiorno delle ore 12 mi pare che non risulti quella di cui domenica. Pare che non ci sia…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:16",
+   "topic": "Un rapporto riscoperto di recente, fatto di confidenze e complicità fra ragazze secondo",
+   "vector_description": "rapporto riscoperto recente confidenze complicità ragazze secondo racconti sorelle hook Gemelle Cappa Garlasco",
+   "summary": "Un rapporto riscoperto di recente, fatto di confidenze e complicità fra ragazze secondo i racconti delle sorelle K."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:42",
+   "end": "02:50",
+   "topic": "Questa intimità, mi chiedo se tutte queste telefonate, cioè i tabulati almeno di delle",
+   "vector_description": "queste telefonate cioè quella intimità chiedo tutte tabulati almeno cugine saranno controllati micro Gemelle Cappa Garlasco",
+   "summary": "Questa intimità, mi chiedo se tutte queste telefonate, cioè i tabulati almeno di delle cugine K saranno stati controllati, cioè ci sarà stata una verifica tra queste telefonate fatte a Chiara, la telefonata di quella mat"
+  }
+ ]
+}

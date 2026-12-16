@@ -1,0 +1,75 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=jVZ43xiJD_k",
+ "title": "Scontro in diretta a Quarto Grado Abbate contro Lovati sul caso Garlasco",
+ "channel": "Spia Gossip",
+ "celebrity": "Carmelo Abbate",
+ "speakers": [
+  "Carmelo Abbate",
+  "Carmelo Abbate"
+ ],
+ "mentioned_people": [
+  "Andrea Sempio",
+  "Marco Poggi",
+  "Carmelo Abbate",
+  "Quarto Grado",
+  "Chiara Poggi",
+  "Alberto Stasi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-jVZ43xiJD_k",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:34",
+   "topic": "Ciao a tutti, benvenuti alle notizie di oggi",
+   "vector_description": "asterisco oggi abbate lovati ciao tutti benvenuti notizie scintille diretta quarto grado Carmelo Abbate / Quarto Grado Carmelo Abbate Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Ciao a tutti, benvenuti alle notizie di oggi. oggi. Scintille in diretta a Quarto Grado sul delitto di Garlasco. Durante la puntata trasmessa venerdì 13 novembre, il giornalista asterisco Carmelo Abbate asterisco ha attaccato frontalmente l'avvocato asterisco Massimo Lovati asterisco, ex legale di asterisco Andrea Sempio asterisco. Abbate ha contestato con…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:35",
+   "end": "01:06",
+   "topic": "Dell'amico di asterisco Marco Poggi asterisco",
+   "vector_description": "asterisco quell indagine nulla veramente arrogante abbate lovati dell amico marco poggi Carmelo Abbate / Quarto Grado Carmelo Abbate Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "dell'amico di asterisco Marco Poggi asterisco. Dire che quell'indagine era il nulla è veramente arrogante, ha affermato Abbate, dando il via a un acceso confronto in studio. A scatenare il dibattito è stata la lettura riduttiva fornita da Lovati sul primo fascicolo investigativo. Trovo arrogante veramente Lovati con le sue parole e la sua posizione. Direi…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:07",
+   "end": "01:38",
+   "topic": "Respingendo con decisione la tesi secondo cui gli accertamenti condotti all'epoca non",
+   "vector_description": "abbate respingendo decisione tesi secondo accertamenti condotti epoca avrebbero prodotto alcun elemento Carmelo Abbate / Quarto Grado Carmelo Abbate Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "respingendo con decisione la tesi secondo cui gli accertamenti condotti all'epoca non avrebbero prodotto alcun elemento rilevante per le indagini. La replica dell'avvocato non si è fatta attendere. Lovati ha cercato di mettere alle strette Abbate, chiedendogli come si fosse conclusa quella vicenda giudiziaria, richiamando chiaramente il provvedimento di…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:40",
+   "end": "02:11",
+   "topic": "Primo filone investigativo era praticamente scontato, considerando le modalità",
+   "vector_description": "intercettazioni primo filone investigativo praticamente scontato considerando modalità operative adottate epoca particolare Carmelo Abbate / Quarto Grado Carmelo Abbate Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "primo filone investigativo era praticamente scontato, considerando le modalità operative adottate all'epoca in particolare la gestione delle intercettazioni ambientali e telefoniche che erano rimaste attive per un periodo molto breve e limitate a una sola automobile e a un ristretto gruppo di persone. Facile quando le intercettazioni durano 15 e si…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:15",
+   "topic": "Ciao a tutti, benvenuti alle notizie di oggi",
+   "vector_description": "ciao tutti benvenuti notizie oggi hook Carmelo Abbate Garlasco",
+   "summary": "Ciao a tutti, benvenuti alle notizie di oggi."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:40",
+   "end": "01:48",
+   "topic": "Primo filone investigativo era praticamente scontato, considerando le modalità",
+   "vector_description": "primo filone investigativo praticamente scontato considerando modalità operative adottate epoca particolare gestione micro Carmelo Abbate Garlasco",
+   "summary": "primo filone investigativo era praticamente scontato, considerando le modalità operative adottate all'epoca in particolare la gestione delle intercettazioni ambientali e telefoniche che erano rimaste attive per un period"
+  }
+ ]
+}

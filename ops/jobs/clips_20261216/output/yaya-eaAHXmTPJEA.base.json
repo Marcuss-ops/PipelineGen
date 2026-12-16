@@ -1,0 +1,92 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=eaAHXmTPJEA",
+ "title": "Yaya Mayweather on Growing Up a Mayweather, NBA Youngboy, Adrien Broner & More",
+ "channel": "No Jumper",
+ "subject": "Yaya Mayweather",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "12:54",
+   "end": "13:34",
+   "topic": "First boyfriend at 18: how she met NBA Youngboy at a celebrity basketball game",
+   "vector_description": "Yaya Mayweather primo fidanzato 18 anni NBA Youngboy celebrity basketball game Los Angeles album telefono",
+   "summary": "Yaya says NBA Youngboy was her first boyfriend at 18. She met him at a celebrity basketball game in Los Angeles, and already had his album on her phone without knowing his face."
+  },
+  {
+   "clip_id": 2,
+   "start": "28:41",
+   "end": "29:01",
+   "topic": "The proposal: he sat on the edge of the bed with a ring",
+   "vector_description": "Yaya Mayweather proposta anello letto NBA Youngboy shock piangere emozioni",
+   "summary": "She recalls NBA Youngboy sitting next to her on the bed, taking out a ring and proposing. She was in shock, crying, with many emotions."
+  },
+  {
+   "clip_id": 3,
+   "start": "53:21",
+   "end": "53:59",
+   "topic": "Kitchen knives and self-defense: her side of the 2020 stabbing",
+   "vector_description": "Yaya Mayweather coltelli cucina autodifesa accoltellamento 2020 capelli pugno casa",
+   "summary": "Yaya says the other woman tried to kick her out of her house and attack her. She grabbed kitchen knives, warned her, then panicked, closed her eyes and threw a punch."
+  },
+  {
+   "clip_id": 4,
+   "start": "55:36",
+   "end": "56:12",
+   "topic": "The $50 million verdict: a number thrown out into the air",
+   "vector_description": "Yaya Mayweather 50 milioni condanna processo legale sistema savage numero aria",
+   "summary": "About the $50 million judgment, Yaya says she does not understand how they reach such huge figures and calls it a savage legal system."
+  },
+  {
+   "clip_id": 5,
+   "start": "84:55",
+   "end": "85:19",
+   "topic": "Watching her father fight: the older I get, the less I like it",
+   "vector_description": "Yaya Mayweather Floyd Mayweather incontri boxe guardare dietro intenso",
+   "summary": "Yaya says she likes watching her father's fights less as she gets older: she watches from behind or waits for it to end."
+  },
+  {
+   "clip_id": 6,
+   "start": "85:43",
+   "end": "86:12",
+   "topic": "Building the Mayweather name on her own",
+   "vector_description": "Yaya Mayweather nome Mayweather costruire da sola podcast reality soldi generational wealth",
+   "summary": "Yaya wants to build the Mayweather name on her own: podcast, reality show, generational wealth, and see how many millions she can make herself."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "13:28",
+   "end": "13:36",
+   "topic": "Aveva il suo album sul telefono ma non sapeva chi fosse",
+   "vector_description": "album telefono Yaya Mayweather NBA Youngboy non sapeva faccia",
+   "summary": "I had one of his albums on my phone and knew the whole album by heart, but I didn't know what he looked like."
+  },
+  {
+   "hook_id": 2,
+   "start": "28:41",
+   "end": "28:53",
+   "topic": "La proposta di matrimonio a letto",
+   "vector_description": "proposta anello letto Yaya Mayweather Youngboy",
+   "summary": "He sat on the edge of the bed, took out a ring and proposed; I was in shock and crying."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "55:43",
+   "end": "55:49",
+   "topic": "Non capisco come arrivino a cifre così gigantesche",
+   "vector_description": "50 million cifre gigantesche Yaya Mayweather",
+   "summary": "I don't understand how they arrive at such gigantic figures."
+  },
+  {
+   "micro_id": 2,
+   "start": "55:51",
+   "end": "55:55",
+   "topic": "Non hanno indagato abbastanza",
+   "vector_description": "indagare 50 milioni Yaya Mayweather",
+   "summary": "It's clear they didn't investigate enough; they need to investigate further."
+  }
+ ]
+}

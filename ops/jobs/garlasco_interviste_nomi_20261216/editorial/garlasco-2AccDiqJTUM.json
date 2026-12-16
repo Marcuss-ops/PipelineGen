@@ -1,0 +1,75 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=2AccDiqJTUM",
+ "title": "Garlasco, perché la Procura vuole interrogare le gemelle Cappa e Marco Poggi - Vita in diretta 04/05",
+ "channel": "Rai",
+ "celebrity": "Le Gemelle Cappa",
+ "speakers": [
+  "Le Gemelle Cappa",
+  "Gemelle Cappa"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "Marco Poggi",
+  "Roberta Bruzzone",
+  "Luciano Garofano"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-2AccDiqJTUM",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:33",
+   "topic": "Ultima ora è davvero clamorosa, come sapete, c'è attesa perché dopodomani Andrea",
+   "vector_description": "andrea sempio ultima notizia poco oltre interrogate davvero clamorosa sapete attesa perché Le Gemelle Cappa / Marco Poggi Gemelle Cappa Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "ultima ora è davvero clamorosa, come sapete, c'è attesa perché dopodomani Andrea Sempio, ah, indagato nella indagine di Pavia, sarà ascoltato. Una notizia di poco fa che arriva dal TG1. Bentornata Roberta Bruzzone. Buon pomeriggio. E che eh saranno ascoltati oltre Andrea Sempio, domani verranno interrogate, è una notizia dell'ultima ora comunicata poco fa…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:50",
+   "end": "02:24",
+   "topic": "Andrea Sempio e Alberto Stasi che poi venne sentito, quindi non credo che Marco Poggi",
+   "vector_description": "poggi credo marco inchiesta persone informate fatti andrea sempio alberto stasi venne Le Gemelle Cappa / Marco Poggi Gemelle Cappa Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Andrea Sempio e Alberto Stasi che poi venne sentito, quindi non credo che Marco Poggi abbia molto altro da aggiungere rispetto a quello che già disse all'epoca. Vedremo cosa è come evolverà. Però diciamo che credo che questo sia l'atto finale di questa inchiesta. Di questa inchiesta. Allora è evidente che tra poco approfondiremo questa notizia data dal TG1,…"
+  },
+  {
+   "clip_id": 3,
+   "start": "03:41",
+   "end": "04:14",
+   "topic": "Nelle poche foto che le gemelle avevano insieme a Chiara, foto quasi inesistenti tanto",
+   "vector_description": "amico foto gemelle paola quell poche insieme chiara quasi inesistenti tanto spingerle Le Gemelle Cappa / Marco Poggi Gemelle Cappa Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "nelle poche foto che le gemelle avevano insieme a Chiara, foto quasi inesistenti tanto da spingerle a realizzare un fotomontaggio da apporre sul mazzo di fiori posto dinanzi al cancello della villetta di Garlasco. Le gemelle K entrano quindi nella vicenda, vengono sentite dagli investigatori, spuntano messaggi uno fra tutti: \"Mi sa che abbiamo incastrato…"
+  },
+  {
+   "clip_id": 4,
+   "start": "05:31",
+   "end": "06:02",
+   "topic": "Quello che sappiamo è che siamo a chiusura indagini, manca un interrogatorio a Sempio e",
+   "vector_description": "sempio cugine nessun rapporto chiara altro anni convocati sappiamo chiusura indagini manca Le Gemelle Cappa / Marco Poggi Gemelle Cappa Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "convocati. Quello che sappiamo è che siamo a chiusura indagini, manca un interrogatorio a Sempio e bisogna capire cosa vorranno contestargli. Qualcosa nelle parole anche di Marco Poggi, anche delle cugine K, ha sempre detto questo ragazzo, Sempio, di non avere nessun rapporto con le cugine di Chiara, nessun rapporto con Chiara perché un altro mondo, troppo…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:14",
+   "topic": "Ultima ora è davvero clamorosa, come sapete, c'è attesa perché dopodomani Andrea",
+   "vector_description": "ultima davvero clamorosa sapete attesa perché dopodomani andrea sempio indagato indagine pavia hook Gemelle Cappa Garlasco",
+   "summary": "ultima ora è davvero clamorosa, come sapete, c'è attesa perché dopodomani Andrea Sempio, ah, indagato nella indagine di Pavia, sarà ascoltato."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "05:31",
+   "end": "05:39",
+   "topic": "Convocati",
+   "vector_description": "convocati micro Gemelle Cappa Garlasco",
+   "summary": "convocati."
+  }
+ ]
+}

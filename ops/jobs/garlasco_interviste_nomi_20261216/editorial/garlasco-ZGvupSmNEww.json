@@ -1,0 +1,73 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=ZGvupSmNEww",
+ "title": "GILETTI: “GARLASCO, GUARDATE QUESTI DOCUMENTI DEL RIS, PERCHÉ NON È STATO COMUNICATO AL PM?”",
+ "channel": "AGENZIA ITALIA NEWS",
+ "celebrity": "Massimo Giletti",
+ "speakers": [
+  "Massimo Giletti",
+  "Massimo Giletti"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Rai",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-ZGvupSmNEww",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:28",
+   "topic": "Nel delitto di Garlasco, sta uscendo un vero e proprio vaso di Pandora fatto di decine",
+   "vector_description": "delitto decine documenti analisi tutta serie garlasco uscendo vero proprio vaso pandora Massimo Giletti Massimo Giletti Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Nel delitto di Garlasco, sta uscendo un vero e proprio vaso di Pandora fatto di decine e decine di documenti di analisi raccolte e tenute dal 2007 negli uffici del RIS. Gli uomini del generale Garofano avevano fatto tutta una serie di accertamenti tutta una serie di analisi riguardo al delitto di Chiara Poggi. Però peccato che parte di questi"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:29",
+   "end": "00:54",
+   "topic": "Fossero stati mantenuti segreti",
+   "vector_description": "documento fossero mantenuti segreti cioè nessuno portati probabilmente conoscenza giudici stavano indagando Massimo Giletti Massimo Giletti Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "fossero stati mantenuti segreti. Cioè nessuno li aveva portati probabilmente a conoscenza dei giudici che stavano indagando. Vi faccio un esempio. Guardate questo documento. documento. Viene redatto, scritto di proprio pugno dall'allora capitano Marino. È datato 20 settembre"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:55",
+   "end": "01:20",
+   "topic": "Perché è importante?",
+   "vector_description": "perché pedali stasi sangue importante capitano marino richiesta analisi vedere famosa bicicletta Massimo Giletti Massimo Giletti Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Perché è importante? Perché l'allora capitano Marino fa fare una richiesta di analisi per vedere se sui pedali della famosa bicicletta di Stasi ci fosse del sangue appartenente a Chiara Poggi. Guardate l'esito. Negativo. Sui pedali della bici di Stasi non era stato trovato sangue riconducibile"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:21",
+   "end": "01:45",
+   "topic": "Perché la PM Muscio solo dopo 4 giorni questo esame che è molto chiaro e dice, ripeto",
+   "vector_description": "perché sangue pedali chiara poggi muscio solo dopo giorni esame molto chiaro Massimo Giletti Massimo Giletti Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Chiara Poggi. Perché la PM Muscio solo dopo 4 giorni questo esame che è molto chiaro e dice, ripeto, non c'è sangue sui pedali fa quell'interrogatorio durissimo ad Alberto Stasi chiedendogli spiegazioni sul perché fosse stato trovato del sangue sui pedali della sua"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:15",
+   "topic": "Nel delitto di Garlasco, sta uscendo un vero e proprio vaso di Pandora fatto di decine",
+   "vector_description": "decine delitto garlasco uscendo vero proprio vaso pandora documenti analisi raccolte tenute hook Massimo Giletti Garlasco",
+   "summary": "Nel delitto di Garlasco, sta uscendo un vero e proprio vaso di Pandora fatto di decine e decine di documenti di analisi raccolte e tenute dal 2007 negli uffici del RIS."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:21",
+   "end": "01:29",
+   "topic": "Chiara Poggi",
+   "vector_description": "chiara poggi micro Massimo Giletti Garlasco",
+   "summary": "Chiara Poggi."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=5s69Sp0sD0U",
+ "title": "GIANLUIGI NUZZI E ALESSANDRA VIERO RIVELANO UN DETTAGLIO INQUIETANTE SUL DELITTO DI GARLASCO",
+ "channel": "LA ZONA NERA",
+ "subject": "Gianluigi Nuzzi e Alessandra Viero",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:10",
+   "end": "00:43",
+   "topic": "Appunto abbiamo ricevuto questa notifica della richiesta dei PM di dell'intenzione di",
+   "vector_description": "richiesta sembrata accertamenti ripetibili appunto abbiamo ricevuto notifica dell intenzione svolgere incidente Gianluigi Nuzzi e Alessandra Viero Gianluigi Nuzzi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "appunto abbiamo ricevuto questa notifica della richiesta dei PM di dell'intenzione di svolgere questo incidente probatorio Ma direi che a noi a me all'avvocato Lovati questa richiesta è sembrata è sembrata un po' vaga un po' confusionaria e si parla di accertamenti in parte non ripetibili senza però specificare quali accertamenti siano ripetibili e quali"
+  },
+  {
+   "clip_id": 2,
+   "start": "02:18",
+   "end": "02:50",
+   "topic": "Nella comunicazione della procura di Pavia il procuratore capo Napoleone parla di DNA",
+   "vector_description": "procuratore pavia sotto unghie comunicazione procura capo napoleone parla frase scritto aperto Gianluigi Nuzzi e Alessandra Viero Gianluigi Nuzzi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "nella comunicazione della procura di Pavia il procuratore capo Napoleone parla di DNA sotto le unghie Allora questa frase che ha scritto il procuratore aperto Eccolo qua Questo è il documento dove annuncia dell'incidente probatorio ben fatto ben affatto il Silente in genere procuratore di Pavia a spiegare e in una riga spiega che il DNA è quello prelevato…"
+  },
+  {
+   "clip_id": 3,
+   "start": "04:32",
+   "end": "05:05",
+   "topic": "Per suo principio raccoglie al di sotto non sopra per cui quando si fanno i prelievi",
+   "vector_description": "sotto unghie sopra prelievi definizione sciacquate principio raccoglie fanno infatti facciamo uguali Gianluigi Nuzzi e Alessandra Viero Gianluigi Nuzzi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "per suo principio raccoglie al di sotto non sopra per cui quando si fanno i prelievi Infatti noi li facciamo i prelievi sub uguali cioè sotto l'unghia quando si parla di unghie analizzate in ambito Forense penale e diamo quasi per scontato magari non è così assoluta come definizione che però il materiale sia sotto le unghie ok Quindi lei dice è una…"
+  },
+  {
+   "clip_id": 4,
+   "start": "06:50",
+   "end": "07:23",
+   "topic": "Quando i profili sono ripetiamolo un po' al limite quindi possono essere presi una",
+   "vector_description": "interpretazioni statistico anni profili ripetiamolo limite possono presi parte buona soggetti volte Gianluigi Nuzzi e Alessandra Viero Gianluigi Nuzzi Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "quando i profili sono ripetiamolo un po' al limite quindi possono essere presi una parte per buona Allora sono soggetti a volte a delle interpretazioni Ma questa interpretazioni devono necessariamente essere avvalorate da un dato statistico Qual è la novità probabilmente di questa interpretazione che a distanza di 18 anni è possibile dire qualcosa in più…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:10",
+   "end": "00:23",
+   "topic": "Appunto abbiamo ricevuto questa notifica della richiesta dei PM di dell'intenzione di",
+   "vector_description": "richiesta sembrata accertamenti ripetibili appunto abbiamo ricevuto notifica dell intenzione svolgere incidente hook Gianluigi Nuzzi Garlasco",
+   "summary": "appunto abbiamo ricevuto questa notifica della richiesta dei PM di dell'intenzione di svolgere questo incidente probatorio Ma direi che a noi a me all'avvocato Lovati questa richiesta è sembrata è sembrata un po' vaga un po' confusionaria e si parla di accertamenti in parte non ripetibili senza però"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "06:50",
+   "end": "06:58",
+   "topic": "Quando i profili sono ripetiamolo un po' al limite quindi possono essere presi una",
+   "vector_description": "interpretazioni statistico anni profili ripetiamolo limite possono presi parte buona soggetti volte micro Gianluigi Nuzzi Garlasco",
+   "summary": "quando i profili sono ripetiamolo un po' al limite quindi possono essere presi una parte per buona Allora sono soggetti a volte a delle interpretazioni Ma questa interpretazioni devono necessariamente essere avvalorate d"
+  }
+ ]
+}

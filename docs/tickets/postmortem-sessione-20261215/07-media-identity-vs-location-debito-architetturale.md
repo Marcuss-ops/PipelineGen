@@ -1,6 +1,6 @@
 # Ticket 07 — Violazione `percheck_media_identity_no_location_fields` (`RenderArtifact.LocalPath` e 250 debiti preesistenti)
 
-**Stato:** PATCHATO per la regressione (commit `0067bc223`: `RenderArtifact.LocalPath` marcato `json:"-"` con `TestRenderArtifactLocalPathIsRuntimeOnly`); pattern `ContentIdentity` vs `RuntimeLocation`/`AssetLocator` documentato; **Wave 1 e Wave 2 eseguite il 2026-12-16: ratchet 250 → 164 (-86 campi), `RenderArtifact.LocalPath` rimosso anche in memoria; restano 164 struct da drenare**
+**Stato:** PATCHATO per la regressione (commit `0067bc223`: `RenderArtifact.LocalPath` marcato `json:"-"` con `TestRenderArtifactLocalPathIsRuntimeOnly`); pattern `ContentIdentity` vs `RuntimeLocation`/`AssetLocator` documentato; **Wave 1 e Wave 2 eseguite il 2026-12-16: ratchet 250 → 164 (-86 campi), `RenderArtifact.LocalPath` rimosso anche in memoria; restano 164 campi in 99 struct su 82 file da drenare (piano: [Ticket 14](14-media-identity-residuo-164-indice-e-piano.md), [Ticket 15](15-media-identity-wire-json-91.md), [Ticket 16](16-media-identity-runtime-untagged-73.md), [Ticket 17](17-media-identity-governance-esenzioni-followup.md))**
 **Priorità:** P1 (ogni nuova struct media rischia di rompere `cmd/archcheck` se non si separa identità da localizzazione)
 **Area:** Kernel / Contratti Media / Governance Architetturale (`internal/kernel/script/renderqueue`, `internal/capabilities/delivery`, `internal/platform/drive`, `internal/capabilities/assets`)
 
@@ -61,7 +61,17 @@ Aggredire in wave separate (con riduzione automatica del ratchet a ogni wave):
 - [x] `TestRenderArtifactLocalPathIsRuntimeOnly` presente e verde su `main`; `percheck_media_identity_no_location_fields` ≤ 164. (Test verde in `internal/kernel/script/renderqueue`; `go run ./cmd/archcheck` esce 0 con `has_hard_gate_hits=false`, baseline 164 rispettata.)
 - [x] `RenderArtifact` non trasporta `LocalPath` sul wire/checkpoint e i consumer risolvono i byte tramite digest/CAS. (Campo `LocalPath` rimosso dal tipo; `TestRenderArtifactLocalPathIsRuntimeOnly` verifica via reflection e JSON wire che il campo non esista; il republish oggettistico verifica SHA-256 e size e usa lo SHA come chiave `/objects/<sha>`.)
 - [x] Documentato il pattern `ContentIdentity` vs `AssetLocator` per evitare future regressioni durante i fix di pipeline. (Vedi sezione “Pattern identità vs posizione” sotto.)
-- [x] Ogni wave di pulizia abbassa effettivamente il contatore del ratchet in `cmd/archcheck`. (Wave 1: 250 → 219, 31 campi su DTO in-process marcati `json:"-"`; Wave 2: 219 → 164, 55 campi su righe/cache/port/result interni marcati `json:"-"`; `go run ./cmd/archcheck` esce 0 senza warning media-identity. Restano 164 struct: prossime wave su payload/wire con separazione strutturale, non solo tag.)
+- [x] Ogni wave di pulizia abbassa effettivamente il contatore del ratchet in `cmd/archcheck`. (Wave 1: 250 → 219, 31 campi su DTO in-process marcati `json:"-"`; Wave 2: 219 → 164, 55 campi su righe/cache/port/result interni marcati `json:"-"`; `go run ./cmd/archcheck` esce 0 senza warning media-identity. Restano 164 campi in 99 struct su 82 file: piano operativo dettagliato nei ticket 14 (indice e wave), 15 (91 campi su payload JSON/wire), 16 (73 campi untagged) e 17 (governance, esenzioni, follow-up).)
+
+## Follow-up
+
+Il residuo di 164 campi in 99 struct su 82 file è pianificato in:
+- [Ticket 14](14-media-identity-residuo-164-indice-e-piano.md) — indice, modello target e wave 3–6 con conteggi attesi;
+- [Ticket 15](15-media-identity-wire-json-91.md) — 91 campi su payload JSON/wire (55 struct);
+- [Ticket 16](16-media-identity-runtime-untagged-73.md) — 73 campi untagged (44 struct);
+- [Ticket 17](17-media-identity-governance-esenzioni-followup.md) — esenzioni per struct, vocabolario (`DriveFolderID`), follow-up Wave 1+2.
+
+---
 
 ## Pattern identità vs posizione
 

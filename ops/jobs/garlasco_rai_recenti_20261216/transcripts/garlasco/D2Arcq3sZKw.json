@@ -1,0 +1,260 @@
+{
+ "ok": true,
+ "video_id": "D2Arcq3sZKw",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "provider": "yt-dlp",
+ "text": "Salve, buon pomeriggio. È stata una mattinata di notizie smentite e conferme nuove in merito alla convocazione del generale Luciano Garofano. Possiamo dirvi che domani sarebbe atteso nel pomeriggio al secondo piano della Procura che vedete alle mie spalle, ovvero la Procura di Pavia. Ricordiamo che il 9 dicembre scorso era stato lo stesso Luciano Garofano a presentarsi spontaneamente qui in Procura per rendere delle dichiarazioni e per rendersi disponibile ad essere interrogato. Era arrivato accompagnato da due dei suoi legali che hanno depositato atti e documenti. Bene, sarà ascoltato invece nella giornata di domani in un ruolo diverso rispetto a quello in cui era stato sentito già in questa Procura il 25 settembre scorso, ovvero come persona informata dei fatti. Domani sarà sentito questa volta da indagato proprio in relazione alle dichiarazioni lasciate rilasciate messe a verbale l'ultima volta, ovvero indagato per false informazioni ai PM. Ma quella di domani sarà una giornata particolarmente importante qui a Pavia perché, come anticipa anticipavi, domani mattina sarà ascoltato anche Francesco Maria Avato, medico legale ed ex consulente della difesa di Alberto Stasi. Ieri è stato il turno di Matteo Fabri, genetista anche lui ex consulente della difesa Stasi. 3 ore di faccia a faccia davanti ai magistrati. È uscito dal retro della Procura evitando dunque l'incontro con noi giornalisti, ma delle dalle indiscrezioni che sono trapelate, possiamo dire che ha confermato quello che ha sempre sostenuto pubblicamente, ovvero di non essere mai venuto a conoscenza di quelle due analisi negative risultanti dal dalle dai pedali della bicicletta di Alberto Stasi. Dunque sono ore molto importanti, sono giornate molto importanti in cui sembra che la Procura stia davvero lavorando a testa bassa.",
+ "cues": [
+  {
+   "start_ms": 4579,
+   "end_ms": 8090,
+   "text": "Salve, buon pomeriggio. È stata una mattinata di notizie smentite e conferme"
+  },
+  {
+   "start_ms": 8100,
+   "end_ms": 10370,
+   "text": "nuove in merito alla convocazione del"
+  },
+  {
+   "start_ms": 10380,
+   "end_ms": 12370,
+   "text": "generale Luciano Garofano. Possiamo"
+  },
+  {
+   "start_ms": 12380,
+   "end_ms": 15130,
+   "text": "dirvi che domani sarebbe atteso nel"
+  },
+  {
+   "start_ms": 15140,
+   "end_ms": 16569,
+   "text": "pomeriggio al secondo piano della"
+  },
+  {
+   "start_ms": 16579,
+   "end_ms": 17969,
+   "text": "Procura che vedete alle mie spalle,"
+  },
+  {
+   "start_ms": 17979,
+   "end_ms": 20969,
+   "text": "ovvero la Procura di Pavia."
+  },
+  {
+   "start_ms": 20979,
+   "end_ms": 23369,
+   "text": "Ricordiamo che il 9 dicembre scorso era"
+  },
+  {
+   "start_ms": 23379,
+   "end_ms": 24889,
+   "text": "stato lo stesso Luciano Garofano a"
+  },
+  {
+   "start_ms": 24899,
+   "end_ms": 26850,
+   "text": "presentarsi spontaneamente qui in"
+  },
+  {
+   "start_ms": 26860,
+   "end_ms": 29170,
+   "text": "Procura per rendere delle dichiarazioni"
+  },
+  {
+   "start_ms": 29180,
+   "end_ms": 30930,
+   "text": "e per rendersi disponibile ad essere"
+  },
+  {
+   "start_ms": 30940,
+   "end_ms": 32570,
+   "text": "interrogato. Era arrivato accompagnato"
+  },
+  {
+   "start_ms": 32580,
+   "end_ms": 34690,
+   "text": "da due dei suoi legali che hanno"
+  },
+  {
+   "start_ms": 34700,
+   "end_ms": 38249,
+   "text": "depositato atti e documenti. Bene, sarà"
+  },
+  {
+   "start_ms": 38259,
+   "end_ms": 40170,
+   "text": "ascoltato invece nella giornata di"
+  },
+  {
+   "start_ms": 40180,
+   "end_ms": 43010,
+   "text": "domani in un ruolo diverso rispetto a"
+  },
+  {
+   "start_ms": 43020,
+   "end_ms": 45370,
+   "text": "quello in cui era stato sentito già in"
+  },
+  {
+   "start_ms": 45380,
+   "end_ms": 47769,
+   "text": "questa Procura il 25 settembre scorso,"
+  },
+  {
+   "start_ms": 47779,
+   "end_ms": 50190,
+   "text": "ovvero come persona informata dei fatti."
+  },
+  {
+   "start_ms": 50200,
+   "end_ms": 52429,
+   "text": "Domani sarà sentito questa volta da"
+  },
+  {
+   "start_ms": 52439,
+   "end_ms": 54070,
+   "text": "indagato proprio in relazione alle"
+  },
+  {
+   "start_ms": 54080,
+   "end_ms": 56469,
+   "text": "dichiarazioni lasciate rilasciate messe"
+  },
+  {
+   "start_ms": 56479,
+   "end_ms": 59190,
+   "text": "a verbale l'ultima volta, ovvero"
+  },
+  {
+   "start_ms": 59200,
+   "end_ms": 61510,
+   "text": "indagato per false informazioni ai PM."
+  },
+  {
+   "start_ms": 61520,
+   "end_ms": 63429,
+   "text": "Ma quella di domani sarà una giornata"
+  },
+  {
+   "start_ms": 63439,
+   "end_ms": 65430,
+   "text": "particolarmente importante qui a Pavia"
+  },
+  {
+   "start_ms": 65440,
+   "end_ms": 67470,
+   "text": "perché, come anticipa anticipavi, domani"
+  },
+  {
+   "start_ms": 67480,
+   "end_ms": 71110,
+   "text": "mattina sarà ascoltato anche Francesco"
+  },
+  {
+   "start_ms": 71120,
+   "end_ms": 73269,
+   "text": "Maria Avato, medico legale ed ex"
+  },
+  {
+   "start_ms": 73279,
+   "end_ms": 75710,
+   "text": "consulente della difesa di Alberto"
+  },
+  {
+   "start_ms": 75720,
+   "end_ms": 77850,
+   "text": "Stasi. Ieri è stato il turno di Matteo"
+  },
+  {
+   "start_ms": 77860,
+   "end_ms": 80250,
+   "text": "Fabri, genetista anche lui ex consulente"
+  },
+  {
+   "start_ms": 80260,
+   "end_ms": 83009,
+   "text": "della difesa Stasi. 3 ore di faccia a"
+  },
+  {
+   "start_ms": 83019,
+   "end_ms": 85650,
+   "text": "faccia davanti ai magistrati. È uscito"
+  },
+  {
+   "start_ms": 85660,
+   "end_ms": 88689,
+   "text": "dal retro della Procura evitando dunque"
+  },
+  {
+   "start_ms": 88699,
+   "end_ms": 90769,
+   "text": "l'incontro con noi giornalisti, ma delle"
+  },
+  {
+   "start_ms": 90779,
+   "end_ms": 92729,
+   "text": "dalle indiscrezioni che sono trapelate,"
+  },
+  {
+   "start_ms": 92739,
+   "end_ms": 94570,
+   "text": "possiamo dire che ha confermato quello"
+  },
+  {
+   "start_ms": 94580,
+   "end_ms": 96408,
+   "text": "che ha sempre sostenuto pubblicamente,"
+  },
+  {
+   "start_ms": 96419,
+   "end_ms": 98170,
+   "text": "ovvero di non essere mai venuto a"
+  },
+  {
+   "start_ms": 98180,
+   "end_ms": 100809,
+   "text": "conoscenza di quelle due analisi"
+  },
+  {
+   "start_ms": 100819,
+   "end_ms": 105049,
+   "text": "negative risultanti dal dalle dai pedali"
+  },
+  {
+   "start_ms": 105059,
+   "end_ms": 107210,
+   "text": "della bicicletta di Alberto Stasi."
+  },
+  {
+   "start_ms": 107220,
+   "end_ms": 109490,
+   "text": "Dunque sono ore molto importanti, sono"
+  },
+  {
+   "start_ms": 109500,
+   "end_ms": 111369,
+   "text": "giornate molto importanti in cui sembra"
+  },
+  {
+   "start_ms": 111378,
+   "end_ms": 112930,
+   "text": "che la Procura stia davvero lavorando a"
+  },
+  {
+   "start_ms": 112940,
+   "end_ms": 115459,
+   "text": "testa bassa."
+  }
+ ],
+ "cue_count": 48,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1,
+ "translated": false
+}

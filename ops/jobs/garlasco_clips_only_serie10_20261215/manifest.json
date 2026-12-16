@@ -5,10 +5,10 @@
     "title": "Garofano Rivela Come Ha Incastrato Alberto Stasi Per L’OMlClDlO Di Chiara Poggi!",
     "project": "garlasco_only_01_garofano_incastrato_stasi",
     "payload": "ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-01-garofano-incastrato-stasi.generate.json",
-    "segments": 90,
-    "unique_clips": 89,
-    "clip_audio_min": 26.57,
-    "total_words": 2451
+    "segments": 88,
+    "unique_clips": 87,
+    "clip_audio_min": 26.07,
+    "total_words": 2418
   },
   {
     "episode": 2,
@@ -16,10 +16,10 @@
     "title": "“Sempio Mi ha Pagato!”Garofano Rivela Perchè Ha Incastrato Stasi per Chiara!",
     "project": "garlasco_only_02_sempio_pagato_garofano_stasi",
     "payload": "ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-02-sempio-pagato-garofano-stasi.generate.json",
-    "segments": 88,
-    "unique_clips": 87,
-    "clip_audio_min": 26.17,
-    "total_words": 2423
+    "segments": 90,
+    "unique_clips": 89,
+    "clip_audio_min": 26.58,
+    "total_words": 2448
   },
   {
     "episode": 3,
@@ -29,8 +29,8 @@
     "payload": "ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-03-e-stato-sempio-garofano-verita.generate.json",
     "segments": 88,
     "unique_clips": 87,
-    "clip_audio_min": 26.08,
-    "total_words": 2410
+    "clip_audio_min": 26.18,
+    "total_words": 2416
   },
   {
     "episode": 4,
@@ -40,8 +40,8 @@
     "payload": "ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-04-garofano-nuovi-video-chiara.generate.json",
     "segments": 88,
     "unique_clips": 87,
-    "clip_audio_min": 26.18,
-    "total_words": 2422
+    "clip_audio_min": 26.13,
+    "total_words": 2411
   },
   {
     "episode": 5,
@@ -51,8 +51,8 @@
     "payload": "ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-05-garofano-aiutato-sempio.generate.json",
     "segments": 90,
     "unique_clips": 89,
-    "clip_audio_min": 26.37,
-    "total_words": 2464
+    "clip_audio_min": 26.5,
+    "total_words": 2452
   },
   {
     "episode": 6,
@@ -62,8 +62,8 @@
     "payload": "ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-06-garofano-modificato-pedali-stasi.generate.json",
     "segments": 90,
     "unique_clips": 89,
-    "clip_audio_min": 26.53,
-    "total_words": 2457
+    "clip_audio_min": 26.05,
+    "total_words": 2471
   },
   {
     "episode": 7,
@@ -73,8 +73,8 @@
     "payload": "ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-07-garofano-giudici-video-chiara.generate.json",
     "segments": 88,
     "unique_clips": 87,
-    "clip_audio_min": 26.15,
-    "total_words": 2419
+    "clip_audio_min": 26.17,
+    "total_words": 2432
   },
   {
     "episode": 8,
@@ -85,7 +85,7 @@
     "segments": 90,
     "unique_clips": 89,
     "clip_audio_min": 26.58,
-    "total_words": 2458
+    "total_words": 2464
   },
   {
     "episode": 9,
@@ -93,10 +93,10 @@
     "title": "“Sempio è il Colpevole!”Capo dei Ris Crolla e Rivela La verità In Tribunale!",
     "project": "garlasco_only_09_sempio_colpevole_capo_ris_crolla",
     "payload": "ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-09-sempio-colpevole-capo-ris-crolla.generate.json",
-    "segments": 88,
-    "unique_clips": 87,
-    "clip_audio_min": 26.52,
-    "total_words": 2422
+    "segments": 90,
+    "unique_clips": 89,
+    "clip_audio_min": 26.45,
+    "total_words": 2460
   },
   {
     "episode": 10,
@@ -104,9 +104,9 @@
     "title": "Nuovi Video Mostrano come Sempio Abbia Corrotto il Capo Dei Carabinieri!",
     "project": "garlasco_only_10_sempio_corrotto_capo_carabinieri",
     "payload": "ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-10-sempio-corrotto-capo-carabinieri.generate.json",
-    "segments": 88,
-    "unique_clips": 87,
-    "clip_audio_min": 26.28,
-    "total_words": 2422
+    "segments": 90,
+    "unique_clips": 89,
+    "clip_audio_min": 26.45,
+    "total_words": 2468
   }
 ]

@@ -1,0 +1,50 @@
+{
+ "garlasco": {
+  "celebrity": "Garlasco",
+  "channel": "Rai",
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "path": "Clips/Saggezza/Garlasco",
+  "urls": [
+   "https://www.youtube.com/watch?v=lU7ixPfVoAw",
+   "https://www.youtube.com/watch?v=yzN_iub7JGo",
+   "https://www.youtube.com/watch?v=WQg_v_4tzQM",
+   "https://www.youtube.com/watch?v=D2Arcq3sZKw",
+   "https://www.youtube.com/watch?v=3sd22hENcLE"
+  ],
+  "titles": [
+   "Garlasco, indagato il genetista Francesco De Stefano - 1mattina News 16/12/2026",
+   "Garlasco, sotto esame i verbali del 2007 e le ultime deposizioni - Storie italiane 15/12/2026",
+   "Delitto di Garlasco, nuove ombre sulle analisi del DNA - 1mattina News 15/12/2026",
+   "Garlasco, il Generale Garofano domani in Procura - Ore 14 del 15/12/2026",
+   "Garlasco, nuove audizioni in Procura: a che ora si sapeva dell'omicidio? - Storie italiane 15/12/26"
+  ],
+  "channels": [
+   "Rai",
+   "Rai",
+   "Rai",
+   "Rai",
+   "Rai"
+  ],
+  "durations": [
+   68,
+   471,
+   65,
+   114,
+   507
+  ],
+  "upload_dates": [
+   "20261216",
+   "20261215",
+   "20261215",
+   "20261215",
+   "20261215"
+  ],
+  "requested_for": [
+   "I Genetisti / Francesco De Stefano / Luciano Garofano",
+   "Garlasco / verbali 2007 / Luciano Garofano / Matteo Fabbri",
+   "I Genetisti / analisi DNA / Matteo Fabbri",
+   "Garlasco / Luciano Garofano",
+   "Garlasco / nuove audizioni in Procura"
+  ]
+ }
+}

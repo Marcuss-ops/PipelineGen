@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/gin-gonic/gin"
 
@@ -48,11 +49,70 @@ type TranscriptResponse struct {
 	SourceLanguage string            `json:"source_language,omitempty"`
 	SourceType     string            `json:"source_type"`
 	IsOriginal     bool              `json:"is_original"`
+	Translated     bool              `json:"translated"`
+	Attempts       int               `json:"attempts,omitempty"`
 	Provider       string            `json:"provider,omitempty"`
 	Text           string            `json:"text"`
 	Cues           []detail.TimedCue `json:"cues"`
 	CueCount       int               `json:"cue_count"`
 	Window         transcriptWindow  `json:"window"`
+}
+
+// transcriptRetryBackoff is the retry budget for transient acquisition
+// failures (ticket 03, 2026-12-16). Tests reset it to nil to run without
+// sleeping.
+var transcriptRetryBackoff = []time.Duration{time.Second, 3 * time.Second}
+
+// transcriptRetrySleep is injectable for tests.
+var transcriptRetrySleep = time.Sleep
+
+func parsePreferOriginal(raw string) bool {
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "0", "false", "no", "off":
+		return false
+	default:
+		return true
+	}
+}
+
+// fetchTranscriptWithRetry calls the subtitle source with retry/backoff on
+// retryable (transient acquisition) errors and returns the attempt count.
+func (h *YouTubeClipHandler) fetchTranscriptWithRetry(ctx context.Context, videoID, language string, startSec, endSec int) (*detail.ResolvedTextBundle, error, int) {
+	var withLang transcriptLanguageSource
+	if language != "" {
+		withLang, _ = h.transcript.(transcriptLanguageSource)
+	}
+	attempts := 0
+	for i := 0; ; i++ {
+		attempts++
+		var bundle *detail.ResolvedTextBundle
+		var err error
+		if language != "" && withLang != nil {
+			bundle, err = withLang.FetchSegmentSubtitlesWithLanguage(ctx, videoID, language, startSec, endSec)
+		} else {
+			bundle, err = h.transcript.FetchSegmentSubtitles(ctx, videoID, startSec, endSec)
+		}
+		if err == nil {
+			return bundle, nil, attempts
+		}
+		_, _, retryable := classifyTranscriptError(err)
+		if !retryable || i >= len(transcriptRetryBackoff) {
+			return nil, err, attempts
+		}
+		delay := transcriptRetryBackoff[i]
+		if delay > 0 {
+			if ctx.Err() != nil {
+				return nil, err, attempts
+			}
+			timer := time.NewTimer(delay)
+			select {
+			case <-ctx.Done():
+				timer.Stop()
+				return nil, err, attempts
+			case <-timer.C:
+			}
+		}
+	}
 }
 
 // GetTranscript answers GET /api/clips/transcript.
@@ -92,48 +152,69 @@ func (h *YouTubeClipHandler) GetTranscript(c *gin.Context) {
 	}
 
 	language := strings.TrimSpace(c.Query("language"))
-	var bundle *detail.ResolvedTextBundle
-	if withLang, ok := h.transcript.(transcriptLanguageSource); ok && language != "" {
-		bundle, err = withLang.FetchSegmentSubtitlesWithLanguage(c.Request.Context(), videoID, language, startSec, endSec)
-	} else {
-		bundle, err = h.transcript.FetchSegmentSubtitles(c.Request.Context(), videoID, startSec, endSec)
+	preferOriginal := parsePreferOriginal(c.Query("prefer_original"))
+	bundle, err, attempts := h.fetchTranscriptWithRetry(c.Request.Context(), videoID, language, startSec, endSec)
+	if err == nil && bundle != nil && !bundle.IsEmpty() && language != "" &&
+		preferOriginal && !bundle.IsOriginal {
+		// The requested language produced a translation: try the original
+		// track before settling for a translation (ticket 09).
+		origBundle, origErr, origAttempts := h.fetchTranscriptWithRetry(
+			c.Request.Context(), videoID, "", startSec, endSec)
+		attempts += origAttempts
+		if origErr == nil && origBundle != nil && !origBundle.IsEmpty() && origBundle.IsOriginal {
+			bundle = origBundle
+		}
 	}
 	if err != nil {
 		// An acquisition failure is not "no captions": surface it with a
 		// typed reason so the operator knows whether to refresh cookies or
-		// retry (ticket 19).
+		// retry (ticket 19) and a structured error_class/attempts (ticket 03).
 		status, reason, retryable := classifyTranscriptError(err)
 		msg := err.Error()
 		if len(msg) > 500 {
 			msg = msg[:500]
 		}
 		c.JSON(status, gin.H{
-			"ok":        false,
-			"error":     msg,
-			"reason":    reason,
-			"retryable": retryable,
-			"video_id":  videoID,
+			"ok":          false,
+			"error":       msg,
+			"reason":      reason,
+			"error_class": classifyTranscriptErrorClass(err, status),
+			"http_status": status,
+			"attempts":    attempts,
+			"retryable":   retryable,
+			"video_id":    videoID,
 		})
 		return
 	}
 	if bundle == nil || bundle.IsEmpty() {
-		h.transcriptNotFound(c, videoID, videoURL, language)
+		h.transcriptNotFound(c, videoID, videoURL, language, attempts)
 		return
 	}
 
-	apiutil.OK(c, newTranscriptResponse("", videoID, bundle, startSec, endSec))
+	apiutil.OK(c, newTranscriptResponse("", videoID, bundle, startSec, endSec, attempts))
 }
 
 // transcriptNotFound is a diagnostic 404: it names what was asked for and
 // which subtitle languages the video actually has, instead of the old generic
 // "no captions on the configured languages" that pushed the caller into
 // workarounds (ticket 16, P2-8).
-func (h *YouTubeClipHandler) transcriptNotFound(c *gin.Context, videoID, videoURL, requestedLanguage string) {
+func (h *YouTubeClipHandler) transcriptNotFound(c *gin.Context, videoID, videoURL, requestedLanguage string, attempts int) {
 	reason := "no_captions_on_video"
 	if requestedLanguage != "" {
 		reason = "requested_language_missing"
 	}
-	body := gin.H{"ok": false, "error": "no transcript available for this video", "video_id": videoID}
+	if attempts < 1 {
+		attempts = 1
+	}
+	body := gin.H{
+		"ok":          false,
+		"error":       "no transcript available for this video",
+		"video_id":    videoID,
+		"error_class": "SUBTITLES_UNAVAILABLE",
+		"http_status": http.StatusNotFound,
+		"attempts":    attempts,
+		"retryable":   false,
+	}
 	if lister, ok := h.transcript.(subtitleLanguageLister); ok {
 		if langs := lister.AvailableSubtitleLanguages(c.Request.Context(), videoURL); len(langs) > 0 {
 			body["available_subtitle_languages"] = langs
@@ -166,6 +247,28 @@ func classifyTranscriptError(err error) (status int, reason string, retryable bo
 	return http.StatusBadGateway, "acquisition_failed", true
 }
 
+// classifyTranscriptErrorClass maps the failure to the stable machine class
+// documented in ticket 03.
+func classifyTranscriptErrorClass(err error, status int) string {
+	low := strings.ToLower(err.Error())
+	if status == http.StatusServiceUnavailable || strings.Contains(low, "sign in to confirm") ||
+		strings.Contains(low, "not a bot") || strings.Contains(low, "auth required") ||
+		strings.Contains(low, "n challenge") {
+		return "YTDLP_BOT_CHECK"
+	}
+	if strings.Contains(low, "timeout") || strings.Contains(low, "deadline") {
+		return "YTDLP_TIMEOUT"
+	}
+	if strings.Contains(low, "no subtitles") || strings.Contains(low, "no captions") ||
+		strings.Contains(low, "no automatic captions") {
+		return "SUBTITLES_UNAVAILABLE"
+	}
+	if status == http.StatusBadGateway {
+		return "YTDLP_BAD_RESPONSE"
+	}
+	return "TRANSCRIPT_INTERNAL"
+}
+
 // getAssetTranscript is the non-YouTube path: it never pretends a non-YouTube
 // asset is a YouTube video, and it fails closed when the asset resolver is not
 // wired. Language is optional; when omitted the resolver prefers the original
@@ -185,7 +288,7 @@ func (h *YouTubeClipHandler) getAssetTranscript(c *gin.Context, assetID string, 
 		apiutil.NotFound(c, "no transcript available for this asset (no READY text track and ASR found no speech)")
 		return
 	}
-	apiutil.OK(c, newTranscriptResponse(assetID, "", bundle, startSec, endSec))
+	apiutil.OK(c, newTranscriptResponse(assetID, "", bundle, startSec, endSec, 1))
 }
 
 func transcriptWindowFromQuery(c *gin.Context) (int, int) {
@@ -200,7 +303,7 @@ func transcriptWindowFromQuery(c *gin.Context) (int, int) {
 	return startSec, endSec
 }
 
-func newTranscriptResponse(assetID, videoID string, bundle *detail.ResolvedTextBundle, startSec, endSec int) TranscriptResponse {
+func newTranscriptResponse(assetID, videoID string, bundle *detail.ResolvedTextBundle, startSec, endSec, attempts int) TranscriptResponse {
 	return TranscriptResponse{
 		OK:             true,
 		VideoID:        videoID,
@@ -209,6 +312,8 @@ func newTranscriptResponse(assetID, videoID string, bundle *detail.ResolvedTextB
 		SourceLanguage: bundle.SourceLanguageCode,
 		SourceType:     string(bundle.SourceType),
 		IsOriginal:     bundle.IsOriginal,
+		Translated:     !bundle.IsOriginal,
+		Attempts:       attempts,
 		Provider:       bundle.Provider,
 		Text:           bundle.PlainText,
 		Cues:           bundle.Cues,

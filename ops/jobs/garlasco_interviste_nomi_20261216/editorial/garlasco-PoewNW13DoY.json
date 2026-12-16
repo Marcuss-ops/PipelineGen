@@ -1,0 +1,72 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=PoewNW13DoY",
+ "title": "Garlasco, Tizzoni: «Nordio non conosce processi, viziati da falsa testimonianza»",
+ "channel": "Il Gazzettino",
+ "celebrity": "Gian Luigi Tizzoni",
+ "speakers": [
+  "Gian Luigi Tizzoni",
+  "Gian Luigi Tizzoni"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-PoewNW13DoY",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:36",
+   "topic": "Onestamente sono stati molti interventi del ministro Nordio e in parte lui ha anche",
+   "vector_description": "cassazione però giudice legittimità posso convenire debba primo grado onestamente molti interventi Avv. Gian Luigi Tizzoni Gian Luigi Tizzoni Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Onestamente sono stati molti interventi del ministro Nordio e in parte lui ha anche ragione, però non nel caso specifico. Peraltro in passato sono stati fatti più tentativi di modificare la impugnabilità delle sentenze. A mio modesto avviso però il ricorso per Cassazione che giudice di legittimità deve rimanere sempre perché è il giudice che controlla il…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:45",
+   "end": "01:18",
+   "topic": "Unitaria degli indizi, che è un principio sacrosanto che la Cassazione aveva affermato",
+   "vector_description": "testimonianza falsa principio sacrosanto unitaria degli indizi cassazione affermato avesse scritto vado Avv. Gian Luigi Tizzoni Gian Luigi Tizzoni Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "unitaria degli indizi, che è un principio sacrosanto che la Cassazione aveva affermato. Un po' come se uno avesse scritto \"So che vado contromano ma lo voglio fare\". A questo punto, tra virgolette, il vigile di legittimità annulla perché dice \"Sei anche consapevole che non rispetti un principio per noi sacrosanto e quindi devi rivedere quello che hai…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:28",
+   "end": "02:01",
+   "topic": "Io, a mio avviso, non è corretto sostenere che una sentenza, tra virgolette, viziata",
+   "vector_description": "perizia disposta gradini avviso corretto sostenere sentenza virgolette viziata addirittura falsa testimonianza Avv. Gian Luigi Tizzoni Gian Luigi Tizzoni Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Quindi io, a mio avviso, non è corretto sostenere che una sentenza, tra virgolette, viziata addirittura da una falsa testimonianza non possa essere impugnata. C'è di peggio. In primo grado era stata disposta una perizia, la perizia della camminata. Questa perizia era stata fatta in modo incompleto, non erano stati considerati i gradini perizia che doveva…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:12",
+   "end": "02:45",
+   "topic": "Chiesto alla Cassazione nel 2013 che venisse analizzato",
+   "vector_description": "cassazione processo chiesto venisse analizzato giudici merito rifiutato richiesta sbagliato imporre degli Avv. Gian Luigi Tizzoni Gian Luigi Tizzoni Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "chiesto alla Cassazione nel 2013 che venisse analizzato. I giudici di merito del 2009 e del 2011 ci avevano rifiutato questa richiesta, quindi la Cassazione ha sbagliato a imporre degli approfondimenti che oggi vengono considerati così importanti. A mio avviso quindi il ministro non ha colto nel segno soprattutto laddove non sa o forse non conosce il dato…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:14",
+   "topic": "Onestamente sono stati molti interventi del ministro Nordio e in parte lui ha anche",
+   "vector_description": "onestamente molti interventi ministro nordio parte ragione però caso specifico hook Gian Luigi Tizzoni Garlasco",
+   "summary": "Onestamente sono stati molti interventi del ministro Nordio e in parte lui ha anche ragione, però non nel caso specifico."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:12",
+   "end": "02:20",
+   "topic": "Chiesto alla Cassazione nel 2013 che venisse analizzato",
+   "vector_description": "chiesto cassazione venisse analizzato micro Gian Luigi Tizzoni Garlasco",
+   "summary": "chiesto alla Cassazione nel 2013 che venisse analizzato."
+  }
+ ]
+}

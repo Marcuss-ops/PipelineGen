@@ -1,0 +1,69 @@
+{
+ "url": "https://www.youtube.com/watch?v=7OfS7QktN1s",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261216-clips-7OfS7QktN1s",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:07",
+   "name": "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che",
+   "category": "hook",
+   "source_title": "GARLASCO, GILETTI: «ESCLUSIVO, CHE COSA SI SONO DETTI GAROFANO E MARINO? QUESTA SERA UN DOCUMENTO»",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che intercorre tra il generale Garofano e il tenente",
+   "topics": [
+    "Questa sera a Lo stato delle cose sul caso di Garlasco parleremo di una telefonata che",
+    "sera",
+    "cose",
+    "caso",
+    "garlasco",
+    "parleremo",
+    "telefonata",
+    "intercorre",
+    "generale",
+    "garofano",
+    "tenente",
+    "hook",
+    "Massimo",
+    "Giletti"
+   ],
+   "tags": [
+    "sera",
+    "cose",
+    "caso",
+    "garlasco",
+    "parleremo",
+    "telefonata",
+    "intercorre",
+    "generale",
+    "garofano",
+    "tenente",
+    "hook",
+    "Massimo",
+    "Giletti"
+   ],
+   "speakers": [
+    "Massimo Giletti",
+    "Massimo Giletti"
+   ],
+   "mentioned_people": [
+    "Rai",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,353 @@
+{
+ "url": "https://www.youtube.com/watch?v=JfytWNzrDCk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261216-clips-JfytWNzrDCk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:03",
+   "end": "00:35",
+   "name": "Signori Poggi, Alberto Stasi dopo soli 10 anni in galera, comincia ad assaporare una",
+   "category": "interview",
+   "source_title": "Garlasco, i genitori di Chiara Poggi in esclusiva a Tgcom24",
+   "source_channel": "Tgcom24",
+   "summary": "Signori Poggi, Alberto Stasi dopo soli 10 anni in galera, comincia ad assaporare una prima forma di ritorno alla vita normale. Vostra figlia Chiara alla vita non ci tornerà più. in questi giorni, cioè anche se sapevo che sarebbe un momento all'altro sarebbe arrivato questo momento, però adesso che è arrivato non posso fare a meno di pensare che lui riprende…",
+   "topics": [
+    "Signori Poggi, Alberto Stasi dopo soli 10 anni in galera, comincia ad assaporare una",
+    "vita",
+    "normale",
+    "figlia",
+    "sarebbe",
+    "momento",
+    "arrivato",
+    "adesso",
+    "riprende",
+    "signori",
+    "poggi",
+    "alberto",
+    "stasi",
+    "Genitori",
+    "Chiara",
+    "Garlasco"
+   ],
+   "tags": [
+    "vita",
+    "normale",
+    "figlia",
+    "sarebbe",
+    "momento",
+    "arrivato",
+    "adesso",
+    "riprende",
+    "signori",
+    "poggi",
+    "alberto",
+    "stasi",
+    "Genitori",
+    "Chiara",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "01:51",
+   "end": "02:25",
+   "name": "Fatto che aveva su delle scarpe sono non sporche, quindi con le impronte non nella",
+   "category": "interview",
+   "source_title": "Garlasco, i genitori di Chiara Poggi in esclusiva a Tgcom24",
+   "source_channel": "Tgcom24",
+   "summary": "fatto che aveva su delle scarpe sono non sporche, quindi con le impronte non nella casa, poi lui non avrebbe potuto camminare in quel modo fino al punto dove dice di avere visto il corpo. Comunque penso che siano agli atti e poi signora, c'è il fatto che lui ricorda di avere visto il volto di sua figlia bianco. Non era bianco. Non era bianco. Certo che se…",
+   "topics": [
+    "Fatto che aveva su delle scarpe sono non sporche, quindi con le impronte non nella",
+    "bianco",
+    "visto",
+    "corpo",
+    "ricorda",
+    "volto",
+    "uccisa",
+    "scarpe",
+    "sporche",
+    "impronte",
+    "casa",
+    "avrebbe",
+    "potuto",
+    "Genitori",
+    "Chiara",
+    "Poggi",
+    "Garlasco",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "bianco",
+    "visto",
+    "corpo",
+    "ricorda",
+    "volto",
+    "uccisa",
+    "scarpe",
+    "sporche",
+    "impronte",
+    "casa",
+    "avrebbe",
+    "potuto",
+    "Genitori",
+    "Chiara",
+    "Poggi",
+    "Garlasco",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "03:39",
+   "end": "04:11",
+   "name": "Fronte a un nuovo processo",
+   "category": "interview",
+   "source_title": "Garlasco, i genitori di Chiara Poggi in esclusiva a Tgcom24",
+   "source_channel": "Tgcom24",
+   "summary": "fronte a un nuovo processo. Un nuovo processo vuol dire aprire nuovamente una ferita che non si può mai chiudere per dei genitori. Sì, poi questa volta è molto ci sembra di essere peggio di vivere una situazione peggiore di 18 anni fa. trascurano tutto quello che è stato fatto prima, come se non si fosse mai indagato. Non esiste più quello. È tutto quello è…",
+   "topics": [
+    "Fronte a un nuovo processo",
+    "nuovo",
+    "tutto",
+    "processo",
+    "esiste",
+    "milano",
+    "fronte",
+    "vuol",
+    "dire",
+    "aprire",
+    "nuovamente",
+    "ferita",
+    "chiudere",
+    "Genitori",
+    "Chiara",
+    "Poggi",
+    "Garlasco",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "nuovo",
+    "tutto",
+    "processo",
+    "esiste",
+    "milano",
+    "fronte",
+    "vuol",
+    "dire",
+    "aprire",
+    "nuovamente",
+    "ferita",
+    "chiudere",
+    "Genitori",
+    "Chiara",
+    "Poggi",
+    "Garlasco",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "05:28",
+   "end": "06:02",
+   "name": "Andasse a chiedere il perché alla famiglia Poggi, come se fossero dei delinquenti, gli",
+   "category": "interview",
+   "source_title": "Garlasco, i genitori di Chiara Poggi in esclusiva a Tgcom24",
+   "source_channel": "Tgcom24",
+   "summary": "andasse a chiedere il perché alla famiglia Poggi, come se fossero dei delinquenti, gli vanno a prendere di notte dei carabinieri che hanno dei che hanno devono avere dei comportamenti corretti, il sacco dell'immondizia. Qual era lo scopo di prendere quel sacco dell'immondizia? Ritengo che questo comportamento ci sia qualcosa che non so di non chiaro e…",
+   "topics": [
+    "Andasse a chiedere il perché alla famiglia Poggi, come se fossero dei delinquenti, gli",
+    "qualcosa",
+    "prendere",
+    "sacco",
+    "dell",
+    "immondizia",
+    "chiaro",
+    "impressione",
+    "andasse",
+    "chiedere",
+    "perché",
+    "famiglia",
+    "poggi",
+    "Genitori",
+    "Chiara",
+    "Garlasco",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "qualcosa",
+    "prendere",
+    "sacco",
+    "dell",
+    "immondizia",
+    "chiaro",
+    "impressione",
+    "andasse",
+    "chiedere",
+    "perché",
+    "famiglia",
+    "poggi",
+    "Genitori",
+    "Chiara",
+    "Garlasco",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "00:03",
+   "end": "00:15",
+   "name": "Signori Poggi, Alberto Stasi dopo soli 10 anni in galera, comincia ad assaporare una",
+   "category": "hook",
+   "source_title": "Garlasco, i genitori di Chiara Poggi in esclusiva a Tgcom24",
+   "source_channel": "Tgcom24",
+   "summary": "Signori Poggi, Alberto Stasi dopo soli 10 anni in galera, comincia ad assaporare una prima forma di ritorno alla vita normale.",
+   "topics": [
+    "Signori Poggi, Alberto Stasi dopo soli 10 anni in galera, comincia ad assaporare una",
+    "signori",
+    "poggi",
+    "alberto",
+    "stasi",
+    "dopo",
+    "soli",
+    "anni",
+    "galera",
+    "comincia",
+    "assaporare",
+    "prima",
+    "forma",
+    "hook",
+    "Chiara",
+    "Garlasco"
+   ],
+   "tags": [
+    "signori",
+    "poggi",
+    "alberto",
+    "stasi",
+    "dopo",
+    "soli",
+    "anni",
+    "galera",
+    "comincia",
+    "assaporare",
+    "prima",
+    "forma",
+    "hook",
+    "Chiara",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Chiara Poggi"
+   ]
+  },
+  {
+   "start": "05:28",
+   "end": "05:35",
+   "name": "Andasse a chiedere il perché alla famiglia Poggi, come se fossero dei delinquenti, gli",
+   "category": "micro",
+   "source_title": "Garlasco, i genitori di Chiara Poggi in esclusiva a Tgcom24",
+   "source_channel": "Tgcom24",
+   "summary": "andasse a chiedere il perché alla famiglia Poggi, come se fossero dei delinquenti, gli vanno a prendere di notte dei carabinieri che hanno dei che hanno devono avere dei comportamenti corretti, il sacco dell'immondizia.",
+   "topics": [
+    "Andasse a chiedere il perché alla famiglia Poggi, come se fossero dei delinquenti, gli",
+    "andasse",
+    "chiedere",
+    "perché",
+    "famiglia",
+    "poggi",
+    "fossero",
+    "delinquenti",
+    "vanno",
+    "prendere",
+    "notte",
+    "carabinieri",
+    "devono",
+    "micro",
+    "Chiara",
+    "Garlasco"
+   ],
+   "tags": [
+    "andasse",
+    "chiedere",
+    "perché",
+    "famiglia",
+    "poggi",
+    "fossero",
+    "delinquenti",
+    "vanno",
+    "prendere",
+    "notte",
+    "carabinieri",
+    "devono",
+    "micro",
+    "Chiara",
+    "Garlasco"
+   ],
+   "speakers": [
+    "Genitori Chiara Poggi",
+    "Chiara Poggi"
+   ],
+   "mentioned_people": [
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Chiara Poggi"
+   ]
+  }
+ ]
+}

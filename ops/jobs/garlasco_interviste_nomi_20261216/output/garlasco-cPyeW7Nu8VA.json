@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=cPyeW7Nu8VA",
+ "title": "Delitto Garlasco: a deposizione del signor Marco Muschitta - Filorosso 14/07/2025",
+ "channel": "Rai",
+ "subject": "Marco Muschitta",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:40",
+   "topic": "Uno dei capitoli più controversi che da anni alimenta dubbi e misteri intorno",
+   "vector_description": "poggi omicidio chiara bicicletta capitoli controversi anni alimenta dubbi misteri intorno deposizione Marco Muschitta Marco Muschitta Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Uno dei capitoli più controversi che da anni alimenta dubbi e misteri intorno all'omicidio di Chiara Poggi è la deposizione del signor Marco Muschitta rilasciata agli inquirenti e subito dopo ritrattata. Il 27 settembre del 2007 si reca in procura e per ore riferisce in modo dettagliato che la mattina dell'omicidio di Chiara Poggi, mentre era la guida di un…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:52",
+   "end": "01:25",
+   "topic": "Macchine di fronte, vedo solo questa bicicletta e addirittura descrive le scarpe",
+   "vector_description": "perché mano tutto macchine fronte vedo solo bicicletta addirittura descrive scarpe bianche Marco Muschitta Marco Muschitta Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "macchine di fronte, vedo solo questa bicicletta e addirittura descrive le scarpe bianche con una stella blu e in più racconta di vederla procedere a zigzag perché nella mano destra aveva in mano un attizzatoio descritto da lui grigio. e con in cima una pignna. La domanda è perché una persona che fa un racconto così dettagliato dopo un'ora smentisce tutto?…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:41",
+   "end": "02:15",
+   "topic": "Se riesce a mettermi il contatto telefonico con lui, ho bisogno di dirgli delle cose",
+   "vector_description": "vede grazie utilitaria rispondere riesce mettermi contatto telefonico bisogno dirgli cose importanti Marco Muschitta Marco Muschitta Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "rispondere. Se riesce a mettermi il contatto telefonico con lui, ho bisogno di dirgli delle cose importanti. No, mi spiace. Grazie. Posso aiutar? Grazie. Il moschitti in quel momento fa presente un'altra cosa che non era ancora stata attenzionata. Muschitta dice che girando in via Pascoli per fare retromarcia perché si era accorto di aver sbagliato strada…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:33",
+   "end": "03:07",
+   "topic": "Ha messo subito sotto intercettazione il telefono di Moschetta e quello che mi ha fatto",
+   "vector_description": "giorno niente messo subito sotto intercettazione telefono moschetta star male veramente successo Marco Muschitta Marco Muschitta Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "ha messo subito sotto intercettazione il telefono di Moschetta e quello che mi ha fatto star male veramente è quello che è successo il giorno dopo, la famosa telefonata intercettata fra Mosquit e il padre dove di fatto va a confermare che tutto quello che aveva detto il giorno prima era vero e loro l'hanno fatto questo per proteggerti, lo sai? M scusarsi.…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:06",
+   "end": "00:17",
+   "topic": "Uno dei capitoli più controversi che da anni alimenta dubbi e misteri intorno",
+   "vector_description": "capitoli controversi anni alimenta dubbi misteri intorno omicidio chiara poggi deposizione signor hook Marco Muschitta Garlasco",
+   "summary": "Uno dei capitoli più controversi che da anni alimenta dubbi e misteri intorno all'omicidio di Chiara Poggi è la deposizione del signor Marco Muschitta rilasciata agli inquirenti e subito dopo ritrattata."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:33",
+   "end": "02:41",
+   "topic": "Ha messo subito sotto intercettazione il telefono di Moschetta e quello che mi ha fatto",
+   "vector_description": "giorno messo subito sotto intercettazione telefono moschetta star male veramente successo dopo micro Marco Muschitta Garlasco",
+   "summary": "ha messo subito sotto intercettazione il telefono di Moschetta e quello che mi ha fatto star male veramente è quello che è successo il giorno dopo, la famosa telefonata intercettata fra Mosquit e il padre dove di fatto v"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=x263oSGvb2k",
+ "title": "Garlasco: il mio confronto con l'Avvocato di Stasi a Vita in Diretta",
+ "channel": "Roberta Bruzzone - Psicologa e Criminologa ",
+ "celebrity": "Roberta Bruzzone",
+ "speakers": [
+  "Roberta Bruzzone",
+  "Roberta Bruzzone"
+ ],
+ "mentioned_people": [
+  "Alberto Stasi",
+  "Roberta Bruzzone",
+  "Chiara Poggi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-x263oSGvb2k",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:35",
+   "topic": "Allora, andiamo in diretta con Luca Forlani, c'è l'avvocato Antonio De Renzis che",
+   "vector_description": "stasi alberto avvocato andiamo diretta luca forlani antonio renzis rappresenta vengo poco Roberta Bruzzone Roberta Bruzzone Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Allora, andiamo in diretta con Luca Forlani, c'è l'avvocato Antonio De Renzis che rappresenta Alberto Stasi. Vengo da voi. Avvocato. Allora, lei ha detto poco fa che l'assenza sulle unghie di Chiara Pogi, il DNA di Stasi è il primo punto fermo di questa indagine. Che cosa significa? Sì, buonasera a tutti voi e i telespettatori. Diciamo che questa perizia…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:46",
+   "end": "01:19",
+   "topic": "Bruzzone, perché secondo te invece non ha rilevanza questo esito che oggi viene?",
+   "vector_description": "stasi perché secondo addirittura bruzzone invece rilevanza esito oggi intanto cominciamo dire Roberta Bruzzone Roberta Bruzzone Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Bruzzone, perché secondo te invece non ha rilevanza questo esito che oggi viene? Intanto cominciamo col dire che il DNA di Stasi non è mai stato oggetto di discussione perché anche la perizia De Stefano di fatto escludeva la possibilità di attribuire il DNA di stasi, quindi non ha mai fatto parte del compendio accusatorio la presenza del DNA di stasi,…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:30",
+   "end": "02:02",
+   "topic": "Non è possibile collocare quando è stata rilasciata né che tipo di traccia è, cioè da",
+   "vector_description": "possibile credo perita scritto professor dottor sotto collocare rilasciata tipo traccia cioè Roberta Bruzzone Roberta Bruzzone Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "o sotto. Non è possibile collocare quando è stata rilasciata né che tipo di traccia è, cioè da contatto diretto o indiretto. Credo che la perita più di questo non potesse scrivere. Avvocato vedo che naturalmente scuote la testa però quello che hai scritto nero su bianchi è che non è possibile risalire al quando, al dove e al come. No. Sì, ma questo non è…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:16",
+   "end": "02:48",
+   "topic": "Che forse qualche eh diciamo criticità venga fuori in quelle quattro righe, non tanto",
+   "vector_description": "diciamo criticità tanto forse qualche venga fuori quelle quattro righe accord lettura Roberta Bruzzone Roberta Bruzzone Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "che forse qualche eh diciamo criticità venga fuori in quelle quattro righe, non tanto. tanto. d'accord che ne dà lei è una lettura diciamo, favorevole. Io le dico che quegli errori laddove io sono d'accordo con l'Albani che delle criticità ci sono, ma non sono superabili e non rendono possibile attribuire quel dato o a un profilo vero o a un artefatto. È la…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:14",
+   "topic": "Allora, andiamo in diretta con Luca Forlani, c'è l'avvocato Antonio De Renzis che",
+   "vector_description": "andiamo diretta luca forlani avvocato antonio renzis rappresenta alberto stasi hook Roberta Bruzzone Garlasco",
+   "summary": "Allora, andiamo in diretta con Luca Forlani, c'è l'avvocato Antonio De Renzis che rappresenta Alberto Stasi."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:16",
+   "end": "02:24",
+   "topic": "Che forse qualche eh diciamo criticità venga fuori in quelle quattro righe, non tanto",
+   "vector_description": "forse qualche diciamo criticità venga fuori quelle quattro righe tanto micro Roberta Bruzzone Garlasco",
+   "summary": "che forse qualche eh diciamo criticità venga fuori in quelle quattro righe, non tanto."
+  }
+ ]
+}

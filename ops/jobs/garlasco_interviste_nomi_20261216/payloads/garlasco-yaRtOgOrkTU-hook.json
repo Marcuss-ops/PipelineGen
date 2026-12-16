@@ -1,0 +1,74 @@
+{
+ "url": "https://www.youtube.com/watch?v=yaRtOgOrkTU",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261216-clips-yaRtOgOrkTU",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:12",
+   "name": "Come sapete il caso del delitto di Chiara Poggi, il caso di Garlasco, continua a tenere",
+   "category": "hook",
+   "source_title": "MASSIMO GILETTI: «GARLASCO, FAREMO ASCOLTARE UN PERSONAGGIO AL CENTRO DEL CICLONE»",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "Come sapete il caso del delitto di Chiara Poggi, il caso di Garlasco, continua a tenere banco, ogni settimana ci sono notizie, novità riflessioni, punti interrogativi.",
+   "topics": [
+    "Come sapete il caso del delitto di Chiara Poggi, il caso di Garlasco, continua a tenere",
+    "caso",
+    "sapete",
+    "delitto",
+    "chiara",
+    "poggi",
+    "garlasco",
+    "continua",
+    "tenere",
+    "banco",
+    "settimana",
+    "notizie",
+    "novità",
+    "hook",
+    "Massimo",
+    "Giletti"
+   ],
+   "tags": [
+    "caso",
+    "sapete",
+    "delitto",
+    "chiara",
+    "poggi",
+    "garlasco",
+    "continua",
+    "tenere",
+    "banco",
+    "settimana",
+    "notizie",
+    "novità",
+    "hook",
+    "Massimo",
+    "Giletti"
+   ],
+   "speakers": [
+    "Massimo Giletti",
+    "Massimo Giletti"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio",
+    "Angela Taccia",
+    "Rai"
+   ]
+  }
+ ]
+}

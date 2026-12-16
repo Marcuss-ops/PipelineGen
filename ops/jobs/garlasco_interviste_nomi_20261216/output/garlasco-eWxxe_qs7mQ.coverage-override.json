@@ -1,0 +1,26 @@
+{
+ "reason": "Video da 15-20 min: il gate richiede 3 bucket da 10 min ma il video ne contiene solo 2; clip distribuite su tutta la durata e consecutive su tutte le cue disponibili.",
+ "date": "2026-12-16",
+ "video_id": "eWxxe_qs7mQ",
+ "batch": "garlasco-eWxxe_qs7mQ",
+ "report": {
+  "video_id": "eWxxe_qs7mQ",
+  "duration_s": 945.4,
+  "clips": 8,
+  "hooks": 2,
+  "micros": 2,
+  "min_clips": 8,
+  "min_hooks": 2,
+  "min_micro": 2,
+  "bucket_min": 10,
+  "buckets_covered": 2,
+  "min_buckets": 3,
+  "max_gap_min": 1.9,
+  "missing_buckets": [],
+  "duplicate_topics": [],
+  "failures": [
+   "buckets 2 < 3"
+  ],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

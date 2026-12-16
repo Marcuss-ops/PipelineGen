@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=yzN_iub7JGo",
+ "title": "Garlasco, sotto esame i verbali del 2007 e le ultime deposizioni - Storie italiane 15/12/2026",
+ "channel": "Rai",
+ "subject": "Garlasco / verbali 2007",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:36",
+   "topic": "Poi è uscito Esatto, anche a lungo, anche più",
+   "vector_description": "lungo uscito quei giorni quelle tabella esatto vedere eravamo tanti cronisti attenderlo Garlasco / verbali 2007 / Luciano Garofano / Matteo Fabbri Luciano Garofano Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "a lungo. Poi è uscito Esatto, anche a lungo, anche più. Sì, sì, poi è uscito, non si è fatto non si è fatto vedere. Eravamo in tanti qui di cronisti ad attenderlo. Chiaramente da testimone, non poteva rilasciare dichiarazioni. Però avrebbe potuto darci delle informazioni utili per capire il tenore di quello che stai correttamente raccontando, cioè quei…"
+  },
+  {
+   "clip_id": 2,
+   "start": "02:28",
+   "end": "03:01",
+   "topic": "Qui c'è un verbale abbastanza completo per fortuna, molto differente da quello del",
+   "vector_description": "bene tutti vedere verbale abbastanza completo fortuna molto differente giorno dopo quattro Garlasco / verbali 2007 / Luciano Garofano / Matteo Fabbri Luciano Garofano Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Qui c'è un verbale abbastanza completo per fortuna, molto differente da quello del giorno dopo del 26, dove ci sono quattro righe in croce. Va bene? Allora non so se riusciamo a metterli tutti e due e farli vedere, farne vedere la differenza. Questo che state vedendo è quello del 25. Va bene? Quello del 25 dove c'era Fabbri. Ok? Vedete qua, adesso se me li…"
+  },
+  {
+   "clip_id": 3,
+   "start": "04:54",
+   "end": "05:25",
+   "topic": "Allora, questo verbale, eh?",
+   "vector_description": "ultimi anni soprattutto caro ghizzoni pensa verbale certo questi risultati indagine procura Garlasco / verbali 2007 / Luciano Garofano / Matteo Fabbri Luciano Garofano Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "caro Ghizzoni. Che ne pensa lei? Allora, questo verbale, eh? Ma certo, ma questi sono gli ultimi risultati di un'indagine che la Procura, in collaborazione con i Carabinieri del ROS sta portando avanti da anni, negli ultimi anni soprattutto, di approfondimento e serve soprattutto per incrociare i dati relativi alle"
+  },
+  {
+   "clip_id": 4,
+   "start": "07:19",
+   "end": "07:50",
+   "topic": "Materiale che, in assenza della piena totale collaborazione del Raggruppamento",
+   "vector_description": "piena collaborazione raggruppamento investigazioni scientifiche parma difficoltà materiale assenza totale soprattutto sarebbe Garlasco / verbali 2007 / Luciano Garofano / Matteo Fabbri Luciano Garofano Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "materiale che, in assenza della piena totale collaborazione del Raggruppamento Investigazioni Scientifiche e soprattutto del ROS di Parma, non sarebbe mai emerso o difficilmente, con maggiore difficoltà. difficoltà. E questo certifica la piena collaborazione che la Procura di Pavia ha avuto in questi anni Mmm. con il Raggruppamento Investigazioni…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:15",
+   "topic": "Poi è uscito Esatto, anche a lungo, anche più (2)",
+   "vector_description": "lungo uscito esatto vedere eravamo tanti cronisti attenderlo chiaramente testimone poteva rilasciare hook Luciano Garofano Garlasco",
+   "summary": "a lungo. Poi è uscito Esatto, anche a lungo, anche più. Sì, sì, poi è uscito, non si è fatto non si è fatto vedere. Eravamo in tanti qui di cronisti ad attenderlo. Chiaramente da testimone, non poteva rilasciare"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "07:19",
+   "end": "07:26",
+   "topic": "Materiale che, in assenza della piena totale collaborazione del Raggruppamento (2)",
+   "vector_description": "materiale assenza piena totale collaborazione raggruppamento investigazioni scientifiche soprattutto micro Luciano Garofano Garlasco",
+   "summary": "materiale che, in assenza della piena totale collaborazione del Raggruppamento Investigazioni Scientifiche e soprattutto"
+  }
+ ]
+}

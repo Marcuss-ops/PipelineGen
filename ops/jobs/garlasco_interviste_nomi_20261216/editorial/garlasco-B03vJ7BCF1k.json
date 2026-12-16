@@ -1,0 +1,72 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=B03vJ7BCF1k",
+ "title": "Caso Garlasco, i legali di Alberto Stasi chiederanno la revisione del processo",
+ "channel": "Tgcom24",
+ "celebrity": "Telegiornali Tgcom24",
+ "speakers": [
+  "Telegiornali Tgcom24",
+  "Giada Bocellari"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-B03vJ7BCF1k",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:18",
+   "topic": "Alberto continua il suo percorso di equilibrio con grande forza e quindi un percorso di",
+   "vector_description": "percorso equilibrio alberto continua grande forza impone razionali qualunque accada ovviamente riconosciuti Telegiornali / Tgcom24 Giada Bocellari Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Alberto continua il suo percorso di equilibrio con grande forza e quindi un percorso di equilibrio impone di essere razionali qualunque cosa accada. Anche se ovviamente essere riconosciuti innocenti dallo Stato italiano"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:19",
+   "end": "00:33",
+   "topic": "L'obiettivo che noi cerchiamo di perseguire",
+   "vector_description": "perseguire ancora obiettivo cerchiamo fuori carcere legge innocente lunga alberto stasi attesa Telegiornali / Tgcom24 Giada Bocellari Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "l'obiettivo che noi cerchiamo di perseguire. perseguire. Fuori dal carcere, ma per la legge ancora non innocente. È ancora lunga per Alberto Stasi l'attesa di non vedere più associato il suo nome al peso di una condanna per omicidio. La richiesta di rinvio a giudizio di Andrea Sempio è"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:34",
+   "end": "00:49",
+   "topic": "Passaggio decisivo, ma il percorso della giustizia è ancora lungo e tortuoso",
+   "vector_description": "passaggio decisivo percorso giustizia ancora lungo tortuoso oggi andare lavoro giorno uomo Telegiornali / Tgcom24 Giada Bocellari Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "passaggio decisivo, ma il percorso della giustizia è ancora lungo e tortuoso. Da oggi in poi andare a lavoro ogni giorno da uomo semilibero ha per l'ex fidanzato di Chiara Poggi una prospettiva diversa quella dell'imminente richiesta di revisione del suo processo da parte dei suoi"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:50",
+   "end": "01:05",
+   "topic": "15-20 novembre, giorno più giorno meno però insomma ci avvici- ci avviciniamo a quel",
+   "vector_description": "giorno suoi legali novembre meno però insomma avvici avviciniamo quel momento difesa Telegiornali / Tgcom24 Giada Bocellari Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "suoi legali. 15-20 novembre, giorno più giorno meno però insomma ci avvici- ci avviciniamo a quel momento. La difesa di Stasi non intende mettere a confronto l'inchiesta che vede ora il coinvolgimento di Sempio come unico accusato del delitto con"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:14",
+   "topic": "Alberto continua il suo percorso di equilibrio con grande forza e quindi un percorso di",
+   "vector_description": "percorso equilibrio alberto continua grande forza impone razionali qualunque accada hook Giada Bocellari Garlasco",
+   "summary": "Alberto continua il suo percorso di equilibrio con grande forza e quindi un percorso di equilibrio impone di essere razionali qualunque cosa accada."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:50",
+   "end": "00:58",
+   "topic": "Suoi legali",
+   "vector_description": "suoi legali micro Giada Bocellari Garlasco",
+   "summary": "suoi legali."
+  }
+ ]
+}

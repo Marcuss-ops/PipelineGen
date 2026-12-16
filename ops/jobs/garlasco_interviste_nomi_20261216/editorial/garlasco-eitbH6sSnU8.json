@@ -1,0 +1,72 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=eitbH6sSnU8",
+ "title": "Garlasco, il genetista che ha fatto riaprire il caso: \"Ci sono elementi clamorosi\"",
+ "channel": "Tg1",
+ "celebrity": "Telegiornali TG1",
+ "speakers": [
+  "Telegiornali TG1",
+  "Pasquale Linarello"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-eitbH6sSnU8",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:16",
+   "topic": "Il genetista forense che ha fatto riaprire il caso non ha dubbi",
+   "vector_description": "sarà genetista forense riaprire caso dubbi convintissimo tutto interno richiesta revisione grado Telegiornali / TG1 genetista Pasquale Linarello Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Il genetista forense che ha fatto riaprire il caso non ha dubbi. Sono convintissimo che tutto ciò che sarà all'interno della richiesta di revisione sarà in grado di ribaltare quello che abbiamo trovato nella sentenza che ha accusato e"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:17",
+   "end": "00:33",
+   "topic": "Sentenza che ha accusato e condannato Alberto Stasi",
+   "vector_description": "sentenza accusato condannato alberto stasi convergenti concordanti furono definiti giudici sette elementi Telegiornali / TG1 genetista Pasquale Linarello Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "sentenza che ha accusato e condannato Alberto Stasi. Convergenti e concordanti furono definiti dai giudici sette elementi che portarono in carcere l'allora fidanzato di Chiara Poggi. A poche ore dal deposito della richiesta di revisione la difesa non svela le proprie carte, ma"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:34",
+   "end": "00:50",
+   "topic": "Filtrare ottimismo",
+   "vector_description": "filtrare ottimismo lungo esame dati grezzi analisi scientifiche recentemente consegnate avrebbe rivelato Telegiornali / TG1 genetista Pasquale Linarello Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "filtrare ottimismo. Il lungo esame dei dati grezzi sulle analisi scientifiche del 2007 recentemente consegnate avrebbe rivelato incongruenze e anomalie. Io e il dottor Linarello in particolare molte volte ci siamo interrogati"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:53",
+   "end": "01:11",
+   "topic": "Quello che veniva fuori dalle attività tecniche investigative e abbiamo più di una",
+   "vector_description": "veniva fuori attività tecniche investigative abbiamo volta sobbalzi sedia nessun dettaglio avvocati Telegiornali / TG1 genetista Pasquale Linarello Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "quello che veniva fuori dalle attività tecniche investigative e abbiamo più di una volta fatto sobbalzi sulla sedia. Nessun dettaglio su quello che gli avvocati hanno definito un elemento inedito e clamoroso che farà"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:15",
+   "topic": "Il genetista forense che ha fatto riaprire il caso non ha dubbi",
+   "vector_description": "genetista forense riaprire caso dubbi hook Pasquale Linarello Garlasco",
+   "summary": "Il genetista forense che ha fatto riaprire il caso non ha dubbi."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:53",
+   "end": "01:01",
+   "topic": "Quello che veniva fuori dalle attività tecniche investigative e abbiamo più di una",
+   "vector_description": "veniva fuori attività tecniche investigative abbiamo volta sobbalzi sedia micro Pasquale Linarello Garlasco",
+   "summary": "quello che veniva fuori dalle attività tecniche investigative e abbiamo più di una volta fatto sobbalzi sulla sedia."
+  }
+ ]
+}

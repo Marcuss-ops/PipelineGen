@@ -1,0 +1,155 @@
+{
+ "ok": true,
+ "video_id": "WQg_v_4tzQM",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "provider": "yt-dlp",
+ "text": "Matteo Fabbri, ex consulente di Alberto Stasi, ha parlato per tre ore davanti ai magistrati di Pavia. Sentito come persona informata sui fatti, avrebbe ripercorso tutte le tappe delle indagini del 2007 sull'omicidio di Chiara Poggi. Uno dei passaggi centrali sarebbero le analisi sulla bicicletta di Alberto Stasi. Il 19 settembre 2007 i RIS rilevarono la presenza di DNA di Chiara sui pedali di quella bici, 2,78 nanogrammi. Secondo l'accusa, la traccia lasciata dall'assassino in fuga. Un elemento che fece subito scattare il fermo di Stasi. Eppure il 20 e anche il 26 settembre l'allora capitano dei RIS, Antonio Marino, che si occupava delle analisi come consulente della Procura, avrebbe ripetuto diverse volte gli esami ottenendo un risultato completamente diverso. Negativa la ricerca del DNA di Chiara, negativa la presenza di sangue umano. Ma quel dato non venne mai comunicato alla difesa di Stasi e ai magistrati. Elementi emersi oggi con la nuova inchiesta della Procura di Pavia che punta a ricostruire tutta la catena di possibili errori e omissioni.",
+ "cues": [
+  {
+   "start_ms": 3180,
+   "end_ms": 5129,
+   "text": "Matteo Fabbri, ex consulente di Alberto Stasi, ha parlato per tre ore davanti ai"
+  },
+  {
+   "start_ms": 5139,
+   "end_ms": 7169,
+   "text": "magistrati di Pavia. Sentito come"
+  },
+  {
+   "start_ms": 7179,
+   "end_ms": 8769,
+   "text": "persona informata sui fatti, avrebbe"
+  },
+  {
+   "start_ms": 8779,
+   "end_ms": 10929,
+   "text": "ripercorso tutte le tappe delle indagini"
+  },
+  {
+   "start_ms": 10939,
+   "end_ms": 13889,
+   "text": "del 2007 sull'omicidio di Chiara Poggi."
+  },
+  {
+   "start_ms": 13899,
+   "end_ms": 15929,
+   "text": "Uno dei passaggi centrali sarebbero le"
+  },
+  {
+   "start_ms": 15939,
+   "end_ms": 17889,
+   "text": "analisi sulla bicicletta di Alberto"
+  },
+  {
+   "start_ms": 17899,
+   "end_ms": 20930,
+   "text": "Stasi. Il 19 settembre 2007 i RIS"
+  },
+  {
+   "start_ms": 20940,
+   "end_ms": 23090,
+   "text": "rilevarono la presenza di DNA di Chiara"
+  },
+  {
+   "start_ms": 23100,
+   "end_ms": 26049,
+   "text": "sui pedali di quella bici, 2,78"
+  },
+  {
+   "start_ms": 26059,
+   "end_ms": 28330,
+   "text": "nanogrammi. Secondo l'accusa, la traccia"
+  },
+  {
+   "start_ms": 28340,
+   "end_ms": 30330,
+   "text": "lasciata dall'assassino in fuga. Un"
+  },
+  {
+   "start_ms": 30340,
+   "end_ms": 32408,
+   "text": "elemento che fece subito scattare il"
+  },
+  {
+   "start_ms": 32418,
+   "end_ms": 35170,
+   "text": "fermo di Stasi. Eppure il 20 e anche il"
+  },
+  {
+   "start_ms": 35180,
+   "end_ms": 37969,
+   "text": "26 settembre l'allora capitano dei RIS,"
+  },
+  {
+   "start_ms": 37979,
+   "end_ms": 39570,
+   "text": "Antonio Marino, che si occupava delle"
+  },
+  {
+   "start_ms": 39580,
+   "end_ms": 41969,
+   "text": "analisi come consulente della Procura,"
+  },
+  {
+   "start_ms": 41979,
+   "end_ms": 44249,
+   "text": "avrebbe ripetuto diverse volte gli esami"
+  },
+  {
+   "start_ms": 44259,
+   "end_ms": 46289,
+   "text": "ottenendo un risultato completamente"
+  },
+  {
+   "start_ms": 46299,
+   "end_ms": 48929,
+   "text": "diverso. Negativa la ricerca del DNA di"
+  },
+  {
+   "start_ms": 48939,
+   "end_ms": 51129,
+   "text": "Chiara, negativa la presenza di sangue"
+  },
+  {
+   "start_ms": 51139,
+   "end_ms": 53370,
+   "text": "umano. Ma quel dato non venne mai"
+  },
+  {
+   "start_ms": 53380,
+   "end_ms": 55370,
+   "text": "comunicato alla difesa di Stasi e ai"
+  },
+  {
+   "start_ms": 55380,
+   "end_ms": 57809,
+   "text": "magistrati. Elementi emersi oggi con la"
+  },
+  {
+   "start_ms": 57819,
+   "end_ms": 59730,
+   "text": "nuova inchiesta della Procura di Pavia"
+  },
+  {
+   "start_ms": 59740,
+   "end_ms": 61769,
+   "text": "che punta a ricostruire tutta la catena"
+  },
+  {
+   "start_ms": 61779,
+   "end_ms": 65580,
+   "text": "di possibili errori e omissioni."
+  }
+ ],
+ "cue_count": 27,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1,
+ "translated": false
+}

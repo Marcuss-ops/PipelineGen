@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=rqBvN605vGU",
+ "title": "Garlasco, parla l'avvocato di Sempio - Ore 14 del 18/12/2025",
+ "channel": "Rai",
+ "subject": "Avvocato Sempio",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:22",
+   "topic": "Capiremo innanzitutto se verrà acquisita agli atti la relazione della nostra consulente",
+   "vector_description": "meglio giornata capiremo innanzitutto verrà acquisita agli atti relazione nostra consulente redatta Avvocato Sempio Angela Taccia Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Capiremo innanzitutto se verrà acquisita agli atti la relazione della nostra consulente redatta appunto col dottor Palmigiani. Direi che a questo punto più indagini si fanno e meglio è. Quindi abbiamo hanno alzato il polverone e direi che è meglio non tralasciare nulla. Ci mancherebbe altro, anzi meglio. meglio. Oggi è una giornata decisiva Andrea come sta…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:23",
+   "end": "00:46",
+   "topic": "Giornata questi momenti?",
+   "vector_description": "giornata questi momenti sempre vissuto fino adesso fiducioso tranquillo aspetterà sentire ovviamente Avvocato Sempio Angela Taccia Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "giornata questi momenti? Come ha sempre vissuto fino adesso fiducioso, tranquillo e poi aspetterà di sentire noi ovviamente. Allora questa Angela taccia, andiamo in diretta da Arianna Giunti con poco distante al tribunale di Pavia all'esterno di questo bar dove in"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:48",
+   "end": "01:10",
+   "topic": "Stasi e i suoi legali",
+   "vector_description": "sempio andrea suoi legali invece stasi degli avvocati possiamo dire arianna similo Avvocato Sempio Angela Taccia Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Stasi e i suoi legali. Di Andrea Sempio, degli avvocati di Sempio cosa possiamo dire invece Arianna? Similo Andrea Sempio invece non era presente mentre erano presenti i suoi legali Angela Taccia e Liborio Cataliotti. Sappiamo che oggi la difesa di Andrea Sempio è passata al contrattacco, ha presentato delle"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:10",
+   "end": "01:33",
+   "topic": "Relazioni, una relazione sul DNA che contrasterebbe e contesterebbe quella del perito",
+   "vector_description": "altra relazione relazioni contrasterebbe contesterebbe quella perito albani contestato metodo utilizzato raggiungere Avvocato Sempio Angela Taccia Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "relazioni, una relazione sul DNA che contrasterebbe e contesterebbe quella del perito Albani e contestato anche il metodo utilizzato per raggiungere i risultati poi depositati in perizia. Inoltre è stata depositata un'altra un'altra un'altra relazione che riguarda invece gli oggetti che sarebbero stati toccati da Andrea Sempio all'interno"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:15",
+   "topic": "Capiremo innanzitutto se verrà acquisita agli atti la relazione della nostra consulente",
+   "vector_description": "capiremo innanzitutto verrà acquisita agli atti relazione nostra consulente redatta appunto dottor hook Angela Taccia Garlasco",
+   "summary": "Capiremo innanzitutto se verrà acquisita agli atti la relazione della nostra consulente redatta appunto col dottor Palmigiani."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:10",
+   "end": "01:18",
+   "topic": "Relazioni, una relazione sul DNA che contrasterebbe e contesterebbe quella del perito",
+   "vector_description": "relazioni relazione contrasterebbe contesterebbe quella perito albani contestato metodo utilizzato raggiungere risultati micro Angela Taccia Garlasco",
+   "summary": "relazioni, una relazione sul DNA che contrasterebbe e contesterebbe quella del perito Albani e contestato anche il metodo utilizzato per raggiungere i risultati poi depositati in perizia."
+  }
+ ]
+}

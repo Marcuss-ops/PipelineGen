@@ -1,0 +1,175 @@
+{
+ "ok": true,
+ "video_id": "lU7ixPfVoAw",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "provider": "yt-dlp",
+ "text": "Arri. Il genetista forense Francesco De Stefano, indagato a Milano, firmò la perizia del 2014 sul DNA trovato sulle unghie di Chiara Poggi. De Stefano scrisse che non si poteva escludere che quel DNA appartenesse ad Alberto Stasi. Era stato nominato dal tribunale milanese nell'appello bis che portò alla condanna del fidanzato di Chiara a 16 anni. Un anno fa, dopo l'incidente probatorio della nuova inchiesta sul delitto di Garlasco e la perizia della consulente del tribunale Denise Albani, i difensori di Alberto Stasi hanno presentato un esposto su quella consulenza del 2014. Secondo la genetista Albani, i fatti dal DNA sulle unghie di Chiara, misto, parziale e non consolidato, è possibile escludere Alberto Stasi. Il DNA sarebbe invece riconducibile alla linea paterna di Andrea Sempio. Il sospetto dei PM è che il perito De Stefano potesse giungere a queste conclusioni già nel 2014. È indagato per falso in perizia. Oggi, invece, in procura a Pavia verrà sentito l'ex comandante dei RIS Luciano Garofano, dopo la notizia della sua iscrizione nel registro degli indagati per false informazioni al PM. Era stato proprio lui a chiedere di parlare con i magistrati.",
+ "cues": [
+  {
+   "start_ms": 2980,
+   "end_ms": 4850,
+   "text": "Arri. Il genetista forense Francesco De Stefano, indagato a Milano, firmò la"
+  },
+  {
+   "start_ms": 4860,
+   "end_ms": 7649,
+   "text": "perizia del 2014 sul DNA trovato sulle"
+  },
+  {
+   "start_ms": 7659,
+   "end_ms": 9849,
+   "text": "unghie di Chiara Poggi. De Stefano"
+  },
+  {
+   "start_ms": 9859,
+   "end_ms": 11889,
+   "text": "scrisse che non si poteva escludere che"
+  },
+  {
+   "start_ms": 11899,
+   "end_ms": 14590,
+   "text": "quel DNA appartenesse ad Alberto Stasi."
+  },
+  {
+   "start_ms": 14600,
+   "end_ms": 16289,
+   "text": "Era stato nominato dal tribunale"
+  },
+  {
+   "start_ms": 16299,
+   "end_ms": 18289,
+   "text": "milanese nell'appello bis che portò alla"
+  },
+  {
+   "start_ms": 18299,
+   "end_ms": 20250,
+   "text": "condanna del fidanzato di Chiara a 16"
+  },
+  {
+   "start_ms": 20260,
+   "end_ms": 22289,
+   "text": "anni. Un anno fa, dopo l'incidente"
+  },
+  {
+   "start_ms": 22299,
+   "end_ms": 24090,
+   "text": "probatorio della nuova inchiesta sul"
+  },
+  {
+   "start_ms": 24100,
+   "end_ms": 26209,
+   "text": "delitto di Garlasco e la perizia della"
+  },
+  {
+   "start_ms": 26219,
+   "end_ms": 28289,
+   "text": "consulente del tribunale Denise Albani,"
+  },
+  {
+   "start_ms": 28299,
+   "end_ms": 30129,
+   "text": "i difensori di Alberto Stasi hanno"
+  },
+  {
+   "start_ms": 30139,
+   "end_ms": 31729,
+   "text": "presentato un esposto su quella"
+  },
+  {
+   "start_ms": 31739,
+   "end_ms": 33929,
+   "text": "consulenza del 2014."
+  },
+  {
+   "start_ms": 33939,
+   "end_ms": 36010,
+   "text": "Secondo la genetista Albani, i fatti dal"
+  },
+  {
+   "start_ms": 36020,
+   "end_ms": 37890,
+   "text": "DNA sulle unghie di Chiara, misto,"
+  },
+  {
+   "start_ms": 37900,
+   "end_ms": 40370,
+   "text": "parziale e non consolidato, è possibile"
+  },
+  {
+   "start_ms": 40380,
+   "end_ms": 42969,
+   "text": "escludere Alberto Stasi. Il DNA sarebbe"
+  },
+  {
+   "start_ms": 42979,
+   "end_ms": 45129,
+   "text": "invece riconducibile alla linea paterna"
+  },
+  {
+   "start_ms": 45139,
+   "end_ms": 47629,
+   "text": "di Andrea Sempio. Il sospetto dei PM è"
+  },
+  {
+   "start_ms": 47639,
+   "end_ms": 49149,
+   "text": "che il perito De Stefano potesse"
+  },
+  {
+   "start_ms": 49159,
+   "end_ms": 50949,
+   "text": "giungere a queste conclusioni già nel"
+  },
+  {
+   "start_ms": 50959,
+   "end_ms": 54109,
+   "text": "2014. È indagato per falso in perizia."
+  },
+  {
+   "start_ms": 54119,
+   "end_ms": 56109,
+   "text": "Oggi, invece, in procura a Pavia verrà"
+  },
+  {
+   "start_ms": 56119,
+   "end_ms": 58390,
+   "text": "sentito l'ex comandante dei RIS Luciano"
+  },
+  {
+   "start_ms": 58400,
+   "end_ms": 60149,
+   "text": "Garofano, dopo la notizia della sua"
+  },
+  {
+   "start_ms": 60159,
+   "end_ms": 62109,
+   "text": "iscrizione nel registro degli indagati"
+  },
+  {
+   "start_ms": 62119,
+   "end_ms": 64629,
+   "text": "per false informazioni al PM. Era stato"
+  },
+  {
+   "start_ms": 64638,
+   "end_ms": 66390,
+   "text": "proprio lui a chiedere di parlare con i"
+  },
+  {
+   "start_ms": 66400,
+   "end_ms": 68959,
+   "text": "magistrati."
+  }
+ ],
+ "cue_count": 31,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1,
+ "translated": false
+}

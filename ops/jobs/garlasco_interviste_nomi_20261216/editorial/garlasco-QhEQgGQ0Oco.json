@@ -1,0 +1,73 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=QhEQgGQ0Oco",
+ "title": "Garlasco, Antonio De Rensis: \"Io, indagato per diffamazione\" - Ore 14 Sera 05/06/2026",
+ "channel": "Rai",
+ "celebrity": "Antonio De Rensis",
+ "speakers": [
+  "Antonio De Rensis",
+  "Antonio De Rensis"
+ ],
+ "mentioned_people": [
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "Rai",
+  "Chiara Poggi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-QhEQgGQ0Oco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:01",
+   "end": "00:33",
+   "topic": "Mi dice una cosa, lei L'indagine non è finita",
+   "vector_description": "diffamazione appartenga mollo giocare indagine finita bene indagato diciamo ipotesi semplice iniziata Avv. Antonio De Rensis Antonio De Rensis Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "a giocare. Mi dice una cosa, lei L'indagine non è finita. Va bene. Lei è stato Lei ha indagato per diffamazione diciamo l'ipotesi Diffamazione semplice iniziata era diversa all'inizio, prevedeva dei reati molto diversi apocalittica. Mi dice una cosa con si con la sincerità che penso che le appartenga. appartenga. C'è stato un momento in cui lei ha pensato…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:16",
+   "end": "01:49",
+   "topic": "Che svelavano oscure regie macchinazioni e tutto",
+   "vector_description": "adesso svelavano oscure regie macchinazioni tutto realtà però veda avvocati aquili rossi Avv. Antonio De Rensis Antonio De Rensis Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "che svelavano oscure regie macchinazioni e tutto. Ecco, ora c'è questa realtà, però veda ci sono gli avvocati Aquili, Rossi e il professor Berti a Bologna che adesso iniziano a chiamare in tribunale civile le persone. Poi c'è ne sono altri a Milano pronti, qualora ve ne fosse bisogno. Sì, adesso io vado fino in fondo. Sono stato buono, sono stato paziente,…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:31",
+   "end": "03:04",
+   "topic": "Seguito quando faccio cose interessanti perché ogni tanto le faccio",
+   "vector_description": "faccio quel pronto niente seguito cose interessanti perché tanto vogliamo però leggo Avv. Antonio De Rensis Antonio De Rensis Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "seguito quando faccio cose interessanti perché ogni tanto le faccio. Allora, ehm vogliamo io però non leggo quel cartello, è completamente al buio quindi dovete darmi un po' di un po' di luce. C'è un'intercettazione che riguarda Daniela Ferrari e Andrea Sempio, sono delle parole molto forti nei suoi confronti. Sentiamo. Pronto. Pronto, dimmi, cosa c'è? Ma…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:47",
+   "end": "04:21",
+   "topic": "Fare una roba del genere",
+   "vector_description": "stai tranquilla tutto posto bene tutte cazzate roba genere schiarire voce tranquillo Avv. Antonio De Rensis Antonio De Rensis Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "fare una roba del genere. Stai tranquilla, stai [schiarire la voce] tranquilla. No, stai tranquillo te. Io son io son tran Guarda, io son tranquillissimo, io non ho problemi cioè, son venuti alcuni clienti a salutarmi, basta. Tutto lì, non c'è qua non c'è nessun problema, tutto a posto. Va bene, Giuseppe, ti chiamo dopo, ciao. Tutto a posto. Stai…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:01",
+   "end": "00:13",
+   "topic": "A giocare",
+   "vector_description": "giocare hook Antonio De Rensis Garlasco",
+   "summary": "a giocare."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "03:47",
+   "end": "03:55",
+   "topic": "Fare una roba del genere",
+   "vector_description": "roba genere micro Antonio De Rensis Garlasco",
+   "summary": "fare una roba del genere."
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=iVc4srNfwFk",
+ "title": "Garlasco, incidente probatorio: parla l'avvocato di Stasi - Ore 14 del 18/12/2025",
+ "channel": "Rai",
+ "celebrity": "Avvocato Stasi",
+ "speakers": [
+  "Avvocato Stasi",
+  "Giada Bocellari"
+ ],
+ "mentioned_people": [
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "Chiara Poggi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-iVc4srNfwFk",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:34",
+   "topic": "Importante, poi lo vedremo anche all'uscita",
+   "vector_description": "boccellari diretta avvocato possono artefatti importante vedremo uscita andiamo subito nostra inviata Avvocato Stasi Giada Bocellari Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "importante, poi lo vedremo anche all'uscita. Ma andiamo subito in diretta con la nostra inviata. Siamo con Arianna Giunti e Antonio Mariani dal Tribunale di Pavia. Sta parlando l'avvocato Boccellari. Boccellari. Anche tutte le argomentazioni teoriche del mondo che vogliamo dire, no? Avvocato Boccellari, buongiorno, siamo in diretta su Reattolice. Com'è…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:38",
+   "end": "02:09",
+   "topic": "Rilevanza ha questo dato, se è un DNA da background, come è stato sostenuto diciamo",
+   "vector_description": "dato biostatistica rilevanza background sostenuto diciamo altro media difesa sempio attendibile però Avvocato Stasi Giada Bocellari Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "rilevanza ha questo dato, se è un DNA da background, come è stato sostenuto diciamo, più che altro sui media dalla difesa di Sempio, se la biostatistica non è attendibile. Però il dato di fatto è che la dottoressa Albani ci ha detto che questi tre margini ungueali, le analisi da 5 microlitri, così lo ripeto per chi non l'ha sentito prima, sono profili utili…"
+  },
+  {
+   "clip_id": 3,
+   "start": "03:18",
+   "end": "03:50",
+   "topic": "Uguali, erano due analisi diverse",
+   "vector_description": "comparare risotto zafferano diciamo dato criticità uguali analisi diverse mele pere puoi Avvocato Stasi Giada Bocellari Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "uguali, erano due analisi diverse. Quindi come fai a comparare le mele con le pere? Come fai a comparare un risotto fatto con 10 g di zafferano con un risotto fatto con 2 g di zafferano? Non lo puoi fare. Ok? E quindi e la dottoressa Albani seguendo questo diciamo, ragionamento è arrivata a questa conclusione. Dopodiché, ripeto lo ribadisco, è un dato che…"
+  },
+  {
+   "clip_id": 4,
+   "start": "04:55",
+   "end": "05:29",
+   "topic": "Famiglia sono pronto a trovare il fatto che ha presente cannucce quella cannuccia è",
+   "vector_description": "contenti favore famiglia pronto trovare presente cannucce quella cannuccia consumata colazione molto Avvocato Stasi Giada Bocellari Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "famiglia sono pronto a trovare il fatto che ha presente cannucce quella cannuccia è stata consumata a colazione. Lui è stato molto netto. Bene, siamo contenti, siamo contenti che riuscirà a dimostrare l'indimostrabile. Eh, cosa le devo dire? È chiaro che loro hanno evidentemente interesse a ricondurre eh l'unico dato a loro favore eh che poi a loro favore,…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:14",
+   "topic": "Importante, poi lo vedremo anche all'uscita",
+   "vector_description": "importante vedremo uscita hook Giada Bocellari Garlasco",
+   "summary": "importante, poi lo vedremo anche all'uscita."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "04:55",
+   "end": "05:03",
+   "topic": "Famiglia sono pronto a trovare il fatto che ha presente cannucce quella cannuccia è",
+   "vector_description": "famiglia pronto trovare presente cannucce quella cannuccia consumata colazione micro Giada Bocellari Garlasco",
+   "summary": "famiglia sono pronto a trovare il fatto che ha presente cannucce quella cannuccia è stata consumata a colazione."
+  }
+ ]
+}

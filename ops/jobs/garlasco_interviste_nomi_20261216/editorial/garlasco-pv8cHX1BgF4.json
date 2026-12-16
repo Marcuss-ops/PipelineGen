@@ -1,0 +1,74 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=pv8cHX1BgF4",
+ "title": "Garlasco, parla il magistrato che assolse Alberto Stasi in primo grado - Storie italiane 03/02/2026",
+ "channel": "Rai",
+ "celebrity": "Giudice Stefano Vitelli",
+ "speakers": [
+  "Giudice Stefano Vitelli",
+  "Stefano Vitelli"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Stefano Vitelli",
+  "Rai",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-pv8cHX1BgF4",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:35",
+   "topic": "Chi è Stefano Vitelli?",
+   "vector_description": "stefano vitelli giudice assolto alberto stasi primo grado grazie finalmente incontro persona Giudice 2 - magistrato primo grado Stefano Vitelli Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Stefano Vitelli. Chi è Stefano Vitelli? è il giudice che ha assolto Alberto Stasi in primo grado. Grazie di essere qua. Finalmente la incontro di persona perché ci siamo, diciamo incrociati virtualmente ma non personalmente. Dunque le dico una cosa subito prima di mandare i filmati, le interviste. Io ho visto nel suo libro, lei parla di filosofia, fa alcune…"
+  },
+  {
+   "clip_id": 2,
+   "start": "02:43",
+   "end": "03:16",
+   "topic": "Una sacca, fra le altre in cui si insinua il ragionevole dubbio",
+   "vector_description": "litigato sera prima quanto sacca altre insinua ragionevole dubbio peraltro minuti abbiamo Giudice 2 - magistrato primo grado Stefano Vitelli Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "una sacca, fra le altre in cui si insinua il ragionevole dubbio. Peraltro 23 minuti, ma quando hanno litigato? Hanno litigato la sera prima e ma non abbiamo evidenze sul litigio della sera prima. Adesso di questo ne parleremo perché, insomma, è un punto che lei tratta con un grande approfondimento nel libro con date, orari, eccetera. Ehm, le volevo un'altra…"
+  },
+  {
+   "clip_id": 3,
+   "start": "05:26",
+   "end": "05:58",
+   "topic": "Non sono sicuro, forse è viva",
+   "vector_description": "casa adesso successo sicuro forse viva cioè vede andato carabinieri sangue dappertutto Giudice 2 - magistrato primo grado Stefano Vitelli Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "non sono sicuro, forse è viva. Ma in che, cioè, cosa è successo? Lei cosa vede? E adesso sono andato dai carabinieri. C'è c'è sangue dappertutto. Lei è sdraiata per terra. In strada o in casa? No, in casa. Sì. Ma è una sua parente? No, è la mia fidanzata. M Quanti anni ha questa persona? 26. Ma lei è in casa adesso? No, sono in caserma, sono appena…"
+  },
+  {
+   "clip_id": 4,
+   "start": "08:11",
+   "end": "08:44",
+   "topic": "Persona, cioè dire hanno ucciso una persona, anche quello è sembrato un po' anomalo",
+   "vector_description": "cioè anomalo persona sembrato uccidere andare caserma dire ucciso vero dicevo dell Giudice 2 - magistrato primo grado Stefano Vitelli Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "persona, cioè dire hanno ucciso una persona, anche quello è sembrato un po' anomalo. anomalo. È sembrato un po' un po' anomalo. È vero. Ma io le dicevo dell'uccidere cioè lui ha immaginato un omicidio come di fatto è, quindi può essere coerente da un punto di vista emozionale, la paura di andarsene, di andare in caserma e lì sentirsi al sicuro lì vicino e…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:15",
+   "topic": "Stefano Vitelli",
+   "vector_description": "stefano vitelli hook Stefano Vitelli Garlasco",
+   "summary": "Stefano Vitelli."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "08:11",
+   "end": "08:19",
+   "topic": "Persona, cioè dire hanno ucciso una persona, anche quello è sembrato un po' anomalo",
+   "vector_description": "persona cioè dire ucciso sembrato anomalo micro Stefano Vitelli Garlasco",
+   "summary": "persona, cioè dire hanno ucciso una persona, anche quello è sembrato un po' anomalo."
+  }
+ ]
+}
