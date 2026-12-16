@@ -185,11 +185,19 @@ func wireScriptGenerationMediaPreflight(runner *scriptgen.Runner, cfg *config.Co
 	if root.Repos != nil && root.Repos.TextTrackRepo != nil {
 		subtitleTracks = root.Repos.TextTrackRepo
 	}
+	var audioDurationProber scriptgen.AudioDurationProber
+	if cfg != nil && root != nil {
+		audioDurationProber = mediasub.NewAudioDurationProber(rustexec.NewConfiguredVideoProcessor(
+			cfg.External.RustMusclesPath, cfg.External.FfmpegPath,
+			root.MediaExec.Policy, root.MediaExec.Profile, log,
+		))
+	}
 	runner.SetMediaPreflight(mediasub.NewPreflight(mediasub.PreflightDeps{
 		Assets:               assetLookup,
 		SubtitleTracks:       subtitleTracks,
 		ImageProviderHealth:  imageProviderHealth,
 		ProviderAvailability: providerAvailability,
+		AudioDurationProber:  audioDurationProber,
 	}))
 	if assetLookup != nil {
 		var driveReader drive.Reader
@@ -245,6 +253,7 @@ func wireScriptGenerationMediaPreflight(runner *scriptgen.Runner, cfg *config.Co
 			ClipAudioAssetSource: audioAdapter,
 			ImageProviderHealth:  imageProviderHealth,
 			ProviderAvailability: providerAvailability,
+			AudioDurationProber:  audioDurationProber,
 		}))
 		log.Info("audio asset resolver wired (BGM/SFX asset_id → local path) including P0.5 media preflight adapter")
 	} else {

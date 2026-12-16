@@ -26,6 +26,7 @@ type PreflightDeps struct {
 	ClipAudioAssetSource scriptgen.ClipAudioAssetSource
 	ImageProviderHealth  scriptgen.ImageProviderHealthProbe
 	ProviderAvailability scriptgen.VidRushProviderAvailabilityProbe
+	AudioDurationProber  scriptgen.AudioDurationProber
 }
 
 // EditorialAssetsDeps is the input contract of EnsureEditorialAssets. Bytes is

@@ -22,8 +22,6 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"os/exec"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -94,6 +92,14 @@ type VidRushProviderAvailabilityProbe interface {
 	ProbeVidRushProvider(ctx context.Context, provider string) error
 }
 
+// AudioDurationProber measures a local audio file's duration through the
+// canonical media-probe port (rustexec.VideoProcessor.Probe). The preflight
+// must never spawn ffprobe/ffmpeg directly: percheck_duration_probe_ssot
+// forbids raw subprocesses outside internal/platform/media.
+type AudioDurationProber interface {
+	ProbeAudioDurationUS(ctx context.Context, path string) (int64, error)
+}
+
 // MediaPreflightInput carries everything needed to verify media
 // requirements for one run.
 type FixedClipPreflight struct {
@@ -127,9 +133,13 @@ type MediaPreflightInput struct {
 	BGMIDs             []string
 	SFXIDs             []string
 	AudioAssetSource   contract.AudioAssetSource
-	RenderEnabled      bool
-	WatermarkAssetID   string
-	WatermarkResolver  ClipPreflighter
+	// AudioDurationProber certifies the local duration of an original audio
+	// file when the resolver returned DurationUS=0. nil fails closed for that
+	// window check.
+	AudioDurationProber AudioDurationProber
+	RenderEnabled       bool
+	WatermarkAssetID    string
+	WatermarkResolver   ClipPreflighter
 	// BackgroundAssetID is probed only when background.mode=asset — the
 	// materialized background layer is a render requirement like the
 	// watermark, so a missing asset fails the run before any LLM/TTS work.
@@ -407,7 +417,7 @@ func probeOriginalAudio(ctx context.Context, in MediaPreflightInput, collector *
 				collector.fail(PreflightFailure{Category: "fixed_clip_audio", AssetID: fixed.ClipID, Detail: fmt.Sprintf("authoritative original audio unavailable: %v", err)})
 				return
 			}
-			if err := validateFixedClipAudio(ctx, resolved, fixed); err != nil {
+			if err := validateFixedClipAudio(ctx, resolved, fixed, in.AudioDurationProber); err != nil {
 				collector.fail(PreflightFailure{Category: "fixed_clip_audio", AssetID: fixed.ClipID, Detail: err.Error()})
 			}
 		})
@@ -562,36 +572,32 @@ type audioProbeCacheEntry struct {
 
 var audioProbeCache sync.Map
 
-// probeAudioDurationUS measures a local audio file's duration with ffprobe and
-// caches it by (path, size, mtime). It returns 0 when the probe cannot
-// certify the duration; callers fail closed on 0.
-func probeAudioDurationUS(ctx context.Context, path string, info os.FileInfo) int64 {
+// probeAudioDurationUS measures a local audio file's duration through the
+// canonical probe port and caches it by (path, size, mtime). It returns 0
+// when the probe cannot certify the duration; callers fail closed on 0.
+func probeAudioDurationUS(ctx context.Context, prober AudioDurationProber, path string, info os.FileInfo) int64 {
 	if cached, ok := audioProbeCache.Load(path); ok {
 		if entry, ok := cached.(audioProbeCacheEntry); ok && info != nil &&
 			entry.size == info.Size() && entry.mtimeNS == info.ModTime().UnixNano() {
 			return entry.durationUS
 		}
 	}
+	if prober == nil {
+		return 0
+	}
 	probeCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	out, err := exec.CommandContext(probeCtx, "ffprobe",
-		"-v", "error", "-show_entries", "format=duration",
-		"-of", "default=noprint_wrappers=1:nokey=1", path).Output()
-	if err != nil {
+	durationUS, err := prober.ProbeAudioDurationUS(probeCtx, path)
+	if err != nil || durationUS <= 0 {
 		return 0
 	}
-	seconds, err := strconv.ParseFloat(strings.TrimSpace(string(out)), 64)
-	if err != nil || seconds <= 0 {
-		return 0
-	}
-	durationUS := int64(seconds * 1e6)
 	if info != nil {
 		audioProbeCache.Store(path, audioProbeCacheEntry{size: info.Size(), mtimeNS: info.ModTime().UnixNano(), durationUS: durationUS})
 	}
 	return durationUS
 }
 
-func validateFixedClipAudio(ctx context.Context, resolved capabilityaudio.ResolvedAudioAsset, fixed FixedClipPreflight) error {
+func validateFixedClipAudio(ctx context.Context, resolved capabilityaudio.ResolvedAudioAsset, fixed FixedClipPreflight, prober AudioDurationProber) error {
 	if strings.TrimSpace(resolved.Path) == "" {
 		return fmt.Errorf("authoritative original audio resolved to an empty path")
 	}
@@ -609,7 +615,7 @@ func validateFixedClipAudio(ctx context.Context, resolved capabilityaudio.Resolv
 		// impossible window reach COMPILING_AUDIO minutes later
 		// (job_..._230abec9: [0,15000]ms on a 1633ms audio). Probe the file once
 		// (cached) and FAIL CLOSED if still unknown.
-		durationUS = probeAudioDurationUS(ctx, resolved.Path, info)
+		durationUS = probeAudioDurationUS(ctx, prober, resolved.Path, info)
 	}
 	if durationUS <= 0 {
 		return fmt.Errorf("source window [%d,%d]ms requires a certified original audio duration (resolver returned 0 and the local probe could not certify %s)", fixed.SourceInMS, fixed.SourceOutMS, resolved.Path)

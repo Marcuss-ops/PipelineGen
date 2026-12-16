@@ -11,6 +11,7 @@ import (
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	asset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -32,6 +33,7 @@ func NewPreflight(deps PreflightDeps) scriptgen.MediaPreflight {
 		audioAssetSource:     deps.AudioAssetSource,
 		clipAudioAssetSource: deps.ClipAudioAssetSource,
 		imageProviderHealth:  deps.ImageProviderHealth,
+		audioDurationProber:  deps.AudioDurationProber,
 	}
 }
 
@@ -42,6 +44,41 @@ type preflightAdapter struct {
 	clipAudioAssetSource scriptgen.ClipAudioAssetSource
 	imageProviderHealth  scriptgen.ImageProviderHealthProbe
 	providerAvailability scriptgen.VidRushProviderAvailabilityProbe
+	audioDurationProber  scriptgen.AudioDurationProber
+}
+
+// VideoProber is the canonical media-probe surface (rustexec.VideoProcessor).
+type VideoProber interface {
+	Probe(ctx context.Context, path string) (*mediadomain.MediaInfo, error)
+}
+
+// NewAudioDurationProber adapts the canonical Rust media probe to the
+// media-preflight duration port. raw ffprobe/ffmpeg spawns are forbidden
+// outside internal/platform/media (percheck_duration_probe_ssot).
+func NewAudioDurationProber(proc VideoProber) scriptgen.AudioDurationProber {
+	if proc == nil {
+		return nil
+	}
+	return audioDurationProber{proc: proc}
+}
+
+type audioDurationProber struct {
+	proc VideoProber
+}
+
+func (p audioDurationProber) ProbeAudioDurationUS(ctx context.Context, path string) (int64, error) {
+	info, err := p.proc.Probe(ctx, path)
+	if err != nil {
+		return 0, err
+	}
+	if info == nil {
+		return 0, fmt.Errorf("media probe returned no info for %s", path)
+	}
+	durationUS := info.Duration.Microseconds()
+	if durationUS <= 0 {
+		return 0, fmt.Errorf("media probe returned non-positive duration for %s", path)
+	}
+	return durationUS, nil
 }
 
 // ImageProviderHealthSurface is the narrow image-capability surface the
@@ -209,6 +246,8 @@ func (a *preflightAdapter) Run(ctx context.Context, req scriptgen.GenerateReques
 		WatermarkResolver:  a.clipProber,
 		BackgroundAssetID:  backgroundID,
 		BackgroundResolver: a.clipProber,
+
+		AudioDurationProber: a.audioDurationProber,
 	}
 	in.MediaPlan = req.MediaPlan
 	in.VidRushProviderAvailability = a.providerAvailability

@@ -28,6 +28,7 @@ type (
 	FixedClipPreflight                   = mediapreflight.FixedClipPreflight
 	FixedSectionPreflight                = mediapreflight.FixedSectionPreflight
 	MediaPreflightInput                  = mediapreflight.MediaPreflightInput
+	AudioDurationProber                  = mediapreflight.AudioDurationProber
 )
 
 var ErrMediaPreflight = mediapreflight.ErrMediaPreflight
