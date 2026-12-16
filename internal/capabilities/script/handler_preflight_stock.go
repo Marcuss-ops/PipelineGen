@@ -9,10 +9,10 @@ import (
 	"fmt"
 	"sort"
 	"strings"
-	"sync"
 
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 )
 
 // collectPreflightStock fills the per-source section. A stock source the Master
@@ -266,35 +266,24 @@ func collectStockSubtitleWarnings(env *scriptpkg.GenerationEnvelopeV2, report *p
 	}
 }
 
-// checkPreflightAssets resolves every requirement sequentially. The
-// architecture gate forbids raw goroutines in the transport layer
-// (TestStaticGate_NoConcreteInfrastructureInTransport), and a catalog read per
-// clip is a single indexed lookup: a 22-clip payload is one short request, not
-// a fan-out that would need bounding. Parallelism, when it is needed, belongs
-// behind the port (a read model that batches), not in the handler.
 // checkPreflightAssets probes every bound clip's catalog fact. Ticket 05
 // (2026-12-16): the probes are independent and each is a DB round-trip, so a
 // Malanga payload with 84 segments ran them all in series. They now run with
-// a bounded worker pool while preserving the declared requirement order.
+// a bounded worker pool while preserving the declared requirement order. The
+// architecture gate forbids raw goroutines in the transport package
+// (TestStaticGate_NoConcreteInfrastructureInTransport), so the pool comes from
+// pkg/concurrent instead of a local goroutine loop.
 func (h *HandlerGenerate) checkPreflightAssets(ctx context.Context, reqs []scriptpkg.ClipRequirement) []assetPreflightCheck {
-	out := make([]assetPreflightCheck, len(reqs))
 	if len(reqs) == 0 {
-		return out
+		return []assetPreflightCheck{}
 	}
 	const maxParallel = 8
-	sem := make(chan struct{}, maxParallel)
-	var wg sync.WaitGroup
-	for i := range reqs {
-		wg.Add(1)
-		go func(i int) {
-			defer wg.Done()
-			sem <- struct{}{}
-			defer func() { <-sem }()
-			out[i] = preflightAssetCheck(ctx, h.preflightAssets, reqs[i])
-		}(i)
-	}
-	wg.Wait()
-	return out
+	// Bounded worker pool from pkg/concurrent: the transport package must not
+	// spawn raw goroutines (TestStaticGate_NoConcreteInfrastructureInTransport).
+	results, _ := concurrent.Map(ctx, reqs, maxParallel, func(ctx context.Context, _ int, req scriptpkg.ClipRequirement) (assetPreflightCheck, error) {
+		return preflightAssetCheck(ctx, h.preflightAssets, req), nil
+	})
+	return results
 }
 
 // preflightAssetCheck is the pure verdict for one clip, split from the HTTP
