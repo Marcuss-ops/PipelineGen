@@ -81,8 +81,9 @@ jobs:
         if: ${{ !cancelled() }}
         shell: bash
         run: |
+          go build -o "${RUNNER_TEMP}/archcheck-bin" ./cmd/archcheck
           set +e
-          go run ./cmd/archcheck --root=. --policy=architecture/policy.yaml --phase=0 > "${RUNNER_TEMP}/archcheck-report.json" 2> "${RUNNER_TEMP}/archcheck-report.err"
+          "${RUNNER_TEMP}/archcheck-bin" --root=. --policy=architecture/policy.yaml --phase=0 > "${RUNNER_TEMP}/archcheck-report.json" 2> "${RUNNER_TEMP}/archcheck-report.err"
           rc=$?
           set -e
           if [ -s "${RUNNER_TEMP}/archcheck-report.err" ]; then
