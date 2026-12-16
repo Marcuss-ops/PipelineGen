@@ -128,6 +128,14 @@ func (s *Service) runRetention(ctx context.Context, dryRun bool, results map[str
 // Pulled out of RunCleanup to keep that function a phase-by-phase runbook.
 func (s *Service) runDBOptimize(ctx context.Context, i int, repo assets.MaintenanceRepository, results map[string]any) {
 	s.log.Info("Optimizing database", zap.Int("db_index", i))
+	// Ticket 09 (risoluzione-20261216): ApplyRetentionPlan already VACUUMs a
+	// database when it deleted rows. Running a second full VACUUM here doubled
+	// the maintenance window and hit the job context deadline on the three
+	// non-jobs databases. Skip it unless retention left new pages on the freelist.
+	alreadyVacuumed := false
+	if res, ok := results[fmt.Sprintf("retention_db_%d", i)].(*storage.RetentionResult); ok && res != nil && res.Vacuumed {
+		alreadyVacuumed = true
+	}
 
 	// Run logs retention deletion (only succeeds on the DB containing api_requests).
 	rowsAffected, err := repo.DeleteOldAPIRequests(ctx, s.cfg.Jobs.RetentionDays)
@@ -151,6 +159,11 @@ func (s *Service) runDBOptimize(ctx context.Context, i int, repo assets.Maintena
 		s.log.Warn("WAL checkpoint failed", zap.Int("db_index", i), zap.Error(err))
 	} else {
 		s.log.Info("WAL checkpoint completed", zap.Int("db_index", i))
+	}
+
+	if alreadyVacuumed && rowsAffected == 0 {
+		s.log.Info("Skipping second VACUUM: retention plan already vacuumed this database", zap.Int("db_index", i))
+		return
 	}
 
 	// Reclaim unused space (VACUUM)
