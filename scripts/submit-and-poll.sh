@@ -128,7 +128,10 @@ drift_is_documentation_only() {
 # the submitting HEAD must still answer /ready, which means a clean build and a
 # wired final-job handoff. It never replaces the disk or payload gates.
 ready_is_green() {
-  "$CURL_BIN" -fsS --max-time 3 "$BASE_URL/ready" >/dev/null 2>&1
+  # The probe itself can take 3-4 s when the 60 s ready cache is cold (all
+  # ~17 probes run once). A 3 s client timeout failed the revision-drift gate
+  # even when /ready answered 200 right after (ticket 03, 2026-12-16).
+  "$CURL_BIN" -fsS --max-time 20 "$BASE_URL/ready" >/dev/null 2>&1
 }
 
 # Fail before the Master creates an attempt, not after the render. Both checks

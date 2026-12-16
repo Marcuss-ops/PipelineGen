@@ -436,7 +436,14 @@ func (h *HealthHandler) readyResponse(ctx context.Context, fresh bool) systemhea
 
 	h.readyCacheMu.Lock()
 	h.readyCacheResp = resp
-	h.readyCacheAt = time.Now()
+	// Never cache a failed probe: during a maintenance VACUUM /ready can
+	// return 503 for a few seconds, and caching that verdict for 60 s would
+	// keep the service red long after the lock is released.
+	if resp.OK {
+		h.readyCacheAt = time.Now()
+	} else {
+		h.readyCacheAt = time.Time{}
+	}
 	h.readyCacheInflight = nil
 	close(wait)
 	h.readyCacheMu.Unlock()
