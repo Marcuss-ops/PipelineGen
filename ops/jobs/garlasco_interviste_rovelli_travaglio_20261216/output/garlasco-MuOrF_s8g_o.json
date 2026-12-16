@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=MuOrF_s8g_o",
+ "title": "Altre ombre sul caso Garlasco, indagato il perito dell'appello bis",
+ "channel": "RaiNews",
+ "subject": "De Stefano indagato",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "De Stefano scrisse che non si poteva escludere che quel DNA appartenesse ad Alberto",
+   "vector_description": "stefano dna francesco genetista forense indagato milano firmò perizia trovato unghie chiara chiara poggi alberto stasi francesco de stefano De Stefano indagato RaiNews Garlasco",
+   "summary": "Francesco De Stefano, genetista forense indagato a Milano, firmò la perizia del 2014 sul DNA trovato sulle unghie di Chiara Poggi. De Stefano scrisse che non si poteva escludere che quel DNA appartenesse ad Alberto Stasi…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:25",
+   "end": "00:38",
+   "topic": "Garlasco e la perizia della consulente del tribunale Denis Albani, i difensori di",
+   "vector_description": "albani garlasco perizia consulente tribunale denis difensori alberto stasi presentato esposto quella alberto stasi De Stefano indagato RaiNews Chiara Poggi",
+   "summary": "Garlasco e la perizia della consulente del tribunale Denis Albani, i difensori di Alberto Stasi hanno presentato un esposto su quella consulenza del 2014. Secondo la genetista Albani, infatti dal DNA sulle unghie di Chiara, misto parziale e non consolidato, è possibile"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:43",
+   "end": "00:57",
+   "topic": "Escludere Alberto Stasi",
+   "vector_description": "invece escludere alberto stasi dna sarebbe riconducibile linea paterna andrea sempio sospetto alberto stasi andrea sempio De Stefano indagato RaiNews Garlasco Chiara Poggi",
+   "summary": "escludere Alberto Stasi. Il DNA sarebbe invece riconducibile alla linea paterna di Andrea Sempio…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:00",
+   "end": "01:08",
+   "topic": "Dopo la notizia della sua iscrizione nel registro degli indagati per false informazioni",
+   "vector_description": "garofano dopo notizia iscrizione registro degli indagati false informazioni proprio lui chiedere De Stefano indagato RaiNews Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Garofano. Dopo la notizia della sua iscrizione nel registro degli indagati per false informazioni ai PM, era stato proprio lui a chiedere di parlare con i"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:17",
+   "topic": "De Stefano scrisse che non si poteva escludere che quel DNA appartenesse ad Alberto (2)",
+   "vector_description": "stefano dna francesco genetista forense indagato milano firmò perizia trovato unghie chiara chiara poggi alberto stasi francesco de stefano De Stefano indagato RaiNews Garlasco hook",
+   "summary": "Francesco De Stefano, genetista forense indagato a Milano, firmò la perizia del 2014 sul DNA trovato sulle unghie di Chiara Poggi. De Stefano scrisse che non si poteva escludere che quel DNA appartenesse ad Alberto Stasi…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:15",
+   "topic": "De Stefano scrisse che non si poteva escludere che quel DNA appartenesse ad Alberto (3)",
+   "vector_description": "stefano dna francesco genetista forense indagato milano firmò perizia trovato unghie chiara chiara poggi alberto stasi francesco de stefano De Stefano indagato RaiNews Garlasco micro",
+   "summary": "Francesco De Stefano, genetista forense indagato a Milano, firmò la perizia del 2014 sul DNA trovato sulle unghie di Chiara Poggi…"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:43",
+   "end": "00:52",
+   "topic": "Escludere Alberto Stasi (2)",
+   "vector_description": "escludere alberto stasi dna sarebbe invece riconducibile linea paterna andrea sempio sospetto alberto stasi andrea sempio De Stefano indagato RaiNews Garlasco Chiara Poggi micro",
+   "summary": "escludere Alberto Stasi. Il DNA sarebbe invece riconducibile alla linea paterna di Andrea Sempio. Il sospetto dei PM è che il perito De Stefano potesse giungere a quelle conclusioni già nel 2014…"
+  }
+ ]
+}

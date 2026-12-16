@@ -1,0 +1,135 @@
+{
+ "ok": true,
+ "video_id": "zCVMjmFU3RA",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "translated": false,
+ "provider": "yt-dlp",
+ "text": "non entrerò nel merito assolutamente né dell'interrogatorio, né dei fatti tanto meno assolutamente. Detto questo mi sento di dirvi solo una cosa e il mio assistito è devastato. Devastato come può esserlo un ragazzo giovane di questa età ehm ovviamente in relazione a un qualcosa che è molto, molto, molto più grande di lui e lo dico nel massimo rispetto per la famiglia della vittima. Tutto qua. &gt;&gt; Avvocato, ma come &gt;&gt; Grazie. &gt;&gt; C'è una spiegazione a questa vicenda? &gt;&gt; Non posso entrare davvero nel merito di niente. niente. &gt;&gt; Qualcosa, strategia difensiva, come pensa di difenderlo? &gt;&gt; Assolutamente, mi pento, assolutamente. Mi spiace, mi spiace. Capitemi. Capitemi. Non posso davvero entrare nel merito. &gt;&gt; Parole di cordoglio della famiglia della vittima?",
+ "cues": [
+  {
+   "start_ms": 2279,
+   "end_ms": 5790,
+   "text": "non entrerò nel merito assolutamente né dell'interrogatorio, né dei fatti"
+  },
+  {
+   "start_ms": 5800,
+   "end_ms": 8590,
+   "text": "tanto meno assolutamente. Detto questo"
+  },
+  {
+   "start_ms": 8600,
+   "end_ms": 11670,
+   "text": "mi sento di dirvi solo una cosa e il mio"
+  },
+  {
+   "start_ms": 11680,
+   "end_ms": 14189,
+   "text": "assistito è devastato."
+  },
+  {
+   "start_ms": 14199,
+   "end_ms": 16709,
+   "text": "Devastato come può esserlo un ragazzo"
+  },
+  {
+   "start_ms": 16719,
+   "end_ms": 21270,
+   "text": "giovane di questa età ehm ovviamente in"
+  },
+  {
+   "start_ms": 21280,
+   "end_ms": 24030,
+   "text": "relazione a un qualcosa che è molto,"
+  },
+  {
+   "start_ms": 24040,
+   "end_ms": 27270,
+   "text": "molto, molto più grande di lui e lo dico"
+  },
+  {
+   "start_ms": 27280,
+   "end_ms": 29389,
+   "text": "nel massimo rispetto per la famiglia"
+  },
+  {
+   "start_ms": 29399,
+   "end_ms": 31069,
+   "text": "della vittima."
+  },
+  {
+   "start_ms": 31079,
+   "end_ms": 31709,
+   "text": "Tutto qua."
+  },
+  {
+   "start_ms": 31719,
+   "end_ms": 32990,
+   "text": "&gt;&gt; Avvocato, ma come"
+  },
+  {
+   "start_ms": 33000,
+   "end_ms": 34190,
+   "text": "&gt;&gt; Grazie."
+  },
+  {
+   "start_ms": 34200,
+   "end_ms": 36269,
+   "text": "&gt;&gt; C'è una spiegazione a questa vicenda?"
+  },
+  {
+   "start_ms": 36279,
+   "end_ms": 38230,
+   "text": "&gt;&gt; Non posso entrare davvero nel merito di"
+  },
+  {
+   "start_ms": 38240,
+   "end_ms": 38830,
+   "text": "niente."
+  },
+  {
+   "start_ms": 38840,
+   "end_ms": 40909,
+   "text": "niente. &gt;&gt; Qualcosa, strategia difensiva, come"
+  },
+  {
+   "start_ms": 40919,
+   "end_ms": 42649,
+   "text": "pensa di difenderlo?"
+  },
+  {
+   "start_ms": 42659,
+   "end_ms": 45449,
+   "text": "&gt;&gt; Assolutamente, mi pento, assolutamente."
+  },
+  {
+   "start_ms": 45459,
+   "end_ms": 48370,
+   "text": "Mi spiace, mi spiace. Capitemi."
+  },
+  {
+   "start_ms": 48380,
+   "end_ms": 50370,
+   "text": "Capitemi. Non posso davvero entrare nel"
+  },
+  {
+   "start_ms": 50819,
+   "end_ms": 52490,
+   "text": "merito. &gt;&gt; Parole di cordoglio della famiglia della"
+  },
+  {
+   "start_ms": 52500,
+   "end_ms": 52890,
+   "text": "vittima?"
+  }
+ ],
+ "cue_count": 23,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1
+}

@@ -1,0 +1,83 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=Gc5-cWVRwO0",
+ "title": "Milano, 16enne accoltellato: fermato anche il secondo ragazzo",
+ "channel": "Il Mattino",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Il Mattino"
+ ],
+ "mentioned_people": [
+  "Riccardo Argint",
+  "Gennaro Tufano",
+  "Luisa Baima Bollone",
+  "Via Dezza",
+  "Milan",
+  "David Gatti"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-Gc5-cWVRwO0",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:19",
+   "topic": "È stato fermato ieri anche il secondo giovane coinvolto nell'omicidio di Riccardo",
+   "vector_description": "omicidio fermato ieri secondo giovane coinvolto nell riccardo argint sedicenne ucciso coltellata riccardo argint gennaro tufano via dezza milan Il Mattino Milano David Gatti",
+   "summary": "È stato fermato ieri anche il secondo giovane coinvolto nell'omicidio di Riccardo Argint, il sedicenne ucciso con una coltellata all'addome la sera dell'8 dicembre in Via Dezza a Milano…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:09",
+   "end": "00:23",
+   "topic": "Il giovane si era presentato",
+   "vector_description": "riccardo argint sedicenne ucciso coltellata all addome sera dell dicembre via dezza riccardo argint gennaro tufano via dezza milan Il Mattino Milano omicidio David Gatti",
+   "summary": "Riccardo Argint, il sedicenne ucciso con una coltellata all'addome la sera dell'8 dicembre in Via Dezza a Milano. Si tratta del ventiduenne Gennaro Tufano accusato di omicidio aggravato, rapina e spaccio di sostanze stupefacenti in concorso…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:27",
+   "end": "00:41",
+   "topic": "Dichiarazioni spontanee, accompagnato dal proprio avvocato, prima che i carabinieri",
+   "vector_description": "dichiarazioni spontanee accompagnato proprio avvocato prima carabinieri eseguissero fermo disposto luisa baima luisa baima bollone Riccardo Argint Il Mattino Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "dichiarazioni spontanee, accompagnato dal proprio avvocato, prima che i carabinieri eseguissero il fermo disposto dalla PM Luisa Baima Bollone e dal procuratore aggiunto Paolo Ielo…"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:43",
+   "end": "00:54",
+   "topic": "L'esecutore materiale dell'omicidio",
+   "vector_description": "esecutore materiale dell omicidio quest ultimo interrogato davanti gip milano procura chiesto milan Riccardo Argint Il Mattino Argint Via Dezza David Gatti Gennaro Tufano",
+   "summary": "l'esecutore materiale dell'omicidio. Per quest'ultimo, interrogato davanti alla GIP di Milano, la procura ha chiesto la custodia cautelare in carcere in attesa della decisione sulla convalida del"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:04",
+   "end": "00:19",
+   "topic": "È stato fermato ieri anche il secondo giovane coinvolto nell'omicidio di Riccardo (2)",
+   "vector_description": "omicidio fermato ieri secondo giovane coinvolto nell riccardo argint sedicenne ucciso coltellata riccardo argint gennaro tufano via dezza milan Il Mattino Milano David Gatti hook",
+   "summary": "È stato fermato ieri anche il secondo giovane coinvolto nell'omicidio di Riccardo Argint, il sedicenne ucciso con una coltellata all'addome la sera dell'8 dicembre in Via Dezza a Milano…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:09",
+   "end": "00:19",
+   "topic": "Riccardo Argint, il sedicenne ucciso con una coltellata all'addome la sera dell'8",
+   "vector_description": "riccardo argint sedicenne ucciso coltellata all addome sera dell dicembre via dezza riccardo argint gennaro tufano via dezza milan Il Mattino Milano omicidio David Gatti micro",
+   "summary": "Riccardo Argint, il sedicenne ucciso con una coltellata all'addome la sera dell'8 dicembre in Via Dezza a Milano…"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:06",
+   "end": "00:14",
+   "topic": "Si tratta del ventiduenne Gennaro Tufano",
+   "vector_description": "fermato ieri secondo giovane coinvolto nell omicidio riccardo argint sedicenne ucciso coltellata riccardo argint gennaro tufano via dezza milan Il Mattino Milano David Gatti micro",
+   "summary": "È stato fermato ieri anche il secondo giovane coinvolto nell'omicidio di Riccardo Argint, il sedicenne ucciso con una coltellata all'addome la sera dell'8 dicembre in Via Dezza a Milano…"
+  }
+ ]
+}

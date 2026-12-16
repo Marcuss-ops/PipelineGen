@@ -1,0 +1,390 @@
+{
+ "status": "OK",
+ "elapsed_s": 395.0,
+ "exit_code": 0,
+ "done": [
+  {
+   "name": "garlasco-0anjtaDinTk",
+   "job_id": "job_1797421608846075963_1ec73a93",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-70WYk7CAedw",
+   "job_id": "job_1797421610856361162_f910d187",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-8UlZIU4-ycs",
+   "job_id": "job_1797421612879260719_a300d164",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-GiFZe0Gm62E",
+   "job_id": "job_1797421614893082537_4c334a3d",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-MuOrF_s8g_o",
+   "job_id": "job_1797421616901488092_2a01a36d",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-O1XIAoBAOpc",
+   "job_id": "job_1797421618913119617_982d4c67",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-Sjd_Lm7CYpc",
+   "job_id": "job_1797421620932605714_5a626d1f",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-TftYdACwiSI",
+   "job_id": "job_1797421622945786579_dea56622",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-ZPcV8zyw_Os",
+   "job_id": "job_1797421624961497767_52bd0c1e",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-fM948-DVeQg",
+   "job_id": "job_1797421626974472481_88b33eca",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ ],
+ "pending": [],
+ "jobs": {
+  "garlasco-0anjtaDinTk": {
+   "name": "garlasco-0anjtaDinTk",
+   "job_id": "job_1797421608846075963_1ec73a93",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-70WYk7CAedw": {
+   "name": "garlasco-70WYk7CAedw",
+   "job_id": "job_1797421610856361162_f910d187",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-8UlZIU4-ycs": {
+   "name": "garlasco-8UlZIU4-ycs",
+   "job_id": "job_1797421612879260719_a300d164",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-GiFZe0Gm62E": {
+   "name": "garlasco-GiFZe0Gm62E",
+   "job_id": "job_1797421614893082537_4c334a3d",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-MuOrF_s8g_o": {
+   "name": "garlasco-MuOrF_s8g_o",
+   "job_id": "job_1797421616901488092_2a01a36d",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-O1XIAoBAOpc": {
+   "name": "garlasco-O1XIAoBAOpc",
+   "job_id": "job_1797421618913119617_982d4c67",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-Sjd_Lm7CYpc": {
+   "name": "garlasco-Sjd_Lm7CYpc",
+   "job_id": "job_1797421620932605714_5a626d1f",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-TftYdACwiSI": {
+   "name": "garlasco-TftYdACwiSI",
+   "job_id": "job_1797421622945786579_dea56622",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-ZPcV8zyw_Os": {
+   "name": "garlasco-ZPcV8zyw_Os",
+   "job_id": "job_1797421624961497767_52bd0c1e",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-fM948-DVeQg": {
+   "name": "garlasco-fM948-DVeQg",
+   "job_id": "job_1797421626974472481_88b33eca",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ }
+}

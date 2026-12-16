@@ -1,0 +1,145 @@
+{
+ "ok": true,
+ "video_id": "AH6f4zdvwSw",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "translated": false,
+ "provider": "yt-dlp",
+ "text": "A trovare sedicenne privo di sensi nella tarda serata di ieri, alcuni coetanei che l'hanno visto a terra in un piccolo parco in via Dezza nella zona ovest di Milano e a poco distanza da dove la vittima abitava con la famiglia. Sono stati loro a chiamare i soccorsi che hanno fatto intervenire i Carabinieri. Il ragazzo è deceduto alcune ore dopo essere stato trasportato in codice rosso all'ospedale Fatebenefratelli, dove le sue condizioni sono apparse subito disperate. A causare la morte del giovane italiano incensurato sarebbe stata una ferita da arma da taglio al torace. Non ci sono testimoni dei fatti e sono in corso le indagini dei Carabinieri per ricostruire quanto accaduto. Nelle vicinanze i militari non hanno trovato coltelli o altro. Nella zona si stanno cercando telecamere che possano essere utili per chiarire quando e da chi è stata compiuta l'aggressione. Quando i ragazzi hanno soccorso il giovanissimo, negli dintorni sembra infatti non ci fosse più nessuno.",
+ "cues": [
+  {
+   "start_ms": 3000,
+   "end_ms": 5390,
+   "text": "A trovare sedicenne privo di sensi nella tarda serata di ieri, alcuni coetanei"
+  },
+  {
+   "start_ms": 5400,
+   "end_ms": 6990,
+   "text": "che l'hanno visto a terra in un piccolo"
+  },
+  {
+   "start_ms": 7000,
+   "end_ms": 8990,
+   "text": "parco in via Dezza nella zona ovest di"
+  },
+  {
+   "start_ms": 9000,
+   "end_ms": 11090,
+   "text": "Milano e a poco distanza da dove la"
+  },
+  {
+   "start_ms": 11100,
+   "end_ms": 12990,
+   "text": "vittima abitava con la famiglia. Sono"
+  },
+  {
+   "start_ms": 13000,
+   "end_ms": 14490,
+   "text": "stati loro a chiamare i soccorsi che"
+  },
+  {
+   "start_ms": 14500,
+   "end_ms": 16590,
+   "text": "hanno fatto intervenire i Carabinieri."
+  },
+  {
+   "start_ms": 16600,
+   "end_ms": 18490,
+   "text": "Il ragazzo è deceduto alcune ore dopo"
+  },
+  {
+   "start_ms": 18500,
+   "end_ms": 20389,
+   "text": "essere stato trasportato in codice rosso"
+  },
+  {
+   "start_ms": 20399,
+   "end_ms": 22389,
+   "text": "all'ospedale Fatebenefratelli, dove le"
+  },
+  {
+   "start_ms": 22399,
+   "end_ms": 24289,
+   "text": "sue condizioni sono apparse subito"
+  },
+  {
+   "start_ms": 24299,
+   "end_ms": 26289,
+   "text": "disperate. A causare la morte del"
+  },
+  {
+   "start_ms": 26299,
+   "end_ms": 28389,
+   "text": "giovane italiano incensurato sarebbe"
+  },
+  {
+   "start_ms": 28399,
+   "end_ms": 29990,
+   "text": "stata una ferita da arma da taglio al"
+  },
+  {
+   "start_ms": 30000,
+   "end_ms": 32689,
+   "text": "torace. Non ci sono testimoni dei fatti"
+  },
+  {
+   "start_ms": 32700,
+   "end_ms": 34089,
+   "text": "e sono in corso le indagini dei"
+  },
+  {
+   "start_ms": 34099,
+   "end_ms": 35789,
+   "text": "Carabinieri per ricostruire quanto"
+  },
+  {
+   "start_ms": 35799,
+   "end_ms": 38089,
+   "text": "accaduto. Nelle vicinanze i militari non"
+  },
+  {
+   "start_ms": 38099,
+   "end_ms": 40289,
+   "text": "hanno trovato coltelli o altro. Nella"
+  },
+  {
+   "start_ms": 40299,
+   "end_ms": 42190,
+   "text": "zona si stanno cercando telecamere che"
+  },
+  {
+   "start_ms": 42200,
+   "end_ms": 44390,
+   "text": "possano essere utili per chiarire quando"
+  },
+  {
+   "start_ms": 44400,
+   "end_ms": 46490,
+   "text": "e da chi è stata compiuta l'aggressione."
+  },
+  {
+   "start_ms": 46500,
+   "end_ms": 47690,
+   "text": "Quando i ragazzi hanno soccorso il"
+  },
+  {
+   "start_ms": 47700,
+   "end_ms": 49289,
+   "text": "giovanissimo, negli dintorni sembra"
+  },
+  {
+   "start_ms": 49299,
+   "end_ms": 53200,
+   "text": "infatti non ci fosse più nessuno."
+  }
+ ],
+ "cue_count": 25,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1
+}

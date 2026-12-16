@@ -1,0 +1,83 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=fsKH2nZwHMo",
+ "title": "Omicidio Argint, la legale di Gatti: “È devastato, è qualcosa più grande di lui”",
+ "channel": "Milano Pavia NEWS, l'informazione di MilanoPaviaTV",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Milano Pavia NEWS, l'informazione di MilanoPaviaTV"
+ ],
+ "mentioned_people": [
+  "Riccardo Argint",
+  "David Gatti",
+  "Gennaro Tufano",
+  "Lorenza Pasquinelli",
+  "Via Dezza",
+  "San Vittore"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-fsKH2nZwHMo",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:12",
+   "end": "00:26",
+   "topic": "La legale ha precisato di non voler entrare nel merito dell'interrogatorio e",
+   "vector_description": "aver dell claudia michela dopo incontrato carcere san vittore david gatti ventenne riccardo argint david gatti via dezza san vittore Milano Pavia NEWS, l'informazione di MilanoPaviaTV Argint Milano omicidio Gennaro Tufano",
+   "summary": "Claudia Michela dopo aver incontrato nel carcere di San Vittore David Gatti, il ventenne che ha confessato di aver ucciso Riccardo Argint, il sedicenne accoltellato la sera dell'8 dicembre nel parchetto di Via Dezza…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:47",
+   "end": "01:01",
+   "topic": "Nell'ordinanza emergono anche i dettagli del dopo delitto",
+   "vector_description": "abbandonata incontrollate nell ordinanza emergono dettagli dopo delitto gatti avrebbe utilizzato coltello Riccardo Argint Milano Pavia NEWS, l'informazione di MilanoPaviaTV Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "incontrollate. Nell'ordinanza emergono anche i dettagli del dopo delitto…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:11",
+   "end": "01:25",
+   "topic": "Averla utilizzata per uccidere il ragazzo",
+   "vector_description": "averla utilizzata uccidere ragazzo sta centrale posizione gennaro tufano anni accusato concorso gennaro tufano Riccardo Argint Milano Pavia NEWS, l'informazione di MilanoPaviaTV Argint Milano omicidio Via Dezza David Gatti",
+   "summary": "averla utilizzata per uccidere il ragazzo. Era e sta centrale la posizione di Gennaro Tufano, 22 anni, accusato di concorso nell'omicidio…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:31",
+   "end": "01:45",
+   "topic": "Hashish e cocaina senza pagare per dargli una lezione",
+   "vector_description": "hashish cocaina senza pagare dargli lezione tufano secondo inquirenti sapeva gatti sarebbe Riccardo Argint Milano Pavia NEWS, l'informazione di MilanoPaviaTV Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "hashish e cocaina senza pagare per dargli una lezione. Tufano, secondo gli inquirenti, sapeva che Gatti si sarebbe presentato armato di coltello…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:14",
+   "end": "00:26",
+   "topic": "La legale ha precisato di non voler entrare nel merito dell'interrogatorio e (2)",
+   "vector_description": "dell carcere san vittore david gatti ventenne confessato aver ucciso riccardo argint riccardo argint david gatti via dezza san vittore Milano Pavia NEWS, l'informazione di MilanoPaviaTV Milano omicidio Gennaro Tufano hook",
+   "summary": "carcere di San Vittore David Gatti, il ventenne che ha confessato di aver ucciso Riccardo Argint, il sedicenne accoltellato la sera dell'8 dicembre nel parchetto di Via Dezza…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:14",
+   "end": "00:24",
+   "topic": "La legale ha precisato di non voler",
+   "vector_description": "carcere san vittore david gatti ventenne confessato aver ucciso riccardo argint sedicenne riccardo argint david gatti via dezza san vittore Milano Pavia NEWS, l'informazione di MilanoPaviaTV Milano omicidio Gennaro Tufano micro",
+   "summary": "carcere di San Vittore David Gatti, il ventenne che ha confessato di aver ucciso Riccardo Argint, il sedicenne accoltellato la sera dell'8 dicembre nel parchetto di Via Dezza. La legale ha precisato di non voler"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:14",
+   "end": "00:21",
+   "topic": "Carcere di San Vittore David Gatti, il ventenne che ha confessato di aver ucciso",
+   "vector_description": "carcere san vittore david gatti ventenne confessato aver ucciso riccardo argint sedicenne riccardo argint david gatti via dezza san vittore Milano Pavia NEWS, l'informazione di MilanoPaviaTV Milano omicidio Gennaro Tufano micro",
+   "summary": "carcere di San Vittore David Gatti, il ventenne che ha confessato di aver ucciso Riccardo Argint, il sedicenne accoltellato la sera dell'8 dicembre nel parchetto di Via Dezza."
+  }
+ ]
+}

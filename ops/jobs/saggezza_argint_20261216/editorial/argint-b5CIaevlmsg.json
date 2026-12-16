@@ -1,0 +1,81 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=b5CIaevlmsg",
+ "title": "David Gatti confessa l'omicidio di Riccardo Argint a Milano - Ore 14 del 11/12/2026",
+ "channel": "Rai",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Rai"
+ ],
+ "mentioned_people": [
+  "David Gatti",
+  "Milan",
+  "Riccardo Argint",
+  "Gennaro Tufano"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-b5CIaevlmsg",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:13",
+   "end": "00:27",
+   "topic": "In questo momento si è in attesa della convalida del fermo probabilmente rimarrà in",
+   "vector_description": "presentarsi spontaneamente procura assistito legale confessato lui sferrare quella coltellata ucciso riccardo Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "presentarsi spontaneamente in procura assistito dalla sua legale e lì ha confessato di essere stato lui a sferrare quella coltellata che ha ucciso Riccardo. In questo momento si è in attesa della convalida del fermo probabilmente rimarrà in carcere…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:39",
+   "end": "00:53",
+   "topic": "Chiama infatti i suoi amici, chiede loro di poterlo accompagnare, ma riceve soltanto",
+   "vector_description": "via dozza milano proprio quel momento riccardo inizia presentare preoccupazioni chiama infatti milan Riccardo Argint Rai Argint omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "di via Dozza a Milano ed è proprio in quel momento che Riccardo inizia a presentare delle preoccupazioni. Chiama infatti i suoi amici, chiede loro di poterlo accompagnare, ma riceve soltanto dei no…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:14",
+   "end": "01:27",
+   "topic": "Probabilmente è scaturita la lite",
+   "vector_description": "versione ieri mattina sarebbe probabilmente scaturita lite secondo gatti riferito procura difeso Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "probabilmente è scaturita la lite. Secondo la versione di Gatti di ieri mattina, riferito ieri mattina in procura, eh si sarebbe difeso…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:29",
+   "end": "01:42",
+   "topic": "Si tratterebbe di un secondo",
+   "vector_description": "queste ore coltellata ovviamente versione vaglio degli inquirenti così saranno fondamentali tutte Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "coltellata. Ovviamente una versione che è al vaglio degli inquirenti, così come saranno fondamentali anche tutte le analisi che in questo momento si stanno svolgendo…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:13",
+   "end": "00:24",
+   "topic": "In questo momento si è in attesa della convalida del fermo",
+   "vector_description": "presentarsi spontaneamente procura assistito legale confessato lui sferrare quella coltellata ucciso riccardo Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "presentarsi spontaneamente in procura assistito dalla sua legale e lì ha confessato di essere stato lui a sferrare quella coltellata che ha ucciso Riccardo. In questo momento si è in attesa della convalida del fermo"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:13",
+   "end": "00:22",
+   "topic": "In questo momento si è in",
+   "vector_description": "presentarsi spontaneamente procura assistito legale confessato lui sferrare quella coltellata ucciso riccardo Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "presentarsi spontaneamente in procura assistito dalla sua legale e lì ha confessato di essere stato lui a sferrare quella coltellata che ha ucciso Riccardo. In questo momento si è in"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:20",
+   "end": "00:27",
+   "topic": "Sferrare quella coltellata che ha ucciso Riccardo",
+   "vector_description": "sferrare quella coltellata ucciso riccardo momento attesa convalida fermo probabilmente rimarrà carcere Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "sferrare quella coltellata che ha ucciso Riccardo. In questo momento si è in attesa della convalida del fermo probabilmente rimarrà in carcere. L'ho fatto per difendermi. Questa la sua"
+  }
+ ]
+}

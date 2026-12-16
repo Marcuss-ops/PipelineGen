@@ -1,0 +1,100 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=TftYdACwiSI",
+ "title": "Travaglio sulle balle dei media: \"Sul caso Garlasco non sanno di cosa parlano\". Ecco perché",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Marco Travaglio",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:59",
+   "end": "01:12",
+   "topic": "Nel dubbio, c'ha scritto pure un libro, no?",
+   "vector_description": "nordio assolto dubbio scritto pure libro altro giorno stasi corte assise gup Marco Travaglio media Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "quindi nel dubbio, c'ha scritto pure un libro, no? L'altro giorno Nordio ha detto \"Stasi è stato assolto da una Corte d'Assise\"…"
+  },
+  {
+   "clip_id": 2,
+   "start": "02:57",
+   "end": "03:11",
+   "topic": "Dice \"Perfetto, avete rispettato la legge oltre ogni ragionevole dubbio\"",
+   "vector_description": "perfetto avete rispettato legge oltre ragionevole dubbio così andato processo poi qualcuno Marco Travaglio media Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "dice \"Perfetto, avete rispettato la legge oltre ogni ragionevole dubbio\". Così è andato il processo…"
+  },
+  {
+   "clip_id": 3,
+   "start": "03:29",
+   "end": "03:43",
+   "topic": "Altri elementi, la Procura di Pavia ha ritenuto di approfondirli, non è che lo poteva",
+   "vector_description": "altri elementi procura pavia ritenuto approfondirli poteva doveva doveroso indagato sempio dopo Marco Travaglio media Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "altri elementi, la Procura di Pavia ha ritenuto di approfondirli, non è che lo poteva fare, lo doveva fare, quindi è doveroso che si sia indagato su Sempio. Dopo un anno e mezzo hanno calato le carte con la discovery, con la deposito degli atti a fine indagine."
+  },
+  {
+   "clip_id": 4,
+   "start": "06:20",
+   "end": "06:34",
+   "topic": "Poi magari lo trovano un GIP che lo manda a giudizio perché non ha il coraggio di",
+   "vector_description": "poi magari trovano gip manda giudizio coraggio resistere pressione mediatico popolare spaventosa Marco Travaglio media Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Poi magari lo trovano un GIP che lo manda a giudizio perché non ha il coraggio di resistere a questa pressione mediatico-popolare spaventosa che pensa che chi dice che non ci sono abbastanza elementi su Sempio sia colluso per"
+  },
+  {
+   "clip_id": 5,
+   "start": "06:48",
+   "end": "07:02",
+   "topic": "Non è un particolare da nulla",
+   "vector_description": "particolare nulla chiedi archiviazione giudice archivia poi fuori prova seria queste cazzate Marco Travaglio media Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "non è un particolare da nulla. Ma se chiedi l'archiviazione e il giudice archivia e poi viene fuori una prova seria, non queste cazzate su Sempio, tu puoi riaprire il caso all'infinito, finché archivi."
+  },
+  {
+   "clip_id": 6,
+   "start": "09:08",
+   "end": "09:22",
+   "topic": "Il fatto che il GUP di Vigevano dà torto alla procura la Corte d'Appello di Vigevano dà",
+   "vector_description": "gup torto vigevano procura corte appello ragione cassazione Marco Travaglio media Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "il fatto che il GUP di Vigevano dà torto alla procura la Corte d'Appello di Vigevano dà ragione al GUP e dà torto alla procura la Cassazione dà torto al GUP e alla Corte d'Appello e dà ragione al PM, ma"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:00",
+   "end": "01:12",
+   "topic": "L'altro giorno Nordio ha detto \"Stasi è stato assolto da una Corte d'Assise\"",
+   "vector_description": "nordio assolto libro altro giorno stasi corte assise gup sai parli bello Marco Travaglio media Garlasco Chiara Poggi Alberto Stasi hook",
+   "summary": "libro, no? L'altro giorno Nordio ha detto \"Stasi è stato assolto da una Corte d'Assise\"…"
+  },
+  {
+   "hook_id": 2,
+   "start": "03:03",
+   "end": "03:15",
+   "topic": "Così è andato il processo",
+   "vector_description": "così andato processo poi qualcuno tanto solito difesa stasi buttava cose contro Marco Travaglio media Garlasco Chiara Poggi Alberto Stasi hook",
+   "summary": "Così è andato il processo. Poi qualcuno, ogni tanto, di solito la difesa di Stasi buttava lì delle cose contro Sempio e ogni volta la Procura che non era più Vigevano perché era diventata Pavia"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "03:08",
+   "end": "03:15",
+   "topic": "Difesa di Stasi buttava lì delle cose contro Sempio e ogni volta la Procura che non era",
+   "vector_description": "difesa stasi buttava cose contro sempio volta procura vigevano diventata pavia Marco Travaglio media Garlasco Chiara Poggi Alberto Stasi micro",
+   "summary": "difesa di Stasi buttava lì delle cose contro Sempio e ogni volta la Procura che non era più Vigevano perché era diventata Pavia"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:38",
+   "end": "00:45",
+   "topic": "Giudizio di Alberto Stasi",
+   "vector_description": "stasi giudici giudizio alberto sceglie rito abbreviato finisce davanti gup giudicato corte alberto stasi Marco Travaglio media Garlasco Chiara Poggi micro",
+   "summary": "giudizio di Alberto Stasi. Stasi sceglie rito abbreviato, finisce davanti al GUP, viene giudicato non da una Corte d'Assise con i giudici popolari e i due giudici togati, viene"
+  },
+  {
+   "micro_id": 3,
+   "start": "03:03",
+   "end": "03:11",
+   "topic": "Così è andato il processo (2)",
+   "vector_description": "così andato processo poi qualcuno tanto solito difesa stasi buttava cose contro Marco Travaglio media Garlasco Chiara Poggi Alberto Stasi micro",
+   "summary": "Così è andato il processo. Poi qualcuno, ogni tanto, di solito la difesa di Stasi buttava lì delle cose contro Sempio e ogni volta la Procura"
+  }
+ ]
+}

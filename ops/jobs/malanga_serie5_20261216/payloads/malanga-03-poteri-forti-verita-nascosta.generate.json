@@ -1,0 +1,1473 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "malanga-03-poteri-forti-verita-nascosta-20261216",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "malanga_03_poteri_forti_verita_nascosta",
+      "project": "malanga_03_poteri_forti_verita_nascosta",
+      "title": "I Poteri Forti Non Vogliono Che Tu Lo Sappia: La Verità Nascosta Sulla Realtà",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Enigmatico, coinvolgente, diretto, in sintonia con le tesi di Malanga.",
+      "style": "Longform italiano 35–50 minuti su Corrado Malanga: 5 clip intro forti, alternanza di raccordi narrati brevi e clip integrali, epilogo finale in tema.",
+      "source": {
+        "type": "clips",
+        "topic": "Le tesi di Corrado Malanga sulla natura illusoria della realtà materiale e sul perché certi argomenti restano tabù nei circuiti ufficiali.",
+        "source_text": "Le tesi di Corrado Malanga sulla natura illusoria della realtà materiale e sul perché certi argomenti restano tabù nei circuiti ufficiali. Per secoli ci hanno raccontato che siamo soltanto spettatori minuscoli in un universo meccanico, in balia di forze più grandi di noi e di autorità che sanno sempre cosa è meglio. Questa favola serve a un solo scopo preciso: tenerti in uno stato di dipendenza permanente. Se credi di non avere alcun potere reale sulla realtà che vivi, allora accetterai sempre che qualcuno decida al posto tuo, che ti indichi cosa temere, cosa comprare e persino cosa pensare. Ma nel momento esatto in cui inizi a sospettare che il palcoscenico non sia così solido come sembra, l'equilibrio si ribalta. Le strutture di potere non temono la protesta rumorosa che resta dentro le regole del gioco; temono chi scopre che le regole stesse sono una costruzione artificiale. Per questo i temi legati alla percezione, all'origine delle credenze e ai meccanismi invisibili della realtà vengono relegati ai margini, trattati come follia o superstizione. Eppure, più cercano di chiudere la porta a queste domande, più cresce il numero di persone che avverte che qualcosa nella versione ufficiale non torna. Non è una sensazione passeggera: è la crepa nello scenario che avevano dipinto attorno a noi.",
+        "clip_ids": [
+          "yt_I2vaPdSLRfI_1238_1253_v1",
+          "yt_uiQMlzO3rgM_70_82_v1",
+          "yt_ye-Fa5_UIjE_179_191_v1",
+          "yt_HFGDKlo5RUs_1881_1893_v1",
+          "yt_HFGDKlo5RUs_215_227_v1",
+          "yt_lTkQscFN7Go_220_256_v1",
+          "yt_I2vaPdSLRfI_1180_1220_v1",
+          "yt_lTkQscFN7Go_2625_2664_v1",
+          "yt_p6rI-kD9Ozo_313_353_v1",
+          "yt_4s7AR9k6Rck_388_403_v1",
+          "yt_fHoSJjoheM8_129_168_v1",
+          "yt_ye-Fa5_UIjE_128_153_v1",
+          "yt_OlTggTqzwwI_3594_3633_v1",
+          "yt_OlTggTqzwwI_3882_3910_v1",
+          "yt_lTkQscFN7Go_2553_2592_v1",
+          "yt_6nCMU6UupQQ_4554_4588_v1",
+          "yt_8CC3P4l1Huw_336_375_v1",
+          "yt_Ni_oJH0QM0M_9_44_v1",
+          "yt_lTkQscFN7Go_2137_2175_v1",
+          "yt_qyBeE0eIUvo_199_235_v1",
+          "yt_lTkQscFN7Go_1435_1473_v1",
+          "yt_zqrBpuGRU38_202_238_v1",
+          "yt_SnmA2n8xkVQ_3020_3058_v1",
+          "yt_8CC3P4l1Huw_1033_1070_v1",
+          "yt_B-fB5iWWG7M_7_44_v1",
+          "yt_hH5ao5oM5uw_5_20_v1",
+          "yt_85VTLeMxttQ_130_169_v1",
+          "yt_FC_WZAGpPyE_591_612_v1",
+          "yt_lTkQscFN7Go_2778_2817_v1",
+          "yt_6nCMU6UupQQ_480_508_v1",
+          "yt_53OFBbuJi98_199_238_v1",
+          "yt_1OspaFIw9Nc_7_39_v1",
+          "yt_SnmA2n8xkVQ_5065_5104_v1",
+          "yt_B_UXMsLUKUk_199_232_v1",
+          "yt_zqrBpuGRU38_7_46_v1",
+          "yt_ybIx6b8Itfs_8_44_v1",
+          "yt_8CC3P4l1Huw_269_307_v1",
+          "yt_lTkQscFN7Go_506_521_v1",
+          "yt_SnmA2n8xkVQ_6771_6811_v1",
+          "yt_4s7AR9k6Rck_337_364_v1",
+          "yt_TPp1Uydq9fY_147_185_v1",
+          "yt_ye-Fa5_UIjE_270_301_v1",
+          "yt_lTkQscFN7Go_1817_1854_v1",
+          "yt_uiQMlzO3rgM_70_85_v1",
+          "yt_p6rI-kD9Ozo_488_528_v1",
+          "yt_53OFBbuJi98_199_214_v1",
+          "yt_I2vaPdSLRfI_581_621_v1",
+          "yt_hH5ao5oM5uw_199_214_v1",
+          "yt_8CC3P4l1Huw_414_454_v1",
+          "yt_OlTggTqzwwI_1165_1185_v1",
+          "yt_77LGRC95aXA_6_46_v1",
+          "yt_6nCMU6UupQQ_3360_3386_v1",
+          "yt_hH5ao5oM5uw_199_239_v1",
+          "yt_ye-Fa5_UIjE_562_590_v1",
+          "yt_uiQMlzO3rgM_6_45_v1",
+          "yt_4s7AR9k6Rck_634_663_v1",
+          "yt_92wcHUYU22s_920_959_v1",
+          "yt_8CC3P4l1Huw_818_849_v1",
+          "yt_6nCMU6UupQQ_1680_1719_v1",
+          "yt_OlTggTqzwwI_5401_5434_v1",
+          "yt_hCseWofk_Uo_279_318_v1",
+          "yt_I2vaPdSLRfI_751_785_v1",
+          "yt_92wcHUYU22s_287_326_v1",
+          "yt_TPp1Uydq9fY_2500_2535_v1",
+          "yt_bsNzl7cAEuQ_190_229_v1",
+          "yt_6nCMU6UupQQ_4653_4689_v1",
+          "yt_ybIx6b8Itfs_200_239_v1",
+          "yt_lTkQscFN7Go_1501_1538_v1",
+          "yt_p6rI-kD9Ozo_364_402_v1",
+          "yt_ehHLFcEMDt0_200_238_v1",
+          "yt_hCseWofk_Uo_1716_1754_v1",
+          "yt_HFGDKlo5RUs_2096_2111_v1",
+          "yt_fHoSJjoheM8_250_290_v1",
+          "yt_lTkQscFN7Go_2538_2553_v1",
+          "yt_62MsZzQdbcw_249_289_v1",
+          "yt_bsNzl7cAEuQ_2_17_v1",
+          "yt_HFGDKlo5RUs_1360_1400_v1",
+          "yt_ybIx6b8Itfs_200_215_v1",
+          "yt_SnmA2n8xkVQ_3195_3235_v1",
+          "yt_FC_WZAGpPyE_2938_2960_v1",
+          "yt_hCseWofk_Uo_232_272_v1",
+          "yt_ye-Fa5_UIjE_394_418_v1",
+          "yt_J6gAeCD5n7Y_6_46_v1"
+        ],
+        "num_clips": 83,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2111,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1961,
+        "max_total_words": 2311,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 3600000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "'L'essere umano è il creatore. Dio non esiste'",
+            "source_text": "'L'essere umano è il creatore. Dio non esiste'",
+            "clip_ids": [
+              "yt_I2vaPdSLRfI_1238_1253_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "Scendiamo da questa giostra",
+            "source_text": "Scendiamo da questa giostra",
+            "clip_ids": [
+              "yt_uiQMlzO3rgM_70_82_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "'Cerchiamo gli alieni e chiediamo a loro se Dio esiste'",
+            "source_text": "'Cerchiamo gli alieni e chiediamo a loro se Dio esiste'",
+            "clip_ids": [
+              "yt_ye-Fa5_UIjE_179_191_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "'La rivoluzione che non è stata fatta è quella della coscienza'",
+            "source_text": "'La rivoluzione che non è stata fatta è quella della coscienza'",
+            "clip_ids": [
+              "yt_HFGDKlo5RUs_1881_1893_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "'Gli alieni sono qui da milioni di anni'",
+            "source_text": "'Gli alieni sono qui da milioni di anni'",
+            "clip_ids": [
+              "yt_HFGDKlo5RUs_215_227_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Raccordo: Lessere umano è il creatore, Dio non esiste",
+            "source_text": "Prima della prossima clip tieni a mente questo snodo su Lessere umano è il creatore, Dio non esiste: ogni dettaglio si incastra con quello che vedrai tra poco.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_lTkQscFN7Go_220_256_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "L'essere umano è il creatore, Dio non esiste",
+            "source_text": "L'essere umano è il creatore, Dio non esiste",
+            "clip_ids": [
+              "yt_I2vaPdSLRfI_1180_1220_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "Raccordo: Lo studio dei sogni nasce dalle adduzioni",
+            "source_text": "Questo estratto affronta senza filtri Lo studio dei sogni nasce dalle adduzioni: è il momento in cui il castello delle certezze imposte inizia a scricchiolare.",
+            "target_words": 25,
+            "clip_ids": [
+              "yt_lTkQscFN7Go_2625_2664_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "Lo studio dei sogni nasce dalle adduzioni",
+            "source_text": "Lo studio dei sogni nasce dalle adduzioni",
+            "clip_ids": [
+              "yt_p6rI-kD9Ozo_313_353_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "Raccordo: Parte spirituale lasciata dormire",
+            "source_text": "Ascolta con attenzione questo passaggio di Corrado Malanga su Parte spirituale lasciata dormire: è uno dei punti che il pensiero ufficiale preferisce ignorare.",
+            "target_words": 23,
+            "clip_ids": [
+              "yt_4s7AR9k6Rck_388_403_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "Parte spirituale lasciata dormire",
+            "source_text": "Parte spirituale lasciata dormire",
+            "clip_ids": [
+              "yt_fHoSJjoheM8_129_168_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "Raccordo: La parte animica scopre linganno del padre creatore",
+            "source_text": "Qui Malanga va dritto al cuore del meccanismo su La parte animica scopre linganno del padre creatore: osserva cosa emerge quando si guarda dietro la versione di facciata.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_ye-Fa5_UIjE_128_153_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "La parte animica scopre l'inganno del padre creatore",
+            "source_text": "La parte animica scopre l'inganno del padre creatore",
+            "clip_ids": [
+              "yt_OlTggTqzwwI_3594_3633_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "Raccordo: Cervello lettore di ologrammi, ipersfera 3D e schermo 4D —",
+            "source_text": "In questa sequenza il discorso si sposta su Cervello lettore di ologrammi, ipersfera 3D e schermo 4D —, toccando proprio il tasto che scatena sempre le reazioni più dure.",
+            "target_words": 29,
+            "clip_ids": [
+              "yt_OlTggTqzwwI_3882_3910_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "Cervello lettore di ologrammi, ipersfera 3D e schermo 4D — Maldacena MIT",
+            "source_text": "Cervello lettore di ologrammi, ipersfera 3D e schermo 4D — Maldacena MIT",
+            "clip_ids": [
+              "yt_lTkQscFN7Go_2553_2592_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Raccordo: La storia la scrive chi ha il potere",
+            "source_text": "Prima della prossima clip tieni a mente questo snodo su La storia la scrive chi ha il potere: ogni dettaglio si incastra con quello che vedrai tra poco.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_6nCMU6UupQQ_4554_4588_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "La storia la scrive chi ha il potere",
+            "source_text": "La storia la scrive chi ha il potere",
+            "clip_ids": [
+              "yt_8CC3P4l1Huw_336_375_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Raccordo: Anima, mente e spirito non si sono mai divisi",
+            "source_text": "Questo estratto affronta senza filtri Anima, mente e spirito non si sono mai divisi: è il momento in cui il castello delle certezze imposte inizia a scricchiolare.",
+            "target_words": 27,
+            "clip_ids": [
+              "yt_Ni_oJH0QM0M_9_44_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "Anima, mente e spirito non si sono mai divisi",
+            "source_text": "Anima, mente e spirito non si sono mai divisi",
+            "clip_ids": [
+              "yt_lTkQscFN7Go_2137_2175_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "Raccordo: Esperimento interferenza: la realtà è figure di interferenza",
+            "source_text": "Ascolta con attenzione questo passaggio di Corrado Malanga su Esperimento interferenza: la realtà è figure di interferenza: è uno dei punti che il pensiero ufficiale preferisce ignorare.",
+            "target_words": 27,
+            "clip_ids": [
+              "yt_qyBeE0eIUvo_199_235_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "Esperimento interferenza: la realtà è figure di interferenza",
+            "source_text": "Esperimento interferenza: la realtà è figure di interferenza",
+            "clip_ids": [
+              "yt_lTkQscFN7Go_1435_1473_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Raccordo: Il diavolo fa le pentole ma non i coperchi: lo spaziotempo non si",
+            "source_text": "Qui Malanga va dritto al cuore del meccanismo su Il diavolo fa le pentole ma non i coperchi: lo spaziotempo non si: osserva cosa emerge quando si guarda dietro la versione di facciata.",
+            "target_words": 33,
+            "clip_ids": [
+              "yt_zqrBpuGRU38_202_238_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "Il diavolo fa le pentole ma non i coperchi: lo spaziotempo non si piega",
+            "source_text": "Il diavolo fa le pentole ma non i coperchi: lo spaziotempo non si piega",
+            "clip_ids": [
+              "yt_SnmA2n8xkVQ_3020_3058_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Raccordo: Biglino e gli Elohim a Studio Aperto",
+            "source_text": "In questa sequenza il discorso si sposta su Biglino e gli Elohim a Studio Aperto, toccando proprio il tasto che scatena sempre le reazioni più dure.",
+            "target_words": 26,
+            "clip_ids": [
+              "yt_8CC3P4l1Huw_1033_1070_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "Biglino e gli Elohim a Studio Aperto",
+            "source_text": "Biglino e gli Elohim a Studio Aperto",
+            "clip_ids": [
+              "yt_B-fB5iWWG7M_7_44_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Raccordo: Testi e prove antiche",
+            "source_text": "Prima della prossima clip tieni a mente questo snodo su Testi e prove antiche: ogni dettaglio si incastra con quello che vedrai tra poco.",
+            "target_words": 24,
+            "clip_ids": [
+              "yt_hH5ao5oM5uw_5_20_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "Testi e prove antiche",
+            "source_text": "Testi e prove antiche",
+            "clip_ids": [
+              "yt_85VTLeMxttQ_130_169_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "Raccordo: Incontro con civiltà extraterrestri 500.000-1.000 anni fa: Enky ed",
+            "source_text": "Questo estratto affronta senza filtri Incontro con civiltà extraterrestri 500.000-1.000 anni fa: Enky ed: è il momento in cui il castello delle certezze imposte inizia a scricchiolare.",
+            "target_words": 27,
+            "clip_ids": [
+              "yt_FC_WZAGpPyE_591_612_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "Incontro con civiltà extraterrestri 500.000-1.000 anni fa: Enky ed Enlil",
+            "source_text": "Incontro con civiltà extraterrestri 500.000-1.000 anni fa: Enky ed Enlil",
+            "clip_ids": [
+              "yt_lTkQscFN7Go_2778_2817_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Raccordo: Felicità e desiderio",
+            "source_text": "Ascolta con attenzione questo passaggio di Corrado Malanga su Felicità e desiderio: è uno dei punti che il pensiero ufficiale preferisce ignorare.",
+            "target_words": 22,
+            "clip_ids": [
+              "yt_6nCMU6UupQQ_480_508_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "Felicità e desiderio",
+            "source_text": "Felicità e desiderio",
+            "clip_ids": [
+              "yt_53OFBbuJi98_199_238_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Raccordo: La formula di Hawking sulla tomba: la più bella del mondo",
+            "source_text": "Qui Malanga va dritto al cuore del meccanismo su La formula di Hawking sulla tomba: la più bella del mondo: osserva cosa emerge quando si guarda dietro la versione di facciata.",
+            "target_words": 31,
+            "clip_ids": [
+              "yt_1OspaFIw9Nc_7_39_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "La formula di Hawking sulla tomba: la più bella del mondo",
+            "source_text": "La formula di Hawking sulla tomba: la più bella del mondo",
+            "clip_ids": [
+              "yt_SnmA2n8xkVQ_5065_5104_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Raccordo: Il destino delle religioni",
+            "source_text": "In questa sequenza il discorso si sposta su Il destino delle religioni, toccando proprio il tasto che scatena sempre le reazioni più dure.",
+            "target_words": 23,
+            "clip_ids": [
+              "yt_B_UXMsLUKUk_199_232_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "Il destino delle religioni",
+            "source_text": "Il destino delle religioni",
+            "clip_ids": [
+              "yt_zqrBpuGRU38_7_46_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "Raccordo: La bilancia rotta e il buon senso in laboratorio",
+            "source_text": "Prima della prossima clip tieni a mente questo snodo su La bilancia rotta e il buon senso in laboratorio: ogni dettaglio si incastra con quello che vedrai tra poco.",
+            "target_words": 29,
+            "clip_ids": [
+              "yt_ybIx6b8Itfs_8_44_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "La bilancia rotta e il buon senso in laboratorio",
+            "source_text": "La bilancia rotta e il buon senso in laboratorio",
+            "clip_ids": [
+              "yt_8CC3P4l1Huw_269_307_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "Raccordo: La coscienza crea la materia",
+            "source_text": "Questo estratto affronta senza filtri La coscienza crea la materia: è il momento in cui il castello delle certezze imposte inizia a scricchiolare.",
+            "target_words": 23,
+            "clip_ids": [
+              "yt_lTkQscFN7Go_506_521_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "La coscienza crea la materia",
+            "source_text": "La coscienza crea la materia",
+            "clip_ids": [
+              "yt_SnmA2n8xkVQ_6771_6811_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "Raccordo: Ho smesso di cercare Dio e ho iniziato a cercare gli alieni",
+            "source_text": "Ascolta con attenzione questo passaggio di Corrado Malanga su Ho smesso di cercare Dio e ho iniziato a cercare gli alieni: è uno dei punti che il pensiero ufficiale preferisce ignorare.",
+            "target_words": 31,
+            "clip_ids": [
+              "yt_4s7AR9k6Rck_337_364_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "Ho smesso di cercare Dio e ho iniziato a cercare gli alieni",
+            "source_text": "Ho smesso di cercare Dio e ho iniziato a cercare gli alieni",
+            "clip_ids": [
+              "yt_TPp1Uydq9fY_147_185_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Raccordo: Siamo Dio tutti insieme: il compagno di banco è unaltra parte di sé",
+            "source_text": "Qui Malanga va dritto al cuore del meccanismo su Siamo Dio tutti insieme: il compagno di banco è unaltra parte di sé: osserva cosa emerge quando si guarda dietro la versione di facciata.",
+            "target_words": 33,
+            "clip_ids": [
+              "yt_ye-Fa5_UIjE_270_301_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-19",
+            "kind": "clip",
+            "topic": "Siamo Dio tutti insieme: il compagno di banco è un'altra parte di sé",
+            "source_text": "Siamo Dio tutti insieme: il compagno di banco è un'altra parte di sé",
+            "clip_ids": [
+              "yt_lTkQscFN7Go_1817_1854_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "Raccordo: Stessa parte del cervello per vedere e sognare",
+            "source_text": "In questa sequenza il discorso si sposta su Stessa parte del cervello per vedere e sognare, toccando proprio il tasto che scatena sempre le reazioni più dure.",
+            "target_words": 27,
+            "clip_ids": [
+              "yt_uiQMlzO3rgM_70_85_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-20",
+            "kind": "clip",
+            "topic": "Stessa parte del cervello per vedere e sognare",
+            "source_text": "Stessa parte del cervello per vedere e sognare",
+            "clip_ids": [
+              "yt_p6rI-kD9Ozo_488_528_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-21",
+            "kind": "narration",
+            "topic": "Raccordo: Gli alieni sono parassiti che ciucciano energia",
+            "source_text": "Prima della prossima clip tieni a mente questo snodo su Gli alieni sono parassiti che ciucciano energia: ogni dettaglio si incastra con quello che vedrai tra poco.",
+            "target_words": 27,
+            "clip_ids": [
+              "yt_53OFBbuJi98_199_214_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-21",
+            "kind": "clip",
+            "topic": "Gli alieni sono parassiti che ciucciano energia",
+            "source_text": "Gli alieni sono parassiti che ciucciano energia",
+            "clip_ids": [
+              "yt_I2vaPdSLRfI_581_621_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-22",
+            "kind": "narration",
+            "topic": "Raccordo: Einstein: la formula vera ha un pezzo in più",
+            "source_text": "Questo estratto affronta senza filtri Einstein: la formula vera ha un pezzo in più: è il momento in cui il castello delle certezze imposte inizia a scricchiolare.",
+            "target_words": 27,
+            "clip_ids": [
+              "yt_hH5ao5oM5uw_199_214_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-22",
+            "kind": "clip",
+            "topic": "Einstein: la formula vera ha un pezzo in più",
+            "source_text": "Einstein: la formula vera ha un pezzo in più",
+            "clip_ids": [
+              "yt_8CC3P4l1Huw_414_454_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-23",
+            "kind": "narration",
+            "topic": "Raccordo: In ricordo di Severino",
+            "source_text": "Ascolta con attenzione questo passaggio di Corrado Malanga su In ricordo di Severino: è uno dei punti che il pensiero ufficiale preferisce ignorare.",
+            "target_words": 23,
+            "clip_ids": [
+              "yt_OlTggTqzwwI_1165_1185_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-23",
+            "kind": "clip",
+            "topic": "In ricordo di Severino",
+            "source_text": "In ricordo di Severino",
+            "clip_ids": [
+              "yt_77LGRC95aXA_6_46_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-24",
+            "kind": "narration",
+            "topic": "Raccordo: Abbiamo tolto il futuro ai giovani",
+            "source_text": "Qui Malanga va dritto al cuore del meccanismo su Abbiamo tolto il futuro ai giovani: osserva cosa emerge quando si guarda dietro la versione di facciata.",
+            "target_words": 26,
+            "clip_ids": [
+              "yt_6nCMU6UupQQ_3360_3386_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-24",
+            "kind": "clip",
+            "topic": "Abbiamo tolto il futuro ai giovani",
+            "source_text": "Abbiamo tolto il futuro ai giovani",
+            "clip_ids": [
+              "yt_hH5ao5oM5uw_199_239_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-25",
+            "kind": "narration",
+            "topic": "Raccordo: Angeli immortali senza memoria",
+            "source_text": "In questa sequenza il discorso si sposta su Angeli immortali senza memoria, toccando proprio il tasto che scatena sempre le reazioni più dure.",
+            "target_words": 23,
+            "clip_ids": [
+              "yt_ye-Fa5_UIjE_562_590_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-25",
+            "kind": "clip",
+            "topic": "Angeli immortali senza memoria",
+            "source_text": "Angeli immortali senza memoria",
+            "clip_ids": [
+              "yt_uiQMlzO3rgM_6_45_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-26",
+            "kind": "narration",
+            "topic": "Raccordo: Butti la TV dalla finestra: non esiste la dualità",
+            "source_text": "Prima della prossima clip tieni a mente questo snodo su Butti la TV dalla finestra: non esiste la dualità: ogni dettaglio si incastra con quello che vedrai tra poco.",
+            "target_words": 29,
+            "clip_ids": [
+              "yt_4s7AR9k6Rck_634_663_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-26",
+            "kind": "clip",
+            "topic": "Butti la TV dalla finestra: non esiste la dualità",
+            "source_text": "Butti la TV dalla finestra: non esiste la dualità",
+            "clip_ids": [
+              "yt_92wcHUYU22s_920_959_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-27",
+            "kind": "narration",
+            "topic": "Raccordo: La prima reazione a unipotesi nuova è dire no",
+            "source_text": "Questo estratto affronta senza filtri La prima reazione a unipotesi nuova è dire no: è il momento in cui il castello delle certezze imposte inizia a scricchiolare.",
+            "target_words": 27,
+            "clip_ids": [
+              "yt_8CC3P4l1Huw_818_849_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-27",
+            "kind": "clip",
+            "topic": "La prima reazione a un'ipotesi nuova è dire no",
+            "source_text": "La prima reazione a un'ipotesi nuova è dire no",
+            "clip_ids": [
+              "yt_6nCMU6UupQQ_1680_1719_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-28",
+            "kind": "narration",
+            "topic": "Raccordo: I libri di testo creano chi non sa votare",
+            "source_text": "Ascolta con attenzione questo passaggio di Corrado Malanga su I libri di testo creano chi non sa votare: è uno dei punti che il pensiero ufficiale preferisce ignorare.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_OlTggTqzwwI_5401_5434_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-28",
+            "kind": "clip",
+            "topic": "I libri di testo creano chi non sa votare",
+            "source_text": "I libri di testo creano chi non sa votare",
+            "clip_ids": [
+              "yt_hCseWofk_Uo_279_318_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-29",
+            "kind": "narration",
+            "topic": "Raccordo: Pulfer disegna i bambini e legge la personalità",
+            "source_text": "Qui Malanga va dritto al cuore del meccanismo su Pulfer disegna i bambini e legge la personalità: osserva cosa emerge quando si guarda dietro la versione di facciata.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_I2vaPdSLRfI_751_785_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-29",
+            "kind": "clip",
+            "topic": "Pulfer disegna i bambini e legge la personalità",
+            "source_text": "Pulfer disegna i bambini e legge la personalità",
+            "clip_ids": [
+              "yt_92wcHUYU22s_287_326_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-30",
+            "kind": "narration",
+            "topic": "Raccordo: Nihilisti attivi contro tristi passivi",
+            "source_text": "In questa sequenza il discorso si sposta su Nihilisti attivi contro tristi passivi, toccando proprio il tasto che scatena sempre le reazioni più dure.",
+            "target_words": 24,
+            "clip_ids": [
+              "yt_TPp1Uydq9fY_2500_2535_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-30",
+            "kind": "clip",
+            "topic": "Nihilisti attivi contro tristi passivi",
+            "source_text": "Nihilisti attivi contro tristi passivi",
+            "clip_ids": [
+              "yt_bsNzl7cAEuQ_190_229_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-31",
+            "kind": "narration",
+            "topic": "Raccordo: Rivelazione e testi sacri",
+            "source_text": "Prima della prossima clip tieni a mente questo snodo su Rivelazione e testi sacri: ogni dettaglio si incastra con quello che vedrai tra poco.",
+            "target_words": 24,
+            "clip_ids": [
+              "yt_6nCMU6UupQQ_4653_4689_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-31",
+            "kind": "clip",
+            "topic": "Rivelazione e testi sacri",
+            "source_text": "Rivelazione e testi sacri",
+            "clip_ids": [
+              "yt_ybIx6b8Itfs_200_239_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-32",
+            "kind": "narration",
+            "topic": "Raccordo: Sogno vero e sogno creduto: la parete che si apre",
+            "source_text": "Questo estratto affronta senza filtri Sogno vero e sogno creduto: la parete che si apre: è il momento in cui il castello delle certezze imposte inizia a scricchiolare.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_lTkQscFN7Go_1501_1538_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-32",
+            "kind": "clip",
+            "topic": "Sogno vero e sogno creduto: la parete che si apre",
+            "source_text": "Sogno vero e sogno creduto: la parete che si apre",
+            "clip_ids": [
+              "yt_p6rI-kD9Ozo_364_402_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-33",
+            "kind": "narration",
+            "topic": "Raccordo: Set uccide Osiride e lo fa a pezzi",
+            "source_text": "Ascolta con attenzione questo passaggio di Corrado Malanga su Set uccide Osiride e lo fa a pezzi: è uno dei punti che il pensiero ufficiale preferisce ignorare.",
+            "target_words": 27,
+            "clip_ids": [
+              "yt_ehHLFcEMDt0_200_238_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-33",
+            "kind": "clip",
+            "topic": "Set uccide Osiride e lo fa a pezzi",
+            "source_text": "Set uccide Osiride e lo fa a pezzi",
+            "clip_ids": [
+              "yt_hCseWofk_Uo_1716_1754_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-34",
+            "kind": "narration",
+            "topic": "Raccordo: Civiltà senza arte e simbologia",
+            "source_text": "Qui Malanga va dritto al cuore del meccanismo su Civiltà senza arte e simbologia: osserva cosa emerge quando si guarda dietro la versione di facciata.",
+            "target_words": 25,
+            "clip_ids": [
+              "yt_HFGDKlo5RUs_2096_2111_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-34",
+            "kind": "clip",
+            "topic": "Civiltà senza arte e simbologia",
+            "source_text": "Civiltà senza arte e simbologia",
+            "clip_ids": [
+              "yt_fHoSJjoheM8_250_290_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-35",
+            "kind": "narration",
+            "topic": "Raccordo: PDF 11 pagine, chiudi gli occhi",
+            "source_text": "In questa sequenza il discorso si sposta su PDF 11 pagine, chiudi gli occhi, toccando proprio il tasto che scatena sempre le reazioni più dure.",
+            "target_words": 25,
+            "clip_ids": [
+              "yt_lTkQscFN7Go_2538_2553_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-35",
+            "kind": "clip",
+            "topic": "PDF 11 pagine, chiudi gli occhi",
+            "source_text": "PDF 11 pagine, chiudi gli occhi",
+            "clip_ids": [
+              "yt_62MsZzQdbcw_249_289_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-36",
+            "kind": "narration",
+            "topic": "Raccordo: Il robot che ti ama: lultima possibilità perduta",
+            "source_text": "Prima della prossima clip tieni a mente questo snodo su Il robot che ti ama: lultima possibilità perduta: ogni dettaglio si incastra con quello che vedrai tra poco.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_bsNzl7cAEuQ_2_17_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-36",
+            "kind": "clip",
+            "topic": "Il robot che ti ama: l'ultima possibilità perduta",
+            "source_text": "Il robot che ti ama: l'ultima possibilità perduta",
+            "clip_ids": [
+              "yt_HFGDKlo5RUs_1360_1400_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-37",
+            "kind": "narration",
+            "topic": "Raccordo: Siamo dentro un buco nero: lorizzonte degli eventi",
+            "source_text": "Questo estratto affronta senza filtri Siamo dentro un buco nero: lorizzonte degli eventi: è il momento in cui il castello delle certezze imposte inizia a scricchiolare.",
+            "target_words": 26,
+            "clip_ids": [
+              "yt_ybIx6b8Itfs_200_215_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-37",
+            "kind": "clip",
+            "topic": "Siamo dentro un buco nero: l'orizzonte degli eventi",
+            "source_text": "Siamo dentro un buco nero: l'orizzonte degli eventi",
+            "clip_ids": [
+              "yt_SnmA2n8xkVQ_3195_3235_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-38",
+            "kind": "narration",
+            "topic": "Raccordo: Piramidi in tutto il mondo, dagli Atlantidi",
+            "source_text": "Ascolta con attenzione questo passaggio di Corrado Malanga su Piramidi in tutto il mondo, dagli Atlantidi: è uno dei punti che il pensiero ufficiale preferisce ignorare.",
+            "target_words": 26,
+            "clip_ids": [
+              "yt_FC_WZAGpPyE_2938_2960_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-38",
+            "kind": "clip",
+            "topic": "Piramidi in tutto il mondo, dagli Atlantidi",
+            "source_text": "Piramidi in tutto il mondo, dagli Atlantidi",
+            "clip_ids": [
+              "yt_hCseWofk_Uo_232_272_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-39",
+            "kind": "narration",
+            "topic": "Raccordo: Perché si tradisce",
+            "source_text": "Qui Malanga va dritto al cuore del meccanismo su Perché si tradisce: osserva cosa emerge quando si guarda dietro la versione di facciata.",
+            "target_words": 23,
+            "clip_ids": [
+              "yt_ye-Fa5_UIjE_394_418_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-39",
+            "kind": "clip",
+            "topic": "Perché si tradisce",
+            "source_text": "Perché si tradisce",
+            "clip_ids": [
+              "yt_J6gAeCD5n7Y_6_46_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo finale: I Poteri Forti Non Vogliono Che Tu Lo Sappia: La Verità Nascosta Sulla Realtà",
+            "source_text": "Per secoli ci hanno raccontato che siamo soltanto spettatori minuscoli in un universo meccanico, in balia di forze più grandi di noi e di autorità che sanno sempre cosa è meglio. Questa favola serve a un solo scopo preciso: tenerti in uno stato di dipendenza permanente. Se credi di non avere alcun potere reale sulla realtà che vivi, allora accetterai sempre che qualcuno decida al posto tuo, che ti indichi cosa temere, cosa comprare e persino cosa pensare. Ma nel momento esatto in cui inizi a sospettare che il palcoscenico non sia così solido come sembra, l'equilibrio si ribalta. Le strutture di potere non temono la protesta rumorosa che resta dentro le regole del gioco; temono chi scopre che le regole stesse sono una costruzione artificiale. Per questo i temi legati alla percezione, all'origine delle credenze e ai meccanismi invisibili della realtà vengono relegati ai margini, trattati come follia o superstizione. Eppure, più cercano di chiudere la porta a queste domande, più cresce il numero di persone che avverte che qualcosa nella versione ufficiale non torna. Non è una sensazione passeggera: è la crepa nello scenario che avevano dipinto attorno a noi.\n\nRifletti su quante volte hai avuto la sensazione che una notizia, una polemica o una crisi improvvisa fossero costruite per spostare il tuo sguardo altrove. Non è paranoia: è il funzionamento ordinario di una macchina che vive della tua attenzione. Ogni minuto in cui ti spingono a temere qualcosa che non controlli è un minuto in cui non guardi chi sta davvero scrivendo le regole.\n\nLa strategia più efficace non è mai la forza bruta, perché la forza bruta genera ribellione immediata. La strategia perfetta è farti credere che le idee imposte siano nate dentro la tua testa, che i desideri indotti siano scelte libere e che chiunque metta in dubbio il copione sia automaticamente un nemico della ragione.\n\nQuando ascolti voci come quella di Corrado Malanga, puoi condividere ogni singola ipotesi oppure prenderne solo gli spunti più provocatori, ma un dato resta evidente: il nervosismo che provocano dimostra che toccano corde proibite. Se fossero davvero innocue o irrilevanti, nessuno sprecherebbe tante energie per screditarle.\n\nIl vero cambiamento comincia sempre in silenzio, nel momento in cui smetti di delegare la tua capacità di giudizio a chi parla dagli schermi. Osserva i fatti, verifica le contraddizioni, nota ciò che viene taciuto con più insistenza: è quasi sempre lì che si nasconde la parte più importante della storia.\n\nAlla fine tutto si riduce a una scelta personale quotidiana: continuare a subire la regia altrui restando dentro il recinto delle opinioni consentite, oppure riprendersi il diritto di pensare senza chiedere autorizzazioni. Nessuno può compiere quel passo al posto tuo, ma una volta compiuto non si torna più indietro.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.\n\nResta vigile, non accontentarti delle risposte prefabbricate e ricorda sempre che la prima libertà è quella di osservare con i tuoi occhi ciò che altri preferirebbero tenere nell'ombra.",
+            "target_words": 1073,
+            "stock_folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv"
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "+10%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "malanga-03-poteri-forti-verita-nascosta",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#000000",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#E65100",
+                "opacity": 0.65,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.018
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 2
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+            "folder_link": "https://drive.google.com/drive/folders/1cNmJFAKBaHTbAhcnNDoDMyuik2CsmvVv",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "pierone",
+    "reference": "job_1797363507356659710_0dd3144b",
+    "reason": "Serie 5 Malanga Ep.03: 5 intro forti, 39 coppie solo Malanga, Brian -8Hz +10%, effetti leggeri variati."
+  }
+}

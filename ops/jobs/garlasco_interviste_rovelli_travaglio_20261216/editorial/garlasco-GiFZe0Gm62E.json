@@ -1,0 +1,115 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=GiFZe0Gm62E",
+ "title": "Freccero vs Travaglio e Magistratura su Garlasco - Otto e Mezzo (18 Maggio 2026)",
+ "channel": "Informiamo Blog",
+ "celebrity": "Marco Travaglio",
+ "speakers": [
+  "Carlo Freccero",
+  "Marco Travaglio"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Marco Poggi",
+  "Marco Travaglio",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-GiFZe0Gm62E",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:12",
+   "end": "00:26",
+   "topic": "Sacchetti che mi attacca sempre dicendo che faccio il doppio gioco",
+   "vector_description": "marco sacchetti attacca sempre dicendo faccio doppio gioco qui vorrei confrontarmi travaglio marco travaglio Carlo Freccero Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Sacchetti che mi attacca sempre dicendo che faccio il doppio gioco. No, io sono qui perché vorrei confrontarmi con Marco Travaglio…"
+  },
+  {
+   "clip_id": 2,
+   "start": "03:14",
+   "end": "03:28",
+   "topic": "Pubblico, a me preoccupa di più la posizione di Sempio, di Marco Poggi delle gemelle K",
+   "vector_description": "poggi pubblico preoccupa posizione sempio marco gemelle mamma papà vittima chiara esposti chiara poggi marco poggi Marco Travaglio Carlo Freccero Garlasco Alberto Stasi",
+   "summary": "pubblico, a me preoccupa di più la posizione di Sempio, di Marco Poggi delle gemelle K, della mamma e del papà della vittima di Chiara Poggi che sono stati esposti all'udibrio per un anno e mezzo con sospetti atroci di complicità"
+  },
+  {
+   "clip_id": 3,
+   "start": "04:01",
+   "end": "04:15",
+   "topic": "Su Stasi c'è una sentenza",
+   "vector_description": "stasi niente possa giustificare rinvio giudizio tantomeno revisione condanna definitiva carico posizione Marco Travaglio Carlo Freccero Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "non c'è niente che possa giustificare né un rinvio a giudizio né tantomeno una revisione della condanna definitiva a carico di Stasi. Io ho una posizione assolutamente laica, non ho la più pallida idea se sia stato Stasi o se sia stato Sempio…"
+  },
+  {
+   "clip_id": 4,
+   "start": "06:38",
+   "end": "06:52",
+   "topic": "Belli sul Vaticano",
+   "vector_description": "belli vaticano già aperto indagine contro colonnello carabinieri chiama cassiera falsa testimonianza Marco Travaglio Carlo Freccero Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "belli sul Vaticano. Hanno già aperto un'indagine contro un colonnello dei Carabinieri che si chiama Cassiera perché ha fa ha fatto falsa testimonianza in qualche modo eh a un giudice."
+  },
+  {
+   "clip_id": 5,
+   "start": "08:47",
+   "end": "09:01",
+   "topic": "Stasi, ne sono certo",
+   "vector_description": "stasi certo alt sempre colpevole ben chiaro spetta giudice molte volte proce Marco Travaglio Carlo Freccero Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Stasi, ne sono certo. Alt, non ho detto che sempre colpevole, sia ben chiaro perché questo spetta a un giudice, ma quello che so che molte volte la proce la ca i processi, come ad esempio dei"
+  },
+  {
+   "clip_id": 6,
+   "start": "10:02",
+   "end": "10:16",
+   "topic": "Poi improvvisamente hanno",
+   "vector_description": "settimana scorsa scena crimine garlasco plotone esecuzione formato dozzina persone ucciso turno chiara poggi Marco Travaglio Carlo Freccero Alberto Stasi",
+   "summary": "settimana scorsa che sulla scena del crimine di Garlasco c'era un plotone di esecuzione formato da una dozzina di persone, no, che avevano ucciso, non si sa se a turno o tutte insieme, la povera Chiara Poggi. Poi improvvisamente hanno"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "03:14",
+   "end": "03:25",
+   "topic": "Pubblico, a me preoccupa di più la posizione di Sempio, di Marco Poggi delle gemelle K (2)",
+   "vector_description": "poggi pubblico preoccupa posizione sempio marco gemelle mamma papà vittima chiara esposti chiara poggi marco poggi Marco Travaglio Carlo Freccero Garlasco Alberto Stasi hook",
+   "summary": "pubblico, a me preoccupa di più la posizione di Sempio, di Marco Poggi delle gemelle K, della mamma e del papà della vittima di Chiara Poggi che sono stati esposti all'udibrio per un anno e"
+  },
+  {
+   "hook_id": 2,
+   "start": "04:05",
+   "end": "04:15",
+   "topic": "Un rinvio a giudizio né tantomeno una revisione della condanna definitiva a carico di",
+   "vector_description": "stasi rinvio giudizio tantomeno revisione condanna definitiva carico posizione assolutamente laica pallida Marco Travaglio Carlo Freccero Garlasco Chiara Poggi Alberto Stasi hook",
+   "summary": "un rinvio a giudizio né tantomeno una revisione della condanna definitiva a carico di Stasi. Io ho una posizione assolutamente laica, non ho la più pallida idea se sia stato Stasi o se sia stato Sempio…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "03:16",
+   "end": "03:25",
+   "topic": "Posizione di Sempio, di Marco Poggi delle gemelle K, della mamma e del papà della",
+   "vector_description": "poggi posizione sempio marco gemelle mamma papà vittima chiara esposti all udibrio chiara poggi marco poggi Marco Travaglio Carlo Freccero Garlasco Alberto Stasi micro",
+   "summary": "posizione di Sempio, di Marco Poggi delle gemelle K, della mamma e del papà della vittima di Chiara Poggi che sono stati esposti all'udibrio per un anno e"
+  },
+  {
+   "micro_id": 2,
+   "start": "10:12",
+   "end": "10:19",
+   "topic": "Sa se a turno o tutte insieme, la povera Chiara Poggi",
+   "vector_description": "turno tutte insieme povera chiara poggi poi improvvisamente scoperto solo neppure concorso chiara poggi Marco Travaglio Carlo Freccero Garlasco Alberto Stasi micro",
+   "summary": "sa se a turno o tutte insieme, la povera Chiara Poggi. Poi improvvisamente hanno scoperto che ce n'era uno solo, che non era neppure più in concorso con Stasi"
+  },
+  {
+   "micro_id": 3,
+   "start": "04:15",
+   "end": "04:23",
+   "topic": "Su Stasi c'è una sentenza definitiva pronunciata dalla Cassazione oltre ogni",
+   "vector_description": "sempio stasi sentenza definitiva pronunciata cassazione oltre ragionevole dubbio possiamo chiamare colpevole Marco Travaglio Carlo Freccero Garlasco Chiara Poggi Alberto Stasi micro",
+   "summary": "stato Sempio. Su Stasi c'è una sentenza definitiva pronunciata dalla Cassazione oltre ogni ragionevole dubbio, quindi lo possiamo chiamare il colpevole fino a"
+  }
+ ]
+}

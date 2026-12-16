@@ -1,0 +1,83 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=AH6f4zdvwSw",
+ "title": "Milano, morto il 16enne accoltellato nella notte. Inutili i soccorsi",
+ "channel": "TG2000",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "TG2000"
+ ],
+ "mentioned_people": [
+  "Via Dezza",
+  "Milan",
+  "Fatebenefratelli",
+  "Riccardo Argint",
+  "David Gatti",
+  "Gennaro Tufano"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-AH6f4zdvwSw",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "Sono stati loro a chiamare i soccorsi che hanno fatto intervenire i Carabinieri",
+   "vector_description": "trovare sedicenne privo sensi tarda serata ieri alcuni coetanei visto terra piccolo via dezza milan Riccardo Argint TG2000 Argint Milano omicidio David Gatti Gennaro Tufano",
+   "summary": "A trovare sedicenne privo di sensi nella tarda serata di ieri, alcuni coetanei che l'hanno visto a terra in un piccolo parco in via Dezza nella zona ovest di Milano e a poco distanza da dove la vittima abitava con la famiglia…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Sono stati loro a chiamare i soccorsi che hanno fatto intervenire i Carabinieri (2)",
+   "vector_description": "trovare sedicenne privo sensi tarda serata ieri alcuni coetanei visto terra piccolo via dezza milan Riccardo Argint TG2000 Argint Milano omicidio David Gatti Gennaro Tufano",
+   "summary": "A trovare sedicenne privo di sensi nella tarda serata di ieri, alcuni coetanei che l'hanno visto a terra in un piccolo parco in via Dezza nella zona ovest di Milano e a poco distanza da dove la vittima abitava con la famiglia…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:20",
+   "end": "00:33",
+   "topic": "Non ci sono testimoni dei fatti e sono in corso le indagini dei",
+   "vector_description": "trasportato codice rosso all ospedale fatebenefratelli sue condizioni apparse subito disperate causare Riccardo Argint TG2000 Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "essere stato trasportato in codice rosso all'ospedale Fatebenefratelli, dove le sue condizioni sono apparse subito disperate. A causare la morte del giovane italiano incensurato sarebbe stata una ferita da arma da taglio al torace…"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:34",
+   "end": "00:44",
+   "topic": "Sono in corso le indagini dei Carabinieri per ricostruire quanto accaduto",
+   "vector_description": "corso indagini carabinieri ricostruire quanto accaduto vicinanze militari trovato coltelli altro zona Riccardo Argint TG2000 Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "e sono in corso le indagini dei Carabinieri per ricostruire quanto accaduto. Nelle vicinanze i militari non hanno trovato coltelli o altro…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:13",
+   "topic": "A trovare sedicenne privo di sensi nella tarda serata di ieri, alcuni coetanei che",
+   "vector_description": "trovare sedicenne privo sensi tarda serata ieri alcuni coetanei visto terra piccolo via dezza milan Riccardo Argint TG2000 Argint Milano omicidio David Gatti Gennaro Tufano hook",
+   "summary": "A trovare sedicenne privo di sensi nella tarda serata di ieri, alcuni coetanei che l'hanno visto a terra in un piccolo parco in via Dezza nella zona ovest di Milano e a poco distanza da dove la vittima abitava con la famiglia. Sono"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:03",
+   "end": "00:11",
+   "topic": "A trovare sedicenne privo di sensi nella tarda serata di ieri, alcuni coetanei che (2)",
+   "vector_description": "trovare sedicenne privo sensi tarda serata ieri alcuni coetanei visto terra piccolo via dezza milan Riccardo Argint TG2000 Argint Milano omicidio David Gatti Gennaro Tufano micro",
+   "summary": "A trovare sedicenne privo di sensi nella tarda serata di ieri, alcuni coetanei che l'hanno visto a terra in un piccolo parco in via Dezza nella zona ovest di Milano e a poco distanza da dove la"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:05",
+   "end": "00:11",
+   "topic": "A trovare sedicenne privo di sensi nella tarda serata di ieri, alcuni coetanei che (3)",
+   "vector_description": "trovare sedicenne privo sensi tarda serata ieri alcuni coetanei visto terra piccolo via dezza milan Riccardo Argint TG2000 Argint Milano omicidio David Gatti Gennaro Tufano micro",
+   "summary": "A trovare sedicenne privo di sensi nella tarda serata di ieri, alcuni coetanei che l'hanno visto a terra in un piccolo parco in via Dezza nella zona ovest di Milano e a poco distanza da dove la"
+  }
+ ]
+}

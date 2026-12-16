@@ -1,0 +1,225 @@
+{
+ "ok": true,
+ "video_id": "3trnXjZqqLQ",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "translated": false,
+ "provider": "yt-dlp",
+ "text": "Per anni ha seminato la paura nel quartiere, convinto di poterla fare franca anche stavolta, ma quando ha capito che gli investigatori stavano per arrivare a lui, ha deciso di costituirsi. Jeans, cappellino calato sugli occhi e aspetto da adolescente, David Gatti, 21 anni, si è presentato in Procura con il suo avvocato. Sono stato io. Solo tre semplici parole. Così ha confessato di aver assassinato martedì sera Riccardo Argint, accoltellato al petto verso le 22:30 nei giardini di via Dezza, un quartiere bene nel quadrante sud della città. Gatti ha trascorso la prima notte in carcere a San Vittore e ora attende l'interrogatorio per la convalida del fermo. È accusato di omicidio volontario, al momento senza aggravanti, in concorso con un coetaneo che è indagato a piede libero. Vittima e assassino erano vicini di casa, a poche decine di metri abitavano le loro famiglie. Secondo gli inquirenti, il movente sarebbe da ricondurre alla lotta per il controllo del piccolo spaccio tra le panchine del parchetto. Per questo lo avrebbe ucciso al culmine di una lite per poche centinaia di euro. Il ventunenne aveva numerosi precedenti penali per lesioni, minacce, atti persecutori e resistenza e da quando con la sua famiglia era andato a vivere nelle case popolari di via Solari, la pace nel quartiere era finita. Che Gatti fosse pericoloso lo sapevano tutti, lo sapeva anche la vittima, che per questo si era recata all'appuntamento con un manganello, come se avesse intuito che quell'incontro, in realtà, era una trappola.",
+ "cues": [
+  {
+   "start_ms": 2420,
+   "end_ms": 4290,
+   "text": "Per anni ha seminato la paura nel quartiere, convinto di poterla fare"
+  },
+  {
+   "start_ms": 4300,
+   "end_ms": 6170,
+   "text": "franca anche stavolta, ma quando ha"
+  },
+  {
+   "start_ms": 6180,
+   "end_ms": 7810,
+   "text": "capito che gli investigatori stavano per"
+  },
+  {
+   "start_ms": 7820,
+   "end_ms": 9250,
+   "text": "arrivare a lui, ha deciso di"
+  },
+  {
+   "start_ms": 9260,
+   "end_ms": 11970,
+   "text": "costituirsi. Jeans, cappellino calato"
+  },
+  {
+   "start_ms": 11980,
+   "end_ms": 14250,
+   "text": "sugli occhi e aspetto da adolescente,"
+  },
+  {
+   "start_ms": 14260,
+   "end_ms": 16570,
+   "text": "David Gatti, 21 anni, si è presentato in"
+  },
+  {
+   "start_ms": 16580,
+   "end_ms": 18590,
+   "text": "Procura con il suo avvocato."
+  },
+  {
+   "start_ms": 18600,
+   "end_ms": 21250,
+   "text": "Sono stato io. Solo tre semplici parole."
+  },
+  {
+   "start_ms": 21260,
+   "end_ms": 23130,
+   "text": "Così ha confessato di aver assassinato"
+  },
+  {
+   "start_ms": 23140,
+   "end_ms": 25050,
+   "text": "martedì sera Riccardo Argint,"
+  },
+  {
+   "start_ms": 25060,
+   "end_ms": 27450,
+   "text": "accoltellato al petto verso le 22:30 nei"
+  },
+  {
+   "start_ms": 27460,
+   "end_ms": 29730,
+   "text": "giardini di via Dezza, un quartiere bene"
+  },
+  {
+   "start_ms": 29740,
+   "end_ms": 32210,
+   "text": "nel quadrante sud della città. Gatti ha"
+  },
+  {
+   "start_ms": 32220,
+   "end_ms": 33770,
+   "text": "trascorso la prima notte in carcere a"
+  },
+  {
+   "start_ms": 33780,
+   "end_ms": 35010,
+   "text": "San Vittore e ora attende"
+  },
+  {
+   "start_ms": 35020,
+   "end_ms": 36810,
+   "text": "l'interrogatorio per la convalida del"
+  },
+  {
+   "start_ms": 36820,
+   "end_ms": 38690,
+   "text": "fermo. È accusato di omicidio"
+  },
+  {
+   "start_ms": 38700,
+   "end_ms": 40930,
+   "text": "volontario, al momento senza aggravanti,"
+  },
+  {
+   "start_ms": 40940,
+   "end_ms": 42410,
+   "text": "in concorso con un coetaneo che è"
+  },
+  {
+   "start_ms": 42420,
+   "end_ms": 44010,
+   "text": "indagato a piede libero. Vittima e"
+  },
+  {
+   "start_ms": 44020,
+   "end_ms": 46530,
+   "text": "assassino erano vicini di casa, a poche"
+  },
+  {
+   "start_ms": 46540,
+   "end_ms": 48130,
+   "text": "decine di metri abitavano le loro"
+  },
+  {
+   "start_ms": 48140,
+   "end_ms": 49890,
+   "text": "famiglie. Secondo gli inquirenti, il"
+  },
+  {
+   "start_ms": 49900,
+   "end_ms": 51570,
+   "text": "movente sarebbe da ricondurre alla lotta"
+  },
+  {
+   "start_ms": 51580,
+   "end_ms": 53290,
+   "text": "per il controllo del piccolo spaccio tra"
+  },
+  {
+   "start_ms": 53300,
+   "end_ms": 54930,
+   "text": "le panchine del parchetto."
+  },
+  {
+   "start_ms": 54940,
+   "end_ms": 56610,
+   "text": "Per questo lo avrebbe ucciso al culmine"
+  },
+  {
+   "start_ms": 56620,
+   "end_ms": 58890,
+   "text": "di una lite per poche centinaia di euro."
+  },
+  {
+   "start_ms": 58900,
+   "end_ms": 61170,
+   "text": "Il ventunenne aveva numerosi precedenti"
+  },
+  {
+   "start_ms": 61180,
+   "end_ms": 62810,
+   "text": "penali per lesioni, minacce, atti"
+  },
+  {
+   "start_ms": 62820,
+   "end_ms": 65170,
+   "text": "persecutori e resistenza e da quando con"
+  },
+  {
+   "start_ms": 65180,
+   "end_ms": 66370,
+   "text": "la sua famiglia era andato a vivere"
+  },
+  {
+   "start_ms": 66380,
+   "end_ms": 68330,
+   "text": "nelle case popolari di via Solari, la"
+  },
+  {
+   "start_ms": 68340,
+   "end_ms": 70190,
+   "text": "pace nel quartiere era finita."
+  },
+  {
+   "start_ms": 70200,
+   "end_ms": 72170,
+   "text": "Che Gatti fosse pericoloso lo sapevano"
+  },
+  {
+   "start_ms": 72180,
+   "end_ms": 74170,
+   "text": "tutti, lo sapeva anche la vittima, che"
+  },
+  {
+   "start_ms": 74180,
+   "end_ms": 75250,
+   "text": "per questo si era recata"
+  },
+  {
+   "start_ms": 75260,
+   "end_ms": 77330,
+   "text": "all'appuntamento con un manganello, come"
+  },
+  {
+   "start_ms": 77340,
+   "end_ms": 79170,
+   "text": "se avesse intuito che quell'incontro, in"
+  },
+  {
+   "start_ms": 79180,
+   "end_ms": 82580,
+   "text": "realtà, era una trappola."
+  }
+ ],
+ "cue_count": 41,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1
+}

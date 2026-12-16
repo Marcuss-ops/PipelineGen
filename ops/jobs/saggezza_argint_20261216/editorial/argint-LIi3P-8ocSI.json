@@ -1,0 +1,98 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=LIi3P-8ocSI",
+ "title": "Sedicenne accoltellato, il killer: \"Non volevo ucciderlo\" - Vita in Diretta 14/12/2026",
+ "channel": "Rai",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Rai"
+ ],
+ "mentioned_people": [
+  "Riccardo Argint",
+  "David Gatti",
+  "Gennaro Tufano",
+  "San Vittore",
+  "Milan"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-LIi3P-8ocSI",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:10",
+   "end": "00:24",
+   "topic": "Più grande la forza di dire grazie",
+   "vector_description": "grande forza dire grazie secondo arresto omicidio riccardo argenti sedicenne ucciso milano david gatti gennaro tufano milan Riccardo Argint Rai Argint Via Dezza",
+   "summary": "più grande la forza di dire grazie. Un secondo arresto per l'omicidio di Riccardo Argenti, il sedicenne ucciso a Milano in manette anche Gennaro Tufano 22 anni, amico di David Gatti…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:58",
+   "end": "01:11",
+   "topic": "Confessa e racconta di aver creduto di aver lacerato soltanto il giubbotto di Riccardo",
+   "vector_description": "aver fin minorenne confessa racconta creduto lacerato soltanto giubbotto riccardo ammette utilizzato Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "fin da minorenne. Confessa e racconta di aver creduto di aver lacerato soltanto il giubbotto di Riccardo…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:32",
+   "end": "02:45",
+   "topic": "Eravamo andati con l'intento di intimidire, non ammazzare Riccardo Argint",
+   "vector_description": "eravamo andati intento intimidire ammazzare riccardo argint dichiarazioni rese gennaro tufano corso riccardo argint gennaro tufano milan Rai Milano omicidio Via Dezza David Gatti",
+   "summary": "eravamo andati con l'intento di intimidire, non ammazzare Riccardo Argint. Sono le dichiarazioni rese da Gennaro Tufano nel corso dell'interrogatorio di convalida del fermo che si è appena concluso nel tribunale qui di Milano, alle mie spalle…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:54",
+   "end": "03:08",
+   "topic": "Nelle prossime ore si aspetta la convalida della misura cautelare",
+   "vector_description": "misura cautelare sedicenne giudice sabato applicato carcere tufano potrebbe fuggire condotto san san vittore Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "il sedicenne. Per il giudice, però, che sabato ha applicato la misura cautelare in carcere, Tufano potrebbe fuggire, per questo è stato condotto a San Vittore…"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:50",
+   "end": "04:04",
+   "topic": "Stupefacente senza pagarlo",
+   "vector_description": "francamente stupefacente senza pagarlo dopodiché pretesa economica rispondi coltellata oggi credere fosse Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "stupefacente senza pagarlo. Dopodiché alla pretesa economica rispondi con una coltellata, francamente oggi credere che non ci fosse l'intenzione di ledere questo ragazzo, francamente diventa molto difficile ipotizzarla…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "02:34",
+   "end": "02:47",
+   "topic": "Intimidire, non ammazzare Riccardo Argint",
+   "vector_description": "intimidire ammazzare riccardo argint dichiarazioni rese gennaro tufano corso dell interrogatorio convalida riccardo argint gennaro tufano milan Rai Milano omicidio Via Dezza David Gatti hook",
+   "summary": "intimidire, non ammazzare Riccardo Argint. Sono le dichiarazioni rese da Gennaro Tufano nel corso dell'interrogatorio di convalida del fermo che si è appena concluso nel tribunale qui di Milano, alle mie spalle…"
+  },
+  {
+   "hook_id": 2,
+   "start": "02:29",
+   "end": "02:42",
+   "topic": "Sono le dichiarazioni rese da Gennaro Tufano nel corso dell'interrogatorio di convalida",
+   "vector_description": "ero insieme david gatti eravamo andati intento intimidire ammazzare riccardo argint dichiarazioni riccardo argint david gatti gennaro tufano Rai Milano omicidio Via Dezza hook",
+   "summary": "detto da te? Sì, ero lì insieme a David Gatti, ma eravamo andati con l'intento di intimidire, non ammazzare Riccardo Argint…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:17",
+   "end": "00:24",
+   "topic": "Due ragazzi, un'amicizia e un passato",
+   "vector_description": "secondo arresto omicidio riccardo argenti sedicenne ucciso milano manette gennaro tufano anni david gatti gennaro tufano milan Riccardo Argint Rai Argint Via Dezza micro",
+   "summary": "Un secondo arresto per l'omicidio di Riccardo Argenti, il sedicenne ucciso a Milano in manette anche Gennaro Tufano 22 anni, amico di David Gatti. Due ragazzi, un'amicizia e un passato"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:15",
+   "end": "00:24",
+   "topic": "Due ragazzi, un'amicizia e un passato (2)",
+   "vector_description": "secondo arresto omicidio riccardo argenti sedicenne ucciso milano manette gennaro tufano anni david gatti gennaro tufano milan Riccardo Argint Rai Argint Via Dezza micro",
+   "summary": "Un secondo arresto per l'omicidio di Riccardo Argenti, il sedicenne ucciso a Milano in manette anche Gennaro Tufano 22 anni, amico di David Gatti. Due ragazzi, un'amicizia e un passato"
+  }
+ ]
+}

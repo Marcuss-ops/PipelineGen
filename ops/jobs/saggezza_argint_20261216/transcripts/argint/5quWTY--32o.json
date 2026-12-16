@@ -1,0 +1,320 @@
+{
+ "ok": true,
+ "video_id": "5quWTY--32o",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "translated": false,
+ "provider": "yt-dlp",
+ "text": "Come hai detto, però, mi trovo a Milano. Mi trovo davanti a questa panchina dove è morto Riccardo. Come puoi vedere, una distesa di fiori, di foto, eh di messaggi. messaggi. Ci ha colpito in particolare questo messaggio firmato una mamma. Caro Riccardo, sì, eri un bravo ragazzo, perché a 16 anni si può fare degli errori, ma questo non ti definisce cattivo. cattivo. Avevi tutta la vita per prendere la strada giusta. Questo, ecco, è il messaggio che, diciamo, eh si inserisce perfettamente nella storia di questo ragazzo che studiava pianoforte, giocava a calcio nel Milan. Ha avuto un passato nelle giovanili del Milan e purtroppo negli ultimi mesi, negli ultimi anni, aveva preso delle frequentazioni non buone, non, insomma, ottimali. Tant'è che quella sera si era dato appuntamento con questi due ragazzi di 20 anni, 21 e 22, David Gatti e Gennaro Tufano, gli autori del dell'omicidio. Questi due ragazzi, tra l'altro, in queste ore sono in stato di fermo. Nel pomeriggio ci sarà l'interrogatorio del complice di David Gatti, che è stato l'esecutore materiale del dell'omicidio. Due ragazzi dalla vita un po' più complicata. Avevano avuto in passato già delle problemi con la giustizia. In particolare sia David che Gennaro erano stati anche in comunità, perché, insomma, già nel mondo dello spaccio. Una storia molto brutta quella di dell'otto sera. Pensa, Salvo, David Gatti e il suo complice si sono dati appuntamento per incontrare il piccolo Riccardo e cercare di metterlo in guardia. Insomma, volevano toglierlo da questa piazza dove, diciamo, il ragazzo aveva iniziato a spacciare. Era una sorta di regolamento di conti per riprendersi in mano la piazza di spaccio dove ci troviamo. Dopo l'omicidio il ragazzo David si è allontanato, ha gettato l'arma in una zona periferica di Milano e con il coltello con il quale ha ucciso Riccardo ha tagliato del fumo e si è fatto insieme agli amici uno spinello, sempre nella periferia di Milano. Ha confessato, è stato fermato e naturalmente insieme a lui il complice che lo ha aiutato a commettere questo terribile omicidio. &gt;&gt; Grazie a Tommaso Mattei per questo aggiornamento",
+ "cues": [
+  {
+   "start_ms": 2480,
+   "end_ms": 5029,
+   "text": "Come hai detto, però, mi trovo a Milano. Mi trovo davanti a questa panchina dove"
+  },
+  {
+   "start_ms": 5039,
+   "end_ms": 7750,
+   "text": "è morto Riccardo. Come puoi vedere, una"
+  },
+  {
+   "start_ms": 7760,
+   "end_ms": 10950,
+   "text": "distesa di fiori, di foto, eh di"
+  },
+  {
+   "start_ms": 10960,
+   "end_ms": 12290,
+   "text": "messaggi."
+  },
+  {
+   "start_ms": 12300,
+   "end_ms": 14189,
+   "text": "messaggi. Ci ha colpito in particolare questo"
+  },
+  {
+   "start_ms": 14199,
+   "end_ms": 17309,
+   "text": "messaggio firmato una mamma. Caro"
+  },
+  {
+   "start_ms": 17319,
+   "end_ms": 19549,
+   "text": "Riccardo, sì, eri un bravo ragazzo,"
+  },
+  {
+   "start_ms": 19559,
+   "end_ms": 21750,
+   "text": "perché a 16 anni si può fare degli"
+  },
+  {
+   "start_ms": 21760,
+   "end_ms": 23670,
+   "text": "errori, ma questo non ti definisce"
+  },
+  {
+   "start_ms": 23680,
+   "end_ms": 24510,
+   "text": "cattivo."
+  },
+  {
+   "start_ms": 24520,
+   "end_ms": 27549,
+   "text": "cattivo. Avevi tutta la vita per prendere la"
+  },
+  {
+   "start_ms": 27559,
+   "end_ms": 29830,
+   "text": "strada giusta. Questo, ecco, è il"
+  },
+  {
+   "start_ms": 29840,
+   "end_ms": 33109,
+   "text": "messaggio che, diciamo, eh si inserisce"
+  },
+  {
+   "start_ms": 33119,
+   "end_ms": 34830,
+   "text": "perfettamente nella storia di questo"
+  },
+  {
+   "start_ms": 34840,
+   "end_ms": 38670,
+   "text": "ragazzo che studiava pianoforte, giocava"
+  },
+  {
+   "start_ms": 38680,
+   "end_ms": 40690,
+   "text": "a calcio nel Milan."
+  },
+  {
+   "start_ms": 40700,
+   "end_ms": 42809,
+   "text": "Ha avuto un passato nelle giovanili del"
+  },
+  {
+   "start_ms": 42819,
+   "end_ms": 45769,
+   "text": "Milan e purtroppo negli ultimi mesi,"
+  },
+  {
+   "start_ms": 45779,
+   "end_ms": 48289,
+   "text": "negli ultimi anni, aveva preso delle"
+  },
+  {
+   "start_ms": 48299,
+   "end_ms": 50890,
+   "text": "frequentazioni non"
+  },
+  {
+   "start_ms": 50900,
+   "end_ms": 53730,
+   "text": "buone, non, insomma, ottimali. Tant'è"
+  },
+  {
+   "start_ms": 53740,
+   "end_ms": 56210,
+   "text": "che quella sera si era dato appuntamento"
+  },
+  {
+   "start_ms": 56220,
+   "end_ms": 59050,
+   "text": "con questi due ragazzi di 20 anni, 21 e"
+  },
+  {
+   "start_ms": 59060,
+   "end_ms": 63210,
+   "text": "22, David Gatti e Gennaro Tufano, gli"
+  },
+  {
+   "start_ms": 63220,
+   "end_ms": 66290,
+   "text": "autori del dell'omicidio."
+  },
+  {
+   "start_ms": 66300,
+   "end_ms": 67449,
+   "text": "Questi due ragazzi, tra l'altro, in"
+  },
+  {
+   "start_ms": 67459,
+   "end_ms": 70329,
+   "text": "queste ore sono in stato di fermo. Nel"
+  },
+  {
+   "start_ms": 70339,
+   "end_ms": 72089,
+   "text": "pomeriggio ci sarà l'interrogatorio del"
+  },
+  {
+   "start_ms": 72099,
+   "end_ms": 73689,
+   "text": "complice di David Gatti, che è stato"
+  },
+  {
+   "start_ms": 73699,
+   "end_ms": 78850,
+   "text": "l'esecutore materiale del dell'omicidio."
+  },
+  {
+   "start_ms": 78860,
+   "end_ms": 80890,
+   "text": "Due ragazzi dalla vita un po' più"
+  },
+  {
+   "start_ms": 80900,
+   "end_ms": 83729,
+   "text": "complicata. Avevano avuto in passato già"
+  },
+  {
+   "start_ms": 83739,
+   "end_ms": 85769,
+   "text": "delle problemi con la giustizia. In"
+  },
+  {
+   "start_ms": 85779,
+   "end_ms": 89170,
+   "text": "particolare sia David che Gennaro erano"
+  },
+  {
+   "start_ms": 89180,
+   "end_ms": 91769,
+   "text": "stati anche in comunità, perché,"
+  },
+  {
+   "start_ms": 91779,
+   "end_ms": 94970,
+   "text": "insomma, già nel mondo dello spaccio."
+  },
+  {
+   "start_ms": 94979,
+   "end_ms": 98170,
+   "text": "Una storia molto brutta quella di"
+  },
+  {
+   "start_ms": 98180,
+   "end_ms": 102049,
+   "text": "dell'otto sera. Pensa, Salvo, David"
+  },
+  {
+   "start_ms": 102059,
+   "end_ms": 103890,
+   "text": "Gatti e il suo complice si sono dati"
+  },
+  {
+   "start_ms": 103900,
+   "end_ms": 107250,
+   "text": "appuntamento per incontrare"
+  },
+  {
+   "start_ms": 107259,
+   "end_ms": 109210,
+   "text": "il piccolo Riccardo e cercare di"
+  },
+  {
+   "start_ms": 109220,
+   "end_ms": 111689,
+   "text": "metterlo in guardia. Insomma, volevano"
+  },
+  {
+   "start_ms": 111699,
+   "end_ms": 113930,
+   "text": "toglierlo da questa piazza dove,"
+  },
+  {
+   "start_ms": 113940,
+   "end_ms": 115449,
+   "text": "diciamo, il ragazzo aveva iniziato a"
+  },
+  {
+   "start_ms": 115459,
+   "end_ms": 117890,
+   "text": "spacciare. Era una sorta di regolamento"
+  },
+  {
+   "start_ms": 117900,
+   "end_ms": 121042,
+   "text": "di conti per riprendersi in mano la"
+  },
+  {
+   "start_ms": 121052,
+   "end_ms": 123322,
+   "text": "piazza di spaccio dove ci troviamo. Dopo"
+  },
+  {
+   "start_ms": 123332,
+   "end_ms": 125402,
+   "text": "l'omicidio il ragazzo David si è"
+  },
+  {
+   "start_ms": 125412,
+   "end_ms": 129441,
+   "text": "allontanato, ha gettato l'arma in una"
+  },
+  {
+   "start_ms": 129451,
+   "end_ms": 131562,
+   "text": "zona periferica di Milano e con il"
+  },
+  {
+   "start_ms": 131572,
+   "end_ms": 135562,
+   "text": "coltello con il quale ha ucciso Riccardo"
+  },
+  {
+   "start_ms": 135572,
+   "end_ms": 138042,
+   "text": "ha tagliato del fumo e si è fatto"
+  },
+  {
+   "start_ms": 138052,
+   "end_ms": 140762,
+   "text": "insieme agli amici uno spinello, sempre"
+  },
+  {
+   "start_ms": 140772,
+   "end_ms": 142602,
+   "text": "nella periferia di Milano. Ha"
+  },
+  {
+   "start_ms": 142612,
+   "end_ms": 145282,
+   "text": "confessato, è stato fermato e"
+  },
+  {
+   "start_ms": 145292,
+   "end_ms": 148162,
+   "text": "naturalmente insieme a lui il complice"
+  },
+  {
+   "start_ms": 148172,
+   "end_ms": 151082,
+   "text": "che lo ha aiutato a commettere questo"
+  },
+  {
+   "start_ms": 151091,
+   "end_ms": 152281,
+   "text": "terribile omicidio."
+  },
+  {
+   "start_ms": 152292,
+   "end_ms": 154602,
+   "text": "&gt;&gt; Grazie a Tommaso Mattei per questo"
+  },
+  {
+   "start_ms": 154612,
+   "end_ms": 156932,
+   "text": "aggiornamento"
+  }
+ ],
+ "cue_count": 60,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1
+}

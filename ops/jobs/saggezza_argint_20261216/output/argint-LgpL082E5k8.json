@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=LgpL082E5k8",
+ "title": "Omicidio Argint, terminato l'interrogatorio di Tufano. Il legale: \"Non volevano ucciderlo\"",
+ "channel": "alanews",
+ "subject": "Riccardo Argint",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:46",
+   "end": "01:00",
+   "topic": "L'obiettivo era una minaccia o una rapina?",
+   "vector_description": "aver presente posto telefonato chat dicono escluso modo voluto evento genere obiettivo Riccardo Argint alanews Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "Che era che era presente sul posto di aver telefonato, ci sono le chat che lo dicono, ma ha escluso in ogni modo di essere di aver voluto un evento del genere. Quindi l'obiettivo era una minaccia o una rapina?"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:21",
+   "end": "01:35",
+   "topic": "Sì, sì, sì, certo",
+   "vector_description": "confermato fine chiedere venisse fermo dire sembrava fossero accorti ferita così grave Riccardo Argint alanews Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "fine mi ha fatto sì di chiedere che non mi venisse confermato il fermo, però T'ha confermato anche il fatto che, come dire, sembrava che non si fossero accorti che era una ferita così grave? Sì, sì, sì, certo…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:14",
+   "end": "02:28",
+   "topic": "Lui sapeva del coltello?",
+   "vector_description": "sappiamo credo adesso verranno andranno verificare combaciano versioni possono trarre eventuali spunti Riccardo Argint alanews Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "sappiamo quello che ha detto, però credo che adesso verranno a, andranno a verificare se combaciano le versioni, che quindi anche da lì possono trarre eventuali spunti di riscontri, di sincerità o meno. Lui sapeva del coltello?"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:57",
+   "end": "03:11",
+   "topic": "Questo incontro per cosa c'è stato?",
+   "vector_description": "fumo lui milano incontro prendere comprare gestiva piazza spaccio insieme david assolutamente milan Riccardo Argint alanews Argint omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "Quindi questo incontro per cosa c'è stato? stato?…"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:29",
+   "end": "03:43",
+   "topic": "Dicevamo che i Gatti che è andato ad",
+   "vector_description": "omicidio volontario presupporre essendo scappato pericolo fuga rappresento confermata custodia cautelare evidentemente Riccardo Argint alanews Argint Milano Via Dezza David Gatti Gennaro Tufano",
+   "summary": "con l'omicidio volontario, fa presupporre che, non essendo scappato non ci sia il pericolo di fuga. Però mi rappresento anche che se viene confermata la custodia cautelare evidentemente non serve che venga o meno confermato il fermo…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:00",
+   "end": "03:15",
+   "topic": "Per prendere fumo, per comprare fumo",
+   "vector_description": "fumo lui milano prendere comprare gestiva piazza spaccio insieme david assolutamente arrivato milan Riccardo Argint alanews Argint omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "stato? Per prendere fumo, per comprare fumo…"
+  },
+  {
+   "hook_id": 2,
+   "start": "03:03",
+   "end": "03:15",
+   "topic": "Lui non gestiva una piazza di spaccio insieme a David?",
+   "vector_description": "lui milano gestiva piazza spaccio insieme david assolutamente arrivato giorni tre settimane milan Riccardo Argint alanews Argint omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "Quindi lui non gestiva una piazza di spaccio insieme a David? No, assolutamente, lui era arrivato da 15 giorni, da tre settimane…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "03:36",
+   "end": "03:43",
+   "topic": "Confermata la custodia cautelare evidentemente non serve che venga o meno confermato il",
+   "vector_description": "confermata custodia cautelare evidentemente serve venga meno confermato fermo dicevamo gatti andato Riccardo Argint alanews Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "confermata la custodia cautelare evidentemente non serve che venga o meno confermato il fermo. Dicevamo che i Gatti che è andato ad"
+  },
+  {
+   "micro_id": 2,
+   "start": "03:11",
+   "end": "03:18",
+   "topic": "Mezzo che non era non era a Milano",
+   "vector_description": "mezzo milano chiesto insomma confermato fermo effetti milan Riccardo Argint alanews Argint omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "mezzo che non era non era a Milano. E io ho chiesto che, insomma, non mi viene confermato il fermo perché in, effetti"
+  }
+ ]
+}

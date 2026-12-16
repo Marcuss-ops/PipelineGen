@@ -1,0 +1,225 @@
+{
+ "ok": true,
+ "video_id": "y6HkVn8S1aQ",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "translated": false,
+ "provider": "yt-dlp",
+ "text": "La processione silenziosa davanti al cancello di casa di Riccardo Argirò, dei compagni di scuola con la professoressa. &gt;&gt; Entrate in punta di piedi nella vita delle persone. &gt;&gt; La stessa processione percorre poi i pochi metri che separano l'abitazione dal parco, vicino al centro dove il sedicenne è stato ucciso da una coltellata al petto. Le panchine accanto alle quali si è accasciato la scorsa notte già colme di fiori si riempiono ancora. Ciao Riccardo, il tuo futuro era ancora tutto da scrivere, invece siamo qui a piangerti, si legge in una lettera. Chi lo vedeva tutti i giorni sui banchi resta in silenzio, ugualmente sconvolti, ma più disposti a parlare i suoi ex compagni. compagni. &gt;&gt; Avevo fatto le medie con lui, un ragazzo della nostra età che io vedevo tutte le mattine a scuola molto spesso. &gt;&gt; Un amico con cui abbiamo passato tanti bei momenti, ecco. Nutriva una passione smisurata per il calcio. Ha sicuramente un tratto suo distintivo. &gt;&gt; La maglia delle giovanili del Milan indossata fino a 2 anni fa. Custodiremo per sempre il suo talento e il suo spirito sportivo, hanno scritto oggi i rossoNeri sui social. Qui ha nemmeno 10 anni anche l'altra grande passione, quella per il piano. Addosso gli sono stati trovati soldi e cellulare, remota quindi l'ipotesi di una rapina finita male, mentre un bilancino trovato al parco e 100 g di hashish in casa spingono le indagini dei carabinieri verso il mondo del piccolo spaccio nella zona. &gt;&gt; L'inchiesta",
+ "cues": [
+  {
+   "start_ms": 2480,
+   "end_ms": 4549,
+   "text": "La processione silenziosa davanti al cancello di casa di Riccardo Argirò, dei"
+  },
+  {
+   "start_ms": 4559,
+   "end_ms": 6990,
+   "text": "compagni di scuola con la professoressa."
+  },
+  {
+   "start_ms": 7000,
+   "end_ms": 8950,
+   "text": "&gt;&gt; Entrate in punta di piedi nella vita"
+  },
+  {
+   "start_ms": 8960,
+   "end_ms": 10069,
+   "text": "delle persone."
+  },
+  {
+   "start_ms": 10079,
+   "end_ms": 11710,
+   "text": "&gt;&gt; La stessa processione percorre poi i"
+  },
+  {
+   "start_ms": 11720,
+   "end_ms": 13590,
+   "text": "pochi metri che separano l'abitazione"
+  },
+  {
+   "start_ms": 13600,
+   "end_ms": 15229,
+   "text": "dal parco, vicino al centro dove il"
+  },
+  {
+   "start_ms": 15239,
+   "end_ms": 16709,
+   "text": "sedicenne è stato ucciso da una"
+  },
+  {
+   "start_ms": 16719,
+   "end_ms": 18490,
+   "text": "coltellata al petto."
+  },
+  {
+   "start_ms": 18500,
+   "end_ms": 20190,
+   "text": "Le panchine accanto alle quali si è"
+  },
+  {
+   "start_ms": 20200,
+   "end_ms": 22069,
+   "text": "accasciato la scorsa notte già colme di"
+  },
+  {
+   "start_ms": 22079,
+   "end_ms": 24190,
+   "text": "fiori si riempiono ancora. Ciao"
+  },
+  {
+   "start_ms": 24200,
+   "end_ms": 26149,
+   "text": "Riccardo, il tuo futuro era ancora tutto"
+  },
+  {
+   "start_ms": 26159,
+   "end_ms": 27869,
+   "text": "da scrivere, invece siamo qui a"
+  },
+  {
+   "start_ms": 27879,
+   "end_ms": 29990,
+   "text": "piangerti, si legge in una lettera."
+  },
+  {
+   "start_ms": 30000,
+   "end_ms": 31789,
+   "text": "Chi lo vedeva tutti i giorni sui banchi"
+  },
+  {
+   "start_ms": 31799,
+   "end_ms": 33949,
+   "text": "resta in silenzio, ugualmente sconvolti,"
+  },
+  {
+   "start_ms": 33959,
+   "end_ms": 35990,
+   "text": "ma più disposti a parlare i suoi ex"
+  },
+  {
+   "start_ms": 36000,
+   "end_ms": 36710,
+   "text": "compagni."
+  },
+  {
+   "start_ms": 36720,
+   "end_ms": 39149,
+   "text": "compagni. &gt;&gt; Avevo fatto le medie con lui, un ragazzo"
+  },
+  {
+   "start_ms": 39159,
+   "end_ms": 41870,
+   "text": "della della nostra età che io vedevo"
+  },
+  {
+   "start_ms": 41880,
+   "end_ms": 44870,
+   "text": "tutte le mattine a scuola molto spesso."
+  },
+  {
+   "start_ms": 44880,
+   "end_ms": 47469,
+   "text": "&gt;&gt; Un amico con cui abbiamo passato tanti"
+  },
+  {
+   "start_ms": 47479,
+   "end_ms": 51749,
+   "text": "bei momenti, ecco. Nutriva una passione"
+  },
+  {
+   "start_ms": 51759,
+   "end_ms": 53789,
+   "text": "smisurata per per il calcio. Ha"
+  },
+  {
+   "start_ms": 53799,
+   "end_ms": 57309,
+   "text": "sicuramente un un tratto suo distintivo."
+  },
+  {
+   "start_ms": 57319,
+   "end_ms": 58949,
+   "text": "&gt;&gt; La maglia delle giovanili del Milan"
+  },
+  {
+   "start_ms": 58959,
+   "end_ms": 61230,
+   "text": "indossata fino a 2 anni fa. Custodiremo"
+  },
+  {
+   "start_ms": 61240,
+   "end_ms": 62670,
+   "text": "per sempre il suo talento e il suo"
+  },
+  {
+   "start_ms": 62680,
+   "end_ms": 64309,
+   "text": "spirito sportivo, hanno scritto oggi i"
+  },
+  {
+   "start_ms": 64319,
+   "end_ms": 66790,
+   "text": "rossoNeri sui social. Qui ha nemmeno 10"
+  },
+  {
+   "start_ms": 66800,
+   "end_ms": 68670,
+   "text": "anni anche l'altra grande passione,"
+  },
+  {
+   "start_ms": 68680,
+   "end_ms": 71390,
+   "text": "quella per il piano."
+  },
+  {
+   "start_ms": 71400,
+   "end_ms": 73110,
+   "text": "Addosso gli sono stati trovati soldi e"
+  },
+  {
+   "start_ms": 73120,
+   "end_ms": 75229,
+   "text": "cellulare, remota quindi l'ipotesi di"
+  },
+  {
+   "start_ms": 75239,
+   "end_ms": 77150,
+   "text": "una rapina finita male, mentre un"
+  },
+  {
+   "start_ms": 77160,
+   "end_ms": 79229,
+   "text": "bilancino trovato al parco e 100 g di"
+  },
+  {
+   "start_ms": 79239,
+   "end_ms": 81509,
+   "text": "hashish in casa spingono le indagini dei"
+  },
+  {
+   "start_ms": 81519,
+   "end_ms": 83110,
+   "text": "carabinieri verso il mondo del piccolo"
+  },
+  {
+   "start_ms": 83120,
+   "end_ms": 85670,
+   "text": "spaccio nella zona."
+  },
+  {
+   "start_ms": 85680,
+   "end_ms": 87919,
+   "text": "&gt;&gt; L'inchiesta"
+  }
+ ],
+ "cue_count": 41,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1
+}

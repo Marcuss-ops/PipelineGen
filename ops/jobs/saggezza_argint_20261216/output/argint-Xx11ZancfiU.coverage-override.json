@@ -1,0 +1,26 @@
+{
+ "reason": "Xx11ZancfiU dura 16.5 min: con bucket da 10 min esistono solo 2 bucket (soglia 3 non raggiungibile sotto i 20 min); 8 clip distribuite su tutto il video",
+ "date": "2026-12-16",
+ "video_id": "Xx11ZancfiU",
+ "batch": "argint-Xx11ZancfiU",
+ "report": {
+  "video_id": "Xx11ZancfiU",
+  "duration_s": 988.4,
+  "clips": 8,
+  "hooks": 2,
+  "micros": 2,
+  "min_clips": 8,
+  "min_hooks": 2,
+  "min_micro": 2,
+  "bucket_min": 10,
+  "buckets_covered": 2,
+  "min_buckets": 3,
+  "max_gap_min": 3.8,
+  "missing_buckets": [],
+  "duplicate_topics": [],
+  "failures": [
+   "buckets 2 < 3"
+  ],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

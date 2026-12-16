@@ -1,0 +1,135 @@
+{
+ "ok": true,
+ "video_id": "m2mrrwdnuaY",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "translated": false,
+ "provider": "yt-dlp",
+ "text": "Distrutti e devastati per un epilogo che nessuno immaginava. Questi i sentimenti provati dai due giovani accusati per l'omicidio di Riccardo Argint, il sedicenne ucciso a Milano la sera dell'8 dicembre nel Parco di Via Giuseppe Dezza, in zona Solari. L'avvocata Claudia Michela, che difende David Gatti, ha parlato di un ragazzo devastato per quanto accaduto, esprimendo rispetto per la famiglia della vittima. Anche l'avvocato Wilmer Perga, legale di Gennaro Tufano, ha descritto il proprio assistito come profondamente provato. Tufano, accusato di aver organizzato l'incontro culminato nella morte del sedicenne, ha risposto alle domande degli inquirenti e attende ora gli esiti dell'autopsia e gli ulteriori accertamenti. La GIP di Milano Lorenza Pasquinelli ha convalidato il fermo di Gatti, accusato di omicidio, e disposto la custodia cautelare in carcere.",
+ "cues": [
+  {
+   "start_ms": 3180,
+   "end_ms": 5529,
+   "text": "Distrutti e devastati per un epilogo che nessuno immaginava. Questi i sentimenti"
+  },
+  {
+   "start_ms": 5539,
+   "end_ms": 7049,
+   "text": "provati dai due giovani accusati per"
+  },
+  {
+   "start_ms": 7059,
+   "end_ms": 8849,
+   "text": "l'omicidio di Riccardo Argint, il"
+  },
+  {
+   "start_ms": 8859,
+   "end_ms": 11010,
+   "text": "sedicenne ucciso a Milano la sera dell'8"
+  },
+  {
+   "start_ms": 11020,
+   "end_ms": 12649,
+   "text": "dicembre nel Parco di Via Giuseppe"
+  },
+  {
+   "start_ms": 12659,
+   "end_ms": 14450,
+   "text": "Dezza, in zona Solari. L'avvocata"
+  },
+  {
+   "start_ms": 14460,
+   "end_ms": 16530,
+   "text": "Claudia Michela, che difende David"
+  },
+  {
+   "start_ms": 16540,
+   "end_ms": 18090,
+   "text": "Gatti, ha parlato di un ragazzo"
+  },
+  {
+   "start_ms": 18100,
+   "end_ms": 19449,
+   "text": "devastato per quanto accaduto,"
+  },
+  {
+   "start_ms": 19459,
+   "end_ms": 21010,
+   "text": "esprimendo rispetto per la famiglia"
+  },
+  {
+   "start_ms": 21020,
+   "end_ms": 22969,
+   "text": "della vittima. Anche l'avvocato Wilmer"
+  },
+  {
+   "start_ms": 22979,
+   "end_ms": 24969,
+   "text": "Perga, legale di Gennaro Tufano, ha"
+  },
+  {
+   "start_ms": 24979,
+   "end_ms": 26449,
+   "text": "descritto il proprio assistito come"
+  },
+  {
+   "start_ms": 26459,
+   "end_ms": 28809,
+   "text": "profondamente provato. Tufano, accusato"
+  },
+  {
+   "start_ms": 28819,
+   "end_ms": 30729,
+   "text": "di aver organizzato l'incontro culminato"
+  },
+  {
+   "start_ms": 30739,
+   "end_ms": 32649,
+   "text": "nella morte del sedicenne, ha risposto"
+  },
+  {
+   "start_ms": 32659,
+   "end_ms": 34249,
+   "text": "alle domande degli inquirenti e attende"
+  },
+  {
+   "start_ms": 34259,
+   "end_ms": 35570,
+   "text": "ora gli esiti dell'autopsia e gli"
+  },
+  {
+   "start_ms": 35580,
+   "end_ms": 37809,
+   "text": "ulteriori accertamenti. La GIP di Milano"
+  },
+  {
+   "start_ms": 37819,
+   "end_ms": 39370,
+   "text": "Lorenza Pasquinelli ha convalidato il"
+  },
+  {
+   "start_ms": 39380,
+   "end_ms": 41010,
+   "text": "fermo di Gatti, accusato di omicidio, e"
+  },
+  {
+   "start_ms": 41020,
+   "end_ms": 42649,
+   "text": "disposto la custodia cautelare in"
+  },
+  {
+   "start_ms": 42659,
+   "end_ms": 44979,
+   "text": "carcere."
+  }
+ ],
+ "cue_count": 23,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1
+}

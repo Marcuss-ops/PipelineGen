@@ -1,7 +1,7 @@
 # Audit forense velocità massima e sprechi — 2026-12-16
 
 **Data:** 2026-12-16
-**Stato:** CHIUSURA PARZIALE (2026-12-16): deployati in produzione `chronon3d_cli` Release (`-O3`, 173 MB), `renderinggen` (fix `chronon.report: false`) e il nuovo binario `pipelinegen` (commit `164648f30`, `/ready` ok `git_dirty=false`). Chiusi sul piano codice+deploy i ticket 02, 05, 06, 08 (e parte di 01/04); restano aperti 03, 07, 09 e i residui di 01/04/05.
+**Stato:** CHIUSURA PARZIALE (2026-12-16): deployati in produzione `chronon3d_cli` Release (`-O3`, 173 MB), `renderinggen` (fix `chronon.report: false`) e il nuovo binario `pipelinegen` (commit `164648f30`, `/ready` ok `git_dirty=false`). Chiusi sul piano codice+deploy i ticket 02, 05, 06, 08 (e parte di 01/04); restano aperti 03, 07, 09 e i residui di 01/04/05. **Aggiornamento 19:20Z:** stato live verificato e analisi misurata dei job Garlasco/Malanga in [10](10-stato-live-e-analisi-job-garlasco-malanga-20261216.md): deploy attivo, coda vuota, nessun render post-deploy; 34 job `script.generate` Garlasco/Malanga del 16/12 = 15 riusciti, 6 falliti, 13 annullati, 547 min di attesa lane su 363 min di esecuzione; da consegnare malanga 01, garlasco_only 06 e 9 episodi garofano del 15/12.
 **Scopo:** Verifica puntuale (vero vs falso/impreciso/mancante) degli 8 ticket aperti in [`../perf-waste-20261216/00-INDEX.md`](../perf-waste-20261216/00-INDEX.md) + piani operativi completi **per filo e per segno** per ogni problema reale riscontrato su endpoint, render, GPU, estrazione, audio, preflight e database.
 
 ---
@@ -51,3 +51,15 @@
 3. **Ondata 3 — Ottimizzazione profonda motore GPU & architettura (Giorni 5+):**
    - **[03](03-P0-chronon3d-cache-layer-statici-testo-ombre-maschere.md)** (cache GPU layer statici, `DropShadow`, SDF `mask_rounded_rect`, solo sui pass >5% misurati sul binario **Release**)
    - **[09](09-P2-render-episodio-unico-vs-clip-cache-decisione-architetturale.md)** (valutazione finale chapter/single-render solo se l'overhead residuo lo giustifica)
+
+---
+
+## 4. Stato al 2026-12-16 19:20Z — misure e prossimi passi
+
+Tutto il dettaglio in [10 — Stato live e analisi job Garlasco/Malanga](10-stato-live-e-analisi-job-garlasco-malanga-20261216.md).
+
+- **Deploy attivo:** `pipelinegen` `164648f30` dal 19:00Z, `renderinggen-worker` 18:46Z (`NVENC avcC recertification: 1`, `chronon report telemetry: false`, `gpu_lanes=2`), `chronon3d`/`chronon3d-b` Release dal 18:44Z, drop-in `chronon3d-b` allineati, VRAM a riposo 447 MiB. Coda job vuota.
+- **Nessun render post-deploy:** tutte le misure dei job sono pre-deploy (binario vecchio, Chronon Debug, x264 canonico). Serve un canary per chiudere 01/02/04/09 e validare 08.
+- **Dove si perde tempo (misurato):** attesa lane longform 547 min su 15 job riusciti (60% dell'end-to-end; max 294 min) perché `script_longform_max_concurrent` resta default 1; `VOICEOVER` 83–91% del wall di episodio = render GPU (40–91 ms/frame su Debug, 2221 s su 2 corsie per 83 clip) + canonico x264 (5,5–6,6 s/clip, 552 s); code finali `remote_final_job` 150–326 s e `audio_compile` 100–262 s.
+- **Prossimi passi:** (1) canary `garlasco_only_06` o `malanga_01`; (2) `script_longform_max_concurrent: 2`; (3) `gpu_lanes` 3–4 con istanze c/d e VRAM ~15,9 GB libera; (4) ticket 07 (`audio_render`, Drive async); (5) TTL `/ready` 15 s → 60–120 s; (6) reinstallare vcpkg e poi ticket 03.
+- **Gap di consegna:** `malanga_01` (annullato, mai reinviato), `garlasco_only_06` (fallito col binario vecchio), `garlasco_garofano` ep. 01 e 03–10 (annullati il 15/12, mai reinviati).

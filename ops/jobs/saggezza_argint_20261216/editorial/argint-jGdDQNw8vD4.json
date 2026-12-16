@@ -1,0 +1,81 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=jGdDQNw8vD4",
+ "title": "Omicidio di Riccardo Argint, le accuse ai due fermati - 1mattina News 15/12/2026",
+ "channel": "Rai",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Rai"
+ ],
+ "mentioned_people": [
+  "David Gatti",
+  "Gennaro Tufano",
+  "Via Dezza",
+  "Riccardo Argint"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-jGdDQNw8vD4",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "Era quindi, scrive il pm, un programma criminoso rispetto al quale",
+   "vector_description": "incontro parchetto via dezza organizzato prendere droga spaventare riccardo aggradi allontanarlo piazza david gatti gennaro tufano via dezza Riccardo Argint Rai Argint Milano omicidio",
+   "summary": "L'incontro nel parchetto di via Dezza era stato organizzato per prendere la droga, spaventare Riccardo Aggradi e allontanarlo dalla piazza, non per ucciderlo. Questo sostengono i due fermati, ma David Gatti si era portato il coltello e Gennaro Tufano lo sapeva…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:18",
+   "end": "00:32",
+   "topic": "Gatti ha incontrato in carcere il suo avvocato che lo descrive come molto provato",
+   "vector_description": "aggressione mortale vittima rappresentava possibile sviluppo imputabile dunque entrambi gatti incontrato carcere Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "l'aggressione mortale della vittima rappresentava un possibile sviluppo imputabile dunque a entrambi. Gatti ha incontrato in carcere il suo avvocato che lo descrive come molto provato…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:46",
+   "end": "00:59",
+   "topic": "Aveva buttato il coltello in una cava",
+   "vector_description": "giudice buttato coltello cava racconto definisce parte strumentale tutto attendibile rilevando personalità Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "aveva buttato il coltello in una cava. Un racconto che il giudice definisce in parte strumentale e non del tutto attendibile, rilevando anche la personalità di Gatti capace di reazioni violente e incontrollate…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:03",
+   "end": "01:16",
+   "topic": "Presente sul posto, ma ha escluso in ogni modo di essere di aver voluto un evento del",
+   "vector_description": "presente posto escluso modo aver voluto evento genere difesa chiesto rimetterlo libertà Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "presente sul posto, ma ha escluso in ogni modo di essere di aver voluto un evento del genere. La difesa ha chiesto di rimetterlo in libertà perché non avrebbe partecipato all'omicidio…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:04",
+   "end": "00:15",
+   "topic": "Era quindi, scrive il pm, un programma",
+   "vector_description": "incontro parchetto via dezza organizzato prendere droga spaventare riccardo aggradi allontanarlo piazza david gatti gennaro tufano via dezza Riccardo Argint Rai Argint Milano omicidio hook",
+   "summary": "L'incontro nel parchetto di via Dezza era stato organizzato per prendere la droga, spaventare Riccardo Aggradi e allontanarlo dalla piazza, non per ucciderlo…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:06",
+   "end": "00:15",
+   "topic": "Allontanarlo dalla piazza, non per ucciderlo",
+   "vector_description": "allontanarlo piazza ucciderlo sostengono due fermati david gatti portato coltello gennaro tufano david gatti gennaro tufano Riccardo Argint Rai Argint Milano omicidio Via Dezza micro",
+   "summary": "allontanarlo dalla piazza, non per ucciderlo. Questo sostengono i due fermati, ma David Gatti si era portato il coltello e Gennaro Tufano lo sapeva. Era quindi, scrive il pm, un programma"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:08",
+   "end": "00:15",
+   "topic": "Era quindi, scrive il pm, un programma (2)",
+   "vector_description": "ucciderlo sostengono due fermati david gatti portato coltello gennaro tufano sapeva scrive david gatti gennaro tufano Riccardo Argint Rai Argint Milano omicidio Via Dezza micro",
+   "summary": "ucciderlo. Questo sostengono i due fermati, ma David Gatti si era portato il coltello e Gennaro Tufano lo sapeva. Era quindi, scrive il pm, un programma"
+  }
+ ]
+}

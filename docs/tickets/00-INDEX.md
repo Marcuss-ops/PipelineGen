@@ -2,6 +2,19 @@
 
 **Aggiornato:** 2026-12-16
 **Fonte di verità:** questo file per lo stato; il ticket per l'evidenza.
+
+**Aggiornamento del 2026-12-16 19:20Z:**
+[perf-max-speed-audit-20261216/10-stato-live-e-analisi-job-garlasco-malanga-20261216.md](perf-max-speed-audit-20261216/10-stato-live-e-analisi-job-garlasco-malanga-20261216.md)
+— stato live dopo il deploy delle 18:43–19:00 (`pipelinegen` `164648f30`,
+`chronon3d_cli` Release, `renderinggen` con `chronon.report: false` e
+`native_avcc_sha256` attivo), nessun render post-deploy, e analisi misurata
+dei job Garlasco/Malanga del 15–16/12: 34 `script.generate` del 16/12
+(15 riusciti, 6 falliti, 13 annullati), 547 min di attesa lane su 363 min di
+esecuzione, `VOICEOVER` 83–91% del wall (render GPU + canonico x264), code
+finali `remote_final_job` 150–326 s e `audio_compile` 100–262 s. Da consegnare:
+`malanga_01`, `garlasco_only_06`, 9 episodi `garlasco_garofano` del 15/12.
+Residui aperti: `script_longform_max_concurrent` default 1, `gpu_lanes` 2,
+TTL `/ready` 15 s, ticket 03 bloccato da `vcpkg_installed`, ticket 07 aperto.
 **Regola di chiusura:** un ticket `RISOLTO` deve contenere uno SHA (o un
 comando con output) che lo dimostri. Un ticket senza prova resta `APERTO`.
 

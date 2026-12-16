@@ -1,0 +1,81 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=MERSAkzrB8Y",
+ "title": "Riccardo Argint, la confessione del 21enne indagato - 1mattina News 11/12/2026",
+ "channel": "Rai",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Rai"
+ ],
+ "mentioned_people": [
+  "Milan",
+  "Riccardo Argint",
+  "David Gatti",
+  "Gennaro Tufano"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-MERSAkzrB8Y",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:18",
+   "topic": "Sono stato io, l'ho fatto per difendermi",
+   "vector_description": "difendermi parole ventunenne italiano confessato ucciso riccardo argenti voleva facesse concorrenza spaccio Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "Sono stato io, l'ho fatto per difendermi. Le parole del ventunenne italiano che ha confessato di avere ucciso Riccardo Argenti…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:20",
+   "end": "00:33",
+   "topic": "Non si era presentato da solo e aveva con sé un manganello telescopico",
+   "vector_description": "presentato solo manganello telescopico sarebbe cominciata colluttazione poi coltellata fatale petto indagato Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "non si era presentato da solo e aveva con sé un manganello telescopico. Sarebbe cominciata una colluttazione poi la coltellata fatale al petto…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:39",
+   "end": "00:53",
+   "topic": "L'agguato prosegue il viavai di amici",
+   "vector_description": "agguato prosegue viavai amici guarda vogliamo dire niente omaggi riccardo continuano accumularsi milan Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "l'agguato prosegue il viavai di amici. Guarda, non vogliamo dire niente…"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:55",
+   "end": "01:06",
+   "topic": "Abbiate più cura delle nostre vite e del nostro futuro",
+   "vector_description": "abbiate cura nostre vite nostro futuro pensare porto cane passeggio muore ragazzo Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "Abbiate più cura delle nostre vite e del nostro futuro. Pensare che dove io porto il cane a passeggio muore un ragazzo da solo, di notte, dissanguato, al freddo."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:04",
+   "end": "00:16",
+   "topic": "Sono stato io, l'ho fatto per difendermi (2)",
+   "vector_description": "difendermi parole ventunenne italiano confessato ucciso riccardo argenti voleva facesse concorrenza spaccio Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "Sono stato io, l'ho fatto per difendermi. Le parole del ventunenne italiano che ha confessato di avere ucciso Riccardo Argenti…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:08",
+   "end": "00:18",
+   "topic": "Ucciso Riccardo Argenti",
+   "vector_description": "ucciso riccardo argenti voleva facesse concorrenza spaccio zona riteneva teso trappola fingendo Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "ucciso Riccardo Argenti. Non voleva gli facesse concorrenza nello spaccio in una zona che riteneva sua e gli ha teso una trappola, fingendo di voler comprare hashish per €500. Il sedicenne aveva intuito l'inganno"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:16",
+   "end": "00:24",
+   "topic": "Sarebbe cominciata una colluttazione poi la coltellata fatale al petto",
+   "vector_description": "hashish sedicenne intuito inganno presentato solo manganello telescopico sarebbe cominciata colluttazione poi Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "hashish per €500. Il sedicenne aveva intuito l'inganno non si era presentato da solo e aveva con sé un manganello telescopico. Sarebbe cominciata una colluttazione poi la coltellata fatale al petto."
+  }
+ ]
+}

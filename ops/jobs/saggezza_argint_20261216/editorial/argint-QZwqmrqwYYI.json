@@ -1,0 +1,80 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=QZwqmrqwYYI",
+ "title": "Omicidio del 16enne a Milano, una residente: \"Qui gira una banda, aggredito anche mio figlio\"",
+ "channel": "La Repubblica",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "La Repubblica"
+ ],
+ "mentioned_people": [
+  "Riccardo Argint",
+  "David Gatti",
+  "Gennaro Tufano"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-QZwqmrqwYYI",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:09",
+   "end": "00:23",
+   "topic": "Figlio eh in ottobre è stato aggredito",
+   "vector_description": "aggredito sera figlio ottobre ovviamente abbiamo chiamato polizia intervenuta dopo mezz ora Riccardo Argint La Repubblica Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "figlio eh in ottobre è stato aggredito. Ovviamente abbiamo chiamato la polizia che è intervenuta dopo mezz'ora…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:30",
+   "end": "00:44",
+   "topic": "Punto eh di ragazzi che si prendevano a pietrate, ok?",
+   "vector_description": "punto ragazzi prendevano pietrate volevo segnalato dappertutto municipio zona chiedendo telecamere Riccardo Argint La Repubblica Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "punto eh di ragazzi che si prendevano a pietrate, ok? Quindi eh volevo ho segnalato un po' dappertutto anche al Municipio di zona questa cosa, chiedendo più telecamere"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:02",
+   "end": "01:16",
+   "topic": "Eh però, ecco, siamo arrivati a Ma chi erano queste persone?",
+   "vector_description": "alcuni arrivati queste persone lui mio figlio testuali parole extracomunitari italiani aggressioni Riccardo Argint La Repubblica Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "eh però, ecco, siamo arrivati a Ma chi erano queste persone? Eh le chi erano?…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:34",
+   "end": "01:48",
+   "topic": "Fatta neppure lui, non ci sono",
+   "vector_description": "proprio colpito volte fatta neppure lui banda sera prima personalmente infatti chiamato Riccardo Argint La Repubblica Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "fatta neppure lui, non ci sono. Le hanno colpito più volte…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:04",
+   "end": "01:14",
+   "topic": "Chi erano queste persone?",
+   "vector_description": "alcuni queste persone lui mio figlio testuali parole extracomunitari italiani aggressioni scopo Riccardo Argint La Repubblica Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "Ma chi erano queste persone? Eh le chi erano?…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:10",
+   "end": "01:17",
+   "topic": "Testuali parole mi ha detto, erano alcuni extracomunitari, alcuni italiani",
+   "vector_description": "alcuni testuali parole extracomunitari italiani aggressioni scopo rapina Riccardo Argint La Repubblica Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "testuali parole mi ha detto, erano alcuni extracomunitari, alcuni italiani. Ma sono aggressioni a scopo di rapina? No."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:16",
+   "end": "01:22",
+   "topic": "Sono aggressioni a scopo di rapina?",
+   "vector_description": "aggressioni scopo rapina assolutamente semplicemente dare fastidio cercare rissa Riccardo Argint La Repubblica Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "Ma sono aggressioni a scopo di rapina? No. No, assolutamente no, è semplicemente per dare fastidio, cercare la rissa."
+  }
+ ]
+}

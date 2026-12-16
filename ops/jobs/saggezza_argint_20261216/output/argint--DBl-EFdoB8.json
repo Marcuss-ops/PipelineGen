@@ -1,0 +1,100 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=-DBl-EFdoB8",
+ "title": "Omicidio di Riccardo Argint. Tutto quello che non torna",
+ "channel": "Alground Geopolitica - Alessandro Trizio",
+ "subject": "Riccardo Argint",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "500 euro, una coltellata",
+   "vector_description": "coltellata euro notte riccardo argint sedicenne buona famiglia pulcini milan esce casa riccardo argint Alground Geopolitica - Alessandro Trizio Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "500 euro, una coltellata. La notte di Riccardo Argint…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:57",
+   "end": "02:11",
+   "topic": "Probabilmente un coltello, non c'è",
+   "vector_description": "probabilmente coltello parco restano manganello precisione riccardo ancora portafoglio cellulare casa carabinieri Riccardo Argint Alground Geopolitica - Alessandro Trizio Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "probabilmente un coltello, non c'è. Nel parco restano un manganello e un di precisione…"
+  },
+  {
+   "clip_id": 3,
+   "start": "04:14",
+   "end": "04:28",
+   "topic": "Nel frattempo due giovani sono sotto esame in Via Moscova",
+   "vector_description": "frattempo due giovani sotto esame via moscova mattinata david gatti anni nato david gatti milan Riccardo Argint Alground Geopolitica - Alessandro Trizio Argint Milano omicidio Via Dezza Gennaro Tufano",
+   "summary": "Nel frattempo due giovani sono sotto esame in Via Moscova. In mattinata David Gatti, 21 anni, nato a Milano nel settembre 2005, si presenta in procura con la sua avvocata Claudia Michela…"
+  },
+  {
+   "clip_id": 4,
+   "start": "05:06",
+   "end": "05:20",
+   "topic": "Per la procura c'è anche un concreto pericolo di fuga",
+   "vector_description": "investigativo arriva quasi contemporanea confessione rende magistrata luisa baima bollone attendibile scatta luisa baima bollone san vittore Riccardo Argint Alground Geopolitica - Alessandro Trizio Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "investigativo arriva quasi in contemporanea alla confessione e la rende, per la magistrata Luisa Baima Bollone, attendibile. Scatta il fermo…"
+  },
+  {
+   "clip_id": 5,
+   "start": "06:43",
+   "end": "06:57",
+   "topic": "Accertamenti biologici",
+   "vector_description": "accertamenti biologici diranno gatti davvero colpito prima coltellata manganello contro coltello qui Riccardo Argint Alground Geopolitica - Alessandro Trizio Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "accertamenti biologici. Diranno se Gatti è stato davvero colpito prima della coltellata…"
+  },
+  {
+   "clip_id": 6,
+   "start": "08:32",
+   "end": "08:46",
+   "topic": "Che ruolo ha avuto il secondo indagato?",
+   "vector_description": "parchetto ruolo avuto secondo indagato terza persona ricercata esiste dov arma portata Riccardo Argint Alground Geopolitica - Alessandro Trizio Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "parchetto? E che ruolo ha avuto il secondo indagato?…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:21",
+   "end": "00:33",
+   "topic": "Costituisce, ma la confessione non chiude il caso, apre le domande più scomode",
+   "vector_description": "costituisce confessione chiude caso apre domande scomode poco passate martedì dicembre sera riccardo argint milan Alground Geopolitica - Alessandro Trizio Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "costituisce, ma la confessione non chiude il caso, apre le domande più scomode. Sono da poco passate le 22:30 di martedì 8 dicembre, la sera dell'Immacolata…"
+  },
+  {
+   "hook_id": 2,
+   "start": "05:20",
+   "end": "05:35",
+   "topic": "Di metri dal luogo del delitto",
+   "vector_description": "metri luogo delitto coetaneo indagato concorso piede libero secondo maggior parte fonti Riccardo Argint Alground Geopolitica - Alessandro Trizio Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "di metri dal luogo del delitto. Un coetaneo è indagato in concorso a piede libero, secondo la maggior parte delle fonti…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:46",
+   "end": "00:52",
+   "topic": "Tre ore dopo verrà svegliata dai Carabinieri",
+   "vector_description": "tre ore dopo verrà svegliata dai carabinieri porta casa parchetto via dezza via dezza Riccardo Argint Alground Geopolitica - Alessandro Trizio Argint Milano omicidio David Gatti Gennaro Tufano micro",
+   "summary": "tre ore dopo verrà svegliata dai Carabinieri. Tra la porta di casa e il parchetto di Via Dezza ci sono appena 500 metri. Riccardo non li percorrerà"
+  },
+  {
+   "micro_id": 2,
+   "start": "07:31",
+   "end": "07:38",
+   "topic": "Del fermo e il carcere, soprattutto per il pericolo di reiterazione del reato",
+   "vector_description": "fermo carcere soprattutto pericolo reiterazione reato venerdì dicembre pomeriggio iniziato interrogatorio convalida Riccardo Argint Alground Geopolitica - Alessandro Trizio Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "del fermo e il carcere, soprattutto per il pericolo di reiterazione del reato. Venerdì 11 dicembre, nel pomeriggio, è iniziato l'interrogatorio di convalida davanti al giudice per le indagini"
+  },
+  {
+   "micro_id": 3,
+   "start": "09:00",
+   "end": "09:06",
+   "topic": "Accettare non è la droga né il coltello è la scala",
+   "vector_description": "accettare droga coltello scala parchetto quartiere ricco due ragazzi Riccardo Argint Alground Geopolitica - Alessandro Trizio Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "accettare non è la droga né il coltello è la scala. €500, un parchetto in un quartiere ricco, due ragazzi di 16 e 21"
+  }
+ ]
+}

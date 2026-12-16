@@ -1,0 +1,225 @@
+{
+ "ok": true,
+ "video_id": "2oI7RL8N624",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "translated": false,
+ "provider": "yt-dlp",
+ "text": "Non mi spiego come sia successo, non mi spiego perché sia successo, ma posso solo dire che potevo essere io. &gt;&gt; C'ho un figlio di 21 anni veniva viene qua spesso a giocare. Questa è una zona che in teoria dovrebbe essere sicura, però evidentemente c'è sempre il pericolo dietro l'angolo. &gt;&gt; Padri e figli, madri che sospirano e piangono. Sono arrivati alla spicciolata per lasciare un segno, per dare un messaggio. Chi porta un fiore, chi stringe tra le mani una candela, lacrime e lumini. Camminano stretti nei loro giubbotti, si inchinano sbigottiti davanti a questa panchina diventata un simbolo, qui dove Riccardo Argint ha lasciato i suoi 16 anni. anni. &gt;&gt; È un intero quartiere che è praticamente schiavo eh della mancanza di sicurezza. &gt;&gt; Mia figlia adolescente, io sono preoccupata. Quando torna, non può tornar da sola, non può uscir da sola. &gt;&gt; In 350 hanno partecipato alla veglia di preghiera nella chiesa di Santa Maria del Rosario a Milano, poi a gruppi sono venuti qui nel Parco di Via Dezza, quadrante sud della città. Una zona residenziale vicino a Porta Genova, un tempo considerata elegante e tranquilla, adesso, negli occhi di tutti, si legge sgomento e paura. Il quartiere è sotto shock dopo l'assassinio dello studente a pochi passi da casa e chiede più sicurezza. &gt;&gt; Anche i miei ragazzi sono stati minacciati diverse volte. È diventato pericoloso il fatto che i ragazzi girino spesso coi coltelli, anche quelli che poi non li vogliono usare, però dicono che per difendersi devono portarselo.",
+ "cues": [
+  {
+   "start_ms": 1760,
+   "end_ms": 3670,
+   "text": "Non mi spiego come sia successo, non mi spiego perché sia successo, ma posso"
+  },
+  {
+   "start_ms": 3680,
+   "end_ms": 5350,
+   "text": "solo dire che potevo essere io."
+  },
+  {
+   "start_ms": 5360,
+   "end_ms": 8670,
+   "text": "&gt;&gt; C'ho un figlio di 21 anni veniva viene"
+  },
+  {
+   "start_ms": 8680,
+   "end_ms": 11710,
+   "text": "qua spesso a giocare. Questa è una zona"
+  },
+  {
+   "start_ms": 11720,
+   "end_ms": 13710,
+   "text": "che in teoria dovrebbe essere sicura,"
+  },
+  {
+   "start_ms": 13720,
+   "end_ms": 16110,
+   "text": "però evidentemente"
+  },
+  {
+   "start_ms": 16120,
+   "end_ms": 19310,
+   "text": "c'è sempre il pericolo dietro l'angolo."
+  },
+  {
+   "start_ms": 19320,
+   "end_ms": 21950,
+   "text": "&gt;&gt; Padri e figli, madri che sospirano e"
+  },
+  {
+   "start_ms": 21960,
+   "end_ms": 24310,
+   "text": "piangono. Sono arrivati alla spicciolata"
+  },
+  {
+   "start_ms": 24320,
+   "end_ms": 26030,
+   "text": "per lasciare un segno, per dare un"
+  },
+  {
+   "start_ms": 26040,
+   "end_ms": 28230,
+   "text": "messaggio. Chi porta un fiore, chi"
+  },
+  {
+   "start_ms": 28240,
+   "end_ms": 31030,
+   "text": "stringe tra le mani una candela, lacrime"
+  },
+  {
+   "start_ms": 31040,
+   "end_ms": 32189,
+   "text": "e lumini."
+  },
+  {
+   "start_ms": 32200,
+   "end_ms": 34390,
+   "text": "Camminano stretti nei loro giubbotti, si"
+  },
+  {
+   "start_ms": 34400,
+   "end_ms": 36390,
+   "text": "inchinano sbigottiti davanti a questa"
+  },
+  {
+   "start_ms": 36400,
+   "end_ms": 39230,
+   "text": "panchina diventata un simbolo, qui dove"
+  },
+  {
+   "start_ms": 39240,
+   "end_ms": 41670,
+   "text": "Riccardo Argint ha lasciato i suoi 16"
+  },
+  {
+   "start_ms": 41680,
+   "end_ms": 42370,
+   "text": "anni."
+  },
+  {
+   "start_ms": 42380,
+   "end_ms": 44410,
+   "text": "anni. &gt;&gt; È un intero quartiere che è praticamente"
+  },
+  {
+   "start_ms": 44420,
+   "end_ms": 48250,
+   "text": "schiavo eh della mancanza di sicurezza."
+  },
+  {
+   "start_ms": 48260,
+   "end_ms": 50570,
+   "text": "&gt;&gt; Mia figlia adolescente, io sono"
+  },
+  {
+   "start_ms": 50580,
+   "end_ms": 53130,
+   "text": "preoccupata. Quando torna, non non può"
+  },
+  {
+   "start_ms": 53140,
+   "end_ms": 55190,
+   "text": "tornar da sola, non può uscir da sola."
+  },
+  {
+   "start_ms": 55200,
+   "end_ms": 57530,
+   "text": "&gt;&gt; In 350 hanno partecipato alla veglia di"
+  },
+  {
+   "start_ms": 57540,
+   "end_ms": 59090,
+   "text": "preghiera nella chiesa di Santa Maria"
+  },
+  {
+   "start_ms": 59100,
+   "end_ms": 61410,
+   "text": "del Rosario a Milano, poi a gruppi sono"
+  },
+  {
+   "start_ms": 61420,
+   "end_ms": 63330,
+   "text": "venuti qui nel Parco di Via Dezza,"
+  },
+  {
+   "start_ms": 63340,
+   "end_ms": 65570,
+   "text": "quadrante sud della città. Una zona"
+  },
+  {
+   "start_ms": 65580,
+   "end_ms": 67810,
+   "text": "residenziale vicino a Porta Genova, un"
+  },
+  {
+   "start_ms": 67820,
+   "end_ms": 70250,
+   "text": "tempo considerata elegante e tranquilla,"
+  },
+  {
+   "start_ms": 70260,
+   "end_ms": 72250,
+   "text": "adesso, negli occhi di tutti, si legge"
+  },
+  {
+   "start_ms": 72260,
+   "end_ms": 73789,
+   "text": "sgomento e paura."
+  },
+  {
+   "start_ms": 73800,
+   "end_ms": 75330,
+   "text": "Il quartiere è sotto shock dopo"
+  },
+  {
+   "start_ms": 75340,
+   "end_ms": 77370,
+   "text": "l'assassinio dello studente a pochi"
+  },
+  {
+   "start_ms": 77380,
+   "end_ms": 80090,
+   "text": "passi da casa e chiede più sicurezza."
+  },
+  {
+   "start_ms": 80100,
+   "end_ms": 81970,
+   "text": "&gt;&gt; Anche i miei ragazzi sono stati"
+  },
+  {
+   "start_ms": 81980,
+   "end_ms": 83850,
+   "text": "minacciati diverse volte. È diventato"
+  },
+  {
+   "start_ms": 83860,
+   "end_ms": 85770,
+   "text": "pericoloso il fatto che i ragazzi girino"
+  },
+  {
+   "start_ms": 85780,
+   "end_ms": 87610,
+   "text": "spesso coi coltelli, anche quelli che"
+  },
+  {
+   "start_ms": 87620,
+   "end_ms": 90450,
+   "text": "poi non li vogliono usare, però dicono"
+  },
+  {
+   "start_ms": 90460,
+   "end_ms": 94420,
+   "text": "che per difendersi devono portarselo."
+  }
+ ],
+ "cue_count": 41,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1
+}

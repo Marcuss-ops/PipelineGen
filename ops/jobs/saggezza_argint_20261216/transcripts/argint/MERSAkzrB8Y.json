@@ -1,0 +1,180 @@
+{
+ "ok": true,
+ "video_id": "MERSAkzrB8Y",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "translated": false,
+ "provider": "yt-dlp",
+ "text": "Sono stato io, l'ho fatto per difendermi. Le parole del ventunenne italiano che ha confessato di avere ucciso Riccardo Argenti. Non voleva gli facesse concorrenza nello spaccio in una zona che riteneva sua e gli ha teso una trappola, fingendo di voler comprare hashish per €500. Il sedicenne aveva intuito l'inganno, non si era presentato da solo e aveva con sé un manganello telescopico. Sarebbe cominciata una colluttazione, poi la coltellata fatale al petto. Indagato a piede libero un altro ragazzo per concorso in omicidio, entrambi hanno precedenti. Il padre della vittima è distrutto dal dolore. &gt;&gt; Non ci credo, non riesco, non riesco a parlarvi. Ci sentiamo domani. &gt;&gt; Attorno alle panchine dove è avvenuto l'agguato prosegue il viavai di amici. &gt;&gt; Guarda, non vogliamo dire niente. &gt;&gt; Gli omaggi a Riccardo continuano ad accumularsi. Tra il bianco dei fiori ora spicca il rosso nero di una bandiera del Milan, la maglia che aveva vestito fino a 2 anni fa. E su un albero le parole scritte dalla mano di un bambino. Abbiate più cura delle nostre vite e del nostro futuro. Pensare che dove io porto il cane a passeggio muore un ragazzo da solo, di notte, dissanguato, al freddo. Non è digeribile.",
+ "cues": [
+  {
+   "start_ms": 2400,
+   "end_ms": 4310,
+   "text": "Sono stato io, l'ho fatto per difendermi. Le parole del ventunenne"
+  },
+  {
+   "start_ms": 4320,
+   "end_ms": 5910,
+   "text": "italiano che ha confessato di avere"
+  },
+  {
+   "start_ms": 5920,
+   "end_ms": 8229,
+   "text": "ucciso Riccardo Argenti. Non voleva gli"
+  },
+  {
+   "start_ms": 8239,
+   "end_ms": 10229,
+   "text": "facesse concorrenza nello spaccio in una"
+  },
+  {
+   "start_ms": 10239,
+   "end_ms": 12429,
+   "text": "zona che riteneva sua e gli ha teso una"
+  },
+  {
+   "start_ms": 12439,
+   "end_ms": 14269,
+   "text": "trappola, fingendo di voler comprare"
+  },
+  {
+   "start_ms": 14279,
+   "end_ms": 16289,
+   "text": "hashish per €500."
+  },
+  {
+   "start_ms": 16299,
+   "end_ms": 18149,
+   "text": "Il sedicenne aveva intuito l'inganno,"
+  },
+  {
+   "start_ms": 18159,
+   "end_ms": 20030,
+   "text": "non si era presentato da solo e aveva"
+  },
+  {
+   "start_ms": 20040,
+   "end_ms": 21949,
+   "text": "con sé un manganello telescopico."
+  },
+  {
+   "start_ms": 21959,
+   "end_ms": 23949,
+   "text": "Sarebbe cominciata una colluttazione,"
+  },
+  {
+   "start_ms": 23959,
+   "end_ms": 26069,
+   "text": "poi la coltellata fatale al petto."
+  },
+  {
+   "start_ms": 26079,
+   "end_ms": 28229,
+   "text": "Indagato a piede libero un altro ragazzo"
+  },
+  {
+   "start_ms": 28239,
+   "end_ms": 30190,
+   "text": "per concorso in omicidio, entrambi hanno"
+  },
+  {
+   "start_ms": 30200,
+   "end_ms": 32269,
+   "text": "precedenti. Il padre della vittima è"
+  },
+  {
+   "start_ms": 32279,
+   "end_ms": 33309,
+   "text": "distrutto dal dolore."
+  },
+  {
+   "start_ms": 33319,
+   "end_ms": 35149,
+   "text": "&gt;&gt; Non ci credo, non riesco, non riesco a"
+  },
+  {
+   "start_ms": 35159,
+   "end_ms": 36789,
+   "text": "parlarvi. Ci sentiamo domani."
+  },
+  {
+   "start_ms": 36799,
+   "end_ms": 38510,
+   "text": "&gt;&gt; Attorno alle panchine dove è avvenuto"
+  },
+  {
+   "start_ms": 38520,
+   "end_ms": 40749,
+   "text": "l'agguato prosegue il viavai di amici."
+  },
+  {
+   "start_ms": 40759,
+   "end_ms": 42230,
+   "text": "&gt;&gt; Guarda, non vogliamo dire niente."
+  },
+  {
+   "start_ms": 42240,
+   "end_ms": 43990,
+   "text": "&gt;&gt; Gli omaggi a Riccardo continuano ad"
+  },
+  {
+   "start_ms": 44000,
+   "end_ms": 45969,
+   "text": "accumularsi. Tra il bianco dei fiori ora"
+  },
+  {
+   "start_ms": 45979,
+   "end_ms": 47969,
+   "text": "spicca il rosso nero di una bandiera del"
+  },
+  {
+   "start_ms": 47979,
+   "end_ms": 50289,
+   "text": "Milan, la maglia che aveva vestito fino"
+  },
+  {
+   "start_ms": 50299,
+   "end_ms": 52690,
+   "text": "a 2 anni fa. E su un albero le parole"
+  },
+  {
+   "start_ms": 52700,
+   "end_ms": 54530,
+   "text": "scritte dalla mano di un bambino."
+  },
+  {
+   "start_ms": 54540,
+   "end_ms": 56490,
+   "text": "Abbiate più cura delle nostre vite e del"
+  },
+  {
+   "start_ms": 56500,
+   "end_ms": 59289,
+   "text": "nostro futuro. Pensare che dove io porto"
+  },
+  {
+   "start_ms": 59299,
+   "end_ms": 61809,
+   "text": "il cane a passeggio muore un ragazzo da"
+  },
+  {
+   "start_ms": 61819,
+   "end_ms": 66449,
+   "text": "solo, di notte, dissanguato, al freddo."
+  },
+  {
+   "start_ms": 66459,
+   "end_ms": 69459,
+   "text": "Non è digeribile."
+  }
+ ],
+ "cue_count": 32,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1
+}

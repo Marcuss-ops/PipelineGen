@@ -1,0 +1,98 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=ZPcV8zyw_Os",
+ "title": "\"Se Andrea Sempio fosse un politico\". Il Passaparola di marco Travaglio ad 'Accordi & Disaccordi'.",
+ "channel": "Marco Travaglio",
+ "celebrity": "Marco Travaglio",
+ "speakers": [
+  "Andrea Sempio",
+  "Marco Travaglio"
+ ],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "Marco Travaglio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-ZPcV8zyw_Os",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:13",
+   "end": "00:27",
+   "topic": "Facciamo finta che Andrea Sempio sia un parlamentare, l'onorevole Sempio, anche se è",
+   "vector_description": "sempio facciamo finta andrea parlamentare onorevole improbabile visto incensurato proviamo immaginare direbbero chiara poggi andrea sempio Marco Travaglio Garlasco Alberto Stasi",
+   "summary": "Facciamo finta che Andrea Sempio sia un parlamentare, l'onorevole Sempio, anche se è improbabile, visto che è incensurato, e proviamo a immaginare cosa direbbero politici e giornalisti garantisti sull'indagine a suo carico per l'omicidio di Chiara Poggi, con tutte le…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:04",
+   "end": "01:18",
+   "topic": "Poi chiederebbero di punire gli inquirenti che fanno uscire quel materiale",
+   "vector_description": "colpevole definitiva poi ricorderebbero onorevole sempio fino condanna tanto stesso delitto via alberto stasi Marco Travaglio Andrea Sempio Garlasco Chiara Poggi",
+   "summary": "ricorderebbero che l'onorevole Sempio non è colpevole fino a condanna definitiva, tanto più che per lo stesso delitto un colpevole in via definitiva c'è già ed è Alberto Stasi. Poi chiederebbero di punire gli inquirenti che fanno uscire quel materiale…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:03",
+   "end": "02:17",
+   "topic": "Aspettato dei giorni per sentirle le famose autointercettazioni, ovviamente shock, dove",
+   "vector_description": "aspettato giorni sentirle famose autointercettazioni ovviamente shock sempio confesserebbe assassino sapendo intercettato Marco Travaglio Andrea Sempio Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "aspettato dei giorni per sentirle le famose autointercettazioni, ovviamente shock, dove Sempio confesserebbe di essere l'assassino sapendo di essere intercettato e finalmente l'altro giorno Repubblica e Corriere ne hanno"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:11",
+   "end": "03:25",
+   "topic": "Beh, più chiaro di così si muore",
+   "vector_description": "shock chiaro così muore vorrei proporvi trascrizione alternativa miei periti ovviamente almeno Marco Travaglio Andrea Sempio Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "E beh, più chiaro di così si muore. Io però vorrei proporvi una trascrizione alternativa con i miei periti ovviamente shock, almeno shock quanto quella che avete sentito…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:14",
+   "end": "04:28",
+   "topic": "Saremo io e te per sempre legati per la vita che senza te non vale niente, non ha senso",
+   "vector_description": "saremo sempre regalerò legati vita senza vale niente senso vivere mano petto Marco Travaglio Andrea Sempio Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "regalerò. Saremo io e te per sempre legati per la vita che senza te non vale niente, non ha senso vivere…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:04",
+   "end": "00:15",
+   "topic": "Cosa succederebbe se Andrea Sempio fosse un politico?",
+   "vector_description": "sempio andrea travaglio succederebbe fosse politico risposta marco applauso facciamo finta parlamentare andrea sempio marco travaglio Garlasco Chiara Poggi Alberto Stasi hook",
+   "summary": "Cosa succederebbe se Andrea Sempio fosse un politico? La risposta ce la dà Marco Travaglio…"
+  },
+  {
+   "hook_id": 2,
+   "start": "01:04",
+   "end": "01:14",
+   "topic": "Poi chiederebbero di punire gli inquirenti",
+   "vector_description": "colpevole definitiva ricorderebbero onorevole sempio fino condanna tanto stesso delitto via già alberto stasi Marco Travaglio Andrea Sempio Garlasco Chiara Poggi hook",
+   "summary": "ricorderebbero che l'onorevole Sempio non è colpevole fino a condanna definitiva, tanto più che per lo stesso delitto un colpevole in via definitiva c'è già ed è Alberto Stasi. Poi chiederebbero di punire gli inquirenti"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:04",
+   "end": "01:12",
+   "topic": "Ricorderebbero che l'onorevole Sempio non è colpevole fino a condanna definitiva, tanto",
+   "vector_description": "colpevole definitiva ricorderebbero onorevole sempio fino condanna tanto stesso delitto via già alberto stasi Marco Travaglio Andrea Sempio Garlasco Chiara Poggi micro",
+   "summary": "ricorderebbero che l'onorevole Sempio non è colpevole fino a condanna definitiva, tanto più che per lo stesso delitto un colpevole in via definitiva c'è già ed è Alberto Stasi. Poi"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:22",
+   "end": "00:29",
+   "topic": "Garantisti sull'indagine a suo carico per l'omicidio di Chiara Poggi, con tutte le",
+   "vector_description": "garantisti sull indagine carico omicidio chiara poggi tutte intercettazioni verbali escono getto chiara poggi Marco Travaglio Andrea Sempio Garlasco Alberto Stasi micro",
+   "summary": "garantisti sull'indagine a suo carico per l'omicidio di Chiara Poggi, con tutte le intercettazioni e verbali che escono a getto continuo, insorgerebbero"
+  }
+ ]
+}

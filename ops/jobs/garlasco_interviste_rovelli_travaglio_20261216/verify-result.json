@@ -1,0 +1,423 @@
+{
+ "ok": true,
+ "jobs_total": 10,
+ "jobs_ok": 10,
+ "segments_total": 90,
+ "issues": [],
+ "jobs": {
+  "garlasco-0anjtaDinTk": {
+   "job_id": "job_1797421608846075963_1ec73a93",
+   "video_id": "0anjtaDinTk",
+   "expected": 9,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-0anjtaDinTk",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1wPp1OFKiDQeVFI6w9jA-1sGJdiuREpQm",
+   "drive_folder_path": "20261216-clips-0anjtaDinTk"
+  },
+  "garlasco-70WYk7CAedw": {
+   "job_id": "job_1797421610856361162_f910d187",
+   "video_id": "70WYk7CAedw",
+   "expected": 7,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-70WYk7CAedw",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 7,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 7,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1ijXMi8w7jZ0emMdkIZlIQjfdOWlwLYaT",
+   "drive_folder_path": "20261216-clips-70WYk7CAedw"
+  },
+  "garlasco-8UlZIU4-ycs": {
+   "job_id": "job_1797421612879260719_a300d164",
+   "video_id": "8UlZIU4-ycs",
+   "expected": 11,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-8UlZIU4-ycs",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 11,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 11,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "19uaHw-y76QkX5Nf2J9YLHc88sJoO49sV",
+   "drive_folder_path": "20261216-clips-8UlZIU4-ycs"
+  },
+  "garlasco-GiFZe0Gm62E": {
+   "job_id": "job_1797421614893082537_4c334a3d",
+   "video_id": "GiFZe0Gm62E",
+   "expected": 11,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-GiFZe0Gm62E",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 11,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 11,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1agaofFRZsFOb3v6PaGm_ceqzKgBieHLU",
+   "drive_folder_path": "20261216-clips-GiFZe0Gm62E"
+  },
+  "garlasco-MuOrF_s8g_o": {
+   "job_id": "job_1797421616901488092_2a01a36d",
+   "video_id": "MuOrF_s8g_o",
+   "expected": 7,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-MuOrF_s8g_o",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 7,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 7,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "14ncMGm1wm-RxC2ZJQDtIfciKVkdWSL99",
+   "drive_folder_path": "20261216-clips-MuOrF_s8g_o"
+  },
+  "garlasco-O1XIAoBAOpc": {
+   "job_id": "job_1797421618913119617_982d4c67",
+   "video_id": "O1XIAoBAOpc",
+   "expected": 7,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-O1XIAoBAOpc",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 7,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 7,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1n6NXQ0iW1-zi2QhBCZGsCvt0DH1VKQrk",
+   "drive_folder_path": "20261216-clips-O1XIAoBAOpc"
+  },
+  "garlasco-Sjd_Lm7CYpc": {
+   "job_id": "job_1797421620932605714_5a626d1f",
+   "video_id": "Sjd_Lm7CYpc",
+   "expected": 9,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-Sjd_Lm7CYpc",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "11NuJvAvclAvhPjEt3G6GmqR0uTB8wtzc",
+   "drive_folder_path": "20261216-clips-Sjd_Lm7CYpc"
+  },
+  "garlasco-TftYdACwiSI": {
+   "job_id": "job_1797421622945786579_dea56622",
+   "video_id": "TftYdACwiSI",
+   "expected": 11,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-TftYdACwiSI",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 11,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 11,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1nFgviNlH68_Kp-cIRNPLVI-ziJWoJ3pb",
+   "drive_folder_path": "20261216-clips-TftYdACwiSI"
+  },
+  "garlasco-ZPcV8zyw_Os": {
+   "job_id": "job_1797421624961497767_52bd0c1e",
+   "video_id": "ZPcV8zyw_Os",
+   "expected": 9,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-ZPcV8zyw_Os",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1TI-_DVmKYOapAe9QN6J1gt1I7GKAkdD9",
+   "drive_folder_path": "20261216-clips-ZPcV8zyw_Os"
+  },
+  "garlasco-fM948-DVeQg": {
+   "job_id": "job_1797421626974472481_88b33eca",
+   "video_id": "fM948-DVeQg",
+   "expected": 9,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-fM948-DVeQg",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1VXZbQdNI4b_idSdUI9aWl7Gi7h7YpdmO",
+   "drive_folder_path": "20261216-clips-fM948-DVeQg"
+  }
+ },
+ "folders": {
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-0anjtaDinTk": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-0anjtaDinTk",
+   "drive_folder_id": "1wPp1OFKiDQeVFI6w9jA-1sGJdiuREpQm",
+   "expected": 9,
+   "jobs": [
+    "garlasco-0anjtaDinTk"
+   ],
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "per_video": {
+    "0anjtaDinTk": 9
+   },
+   "drive_files": 9
+  },
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-70WYk7CAedw": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-70WYk7CAedw",
+   "drive_folder_id": "1ijXMi8w7jZ0emMdkIZlIQjfdOWlwLYaT",
+   "expected": 7,
+   "jobs": [
+    "garlasco-70WYk7CAedw"
+   ],
+   "search_count": 7,
+   "unique_assets": 7,
+   "duplicates": 0,
+   "assembly_ready": 7,
+   "search_indexed": 7,
+   "per_video": {
+    "70WYk7CAedw": 7
+   },
+   "drive_files": 7
+  },
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-8UlZIU4-ycs": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-8UlZIU4-ycs",
+   "drive_folder_id": "19uaHw-y76QkX5Nf2J9YLHc88sJoO49sV",
+   "expected": 11,
+   "jobs": [
+    "garlasco-8UlZIU4-ycs"
+   ],
+   "search_count": 11,
+   "unique_assets": 11,
+   "duplicates": 0,
+   "assembly_ready": 11,
+   "search_indexed": 11,
+   "per_video": {
+    "8UlZIU4-ycs": 11
+   },
+   "drive_files": 11
+  },
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-GiFZe0Gm62E": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-GiFZe0Gm62E",
+   "drive_folder_id": "1agaofFRZsFOb3v6PaGm_ceqzKgBieHLU",
+   "expected": 11,
+   "jobs": [
+    "garlasco-GiFZe0Gm62E"
+   ],
+   "search_count": 11,
+   "unique_assets": 11,
+   "duplicates": 0,
+   "assembly_ready": 11,
+   "search_indexed": 11,
+   "per_video": {
+    "GiFZe0Gm62E": 11
+   },
+   "drive_files": 11
+  },
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-MuOrF_s8g_o": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-MuOrF_s8g_o",
+   "drive_folder_id": "14ncMGm1wm-RxC2ZJQDtIfciKVkdWSL99",
+   "expected": 7,
+   "jobs": [
+    "garlasco-MuOrF_s8g_o"
+   ],
+   "search_count": 7,
+   "unique_assets": 7,
+   "duplicates": 0,
+   "assembly_ready": 7,
+   "search_indexed": 7,
+   "per_video": {
+    "MuOrF_s8g_o": 7
+   },
+   "drive_files": 7
+  },
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-O1XIAoBAOpc": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-O1XIAoBAOpc",
+   "drive_folder_id": "1n6NXQ0iW1-zi2QhBCZGsCvt0DH1VKQrk",
+   "expected": 7,
+   "jobs": [
+    "garlasco-O1XIAoBAOpc"
+   ],
+   "search_count": 7,
+   "unique_assets": 7,
+   "duplicates": 0,
+   "assembly_ready": 7,
+   "search_indexed": 7,
+   "per_video": {
+    "O1XIAoBAOpc": 7
+   },
+   "drive_files": 7
+  },
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-Sjd_Lm7CYpc": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-Sjd_Lm7CYpc",
+   "drive_folder_id": "11NuJvAvclAvhPjEt3G6GmqR0uTB8wtzc",
+   "expected": 9,
+   "jobs": [
+    "garlasco-Sjd_Lm7CYpc"
+   ],
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "per_video": {
+    "Sjd_Lm7CYpc": 9
+   },
+   "drive_files": 9
+  },
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-TftYdACwiSI": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-TftYdACwiSI",
+   "drive_folder_id": "1nFgviNlH68_Kp-cIRNPLVI-ziJWoJ3pb",
+   "expected": 11,
+   "jobs": [
+    "garlasco-TftYdACwiSI"
+   ],
+   "search_count": 11,
+   "unique_assets": 11,
+   "duplicates": 0,
+   "assembly_ready": 11,
+   "search_indexed": 11,
+   "per_video": {
+    "TftYdACwiSI": 11
+   },
+   "drive_files": 11
+  },
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-ZPcV8zyw_Os": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-ZPcV8zyw_Os",
+   "drive_folder_id": "1TI-_DVmKYOapAe9QN6J1gt1I7GKAkdD9",
+   "expected": 9,
+   "jobs": [
+    "garlasco-ZPcV8zyw_Os"
+   ],
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "per_video": {
+    "ZPcV8zyw_Os": 9
+   },
+   "drive_files": 9
+  },
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261216-clips-fM948-DVeQg": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261216-clips-fM948-DVeQg",
+   "drive_folder_id": "1VXZbQdNI4b_idSdUI9aWl7Gi7h7YpdmO",
+   "expected": 9,
+   "jobs": [
+    "garlasco-fM948-DVeQg"
+   ],
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "per_video": {
+    "fM948-DVeQg": 9
+   },
+   "drive_files": 9
+  }
+ },
+ "inventory": {
+  "0anjtaDinTk": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "70WYk7CAedw": {
+   "expected": 7,
+   "matched": 7,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "8UlZIU4-ycs": {
+   "expected": 11,
+   "matched": 11,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "GiFZe0Gm62E": {
+   "expected": 11,
+   "matched": 11,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "MuOrF_s8g_o": {
+   "expected": 7,
+   "matched": 7,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "O1XIAoBAOpc": {
+   "expected": 7,
+   "matched": 7,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "Sjd_Lm7CYpc": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "TftYdACwiSI": {
+   "expected": 11,
+   "matched": 11,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "ZPcV8zyw_Os": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0
+  },
+  "fM948-DVeQg": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0
+  }
+ }
+}

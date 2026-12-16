@@ -59,6 +59,7 @@ for unit in \
   pipelinegen-worker.service \
   chronon3d.service \
   chronon3d-b.service \
+  chronon3d-c.service \
   velox-whisper-daemon.service \
   pipelinegen-scratch-gc.service \
   pipelinegen-scratch-gc.timer; do

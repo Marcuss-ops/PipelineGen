@@ -1,0 +1,57 @@
+[
+  {
+    "episode": 1,
+    "slug": "malanga-01-ti-stanno-controllando",
+    "title": "Ti Stanno Controllando Ogni Giorno: Il Sistema Che Non Vuole Farti Svegliare",
+    "project": "malanga_01_ti_stanno_controllando",
+    "payload": "ops/jobs/malanga_serie5_20261216/payloads/malanga-01-ti-stanno-controllando.generate.json",
+    "segments": 84,
+    "unique_clips": 83,
+    "clip_audio_min": 26.6,
+    "total_words": 2092
+  },
+  {
+    "episode": 2,
+    "slug": "malanga-02-ti-vogliono-depensante",
+    "title": "Ti Vogliono Depensante: Ecco Perché Temono Chi Si Fa Domande",
+    "project": "malanga_02_ti_vogliono_depensante",
+    "payload": "ops/jobs/malanga_serie5_20261216/payloads/malanga-02-ti-vogliono-depensante.generate.json",
+    "segments": 84,
+    "unique_clips": 83,
+    "clip_audio_min": 26.53,
+    "total_words": 2106
+  },
+  {
+    "episode": 3,
+    "slug": "malanga-03-poteri-forti-verita-nascosta",
+    "title": "I Poteri Forti Non Vogliono Che Tu Lo Sappia: La Verità Nascosta Sulla Realtà",
+    "project": "malanga_03_poteri_forti_verita_nascosta",
+    "payload": "ops/jobs/malanga_serie5_20261216/payloads/malanga-03-poteri-forti-verita-nascosta.generate.json",
+    "segments": 84,
+    "unique_clips": 83,
+    "clip_audio_min": 26.45,
+    "total_words": 2111
+  },
+  {
+    "episode": 4,
+    "slug": "malanga-04-coscienza-piu-pericolosa-alieni",
+    "title": "Perché Parlare Di Coscienza Fa Più Paura Degli Alieni: Il Segreto Che Ti Nascondono",
+    "project": "malanga_04_coscienza_piu_pericolosa_alieni",
+    "payload": "ops/jobs/malanga_serie5_20261216/payloads/malanga-04-coscienza-piu-pericolosa-alieni.generate.json",
+    "segments": 84,
+    "unique_clips": 83,
+    "clip_audio_min": 26.42,
+    "total_words": 2079
+  },
+  {
+    "episode": 5,
+    "slug": "malanga-05-scendi-dalla-giostra",
+    "title": "Scendi Dalla Giostra Prima Che Sia Troppo Tardi: Il Messaggio Che Censurano",
+    "project": "malanga_05_scendi_dalla_giostra",
+    "payload": "ops/jobs/malanga_serie5_20261216/payloads/malanga-05-scendi-dalla-giostra.generate.json",
+    "segments": 84,
+    "unique_clips": 83,
+    "clip_audio_min": 26.65,
+    "total_words": 2091
+  }
+]

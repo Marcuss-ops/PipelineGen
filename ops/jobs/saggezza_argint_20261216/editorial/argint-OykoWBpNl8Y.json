@@ -1,0 +1,98 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=OykoWBpNl8Y",
+ "title": "Riccardo ucciso a Milano a 16 anni: era una promessa del calcio - Vita in diretta 09/12/2026",
+ "channel": "Rai",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Rai"
+ ],
+ "mentioned_people": [
+  "Milan",
+  "Fatebenefratelli",
+  "Riccardo Argint",
+  "David Gatti",
+  "Gennaro Tufano"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-OykoWBpNl8Y",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "È stato visto accasciarsi a terra in una pozza di sangue",
+   "vector_description": "visto accasciarsi terra pozza sangue riccardo argent anni ieri sera milano pressi milan Riccardo Argint Rai Argint omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "È stato visto accasciarsi a terra in una pozza di sangue. Riccardo Argent, 16 anni, ieri sera a Milano nei pressi del Parco Solari, a 500 metri da casa…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:56",
+   "end": "01:09",
+   "topic": "Vicino avrebbe sentito urla o rumori",
+   "vector_description": "mistero vicino avrebbe sentito urla rumori morte riccardo rimane avvolta inquirenti continuano Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "vicino avrebbe sentito urla o rumori. La morte di Riccardo rimane avvolta nel mistero…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:02",
+   "end": "02:16",
+   "topic": "Semplicemente per dare fastidio, cercare la rissa",
+   "vector_description": "semplicemente dare fastidio cercare rissa strano tutti quei giovani nessuno abbia visto Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "Semplicemente per dare fastidio, cercare la rissa. Strano che di tutti quei giovani nessuno abbia visto nulla ieri sera…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:48",
+   "end": "03:00",
+   "topic": "Non hanno potuto far nulla",
+   "vector_description": "purtroppo ore potuto far nulla accompagnato all ospedale fatebenefratelli deceduto poche dopo Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "non hanno potuto far nulla. È stato accompagnato all'ospedale Fatebenefratelli dove purtroppo è deceduto poche ore dopo…"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:11",
+   "end": "03:25",
+   "topic": "Il giorno dopo cosa rimane?",
+   "vector_description": "amici rimane oggi riccardo milan tornando casa giorno dopo rimangono tanti fiori Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "tornando a casa. Il giorno dopo cosa rimane?…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:17",
+   "topic": "È stato visto accasciarsi a terra in una pozza di sangue (2)",
+   "vector_description": "visto accasciarsi terra pozza sangue riccardo argent anni ieri sera milano pressi milan Riccardo Argint Rai Argint omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "È stato visto accasciarsi a terra in una pozza di sangue. Riccardo Argent, 16 anni, ieri sera a Milano nei pressi del Parco Solari, a 500 metri da casa…"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "È stato visto accasciarsi a terra in una pozza di sangue (3)",
+   "vector_description": "visto accasciarsi terra pozza sangue riccardo argent anni ieri sera milano pressi milan Riccardo Argint Rai Argint omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "È stato visto accasciarsi a terra in una pozza di sangue. Riccardo Argent, 16 anni, ieri sera a Milano nei pressi del Parco Solari, a 500 metri da casa…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:13",
+   "topic": "È stato visto accasciarsi a terra in una pozza di sangue (4)",
+   "vector_description": "visto accasciarsi terra pozza sangue riccardo argent anni ieri sera milano pressi milan Riccardo Argint Rai Argint omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "È stato visto accasciarsi a terra in una pozza di sangue. Riccardo Argent, 16 anni, ieri sera a Milano nei pressi del Parco Solari, a 500 metri da casa. Sul petto una profonda ferita da taglio…"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:03",
+   "end": "00:10",
+   "topic": "È stato visto accasciarsi a terra in una pozza di sangue (5)",
+   "vector_description": "visto accasciarsi terra pozza sangue riccardo argent anni ieri sera milano pressi milan Riccardo Argint Rai Argint omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "È stato visto accasciarsi a terra in una pozza di sangue. Riccardo Argent, 16 anni, ieri sera a Milano nei pressi del Parco Solari, a 500 metri da casa. Sul"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=fM948-DVeQg",
+ "title": "Travaglio: \"Chiara Poggi unica donna a essere uccisa due volte. Alberto Stasi resta unico colpevole\"",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Marco Travaglio",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:40",
+   "end": "00:54",
+   "topic": "Casa per sparare non si sa bene se a turno o tutti insieme eh o per colpire non si sa",
+   "vector_description": "bene turno tutti insieme povera casa sparare colpire chiara poggi poi improvvisamente chiara poggi Marco Travaglio Alberto Stasi Garlasco",
+   "summary": "casa per sparare non si sa bene se a turno o tutti insieme eh o per colpire non si sa bene se a turno o tutti insieme eh la povera la povera Chiara Poggi, poi improvvisamente abbiamo scoperto che erano uno solo"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:28",
+   "end": "01:42",
+   "topic": "Adesso si procede contro Sempio quando c'è ancora il colpevole in via",
+   "vector_description": "serie puttanate stavano cielo terra fine abbiamo scoperto solo condannato cassazione altro Marco Travaglio Alberto Stasi Garlasco Chiara Poggi",
+   "summary": "serie di puttanate che non stavano né in cielo né in terra e alla fine abbiamo scoperto che era stato solo uno che però non è quello che ha condannato la Cassazione, ma è un altro. E adesso si procede contro Sempio quando c'è ancora il colpevole in via"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:45",
+   "end": "01:59",
+   "topic": "Definitiva Stasi, quindi probabilmente è l'unico caso della storia di una donna uccisa",
+   "vector_description": "due volte killer ehm definitiva stasi probabilmente unico caso storia donna uccisa Marco Travaglio Alberto Stasi Garlasco Chiara Poggi",
+   "summary": "definitiva Stasi, quindi probabilmente è l'unico caso della storia di una donna uccisa due volte a distanza di pochi minuti dalla rispetto ai due killer ehm e poi bisognerà scegliere quale delle due volte è morta, quale dei due è il killer, ma ehm non si sa purtroppo"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:34",
+   "end": "02:48",
+   "topic": "Dichiarare innocente ehm Alberto Stasi ci vogliono degli elementi formidabili non dei",
+   "vector_description": "dubbi dichiarare innocente ehm alberto stasi vogliono degli elementi formidabili finiti momento alberto stasi Marco Travaglio Garlasco Chiara Poggi",
+   "summary": "dichiarare innocente ehm Alberto Stasi ci vogliono degli elementi formidabili non dei dubbi. I dubbi sono finiti nel momento in cui è finito il processo…"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:25",
+   "end": "03:38",
+   "topic": "In questo momento il colpevole rimane Alberto Stasi",
+   "vector_description": "appello cassazione secondo processo condanna annulla conferma definitiva momento colpevole rimane alberto alberto stasi Marco Travaglio Garlasco Chiara Poggi",
+   "summary": "in appello, Cassazione annulla, secondo processo d'appello condanna, secondo processo di Cassazione conferma definitiva della condanna. Quindi in questo momento il colpevole rimane Alberto Stasi."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:23",
+   "end": "03:38",
+   "topic": "In questo momento il colpevole rimane Alberto Stasi (2)",
+   "vector_description": "appello cassazione secondo processo condanna annulla conferma definitiva momento colpevole rimane alberto alberto stasi Marco Travaglio Garlasco Chiara Poggi hook",
+   "summary": "in appello, Cassazione annulla, secondo processo d'appello condanna, secondo processo di Cassazione conferma definitiva della condanna. Quindi in questo momento il colpevole rimane Alberto Stasi."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:35",
+   "end": "01:45",
+   "topic": "Non è quello che ha condannato la Cassazione, ma è un altro",
+   "vector_description": "condannato cassazione altro adesso procede contro sempio ancora colpevole via definitiva stasi Marco Travaglio Alberto Stasi Garlasco Chiara Poggi hook",
+   "summary": "non è quello che ha condannato la Cassazione, ma è un altro. E adesso si procede contro Sempio quando c'è ancora il colpevole in via definitiva Stasi, quindi probabilmente"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "03:29",
+   "end": "03:38",
+   "topic": "Processo di Cassazione conferma definitiva della condanna",
+   "vector_description": "processo cassazione conferma definitiva condanna momento colpevole rimane alberto stasi alberto stasi Marco Travaglio Garlasco Chiara Poggi micro",
+   "summary": "processo di Cassazione conferma definitiva della condanna. Quindi in questo momento il colpevole rimane Alberto Stasi."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:38",
+   "end": "01:45",
+   "topic": "Procede contro Sempio quando c'è ancora il colpevole in via definitiva Stasi, quindi",
+   "vector_description": "procede contro sempio ancora colpevole via definitiva stasi probabilmente Marco Travaglio Alberto Stasi Garlasco Chiara Poggi micro",
+   "summary": "procede contro Sempio quando c'è ancora il colpevole in via definitiva Stasi, quindi probabilmente"
+  }
+ ]
+}

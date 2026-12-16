@@ -1,0 +1,97 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=noBJODuQBho",
+ "title": "Porro esplode: “Con una coltellata ti ammazzano a Milano”",
+ "channel": "Politics On Air",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Politics On Air"
+ ],
+ "mentioned_people": [
+  "Milan",
+  "Riccardo Argint",
+  "David Gatti",
+  "Gennaro Tufano"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-noBJODuQBho",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:13",
+   "end": "00:27",
+   "topic": "Il tema che oggi sceglie il Corriere della Sera per aprire è la vicenda di questo",
+   "vector_description": "vicenda tema oggi sceglie corriere sera aprire ragazzino anni accoltellato morte ieri milan Riccardo Argint Politics On Air Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "Il tema che oggi sceglie il Corriere della Sera per aprire è la vicenda di questo ragazzino di 16 anni che è stato accoltellato a morte ieri, praticamente qua in centro a Milano e su questa vicenda ci sono un sacco di, ovviamente storie, sociologi, eccetera. Ci sono"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:31",
+   "end": "00:45",
+   "topic": "Non è una città di quelle",
+   "vector_description": "città ragazzino fanno prima anni scuola normale suona piano cose normali ragazzini Riccardo Argint Politics On Air Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "prima è che, in questa città, un ragazzino di 16 anni che va in una scuola normale, che suona il piano, cioè cose normali che fanno dei ragazzino o che non fanno dei ragazzini, e se si mette a fare un po' il finto spacciatore– perché partiamoci un po' chiaramente– beh,…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:28",
+   "end": "01:41",
+   "topic": "Insomma, questa roba qui a Milano, in questa fase della Milano insomma, normale dei",
+   "vector_description": "ragazzini insomma milano periodo adolescenziale cui droghette arrivavano roba qui fase normale milan Riccardo Argint Politics On Air Argint omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "il periodo adolescenziale in cui i ragazzini avevano a che fare con le droghette che gli arrivavano da ragazzini…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:46",
+   "end": "01:59",
+   "topic": "Coltellata ti ammazzano a Milano",
+   "vector_description": "regolamento conti coltellata ammazzano milano dirvi vedete banditi puoi aspettare adolescente giocava milan Riccardo Argint Politics On Air Argint omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "coltellata ti ammazzano a Milano. Non so come dirvi: vedete, il regolamento di conti tra i banditi te lo puoi aspettare, ma il regolamento dei conti tra un adolescente che giocava, magari in un momento della sua vita, appunto un po' confusionaria, a fare a spacciare due"
+  },
+  {
+   "clip_id": 5,
+   "start": "02:05",
+   "end": "02:17",
+   "topic": "Quella che abbiamo visto ieri a Milano",
+   "vector_description": "dramma famiglia possa dire quella abbiamo visto ieri milano unico quanto disperata milan Riccardo Argint Politics On Air Argint omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "quella che abbiamo visto ieri a Milano. È un dramma, è un dramma unico e la famiglia non so come possa e quanto possa essere disperata una famiglia che si trova un ragazzo di 16 anni accoltellato e nulla posso dire c'è da dire in più rispetto a questo…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:13",
+   "topic": "Il tema che oggi sceglie il Corriere",
+   "vector_description": "milano ammazzano coltellata fase insomma normale diritti procure può tema oggi sceglie milan Riccardo Argint Politics On Air Argint omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "in questa fase della Milano, insomma, normale dei diritti, delle procure, non si può fare perché ti ammazzano con una coltellata, con una coltellata ti ammazzano a Milano. Il tema che oggi sceglie il Corriere"
+  },
+  {
+   "hook_id": 2,
+   "start": "01:41",
+   "end": "01:46",
+   "topic": "Ammazzano con una coltellata, con una coltellata ti ammazzano a Milano",
+   "vector_description": "ammazzano coltellata milano milan Riccardo Argint Politics On Air Argint omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "ammazzano con una coltellata, con una coltellata ti ammazzano a Milano. Non so"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:59",
+   "end": "02:05",
+   "topic": "Spacciare due questo ti porta a una cosa pazzesca come quella che abbiamo visto ieri a",
+   "vector_description": "spacciare due porta pazzesca quella abbiamo visto ieri milano milan Riccardo Argint Politics On Air Argint omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "spacciare due questo ti porta a una cosa pazzesca come quella che abbiamo visto ieri a Milano."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:49",
+   "end": "00:56",
+   "topic": "Malviventi, perché i malviventi ci sono davvero",
+   "vector_description": "malviventi davvero forse sarebbe unica potrebbe dire senza ipocrisia riguarda gigantesca vicenda Riccardo Argint Politics On Air Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "malviventi, perché i malviventi ci sono davvero. Questo forse sarebbe l'unica cosa che si potrebbe dire senza ipocrisia riguarda questa gigantesca vicenda. Un bambino di 16 anni che viene"
+  }
+ ]
+}

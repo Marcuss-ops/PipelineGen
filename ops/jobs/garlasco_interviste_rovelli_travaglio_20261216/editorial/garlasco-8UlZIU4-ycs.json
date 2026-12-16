@@ -1,0 +1,113 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=8UlZIU4-ycs",
+ "title": "Caso Garlasco: accuse demolite in studio | Accordi e Disaccordi",
+ "channel": "NOVE",
+ "celebrity": "Marco Travaglio",
+ "speakers": [
+  "accuse",
+  "Marco Travaglio"
+ ],
+ "mentioned_people": [
+  "Alberto Stasi",
+  "Chiara Poggi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261216-clips-8UlZIU4-ycs",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:48",
+   "end": "01:02",
+   "topic": "Che peraltro non credo si frequentassero granché, un grande esperto perché sempre era",
+   "vector_description": "peraltro credo frequentassero granché grande esperto sempre amico fratello chiara frequentasse alberto alberto stasi Marco Travaglio accuse Garlasco Chiara Poggi",
+   "summary": "che peraltro non credo si frequentassero granché, un grande esperto perché sempre era amico del fratello di Chiara ma non è che frequentasse Alberto Stasi, però misteriosamente si erano messi insieme a tutto quel caravan serraglio, perché c'erano le cugine, c'era lo…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:31",
+   "end": "01:45",
+   "topic": "Valgono quelle che non ci sono di Sempio, mentre quelle che ci sono di Stasi nel bagno",
+   "vector_description": "valgono quelle sempio mentre stasi bagno capisci roba qua difficile immaginare facciano Marco Travaglio accuse Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "quindi valgono quelle che non ci sono di Sempio, mentre quelle che ci sono di Stasi nel bagno non valgono. E tu capisci che questa roba qua è difficile immaginare che facciano un processo anche perché una volta si chiedeva il rinvio a giudizio"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:44",
+   "end": "02:58",
+   "topic": "Voglio vedere se dai ragione al ministro Carlo Nordio che aveva indicato Garlasco",
+   "vector_description": "gup roba processo fossi quella metterei ridere veramente pensate possa qua faccio Marco Travaglio accuse Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Io se fossi il GUP quella roba lì mi metterei a ridere, direi ma veramente pensate che si possa fare un processo su questa roba qua però io non faccio il GUP e quindi magari troveranno pure un GUP che gli farà fare il processo non ho idea, non lo so…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:53",
+   "end": "04:07",
+   "topic": "Come ha fatto a fare il magistrato per 40 anni?",
+   "vector_description": "prescrive mai omicidio magistrato anni delitto scopri colpevole vivo ovviamente morto puoi Marco Travaglio accuse Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Come ha fatto a fare il magistrato per 40 anni? C'è un delitto che non si prescrive mai, è l'omicidio…"
+  },
+  {
+   "clip_id": 5,
+   "start": "05:34",
+   "end": "05:48",
+   "topic": "In particolare potrebbe chiedere una valutazione terza, quindi un incidente probatorio",
+   "vector_description": "particolare potrebbe chiedere valutazione terza incidente probatorio anticipazione dibattimento sull impronta diciamo Marco Travaglio accuse Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "In particolare potrebbe chiedere una valutazione terza, quindi un incidente probatorio quindi un'anticipazione del dibattimento sull'impronta 33 per, diciamo, certificare che non sia attribuibile né a Sempio né ad altri, fondamentalmente che chiaramente non c'è sangue,…"
+  },
+  {
+   "clip_id": 6,
+   "start": "06:27",
+   "end": "06:41",
+   "topic": "Quindi, cioè, non è un elemento di per sé fondamentale",
+   "vector_description": "elemento fondamentale guardate all epoca sempio diciamo stile abbigliamento metarralo gotico faccio Marco Travaglio accuse Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Quindi, cioè, non è un elemento di per sé fondamentale. In più, guardate, all'epoca Sempio aveva, diciamo, uno stile d'abbigliamento più sul metarralo gotico…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "05:38",
+   "end": "05:48",
+   "topic": "Per, diciamo, certificare che non sia attribuibile né a Sempio né ad altri",
+   "vector_description": "diciamo certificare attribuibile sempio altri fondamentalmente chiaramente sangue scrisse all epoca ris Marco Travaglio accuse Garlasco Chiara Poggi Alberto Stasi hook",
+   "summary": "per, diciamo, certificare che non sia attribuibile né a Sempio né ad altri, fondamentalmente che chiaramente non c'è sangue, come scrisse all'epoca del 2007 il RIS di Parma."
+  },
+  {
+   "hook_id": 2,
+   "start": "04:36",
+   "end": "04:46",
+   "topic": "Cosa può accadere in questo mese di maggio?",
+   "vector_description": "può accadere mese maggio dall altro ieri difesa sempio giorni notifica bis Marco Travaglio accuse Garlasco Chiara Poggi Alberto Stasi hook",
+   "summary": "Cosa può accadere in questo mese di maggio? Allora, dall'altro ieri, la difesa di Sempio ha 20 giorni, quindi dalla notifica del 415 bis dell'avviso di conclusione indagini"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "05:43",
+   "end": "05:48",
+   "topic": "Per, diciamo, certificare che non sia attribuibile né a Sempio né ad altri (2)",
+   "vector_description": "diciamo certificare attribuibile sempio altri fondamentalmente chiaramente sangue scrisse all epoca ris Marco Travaglio accuse Garlasco Chiara Poggi Alberto Stasi micro",
+   "summary": "per, diciamo, certificare che non sia attribuibile né a Sempio né ad altri, fondamentalmente che chiaramente non c'è sangue, come scrisse all'epoca del 2007 il RIS di Parma."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:48",
+   "end": "00:54",
+   "topic": "Che peraltro non credo si frequentassero granché, un grande esperto perché sempre era (2)",
+   "vector_description": "peraltro credo frequentassero granché grande esperto sempre amico fratello chiara frequentasse alberto alberto stasi Marco Travaglio accuse Garlasco Chiara Poggi micro",
+   "summary": "che peraltro non credo si frequentassero granché, un grande esperto perché sempre era amico del fratello di Chiara ma non è che frequentasse Alberto Stasi, però misteriosamente si erano messi insieme a tutto quel…"
+  },
+  {
+   "micro_id": 3,
+   "start": "02:51",
+   "end": "02:58",
+   "topic": "Voglio vedere se dai ragione al ministro Carlo Nordio che aveva indicato Garlasco (2)",
+   "vector_description": "gup faccio magari troveranno pure farà processo idea voglio vedere dai ragione Marco Travaglio accuse Garlasco Chiara Poggi Alberto Stasi micro",
+   "summary": "però io non faccio il GUP e quindi magari troveranno pure un GUP che gli farà fare il processo non ho idea, non lo so. Voglio vedere se dai ragione al ministro Carlo Nordio che aveva indicato Garlasco"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=5quWTY--32o",
+ "title": "Omicidio Riccardo Argint, fermato il complice dell'assassino - Ore 14 del 14/12/2026",
+ "channel": "Rai",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Rai"
+ ],
+ "mentioned_people": [
+  "David Gatti",
+  "Gennaro Tufano",
+  "Milan",
+  "Riccardo Argint"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-5quWTY--32o",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:14",
+   "topic": "Come hai detto, però, mi trovo a Milano",
+   "vector_description": "trovo messaggi hai milano davanti panchina morto riccardo puoi vedere distesa fiori milan Riccardo Argint Rai Argint omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "Come hai detto, però, mi trovo a Milano. Mi trovo davanti a questa panchina dove è morto Riccardo…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:59",
+   "end": "01:12",
+   "topic": "Questi due ragazzi, tra l'altro, in queste ore sono in stato di fermo",
+   "vector_description": "questi due ragazzi anni david gatti gennaro tufano autori dell omicidio altro david gatti gennaro tufano Riccardo Argint Rai Argint Milano Via Dezza",
+   "summary": "con questi due ragazzi di 20 anni, 21 e 22, David Gatti e Gennaro Tufano, gli autori del dell'omicidio. Questi due ragazzi, tra l'altro, in queste ore sono in stato di fermo…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:32",
+   "end": "01:44",
+   "topic": "Insomma, già nel mondo dello spaccio",
+   "vector_description": "insomma già mondo spaccio storia molto brutta quella dell otto sera pensa david gatti Riccardo Argint Rai Argint Milano omicidio Via Dezza Gennaro Tufano",
+   "summary": "insomma, già nel mondo dello spaccio. Una storia molto brutta quella di dell'otto sera…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:03",
+   "end": "02:16",
+   "topic": "Piazza di spaccio dove ci troviamo",
+   "vector_description": "piazza spaccio troviamo dopo omicidio ragazzo david allontanato gettato arma zona periferica milan Riccardo Argint Rai Argint Milano Via Dezza David Gatti Gennaro Tufano",
+   "summary": "piazza di spaccio dove ci troviamo. Dopo l'omicidio il ragazzo David si è allontanato, ha gettato l'arma in una zona periferica di Milano e con il coltello con il quale ha ucciso Riccardo ha tagliato del fumo e si è fatto"
+  },
+  {
+   "clip_id": 5,
+   "start": "02:18",
+   "end": "02:32",
+   "topic": "Ha confessato, è stato fermato e naturalmente insieme a lui il complice che lo ha",
+   "vector_description": "insieme tagliato fumo agli amici spinello sempre periferia milano confessato fermato naturalmente milan Riccardo Argint Rai Argint omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "ha tagliato del fumo e si è fatto insieme agli amici uno spinello, sempre nella periferia di Milano. Ha confessato, è stato fermato e naturalmente insieme a lui il complice che lo ha aiutato a commettere questo terribile omicidio."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "02:12",
+   "end": "02:23",
+   "topic": "Ha confessato, è stato fermato e",
+   "vector_description": "coltello ucciso riccardo tagliato fumo insieme agli amici spinello sempre periferia milano milan Riccardo Argint Rai Argint omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "coltello con il quale ha ucciso Riccardo ha tagliato del fumo e si è fatto insieme agli amici uno spinello, sempre nella periferia di Milano. Ha confessato, è stato fermato e"
+  },
+  {
+   "hook_id": 2,
+   "start": "02:12",
+   "end": "02:25",
+   "topic": "Ha confessato, è stato fermato e (2)",
+   "vector_description": "coltello ucciso riccardo tagliato fumo insieme agli amici spinello sempre periferia milano milan Riccardo Argint Rai Argint omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "coltello con il quale ha ucciso Riccardo ha tagliato del fumo e si è fatto insieme agli amici uno spinello, sempre nella periferia di Milano. Ha confessato, è stato fermato e"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:03",
+   "end": "02:12",
+   "topic": "Piazza di spaccio dove ci troviamo (2)",
+   "vector_description": "piazza spaccio troviamo dopo omicidio ragazzo david allontanato gettato arma zona periferica milan Riccardo Argint Rai Argint Milano Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "piazza di spaccio dove ci troviamo. Dopo l'omicidio il ragazzo David si è allontanato, ha gettato l'arma in una zona periferica di Milano e con il coltello con il quale ha ucciso Riccardo"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:03",
+   "end": "01:12",
+   "topic": "22, David Gatti e Gennaro Tufano, gli autori del dell'omicidio",
+   "vector_description": "david gatti gennaro tufano autori dell omicidio questi due ragazzi altro queste david gatti gennaro tufano Riccardo Argint Rai Argint Milano Via Dezza micro",
+   "summary": "22, David Gatti e Gennaro Tufano, gli autori del dell'omicidio. Questi due ragazzi, tra l'altro, in queste ore sono in stato di fermo. Nel pomeriggio ci sarà l'interrogatorio del"
+  }
+ ]
+}

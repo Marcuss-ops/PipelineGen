@@ -1,0 +1,84 @@
+# 02 — [P1] Corsie GPU ferme a 2: daemon C e YAML già a 3, mancano commit, restart e verifica parità
+
+**Data:** 2026-12-16
+**Stato:** PARZIALE — preparato tra 19:24Z e 19:34Z (in parte da un'altra sessione); mancano commit, restart e misure.
+**Area:** `scripts/systemd/chronon3d-c.service`, `scripts/systemd/install.sh`, `scripts/systemd/pipelinegen.service.d/gpu-slots.conf`, `/etc/renderinggen/renderinggen.yaml`, `/etc/systemd/system/chronon3d-c.service.d/*`, pipelinegen e renderinggen-worker
+
+## Stato verificato alle 19:35Z
+
+| Voce | Stato |
+|---|---|
+| `chronon3d-c.service` | **active** dal 19:34:00Z, PID 705258, 4 drop-in (`10-protect-production`, `10-runtime`, `10-session-reuse`, `30-vram-budget`) |
+| socket | 3 presenti: `/run/chronon3d/chronon.sock`, `/run/chronon3d-b/chronon.sock`, `/run/chronon3d-c/chronon.sock` |
+| `/etc/renderinggen/renderinggen.yaml` | `gpu_lanes: 3`; `socket_paths` con 3 socket |
+| `/etc/systemd/system/pipelinegen.service.d/gpu-slots.conf` | `RENDERINGGEN_GPU_LANES=3`, `RENDERINGGEN_GPU_SLOTS=3` installato |
+| `renderinggen-worker` | **non riavviato**: attivo dalle 18:46:40Z, gira ancora con `gpu_lanes=2` |
+| `pipelinegen` | **non riavviato**: attivo dalle 19:00:00Z, env vecchio → `/ready` riporta `gpu_admission {lanes: 1, slots: 1, parity_ok: true}` |
+| VRAM a riposo (19:35Z) | 3 chronon × 121 MiB + Whisper 168 MiB + Ollama 160 MiB; nessun OOM |
+| Whisper idle-unload | attivo dal 19:12:04Z (`VELOX_WHISPER_IDLE_UNLOAD_SECONDS=120`) |
+| Working tree | `scripts/systemd/chronon3d-c.service` **untracked**, `install.sh` e `gpu-slots.conf` **modified** |
+
+## Perché conta
+
+Pre-deploy ogni episodio da 83 clip ha speso **2221 s di render / 2 corsie + 276 s di canonico** su 2551 s di `VOICEOVER` (malanga 05). Con 3 corsie il render scende a ~1480 s; con configurazioni concorrenti (`overlay_render_concurrency: 3`, `localized_render_global_concurrency: 3`, `worker.pipeline_workers: 3`) già allineate.
+
+## Soluzione passo-passo
+
+### Passo 1 — Commit dei file tracciati
+```bash
+cd refactored
+git add scripts/systemd/chronon3d-c.service scripts/systemd/install.sh \
+        scripts/systemd/pipelinegen.service.d/gpu-slots.conf
+git commit -m "perf(gpu): third Chronon daemon and 3-lane admission parity"
+```
+(Il commit lo fa chi ha diritti sul branch; questa sessione non committa.)
+
+### Passo 2 — Verifica i daemon e i socket
+```bash
+systemctl is-active chronon3d chronon3d-b chronon3d-c
+ls -l /run/chronon3d*/chronon.sock
+journalctl -u chronon3d-c --since "2026-12-16 19:34" --no-pager | tail -5
+nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
+```
+
+### Passo 3 — Riavvia `renderinggen-worker` (carica `gpu_lanes: 3`)
+```bash
+# coda RenderingGen vuota
+sudo systemctl restart renderinggen-worker.service
+journalctl -u renderinggen-worker --since "1 min ago" --no-pager \
+  | grep -E "gpu_lanes=|sockets=|NVENC avcC|chronon report telemetry"
+```
+Atteso: `gpu_lanes=3`, `sockets=3 (/run/chronon3d/chronon.sock, /run/chronon3d-b/chronon.sock, /run/chronon3d-c/chronon.sock)`, `chronon=0.1.0`.
+
+### Passo 4 — Riavvia `pipelinegen` (carica `LANES/SLOTS=3`)
+```bash
+scripts/systemd/pipelinegenctl restart-verify
+curl -sS http://127.0.0.1:8000/ready | python3 -c "import sys,json; print(json.load(sys.stdin)['gpu_admission'])"
+```
+Atteso: `{'lanes': 3, 'slots': 3, 'parity_ok': True}`; nessun warning `RENDERINGGEN_GPU_SLOTS is unset`.
+Se `lanes` resta 1: il drop-in non è stato riletto → `sudo systemctl daemon-reload && sudo systemctl restart pipelinegen.service`.
+
+### Passo 5 — Verifica VRAM e tenuta sotto carico
+```bash
+# durante i primi render con 3 corsie
+nvidia-smi --query-gpu=memory.used,memory.total --format=csv -l 5
+journalctl -u renderinggen-worker -u chronon3d -u chronon3d-b -u chronon3d-c \
+  --since "10 min ago" --no-pager | grep -Ei "OUT_OF_DEVICE_MEMORY|hard-budget|software_fallback"
+```
+Limiti: 16.384 MiB totali; ogni daemon ha `CHRONON_VRAM_HARD_LIMIT_MB=12288`. Con 3 render attivi il pregresso misurava ~1,8 GiB per 2 render; verifica il picco reale. Se compare `VK_ERROR_OUT_OF_DEVICE_MEMORY`, esegui il rollback al Passo 6 e resta a 2 corsie.
+
+### Passo 6 — Rollback a 2 corsie
+```bash
+sudo systemctl disable --now chronon3d-c.service
+# renderinggen.yaml: gpu_lanes: 2, togli /run/chronon3d-c/chronon.sock
+sudo systemctl restart renderinggen-worker.service
+# gpu-slots.conf live: LANES=2, SLOTS=2 (ripristina il drop-in tracciato)
+sudo systemctl daemon-reload && sudo systemctl restart pipelinegen.service
+```
+
+## Criteri di chiusura
+
+- [ ] `renderinggen-worker` logga `gpu_lanes=3` e 3 socket; `/ready` `gpu_admission` = 3/3 `parity_ok=true`.
+- [ ] Un episodio da 83 clip mostra il render distribuito su 3 daemon (log con 3 `chronon` PID distinti) e wall di render ≤ 2/3 del pre-deploy.
+- [ ] Nessun OOM/hard-budget durante il job; picco VRAM misurato e registrato.
+- [ ] File tracciati committati (unit C, `install.sh`, `gpu-slots.conf`).

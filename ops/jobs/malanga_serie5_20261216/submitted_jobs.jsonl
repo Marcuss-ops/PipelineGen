@@ -1,0 +1,8 @@
+{
+  "project": "malanga_05_scendi_dalla_giostra",
+  "idempotency_key": "malanga-05-scendi-dalla-giostra-20261216-v2",
+  "job_id": "job_1797430229414015619_4adb52df",
+  "payload": "refactored/ops/jobs/malanga_serie5_20261216/payloads/malanga-05-scendi-dalla-giostra.generate.json",
+  "payload_sha256": "5702b6f77278d335b1b2ff5f8121e52a33ddfe86321be75f38dddf8217da191a",
+  "created_at": "2026-12-16T14:10:29Z"
+}

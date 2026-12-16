@@ -1,0 +1,82 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=m2mrrwdnuaY",
+ "title": "Omicidio Argint, i legali dei due indagati:\"Ragazzi distrutti\"",
+ "channel": "Il Mattino",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Il Mattino"
+ ],
+ "mentioned_people": [
+  "Riccardo Argint",
+  "David Gatti",
+  "Gennaro Tufano",
+  "Lorenza Pasquinelli",
+  "Milan"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-m2mrrwdnuaY",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "Distrutti e devastati per un epilogo che nessuno immaginava",
+   "vector_description": "distrutti devastati epilogo nessuno immaginava questi sentimenti provati dai due giovani accusati riccardo argint david gatti milan Il Mattino Argint Milano omicidio Via Dezza Gennaro Tufano",
+   "summary": "Distrutti e devastati per un epilogo che nessuno immaginava. Questi i sentimenti provati dai due giovani accusati per l'omicidio di Riccardo Argint, il sedicenne ucciso a Milano la sera dell'8 dicembre nel Parco di Via Giuseppe Dezza, in zona Solari…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:18",
+   "end": "00:26",
+   "topic": "Anche l'avvocato Wilmer Perga, legale di Gennaro Tufano, ha descritto il proprio",
+   "vector_description": "gatti parlato ragazzo devastato quanto accaduto esprimendo rispetto famiglia vittima avvocato wilmer gennaro tufano Riccardo Argint Il Mattino Argint Milano omicidio Via Dezza David Gatti",
+   "summary": "Gatti, ha parlato di un ragazzo devastato per quanto accaduto esprimendo rispetto per la famiglia della vittima. Anche l'avvocato Wilmer Perga, legale di Gennaro Tufano, ha descritto il proprio assistito come"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:29",
+   "end": "00:43",
+   "topic": "La GIP di Milano Lorenza Pasquinelli ha convalidato il fermo di Gatti, accusato di",
+   "vector_description": "aver organizzato incontro culminato morte sedicenne risposto domande degli inquirenti attende ora lorenza pasquinelli milan Riccardo Argint Il Mattino Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "di aver organizzato l'incontro culminato nella morte del sedicenne, ha risposto alle domande degli inquirenti e attende ora gli esiti dell'autopsia e gli ulteriori accertamenti…"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:31",
+   "end": "00:45",
+   "topic": "La GIP di Milano Lorenza Pasquinelli ha convalidato il fermo di Gatti, accusato di (2)",
+   "vector_description": "morte sedicenne risposto domande degli inquirenti attende ora esiti dell autopsia ulteriori lorenza pasquinelli milan Riccardo Argint Il Mattino Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "nella morte del sedicenne, ha risposto alle domande degli inquirenti e attende ora gli esiti dell'autopsia e gli ulteriori accertamenti…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:07",
+   "end": "00:19",
+   "topic": "Provati dai due giovani accusati per l'omicidio di Riccardo Argint, il sedicenne ucciso",
+   "vector_description": "provati dai due giovani accusati omicidio riccardo argint sedicenne ucciso milano sera riccardo argint david gatti milan Il Mattino Via Dezza Gennaro Tufano hook",
+   "summary": "provati dai due giovani accusati per l'omicidio di Riccardo Argint, il sedicenne ucciso a Milano la sera dell'8 dicembre nel Parco di Via Giuseppe Dezza, in zona Solari…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:07",
+   "end": "00:17",
+   "topic": "L'avvocata Claudia Michela, che difende David Gatti, ha parlato di un ragazzo",
+   "vector_description": "provati dai due giovani accusati omicidio riccardo argint sedicenne ucciso milano sera riccardo argint david gatti milan Il Mattino Via Dezza Gennaro Tufano micro",
+   "summary": "provati dai due giovani accusati per l'omicidio di Riccardo Argint, il sedicenne ucciso a Milano la sera dell'8 dicembre nel Parco di Via Giuseppe Dezza, in zona Solari…"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:36",
+   "end": "00:43",
+   "topic": "Ulteriori accertamenti",
+   "vector_description": "ulteriori accertamenti gip milano lorenza pasquinelli convalidato fermo gatti accusato omicidio disposto lorenza pasquinelli milan Riccardo Argint Il Mattino Argint Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "ulteriori accertamenti. La GIP di Milano Lorenza Pasquinelli ha convalidato il fermo di Gatti, accusato di omicidio, e disposto la custodia cautelare in carcere."
+  }
+ ]
+}

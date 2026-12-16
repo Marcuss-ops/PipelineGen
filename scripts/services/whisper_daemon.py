@@ -29,11 +29,16 @@ Environment:
                                   client and frees the connection instead of
                                   letting every later request queue behind a
                                   stuck inference.
+    VELOX_WHISPER_IDLE_UNLOAD_SECONDS  seconds without transcriptions before
+                                  the resident model is unloaded from VRAM
+                                  (default 120; 0 disables). The next request
+                                  reloads the model transparently.
     VELOX_WHISPER_VAD_FILTER     0 disables VAD (default on)
 """
 
 from __future__ import annotations
 
+import gc
 import json
 import os
 import signal
@@ -62,6 +67,10 @@ _runtime_lock = threading.Lock()
 _model_name = ""
 _inference_slots = threading.BoundedSemaphore(1)
 _runtime_ready = False
+_active_requests = 0
+_activity_lock = threading.Lock()
+_last_activity = time.time()
+_idle_stop = threading.Event()
 
 
 def _log(message: str) -> None:
@@ -106,6 +115,71 @@ def warm_model() -> str:
     _model_name = name
     _log(f"model {name!r} resident in {time.time() - started:.1f}s")
     return name
+
+
+def _idle_timeout_seconds() -> float:
+    """Resolve the idle-unload timeout from the environment (0 disables)."""
+    raw = os.environ.get("VELOX_WHISPER_IDLE_UNLOAD_SECONDS", "120").strip()
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        return 120.0
+
+
+def _touch_activity() -> None:
+    global _last_activity
+    with _activity_lock:
+        _last_activity = time.time()
+
+
+def unload_model() -> bool:
+    """Drop the resident model and its CUDA memory; next request reloads it.
+
+    The caller must guarantee no inference is in flight. Keeping this separate
+    from warm_model() makes the return-to-idle path testable without a GPU.
+    """
+    runtime = _runtime
+    if runtime is None:
+        return False
+    cache = getattr(runtime, "_MODEL_CACHE", None)
+    if not cache:
+        return False
+    cache.clear()
+    gc.collect()
+    try:
+        import torch  # type: ignore[import-not-found]
+
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:  # noqa: BLE001 - optional cleanup only
+        pass
+    _log(f"idle for {_idle_timeout_seconds():.0f}s: model {_model_name!r} unloaded from VRAM")
+    return True
+
+
+def maybe_idle_unload() -> bool:
+    """Unload the model when the daemon has been idle past the timeout."""
+    timeout = _idle_timeout_seconds()
+    if timeout <= 0:
+        return False
+    with _activity_lock:
+        if _active_requests > 0:
+            return False
+        idle_for = time.time() - _last_activity
+    if idle_for < timeout:
+        return False
+    return unload_model()
+
+
+def _idle_reaper(interval: float = 5.0) -> None:
+    while not _idle_stop.is_set():
+        _idle_stop.wait(interval)
+        if _idle_stop.is_set():
+            break
+        try:
+            maybe_idle_unload()
+        except Exception as exc:  # noqa: BLE001 - reaper must never die
+            _log(f"idle-unload failed: {exc}")
 
 
 def _empty_reply() -> dict[str, Any]:
@@ -169,6 +243,10 @@ def transcribe_request(path: str, language: str) -> dict[str, Any]:
     if not path or not os.path.isfile(path):
         return {"error": f"file not found: {path}"}
 
+    global _active_requests
+    with _activity_lock:
+        _active_requests += 1
+    _touch_activity()
     audio_path = path
     cleanup_path: Optional[str] = None
     try:
@@ -189,6 +267,9 @@ def transcribe_request(path: str, language: str) -> dict[str, Any]:
         _log(f"transcription failed for {path}: {exc}\n{traceback.format_exc()}")
         return {"error": f"{type(exc).__name__}: {exc}"}
     finally:
+        with _activity_lock:
+            _active_requests = max(0, _active_requests - 1)
+        _touch_activity()
         if cleanup_path:
             try:
                 os.unlink(cleanup_path)
@@ -348,6 +429,13 @@ def serve(socket_path: str) -> None:
 
     _configure_slots()
     warm_model()
+    _touch_activity()
+    if _idle_timeout_seconds() > 0:
+        threading.Thread(
+            target=_idle_reaper,
+            name="whisper-idle-reaper",
+            daemon=True,
+        ).start()
 
     server = _Server(socket_path, _Handler)
     os.chmod(socket_path, 0o660)
@@ -363,6 +451,7 @@ def serve(socket_path: str) -> None:
     try:
         server.serve_forever(poll_interval=0.5)
     finally:
+        _idle_stop.set()
         server.server_close()
         try:
             os.unlink(socket_path)

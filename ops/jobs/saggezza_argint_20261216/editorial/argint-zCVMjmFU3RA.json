@@ -1,0 +1,80 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=zCVMjmFU3RA",
+ "title": "Gatti in carcere per l'omicidio di Riccardo Argint: «È devastato da una cosa più grande di lui»",
+ "channel": "Leggo",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Leggo"
+ ],
+ "mentioned_people": [
+  "Riccardo Argint",
+  "David Gatti",
+  "Gennaro Tufano"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-zCVMjmFU3RA",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:14",
+   "topic": "Detto questo mi sento di dirvi solo una cosa e il mio assistito è devastato",
+   "vector_description": "assolutamente entrerò merito dell interrogatorio fatti tanto meno sento dirvi solo mio Riccardo Argint Leggo Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "non entrerò nel merito assolutamente né dell'interrogatorio, né dei fatti tanto meno assolutamente. Detto questo mi sento di dirvi solo una cosa e il mio assistito è devastato."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:02",
+   "end": "00:12",
+   "topic": "Detto questo mi sento di dirvi solo una cosa e il mio assistito è devastato (2)",
+   "vector_description": "assolutamente entrerò merito dell interrogatorio fatti tanto meno sento dirvi solo mio Riccardo Argint Leggo Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "non entrerò nel merito assolutamente né dell'interrogatorio, né dei fatti tanto meno assolutamente. Detto questo mi sento di dirvi solo una cosa e il mio assistito è devastato."
+  },
+  {
+   "clip_id": 3,
+   "start": "00:21",
+   "end": "00:33",
+   "topic": "Avvocato, ma come",
+   "vector_description": "molto giovane età ehm ovviamente relazione qualcosa grande lui dico massimo rispetto Riccardo Argint Leggo Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "giovane di questa età ehm ovviamente in relazione a un qualcosa che è molto, molto più grande di lui e lo dico nel massimo rispetto per la famiglia della vittima. Tutto qua…"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:34",
+   "end": "00:45",
+   "topic": "C'è una spiegazione a questa vicenda?",
+   "vector_description": "niente assolutamente grazie spiegazione vicenda posso entrare davvero merito qualcosa strategia difensiva Riccardo Argint Leggo Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "Grazie. C'è una spiegazione a questa vicenda?…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:29",
+   "end": "00:39",
+   "topic": "Nel massimo rispetto per la famiglia della vittima",
+   "vector_description": "niente massimo rispetto famiglia vittima tutto qua avvocato grazie spiegazione vicenda posso Riccardo Argint Leggo Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "nel massimo rispetto per la famiglia della vittima. Tutto qua…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:02",
+   "end": "00:09",
+   "topic": "Detto questo mi sento di dirvi solo una cosa e il mio",
+   "vector_description": "assolutamente entrerò merito dell interrogatorio fatti tanto meno sento dirvi solo mio Riccardo Argint Leggo Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "non entrerò nel merito assolutamente né dell'interrogatorio, né dei fatti tanto meno assolutamente. Detto questo mi sento di dirvi solo una cosa e il mio"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:27",
+   "end": "00:34",
+   "topic": "Molto, molto più grande di lui e lo dico nel massimo rispetto per la famiglia della",
+   "vector_description": "molto grande lui dico massimo rispetto famiglia vittima tutto qua avvocato grazie Riccardo Argint Leggo Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "molto, molto più grande di lui e lo dico nel massimo rispetto per la famiglia della vittima. Tutto qua. Avvocato, ma come Grazie."
+  }
+ ]
+}

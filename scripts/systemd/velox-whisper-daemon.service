@@ -45,6 +45,9 @@ Environment="VELOX_WHISPER_DAEMON_PARALLEL=1"
 # Watchdog: answer the client instead of queueing every later request behind a
 # stuck CTranslate2 inference. It cannot interrupt the inference itself.
 Environment="VELOX_WHISPER_DAEMON_REQUEST_TIMEOUT=300"
+# Return ~2.24 GiB of VRAM to the render GPU after 120s without transcriptions;
+# the next transcription reloads the model transparently.
+Environment="VELOX_WHISPER_IDLE_UNLOAD_SECONDS=120"
 # VELOX_WHISPER_MODEL is intentionally NOT set: the canonical identity comes
 # from the registry (scripts/services/model_registry_generated.py). Set it only
 # for a deliberate, documented override — which must also update EXPECTED_MODEL

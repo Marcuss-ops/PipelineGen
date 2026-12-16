@@ -1,0 +1,135 @@
+{
+ "ok": true,
+ "video_id": "Gc5-cWVRwO0",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "translated": false,
+ "provider": "yt-dlp",
+ "text": "È stato fermato ieri anche il secondo giovane coinvolto nell'omicidio di Riccardo Argint, il sedicenne ucciso con una coltellata all'addome la sera dell'8 dicembre in Via Dezza a Milano. Si tratta del ventiduenne Gennaro Tufano, accusato di omicidio aggravato, rapina e spaccio di sostanze stupefacenti in concorso. Il giovane si era presentato in procura venerdì per rendere dichiarazioni spontanee, accompagnato dal proprio avvocato, prima che i carabinieri eseguissero il fermo disposto dalla PM Luisa Baima Bollone e dal procuratore aggiunto Paolo Ielo. È già in carcere dal 10 dicembre Davide Gatti, che ha confessato di aver accoltellato la vittima ed è ritenuto l'esecutore materiale dell'omicidio. Per quest'ultimo, interrogato davanti alla GIP di Milano, la procura ha chiesto la custodia cautelare in carcere in attesa della decisione sulla convalida del fermo.",
+ "cues": [
+  {
+   "start_ms": 4239,
+   "end_ms": 6350,
+   "text": "È stato fermato ieri anche il secondo giovane coinvolto nell'omicidio di"
+  },
+  {
+   "start_ms": 6360,
+   "end_ms": 9149,
+   "text": "Riccardo Argint, il sedicenne ucciso con"
+  },
+  {
+   "start_ms": 9159,
+   "end_ms": 11510,
+   "text": "una coltellata all'addome la sera dell'8"
+  },
+  {
+   "start_ms": 11520,
+   "end_ms": 13790,
+   "text": "dicembre in Via Dezza a Milano. Si"
+  },
+  {
+   "start_ms": 13800,
+   "end_ms": 16309,
+   "text": "tratta del ventiduenne Gennaro Tufano,"
+  },
+  {
+   "start_ms": 16318,
+   "end_ms": 18910,
+   "text": "accusato di omicidio aggravato, rapina e"
+  },
+  {
+   "start_ms": 18920,
+   "end_ms": 20990,
+   "text": "spaccio di sostanze stupefacenti in"
+  },
+  {
+   "start_ms": 21000,
+   "end_ms": 23069,
+   "text": "concorso. Il giovane si era presentato"
+  },
+  {
+   "start_ms": 23079,
+   "end_ms": 24990,
+   "text": "in procura venerdì per rendere"
+  },
+  {
+   "start_ms": 25000,
+   "end_ms": 27270,
+   "text": "dichiarazioni spontanee, accompagnato"
+  },
+  {
+   "start_ms": 27280,
+   "end_ms": 29110,
+   "text": "dal proprio avvocato, prima che i"
+  },
+  {
+   "start_ms": 29120,
+   "end_ms": 31229,
+   "text": "carabinieri eseguissero il fermo"
+  },
+  {
+   "start_ms": 31239,
+   "end_ms": 33949,
+   "text": "disposto dalla PM Luisa Baima Bollone e"
+  },
+  {
+   "start_ms": 33959,
+   "end_ms": 36350,
+   "text": "dal procuratore aggiunto Paolo Ielo. È"
+  },
+  {
+   "start_ms": 36360,
+   "end_ms": 38749,
+   "text": "già in carcere dal 10 dicembre Davide"
+  },
+  {
+   "start_ms": 38759,
+   "end_ms": 40510,
+   "text": "Gatti, che ha confessato di aver"
+  },
+  {
+   "start_ms": 40520,
+   "end_ms": 42629,
+   "text": "accoltellato la vittima ed è ritenuto"
+  },
+  {
+   "start_ms": 42639,
+   "end_ms": 45070,
+   "text": "l'esecutore materiale dell'omicidio. Per"
+  },
+  {
+   "start_ms": 45080,
+   "end_ms": 47269,
+   "text": "quest'ultimo, interrogato davanti alla"
+  },
+  {
+   "start_ms": 47279,
+   "end_ms": 49749,
+   "text": "GIP di Milano, la procura ha chiesto la"
+  },
+  {
+   "start_ms": 49759,
+   "end_ms": 52230,
+   "text": "custodia cautelare in carcere in attesa"
+  },
+  {
+   "start_ms": 52240,
+   "end_ms": 54429,
+   "text": "della decisione sulla convalida del"
+  },
+  {
+   "start_ms": 54439,
+   "end_ms": 56680,
+   "text": "fermo."
+  }
+ ],
+ "cue_count": 23,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1
+}

@@ -1,0 +1,100 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=kfg77u-yY_I",
+ "title": "Riccardo Argint ucciso a Milano, «Sono stato io». Cosa è successo quella sera in via Dezza?",
+ "channel": "Eder McPallister",
+ "subject": "Riccardo Argint",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Eder, Mek, Pallister",
+   "vector_description": "riccardo argint eder mek pallister ucciso milano notte via dezza indagini fino riccardo argint david gatti via dezza milan Eder McPallister omicidio Gennaro Tufano",
+   "summary": "Eder, Mek, Pallister. Riccardo Argint ucciso a Milano la notte di via Dezza e le indagini fino al fermo di David Gatti…"
+  },
+  {
+   "clip_id": 2,
+   "start": "02:08",
+   "end": "02:22",
+   "topic": "Negli ultimi mesi si era avvicinato alla boxe, secondo il giornale",
+   "vector_description": "giornale suonava scuola negli ultimi mesi avvicinato boxe secondo pianoforte milan pubblicato Riccardo Argint Eder McPallister Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "la scuola. Negli ultimi mesi si era avvicinato alla boxe, secondo il giornale…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:51",
+   "end": "03:05",
+   "topic": "La procura di Milano ha aperto un fascicolo per omicidio volontario",
+   "vector_description": "volontario via dezza tenuta fiaccolata durante alcuni residenti chiesto maggiore illuminazione controlli via dezza milan Riccardo Argint Eder McPallister Argint Milano omicidio David Gatti Gennaro Tufano",
+   "summary": "In via Dezza si è tenuta anche una fiaccolata, durante la quale alcuni residenti hanno chiesto maggiore illuminazione e più controlli nel quartiere. La procura di Milano ha aperto un fascicolo per omicidio volontario…"
+  },
+  {
+   "clip_id": 4,
+   "start": "04:11",
+   "end": "04:25",
+   "topic": "Dichiarazioni di oltre 20 persone, da tra amici, conoscenti e frequentatori della zona",
+   "vector_description": "dichiarazioni oltre persone amici conoscenti frequentatori zona lavoro sui tabulati cellulare testimonianze via dezza Riccardo Argint Eder McPallister Argint Milano omicidio David Gatti Gennaro Tufano",
+   "summary": "dichiarazioni di oltre 20 persone, da tra amici, conoscenti e frequentatori della zona. Il lavoro sui tabulati, sul cellulare e sulle testimonianze serviva a capire quali contatti avesse avuto Riccardo e se a Via Dezza lo aspettasse qualcuno…"
+  },
+  {
+   "clip_id": 5,
+   "start": "05:32",
+   "end": "05:45",
+   "topic": "PM Luisa Baima Bollone ha firmato il fermo con il visto del procuratore Marcello Viola",
+   "vector_description": "luisa baima bollone firmato fermo visto procuratore marcello viola nell aggiornamento giovedì david gatti luisa baima bollone Riccardo Argint Eder McPallister Argint Milano omicidio Via Dezza Gennaro Tufano",
+   "summary": "PM Luisa Baima Bollone ha firmato il fermo con il visto del procuratore Marcello Viola. Nell'aggiornamento delle 20:26 di giovedì 10 dicembre, ANSA ha identificato il fermato come David Gatti e ha riferito che è in carcere."
+  },
+  {
+   "clip_id": 6,
+   "start": "06:41",
+   "end": "06:55",
+   "topic": "Presente quando Riccardo è stato colpito",
+   "vector_description": "trovare presente riccardo colpito sera dicembre arma indicata ricostruzioni probabile coltello ancora Riccardo Argint Eder McPallister Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "presente quando Riccardo è stato colpito. Alla sera del 10 dicembre l'arma indicata nelle ricostruzioni come un probabile coltello era ancora da trovare…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "05:03",
+   "end": "05:14",
+   "topic": "Giustizia di Milano, accompagnato dall'avvocata Michela Claudia",
+   "vector_description": "giustizia milano accompagnato dall avvocata michela claudia agli inquirenti secondo ansa ammettendo milan Riccardo Argint Eder McPallister Argint omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "Giustizia di Milano, accompagnato dall'avvocata Michela Claudia. Sono stato io, ha detto agli inquirenti secondo ANSA, ammettendo di aver accoltellato Riccardo…"
+  },
+  {
+   "hook_id": 2,
+   "start": "05:56",
+   "end": "06:07",
+   "topic": "Televisive del pomeriggio era circolata anche la possibilità di un secondo fermo",
+   "vector_description": "fermo televisive pomeriggio circolata possibilità secondo nell aggiornamento serale dell ansa coetaneo Riccardo Argint Eder McPallister Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "televisive del pomeriggio era circolata anche la possibilità di un secondo fermo. fermo…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "04:53",
+   "end": "05:03",
+   "topic": "A quel punto non risultava ancora un testimone oculare del colpo",
+   "vector_description": "quel punto risultava ancora testimone oculare colpo quella stessa mattina ventunenne presentato milan Riccardo Argint Eder McPallister Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "A quel punto non risultava ancora un testimone oculare del colpo. Quella stessa mattina un ventunenne si era presentato spontaneamente al Palazzo di Giustizia di Milano, accompagnato"
+  },
+  {
+   "micro_id": 2,
+   "start": "05:24",
+   "end": "05:32",
+   "topic": "Sui riscontri quasi in contemporanea con la confessione",
+   "vector_description": "sui riscontri quasi contemporanea confessione dopo confronto racconto ventunenne elementi raccolti luisa luisa baima bollone Riccardo Argint Eder McPallister Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "sui riscontri quasi in contemporanea con la confessione. Dopo il confronto tra il racconto del ventunenne e gli elementi raccolti, la PM Luisa Baima Bollone ha firmato il"
+  },
+  {
+   "micro_id": 3,
+   "start": "01:43",
+   "end": "01:51",
+   "topic": "Riccardo era il più giovane di",
+   "vector_description": "ricostruzione medico legale dovrà precisare effetti colpo tempo trascorso ferita morte riccardo Riccardo Argint Eder McPallister Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "La ricostruzione medico-legale dovrà precisare gli effetti del colpo e il tempo trascorso fra la ferita e la morte. Riccardo era il più giovane di"
+  }
+ ]
+}

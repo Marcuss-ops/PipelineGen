@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=0anjtaDinTk",
+ "title": "\"No al metodo Iene\", Travaglio critica il processo mediatico: \"Su Garlasco sguaiataggini morbose\"",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Marco Travaglio",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "Io non ho mai capito che cosa sia il processo mediatico, a meno che non siano queste",
+   "vector_description": "queste delitto mai capito processo mediatico meno siano sguaiataggini sceneggiate tipo erba Marco Travaglio processo mediatico Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Ma io non ho mai capito che cosa sia il processo mediatico, a meno che non siano queste sguaiataggini, queste sceneggiate, tipo eh delitto di erba, il delitto di Garlasco, dove si buttano impasto a eh"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:48",
+   "end": "01:02",
+   "topic": "Noi non partecipiamo, anzi denunciamo queste porcherie",
+   "vector_description": "ehm iene partecipiamo anzi denunciamo queste porcherie metodo tanto chiari solo processo Marco Travaglio processo mediatico Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "noi non partecipiamo, anzi denunciamo queste porcherie. ehm il metodo Iene, tanto per essere chiari, che però non è solo delle Iene…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:24",
+   "end": "01:37",
+   "topic": "O addirittura da indagini o da processi o da condanne provvisorie o definitive",
+   "vector_description": "attenzione tutto mondo riserva politico grande imprenditore figura pubblica attinta sospetti addirittura Marco Travaglio processo mediatico Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "attenzione che in tutto il mondo si riserva quando c'è un politico, un grande imprenditore, una figura pubblica attinta da sospetti. o addirittura da indagini o da processi o da condanne provvisorie o definitive…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:26",
+   "end": "02:40",
+   "topic": "Distinguo molto il privato cittadino di Garlasco",
+   "vector_description": "distinguo molto privato cittadino garlasco riesco capire parte morbosità motivo debba buttato Marco Travaglio processo mediatico Chiara Poggi Alberto Stasi",
+   "summary": "distinguo molto il privato cittadino di Garlasco. Io non riesco a capire, a parte la morbosità, eh per quale motivo debba essere buttato in pasto all'opinione pubblica in maniera così sguaiata, critica e priva di qualsiasi cautela…"
+  },
+  {
+   "clip_id": 5,
+   "start": "02:46",
+   "end": "03:00",
+   "topic": "Come persona che ricopre incarichi pubblici, che svolge funzioni pubbliche che maneggia",
+   "vector_description": "destino persona ricopre incarichi pubblici svolge funzioni pubbliche maneggia denaro pubblico sue Marco Travaglio processo mediatico Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "come persona che ricopre incarichi pubblici, che svolge funzioni pubbliche che maneggia denaro pubblico, che ha nelle sue mani il destino o un pezzo del destino di una nazione o dei risparmi di un cittadino, se parliamo di un banchiere o di un finanziere, oppure i…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:16",
+   "topic": "Io non ho mai capito che cosa sia il processo mediatico, a meno che non siano queste (2)",
+   "vector_description": "queste delitto mai capito processo mediatico meno siano sguaiataggini sceneggiate tipo erba Marco Travaglio processo mediatico Garlasco Chiara Poggi Alberto Stasi hook",
+   "summary": "Ma io non ho mai capito che cosa sia il processo mediatico, a meno che non siano queste sguaiataggini, queste sceneggiate, tipo eh delitto di erba, il delitto di Garlasco, dove si buttano impasto a eh"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:52",
+   "end": "01:02",
+   "topic": "Ehm il metodo Iene, tanto per essere chiari, che però non è solo delle Iene",
+   "vector_description": "ehm iene queste porcherie metodo tanto chiari solo processo mediatico ovviamente sto Marco Travaglio processo mediatico Garlasco Chiara Poggi Alberto Stasi hook",
+   "summary": "queste porcherie. ehm il metodo Iene, tanto per essere chiari, che però non è solo delle Iene…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:52",
+   "end": "00:59",
+   "topic": "Ehm il metodo Iene, tanto per essere chiari, che però non è solo delle Iene (2)",
+   "vector_description": "ehm iene queste porcherie metodo tanto chiari solo processo mediatico Marco Travaglio processo mediatico Garlasco Chiara Poggi Alberto Stasi micro",
+   "summary": "queste porcherie. ehm il metodo Iene, tanto per essere chiari, che però non è solo delle Iene. Ehm, se il processo mediatico è quello"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:21",
+   "end": "01:29",
+   "topic": "Beh, allora quello non è un processo mediatico, quella è la normale attenzione che in",
+   "vector_description": "processo mediatico quella normale attenzione tutto mondo riserva politico grande imprenditore figura Marco Travaglio processo mediatico Garlasco Chiara Poggi Alberto Stasi micro",
+   "summary": "beh, allora quello non è un processo mediatico, quella è la normale attenzione che in tutto il mondo si riserva quando c'è un politico, un grande imprenditore, una figura"
+  }
+ ]
+}

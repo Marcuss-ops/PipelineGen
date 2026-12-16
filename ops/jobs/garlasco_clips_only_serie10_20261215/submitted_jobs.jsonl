@@ -1,8 +1,8 @@
 {
-  "project": "garlasco_only_07_garofano_giudici_video_chiara",
-  "idempotency_key": "garlasco-only-07-garofano-giudici-video-chiara-20261216-v4",
-  "job_id": "job_1797418376303006126_6db46f24",
-  "payload": "refactored/ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-07-garofano-giudici-video-chiara.generate.json",
-  "payload_sha256": "8dc8b35a2bdc266864cb944d50eb3bf3a936e9b613ea2f7a8c8af19dd1d0e339",
-  "created_at": "2026-12-16T10:52:56Z"
+  "project": "garlasco_only_08_capo_ris_incastrato_stasi",
+  "idempotency_key": "garlasco-only-08-capo-ris-incastrato-stasi-20261216-v4",
+  "job_id": "job_1797422040935040746_322ffb2b",
+  "payload": "refactored/ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-08-capo-ris-incastrato-stasi.generate.json",
+  "payload_sha256": "adb22345554f10491874b1e519f3d942b5f103c17880e2c8b4867951d73d1780",
+  "created_at": "2026-12-16T11:54:00Z"
 }

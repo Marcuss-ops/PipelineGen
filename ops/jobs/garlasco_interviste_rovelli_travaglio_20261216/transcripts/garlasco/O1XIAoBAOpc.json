@@ -1,0 +1,310 @@
+{
+ "ok": true,
+ "video_id": "O1XIAoBAOpc",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "provider": "yt-dlp",
+ "text": "[musica] Nuova svolta clamorosa sul delitto di Garlasco, questa volta dalla Procura di Milano. Il professor Francesco De Stefano, il genetista che nel 2014 firmò la perizia sul DNA nel processo d'appello bis, risulta indagato con l'ipotesi di reato di falsa perizia. L'inchiesta coordinata dal procuratore aggiunto Paolo Io e dal pubblico ministero Francesca Celle nasce da un esposto presentato circa un anno fa dalla difesa di Alberto Stasi e si avvia ora verso la fase conclusiva. Al centro degli accertamenti dei magistrati milanesi c'è l'analisi eseguita 12 anni fa sulle tracce biologiche trovate sotto le unghie di Chiara Poggi. In quella relazione il perito aveva concluso che il materiale genetico a disposizione era troppo scarso e degradato per arrivare a un'identificazione certa. aggiungendo che non era possibile escludere un eventuale contributo dello stesso Stasi. Proprio su quei passaggi tecnici, i giudici dell'appello bis avevano poi costruito una parte rilevante del quadro che portò alla condanna definitiva a 16 anni. A riaccendere il faro sulla vecchia relazione sono state le nuove analisi scientifiche disposte a Pavia nell'ambito dell'inchiesta bis delitto. Nel dicembre 2025 la genetista Denise Albani, al termine di un incidente probatorio, ha infatti descritto un profilo misto e parziale che esclude Alberto Stasi ed evidenzia invece una compatibilità sul cromosoma Yon con la linea paterna di Andrea Sempio. I magistrati di Milano vogliono ora chiarire se, già con i dati disponibili nel 2014 si potesse giungere a conclusioni completamente diverse. Gli inquirenti milanesi che in una prima fase avevano valutato anche l'ipotesi di depistaggio prima di concentrarsi sulla falsa perizia hanno ormai completato gli atti istruttori. Nelle prossime settimane la Procura deciderà se chiedere il rinvio a giudizio del genetista oppure procedere con l'archiviazione, mentre resta naturalmente ferma la presunzione di innocenza fino a eventuale sentenza definitiva. Se questo servizio vi è piaciuto, vi invitiamo a iscrivervi al canale per restare sempre aggiornati sulle notizie più importanti. A TG Tot 24 è tutto. [musica]",
+ "cues": [
+  {
+   "start_ms": 2080,
+   "end_ms": 4190,
+   "text": "[musica] Nuova svolta clamorosa sul delitto di"
+  },
+  {
+   "start_ms": 4200,
+   "end_ms": 6550,
+   "text": "Garlasco, questa volta dalla Procura di"
+  },
+  {
+   "start_ms": 6560,
+   "end_ms": 8830,
+   "text": "Milano. Il professor Francesco De"
+  },
+  {
+   "start_ms": 8840,
+   "end_ms": 11990,
+   "text": "Stefano, il genetista che nel 2014 firmò"
+  },
+  {
+   "start_ms": 12000,
+   "end_ms": 13829,
+   "text": "la perizia sul DNA nel processo"
+  },
+  {
+   "start_ms": 13839,
+   "end_ms": 16029,
+   "text": "d'appello bis, risulta indagato con"
+  },
+  {
+   "start_ms": 16039,
+   "end_ms": 18429,
+   "text": "l'ipotesi di reato di falsa perizia."
+  },
+  {
+   "start_ms": 18439,
+   "end_ms": 20710,
+   "text": "L'inchiesta coordinata dal procuratore"
+  },
+  {
+   "start_ms": 20720,
+   "end_ms": 22470,
+   "text": "aggiunto Paolo Io e dal pubblico"
+  },
+  {
+   "start_ms": 22480,
+   "end_ms": 24790,
+   "text": "ministero Francesca Celle nasce da un"
+  },
+  {
+   "start_ms": 24800,
+   "end_ms": 26550,
+   "text": "esposto presentato circa un anno fa"
+  },
+  {
+   "start_ms": 26560,
+   "end_ms": 28710,
+   "text": "dalla difesa di Alberto Stasi e si avvia"
+  },
+  {
+   "start_ms": 28720,
+   "end_ms": 31310,
+   "text": "ora verso la fase conclusiva. Al centro"
+  },
+  {
+   "start_ms": 31320,
+   "end_ms": 32910,
+   "text": "degli accertamenti dei magistrati"
+  },
+  {
+   "start_ms": 32920,
+   "end_ms": 35430,
+   "text": "milanesi c'è l'analisi eseguita 12 anni"
+  },
+  {
+   "start_ms": 35440,
+   "end_ms": 37630,
+   "text": "fa sulle tracce biologiche trovate sotto"
+  },
+  {
+   "start_ms": 37640,
+   "end_ms": 39670,
+   "text": "le unghie di Chiara Poggi. In quella"
+  },
+  {
+   "start_ms": 39680,
+   "end_ms": 41869,
+   "text": "relazione il perito aveva concluso che"
+  },
+  {
+   "start_ms": 41879,
+   "end_ms": 43950,
+   "text": "il materiale genetico a disposizione era"
+  },
+  {
+   "start_ms": 43960,
+   "end_ms": 45990,
+   "text": "troppo scarso e degradato per arrivare a"
+  },
+  {
+   "start_ms": 46000,
+   "end_ms": 48310,
+   "text": "un'identificazione certa. aggiungendo"
+  },
+  {
+   "start_ms": 48320,
+   "end_ms": 49910,
+   "text": "che non era possibile escludere un"
+  },
+  {
+   "start_ms": 49920,
+   "end_ms": 52430,
+   "text": "eventuale contributo dello stesso Stasi."
+  },
+  {
+   "start_ms": 52440,
+   "end_ms": 54229,
+   "text": "Proprio su quei passaggi tecnici, i"
+  },
+  {
+   "start_ms": 54239,
+   "end_ms": 56229,
+   "text": "giudici dell'appello bis avevano poi"
+  },
+  {
+   "start_ms": 56239,
+   "end_ms": 58189,
+   "text": "costruito una parte rilevante del quadro"
+  },
+  {
+   "start_ms": 58199,
+   "end_ms": 60509,
+   "text": "che portò alla condanna definitiva a 16"
+  },
+  {
+   "start_ms": 60519,
+   "end_ms": 62709,
+   "text": "anni. A riaccendere il faro sulla"
+  },
+  {
+   "start_ms": 62719,
+   "end_ms": 64549,
+   "text": "vecchia relazione sono state le nuove"
+  },
+  {
+   "start_ms": 64559,
+   "end_ms": 66670,
+   "text": "analisi scientifiche disposte a Pavia"
+  },
+  {
+   "start_ms": 66680,
+   "end_ms": 69310,
+   "text": "nell'ambito dell'inchiesta bis delitto."
+  },
+  {
+   "start_ms": 69320,
+   "end_ms": 71830,
+   "text": "Nel dicembre 2025 la genetista Denise"
+  },
+  {
+   "start_ms": 71840,
+   "end_ms": 73830,
+   "text": "Albani, al termine di un incidente"
+  },
+  {
+   "start_ms": 73840,
+   "end_ms": 75830,
+   "text": "probatorio, ha infatti descritto un"
+  },
+  {
+   "start_ms": 75840,
+   "end_ms": 77670,
+   "text": "profilo misto e parziale che esclude"
+  },
+  {
+   "start_ms": 77680,
+   "end_ms": 79870,
+   "text": "Alberto Stasi ed evidenzia invece una"
+  },
+  {
+   "start_ms": 79880,
+   "end_ms": 82149,
+   "text": "compatibilità sul cromosoma Yon con la"
+  },
+  {
+   "start_ms": 82158,
+   "end_ms": 84390,
+   "text": "linea paterna di Andrea Sempio. I"
+  },
+  {
+   "start_ms": 84400,
+   "end_ms": 86149,
+   "text": "magistrati di Milano vogliono ora"
+  },
+  {
+   "start_ms": 86158,
+   "end_ms": 88550,
+   "text": "chiarire se, già con i dati disponibili"
+  },
+  {
+   "start_ms": 88560,
+   "end_ms": 91109,
+   "text": "nel 2014 si potesse giungere a"
+  },
+  {
+   "start_ms": 91119,
+   "end_ms": 93630,
+   "text": "conclusioni completamente diverse. Gli"
+  },
+  {
+   "start_ms": 93640,
+   "end_ms": 95590,
+   "text": "inquirenti milanesi che in una prima"
+  },
+  {
+   "start_ms": 95600,
+   "end_ms": 97870,
+   "text": "fase avevano valutato anche l'ipotesi di"
+  },
+  {
+   "start_ms": 97880,
+   "end_ms": 99950,
+   "text": "depistaggio prima di concentrarsi sulla"
+  },
+  {
+   "start_ms": 99960,
+   "end_ms": 102429,
+   "text": "falsa perizia hanno ormai completato gli"
+  },
+  {
+   "start_ms": 102439,
+   "end_ms": 104389,
+   "text": "atti istruttori. Nelle prossime"
+  },
+  {
+   "start_ms": 104399,
+   "end_ms": 106109,
+   "text": "settimane la Procura deciderà se"
+  },
+  {
+   "start_ms": 106119,
+   "end_ms": 107590,
+   "text": "chiedere il rinvio a giudizio del"
+  },
+  {
+   "start_ms": 107600,
+   "end_ms": 109109,
+   "text": "genetista oppure procedere con"
+  },
+  {
+   "start_ms": 109119,
+   "end_ms": 111030,
+   "text": "l'archiviazione, mentre resta"
+  },
+  {
+   "start_ms": 111039,
+   "end_ms": 112830,
+   "text": "naturalmente ferma la presunzione di"
+  },
+  {
+   "start_ms": 112840,
+   "end_ms": 114950,
+   "text": "innocenza fino a eventuale sentenza"
+  },
+  {
+   "start_ms": 114960,
+   "end_ms": 117149,
+   "text": "definitiva. Se questo servizio vi è"
+  },
+  {
+   "start_ms": 117158,
+   "end_ms": 119190,
+   "text": "piaciuto, vi invitiamo a iscrivervi al"
+  },
+  {
+   "start_ms": 119200,
+   "end_ms": 121109,
+   "text": "canale per restare sempre aggiornati"
+  },
+  {
+   "start_ms": 121119,
+   "end_ms": 124270,
+   "text": "sulle notizie più importanti. A TG Tot"
+  },
+  {
+   "start_ms": 124280,
+   "end_ms": 128436,
+   "text": "24 è tutto. [musica]"
+  }
+ ],
+ "cue_count": 58,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1,
+ "translated": false
+}

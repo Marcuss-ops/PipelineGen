@@ -1,0 +1,34 @@
+# chronon3d-c.service — THIRD Chronon3d render daemon (scale-out instance).
+#
+# Same execution-domain contract as chronon3d-b.service: one daemon owns one
+# device session and serializes RENDER_JOB internally, so N daemons = N lanes.
+# This instance completes the certified 3-lane topology requested by
+# perf-max-speed-audit-20261216 ticket 04, after the Release binary (ticket 01)
+# and the Whisper/embedding VRAM idle release (ticket 04 step 3) freed ~3.4 GiB.
+#
+# Install next to chronon3d-b.service with the same three drop-ins:
+#   10-protect-production.conf, 10-runtime.conf, 30-vram-budget.conf
+# and keep RenderingGen's chronon.socket_paths + worker.gpu_lanes and
+# PipelineGen's RENDERINGGEN_GPU_LANES/SLOTS aligned at 3.
+
+[Unit]
+Description=Chronon3d warm Direct-YUV render daemon (instance C)
+After=local-fs.target
+Before=pipelinegen.service
+
+[Service]
+Type=simple
+User=@VELOX_USER@
+Environment=VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json
+Environment=CHRONON_ENCODER_SESSION_REUSE=1
+WorkingDirectory=@VELOX_ROOT@/Chronon3d
+RuntimeDirectory=chronon3d-c
+RuntimeDirectoryMode=0755
+ExecStart=/usr/local/bin/chronon3d_cli daemon -s /run/chronon3d-c/chronon.sock -a @VELOX_ROOT@/RenderingGen/testdata/golden --backend vulkan --gpu-device 0
+Restart=always
+RestartSec=2
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,285 @@
+{
+ "ok": true,
+ "video_id": "t1S6z1jSqHY",
+ "language": "it",
+ "source_language": "it",
+ "source_type": "youtube_subtitle",
+ "is_original": true,
+ "translated": false,
+ "provider": "yt-dlp",
+ "text": "Sono due i ragazzi indagati dalla Procura di Milano per l'omicidio di Riccardo Argenta, il sedicenne accoltellato a morte martedì sera in Via Dezza a Milano. Uno è David Gatti, ventunenne italiano, fermato dopo essersi presentato questa mattina, accompagnato dal suo legale, davanti al procuratore aggiunto e al pubblico ministero. ministero. Sono stato io, ha detto, confessando di aver sferrato la coltellata mortale dopo una lite per motivi legati al piccolo spaccio di droga nella zona in cui è avvenuto il delitto. Proprio qui, dove due sere fa Riccardo è stato trovato agonizzante, i carabinieri avrebbero rinvenuto un bilancino di precisione, mentre nella sua abitazione avrebbero trovato €1000 in contanti e un etto di hashish. [musica] [musica] La svolta è arrivata al termine di una giornata di accertamenti condotti dai carabinieri, che hanno lavorato nel massimo riserbo ascoltando oltre 20 giovani, tra amici e conoscenti di Riccardo. Riccardo. Anche dalle testimonianze e dagli elementi raccolti è emersa l'ipotesi di un delitto maturato nell'ambito della droga e a pregressi rapporti di debito e credito, poi confermati dal reo confesso. confesso. Riccardo era uscito di casa dicendo alla madre che sarebbe andato a salutare alcuni amici, ma, poco prima delle 20:30, era stato trovato a terra privo di sensi nel parco di Via Dezza, non lontano da casa. Soccorso e trasportato in codice rosso al Fatebenefratelli, era morto in ospedale intorno alle 2:00 di notte. Dai primi accertamenti sarebbe emersa una sola ferita d'arma da taglio al torace, mentre si attendono gli esiti dell'autopsia disposta [musica] nei prossimi giorni. Intanto Gatti resta in carcere e quando la richiesta di convalida del fermo della procura, con al centro il pericolo di reiterazione del reato, sarà arrivata al GIP, verrà fissato l'interrogatorio per la decisione sulla misura cautelare.",
+ "cues": [
+  {
+   "start_ms": 3559,
+   "end_ms": 4990,
+   "text": "Sono due i ragazzi indagati dalla Procura di Milano per l'omicidio di"
+  },
+  {
+   "start_ms": 5000,
+   "end_ms": 6629,
+   "text": "Riccardo Argenta, il sedicenne"
+  },
+  {
+   "start_ms": 6639,
+   "end_ms": 8670,
+   "text": "accoltellato a morte martedì sera in Via"
+  },
+  {
+   "start_ms": 8680,
+   "end_ms": 11189,
+   "text": "Dezza a Milano. Uno è David Gatti,"
+  },
+  {
+   "start_ms": 11199,
+   "end_ms": 13189,
+   "text": "ventunenne italiano, fermato dopo"
+  },
+  {
+   "start_ms": 13199,
+   "end_ms": 15309,
+   "text": "essersi presentato questa mattina,"
+  },
+  {
+   "start_ms": 15319,
+   "end_ms": 17590,
+   "text": "accompagnato dal suo legale, davanti al"
+  },
+  {
+   "start_ms": 17600,
+   "end_ms": 19190,
+   "text": "procuratore aggiunto e al pubblico"
+  },
+  {
+   "start_ms": 19200,
+   "end_ms": 20389,
+   "text": "ministero."
+  },
+  {
+   "start_ms": 20399,
+   "end_ms": 22629,
+   "text": "ministero. Sono stato io, ha detto, confessando di"
+  },
+  {
+   "start_ms": 22639,
+   "end_ms": 25270,
+   "text": "aver sferrato la coltellata mortale dopo"
+  },
+  {
+   "start_ms": 25280,
+   "end_ms": 27190,
+   "text": "una lite per motivi legati al piccolo"
+  },
+  {
+   "start_ms": 27200,
+   "end_ms": 29309,
+   "text": "spaccio di droga nella zona in cui è"
+  },
+  {
+   "start_ms": 29319,
+   "end_ms": 31490,
+   "text": "avvenuto il delitto."
+  },
+  {
+   "start_ms": 31500,
+   "end_ms": 33749,
+   "text": "Proprio qui, dove due sere fa Riccardo è"
+  },
+  {
+   "start_ms": 33759,
+   "end_ms": 35710,
+   "text": "stato trovato agonizzante, i carabinieri"
+  },
+  {
+   "start_ms": 35720,
+   "end_ms": 37469,
+   "text": "avrebbero rinvenuto un bilancino di"
+  },
+  {
+   "start_ms": 37479,
+   "end_ms": 39870,
+   "text": "precisione, mentre nella sua abitazione"
+  },
+  {
+   "start_ms": 39880,
+   "end_ms": 42589,
+   "text": "avrebbero trovato €1000 in contanti e un"
+  },
+  {
+   "start_ms": 42599,
+   "end_ms": 43875,
+   "text": "etto di hashish."
+  },
+  {
+   "start_ms": 43885,
+   "end_ms": 44830,
+   "text": "[musica]"
+  },
+  {
+   "start_ms": 44840,
+   "end_ms": 46550,
+   "text": "[musica] La svolta è arrivata al termine di una"
+  },
+  {
+   "start_ms": 46560,
+   "end_ms": 48269,
+   "text": "giornata di accertamenti condotti dai"
+  },
+  {
+   "start_ms": 48279,
+   "end_ms": 49870,
+   "text": "carabinieri, che hanno lavorato nel"
+  },
+  {
+   "start_ms": 49880,
+   "end_ms": 51870,
+   "text": "massimo riserbo ascoltando oltre 20"
+  },
+  {
+   "start_ms": 51880,
+   "end_ms": 53749,
+   "text": "giovani, tra amici e conoscenti di"
+  },
+  {
+   "start_ms": 53759,
+   "end_ms": 54909,
+   "text": "Riccardo."
+  },
+  {
+   "start_ms": 54919,
+   "end_ms": 56269,
+   "text": "Riccardo. Anche dalle testimonianze e dagli"
+  },
+  {
+   "start_ms": 56279,
+   "end_ms": 58269,
+   "text": "elementi raccolti è emersa l'ipotesi di"
+  },
+  {
+   "start_ms": 58279,
+   "end_ms": 59949,
+   "text": "un delitto maturato nell'ambito della"
+  },
+  {
+   "start_ms": 59959,
+   "end_ms": 62350,
+   "text": "droga e a pregressi rapporti di debito e"
+  },
+  {
+   "start_ms": 62360,
+   "end_ms": 64507,
+   "text": "credito, poi confermati dal reo"
+  },
+  {
+   "start_ms": 64518,
+   "end_ms": 66589,
+   "text": "confesso."
+  },
+  {
+   "start_ms": 66599,
+   "end_ms": 68070,
+   "text": "confesso. Riccardo era uscito di casa dicendo alla"
+  },
+  {
+   "start_ms": 68080,
+   "end_ms": 69390,
+   "text": "madre che sarebbe andato a salutare"
+  },
+  {
+   "start_ms": 69400,
+   "end_ms": 71150,
+   "text": "alcuni amici, ma, poco prima delle"
+  },
+  {
+   "start_ms": 71160,
+   "end_ms": 73589,
+   "text": "20:30, era stato trovato a terra privo"
+  },
+  {
+   "start_ms": 73599,
+   "end_ms": 75670,
+   "text": "di sensi nel parco di Via Dezza, non"
+  },
+  {
+   "start_ms": 75680,
+   "end_ms": 77150,
+   "text": "lontano da casa."
+  },
+  {
+   "start_ms": 77160,
+   "end_ms": 78908,
+   "text": "Soccorso e trasportato in codice rosso"
+  },
+  {
+   "start_ms": 78919,
+   "end_ms": 80710,
+   "text": "al Fatebenefratelli, era morto in"
+  },
+  {
+   "start_ms": 80720,
+   "end_ms": 82990,
+   "text": "ospedale intorno alle 2:00 di notte. Dai"
+  },
+  {
+   "start_ms": 83000,
+   "end_ms": 84670,
+   "text": "primi accertamenti sarebbe emersa una"
+  },
+  {
+   "start_ms": 84680,
+   "end_ms": 86789,
+   "text": "sola ferita d'arma da taglio al torace,"
+  },
+  {
+   "start_ms": 86800,
+   "end_ms": 88189,
+   "text": "mentre si attendono gli esiti"
+  },
+  {
+   "start_ms": 88199,
+   "end_ms": 89670,
+   "text": "dell'autopsia disposta [musica] nei"
+  },
+  {
+   "start_ms": 89680,
+   "end_ms": 91309,
+   "text": "prossimi giorni."
+  },
+  {
+   "start_ms": 91319,
+   "end_ms": 94030,
+   "text": "Intanto Gatti resta in carcere e quando"
+  },
+  {
+   "start_ms": 94039,
+   "end_ms": 95628,
+   "text": "la richiesta di convalida del fermo"
+  },
+  {
+   "start_ms": 95639,
+   "end_ms": 97789,
+   "text": "della procura, con al centro il pericolo"
+  },
+  {
+   "start_ms": 97800,
+   "end_ms": 99829,
+   "text": "di reiterazione del reato, sarà arrivata"
+  },
+  {
+   "start_ms": 99839,
+   "end_ms": 102350,
+   "text": "al GIP, verrà fissato l'interrogatorio"
+  },
+  {
+   "start_ms": 102360,
+   "end_ms": 106160,
+   "text": "per la decisione sulla misura cautelare."
+  }
+ ],
+ "cue_count": 53,
+ "window": {
+  "start_sec": 0,
+  "end_sec": 0
+ },
+ "_http_status": 200,
+ "_attempts": 1
+}

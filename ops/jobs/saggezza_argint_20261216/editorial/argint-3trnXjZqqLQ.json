@@ -1,0 +1,82 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=3trnXjZqqLQ",
+ "title": "Omicidio Riccardo Argint, chi è il ventunenne che lo ha ucciso",
+ "channel": "Tgcom24",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Tgcom24"
+ ],
+ "mentioned_people": [
+  "Riccardo Argint",
+  "David Gatti",
+  "Via Dezza",
+  "San Vittore",
+  "Gennaro Tufano"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-3trnXjZqqLQ",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:17",
+   "end": "00:30",
+   "topic": "Procura con il suo avvocato",
+   "vector_description": "procura avvocato solo tre semplici parole così confessato aver assassinato martedì sera riccardo argint via dezza Tgcom24 Argint Milano omicidio David Gatti Gennaro Tufano",
+   "summary": "Procura con il suo avvocato. Sono stato io…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:32",
+   "end": "00:44",
+   "topic": "Nel quadrante sud della città",
+   "vector_description": "quadrante sud città gatti trascorso prima notte carcere san vittore ora attende san vittore Riccardo Argint Tgcom24 Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "nel quadrante sud della città. Gatti ha trascorso la prima notte in carcere a San Vittore e ora attende l'interrogatorio per la convalida del fermo…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:52",
+   "end": "01:06",
+   "topic": "Per il controllo del piccolo spaccio tra le panchine del parchetto",
+   "vector_description": "controllo piccolo spaccio panchine parchetto avrebbe ucciso culmine lite poche centinaia euro Riccardo Argint Tgcom24 Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "per il controllo del piccolo spaccio tra le panchine del parchetto. Per questo lo avrebbe ucciso al culmine di una lite per poche centinaia di euro…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:08",
+   "end": "01:19",
+   "topic": "Nelle case popolari di via Solari, la pace nel quartiere era finita",
+   "vector_description": "case popolari via solari pace quartiere finita gatti fosse pericoloso sapevano tutti Riccardo Argint Tgcom24 Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "nelle case popolari di via Solari, la pace nel quartiere era finita. Che Gatti fosse pericoloso lo sapevano tutti, lo sapeva anche la vittima, che per questo si era recata all'appuntamento con un manganello, come se avesse intuito che quell'incontro, in"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:23",
+   "end": "00:37",
+   "topic": "È accusato di omicidio",
+   "vector_description": "così confessato aver assassinato martedì sera riccardo argint accoltellato petto verso giardini riccardo argint via dezza san vittore Tgcom24 Milano omicidio David Gatti Gennaro Tufano hook",
+   "summary": "Così ha confessato di aver assassinato martedì sera Riccardo Argint accoltellato al petto verso le 22:30 nei giardini di via Dezza, un quartiere bene nel quadrante sud della città…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:27",
+   "end": "00:37",
+   "topic": "È accusato di omicidio (2)",
+   "vector_description": "accoltellato petto verso giardini via dezza quartiere bene quadrante sud città gatti via dezza san vittore Riccardo Argint Tgcom24 Argint Milano omicidio David Gatti Gennaro Tufano micro",
+   "summary": "accoltellato al petto verso le 22:30 nei giardini di via Dezza, un quartiere bene nel quadrante sud della città…"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:25",
+   "end": "00:34",
+   "topic": "Gatti ha trascorso la prima notte in carcere a San Vittore e ora attende",
+   "vector_description": "martedì sera riccardo argint accoltellato petto verso giardini via dezza quartiere bene riccardo argint via dezza san vittore Tgcom24 Milano omicidio David Gatti Gennaro Tufano micro",
+   "summary": "martedì sera Riccardo Argint accoltellato al petto verso le 22:30 nei giardini di via Dezza, un quartiere bene nel quadrante sud della città. Gatti ha trascorso la prima notte in carcere a San Vittore e ora attende"
+  }
+ ]
+}

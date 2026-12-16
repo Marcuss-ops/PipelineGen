@@ -1,0 +1,80 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=Ejvz9ODOJKI",
+ "title": "\"Violenza incontrollata\", così è stato ucciso Riccardo Argint - 1Mattina News 14/12/2026",
+ "channel": "Rai",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Rai"
+ ],
+ "mentioned_people": [
+  "Riccardo Argint",
+  "David Gatti",
+  "Gennaro Tufano"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-Ejvz9ODOJKI",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:16",
+   "end": "00:30",
+   "topic": "Sembra aver avuto effetti inibitori dal commettere reati",
+   "vector_description": "riccardo sembra aver avuto effetti inibitori commettere reati gatti abitava complesso popolare riccardo argint gennaro tufano Rai Argint Milano omicidio Via Dezza David Gatti",
+   "summary": "sembra aver avuto effetti inibitori dal commettere reati. Gatti abitava nel complesso popolare a poche centinaia di metri dalla casa della sua vittima, Riccardo Argint, dove vive ancora l'amico inseparabile Gennaro Tufano, da ieri anche lui in cella…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:34",
+   "end": "00:47",
+   "topic": "Aveva inviato un messaggio alle 19:01 dell'8 dicembre per avere conferma",
+   "vector_description": "dell inviato messaggio dicembre conferma appuntamento doveva compravendita stupefacenti rivelata trappola cercavamo Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "aveva inviato un messaggio alle 19:01 dell'8 dicembre per avere conferma dell'appuntamento. Doveva essere una compravendita di stupefacenti, si è rivelata una trappola…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:49",
+   "end": "01:03",
+   "topic": "Fa stava danneggiando un bar",
+   "vector_description": "stava danneggiando bar contro polizia intervenuta fermarla scagliarono figlio gennaro gatti altri Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "fa stava danneggiando un bar. Contro la polizia intervenuta per fermarla si scagliarono il figlio Gennaro con Gatti e altri amici…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:06",
+   "end": "01:19",
+   "topic": "Seminavano paura, tanto che c'è chi alla fine, per l'esasperazione, ha deciso di",
+   "vector_description": "prova andarsene messi nonostante messa rifatto delinquenti tranquillamente giro seminavano paura tanto Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "sono stati messi alla prova e nonostante la messa alla prova hanno rifatto i delinquenti tranquillamente in giro. Seminavano paura, tanto che c'è chi alla fine, per l'esasperazione, ha deciso di andarsene…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:18",
+   "end": "00:30",
+   "topic": "Concorso in omicidio e rapina per la droga sottratta a Riccardo, che a Jenny",
+   "vector_description": "riccardo gatti abitava complesso popolare poche centinaia metri casa vittima argint vive riccardo argint gennaro tufano Rai Milano omicidio Via Dezza David Gatti hook",
+   "summary": "Gatti abitava nel complesso popolare a poche centinaia di metri dalla casa della sua vittima, Riccardo Argint, dove vive ancora l'amico inseparabile Gennaro Tufano, da ieri anche lui in cella…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:22",
+   "end": "00:30",
+   "topic": "Concorso in omicidio e rapina per la droga sottratta a Riccardo, che a Jenny (2)",
+   "vector_description": "riccardo vittima argint vive ancora amico inseparabile gennaro tufano ieri lui cella riccardo argint gennaro tufano Rai Milano omicidio Via Dezza David Gatti micro",
+   "summary": "della sua vittima, Riccardo Argint, dove vive ancora l'amico inseparabile Gennaro Tufano, da ieri anche lui in cella. Concorso in omicidio e rapina per la droga sottratta a Riccardo, che a Jenny"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:18",
+   "end": "00:28",
+   "topic": "Concorso in omicidio e rapina per la",
+   "vector_description": "gatti abitava complesso popolare poche centinaia metri casa vittima riccardo argint vive riccardo argint gennaro tufano Rai Milano omicidio Via Dezza David Gatti micro",
+   "summary": "Gatti abitava nel complesso popolare a poche centinaia di metri dalla casa della sua vittima, Riccardo Argint, dove vive ancora l'amico inseparabile Gennaro Tufano, da ieri anche lui in cella…"
+  }
+ ]
+}

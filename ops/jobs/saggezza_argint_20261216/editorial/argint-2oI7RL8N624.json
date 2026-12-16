@@ -1,0 +1,82 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=2oI7RL8N624",
+ "title": "Fiori e candele per ricordare Riccardo Argint, ucciso a coltellate a soli 16 anni",
+ "channel": "Tgcom24",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Tgcom24"
+ ],
+ "mentioned_people": [
+  "Riccardo Argint",
+  "Via Dezza",
+  "Milan",
+  "David Gatti",
+  "Gennaro Tufano"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-2oI7RL8N624",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "C'ho un figlio di 21 anni veniva viene qua spesso a giocare",
+   "vector_description": "spiego successo posso solo dire potevo figlio anni veniva qua spesso giocare Riccardo Argint Tgcom24 Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "Non mi spiego come sia successo, non mi spiego perché sia successo, ma posso solo dire che potevo essere io. C'ho un figlio di 21 anni veniva viene qua spesso a giocare…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:28",
+   "end": "00:42",
+   "topic": "Chi porta un fiore, chi stringe tra le mani una candela, lacrime e lumini",
+   "vector_description": "messaggio porta fiore stringe mani candela lacrime lumini camminano stretti giubbotti inchinano riccardo argint Tgcom24 Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "messaggio. Chi porta un fiore, chi stringe tra le mani una candela, lacrime e lumini…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:53",
+   "end": "01:06",
+   "topic": "Quando torna, non può tornar da sola, non può uscir da sola",
+   "vector_description": "può sola preoccupata torna tornar uscir partecipato veglia preghiera chiesa santa maria via dezza milan Riccardo Argint Tgcom24 Argint Milano omicidio David Gatti Gennaro Tufano",
+   "summary": "preoccupata. Quando torna, non può tornar da sola, non può uscir da sola…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:12",
+   "end": "01:26",
+   "topic": "Adesso, negli occhi di tutti, si legge sgomento e paura",
+   "vector_description": "ragazzi adesso negli occhi tutti legge sgomento paura quartiere sotto shock dopo Riccardo Argint Tgcom24 Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "adesso, negli occhi di tutti, si legge sgomento e paura. Il quartiere è sotto shock dopo l'assassinio dello studente a pochi passi da casa e chiede più sicurezza…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:53",
+   "end": "01:03",
+   "topic": "Quando torna, non può tornar da sola, non può uscir da sola (2)",
+   "vector_description": "può sola preoccupata torna tornar uscir partecipato veglia preghiera chiesa santa maria via dezza milan Riccardo Argint Tgcom24 Argint Milano omicidio David Gatti Gennaro Tufano hook",
+   "summary": "preoccupata. Quando torna, non può tornar da sola, non può uscir da sola…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:55",
+   "end": "01:03",
+   "topic": "Tornar da sola, non può uscir da sola",
+   "vector_description": "sola tornar può uscir partecipato veglia preghiera chiesa santa maria rosario milano via dezza milan Riccardo Argint Tgcom24 Argint omicidio David Gatti Gennaro Tufano micro",
+   "summary": "tornar da sola, non può uscir da sola. In 350 hanno partecipato alla veglia di preghiera nella chiesa di Santa Maria del Rosario a Milano, poi a gruppi sono venuti qui nel Parco di Via Dezza"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:01",
+   "end": "01:06",
+   "topic": "Una zona residenziale vicino a Porta Genova, un",
+   "vector_description": "rosario milano poi gruppi venuti qui parco via dezza quadrante sud città via dezza milan Riccardo Argint Tgcom24 Argint omicidio David Gatti Gennaro Tufano micro",
+   "summary": "del Rosario a Milano, poi a gruppi sono venuti qui nel Parco di Via Dezza quadrante sud della città. Una zona residenziale vicino a Porta Genova, un"
+  }
+ ]
+}

@@ -91,5 +91,75 @@ class HandleLineTest(unittest.TestCase):
         self.assertEqual(len(reply["cues"]), 1)
 
 
+class IdleUnloadTest(unittest.TestCase):
+    def setUp(self) -> None:
+        import os
+
+        self._old_timeout = os.environ.get("VELOX_WHISPER_IDLE_UNLOAD_SECONDS")
+        self._old_runtime = daemon._runtime
+        self._old_active = daemon._active_requests
+        self._old_last = daemon._last_activity
+
+    def tearDown(self) -> None:
+        import os
+
+        daemon._runtime = self._old_runtime
+        daemon._active_requests = self._old_active
+        daemon._last_activity = self._old_last
+        if self._old_timeout is None:
+            os.environ.pop("VELOX_WHISPER_IDLE_UNLOAD_SECONDS", None)
+        else:
+            os.environ["VELOX_WHISPER_IDLE_UNLOAD_SECONDS"] = self._old_timeout
+
+    def test_idle_timeout_parses_and_disables(self) -> None:
+        import os
+
+        os.environ["VELOX_WHISPER_IDLE_UNLOAD_SECONDS"] = "45"
+        self.assertEqual(daemon._idle_timeout_seconds(), 45.0)
+        os.environ["VELOX_WHISPER_IDLE_UNLOAD_SECONDS"] = "0"
+        self.assertEqual(daemon._idle_timeout_seconds(), 0.0)
+        os.environ["VELOX_WHISPER_IDLE_UNLOAD_SECONDS"] = "nope"
+        self.assertEqual(daemon._idle_timeout_seconds(), 120.0)
+
+    def test_unload_clears_model_cache_only_when_idle(self) -> None:
+        import os
+        import time
+
+        class FakeRuntime:
+            _MODEL_CACHE = {"large-v3-turbo": object()}
+
+        daemon._runtime = FakeRuntime()
+        os.environ["VELOX_WHISPER_IDLE_UNLOAD_SECONDS"] = "30"
+        daemon._active_requests = 0
+        daemon._last_activity = time.time() - 120
+
+        self.assertTrue(daemon.maybe_idle_unload())
+        self.assertEqual(FakeRuntime._MODEL_CACHE, {})
+
+        FakeRuntime._MODEL_CACHE = {"large-v3-turbo": object()}
+        daemon._last_activity = time.time()
+        self.assertFalse(daemon.maybe_idle_unload())
+        self.assertEqual(len(FakeRuntime._MODEL_CACHE), 1)
+
+        daemon._active_requests = 1
+        daemon._last_activity = time.time() - 120
+        self.assertFalse(daemon.maybe_idle_unload())
+        self.assertEqual(len(FakeRuntime._MODEL_CACHE), 1)
+
+    def test_unload_disabled_with_zero(self) -> None:
+        import os
+        import time
+
+        class FakeRuntime:
+            _MODEL_CACHE = {"large-v3-turbo": object()}
+
+        daemon._runtime = FakeRuntime()
+        os.environ["VELOX_WHISPER_IDLE_UNLOAD_SECONDS"] = "0"
+        daemon._active_requests = 0
+        daemon._last_activity = time.time() - 120
+        self.assertFalse(daemon.maybe_idle_unload())
+        self.assertEqual(len(FakeRuntime._MODEL_CACHE), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

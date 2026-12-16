@@ -1,0 +1,81 @@
+{
+ "group": "argint",
+ "video_url": "https://www.youtube.com/watch?v=y6HkVn8S1aQ",
+ "title": "Omicidio del 16enne Riccardo Argint, il dolore di amici e compagni - 1mattina News 10/12/2026",
+ "channel": "Rai",
+ "celebrity": "Riccardo Argint",
+ "speakers": [
+  "Rai"
+ ],
+ "mentioned_people": [
+  "Milan",
+  "Riccardo Argint",
+  "David Gatti",
+  "Gennaro Tufano"
+ ],
+ "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+ "subfolder_name": "20261216-clips-y6HkVn8S1aQ",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:12",
+   "end": "00:26",
+   "topic": "Ciao Riccardo, il tuo futuro era ancora tutto",
+   "vector_description": "ancora pochi metri separano abitazione parco vicino centro sedicenne ucciso coltellata petto Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "pochi metri che separano l'abitazione dal parco, vicino al centro dove il sedicenne è stato ucciso da una coltellata al petto. Le panchine accanto alle quali si è accasciato la scorsa notte già colme di fiori si riempiono ancora…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:28",
+   "end": "00:42",
+   "topic": "Piangerti, si legge in una lettera",
+   "vector_description": "compagni piangerti legge lettera vedeva tutti giorni sui banchi resta silenzio ugualmente Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "piangerti, si legge in una lettera. Chi lo vedeva tutti i giorni sui banchi resta in silenzio, ugualmente sconvolti ma più disposti a parlare i suoi ex compagni…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:45",
+   "end": "00:59",
+   "topic": "Un amico con cui abbiamo passato tanti bei momenti, ecco",
+   "vector_description": "amico cui abbiamo passato tanti bei momenti nutriva passione smisurata calcio sicuramente milan Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "Un amico con cui abbiamo passato tanti bei momenti, ecco. Nutriva una passione smisurata per il calcio…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:13",
+   "end": "01:26",
+   "topic": "Addosso gli sono stati trovati soldi e cellulare, remota quindi l'ipotesi di una rapina",
+   "vector_description": "addosso trovati soldi cellulare remota ipotesi rapina finita male mentre bilancino trovato Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano",
+   "summary": "Addosso gli sono stati trovati soldi e cellulare, remota quindi l'ipotesi di una rapina finita male, mentre un bilancino trovato al parco e 100 g di hashish in casa spingono le indagini dei carabinieri verso il mondo del piccolo spaccio nella zona. L'inchiesta"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:15",
+   "end": "00:26",
+   "topic": "Dal parco, vicino al centro dove il sedicenne è stato ucciso da una coltellata al petto",
+   "vector_description": "ancora parco vicino centro sedicenne ucciso coltellata petto panchine accanto accasciato scorsa Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano hook",
+   "summary": "dal parco, vicino al centro dove il sedicenne è stato ucciso da una coltellata al petto. Le panchine accanto alle quali si è accasciato la scorsa notte già colme di fiori si riempiono ancora…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:17",
+   "end": "01:26",
+   "topic": "Una rapina finita male, mentre un bilancino trovato al parco e 100 g di hashish in casa",
+   "vector_description": "rapina finita male mentre bilancino trovato parco hashish casa spingono indagini carabinieri Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "una rapina finita male, mentre un bilancino trovato al parco e 100 g di hashish in casa spingono le indagini dei carabinieri verso il mondo del piccolo spaccio nella zona. L'inchiesta"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:18",
+   "end": "00:26",
+   "topic": "Coltellata al petto",
+   "vector_description": "ancora coltellata petto panchine accanto accasciato scorsa notte già colme fiori riempiono Riccardo Argint Rai Argint Milano omicidio Via Dezza David Gatti Gennaro Tufano micro",
+   "summary": "coltellata al petto. Le panchine accanto alle quali si è accasciato la scorsa notte già colme di fiori si riempiono ancora. Ciao Riccardo, il tuo futuro era ancora tutto"
+  }
+ ]
+}
