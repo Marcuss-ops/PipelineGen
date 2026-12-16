@@ -114,7 +114,7 @@ func TestJobRegistryRecorder_DedupsRunLevelStageSteps(t *testing.T) {
 // rows were deferrals (re-polls of long runs), inflating every failure metric.
 // The classification is by ERROR: a real failure whose job retry is scheduled
 // by finalizeJob still ends in RETRY_WAIT but must stay FAILED.
-func TestJobRegistryRecorder_DeferredAttemptIsNotAFailedStep(t *testing.T) {
+func TestJobRegistryRecorder_DeferredAttemptWritesNoStep(t *testing.T) {
 	deferredErr := kernjob.DeferredAfter(30*time.Second, "durable run run-x failed at COMPILING_AUDIO and retries at later (run attempt 1/3): boom")
 
 	deferredFake := &jobRegistryRecorderFake{}
@@ -122,14 +122,17 @@ func TestJobRegistryRecorder_DeferredAttemptIsNotAFailedStep(t *testing.T) {
 	deferredJob := &kernjob.Job{ID: "job-deferred", Type: "script.generate", Status: kernjob.StatusRunning, Revision: 1}
 	deferredRecorder.Finish(context.Background(), deferredJob, "step-deferred", "worker-1", "attempt-1", "RETRY_WAIT", nil, deferredErr, nil)
 
-	if len(deferredFake.steps) != 1 {
-		t.Fatalf("expected 1 step row, got %d", len(deferredFake.steps))
+	// A deferral is a WAIT that did no work: it must not create job_steps rows,
+	// asset relations or registry events (2026-12-16: 17.800 worker.execution +
+	// 17.784 post_writer_finalize rows/day for longform-lane re-polls).
+	if len(deferredFake.steps) != 0 {
+		t.Fatalf("expected 0 step rows for a deferred attempt, got %d", len(deferredFake.steps))
 	}
-	if got := deferredFake.steps[0].Status; got != statusDeferred {
-		t.Fatalf("deferred attempt step status = %q, want %q", got, statusDeferred)
+	if len(deferredFake.events) != 0 {
+		t.Fatalf("expected 0 registry events for a deferred attempt, got %d", len(deferredFake.events))
 	}
-	if !strings.Contains(deferredFake.steps[0].ErrorMessage, "job deferred") {
-		t.Fatalf("deferred attempt must keep its reason in error_message, got %q", deferredFake.steps[0].ErrorMessage)
+	if len(deferredFake.relations) != 0 {
+		t.Fatalf("expected 0 asset relations for a deferred attempt, got %d", len(deferredFake.relations))
 	}
 
 	realFake := &jobRegistryRecorderFake{}

@@ -133,6 +133,11 @@ func (r *Runner) buildWorkers() []*Worker {
 			PayloadNotMatch:  r.cfg.PayloadNotMatch,
 			CalendarReporter: r.calendarReporter,
 		})
+		if i > 0 {
+			// One sweeper per pool: concurrent sweepers only repeated the same
+			// RETRY_WAIT scan and raced each other on requeue.
+			w.sweepRetries = false
+		}
 		if r.reg != nil {
 			w.WithRegistry(r.reg)
 		}

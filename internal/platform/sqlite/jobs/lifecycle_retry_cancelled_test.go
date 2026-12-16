@@ -13,6 +13,7 @@ package jobs
 
 import (
 	"context"
+	"sync"
 	"testing"
 	"time"
 
@@ -93,4 +94,51 @@ func TestRetry_RejectsActiveAndSucceededStates(t *testing.T) {
 		require.Error(t, retryErr, "%s must stay retry-rejected", tc.status)
 		require.Contains(t, retryErr.Error(), "invalid status")
 	}
+}
+
+// TestRequeueDueRetries_ConcurrentSweepersAreSilentNoOps pins the 2026-12-16
+// fix: concurrent sweeps over the same due RETRY_WAIT job transition it once
+// and lose the race silently (0 errors), never "invalid status QUEUED/RUNNING".
+func TestRequeueDueRetries_ConcurrentSweepersAreSilentNoOps(t *testing.T) {
+	store, db := setupLifecycleTestDB(t)
+	ctx := context.Background()
+	const jobID = "requeue-race-job"
+	old := time.Now().UTC().Add(-10 * time.Minute).Format(time.RFC3339)
+	_, err := db.ExecContext(ctx,
+		`INSERT INTO jobs (id, type, payload_json, status, worker_id, lease_id, lease_expiry,
+		 created_at, updated_at, started_at, revision, max_retries, retry_count, progress, error, correlation_id, deferred_until)
+		 VALUES (?, 'script.generate', '{}', 'RETRY_WAIT', '', '', NULL, ?, ?, ?, 1, 3, 1, 0, '', 'corr-requeue-race', ?)`,
+		jobID, old, old, old, old)
+	require.NoError(t, err)
+
+	var wg sync.WaitGroup
+	errCh := make(chan error, 8)
+	total := make(chan int, 8)
+	now := time.Now().UTC()
+	for i := 0; i < 8; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			n, err := store.RequeueDueRetries(ctx, now, 100)
+			if err != nil {
+				errCh <- err
+			}
+			total <- n
+		}()
+	}
+	wg.Wait()
+	close(errCh)
+	close(total)
+	for err := range errCh {
+		t.Fatalf("concurrent requeue returned error: %v", err)
+	}
+	sum := 0
+	for n := range total {
+		sum += n
+	}
+	require.Equal(t, 1, sum, "exactly one sweeper must transition the row")
+	j, err := store.Get(ctx, jobID)
+	require.NoError(t, err)
+	require.Equal(t, job.StatusQueued, j.Status)
+	require.Nil(t, j.DeferredUntil)
 }

@@ -119,7 +119,7 @@ func jobClientAuthMiddleware(sec mw.M2MSecurityPort, log *zap.Logger) gin.Handle
 		token := extractBearerToken(c)
 
 		if log != nil {
-			log.Info("jobClientAuthMiddleware check",
+			log.Debug("jobClientAuthMiddleware check",
 				zap.String("path", c.Request.URL.Path),
 				zap.Bool("has_credential", token != ""))
 		}

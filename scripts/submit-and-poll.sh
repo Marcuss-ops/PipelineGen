@@ -441,7 +441,41 @@ run_submit_or_preflight() {
   waiting_for_children_reported=0
   waiting_for_drive_reported=0
   waiting_for_delivery_reported=0
+  # ticket 05 (2026-12-16): wait on the lightweight /status long-poll while the
+  # job is non-terminal, then fetch /full ONCE when it reaches a terminal state
+  # (and keep /full for the post-terminal children/delivery tail).
+  status_revision=0
+  full_polling=0
   while (( $(date +%s) < deadline )); do
+    if (( full_polling == 0 )); then
+      if ! status_body=$(printf "%s\n" "header = \"X-Velox-Admin-Token: $VELOX_ADMIN_TOKEN\"" |
+        "$CURL_BIN" --config - -fsS --max-time 35 \
+        "$base/api/jobs/$job_id/status?wait=25s&since_revision=$status_revision"); then
+        misses=$((misses + 1))
+        if (( misses >= 5 && polling_unavailable == 0 )); then
+          echo "POLLING_UNAVAILABLE job_id=$job_id consecutive_misses=$misses (JOB_FAILED not inferred; still polling)" >&2
+          polling_unavailable=1
+        fi
+        sleep "$6"
+        continue
+      fi
+      if (( polling_unavailable == 1 )); then
+        echo "POLLING_RECOVERED job_id=$job_id" >&2
+        polling_unavailable=0
+      fi
+      misses=0
+      new_revision=$(printf "%s" "$status_body" | jq -r '.revision // empty' 2>/dev/null || true)
+      if [[ "$new_revision" =~ ^[0-9]+$ ]]; then status_revision=$new_revision; fi
+      fast_status=$(printf "%s" "$status_body" | jq -r '.status // "UNKNOWN"' 2>/dev/null || echo UNKNOWN)
+      case "$fast_status" in
+        SUCCEEDED|COMPLETED|SUCCESS|DONE|FAILED|ERROR|CANCELLED|REJECTED|DEAD_LETTER)
+          full_polling=1
+          ;;
+        *)
+          continue
+          ;;
+      esac
+    fi
     # POLLING_UNAVAILABLE is an observation of the transport, not a verdict on
     # the remote job. A long render can outlive a transient master/network
     # outage, so after five consecutive misses the loop reports the distinct

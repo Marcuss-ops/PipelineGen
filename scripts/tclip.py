@@ -309,6 +309,35 @@ def _build_payload(a):
 
 
 def _poll(job_id, timeout, interval, quiet=False):
+    # ticket 05 (2026-12-16): long-poll the lightweight /status endpoint while
+    # the job runs, then fetch /full ONCE at a terminal state. Falls back to
+    # the canonical /full poller when /status is not available.
+    deadline = time.time() + timeout
+    last = None
+    revision = 0
+    while time.time() < deadline:
+        remaining = max(1, min(25, int(deadline - time.time())))
+        try:
+            st = _request("GET", f"/api/jobs/{job_id}/status",
+                          params={"wait": f"{remaining}s", "since_revision": revision},
+                          timeout=remaining + 15)
+        except Exception:  # noqa: BLE001 - older master or transport hiccup
+            return _poll_full(job_id, max(1, deadline - time.time()), interval, quiet)
+        new_revision = st.get("revision")
+        if isinstance(new_revision, int):
+            revision = new_revision
+        status = st.get("status") or "UNKNOWN"
+        if status != last and not quiet:
+            print(f"  {job_id} -> {status}")
+            last = status
+        if status in ("SUCCEEDED", "COMPLETED", "SUCCESS", "DONE"):
+            return _request("GET", f"/api/jobs/{job_id}/full"), True
+        if status in ("FAILED", "ERROR", "CANCELLED", "REJECTED", "DEAD_LETTER"):
+            return _request("GET", f"/api/jobs/{job_id}/full"), False
+    return {"status": "TIMEOUT"}, False
+
+
+def _poll_full(job_id, timeout, interval, quiet=False):
     deadline = time.time() + timeout
     last = None
     while time.time() < deadline:

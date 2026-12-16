@@ -10,6 +10,7 @@ package jobs
 // back to RETRY_WAIT without holding its lease.
 
 import (
+	"sync"
 	"time"
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -18,6 +19,9 @@ import (
 // LongformLane is a process-wide semaphore. max <= 0 disables it.
 type LongformLane struct {
 	sem chan struct{}
+
+	mu        sync.RWMutex
+	onRelease func()
 }
 
 func NewLongformLane(max int) *LongformLane {
@@ -25,6 +29,18 @@ func NewLongformLane(max int) *LongformLane {
 		return nil
 	}
 	return &LongformLane{sem: make(chan struct{}, max)}
+}
+
+// SetOnRelease registers a callback fired (non-blocking) whenever a slot is
+// released. It wakes a longform job parked on the lane-busy deferral without
+// waiting for the retry cadence.
+func (l *LongformLane) SetOnRelease(fn func()) {
+	if l == nil {
+		return
+	}
+	l.mu.Lock()
+	l.onRelease = fn
+	l.mu.Unlock()
 }
 
 // TryAcquire reserves one slot without waiting: waiting while holding a job
@@ -48,6 +64,13 @@ func (l *LongformLane) Release() {
 	select {
 	case <-l.sem:
 	default:
+		return
+	}
+	l.mu.RLock()
+	fn := l.onRelease
+	l.mu.RUnlock()
+	if fn != nil {
+		go fn()
 	}
 }
 

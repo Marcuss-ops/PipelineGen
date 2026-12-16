@@ -109,14 +109,19 @@ func clipEffectsFingerprint(plan LocalizedClipPlan) string {
 // Because the value is identical across languages, it does NOT make the
 // variants distinct from each other — the language, subtitle track and style
 // remain the inputs that separate them.
+//
+// RenderJobID is deliberately EXCLUDED: it is queue/run identity (it embeds the
+// episode's overlay-vN revision), not rendered content. Including it made the
+// same clip with the same overlays get a different fingerprint in every
+// episode, which caused 675 duplicate re-renders of 338 unique yt_ clips on
+// 2026-12-16 (same ASS hash, different overlay-v7 hash across episodes).
 func overlayFingerprint(plan LocalizedClipPlan) string {
 	if len(plan.Overlays) == 0 {
 		return ""
 	}
-	parts := make([]string, 0, len(plan.Overlays)*6)
+	parts := make([]string, 0, len(plan.Overlays)*5)
 	for _, overlay := range plan.Overlays {
 		parts = append(parts,
-			strings.TrimSpace(overlay.RenderJobID),
 			strings.TrimSpace(overlay.PlanFingerprint),
 			strings.TrimSpace(overlay.RenderKey),
 			strings.TrimSpace(overlay.SourceVideoAssetID),

@@ -22,6 +22,8 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -405,7 +407,7 @@ func probeOriginalAudio(ctx context.Context, in MediaPreflightInput, collector *
 				collector.fail(PreflightFailure{Category: "fixed_clip_audio", AssetID: fixed.ClipID, Detail: fmt.Sprintf("authoritative original audio unavailable: %v", err)})
 				return
 			}
-			if err := validateFixedClipAudio(resolved, fixed); err != nil {
+			if err := validateFixedClipAudio(ctx, resolved, fixed); err != nil {
 				collector.fail(PreflightFailure{Category: "fixed_clip_audio", AssetID: fixed.ClipID, Detail: err.Error()})
 			}
 		})
@@ -552,27 +554,71 @@ func uniqueClipProbeIDs(ids []string) []string {
 	return unique
 }
 
-func validateFixedClipAudio(resolved capabilityaudio.ResolvedAudioAsset, fixed FixedClipPreflight) error {
+type audioProbeCacheEntry struct {
+	size       int64
+	mtimeNS    int64
+	durationUS int64
+}
+
+var audioProbeCache sync.Map
+
+// probeAudioDurationUS measures a local audio file's duration with ffprobe and
+// caches it by (path, size, mtime). It returns 0 when the probe cannot
+// certify the duration; callers fail closed on 0.
+func probeAudioDurationUS(ctx context.Context, path string, info os.FileInfo) int64 {
+	if cached, ok := audioProbeCache.Load(path); ok {
+		if entry, ok := cached.(audioProbeCacheEntry); ok && info != nil &&
+			entry.size == info.Size() && entry.mtimeNS == info.ModTime().UnixNano() {
+			return entry.durationUS
+		}
+	}
+	probeCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	out, err := exec.CommandContext(probeCtx, "ffprobe",
+		"-v", "error", "-show_entries", "format=duration",
+		"-of", "default=noprint_wrappers=1:nokey=1", path).Output()
+	if err != nil {
+		return 0
+	}
+	seconds, err := strconv.ParseFloat(strings.TrimSpace(string(out)), 64)
+	if err != nil || seconds <= 0 {
+		return 0
+	}
+	durationUS := int64(seconds * 1e6)
+	if info != nil {
+		audioProbeCache.Store(path, audioProbeCacheEntry{size: info.Size(), mtimeNS: info.ModTime().UnixNano(), durationUS: durationUS})
+	}
+	return durationUS
+}
+
+func validateFixedClipAudio(ctx context.Context, resolved capabilityaudio.ResolvedAudioAsset, fixed FixedClipPreflight) error {
 	if strings.TrimSpace(resolved.Path) == "" {
 		return fmt.Errorf("authoritative original audio resolved to an empty path")
 	}
-	if _, err := os.Stat(resolved.Path); err != nil {
-		return fmt.Errorf("authoritative original audio path not readable: %s: %w", resolved.Path, err)
+	info, statErr := os.Stat(resolved.Path)
+	if statErr != nil {
+		return fmt.Errorf("authoritative original audio path not readable: %s: %w", resolved.Path, statErr)
 	}
 	if fixed.SourceInMS < 0 || fixed.SourceOutMS < 0 || (fixed.SourceOutMS > 0 && fixed.SourceOutMS <= fixed.SourceInMS) {
 		return fmt.Errorf("source window is invalid")
 	}
-	if resolved.DurationUS <= 0 {
-		if fixed.SourceOutMS == 0 {
-			return fmt.Errorf("complete-clip source window requires a certified original audio duration")
-		}
-		return nil
+	durationUS := resolved.DurationUS
+	if durationUS <= 0 {
+		// The resolver can return a row whose audio duration was never certified
+		// (DurationUS=0). The old code returned nil when SourceOutMS>0, letting an
+		// impossible window reach COMPILING_AUDIO minutes later
+		// (job_..._230abec9: [0,15000]ms on a 1633ms audio). Probe the file once
+		// (cached) and FAIL CLOSED if still unknown.
+		durationUS = probeAudioDurationUS(ctx, resolved.Path, info)
 	}
-	if fixed.SourceInMS*1000 >= resolved.DurationUS {
-		return fmt.Errorf("source window starts at %dms beyond original audio duration %dms", fixed.SourceInMS, resolved.DurationUS/1000)
+	if durationUS <= 0 {
+		return fmt.Errorf("source window [%d,%d]ms requires a certified original audio duration (resolver returned 0 and the local probe could not certify %s)", fixed.SourceInMS, fixed.SourceOutMS, resolved.Path)
 	}
-	if fixed.SourceOutMS > 0 && fixed.SourceOutMS*1000 > resolved.DurationUS {
-		return fmt.Errorf("source window [%d,%d]ms exceeds original audio duration %dms", fixed.SourceInMS, fixed.SourceOutMS, resolved.DurationUS/1000)
+	if fixed.SourceInMS*1000 >= durationUS {
+		return fmt.Errorf("source window starts at %dms beyond original audio duration %dms", fixed.SourceInMS, durationUS/1000)
+	}
+	if fixed.SourceOutMS > 0 && fixed.SourceOutMS*1000 > durationUS {
+		return fmt.Errorf("source window [%d,%d]ms exceeds original audio duration %dms", fixed.SourceInMS, fixed.SourceOutMS, durationUS/1000)
 	}
 	return nil
 }

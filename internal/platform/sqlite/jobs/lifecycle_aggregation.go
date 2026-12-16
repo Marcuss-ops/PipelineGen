@@ -2,9 +2,11 @@ package jobs
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 
+	jobscheduling "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs/scheduling"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	timeutil "github.com/Marcuss-ops/PipelineGen/pkg/timeutil"
@@ -64,6 +66,7 @@ func (r *SQLiteStore) ScheduleRetry(ctx context.Context, id string, workerID, le
 	if err := tx.Commit(); err != nil {
 		return fmt.Errorf("scheduleRetry: commit: %w", err)
 	}
+	job.NotifyJobChanged(id)
 	return nil
 }
 
@@ -152,6 +155,7 @@ func (r *SQLiteStore) Cancel(ctx context.Context, id string) error {
 	if err := tx.Commit(); err != nil {
 		return fmt.Errorf("cancel: commit: %w", err)
 	}
+	job.NotifyJobChanged(id)
 	return nil
 }
 
@@ -188,6 +192,13 @@ func (r *SQLiteStore) Retry(ctx context.Context, id string) (*job.Job, error) {
 	// An explicit operator cancel keeps the same exit: Retry is always a
 	// deliberate call, never an automatic sweep.
 	if j.Status != job.StatusRetryWait && j.Status != job.StatusFailed && j.Status != job.StatusCancelled {
+		// Keep the historical message (existing callers/tests match on
+		// "invalid status") while attaching ErrTransitionConflict so a manual
+		// double-click or a busy lane race is classified as a conflict, not a
+		// server error.
+		if j.Status == job.StatusQueued || j.Status == job.StatusRunning {
+			return nil, fmt.Errorf("retry: invalid status %q: %w", j.Status, job.ErrTransitionConflict)
+		}
 		return nil, fmt.Errorf("retry: invalid status %q", j.Status)
 	}
 	if j.RetryCount >= j.MaxRetries {
@@ -234,6 +245,7 @@ func (r *SQLiteStore) Retry(ctx context.Context, id string) (*job.Job, error) {
 	if err := tx.Commit(); err != nil {
 		return nil, fmt.Errorf("retry: commit: %w", err)
 	}
+	job.NotifyJobChanged(id)
 
 	// PR-Polling / ADR-0002 §D6.5 (June 2026): the requeued job
 	// transitions back to QUEUED; wake every sleeping Worker so the
@@ -242,4 +254,87 @@ func (r *SQLiteStore) Retry(ctx context.Context, id string) (*job.Job, error) {
 	r.queueChanged()
 
 	return r.Get(ctx, id)
+}
+
+// ── RequeueDueRetries (atomic automatic sweep) ───────────────────────────
+
+// RequeueDueRetries transitions due RETRY_WAIT jobs back to QUEUED using a
+// per-row CAS (WHERE status = 'RETRY_WAIT' AND revision = ?). Concurrent
+// callers that race on the same row see RowsAffected == 0 and skip silently:
+// a lost race is a normal no-op, never an "invalid status" warning.
+//
+// The previous sweep called Retry() in every worker goroutine, so an N-worker
+// pool raced itself on every poll: 255.477 warnings/day (244.115 "QUEUED" +
+// 11.362 "RUNNING") and 59 MB of journal noise. Exhausted rows go through
+// exhaustRetry (itself CAS-fenced) and never consume a warning.
+func (r *SQLiteStore) RequeueDueRetries(ctx context.Context, now time.Time, limit int) (int, error) {
+	if limit <= 0 {
+		limit = 100
+	}
+	now = now.UTC()
+	status := job.StatusRetryWait
+	waiting, err := r.List(ctx, job.Filter{Status: &status, Limit: limit})
+	if err != nil {
+		return 0, fmt.Errorf("requeueDueRetries: list: %w", err)
+	}
+	requeued := 0
+	for i := range waiting {
+		j := &waiting[i]
+		if !jobscheduling.RetryDue(j, now) {
+			continue
+		}
+		if j.RetryCount >= j.MaxRetries {
+			if err := r.exhaustRetry(ctx, j); err != nil && !errors.Is(err, job.ErrTransitionConflict) {
+				return requeued, fmt.Errorf("requeueDueRetries: exhaust %s: %w", j.ID, err)
+			}
+			continue
+		}
+		nowStr := timeutil.FormatRFC3339(now)
+		res, err := r.db.ExecContext(ctx,
+			`UPDATE jobs SET status = 'QUEUED', progress = 0, error = '',
+			 worker_id = '', lease_id = '', lease_expiry = NULL,
+			 deferred_until = NULL, revision = revision + 1, updated_at = ?
+			 WHERE id = ? AND status = 'RETRY_WAIT' AND revision = ?`,
+			nowStr, j.ID, j.Revision)
+		if err != nil {
+			return requeued, fmt.Errorf("requeueDueRetries: update %s: %w", j.ID, err)
+		}
+		if mustRowsAffected(res) == 0 {
+			// Lost the CAS race: another caller moved the row first.
+			continue
+		}
+		job.NotifyJobChanged(j.ID)
+		requeued++
+	}
+	if requeued > 0 {
+		r.queueChanged()
+	}
+	return requeued, nil
+}
+
+// RequeueDeferredLongform wakes script.generate jobs that returned a
+// longform-lane deferral (RETRY_WAIT whose error carries errorPrefix) as soon
+// as the running longform releases its slot, instead of waiting for the retry
+// cadence. The UPDATE is a bulk CAS on status, so a job already claimed by a
+// worker is untouched.
+func (r *SQLiteStore) RequeueDeferredLongform(ctx context.Context, errorPrefix string) (int, error) {
+	if errorPrefix == "" {
+		errorPrefix = "script longform lane busy"
+	}
+	nowStr := timeutil.FormatRFC3339(time.Now().UTC())
+	res, err := r.db.ExecContext(ctx,
+		`UPDATE jobs SET status = 'QUEUED', progress = 0, error = '',
+		 worker_id = '', lease_id = '', lease_expiry = NULL,
+		 deferred_until = NULL, revision = revision + 1, updated_at = ?
+		 WHERE status = 'RETRY_WAIT' AND type = 'script.generate'
+		 AND error LIKE ?`,
+		nowStr, errorPrefix+"%")
+	if err != nil {
+		return 0, fmt.Errorf("requeueDeferredLongform: %w", err)
+	}
+	affected := mustRowsAffected(res)
+	if affected > 0 {
+		r.queueChanged()
+	}
+	return affected, nil
 }

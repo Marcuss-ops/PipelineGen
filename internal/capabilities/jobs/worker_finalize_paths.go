@@ -150,7 +150,7 @@ func (w *Worker) finalizeJobDeferral(ctx context.Context, j *job.Job, workerID, 
 			reason = deferral.Reason
 		}
 	}
-	w.log.Info("job deferred — handing the attempt back without spending a retry",
+	w.log.Debug("job deferred — handing the attempt back without spending a retry",
 		zap.String("job_id", j.ID), zap.String("job_type", j.Type),
 		zap.Duration("delay", delay), zap.String("reason", reason))
 

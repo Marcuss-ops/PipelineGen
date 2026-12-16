@@ -54,6 +54,21 @@ class VeloxJobClient:
         with urllib.request.urlopen(req, timeout=self.timeout) as r:
             return json.loads(r.read().decode())
 
+    def job_status(self, job_id: str, wait_s: int = 0,
+                   since_revision: int | None = None) -> dict:
+        """Lightweight status poll (ticket 05): one indexed row, no payload."""
+        path = f"/api/jobs/{job_id}/status"
+        if wait_s and wait_s > 0:
+            path += f"?wait={int(wait_s)}s"
+            if since_revision is not None:
+                path += f"&since_revision={int(since_revision)}"
+        req = urllib.request.Request(
+            f"{self.base}{path}",
+            headers={"X-Velox-Admin-Token": self.token},
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout + wait_s) as r:
+            return json.loads(r.read().decode())
+
 
 def _job_state(data: dict) -> dict:
     res = data.get("result") or {}
@@ -91,8 +106,21 @@ def wait_jobs(job_specs: list[dict], client, *, timeout_s: float, poll_s: float,
         for name in list(pending.keys()):
             spec = pending[name]
             try:
-                data = client.job_full(spec["job_id"])
-                poll_errors[name] = 0
+                # ticket 05 (2026-12-16): cheap /status poll while running;
+                # fetch /full only when the job reaches a terminal status
+                # (delivery fields live there). Legacy fake clients with no
+                # job_status keep the /full path.
+                if hasattr(client, "job_status"):
+                    status_view = client.job_status(spec["job_id"])
+                    poll_errors[name] = 0
+                    fast_status = status_view.get("status") or "UNKNOWN"
+                    if fast_status in TERMINAL_STATUSES:
+                        data = client.job_full(spec["job_id"])
+                    else:
+                        data = {"status": fast_status, "result": {}}
+                else:
+                    data = client.job_full(spec["job_id"])
+                    poll_errors[name] = 0
             except Exception as exc:  # noqa: BLE001 - keep polling on transient errors
                 poll_errors[name] = poll_errors.get(name, 0) + 1
                 if poll_errors[name] == 1:

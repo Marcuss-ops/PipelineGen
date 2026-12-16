@@ -122,6 +122,7 @@ func (r *SQLiteStore) Complete(ctx context.Context, id string, workerID, leaseID
 	if err := tx.Commit(); err != nil {
 		return fmt.Errorf("complete: commit: %w", err)
 	}
+	job.NotifyJobChanged(id)
 	return nil
 }
 
@@ -194,6 +195,7 @@ func (r *SQLiteStore) Fail(ctx context.Context, id string, workerID, leaseID str
 	if err := tx.Commit(); err != nil {
 		return fmt.Errorf("fail: commit: %w", err)
 	}
+	job.NotifyJobChanged(id)
 	return nil
 }
 

@@ -10,17 +10,19 @@ import "time"
 // Windows:
 //   - job_registry_metrics: 7 days (same tables the `admin db retention`
 //     timer prunes, so retiring that timer cannot leave them unbounded);
-//   - job_registry_events: 30 days;
+//   - job_registry_events: 7 days (operational telemetry; 1.298 MB/day of
+//     payload copies before the slim-event fix);
 //   - job_payloads: 30 days, terminal jobs only (an old queued/running job
 //     must keep its request body);
 //   - dead_letter_jobs: 14 days;
 //   - outbox_events: 7 days, completed only (a pending event is never lost);
-//   - job_events: 30 days, progress only (lifecycle/error events stay);
-//   - job_steps: 30 days;
-//   - job_results: 30 days, terminal jobs only, newest row per job kept;
-//   - run_observability: 7 days (children cascade, including
+//   - job_events: 7 days, progress AND deferral events (lifecycle/error events
+//     stay; job_deferred grew unbounded at 17.496 rows/day);
+//   - job_steps: 14 days;
+//   - job_results: 14 days, terminal jobs only, newest row per job kept;
+//   - run_observability: 5 days (children cascade, including
 //     run_artifact_checkpoints and run_artifact_observations);
-//   - run_report_snapshots: 7 days;
+//   - run_report_snapshots: 3 days;
 //   - resource_observations / render_attempt_analytics: 7 days;
 //   - run_resource_samples / run_resource_aggregates / run_resource_reports:
 //     7 days (the resource reporter writes them per run, and until now only
@@ -44,10 +46,14 @@ func DefaultRetentionOps(now time.Time) []RetentionOp {
 	history := now.AddDate(0, 0, -30)
 	deadLetter := now.AddDate(0, 0, -14)
 	outbox := now.AddDate(0, 0, -7)
+	evicted := now.AddDate(0, 0, -7) // registry events + progress/deferral events
+	steps := now.AddDate(0, 0, -14)
+	runObs := now.AddDate(0, 0, -5)
+	snapshots := now.AddDate(0, 0, -3)
 
 	return []RetentionOp{
 		{Table: "job_registry_metrics", TimeColumn: "created_at", Cutoff: telemetry},
-		{Table: "job_registry_events", TimeColumn: "created_at", Cutoff: history},
+		{Table: "job_registry_events", TimeColumn: "created_at", Cutoff: evicted},
 		{Table: "job_payloads", TimeColumn: "created_at", Cutoff: history, TerminalJobOnly: true},
 		{Table: "dead_letter_jobs", TimeColumn: "failed_at", Cutoff: deadLetter},
 		{
@@ -56,17 +62,17 @@ func DefaultRetentionOps(now time.Time) []RetentionOp {
 			Cutoff:     outbox,
 			Predicate:  `"status" = 'completed' AND "completed_at" IS NOT NULL`,
 		},
-		{Table: "job_events", TimeColumn: "created_at", Cutoff: history, Predicate: `"type" = 'progress'`},
-		{Table: "job_steps", TimeColumn: "created_at", Cutoff: history},
+		{Table: "job_events", TimeColumn: "created_at", Cutoff: evicted, Predicate: `"type" IN ('progress', 'job_deferred')`},
+		{Table: "job_steps", TimeColumn: "created_at", Cutoff: steps},
 		{
 			Table:            "job_results",
 			TimeColumn:       "created_at",
-			Cutoff:           history,
+			Cutoff:           steps,
 			TerminalJobOnly:  true,
 			KeepLatestPerJob: true,
 		},
-		{Table: "run_observability", TimeColumn: "created_at", Cutoff: telemetry},
-		{Table: "run_report_snapshots", TimeColumn: "captured_at", Cutoff: telemetry},
+		{Table: "run_observability", TimeColumn: "created_at", Cutoff: runObs},
+		{Table: "run_report_snapshots", TimeColumn: "captured_at", Cutoff: snapshots},
 		{Table: "resource_observations", TimeColumn: "observed_at", Cutoff: telemetry},
 		{Table: "render_attempt_analytics", TimeColumn: "recorded_at", Cutoff: telemetry},
 		{Table: "run_resource_samples", TimeColumn: "observed_at", Cutoff: telemetry},

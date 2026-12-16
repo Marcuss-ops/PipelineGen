@@ -67,6 +67,7 @@ func (h *JobsHandler) RegisterRoutes(r *gin.RouterGroup) {
 	r.GET("", h.List)
 	r.GET("/stats", h.Stats)
 	r.GET("/:id", h.Get)
+	r.GET("/:id/status", h.GetStatus)
 	r.GET("/:id/full", h.GetFull)
 	r.POST("/:id/cancel", h.Cancel)
 	r.POST("/:id/retry", h.Retry)

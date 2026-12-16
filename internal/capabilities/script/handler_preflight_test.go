@@ -454,3 +454,49 @@ func TestPreflightAssetCheckCatalogErrorIsNotAVerdict(t *testing.T) {
 		t.Fatalf("problems = %v", check.Problems)
 	}
 }
+
+// TestPreflightAssetCheckRejectsFrameWindowPastPhysicalFrames pins Bug B
+// (2026-12-16): a declared window that passes the ±250ms ms-level tolerance
+// can still exceed the frames the physical video stream carries (355 frames
+// requested vs 353 physical). It must fail in preflight, before the render.
+func TestPreflightAssetCheckRejectsFrameWindowPastPhysicalFrames(t *testing.T) {
+	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
+		"clip-1": {
+			ClipID: "clip-1", MediaType: "video", LifecycleState: "ACTIVE", AssetState: "READY",
+			DurationMS: 14800, StreamDurationMS: 14708, TextTracks: 1,
+			HasLocalFile: true, LocalPath: "/tmp/clip-1.mp4",
+		},
+	}}
+	check := preflightAssetCheck(context.Background(), reader, scriptpkg.ClipRequirement{
+		ClipID: "clip-1", StartMS: 0, DurationMS: 14792,
+	})
+	if check.OK {
+		t.Fatal("a window requesting more frames than the physical stream must fail preflight")
+	}
+	found := false
+	for _, problem := range check.Problems {
+		if strings.Contains(problem, "CLIP_FRAME_MISMATCH") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("problems = %v, want CLIP_FRAME_MISMATCH", check.Problems)
+	}
+}
+
+func TestPreflightAssetCheckAcceptsFrameExactWindow(t *testing.T) {
+	ready := true
+	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
+		"clip-1": {
+			ClipID: "clip-1", MediaType: "video", LifecycleState: "ACTIVE", AssetState: "READY",
+			DurationMS: 14800, StreamDurationMS: 14800, TextTracks: 1,
+			HasLocalFile: true, LocalPath: "/tmp/clip-1.mp4", VideoAssemblyReady: &ready,
+		},
+	}}
+	check := preflightAssetCheck(context.Background(), reader, scriptpkg.ClipRequirement{
+		ClipID: "clip-1", StartMS: 0, DurationMS: 14792,
+	})
+	if !check.OK {
+		t.Fatalf("a frame-exact window must pass preflight: %v", check.Problems)
+	}
+}

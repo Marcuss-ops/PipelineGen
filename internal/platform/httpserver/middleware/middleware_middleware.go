@@ -33,7 +33,7 @@ func Auth(sec middleware.AuthSecurityPort, log *zap.Logger) gin.HandlerFunc {
 		token := extractAuthToken(c)
 
 		if log != nil {
-			log.Info("Auth check",
+			log.Debug("Auth check",
 				zap.String("path", c.Request.URL.Path),
 				zap.Bool("has_credential", token != ""))
 		}
@@ -162,7 +162,7 @@ func WorkerAuth(sec middleware.AuthSecurityPort, log *zap.Logger) gin.HandlerFun
 		token := extractAuthToken(c)
 
 		if log != nil {
-			log.Info("WorkerAuth check",
+			log.Debug("WorkerAuth check",
 				zap.String("path", c.Request.URL.Path),
 				zap.Bool("has_credential", token != ""))
 		}

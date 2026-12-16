@@ -2,6 +2,7 @@ package scriptgeneration
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -379,9 +380,31 @@ func (r *Runner) CheckFinalJobCapabilities(ctx context.Context, req contract.Gen
 		return fmt.Errorf("%w: remote capability preflight is not wired (submitter=%T)", ErrFinalJobCapabilityMissing, r.finalJobSubmitter)
 	}
 	if err := r.finalJobCapabilityPreflight(ctx, req); err != nil {
+		// Only a deterministic capability verdict is a configuration gap.
+		// A timeout/DNS/5xx is a transient transport fault: wrapping it as
+		// ErrFinalJobCapabilityMissing made REMOTE_CAPABILITY_MISSING a
+		// non-retryable configuration error and killed the job in 5s
+		// (2026-12-16: job_..._fdb7709b, job_..._390ea10b).
+		if isRetryableCapabilityProbeError(err) {
+			return err
+		}
 		return fmt.Errorf("%w: %w", ErrFinalJobCapabilityMissing, err)
 	}
 	return nil
+}
+
+// isRetryableCapabilityProbeError reports a transient capability-probe fault
+// (typed IsRetryable or a context deadline/cancel) that must not be classified
+// as a missing capability.
+func isRetryableCapabilityProbeError(err error) bool {
+	if err == nil {
+		return false
+	}
+	var retryable interface{ IsRetryable() bool }
+	if errors.As(err, &retryable) && retryable.IsRetryable() {
+		return true
+	}
+	return errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled)
 }
 
 func needsStockWindowPreparation(req contract.GenerateRequest) bool {

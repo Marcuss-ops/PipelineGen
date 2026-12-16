@@ -36,6 +36,20 @@ func (s *Service) Get(ctx context.Context, id string) (*job.Job, error) {
 	return s.repo.Get(ctx, id)
 }
 
+// GetStatus delegates to the broker's lightweight status projection when
+// available (ticket 05, 2026-12-16). The SQLite broker implements it with a
+// single indexed SELECT on the jobs row, without payload/result hydration.
+func (s *Service) GetStatus(ctx context.Context, id string) (*job.JobStatusView, error) {
+	if s == nil || s.repo == nil {
+		return nil, fmt.Errorf("jobs: GetStatus: repo not wired")
+	}
+	reader, ok := s.repo.(job.StatusReader)
+	if !ok {
+		return nil, fmt.Errorf("jobs: GetStatus: broker %T does not implement job.StatusReader", s.repo)
+	}
+	return reader.GetStatus(ctx, id)
+}
+
 func (s *Service) FindActiveByKey(ctx context.Context, activeKey string) (*job.Job, error) {
 	return s.repo.FindActiveByKey(ctx, activeKey)
 }

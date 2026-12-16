@@ -6,7 +6,9 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
+	"time"
 )
 
 func TestFinalizeCapabilityUnavailableIsTypedAndPermanent(t *testing.T) {
@@ -92,5 +94,72 @@ func TestCheckCapabilitiesFailsClosedWhenWorkerInventoryIsUnavailable(t *testing
 	err := New(server.URL, "test-token").CheckCapabilities(context.Background(), "video_source_certification.v1")
 	if err == nil {
 		t.Fatal("CheckCapabilities() must reject an unsupported capability endpoint")
+	}
+}
+
+func TestCheckCapabilitiesRetriesTransientProbeTimeout(t *testing.T) {
+	var calls atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if calls.Add(1) == 1 {
+			time.Sleep(300 * time.Millisecond)
+			return
+		}
+		_, _ = w.Write([]byte(`{"capabilities":["video_source_certification.v1"]}`))
+	}))
+	defer server.Close()
+
+	client := New(server.URL, "test-token")
+	client.HTTP.Timeout = 50 * time.Millisecond
+	if err := client.CheckCapabilities(context.Background(), "video_source_certification.v1"); err != nil {
+		t.Fatalf("a transient capability-probe timeout must be retried: %v", err)
+	}
+	if calls.Load() < 2 {
+		t.Fatalf("expected at least 2 attempts, got %d", calls.Load())
+	}
+}
+
+func TestCheckCapabilitiesAlwaysTimeoutIsRetryableProbeError(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		time.Sleep(200 * time.Millisecond)
+	}))
+	defer server.Close()
+
+	client := New(server.URL, "test-token")
+	client.HTTP.Timeout = 50 * time.Millisecond
+	err := client.CheckCapabilities(context.Background(), "video_source_certification.v1")
+	if err == nil {
+		t.Fatal("expected an error when every probe attempt times out")
+	}
+	if errors.Is(err, ErrRemoteCapabilityUnavailable) {
+		t.Fatalf("timeout must NOT be classified as a missing capability: %v", err)
+	}
+	var probe *CapabilityProbeUnavailableError
+	if !errors.As(err, &probe) {
+		t.Fatalf("expected CapabilityProbeUnavailableError, got %T: %v", err, err)
+	}
+	if !probe.IsRetryable() {
+		t.Fatal("capability probe timeout must be retryable")
+	}
+	if probe.Code() != "REMOTE_CAPABILITY_PROBE_UNAVAILABLE" {
+		t.Fatalf("code = %q, want REMOTE_CAPABILITY_PROBE_UNAVAILABLE", probe.Code())
+	}
+}
+
+func TestCheckCapabilitiesCachesInventory(t *testing.T) {
+	var calls atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		_, _ = w.Write([]byte(`{"capabilities":["video_source_certification.v1"]}`))
+	}))
+	defer server.Close()
+
+	client := New(server.URL, "test-token")
+	for i := 0; i < 3; i++ {
+		if err := client.CheckCapabilities(context.Background(), "video_source_certification.v1"); err != nil {
+			t.Fatalf("attempt %d: %v", i, err)
+		}
+	}
+	if calls.Load() != 1 {
+		t.Fatalf("expected a single cached inventory request, got %d", calls.Load())
 	}
 }

@@ -48,3 +48,27 @@ func TestRunMediaPreflightFixedMediaFailsWithoutAudioResolver(t *testing.T) {
 		t.Fatalf("missing fixed audio resolver must fail closed: %s", result.Error())
 	}
 }
+
+// TestRunMediaPreflightFixedMediaFailsClosedWhenDurationUnknown pins the Bug A
+// fix (2026-12-16): a resolver returning DurationUS=0 with SourceOutMS>0 used to
+// return nil and let the job burn minutes before failing in COMPILING_AUDIO
+// ("source window [0,15000]ms exceeds original audio duration 1633ms"). It must
+// now fail closed in preflight when the duration cannot be certified.
+func TestRunMediaPreflightFixedMediaFailsClosedWhenDurationUnknown(t *testing.T) {
+	path := t.TempDir() + "/uncertifiable.m4a"
+	if err := os.WriteFile(path, []byte("not-a-real-audio-file"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	input := MediaPreflightInput{
+		FixedClips:      []FixedClipPreflight{{ClipID: "intro-clip-04", SourceInMS: 0, SourceOutMS: 15000}},
+		ClipProber:      probeStub{ok: map[string]bool{"intro-clip-04": true}},
+		ClipAudioSource: fixedAudioPreflightStub{path: path, durationUS: 0},
+	}
+	result := RunMediaPreflight(context.Background(), input)
+	if !result.HasFailures() {
+		t.Fatal("unknown audio duration with SourceOutMS>0 must fail closed in preflight")
+	}
+	if !strings.Contains(result.Error(), "certified original audio duration") {
+		t.Fatalf("failure must name the missing certified duration: %s", result.Error())
+	}
+}

@@ -11,6 +11,8 @@ package scriptpreflight
 
 import (
 	"context"
+	"encoding/json"
+	"strconv"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/operator"
@@ -80,8 +82,9 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 		MediaType:      inspection.MediaType,
 		LifecycleState: string(inspection.LifecycleState),
 		AssetState:     string(inspection.AssetState),
-		DurationMS:     inspection.DurationMS,
-		TextTracks:     len(inspection.TextTracks),
+		DurationMS:       inspection.DurationMS,
+		StreamDurationMS: metadataInt64(inspection.Metadata, "video_stream_duration_ms"),
+		TextTracks:       len(inspection.TextTracks),
 		// The 360-degree inspection carries both the location projection
 		// (has_local_file / has_drive_file, derived from the same CTE the
 		// operator list uses) and the raw metadata (local_path / drive_link).
@@ -149,6 +152,29 @@ func resolveInspectionLocations(inspection *operator.AssetInspection) (localPath
 // metadataString reads one string entry from the raw metadata_json map. The
 // projection is untyped by design (asset.SetMetadataString writes strings), so
 // this is the only coercion the gate needs.
+func metadataInt64(metadata map[string]any, key string) int64 {
+	if len(metadata) == 0 {
+		return 0
+	}
+	switch value := metadata[key].(type) {
+	case string:
+		if parsed, err := strconv.ParseInt(strings.TrimSpace(value), 10, 64); err == nil {
+			return parsed
+		}
+	case float64:
+		return int64(value)
+	case int64:
+		return value
+	case int:
+		return int64(value)
+	case json.Number:
+		if parsed, err := value.Int64(); err == nil {
+			return parsed
+		}
+	}
+	return 0
+}
+
 func metadataString(metadata map[string]any, key string) string {
 	if len(metadata) == 0 {
 		return ""

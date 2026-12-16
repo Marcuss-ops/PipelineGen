@@ -266,6 +266,7 @@ func (r *SQLiteStore) Transition(ctx context.Context, req TransitionRequest) (*j
 	if err := tx.Commit(); err != nil {
 		return nil, fmt.Errorf("transition: commit: %w", err)
 	}
+	job.NotifyJobChanged(req.JobID)
 
 	// Re-fetch the updated row.
 	updated, err := r.Get(ctx, req.JobID)

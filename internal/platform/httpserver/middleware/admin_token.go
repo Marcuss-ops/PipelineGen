@@ -69,7 +69,7 @@ func RequireAdminToken(sec middleware.AuthSecurityPort, log *zap.Logger) gin.Han
 		provided := extractAuthToken(c)
 
 		if log != nil {
-			log.Info("RequireAdminToken check",
+			log.Debug("RequireAdminToken check",
 				zap.String("path", c.Request.URL.Path),
 				zap.Bool("has_credential", provided != ""))
 		}

@@ -303,6 +303,7 @@ func (r *SQLiteStore) Start(ctx context.Context, cmd StartJob) (*job.Job, error)
 	if err := tx.Commit(); err != nil {
 		return nil, fmt.Errorf("start: commit: %w", err)
 	}
+	job.NotifyJobChanged(cmd.JobID)
 	return r.Get(ctx, cmd.JobID)
 }
 

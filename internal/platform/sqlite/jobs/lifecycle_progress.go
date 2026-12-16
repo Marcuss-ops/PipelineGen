@@ -34,6 +34,7 @@ func (r *SQLiteStore) setProgressData(ctx context.Context, jobID string, progres
 		if err != nil {
 			return fmt.Errorf("setProgress: %w", err)
 		}
+		job.NotifyJobChanged(jobID)
 		return nil
 	}
 
@@ -75,6 +76,7 @@ func (r *SQLiteStore) setProgressData(ctx context.Context, jobID string, progres
 	if err := tx.Commit(); err != nil {
 		return fmt.Errorf("setProgress: commit: %w", err)
 	}
+	job.NotifyJobChanged(jobID)
 	return nil
 }
 

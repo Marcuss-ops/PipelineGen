@@ -136,6 +136,10 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 		if has("all models ski", "no model", "model not available") {
 			return job.FailureConfiguration
 		}
+	case "REMOTE_CAPABILITY_PROBE_UNAVAILABLE":
+		// Transport fault reading the Master capability inventory (timeout,
+		// DNS, 5xx): retryable, never a configuration gap.
+		return job.FailureInfrastructure
 	case "REMOTE_CAPABILITY_MISSING":
 		// The remote service version, not the payload, is the cause. No retry
 		// of the same durable request can repair it.

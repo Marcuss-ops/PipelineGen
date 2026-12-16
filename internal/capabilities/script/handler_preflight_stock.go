@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"sync"
 
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -271,11 +272,28 @@ func collectStockSubtitleWarnings(env *scriptpkg.GenerationEnvelopeV2, report *p
 // clip is a single indexed lookup: a 22-clip payload is one short request, not
 // a fan-out that would need bounding. Parallelism, when it is needed, belongs
 // behind the port (a read model that batches), not in the handler.
+// checkPreflightAssets probes every bound clip's catalog fact. Ticket 05
+// (2026-12-16): the probes are independent and each is a DB round-trip, so a
+// Malanga payload with 84 segments ran them all in series. They now run with
+// a bounded worker pool while preserving the declared requirement order.
 func (h *HandlerGenerate) checkPreflightAssets(ctx context.Context, reqs []scriptpkg.ClipRequirement) []assetPreflightCheck {
-	out := make([]assetPreflightCheck, 0, len(reqs))
-	for _, req := range reqs {
-		out = append(out, preflightAssetCheck(ctx, h.preflightAssets, req))
+	out := make([]assetPreflightCheck, len(reqs))
+	if len(reqs) == 0 {
+		return out
 	}
+	const maxParallel = 8
+	sem := make(chan struct{}, maxParallel)
+	var wg sync.WaitGroup
+	for i := range reqs {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			out[i] = preflightAssetCheck(ctx, h.preflightAssets, reqs[i])
+		}(i)
+	}
+	wg.Wait()
 	return out
 }
 
@@ -338,6 +356,21 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 		if _, err := scriptpkg.ResolveClipPlaybackWindow(req.StartMS, req.DurationMS, fact.DurationMS); err != nil {
 			check.Problems = append(check.Problems, "CLIP_DURATION_MISMATCH: "+err.Error())
 		}
+		// Bug B (2026-12-16): also compare on the frame grid. A container
+		// duration such as 14.791667s can pass the ±250ms ms tolerance while
+		// the file carries fewer frames; finaljob later dies with
+		// LOCAL_ENCODE_FORBIDDEN (window_past_source) after the full render.
+		if strings.EqualFold(strings.TrimSpace(fact.MediaType), "video") {
+			physicalMS := fact.StreamDurationMS
+			if physicalMS <= 0 {
+				physicalMS = fact.DurationMS
+			}
+			if physicalMS > 0 {
+				if err := validateRequestedFramesAgainstCatalog(req.StartMS, req.DurationMS, physicalMS); err != nil {
+					check.Problems = append(check.Problems, err.Error())
+				}
+			}
+		}
 	}
 	if req.NeedSpeech && fact.TextTracks == 0 {
 		check.Problems = append(check.Problems, "NO_SPEECH: nessuna traccia testo (il render sottotitoli fallirà dopo l'ASR)")
@@ -359,6 +392,51 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 	check.Warnings = append(check.Warnings, reachWarnings...)
 	check.OK = len(check.Problems) == 0
 	return check
+}
+
+// clipRequestedFrames returns the start frame and frame count that the
+// declared [start_ms, start_ms+duration_ms] window consumes on the output
+// frame grid. The conversion is the SAME round-half-up formula used by
+// audio.FrameResolver.FrameAt (LocalizedClipCompiler) and
+// finaljob.FinalJobFrameAtUS — verified by TestFinalJobFrameGridParity.
+func clipRequestedFrames(startMS, durationMS int64) (startFrame, frameCount int64) {
+	fpsNum, fpsDen := int64(kernelmedia.CanonicalFPSNum), int64(kernelmedia.CanonicalFPSDen)
+	frameAt := func(us int64) int64 {
+		if us <= 0 {
+			return 0
+		}
+		denominator := int64(1_000_000) * fpsDen
+		return (us*fpsNum + denominator/2) / denominator
+	}
+	startFrame = frameAt(startMS * 1_000)
+	endFrame := frameAt((startMS + durationMS) * 1_000)
+	if endFrame <= startFrame {
+		return 0, 0
+	}
+	return startFrame, endFrame - startFrame
+}
+
+// validateRequestedFramesAgainstCatalog rejects a declared window whose frame
+// span exceeds the frames the physical asset carries on the output grid.
+func validateRequestedFramesAgainstCatalog(startMS, durationMS, catalogMS int64) error {
+	if durationMS <= 0 || catalogMS <= 0 {
+		return nil
+	}
+	physicalFrames := catalogMS * int64(kernelmedia.CanonicalFPSNum) / (1_000 * int64(kernelmedia.CanonicalFPSDen))
+	if physicalFrames <= 0 {
+		return nil
+	}
+	startFrame, requestedFrames := clipRequestedFrames(startMS, durationMS)
+	if requestedFrames <= 0 {
+		return nil
+	}
+	if startFrame+requestedFrames > physicalFrames {
+		return fmt.Errorf(
+			"CLIP_FRAME_MISMATCH: finestra [%d,%d]ms richiede i frame [%d,%d) a %d/%d fps ma l'asset fisico ne certifica %d da %dms",
+			startMS, startMS+durationMS, startFrame, startFrame+requestedFrames,
+			kernelmedia.CanonicalFPSNum, kernelmedia.CanonicalFPSDen, physicalFrames, catalogMS)
+	}
+	return nil
 }
 
 func fallbackValue(value, fallback string) string {

@@ -63,7 +63,12 @@ type AssetPreflightFact struct {
 	LifecycleState string
 	AssetState     string
 	DurationMS     int64
-	TextTracks     int
+	// StreamDurationMS is the measured video-stream duration (metadata key
+	// video_stream_duration_ms) when the asset was probed by assemblyready.
+	// It is bounded by nb_frames and can be shorter than the container
+	// DurationMS; the frame-budget check prefers it when present.
+	StreamDurationMS int64
+	TextTracks       int
 
 	// Reachability facts (OVL-06): the resolver needs a local binary, or a
 	// Drive reference when the segment allows a drive-only clip. Without

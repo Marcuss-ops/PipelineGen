@@ -320,6 +320,35 @@ func (r *SQLiteStore) PeekQueued(ctx context.Context, limit int) ([]job.Job, err
 	return out, nil
 }
 
+// GetStatus is the lightweight single-SELECT projection behind
+// GET /api/jobs/:id/status (ticket 05, 2026-12-16). It reads only the jobs
+// row columns the poller needs: no payload, no result, no events, no steps,
+// no run report and no JSON hydration.
+func (r *SQLiteStore) GetStatus(ctx context.Context, id string) (*job.JobStatusView, error) {
+	const query = `SELECT id, type, status, progress, error, retry_count, max_retries,
+		deferred_until, revision, updated_at, started_at, completed_at
+		FROM jobs WHERE id = ?`
+	var view job.JobStatusView
+	var deferredUntil, updatedAt, startedAt, completedAt *string
+	if err := r.db.QueryRowContext(ctx, query, id).Scan(
+		&view.ID, &view.Type, &view.Status, &view.Progress, &view.Error,
+		&view.RetryCount, &view.MaxRetries, &deferredUntil, &view.Revision,
+		&updatedAt, &startedAt, &completedAt,
+	); err != nil {
+		if err == sql.ErrNoRows {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("failed to get job status: %w", err)
+	}
+	view.DeferredUntil = timeutil.ParseRFC3339PtrString(deferredUntil)
+	if parsed := timeutil.ParseRFC3339PtrString(updatedAt); parsed != nil {
+		view.UpdatedAt = *parsed
+	}
+	view.StartedAt = timeutil.ParseRFC3339PtrString(startedAt)
+	view.CompletedAt = timeutil.ParseRFC3339PtrString(completedAt)
+	return &view, nil
+}
+
 // Get returns the job row matching `id`, or (nil, nil) on sql.ErrNoRows.
 func (r *SQLiteStore) Get(ctx context.Context, id string) (*job.Job, error) {
 	query := `SELECT ` + jobColumns + ` FROM jobs WHERE id = ?`

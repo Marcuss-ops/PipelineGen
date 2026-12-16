@@ -31,6 +31,12 @@ func deriveErrorCode(err error, stage Stage) string {
 	if errors.Is(err, ErrMediaPreflight) {
 		return "MEDIA_PREFLIGHT_FAILED"
 	}
+	// A transient capability-probe outage (timeout/DNS/5xx) is retryable and
+	// distinct from a deterministic missing capability.
+	var probeUnavailable interface{ Code() string }
+	if errors.As(err, &probeUnavailable) && probeUnavailable.Code() == "REMOTE_CAPABILITY_PROBE_UNAVAILABLE" {
+		return "REMOTE_CAPABILITY_PROBE_UNAVAILABLE"
+	}
 	// A remote render that is still running is a DEFERRAL, not an incident: the
 	// code is stable so a retry bot can tell "come back later" apart from a real
 	// failure. It must precede the message heuristics below, which would

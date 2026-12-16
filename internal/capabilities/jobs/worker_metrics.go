@@ -97,11 +97,11 @@ func (r *JobRegistryRecorder) Start(ctx context.Context, j *kernjob.Job, workerI
 	if err := r.registry.RecordJob(ctx, capregistry.Job{JobID: j.ID, JobType: j.Type, Status: defaults.String(string(j.Status), "RUNNING"), CorrelationID: j.CorrelationID, ProjectID: j.Project, VideoID: j.VideoName, ParentJobID: parentJobID(j.Payload), RootJobID: rootJobID(j.Payload), PayloadJSON: payload, PayloadHash: payloadHash(payload), ResultJSON: rawJSON(j.Result), GitSHA: payloadString(j.Payload, "git_sha"), AppVersion: payloadString(j.Payload, "app_version"), WorkerID: workerID, Host: r.host, CreatedAt: formatTime(j.CreatedAt), StartedAt: formatTime(started)}); err != nil {
 		r.warn("record job start", j.ID, err)
 	}
-	if err := r.registry.RecordStep(ctx, capregistry.Step{StepID: stepID, JobID: j.ID, StepName: "worker.execution", StepType: "worker", Status: "RUNNING", StartedAt: started.Format(time.RFC3339Nano), CreatedAt: started.Format(time.RFC3339Nano)}); err != nil {
-		r.warn("record worker step start", j.ID, err)
-	}
-	r.RecordInputs(ctx, j.ID, j.Payload)
-	r.event(ctx, j.ID, "JOB_CLAIMED", map[string]any{"job_type": j.Type, "worker_id": workerID, "attempt_id": attemptID, "payload": json.RawMessage(payload)})
+	// The worker.execution step row, the INPUT relations and the JOB_CLAIMED
+	// event are written at Finish (success/failure only). Writing them at
+	// claim made every longform-lane re-poll a full step+event row: 17.800
+	// worker.execution rows and 17.496 JOB_CLAIMED payload copies per day on
+	// 2026-12-16 for attempts that did zero work (deferred).
 	return stepID
 }
 func (r *JobRegistryRecorder) Downloaded(ctx context.Context, jobID, assetID string, ordinal int) {
@@ -211,11 +211,20 @@ func (r *JobRegistryRecorder) Finish(ctx context.Context, j *kernjob.Job, stepID
 	// retry is scheduled by finalizeJob still ends the row in RETRY_WAIT and
 	// must stay FAILED.
 	stepStatus := statusForStep(status)
-	if errors.Is(errValue, kernjob.ErrDeferred) {
+	deferred := errors.Is(errValue, kernjob.ErrDeferred)
+	if deferred {
 		stepStatus = statusDeferred
 	}
-	if err := r.registry.UpdateJob(ctx, capregistry.Job{JobID: j.ID, JobType: j.Type, Status: defaults.String(status, "FAILED"), CorrelationID: j.CorrelationID, ProjectID: j.Project, VideoID: j.VideoName, ParentJobID: parentJobID(j.Payload), RootJobID: rootJobID(j.Payload), PayloadJSON: rawJSON(j.Payload), PayloadHash: payloadHash(rawJSON(j.Payload)), ResultJSON: resultJSON, ErrorMessage: message, GitSHA: payloadString(j.Payload, "git_sha"), AppVersion: payloadString(j.Payload, "app_version"), WorkerID: workerID, Host: r.host, CreatedAt: formatTime(j.CreatedAt), StartedAt: formatTime(started), CompletedAt: completed, DurationMS: duration}); err != nil {
+	payloadJSON := rawJSON(j.Payload)
+	if err := r.registry.UpdateJob(ctx, capregistry.Job{JobID: j.ID, JobType: j.Type, Status: defaults.String(status, "FAILED"), CorrelationID: j.CorrelationID, ProjectID: j.Project, VideoID: j.VideoName, ParentJobID: parentJobID(j.Payload), RootJobID: rootJobID(j.Payload), PayloadJSON: payloadJSON, PayloadHash: payloadHash(payloadJSON), ResultJSON: resultJSON, ErrorMessage: message, GitSHA: payloadString(j.Payload, "git_sha"), AppVersion: payloadString(j.Payload, "app_version"), WorkerID: workerID, Host: r.host, CreatedAt: formatTime(j.CreatedAt), StartedAt: formatTime(started), CompletedAt: completed, DurationMS: duration}); err != nil {
 		r.warn("record job terminal state", j.ID, err)
+	}
+	if deferred {
+		// A deferral is a WAIT, not an attempt: no job_steps rows, no stage
+		// rows, no asset relations and no registry events (measured 2026-12-16:
+		// 17.800 worker.execution + 17.784 post_writer_finalize rows/day for
+		// re-polls that did no work).
+		return
 	}
 	if stepID == "" {
 		stepID = executionStepID(j.ID, attemptID, j.Revision)
@@ -223,11 +232,16 @@ func (r *JobRegistryRecorder) Finish(ctx context.Context, j *kernjob.Job, stepID
 	if err := r.registry.RecordStep(ctx, capregistry.Step{StepID: stepID, JobID: j.ID, StepName: "worker.execution", StepType: "worker", Status: stepStatus, StartedAt: formatTime(started), CompletedAt: completed, DurationMS: duration, MetricsJSON: reportJSON(report), CreatedAt: completed, ErrorCode: errorCodeFor(errValue), ErrorMessage: message}); err != nil {
 		r.warn("record worker step terminal state", j.ID, err)
 	}
+	r.RecordInputs(ctx, j.ID, j.Payload)
 	if report != nil {
 		r.recordReport(ctx, j.ID, j.Type, stepID, report)
 	}
 	r.RecordOutputs(ctx, j.ID, result)
-	r.event(ctx, j.ID, terminalEvent(status), map[string]any{"job_type": j.Type, "worker_id": workerID, "attempt_id": attemptID, "status": status, "duration_ms": duration, "result": json.RawMessage(resultJSON)})
+	// Slim registry events: the payload and result are already durable in
+	// job_payloads / job_results. Copying them here cost 1.036,8 MB
+	// (JOB_CLAIMED) + 214,9 MB (JOB_COMPLETED) in 12 days.
+	r.event(ctx, j.ID, "JOB_CLAIMED", map[string]any{"job_type": j.Type, "worker_id": workerID, "attempt_id": attemptID, "payload_hash": payloadHash(payloadJSON), "payload_bytes": len(payloadJSON)})
+	r.event(ctx, j.ID, terminalEvent(status), map[string]any{"job_type": j.Type, "worker_id": workerID, "attempt_id": attemptID, "status": status, "duration_ms": duration, "result_hash": payloadHash(resultJSON), "result_bytes": len(resultJSON)})
 }
 
 // scriptRunPhaseStages names the run-level pipeline phases of a

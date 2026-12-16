@@ -65,6 +65,40 @@ var ErrRemoteInvalidPlan = errors.New("remote job rejected the submitted plan")
 // repair a missing capability; the caller must surface a configuration gap.
 var ErrRemoteCapabilityUnavailable = errors.New("remote job capability is unavailable")
 
+// ErrRemoteCapabilityProbeUnavailable reports that the capability inventory
+// could not be read because the Master was unreachable (timeout, DNS, TLS,
+// HTTP 5xx). This is a TRANSIENT transport fault, not a missing capability:
+// the same request can succeed on the next attempt.
+var ErrRemoteCapabilityProbeUnavailable = errors.New("remote capability probe unavailable")
+
+// CapabilityProbeUnavailableError wraps a transient capability-probe failure.
+// IsRetryable() is true so the retry classifier keeps the job alive, and the
+// stable Code() lets the failure taxonomy report a transient probe outage
+// instead of REMOTE_CAPABILITY_MISSING (configuration, non-retryable).
+type CapabilityProbeUnavailableError struct {
+	Cause error
+}
+
+func (e *CapabilityProbeUnavailableError) Error() string {
+	if e == nil || e.Cause == nil {
+		return ErrRemoteCapabilityProbeUnavailable.Error()
+	}
+	return fmt.Sprintf("%s: %v", ErrRemoteCapabilityProbeUnavailable, e.Cause)
+}
+
+func (e *CapabilityProbeUnavailableError) Unwrap() []error {
+	if e == nil || e.Cause == nil {
+		return []error{ErrRemoteCapabilityProbeUnavailable}
+	}
+	return []error{ErrRemoteCapabilityProbeUnavailable, e.Cause}
+}
+
+func (e *CapabilityProbeUnavailableError) IsRetryable() bool { return true }
+
+func (e *CapabilityProbeUnavailableError) Code() string {
+	return "REMOTE_CAPABILITY_PROBE_UNAVAILABLE"
+}
+
 // CapabilityUnavailableError carries the Master's structured capability code
 // and message. It is not retryable: a changed service version, not another
 // attempt, is the only fix.

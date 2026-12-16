@@ -604,8 +604,8 @@ func TestJobRegistryRecorder_PreservesPayloadAndRuntimeLineage(t *testing.T) {
 	if len(fake.jobs) != 2 || fake.jobs[0].PayloadJSON != string(j.Payload) || fake.jobs[1].PayloadJSON != string(j.Payload) {
 		t.Fatalf("payload was not preserved in both lifecycle writes: %+v", fake.jobs)
 	}
-	if len(fake.steps) < 2 {
-		t.Fatalf("expected start and terminal steps, got %d", len(fake.steps))
+	if len(fake.steps) != 1 || fake.steps[0].StepName != "worker.execution" {
+		t.Fatalf("expected the single worker.execution step written at Finish, got %+v", fake.steps)
 	}
 	if len(fake.metrics) < 5 {
 		t.Fatalf("expected runtime metrics, got %d", len(fake.metrics))
@@ -680,10 +680,19 @@ func TestJobRegistryRecorder_StartAnchorsToRunFromContext(t *testing.T) {
 	run := obs.StartRun(context.Background(), kernobs.RunInfo{JobID: j.ID, JobType: j.Type, AttemptID: "attempt-anchor-start"})
 	runStart := run.Report().StartedAt.UTC().Format(time.RFC3339Nano)
 
-	recorder.Start(kernobs.WithRun(context.Background(), run), j, "worker-1", "attempt-anchor-start")
+	stepID := recorder.Start(kernobs.WithRun(context.Background(), run), j, "worker-1", "attempt-anchor-start")
 
 	if got := fake.jobs[len(fake.jobs)-1].StartedAt; got != runStart {
 		t.Fatalf("started_at = %q, want run start %q (not claim)", got, runStart)
+	}
+	// The worker.execution step row is written at Finish (so a deferred
+	// attempt records zero rows); its started_at must still anchor to the run.
+	if len(fake.steps) != 0 {
+		t.Fatalf("Start must not write worker.execution rows before Finish; got %d", len(fake.steps))
+	}
+	recorder.Finish(context.Background(), j, stepID, "worker-1", "attempt-anchor-start", "SUCCEEDED", nil, nil, run.Report())
+	if len(fake.steps) == 0 {
+		t.Fatal("Finish did not write the worker.execution step")
 	}
 	step := fake.steps[len(fake.steps)-1]
 	if got := step.StartedAt; got != runStart {

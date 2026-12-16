@@ -60,6 +60,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/destination"
 	appjobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs"
@@ -190,6 +191,18 @@ func buildScriptUseCases(
 		cfg.Jobs.ScriptLongformMinScenes,
 		cfg.Jobs.ScriptLongformRetrySeconds,
 	)
+	// Wake a longform job parked on the lane-busy deferral the moment the
+	// running longform releases its slot (no waiting for the retry cadence).
+	if root != nil && root.Jobs != nil && root.Jobs.Repo != nil {
+		repo := root.Jobs.Repo
+		genJobHandler.SetLongformLaneOnRelease(func() {
+			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+			defer cancel()
+			if _, err := repo.RequeueDeferredLongform(ctx, "script longform lane busy"); err != nil && log != nil {
+				log.Warn("script longform lane release wake-up failed", zap.Error(err))
+			}
+		})
+	}
 
 	return oneUC, manyUC, genJobHandler, nil
 }

@@ -134,6 +134,11 @@ type Worker struct {
 	reg      *jobscheduling.Registry
 	timeouts jobscheduling.TimeoutMap
 
+	// sweepRetries bounds the automatic RETRY_WAIT→QUEUED sweep to ONE worker
+	// goroutine per pool (Runner.buildWorkers disables it on workers 2..N).
+	// Defaults to true for direct NewWorker callers (tests).
+	sweepRetries bool
+
 	// broker is the typed narrow port (CompletionPort) consumed by
 	// the Worker for artifact-producing job finalization. nil = legacy
 	// w.repo.Complete path; non-nil = route ProducesArtifacts=true
@@ -236,6 +241,7 @@ func NewWorker(deps WorkerDeps) *Worker {
 		notMatch:         deps.PayloadNotMatch,
 		notifier:         deps.Notifier,
 		calendarReporter: deps.CalendarReporter,
+		sweepRetries:     true,
 	}
 }
 
@@ -563,6 +569,23 @@ func (w *Worker) releaseOwnedLeasesOnStop() {
 // UpdatedAt and RetryCount provide a deterministic backoff without adding a
 // second scheduler or making SQLite state non-canonical.
 func (w *Worker) requeueDueRetries(ctx context.Context) {
+	if !w.sweepRetries {
+		return
+	}
+	// Atomic sweep: the store transitions due RETRY_WAIT rows with a per-row
+	// CAS, so a race is a silent no-op instead of "invalid status \"QUEUED\""/
+	// "RUNNING" warnings (255.477/day measured on 2026-12-16).
+	type atomicRequeuer interface {
+		RequeueDueRetries(context.Context, time.Time, int) (int, error)
+	}
+	if requeuer, ok := w.repo.(atomicRequeuer); ok {
+		if _, err := requeuer.RequeueDueRetries(ctx, time.Now().UTC(), 100); err != nil && !errors.Is(err, context.Canceled) {
+			w.log.Warn("failed to requeue due retry-wait jobs", zap.Error(err))
+		}
+		return
+	}
+	// Fallback for stores that only expose Retry(). A lost race now returns
+	// ErrTransitionConflict (wrapped), so it stays silent here too.
 	status := job.StatusRetryWait
 	waiting, err := w.repo.List(ctx, job.Filter{Status: &status, Limit: 100})
 	if err != nil {

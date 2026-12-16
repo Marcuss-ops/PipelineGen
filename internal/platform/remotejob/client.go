@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net"
 	"net/http"
 	"net/url"
@@ -15,7 +16,10 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
+
+	"golang.org/x/sync/singleflight"
 )
 
 type Client struct {
@@ -23,6 +27,14 @@ type Client struct {
 	HTTP           *http.Client
 	PollInterval   time.Duration
 	PollTimeout    time.Duration
+
+	// Capability inventory cache: 60s fresh TTL, stale-while-revalidate up to
+	// 5 minutes on a transient transport fault, singleflight to collapse
+	// concurrent misses into one HTTPS request.
+	capMu       sync.Mutex
+	capCache    *Capabilities
+	capCachedAt time.Time
+	capGroup    singleflight.Group
 	// QueueTimeout bounds the Master's prefetch/dispatch phase using the
 	// Master's creation time, including across resumed attaches. It applies
 	// only to a BOUNDED attach: a wait-to-completion resume (budget <= 0) has
@@ -288,6 +300,15 @@ func (c *Client) ready() error {
 	return nil
 }
 
+const (
+	capabilityCacheTTL      = 60 * time.Second
+	capabilityStaleMaxAge   = 5 * time.Minute
+	capabilityProbeTimeout  = 4 * time.Second
+	capabilityProbeAttempts = 3
+)
+
+var capabilityProbeBackoff = [...]time.Duration{500 * time.Millisecond, 1500 * time.Millisecond}
+
 // CheckCapabilities verifies required runtime features before an expensive
 // local pipeline starts. The Master worker inventory is the source of truth;
 // unsupported features are never inferred from a successful HTTP response.
@@ -295,11 +316,9 @@ func (c *Client) CheckCapabilities(ctx context.Context, required ...string) erro
 	if err := c.ready(); err != nil {
 		return err
 	}
-	checkCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
-	defer cancel()
-	var response Capabilities
-	if err := c.request(checkCtx, http.MethodGet, "/api/v1/jobs/capabilities", nil, &response, http.StatusOK); err != nil {
-		return fmt.Errorf("read remote worker capability inventory: %w", err)
+	response, err := c.readCapabilityInventory(ctx)
+	if err != nil {
+		return err
 	}
 	available := make(map[string]struct{}, len(response.Capabilities))
 	for _, capability := range response.Capabilities {
@@ -323,6 +342,108 @@ func (c *Client) CheckCapabilities(ctx context.Context, required ...string) erro
 		return &CapabilityUnavailableError{StatusCode: http.StatusOK, Code: "required_capability_missing", Message: strings.Join(missing, ", ")}
 	}
 	return nil
+}
+
+// readCapabilityInventory returns the cached capability inventory, refreshing
+// it through singleflight when the 60s TTL expired. A transient transport
+// fault reuses the stale inventory (up to 5 minutes old); a persistent one
+// returns CapabilityProbeUnavailableError (retryable), never a deterministic
+// capability-missing verdict.
+func (c *Client) readCapabilityInventory(ctx context.Context) (Capabilities, error) {
+	c.capMu.Lock()
+	if c.capCache != nil && time.Since(c.capCachedAt) < capabilityCacheTTL {
+		cached := *c.capCache
+		c.capMu.Unlock()
+		return cached, nil
+	}
+	c.capMu.Unlock()
+
+	result, err, _ := c.capGroup.Do("capabilities", func() (any, error) {
+		c.capMu.Lock()
+		if c.capCache != nil && time.Since(c.capCachedAt) < capabilityCacheTTL {
+			cached := *c.capCache
+			c.capMu.Unlock()
+			return cached, nil
+		}
+		stale := c.capCache
+		staleAt := c.capCachedAt
+		c.capMu.Unlock()
+
+		response, fetchErr := c.fetchCapabilityInventory(ctx)
+		if fetchErr != nil {
+			if stale != nil && time.Since(staleAt) < capabilityStaleMaxAge {
+				log.Printf("WARN remotejob: using stale capability inventory (%s old): %v", time.Since(staleAt).Round(time.Second), fetchErr)
+				return *stale, nil
+			}
+			return Capabilities{}, fetchErr
+		}
+		c.capMu.Lock()
+		c.capCache = &response
+		c.capCachedAt = time.Now()
+		c.capMu.Unlock()
+		return response, nil
+	})
+	if err != nil {
+		return Capabilities{}, err
+	}
+	return result.(Capabilities), nil
+}
+
+// fetchCapabilityInventory performs up to 3 bounded GETs (4s timeout each,
+// 500ms then 1.5s backoff). 4xx responses other than 429 are deterministic and
+// are returned without retry; transport errors and 5xx/429 become a
+// retryable CapabilityProbeUnavailableError.
+func (c *Client) fetchCapabilityInventory(ctx context.Context) (Capabilities, error) {
+	var lastErr error
+	for attempt := 0; attempt < capabilityProbeAttempts; attempt++ {
+		if attempt > 0 {
+			delay := capabilityProbeBackoff[min(attempt-1, len(capabilityProbeBackoff)-1)]
+			timer := time.NewTimer(delay)
+			select {
+			case <-ctx.Done():
+				timer.Stop()
+				return Capabilities{}, &CapabilityProbeUnavailableError{Cause: ctx.Err()}
+			case <-timer.C:
+			}
+		}
+		probeCtx, cancel := context.WithTimeout(context.Background(), capabilityProbeTimeout)
+		req, reqErr := http.NewRequestWithContext(probeCtx, http.MethodGet, c.BaseURL+"/api/v1/jobs/capabilities", nil)
+		if reqErr != nil {
+			cancel()
+			return Capabilities{}, &CapabilityProbeUnavailableError{Cause: reqErr}
+		}
+		req.Header.Set("Authorization", "Bearer "+c.Token)
+		resp, doErr := c.HTTP.Do(req)
+		if doErr != nil {
+			cancel()
+			lastErr = doErr
+			if ctx.Err() != nil {
+				return Capabilities{}, &CapabilityProbeUnavailableError{Cause: ctx.Err()}
+			}
+			continue
+		}
+		body, readErr := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
+		_ = resp.Body.Close()
+		cancel()
+		if readErr != nil {
+			lastErr = readErr
+			continue
+		}
+		if resp.StatusCode == http.StatusOK {
+			var response Capabilities
+			if err := json.Unmarshal(body, &response); err != nil {
+				lastErr = fmt.Errorf("decode capability inventory: %w", err)
+				continue
+			}
+			return response, nil
+		}
+		detail := strings.TrimSpace(string(body))
+		if resp.StatusCode < 500 && resp.StatusCode != http.StatusTooManyRequests {
+			return Capabilities{}, fmt.Errorf("read remote worker capability inventory: HTTP %d: %s", resp.StatusCode, detail)
+		}
+		lastErr = fmt.Errorf("HTTP %d: %s", resp.StatusCode, detail)
+	}
+	return Capabilities{}, &CapabilityProbeUnavailableError{Cause: fmt.Errorf("read remote worker capability inventory: %w", lastErr)}
 }
 
 // PrepareJob performs the Master's PREPARE phase and returns the full result

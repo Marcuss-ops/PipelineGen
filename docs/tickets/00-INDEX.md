@@ -29,6 +29,25 @@ ticket archiviati non contano come lavoro aperto.
 
 ## Ticket del 2026-12-16
 
+- [Audit forense velocità massima e sprechi — verdetto su `perf-waste-20261216` e piano completo](perf-max-speed-audit-20261216/00-INDEX.md)
+  — **9 ticket APERTI** verificati su DB SQLite live, ELF `/usr/local/bin/chronon3d_cli`, `nvidia-smi`, systemd, journald e codice sorgente:
+  binario `chronon3d_cli` in produzione compilato **`Debug` (`-O0`, 2,71 GB)** + leak `+9 registry_live_handles/frame` + `chronon.report: true` (P0),
+  attivazione fast-path `pipeline.native_avcc_sha256` (`remuxCanonicalV3` già nel codice vs 1,81 h/giorno di x264, avg 6.445 ms/clip) (P0),
+  cache GPU layer statici/testo/ombre/SDF mask Chronon post-Release (P0),
+  fix drift `chronon3d-b.service` + VRAM Whisper (2,24 GB)/Ollama + **675 re-render duplicati** cross-episodio + scaling a 3–4 corsie GPU (P0),
+  massima velocità su **tutti** gli endpoint (`/status` + long-poll, `/script/preflight` 7,2s, `/script/generate` 3,1s, `/ready` 3,1s, `/clips/transcript` 2,9s, `/assets/:id/assets` 682ms) (P0),
+  fix atomico race `Retry` (`QUEUED` + **11.362 `RUNNING`**) + notifica `LongformLane` + stop bomba DB **1,04 GB `JOB_CLAIMED`** (`worker_metrics.go:104`) + retention `jobs.db` (2,45 GB) e `api_requests.db` (755 MB) (P1),
+  `audio_compile` / `rust audio_render` **133,8 s → <10 s** + **3.079 upload Drive asincroni** + YouTube NVENC/single-pass + `asset.text.materialize` (P1),
+  fix reale dei 3 bug sui 6 job falliti (`media_preflight.go:565-570`, `LOCAL_ENCODE_FORBIDDEN (window_past_source)`, timeout `veloxmanager.duckdns.org` mal classificato `REMOTE_CAPABILITY_MISSING`) (P1),
+  valutazione architetturale render per capitoli vs cache cross-episodio (P2).
+- [Sprechi misurati nei job del 16 dicembre — piano velocità](perf-waste-20261216/00-INDEX.md)
+  — **8 ticket APERTI** con numeri dai job reali: cache layer statici/testo
+  Chronon (P0, 11,93 ore-corsia di render), più corsie GPU (P0, coda p90
+  2.301 s), lane longform + deferral + race `Retry` (P1, 16.869 deferral e
+  250.745 warning), render unico per episodio (P1, 83 render→1), estrazione
+  clip single-pass e riuso tra episodi (P1, 3 transcode/clip, 20–38 clip
+  comuni), preflight errori a fine corsa, endpoint `/status` leggero
+  (P2, 2,2 h CPU di polling su `/full`), log e retention DB.
 - [Postmortem sessione clip del 16 dicembre](postmortem-sessione-20261216/00-INDEX.md) — **Stato chiusura 2026-12-16: 9/9 RISOLTI**
   — 9 ticket su tutti i problemi della sessione clip (batch 15 job, extra Yaya
   e 3 video Bugalalla): builder duplicato e hook da 16 s oltre il limite 15 s,

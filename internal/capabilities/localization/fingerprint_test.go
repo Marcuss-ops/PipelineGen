@@ -259,3 +259,68 @@ func TestFingerprint_FieldIsNotAnInput(t *testing.T) {
 		t.Fatalf("stored fingerprint must not affect the digest: got %q want %q", got, ref)
 	}
 }
+
+// TestFingerprint_OverlayRenderJobIDIsNotContent pins Ticket 04 (2026-12-16):
+// RenderJobID is queue/episode identity and must not change the fingerprint.
+// The same clip with the same overlay content in two different episodes must
+// be a cache hit (675 duplicate re-renders of 338 yt_ clips were measured).
+func TestFingerprint_OverlayRenderJobIDIsNotContent(t *testing.T) {
+	overlay := func(renderJobID string) cliprender.OverlayRefSpec {
+		return cliprender.OverlayRefSpec{
+			RenderJobID:        renderJobID,
+			PlanFingerprint:    "overlay-fp-1",
+			RenderKey:          strings.Repeat("a", 64),
+			SourceVideoAssetID: "source-asset-1",
+			StartUS:            0,
+			EndUS:              5_000_000,
+		}
+	}
+	episodeA := basePlan()
+	episodeA.Overlays = []cliprender.OverlayRefSpec{overlay("overlay-v7:episode-07")}
+	episodeB := basePlan()
+	episodeB.Overlays = []cliprender.OverlayRefSpec{overlay("overlay-v7:episode-05")}
+	// Episode-level render identity differs; everything else is identical.
+	episodeA.JobID = "job-07"
+	episodeB.JobID = "job-05"
+	episodeA.SceneID = "scene-07"
+	episodeB.SceneID = "scene-05"
+	if Fingerprint(episodeA) != Fingerprint(episodeB) {
+		t.Fatalf("RenderJobID/JobID must not change the fingerprint: %q vs %q", Fingerprint(episodeA), Fingerprint(episodeB))
+	}
+}
+
+// TestFingerprint_OverlayContentChangesDigest pins that every overlay content
+// field still changes the digest.
+func TestFingerprint_OverlayContentChangesDigest(t *testing.T) {
+	base := basePlan()
+	base.Overlays = []cliprender.OverlayRefSpec{{
+		RenderJobID:        "overlay-job-1",
+		PlanFingerprint:    "overlay-fp-1",
+		RenderKey:          strings.Repeat("a", 64),
+		SourceVideoAssetID: "source-asset-1",
+		StartUS:            0,
+		EndUS:              5_000_000,
+	}}
+	ref := Fingerprint(base)
+	cases := []struct {
+		name   string
+		mutate func(*cliprender.OverlayRefSpec)
+	}{
+		{"plan_fingerprint", func(o *cliprender.OverlayRefSpec) { o.PlanFingerprint = "overlay-fp-2" }},
+		{"render_key", func(o *cliprender.OverlayRefSpec) { o.RenderKey = strings.Repeat("b", 64) }},
+		{"source_video_asset", func(o *cliprender.OverlayRefSpec) { o.SourceVideoAssetID = "source-asset-2" }},
+		{"start_us", func(o *cliprender.OverlayRefSpec) { o.StartUS = 1 }},
+		{"end_us", func(o *cliprender.OverlayRefSpec) { o.EndUS = 4_000_000 }},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			p := base
+			overlays := append([]cliprender.OverlayRefSpec(nil), base.Overlays...)
+			tc.mutate(&overlays[0])
+			p.Overlays = overlays
+			if got := Fingerprint(p); got == ref {
+				t.Fatalf("changing overlay.%s must change the fingerprint", tc.name)
+			}
+		})
+	}
+}

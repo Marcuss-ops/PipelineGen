@@ -20,6 +20,7 @@ import (
 	"errors"
 	"net/http"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 
@@ -31,6 +32,12 @@ import (
 )
 
 const readyProbeTimeout = 15 * time.Second
+
+// readyCacheTTL bounds how long GET /ready reuses one probe result
+// (ticket 05, 2026-12-16): the endpoint used to run all ~17 live probes
+// (Drive canary/root/folder, yt-dlp, TTS, Ollama) on every request and cost
+// 3.1 s per call. ?fresh=true bypasses the cache for canaries and deploys.
+var readyCacheTTL = 15 * time.Second
 
 // GPUAdmissionStatus is the admission/worker slot snapshot published on
 // /ready. ParityOK is false when either side is invalid or the two disagree.
@@ -87,6 +94,11 @@ type HealthHandler struct {
 	// /health makes that epoch visible without grepping the startup log.
 	rendererEpoch func() string
 	tempRoot      string
+
+	readyCacheMu       sync.Mutex
+	readyCacheAt       time.Time
+	readyCacheResp     systemhealth.HealthResponse
+	readyCacheInflight chan struct{}
 }
 
 // NewHealthHandler constructs the handler. Both deps are required;
@@ -316,9 +328,8 @@ func (h *HealthHandler) Ready(c *gin.Context) {
 		c.JSON(http.StatusServiceUnavailable, unwired)
 		return
 	}
-	ctx, cancel := context.WithTimeout(c.Request.Context(), readyProbeTimeout)
-	defer cancel()
-	resp := h.ready.CheckReady(ctx)
+	fresh := c.Query("fresh") == "1" || strings.EqualFold(c.Query("fresh"), "true")
+	resp := h.readyResponse(c.Request.Context(), fresh)
 	status := http.StatusOK
 	if !resp.OK {
 		status = http.StatusServiceUnavailable
@@ -367,6 +378,47 @@ func (h *HealthHandler) Ready(c *gin.Context) {
 
 // wireMap returns the wire surface, nil-safe. Always returns a
 // non-nil map (all NOT_MOUNTED when the registry is unset) so the
+// readyResponse returns one readiness probe result, reusing the cached
+// verdict for readyCacheTTL unless fresh is requested. Concurrent callers
+// share the single in-flight probe (singleflight) instead of each launching
+// the full probe set.
+func (h *HealthHandler) readyResponse(ctx context.Context, fresh bool) systemhealth.HealthResponse {
+	h.readyCacheMu.Lock()
+	if !fresh && !h.readyCacheAt.IsZero() && time.Since(h.readyCacheAt) < readyCacheTTL {
+		resp := h.readyCacheResp
+		h.readyCacheMu.Unlock()
+		return resp
+	}
+	if h.readyCacheInflight != nil {
+		wait := h.readyCacheInflight
+		h.readyCacheMu.Unlock()
+		select {
+		case <-wait:
+			h.readyCacheMu.Lock()
+			resp := h.readyCacheResp
+			h.readyCacheMu.Unlock()
+			return resp
+		case <-ctx.Done():
+			return systemhealth.HealthResponse{OK: false, Status: "not ready", Checks: map[string]systemhealth.CheckResult{}}
+		}
+	}
+	wait := make(chan struct{})
+	h.readyCacheInflight = wait
+	h.readyCacheMu.Unlock()
+
+	probeCtx, cancel := context.WithTimeout(ctx, readyProbeTimeout)
+	resp := h.ready.CheckReady(probeCtx)
+	cancel()
+
+	h.readyCacheMu.Lock()
+	h.readyCacheResp = resp
+	h.readyCacheAt = time.Now()
+	h.readyCacheInflight = nil
+	close(wait)
+	h.readyCacheMu.Unlock()
+	return resp
+}
+
 // /ready JSON shape is stable for operator tooling.
 func (h *HealthHandler) wireMap() map[string]string {
 	return h.wire.All()

@@ -75,6 +75,15 @@ func (h *GenerateJobHandler) SetLongformLane(maxConcurrent, minScenes, retrySeco
 	h.longformRetryAfter = retrySeconds
 }
 
+// SetLongformLaneOnRelease registers a callback fired when the longform lane
+// releases a slot, used to wake jobs parked on the lane-busy deferral.
+func (h *GenerateJobHandler) SetLongformLaneOnRelease(fn func()) {
+	if h == nil || h.longformLane == nil {
+		return
+	}
+	h.longformLane.SetOnRelease(fn)
+}
+
 // NewGenerateJobHandler wires the handler to the unified use cases.
 // It internally builds the single/batch executors and the dispatcher.
 func NewGenerateJobHandler(
@@ -109,7 +118,7 @@ func (h *GenerateJobHandler) acquireLongformLane(env *domainScript.GenerationEnv
 	}
 	if !h.longformLane.TryAcquire() {
 		if h.log != nil {
-			h.log.Info("script_longform_deferred",
+			h.log.Debug("script_longform_deferred",
 				zap.Int("lane_capacity", h.longformLane.Capacity()),
 				zap.String("reason", "longform lane busy"))
 		}
