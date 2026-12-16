@@ -371,7 +371,7 @@ func voiceoverSynthesisFingerprint(item *GenerateVoiceoverItemCommand, dest *Res
 		item.TextHash, item.Language, item.Voice,
 		providerIdentityForTTS(provider, item.Language),
 		dest.FolderID, item.Timing, item.RemoveSilence,
-		voiceoverPostPolicy(item.TTSRate, item.TTSPitch, item.SilencePolicy),
+		voiceoverPostPolicy(item.Voice, item.TTSRate, item.TTSPitch, item.SilencePolicy),
 	)
 }
 
@@ -433,7 +433,7 @@ func (u *ProcessVoiceoverItemUseCase) auditCrossRunCache(
 		item.TextHash, item.Language, item.Voice,
 		providerIdentityForTTS(u.deps.Pipeline.TTSProvider, item.Language),
 		dest.FolderID, item.Timing, item.RemoveSilence,
-		voiceoverPostPolicy(item.TTSRate, item.TTSPitch, item.SilencePolicy),
+		voiceoverPostPolicy(item.Voice, item.TTSRate, item.TTSPitch, item.SilencePolicy),
 	)
 	cacheStatus := "miss"
 	cacheReason := "not_found"

@@ -21,6 +21,7 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
+	scriptcontract "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/driveurl"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	domainScript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -179,6 +180,8 @@ func attachDeliveryPlacementManifest(artifacts []job.Artifact, result *domainScr
 		manifest[key] = value
 	}
 	manifest["final_video_sha256"] = finalVideoSHA
+	manifest["final_mp4_sha256"] = finalVideoSHA
+	scriptcontract.SealDeliveryPlacementManifest(manifest)
 	for index := range artifacts {
 		switch artifacts[index].Kind {
 		case job.ArtifactKindScriptJSON, job.ArtifactKindFinalVideo:

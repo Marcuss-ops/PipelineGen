@@ -39,6 +39,12 @@ type localizedRenderRequest struct {
 }
 
 func (a *localizedRenderEnqueuerAdapter) buildLocalizedRenderRequest(ctx context.Context, in scriptgeneration.LocalizedRenderInput) (localizedRenderRequest, error) {
+	// A fixed source clip can never supply more frames than its physical
+	// duration. Reject an overlong source window or render bound before any
+	// subtitle, watermark, background or render work (postmortem ticket 04).
+	if err := validateLocalizedRenderSourceWindow(in); err != nil {
+		return localizedRenderRequest{}, err
+	}
 	// Effects and grid are closed parameter sets. Validate them before any
 	// subtitle/watermark/background resolution or render enqueue: an
 	// incompatible schema must fail at the planning boundary, not after the
@@ -357,6 +363,29 @@ func (a *localizedRenderEnqueuerAdapter) localizeInput(in scriptgeneration.Local
 			})
 		},
 	}
+}
+
+// validateLocalizedRenderSourceWindow refuses any non-loop localized render
+// whose source window or render window exceeds the physical clip duration.
+// The canonical clip duration is ClipDurationMS; when it is unknown (zero) the
+// downstream localization service resolves the physical duration and enforces
+// the source window there. A future loop_source policy would be its own
+// explicit contract, never an implicit allowance.
+func validateLocalizedRenderSourceWindow(in scriptgeneration.LocalizedRenderInput) error {
+	if in.ClipDurationMS <= 0 {
+		return nil
+	}
+	if in.SourceOutMS > in.ClipDurationMS {
+		return fmt.Errorf(
+			"LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP: scene %q source_out_ms=%d exceeds clip_duration_ms=%d; the source ends at %dms",
+			in.SceneID, in.SourceOutMS, in.ClipDurationMS, in.ClipDurationMS)
+	}
+	if in.MaxDurationMS > in.ClipDurationMS {
+		return fmt.Errorf(
+			"LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP: scene %q max_duration_ms=%d exceeds clip_duration_ms=%d; bind stock or split the scene instead of asking the source for missing frames",
+			in.SceneID, in.MaxDurationMS, in.ClipDurationMS)
+	}
+	return nil
 }
 
 // validateLocalizedRenderEffects is the single early gate for the native clip

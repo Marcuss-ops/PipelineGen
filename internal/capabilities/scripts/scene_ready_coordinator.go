@@ -337,6 +337,16 @@ func (c *sceneReadyCoordinator) applySceneTranslations(out *contract.Scene, outc
 }
 
 func (c *sceneReadyCoordinator) applySceneVoiceovers(out *contract.Scene, outcomes []sceneLanguageOutcome, pipeline sceneLanguagePipeline, joinStartedAt time.Time) error {
+	// Post-TTS / pre-render gate (postmortem 04): no language may render a
+	// narration longer than the fixed source clip it is bound to.
+	for _, res := range outcomes {
+		if res.audioRef.ID == "" {
+			continue
+		}
+		if err := validateNarrationVisualCoverage(*out, ttsDurationMS(res.audioRef.Duration)); err != nil {
+			return fmt.Errorf("scene %s lang %s: %w", out.ID, res.lang, err)
+		}
+	}
 	if out.Voiceover == nil {
 		out.Voiceover = make(map[contract.Language]contract.AudioReference)
 	}

@@ -56,15 +56,11 @@ func writeStockSubmissionError(c *gin.Context, problems []string) {
 const stockPoolUnindexedSampleLimit = 5
 
 // checkStockPool resolves the declared pool folder against the catalog before
-// the job is submitted. It is deliberately a PROBLEM when any video file is
-// uncertified: the Master shuffles the raw folder, so a single unindexed file
-// can be selected and the run dies in PUBLISHING_DOCUMENTS after the render
-// (tickets 50/54).
-//
-// Since ticket 03 a pool that cannot be verified is a problem too, not a
-// warning: "preflight green, final job red" was exactly the false green that
-// cost a 49-scene render, and a pool whose selectable set is unknown is not a
-// pool the Producer can vouch for.
+// the job is submitted. A mixed pool is accepted with a WARNING when at least
+// one certified asset exists: the runtime selector only picks rows that pass
+// stockpool.Verdict, so the skipped files cannot be chosen by the Master. The
+// pool is still a hard PROBLEM when no certified asset exists or the folder
+// cannot be verified (ticket 03: unknown selectable set is never a green pool).
 func (h *HandlerGenerate) checkStockPool(ctx context.Context, ref scriptpkg.StockReference, check *stockPreflightCheck) {
 	reader, ok := h.preflightFolders.(StockPoolPreflightReader)
 	if !ok || reader == nil {
@@ -86,26 +82,44 @@ func (h *HandlerGenerate) checkStockPool(ctx context.Context, ref scriptpkg.Stoc
 		check.Problems = append(check.Problems, "la cartella stock "+ref.ID+" non contiene file video: il pool non può fornire alcuna scena")
 		return
 	}
-	if fact.Certified == 0 && len(fact.NotAssemblyReady) == 0 {
+	if fact.Certified == 0 {
 		check.Problems = append(check.Problems, fmt.Sprintf(
-			"FOLDER_ONBOARDING_REQUIRED: la cartella stock %s non contiene asset indicizzati nel catalogo (%d file video, 0 certificati): esegui `bin/admin onboard-folder --folder-id %s --project <project> --report <report.json>` e ripeti il preflight",
-			ref.ID, fact.DriveFiles, ref.ID))
+			"FOLDER_ONBOARDING_REQUIRED: la cartella stock %s non contiene asset assembly-ready nel catalogo (%d file video, 0 certificati)",
+			ref.ID, fact.DriveFiles))
+		if len(fact.Unindexed) > 0 {
+			check.Problems = append(check.Problems, fmt.Sprintf(
+				"%d file video non indicizzati su %d (es. %s%s): il pool shuffle può selezionarli e il final job fallirebbe in PUBLISHING_DOCUMENTS; esegui `bin/admin onboard-folder --folder-id %s --project <project> --report <report.json>` e ripeti il preflight",
+				len(fact.Unindexed), fact.DriveFiles, sampleList(fact.Unindexed), sampleTail(fact.Unindexed), ref.ID))
+		}
+		if len(fact.NotAssemblyReady) > 0 {
+			// Ticket 20: the row exists, but the bitstream cannot be packet-copied
+			// by the assembler. The remote worker refuses it in PUBLISHING_DOCUMENTS
+			// with SOURCE_CERTIFICATION_INCOMPATIBLE after the whole render.
+			check.Problems = append(check.Problems, fmt.Sprintf(
+				"%d file video indicizzati ma non assembly-ready su %d (es. %s%s): il Master li rifiuterebbe in PUBLISHING_DOCUMENTS; normalizzali e re-indicizza la cartella con `admin ingest-stock-folder --folder-id %s --normalize-mode=derived`",
+				len(fact.NotAssemblyReady), fact.DriveFiles, sampleList(fact.NotAssemblyReady), sampleTail(fact.NotAssemblyReady), ref.ID))
+		}
+		if len(fact.Unindexed) == 0 && len(fact.NotAssemblyReady) == 0 {
+			check.Problems = append(check.Problems, "nessun asset certificato o assembly-ready nella cartella stock "+ref.ID)
+		}
 		return
 	}
+	skipped := len(fact.Unindexed) + len(fact.NotAssemblyReady)
+	if skipped == 0 {
+		return
+	}
+	reasons := make([]string, 0, 2)
 	if len(fact.Unindexed) > 0 {
-		check.Problems = append(check.Problems, fmt.Sprintf(
-			"FOLDER_ONBOARDING_REQUIRED: la cartella stock %s contiene %d file video non indicizzati su %d (es. %s%s): il pool shuffle può selezionarli e il final job fallirebbe in PUBLISHING_DOCUMENTS; esegui `bin/admin onboard-folder --folder-id %s --project <project> --report <report.json>` oppure usa stock_bindings concreti",
-			ref.ID, len(fact.Unindexed), fact.DriveFiles, sampleList(fact.Unindexed), sampleTail(fact.Unindexed), ref.ID))
+		reasons = append(reasons, fmt.Sprintf("%d non indicizzati (es. %s%s)",
+			len(fact.Unindexed), sampleList(fact.Unindexed), sampleTail(fact.Unindexed)))
 	}
 	if len(fact.NotAssemblyReady) > 0 {
-		// Ticket 20: the row exists, so the old "unindexed" verdict was green,
-		// but the bitstream cannot be packet-copied by the assembler. The remote
-		// worker refuses it in PUBLISHING_DOCUMENTS with
-		// SOURCE_CERTIFICATION_INCOMPATIBLE after the whole render.
-		check.Problems = append(check.Problems, fmt.Sprintf(
-			"la cartella stock %s contiene %d file video indicizzati ma non assembly-ready su %d (es. %s%s): il Master li rifiuterebbe in PUBLISHING_DOCUMENTS; normalizzali e re-indicizza la cartella con `admin ingest-stock-folder --folder-id %s`",
-			ref.ID, len(fact.NotAssemblyReady), fact.DriveFiles, sampleList(fact.NotAssemblyReady), sampleTail(fact.NotAssemblyReady), ref.ID))
+		reasons = append(reasons, fmt.Sprintf("%d non assembly-ready (es. %s%s)",
+			len(fact.NotAssemblyReady), sampleList(fact.NotAssemblyReady), sampleTail(fact.NotAssemblyReady)))
 	}
+	check.Warnings = append(check.Warnings, fmt.Sprintf(
+		"STOCK_POOL_PARTIAL: %d/%d assets assembly-ready; %d skipped pending non-destructive normalization (%s) nella cartella %s; i file saltati non verranno selezionati dal pool; per abilitarli esegui `admin ingest-stock-folder --folder-id %s --normalize-mode=derived`",
+		fact.Certified, fact.DriveFiles, skipped, strings.Join(reasons, "; "), ref.ID, ref.ID))
 }
 
 // sampleList renders at most stockPoolUnindexedSampleLimit entries.

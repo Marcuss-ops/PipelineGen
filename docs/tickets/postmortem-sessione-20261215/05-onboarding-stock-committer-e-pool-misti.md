@@ -1,6 +1,6 @@
 # Ticket 05 — Onboarding stock rotto (`onboard-folder`), CLI senza Postgres media e pool Drive misti (24/240)
 
-**Stato:** PARZIALE — patch locale applicata in `cmd/admin/internal/drive/onboard_folder.go` (non rilasciata); **mancano unificazione strutturale del wiring CLI/server e gestione non distruttiva dei pool Drive misti**
+**Stato:** CODICE COMPLETATO — `ComposeAdmin` unifica il wiring del dispatcher e del committer canonical; i comandi media falliscono subito se manca il DB PostgreSQL; preflight e selettore runtime gestiscono pool misti con warning e filtro `stockpool.Verdict`; `ingest-stock-folder`/`onboard-folder` usano normalizzazione derivata non distruttiva (`_normalized/`). Restano solo verifica live sul binario rilasciato e indicizzazione reale dei 24 file.
 **Priorità:** P0 (impedisce di usare le cartelle stock reali dell'utente senza workaround manuali)
 **Area:** Stock Onboarding / Admin CLI / Composition Root / Media Registry (`cmd/admin`, `internal/app/wiring`, `internal/capabilities/assets/providers/stock`)
 
@@ -70,8 +70,8 @@ La patch attuale in `onboard_folder.go` (che aggiunge `resolveOnboardCanonicalCo
 
 ## 5. Criteri di accettazione e prove di chiusura
 
-- [ ] `ComposeAdmin` collega `CanonicalAssetWriter` al `Dispatcher` in un unico punto; nessun comando admin ricollega manualmente `root.Outbox.Dispatcher`.
-- [ ] `admin onboard-folder` fallisce in <1s (exit 2) se Postgres media DB non è configurato, prima di scansionare Drive.
-- [ ] `admin onboard-folder` sul binario rilasciato indicizza con 0 errori i 24 file `assembly-ready` della cartella utente senza toccare i 216 file fuori profilo.
-- [ ] Preflight e selettore stock accettano la cartella utente direttamente filtrando i 24 file certificati (eliminando il workaround della cartella a 1 solo file).
-- [ ] Documentata e implementata la modalità di normalizzazione non distruttiva per abilitare in seguito anche i restanti 216 file.
+- [x] `ComposeAdmin` collega `CanonicalAssetWriter` al `Dispatcher` in un unico punto; nessun comando admin ricollega manualmente `root.Outbox.Dispatcher`. (`internal/app/wiring/compose_admin.go`; onboard/ingest/index usano `wiring.ComposeAdmin`)
+- [x] `admin onboard-folder` fallisce in <1s (exit 2) se Postgres media DB non è configurato, prima di scansionare Drive. (`cmd/admin/internal/drive/media_prerequisites.go`; test `cmd/admin/internal/drive` verdi)
+- [ ] `admin onboard-folder` sul binario rilasciato indicizza con 0 errori i 24 file `assembly-ready` della cartella utente senza toccare i 216 file fuori profilo. (verifica live bloccata: richiede deploy + Drive/PostgreSQL)
+- [x] Preflight e selettore stock accettano la cartella utente direttamente filtrando i 24 file certificati (eliminando il workaround della cartella a 1 solo file). (`handler_stock_pool.go` warning `STOCK_POOL_PARTIAL`, errore solo con 0 certificati; `stockpool.Verdict` in `remote_final_job_resolve.go`; test `handler_preflight_pool_test.go`, `handler_generate_stock_gate_test.go`)
+- [x] Documentata e implementata la modalità di normalizzazione non distruttiva per abilitare in seguito anche i restanti 216 file. (`ingest_stock_folder.go`/`onboard_folder.go` default `--normalize-mode=derived`, `publishDerived`, metadata `source_asset_id`/`copy_eligible`, test `ingest_stock_folder_test.go`; doc [`stock-pool-mixed-and-derived-normalization.md`](../../operations/stock-pool-mixed-and-derived-normalization.md))

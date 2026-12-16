@@ -465,14 +465,13 @@ func TestFinalJobCompiledPlanDerivesOverlayDurationFromEntryTiming(t *testing.T)
 	t.Fatal("compiled plan has no legacy overlay segment")
 }
 
-// TestFinalJobCompiledPlanRepeatsWholeFileStockForTheAacTail pins the CS27-05
-// contract where AAC packet rounding makes the certified final audio one frame
-// longer than a stock timeline that already consumes the whole source file. The
-// Master loops nothing implicitly, so the plan declares the repetition: one
-// frame-exact pass over the window the file carries plus one frame-exact
-// repetition of that same window for the held frame. The Producer still never
-// downloads, cuts or re-encodes the bytes, and no segment may ask for source
-// outside the saved file.
+// TestFinalJobCompiledPlanRepeatsWholeFileStockForTheAacTail pins the P06
+// contract where AAC packet padding (12 ms here, within the 65 ms tolerance)
+// does not set the plan duration: the plan stays on the certified 4.979 s video
+// window while the video still covers its ceil(4.979 s * 24 fps) = 120 frames
+// by repeating one frame-exact pass of the whole-file stock window. The
+// Producer still never downloads, cuts or re-encodes the bytes, and no segment
+// may ask for source outside the saved file.
 func TestFinalJobCompiledPlanRepeatsWholeFileStockForTheAacTail(t *testing.T) {
 	const videoSHA = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 	const audioSHA = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
@@ -497,11 +496,14 @@ func TestFinalJobCompiledPlanRepeatsWholeFileStockForTheAacTail(t *testing.T) {
 	if err := json.Unmarshal([]byte(raw), &plan); err != nil {
 		t.Fatal(err)
 	}
-	if plan.DurationUS != 4_991_000 {
-		t.Fatalf("plan duration = %d, want the certified audio duration 4991000", plan.DurationUS)
+	if plan.DurationUS != 4_979_000 {
+		t.Fatalf("plan duration = %d, want the canonical video timeline 4979000", plan.DurationUS)
+	}
+	if audio.DurationUS-plan.DurationUS > 65_000 {
+		t.Fatalf("audio padding = %d us, want <= 65000 us", audio.DurationUS-plan.DurationUS)
 	}
 	if len(plan.VideoTracks) != 1 || len(plan.VideoTracks[0].Segments) != 2 {
-		t.Fatalf("video segments = %+v, want the whole-file pass and the one-frame repeat", plan.VideoTracks)
+		t.Fatalf("video segments = %+v, want the whole-file pass and the one-frame repeat for the 120-frame video timeline", plan.VideoTracks)
 	}
 	base := plan.VideoTracks[0].Segments[0]
 	if base.FrameCount != 119 || base.TimelineStartFrame != 0 {
@@ -518,7 +520,7 @@ func TestFinalJobCompiledPlanRepeatsWholeFileStockForTheAacTail(t *testing.T) {
 		t.Fatalf("held frame = %+v, want a frame-exact repetition of the bound window", tail)
 	}
 	if covered := base.FrameCount + tail.FrameCount; covered != 120 {
-		t.Fatalf("video covers %d frames, want the 120-frame audio timeline", covered)
+		t.Fatalf("video covers %d frames, want the 120-frame canonical video timeline", covered)
 	}
 	for _, segment := range plan.VideoTracks[0].Segments {
 		for _, asset := range plan.Assets {
@@ -560,8 +562,14 @@ func TestFinalJobCompiledPlanAlignsDurationToCertifiedAudio(t *testing.T) {
 	if err := json.Unmarshal([]byte(raw), &plan); err != nil {
 		t.Fatalf("decode compiled plan: %v", err)
 	}
-	if plan.DurationUS != audio.DurationUS || plan.FinalAudio.DurationUS != audio.DurationUS {
-		t.Fatalf("plan/audio durations = %d/%d, want certified audio duration %d", plan.DurationUS, plan.FinalAudio.DurationUS, audio.DurationUS)
+	if plan.DurationUS != 19_704_000 {
+		t.Fatalf("plan duration = %d, want the canonical video timeline 19704000", plan.DurationUS)
+	}
+	if plan.FinalAudio.DurationUS != audio.DurationUS {
+		t.Fatalf("final audio duration = %d, want the certified container duration %d", plan.FinalAudio.DurationUS, audio.DurationUS)
+	}
+	if audio.DurationUS-plan.DurationUS > 65_000 {
+		t.Fatalf("audio padding = %d us, want <= 65000 us", audio.DurationUS-plan.DurationUS)
 	}
 	if len(plan.Tracks) != 1 || len(plan.Tracks[0].Segments) == 0 {
 		t.Fatalf("video tracks = %+v, want a main track with source frames", plan.Tracks)
@@ -572,7 +580,7 @@ func TestFinalJobCompiledPlanAlignsDurationToCertifiedAudio(t *testing.T) {
 			timelineEnd = end
 		}
 	}
-	if timelineEnd != 474 {
-		t.Fatalf("video timeline ends at frame %d, want 474 frames for the packet-rounded audio duration", timelineEnd)
+	if timelineEnd != 473 {
+		t.Fatalf("video timeline ends at frame %d, want 473 frames for the canonical video duration", timelineEnd)
 	}
 }

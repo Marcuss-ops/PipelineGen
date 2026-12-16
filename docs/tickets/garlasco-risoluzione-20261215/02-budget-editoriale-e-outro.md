@@ -64,3 +64,9 @@ File: `ops/jobs/garlasco_serie10_20261214/payloads/garlasco-ep01-metodo-garofano
 - `internal/capabilities/scripts/audio/editorial_budget.go` misura il piano compilato e verifica durata totale 35–50 min, quota clip, almeno 25 placement distinti e epilogo TTS 6–9 min in `renderAndCertifyFinalAudio`.
 - Test: `payloadcheck/editorial_budget_test.go`, `scripts/audio/editorial_budget_test.go` (verdi).
 - Residuo operativo: correggere in place i payload della serie e misurare i secondi reali sul canarino (ticket 09).
+
+## Aggiornamento 2026-12-16
+
+- Preflight: `handler_preflight_visual_coverage.go` rifiuta `SCENE_TTS_EXCEEDS_VISUAL_SOURCE` (stima conservativa 180 wpm; scene stock-bound esenti), quindi un epilogo lungo legato a una sorgente clip corta viene fermato prima del submit con indicazione di usare stock/`mixed`.
+- Post-TTS/runtime: `scripts/visual_coverage.go` applica `TTS_DURATION_EXCEEDS_CLIP_SOURCE` con tolleranza 42 ms in `runner_phase_voiceover_synthesis.go` e `scene_ready_coordinator.go`; `localizedrender` rifiuta `LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP`.
+- Test P04 verdi; i payload storici/epiloghi clip-bound restano da correggere e la misura effettiva clip/epilogo richiede il canarino live.

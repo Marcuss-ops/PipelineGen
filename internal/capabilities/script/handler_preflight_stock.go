@@ -31,6 +31,9 @@ func (h *HandlerGenerate) collectPreflightStock(ctx context.Context, env *script
 		report.Stock = h.checkPreflightStock(ctx, refs)
 		promoteUnmeasuredExtradataForFinalJob(env, report.Stock)
 		for _, check := range report.Stock {
+			for _, warning := range check.Warnings {
+				report.Warnings = append(report.Warnings, "stock "+stockCheckLabel(check)+": "+warning)
+			}
 			if len(check.Problems) == 0 {
 				continue
 			}

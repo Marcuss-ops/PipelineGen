@@ -39,7 +39,7 @@ func TestORCH07_StreamingStockBindingsRenderOnlyUnboundScenes(t *testing.T) {
 	// ORCH-07 test rather than a batch-path test.
 	scenes := defaultTestScenes()
 	for i := range scenes {
-		scenes[i].Clip = &ClipReference{ID: "clip-source", SHA256: strings.Repeat("b", 64), DurationUS: 12_000_000}
+		scenes[i].Clip = &ClipReference{ID: "clip-source", SHA256: strings.Repeat("b", 64), DurationUS: 15_000_000}
 		scenes[i].Text["en"] = "This narrated scene explains the important background and context behind the selected story in detail."
 	}
 	streamer := newGatedStreamingTextGenerator(scenes)

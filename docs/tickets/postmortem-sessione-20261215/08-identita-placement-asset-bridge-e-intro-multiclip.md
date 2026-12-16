@@ -1,6 +1,6 @@
 # Ticket 08 — Identità multi-placement, `master_asset_bridge` (`asset not found`) e intro multi-clip di durate diverse
 
-**Stato:** PARZIALE — fix codice applicati in `final_job_handoff.go` e `final_job_payload_builder.go` (parzialmente non rilasciati); **manca certificazione end-to-end sul canarino e verifica proattiva pre-handoff sul bridge remoto**
+**Stato:** CODICE COMPLETATO — deduplica per placement/finestra, intro multi-clip, diagnostica `velox diagnose-asset` e gate pre-handoff `VerifyFinalJobRuntimeAssetAvailability` (con ripubblicazione oggettistica idempotente) sono presenti e coperti da test mirati. Resta la certificazione live end-to-end sul canarino Ep.01.
 **Priorità:** P0 (corrompe o fa fallire l'handoff verso il worker Master all'85%)
 **Area:** Final Job Handoff / Render Identity / Master Asset Bridge (`internal/capabilities/scripts/finaljob`, `internal/app/wiring/localizedrender`, `internal/capabilities/scripts/renderunits`)
 
@@ -61,6 +61,6 @@ L'identità di un render deve essere **univoca per placement e contenuto** lungo
 
 ## 5. Criteri di accettazione e prove di chiusura
 
-- [ ] Test `final_job_fixed_multiclip_window_test.go`, `final_job_runtime_asset_dedupe_test.go`, `final_job_objectstore_recovery_test.go` e `final_job_asset_diagnose_test.go` tutti verdi su `main`.
-- [ ] Pre-handoff verifica che ogni `RuntimeAsset` sia raggiungibile sul bridge/object store remoto (con ripubblicazione idempotente se locale ma non esposto).
-- [ ] Certificazione live su Ep.01 canarino: intro multi-clip + riuso sorgente con finestre diverse completati end-to-end con verifica nel piano finale e nell'MP4.
+- [x] Test `final_job_fixed_multiclip_window_test.go`, `final_job_runtime_asset_dedupe_test.go`, `final_job_objectstore_recovery_test.go` e `final_job_asset_diagnose_test.go` tutti verdi su `main`. (eseguiti in questo working tree: `go test ./internal/capabilities/scripts/finaljob -run 'TestAppendFixedSegment|TestFinalJobRuntimeAsset|TestFinalJobObjectStore|TestFinalJobAssetDiagnose' -count=1`; da committare su `main`)
+- [x] Pre-handoff verifica che ogni `RuntimeAsset` sia raggiungibile sul bridge/object store remoto (con ripubblicazione idempotente se locale ma non esposto). (`VerifyFinalJobRuntimeAssetAvailability` in `internal/app/modules/script/remote_final_job.go`; `ensureCertifiedFinalJobObjectStored`)
+- [ ] Certificazione live su Ep.01 canarino: intro multi-clip + riuso sorgente con finestre diverse completati end-to-end con verifica nel piano finale e nell'MP4. (bloccata: richiede deploy e render reale)

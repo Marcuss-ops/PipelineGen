@@ -800,8 +800,12 @@ func finalJobFinalizeEnvelope(ctx context.Context, runID string, req contract.Ge
 	}
 	plannedDurationMS := FinalJobSceneDurationMS(remoteScenes)
 	if hasFinalAudio {
-		if delta := plannedDurationMS - result.FinalAudio.DurationMS; delta < -capabilityaudio.FinalAudioDurationToleranceMS || delta > capabilityaudio.FinalAudioDurationToleranceMS {
-			return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, fmt.Errorf("final_job scene duration %dms does not match certified final audio %dms (tolerance %dms)", plannedDurationMS, result.FinalAudio.DurationMS, capabilityaudio.FinalAudioDurationToleranceMS)
+		// AAC-LC container padding can extend the final audio file beyond the
+		// canonical scene timeline by up to three 1024-sample frames (~64 ms).
+		// Accept that container tail on the audio-longer side only; the compiled
+		// plan keeps the canonical PCM/video timeline and trims the audio tail.
+		if delta := plannedDurationMS - result.FinalAudio.DurationMS; delta < -finalJobAudioContainerPaddingToleranceMS || delta > capabilityaudio.FinalAudioDurationToleranceMS {
+			return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, fmt.Errorf("final_job scene duration %dms does not match certified final audio %dms (tolerance -%dms/+%dms)", plannedDurationMS, result.FinalAudio.DurationMS, finalJobAudioContainerPaddingToleranceMS, capabilityaudio.FinalAudioDurationToleranceMS)
 		}
 		if err := EnforceFinalJobPreflight(remoteScenes, result.FinalAudio.DurationMS); err != nil {
 			return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, err

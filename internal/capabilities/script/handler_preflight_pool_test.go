@@ -39,7 +39,7 @@ func (f fakePoolFolderReader) PreflightStockPool(_ context.Context, folderID str
 	return fact, ok, nil
 }
 
-func TestScriptPreflightRejectsStockPoolWithUnindexedVideoFiles(t *testing.T) {
+func TestScriptPreflightAcceptsMixedStockPoolWithWarning(t *testing.T) {
 	folders := fakePoolFolderReader{
 		names: map[string]string{"1augiasOnlyFolderId001": "De Gennaro - Gratteri"},
 		facts: map[string]StockPoolPreflightFact{
@@ -51,17 +51,18 @@ func TestScriptPreflightRejectsStockPoolWithUnindexedVideoFiles(t *testing.T) {
 		},
 	}
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, fakeStockReader{}, folders), preflightR12Payload)
-	if rec.Code != http.StatusUnprocessableEntity {
+	if rec.Code != http.StatusOK {
 		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
 	for _, want := range []string{
-		`"ok":false`,
+		`"ok":true`,
 		`"pool_drive_files":3`,
 		`"pool_certified":2`,
+		"2/3 assets assembly-ready; 1 skipped pending non-destructive normalization",
 		"non indicizzati",
 		"raw-archive.mp4 (1xQUnindexedArchiveFile)",
-		"PUBLISHING_DOCUMENTS",
+		"--normalize-mode=derived",
 	} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("body missing %q: %s", want, body)
@@ -132,7 +133,7 @@ func TestScriptPreflightRejectsStockPoolOfNonAssemblyReadyFiles(t *testing.T) {
 		"non assembly-ready",
 		"level=4.1 (atteso 4.0)",
 		"b_frames=2 (atteso 0)",
-		"ingest-stock-folder --folder-id 1augiasOnlyFolderId001",
+		"ingest-stock-folder --folder-id 1augiasOnlyFolderId001 --normalize-mode=derived",
 	} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("body missing %q: %s", want, body)

@@ -1,9 +1,13 @@
 package contract
 
 import (
+	"encoding/json"
+	"math"
 	"sort"
 	"strconv"
 	"strings"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // DeliveryPlacementManifestSchemaVersion versions the per-placement block the
@@ -116,14 +120,126 @@ func (r *GenerateResult) DeliveryPlacementManifest(finalVideoSHA256 string) map[
 		})
 	}
 
-	return map[string]any{
-		"schema_version":      DeliveryPlacementManifestSchemaVersion,
-		"audio_plan_sha256":   planSHA,
-		"master_audio_sha256": masterSHA,
-		"final_video_sha256":  videoSHA,
-		"narrated_placements": narrated,
-		"render_placements":   renders,
+	uniqueProfiles := uniqueNarratedVoiceProfiles(narrated)
+	audioSeconds := float64(r.finalAudioDurationUS()) / 1_000_000
+	videoSeconds := float64(r.finalVideoDurationUS()) / 1_000_000
+	fps := 24.0
+	if r.LocalFinalVideo != nil && r.LocalFinalVideo.FPS > 0 {
+		fps = float64(r.LocalFinalVideo.FPS)
 	}
+	avDeltaFrames := int64(math.Round((videoSeconds - audioSeconds) * fps))
+	originalClipsSeconds := 0.0
+	for _, rendered := range r.LocalizedRenders {
+		if rendered.SourceOutUS > rendered.SourceInUS {
+			originalClipsSeconds += float64(rendered.SourceOutUS-rendered.SourceInUS) / 1_000_000
+		}
+	}
+	epilogueTTSPath := 0.0
+	for _, placement := range narrated {
+		segmentID, _ := placement["segment_id"].(string)
+		sceneID, _ := placement["scene_id"].(string)
+		lower := strings.ToLower(segmentID + " " + sceneID)
+		if !strings.Contains(lower, "epilog") && !strings.Contains(lower, "epilogue") && !strings.Contains(lower, "outro") {
+			continue
+		}
+		switch duration := placement["duration_ms"].(type) {
+		case int64:
+			epilogueTTSPath += float64(duration) / 1000
+		case int:
+			epilogueTTSPath += float64(duration) / 1000
+		case float64:
+			epilogueTTSPath += duration / 1000
+		}
+	}
+	manifest := map[string]any{
+		"schema_version":             DeliveryPlacementManifestSchemaVersion,
+		"audio_plan_sha256":          planSHA,
+		"master_audio_sha256":        masterSHA,
+		"final_video_sha256":         videoSHA,
+		"final_mp4_sha256":           videoSHA,
+		"narrated_placements":        narrated,
+		"render_placements":          renders,
+		"duration_video_s":           math.Round(videoSeconds*1000) / 1000,
+		"duration_audio_s":           math.Round(audioSeconds*1000) / 1000,
+		"av_delta_frames":            avDeltaFrames,
+		"original_clips_s":           math.Round(originalClipsSeconds*1000) / 1000,
+		"epilogue_tts_s":             math.Round(epilogueTTSPath*1000) / 1000,
+		"unique_voice_profiles":      uniqueProfiles,
+		"unique_voice_profile_count": len(uniqueProfiles),
+	}
+	SealDeliveryPlacementManifest(manifest)
+	return manifest
+}
+
+// SealDeliveryPlacementManifest binds the manifest bytes with a deterministic
+// digest over canonical JSON without the manifest_sha256 key itself.
+func SealDeliveryPlacementManifest(manifest map[string]any) string {
+	if manifest == nil {
+		return ""
+	}
+	delete(manifest, "manifest_sha256")
+	raw, err := json.Marshal(manifest)
+	if err != nil {
+		return ""
+	}
+	sum := digest.SHA256String(string(raw))
+	manifest["manifest_sha256"] = sum
+	return sum
+}
+
+func (r *GenerateResult) SealDeliveryManifest(manifest map[string]any) string {
+	return SealDeliveryPlacementManifest(manifest)
+}
+
+func (r *GenerateResult) finalAudioDurationUS() int64 {
+	if r == nil || r.FinalAudio == nil {
+		return 0
+	}
+	if r.FinalAudio.DurationUS > 0 {
+		return r.FinalAudio.DurationUS
+	}
+	return r.FinalAudio.DurationMS * 1000
+}
+
+func (r *GenerateResult) finalVideoDurationUS() int64 {
+	if r == nil {
+		return 0
+	}
+	if r.LocalFinalVideo != nil && r.LocalFinalVideo.DurationUS > 0 {
+		return r.LocalFinalVideo.DurationUS
+	}
+	if r.CanonicalTimeline != nil && r.CanonicalTimeline.DurationUS > 0 {
+		return r.CanonicalTimeline.DurationUS
+	}
+	return r.finalAudioDurationUS()
+}
+
+func uniqueNarratedVoiceProfiles(narrated []map[string]any) []string {
+	seen := map[string]struct{}{}
+	profiles := make([]string, 0, 1)
+	for _, placement := range narrated {
+		parts := make([]string, 0, 4)
+		for _, key := range []string{"provider", "voice", "pitch", "rate"} {
+			value, _ := placement[key].(string)
+			parts = append(parts, strings.TrimSpace(value))
+		}
+		if strings.TrimSpace(strings.Join(parts, "")) == "" {
+			if fp, _ := placement["synthesis_fingerprint"].(string); strings.TrimSpace(fp) != "" {
+				parts = []string{strings.TrimSpace(fp)}
+			}
+		}
+		profile := strings.Join(parts, "|")
+		if profile == "||||" || strings.Trim(profile, "|") == "" {
+			continue
+		}
+		if _, ok := seen[profile]; ok {
+			continue
+		}
+		seen[profile] = struct{}{}
+		profiles = append(profiles, profile)
+	}
+	sort.Strings(profiles)
+	return profiles
 }
 
 func placementIdent(rendered LocalizedRenderResult) string {

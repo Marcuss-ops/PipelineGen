@@ -76,7 +76,8 @@ I log di richiesta non sono una prova di conformità. Serve una **catena di prov
 
 - [ ] Test `runner_checkpoint_voiceover_test.go` verifica rigetto di checkpoint legacy (senza fingerprint), rigetto di profilo diverso (`-18Hz` vs `-12Hz`), e riuso solo con fingerprint + SHA-256 validi.
 - [ ] Test `invalidation_scope_test.go` e `builder_force_refresh_test.go` provano che invalidare `voiceover` o `final_assembly` non rigenera le clip sorgente né gli asset non dipendenti.
-- [ ] Test `delivery_manifest_test.go` e `artifacts_persistence_delivery_manifest_test.go` confermano emissione del manifest completo.
+- [x] Test `delivery_manifest_test.go` e `artifacts_persistence_delivery_manifest_test.go` confermano emissione del manifest completo; il manifest include anche le misure certificate e `manifest_sha256`/`final_mp4_sha256`.
+- [x] `process_segment_fingerprint.go` include `Voice` nel fingerprint post-policy; `voiceoverPostPolicy` normalizza F0 a 163 Hz solo per Giuseppe e lascia intatto Brian (`en-US-BrianMultilingualNeural`, `-8Hz`, `1.1x`). Test: `TestVoiceoverPostPolicyNormalizesOnlyGiuseppe`, `internal/platform/audio/pitch_normalize_test.go`.
 - [ ] Sul canarino Ep.01 rilasciato:
   - `unique_voice_profiles` nel manifest == `["it-IT-GiuseppeMultilingualNeural|-12Hz|..."]` (cardinalità 1);
   - SHA-256 di ogni chunk TTS coincide tra disco, manifest e input del master;

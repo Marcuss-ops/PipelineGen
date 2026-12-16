@@ -33,7 +33,7 @@ func postGenerateTo(t *testing.T, router *gin.Engine, body, idempotencyKey strin
 	return rec
 }
 
-func TestGenerateRejectsUnresolvableStockPool(t *testing.T) {
+func TestGenerateAllowsMixedStockPoolToSubmission(t *testing.T) {
 	folders := fakePoolFolderReader{
 		names: map[string]string{"1augiasOnlyFolderId001": "De Gennaro - Gratteri"},
 		facts: map[string]StockPoolPreflightFact{
@@ -45,15 +45,34 @@ func TestGenerateRejectsUnresolvableStockPool(t *testing.T) {
 		},
 	}
 	rec := postGenerateTo(t, newGenerateRouterWithStock(t, fakeStockReader{}, folders), preflightR12Payload, "stock-pool-gate")
+	if rec.Code != http.StatusServiceUnavailable {
+		t.Fatalf("status=%d body=%s, want the nil-submitter 503 past the mixed-pool gate", rec.Code, rec.Body.String())
+	}
+	if strings.Contains(rec.Body.String(), "STOCK_VALIDATION_FAILED") {
+		t.Fatalf("mixed pool with a certified asset was rejected: %s", rec.Body.String())
+	}
+}
+
+func TestGenerateRejectsStockPoolWithoutCertifiedAssets(t *testing.T) {
+	folders := fakePoolFolderReader{
+		names: map[string]string{"1augiasOnlyFolderId001": "De Gennaro - Gratteri"},
+		facts: map[string]StockPoolPreflightFact{
+			"1augiasOnlyFolderId001": {
+				DriveFiles:       2,
+				Certified:        0,
+				NotAssemblyReady: []string{"raw-archive.mp4 (drive-x): non assembly-ready: level=4.1"},
+			},
+		},
+	}
+	rec := postGenerateTo(t, newGenerateRouterWithStock(t, fakeStockReader{}, folders), preflightR12Payload, "stock-pool-gate-zero")
 	if rec.Code != http.StatusUnprocessableEntity {
 		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
 	for _, want := range []string{
 		`"code":"STOCK_VALIDATION_FAILED"`,
-		"non indicizzati",
-		"raw-archive.mp4",
-		"PUBLISHING_DOCUMENTS",
+		"0 certificati",
+		"non assembly-ready",
 	} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("body missing %q: %s", want, body)

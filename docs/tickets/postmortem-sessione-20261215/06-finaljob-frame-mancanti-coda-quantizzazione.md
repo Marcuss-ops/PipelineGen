@@ -1,6 +1,6 @@
 # Ticket 06 — `final_job` V2: 2–3 frame mancanti in coda (`needs 3 more frames but source has no spare frames`)
 
-**Stato:** APERTO — aggiunta solo la diagnostica estesa (commit `acc767544`); **la causa radice della divergenza di 2–3 frame non è ancora risolta**
+**Stato:** CODICE COMPLETATO — piano ancorato alla timeline PCM/video canonica: il padding AAC (fino a 65 ms) non gonfia più `neededFrames`; test di regressione a 92 segmenti con +52 ms e test fail-closed per buco da 12 frame verdi. Resta la verifica live ffprobe su un longform reale.
 **Priorità:** P0 (fallimento deterministico all'85% in `PUBLISHING_DOCUMENTS`, dopo l'intero render)
 **Area:** Final Job Plan Compiler / Audio-Video Grid Alignment (`internal/capabilities/scripts/finaljob`, `internal/capabilities/scripts/audio`, `internal/kernel/job`)
 
@@ -79,7 +79,7 @@ Finché il compilatore video ragiona in microsecondi troncati per scena e il mas
 
 ## 5. Criteri di accettazione e prove di chiusura
 
-- [ ] Il calcolo della timeline finale usa somma intera di frame (`TimelineStartFrame`, `FrameCount`) senza accumulo di errori di `floor` su 90+ segmenti.
-- [ ] Il padding AAC (40–65ms) non aumenta artificialmente `neededFrames` oltre la durata certificata della timeline PCM/video.
-- [ ] Test di regressione a 92 segmenti + padding AAC passa con scarto ∈ {0, 1} frame; un buco reale (≥2 frame di contenuto mancante) continua a fallire fail-closed.
-- [ ] Verifica live su longform da 35–45 minuti (Ep.01 canarino + rerun equivalente a `impronta-33`): `PUBLISHING_DOCUMENTS` supera l'85% e consegna l'MP4 con `abs(audio_duration - video_duration) <= 1 frame` misurato da `ffprobe`.
+- [x] Il calcolo della timeline finale usa segmenti a frame interi (`TimelineStartFrame`, `FrameCount`) e il piano non viene più sovrascritto dalla durata audio; il test a 92 segmenti verifica l'assenza di accumulo oltre 1 frame. (`final_job_compiled_plan.go`, `final_job_frame_coverage_diagnostics_test.go`)
+- [x] Il padding AAC (40–65ms) non aumenta artificialmente `neededFrames` oltre la durata certificata della timeline PCM/video. (`finalJobAudioContainerPaddingToleranceUS = 65_000`; `FinalAudio.DurationUS` conserva la durata container ma piano e copertura restano canonici)
+- [x] Test di regressione a 92 segmenti + padding AAC passa con scarto ∈ {0, 1} frame; un buco reale (≥2 frame di contenuto mancante) continua a fallire fail-closed. (`TestFinalJobCompiledPlanIgnoresAACPaddingForVideoCoverage92Segments`, `TestFinalJobValidateVideoCoverageRejectsRealTwelveFrameGap`; `go test ./internal/capabilities/scripts/finaljob -count=1` verde)
+- [ ] Verifica live su longform da 35–45 minuti (Ep.01 canarino + rerun equivalente a `impronta-33`): `PUBLISHING_DOCUMENTS` supera l'85% e consegna l'MP4 con `abs(audio_duration - video_duration) <= 1 frame` misurato da `ffprobe`. (bloccata: richiede deploy e render reale)

@@ -1,8 +1,11 @@
 package finaljob
 
 import (
+	"fmt"
 	"strings"
 	"testing"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 )
 
 func coveragePlanFor(fpsNum, fpsDen int, neededFrames, residual int64) FinalJobCompiledPlan {
@@ -56,6 +59,71 @@ func TestFinalJobValidateVideoCoverageAllowsAtMostOneHoldFrame(t *testing.T) {
 	}
 }
 
+// TestFinalJobCompiledPlanIgnoresAACPaddingForVideoCoverage92Segments is the
+// regression for ticket 06: 92 scenes with non-frame-multiple durations plus
+// 52 ms of AAC container padding must keep video coverage on the canonical PCM
+// timeline (delta 0/1 frame), never demanding 2-3 extra frames for padding.
+func TestFinalJobCompiledPlanIgnoresAACPaddingForVideoCoverage92Segments(t *testing.T) {
+	const (
+		fpsNum = int64(24)
+		fpsDen = int64(1)
+		padUS  = int64(52_000)
+	)
+	const sceneCount = 92
+	scenes := make([]FinalJobRemoteScene, 0, sceneCount)
+	var timelineUS int64
+	for i := 0; i < sceneCount; i++ {
+		durationUS := int64(1_000_123) + int64(i)*3_571 // never a multiple of 41,666.67 us
+		assetUS := durationUS + 1_000_000               // spare frames on every source
+		scenes = append(scenes, FinalJobRemoteScene{
+			SceneID:         fmt.Sprintf("scene-%04d", i),
+			DurationSeconds: float64(durationUS) / 1_000_000,
+			Kind:            "clip",
+			Stock: map[string]any{
+				"asset_id":    fmt.Sprintf("scene-asset-%04d", i),
+				"sha256":      fmt.Sprintf("%064x", i+1),
+				"size_bytes":  int64(1000 + i),
+				"duration_us": assetUS,
+			},
+		})
+		timelineUS += durationUS
+	}
+	audio := contract.FinalAudioReference{
+		DurationUS:   timelineUS + padUS,
+		DurationMS:   (timelineUS + padUS + 999) / 1000,
+		CopyEligible: true, FinalMix: true,
+		PlanSHA256: strings.Repeat("d", 64),
+	}
+	audioRef := map[string]any{
+		"asset_id": "final-audio", "sha256": strings.Repeat("b", 64),
+		"size_bytes": int64(200), "duration_ms": audio.DurationMS,
+	}
+	plan, stockAssetIDs, err := buildFinalJobCompiledPlan(scenes, nil, nil, audio, audioRef, timelineUS, "", nil)
+	if err != nil {
+		t.Fatalf("build with 52ms AAC padding: %v", err)
+	}
+	if plan.DurationUS != timelineUS {
+		t.Fatalf("plan duration = %d, want canonical PCM timeline %d (not padded audio %d)", plan.DurationUS, timelineUS, audio.DurationUS)
+	}
+	if plan.FinalAudio.DurationUS != audio.DurationUS {
+		t.Fatalf("final audio duration = %d, want certified container duration %d", plan.FinalAudio.DurationUS, audio.DurationUS)
+	}
+	if err := finalJobSealCompiledPlan(plan, scenes, stockAssetIDs); err != nil {
+		t.Fatalf("seal 92-segment plan with 52ms AAC padding: %v", err)
+	}
+	needed := finalJobFramesCoveringUS(timelineUS, fpsNum, fpsDen)
+	videoEnd := int64(0)
+	for _, segment := range plan.VideoTracks[0].Segments {
+		videoEnd = segment.TimelineStartFrame + segment.FrameCount
+	}
+	if delta := needed - videoEnd; delta < 0 || delta > 1 {
+		t.Fatalf("video_end_frame=%d required_end_frame=%d delta=%d, want 0 or 1 frame", videoEnd, needed, delta)
+	}
+	if len(plan.VideoTracks[0].Segments) == 0 || len(scenes) != sceneCount {
+		t.Fatalf("segments=%d scenes=%d, want non-empty 92-scene plan", len(plan.VideoTracks[0].Segments), len(scenes))
+	}
+}
+
 func TestFinalJobCompleteVideoCoverageExhaustedSourceReportsDiagnostics(t *testing.T) {
 	const (
 		fpsNum   = int64(25)
@@ -81,5 +149,15 @@ func TestFinalJobCompleteVideoCoverageExhaustedSourceReportsDiagnostics(t *testi
 		if !strings.Contains(err.Error(), field) {
 			t.Fatalf("diagnostic %q missing from error: %v", field, err)
 		}
+	}
+}
+
+// A real gap (12 missing frames = 500ms at 24fps) must stay fail-closed; the
+// AAC padding allowance must never widen the 0/1-frame coverage tolerance.
+func TestFinalJobValidateVideoCoverageRejectsRealTwelveFrameGap(t *testing.T) {
+	const needed = int64(240)
+	plan := coveragePlanFor(24, 1, needed, 12)
+	if err := FinalJobValidateVideoCoverage(plan); err == nil {
+		t.Fatal("a 12-frame coverage gap was accepted")
 	}
 }

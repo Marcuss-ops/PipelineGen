@@ -8,11 +8,13 @@ package drive
 import (
 	"context"
 	"errors"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 )
 
@@ -158,6 +160,151 @@ func TestClipIdentityFromName(t *testing.T) {
 		if got := clipIdentityFromName(name); got != want {
 			t.Errorf("clipIdentityFromName(%q) = %q, want %q", name, got, want)
 		}
+	}
+}
+
+func TestParseStockNormalizeModeDefaultsToDerivedAndReservesInplace(t *testing.T) {
+	cases := []struct {
+		name          string
+		raw           string
+		legacySet     bool
+		legacyNorm    bool
+		allowInplace  bool
+		wantMode      string
+		wantErrSubstr string
+	}{
+		{name: "default", raw: "derived", wantMode: "derived"},
+		{name: "legacy disable", raw: "derived", legacySet: true, legacyNorm: false, wantMode: "off"},
+		{name: "inplace refused", raw: "inplace", wantErrSubstr: "allow-inplace-overwrite"},
+		{name: "inplace acknowledged", raw: "inplace", allowInplace: true, wantMode: "inplace"},
+		{name: "off", raw: "off", wantMode: "off"},
+		{name: "invalid", raw: "overwrite", wantErrSubstr: "derived, inplace or off"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := parseStockNormalizeMode(tc.raw, tc.legacySet, tc.legacyNorm, tc.allowInplace)
+			if tc.wantErrSubstr != "" {
+				if err == nil || !strings.Contains(err.Error(), tc.wantErrSubstr) {
+					t.Fatalf("err = %v, want substring %q", err, tc.wantErrSubstr)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("parse: %v", err)
+			}
+			if got != tc.wantMode {
+				t.Fatalf("mode = %q, want %q", got, tc.wantMode)
+			}
+		})
+	}
+}
+
+type fakeStockUploader struct {
+	commands []delivery.AdminUploadCommand
+	result   *delivery.PublishResult
+	err      error
+}
+
+func (f *fakeStockUploader) Publish(_ context.Context, cmd delivery.AdminUploadCommand) (*delivery.PublishResult, error) {
+	f.commands = append(f.commands, cmd)
+	if f.err != nil {
+		return nil, f.err
+	}
+	return f.result, nil
+}
+
+type fakeStockFolderCreator struct {
+	name     string
+	parentID string
+	id       string
+}
+
+func (f *fakeStockFolderCreator) GetOrCreateFolder(_ context.Context, name, parentID string) (string, error) {
+	f.name = name
+	f.parentID = parentID
+	return f.id, nil
+}
+
+func TestPublishDerivedCreatesNewFileAndNeverOverwritesOriginal(t *testing.T) {
+	dir := t.TempDir()
+	tempPath := filepath.Join(dir, "normalized.mp4")
+	if err := os.WriteFile(tempPath, []byte("assembly-ready bytes"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	uploader := &fakeStockUploader{result: &delivery.PublishResult{FileID: "derived-drive-id"}}
+	folders := &fakeStockFolderCreator{id: "normalized-folder-id"}
+	ing := &stockFolderIngest{
+		upload:        uploader,
+		folderCreator: folders,
+		opts:          stockFolderOptions{folderID: "root-folder"},
+	}
+	original := stockFile{
+		info:     drive.DriveFileInfo{ID: "original-drive-id", Name: "raw clip.mp4", MimeType: "video/mp4"},
+		relPath:  "sub/raw clip.mp4",
+		parentID: "source-folder-id",
+	}
+	derived, err := ing.publishDerived(context.Background(), original, tempPath)
+	if err != nil {
+		t.Fatalf("publishDerived: %v", err)
+	}
+	if folders.name != "_normalized" || folders.parentID != "source-folder-id" {
+		t.Fatalf("folder lookup = %s under %s, want _normalized under source-folder-id", folders.name, folders.parentID)
+	}
+	if len(uploader.commands) != 1 {
+		t.Fatalf("upload calls = %d, want 1", len(uploader.commands))
+	}
+	cmd := uploader.commands[0]
+	if cmd.TargetFileID != "" {
+		t.Fatalf("derived upload set TargetFileID=%q; original must never be overwritten", cmd.TargetFileID)
+	}
+	if cmd.FolderID != "normalized-folder-id" {
+		t.Fatalf("upload folder = %q, want normalized-folder-id", cmd.FolderID)
+	}
+	if cmd.Filename == original.info.Name || !strings.Contains(cmd.Filename, "_normalized_") {
+		t.Fatalf("derived filename = %q, want a distinct normalized name", cmd.Filename)
+	}
+	if cmd.ConflictPolicy != delivery.ConflictSkip {
+		t.Fatalf("conflict policy = %v, want ConflictSkip", cmd.ConflictPolicy)
+	}
+	if derived.info.ID != "derived-drive-id" || derived.sourceDriveID != "original-drive-id" || derived.parentID != "normalized-folder-id" {
+		t.Fatalf("derived file = %+v", derived)
+	}
+	if derived.relPath != filepath.ToSlash(filepath.Join("sub", "_normalized", cmd.Filename)) {
+		t.Fatalf("derived relPath = %q", derived.relPath)
+	}
+	if _, err := os.Stat(tempPath); err != nil {
+		t.Fatalf("original working file disappeared: %v", err)
+	}
+}
+
+func TestManifestForDerivedRegistersSourceAndCopyEligible(t *testing.T) {
+	ing := &stockFolderIngest{
+		cfg:  &config.Config{},
+		opts: stockFolderOptions{folderID: "root", localSubdir: "stock", category: "stock", group: "g", source: "clip_drive"},
+	}
+	derived := stockFile{
+		info:          drive.DriveFileInfo{ID: "derived-1", Name: "raw_normalized_orig1_deadbeef.mp4", MimeType: "video/mp4"},
+		relPath:       "_normalized/raw_normalized_orig1_deadbeef.mp4",
+		parentID:      "normalized-folder",
+		sourceDriveID: "original-1",
+		normalizedSHA: strings.Repeat("a", 64),
+	}
+	manifest := ing.manifestFor(derived)
+	if err := manifest.Validate(); err != nil {
+		t.Fatalf("manifest invalid: %v", err)
+	}
+	for key, want := range map[string]string{
+		"source_asset_id":      "original-1",
+		"source_drive_file_id": "original-1",
+		"normalization_mode":   "derived",
+		"copy_eligible":        "true",
+	} {
+		if got := manifest.Metadata[key]; got != want {
+			t.Errorf("metadata[%q] = %q, want %q", key, got, want)
+		}
+	}
+	if !strings.Contains(strings.Join(manifest.Tags, ","), "normalized") {
+		t.Fatalf("tags = %v, want normalized", manifest.Tags)
 	}
 }
 

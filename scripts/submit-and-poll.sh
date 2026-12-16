@@ -11,22 +11,37 @@ BASE_URL="${VELOX_BASE_URL:-http://127.0.0.1:8000}"
 # run. The flag skips only the revision comparison; /ready and the disk gate
 # still apply, so a stale or dirty server cannot masquerade as deployable.
 ALLOW_SERVER_REVISION="${VELOX_ALLOW_SERVER_REVISION:-0}"
+ACK_PREVIOUS_FAILURE=""
+ACK_PREVIOUS_FAILURE_SET=0
 if (( $# > 0 )); then
   filtered_args=()
-  for arg in "$@"; do
-    		case "$arg" in
-		  --allow-server-revision|--allow-commit-drift) ALLOW_SERVER_REVISION=1 ;;
-		  --await-delivery) AWAIT_DELIVERY=1 ;;
-		  --no-await-delivery) AWAIT_DELIVERY=0 ;;
-		  *) filtered_args+=("$arg") ;;
-		esac
+  args=("$@")
+  for (( i=0; i<${#args[@]}; i++ )); do
+    arg="${args[$i]}"
+    case "$arg" in
+      --allow-server-revision|--allow-commit-drift) ALLOW_SERVER_REVISION=1 ;;
+      --await-delivery) AWAIT_DELIVERY=1 ;;
+      --no-await-delivery) AWAIT_DELIVERY=0 ;;
+      --ack-previous-failure)
+        (( i+1 < ${#args[@]} )) || { echo "--ack-previous-failure richiede un motivo" >&2; exit 2; }
+        i=$((i+1))
+        ACK_PREVIOUS_FAILURE="${args[$i]}"
+        ACK_PREVIOUS_FAILURE_SET=1
+        ;;
+      --ack-previous-failure=*) ACK_PREVIOUS_FAILURE="${arg#*=}"; ACK_PREVIOUS_FAILURE_SET=1 ;;
+      *) filtered_args+=("$arg") ;;
+    esac
   done
   set -- ${filtered_args[@]+"${filtered_args[@]}"}
 fi
+if (( ACK_PREVIOUS_FAILURE_SET )) && [[ -z "${ACK_PREVIOUS_FAILURE//[[:space:]]/}" ]]; then
+  echo "--ack-previous-failure richiede un motivo non vuoto" >&2; exit 2
+fi
+GUARD_STATE_FILE="${VELOX_GUARD_STATE_FILE:-${XDG_STATE_HOME:-${HOME:-/tmp}/.local/state}/pipelinegen/submit-circuit-breaker.json}"
 [[ "$ALLOW_SERVER_REVISION" == "0" || "$ALLOW_SERVER_REVISION" == "1" ]] || {
   echo "VELOX_ALLOW_SERVER_REVISION deve essere 0 o 1" >&2; exit 2
 }
-PAYLOAD="${1:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS] [--allow-server-revision|--allow-commit-drift]}"
+PAYLOAD="${1:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS] [--allow-server-revision|--ack-previous-failure \"<motivo-fix>\"]}"
 PROJECT="${2:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS]}"
 IDEMPOTENCY_KEY="${3:-$(basename "$PAYLOAD" .json)-$(date -u +%Y%m%dT%H%M%SZ)}"
 TIMEOUT_SECONDS="${4:-3600}"
@@ -208,6 +223,111 @@ fi
 # (the operator's VELOX_PREFLIGHT_ONLY), 0 also submits and polls. Both modes
 # run the SAME payload gate: a "preflight only" that skipped the API gate was
 # a false green that cost a submitted job (2026-12-06, ticket 04).
+# Certified terminal metrics (ticket 13): prefer the DeliveryManifest carried
+# by the job result/artifact metadata, with a conservative read-only fallback
+# for legacy jobs that predate the manifest fields. Defined in the parent and
+# exported so the inner auth-wrapped shell can call it.
+print_delivery_summary() {
+  local body="$1"
+  printf '%s' "$body" | jq -r --arg job_id "$job_id" '
+    def n($v): if ($v | type) == "number" then $v else null end;
+    (.result.result // .result // {}) as $r |
+    (first(
+      ($r.delivery_manifest | select(type == "object")),
+      (($r.delivery // {}).delivery_manifest | select(type == "object")),
+      ([$r.artifacts[]? | (((.artifact_metadata // {}).delivery_manifest // (.metadata // {}).delivery_manifest // empty))] | first | select(. != null)),
+      ([.. | objects | select((((.artifact_metadata? // {}).delivery_manifest? // null)) != null) | .artifact_metadata.delivery_manifest] | first | select(. != null))
+    ) // {}) as $m |
+    (n($m.duration_audio_s) // (if ((n($r.final_audio.duration_us) // 0) > 0) then $r.final_audio.duration_us / 1000000 elif ((n($r.final_audio.duration_ms) // 0) > 0) then $r.final_audio.duration_ms / 1000 else 0 end)) as $audio_s |
+    (n($m.duration_video_s) // (if ((n($r.local_final_video.duration_us) // 0) > 0) then $r.local_final_video.duration_us / 1000000 elif ((n($r.canonical_timeline.duration_us) // 0) > 0) then $r.canonical_timeline.duration_us / 1000000 else $audio_s end)) as $video_s |
+    (n($r.local_final_video.fps) // 24) as $fps |
+    (n($m.av_delta_frames) // ((($video_s - $audio_s) * $fps) | round)) as $delta |
+    (n($m.original_clips_s) // (([($m.render_placements[]? | (((n(.source_out_us) // 0) - (n(.source_in_us) // 0)) / 1000000))] | add) // 0)) as $orig_s |
+    (n($m.epilogue_tts_s) // (([($m.narrated_placements[]? | select((((.segment_id // "") + " " + (.scene_id // "")) | ascii_downcase | test("epilog|outro"))) | ((n(.duration_ms) // 0) / 1000))] | add) // 0)) as $epi_s |
+    (if (($m.unique_voice_profiles // null) | type) == "array" then $m.unique_voice_profiles
+     elif (($m.unique_voice_profiles // null) | type) == "number" then []
+     else ([($m.narrated_placements[]? | ([.provider, .voice, .pitch, .rate] | map((. // "") | tostring) | join("|")) | select((gsub("\\|"; "")) | length > 0))] | unique)
+     end) as $profiles |
+    ($m.manifest_sha256 // "") as $manifest_sha |
+    ($m.final_mp4_sha256 // $m.final_video_sha256 // ($r.final_video.sha256 // "") // "") as $mp4_sha |
+    "CERTIFIED_SUMMARY job_id=\($job_id) duration_video_s=\($video_s) duration_audio_s=\($audio_s) av_delta_frames=\($delta) original_clips_s=\($orig_s) epilogue_tts_s=\($epi_s) unique_voice_profiles=\($profiles | length) \($profiles | tojson) manifest_sha256=\($manifest_sha) final_mp4_sha256=\($mp4_sha)"
+  ' 2>/dev/null || true
+}
+payload_episode_id() {
+  local payload="$1" project="$2" episode
+  episode=$(jq -r '(.episode_id // .episodeId // .items[0].episode_id // .items[0].episodeId // "") | tostring' "$payload" 2>/dev/null || true)
+  [[ -n "$episode" ]] || episode="$project"
+  printf '%s' "$episode"
+}
+
+# Ticket 13 local circuit breaker: one ledger row per project+episode. A
+# deterministic failure blocks the next submit until the operator acknowledges
+# it with a reason; a successful terminal job clears the row.
+record_guard_failure() {
+  local guard_file="$1" guard_key="$2" project="$3" episode_id="$4" job_id="$5" payload_sha="$6" ack_previous="$7" failure_body="$8"
+  [[ -n "$guard_file" ]] || return 0
+  local err_code err_class det at tmp
+  err_code=$(printf '%s' "$failure_body" | jq -r '(.error.code // .result.error.code // .error_code // .result.result.error_code // .failure_class // .error // "FAILED") | if type == "object" then (.code // .message // "FAILED") else tostring end | gsub("[\\r\\n]"; " ") | .[0:200]' 2>/dev/null || echo "FAILED")
+  [[ -n "$err_code" ]] || err_code="FAILED"
+  err_class=$(printf '%s' "$failure_body" | jq -r '(.error.class // .result.error.class // .failure_class // .result.failure_class // .error_class // "") | tostring' 2>/dev/null || true)
+  det=false
+  case "$err_class" in deterministic*|contract*) det=true ;; esac
+  case "$err_code" in
+    DURATION_SHORTFALL_AT_RUNTIME|COMPILING_AUDIO_FAILED|SOURCE_WINDOW_BEYOND_ASSET|SCENE_TTS_EXCEEDS_VISUAL_SOURCE|TTS_DURATION_EXCEEDS_CLIP_SOURCE|STOCK_VALIDATION_FAILED|LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP|VOICE_PROFILE_DRIFT_DETECTED|FINAL_JOB_*) det=true ;;
+  esac
+  if [[ "$det" != "true" && "$failure_body" == *deterministic_contract* ]]; then det=true; fi
+  mkdir -p "$(dirname "$guard_file")" 2>/dev/null || true
+  tmp="$guard_file.tmp.$$"
+  if [[ -s "$guard_file" ]]; then cp "$guard_file" "$tmp" 2>/dev/null || printf '{}' > "$tmp"; else printf '{}' > "$tmp"; fi
+  at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  if jq --arg key "$guard_key" --arg project "$project" --arg episode "$episode_id" --arg job "$job_id" --arg code "$err_code" --arg class "$err_class" --arg sha "$payload_sha" --arg at "$at" --arg ack "$ack_previous" --argjson det "$([[ "$det" == "true" ]] && echo true || echo false)" '
+    .[$key] = {
+      project: $project, episode_id: $episode,
+      job_id: $job, error_code: $code, error_class: $class,
+      payload_sha256: $sha, deterministic: $det,
+      acknowledged: (($ack | length) > 0), ack_reason: $ack, failed_at: $at,
+      consecutive: (((.[$key].consecutive // 0) + 1))
+    }' "$tmp" > "${tmp}.out" 2>/dev/null; then
+    mv -f "${tmp}.out" "$tmp" 2>/dev/null && mv -f "$tmp" "$guard_file" 2>/dev/null || true
+  else
+    rm -f "$tmp" "${tmp}.out" 2>/dev/null || true
+  fi
+}
+
+clear_guard_failure() {
+  local guard_file="$1" guard_key="$2" tmp
+  [[ -n "$guard_file" && -s "$guard_file" ]] || return 0
+  tmp="$guard_file.tmp.$$"
+  if jq --arg key "$guard_key" 'del(.[$key])' "$guard_file" > "$tmp" 2>/dev/null; then
+    mv -f "$tmp" "$guard_file" 2>/dev/null || rm -f "$tmp"
+  else
+    rm -f "$tmp"
+  fi
+}
+
+check_guard() {
+  local guard_file="$1" guard_key="$2" project="$3" episode_id="$4" payload_sha="$5" ack_previous="$6" prev_guard prev_det prev_job prev_code prev_class prev_sha prev_at changed
+  [[ -n "$guard_file" && -s "$guard_file" ]] || return 0
+  prev_guard=$(jq -c --arg key "$guard_key" '.[$key] // empty' "$guard_file" 2>/dev/null || true)
+  [[ -n "$prev_guard" && "$prev_guard" != "null" ]] || return 0
+  prev_det=$(printf '%s' "$prev_guard" | jq -r '.deterministic // false')
+  [[ "$prev_det" == "true" ]] || return 0
+  prev_job=$(printf '%s' "$prev_guard" | jq -r '.job_id // "unknown"')
+  prev_code=$(printf '%s' "$prev_guard" | jq -r '.error_code // "unknown"')
+  prev_class=$(printf '%s' "$prev_guard" | jq -r '.error_class // ""')
+  prev_sha=$(printf '%s' "$prev_guard" | jq -r '.payload_sha256 // ""')
+  prev_at=$(printf '%s' "$prev_guard" | jq -r '.failed_at // ""')
+  if [[ -z "$ack_previous" ]]; then
+    changed=false
+    if [[ -n "$payload_sha" && "$payload_sha" != "$prev_sha" ]]; then changed=true; fi
+    printf 'CIRCUIT_BREAKER: ultimo job %s per project=%s episode=%s fallito in modo deterministico (code=%s class=%s payload_changed=%s failed_at=%s); correggi il payload e risottometti con --ack-previous-failure "<motivo-fix>"\n' "$prev_job" "$project" "$episode_id" "$prev_code" "$prev_class" "$changed" "$prev_at" >&2
+    exit 1
+  fi
+  printf 'CIRCUIT_BREAKER: failure precedente job=%s code=%s acknowledged: %s\n' "$prev_job" "$prev_code" "$ack_previous" >&2
+}
+
+export -f print_delivery_summary payload_episode_id record_guard_failure clear_guard_failure check_guard
+
 run_submit_or_preflight() {
   local api_only="$1"
   shift
@@ -218,6 +338,8 @@ run_submit_or_preflight() {
   idem="$3"
   base="$4"
   manifest="$9"
+  ack_previous="${10:-}"
+  guard_file="${11:-}"
   request_json() {
     local allow_http_error="$1" url="$2" response status body rc
     shift 2
@@ -256,7 +378,6 @@ run_submit_or_preflight() {
         ((.timing.critical_path // [])[] | \"  \(.name): \((.duration_ms // 0) / 1000)s (\(.percent // 0)%)\")
       end"
   }
-
   # A 422 is a payload verdict, not a transport failure: keep the body so the
   # operator sees the gate errors instead of a bare HTTP status.
   preflight=$(request_json 1 "$base/api/script/preflight" --data-binary "@$payload")
@@ -283,6 +404,9 @@ run_submit_or_preflight() {
   elif command -v shasum >/dev/null 2>&1; then
     payload_sha=$(shasum -a 256 "$payload" | cut -d" " -f1)
   fi
+  episode_id=$(payload_episode_id "$payload" "$project")
+  guard_key="$project:$episode_id"
+  check_guard "$guard_file" "$guard_key" "$project" "$episode_id" "$payload_sha" "$ack_previous"
   job_id=""
   if [[ -n "$manifest" && -s "$manifest" ]]; then
     saved_key=$(jq -r ".idempotency_key // empty" "$manifest")
@@ -394,6 +518,8 @@ run_submit_or_preflight() {
             localized_renders: (.result.result.localized_renders | length // 0),
             delivery: (.result.delivery // .delivery // null)}"
         print_timing "$body"
+        clear_guard_failure "$guard_file" "$guard_key"
+        print_delivery_summary "$body"
         exit 0
         ;;
       FAILED|ERROR|CANCELLED|REJECTED|DEAD_LETTER)
@@ -402,6 +528,7 @@ run_submit_or_preflight() {
         # Timings matter most on failure: they say which phase burned the time
         # before the run died.
         print_timing "$body"
+        record_guard_failure "$guard_file" "$guard_key" "$project" "$episode_id" "$job_id" "$payload_sha" "$ack_previous" "$body"
         exit 1
         ;;
     esac
@@ -413,7 +540,7 @@ run_submit_or_preflight() {
   fi
   echo "timeout in attesa del job $job_id" >&2
   exit 2
-' _ "$PAYLOAD" "$PROJECT" "$IDEMPOTENCY_KEY" "$BASE_URL" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS" "$WAIT_DRIVE_PUBLISHED" "$api_only" "$MANIFEST"
+' _ "$PAYLOAD" "$PROJECT" "$IDEMPOTENCY_KEY" "$BASE_URL" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS" "$WAIT_DRIVE_PUBLISHED" "$api_only" "$MANIFEST" "$ACK_PREVIOUS_FAILURE" "$GUARD_STATE_FILE"
 }
 
 if [[ "${VELOX_PREFLIGHT_ONLY:-0}" == "1" ]]; then

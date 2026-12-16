@@ -526,6 +526,7 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	report.Clips = len(reqs)
 	h.collectPreflightAssets(ctx, reqs, &report)
 	h.collectPreflightStock(ctx, env, &report)
+	collectSceneVisualCoverage(env, &report)
 	h.collectPreflightPublishing(ctx, env, &report)
 	h.collectPreflightDriveFolders(ctx, env, &report)
 	collectFinalJobPlanDryRun(env, &report)

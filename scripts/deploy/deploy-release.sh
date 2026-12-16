@@ -139,6 +139,7 @@ switch_link "$RELEASE_DIR" || die "failed to switch $CURRENT_LINK"
 deadline=$((SECONDS + HEALTH_TIMEOUT))
 while :; do
   body="$(curl -sf --max-time 3 "$BASE_URL/health" 2>/dev/null || true)"
+  ready_code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 3 "$BASE_URL/ready" 2>/dev/null || true)"
   if [ -n "$body" ] && python3 - "$SHA" "$body" <<'PY'
 import json, sys
 try:
@@ -149,15 +150,18 @@ ok = bool(body.get("ok")) and not bool(body.get("git_dirty")) and body.get("rele
 raise SystemExit(0 if ok else 1)
 PY
   then
-    log "health: release_sha=$SHA ok=true git_dirty=false"
-    exit 0
+    if [ "$ready_code" = "200" ]; then
+      log "health: release_sha=$SHA ok=true git_dirty=false; ready=200"
+      exit 0
+    fi
+    log "health confirmed release $SHA but /ready returned ${ready_code:-none}; waiting"
   fi
   if [ "$SECONDS" -ge "$deadline" ]; then
     log "health did not confirm release $SHA within ${HEALTH_TIMEOUT}s; rolling back"
     "$SUDO_BIN" -n "$SYSTEMCTL_BIN" stop "$SERVICE" || true
     [ -n "$previous" ] && switch_link "$previous"
     "$SUDO_BIN" -n "$SYSTEMCTL_BIN" start "$SERVICE" || true
-    die "deploy of $SHA failed health verification; previous release restored"
+    die "deploy of $SHA failed health/ready verification; previous release restored"
   fi
   sleep 2
 done

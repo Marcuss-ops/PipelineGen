@@ -17,6 +17,14 @@ import (
 // the Master. Keep field order and omission rules aligned with
 // velox-shared/contract.CompiledRenderPlanV2: the Master verifies canonical
 // JSON byte-for-byte before dispatching the plan to worker 51.
+// finalJobAudioContainerPaddingToleranceUS absorbs up to three AAC-LC frames
+// of container padding (3 * 1024 samples at 48 kHz = 64 ms; 65 ms with margin)
+// beyond the canonical PCM/video timeline. The compiled video timeline stays
+// on the canonical PCM grid; the padded audio tail is trimmed at mux time
+// instead of inflating neededFrames by 2-3 video frames.
+const finalJobAudioContainerPaddingToleranceUS int64 = 65_000
+const finalJobAudioContainerPaddingToleranceMS = finalJobAudioContainerPaddingToleranceUS / 1000
+
 type FinalJobCompiledPlan = kerneljob.CompiledPlanV2
 type finalJobPlanOutput = kerneljob.PlanOutput
 type FinalJobPlanAudio = kerneljob.PlanAudio
@@ -91,16 +99,16 @@ func buildFinalJobCompiledPlanTyped(scenes []FinalJobRemoteScene, overlayRows []
 	if timelineDurationUS <= 0 {
 		return nil, nil, fmt.Errorf("final_job V2 render plan requires a positive canonical duration")
 	}
-	// The plan's output duration must match the certified media duration. The
-	// canonical scene/audio timeline can differ by a few milliseconds because
-	// the final AAC container reports packet-rounded duration; keep that drift
-	// within the existing 40 ms alignment allowance, then use the actual final
-	// audio duration as the worker timeline SSOT. Video coverage is completed
-	// on the output frame grid below without changing this certified duration.
-	if delta := audio.DurationUS - timelineDurationUS; delta < -capabilityaudio.FinalAudioDurationToleranceUS || delta > capabilityaudio.FinalAudioDurationToleranceUS {
+	// The plan timeline is the canonical PCM/video timeline. AAC-LC container
+	// padding can add up to three 1024-sample frames (~64 ms) after the encode;
+	// that padding must not become extra video frames (the old SSOT swap made
+	// trailing sources fail with "needs 2/3 more frames"). Keep the audio
+	// reference duration for the muxer/trim check, but build video coverage on
+	// the canonical PCM duration. A shorter audio than the canonical timeline
+	// beyond the existing 40 ms allowance, or padding beyond 65 ms, still fails.
+	if delta := audio.DurationUS - timelineDurationUS; delta < -capabilityaudio.FinalAudioDurationToleranceUS || delta > finalJobAudioContainerPaddingToleranceUS {
 		return nil, nil, fmt.Errorf("final_job V2 final audio duration %dus does not match canonical timeline %dus", audio.DurationUS, timelineDurationUS)
 	}
-	timelineDurationUS = audio.DurationUS
 	delivery := finalJobPlanDelivery()
 	fpsNum, fpsDen := int64(delivery.FPS.Num), int64(delivery.FPS.Den)
 	assets := &finalJobPlanAssets{}
@@ -114,7 +122,7 @@ func buildFinalJobCompiledPlanTyped(scenes []FinalJobRemoteScene, overlayRows []
 	baseEnd := base[len(base)-1].EndUS
 	delta := timelineDurationUS - baseEnd
 	if delta < -capabilityaudio.FinalAudioDurationToleranceUS || delta > capabilityaudio.FinalAudioDurationToleranceUS {
-		return nil, nil, fmt.Errorf("final_job V2 scene duration %dus does not match certified final audio %dus", baseEnd, timelineDurationUS)
+		return nil, nil, fmt.Errorf("final_job V2 scene duration %dus does not match certified final audio timeline %dus (final audio %dus)", baseEnd, timelineDurationUS, audio.DurationUS)
 	}
 	base[len(base)-1].EndUS = timelineDurationUS
 	if base[len(base)-1].EndUS <= base[len(base)-1].StartUS {

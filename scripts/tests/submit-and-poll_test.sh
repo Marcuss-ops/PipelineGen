@@ -47,7 +47,11 @@ case "$url" in
     drive_limit=$(cat "$TEST_STATE/drive_limit" 2>/dev/null || echo 0)
     publication=published
     if (( count <= drive_limit )); then publication=pending; fi
-    printf '{"status":"SUCCEEDED","current_stage":"done","drive_publication":"%s","result":{"result":{"render_metrics":{"expected":1,"successful":1,"failed":0},"localized_renders":[]}}}\n' "$publication"
+    if [[ -f "$TEST_STATE/fail_deterministic" ]]; then
+      printf '{"status":"FAILED","current_stage":"compiling","error":{"code":"DURATION_SHORTFALL_AT_RUNTIME","class":"deterministic_contract","message":"epilogue too short"},"events":[]}\n'
+      exit 0
+    fi
+    printf '{"status":"SUCCEEDED","current_stage":"done","drive_publication":"%s","result":{"result":{"render_metrics":{"expected":1,"successful":1,"failed":0},"localized_renders":[],"delivery_manifest":{"schema_version":"delivery-placement/v1","duration_video_s":1800.5,"duration_audio_s":1800.0,"av_delta_frames":12,"original_clips_s":1500.0,"epilogue_tts_s":300.0,"unique_voice_profiles":["edge-tts|it-IT-BrianMultilingualNeural|-8Hz|1.1x"],"manifest_sha256":"%064d","final_mp4_sha256":"%064d"}}}}\n' "$publication" 0 0
     exit 0
     ;;
   *) exit 0 ;;
@@ -70,6 +74,8 @@ printf '{}\n' > "$TMP/payload.json"
 
 run_poll() {
   local key="$1" timeout="$2" wait_drive="${3:-0}" manifest="${4:-}"
+  local -a extra=()
+  if (( $# > 4 )); then extra=("${@:5}"); fi
   TEST_STATE="$TMP/state" \
   VELOX_AUTH_BIN="$TMP/auth" \
   VELOX_CURL_BIN="$TMP/bin/curl" \
@@ -82,7 +88,8 @@ run_poll() {
   VELOX_POLL_INTERVAL_SECONDS=0.01 \
   VELOX_WAIT_DRIVE_PUBLISHED="$wait_drive" \
   VELOX_MANIFEST="$manifest" \
-  "$ROOT/scripts/submit-and-poll.sh" "$TMP/payload.json" test "$key" "$timeout"
+  VELOX_GUARD_STATE_FILE="$TMP/state/guard.json" \
+  "$ROOT/scripts/submit-and-poll.sh" "$TMP/payload.json" test "$key" "$timeout" ${extra[@]+"${extra[@]}"}
 }
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
@@ -99,6 +106,12 @@ set -e
 grep -q 'POLLING_UNAVAILABLE job_id=job-test' <<<"$out" || fail "missing POLLING_UNAVAILABLE: $out"
 grep -q 'POLLING_RECOVERED job_id=job-test' <<<"$out" || fail "missing POLLING_RECOVERED: $out"
 grep -q 'job_id.*SUCCEEDED\|status.*SUCCEEDED' <<<"$out" || fail "final success not reported: $out"
+grep -q 'CERTIFIED_SUMMARY job_id=job-test' <<<"$out" || fail "missing certified summary: $out"
+for field in duration_video_s duration_audio_s av_delta_frames original_clips_s epilogue_tts_s unique_voice_profiles manifest_sha256 final_mp4_sha256; do
+  grep -q "$field=" <<<"$out" || fail "certified summary missing $field: $out"
+done
+grep -q 'duration_video_s=1800.5 duration_audio_s=1800 av_delta_frames=12 original_clips_s=1500 epilogue_tts_s=300' <<<"$out" || fail "certified metrics wrong: $out"
+grep -q 'unique_voice_profiles=1' <<<"$out" || fail "voice profile count wrong: $out"
 
 # 2. Successful rendering can precede the asynchronous Drive outbox. The
 #    optional wait keeps polling until the final artifact is published.
@@ -308,4 +321,54 @@ rm -f "$TMP/state/dirty_build"
 [[ $code -eq 3 ]] || fail "dirty build preflight exit=$code, want 3; output=$out"
 grep -q 'git_dirty=true' <<<"$out" || fail "dirty build refusal not reported: $out"
 [[ ! -f "$TMP/state/generate_called" ]] || fail "dirty build still created a job"
+# Ticket 13: deterministic failure circuit breaker. The first terminal failure
+# records the ledger; a second submit for the same project+episode is refused
+# before /generate until --ack-previous-failure gives a reason.
+rm -f "$TMP/state/fail_deterministic" "$TMP/state/generate_called" "$TMP/state/polls" "$TMP/state/guard.json"
+printf '0\n' > "$TMP/state/limit"
+touch "$TMP/state/fail_deterministic"
+set +e
+out="$(run_poll key-circuit-fail 10 0 "" 2>&1)"
+code=$?
+set -e
+[[ $code -eq 1 ]] || fail "circuit failure exit=$code, want 1; output=$out"
+grep -q 'DURATION_SHORTFALL_AT_RUNTIME' <<<"$out" || fail "deterministic failure code missing: $out"
+[[ -s "$TMP/state/guard.json" ]] || fail "circuit breaker ledger not written"
+[[ "$(jq -r '."test:test".deterministic' "$TMP/state/guard.json")" == "true" ]] || fail "ledger deterministic flag wrong: $(cat "$TMP/state/guard.json")"
+
+rm -f "$TMP/state/generate_called" "$TMP/state/polls"
+set +e
+out="$(run_poll key-circuit-blocked 10 0 "" 2>&1)"
+code=$?
+set -e
+[[ $code -eq 1 ]] || fail "blocked circuit exit=$code, want 1; output=$out"
+grep -q 'CIRCUIT_BREAKER' <<<"$out" || fail "circuit breaker message missing: $out"
+grep -q -- '--ack-previous-failure' <<<"$out" || fail "circuit breaker ack hint missing: $out"
+[[ ! -f "$TMP/state/generate_called" ]] || fail "circuit breaker still submitted the job"
+
+rm -f "$TMP/state/generate_called" "$TMP/state/polls"
+set +e
+out="$(run_poll key-circuit-ack 10 0 "" --ack-previous-failure "corretto payload epilogo" 2>&1)"
+code=$?
+set -e
+[[ $code -eq 1 ]] || fail "ack failure exit=$code, want 1; output=$out"
+[[ -f "$TMP/state/generate_called" ]] || fail "ack did not allow submission: $out"
+grep -q 'CIRCUIT_BREAKER: failure precedente' <<<"$out" || fail "ack not reported: $out"
+
+# An acknowledged retry that succeeds clears the ledger entry.
+rm -f "$TMP/state/fail_deterministic" "$TMP/state/generate_called" "$TMP/state/polls"
+out="$(run_poll key-circuit-success 10 0 "" --ack-previous-failure "payload corretto" 2>&1)" || fail "ack success failed: $out"
+grep -q 'CERTIFIED_SUMMARY' <<<"$out" || fail "ack success missing certified summary: $out"
+if jq -e 'has("test:test")' "$TMP/state/guard.json" >/dev/null 2>&1; then
+  fail "success did not clear circuit breaker ledger: $(cat "$TMP/state/guard.json")"
+fi
+
+# An empty ack reason is rejected at argument parsing time.
+set +e
+out="$(VELOX_GUARD_STATE_FILE="$TMP/state/guard.json" "$ROOT/scripts/submit-and-poll.sh" "$TMP/payload.json" test key-circuit-empty 10 --ack-previous-failure '   ' 2>&1)"
+code=$?
+set -e
+[[ $code -eq 2 ]] || fail "empty ack exit=$code, want 2; output=$out"
+grep -q 'motivo non vuoto' <<<"$out" || fail "empty ack rejection not reported: $out"
+
 echo "OK: submit-and-poll tests passed"

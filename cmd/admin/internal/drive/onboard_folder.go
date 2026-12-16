@@ -22,14 +22,16 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cli"
+	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/doctor"
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/event"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/toolchain"
-	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outbox"
 )
 
 const (
@@ -136,12 +138,9 @@ func (r *folderOnboardReport) write(path string) error {
 // committer every queued indexing event would dead-letter, so the command must
 // fail fast with an actionable configuration error.
 func resolveOnboardCanonicalCommitter(root *wiring.ComposeRoot) (persistence.AssetCommitter, error) {
-	if root == nil {
-		return nil, fmt.Errorf("canonical media AssetCommitter is unavailable: composition root is nil; enable PIPELINEGEN_MEDIA_POSTGRES_ENABLED and configure PIPELINEGEN_MEDIA_POSTGRES_DSN before onboarding")
-	}
-	committer, ok := root.CanonicalAssetWriter.(persistence.AssetCommitter)
-	if !ok || committer == nil || root.DB == nil || root.DB.DB == nil {
-		return nil, fmt.Errorf("canonical media AssetCommitter is unavailable; enable PIPELINEGEN_MEDIA_POSTGRES_ENABLED and configure PIPELINEGEN_MEDIA_POSTGRES_DSN before onboarding")
+	committer, err := wiring.RequireCanonicalMediaCommitter(root)
+	if err != nil {
+		return nil, fmt.Errorf("%w: %v before onboarding", doctor.ErrPrerequisites, err)
 	}
 	return committer, nil
 }
@@ -153,7 +152,9 @@ func RunOnboardFolder(args []string) error {
 	folderID := fs.String("folder-id", "", "Drive folder id (required)")
 	project := fs.String("project", "", "artifact routing project (required)")
 	recursive := fs.Bool("recursive", false, "walk subfolders")
-	normalize := fs.Bool("normalize", false, "reserved: normalization is a separate job")
+	normalizeModeFlag := fs.String("normalize-mode", "derived", "Normalization mode for non-ready files: derived (default; creates _normalized copies), off")
+	allowInplace := fs.Bool("allow-inplace-overwrite", false, "Reserved for ingest-stock-folder; onboarding never overwrites originals")
+	normalize := fs.Bool("normalize", false, "Deprecated: use --normalize-mode=derived (default non-destructive)")
 	limit := fs.Int("limit", defaultOnboardLimit, "maximum files per run")
 	reportPath := fs.String("report", "", "report JSON path (required)")
 	if err := fs.Parse(args); err != nil {
@@ -169,7 +170,14 @@ func RunOnboardFolder(args []string) error {
 		return fmt.Errorf("--report is required")
 	}
 	if *normalize {
-		return fmt.Errorf("--normalize is not supported in onboarding: run the separate normalization job, then repeat onboarding")
+		return fmt.Errorf("--normalize is deprecated: onboarding uses --normalize-mode=derived by default (non-destructive); use ingest-stock-folder for bulk in-place rewrites")
+	}
+	normalizeMode, err := parseStockNormalizeMode(*normalizeModeFlag, false, true, false)
+	if err != nil {
+		return err
+	}
+	if normalizeMode == "inplace" || *allowInplace {
+		return fmt.Errorf("onboard-folder never overwrites originals: use --normalize-mode=derived (default) or ingest-stock-folder --normalize-mode=inplace --allow-inplace-overwrite")
 	}
 	if *limit <= 0 || *limit > defaultOnboardLimit {
 		return fmt.Errorf("--limit must be between 1 and %d", defaultOnboardLimit)
@@ -180,7 +188,13 @@ func RunOnboardFolder(args []string) error {
 		return err
 	}
 	defer cleanup()
-	root, _, rootCleanup, err := wiring.InitComposition(cfg, log)
+	// Fail fast before composition and before any Drive listing: onboarding
+	// requires the PostgreSQL media SSOT, and an unconfigured plane must exit
+	// with the prerequisites code instead of scanning Drive and dead-lettering.
+	if err := requireCanonicalMediaDB(cfg); err != nil {
+		return err
+	}
+	root, rootCleanup, err := wiring.ComposeAdmin(cfg, log)
 	if err != nil {
 		return fmt.Errorf("initialize composition: %w", err)
 	}
@@ -188,25 +202,31 @@ func RunOnboardFolder(args []string) error {
 	if root == nil || root.Drive == nil || root.Drive.Reader == nil || root.Repos == nil || root.Repos.ClipsRepo == nil || root.Outbox == nil || root.Outbox.Dispatcher == nil || root.Outbox.EventsPool == nil || root.Outbox.EventsRepo == nil {
 		return fmt.Errorf("drive reader, clips repository and outbox dispatcher are required")
 	}
-	committer, err := resolveOnboardCanonicalCommitter(root)
-	if err != nil {
+	if _, err := resolveOnboardCanonicalCommitter(root); err != nil {
 		return err
 	}
-	// Admin composition creates its dispatcher before attaching the canonical
-	// media writer. Rebind the dispatcher just like ingest-stock-folder and
-	// index-drive-clip so indexing uses the same PostgreSQL AssetCommitter as
-	// the running server, instead of dead-lettering every asset.
-	root.Outbox.Dispatcher = outbox.NewDispatcher(
-		root.Outbox.EventsRepo,
-		outbox.NewManager(root.DB.DB, log),
-		log,
-		committer,
-	)
 
 	ctx, cancel := context.WithTimeout(context.Background(), 6*time.Hour)
 	defer cancel()
 	if _, err := toolchain.Verify(ctx, cfg.External.FfmpegPath, cfg.External.ResolvedFFprobePath()); err != nil {
 		return fmt.Errorf("media toolchain check: %w", err)
+	}
+	var derivedIngest *stockFolderIngest
+	if normalizeMode == "derived" {
+		upload, uploadErr := delivery.NewAdminUploadService(root.Drive.Publisher)
+		if uploadErr != nil {
+			return fmt.Errorf("--normalize-mode=derived requires the Drive publisher: %w", uploadErr)
+		}
+		derivedIngest = &stockFolderIngest{
+			cfg: cfg, log: log, root: root, upload: upload, folderCreator: root.Drive.DriveUploader,
+			opts: stockFolderOptions{
+				folderID: *folderID, localSubdir: "drive-onboard", category: "drive-onboard", group: *project, source: "clip_drive",
+				normalizeMode: "derived", ffmpegPath: cfg.External.FfmpegPath, ffprobePath: assemblyready.FFprobePath(cfg.External.FfmpegPath),
+			},
+		}
+		if derivedIngest.folderCreator == nil {
+			return fmt.Errorf("--normalize-mode=derived requires the Drive uploader for _normalized folder creation")
+		}
 	}
 	deadLettersBefore, err := root.Outbox.EventsRepo.CountByEventTypeAndStatus(ctx, event.AssetIndexRequested, "dead_letter")
 	if err != nil {
@@ -231,12 +251,38 @@ func RunOnboardFolder(args []string) error {
 		manifest := syntheticOnboardManifest(file, *project)
 		indexed, indexErr := indexDriveClip(ctx, root, cfg, log, manifest, file.ID, false, deadLettersBefore, nil)
 		if indexErr != nil {
-			entry.Reason = indexErr.Error()
-			if strings.Contains(indexErr.Error(), "audit clip bitstream") {
-				entry.Status = "needs_normalization"
+			if strings.Contains(indexErr.Error(), "audit clip bitstream") && derivedIngest != nil {
+				derived, deriveErr := derivedIngest.deriveNormalized(ctx, stockFile{info: file, relPath: file.Name, parentID: *folderID})
+				if deriveErr == nil {
+					derivedManifest := syntheticOnboardManifest(derived.info, *project)
+					applyDerivedOnboardMetadata(derivedManifest, derived)
+					derivedIndexed, derivedIndexErr := indexDriveClip(ctx, root, cfg, log, derivedManifest, derived.info.ID, false, deadLettersBefore, nil)
+					if derivedIndexErr == nil {
+						entry.Status = "indexed"
+						entry.Reason = "normalized_derived_from=" + file.ID
+						entry.Location.DriveFileID = derived.info.ID
+						entry.Location.LocalPath = derivedIndexed.LocalPath
+						entry.SHA256 = derivedIndexed.Facts.ExtradataSHA256
+						report.add(entry)
+						continue
+					}
+					entry.Status = "error"
+					entry.Reason = derivedIndexErr.Error()
+					report.add(entry)
+					continue
+				}
+				entry.Reason = indexErr.Error() + "; derived normalization: " + deriveErr.Error()
 			} else {
-				entry.Status = "error"
+				entry.Reason = indexErr.Error()
+				if strings.Contains(indexErr.Error(), "audit clip bitstream") {
+					entry.Status = "needs_normalization"
+				} else {
+					entry.Status = "error"
+				}
+				report.add(entry)
+				continue
 			}
+			entry.Status = "needs_normalization"
 			report.add(entry)
 			continue
 		}
@@ -272,6 +318,28 @@ func syntheticOnboardManifest(file drive.DriveFileInfo, project string) *indexCl
 		Group:           project,
 		DefaultFilename: file.Name,
 	}
+}
+
+// applyDerivedOnboardMetadata records that the indexed row is a derived copy so
+// the original Drive file stays untouched and the selector can treat the row as
+// copy-eligible assembly material.
+func applyDerivedOnboardMetadata(manifest *indexClipManifest, derived stockFile) {
+	if manifest == nil {
+		return
+	}
+	if manifest.Metadata == nil {
+		manifest.Metadata = map[string]string{}
+	}
+	sourceID := strings.TrimSpace(derived.sourceDriveID)
+	manifest.Metadata["source_asset_id"] = sourceID
+	manifest.Metadata["source_drive_file_id"] = sourceID
+	manifest.Metadata["normalization_mode"] = "derived"
+	manifest.Metadata["normalization_profile"] = "assembly_ready_v1"
+	manifest.Metadata["copy_eligible"] = "true"
+	if sha := strings.TrimSpace(derived.normalizedSHA); sha != "" {
+		manifest.Metadata["normalized_sha256"] = sha
+	}
+	manifest.Tags = append(manifest.Tags, "normalized")
 }
 
 // listFolderVideos returns video files only. Folders are walked only when

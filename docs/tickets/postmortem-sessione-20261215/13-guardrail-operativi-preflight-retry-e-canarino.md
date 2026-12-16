@@ -1,6 +1,6 @@
 # Ticket 13 — Guardrail operativi anti-spreco (bypass preflight, retry ciechi su errori identici, script ad-hoc e verifiche da soli log)
 
-**Stato:** PARZIALE — `submit-and-poll.sh` mantiene obbligatorio `/api/script/preflight` anche con `VELOX_SKIP_LOCAL_PREFLIGHT=1` (che salta solo health/disco/revisione) e ora rifiuta il submit con `git_dirty: true` da `/health` (commit `833c35f75`, test dedicato verde); restano circuit-breaker `--ack-previous-failure`, validazioni preflight `hook-01`/CAS/window e workflow canarino batch.
+**Stato:** CODICE COMPLETATO — `submit-and-poll.sh` ha preflight obbligatorio, rifiuto `git_dirty`, circuit-breaker `--ack-previous-failure` con ledger locale e riepilogo `CERTIFIED_SUMMARY`; preflight copre `hook-01`, sottotitoli, finestre e CAS leggibile; aggiunti `scripts/submit-series-batch.sh` e verifica `/ready=200` in `deploy-release.sh --drain`. Resta solo la verifica live sul canarino Ep.01 (deploy/render/ascolto).
 **Priorità:** P1 (ha causato la maggior parte delle ore perse tra il 14 e il 15 dicembre)
 **Area:** Operational Guardrails / CLI Tooling (`refactored/scripts/submit-and-poll.sh`, `internal/capabilities/script/handler_preflight.go`, `docs/operations/`)
 
@@ -64,6 +64,13 @@ Affidare la disciplina operativa a **istruzioni testuali nei prompt** non regge 
 ## 5. Criteri di accettazione e prove di chiusura
 
 - [x] `submit-and-poll.sh` non permette più di saltare `/api/script/preflight` né la validazione di contratto con `VELOX_SKIP_LOCAL_PREFLIGHT=1`, e rifiuta il submit se il server gira con `git_dirty: true`. (testato in `scripts/tests/submit-and-poll_test.sh`)
-- [ ] Circuit-breaker in `submit-and-poll.sh` testato: un secondo submit consecutivo dopo fallimento deterministico identico viene bloccato finché non si corregge il payload e si esplicita `--ack-previous-failure`.
-- [ ] Preflight intercetta configurazioni `hook-01` errate in `segments`, clip senza sottotitoli richiesti, finestre fuori durata e CAS non leggibili in <1s.
-- [ ] Al termine di ogni job `SUCCEEDED`, `submit-and-poll.sh` stampa le misure certificate dal manifest (`duration_video_s`, `duration_audio_s`, `unique_voice_profiles`, `original_clips_s`, `epilogue_tts_s`).
+- [x] Circuit-breaker in `submit-and-poll.sh` testato: un secondo submit consecutivo dopo fallimento deterministico identico viene bloccato finché non si corregge il payload e si esplicita `--ack-previous-failure`. (`bash scripts/tests/submit-and-poll_test.sh`: ledger `project:episode_id`, ack non vuoto obbligatorio, clear su `SUCCEEDED`)
+- [x] Preflight intercetta configurazioni `hook-01` errate in `segments`, clip senza sottotitoli richiesti, finestre fuori durata e CAS non leggibili in <1s. (`go test ./internal/capabilities/scripts/payloadcheck ./internal/capabilities/script -run 'Test.*Intro|Test.*Hook|Test.*Subtitle|Test.*FixedWindow|TestPreflight' -count=1`; CAS: `perf-waste-20261214/13` probe `open` sul percorso locale)
+- [x] Al termine di ogni job `SUCCEEDED`, `submit-and-poll.sh` stampa le misure certificate dal manifest (`duration_video_s`, `duration_audio_s`, `unique_voice_profiles`, `original_clips_s`, `epilogue_tts_s`). (`CERTIFIED_SUMMARY` include anche `av_delta_frames`, `manifest_sha256`, `final_mp4_sha256`; campi aggiunti a `DeliveryPlacementManifest` con test contract/artifacts verdi)
+
+### Chiusura Fasi C/D e prove (2026-12-16)
+
+- Fase C: `scripts/submit-series-batch.sh` codifica la regola un-canary; con più payload e senza certificazione valida invia solo il canary ed esce 3; `--certification` richiede manifest/MP4 SHA-256, durate ffprobe >0, voce `passed`, `av_delta_frames` <=1 e `user_approved: true`. Test: `bash scripts/tests/submit-series-batch_test.sh`.
+- Fase D: `scripts/deploy/deploy-release.sh <sha> --drain` attende zero job `RUNNING` fino a `DEPLOY_DRAIN_TIMEOUT_SEC`, switch atomico del symlink e rollback; la verifica post-start ora richiede anche `/ready` HTTP 200 oltre a `/health` (`release_sha`, `git_dirty=false`).
+- Documentazione operativa: [`docs/operations/canary-series-and-drain-deploy.md`](../../operations/canary-series-and-drain-deploy.md).
+- Residuo esterno: deploy reale, canarino Ep.01 e ascolto byte/MP4 non eseguibili in questo ambiente locale.

@@ -67,7 +67,7 @@ func driveOnlyClip(id string, seconds int64) *ClipReference {
 // survives planning. The timeline compiles metadata, not a render payload.
 func TestGenerateTimeline_DriveOnlyClipPreservesCanonicalBinding(t *testing.T) {
 	runner, repo, textGen, _, _, _ := newTestRunner()
-	textGen.scenes = driveOnlyScenesFor([]*ClipReference{driveOnlyClip("clip-drive-1", 45), driveOnlyClip("clip-drive-2", 12)})
+	textGen.scenes = driveOnlyScenesFor([]*ClipReference{driveOnlyClip("clip-drive-1", 45), driveOnlyClip("clip-drive-2", 15)})
 
 	req := defaultTestRequest()
 	req.GenerateTimeline = true

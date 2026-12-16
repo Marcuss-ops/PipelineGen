@@ -1,14 +1,11 @@
 // cmd/admin/ingest_stock_folder.go — one command for a whole stock library.
 //
-// Why it exists: a stock pool is only usable when EVERY video file in it is
-// VELOX_ASSEMBLY_READY_V1. Producing that state used to take three separate
-// operations — a local ffmpeg pass per file, an in-place Drive upload per file
-// and one `index-drive-clip` per manifest — with the file list and the Drive
-// folder map maintained by hand (ops/jobs/albano_romina_20261206/*.sh, ticket
-// 20). The library is already organised as a Drive tree, so the tree is the
-// input: walk it, audit each clip, re-encode only the ones outside the lane,
-// replace them in place (same file ID) and index the served bytes with the
-// measured bitstream facts.
+// Why it exists: a stock pool is only usable when its selectable files are
+// VELOX_ASSEMBLY_READY_V1. The library is already organised as a Drive tree,
+// so the tree is the input: walk it, audit each clip, re-encode only the ones
+// outside the lane, store the normalized copy WITHOUT touching the original
+// (default: derived file in a `_normalized/` Drive subfolder) and index the
+// served bytes with the measured bitstream facts.
 //
 //	admin ingest-stock-folder --folder-id <Drive folder>
 //	admin ingest-stock-folder --folder-id <Drive folder> --dry-run
@@ -17,10 +14,11 @@
 //   - Normalization is decided per file by the audit, never by a flag sweep: an
 //     already-canonical library costs probe + index only, no re-encode and no
 //     upload.
-//   - The upload replaces the file in place (ConflictOverwrite → Drive
-//     Files.Update on the same parent + name), so catalog rows, manifests and
-//     pool references keep their file IDs. The command fails if Drive returns a
-//     different ID.
+//   - Default --normalize-mode=derived creates a new Drive file in the parent
+//     folder's `_normalized/` subfolder, registered with source_asset_id and
+//     copy_eligible=true metadata. The original bytes keep their Drive ID.
+//   - --normalize-mode=inplace is destructive and requires the explicit
+//     --allow-inplace-overwrite flag; --normalize-mode=off audits only.
 //   - Indexing re-downloads the served bytes: the catalog hash must describe
 //     what the remote worker will fetch, not what was uploaded.
 package drive
@@ -44,13 +42,12 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/cmd/admin/internal/cli"
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
+	capdelivery "github.com/Marcuss-ops/PipelineGen/internal/capabilities/delivery"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
-	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outbox"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outboxevents"
 )
 
@@ -72,7 +69,9 @@ func RunIngestStockFolder(args []string) error {
 	tags := fs.String("tags", "", "Extra tags (comma-separated); path segments are added automatically")
 	parallel := fs.Int("parallel", 2, "Concurrent download/encode/upload workers (1..8)")
 	limit := fs.Int("limit", 0, "Process at most N files (0 = all); useful for a smoke test")
-	normalize := fs.Bool("normalize", true, "Re-encode files that are not assembly-ready before indexing")
+	normalizeModeFlag := fs.String("normalize-mode", "derived", "Normalization mode: derived (default; never overwrites originals), inplace (requires --allow-inplace-overwrite), off")
+	allowInplaceOverwrite := fs.Bool("allow-inplace-overwrite", false, "Explicitly allow --normalize-mode=inplace to overwrite original Drive files")
+	normalize := fs.Bool("normalize", true, "Deprecated alias: --normalize=false equals --normalize-mode=off")
 	dryRun := fs.Bool("dry-run", false, "Audit and report only: no encode, no upload, no catalog write")
 	reuseYTIdentity := fs.Bool("reuse-yt-identity", true, "Reuse the yt_<video>_<start>_<end>_vN identity carried by the file name instead of writing a Drive-ID row")
 	timeout := fs.Duration("timeout", 2*time.Hour, "Overall command timeout")
@@ -90,13 +89,20 @@ func RunIngestStockFolder(args []string) error {
 	if *limit < 0 {
 		return fmt.Errorf("--limit must be >= 0")
 	}
+	normalizeMode, err := parseStockNormalizeMode(*normalizeModeFlag, flagWasSet(fs, "normalize"), *normalize, *allowInplaceOverwrite)
+	if err != nil {
+		return err
+	}
 
 	cfg, log, cleanup, err := cli.AppLogger()
 	if err != nil {
 		return err
 	}
 	defer cleanup()
-	root, _, rootCleanup, err := wiring.InitComposition(cfg, log)
+	if err := requireCanonicalMediaDB(cfg); err != nil {
+		return err
+	}
+	root, rootCleanup, err := wiring.ComposeAdmin(cfg, log)
 	if err != nil {
 		return fmt.Errorf("initialize composition: %w", err)
 	}
@@ -104,21 +110,11 @@ func RunIngestStockFolder(args []string) error {
 	if root == nil || root.Drive == nil || root.Drive.Reader == nil || root.Repos == nil || root.Repos.ClipsRepo == nil || root.Outbox == nil || root.Outbox.Dispatcher == nil || root.Outbox.EventsPool == nil || root.Outbox.EventsRepo == nil {
 		return fmt.Errorf("drive reader, clips repository and outbox dispatcher are required")
 	}
-	// The admin composition builds the dispatcher before the canonical media
-	// writer is attached, so its media path is closed. Rebind it to the
-	// canonical committer exactly like the server's process bundle does;
-	// otherwise every stock index fails with "canonical AssetCommitter is
-	// required" before the file reaches the catalog.
-	if committer, ok := root.CanonicalAssetWriter.(persistence.AssetCommitter); ok && committer != nil && root.DB != nil && root.DB.DB != nil {
-		root.Outbox.Dispatcher = outbox.NewDispatcher(
-			root.Outbox.EventsRepo,
-			outbox.NewManager(root.DB.DB, log),
-			log,
-			committer,
-		)
-	}
 	if !*dryRun && root.Drive.Publisher == nil {
-		return fmt.Errorf("drive publisher is required to normalize in place")
+		return fmt.Errorf("drive publisher is required to upload normalized clips")
+	}
+	if !*dryRun && normalizeMode == "derived" && root.Drive.DriveUploader == nil {
+		return fmt.Errorf("drive uploader is required for --normalize-mode=derived (folder creation)")
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), *timeout)
@@ -135,7 +131,7 @@ func RunIngestStockFolder(args []string) error {
 			group:           strings.TrimSpace(*group),
 			source:          strings.TrimSpace(*source),
 			tags:            cli.SplitCSV(*tags),
-			normalize:       *normalize,
+			normalizeMode:   normalizeMode,
 			dryRun:          *dryRun,
 			reuseYTIdentity: *reuseYTIdentity,
 			ffmpegPath:      cfg.External.FfmpegPath,
@@ -154,6 +150,7 @@ func RunIngestStockFolder(args []string) error {
 			return err
 		}
 		ing.upload = upload
+		ing.folderCreator = root.Drive.DriveUploader
 	}
 
 	files, err := ing.walk(ctx, rootID)
@@ -178,8 +175,8 @@ func RunIngestStockFolder(args []string) error {
 		defer func() { _ = root.Outbox.EventsPool.Stop(15 * time.Second) }()
 	}
 
-	fmt.Printf("Stock folder %s: %d video files, normalize=%v dry_run=%v parallel=%d local=%s\n",
-		rootID, len(files), ing.opts.normalize, ing.opts.dryRun, *parallel, ing.opts.localSubdir)
+	fmt.Printf("Stock folder %s: %d video files, normalize=%s dry_run=%v parallel=%d local=%s\n",
+		rootID, len(files), ing.opts.normalizeMode, ing.opts.dryRun, *parallel, ing.opts.localSubdir)
 
 	if err := ing.run(ctx, files, *parallel); err != nil {
 		return err
@@ -211,7 +208,7 @@ type stockFolderOptions struct {
 	group           string
 	source          string
 	tags            []string
-	normalize       bool
+	normalizeMode   string
 	dryRun          bool
 	reuseYTIdentity bool
 	ffmpegPath      string
@@ -221,18 +218,64 @@ type stockFolderOptions struct {
 // stockFile is one video file found in the Drive subtree, with the path
 // relative to the root folder so the local mirror and the assets keep the
 // library's organisation instead of flattening every clip into one directory.
+// sourceDriveID is set only on a derived normalization copy and points at the
+// original Drive file whose bytes were normalized.
 type stockFile struct {
-	info     drive.DriveFileInfo
-	relPath  string
-	parentID string
+	info          drive.DriveFileInfo
+	relPath       string
+	parentID      string
+	sourceDriveID string
+	normalizedSHA string
+}
+
+type stockUploadPublisher interface {
+	Publish(ctx context.Context, cmd delivery.AdminUploadCommand) (*delivery.PublishResult, error)
+}
+
+type stockFolderCreator interface {
+	GetOrCreateFolder(ctx context.Context, name, parentID string) (string, error)
+}
+
+// parseStockNormalizeMode resolves the normalization contract. Derived is the
+// non-destructive default; inplace is refused unless explicitly acknowledged.
+func parseStockNormalizeMode(raw string, legacySet, legacyNormalize, allowInplace bool) (string, error) {
+	mode := strings.ToLower(strings.TrimSpace(raw))
+	if mode == "" {
+		mode = "derived"
+	}
+	if legacySet && !legacyNormalize {
+		mode = "off"
+	}
+	switch mode {
+	case "derived", "off":
+		return mode, nil
+	case "inplace":
+		if !allowInplace {
+			return "", fmt.Errorf("--normalize-mode=inplace requires --allow-inplace-overwrite; use the default --normalize-mode=derived to keep originals untouched")
+		}
+		return mode, nil
+	default:
+		return "", fmt.Errorf("--normalize-mode must be derived, inplace or off (got %q)", raw)
+	}
+}
+
+func flagWasSet(fs *flag.FlagSet, name string) bool {
+	set := false
+	fs.Visit(func(f *flag.Flag) {
+		if f.Name == name {
+			set = true
+		}
+	})
+	return set
 }
 
 type stockFolderIngest struct {
-	cfg    *config.Config
-	log    *zap.Logger
-	root   *wiring.ComposeRoot
-	upload *delivery.AdminUploadService
-	opts   stockFolderOptions
+	cfg           *config.Config
+	log           *zap.Logger
+	root          *wiring.ComposeRoot
+	upload        stockUploadPublisher
+	folderCreator stockFolderCreator
+	opts          stockFolderOptions
 
 	deadLettersBefore int64
 	// indexMu serialises catalog writes: EnqueueAndIndex + WaitForAssetIndexOutbox
@@ -375,47 +418,185 @@ func (ing *stockFolderIngest) processOne(ctx context.Context, file stockFile, po
 		return nil
 	}
 	normalized := false
+	indexFile := file
 	if len(problems) > 0 {
-		if !ing.opts.normalize {
-			return fmt.Errorf("non assembly-ready (%s); rerun without -normalize=false to re-encode", strings.Join(problems, "; "))
+		switch ing.opts.normalizeMode {
+		case "off":
+			return fmt.Errorf("non assembly-ready (%s); --normalize-mode=off disables re-encode", strings.Join(problems, "; "))
+		case "derived", "inplace":
+		default:
+			return fmt.Errorf("unsupported --normalize-mode %q", ing.opts.normalizeMode)
 		}
 		tempPath := localPath + ".normalize.mp4"
-		facts, err = assemblyready.NormalizeVerified(ctx, ing.opts.ffmpegPath, ing.opts.ffprobePath, localPath, tempPath)
+		normalizedFacts, err := assemblyready.NormalizeVerified(ctx, ing.opts.ffmpegPath, ing.opts.ffprobePath, localPath, tempPath)
 		if err != nil {
 			_ = os.Remove(tempPath)
 			return err
 		}
-		if err := ing.replaceInPlace(ctx, file, tempPath); err != nil {
+		if ing.opts.normalizeMode == "derived" {
+			derivedFile, err := ing.publishDerived(ctx, file, tempPath)
 			_ = os.Remove(tempPath)
-			return err
+			if err != nil {
+				return err
+			}
+			indexFile = derivedFile
+		} else {
+			if err := ing.replaceInPlace(ctx, file, tempPath); err != nil {
+				_ = os.Remove(tempPath)
+				return err
+			}
+			if err := os.Rename(tempPath, localPath); err != nil {
+				return fmt.Errorf("replace local copy: %w", err)
+			}
 		}
-		if err := os.Rename(tempPath, localPath); err != nil {
-			return fmt.Errorf("replace local copy: %w", err)
-		}
+		facts = normalizedFacts
 		ing.normalizedFiles.Add(1)
 		normalized = true
 	} else {
 		ing.readyFiles.Add(1)
 	}
-	identity, err := ing.indexOne(ctx, file)
+	identity, err := ing.indexOne(ctx, indexFile)
 	if err != nil {
 		return err
 	}
 	ing.indexedFiles.Add(1)
 	if identity == "" {
-		identity = file.info.ID
+		identity = indexFile.info.ID
 	}
-	fmt.Printf("OK [%d/%d] %s: id=%s normalized=%v level=%s b_frames=%d avcC=%s gop=%d gop_aligned=%v first_keyframe=%v closed_gop=%v\n",
-		position, total, file.relPath, identity, normalized,
+	fmt.Printf("OK [%d/%d] %s: id=%s normalized=%v mode=%s level=%s b_frames=%d avcC=%s gop=%d gop_aligned=%v first_keyframe=%v closed_gop=%v\n",
+		position, total, file.relPath, identity, normalized, ing.opts.normalizeMode,
 		facts.LevelLabel(), facts.HasBFrames, shortSHA(facts.ExtradataSHA256),
 		facts.GOPFrames, facts.GOPAligned, facts.FirstFrameKeyframe, facts.ClosedGOP)
 	return nil
 }
 
-// replaceInPlace uploads the canonical encode over the existing Drive file. The
-// publisher publishes with ConflictOverwrite, so Drive updates the same-name
-// file in the same folder: the file ID must not change, because catalog rows,
-// manifests and pool references key on it.
+// publishDerived uploads the canonical encode as a NEW Drive file in the
+// original parent's `_normalized/` subfolder. It never sets TargetFileID, so
+// the original file and its Drive ID stay untouched. The derived filename is
+// content-addressed and ConflictSkip makes a retry reuse the same derived file.
+// deriveNormalized is the reusable non-destructive normalization path used by
+// onboard-folder: download the original to the local mirror, verify the
+// bitstream, encode the canonical copy and upload it as a derived Drive file.
+// The original Drive file is never modified.
+func (ing *stockFolderIngest) deriveNormalized(ctx context.Context, file stockFile) (stockFile, error) {
+	localPath := ing.localPath(file)
+	if err := os.MkdirAll(filepath.Dir(localPath), 0o755); err != nil {
+		return stockFile{}, fmt.Errorf("create local directory: %w", err)
+	}
+	if err := ing.download(ctx, file.info.ID, localPath); err != nil {
+		return stockFile{}, err
+	}
+	facts, err := assemblyready.ProbeVideo(ctx, ing.opts.ffprobePath, localPath)
+	if err != nil {
+		return stockFile{}, err
+	}
+	if len(facts.Deficiencies()) == 0 {
+		return stockFile{}, fmt.Errorf("clip is already assembly-ready; no derived copy needed")
+	}
+	tempPath := localPath + ".normalize.mp4"
+	if _, err := assemblyready.NormalizeVerified(ctx, ing.opts.ffmpegPath, ing.opts.ffprobePath, localPath, tempPath); err != nil {
+		_ = os.Remove(tempPath)
+		return stockFile{}, err
+	}
+	defer os.Remove(tempPath)
+	return ing.publishDerived(ctx, file, tempPath)
+}
+
+func (ing *stockFolderIngest) publishDerived(ctx context.Context, file stockFile, tempPath string) (stockFile, error) {
+	if ing.upload == nil {
+		return stockFile{}, fmt.Errorf("drive publisher is not wired")
+	}
+	if ing.folderCreator == nil {
+		return stockFile{}, fmt.Errorf("drive uploader is not wired for derived normalization")
+	}
+	parentID := strings.TrimSpace(file.parentID)
+	if parentID == "" {
+		parentID = strings.TrimSpace(ing.opts.folderID)
+	}
+	if parentID == "" {
+		return stockFile{}, fmt.Errorf("original Drive folder is unknown; cannot create _normalized subfolder")
+	}
+	derivedFolderID, err := ing.folderCreator.GetOrCreateFolder(ctx, "_normalized", parentID)
+	if err != nil {
+		return stockFile{}, fmt.Errorf("ensure _normalized Drive subfolder: %w", err)
+	}
+	identity, err := identifyLocalFile(tempPath)
+	if err != nil {
+		return stockFile{}, fmt.Errorf("hash normalized clip: %w", err)
+	}
+	derivedName := derivedStockFilename(file.info, identity.SHA256)
+	result, err := ing.upload.Publish(ctx, delivery.AdminUploadCommand{
+		LocalPath:      tempPath,
+		FolderID:       derivedFolderID,
+		Filename:       derivedName,
+		Description:    "Normalized assembly-ready copy of Drive file " + file.info.ID,
+		ContentHash:    identity.SHA256,
+		IdempotencyKey: capdelivery.DeriveIdempotencyKey(capdelivery.DestinationAdmin, derivedFolderID+"/"+derivedName, identity.SHA256, 1),
+		SizeBytes:      identity.Size,
+		ConflictPolicy: delivery.ConflictSkip,
+	})
+	if err != nil {
+		return stockFile{}, fmt.Errorf("upload derived normalized clip: %w", err)
+	}
+	if result == nil || strings.TrimSpace(result.FileID) == "" {
+		return stockFile{}, fmt.Errorf("upload derived normalized clip: no Drive file ID returned")
+	}
+	relPath := path.Join(path.Dir(file.relPath), "_normalized", derivedName)
+	if path.Dir(file.relPath) == "." {
+		relPath = path.Join("_normalized", derivedName)
+	}
+	return stockFile{
+		info: drive.DriveFileInfo{
+			ID:       result.FileID,
+			Name:     derivedName,
+			MimeType: "video/mp4",
+			Size:     identity.Size,
+		},
+		relPath:       relPath,
+		parentID:      derivedFolderID,
+		sourceDriveID: strings.TrimSpace(file.info.ID),
+		normalizedSHA: identity.SHA256,
+	}, nil
+}
+
+// derivedStockFilename keeps the original stem and adds short source + content
+// tokens so parallel stock folders cannot collide and a changed encode gets a
+// new name instead of overwriting a previous derived copy.
+func derivedStockFilename(file drive.DriveFileInfo, sha string) string {
+	ext := filepath.Ext(file.Name)
+	if ext == "" {
+		ext = ".mp4"
+	}
+	stem := safeDerivedToken(strings.TrimSuffix(filepath.Base(file.Name), filepath.Ext(file.Name)))
+	if stem == "" {
+		stem = "clip"
+	}
+	idPart := safeDerivedToken(file.ID)
+	if len(idPart) > 8 {
+		idPart = idPart[:8]
+	}
+	shaPart := strings.ToLower(strings.TrimSpace(sha))
+	if len(shaPart) > 8 {
+		shaPart = shaPart[:8]
+	}
+	return fmt.Sprintf("%s_normalized_%s_%s%s", stem, idPart, shaPart, ext)
+}
+
+func safeDerivedToken(value string) string {
+	var b strings.Builder
+	for _, r := range strings.TrimSpace(value) {
+		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || r == '_' || r == '-' {
+			b.WriteRune(r)
+		} else {
+			b.WriteByte('_')
+		}
+	}
+	return strings.Trim(b.String(), "_")
+}
+
+// replaceInPlace uploads the canonical encode over the existing Drive file.
+// This path is destructive and is reachable only with the explicit
+// --allow-inplace-overwrite acknowledgement; derived mode never calls it.
 func (ing *stockFolderIngest) replaceInPlace(ctx context.Context, file stockFile, localPath string) error {
 	if ing.upload == nil {
 		return fmt.Errorf("drive publisher is not wired")
@@ -480,7 +661,7 @@ func clipIdentityFromName(name string) string {
 // file: rebinding an existing clip to different bytes is a data change, not an
 // ingest side effect.
 func (ing *stockFolderIngest) identityTarget(ctx context.Context, file stockFile) *asset.Asset {
-	if !ing.opts.reuseYTIdentity {
+	if !ing.opts.reuseYTIdentity || strings.TrimSpace(file.sourceDriveID) != "" {
 		return nil
 	}
 	id := clipIdentityFromName(file.info.Name)
@@ -543,6 +724,18 @@ func (ing *stockFolderIngest) manifestFor(file stockFile) *indexClipManifest {
 	for _, tag := range ing.opts.tags {
 		addTag(tag)
 	}
+	metadata := map[string]string{}
+	if sourceID := strings.TrimSpace(file.sourceDriveID); sourceID != "" {
+		addTag("normalized")
+		metadata["source_asset_id"] = sourceID
+		metadata["source_drive_file_id"] = sourceID
+		metadata["normalization_mode"] = "derived"
+		metadata["normalization_profile"] = "assembly_ready_v1"
+		metadata["copy_eligible"] = "true"
+		if sha := strings.TrimSpace(file.normalizedSHA); sha != "" {
+			metadata["normalized_sha256"] = sha
+		}
+	}
 	localSubdir := ing.opts.localSubdir
 	if relDir != "." && relDir != "" {
 		localSubdir = filepath.Join(localSubdir, filepath.FromSlash(relDir))
@@ -558,6 +751,7 @@ func (ing *stockFolderIngest) manifestFor(file stockFile) *indexClipManifest {
 		Category:    ing.opts.category,
 		Group:       ing.opts.group,
 		LocalSubdir: localSubdir,
+		Metadata:    metadata,
 	}
 }
 

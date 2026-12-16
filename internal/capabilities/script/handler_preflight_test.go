@@ -79,7 +79,7 @@ func postPreflight(t *testing.T, reader AssetPreflightReader, body string) *http
 // text track because its segment is no_voiceover.
 func TestScriptPreflightAcceptsHealthyCatalog(t *testing.T) {
 	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
-		"clip-ok": {ClipID: "clip-ok", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 12000, TextTracks: 1,
+		"clip-ok": {ClipID: "clip-ok", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 15000, TextTracks: 1,
 			LocalPath: "data/media/clips/general/clip-ok.mp4", HasLocalFile: true},
 		"clip-mute": {ClipID: "clip-mute", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 8000,
 			LocalPath: "data/media/clips/general/clip-mute.mp4", HasLocalFile: true},
@@ -386,7 +386,7 @@ func TestScriptPreflightMissingMediaWithoutDriveIsFatal(t *testing.T) {
 // failure nor a stale warning.
 func TestScriptPreflightDriveOnlyClipIsResolvedWithoutWarning(t *testing.T) {
 	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
-		"clip-ok": {ClipID: "clip-ok", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 12000, TextTracks: 1,
+		"clip-ok": {ClipID: "clip-ok", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 15000, TextTracks: 1,
 			LocalPath: "data/media/clips/general/yt_video_0_58_v1.mp4",
 			DriveLink: "https://drive.google.com/file/d/abc/view", HasDriveFile: true},
 		"clip-mute": {ClipID: "clip-mute", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 8000,

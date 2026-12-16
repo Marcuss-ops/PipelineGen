@@ -189,8 +189,11 @@ func TestFinalJobCompiledPlanHoldsClipOnlyTail(t *testing.T) {
 	if end := segment.SourceInUS + segment.SourceDurationUS; end != 2_083_000 {
 		t.Fatalf("clip source window ends at %d, want the certified 2083000", end)
 	}
-	if plan.DurationUS != 2_090_000 {
-		t.Fatalf("plan duration = %d, want the certified audio duration 2090000", plan.DurationUS)
+	if plan.DurationUS != 2_083_000 {
+		t.Fatalf("plan duration = %d, want the canonical video timeline 2083000", plan.DurationUS)
+	}
+	if audio.DurationUS-plan.DurationUS != 7_000 || audio.DurationUS-plan.DurationUS > 65_000 {
+		t.Fatalf("audio container tail = %d us, want the 7 ms AAC padding within the 65 ms tolerance", audio.DurationUS-plan.DurationUS)
 	}
 	if err := finalJobValidateVideoCoverage(plan); err != nil {
 		t.Fatalf("the clip-only plan must leave at most the allowed one-frame final hold: %v", err)

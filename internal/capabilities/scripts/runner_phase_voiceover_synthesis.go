@@ -159,6 +159,14 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 		audioSealedAt := time.Time{}
 		applyMu.Lock()
 		observeCheckpointWait(waitStarted)
+		// Reject a narration longer than its fixed visual source BEFORE sealing
+		// it into the scene or enqueueing its localized render (postmortem 04).
+		// The worker returns an error, so concurrent.Map cancels the remaining
+		// TTS work and the runner fails in the voiceover phase.
+		if err := validateNarrationVisualCoverage(*item.scene, ttsDurationMS(audioRef.Duration)); err != nil {
+			applyMu.Unlock()
+			return voiceoverResult{}, fmt.Errorf("scene %s lang %s: %w", item.sceneID, item.lang, err)
+		}
 		if item.scene.Voiceover == nil {
 			item.scene.Voiceover = make(map[contract.Language]contract.AudioReference)
 		}

@@ -298,6 +298,12 @@ func (a *RemoteFinalJobAdapter) stockDriveReference(ctx context.Context, id stri
 	if saved.Duration <= 0 || len(saved.ContentHash()) != 64 {
 		return nil, fmt.Errorf("stock Drive file %q lacks saved duration or SHA-256 metadata", id)
 	}
+	// Runtime selection must obey the same assembly-ready verdict as preflight
+	// and the warm batch: a mixed pool can contain indexed-but-non-ready rows,
+	// and the Master must never receive one of them in the FINALIZE list.
+	if reason := stockpool.Verdict(saved); reason != "" {
+		return nil, fmt.Errorf("stock Drive file %q is not assembly-ready: %s", id, reason)
+	}
 	// Catalogue first (ticket belen-stefano-postmortem/12): ingest writes size
 	// and SHA together, so asking Drive for every asset added 113 serial
 	// round-trips (~40 s) without answering a question the catalogue cannot.

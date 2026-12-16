@@ -251,7 +251,7 @@ func TestRunner_LocalizedRenderFanout_SourceClipScenesDispatches(t *testing.T) {
 	runner.SetTranslationConcurrency(1)
 	for i := range runner.textGen.(*stubTextGenerator).scenes {
 		runner.textGen.(*stubTextGenerator).scenes[i].Clip = &ClipReference{
-			ID: "clip-source", SHA256: "cccc", DurationUS: 12_000_000,
+			ID: "clip-source", SHA256: "cccc", DurationUS: 15_000_000,
 		}
 		runner.textGen.(*stubTextGenerator).scenes[i].Text["en"] = "This narrated scene explains the important background and context behind the selected story in detail."
 	}
@@ -309,7 +309,7 @@ func TestRunner_LocalizedRenderFanout_RecordsLocalVideo(t *testing.T) {
 	req.Source.ClipIDs = []string{"clip-source", "clip-source", "clip-source"}
 	req.Languages = []Language{"en"}
 	for i := range runner.textGen.(*stubTextGenerator).scenes {
-		runner.textGen.(*stubTextGenerator).scenes[i].Clip = &ClipReference{ID: "clip-source", SHA256: strings.Repeat("b", 64), DurationUS: 12_000_000}
+		runner.textGen.(*stubTextGenerator).scenes[i].Clip = &ClipReference{ID: "clip-source", SHA256: strings.Repeat("b", 64), DurationUS: 15_000_000}
 		runner.textGen.(*stubTextGenerator).scenes[i].Text["en"] = "This narrated scene explains the important background and context behind the selected story in detail."
 	}
 	runID := "run-localized-render-recorded-video"

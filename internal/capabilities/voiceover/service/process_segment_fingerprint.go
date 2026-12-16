@@ -110,13 +110,14 @@ func providerIdentityForTTS(provider TTSProvider, language Language) string {
 // empty for natural); Silence is the resolved cut policy applied by the audio
 // executor.
 type VoiceoverPostPolicy struct {
+	Voice   string
 	Rate    string
 	Pitch   string
 	Silence audio.SilenceRemovalPolicy
 }
 
-func voiceoverPostPolicy(rate, pitch string, silence audio.SilenceRemovalPolicy) VoiceoverPostPolicy {
-	return VoiceoverPostPolicy{Rate: strings.TrimSpace(rate), Pitch: strings.TrimSpace(pitch), Silence: silence.Normalized()}
+func voiceoverPostPolicy(voice, rate, pitch string, silence audio.SilenceRemovalPolicy) VoiceoverPostPolicy {
+	return VoiceoverPostPolicy{Voice: strings.TrimSpace(voice), Rate: strings.TrimSpace(rate), Pitch: strings.TrimSpace(pitch), Silence: silence.Normalized()}
 }
 
 // Fingerprint is stable and explicit: an empty rate is distinct from the
@@ -141,11 +142,13 @@ func (p VoiceoverPostPolicy) Fingerprint() string {
 	// never use a tone offset keep reusing the audio cached before this
 	// contract existed. Any explicit tone invalidates only its own rows.
 	if pitch := strings.TrimSpace(p.Pitch); pitch != "" {
-		// Pitch-normalization-v1 is part of the artifact identity. The provider
-		// pitch alone does not hold the median F0 steady across short Edge TTS
-		// calls; the postprocessor now normalizes Giuseppe's Italian chunks to
-		// the same measured target before hashing/publishing them.
-		fingerprint += ";pitch=" + pitch + ";pitch-normalization-v2=it-giuseppe-f0-163hz-mp3"
+		fingerprint += ";pitch=" + pitch
+		// Only Giuseppe's Italian chunks are F0-normalized by the postprocessor.
+		// Brian (and every other voice) must keep the provider bytes untouched,
+		// so its cache identity must not claim a normalization that never runs.
+		if strings.Contains(strings.ToLower(strings.TrimSpace(p.Voice)), "giuseppe") {
+			fingerprint += ";pitch-normalization-v2=it-giuseppe-f0-163hz-mp3"
+		}
 	}
 	return fingerprint
 }
