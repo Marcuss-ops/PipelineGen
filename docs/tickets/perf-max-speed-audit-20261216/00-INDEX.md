@@ -1,7 +1,7 @@
 # Audit forense velocità massima e sprechi — 2026-12-16
 
 **Data:** 2026-12-16
-**Stato:** APERTO (audit verificato su runtime live, DB SQLite in sola lettura, journald, binario ELF `/usr/local/bin/chronon3d_cli`, `nvidia-smi`, systemd e codice sorgente di `refactored/`, `RenderingGen/`, `Chronon3d/`, `BrainRust/`)
+**Stato:** CHIUSURA PARZIALE (2026-12-16): deployati in produzione `chronon3d_cli` Release (`-O3`, 173 MB), `renderinggen` (fix `chronon.report: false`) e il nuovo binario `pipelinegen` (commit `164648f30`, `/ready` ok `git_dirty=false`). Chiusi sul piano codice+deploy i ticket 02, 05, 06, 08 (e parte di 01/04); restano aperti 03, 07, 09 e i residui di 01/04/05.
 **Scopo:** Verifica puntuale (vero vs falso/impreciso/mancante) degli 8 ticket aperti in [`../perf-waste-20261216/00-INDEX.md`](../perf-waste-20261216/00-INDEX.md) + piani operativi completi **per filo e per segno** per ogni problema reale riscontrato su endpoint, render, GPU, estrazione, audio, preflight e database.
 
 ---

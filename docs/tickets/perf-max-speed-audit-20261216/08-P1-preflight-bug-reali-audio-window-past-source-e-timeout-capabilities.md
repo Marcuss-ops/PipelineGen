@@ -1,7 +1,7 @@
 # 08 — [P1] Fix reale dei 3 bug che hanno ucciso i 6 job di oggi: `media_preflight.go:565-570`, `LOCAL_ENCODE_FORBIDDEN (window_past_source)` e timeout 5s su `veloxmanager.duckdns.org`
 
 **Data:** 2026-12-16
-**Stato:** IMPLEMENTATO nel working tree (2026-12-16): Bug A `validateFixedClipAudio` fail-closed con probe ffprobe cache; Bug B controllo frame-budget in `preflightAssetCheck` (`CLIP_FRAME_MISMATCH`) con `StreamDurationMS` e test di parità arrotondamento `TestFinalJobFrameGridParity`; Bug C errore transitorio tipizzato `CapabilityProbeUnavailableError` con retry, singleflight, cache 60s/stale 5min e classificazione `FailureInfrastructure`. Manca solo la verifica end-to-end sul dry-run reale dopo deploy.
+**Stato:** DEPLOYATO (2026-12-16): nuovo `pipelinegen` commit `164648f30` attivo con fix Bug A (`validateFixedClipAudio` fail-closed + cache ffprobe), Bug B (`CLIP_FRAME_MISMATCH` + `StreamDurationMS` + test parità `TestFinalJobFrameGridParity`) e Bug C (`CapabilityProbeUnavailableError` con retry, singleflight, cache 60s/stale 5min). Test Go mirati verdi. Manca la verifica end-to-end su un dry-run/job reale.
 **Priorità:** P1 — elimina fallimenti dopo 220 s–1.157 s di TTS/render buttati e falsi errori `REMOTE_CAPABILITY_MISSING`
 **Area:** `refactored/internal/capabilities/scripts/mediapreflight/media_preflight.go`, `refactored/internal/capabilities/scripts/finaljob/final_job_plan_source_range.go`, `refactored/internal/capabilities/scripts/finaljob/final_job_plan_dry_run.go`, `refactored/internal/capabilities/scripts/runner/execution.go`, `refactored/internal/capabilities/script/final_job_capability_probe.go`
 **Verdetto rispetto a `perf-waste-20261216/06`:** **4 JOB SU 6 COMPLETAMENTE MAL DIAGNOSTICATI** nel ticket 06! Il ticket 06 aveva:

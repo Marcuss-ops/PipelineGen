@@ -1,7 +1,7 @@
 # 07 — [P1] Eliminare gli sprechi di pipeline: `audio_compile` (133,8 s → <10 s), 3.079 upload Drive sincroni, estrazione YouTube single-pass/NVENC e `asset.text.materialize`
 
 **Data:** 2026-12-16
-**Stato:** APERTO — interventi cross-componente (BrainRust audio_render single-pass, upload Drive async su outbox, taglio YouTube NVENC, asset.text.materialize) non implementati in questa tornata; richiedono build Rust/Go dedicate e verifica end-to-end.
+**Stato:** APERTO (2026-12-16): nessun intervento implementato in questa tornata. Restano da fare: audio_render foreground/BGM lineare (Rust), upload Drive asincroni su outbox per `youtube_clip`/`clip_metadata`, taglio YouTube NVENC per overlay, `ClipWindowExistencePort` + indice unico PG, `asset.text.materialize`. Richiedono build Rust/Go dedicate e verifica end-to-end.
 **Priorità:** P1 — **>7,5 ore di lavoro cumulato oggi** tra `youtube.cut` (5,39 h), `audio_compile` (36 min, fino a 4,3 min/episodio!), `asset.text.materialize` (1,78 h) e 3.079 upload Drive
 **Area:** `BrainRust/pipelinegen-muscles/src/render_audio_execution.rs`, `refactored/internal/capabilities/assets/videomuscles/youtube_pipeline.go`, `refactored/internal/capabilities/mediaexec/cut_mode_resolver.go`, `refactored/internal/capabilities/youtube/ports/ports.go`, `refactored/internal/app/modules/assets/register_sourcing.go`, Drive publisher su `youtube_clip` / `clip_metadata`
 **Verdetto rispetto a `perf-waste-20261216/05`:**

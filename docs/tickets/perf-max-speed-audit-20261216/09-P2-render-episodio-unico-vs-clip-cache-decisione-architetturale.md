@@ -1,7 +1,7 @@
 # 09 — [P2] Valutazione architetturale: render per capitolo / episodio unico vs cache clip cross-episodio
 
 **Data:** 2026-12-16
-**Stato:** APERTO — decisione numerica subordinata alla misura post-deploy di Ticket 01+02+04; nessun `LocalizedMultiSegmentPlan` implementato.
+**Stato:** APERTO (2026-12-16): prerequisiti 01 (Release) e 02 (native avcC) sono ora deployati, ma il Passo 0 (misura di un episodio reale post-deploy e calcolo di `overhead_ratio`) non è stato eseguito: nessun episodio completo è stato renderizzato dopo il deploy. Nessun `LocalizedMultiSegmentPlan` implementato; decisione numerica ancora pendente.
 **Priorità:** P2 (declassato da P1 dopo l'audit forense: i Ticket 01 + 02 + 04 ottengono >80% del guadagno senza rompere la cache cross-episodio!)
 **Area:** `refactored/internal/capabilities/localization/compiler.go`, `refactored/internal/capabilities/scripts/runner_localized_render.go`, `refactored/internal/capabilities/scripts/finaljob/*`, `RenderingGen`
 **Verdetto rispetto a `perf-waste-20261216/04`:** Il ticket 04 sovrastima i benefici del render monolitico per episodio perché:
