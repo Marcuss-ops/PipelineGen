@@ -81,4 +81,7 @@ regexes = [
   "gerry-vz1t3makAz0-explicit-20261213",  # ops/jobs/gerry_scotti_clips_20261213/README.md — deterministic job idempotency key, not a credential
   "gerry-scotti-stock-20261213",  # ops/jobs/gerry_scotti_stock_20261213/README.md — deterministic job idempotency key, not a credential
   "saggezza-carminati-stock-20261215",  # ops/jobs/saggezza_carminati_stock_20261215/run_stock.sh:12 — deterministic Idempotency-Key request identifier, not a credential
+  "garlasco-interviste-rovelli-travaglio-20261216",  # ops/jobs/garlasco_interviste_rovelli_travaglio_20261216/submit.py:14 — deterministic job idempotency key prefix in an ops job submit script, not a credential
+  "saggezza-argint-20261216",  # ops/jobs/saggezza_argint_20261216/submit.py:14 — deterministic job idempotency key prefix in an ops job submit script, not a credential
+  "malanga-05-scendi-dalla-giostra-20261216-v2",  # ops/jobs/malanga_serie5_20261216/submitted_jobs.jsonl:3 — deterministic job idempotency key recorded by the submit script, not a credential
 ]

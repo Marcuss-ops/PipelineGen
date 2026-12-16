@@ -78,10 +78,10 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 		}
 	}
 	return scriptapi.AssetPreflightFact{
-		ClipID:         inspection.ID,
-		MediaType:      inspection.MediaType,
-		LifecycleState: string(inspection.LifecycleState),
-		AssetState:     string(inspection.AssetState),
+		ClipID:           inspection.ID,
+		MediaType:        inspection.MediaType,
+		LifecycleState:   string(inspection.LifecycleState),
+		AssetState:       string(inspection.AssetState),
 		DurationMS:       inspection.DurationMS,
 		StreamDurationMS: metadataInt64(inspection.Metadata, "video_stream_duration_ms"),
 		TextTracks:       len(inspection.TextTracks),
