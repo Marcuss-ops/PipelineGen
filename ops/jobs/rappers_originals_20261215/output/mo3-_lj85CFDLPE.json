@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=_lj85CFDLPE",
+ "title": "Mo3 Tells His Life Story (RIP) VladTV Flashback",
+ "channel": "",
+ "subject": "Mo3",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:01",
+   "end": "01:35",
+   "topic": "Grew up North Dallas Afghanistan to Lane",
+   "vector_description": "North Dallas growing up Afghanistan Lane Mo3 VladTV life story",
+   "summary": "He grew up in North Dallas and starts his life story from the beginning."
+  },
+  {
+   "clip_id": 2,
+   "start": "29:10",
+   "end": "29:44",
+   "topic": "Shooting at a nightclub in shooting",
+   "vector_description": "nightclub shooting Dallas Mo3 VladTV story",
+   "summary": "He talks about a shooting at a nightclub."
+  },
+  {
+   "clip_id": 3,
+   "start": "57:02",
+   "end": "57:37",
+   "topic": "Old ways fixated past did not get anywhere win",
+   "vector_description": "old ways fixated past nowhere extremes win Mo3 Dallas",
+   "summary": "People fixated on old ways that did not get them anywhere will not win."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "35:45",
+   "end": "36:00",
+   "topic": "Real street kid Jordans 501s could not afford never envied",
+   "vector_description": "street kid Jordans 501 Levi jeans afford envy Mo3",
+   "summary": "He could not afford new Jordans and 501s but never envied others."
+  },
+  {
+   "hook_id": 2,
+   "start": "70:00",
+   "end": "70:15",
+   "topic": "50k comments calling him rat phone scrolling",
+   "vector_description": "50k comments rat phone feed Mo3 VladTV",
+   "summary": "He scrolls his feed seeing fifty thousand comments calling someone a rat."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "38:07",
+   "end": "38:20",
+   "topic": "Elevate Dallas artists rising",
+   "vector_description": "elevate Dallas artists rise Mo3 Yella Beezy",
+   "summary": "He talks about elevating Dallas as artists rise."
+  }
+ ]
+}

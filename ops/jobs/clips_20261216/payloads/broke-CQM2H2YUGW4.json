@@ -1,0 +1,323 @@
+{
+ "url": "https://www.youtube.com/watch?v=CQM2H2YUGW4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+  "subfolder_name": "20261216-clips-CQM2H2YUGW4 - DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:07",
+   "end": "00:43",
+   "name": "The OG jeweler at Wes Watson's house: 'Mayweather's broke'",
+   "category": "interview",
+   "source_title": "DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke Due to His Lavish Spending (Part 7)",
+   "source_channel": "djvlad",
+   "summary": "DJ Vlad says a big OG jeweler at Wes Watson's house told him Mayweather is broke because he spends like crazy.",
+   "topics": [
+    "The OG jeweler at Wes Watson's house: 'Mayweather's broke'",
+    "Vlad",
+    "Wes",
+    "Watson",
+    "gioielliere",
+    "Mayweather",
+    "broke",
+    "spende",
+    "folli",
+    "casa",
+    "tour"
+   ],
+   "tags": [
+    "Vlad",
+    "Wes",
+    "Watson",
+    "gioielliere",
+    "Mayweather",
+    "broke",
+    "spende",
+    "folli",
+    "casa",
+    "tour"
+   ],
+   "speakers": [
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Wes Watson",
+    "Gervonta Davis",
+    "Redd Foxx"
+   ]
+  },
+  {
+   "start": "00:52",
+   "end": "01:30",
+   "name": "'No, really. Mayweather's broke': how could he be?",
+   "category": "interview",
+   "source_title": "DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke Due to His Lavish Spending (Part 7)",
+   "source_channel": "djvlad",
+   "summary": "Vlad did not believe it, but the jeweler insisted. He wondered how Mayweather could be broke when his investments should keep growing if he controlled his spending.",
+   "topics": [
+    "'No, really. Mayweather's broke': how could he be?",
+    "Mayweather",
+    "broke",
+    "spend",
+    "like",
+    "crazy",
+    "investimenti",
+    "Google",
+    "Amazon",
+    "Tesla",
+    "combatte"
+   ],
+   "tags": [
+    "Mayweather",
+    "broke",
+    "spend",
+    "like",
+    "crazy",
+    "investimenti",
+    "Google",
+    "Amazon",
+    "Tesla",
+    "combatte"
+   ],
+   "speakers": [
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Wes Watson",
+    "Gervonta Davis",
+    "Redd Foxx"
+   ]
+  },
+  {
+   "start": "01:44",
+   "end": "02:22",
+   "name": "Floyd never flies commercial, only private, always spending",
+   "category": "interview",
+   "source_title": "DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke Due to His Lavish Spending (Part 7)",
+   "source_channel": "djvlad",
+   "summary": "Vlad notes Mayweather only flies private, has many properties and is constantly spending, so it would be easy to burn through the money.",
+   "topics": [
+    "Floyd never flies commercial, only private, always spending",
+    "Mayweather",
+    "aereo",
+    "privato",
+    "commerciale",
+    "proprieta",
+    "denaro",
+    "spese",
+    "continue",
+    "investimenti"
+   ],
+   "tags": [
+    "Mayweather",
+    "aereo",
+    "privato",
+    "commerciale",
+    "proprieta",
+    "denaro",
+    "spese",
+    "continue",
+    "investimenti"
+   ],
+   "speakers": [
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Wes Watson",
+    "Gervonta Davis",
+    "Redd Foxx"
+   ]
+  },
+  {
+   "start": "02:30",
+   "end": "03:00",
+   "name": "Nobody lends you money when you go broke; now he has to take fights",
+   "category": "interview",
+   "source_title": "DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke Due to His Lavish Spending (Part 7)",
+   "source_channel": "djvlad",
+   "summary": "When you go broke at that level nobody cares and nobody gives you loans. Mayweather had Mayweather Promotions and Gervonta Davis, but now he has to take fights to keep up appearances.",
+   "topics": [
+    "Nobody lends you money when you go broke; now he has to take fights",
+    "bancarotta",
+    "prestiti",
+    "Mayweather",
+    "Promotions",
+    "Gervonta",
+    "Davis",
+    "combattere",
+    "floshing",
+    "catene",
+    "milionarie"
+   ],
+   "tags": [
+    "bancarotta",
+    "prestiti",
+    "Mayweather",
+    "Promotions",
+    "Gervonta",
+    "Davis",
+    "combattere",
+    "floshing",
+    "catene",
+    "milionarie"
+   ],
+   "speakers": [
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Wes Watson",
+    "Gervonta Davis",
+    "Redd Foxx"
+   ]
+  },
+  {
+   "start": "00:45",
+   "end": "00:58",
+   "name": "Il gioielliere: 'Mayweather è al verde'. 'No, davvero'",
+   "category": "hook",
+   "source_title": "DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke Due to His Lavish Spending (Part 7)",
+   "source_channel": "djvlad",
+   "summary": "An OG jeweler told me, Mayweather's broke. I said no. He said: no, really, Mayweather's broke.",
+   "topics": [
+    "Il gioielliere: 'Mayweather è al verde'. 'No, davvero'",
+    "gioielliere",
+    "Mayweather",
+    "broke",
+    "davvero",
+    "Vlad"
+   ],
+   "tags": [
+    "gioielliere",
+    "Mayweather",
+    "broke",
+    "davvero",
+    "Vlad"
+   ],
+   "speakers": [
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Wes Watson",
+    "Gervonta Davis",
+    "Redd Foxx"
+   ]
+  },
+  {
+   "start": "03:15",
+   "end": "03:27",
+   "name": "Quando ostenti come Mayweather non puoi scendere",
+   "category": "hook",
+   "source_title": "DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke Due to His Lavish Spending (Part 7)",
+   "source_channel": "djvlad",
+   "summary": "When you floss like Mayweather you can't go down: people will peep any chink in your armor if you're not wearing three or four million-dollar diamond chains.",
+   "topics": [
+    "Quando ostenti come Mayweather non puoi scendere",
+    "ostentare",
+    "Mayweather",
+    "catene",
+    "diamanti",
+    "milioni",
+    "chinks",
+    "armor"
+   ],
+   "tags": [
+    "ostentare",
+    "Mayweather",
+    "catene",
+    "diamanti",
+    "milioni",
+    "chinks",
+    "armor"
+   ],
+   "speakers": [
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Wes Watson",
+    "Gervonta Davis",
+    "Redd Foxx"
+   ]
+  },
+  {
+   "start": "01:04",
+   "end": "01:08",
+   "name": "Spende come un pazzo",
+   "category": "micro",
+   "source_title": "DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke Due to His Lavish Spending (Part 7)",
+   "source_channel": "djvlad",
+   "summary": "He spends like crazy.",
+   "topics": [
+    "Spende come un pazzo",
+    "spende",
+    "folle",
+    "Mayweather"
+   ],
+   "tags": [
+    "spende",
+    "folle",
+    "Mayweather"
+   ],
+   "speakers": [
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Wes Watson",
+    "Gervonta Davis",
+    "Redd Foxx"
+   ]
+  },
+  {
+   "start": "02:32",
+   "end": "02:40",
+   "name": "C'è gente che prega perché tu vada in bancarotta",
+   "category": "micro",
+   "source_title": "DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke Due to His Lavish Spending (Part 7)",
+   "source_channel": "djvlad",
+   "summary": "There are people who actually pray for you to be broke.",
+   "topics": [
+    "C'è gente che prega perché tu vada in bancarotta",
+    "gente",
+    "prega",
+    "bancarotta",
+    "Mayweather",
+    "soldi",
+    "persi"
+   ],
+   "tags": [
+    "gente",
+    "prega",
+    "bancarotta",
+    "Mayweather",
+    "soldi",
+    "persi"
+   ],
+   "speakers": [
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Wes Watson",
+    "Gervonta Davis",
+    "Redd Foxx"
+   ]
+  }
+ ]
+}

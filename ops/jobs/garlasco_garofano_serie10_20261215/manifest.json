@@ -1,0 +1,102 @@
+[
+  {
+    "episode": 1,
+    "slug": "garlasco-garofano-01-corona-registrazioni-garlasco",
+    "project": "garlasco_garofano_01_corona_registrazioni_garlasco",
+    "payload": "ops/jobs/garlasco_garofano_serie10_20261215/payloads/garlasco-garofano-01-corona-registrazioni-garlasco.generate.json",
+    "segments": 72,
+    "unique_clips": 71,
+    "clip_audio_min": 26.63,
+    "total_words": 2200
+  },
+  {
+    "episode": 2,
+    "slug": "garlasco-garofano-02-saviano-sistema-camorra-media",
+    "project": "garlasco_garofano_02_saviano_sistema_camorra_media",
+    "payload": "ops/jobs/garlasco_garofano_serie10_20261215/payloads/garlasco-garofano-02-saviano-sistema-camorra-media.generate.json",
+    "segments": 66,
+    "unique_clips": 65,
+    "clip_audio_min": 26.28,
+    "total_words": 2120
+  },
+  {
+    "episode": 3,
+    "slug": "garlasco-garofano-03-garofano-ris-contatti-2026",
+    "project": "garlasco_garofano_03_garofano_ris_contatti_2026",
+    "payload": "ops/jobs/garlasco_garofano_serie10_20261215/payloads/garlasco-garofano-03-garofano-ris-contatti-2026.generate.json",
+    "segments": 80,
+    "unique_clips": 79,
+    "clip_audio_min": 26.0,
+    "total_words": 2323
+  },
+  {
+    "episode": 4,
+    "slug": "garlasco-garofano-04-accademia-forense-consulenze",
+    "project": "garlasco_garofano_04_accademia_forense_consulenze",
+    "payload": "ops/jobs/garlasco_garofano_serie10_20261215/payloads/garlasco-garofano-04-accademia-forense-consulenze.generate.json",
+    "segments": 60,
+    "unique_clips": 59,
+    "clip_audio_min": 26.27,
+    "total_words": 2020
+  },
+  {
+    "episode": 5,
+    "slug": "garlasco-garofano-05-sempio-impronta-33-dna",
+    "project": "garlasco_garofano_05_sempio_impronta_33_dna",
+    "payload": "ops/jobs/garlasco_garofano_serie10_20261215/payloads/garlasco-garofano-05-sempio-impronta-33-dna.generate.json",
+    "segments": 72,
+    "unique_clips": 71,
+    "clip_audio_min": 26.43,
+    "total_words": 2230
+  },
+  {
+    "episode": 6,
+    "slug": "garlasco-garofano-06-stasi-revisione-brescia",
+    "project": "garlasco_garofano_06_stasi_revisione_brescia",
+    "payload": "ops/jobs/garlasco_garofano_serie10_20261215/payloads/garlasco-garofano-06-stasi-revisione-brescia.generate.json",
+    "segments": 74,
+    "unique_clips": 73,
+    "clip_audio_min": 26.0,
+    "total_words": 2249
+  },
+  {
+    "episode": 7,
+    "slug": "garlasco-garofano-07-marco-poggi-intercettazioni",
+    "project": "garlasco_garofano_07_marco_poggi_intercettazioni",
+    "payload": "ops/jobs/garlasco_garofano_serie10_20261215/payloads/garlasco-garofano-07-marco-poggi-intercettazioni.generate.json",
+    "segments": 78,
+    "unique_clips": 77,
+    "clip_audio_min": 26.33,
+    "total_words": 2310
+  },
+  {
+    "episode": 8,
+    "slug": "garlasco-garofano-08-archiviazione-2017-sei-indagati",
+    "project": "garlasco_garofano_08_archiviazione_2017_sei_indagati",
+    "payload": "ops/jobs/garlasco_garofano_serie10_20261215/payloads/garlasco-garofano-08-archiviazione-2017-sei-indagati.generate.json",
+    "segments": 70,
+    "unique_clips": 69,
+    "clip_audio_min": 26.57,
+    "total_words": 2189
+  },
+  {
+    "episode": 9,
+    "slug": "garlasco-garofano-09-lovati-difese-tribunale",
+    "project": "garlasco_garofano_09_lovati_difese_tribunale",
+    "payload": "ops/jobs/garlasco_garofano_serie10_20261215/payloads/garlasco-garofano-09-lovati-difese-tribunale.generate.json",
+    "segments": 70,
+    "unique_clips": 69,
+    "clip_audio_min": 26.5,
+    "total_words": 2178
+  },
+  {
+    "episode": 10,
+    "slug": "garlasco-garofano-10-verita-processuale-2007-2027",
+    "project": "garlasco_garofano_10_verita_processuale_2007_2027",
+    "payload": "ops/jobs/garlasco_garofano_serie10_20261215/payloads/garlasco-garofano-10-verita-processuale-2007-2027.generate.json",
+    "segments": 76,
+    "unique_clips": 75,
+    "clip_audio_min": 26.42,
+    "total_words": 2268
+  }
+]

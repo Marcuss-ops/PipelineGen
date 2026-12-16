@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=VW1ENt8HNtE",
+ "title": "THF Bayzoo on Growing Up in Chicago, Beating Bodies, King Von & More",
+ "channel": "",
+ "subject": "THF Bayzoo",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:26",
+   "end": "01:00",
+   "topic": "Chicago legends already over-interviewed Bayzoo last piece",
+   "vector_description": "Chicago legends over interviewed puzzle THF Bayzoo No Jumper Cabrini Green",
+   "summary": "Bayzoo is framed as the last piece of the Chicago story who can speak from the horse mouth."
+  },
+  {
+   "clip_id": 2,
+   "start": "04:29",
+   "end": "05:05",
+   "topic": "Fighting legal situations judging me off other people content",
+   "vector_description": "legal situations murder case home fighting judged content creators name THF Bayzoo",
+   "summary": "He says he fought legal situations and people judge him from other creators using his name."
+  },
+  {
+   "clip_id": 3,
+   "start": "08:31",
+   "end": "09:06",
+   "topic": "Cabrini Green most dangerous part drives from airport",
+   "vector_description": "Cabrini Green 2006 dating girl airport dangerous Chicago THF Bayzoo",
+   "summary": "He recalls Cabrini Green being pointed out from the highway as the most dangerous part of Chicago."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "12:41",
+   "end": "12:57",
+   "topic": "Baseball whole community championships",
+   "vector_description": "baseball infatuated sport community championship games THF Bayzoo grew up",
+   "summary": "Baseball was his sport and the whole community played championship games."
+  },
+  {
+   "hook_id": 2,
+   "start": "17:02",
+   "end": "17:16",
+   "topic": "Fake little bully everybody already knew me",
+   "vector_description": "new kid block bully shorty name THF Bayzoo fighting",
+   "summary": "He was no new kid nobody knew; everybody already knew him and he got his name early."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "21:12",
+   "end": "21:24",
+   "topic": "Hate for no reason side hating",
+   "vector_description": "hate no reason prosper side hating Chicago THF Bayzoo",
+   "summary": "People he grew up with hate for no reason while he tries to prosper."
+  }
+ ]
+}

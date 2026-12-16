@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=3pwR26nP97Y",
+ "title": "King Von LAST Interview Million Dollaz Worth of Game Episode 86 Stay Out Of My Lane",
+ "channel": "",
+ "subject": "King Von",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:32",
+   "end": "02:06",
+   "topic": "Chicago dangerous two blocks away Philly comparison",
+   "vector_description": "Chicago dangerous two blocks beef Philly Diamond Street King Von",
+   "summary": "Beef two blocks away is normal in Chicago like Philly streets a short distance apart."
+  },
+  {
+   "clip_id": 2,
+   "start": "08:41",
+   "end": "09:15",
+   "topic": "I was in jail most time Chicago getting dangerous",
+   "vector_description": "jail most time dangerous Chicago Philly shot weekend King Von",
+   "summary": "He was in jail most of the time while Chicago got dangerous."
+  },
+  {
+   "clip_id": 3,
+   "start": "27:00",
+   "end": "27:36",
+   "topic": "Putting Chicago back Chief Keef Lil Durk since",
+   "vector_description": "putting Chicago back Chief Keef Lil Durk music King Von",
+   "summary": "He did not sit down planning to put Chicago back; Chief Keef and Lil Durk never left."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "13:24",
+   "end": "13:39",
+   "topic": "Number two single country man not here see this",
+   "vector_description": "number two single country touring hurt man Al not here King Von",
+   "summary": "With the number two single touring the man who hurt most was not there to see it."
+  },
+  {
+   "hook_id": 2,
+   "start": "23:00",
+   "end": "23:14",
+   "topic": "Watched 40 Chicago documentary feel know every",
+   "vector_description": "Chicago documentary series watched 40 know everybody King Von",
+   "summary": "He watched forty Chicago documentaries in one night and felt he knew everybody."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "31:11",
+   "end": "31:23",
+   "topic": "Dangerous man chilling smooth do not believe lying",
+   "vector_description": "dangerous chilling smooth believe lying cool King Von",
+   "summary": "Hosts say do not believe what people say; he is chilling and smooth."
+  }
+ ]
+}

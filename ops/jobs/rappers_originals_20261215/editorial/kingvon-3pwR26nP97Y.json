@@ -1,0 +1,69 @@
+{
+ "group": "kingvon",
+ "video_url": "https://www.youtube.com/watch?v=3pwR26nP97Y",
+ "title": "King Von LAST Interview Million Dollaz Worth of Game Episode 86 Stay Out Of My Lane",
+ "channel": "",
+ "celebrity": "King Von",
+ "speakers": [
+  "King Von"
+ ],
+ "mentioned_people": [
+  "King Von"
+ ],
+ "folder_id": "14Eec-sgnO9i83svQr2TGHTusKhs7NB6b",
+ "subfolder_name": "20261215-clips-3pwR26nP97Y - King Von LAST Interview Million Dollaz Worth of Game Episode ",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:32",
+   "end": "02:07",
+   "topic": "Chicago dangerous two blocks away Philly comparison",
+   "vector_description": "Chicago dangerous two blocks beef Philly Diamond Street King Von",
+   "summary": "Beef two blocks away is normal in Chicago like Philly streets a short distance apart."
+  },
+  {
+   "clip_id": 2,
+   "start": "08:40",
+   "end": "09:15",
+   "topic": "I was in jail most time Chicago getting dangerous",
+   "vector_description": "jail most time dangerous Chicago Philly shot weekend King Von",
+   "summary": "He was in jail most of the time while Chicago got dangerous."
+  },
+  {
+   "clip_id": 3,
+   "start": "27:00",
+   "end": "27:35",
+   "topic": "Putting Chicago back Chief Keef Lil Durk since",
+   "vector_description": "putting Chicago back Chief Keef Lil Durk music King Von",
+   "summary": "He did not sit down planning to put Chicago back; Chief Keef and Lil Durk never left."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "13:26",
+   "end": "13:41",
+   "topic": "Number two single country man not here see this",
+   "vector_description": "number two single country touring hurt man Al not here King Von",
+   "summary": "With the number two single touring the man who hurt most was not there to see it."
+  },
+  {
+   "hook_id": 2,
+   "start": "23:00",
+   "end": "23:15",
+   "topic": "Watched 40 Chicago documentary feel know every",
+   "vector_description": "Chicago documentary series watched 40 know everybody King Von",
+   "summary": "He watched forty Chicago documentaries in one night and felt he knew everybody."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "31:11",
+   "end": "31:24",
+   "topic": "Dangerous man chilling smooth do not believe lying",
+   "vector_description": "dangerous chilling smooth believe lying cool King Von",
+   "summary": "Hosts say do not believe what people say; he is chilling and smooth."
+  }
+ ]
+}

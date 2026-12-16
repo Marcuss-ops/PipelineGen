@@ -1,0 +1,402 @@
+{
+ "url": "https://www.youtube.com/watch?v=KTHUxAJPhqg",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+  "subfolder_name": "20261216-clips-KTHUxAJPhqg - Floyd Mayweather Is Broke - Gambled 7 Figures a Month",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:23",
+   "end": "00:54",
+   "name": "'Floyd's broke': staff unpaid for two months, seven figures gambled a month",
+   "category": "interview",
+   "source_title": "Big Homie .CC: Floyd Mayweather Is Broke; He Gambled 7 Figures A Month & Couldn’t Pay Staff",
+   "source_channel": "Cam Capone News",
+   "summary": "A security worker says he knew Floyd was broke because people kept saying Floyd had not paid them in two months, and he was betting seven figures a month.",
+   "topics": [
+    "'Floyd's broke': staff unpaid for two months, seven figures gambled a month",
+    "Floyd",
+    "Mayweather",
+    "broke",
+    "sicurezza",
+    "staff",
+    "pagati",
+    "due",
+    "mesi",
+    "scommesse",
+    "sette",
+    "cifre",
+    "mese"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "broke",
+    "sicurezza",
+    "staff",
+    "pagati",
+    "due",
+    "mesi",
+    "scommesse",
+    "sette",
+    "cifre",
+    "mese"
+   ],
+   "speakers": [
+    "Big Homie .CC",
+    "Cam Capone"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Mike Tyson",
+    "Manny Pacquiao",
+    "Patek Philippe",
+    "Grant Cardone"
+   ]
+  },
+  {
+   "start": "01:32",
+   "end": "02:09",
+   "name": "The bounced $200,000 check for a Patek Philippe",
+   "category": "interview",
+   "source_title": "Big Homie .CC: Floyd Mayweather Is Broke; He Gambled 7 Figures A Month & Couldn’t Pay Staff",
+   "source_channel": "Cam Capone News",
+   "summary": "Floyd bought a Patek Philippe and wrote a $200,000 check that bounced due to insufficient funds. The jeweler sued; grand theft could bring up to 20 years.",
+   "topics": [
+    "The bounced $200,000 check for a Patek Philippe",
+    "Patek",
+    "Philippe",
+    "assegno",
+    "200.000",
+    "dollari",
+    "insoluto",
+    "frode",
+    "grand",
+    "theft",
+    "anni",
+    "prigione",
+    "Mayweather"
+   ],
+   "tags": [
+    "Patek",
+    "Philippe",
+    "assegno",
+    "200.000",
+    "dollari",
+    "insoluto",
+    "frode",
+    "grand",
+    "theft",
+    "anni",
+    "prigione",
+    "Mayweather"
+   ],
+   "speakers": [
+    "Big Homie .CC",
+    "Cam Capone"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Mike Tyson",
+    "Manny Pacquiao",
+    "Patek Philippe",
+    "Grant Cardone"
+   ]
+  },
+  {
+   "start": "02:13",
+   "end": "02:45",
+   "name": "Stuck in Dubai and Saudi Arabia over missing watches",
+   "category": "interview",
+   "source_title": "Big Homie .CC: Floyd Mayweather Is Broke; He Gambled 7 Figures A Month & Couldn’t Pay Staff",
+   "source_channel": "Cam Capone News",
+   "summary": "Floyd could not leave Saudi Arabia and Dubai for months because some watches were missing; he had to do an event to recoup the money before leaving.",
+   "topics": [
+    "Stuck in Dubai and Saudi Arabia over missing watches",
+    "Dubai",
+    "Arabia",
+    "Saudita",
+    "orologi",
+    "mancanti",
+    "bloccato",
+    "mesi",
+    "evento",
+    "contratto",
+    "Mayweather"
+   ],
+   "tags": [
+    "Dubai",
+    "Arabia",
+    "Saudita",
+    "orologi",
+    "mancanti",
+    "bloccato",
+    "mesi",
+    "evento",
+    "contratto",
+    "Mayweather"
+   ],
+   "speakers": [
+    "Big Homie .CC",
+    "Cam Capone"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Mike Tyson",
+    "Manny Pacquiao",
+    "Patek Philippe",
+    "Grant Cardone"
+   ]
+  },
+  {
+   "start": "03:27",
+   "end": "04:01",
+   "name": "Gambling debts so severe he changed the pilots on his plane",
+   "category": "interview",
+   "source_title": "Big Homie .CC: Floyd Mayweather Is Broke; He Gambled 7 Figures A Month & Couldn’t Pay Staff",
+   "source_channel": "Cam Capone News",
+   "summary": "Some gambling debts were so severe that he had to change the pilots on his plane because the people he owed refused to fly with him unless paid.",
+   "topics": [
+    "Gambling debts so severe he changed the pilots on his plane",
+    "debiti",
+    "gioco",
+    "piloti",
+    "aereo",
+    "cambiare",
+    "creditori",
+    "rifiutano",
+    "volare",
+    "pagare",
+    "Mayweather"
+   ],
+   "tags": [
+    "debiti",
+    "gioco",
+    "piloti",
+    "aereo",
+    "cambiare",
+    "creditori",
+    "rifiutano",
+    "volare",
+    "pagare",
+    "Mayweather"
+   ],
+   "speakers": [
+    "Big Homie .CC",
+    "Cam Capone"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Mike Tyson",
+    "Manny Pacquiao",
+    "Patek Philippe",
+    "Grant Cardone"
+   ]
+  },
+  {
+   "start": "05:50",
+   "end": "06:27",
+   "name": "Signed for $5,000 to host a nightclub",
+   "category": "interview",
+   "source_title": "Big Homie .CC: Floyd Mayweather Is Broke; He Gambled 7 Figures A Month & Couldn’t Pay Staff",
+   "source_channel": "Cam Capone News",
+   "summary": "The speaker says he just saw Floyd signed for $5,000 to host a nightclub: if you still had the money, you would not accept that.",
+   "topics": [
+    "Signed for $5,000 to host a nightclub",
+    "Floyd",
+    "Mayweather",
+    "5000",
+    "dollari",
+    "nightclub",
+    "host",
+    "serata",
+    "borse",
+    "Instagram",
+    "spendere"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "5000",
+    "dollari",
+    "nightclub",
+    "host",
+    "serata",
+    "borse",
+    "Instagram",
+    "spendere"
+   ],
+   "speakers": [
+    "Big Homie .CC",
+    "Cam Capone"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Mike Tyson",
+    "Manny Pacquiao",
+    "Patek Philippe",
+    "Grant Cardone"
+   ]
+  },
+  {
+   "start": "00:25",
+   "end": "00:39",
+   "name": "Floyd è al verde e la gente fatica ad accettarlo",
+   "category": "hook",
+   "source_title": "Big Homie .CC: Floyd Mayweather Is Broke; He Gambled 7 Figures A Month & Couldn’t Pay Staff",
+   "source_channel": "Cam Capone News",
+   "summary": "I was like, dude, Floyd's broke. People had a hard time accepting it. You know how many guys say Floyd hasn't paid us in 2 months?",
+   "topics": [
+    "Floyd è al verde e la gente fatica ad accettarlo",
+    "Floyd",
+    "broke",
+    "gente",
+    "fatica",
+    "accettare",
+    "sicurezza",
+    "pagati"
+   ],
+   "tags": [
+    "Floyd",
+    "broke",
+    "gente",
+    "fatica",
+    "accettare",
+    "sicurezza",
+    "pagati"
+   ],
+   "speakers": [
+    "Big Homie .CC",
+    "Cam Capone"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Mike Tyson",
+    "Manny Pacquiao",
+    "Patek Philippe",
+    "Grant Cardone"
+   ]
+  },
+  {
+   "start": "00:41",
+   "end": "00:54",
+   "name": "Non puoi mandare avanti un'azienda se scommetti sette cifre al mese",
+   "category": "hook",
+   "source_title": "Big Homie .CC: Floyd Mayweather Is Broke; He Gambled 7 Figures A Month & Couldn’t Pay Staff",
+   "source_channel": "Cam Capone News",
+   "summary": "You can't run a stable business and you're betting seven figures a month.",
+   "topics": [
+    "Non puoi mandare avanti un'azienda se scommetti sette cifre al mese",
+    "azienda",
+    "stabile",
+    "scommesse",
+    "sette",
+    "cifre",
+    "mese",
+    "Mayweather"
+   ],
+   "tags": [
+    "azienda",
+    "stabile",
+    "scommesse",
+    "sette",
+    "cifre",
+    "mese",
+    "Mayweather"
+   ],
+   "speakers": [
+    "Big Homie .CC",
+    "Cam Capone"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Mike Tyson",
+    "Manny Pacquiao",
+    "Patek Philippe",
+    "Grant Cardone"
+   ]
+  },
+  {
+   "start": "03:37",
+   "end": "03:49",
+   "name": "Dovette cambiare i piloti del suo aereo",
+   "category": "micro",
+   "source_title": "Big Homie .CC: Floyd Mayweather Is Broke; He Gambled 7 Figures A Month & Couldn’t Pay Staff",
+   "source_channel": "Cam Capone News",
+   "summary": "Some of his gambling debts were so severe that he had to change the pilots on his plane because the people he owed refused to fly with him unless he paid.",
+   "topics": [
+    "Dovette cambiare i piloti del suo aereo",
+    "cambiare",
+    "piloti",
+    "aereo",
+    "debiti",
+    "gioco",
+    "creditori",
+    "Mayweather"
+   ],
+   "tags": [
+    "cambiare",
+    "piloti",
+    "aereo",
+    "debiti",
+    "gioco",
+    "creditori",
+    "Mayweather"
+   ],
+   "speakers": [
+    "Big Homie .CC",
+    "Cam Capone"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Mike Tyson",
+    "Manny Pacquiao",
+    "Patek Philippe",
+    "Grant Cardone"
+   ]
+  },
+  {
+   "start": "04:42",
+   "end": "04:48",
+   "name": "Ha appena venduto il suo aereo",
+   "category": "micro",
+   "source_title": "Big Homie .CC: Floyd Mayweather Is Broke; He Gambled 7 Figures A Month & Couldn’t Pay Staff",
+   "source_channel": "Cam Capone News",
+   "summary": "He just sold his plane.",
+   "topics": [
+    "Ha appena venduto il suo aereo",
+    "venduto",
+    "aereo",
+    "privato",
+    "Mayweather"
+   ],
+   "tags": [
+    "venduto",
+    "aereo",
+    "privato",
+    "Mayweather"
+   ],
+   "speakers": [
+    "Big Homie .CC",
+    "Cam Capone"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Mike Tyson",
+    "Manny Pacquiao",
+    "Patek Philippe",
+    "Grant Cardone"
+   ]
+  }
+ ]
+}

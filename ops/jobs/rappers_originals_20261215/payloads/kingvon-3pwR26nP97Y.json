@@ -1,0 +1,253 @@
+{
+ "url": "https://www.youtube.com/watch?v=3pwR26nP97Y",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "14Eec-sgnO9i83svQr2TGHTusKhs7NB6b",
+  "subfolder_name": "20261215-clips-3pwR26nP97Y - King Von LAST Interview Million Dollaz Worth of Game Episode ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:32",
+   "end": "02:06",
+   "name": "Chicago dangerous two blocks away Philly comparison",
+   "category": "interview",
+   "source_title": "King Von LAST Interview Million Dollaz Worth of Game Episode 86 Stay Out Of My Lane",
+   "source_channel": "",
+   "summary": "Beef two blocks away is normal in Chicago like Philly streets a short distance apart.",
+   "topics": [
+    "Chicago dangerous two blocks away Philly comparison",
+    "Chicago",
+    "dangerous",
+    "two",
+    "blocks",
+    "beef",
+    "Philly",
+    "Diamond",
+    "Street",
+    "King",
+    "Von"
+   ],
+   "tags": [
+    "Chicago",
+    "dangerous",
+    "two",
+    "blocks",
+    "beef",
+    "Philly",
+    "Diamond",
+    "Street",
+    "King",
+    "Von"
+   ],
+   "speakers": [
+    "King Von"
+   ],
+   "mentioned_people": [
+    "King Von"
+   ]
+  },
+  {
+   "start": "08:41",
+   "end": "09:15",
+   "name": "I was in jail most time Chicago getting dangerous",
+   "category": "interview",
+   "source_title": "King Von LAST Interview Million Dollaz Worth of Game Episode 86 Stay Out Of My Lane",
+   "source_channel": "",
+   "summary": "He was in jail most of the time while Chicago got dangerous.",
+   "topics": [
+    "I was in jail most time Chicago getting dangerous",
+    "jail",
+    "most",
+    "time",
+    "dangerous",
+    "Chicago",
+    "Philly",
+    "shot",
+    "weekend",
+    "King",
+    "Von"
+   ],
+   "tags": [
+    "jail",
+    "most",
+    "time",
+    "dangerous",
+    "Chicago",
+    "Philly",
+    "shot",
+    "weekend",
+    "King",
+    "Von"
+   ],
+   "speakers": [
+    "King Von"
+   ],
+   "mentioned_people": [
+    "King Von"
+   ]
+  },
+  {
+   "start": "27:00",
+   "end": "27:36",
+   "name": "Putting Chicago back Chief Keef Lil Durk since",
+   "category": "interview",
+   "source_title": "King Von LAST Interview Million Dollaz Worth of Game Episode 86 Stay Out Of My Lane",
+   "source_channel": "",
+   "summary": "He did not sit down planning to put Chicago back; Chief Keef and Lil Durk never left.",
+   "topics": [
+    "Putting Chicago back Chief Keef Lil Durk since",
+    "putting",
+    "Chicago",
+    "back",
+    "Chief",
+    "Keef",
+    "Lil",
+    "Durk",
+    "music",
+    "King",
+    "Von"
+   ],
+   "tags": [
+    "putting",
+    "Chicago",
+    "back",
+    "Chief",
+    "Keef",
+    "Lil",
+    "Durk",
+    "music",
+    "King",
+    "Von"
+   ],
+   "speakers": [
+    "King Von"
+   ],
+   "mentioned_people": [
+    "King Von"
+   ]
+  },
+  {
+   "start": "13:24",
+   "end": "13:39",
+   "name": "Number two single country man not here see this",
+   "category": "hook",
+   "source_title": "King Von LAST Interview Million Dollaz Worth of Game Episode 86 Stay Out Of My Lane",
+   "source_channel": "",
+   "summary": "With the number two single touring the man who hurt most was not there to see it.",
+   "topics": [
+    "Number two single country man not here see this",
+    "number",
+    "two",
+    "single",
+    "country",
+    "touring",
+    "hurt",
+    "man",
+    "not",
+    "here",
+    "King",
+    "Von"
+   ],
+   "tags": [
+    "number",
+    "two",
+    "single",
+    "country",
+    "touring",
+    "hurt",
+    "man",
+    "not",
+    "here",
+    "King",
+    "Von"
+   ],
+   "speakers": [
+    "King Von"
+   ],
+   "mentioned_people": [
+    "King Von"
+   ]
+  },
+  {
+   "start": "23:00",
+   "end": "23:14",
+   "name": "Watched 40 Chicago documentary feel know every",
+   "category": "hook",
+   "source_title": "King Von LAST Interview Million Dollaz Worth of Game Episode 86 Stay Out Of My Lane",
+   "source_channel": "",
+   "summary": "He watched forty Chicago documentaries in one night and felt he knew everybody.",
+   "topics": [
+    "Watched 40 Chicago documentary feel know every",
+    "Chicago",
+    "documentary",
+    "series",
+    "watched",
+    "know",
+    "everybody",
+    "King",
+    "Von"
+   ],
+   "tags": [
+    "Chicago",
+    "documentary",
+    "series",
+    "watched",
+    "know",
+    "everybody",
+    "King",
+    "Von"
+   ],
+   "speakers": [
+    "King Von"
+   ],
+   "mentioned_people": [
+    "King Von"
+   ]
+  },
+  {
+   "start": "31:11",
+   "end": "31:23",
+   "name": "Dangerous man chilling smooth do not believe lying",
+   "category": "micro",
+   "source_title": "King Von LAST Interview Million Dollaz Worth of Game Episode 86 Stay Out Of My Lane",
+   "source_channel": "",
+   "summary": "Hosts say do not believe what people say; he is chilling and smooth.",
+   "topics": [
+    "Dangerous man chilling smooth do not believe lying",
+    "dangerous",
+    "chilling",
+    "smooth",
+    "believe",
+    "lying",
+    "cool",
+    "King",
+    "Von"
+   ],
+   "tags": [
+    "dangerous",
+    "chilling",
+    "smooth",
+    "believe",
+    "lying",
+    "cool",
+    "King",
+    "Von"
+   ],
+   "speakers": [
+    "King Von"
+   ],
+   "mentioned_people": [
+    "King Von"
+   ]
+  }
+ ]
+}

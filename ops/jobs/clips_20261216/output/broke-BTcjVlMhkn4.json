@@ -1,0 +1,100 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=BTcjVlMhkn4",
+ "title": "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+ "channel": "Big Ak News",
+ "subject": "Floyd Mayweather",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:45",
+   "topic": "Floyd says Instagram was hacked: he owes lawsuits, jewelry, credit cards and the IRS",
+   "vector_description": "Floyd Mayweather Instagram hacked debiti cause gioielli carte di credito IRS finanziaria",
+   "summary": "Floyd insists his Instagram was hacked, but he owes a lot: lawsuits, jewelry, credit card companies and the IRS. His boxing money comes and goes."
+  },
+  {
+   "clip_id": 2,
+   "start": "03:22",
+   "end": "04:02",
+   "topic": "The leaked post: Hermes bags before paying staff and taxes cost me everything",
+   "vector_description": "Floyd Mayweather borse Hermes staff tasse bollette base spendere piu del dovuto dichiarazione",
+   "summary": "The viral post says he is behind on basic bills because he spent more than he had, buying women Hermes bags before paying staff and taxes. Floyd answered that his pages were hacked."
+  },
+  {
+   "clip_id": 3,
+   "start": "04:39",
+   "end": "05:19",
+   "topic": "I don't think his page was hacked: he gutted his team, they locked him out",
+   "vector_description": "Floyd Mayweather pagina non hackerata team soci imbrogli furto 300 milioni bloccato account",
+   "summary": "The host doubts the hack: Floyd gutted his team, accused partners of embezzling up to $300 million, and they probably locked him out to post their side."
+  },
+  {
+   "clip_id": 4,
+   "start": "08:22",
+   "end": "09:00",
+   "topic": "The father figure who stole $350 million: Al Haymon and the Showtime deal",
+   "vector_description": "Floyd Mayweather figura paterna 350 milioni Al Haymon Showtime assegni incassati",
+   "summary": "Floyd says a father figure stole $350 million from him. The host thinks he means Al Haymon, the middleman who allegedly pocketed his Showtime checks."
+  },
+  {
+   "clip_id": 5,
+   "start": "11:06",
+   "end": "11:45",
+   "topic": "The Showtime deal: six fights, $410 million from the Pacquiao fight",
+   "vector_description": "Showtime accordo sei incontri 250 milioni revenue pay-per-view Pacquiao 4.4 milioni 410 milioni",
+   "summary": "Floyd's Showtime deal was six fights worth about $200 million, over $250 million with pay-per-view. The Pacquiao fight did 4.4 million buys and $410 million in revenue."
+  },
+  {
+   "clip_id": 6,
+   "start": "28:11",
+   "end": "28:42",
+   "topic": "50 Cent bought Floyd's Hublot Big Bang at a pawn shop for just over $200K",
+   "vector_description": "50 Cent Hublot Big Bang Floyd 200.000 dollari pawn shop rivenditore secondario valore 1.1 milione 2015",
+   "summary": "50 Cent bought a diamond-encrusted Hublot Big Bang that belonged to Floyd for just over $200,000 at a pawn shop or secondary dealer. The watch was reportedly worth $1.1 million in 2015."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:06",
+   "end": "00:16",
+   "topic": "Floyd sta attraversando qualcosa, ma non sappiamo quanto grave",
+   "vector_description": "Floyd Mayweather attraversando qualcosa problemi extent rumors",
+   "summary": "Floyd seemingly is going through something. We just don't know exactly what the extent is."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:22",
+   "end": "03:32",
+   "topic": "Dietro le bollette base: borse Hermes prima di pagare staff e tasse",
+   "vector_description": "bollette base borse Hermes staff tasse sbaglio costato tutto Floyd",
+   "summary": "Truth is I'm behind on basic bills because I spent more than I had. Buying women Hermes bags before paying off my staff and taxes was a mistake that cost me everything."
+  },
+  {
+   "hook_id": 3,
+   "start": "08:22",
+   "end": "08:31",
+   "topic": "Una figura paterna gli ha rubato 350 milioni",
+   "vector_description": "figura paterna rubato 350 milioni Floyd Mayweather",
+   "summary": "It was a guy who was sort of like a father figure, but he stole 350 million from me."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "08:31",
+   "end": "08:36",
+   "topic": "Sta descrivendo Al Haymon?",
+   "vector_description": "Al Haymon 350 milioni Floyd accusa",
+   "summary": "I think he's describing Al Haymon, right?"
+  },
+  {
+   "micro_id": 2,
+   "start": "04:45",
+   "end": "04:53",
+   "topic": "Secondo me la sua pagina non è stata hackerata",
+   "vector_description": "pagina non hackerata gutting team Floyd Mayweather",
+   "summary": "I don't think his page was hacked at all. He's been gutting his team."
+  }
+ ]
+}

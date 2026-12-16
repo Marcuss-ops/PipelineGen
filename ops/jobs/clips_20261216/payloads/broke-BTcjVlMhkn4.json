@@ -1,0 +1,504 @@
+{
+ "url": "https://www.youtube.com/watch?v=BTcjVlMhkn4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+  "subfolder_name": "20261216-clips-BTcjVlMhkn4 - Floyd Mayweather Allegedly Completely Broke After Making a Billion",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:45",
+   "name": "Floyd says Instagram was hacked: he owes lawsuits, jewelry, credit cards and the IRS",
+   "category": "interview",
+   "source_title": "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+   "source_channel": "Big Ak News",
+   "summary": "Floyd insists his Instagram was hacked, but he owes a lot: lawsuits, jewelry, credit card companies and the IRS. His boxing money comes and goes.",
+   "topics": [
+    "Floyd says Instagram was hacked: he owes lawsuits, jewelry, credit cards and the IRS",
+    "Floyd",
+    "Mayweather",
+    "Instagram",
+    "hacked",
+    "debiti",
+    "cause",
+    "gioielli",
+    "carte",
+    "credito",
+    "IRS",
+    "finanziaria"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "Instagram",
+    "hacked",
+    "debiti",
+    "cause",
+    "gioielli",
+    "carte",
+    "credito",
+    "IRS",
+    "finanziaria"
+   ],
+   "speakers": [
+    "Big Ak News"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Showtime",
+    "Manny Pacquiao",
+    "Ethereum Max"
+   ]
+  },
+  {
+   "start": "03:22",
+   "end": "04:02",
+   "name": "The leaked post: Hermes bags before paying staff and taxes cost me everything",
+   "category": "interview",
+   "source_title": "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+   "source_channel": "Big Ak News",
+   "summary": "The viral post says he is behind on basic bills because he spent more than he had, buying women Hermes bags before paying staff and taxes. Floyd answered that his pages were hacked.",
+   "topics": [
+    "The leaked post: Hermes bags before paying staff and taxes cost me everything",
+    "Floyd",
+    "Mayweather",
+    "borse",
+    "Hermes",
+    "staff",
+    "tasse",
+    "bollette",
+    "base",
+    "spendere",
+    "dovuto",
+    "dichiarazione"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "borse",
+    "Hermes",
+    "staff",
+    "tasse",
+    "bollette",
+    "base",
+    "spendere",
+    "dovuto",
+    "dichiarazione"
+   ],
+   "speakers": [
+    "Big Ak News"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Showtime",
+    "Manny Pacquiao",
+    "Ethereum Max"
+   ]
+  },
+  {
+   "start": "04:39",
+   "end": "05:19",
+   "name": "I don't think his page was hacked: he gutted his team, they locked him out",
+   "category": "interview",
+   "source_title": "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+   "source_channel": "Big Ak News",
+   "summary": "The host doubts the hack: Floyd gutted his team, accused partners of embezzling up to $300 million, and they probably locked him out to post their side.",
+   "topics": [
+    "I don't think his page was hacked: he gutted his team, they locked him out",
+    "Floyd",
+    "Mayweather",
+    "pagina",
+    "hackerata",
+    "team",
+    "soci",
+    "imbrogli",
+    "furto",
+    "300",
+    "milioni",
+    "bloccato",
+    "account"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "pagina",
+    "hackerata",
+    "team",
+    "soci",
+    "imbrogli",
+    "furto",
+    "300",
+    "milioni",
+    "bloccato",
+    "account"
+   ],
+   "speakers": [
+    "Big Ak News"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Showtime",
+    "Manny Pacquiao",
+    "Ethereum Max"
+   ]
+  },
+  {
+   "start": "08:22",
+   "end": "09:00",
+   "name": "The father figure who stole $350 million: Al Haymon and the Showtime deal",
+   "category": "interview",
+   "source_title": "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+   "source_channel": "Big Ak News",
+   "summary": "Floyd says a father figure stole $350 million from him. The host thinks he means Al Haymon, the middleman who allegedly pocketed his Showtime checks.",
+   "topics": [
+    "The father figure who stole $350 million: Al Haymon and the Showtime deal",
+    "Floyd",
+    "Mayweather",
+    "figura",
+    "paterna",
+    "350",
+    "milioni",
+    "Haymon",
+    "Showtime",
+    "assegni",
+    "incassati"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "figura",
+    "paterna",
+    "350",
+    "milioni",
+    "Haymon",
+    "Showtime",
+    "assegni",
+    "incassati"
+   ],
+   "speakers": [
+    "Big Ak News"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Showtime",
+    "Manny Pacquiao",
+    "Ethereum Max"
+   ]
+  },
+  {
+   "start": "11:06",
+   "end": "11:45",
+   "name": "The Showtime deal: six fights, $410 million from the Pacquiao fight",
+   "category": "interview",
+   "source_title": "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+   "source_channel": "Big Ak News",
+   "summary": "Floyd's Showtime deal was six fights worth about $200 million, over $250 million with pay-per-view. The Pacquiao fight did 4.4 million buys and $410 million in revenue.",
+   "topics": [
+    "The Showtime deal: six fights, $410 million from the Pacquiao fight",
+    "Showtime",
+    "accordo",
+    "sei",
+    "incontri",
+    "250",
+    "milioni",
+    "revenue",
+    "pay-per-view",
+    "Pacquiao",
+    "4.4",
+    "410"
+   ],
+   "tags": [
+    "Showtime",
+    "accordo",
+    "sei",
+    "incontri",
+    "250",
+    "milioni",
+    "revenue",
+    "pay-per-view",
+    "Pacquiao",
+    "4.4",
+    "410"
+   ],
+   "speakers": [
+    "Big Ak News"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Showtime",
+    "Manny Pacquiao",
+    "Ethereum Max"
+   ]
+  },
+  {
+   "start": "28:11",
+   "end": "28:42",
+   "name": "50 Cent bought Floyd's Hublot Big Bang at a pawn shop for just over $200K",
+   "category": "interview",
+   "source_title": "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+   "source_channel": "Big Ak News",
+   "summary": "50 Cent bought a diamond-encrusted Hublot Big Bang that belonged to Floyd for just over $200,000 at a pawn shop or secondary dealer. The watch was reportedly worth $1.1 million in 2015.",
+   "topics": [
+    "50 Cent bought Floyd's Hublot Big Bang at a pawn shop for just over $200K",
+    "Cent",
+    "Hublot",
+    "Big",
+    "Bang",
+    "Floyd",
+    "200.000",
+    "dollari",
+    "pawn",
+    "shop",
+    "rivenditore",
+    "secondario",
+    "valore",
+    "1.1",
+    "milione",
+    "2015"
+   ],
+   "tags": [
+    "Cent",
+    "Hublot",
+    "Big",
+    "Bang",
+    "Floyd",
+    "200.000",
+    "dollari",
+    "pawn",
+    "shop",
+    "rivenditore",
+    "secondario",
+    "valore",
+    "1.1",
+    "milione",
+    "2015"
+   ],
+   "speakers": [
+    "Big Ak News"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Showtime",
+    "Manny Pacquiao",
+    "Ethereum Max"
+   ]
+  },
+  {
+   "start": "00:06",
+   "end": "00:16",
+   "name": "Floyd sta attraversando qualcosa, ma non sappiamo quanto grave",
+   "category": "hook",
+   "source_title": "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+   "source_channel": "Big Ak News",
+   "summary": "Floyd seemingly is going through something. We just don't know exactly what the extent is.",
+   "topics": [
+    "Floyd sta attraversando qualcosa, ma non sappiamo quanto grave",
+    "Floyd",
+    "Mayweather",
+    "attraversando",
+    "qualcosa",
+    "problemi",
+    "extent",
+    "rumors"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "attraversando",
+    "qualcosa",
+    "problemi",
+    "extent",
+    "rumors"
+   ],
+   "speakers": [
+    "Big Ak News"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Showtime",
+    "Manny Pacquiao",
+    "Ethereum Max"
+   ]
+  },
+  {
+   "start": "03:22",
+   "end": "03:32",
+   "name": "Dietro le bollette base: borse Hermes prima di pagare staff e tasse",
+   "category": "hook",
+   "source_title": "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+   "source_channel": "Big Ak News",
+   "summary": "Truth is I'm behind on basic bills because I spent more than I had. Buying women Hermes bags before paying off my staff and taxes was a mistake that cost me everything.",
+   "topics": [
+    "Dietro le bollette base: borse Hermes prima di pagare staff e tasse",
+    "bollette",
+    "base",
+    "borse",
+    "Hermes",
+    "staff",
+    "tasse",
+    "sbaglio",
+    "costato",
+    "tutto",
+    "Floyd"
+   ],
+   "tags": [
+    "bollette",
+    "base",
+    "borse",
+    "Hermes",
+    "staff",
+    "tasse",
+    "sbaglio",
+    "costato",
+    "tutto",
+    "Floyd"
+   ],
+   "speakers": [
+    "Big Ak News"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Showtime",
+    "Manny Pacquiao",
+    "Ethereum Max"
+   ]
+  },
+  {
+   "start": "08:22",
+   "end": "08:31",
+   "name": "Una figura paterna gli ha rubato 350 milioni",
+   "category": "hook",
+   "source_title": "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+   "source_channel": "Big Ak News",
+   "summary": "It was a guy who was sort of like a father figure, but he stole 350 million from me.",
+   "topics": [
+    "Una figura paterna gli ha rubato 350 milioni",
+    "figura",
+    "paterna",
+    "rubato",
+    "350",
+    "milioni",
+    "Floyd",
+    "Mayweather"
+   ],
+   "tags": [
+    "figura",
+    "paterna",
+    "rubato",
+    "350",
+    "milioni",
+    "Floyd",
+    "Mayweather"
+   ],
+   "speakers": [
+    "Big Ak News"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Showtime",
+    "Manny Pacquiao",
+    "Ethereum Max"
+   ]
+  },
+  {
+   "start": "08:31",
+   "end": "08:36",
+   "name": "Sta descrivendo Al Haymon?",
+   "category": "micro",
+   "source_title": "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+   "source_channel": "Big Ak News",
+   "summary": "I think he's describing Al Haymon, right?",
+   "topics": [
+    "Sta descrivendo Al Haymon?",
+    "Haymon",
+    "350",
+    "milioni",
+    "Floyd",
+    "accusa"
+   ],
+   "tags": [
+    "Haymon",
+    "350",
+    "milioni",
+    "Floyd",
+    "accusa"
+   ],
+   "speakers": [
+    "Big Ak News"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Showtime",
+    "Manny Pacquiao",
+    "Ethereum Max"
+   ]
+  },
+  {
+   "start": "04:45",
+   "end": "04:53",
+   "name": "Secondo me la sua pagina non è stata hackerata",
+   "category": "micro",
+   "source_title": "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+   "source_channel": "Big Ak News",
+   "summary": "I don't think his page was hacked at all. He's been gutting his team.",
+   "topics": [
+    "Secondo me la sua pagina non è stata hackerata",
+    "pagina",
+    "hackerata",
+    "gutting",
+    "team",
+    "Floyd",
+    "Mayweather"
+   ],
+   "tags": [
+    "pagina",
+    "hackerata",
+    "gutting",
+    "team",
+    "Floyd",
+    "Mayweather"
+   ],
+   "speakers": [
+    "Big Ak News"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Showtime",
+    "Manny Pacquiao",
+    "Ethereum Max"
+   ]
+  }
+ ]
+}

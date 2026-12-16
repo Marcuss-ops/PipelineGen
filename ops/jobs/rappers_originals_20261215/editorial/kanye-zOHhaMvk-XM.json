@@ -1,0 +1,69 @@
+{
+ "group": "kanye",
+ "video_url": "https://www.youtube.com/watch?v=zOHhaMvk-XM",
+ "title": "The Breakfast Club Classic - Kanye West Interview 2013",
+ "channel": "",
+ "celebrity": "Kanye West",
+ "speakers": [
+  "Kanye West"
+ ],
+ "mentioned_people": [
+  "Kanye West"
+ ],
+ "folder_id": "1C6W6-wGV-nAgdA_Hwsazaa-4FQ1bYlNx",
+ "subfolder_name": "20261215-clips-zOHhaMvk-XM - The Breakfast Club Classic - Kanye West Interview 2013",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "05:07",
+   "end": "05:42",
+   "topic": "Fashion product design marginalize urban clothing line",
+   "vector_description": "fashion product design marginalize urban clothing line Nike Kanye West",
+   "summary": "In fashion and product design they try to marginalize us to only an urban clothing line."
+  },
+  {
+   "clip_id": 2,
+   "start": "13:08",
+   "end": "13:43",
+   "topic": "Fighting in fashion world if we broke up Kim Jay Dame",
+   "vector_description": "fashion world fighting Kim broke up Dame Jay situation Kanye West",
+   "summary": "He is fighting in the fashion world and frames a breakup angle with Kim."
+  },
+  {
+   "clip_id": 3,
+   "start": "29:19",
+   "end": "29:54",
+   "topic": "Fashion designers Nike will not accept you great music people",
+   "vector_description": "Nike fashion designers wont accept great music people Kanye West",
+   "summary": "Designers and Nike will not accept him but people just want great music that helps lives."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "19:58",
+   "end": "20:13",
+   "topic": "Louis Vuitton kids you do not need fashion important",
+   "vector_description": "Louis Vuitton fashion important kids turnt up interview Kanye",
+   "summary": "He rants that kids do not need fashion and says he turned up last night."
+  },
+  {
+   "hook_id": 2,
+   "start": "33:43",
+   "end": "33:58",
+   "topic": "Breaking barriers way people perceive fashion advertising",
+   "vector_description": "breaking barriers perceive fashion advertising Gucci photographer Gaga Kanye",
+   "summary": "He is breaking the barriers of how people perceive fashion in ads."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "24:30",
+   "end": "24:43",
+   "topic": "Came to station for you to attack me conversation",
+   "vector_description": "attack me radio station conversation real team Kanye West",
+   "summary": "He says he came to the station for them to attack him but they talk conversation."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "rai": {
+  "celebrity": "Gaspare Mutolo / De Gennaro",
+  "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+  "path": "Clips/Saggezza/De Gennaro",
+  "copyright": true,
+  "max_clip": 15,
+  "urls": [
+   "https://www.youtube.com/watch?v=_L1Nv60gnJA"
+  ],
+  "titles": [
+   "Il pentito Gaspare Mutolo: \"De Gennaro uomo buono e furbo\" - Lo stato delle cose 14/12/2026"
+  ]
+ },
+ "fredo": {
+  "celebrity": "Fredo Bang",
+  "folder_id": "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD",
+  "path": "Rap/Fredo Bang",
+  "urls": [
+   "https://www.youtube.com/watch?v=guH_BTLInOc",
+   "https://www.youtube.com/watch?v=T7A1yiy1p7k"
+  ],
+  "titles": [
+   "Fredo Bang on NBA Youngboy, Gee Money, Louis BadAzz (Full Interview)",
+   "Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister & More"
+  ]
+ },
+ "yaya": {
+  "celebrity": "Yaya Mayweather",
+  "folder_id": "1oUoO6E4b-t2LVOzfMsmpPO4Aw6j16-9i",
+  "path": "Clips/Boxe/Yaya Mayweather",
+  "urls": [
+   "https://www.youtube.com/watch?v=eaAHXmTPJEA"
+  ],
+  "titles": [
+   "Yaya Mayweather on Growing Up a Mayweather, NBA Youngboy, Adrien Broner & More"
+  ]
+ },
+ "poetik": {
+  "celebrity": "Poetik Flakko",
+  "folders": {
+   "fmdLjlYVD_Q": {
+    "folder_id": "1s5dNl6a5PvmtoKcWxtYqeorneTFGzJ6l",
+    "path": "Rap/Sauca Walka"
+   },
+   "TTnIBGOl43o": {
+    "folder_id": "16YmDZ_fwvX0sPcIq6dEgcobPOpZy71uW",
+    "path": "Rap/VladTvVsKevOnStage"
+   }
+  },
+  "urls": [
+   "https://www.youtube.com/watch?v=fmdLjlYVD_Q",
+   "https://www.youtube.com/watch?v=TTnIBGOl43o"
+  ],
+  "titles": [
+   "More Confirmation Sauce Walka Will Do Life In Prison",
+   "KevOnStage Finally Responds To DJ Vlad Dissing Him & His Wife"
+  ]
+ },
+ "charleston": {
+  "celebrity": "Charleston White",
+  "folder_id": "19nQpX4O7p6ScljDAFU3FOdqdbVTUk5MW",
+  "path": "Rap/Charleston White",
+  "urls": [
+   "https://www.youtube.com/watch?v=byG2_0gACAg",
+   "https://www.youtube.com/watch?v=QFMZCV7amM4",
+   "https://www.youtube.com/watch?v=taY0baNAJxg"
+  ],
+  "titles": [
+   "Charleston White on Beef with Say Cheese TV's Shawn Cotton for Leaking His Home Address (Part 1)",
+   "Charleston White: They Had to Kill Mo3, He was a Monster! (Part 5)",
+   "Charleston White: Adin Ross Called Cops on Me After I Accused Him of Illuminati Sacrifice (Part 3)"
+  ]
+ },
+ "broke": {
+  "celebrity": "Floyd Mayweather",
+  "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+  "path": "Clips/Boxe/Floyd Mayweather Broke",
+  "urls": [
+   "https://www.youtube.com/watch?v=BTcjVlMhkn4",
+   "https://www.youtube.com/watch?v=rPnwADbvdyo",
+   "https://www.youtube.com/watch?v=KTHUxAJPhqg",
+   "https://www.youtube.com/watch?v=BEzS8jPxOw0",
+   "https://www.youtube.com/watch?v=CQM2H2YUGW4",
+   "https://www.youtube.com/watch?v=G1donS7Mo_8"
+  ],
+  "titles": [
+   "DJ Akademiks Reacts To Floyd Mayweather Allegedly Being Completely BROKE After Making A Billion",
+   "Floyd Mayweather Files CHAPTER 7 Bankruptcy due to $16 MILLION new Unpaid Debt",
+   "Big Homie .CC: Floyd Mayweather Is Broke; He Gambled 7 Figures A Month & Couldn't Pay Staff",
+   "50 Finally Got Revenge on Floyd",
+   "DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke Due to His Lavish Spending (Part 7)",
+   "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch"
+  ]
+ }
+}

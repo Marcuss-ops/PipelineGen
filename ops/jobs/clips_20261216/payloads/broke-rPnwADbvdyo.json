@@ -1,0 +1,381 @@
+{
+ "url": "https://www.youtube.com/watch?v=rPnwADbvdyo",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+  "subfolder_name": "20261216-clips-rPnwADbvdyo - Floyd Mayweather Chapter 7 Bankruptcy $16 Million Debt",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:07",
+   "end": "00:40",
+   "name": "Creditors force Floyd Mayweather toward Chapter 7 bankruptcy over $16 million",
+   "category": "interview",
+   "source_title": "Floyd Mayweather Files CHAPTER 7 “Bankruptcy” due to $16 MILLION new Unpaid Debt owed to Creditors",
+   "source_channel": "AKHi TV",
+   "summary": "Floyd Mayweather is being forced to file for Chapter 7 bankruptcy: creditors are suing over an unpaid debt of $16 million and asking the court to force him into bankruptcy.",
+   "topics": [
+    "Creditors force Floyd Mayweather toward Chapter 7 bankruptcy over $16 million",
+    "Floyd",
+    "Mayweather",
+    "Chapter",
+    "bankruptcy",
+    "creditori",
+    "million",
+    "debt",
+    "lawsuit",
+    "unpaid"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "Chapter",
+    "bankruptcy",
+    "creditori",
+    "million",
+    "debt",
+    "lawsuit",
+    "unpaid"
+   ],
+   "speakers": [
+    "AKHi TV"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Manny Pacquiao",
+    "Mike Tyson",
+    "Al Haymon",
+    "Adrien Broner"
+   ]
+  },
+  {
+   "start": "00:53",
+   "end": "01:31",
+   "name": "Chapter 11 vs Chapter 7: 'Adrien Broner level, $13 in my pocket'",
+   "category": "interview",
+   "source_title": "Floyd Mayweather Files CHAPTER 7 “Bankruptcy” due to $16 MILLION new Unpaid Debt owed to Creditors",
+   "source_channel": "AKHi TV",
+   "summary": "Chapter 11 is when you give up but are still rich; Chapter 7 is when you are literally stranded, Adrien Broner level with $13 in your pocket. Floyd earned over a billion dollars.",
+   "topics": [
+    "Chapter 11 vs Chapter 7: 'Adrien Broner level, $13 in my pocket'",
+    "Chapter",
+    "differenza",
+    "ricco",
+    "Adrien",
+    "Broner",
+    "dollari",
+    "bankruptcy",
+    "Mayweather",
+    "miliardo"
+   ],
+   "tags": [
+    "Chapter",
+    "differenza",
+    "ricco",
+    "Adrien",
+    "Broner",
+    "dollari",
+    "bankruptcy",
+    "Mayweather",
+    "miliardo"
+   ],
+   "speakers": [
+    "AKHi TV"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Manny Pacquiao",
+    "Mike Tyson",
+    "Al Haymon",
+    "Adrien Broner"
+   ]
+  },
+  {
+   "start": "01:38",
+   "end": "02:16",
+   "name": "Gambling: the worst addiction, and Floyd doesn't use drugs except that",
+   "category": "interview",
+   "source_title": "Floyd Mayweather Files CHAPTER 7 “Bankruptcy” due to $16 MILLION new Unpaid Debt owed to Creditors",
+   "source_channel": "AKHi TV",
+   "summary": "The speaker calls gambling the worst kind of addiction and says bad spending habits and trusting the wrong people can ruin anyone, even Floyd Mayweather.",
+   "topics": [
+    "Gambling: the worst addiction, and Floyd doesn't use drugs except that",
+    "gambling",
+    "gioco",
+    "azzardo",
+    "dipendenza",
+    "peggiore",
+    "droga",
+    "spese",
+    "folli",
+    "fiducia",
+    "persone",
+    "sbagliate",
+    "Mayweather"
+   ],
+   "tags": [
+    "gambling",
+    "gioco",
+    "azzardo",
+    "dipendenza",
+    "peggiore",
+    "droga",
+    "spese",
+    "folli",
+    "fiducia",
+    "persone",
+    "sbagliate",
+    "Mayweather"
+   ],
+   "speakers": [
+    "AKHi TV"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Manny Pacquiao",
+    "Mike Tyson",
+    "Al Haymon",
+    "Adrien Broner"
+   ]
+  },
+  {
+   "start": "03:10",
+   "end": "03:47",
+   "name": "He thought he had $500 million, then found out he was robbed",
+   "category": "interview",
+   "source_title": "Floyd Mayweather Files CHAPTER 7 “Bankruptcy” due to $16 MILLION new Unpaid Debt owed to Creditors",
+   "source_channel": "AKHi TV",
+   "summary": "Floyd thought he still had half a billion, then found out the people he trusted robbed him. He is suing over the Showtime deal and is countersued under RICO.",
+   "topics": [
+    "He thought he had $500 million, then found out he was robbed",
+    "Floyd",
+    "Mayweather",
+    "500",
+    "milioniShowtime",
+    "Espinosa",
+    "causa",
+    "330",
+    "milioni",
+    "RICO",
+    "170",
+    "manager"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "500",
+    "milioniShowtime",
+    "Espinosa",
+    "causa",
+    "330",
+    "milioni",
+    "RICO",
+    "170",
+    "manager"
+   ],
+   "speakers": [
+    "AKHi TV"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Manny Pacquiao",
+    "Mike Tyson",
+    "Al Haymon",
+    "Adrien Broner"
+   ]
+  },
+  {
+   "start": "05:15",
+   "end": "05:53",
+   "name": "Tax office, Pacquiao and Tyson advances: the debts pile up",
+   "category": "interview",
+   "source_title": "Floyd Mayweather Files CHAPTER 7 “Bankruptcy” due to $16 MILLION new Unpaid Debt owed to Creditors",
+   "source_channel": "AKHi TV",
+   "summary": "Floyd owes the tax office $7 million and a company $5 million for Pacquiao and Tyson fight advances he did not fulfill. Creditors are forcing Chapter 7.",
+   "topics": [
+    "Tax office, Pacquiao and Tyson advances: the debts pile up",
+    "tasse",
+    "milioni",
+    "Pacquiao",
+    "Tyson",
+    "anticipo",
+    "Chapter",
+    "creditori",
+    "Mayweather"
+   ],
+   "tags": [
+    "tasse",
+    "milioni",
+    "Pacquiao",
+    "Tyson",
+    "anticipo",
+    "Chapter",
+    "creditori",
+    "Mayweather"
+   ],
+   "speakers": [
+    "AKHi TV"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Manny Pacquiao",
+    "Mike Tyson",
+    "Al Haymon",
+    "Adrien Broner"
+   ]
+  },
+  {
+   "start": "00:07",
+   "end": "00:16",
+   "name": "Floyd Mayweather costretto al Chapter 7 per 16 milioni di debiti",
+   "category": "hook",
+   "source_title": "Floyd Mayweather Files CHAPTER 7 “Bankruptcy” due to $16 MILLION new Unpaid Debt owed to Creditors",
+   "source_channel": "AKHi TV",
+   "summary": "Breaking news: Floyd Mayweather is being forced to file for Chapter 7 bankruptcy as creditors sue him over an unpaid debt of $16 million.",
+   "topics": [
+    "Floyd Mayweather costretto al Chapter 7 per 16 milioni di debiti",
+    "Floyd",
+    "Mayweather",
+    "Chapter",
+    "bankruptcy",
+    "million",
+    "creditors"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "Chapter",
+    "bankruptcy",
+    "million",
+    "creditors"
+   ],
+   "speakers": [
+    "AKHi TV"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Manny Pacquiao",
+    "Mike Tyson",
+    "Al Haymon",
+    "Adrien Broner"
+   ]
+  },
+  {
+   "start": "06:08",
+   "end": "06:15",
+   "name": "Da 'Money' Mayweather a 'The Bankrupt' Mayweather",
+   "category": "hook",
+   "source_title": "Floyd Mayweather Files CHAPTER 7 “Bankruptcy” due to $16 MILLION new Unpaid Debt owed to Creditors",
+   "source_channel": "AKHi TV",
+   "summary": "He changed his middle name to Money only to declare himself bankrupt. Now he will be Floyd The Bankrupt Mayweather.",
+   "topics": [
+    "Da 'Money' Mayweather a 'The Bankrupt' Mayweather",
+    "Money",
+    "Mayweather",
+    "The",
+    "Bankrupt",
+    "middle",
+    "name",
+    "bankruptcy"
+   ],
+   "tags": [
+    "Money",
+    "Mayweather",
+    "The",
+    "Bankrupt",
+    "middle",
+    "name",
+    "bankruptcy"
+   ],
+   "speakers": [
+    "AKHi TV"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Manny Pacquiao",
+    "Mike Tyson",
+    "Al Haymon",
+    "Adrien Broner"
+   ]
+  },
+  {
+   "start": "00:53",
+   "end": "01:04",
+   "name": "La differenza tra Chapter 11 e Chapter 7",
+   "category": "micro",
+   "source_title": "Floyd Mayweather Files CHAPTER 7 “Bankruptcy” due to $16 MILLION new Unpaid Debt owed to Creditors",
+   "source_channel": "AKHi TV",
+   "summary": "Chapter 11 is when you give up but are still rich; Chapter 7 is when you are literally stranded.",
+   "topics": [
+    "La differenza tra Chapter 11 e Chapter 7",
+    "Chapter",
+    "ricco",
+    "stranded",
+    "bankruptcy",
+    "differenza"
+   ],
+   "tags": [
+    "Chapter",
+    "ricco",
+    "stranded",
+    "bankruptcy",
+    "differenza"
+   ],
+   "speakers": [
+    "AKHi TV"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Manny Pacquiao",
+    "Mike Tyson",
+    "Al Haymon",
+    "Adrien Broner"
+   ]
+  },
+  {
+   "start": "01:08",
+   "end": "01:14",
+   "name": "Livello Adrien Broner: ho 13 dollari in tasca",
+   "category": "micro",
+   "source_title": "Floyd Mayweather Files CHAPTER 7 “Bankruptcy” due to $16 MILLION new Unpaid Debt owed to Creditors",
+   "source_channel": "AKHi TV",
+   "summary": "Adrien Broner level: I have $13 in my pocket. This is real bankruptcy.",
+   "topics": [
+    "Livello Adrien Broner: ho 13 dollari in tasca",
+    "Adrien",
+    "Broner",
+    "dollari",
+    "tasca",
+    "vera",
+    "bancarotta"
+   ],
+   "tags": [
+    "Adrien",
+    "Broner",
+    "dollari",
+    "tasca",
+    "vera",
+    "bancarotta"
+   ],
+   "speakers": [
+    "AKHi TV"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "Manny Pacquiao",
+    "Mike Tyson",
+    "Al Haymon",
+    "Adrien Broner"
+   ]
+  }
+ ]
+}

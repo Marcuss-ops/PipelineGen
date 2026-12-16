@@ -1,0 +1,137 @@
+[
+ {
+  "group": "broke",
+  "video_id": "BEzS8jPxOw0",
+  "ok": true,
+  "language": "en",
+  "cues": 758,
+  "chars": 28250,
+  "duration_s": 1604
+ },
+ {
+  "group": "broke",
+  "video_id": "BTcjVlMhkn4",
+  "ok": true,
+  "language": "en",
+  "cues": 771,
+  "chars": 27270,
+  "duration_s": 1969
+ },
+ {
+  "group": "broke",
+  "video_id": "CQM2H2YUGW4",
+  "ok": true,
+  "language": "en",
+  "cues": 203,
+  "chars": 6924,
+  "duration_s": 391
+ },
+ {
+  "group": "broke",
+  "video_id": "G1donS7Mo_8",
+  "ok": true,
+  "language": "en",
+  "cues": 775,
+  "chars": 27678,
+  "duration_s": 1997
+ },
+ {
+  "group": "broke",
+  "video_id": "KTHUxAJPhqg",
+  "ok": true,
+  "language": "en",
+  "cues": 180,
+  "chars": 6422,
+  "duration_s": 492
+ },
+ {
+  "group": "broke",
+  "video_id": "rPnwADbvdyo",
+  "ok": true,
+  "language": "en",
+  "cues": 137,
+  "chars": 5074,
+  "duration_s": 386
+ },
+ {
+  "group": "charleston",
+  "video_id": "QFMZCV7amM4",
+  "ok": true,
+  "language": "en",
+  "cues": 334,
+  "chars": 11115,
+  "duration_s": 806
+ },
+ {
+  "group": "charleston",
+  "video_id": "byG2_0gACAg",
+  "ok": true,
+  "language": "en",
+  "cues": 459,
+  "chars": 16089,
+  "duration_s": 1052
+ },
+ {
+  "group": "charleston",
+  "video_id": "taY0baNAJxg",
+  "ok": true,
+  "language": "en",
+  "cues": 439,
+  "chars": 15438,
+  "duration_s": 903
+ },
+ {
+  "group": "fredo",
+  "video_id": "T7A1yiy1p7k",
+  "ok": true,
+  "language": "en",
+  "cues": 1339,
+  "chars": 50958,
+  "duration_s": 3095
+ },
+ {
+  "group": "fredo",
+  "video_id": "guH_BTLInOc",
+  "ok": true,
+  "language": "en",
+  "cues": 989,
+  "chars": 37070,
+  "duration_s": 2924
+ },
+ {
+  "group": "poetik",
+  "video_id": "TTnIBGOl43o",
+  "ok": true,
+  "language": "en",
+  "cues": 385,
+  "chars": 14102,
+  "duration_s": 869
+ },
+ {
+  "group": "poetik",
+  "video_id": "fmdLjlYVD_Q",
+  "ok": true,
+  "language": "en",
+  "cues": 400,
+  "chars": 14408,
+  "duration_s": 929
+ },
+ {
+  "group": "rai",
+  "video_id": "_L1Nv60gnJA",
+  "ok": true,
+  "language": "it",
+  "cues": 257,
+  "chars": 9141,
+  "duration_s": 630
+ },
+ {
+  "group": "yaya",
+  "video_id": "eaAHXmTPJEA",
+  "ok": true,
+  "language": "en",
+  "cues": 2573,
+  "chars": 83419,
+  "duration_s": 5326
+ }
+]

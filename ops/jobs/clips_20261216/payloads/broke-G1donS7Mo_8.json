@@ -1,0 +1,516 @@
+{
+ "url": "https://www.youtube.com/watch?v=G1donS7Mo_8",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+  "subfolder_name": "20261216-clips-G1donS7Mo_8 - Is Floyd Popped - Mayweather Page Hacked & 50 Cent Buying his Watch",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:13",
+   "end": "00:51",
+   "name": "Floyd says Instagram was hacked; owes lawsuits, jewelry, credit cards and the IRS",
+   "category": "interview",
+   "source_title": "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch",
+   "source_channel": "King Akademiks",
+   "summary": "Floyd says his Instagram was hacked, but his problems are purely financial: he owes lawsuits, jewelry, credit card companies and the IRS.",
+   "topics": [
+    "Floyd says Instagram was hacked; owes lawsuits, jewelry, credit cards and the IRS",
+    "Floyd",
+    "Mayweather",
+    "Instagram",
+    "hacked",
+    "debiti",
+    "cause",
+    "gioielli",
+    "carte",
+    "credito",
+    "IRS",
+    "finanziaria"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "Instagram",
+    "hacked",
+    "debiti",
+    "cause",
+    "gioielli",
+    "carte",
+    "credito",
+    "IRS",
+    "finanziaria"
+   ],
+   "speakers": [
+    "King Akademiks"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Leonard Ellerbe",
+    "Johnny Dang",
+    "Showtime"
+   ]
+  },
+  {
+   "start": "01:34",
+   "end": "02:00",
+   "name": "The 'official statement': my Instagram was not hacked... I've done very bad business",
+   "category": "interview",
+   "source_title": "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch",
+   "source_channel": "King Akademiks",
+   "summary": "A post on his page says his Instagram was not hacked: he removed his posts and stopped following people not on his level, admitting he has done very bad business.",
+   "topics": [
+    "The 'official statement': my Instagram was not hacked... I've done very bad business",
+    "Facebook",
+    "Instagram",
+    "hacked",
+    "comunicato",
+    "ufficiale",
+    "post",
+    "rimossi",
+    "seguire",
+    "persone",
+    "livello",
+    "affari",
+    "sbagliati"
+   ],
+   "tags": [
+    "Facebook",
+    "Instagram",
+    "hacked",
+    "comunicato",
+    "ufficiale",
+    "post",
+    "rimossi",
+    "seguire",
+    "persone",
+    "livello",
+    "affari",
+    "sbagliati"
+   ],
+   "speakers": [
+    "King Akademiks"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Leonard Ellerbe",
+    "Johnny Dang",
+    "Showtime"
+   ]
+  },
+  {
+   "start": "02:24",
+   "end": "02:41",
+   "name": "'I spent more than I had': the line that shocked the host",
+   "category": "interview",
+   "source_title": "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch",
+   "source_channel": "King Akademiks",
+   "summary": "The statement says 'I spent more than I had', a shocking line for an athlete who reportedly made a billion dollars from his sport.",
+   "topics": [
+    "'I spent more than I had': the line that shocked the host",
+    "speso",
+    "quanto",
+    "avevo",
+    "atleti",
+    "miliardo",
+    "dollari",
+    "Floyd",
+    "Mayweather",
+    "dichiarazione"
+   ],
+   "tags": [
+    "speso",
+    "quanto",
+    "avevo",
+    "atleti",
+    "miliardo",
+    "dollari",
+    "Floyd",
+    "Mayweather",
+    "dichiarazione"
+   ],
+   "speakers": [
+    "King Akademiks"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Leonard Ellerbe",
+    "Johnny Dang",
+    "Showtime"
+   ]
+  },
+  {
+   "start": "03:52",
+   "end": "04:28",
+   "name": "Floyd's response: my page was hacked, somebody's on my page lying",
+   "category": "interview",
+   "source_title": "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch",
+   "source_channel": "King Akademiks",
+   "summary": "Floyd posted that his Floyd Mayweather, TMT and Mayweather Promotions pages were hacked, and that whoever says otherwise is lying.",
+   "topics": [
+    "Floyd's response: my page was hacked, somebody's on my page lying",
+    "Floyd",
+    "Mayweather",
+    "pagina",
+    "hackerata",
+    "TMT",
+    "Promotions",
+    "sappiamo",
+    "chi",
+    "c'e",
+    "dietro",
+    "qualcuno",
+    "scrive",
+    "mente"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "pagina",
+    "hackerata",
+    "TMT",
+    "Promotions",
+    "sappiamo",
+    "chi",
+    "c'e",
+    "dietro",
+    "qualcuno",
+    "scrive",
+    "mente"
+   ],
+   "speakers": [
+    "King Akademiks"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Leonard Ellerbe",
+    "Johnny Dang",
+    "Showtime"
+   ]
+  },
+  {
+   "start": "04:46",
+   "end": "05:23",
+   "name": "I don't think his page was hacked: he gutted his team, they locked him out",
+   "category": "interview",
+   "source_title": "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch",
+   "source_channel": "King Akademiks",
+   "summary": "The host doubts the hack: Floyd gutted his team, accused partners of embezzling $300 million, and they probably locked him out to post their side.",
+   "topics": [
+    "I don't think his page was hacked: he gutted his team, they locked him out",
+    "Floyd",
+    "Mayweather",
+    "pagina",
+    "hackerata",
+    "team",
+    "soci",
+    "imbrogli",
+    "furto",
+    "300",
+    "milioni",
+    "bloccato",
+    "account",
+    "Karen",
+    "Civil",
+    "Max"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "pagina",
+    "hackerata",
+    "team",
+    "soci",
+    "imbrogli",
+    "furto",
+    "300",
+    "milioni",
+    "bloccato",
+    "account",
+    "Karen",
+    "Civil",
+    "Max"
+   ],
+   "speakers": [
+    "King Akademiks"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Leonard Ellerbe",
+    "Johnny Dang",
+    "Showtime"
+   ]
+  },
+  {
+   "start": "29:27",
+   "end": "29:53",
+   "name": "50 Cent bought Floyd's diamond Hublot Big Bang watch after the bankruptcy",
+   "category": "interview",
+   "source_title": "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch",
+   "source_channel": "King Akademiks",
+   "summary": "50 Cent bought a diamond-encrusted Hublot Big Bang that belonged to Floyd for just over $200,000 at a pawn shop or secondary dealer; it was worth $1.1 million in 2015.",
+   "topics": [
+    "50 Cent bought Floyd's diamond Hublot Big Bang watch after the bankruptcy",
+    "Cent",
+    "Hublot",
+    "Big",
+    "Bang",
+    "Floyd",
+    "200.000",
+    "dollari",
+    "pawn",
+    "shop",
+    "rivenditore",
+    "secondario",
+    "valore",
+    "1.1",
+    "milione",
+    "2015"
+   ],
+   "tags": [
+    "Cent",
+    "Hublot",
+    "Big",
+    "Bang",
+    "Floyd",
+    "200.000",
+    "dollari",
+    "pawn",
+    "shop",
+    "rivenditore",
+    "secondario",
+    "valore",
+    "1.1",
+    "milione",
+    "2015"
+   ],
+   "speakers": [
+    "King Akademiks"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Leonard Ellerbe",
+    "Johnny Dang",
+    "Showtime"
+   ]
+  },
+  {
+   "start": "00:14",
+   "end": "00:27",
+   "name": "Floyd sta attraversando qualcosa, ma non sappiamo quanto grave",
+   "category": "hook",
+   "source_title": "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch",
+   "source_channel": "King Akademiks",
+   "summary": "Floyd seemingly is going through something. We just don't know exactly what the extent is.",
+   "topics": [
+    "Floyd sta attraversando qualcosa, ma non sappiamo quanto grave",
+    "Floyd",
+    "Mayweather",
+    "attraversando",
+    "qualcosa",
+    "problemi",
+    "extent",
+    "rumors"
+   ],
+   "tags": [
+    "Floyd",
+    "Mayweather",
+    "attraversando",
+    "qualcosa",
+    "problemi",
+    "extent",
+    "rumors"
+   ],
+   "speakers": [
+    "King Akademiks"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Leonard Ellerbe",
+    "Johnny Dang",
+    "Showtime"
+   ]
+  },
+  {
+   "start": "01:34",
+   "end": "01:46",
+   "name": "Il mio Instagram non è stato hackerato: ho rimosso tutti i post",
+   "category": "hook",
+   "source_title": "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch",
+   "source_channel": "King Akademiks",
+   "summary": "My Instagram was not hacked. I removed all my posts and stopped following people who are not significant to me or on my level.",
+   "topics": [
+    "Il mio Instagram non è stato hackerato: ho rimosso tutti i post",
+    "Instagram",
+    "hackerato",
+    "post",
+    "rimossi",
+    "persone",
+    "significative",
+    "livello",
+    "Floyd"
+   ],
+   "tags": [
+    "Instagram",
+    "hackerato",
+    "post",
+    "rimossi",
+    "persone",
+    "significative",
+    "livello",
+    "Floyd"
+   ],
+   "speakers": [
+    "King Akademiks"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Leonard Ellerbe",
+    "Johnny Dang",
+    "Showtime"
+   ]
+  },
+  {
+   "start": "29:21",
+   "end": "29:35",
+   "name": "Ha dichiarato bancarotta, e 50 Cent ha comprato il suo orologio",
+   "category": "hook",
+   "source_title": "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch",
+   "source_channel": "King Akademiks",
+   "summary": "He filed for bankruptcy. He's doing a lot better, he's making a lot of money. Actually, it came out that 50 purchased a watch that belonged to Floyd.",
+   "topics": [
+    "Ha dichiarato bancarotta, e 50 Cent ha comprato il suo orologio",
+    "Floyd",
+    "bankrupt",
+    "Cent",
+    "comprato",
+    "orologio",
+    "Hublot",
+    "Mayweather"
+   ],
+   "tags": [
+    "Floyd",
+    "bankrupt",
+    "Cent",
+    "comprato",
+    "orologio",
+    "Hublot",
+    "Mayweather"
+   ],
+   "speakers": [
+    "King Akademiks"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Leonard Ellerbe",
+    "Johnny Dang",
+    "Showtime"
+   ]
+  },
+  {
+   "start": "01:54",
+   "end": "02:00",
+   "name": "La verità: ho fatto affari molto cattivi",
+   "category": "micro",
+   "source_title": "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch",
+   "source_channel": "King Akademiks",
+   "summary": "I keep blaming everyone else and accusing everyone around me, but the truth is I've done very bad business.",
+   "topics": [
+    "La verità: ho fatto affari molto cattivi",
+    "verita",
+    "affari",
+    "molto",
+    "cattivi",
+    "colpa",
+    "altri",
+    "Floyd",
+    "Mayweather"
+   ],
+   "tags": [
+    "verita",
+    "affari",
+    "molto",
+    "cattivi",
+    "colpa",
+    "altri",
+    "Floyd",
+    "Mayweather"
+   ],
+   "speakers": [
+    "King Akademiks"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Leonard Ellerbe",
+    "Johnny Dang",
+    "Showtime"
+   ]
+  },
+  {
+   "start": "04:50",
+   "end": "04:55",
+   "name": "Secondo me la sua pagina non è stata hackerata",
+   "category": "micro",
+   "source_title": "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch",
+   "source_channel": "King Akademiks",
+   "summary": "I don't think his page was hacked at all. He's been gutting his team.",
+   "topics": [
+    "Secondo me la sua pagina non è stata hackerata",
+    "pagina",
+    "hackerata",
+    "gutting",
+    "team",
+    "Floyd",
+    "Mayweather"
+   ],
+   "tags": [
+    "pagina",
+    "hackerata",
+    "gutting",
+    "team",
+    "Floyd",
+    "Mayweather"
+   ],
+   "speakers": [
+    "King Akademiks"
+   ],
+   "mentioned_people": [
+    "Floyd Mayweather",
+    "50 Cent",
+    "Al Haymon",
+    "Leonard Ellerbe",
+    "Johnny Dang",
+    "Showtime"
+   ]
+  }
+ ]
+}

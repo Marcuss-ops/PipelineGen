@@ -1,0 +1,8 @@
+{
+  "project": "garlasco_only_10_sempio_corrotto_capo_carabinieri",
+  "idempotency_key": "garlasco-only-10-sempio-corrotto-capo-carabinieri-20261216-v2",
+  "job_id": "job_1797408208093719747_2ad05f41",
+  "payload": "refactored/ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-10-sempio-corrotto-capo-carabinieri.generate.json",
+  "payload_sha256": "49e70196cea2d09659467db76dfbd11635790ee0221f30b2668954910e60454d",
+  "created_at": "2026-12-16T08:03:28Z"
+}

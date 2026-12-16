@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=GbHqF-pxBOg",
+ "title": "Foolio on Getting Shot, Running Down on NBA Youngboy, Ksoo Getting Convicted & More",
+ "channel": "",
+ "subject": "Julio Foolio",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "06:45",
+   "end": "07:20",
+   "topic": "Laying truck ten minutes I am shot knock door",
+   "vector_description": "shot truck laying ten minutes knock door foot Julio Foolio",
+   "summary": "Shot in the truck he lay ten minutes unable to walk and knocked on a house door."
+  },
+  {
+   "clip_id": 2,
+   "start": "20:15",
+   "end": "20:49",
+   "topic": "Rico Osama killed studio west side Jacksonville",
+   "vector_description": "Rico Osama killed studio west side Jacksonville Foolio",
+   "summary": "His homie Rico Osama was killed at a studio on the west side of Jacksonville."
+  },
+  {
+   "clip_id": 3,
+   "start": "56:24",
+   "end": "56:58",
+   "topic": "When I See You Who I Smoke trying get in where fit",
+   "vector_description": "Who I Smoke When I See You video waving riding Julio Foolio",
+   "summary": "He discusses the Who I Smoke video and people trying to get in where they fit in."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "04:03",
+   "end": "04:16",
+   "topic": "Before fame I got shot long time Jacksonville",
+   "vector_description": "before fame got shot long time Jacksonville Foolio",
+   "summary": "He got shot long before the fame and does not want to go back to Jacksonville."
+  },
+  {
+   "hook_id": 2,
+   "start": "08:56",
+   "end": "09:11",
+   "topic": "Set me up got me shot paper trust anybody",
+   "vector_description": "set up shot paperwork trust Jacksonville Foolio",
+   "summary": "His paperwork says he was set up and got shot so he cannot trust everybody in Jacksonville."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "19:11",
+   "end": "19:23",
+   "topic": "Keep getting shot shot back recently",
+   "vector_description": "keep getting shot shot back recently Foolio No Jumper",
+   "summary": "He keeps getting shot and shot back recently."
+  }
+ ]
+}

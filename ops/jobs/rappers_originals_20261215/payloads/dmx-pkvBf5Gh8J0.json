@@ -1,0 +1,233 @@
+{
+ "url": "https://www.youtube.com/watch?v=pkvBf5Gh8J0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1bArLbjiDy_taAJ4QfaA5xjxEDXYcR1Sb",
+  "subfolder_name": "20261215-clips-pkvBf5Gh8J0 - DMX full passionate interview Tim Westwood 2004",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "04:16",
+   "end": "04:50",
+   "name": "Issues with industry full of dick riding bend over desk",
+   "category": "interview",
+   "source_title": "DMX full passionate interview Tim Westwood 2004",
+   "source_channel": "",
+   "summary": "DMX goes off on the industry calling it full of hate and desk bending.",
+   "topics": [
+    "Issues with industry full of dick riding bend over desk",
+    "industry",
+    "issues",
+    "DMX",
+    "Tim",
+    "Westwood",
+    "2004",
+    "record",
+    "labels",
+    "hate"
+   ],
+   "tags": [
+    "industry",
+    "issues",
+    "DMX",
+    "Tim",
+    "Westwood",
+    "2004",
+    "record",
+    "labels",
+    "hate"
+   ],
+   "speakers": [
+    "DMX"
+   ],
+   "mentioned_people": [
+    "DMX"
+   ]
+  },
+  {
+   "start": "11:40",
+   "end": "12:15",
+   "name": "Industry full of hate sucking record label videos compete",
+   "category": "interview",
+   "source_title": "DMX full passionate interview Tim Westwood 2004",
+   "source_channel": "",
+   "summary": "They told him two videos at once would compete while TV played others constantly.",
+   "topics": [
+    "Industry full of hate sucking record label videos compete",
+    "industry",
+    "hate",
+    "record",
+    "label",
+    "two",
+    "videos",
+    "compete",
+    "DMX"
+   ],
+   "tags": [
+    "industry",
+    "hate",
+    "record",
+    "label",
+    "two",
+    "videos",
+    "compete",
+    "DMX"
+   ],
+   "speakers": [
+    "DMX"
+   ],
+   "mentioned_people": [
+    "DMX"
+   ]
+  },
+  {
+   "start": "15:42",
+   "end": "16:17",
+   "name": "Working next album called The Industry tell everybody",
+   "category": "interview",
+   "source_title": "DMX full passionate interview Tim Westwood 2004",
+   "source_channel": "",
+   "summary": "He was working on an album called The Industry to tell everybody what is going on.",
+   "topics": [
+    "Working next album called The Industry tell everybody",
+    "next",
+    "album",
+    "The",
+    "Industry",
+    "working",
+    "tell",
+    "everybody",
+    "DMX",
+    "Westwood"
+   ],
+   "tags": [
+    "next",
+    "album",
+    "The",
+    "Industry",
+    "working",
+    "tell",
+    "everybody",
+    "DMX",
+    "Westwood"
+   ],
+   "speakers": [
+    "DMX"
+   ],
+   "mentioned_people": [
+    "DMX"
+   ]
+  },
+  {
+   "start": "07:39",
+   "end": "07:53",
+   "name": "Industry party no longer there clubs sucking",
+   "category": "hook",
+   "source_title": "DMX full passionate interview Tim Westwood 2004",
+   "source_channel": "",
+   "summary": "The industry party part is not there anymore around clubs.",
+   "topics": [
+    "Industry party no longer there clubs sucking",
+    "industry",
+    "party",
+    "clubs",
+    "longer",
+    "DMX",
+    "Westwood"
+   ],
+   "tags": [
+    "industry",
+    "party",
+    "clubs",
+    "longer",
+    "DMX",
+    "Westwood"
+   ],
+   "speakers": [
+    "DMX"
+   ],
+   "mentioned_people": [
+    "DMX"
+   ]
+  },
+  {
+   "start": "12:23",
+   "end": "12:37",
+   "name": "Why I cannot have two videos at same time compete",
+   "category": "hook",
+   "source_title": "DMX full passionate interview Tim Westwood 2004",
+   "source_channel": "",
+   "summary": "He asked why he could not have two videos playing at the same time.",
+   "topics": [
+    "Why I cannot have two videos at same time compete",
+    "two",
+    "videos",
+    "same",
+    "time",
+    "compete",
+    "television",
+    "DMX"
+   ],
+   "tags": [
+    "two",
+    "videos",
+    "same",
+    "time",
+    "compete",
+    "television",
+    "DMX"
+   ],
+   "speakers": [
+    "DMX"
+   ],
+   "mentioned_people": [
+    "DMX"
+   ]
+  },
+  {
+   "start": "09:06",
+   "end": "09:20",
+   "name": "Westwood TV special guest DMX back again",
+   "category": "micro",
+   "source_title": "DMX full passionate interview Tim Westwood 2004",
+   "source_channel": "",
+   "summary": "Westwood welcomes DMX back after a few years in the studio.",
+   "topics": [
+    "Westwood TV special guest DMX back again",
+    "Tim",
+    "Westwood",
+    "DMX",
+    "special",
+    "guest",
+    "back",
+    "few",
+    "years"
+   ],
+   "tags": [
+    "Tim",
+    "Westwood",
+    "DMX",
+    "special",
+    "guest",
+    "back",
+    "few",
+    "years"
+   ],
+   "speakers": [
+    "DMX"
+   ],
+   "mentioned_people": [
+    "DMX"
+   ]
+  }
+ ]
+}

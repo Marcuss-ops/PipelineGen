@@ -1,0 +1,98 @@
+{
+ "group": "broke",
+ "video_url": "https://www.youtube.com/watch?v=KTHUxAJPhqg",
+ "title": "Big Homie .CC: Floyd Mayweather Is Broke; He Gambled 7 Figures A Month & Couldn’t Pay Staff",
+ "channel": "Cam Capone News",
+ "celebrity": "Floyd Mayweather",
+ "speakers": [
+  "Big Homie .CC",
+  "Cam Capone"
+ ],
+ "mentioned_people": [
+  "Floyd Mayweather",
+  "Mike Tyson",
+  "Manny Pacquiao",
+  "Patek Philippe",
+  "Grant Cardone"
+ ],
+ "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+ "subfolder_name": "20261216-clips-KTHUxAJPhqg - Floyd Mayweather Is Broke - Gambled 7 Figures a Month",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:23",
+   "end": "00:54",
+   "topic": "'Floyd's broke': staff unpaid for two months, seven figures gambled a month",
+   "vector_description": "Floyd Mayweather broke sicurezza staff non pagati due mesi scommesse sette cifre mese",
+   "summary": "A security worker says he knew Floyd was broke because people kept saying Floyd had not paid them in two months, and he was betting seven figures a month."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:32",
+   "end": "02:09",
+   "topic": "The bounced $200,000 check for a Patek Philippe",
+   "vector_description": "Patek Philippe assegno 200.000 dollari insoluto frode grand theft 20 anni prigione Mayweather",
+   "summary": "Floyd bought a Patek Philippe and wrote a $200,000 check that bounced due to insufficient funds. The jeweler sued; grand theft could bring up to 20 years."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:12",
+   "end": "02:44",
+   "topic": "Stuck in Dubai and Saudi Arabia over missing watches",
+   "vector_description": "Dubai Arabia Saudita orologi mancanti bloccato mesi evento contratto Mayweather",
+   "summary": "Floyd could not leave Saudi Arabia and Dubai for months because some watches were missing; he had to do an event to recoup the money before leaving."
+  },
+  {
+   "clip_id": 4,
+   "start": "03:27",
+   "end": "04:04",
+   "topic": "Gambling debts so severe he changed the pilots on his plane",
+   "vector_description": "debiti gioco piloti aereo cambiare creditori rifiutano volare pagare Mayweather",
+   "summary": "Some gambling debts were so severe that he had to change the pilots on his plane because the people he owed refused to fly with him unless paid."
+  },
+  {
+   "clip_id": 5,
+   "start": "05:51",
+   "end": "06:26",
+   "topic": "Signed for $5,000 to host a nightclub",
+   "vector_description": "Floyd Mayweather 5000 dollari nightclub host serata borse Instagram spendere",
+   "summary": "The speaker says he just saw Floyd signed for $5,000 to host a nightclub: if you still had the money, you would not accept that."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:25",
+   "end": "00:38",
+   "topic": "Floyd è al verde e la gente fatica ad accettarlo",
+   "vector_description": "Floyd broke gente fatica accettare sicurezza non pagati",
+   "summary": "I was like, dude, Floyd's broke. People had a hard time accepting it. You know how many guys say Floyd hasn't paid us in 2 months?"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:42",
+   "end": "00:54",
+   "topic": "Non puoi mandare avanti un'azienda se scommetti sette cifre al mese",
+   "vector_description": "azienda stabile scommesse sette cifre mese Mayweather",
+   "summary": "You can't run a stable business and you're betting seven figures a month."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "03:36",
+   "end": "03:49",
+   "topic": "Dovette cambiare i piloti del suo aereo",
+   "vector_description": "cambiare piloti aereo debiti gioco creditori Mayweather",
+   "summary": "Some of his gambling debts were so severe that he had to change the pilots on his plane because the people he owed refused to fly with him unless he paid."
+  },
+  {
+   "micro_id": 2,
+   "start": "04:41",
+   "end": "04:47",
+   "topic": "Ha appena venduto il suo aereo",
+   "vector_description": "venduto aereo privato Mayweather",
+   "summary": "He just sold his plane."
+  }
+ ]
+}

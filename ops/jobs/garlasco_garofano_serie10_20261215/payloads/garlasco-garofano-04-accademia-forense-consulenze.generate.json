@@ -1,0 +1,1108 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "garlasco-garofano-04-accademia-forense-consulenze-20261215",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "garlasco_garofano_04_accademia_forense_consulenze",
+      "project": "garlasco_garofano_04_accademia_forense_consulenze",
+      "title": "L'Accademia forense, le consulenze e il caso Tulissi tra Udine e Pavia",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario longform in italiano, circa 40–48 minuti. Apri con cinque clip originali brevi. Alterna raccordi narrati brevi e clip originali integrali con il loro audio. Chiudi con un solo epilogo completo di circa 10–15 minuti. Tono prudente, nessun verdetto: distingui sempre richieste, ipotesi delle parti e accertamenti giudiziari.",
+      "source": {
+        "type": "clips",
+        "topic": "Le consulenze forensi, l'Accademia forense e le polemiche sui rapporti professionali portati all'attenzione delle corti.",
+        "source_text": "Brief fattuale aggiornato al 14 dicembre 2026. Fatti: richiesta di revisione della condanna di Stasi depositata il 30 novembre 2026 dalla procuratrice generale di Milano Francesca Nanni e dalla difesa, davanti alla Corte d'Appello di Brescia; elementi citati: RIS di Parma, impronta 33, tessuti delle ferite e stomaco, tappetini dell'auto; l'11 dicembre la difesa di Stasi ha collegato l'impronta 33 all'autore del delitto; Sempio dice di poter aver appoggiato la mano sulla parete scendendo in cantina con Marco Poggi; processo a Sempio con udienza preliminare il 25 febbraio 2027; nuova indagine sull'archiviazione del 2017 con sei indagati; ipotesi di pagamenti tra 45 e 50 mila euro. Le clip riportano dichiarazioni dei parlanti, non prove. I procedimenti sono distinti e vale la presunzione di innocenza.",
+        "clip_ids": [
+          "yt_35JYkgN-ubY_5_19_v1",
+          "yt_QBHqElqvrI4_201_214_v1",
+          "yt_0A1AhWl2FqI_70_84_v1",
+          "yt_s7S91UnmOBw_4_18_v1",
+          "yt_HHf3cejWd4A_60_72_v1",
+          "yt_2Qt9fMfo8T0_142_157_v1",
+          "yt_G2cwTFbO15M_861_1045_v1",
+          "yt_Mo8kbFXojUY_8_23_v1",
+          "yt_Koa43BvVe2w_319_408_v1",
+          "yt_0A1AhWl2FqI_6_21_v1",
+          "yt_sf5ZrrVqY3Q_1230_1312_v1",
+          "yt_M521rd7e5OA_97_112_v1",
+          "yt_Md4N_ZWT5mI_138_213_v1",
+          "yt_4LYk8VbFG9g_5_20_v1",
+          "yt_jdr5-Qx479g_56_116_v1",
+          "yt_0A1AhWl2FqI_130_145_v1",
+          "yt_zldJjKZqbZE_661_714_v1",
+          "yt_NsewauSNyck_240_255_v1",
+          "yt_s-PvGKWskQI_299_338_v1",
+          "yt_s7S91UnmOBw_140_155_v1",
+          "yt_MtbBKKKxu6E_39_77_v1",
+          "yt_h8KXeCYZAZQ_653_677_v1",
+          "yt_h8KXeCYZAZQ_2114_2151_v1",
+          "yt_WBS2YDn7mBw_2525_2560_v1",
+          "yt_o7RqneY0p7Y_2677_2713_v1",
+          "yt_ZLELrjz1DBI_112_127_v1",
+          "yt_Koa43BvVe2w_1684_1757_v1",
+          "yt_4LYk8VbFG9g_210_225_v1",
+          "yt_sf5ZrrVqY3Q_623_686_v1",
+          "yt_QBHqElqvrI4_11_26_v1",
+          "yt_HqshVryJ6lg_416_461_v1",
+          "yt_f68Nnod1AZE_2_17_v1",
+          "yt_DjTEiQECASA_1454_1494_v1",
+          "yt_u2wkb1evW7k_1038_1053_v1",
+          "yt_0V5zWwNjOd0_300_339_v1",
+          "yt_Koa43BvVe2w_40_57_v1",
+          "yt_bWSKMcsZ5qk_101_140_v1",
+          "yt_vDPVKsxdQ-g_3107_3136_v1",
+          "yt_PfYm8NltfT0_807_845_v1",
+          "yt_CHn2h59EptE_2776_2810_v1",
+          "yt_h8KXeCYZAZQ_2978_3015_v1",
+          "yt_-l8IMSZFgDc_3165_3200_v1",
+          "yt_-l8IMSZFgDc_1900_1936_v1",
+          "yt_9kGw6JuWdHY_190_205_v1",
+          "yt_xxpJfbMG7Oo_455_541_v1",
+          "yt_HHf3cejWd4A_28_43_v1",
+          "yt_Bu3wqhZPR48_916_985_v1",
+          "yt_HHf3cejWd4A_57_72_v1",
+          "yt_Bu3wqhZPR48_2430_2482_v1",
+          "yt_Bu3wqhZPR48_9_24_v1",
+          "yt_jdr5-Qx479g_0_45_v1",
+          "yt_ge1TWn2MT-M_70_85_v1",
+          "yt_Efd9DmtOifc_151_191_v1",
+          "yt_Gci5T17a2JA_2127_2142_v1",
+          "yt_Ze2BUew3bH4_150_189_v1",
+          "yt_qkp1IwW7vvQ_3250_3281_v1",
+          "yt_MtbBKKKxu6E_398_436_v1",
+          "yt_bHZNiiCAA4c_2076_2109_v1",
+          "yt_PfYm8NltfT0_917_954_v1"
+        ],
+        "num_clips": 59,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2020,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1870,
+        "max_total_words": 2220,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 3600000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "2010: Garofano lascia il RIS e fonda l'Accademia forense",
+            "source_text": "2010: Garofano lascia il RIS e fonda l'Accademia forense",
+            "clip_ids": [
+              "yt_35JYkgN-ubY_5_19_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "Marino consumò il campione il 19 e 20",
+            "source_text": "Marino consumò il campione il 19 e 20",
+            "clip_ids": [
+              "yt_QBHqElqvrI4_201_214_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "Ha sempre lavorato con onestà totale",
+            "source_text": "Ha sempre lavorato con onestà totale",
+            "clip_ids": [
+              "yt_0A1AhWl2FqI_70_84_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "Garofano e Marino nel mirino dei PM",
+            "source_text": "Garofano e Marino nel mirino dei PM",
+            "clip_ids": [
+              "yt_s7S91UnmOBw_4_18_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "Solo PC smentito dagli appunti RIS",
+            "source_text": "Solo PC smentito dagli appunti RIS",
+            "clip_ids": [
+              "yt_HHf3cejWd4A_60_72_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Raccordo: La lettera dellavvocato: risarcimento ed elenco dei pagamenti",
+            "source_text": "Qui il confronto si sposta su un dettaglio preciso: La lettera dellavvocato: risarcimento ed elenco dei pagamenti. È una posizione espressa nel dibattito pubblico che va letta insieme al quadro documentale completo.",
+            "target_words": 32,
+            "clip_ids": [
+              "yt_2Qt9fMfo8T0_142_157_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "La lettera dell'avvocato: risarcimento ed elenco dei pagamenti",
+            "source_text": "La lettera dell'avvocato: risarcimento ed elenco dei pagamenti",
+            "clip_ids": [
+              "yt_G2cwTFbO15M_861_1045_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 184000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "Raccordo: Gianluca Zanella rivela la presenza di un ritaglio di giornale con",
+            "source_text": "Nel passaggio successivo entriamo nel vivo di questo snodo: Gianluca Zanella rivela la presenza di un ritaglio di giornale con. Distinguiamo con chiarezza ciò che è dichiarazione di parte da ciò che risulta negli atti.",
+            "target_words": 35,
+            "clip_ids": [
+              "yt_Mo8kbFXojUY_8_23_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "Gianluca Zanella rivela la presenza di un ritaglio di giornale con l'appello della madre di Chiara Poggi nel faldone del RIS, ipotizzando che la pressione mediatica abbia innescato fretta e forzature.",
+            "source_text": "Gianluca Zanella rivela la presenza di un ritaglio di giornale con l'appello della madre di Chiara Poggi nel faldone del RIS, ipotizzando che la pressione mediatica abbia innescato fretta e forzature.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_319_408_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 89000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "Raccordo: Lospite avanza la teoria non dimostrata secondo cui Chiara Poggi",
+            "source_text": "Questo estratto richiama un punto molto discusso: Lospite avanza la teoria non dimostrata secondo cui Chiara Poggi. Ascoltiamo le parole pronunciate in trasmissione ricordando che solo il giudice valuta la rilevanza probatoria.",
+            "target_words": 32,
+            "clip_ids": [
+              "yt_0A1AhWl2FqI_6_21_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "L'ospite avanza la teoria non dimostrata secondo cui Chiara Poggi sarebbe stata eliminata dopo aver scoperto un giro locale di sfruttamento minorile legato a ricatti video.",
+            "source_text": "L'ospite avanza la teoria non dimostrata secondo cui Chiara Poggi sarebbe stata eliminata dopo aver scoperto un giro locale di sfruttamento minorile legato a ricatti video.",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_1230_1312_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 82000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "Raccordo: I dettagli dellaccordo: 21 mesi di carcere e 7 anni di libertà vigilata",
+            "source_text": "Prima della prossima sequenza, fissiamo il contesto: I dettagli dellaccordo: 21 mesi di carcere e 7 anni di libertà vigilata. Ogni ricostruzione pubblica va sempre verificata sui verbali ufficiali e non trasformata in certezza anticipata.",
+            "target_words": 35,
+            "clip_ids": [
+              "yt_M521rd7e5OA_97_112_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "I dettagli dell'accordo: 21 mesi di carcere e 7 anni di libertà vigilata",
+            "source_text": "I dettagli dell'accordo: 21 mesi di carcere e 7 anni di libertà vigilata",
+            "clip_ids": [
+              "yt_Md4N_ZWT5mI_138_213_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 75000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "Raccordo: In un altro video motivazionale rivolto a se stesso, Sempio dichiara di",
+            "source_text": "La clip seguente affronta direttamente questo aspetto: In un altro video motivazionale rivolto a se stesso, Sempio dichiara di. Teniamo separati i procedimenti aperti a Brescia e a Pavia, nel pieno rispetto della presunzione di innocenza.",
+            "target_words": 36,
+            "clip_ids": [
+              "yt_4LYk8VbFG9g_5_20_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "In un altro video motivazionale rivolto a se stesso, Sempio dichiara di essersi «innamorato» di un coltello e usa il desiderio di ottenerlo come stimolo per rispettare i propri propositi.",
+            "source_text": "In un altro video motivazionale rivolto a se stesso, Sempio dichiara di essersi «innamorato» di un coltello e usa il desiderio di ottenerlo come stimolo per rispettare i propri propositi.",
+            "clip_ids": [
+              "yt_jdr5-Qx479g_56_116_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Raccordo: Tra gli indizi contro Stasi pesarono lomissione di una bici nera da",
+            "source_text": "Qui il confronto si sposta su un dettaglio preciso: Tra gli indizi contro Stasi pesarono lomissione di una bici nera da. È una posizione espressa nel dibattito pubblico che va letta insieme al quadro documentale completo.",
+            "target_words": 36,
+            "clip_ids": [
+              "yt_0A1AhWl2FqI_130_145_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "Tra gli indizi contro Stasi pesarono l'omissione di una bici nera da donna in suo possesso e il ritrovamento del DNA di Chiara sui pedali non originali di un'altra sua bicicletta.",
+            "source_text": "Tra gli indizi contro Stasi pesarono l'omissione di una bici nera da donna in suo possesso e il ritrovamento del DNA di Chiara sui pedali non originali di un'altra sua bicicletta.",
+            "clip_ids": [
+              "yt_zldJjKZqbZE_661_714_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Raccordo: Giurisprudenza per colpa di un posto in banca mai arrivato",
+            "source_text": "Nel passaggio successivo entriamo nel vivo di questo snodo: Giurisprudenza per colpa di un posto in banca mai arrivato. Distinguiamo con chiarezza ciò che è dichiarazione di parte da ciò che risulta negli atti.",
+            "target_words": 34,
+            "clip_ids": [
+              "yt_NsewauSNyck_240_255_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "Giurisprudenza per colpa di un posto in banca mai arrivato",
+            "source_text": "Giurisprudenza per colpa di un posto in banca mai arrivato",
+            "clip_ids": [
+              "yt_s-PvGKWskQI_299_338_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "Raccordo: Errori ingigantiti e strumentalizzati, Garofano si mette in gioco",
+            "source_text": "Questo estratto richiama un punto molto discusso: Errori ingigantiti e strumentalizzati, Garofano si mette in gioco. Ascoltiamo le parole pronunciate in trasmissione ricordando che solo il giudice valuta la rilevanza probatoria.",
+            "target_words": 31,
+            "clip_ids": [
+              "yt_s7S91UnmOBw_140_155_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "Errori ingigantiti e strumentalizzati, Garofano si mette in gioco",
+            "source_text": "Errori ingigantiti e strumentalizzati, Garofano si mette in gioco",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_39_77_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Raccordo: Nuova testimone in Procura: prove consegnate, SIT oltre 3 ore",
+            "source_text": "Prima della prossima sequenza, fissiamo il contesto: Nuova testimone in Procura: prove consegnate, SIT oltre 3 ore. Ogni ricostruzione pubblica va sempre verificata sui verbali ufficiali e non trasformata in certezza anticipata.",
+            "target_words": 32,
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_653_677_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "Nuova testimone in Procura: prove consegnate, SIT oltre 3 ore",
+            "source_text": "Nuova testimone in Procura: prove consegnate, SIT oltre 3 ore",
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_2114_2151_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Raccordo: Assoluta certezza: amore al capolinea è solenne baggianata",
+            "source_text": "La clip seguente affronta direttamente questo aspetto: Assoluta certezza: amore al capolinea è solenne baggianata. Teniamo separati i procedimenti aperti a Brescia e a Pavia, nel pieno rispetto della presunzione di innocenza.",
+            "target_words": 32,
+            "clip_ids": [
+              "yt_WBS2YDn7mBw_2525_2560_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "'Assoluta certezza': amore al capolinea è solenne baggianata",
+            "source_text": "'Assoluta certezza': amore al capolinea è solenne baggianata",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_2677_2713_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Raccordo: In chiusura, gli ospiti riflettono sulla differenza tra errore e",
+            "source_text": "Qui il confronto si sposta su un dettaglio preciso: In chiusura, gli ospiti riflettono sulla differenza tra errore e. È una posizione espressa nel dibattito pubblico che va letta insieme al quadro documentale completo.",
+            "target_words": 34,
+            "clip_ids": [
+              "yt_ZLELrjz1DBI_112_127_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "In chiusura, gli ospiti riflettono sulla differenza tra errore e depistaggio doloso, avvertendo che al di là della prescrizione è in gioco la credibilità stessa delle istituzioni.",
+            "source_text": "In chiusura, gli ospiti riflettono sulla differenza tra errore e depistaggio doloso, avvertendo che al di là della prescrizione è in gioco la credibilità stessa delle istituzioni.",
+            "clip_ids": [
+              "yt_Koa43BvVe2w_1684_1757_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 73000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "Raccordo: Citando lex maestro massone Stefano Erario, Piras definisce Sempio una",
+            "source_text": "Nel passaggio successivo entriamo nel vivo di questo snodo: Citando lex maestro massone Stefano Erario, Piras definisce Sempio una. Distinguiamo con chiarezza ciò che è dichiarazione di parte da ciò che risulta negli atti.",
+            "target_words": 34,
+            "clip_ids": [
+              "yt_4LYk8VbFG9g_210_225_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "Citando l'ex maestro massone Stefano Erario, Piras definisce Sempio una «linea Maginot» che coprirebbe traffici internazionali di rifiuti tossici, armi e minori.",
+            "source_text": "Citando l'ex maestro massone Stefano Erario, Piras definisce Sempio una «linea Maginot» che coprirebbe traffici internazionali di rifiuti tossici, armi e minori.",
+            "clip_ids": [
+              "yt_sf5ZrrVqY3Q_623_686_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 63000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Raccordo: Sempio ritiene gli indizi insufficienti per un processo, indicando",
+            "source_text": "Questo estratto richiama un punto molto discusso: Sempio ritiene gli indizi insufficienti per un processo, indicando. Ascoltiamo le parole pronunciate in trasmissione ricordando che solo il giudice valuta la rilevanza probatoria.",
+            "target_words": 31,
+            "clip_ids": [
+              "yt_QBHqElqvrI4_11_26_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "Sempio ritiene gli indizi insufficienti per un processo, indicando l'impronta 33 sulle scale come l'unico elemento che potrebbe richiedere ulteriori verifiche.",
+            "source_text": "Sempio ritiene gli indizi insufficienti per un processo, indicando l'impronta 33 sulle scale come l'unico elemento che potrebbe richiedere ulteriori verifiche.",
+            "clip_ids": [
+              "yt_HqshVryJ6lg_416_461_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Raccordo: Il PM chiede lergastolo per lefferatezza",
+            "source_text": "Prima della prossima sequenza, fissiamo il contesto: Il PM chiede lergastolo per lefferatezza. Ogni ricostruzione pubblica va sempre verificata sui verbali ufficiali e non trasformata in certezza anticipata.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_f68Nnod1AZE_2_17_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "Il PM chiede l'ergastolo per l'efferatezza",
+            "source_text": "Il PM chiede l'ergastolo per l'efferatezza",
+            "clip_ids": [
+              "yt_DjTEiQECASA_1454_1494_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Raccordo: Il suo sorriso quando mi vedeva",
+            "source_text": "La clip seguente affronta direttamente questo aspetto: Il suo sorriso quando mi vedeva. Teniamo separati i procedimenti aperti a Brescia e a Pavia, nel pieno rispetto della presunzione di innocenza.",
+            "target_words": 30,
+            "clip_ids": [
+              "yt_u2wkb1evW7k_1038_1053_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "«Il suo sorriso quando mi vedeva»",
+            "source_text": "«Il suo sorriso quando mi vedeva»",
+            "clip_ids": [
+              "yt_0V5zWwNjOd0_300_339_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "Raccordo: Televisione becera, una vergogna",
+            "source_text": "Qui il confronto si sposta su un dettaglio preciso: Televisione becera, una vergogna. È una posizione espressa nel dibattito pubblico che va letta insieme al quadro documentale completo.",
+            "target_words": 28,
+            "clip_ids": [
+              "yt_Koa43BvVe2w_40_57_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "Televisione becera, una vergogna",
+            "source_text": "Televisione becera, una vergogna",
+            "clip_ids": [
+              "yt_bWSKMcsZ5qk_101_140_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "Raccordo: Corona: denuncia scritta col sangue, non ho mai commesso estorsioni",
+            "source_text": "Nel passaggio successivo entriamo nel vivo di questo snodo: Corona: denuncia scritta col sangue, non ho mai commesso estorsioni. Distinguiamo con chiarezza ciò che è dichiarazione di parte da ciò che risulta negli atti.",
+            "target_words": 34,
+            "clip_ids": [
+              "yt_vDPVKsxdQ-g_3107_3136_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "Corona: 'denuncia scritta col sangue, non ho mai commesso estorsioni'",
+            "source_text": "Corona: 'denuncia scritta col sangue, non ho mai commesso estorsioni'",
+            "clip_ids": [
+              "yt_PfYm8NltfT0_807_845_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "Raccordo: Non solo inchiesta Report: indagine di Procura su associazione a delinquere",
+            "source_text": "Questo estratto richiama un punto molto discusso: Non solo inchiesta Report: indagine di Procura su associazione a delinquere. Ascoltiamo le parole pronunciate in trasmissione ricordando che solo il giudice valuta la rilevanza probatoria.",
+            "target_words": 33,
+            "clip_ids": [
+              "yt_CHn2h59EptE_2776_2810_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "Non solo inchiesta Report: indagine di Procura su associazione a delinquere",
+            "source_text": "Non solo inchiesta Report: indagine di Procura su associazione a delinquere",
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_2978_3015_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Raccordo: La censura oggi è labbondanza di informazioni",
+            "source_text": "Prima della prossima sequenza, fissiamo il contesto: La censura oggi è labbondanza di informazioni. Ogni ricostruzione pubblica va sempre verificata sui verbali ufficiali e non trasformata in certezza anticipata.",
+            "target_words": 29,
+            "clip_ids": [
+              "yt_-l8IMSZFgDc_3165_3200_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-19",
+            "kind": "clip",
+            "topic": "La censura oggi è l'abbondanza di informazioni",
+            "source_text": "La censura oggi è l'abbondanza di informazioni",
+            "clip_ids": [
+              "yt_-l8IMSZFgDc_1900_1936_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "Raccordo: Sempio ridimensiona il valore dellimpronta 33 sulle scale,",
+            "source_text": "La clip seguente affronta direttamente questo aspetto: Sempio ridimensiona il valore dellimpronta 33 sulle scale,. Teniamo separati i procedimenti aperti a Brescia e a Pavia, nel pieno rispetto della presunzione di innocenza.",
+            "target_words": 32,
+            "clip_ids": [
+              "yt_9kGw6JuWdHY_190_205_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-20",
+            "kind": "clip",
+            "topic": "Sempio ridimensiona il valore dell'impronta 33 sulle scale, sottolineando che non è insanguinata, manca di minuzie identificative e si trova in un punto di passaggio comune.",
+            "source_text": "Sempio ridimensiona il valore dell'impronta 33 sulle scale, sottolineando che non è insanguinata, manca di minuzie identificative e si trova in un punto di passaggio comune.",
+            "clip_ids": [
+              "yt_xxpJfbMG7Oo_455_541_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 86000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-21",
+            "kind": "narration",
+            "topic": "Raccordo: Lovati ritiene che i talk show non influenzino i magistrati, ma spiega",
+            "source_text": "Qui il confronto si sposta su un dettaglio preciso: Lovati ritiene che i talk show non influenzino i magistrati, ma spiega. È una posizione espressa nel dibattito pubblico che va letta insieme al quadro documentale completo.",
+            "target_words": 36,
+            "clip_ids": [
+              "yt_HHf3cejWd4A_28_43_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-21",
+            "kind": "clip",
+            "topic": "Lovati ritiene che i talk show non influenzino i magistrati, ma spiega che il pubblico si fida più della TV perché è comprensibile e priva della burocrazia dei tribunali.",
+            "source_text": "Lovati ritiene che i talk show non influenzino i magistrati, ma spiega che il pubblico si fida più della TV perché è comprensibile e priva della burocrazia dei tribunali.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_916_985_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 69000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-22",
+            "kind": "narration",
+            "topic": "Raccordo: Lovati confessa che linsinuazione più dolorosa riguarda un suo presunto",
+            "source_text": "Nel passaggio successivo entriamo nel vivo di questo snodo: Lovati confessa che linsinuazione più dolorosa riguarda un suo presunto. Distinguiamo con chiarezza ciò che è dichiarazione di parte da ciò che risulta negli atti.",
+            "target_words": 34,
+            "clip_ids": [
+              "yt_HHf3cejWd4A_57_72_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-22",
+            "kind": "clip",
+            "topic": "Lovati confessa che l'insinuazione più dolorosa riguarda un suo presunto coinvolgimento nella corruzione del PM Venditti, magistrato che definisce integerrimo.",
+            "source_text": "Lovati confessa che l'insinuazione più dolorosa riguarda un suo presunto coinvolgimento nella corruzione del PM Venditti, magistrato che definisce integerrimo.",
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_2430_2482_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 52000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-23",
+            "kind": "narration",
+            "topic": "Raccordo: Nel primo filmato sequestrato dagli inquirenti, Sempio si impone un",
+            "source_text": "Questo estratto richiama un punto molto discusso: Nel primo filmato sequestrato dagli inquirenti, Sempio si impone un. Ascoltiamo le parole pronunciate in trasmissione ricordando che solo il giudice valuta la rilevanza probatoria.",
+            "target_words": 32,
+            "clip_ids": [
+              "yt_Bu3wqhZPR48_9_24_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-23",
+            "kind": "clip",
+            "topic": "Nel primo filmato sequestrato dagli inquirenti, Sempio si impone un regime di dieta e allenamento per trenta giorni, esortandosi a superare la paura e ad approcciare le donne che gli interessano.",
+            "source_text": "Nel primo filmato sequestrato dagli inquirenti, Sempio si impone un regime di dieta e allenamento per trenta giorni, esortandosi a superare la paura e ad approcciare le donne che gli interessano.",
+            "clip_ids": [
+              "yt_jdr5-Qx479g_0_45_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 45000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-24",
+            "kind": "narration",
+            "topic": "Raccordo: Il provvedimento disciplinare e la relazione nata nel 2023",
+            "source_text": "Prima della prossima sequenza, fissiamo il contesto: Il provvedimento disciplinare e la relazione nata nel 2023. Ogni ricostruzione pubblica va sempre verificata sui verbali ufficiali e non trasformata in certezza anticipata.",
+            "target_words": 31,
+            "clip_ids": [
+              "yt_ge1TWn2MT-M_70_85_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-24",
+            "kind": "clip",
+            "topic": "Il provvedimento disciplinare e la relazione nata nel 2023",
+            "source_text": "Il provvedimento disciplinare e la relazione nata nel 2023",
+            "clip_ids": [
+              "yt_Efd9DmtOifc_151_191_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-25",
+            "kind": "narration",
+            "topic": "Raccordo: Accuse di omicidio contro il sospettato dodicenne",
+            "source_text": "La clip seguente affronta direttamente questo aspetto: Accuse di omicidio contro il sospettato dodicenne. Teniamo separati i procedimenti aperti a Brescia e a Pavia, nel pieno rispetto della presunzione di innocenza.",
+            "target_words": 31,
+            "clip_ids": [
+              "yt_Gci5T17a2JA_2127_2142_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-25",
+            "kind": "clip",
+            "topic": "Accuse di omicidio contro il sospettato dodicenne",
+            "source_text": "Accuse di omicidio contro il sospettato dodicenne",
+            "clip_ids": [
+              "yt_Ze2BUew3bH4_150_189_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-26",
+            "kind": "narration",
+            "topic": "Raccordo: Analisi dellintonaco: difesa invitata, scelse di non partecipare",
+            "source_text": "Qui il confronto si sposta su un dettaglio preciso: Analisi dellintonaco: difesa invitata, scelse di non partecipare. È una posizione espressa nel dibattito pubblico che va letta insieme al quadro documentale completo.",
+            "target_words": 32,
+            "clip_ids": [
+              "yt_qkp1IwW7vvQ_3250_3281_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-26",
+            "kind": "clip",
+            "topic": "Analisi dell'intonaco: difesa invitata, scelse di non partecipare",
+            "source_text": "Analisi dell'intonaco: difesa invitata, scelse di non partecipare",
+            "clip_ids": [
+              "yt_MtbBKKKxu6E_398_436_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-27",
+            "kind": "narration",
+            "topic": "Raccordo: Paolo avvisato: se ti ha detto racconta o ti denuncio è minaccia",
+            "source_text": "Nel passaggio successivo entriamo nel vivo di questo snodo: Paolo avvisato: se ti ha detto racconta o ti denuncio è minaccia. Distinguiamo con chiarezza ciò che è dichiarazione di parte da ciò che risulta negli atti.",
+            "target_words": 36,
+            "clip_ids": [
+              "yt_bHZNiiCAA4c_2076_2109_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-27",
+            "kind": "clip",
+            "topic": "Paolo avvisato: 'se ti ha detto racconta o ti denuncio è minaccia'",
+            "source_text": "Paolo avvisato: 'se ti ha detto racconta o ti denuncio è minaccia'",
+            "clip_ids": [
+              "yt_PfYm8NltfT0_917_954_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo completo finale Ep.01: atti verificati, ipotesi e decisioni attese",
+            "source_text": "Siamo all’epilogo. Abbiamo seguito il metodo di lavoro del RIS, le carte del 2007 e alcuni passaggi che oggi tornano al centro del caso. Chiudiamo mettendo in fila ciò che è documentato, ciò che viene sostenuto dalle parti e ciò che ancora deve essere deciso da un giudice.\n\nIl punto di partenza resta il delitto di Chiara Poggi, avvenuto a Garlasco il 13 agosto 2007. Alberto Stasi è stato condannato in via definitiva a sedici anni dalla Cassazione il 12 dicembre 2015. Quella sentenza è tuttora efficace. Le richieste di revisione depositate anni dopo non la cancellano automaticamente e non equivalgono a un’assoluzione.\n\nIl 30 novembre 2026 la procuratrice generale di Milano Francesca Nanni ha depositato una propria richiesta di revisione, prospettando possibili nuovi elementi e l’ipotesi di un errore giudiziario. Nella stessa giornata anche i difensori di Stasi hanno presentato un’istanza. Le due domande sono distinte, benché chiedano entrambe di riconsiderare la condanna. Al 15 dicembre la Corte d’Appello di Brescia non ha ancora comunicato una decisione sull’ammissibilità e non risulta fissata un’udienza.\n\nLa prima questione per la Corte sarà processuale: verificare se le richieste superino la soglia di ammissibilità prevista per la revisione. Solo dopo un eventuale esito positivo si aprirebbe il giudizio sul merito. Ammettere una domanda non significa riconoscere che la condanna sia sbagliata; respingerla lascerebbe invece fermo il giudicato del 2015. È una distinzione semplice, ma essenziale quando si seguono titoli e anticipazioni.\n\nPer questa puntata il tema centrale è la documentazione tecnico-scientifica del 2007. La richiesta della Procura generale cita carte acquisite presso il RIS di Parma e ulteriori approfondimenti sui reperti. Nel dibattito si è parlato anche di appunti di lavoro collegati agli esami sui pedali della bicicletta di Stasi. La domanda concreta non si risolve nel dire che un documento esiste o che non compare in una relazione conclusiva: occorre ricostruire da quale reperto provenga, a quale analisi si riferisca, chi lo abbia redatto, in quale fase sia stato conservato e a chi sia stato trasmesso.\n\nUn risultato descritto come profilo umano e maschile, se richiamato in una nota o in un appunto, non identifica da solo una persona. Per arrivare a una conclusione occorre sapere che tipo di materiale è stato analizzato, se il segnale è riproducibile, quali controlli sono stati eseguiti, come sono stati trattati i campioni e quale interpretazione è compatibile con i dati grezzi. Sono passaggi diversi. Un risultato negativo per un test, un profilo biologico e l’attribuzione nominativa non sono sinonimi e non devono essere fusi nel racconto.\n\nQuesto è il motivo per cui contano i verbali, i tracciati strumentali e la catena di custodia. Per ogni reperto bisogna poter seguire una sequenza verificabile: prelievo, etichettatura, conservazione, analisi, controlli, relazione e comunicazione all’autorità giudiziaria. Se emerge uno scarto tra un foglio di lavoro e una relazione successiva, il compito dell’accertamento è stabilire che cosa rappresenti quello scarto e quale peso abbia. Il solo ritrovamento di una pagina non prova una condotta dolosa; allo stesso modo, l’assenza di una pagina da un fascicolo non basta da sola a dimostrare che un dato non sia mai stato conosciuto o trasmesso.\n\nNei filmati abbiamo ascoltato persone che discutono proprio questi passaggi. Luciano Garofano, ex comandante del RIS di Parma, ha sostenuto pubblicamente che alcune critiche al lavoro svolto allora sarebbero infondate e ha fornito la propria ricostruzione delle analisi. Altri interlocutori descrivono in modo diverso i doveri del reparto, il rapporto con il pubblico ministero e la documentazione degli esami. Sono dichiarazioni da attribuire a chi le pronuncia. La loro contrapposizione non è, da sola, una decisione tecnica o giudiziaria.\n\nIl coinvolgimento attuale di Garofano va raccontato con la stessa cautela. L’ANSA ha riferito che l’ex generale è indagato a Pavia per false dichiarazioni rese ai magistrati su circostanze legate agli esami del 2007. Il 9 dicembre si è presentato spontaneamente in Procura e, attraverso i suoi legali, si è detto estraneo alle contestazioni e disponibile a essere interrogato. L’interrogatorio, secondo quanto riportato, non era ancora stato fissato. L’iscrizione nel registro degli indagati non equivale a una colpevolezza; la sua versione difensiva non equivale a un proscioglimento. Saranno gli atti e le decisioni successive a chiarire il quadro.\n\nLa richiesta di revisione richiama anche elementi diversi dalle carte del RIS: la perizia sull’impronta palmare numero 33, i nuovi rilievi sui tessuti delle ferite e nello stomaco di Chiara Poggi e gli esami sui tappetini dell’auto di Stasi. Ogni capitolo ha una propria domanda tecnica e deve essere valutato insieme al resto del materiale, non isolato come una prova risolutiva. Per esempio, la presenza di un’impronta in un punto della casa non ne stabilisce da sola la data; la valutazione dipende dalla natura della traccia, dalla sua posizione, dalle modalità di rilevamento e dagli elementi che possono collegarla a un momento o a una persona.\n\nSull’impronta 33 le posizioni sono esplicite e divergenti. La Procura di Pavia l’ha associata ad Andrea Sempio. L’11 dicembre la difesa di Stasi ha sostenuto che i nuovi accertamenti la ricondurrebbero all’autore del delitto secondo la propria tesi e che non apparterrebbe a Stasi. Sempio ha dichiarato che potrebbe aver appoggiato la mano sul muro quando scendeva in cantina con Marco Poggi; gli atti richiamati dai media riferiscono inoltre che nel 2007 la traccia non fu giudicata insanguinata e che sul muro erano presenti altre impronte. Nessuno di questi punti va trasformato in una certezza ulteriore rispetto a ciò che la fonte effettivamente sostiene.\n\nÈ inoltre necessario tenere separati i procedimenti. A Pavia la Procura ha chiesto il rinvio a giudizio di Andrea Sempio, accusandolo dell’omicidio. L’udienza preliminare è fissata al 25 febbraio 2027. Il giudice dovrà valutare l’accusa e le richieste delle parti; al momento non c’è una condanna di Sempio per il delitto.\n\nUn altro fascicolo riguarda l’archiviazione del 2017. La Procura di Pavia ha iscritto sei persone nel registro degli indagati: Andrea Sempio, suo padre Giuseppe, l’ex luogotenente dei carabinieri Silvio Sapone e gli ex avvocati Federico Soldani, Simone Grassi e Massimo Lovati. Le ipotesi menzionate sono induzione indebita e false dichiarazioni; le ricostruzioni sugli eventuali pagamenti sono ipotesi investigative e devono essere attribuite all’accusa. Tutti gli indagati conservano la presunzione di innocenza.\n\nInfine, i prossimi passaggi vanno seguiti ciascuno nella propria sede. La Corte d’Appello di Brescia dovrà esaminare le richieste di revisione di Stasi e pronunciarsi sull’ammissibilità; l’udienza preliminare di Andrea Sempio è fissata a Pavia per il 25 febbraio 2027; il fascicolo relativo all’archiviazione del 2017 procede separatamente; e le verifiche sulle dichiarazioni e sul lavoro del RIS richiedono i rispettivi atti. Un aggiornamento in uno di questi procedimenti non anticipa automaticamente l’esito degli altri. Fino a quando gli organi competenti non decideranno, la ricostruzione corretta rimane quella che attribuisce ogni tesi alla sua fonte, segnala ciò che è ancora da verificare e non presenta un’ipotesi come un fatto accertato.",
+            "target_words": 1140,
+            "stock_folder_id": "1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw"
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "+10%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "garlasco-garofano-04-accademia-forense-consulenze",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 4
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw",
+            "folder_link": "https://drive.google.com/drive/folders/1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "pierone",
+    "reference": "job_1797363507356659710_0dd3144b",
+    "reason": "Serie 10 Garlasco/Garofano/Corona/Saviano Ep.04: 5 intro Garofano uniche, 27 coppie, Brian -8Hz +10%, effetti v13."
+  }
+}

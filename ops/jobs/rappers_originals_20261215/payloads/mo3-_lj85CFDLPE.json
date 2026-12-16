@@ -1,0 +1,233 @@
+{
+ "url": "https://www.youtube.com/watch?v=_lj85CFDLPE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1eAkE8DbFMEYAWWBzB246Ujdqm_EwSBon",
+  "subfolder_name": "20261215-clips-_lj85CFDLPE - Mo3 Tells His Life Story (RIP) VladTV Flashback",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:01",
+   "end": "01:35",
+   "name": "Grew up North Dallas Afghanistan to Lane",
+   "category": "interview",
+   "source_title": "Mo3 Tells His Life Story (RIP) VladTV Flashback",
+   "source_channel": "",
+   "summary": "He grew up in North Dallas and starts his life story from the beginning.",
+   "topics": [
+    "Grew up North Dallas Afghanistan to Lane",
+    "North",
+    "Dallas",
+    "growing",
+    "Afghanistan",
+    "Lane",
+    "Mo3",
+    "VladTV",
+    "life",
+    "story"
+   ],
+   "tags": [
+    "North",
+    "Dallas",
+    "growing",
+    "Afghanistan",
+    "Lane",
+    "Mo3",
+    "VladTV",
+    "life",
+    "story"
+   ],
+   "speakers": [
+    "Mo3"
+   ],
+   "mentioned_people": [
+    "Mo3"
+   ]
+  },
+  {
+   "start": "29:10",
+   "end": "29:44",
+   "name": "Shooting at a nightclub in shooting",
+   "category": "interview",
+   "source_title": "Mo3 Tells His Life Story (RIP) VladTV Flashback",
+   "source_channel": "",
+   "summary": "He talks about a shooting at a nightclub.",
+   "topics": [
+    "Shooting at a nightclub in shooting",
+    "nightclub",
+    "shooting",
+    "Dallas",
+    "Mo3",
+    "VladTV",
+    "story"
+   ],
+   "tags": [
+    "nightclub",
+    "shooting",
+    "Dallas",
+    "Mo3",
+    "VladTV",
+    "story"
+   ],
+   "speakers": [
+    "Mo3"
+   ],
+   "mentioned_people": [
+    "Mo3"
+   ]
+  },
+  {
+   "start": "57:02",
+   "end": "57:37",
+   "name": "Old ways fixated past did not get anywhere win",
+   "category": "interview",
+   "source_title": "Mo3 Tells His Life Story (RIP) VladTV Flashback",
+   "source_channel": "",
+   "summary": "People fixated on old ways that did not get them anywhere will not win.",
+   "topics": [
+    "Old ways fixated past did not get anywhere win",
+    "old",
+    "ways",
+    "fixated",
+    "past",
+    "nowhere",
+    "extremes",
+    "win",
+    "Mo3",
+    "Dallas"
+   ],
+   "tags": [
+    "old",
+    "ways",
+    "fixated",
+    "past",
+    "nowhere",
+    "extremes",
+    "win",
+    "Mo3",
+    "Dallas"
+   ],
+   "speakers": [
+    "Mo3"
+   ],
+   "mentioned_people": [
+    "Mo3"
+   ]
+  },
+  {
+   "start": "35:45",
+   "end": "36:00",
+   "name": "Real street kid Jordans 501s could not afford never envied",
+   "category": "hook",
+   "source_title": "Mo3 Tells His Life Story (RIP) VladTV Flashback",
+   "source_channel": "",
+   "summary": "He could not afford new Jordans and 501s but never envied others.",
+   "topics": [
+    "Real street kid Jordans 501s could not afford never envied",
+    "street",
+    "kid",
+    "Jordans",
+    "501",
+    "Levi",
+    "jeans",
+    "afford",
+    "envy",
+    "Mo3"
+   ],
+   "tags": [
+    "street",
+    "kid",
+    "Jordans",
+    "501",
+    "Levi",
+    "jeans",
+    "afford",
+    "envy",
+    "Mo3"
+   ],
+   "speakers": [
+    "Mo3"
+   ],
+   "mentioned_people": [
+    "Mo3"
+   ]
+  },
+  {
+   "start": "70:00",
+   "end": "70:15",
+   "name": "50k comments calling him rat phone scrolling",
+   "category": "hook",
+   "source_title": "Mo3 Tells His Life Story (RIP) VladTV Flashback",
+   "source_channel": "",
+   "summary": "He scrolls his feed seeing fifty thousand comments calling someone a rat.",
+   "topics": [
+    "50k comments calling him rat phone scrolling",
+    "50k",
+    "comments",
+    "rat",
+    "phone",
+    "feed",
+    "Mo3",
+    "VladTV"
+   ],
+   "tags": [
+    "50k",
+    "comments",
+    "rat",
+    "phone",
+    "feed",
+    "Mo3",
+    "VladTV"
+   ],
+   "speakers": [
+    "Mo3"
+   ],
+   "mentioned_people": [
+    "Mo3"
+   ]
+  },
+  {
+   "start": "38:07",
+   "end": "38:20",
+   "name": "Elevate Dallas artists rising",
+   "category": "micro",
+   "source_title": "Mo3 Tells His Life Story (RIP) VladTV Flashback",
+   "source_channel": "",
+   "summary": "He talks about elevating Dallas as artists rise.",
+   "topics": [
+    "Elevate Dallas artists rising",
+    "elevate",
+    "Dallas",
+    "artists",
+    "rise",
+    "Mo3",
+    "Yella",
+    "Beezy"
+   ],
+   "tags": [
+    "elevate",
+    "Dallas",
+    "artists",
+    "rise",
+    "Mo3",
+    "Yella",
+    "Beezy"
+   ],
+   "speakers": [
+    "Mo3"
+   ],
+   "mentioned_people": [
+    "Mo3"
+   ]
+  }
+ ]
+}

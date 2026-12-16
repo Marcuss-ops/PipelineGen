@@ -1,0 +1,114 @@
+{
+ "group": "broke",
+ "video_url": "https://www.youtube.com/watch?v=G1donS7Mo_8",
+ "title": "Is Floyd Popped? Akademiks reacts to Floyd Mayweather's page getting Hacked & 50 Cent Buying his Watch",
+ "channel": "King Akademiks",
+ "celebrity": "Floyd Mayweather",
+ "speakers": [
+  "King Akademiks"
+ ],
+ "mentioned_people": [
+  "Floyd Mayweather",
+  "50 Cent",
+  "Al Haymon",
+  "Leonard Ellerbe",
+  "Johnny Dang",
+  "Showtime"
+ ],
+ "folder_id": "1AnjzfPZEVKGc70OuRPPpoUWqXQsv3_Fo",
+ "subfolder_name": "20261216-clips-G1donS7Mo_8 - Is Floyd Popped - Mayweather Page Hacked & 50 Cent Buying his Watch",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:13",
+   "end": "00:51",
+   "topic": "Floyd says Instagram was hacked; owes lawsuits, jewelry, credit cards and the IRS",
+   "vector_description": "Floyd Mayweather Instagram hacked debiti cause gioielli carte di credito IRS finanziaria",
+   "summary": "Floyd says his Instagram was hacked, but his problems are purely financial: he owes lawsuits, jewelry, credit card companies and the IRS."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:34",
+   "end": "02:00",
+   "topic": "The 'official statement': my Instagram was not hacked... I've done very bad business",
+   "vector_description": "Facebook Instagram non hacked comunicato ufficiale post rimossi seguire persone livello affari sbagliati",
+   "summary": "A post on his page says his Instagram was not hacked: he removed his posts and stopped following people not on his level, admitting he has done very bad business."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:24",
+   "end": "02:41",
+   "topic": "'I spent more than I had': the line that shocked the host",
+   "vector_description": "speso piu di quanto avevo atleti miliardo dollari Floyd Mayweather dichiarazione",
+   "summary": "The statement says 'I spent more than I had', a shocking line for an athlete who reportedly made a billion dollars from his sport."
+  },
+  {
+   "clip_id": 4,
+   "start": "03:52",
+   "end": "04:27",
+   "topic": "Floyd's response: my page was hacked, somebody's on my page lying",
+   "vector_description": "Floyd Mayweather pagina hackerata TMT Mayweather Promotions sappiamo chi c'e dietro qualcuno scrive mente",
+   "summary": "Floyd posted that his Floyd Mayweather, TMT and Mayweather Promotions pages were hacked, and that whoever says otherwise is lying."
+  },
+  {
+   "clip_id": 5,
+   "start": "04:46",
+   "end": "05:23",
+   "topic": "I don't think his page was hacked: he gutted his team, they locked him out",
+   "vector_description": "Floyd Mayweather pagina non hackerata team soci imbrogli furto 300 milioni bloccato account Karen Civil Max B",
+   "summary": "The host doubts the hack: Floyd gutted his team, accused partners of embezzling $300 million, and they probably locked him out to post their side."
+  },
+  {
+   "clip_id": 6,
+   "start": "29:27",
+   "end": "29:53",
+   "topic": "50 Cent bought Floyd's diamond Hublot Big Bang watch after the bankruptcy",
+   "vector_description": "50 Cent Hublot Big Bang Floyd 200.000 dollari pawn shop rivenditore secondario valore 1.1 milione 2015",
+   "summary": "50 Cent bought a diamond-encrusted Hublot Big Bang that belonged to Floyd for just over $200,000 at a pawn shop or secondary dealer; it was worth $1.1 million in 2015."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:14",
+   "end": "00:27",
+   "topic": "Floyd sta attraversando qualcosa, ma non sappiamo quanto grave",
+   "vector_description": "Floyd Mayweather attraversando qualcosa problemi extent rumors",
+   "summary": "Floyd seemingly is going through something. We just don't know exactly what the extent is."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:35",
+   "end": "01:47",
+   "topic": "Il mio Instagram non è stato hackerato: ho rimosso tutti i post",
+   "vector_description": "Instagram non hackerato post rimossi persone non significative livello Floyd",
+   "summary": "My Instagram was not hacked. I removed all my posts and stopped following people who are not significant to me or on my level."
+  },
+  {
+   "hook_id": 3,
+   "start": "29:21",
+   "end": "29:33",
+   "topic": "Ha dichiarato bancarotta, e 50 Cent ha comprato il suo orologio",
+   "vector_description": "Floyd bankrupt 50 Cent comprato orologio Hublot Mayweather",
+   "summary": "He filed for bankruptcy. He's doing a lot better, he's making a lot of money. Actually, it came out that 50 purchased a watch that belonged to Floyd."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:54",
+   "end": "02:00",
+   "topic": "La verità: ho fatto affari molto cattivi",
+   "vector_description": "verita affari molto cattivi colpa altri Floyd Mayweather",
+   "summary": "I keep blaming everyone else and accusing everyone around me, but the truth is I've done very bad business."
+  },
+  {
+   "micro_id": 2,
+   "start": "04:49",
+   "end": "04:55",
+   "topic": "Secondo me la sua pagina non è stata hackerata",
+   "vector_description": "pagina non hackerata gutting team Floyd Mayweather",
+   "summary": "I don't think his page was hacked at all. He's been gutting his team."
+  }
+ ]
+}

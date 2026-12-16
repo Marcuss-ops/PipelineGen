@@ -1,0 +1,69 @@
+{
+ "group": "breezy600",
+ "video_url": "https://www.youtube.com/watch?v=AIc-V6pUPVA",
+ "title": "600 Breezy on NBA YoungBoy, King Von, Lil Durk, Charleston White, Quando, New Album (Full Interview)",
+ "channel": "",
+ "celebrity": "600 Breezy",
+ "speakers": [
+  "600 Breezy"
+ ],
+ "mentioned_people": [
+  "600 Breezy"
+ ],
+ "folder_id": "1O4Ik1iufhDj5tKhSj8Ms5UJc9GnrD2Wx",
+ "subfolder_name": "20261215-clips-AIc-V6pUPVA - 600 Breezy on NBA YoungBoy, King Von, Lil Durk, Charleston Wh",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "21:58",
+   "end": "22:33",
+   "topic": "Problem with Charleston White since last interview",
+   "vector_description": "Charleston White problem last interview Double Cross movie 600 Breezy",
+   "summary": "Since the last interview he had a problem with Charleston White whom he did not know."
+  },
+  {
+   "clip_id": 2,
+   "start": "29:37",
+   "end": "30:12",
+   "topic": "King Von would not go to jail for a boss word",
+   "vector_description": "King Von jail friend boss word Charleston White 600 Breezy",
+   "summary": "You go to jail for your friend not for a boss; King Von would have figured it out his way."
+  },
+  {
+   "clip_id": 3,
+   "start": "53:06",
+   "end": "53:41",
+   "topic": "YoungBoy first stop Chicago dirty suits response",
+   "vector_description": "NBA YoungBoy manager first stop Chicago Quando Rondo Lil Tim dirty suits",
+   "summary": "He answered YoungBoy manager tweet about a first Chicago stop mentioning Quando and Lil Tim."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "58:09",
+   "end": "58:24",
+   "topic": "He was already King Von before world knew",
+   "vector_description": "King Von living hell home became King Von world Lil Durk ego",
+   "summary": "He was living in hell, got home and became King Von for the world and would have been bigger."
+  },
+  {
+   "hook_id": 2,
+   "start": "65:15",
+   "end": "65:30",
+   "topic": "Quando in Asian DMs after Von friendly photos frustrat",
+   "vector_description": "Quando Asian DMs King Von friendly photos YoungBoy child mother 600 Breezy",
+   "summary": "Stories say Quando was in Asian DMs after Von with friendly photos fuelling frustration."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "07:11",
+   "end": "07:24",
+   "topic": "Filthy Rich Hitmaker Money Man studio song hard",
+   "vector_description": "Filthy Rich Hitmaker Money Man Forever Rolling studio project 600 Breezy",
+   "summary": "In the studio with Filthy Rich the song flowed hard and went on his project."
+  }
+ ]
+}

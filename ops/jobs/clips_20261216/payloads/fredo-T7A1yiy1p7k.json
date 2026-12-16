@@ -1,0 +1,359 @@
+{
+ "url": "https://www.youtube.com/watch?v=T7A1yiy1p7k",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD",
+  "subfolder_name": "20261216-clips-T7A1yiy1p7k - Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "06:19",
+   "end": "06:54",
+   "name": "Parole: two years down, three more to go",
+   "category": "interview",
+   "source_title": "Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister & More",
+   "source_channel": "No Jumper",
+   "summary": "Fredo says he has been on parole for about two years and has three more to go; he says the officers mostly let him work and travel.",
+   "topics": [
+    "Parole: two years down, three more to go",
+    "Fredo",
+    "Bang",
+    "parole",
+    "probation",
+    "two",
+    "years",
+    "three",
+    "more",
+    "trap",
+    "fail",
+    "travel"
+   ],
+   "tags": [
+    "Fredo",
+    "Bang",
+    "parole",
+    "probation",
+    "two",
+    "years",
+    "three",
+    "more",
+    "trap",
+    "fail",
+    "travel"
+   ],
+   "speakers": [
+    "Fredo Bang",
+    "Adam22"
+   ],
+   "mentioned_people": [
+    "Fredo Bang",
+    "Gee Money",
+    "Young Thug",
+    "Dylon",
+    "NBA Youngboy"
+   ]
+  },
+  {
+   "start": "26:25",
+   "end": "27:05",
+   "name": "Losing Gee Money: 'I felt like the music was over'",
+   "category": "interview",
+   "source_title": "Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister & More",
+   "source_channel": "No Jumper",
+   "summary": "Fredo says when Gee Money died he felt like the music was over: they had planned everything together and Gee was the positive side.",
+   "topics": [
+    "Losing Gee Money: 'I felt like the music was over'",
+    "Gee",
+    "Money",
+    "morte",
+    "Fredo",
+    "Bang",
+    "musica",
+    "depressa",
+    "pianificazione",
+    "gruppo",
+    "positivo"
+   ],
+   "tags": [
+    "Gee",
+    "Money",
+    "morte",
+    "Fredo",
+    "Bang",
+    "musica",
+    "depressa",
+    "pianificazione",
+    "gruppo",
+    "positivo"
+   ],
+   "speakers": [
+    "Fredo Bang",
+    "Adam22"
+   ],
+   "mentioned_people": [
+    "Fredo Bang",
+    "Gee Money",
+    "Young Thug",
+    "Dylon",
+    "NBA Youngboy"
+   ]
+  },
+  {
+   "start": "28:30",
+   "end": "29:02",
+   "name": "Paranoia: looking over your shoulder in Louisiana",
+   "category": "interview",
+   "source_title": "Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister & More",
+   "source_channel": "No Jumper",
+   "summary": "Fredo says losing people makes paranoia constant, but growing up in Louisiana means always looking over your shoulder whether there is a beef or not.",
+   "topics": [
+    "Paranoia: looking over your shoulder in Louisiana",
+    "paranoia",
+    "Fredo",
+    "Bang",
+    "Louisiana",
+    "guardia",
+    "spalla",
+    "minacce",
+    "perdita",
+    "amici",
+    "storia"
+   ],
+   "tags": [
+    "paranoia",
+    "Fredo",
+    "Bang",
+    "Louisiana",
+    "guardia",
+    "spalla",
+    "minacce",
+    "perdita",
+    "amici",
+    "storia"
+   ],
+   "speakers": [
+    "Fredo Bang",
+    "Adam22"
+   ],
+   "mentioned_people": [
+    "Fredo Bang",
+    "Gee Money",
+    "Young Thug",
+    "Dylon",
+    "NBA Youngboy"
+   ]
+  },
+  {
+   "start": "49:17",
+   "end": "49:55",
+   "name": "Single life and the breakup with Young Thug's sister",
+   "category": "interview",
+   "source_title": "Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister & More",
+   "source_channel": "No Jumper",
+   "summary": "Fredo confirms he dated Dylon, Young Thug's sister: they broke up during his last two months in jail, and now he says he is single.",
+   "topics": [
+    "Single life and the breakup with Young Thug's sister",
+    "Fredo",
+    "Bang",
+    "single",
+    "Dylon",
+    "Young",
+    "Thug",
+    "sorella",
+    "rottura",
+    "carcere",
+    "ultimi",
+    "due",
+    "mesi",
+    "club"
+   ],
+   "tags": [
+    "Fredo",
+    "Bang",
+    "single",
+    "Dylon",
+    "Young",
+    "Thug",
+    "sorella",
+    "rottura",
+    "carcere",
+    "ultimi",
+    "due",
+    "mesi",
+    "club"
+   ],
+   "speakers": [
+    "Fredo Bang",
+    "Adam22"
+   ],
+   "mentioned_people": [
+    "Fredo Bang",
+    "Gee Money",
+    "Young Thug",
+    "Dylon",
+    "NBA Youngboy"
+   ]
+  },
+  {
+   "start": "26:27",
+   "end": "26:36",
+   "name": "Quando è morto Gee Money ho pensato che la musica fosse finita",
+   "category": "hook",
+   "source_title": "Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister & More",
+   "source_channel": "No Jumper",
+   "summary": "When I lost G, I felt like the music's over.",
+   "topics": [
+    "Quando è morto Gee Money ho pensato che la musica fosse finita",
+    "Gee",
+    "Money",
+    "morte",
+    "musica",
+    "finita",
+    "Fredo",
+    "Bang"
+   ],
+   "tags": [
+    "Gee",
+    "Money",
+    "morte",
+    "musica",
+    "finita",
+    "Fredo",
+    "Bang"
+   ],
+   "speakers": [
+    "Fredo Bang",
+    "Adam22"
+   ],
+   "mentioned_people": [
+    "Fredo Bang",
+    "Gee Money",
+    "Young Thug",
+    "Dylon",
+    "NBA Youngboy"
+   ]
+  },
+  {
+   "start": "27:31",
+   "end": "27:39",
+   "name": "Depressione e autostima: ci convivo ogni giorno",
+   "category": "hook",
+   "source_title": "Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister & More",
+   "source_channel": "No Jumper",
+   "summary": "Fredo says he has a bad problem with depression and self-esteem that he deals with every day.",
+   "topics": [
+    "Depressione e autostima: ci convivo ogni giorno",
+    "depressione",
+    "autostima",
+    "Fredo",
+    "Bang",
+    "salute",
+    "mentale"
+   ],
+   "tags": [
+    "depressione",
+    "autostima",
+    "Fredo",
+    "Bang",
+    "salute",
+    "mentale"
+   ],
+   "speakers": [
+    "Fredo Bang",
+    "Adam22"
+   ],
+   "mentioned_people": [
+    "Fredo Bang",
+    "Gee Money",
+    "Young Thug",
+    "Dylon",
+    "NBA Youngboy"
+   ]
+  },
+  {
+   "start": "06:25",
+   "end": "06:31",
+   "name": "Tre anni di libertà vigilata ancora da scontare",
+   "category": "micro",
+   "source_title": "Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister & More",
+   "source_channel": "No Jumper",
+   "summary": "I got three more years, says Fredo about his parole.",
+   "topics": [
+    "Tre anni di libertà vigilata ancora da scontare",
+    "tre",
+    "anni",
+    "parole",
+    "Fredo",
+    "Bang"
+   ],
+   "tags": [
+    "tre",
+    "anni",
+    "parole",
+    "Fredo",
+    "Bang"
+   ],
+   "speakers": [
+    "Fredo Bang",
+    "Adam22"
+   ],
+   "mentioned_people": [
+    "Fredo Bang",
+    "Gee Money",
+    "Young Thug",
+    "Dylon",
+    "NBA Youngboy"
+   ]
+  },
+  {
+   "start": "49:31",
+   "end": "49:42",
+   "name": "La rottura con Dylon durante gli ultimi mesi in carcere",
+   "category": "micro",
+   "source_title": "Fredo Bang on Being Sober, Guns in Videos, Dating Young Thug's Sister & More",
+   "source_channel": "No Jumper",
+   "summary": "We broke up during my last two months in jail.",
+   "topics": [
+    "La rottura con Dylon durante gli ultimi mesi in carcere",
+    "Dylon",
+    "rottura",
+    "ultimi",
+    "due",
+    "mesi",
+    "carcere",
+    "Fredo",
+    "Bang"
+   ],
+   "tags": [
+    "Dylon",
+    "rottura",
+    "ultimi",
+    "due",
+    "mesi",
+    "carcere",
+    "Fredo",
+    "Bang"
+   ],
+   "speakers": [
+    "Fredo Bang",
+    "Adam22"
+   ],
+   "mentioned_people": [
+    "Fredo Bang",
+    "Gee Money",
+    "Young Thug",
+    "Dylon",
+    "NBA Youngboy"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=pkvBf5Gh8J0",
+ "title": "DMX full passionate interview Tim Westwood 2004",
+ "channel": "",
+ "subject": "DMX",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "04:16",
+   "end": "04:50",
+   "topic": "Issues with industry full of dick riding bend over desk",
+   "vector_description": "industry issues DMX Tim Westwood 2004 record labels hate",
+   "summary": "DMX goes off on the industry calling it full of hate and desk bending."
+  },
+  {
+   "clip_id": 2,
+   "start": "11:40",
+   "end": "12:15",
+   "topic": "Industry full of hate sucking record label videos compete",
+   "vector_description": "industry hate record label two videos compete TV DMX",
+   "summary": "They told him two videos at once would compete while TV played others constantly."
+  },
+  {
+   "clip_id": 3,
+   "start": "15:42",
+   "end": "16:17",
+   "topic": "Working next album called The Industry tell everybody",
+   "vector_description": "next album The Industry working tell everybody DMX Westwood",
+   "summary": "He was working on an album called The Industry to tell everybody what is going on."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "07:39",
+   "end": "07:53",
+   "topic": "Industry party no longer there clubs sucking",
+   "vector_description": "industry party clubs no longer DMX Westwood",
+   "summary": "The industry party part is not there anymore around clubs."
+  },
+  {
+   "hook_id": 2,
+   "start": "12:23",
+   "end": "12:37",
+   "topic": "Why I cannot have two videos at same time compete",
+   "vector_description": "two videos same time compete television DMX",
+   "summary": "He asked why he could not have two videos playing at the same time."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "09:06",
+   "end": "09:20",
+   "topic": "Westwood TV special guest DMX back again",
+   "vector_description": "Tim Westwood TV DMX special guest back few years",
+   "summary": "Westwood welcomes DMX back after a few years in the studio."
+  }
+ ]
+}

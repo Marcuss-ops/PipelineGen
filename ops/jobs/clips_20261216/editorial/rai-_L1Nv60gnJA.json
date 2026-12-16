@@ -1,0 +1,97 @@
+{
+ "group": "rai",
+ "video_url": "https://www.youtube.com/watch?v=_L1Nv60gnJA",
+ "title": "Il pentito Gaspare Mutolo: \"De Gennaro uomo buono e furbo\" - Lo stato delle cose 14/12/2026",
+ "channel": "Rai",
+ "celebrity": "Gaspare Mutolo",
+ "speakers": [
+  "Gaspare Mutolo"
+ ],
+ "mentioned_people": [
+  "Gherardo De Gennaro",
+  "Giovanni Falcone",
+  "Paolo Borsellino",
+  "Michele Santoro"
+ ],
+ "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+ "subfolder_name": "20261216-clips-_L1Nv60gnJA",
+ "max_clip": 15,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:49",
+   "end": "01:04",
+   "topic": "De Gennaro era come un padre: si dimostrava un amico, non un superiore",
+   "vector_description": "Gaspare Mutolo pentito Di Gennaro padre amico risorse contro mafia scorta ristorante affettuoso",
+   "summary": "Mutolo descrive Gherardo De Gennaro non come un superiore ma come un padre e un amico, sempre pronto a dargli risorse e protezione contro la mafia."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:52",
+   "end": "02:07",
+   "topic": "Falcone morto, De Gennaro gli chiede di collaborare e lo fa uscire dal carcere",
+   "vector_description": "Falcone morte De Gennaro Gaspare Mutolo collaborare pentito mafia uscire carcere potente",
+   "summary": "Dopo la morte di Falcone, De Gennaro visita Mutolo e gli chiede se vuole collaborare. Mutolo accetta e De Gennaro lo fa uscire subito dal carcere."
+  },
+  {
+   "clip_id": 3,
+   "start": "03:04",
+   "end": "03:19",
+   "topic": "Le letterine di complimenti dal Ministero: messaggi a doppio senso",
+   "vector_description": "letterine complimenti Ministero Interno politici auguri doppio senso che io so vi conosco lo squalo",
+   "summary": "De Gennaro riceveva letterine di complimenti da tutti i politici: secondo Mutolo erano messaggi a doppio senso del tipo \"che io so e vi conosco\"."
+  },
+  {
+   "clip_id": 4,
+   "start": "03:57",
+   "end": "04:12",
+   "topic": "Perché si è ucciso: la vergogna del depistaggio",
+   "vector_description": "suicidio De Gennaro segreto vergogna depistaggio barbera Via D'Amelio Borsellino",
+   "summary": "Mutolo dice che De Gennaro si è tolto la vita per non passare la vergogna dell'accusa di depistaggio."
+  },
+  {
+   "clip_id": 5,
+   "start": "10:09",
+   "end": "10:22",
+   "topic": "L'eroe per Mutolo? Chi va dai magistrati e dice la verità",
+   "vector_description": "eroe parola sacra verità magistrati coraggio De Gennaro Mutolo",
+   "summary": "Per Mutolo un eroe è chi va dai magistrati e racconta con coraggio la verità, non chi sceglie altre strade."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:04",
+   "end": "00:18",
+   "topic": "Mi sono messo a piangere: De Gennaro non doveva morire",
+   "vector_description": "Mutolo piangere De Gennaro uccidere Falcone consegnato 1991",
+   "summary": "Mutolo racconta di aver pianto: non pensava che un uomo come De Gennaro potesse uccidersi."
+  },
+  {
+   "hook_id": 2,
+   "start": "09:22",
+   "end": "09:32",
+   "topic": "Per me De Gennaro è un eroe",
+   "vector_description": "De Gennaro eroe idiozie bugie 30 anni togliersi vita Mutolo",
+   "summary": "\"Per me De Gennaro è un eroe, si toglie da queste idiozie dopo 30 anni di bugie\", dice Mutolo in studio."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:18",
+   "end": "01:26",
+   "topic": "Subito alla mano, si dimostrava un amico",
+   "vector_description": "De Gennaro alla mano amico non superiore scorta Roma",
+   "summary": "Era subito alla mano e si dimostrava un amico, non un superiore."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:21",
+   "end": "03:26",
+   "topic": "Lo squalo: intelligenza e furbizia come pochi",
+   "vector_description": "squalo intelligenza furbizia De Gennaro Mutolo",
+   "summary": "Lo chiamavano lo squalo: aveva un'intelligenza e una furbizia come pochi."
+  }
+ ]
+}

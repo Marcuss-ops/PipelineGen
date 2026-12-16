@@ -1,0 +1,76 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=CQM2H2YUGW4",
+ "title": "DJ Vlad Says a Major Jeweler Told him Floyd Mayweather is Broke Due to His Lavish Spending (Part 7)",
+ "channel": "djvlad",
+ "subject": "Floyd Mayweather",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:07",
+   "end": "00:43",
+   "topic": "The OG jeweler at Wes Watson's house: 'Mayweather's broke'",
+   "vector_description": "DJ Vlad Wes Watson gioielliere OG Mayweather broke spende folli casa tour",
+   "summary": "DJ Vlad says a big OG jeweler at Wes Watson's house told him Mayweather is broke because he spends like crazy."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:52",
+   "end": "01:30",
+   "topic": "'No, really. Mayweather's broke': how could he be?",
+   "vector_description": "Mayweather broke spend like crazy investimenti Google Amazon Tesla non combatte piu",
+   "summary": "Vlad did not believe it, but the jeweler insisted. He wondered how Mayweather could be broke when his investments should keep growing if he controlled his spending."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:44",
+   "end": "02:22",
+   "topic": "Floyd never flies commercial, only private, always spending",
+   "vector_description": "Mayweather aereo privato commerciale proprieta denaro spese continue investimenti",
+   "summary": "Vlad notes Mayweather only flies private, has many properties and is constantly spending, so it would be easy to burn through the money."
+  },
+  {
+   "clip_id": 4,
+   "start": "02:30",
+   "end": "03:00",
+   "topic": "Nobody lends you money when you go broke; now he has to take fights",
+   "vector_description": "bancarotta prestiti Mayweather Promotions Gervonta Davis combattere floshing catene milionarie",
+   "summary": "When you go broke at that level nobody cares and nobody gives you loans. Mayweather had Mayweather Promotions and Gervonta Davis, but now he has to take fights to keep up appearances."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:45",
+   "end": "00:58",
+   "topic": "Il gioielliere: 'Mayweather è al verde'. 'No, davvero'",
+   "vector_description": "gioielliere OG Mayweather broke no davvero DJ Vlad",
+   "summary": "An OG jeweler told me, Mayweather's broke. I said no. He said: no, really, Mayweather's broke."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:15",
+   "end": "03:27",
+   "topic": "Quando ostenti come Mayweather non puoi scendere",
+   "vector_description": "ostentare Mayweather catene diamanti milioni chinks armor",
+   "summary": "When you floss like Mayweather you can't go down: people will peep any chink in your armor if you're not wearing three or four million-dollar diamond chains."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:04",
+   "end": "01:08",
+   "topic": "Spende come un pazzo",
+   "vector_description": "spende folle Mayweather",
+   "summary": "He spends like crazy."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:32",
+   "end": "02:40",
+   "topic": "C'è gente che prega perché tu vada in bancarotta",
+   "vector_description": "gente prega bancarotta Mayweather soldi persi",
+   "summary": "There are people who actually pray for you to be broke."
+  }
+ ]
+}

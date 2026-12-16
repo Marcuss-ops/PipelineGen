@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=rPnwADbvdyo",
+ "title": "Floyd Mayweather Files CHAPTER 7 “Bankruptcy” due to $16 MILLION new Unpaid Debt owed to Creditors",
+ "channel": "AKHi TV",
+ "subject": "Floyd Mayweather",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:07",
+   "end": "00:40",
+   "topic": "Creditors force Floyd Mayweather toward Chapter 7 bankruptcy over $16 million",
+   "vector_description": "Floyd Mayweather Chapter 7 bankruptcy creditori 16 million debt lawsuit unpaid",
+   "summary": "Floyd Mayweather is being forced to file for Chapter 7 bankruptcy: creditors are suing over an unpaid debt of $16 million and asking the court to force him into bankruptcy."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:53",
+   "end": "01:31",
+   "topic": "Chapter 11 vs Chapter 7: 'Adrien Broner level, $13 in my pocket'",
+   "vector_description": "Chapter 11 Chapter 7 differenza ricco Adrien Broner 13 dollari bankruptcy Mayweather miliardo",
+   "summary": "Chapter 11 is when you give up but are still rich; Chapter 7 is when you are literally stranded, Adrien Broner level with $13 in your pocket. Floyd earned over a billion dollars."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:38",
+   "end": "02:16",
+   "topic": "Gambling: the worst addiction, and Floyd doesn't use drugs except that",
+   "vector_description": "gambling gioco azzardo dipendenza peggiore droga spese folli fiducia persone sbagliate Mayweather",
+   "summary": "The speaker calls gambling the worst kind of addiction and says bad spending habits and trusting the wrong people can ruin anyone, even Floyd Mayweather."
+  },
+  {
+   "clip_id": 4,
+   "start": "03:10",
+   "end": "03:47",
+   "topic": "He thought he had $500 million, then found out he was robbed",
+   "vector_description": "Floyd Mayweather 500 milioniShowtime Espinosa causa 330 milioni RICO 170 milioni manager",
+   "summary": "Floyd thought he still had half a billion, then found out the people he trusted robbed him. He is suing over the Showtime deal and is countersued under RICO."
+  },
+  {
+   "clip_id": 5,
+   "start": "05:15",
+   "end": "05:53",
+   "topic": "Tax office, Pacquiao and Tyson advances: the debts pile up",
+   "vector_description": "tasse 7 milioni Pacquiao Tyson 5 milioni anticipo Chapter 7 creditori 15 milioni Mayweather",
+   "summary": "Floyd owes the tax office $7 million and a company $5 million for Pacquiao and Tyson fight advances he did not fulfill. Creditors are forcing Chapter 7."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:07",
+   "end": "00:16",
+   "topic": "Floyd Mayweather costretto al Chapter 7 per 16 milioni di debiti",
+   "vector_description": "Floyd Mayweather Chapter 7 bankruptcy 16 million creditors",
+   "summary": "Breaking news: Floyd Mayweather is being forced to file for Chapter 7 bankruptcy as creditors sue him over an unpaid debt of $16 million."
+  },
+  {
+   "hook_id": 2,
+   "start": "06:08",
+   "end": "06:15",
+   "topic": "Da 'Money' Mayweather a 'The Bankrupt' Mayweather",
+   "vector_description": "Money Mayweather The Bankrupt middle name bankruptcy",
+   "summary": "He changed his middle name to Money only to declare himself bankrupt. Now he will be Floyd The Bankrupt Mayweather."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:53",
+   "end": "01:04",
+   "topic": "La differenza tra Chapter 11 e Chapter 7",
+   "vector_description": "Chapter 11 ricco Chapter 7 stranded bankruptcy differenza",
+   "summary": "Chapter 11 is when you give up but are still rich; Chapter 7 is when you are literally stranded."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:08",
+   "end": "01:14",
+   "topic": "Livello Adrien Broner: ho 13 dollari in tasca",
+   "vector_description": "Adrien Broner 13 dollari tasca vera bancarotta",
+   "summary": "Adrien Broner level: I have $13 in my pocket. This is real bankruptcy."
+  }
+ ]
+}

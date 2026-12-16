@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=p5hzpRqBz-w",
+ "title": "800 TJ INTERVIEW: IG live taunting opps, 800 Fatz, MBlock, 1 song dissing several ppl + more #DJUTV",
+ "channel": "",
+ "subject": "800 TJ",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:23",
+   "end": "01:58",
+   "topic": "IG live taunting opps one diss song several guys",
+   "vector_description": "800 TJ Instagram live taunting opps one song dissing several guys DJUTV",
+   "summary": "He is on IG live taunting opps and made one song dissing several different guys."
+  },
+  {
+   "clip_id": 2,
+   "start": "06:34",
+   "end": "07:08",
+   "topic": "Tour with MBlock 29th to Western long commute",
+   "vector_description": "MBlock tour 29th Western far away commute 800 TJ",
+   "summary": "He talks about being in tour with MBlock despite the distance from 29th to Western."
+  },
+  {
+   "clip_id": 3,
+   "start": "17:59",
+   "end": "18:34",
+   "topic": "Still on papers parole six months",
+   "vector_description": "parole papers six months 800 TJ free man",
+   "summary": "He is almost a free man but still on papers with parole supposed to be six months."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "12:00",
+   "end": "12:14",
+   "topic": "Remove yourself street life productive society",
+   "vector_description": "street life productive society remove yourself 800 TJ message",
+   "summary": "He is asked what he can do to remove himself from street life and be productive."
+  },
+  {
+   "hook_id": 2,
+   "start": "28:21",
+   "end": "28:34",
+   "topic": "Message to youth keep your scraps",
+   "vector_description": "message youth keep scraps gun pictures 800 TJ",
+   "summary": "His message to youth is to keep their scraps because it is going to go up."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "23:21",
+   "end": "23:33",
+   "topic": "Look at it first to see what you trying to get",
+   "vector_description": "look first see what you trying get inspiration 800 TJ",
+   "summary": "You have to look at what you want first before you can plan to get it."
+  }
+ ]
+}

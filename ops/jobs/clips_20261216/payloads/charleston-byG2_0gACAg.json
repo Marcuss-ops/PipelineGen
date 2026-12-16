@@ -1,0 +1,320 @@
+{
+ "url": "https://www.youtube.com/watch?v=byG2_0gACAg",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "19nQpX4O7p6ScljDAFU3FOdqdbVTUk5MW",
+  "subfolder_name": "20261216-clips-byG2_0gACAg - Charleston White on Beef with Say Cheese TV's Shawn Cotton",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "07:13",
+   "end": "07:53",
+   "name": "Shawn Cotton posted his address after someone leaked the warrant",
+   "category": "interview",
+   "source_title": "Charleston White on Beef with Say Cheese TV's Shawn Cotton for Leaking His Home Address (Part 1)",
+   "source_channel": "djvlad",
+   "summary": "Charleston says someone leaked his arrest warrant and Shawn Cotton posted his real home address. That is why he started talking about Cotton's late father.",
+   "topics": [
+    "Shawn Cotton posted his address after someone leaked the warrant",
+    "Shawn",
+    "Cotton",
+    "Say",
+    "Cheese",
+    "Charleston",
+    "White",
+    "indirizzo",
+    "casa",
+    "warrant",
+    "leak",
+    "informazioni",
+    "post",
+    "vendetta"
+   ],
+   "tags": [
+    "Shawn",
+    "Cotton",
+    "Say",
+    "Cheese",
+    "Charleston",
+    "White",
+    "indirizzo",
+    "casa",
+    "warrant",
+    "leak",
+    "informazioni",
+    "post",
+    "vendetta"
+   ],
+   "speakers": [
+    "Charleston White",
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Charleston White",
+    "Shawn Cotton",
+    "Say Cheese TV",
+    "DJ Vlad",
+    "Terrence Gangster Williams"
+   ]
+  },
+  {
+   "start": "11:50",
+   "end": "12:28",
+   "name": "Channel became a campaign to smear Charleston: so I posted his phone number",
+   "category": "interview",
+   "source_title": "Charleston White on Beef with Say Cheese TV's Shawn Cotton for Leaking His Home Address (Part 1)",
+   "source_channel": "djvlad",
+   "summary": "Charleston says Cotton's channel became a campaign to smear him and posting his address was intentional. In response he posted Cotton's phone number.",
+   "topics": [
+    "Channel became a campaign to smear Charleston: so I posted his phone number",
+    "Shawn",
+    "Cotton",
+    "canale",
+    "campagna",
+    "smearing",
+    "Charleston",
+    "indirizzo",
+    "intenzionale",
+    "telefono",
+    "numero",
+    "vendetta"
+   ],
+   "tags": [
+    "Shawn",
+    "Cotton",
+    "canale",
+    "campagna",
+    "smearing",
+    "Charleston",
+    "indirizzo",
+    "intenzionale",
+    "telefono",
+    "numero",
+    "vendetta"
+   ],
+   "speakers": [
+    "Charleston White",
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Charleston White",
+    "Shawn Cotton",
+    "Say Cheese TV",
+    "DJ Vlad",
+    "Terrence Gangster Williams"
+   ]
+  },
+  {
+   "start": "16:32",
+   "end": "17:11",
+   "name": "When he published my address he became an enemy",
+   "category": "interview",
+   "source_title": "Charleston White on Beef with Say Cheese TV's Shawn Cotton for Leaking His Home Address (Part 1)",
+   "source_channel": "djvlad",
+   "summary": "Charleston says Cotton stopped answering calls and when he published his address he became an enemy, because his daughter and family come to that house.",
+   "topics": [
+    "When he published my address he became an enemy",
+    "Charleston",
+    "White",
+    "Shawn",
+    "Cotton",
+    "nemico",
+    "indirizzo",
+    "figlia",
+    "figli",
+    "casa",
+    "pericolo",
+    "sicurezza"
+   ],
+   "tags": [
+    "Charleston",
+    "White",
+    "Shawn",
+    "Cotton",
+    "nemico",
+    "indirizzo",
+    "figlia",
+    "figli",
+    "casa",
+    "pericolo",
+    "sicurezza"
+   ],
+   "speakers": [
+    "Charleston White",
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Charleston White",
+    "Shawn Cotton",
+    "Say Cheese TV",
+    "DJ Vlad",
+    "Terrence Gangster Williams"
+   ]
+  },
+  {
+   "start": "00:47",
+   "end": "00:55",
+   "name": "Arrestato in aeroporto per aver svapato marijuana",
+   "category": "hook",
+   "source_title": "Charleston White on Beef with Say Cheese TV's Shawn Cotton for Leaking His Home Address (Part 1)",
+   "source_channel": "djvlad",
+   "summary": "They took me to jail right at the airport: they arrested me for vaping marijuana in the car of my child's mother.",
+   "topics": [
+    "Arrestato in aeroporto per aver svapato marijuana",
+    "arresto",
+    "aeroporto",
+    "marijuana",
+    "vape",
+    "Texas",
+    "Charleston",
+    "White"
+   ],
+   "tags": [
+    "arresto",
+    "aeroporto",
+    "marijuana",
+    "vape",
+    "Texas",
+    "Charleston",
+    "White"
+   ],
+   "speakers": [
+    "Charleston White",
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Charleston White",
+    "Shawn Cotton",
+    "Say Cheese TV",
+    "DJ Vlad",
+    "Terrence Gangster Williams"
+   ]
+  },
+  {
+   "start": "08:07",
+   "end": "08:18",
+   "name": "Mi vuoi mettere in pericolo la vita?",
+   "category": "hook",
+   "source_title": "Charleston White on Beef with Say Cheese TV's Shawn Cotton for Leaking His Home Address (Part 1)",
+   "source_channel": "djvlad",
+   "summary": "\"Are you going to put my life in danger?\" Charleston asks Cotton about leaking his address.",
+   "topics": [
+    "Mi vuoi mettere in pericolo la vita?",
+    "Charleston",
+    "White",
+    "pericolo",
+    "vita",
+    "indirizzo",
+    "figlia",
+    "nemico"
+   ],
+   "tags": [
+    "Charleston",
+    "White",
+    "pericolo",
+    "vita",
+    "indirizzo",
+    "figlia",
+    "nemico"
+   ],
+   "speakers": [
+    "Charleston White",
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Charleston White",
+    "Shawn Cotton",
+    "Say Cheese TV",
+    "DJ Vlad",
+    "Terrence Gangster Williams"
+   ]
+  },
+  {
+   "start": "00:08",
+   "end": "00:13",
+   "name": "Sono in fuga, Vlad",
+   "category": "micro",
+   "source_title": "Charleston White on Beef with Say Cheese TV's Shawn Cotton for Leaking His Home Address (Part 1)",
+   "source_channel": "djvlad",
+   "summary": "I'm on the run, Vlad. I didn't know if you could come.",
+   "topics": [
+    "Sono in fuga, Vlad",
+    "Charleston",
+    "White",
+    "the",
+    "run",
+    "Vlad",
+    "arrest",
+    "warrant"
+   ],
+   "tags": [
+    "Charleston",
+    "White",
+    "the",
+    "run",
+    "Vlad",
+    "arrest",
+    "warrant"
+   ],
+   "speakers": [
+    "Charleston White",
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Charleston White",
+    "Shawn Cotton",
+    "Say Cheese TV",
+    "DJ Vlad",
+    "Terrence Gangster Williams"
+   ]
+  },
+  {
+   "start": "12:23",
+   "end": "12:28",
+   "name": "Avresti potuto postare solo una foto, invece hai postato tutto",
+   "category": "micro",
+   "source_title": "Charleston White on Beef with Say Cheese TV's Shawn Cotton for Leaking His Home Address (Part 1)",
+   "source_channel": "djvlad",
+   "summary": "You could have easily just posted a photo, but you posted everything. This was done intentionally. So I posted his phone number.",
+   "topics": [
+    "Avresti potuto postare solo una foto, invece hai postato tutto",
+    "postare",
+    "foto",
+    "indirizzo",
+    "intenzionale",
+    "telefono",
+    "numero",
+    "Charleston"
+   ],
+   "tags": [
+    "postare",
+    "foto",
+    "indirizzo",
+    "intenzionale",
+    "telefono",
+    "numero",
+    "Charleston"
+   ],
+   "speakers": [
+    "Charleston White",
+    "DJ Vlad"
+   ],
+   "mentioned_people": [
+    "Charleston White",
+    "Shawn Cotton",
+    "Say Cheese TV",
+    "DJ Vlad",
+    "Terrence Gangster Williams"
+   ]
+  }
+ ]
+}

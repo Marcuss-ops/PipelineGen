@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=TTnIBGOl43o",
+ "title": "KevOnStage Finally Responds To DJ Vlad Dissing Him & His Wife",
+ "channel": "Poetik Flakko",
+ "subject": "KevOnStage",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:11",
+   "end": "00:46",
+   "topic": "Vlad apre con la battuta sulla moglie di Kev: sembra Scottie Pippen",
+   "vector_description": "DJ Vlad KevOnStage moglie Scottie Pippen documentario Netflix pannello insulto",
+   "summary": "Vlad attacca la moglie di KevOnStage con una battuta: se esistesse un pannello per uomini con mogli che sembrano Scottie Pippen, Kev dovrebbe farne parte."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:01",
+   "end": "01:38",
+   "topic": "Vlad: KevOnStage diceva alla gente di non fare interviste con me",
+   "vector_description": "KevOnStage detto no interviste Vlad 2024 tre figli biraziali due madri nere reddito famiglia",
+   "summary": "Vlad cita KevOnStage che nel 2024 diceva alla gente di evitare le sue interviste, e si difende: le sue interviste sono l'unico reddito della sua famiglia."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:35",
+   "end": "03:14",
+   "topic": "Godfrey contro Vlad: mancanza di rispetto per gli uomini neri",
+   "vector_description": "Godfrey Vlad disrispetto uomini neri black America hip hop interviste tradimento",
+   "summary": "Il comico Godfrey prende le difese di KevOnStage e accusa Vlad di disprezzare gli uomini neri dopo che lo hanno fatto entrare nell'hip hop."
+  },
+  {
+   "clip_id": 4,
+   "start": "09:18",
+   "end": "09:55",
+   "topic": "KevOnStage: non ho parole per il supporto della comunità nera",
+   "vector_description": "KevOnStage supporto comunità nera black people TikTok Twitter YouTube tre video giorno",
+   "summary": "KevOnStage racconta l'ondata di sostegno ricevuta dalla comunità nera: non so dirlo a parole, non me lo aspettavo."
+  },
+  {
+   "clip_id": 5,
+   "start": "11:28",
+   "end": "12:02",
+   "topic": "KevOnStage: datemi il trattamento KevOnStage se mi metto nei guai",
+   "vector_description": "KevOnStage trattamento richiesta fan famiglia difendere Flaco video",
+   "summary": "KevOnStage scherza: se mai si metterà nei guai, vuole lo stesso trattamento che i fan hanno riservato a lui, difeso in blocco."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:18",
+   "end": "00:32",
+   "topic": "La battuta di Vlad sulla moglie di KevOnStage",
+   "vector_description": "pannello uomini mogli Scottie Pippen KevOnStage battuta",
+   "summary": "Vlad: se esistesse un panel per uomini con mogli come Scottie Pippen, KevOnStage meriterebbe di esserci."
+  },
+  {
+   "hook_id": 2,
+   "start": "11:43",
+   "end": "11:57",
+   "topic": "Datemi il trattamento KevOnStage",
+   "vector_description": "KevOnStage trattamento jam famiglia difendere",
+   "summary": "Se mi metto nei guai, datemi il trattamento KevOnStage: difendetemi a spada tratta."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "07:43",
+   "end": "07:50",
+   "topic": "Vlad dovrebbe scusarsi con la moglie di Kev",
+   "vector_description": "Vlad scusarsi moglie Kevin KevOnStage",
+   "summary": "Secondo il commento, Vlad non avrebbe dovuto insultare la moglie di Kev e dovrebbe scusarsi."
+  },
+  {
+   "micro_id": 2,
+   "start": "10:24",
+   "end": "10:30",
+   "topic": "Non si può pagare il sostegno della propria comunità",
+   "vector_description": "comunità supporto KevOnStage non si paga essere il ragazzo",
+   "summary": "Non puoi pagarlo: è la comunità che dice che sei tu il ragazzo del momento."
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=taY0baNAJxg",
+ "title": "Charleston White: Adin Ross Called Cops on Me After I Accused Him of Illuminati Sacrifice (Part 3)",
+ "channel": "djvlad",
+ "subject": "Charleston White",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:08",
+   "end": "00:41",
+   "topic": "Aaron the Plumber cancelled the VladTV interview: 'Charleston convinced me'",
+   "vector_description": "Aaron the Plumber intervista VladTV cancellata volo New York Charleston White convincere messaggio",
+   "summary": "Aaron the Plumber got a free flight for a VladTV interview, then refused to do it. He later wrote that Charleston White convinced him to cancel, which Charleston denies."
+  },
+  {
+   "clip_id": 2,
+   "start": "05:07",
+   "end": "05:35",
+   "topic": "People told him doing VladTV meant selling his soul and joining the Illuminati",
+   "vector_description": "VladTV intervista Illuminati vendere anima persone influenti Smackwater Houston neri",
+   "summary": "On his first public VladTV interview, people of affluence tried to discourage Charleston, saying he was selling his soul, joining the Illuminati and selling out his people."
+  },
+  {
+   "clip_id": 3,
+   "start": "11:15",
+   "end": "11:41",
+   "topic": "In Vegas he snapped at Adin Ross: 'I ain't joining the Illuminati'",
+   "vector_description": "Adin Ross rituale Illuminati Las Vegas Red Rock stremaer XQPC cena indignazione 100.000 spettatori",
+   "summary": "Charleston thought Adin Ross's Vegas dinner was an Illuminati ritual and went crazy cursing him out in front of 100,000 live viewers."
+  },
+  {
+   "clip_id": 4,
+   "start": "12:58",
+   "end": "13:20",
+   "topic": "Adin Ross called the police, he got banned from the casino and lost a $5M Kick deal",
+   "vector_description": "Adin Ross chiama polizia Las Vegas casino bando 5 milioni Kick accordo perso Charleston White",
+   "summary": "Adin Ross called the police, Las Vegas police came in numbers and he is banned from that casino. He thinks he lost a $5 million deal with Kick."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:22",
+   "end": "00:36",
+   "topic": "Arrivato in aereo, ha rifiutato l'intervista: 'Charleston mi ha convinto'",
+   "vector_description": "Aaron the Plumber aeroporto rifiuta intervista Charleston White convinto cancellare",
+   "summary": "He arrived at the airport, got mad and said he was not doing the interview. Later he wrote that Charleston White convinced him not to do it."
+  },
+  {
+   "hook_id": 2,
+   "start": "11:26",
+   "end": "11:39",
+   "topic": "Non entra nell'Illuminati, con 100.000 spettatori in diretta",
+   "vector_description": "Illuminati 100.000 spettatori live Vegas non voglio far parte Charleston White",
+   "summary": "I ain't joining the Illuminati, with 100,000 people watching live. I don't want to be part of this."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "05:19",
+   "end": "05:27",
+   "topic": "Vendere l'anima, entrare nell'Illuminati, vendere la propria gente",
+   "vector_description": "vendere anima Illuminati vendere gente nera Charleston White",
+   "summary": "Made me feel like I'm selling my soul, like I'm going to join the Illuminati and sell out my people."
+  },
+  {
+   "micro_id": 2,
+   "start": "11:43",
+   "end": "11:48",
+   "topic": "Charleston White è fuggito dall'Illuminati",
+   "vector_description": "Charleston White escaped Illuminati Vegas",
+   "summary": "Charleston White has escaped the Illuminati."
+  }
+ ]
+}

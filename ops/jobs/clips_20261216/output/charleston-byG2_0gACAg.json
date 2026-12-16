@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=byG2_0gACAg",
+ "title": "Charleston White on Beef with Say Cheese TV's Shawn Cotton for Leaking His Home Address (Part 1)",
+ "channel": "djvlad",
+ "subject": "Charleston White",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "07:13",
+   "end": "07:53",
+   "topic": "Shawn Cotton posted his address after someone leaked the warrant",
+   "vector_description": "Shawn Cotton Say Cheese TV Charleston White indirizzo casa warrant leak informazioni post vendetta",
+   "summary": "Charleston says someone leaked his arrest warrant and Shawn Cotton posted his real home address. That is why he started talking about Cotton's late father."
+  },
+  {
+   "clip_id": 2,
+   "start": "11:50",
+   "end": "12:28",
+   "topic": "Channel became a campaign to smear Charleston: so I posted his phone number",
+   "vector_description": "Shawn Cotton canale campagna smearing Charleston indirizzo intenzionale telefono numero vendetta",
+   "summary": "Charleston says Cotton's channel became a campaign to smear him and posting his address was intentional. In response he posted Cotton's phone number."
+  },
+  {
+   "clip_id": 3,
+   "start": "16:32",
+   "end": "17:11",
+   "topic": "When he published my address he became an enemy",
+   "vector_description": "Charleston White Shawn Cotton nemico indirizzo figlia figli casa pericolo sicurezza",
+   "summary": "Charleston says Cotton stopped answering calls and when he published his address he became an enemy, because his daughter and family come to that house."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:47",
+   "end": "00:55",
+   "topic": "Arrestato in aeroporto per aver svapato marijuana",
+   "vector_description": "arresto aeroporto marijuana vape Texas Charleston White",
+   "summary": "They took me to jail right at the airport: they arrested me for vaping marijuana in the car of my child's mother."
+  },
+  {
+   "hook_id": 2,
+   "start": "08:07",
+   "end": "08:18",
+   "topic": "Mi vuoi mettere in pericolo la vita?",
+   "vector_description": "Charleston White pericolo vita indirizzo figlia nemico",
+   "summary": "\"Are you going to put my life in danger?\" Charleston asks Cotton about leaking his address."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:08",
+   "end": "00:13",
+   "topic": "Sono in fuga, Vlad",
+   "vector_description": "Charleston White on the run Vlad arrest warrant",
+   "summary": "I'm on the run, Vlad. I didn't know if you could come."
+  },
+  {
+   "micro_id": 2,
+   "start": "12:23",
+   "end": "12:28",
+   "topic": "Avresti potuto postare solo una foto, invece hai postato tutto",
+   "vector_description": "postare foto indirizzo intenzionale telefono numero Charleston",
+   "summary": "You could have easily just posted a photo, but you posted everything. This was done intentionally. So I posted his phone number."
+  }
+ ]
+}

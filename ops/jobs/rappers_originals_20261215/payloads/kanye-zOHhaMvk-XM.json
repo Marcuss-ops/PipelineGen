@@ -1,0 +1,249 @@
+{
+ "url": "https://www.youtube.com/watch?v=zOHhaMvk-XM",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1C6W6-wGV-nAgdA_Hwsazaa-4FQ1bYlNx",
+  "subfolder_name": "20261215-clips-zOHhaMvk-XM - The Breakfast Club Classic - Kanye West Interview 2013",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "05:08",
+   "end": "05:42",
+   "name": "Fashion product design marginalize urban clothing line",
+   "category": "interview",
+   "source_title": "The Breakfast Club Classic - Kanye West Interview 2013",
+   "source_channel": "",
+   "summary": "In fashion and product design they try to marginalize us to only an urban clothing line.",
+   "topics": [
+    "Fashion product design marginalize urban clothing line",
+    "fashion",
+    "product",
+    "design",
+    "marginalize",
+    "urban",
+    "clothing",
+    "line",
+    "Nike",
+    "Kanye",
+    "West"
+   ],
+   "tags": [
+    "fashion",
+    "product",
+    "design",
+    "marginalize",
+    "urban",
+    "clothing",
+    "line",
+    "Nike",
+    "Kanye",
+    "West"
+   ],
+   "speakers": [
+    "Kanye West"
+   ],
+   "mentioned_people": [
+    "Kanye West"
+   ]
+  },
+  {
+   "start": "13:08",
+   "end": "13:41",
+   "name": "Fighting in fashion world if we broke up Kim Jay Dame",
+   "category": "interview",
+   "source_title": "The Breakfast Club Classic - Kanye West Interview 2013",
+   "source_channel": "",
+   "summary": "He is fighting in the fashion world and frames a breakup angle with Kim.",
+   "topics": [
+    "Fighting in fashion world if we broke up Kim Jay Dame",
+    "fashion",
+    "world",
+    "fighting",
+    "Kim",
+    "broke",
+    "Dame",
+    "Jay",
+    "situation",
+    "Kanye",
+    "West"
+   ],
+   "tags": [
+    "fashion",
+    "world",
+    "fighting",
+    "Kim",
+    "broke",
+    "Dame",
+    "Jay",
+    "situation",
+    "Kanye",
+    "West"
+   ],
+   "speakers": [
+    "Kanye West"
+   ],
+   "mentioned_people": [
+    "Kanye West"
+   ]
+  },
+  {
+   "start": "29:20",
+   "end": "29:54",
+   "name": "Fashion designers Nike will not accept you great music people",
+   "category": "interview",
+   "source_title": "The Breakfast Club Classic - Kanye West Interview 2013",
+   "source_channel": "",
+   "summary": "Designers and Nike will not accept him but people just want great music that helps lives.",
+   "topics": [
+    "Fashion designers Nike will not accept you great music people",
+    "Nike",
+    "fashion",
+    "designers",
+    "wont",
+    "accept",
+    "great",
+    "music",
+    "people",
+    "Kanye",
+    "West"
+   ],
+   "tags": [
+    "Nike",
+    "fashion",
+    "designers",
+    "wont",
+    "accept",
+    "great",
+    "music",
+    "people",
+    "Kanye",
+    "West"
+   ],
+   "speakers": [
+    "Kanye West"
+   ],
+   "mentioned_people": [
+    "Kanye West"
+   ]
+  },
+  {
+   "start": "19:58",
+   "end": "20:13",
+   "name": "Louis Vuitton kids you do not need fashion important",
+   "category": "hook",
+   "source_title": "The Breakfast Club Classic - Kanye West Interview 2013",
+   "source_channel": "",
+   "summary": "He rants that kids do not need fashion and says he turned up last night.",
+   "topics": [
+    "Louis Vuitton kids you do not need fashion important",
+    "Louis",
+    "Vuitton",
+    "fashion",
+    "important",
+    "kids",
+    "turnt",
+    "interview",
+    "Kanye"
+   ],
+   "tags": [
+    "Louis",
+    "Vuitton",
+    "fashion",
+    "important",
+    "kids",
+    "turnt",
+    "interview",
+    "Kanye"
+   ],
+   "speakers": [
+    "Kanye West"
+   ],
+   "mentioned_people": [
+    "Kanye West"
+   ]
+  },
+  {
+   "start": "33:43",
+   "end": "33:58",
+   "name": "Breaking barriers way people perceive fashion advertising",
+   "category": "hook",
+   "source_title": "The Breakfast Club Classic - Kanye West Interview 2013",
+   "source_channel": "",
+   "summary": "He is breaking the barriers of how people perceive fashion in ads.",
+   "topics": [
+    "Breaking barriers way people perceive fashion advertising",
+    "breaking",
+    "barriers",
+    "perceive",
+    "fashion",
+    "advertising",
+    "Gucci",
+    "photographer",
+    "Gaga",
+    "Kanye"
+   ],
+   "tags": [
+    "breaking",
+    "barriers",
+    "perceive",
+    "fashion",
+    "advertising",
+    "Gucci",
+    "photographer",
+    "Gaga",
+    "Kanye"
+   ],
+   "speakers": [
+    "Kanye West"
+   ],
+   "mentioned_people": [
+    "Kanye West"
+   ]
+  },
+  {
+   "start": "24:31",
+   "end": "24:43",
+   "name": "Came to station for you to attack me conversation",
+   "category": "micro",
+   "source_title": "The Breakfast Club Classic - Kanye West Interview 2013",
+   "source_channel": "",
+   "summary": "He says he came to the station for them to attack him but they talk conversation.",
+   "topics": [
+    "Came to station for you to attack me conversation",
+    "attack",
+    "radio",
+    "station",
+    "conversation",
+    "real",
+    "team",
+    "Kanye",
+    "West"
+   ],
+   "tags": [
+    "attack",
+    "radio",
+    "station",
+    "conversation",
+    "real",
+    "team",
+    "Kanye",
+    "West"
+   ],
+   "speakers": [
+    "Kanye West"
+   ],
+   "mentioned_people": [
+    "Kanye West"
+   ]
+  }
+ ]
+}

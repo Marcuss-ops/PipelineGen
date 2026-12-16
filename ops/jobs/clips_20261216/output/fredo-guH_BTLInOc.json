@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=guH_BTLInOc",
+ "title": "Fredo Bang on NBA Youngboy, Gee Money, Louis BadAzz (Full Interview)",
+ "channel": "djvlad",
+ "subject": "Fredo Bang",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "19:40",
+   "end": "20:03",
+   "topic": "Facing 40 years at 19: the arrest that could have ended everything",
+   "vector_description": "Fredo Bang 40 years prison 19 anni arresto armi accusa tentato omicidio Louisiana",
+   "summary": "Fredo Bang recalls facing up to 40 years in prison at 19: you're talking about getting out as a senior citizen."
+  },
+  {
+   "clip_id": 2,
+   "start": "22:01",
+   "end": "22:40",
+   "topic": "Gee Money killed days before his VladTV interview",
+   "vector_description": "Gee Money Fredo Bang VladTV intervista programmata mercoledì ucciso Baton Rouge star potential",
+   "summary": "Fredo says Gee Money was booked for a VladTV interview on a Wednesday and was killed days later. He saw star potential in him."
+  },
+  {
+   "clip_id": 3,
+   "start": "25:03",
+   "end": "25:22",
+   "topic": "Shackled hands and feet to see Gee Money's body",
+   "vector_description": "Gee Money corpo camera mortuaria manette piedi mani funerali Fredo Bang carcere",
+   "summary": "Fredo thought he was going to a funeral but was taken to view Gee Money's body, shackled hands and feet, for ten minutes."
+  },
+  {
+   "clip_id": 4,
+   "start": "32:53",
+   "end": "33:31",
+   "topic": "The slave master line in Ooh: shock value or not?",
+   "vector_description": "Ooh Fredo Bang Blac Chyna slave master neck noose linea polemica 9 milioni views",
+   "summary": "DJ Vlad asks Fredo about the line \"I'm a slave master, I get that neck just like a noose\" in the viral song Ooh. Fredo says he didn't do it for shock value."
+  },
+  {
+   "clip_id": 5,
+   "start": "43:45",
+   "end": "44:10",
+   "topic": "Named after Fredo Santana: 'I'm not dependent on drugs'",
+   "vector_description": "Fredo Santana morto 27 anni lean overdose fegato Fredo Bang dipendenza droga",
+   "summary": "Fredo explains he is named after Fredo Santana, who died at 27 from lean and liver failure, and says he is not dependent on drugs."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "19:40",
+   "end": "19:48",
+   "topic": "40 anni di carcere a 19 anni",
+   "vector_description": "40 years prison 19 years old Fredo Bang charges",
+   "summary": "They told me I was facing up to 40 years, and I was 19 years old."
+  },
+  {
+   "hook_id": 2,
+   "start": "22:01",
+   "end": "22:14",
+   "topic": "Gee Money doveva fare un'intervista e poi è stato ucciso",
+   "vector_description": "Gee Money interview Wednesday killed days later Fredo Bang",
+   "summary": "We scheduled G-Money for an interview on a Wednesday and he was killed a couple days later."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "25:11",
+   "end": "25:22",
+   "topic": "Il corpo di Gee Money per dieci minuti",
+   "vector_description": "Gee Money body ten minutes shackled Fredo Bang",
+   "summary": "They took me by surprise, shackled hands and feet, and let me look at the body for like ten minutes."
+  },
+  {
+   "micro_id": 2,
+   "start": "44:41",
+   "end": "44:54",
+   "topic": "Fredo Santana: un talento che si vede una volta nella vita",
+   "vector_description": "Fredo Santana leggenda talento lean overdose Fredo Bang",
+   "summary": "That was a legend, a talent you see once in a lifetime, and he died from a lean overdose."
+  }
+ ]
+}
