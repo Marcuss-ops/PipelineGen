@@ -146,7 +146,7 @@ EPISODES = [
 
 CAP_TEMPLATES = [
     "Nel passaggio successivo restiamo sul caso Garlasco: {clue}. Ascoltiamo l'estratto ricordando di distinguere sempre le dichiarazioni di parte dagli atti accertati.",
-    "Questa sequenza entra nel dettaglio di un punto chiave: {clue}. Le parole pronunciate in trasmissione vanno lette insieme ai verbali e nel rispetto della presunzione di innocenza.",
+    "Questa sequenza entra su un punto chiave: {clue}. Le dichiarazioni in trasmissione vanno lette con i verbali e nel rispetto della presunzione di innocenza.",
     "Prima della prossima clip fissiamo il contesto: {clue}. Teniamo sempre separati i procedimenti di Brescia e Pavia senza anticipare le decisioni dei giudici.",
     "L'estratto che segue riguarda direttamente questo passaggio: {clue}. È una ricostruzione espressa nel dibattito pubblico che va verificata sui documenti ufficiali.",
     "Qui l'attenzione si sposta su un altro dettaglio della vicenda: {clue}. Valutiamo ciò che viene sostenuto dai protagonisti rispetto a quanto risulta nelle carte.",
