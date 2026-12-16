@@ -1,6 +1,6 @@
 # PG-05 — Inventario residuo media-identity
 
-Misura sul working tree basato su `7bf2ac932b5500a5e88c5bb03d0b677bb1264d50` (audit SHA `74f64b647d25e1fb83c37a51f393abb39f5bfacb`).
+Misura sul working tree basato su `7bf2ac932b5500a5e88c5bb03d0b677bb1264d50` (audit SHA `74f64b647d25e1fb83c37a51f393abb39f5bfacb`). Il baseline del gate resta 164 sul commit di chiusura `ffc079f1d` (nessuna crescita ammessa).
 
 Comando di misura: `go run ./cmd/archcheck --phase=0` (scanner `percheck_media_identity_no_location_fields`, baseline `mediaIdentityBaselineOffenses = 164`).
 

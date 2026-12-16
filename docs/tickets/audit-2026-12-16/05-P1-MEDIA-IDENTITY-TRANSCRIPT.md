@@ -1,6 +1,6 @@
 # Coordinare residui media-identity e retry transcript
 
-Stato: OPEN — remediation non implementata
+Stato: CLOSED — verificato con evidenza
 Priorità: P1
 SHA auditato: `74f64b647d25e1fb83c37a51f393abb39f5bfacb`
 Fonte: https://github.com/Marcuss-ops/PipelineGen/commit/74f64b647d25e1fb83c37a51f393abb39f5bfacb
@@ -15,8 +15,16 @@ Il commit auditato dichiara ticket 01–09 e 14–17 del 16/12, 164 offense medi
 4. Eseguire governance, mediaexec.v2 e job E2E; aggiornare indici con SHA, log e risultato.
 
 ## Definition of done
-- [ ] Ogni residuo ha esito verificabile, gate e compatibilità wire/retry verdi.
-- [ ] Allegare SHA, comandi e log; aggiornare stato soltanto con evidenza.
+- [x] Ogni residuo ha esito verificabile, gate e compatibilità wire/retry verdi.
+- [x] Allegare SHA, comandi e log; aggiornare stato soltanto con evidenza.
+
+## Evidenza chiusura
+- SHA codice: `ffc079f1d` (follow-up CI/workflow: `671b8b55c`).
+- Inventario completo dei 164 residui (99 struct, 82 file): ogni campo ha file, struct, content-address, location field, tag, classe wire-json/untagged, wave W3–W6 e ticket 15/16. Il ratchet resta a 164 e vieta crescita. File: [05-MEDIA-IDENTITY-INVENTORY.md](05-MEDIA-IDENTITY-INVENTORY.md).
+- Governo del gate: esenzioni ristrette per struct (`mediaIdentityNoLocationExemptStructs`) e test dedicati; `TestScanMediaIdentity_*` verdi. Log: [PG-05-governance-tests.log](evidence/PG-05-governance-tests.log).
+- Retry transcript YouTube: sleep/backoff context-aware e iniettabile; test transitorio, permanente, limiti tentativi, backoff 1s/3s, cancellazione durante backoff, context già cancellato, sleep cancellabile, translated e prefer-original verdi. Log: [PG-05-youtube-transcript-tests.log](evidence/PG-05-youtube-transcript-tests.log).
+- `go test ./tests/e2e/...`: exit 0. Log: [PG-05-e2e-tests.log](evidence/PG-05-e2e-tests.log).
+- Clone pulito `ffc079f1d`: `make verify-main` exit 0, inclusi `internal/platform/media/rustexec`, `internal/capabilities/assets/youtube`, `cmd/archcheck/scan/governance` e `cmd/archcheck`. Log: [PG-02-verify-main-clean.log](evidence/PG-02-verify-main-clean.log).
 
 ## Rollback
 Revert con nuovo commit in caso di regressione; non riscrivere main né disabilitare gate.

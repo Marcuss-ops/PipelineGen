@@ -1,0 +1,34 @@
+PG-03 workflow report-step verification
+======================================
+
+Workflow step extracted from .github/workflows/architecture.yml (id: archcheck-report)
+and executed with RUNNER_TEMP=/tmp/pg-runner GITHUB_OUTPUT=/tmp/pg-gh-out
+on clean clone at ffc079f1d with the workflow update from 671b8b55c applied.
+
+1) Clean tree (rc=0)
+   output: archcheck generated a valid commit-bound report (exit 0)
+   exit:   0
+   report_status=clean
+
+2) Valid report with blocking violations (rc=1, temporary brain infra-ban file)
+   output: ::error::archcheck generated a valid commit-bound report with blocking violations (exit 1)
+   exit:   1
+   report_status=violations
+
+3) Non-generable report (rc=2, policy file temporarily missing)
+   stderr: archcheck: load policy "architecture/policy.yaml": open architecture/policy.yaml: ... no such file or directory
+   output: ::error::archcheck report could not be generated (exit 2); see diagnostics above
+   exit:   2
+   report_status: (empty; artifact not uploaded)
+
+Direct binary checks (compiled ./cmd/archcheck):
+   clean policy: rc=0, git_commit_sha=ffc079f1d81c7d59c64ba53c8ea9e232896e3498
+   missing policy: rc=2, stdout=0 bytes
+
+Catalog drift checks (clean clone at ffc079f1d):
+   clean: go run ./cmd/admin/regen-current-yaml && git diff --exit-code -- architecture/current.yaml architecture/issues.yaml -> rc=0
+   python3 scripts/regen_hotspots.py --check -> "OK: hotspots fresh", rc=0
+   intentional drift: changed architecture/catalog.yaml, ran regen, git diff --exit-code -> rc=1 with diff (see PG-03-drift.diff)
+   restore: git checkout + regen + git diff --exit-code -> rc=0
+
+YAML parse of updated workflow: OK (jobs: governance).

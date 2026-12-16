@@ -1,6 +1,6 @@
 # Aggiornare Go e azzerare vulnerabilità raggiungibili
 
-Stato: OPEN — remediation non implementata
+Stato: CLOSED — verificato con evidenza
 Priorità: P0
 SHA auditato: `74f64b647d25e1fb83c37a51f393abb39f5bfacb`
 Fonte: https://github.com/Marcuss-ops/PipelineGen/actions/runs/49782481598
@@ -15,8 +15,16 @@ Il run precedente 7fa24675 di govulncheck termina 3 con cinque vulnerabilità st
 4. Ricostruire immagini da zero e ripetere scan e smoke staging; documentare digest e rollback.
 
 ## Definition of done
-- [ ] govulncheck exit 0 e nessun finding raggiungibile, pin coerenti, test e build verdi.
-- [ ] Allegare SHA, comandi e log; aggiornare stato soltanto con evidenza.
+- [x] govulncheck exit 0 e nessun finding raggiungibile, pin coerenti, test e build verdi.
+- [x] Allegare SHA, comandi e log; aggiornare stato soltanto con evidenza.
+
+## Evidenza chiusura
+- SHA codice: `ffc079f1d` (follow-up CI/workflow: `671b8b55c`).
+- Pin coerenti a Go `1.26.12` in `go.mod`, `Dockerfile`, workflow CI/architecture e makefile.
+- `govulncheck ./...` (toolchain v1.1.4): exit 0, `No vulnerabilities found.` Log: [PG-01-govulncheck.log](evidence/PG-01-govulncheck.log).
+- `go build ./...`, `go vet ./...`: verdi (inclusi in `make verify-main`).
+- Clone pulito `ffc079f1d`: `make verify-main` exit 0 e `go run ./cmd/archcheck --strict` exit 0 (0 violazioni bloccanti; 12 avvisi advisory). Log: [PG-02-verify-main-clean.log](evidence/PG-02-verify-main-clean.log).
+- Rebuild immagine Docker da zero e smoke staging: non eseguiti (fuori perimetro richiesto; richiedono registry e staging). Rollback: revert tramite nuovo commit.
 
 ## Rollback
 Revert con nuovo commit in caso di regressione; non riscrivere main né disabilitare gate.
