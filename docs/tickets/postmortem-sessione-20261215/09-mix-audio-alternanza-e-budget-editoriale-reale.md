@@ -57,10 +57,10 @@ Il contratto editoriale (alternanza pulita narratore/clip originali + quote temp
 
 ## 5. Criteri di accettazione e prove di chiusura
 
-- [ ] Nei raccordi e nell'epilogo, il piano audio usa `voiceover_only` (zero voci originali sovrapposte a Giuseppe); nelle 32 clip originali usa `original_clip` protetto senza TTS.
-- [ ] Gate editoriale pre-render verifica sui **secondi TTS effettivi** (non solo parole):
+- [x] Nei raccordi e nell'epilogo, il piano audio usa `voiceover_only` (zero voci originali sovrapposte a Giuseppe); nelle 32 clip originali usa `original_clip` protetto senza TTS. (`ValidateAudioLayerSeparation`, `ValidateFixedMediaAudioCoverage` in `runner_phase_audio.go`; `payloadcheck.editorialBudgetErrors` richiede `MIX_POLICY_REQUIRED`; test `layer_separation_test.go`, `final_job_audio_projection_test.go`, `payloadcheck` verdi.)
+- [x] Gate editoriale pre-render verifica sui **secondi TTS effettivi** (non solo parole): (`ValidateEditorialBudget` in `runner_phase_audio.go` misura gli eventi del piano compilato con le durate reali degli AudioReference prima del render finale; `audio/editorial_budget.go`)
   - clip originali: 25–30 minuti (`1500s–1800s`);
   - epilogo: 10–15 minuti (`600s–900s`);
   - raccordi brevi tra le clip.
-- [ ] Test unitari per `editorial_budget` (preflight + post-TTS) e per separazione layer audio tutti verdi.
+- [x] Test unitari per `editorial_budget` (preflight + post-TTS) e per separazione layer audio tutti verdi. (`go test ./internal/capabilities/scripts/audio ./internal/capabilities/scripts/payloadcheck -count=1` verde; `editorial_budget_test.go` copre durata totale, clip audio, epilogo e placement sui secondi misurati.)
 - [ ] Sul canarino Ep.01 consegnato: misurazione dal piano finale e dall'MP4 + ascolto diretto confermano alternanza netta e durate nel target prima di preparare gli altri 9 episodi.

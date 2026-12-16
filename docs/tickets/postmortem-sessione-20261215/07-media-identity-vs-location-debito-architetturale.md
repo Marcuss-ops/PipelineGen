@@ -1,6 +1,6 @@
 # Ticket 07 — Violazione `percheck_media_identity_no_location_fields` (`RenderArtifact.LocalPath` e 250 debiti preesistenti)
 
-**Stato:** PATCHATO per la regressione (commit `0067bc223`: `RenderArtifact.LocalPath` marcato `json:"-"` con `TestRenderArtifactLocalPathIsRuntimeOnly`); **debito strutturale di 250 struct ancora APERTO**
+**Stato:** PATCHATO per la regressione (commit `0067bc223`: `RenderArtifact.LocalPath` marcato `json:"-"` con `TestRenderArtifactLocalPathIsRuntimeOnly`); pattern `ContentIdentity` vs `RuntimeLocation`/`AssetLocator` documentato; **debito strutturale di 250 struct ancora APERTO**
 **Priorità:** P1 (ogni nuova struct media rischia di rompere `cmd/archcheck` se non si separa identità da localizzazione)
 **Area:** Kernel / Contratti Media / Governance Architetturale (`internal/kernel/script/renderqueue`, `internal/capabilities/delivery`, `internal/platform/drive`, `internal/capabilities/assets`)
 
@@ -57,7 +57,11 @@ Aggredire in wave separate (con riduzione automatica del ratchet a ogni wave):
 
 ## 5. Criteri di accettazione e prove di chiusura
 
-- [ ] `TestRenderArtifactLocalPathIsRuntimeOnly` presente e verde su `main`; `percheck_media_identity_no_location_fields` ≤ 250.
-- [ ] `RenderArtifact` non trasporta `LocalPath` sul wire/checkpoint e i consumer risolvono i byte tramite digest/CAS.
-- [ ] Documentato il pattern `ContentIdentity` vs `AssetLocator` per evitare future regressioni durante i fix di pipeline.
-- [ ] Ogni wave di pulizia abbassa effettivamente il contatore del ratchet in `cmd/archcheck`.
+- [x] `TestRenderArtifactLocalPathIsRuntimeOnly` presente e verde su `main`; `percheck_media_identity_no_location_fields` ≤ 250. (Test verde in `internal/kernel/script/renderqueue`; `go run ./cmd/archcheck` esce 0 con `has_hard_gate_hits=false`, baseline 250 rispettata.)
+- [x] `RenderArtifact` non trasporta `LocalPath` sul wire/checkpoint e i consumer risolvono i byte tramite digest/CAS. (`LocalPath` ha tag `json:"-"`; il republish oggettistico verifica SHA-256 e size e usa lo SHA come chiave `/objects/<sha>`.)
+- [x] Documentato il pattern `ContentIdentity` vs `AssetLocator` per evitare future regressioni durante i fix di pipeline. (Vedi sezione “Pattern identità vs posizione” sotto.)
+- [ ] Ogni wave di pulizia abbassa effettivamente il contatore del ratchet in `cmd/archcheck`. (Wave di bonifica delle 250 struct ancora da eseguire; il ratchet resta bloccato a 250.)
+
+## Pattern identità vs posizione
+
+I contratti di identità persistenti o serializzati (`ContentIdentity`: `AssetID`, `SHA256`, `SizeBytes`, `ProfileID`) non devono contenere campi di posizione (`LocalPath`, `DriveFileID`, `DriveLink`, `DownloadLink`). La posizione fisica è un fatto effimero di runtime: risiede in `RuntimeLocation` nel layer `platform`/adapter e viene risolta al momento dell'I/O tramite `AssetLocator`/CAS (`SHA256` → `StorageKey` `/objects/<sha>` o percorso locale verificato). Quando un handler di bordo deve trasportare entrambi, usa un wrapper esplicito `Located[T]{Identity T, Location RuntimeLocation}` invece di aggiungere `LocalPath` a `T`. Per i campi runtime transitori già esistenti che attraversano un boundary usare `json:"-"`, come `RenderArtifact.LocalPath`; i test di forward-prevention devono verificare che il campo non compaia sul wire. Ogni nuova violazione di `percheck_media_identity_no_location_fields` oltre 250 va rifiutata; quando una wave rimuove campi, abbassare `mediaIdentityBaselineOffenses` nello stesso change.

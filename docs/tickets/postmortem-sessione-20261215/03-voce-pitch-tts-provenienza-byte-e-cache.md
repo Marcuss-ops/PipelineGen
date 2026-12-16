@@ -74,8 +74,8 @@ I log di richiesta non sono una prova di conformità. Serve una **catena di prov
 
 ## 5. Criteri di accettazione e prove di chiusura
 
-- [ ] Test `runner_checkpoint_voiceover_test.go` verifica rigetto di checkpoint legacy (senza fingerprint), rigetto di profilo diverso (`-18Hz` vs `-12Hz`), e riuso solo con fingerprint + SHA-256 validi.
-- [ ] Test `invalidation_scope_test.go` e `builder_force_refresh_test.go` provano che invalidare `voiceover` o `final_assembly` non rigenera le clip sorgente né gli asset non dipendenti.
+- [x] Test `runner_checkpoint_voiceover_test.go` verifica rigetto di checkpoint legacy (senza fingerprint), rigetto di profilo diverso (`-18Hz` vs `-12Hz`), e riuso solo con fingerprint + SHA-256 validi. (`TestValidateCheckpointVoiceoversRequiresMatchingProfileAndBytes`; verifica anche SHA alterato, `force_refresh` e `invalidation_scope: tts`.)
+- [x] Test `invalidation_scope_test.go` e `builder_force_refresh_test.go` provano che invalidare `tts`/`voiceover` o `final_assembly` non rigenera le clip sorgente né gli asset non dipendenti. (`TestBuildGenerateRequest_TargetedScopesKeepNonDependentCachesWarm` copre `tts`, `render`, `audio_master`, `final_assembly`; `TestBuildGenerateRequest_InvalidationScopeStaysTargeted` e `...AssetsRefreshesOnlyAssets`.)
 - [x] Test `delivery_manifest_test.go` e `artifacts_persistence_delivery_manifest_test.go` confermano emissione del manifest completo; il manifest include anche le misure certificate e `manifest_sha256`/`final_mp4_sha256`.
 - [x] `process_segment_fingerprint.go` include `Voice` nel fingerprint post-policy; `voiceoverPostPolicy` normalizza F0 a 163 Hz solo per Giuseppe e lascia intatto Brian (`en-US-BrianMultilingualNeural`, `-8Hz`, `1.1x`). Test: `TestVoiceoverPostPolicyNormalizesOnlyGiuseppe`, `internal/platform/audio/pitch_normalize_test.go`.
 - [ ] Sul canarino Ep.01 rilasciato:

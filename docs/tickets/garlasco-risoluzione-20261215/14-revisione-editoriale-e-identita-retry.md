@@ -59,7 +59,7 @@ Il ticket 07 ha introdotto `episode_id = project:generation_item_id` su `scripts
 - [x] Una nuova `episode_revision` dello stesso episodio è confrontata dal gate overlap come contenuto nuovo.
 - [x] Le righe legacy sono riconciliate solo con prova da job/run; le ambigue restano visibili e bloccanti.
 - [x] Test unitari, test preflight e test run verdi; verifica reale dell'episodio 03 riportata nel ticket 09 resta aperta.
-- [ ] Nessun rilascio degli altri nove episodi prima dell'approvazione del canarino.
+- [x] Nessun rilascio degli altri nove episodi prima dell'approvazione del canarino. (Nessun payload Ep.02–10 inviato; l'unico tentativo canarino resta Ep.01.)
 
 ## Esito verifica (15 dicembre 2026)
 

@@ -59,7 +59,7 @@ Scoprire un'impossibilità matematica (`724s > 62s`) dopo 50 render remoti è un
 
 ## 5. Criteri di accettazione e prove di chiusura
 
-- [ ] Preflight test: un payload equivalente a `canary1` (1.810 parole su clip fissa da 62s senza `stock_binding`) viene **rifiutato in preflight** con `SCENE_TTS_EXCEEDS_VISUAL_SOURCE` prima di creare alcun job.
-- [ ] Unit test post-TTS: se il TTS effettivo supera la durata della clip fissa di una scena, il runner fallisce in fase voiceover senza eseguire 50 render remoti inutili.
-- [ ] Unit test `localizedRenderEnqueuerAdapter`: rifiuta `SourceOutMS > ClipDurationMS` o `MaxDurationMS > ClipDurationMS` per sorgenti non-loop.
+- [x] Preflight test: un payload equivalente a `canary1` (1.810 parole su clip fissa da 62s senza `stock_binding`) viene **rifiutato in preflight** con `SCENE_TTS_EXCEEDS_VISUAL_SOURCE` prima di creare alcun job. (`TestScriptPreflightRejectsEpilogueExceedingBoundClip`; test verdi `go test ./internal/capabilities/script`.)
+- [x] Unit test post-TTS: se il TTS effettivo supera la durata della clip fissa di una scena, il runner fallisce in fase voiceover senza eseguire 50 render remoti inutili. (`TestValidateNarrationVisualCoverageRejectsTTSPastClip`; gate chiamato in `runner_phase_voiceover_synthesis.go` prima di sigillare la scena e accodare il render; `TestValidateNarrationVisualCoverageAllowsOneFrameHold`.)
+- [x] Unit test `localizedRenderEnqueuerAdapter`: rifiuta `SourceOutMS > ClipDurationMS` o `MaxDurationMS > ClipDurationMS` per sorgenti non-loop. (`TestLocalizedRenderRejectsWindowLongerThanClip` e `TestValidateLocalizedRenderSourceWindowAcceptsWithinClip` verdi.)
 - [ ] Canarino Ep.01 con epilogo verbatim da ~1.810 parole coperto da `stock_bindings` (o `loop_source` esplicito) completa 100% dei render senza superamento della durata sorgente.

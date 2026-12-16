@@ -133,3 +133,40 @@ func TestBuildGenerateRequest_InvalidationScopeAssetsRefreshesOnlyAssets(t *test
 		}
 	}
 }
+
+// Postmortem ticket 03: every targeted scope must stay focused. Invalidating
+// voiceover/tts or final_assembly must never bypass source scripts, clips or
+// media assets (force_refresh would do exactly that).
+func TestBuildGenerateRequest_TargetedScopesKeepNonDependentCachesWarm(t *testing.T) {
+	baseItem := func() scriptpkg.GenerationItemV2 {
+		return scriptpkg.GenerationItemV2{
+			ID:       "vidrush-scope",
+			Title:    "Scope",
+			Language: "it",
+			Source:   scriptpkg.SourceSpec{Type: scriptpkg.SourceText, Topic: "scope"},
+			ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{
+				{ID: "one", Topic: "one", SourceText: "Testo di prova per la scena uno.", TargetWords: 7},
+			}},
+			MediaPlan: mediadomain.MediaPlanSpec{},
+		}
+	}
+	for _, scope := range []string{"tts", "render", "audio_master", "final_assembly"} {
+		t.Run(scope, func(t *testing.T) {
+			env := &scriptpkg.GenerationEnvelopeV2{
+				Version: 3, InvalidationScope: []string{scope},
+				Items: []scriptpkg.GenerationItemV2{baseItem()},
+			}
+			got, err := BuildGenerateRequest(env, "vidrush-scope-"+scope)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !got.Invalidates(scope) {
+				t.Fatalf("scope %s was lost: %v", scope, got.InvalidationScope)
+			}
+			if got.ForceRefresh || got.Source.ForceRefresh || got.ScriptParams.ForceRefresh ||
+				got.MediaPlan.ForceRefreshExtraction || got.MediaPlan.ForceRefreshAssets {
+				t.Fatalf("scope %s bypassed non-dependent caches: %+v", scope, got)
+			}
+		})
+	}
+}

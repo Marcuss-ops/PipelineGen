@@ -65,7 +65,7 @@ Finché l'identità dell'episodio non è propagata in modo canonico attraverso t
 
 ## 5. Criteri di accettazione e prove di chiusura
 
-- [ ] Migration `312_scripts_episode_id.sql` e `313_scripts_episode_revision.sql` applicate e coperte da test (`run_repository_episode_fields_test.go`, `scripts_test.go`).
-- [ ] Test `recent_narratives_test.go`, `preflight_script_overlap_test.go`, `builder_episode_identity_test.go`, `episode_identity_test.go`, `episode_reconcile_test.go` e `payloadcheck_overlap_authorization_test.go` tutti verdi su `main`.
+- [x] Migration `312_scripts_episode_id.sql` e `313_scripts_episode_revision.sql` applicate e coperte da test (`run_repository_episode_fields_test.go`, `scripts_test.go`). (File presenti in `migrations/sqlite/`; test roundtrip e `TestSaveScriptEpisodeRevisionRoundtrip` verdi. Applicazione sul DB live resta al deploy approvato.)
+- [x] Test `recent_narratives_test.go`, `preflight_script_overlap_test.go`, `builder_episode_identity_test.go`, `episode_identity_test.go`, `episode_reconcile_test.go` e `payloadcheck_overlap_authorization_test.go` tutti verdi su `main`. (Tutti i package interessati eseguiti verdi in questo checkout.)
 - [ ] Retry reale del canarino Ep.01 con stesso `episode_id` e testo identico passa `/api/script/preflight` **senza** `allow_script_overlap` e senza riscrivere il copione.
-- [ ] Un secondo episodio con `episode_id` diverso ma testo copiato viene bloccato dal preflight, e un override senza `operator`/`reason`/`reference` viene rifiutato fail-closed.
+- [x] Un secondo episodio con `episode_id` diverso ma testo copiato viene bloccato dal preflight, e un override senza `operator`/`reason`/`reference` viene rifiutato fail-closed. (`TestCollectScriptOverlapRejectsACopiedEpisode`, `TestCollectScriptOverlapRejectsUnauthorizedOverride`, `TestPayloadcheckRejectsUnauthorizedOverlapOverride` verdi.)
