@@ -142,8 +142,10 @@ type PublishRequest struct {
 	Destination DestinationKey `json:"destination"`
 
 	// LocalPath is the absolute path to the file on the local filesystem.
+	// It is a process-local runtime value, never serialized: the publish
+	// request carries identity and fetchable locators, not filesystem paths.
 	// Empty when the bytes come from SourceURL (locator-first delivery).
-	LocalPath string `json:"local_path,omitempty"`
+	LocalPath string `json:"-"`
 
 	// SourceURL is the OPTIONAL remote source of the bytes. When set and
 	// LocalPath is empty, the publisher streams source → Drive without

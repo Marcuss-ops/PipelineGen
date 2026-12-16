@@ -139,7 +139,19 @@ const (
 // manifest now keeps provider locations in a separate nested value, removing
 // the two repeated-identity findings; this baseline stays at the measured
 // count as required by the ratchet.
-var mediaIdentityBaselineOffenses = 250
+// 2026-12-16 (ticket postmortem-sessione-20261215/07, Wave 1): 31
+// process-local location fields on in-process command/result DTOs were marked
+// `json:"-"` (delivery PublishRequest, drive PutFileRequest/Materialize DTOs,
+// youtube usecase publish command, lifecycle FinalizeInput/FinalizeResult/
+// VoiceoverProjectionInput, artifacts MediaRecord/AssetIndexRecord,
+// audioasset AudioResult, VerifiedArtifact, scene.StockCandidate,
+// overlayPlannedEntityImage). Wave 2: 55 more fields on row/cache/port/result
+// DTOs that never cross a JSON boundary (sqlite/postgres media rows, detail
+// RenditionSet/TransformResult, voiceover FinalizeCommand/VoiceoverRecord/
+// TTSOutput, images ports, youtube usecase records) were marked `json:"-"`.
+// RenderArtifact.LocalPath was removed from memory. The ratchet is lowered to
+// the measured count on every wave.
+var mediaIdentityBaselineOffenses = 164
 
 // mediaIdentityContentAddressFields are the field names that make a struct an
 // IDENTITY record: the canonical content-address vocabulary. Without one of

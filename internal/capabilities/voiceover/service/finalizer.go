@@ -102,7 +102,7 @@ type FinalizeCommand struct {
 	MetaJSON []byte // Canonical JSON metadata map
 
 	// Audio Asset State
-	LocalPath       string
+	LocalPath       string `json:"-"`
 	CleanedPath     string
 	ContentSHA256   string // Index outbox skipped when empty
 	DurationSeconds float64
@@ -110,9 +110,9 @@ type FinalizeCommand struct {
 	// Destination & Drive State
 	FolderID     string
 	FolderPath   string
-	DriveFileID  string // Dedupe gate skipped when empty
-	DriveLink    string
-	DownloadLink string
+	DriveFileID  string `json:"-"` // Dedupe gate skipped when empty
+	DriveLink    string `json:"-"`
+	DownloadLink string `json:"-"`
 
 	// Replace-Mode Cleanup Context
 	// When ShouldSwap is true AND outbox is wired, the finalizer
@@ -265,10 +265,10 @@ type VoiceoverProjectionInput struct {
 	FolderID      string
 	FolderPath    string
 	MediaType     string
-	LocalPath     string
-	DriveFileID   string
-	DriveLink     string
-	DownloadLink  string
+	LocalPath     string `json:"-"`
+	DriveFileID   string `json:"-"`
+	DriveLink     string `json:"-"`
+	DownloadLink  string `json:"-"`
 	ContentSHA256 string
 	// Language is the typed BCP-47 envelope (voiceover.Language)
 	// per PR-VO-TYPED-PRIMITIVES. The cross-package seam at

@@ -39,7 +39,7 @@ type VoiceoverSynthesisResult struct {
 	Filename string
 
 	// LocalPath is the absolute path to the generated audio file on disk.
-	LocalPath string
+	LocalPath string `json:"-"`
 
 	// CleanedPath is the post-AudioPostProcessor silence-removed path.
 	// Empty when no audio cleanup was performed.

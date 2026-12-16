@@ -36,7 +36,7 @@ type PublishClipCommand struct {
 	Group       string   // logical group (e.g. actor / project)
 	Subject     string   // folder segment (e.g. videoID-titleSlug)
 	RootFolder  string   // backward-compat override for cmd.FolderID
-	LocalPath   string   // path to the downloaded .mp4 on disk
+	LocalPath   string   `json:"-"` // path to the downloaded .mp4 on disk (runtime only)
 	Filename    string   // Drive filename (e.g. "dQw4w9WgXcQ - title.mp4")
 	Description string   // human-readable Drive file description
 	ProjectID   string   // canonical project umbrella (e.g. "boxing-doc-2026")
@@ -75,7 +75,7 @@ type DrivePublisher interface {
 // PR-YT-CLIP-SEMANTIC-LOCATION-FIX: Category, Provider, Tags, Language added.
 type PublishRequest struct {
 	Destination string // canonical destination key (e.g. "youtube-clip")
-	LocalPath   string
+	LocalPath   string `json:"-"`
 	Filename    string
 	Description string
 	AssetID     string

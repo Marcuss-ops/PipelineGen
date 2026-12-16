@@ -40,14 +40,11 @@ type RenderArtifact struct {
 
 	ID   string `json:"id,omitempty"`
 	Kind string `json:"kind,omitempty"`
-	// LocalPath is the producer-local copy of the certified bytes, when the
-	// boundary that produced them still has them on disk. It lets the
-	// final-job handoff republish a reclaimed object with the same SHA instead
-	// of failing or re-rendering the artifact.
-	// LocalPath is process-local recovery input. It is never checkpointed or
-	// sent across a boundary: a later process must resolve StorageKey from the
-	// shared artifact store rather than trust a producer filesystem path.
-	LocalPath  string `json:"-"`
+	// The artifact carries identity and shared locators only. A producer-local
+	// filesystem path is never part of this struct: the producer keeps runtime
+	// locations outside the identity (ContentIdentity vs RuntimeLocation), and
+	// a reclaimed object is republished from a verified local file through the
+	// publication boundary that owns that file.
 	StorageKey string `json:"storage_key,omitempty"`
 	URL        string `json:"url,omitempty"`
 	SHA256     string `json:"sha256,omitempty"`

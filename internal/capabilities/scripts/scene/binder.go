@@ -37,7 +37,7 @@ type StockCandidate struct {
 	AssetID   string
 	Name      string
 	Source    string
-	DriveLink string
+	DriveLink string `json:"-"`
 	Score     float64
 }
 

@@ -46,7 +46,7 @@ type TransformInput struct {
 type TransformResult struct {
 	ID            string
 	Filename      string
-	LocalPath     string
+	LocalPath     string `json:"-"`
 	ContentSHA256 string
 	ContentHash   string
 	Status        string

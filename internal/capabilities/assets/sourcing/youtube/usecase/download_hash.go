@@ -49,7 +49,7 @@ type DownloadAndHashCommand struct {
 // Every downstream step in Register() (metadata, drive, db) reads from
 // these fields.
 type DownloadAndHashResult struct {
-	LocalPath     string            // path to the downloaded .mp4 on disk
+	LocalPath     string            `json:"-"` // path to the downloaded .mp4 on disk
 	AssetID       string            // provider-side asset identifier
 	Name          string            // fetched video title
 	Duration      time.Duration     // fetched video duration
@@ -79,7 +79,7 @@ type FetchRequest struct {
 
 // FetchedAsset is the use-case-owned wire shape for a completed download.
 type FetchedAsset struct {
-	LocalPath string
+	LocalPath string `json:"-"`
 	AssetID   string
 	Name      string
 	Duration  time.Duration

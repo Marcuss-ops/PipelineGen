@@ -71,7 +71,7 @@ type Translator interface {
 
 type OverlayBackgroundAsset struct {
 	AssetID   string
-	LocalPath string
+	LocalPath string `json:"-"`
 	URL       string
 	SHA256    string
 	MediaType string

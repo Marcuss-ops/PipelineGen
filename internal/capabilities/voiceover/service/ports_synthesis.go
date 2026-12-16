@@ -59,7 +59,7 @@ type RawSpeechBoundary struct {
 
 // TTSOutput is the canonical return shape.
 type TTSOutput struct {
-	LocalPath     string
+	LocalPath     string `json:"-"`
 	CleanedPath   string
 	Voice         string
 	ContentSHA256 string

@@ -66,7 +66,10 @@ func strconvItoa(n int) string {
 	return string(digits)
 }
 
-func TestFinalJobRenderArtifactRefRepublishesReclaimedObjectFromLocalPath(t *testing.T) {
+// A reclaimed object is republished from verified local bytes through the
+// publisher that owns the local file (RenderArtifact no longer carries a
+// producer-local path; see ticket postmortem-sessione-20261215/07 Fase B.2).
+func TestFinalJobLocalObjectRepublishesReclaimedObjectFromLocalBytes(t *testing.T) {
 	_, objects := reclaimedObjectStore(t)
 	contents := []byte("certified fragment bytes")
 	sum := sha256.Sum256(contents)
@@ -75,16 +78,8 @@ func TestFinalJobRenderArtifactRefRepublishesReclaimedObjectFromLocalPath(t *tes
 	if err := os.WriteFile(localPath, contents, 0o600); err != nil {
 		t.Fatalf("write local artifact: %v", err)
 	}
-	artifact := &contract.RenderArtifact{
-		ID: "fragment-reclaimed", SHA256: sha, StorageKey: sha, SizeBytes: int64(len(contents)),
-		LocalPath: localPath, DurationUS: 2_000_000, FrameCount: 48, FPSNum: 24, FPSDen: 1,
-	}
-	ref, err := finalJobRenderArtifactRef(context.Background(), artifact)
-	if err != nil {
+	if err := publishFinalJobLocalObject(context.Background(), localPath, sha, int64(len(contents))); err != nil {
 		t.Fatalf("reclaimed object with local bytes was not republished: %v", err)
-	}
-	if got := FinalJobStringValue(ref["asset_id"]); got != sha {
-		t.Fatalf("asset_id = %q, want %q", got, sha)
 	}
 	if _, ok := objects.Load(sha); !ok {
 		t.Fatalf("object %s was not republished to the object store", sha)
@@ -96,7 +91,6 @@ func TestFinalJobRenderArtifactRefReclaimedObjectWithoutLocalCopyNamesRemedy(t *
 	sha := strings.Repeat("d", 64)
 	artifact := &contract.RenderArtifact{
 		ID: "fragment-gone", SHA256: sha, StorageKey: sha, SizeBytes: 4096,
-		LocalPath:  filepath.Join(t.TempDir(), "missing.mp4"),
 		DurationUS: 2_000_000, FrameCount: 48, FPSNum: 24, FPSDen: 1,
 	}
 	_, err := finalJobRenderArtifactRef(context.Background(), artifact)

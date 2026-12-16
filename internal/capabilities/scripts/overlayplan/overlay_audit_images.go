@@ -602,7 +602,7 @@ type overlayPlannedEntityImage struct {
 	EntityID    string
 	AssetID     string
 	SHA256      string
-	DriveFileID string
+	DriveFileID string `json:"-"`
 }
 
 func overlayPlanEntityImageIndex(plan *capmodel.OverlayPlan) map[string]overlayPlannedEntityImage {

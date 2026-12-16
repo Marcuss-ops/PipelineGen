@@ -25,7 +25,7 @@ import (
 type mattDamonAssetRow struct {
 	ID             string
 	MediaType      string
-	DriveFileID    string
+	DriveFileID    string `json:"-"`
 	YouTubeVideoID string
 	StartMS        int64
 	EndMS          int64

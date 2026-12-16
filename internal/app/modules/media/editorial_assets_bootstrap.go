@@ -62,12 +62,12 @@ const EditorialAssetSource = "editorial"
 // EditorialAssetRegistration is one plate's registration outcome.
 type EditorialAssetRegistration struct {
 	AssetID     string
-	DriveFileID string
+	DriveFileID string `json:"-"`
 	// SHA256 is the digest of the bytes that were READ and verified, which
 	// equals the certified registry digest — or the bootstrap failed.
 	SHA256 string
 	// LocalPath is the verified local copy the digest was computed from.
-	LocalPath string
+	LocalPath string `json:"-"`
 	// SizeBytes is the verified byte count.
 	SizeBytes int64
 }

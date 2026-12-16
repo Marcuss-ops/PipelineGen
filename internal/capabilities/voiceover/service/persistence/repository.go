@@ -147,13 +147,13 @@ type VoiceoverRecord struct {
 	Language        string
 	Voice           string
 	Filename        string
-	LocalPath       string
+	LocalPath       string `json:"-"`
 	CleanedPath     string
 	FolderID        string
 	FolderPath      string
-	DriveFileID     string
-	DriveLink       string
-	DownloadLink    string
+	DriveFileID     string `json:"-"`
+	DriveLink       string `json:"-"`
+	DownloadLink    string `json:"-"`
 	ContentSHA256   string
 	DurationSeconds float64
 	Status          string

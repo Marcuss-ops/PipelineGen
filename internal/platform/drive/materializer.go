@@ -50,7 +50,7 @@ type MaterializeRequest struct {
 	// AssetID is the canonical media_assets.id (for logging).
 	AssetID string
 	// DriveFileID is the canonical Drive file identifier for download.
-	DriveFileID string
+	DriveFileID string `json:"-"`
 	// ExpectedSHA256 is the canonical content SHA-256 for this asset
 	// version. When non-empty the materializer content-addresses the
 	// cache under scratch/<sha256>/source.<ext> AND verifies the
@@ -67,7 +67,7 @@ type MaterializeRequest struct {
 
 // MaterializeResult is the output of a successful materialization.
 type MaterializeResult struct {
-	LocalPath string // absolute path to the verified local file
+	LocalPath string `json:"-"` // absolute path to the verified local file
 	SHA256    string // hex-encoded SHA-256 of the bytes at LocalPath
 	SizeBytes int64  // file size in bytes
 	FromCache bool   // true if no download was performed

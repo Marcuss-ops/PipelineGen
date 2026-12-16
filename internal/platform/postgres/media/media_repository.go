@@ -36,10 +36,10 @@ type MediaAssetRecord struct {
 	LifecycleState string
 	IndexState     string
 	DurationMS     int64
-	LocalPath      string
-	DriveFileID    string
-	DriveLink      string
-	DownloadLink   string
+	LocalPath      string `json:"-"`
+	DriveFileID    string `json:"-"`
+	DriveLink      string `json:"-"`
+	DownloadLink   string `json:"-"`
 	SHA256         string
 	ThumbnailURL   string
 	Tags           []string
@@ -736,7 +736,7 @@ type ClipNameSearchResult struct {
 	AssetID     string
 	Name        string
 	Source      string
-	DriveFileID string
+	DriveFileID string `json:"-"`
 }
 
 // SearchClipsByName performs a bounded lexical lookup against the canonical

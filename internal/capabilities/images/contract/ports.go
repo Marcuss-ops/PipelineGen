@@ -59,7 +59,7 @@ type RepositoryImageRow struct {
 	License       string
 	Author        string
 	SourcePageURL string
-	DriveLink     string
+	DriveLink     string `json:"-"`
 	ContentSHA256 string
 	Description   string
 	Width         int

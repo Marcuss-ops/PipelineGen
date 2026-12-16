@@ -96,34 +96,20 @@ func signCertifiedFinalJobObject(storageKey, sha string, sizeBytes int64) (map[s
 // just certified used to be skipped as a duplicate round-trip; a reclaimed
 // cache entry then failed the whole assembly, which costs far more than one
 // HEAD. A miss is fail-closed and names the object and the remedy.
-func ensureCertifiedFinalJobObjectStored(ctx context.Context, storageKey, sha string, sizeBytes int64, localPath ...string) error {
+//
+// Local recovery is owned by the boundary that holds a local file: callers
+// with verified local bytes republish them through publishFinalJobLocalObject
+// (or PublishFinalJobLocalObjectVerified) before reaching this check. The
+// artifact DTO carries identity only and must not carry a producer path.
+func ensureCertifiedFinalJobObjectStored(ctx context.Context, storageKey, sha string, sizeBytes int64) error {
 	key := strings.ToLower(strings.TrimSpace(storageKey))
 	if key == "" {
 		key = strings.ToLower(strings.TrimSpace(sha))
 	}
-	if err := ensureFinalJobObjectStored(ctx, key, sizeBytes); err == nil {
-		return nil
-	} else if path := firstFinalJobLocalPath(localPath); path != "" {
-		// Automatic recovery: the certified bytes are still on disk, so put the
-		// exact same SHA back in the object store and continue the same job.
-		if republishErr := publishFinalJobLocalObject(ctx, path, strings.ToLower(strings.TrimSpace(sha)), sizeBytes); republishErr == nil {
-			return nil
-		} else {
-			return fmt.Errorf("certified final-job object %s (sha=%s) is no longer available in the Objectstore (component=objectstore) and automatic republish from local path %q failed; re-render the artifact or restore the object (remedy: restore the object under the same SHA or re-render the artifact): %v: %w",
-				key, strings.ToLower(strings.TrimSpace(sha)), path, republishErr, err)
-		}
-	} else {
+	if err := ensureFinalJobObjectStored(ctx, key, sizeBytes); err != nil {
 		return fmt.Errorf("certified final-job object %s (sha=%s) is no longer available in the Objectstore (component=objectstore, local copy absent); re-render the artifact or restore the object (remedy: restore the object under the same SHA or re-render the artifact): %w", key, strings.ToLower(strings.TrimSpace(sha)), err)
 	}
-}
-
-func firstFinalJobLocalPath(paths []string) string {
-	for _, path := range paths {
-		if trimmed := strings.TrimSpace(path); trimmed != "" {
-			return trimmed
-		}
-	}
-	return ""
+	return nil
 }
 
 func ensureFinalJobObjectStored(ctx context.Context, sha string, expectedSize int64) error {
@@ -507,7 +493,7 @@ func finalJobRenderArtifactRef(ctx context.Context, artifact *contract.RenderArt
 		// failure must name the object before the Master is told it exists.
 		// Fresh clip publication keeps its own HEAD-free path; the pre-submit
 		// census deduplicates the rest.
-		if err := ensureCertifiedFinalJobObjectStored(ctx, storageKey, artifact.SHA256, artifact.SizeBytes, artifact.LocalPath); err != nil {
+		if err := ensureCertifiedFinalJobObjectStored(ctx, storageKey, artifact.SHA256, artifact.SizeBytes); err != nil {
 			return nil, err
 		}
 		ref, err = signCertifiedFinalJobObject(storageKey, artifact.SHA256, artifact.SizeBytes)

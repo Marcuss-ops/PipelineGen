@@ -60,7 +60,7 @@ type RenderCacheRecord struct {
 	// answer the second question a cache hit must not confuse with "the bytes
 	// exist": is the Drive delivery complete? Empty means not instrumented.
 	DeliveryStatus string
-	DriveFileID    string
+	DriveFileID    string `json:"-"`
 	// Sidecars are part of the certified render bundle. Empty is valid for old
 	// cache rows and means a sidecar request must fall back to rendering.
 	Sidecars []CachedSidecarArtifact

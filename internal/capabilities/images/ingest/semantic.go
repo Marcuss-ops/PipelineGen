@@ -22,7 +22,7 @@ type SemanticWriteRequest struct {
 	Author     string
 	Style      string
 	Prompt     string
-	LocalPath  string
+	LocalPath  string `json:"-"`
 	TempDir    string
 	Extensions []map[string]any
 	GroupID    string

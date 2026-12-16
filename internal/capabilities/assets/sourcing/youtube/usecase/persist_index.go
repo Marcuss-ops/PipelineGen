@@ -38,10 +38,10 @@ type PersistClipCommand struct {
 	Category       string   // user-supplied category
 	Tags           []string // user-supplied tags
 	DurationSec    int      // clip duration in whole seconds
-	LocalPath      string   // path to the downloaded .mp4 on disk
+	LocalPath      string   `json:"-"` // path to the downloaded .mp4 on disk
 	ContentSHA256  string   // MD5 hex digest (content hash for supersede gate)
-	DriveLink      string   // Google Drive web view link (empty when not published)
-	DriveFileID    string   // Google Drive file ID (empty when not published)
+	DriveLink      string   `json:"-"` // Google Drive web view link (empty when not published)
+	DriveFileID    string   `json:"-"` // Google Drive file ID (empty when not published)
 
 	// Rich metadata fields (RICH-METADATA-VECTOR-VERIFY, July 2026).
 	Summary         string
@@ -76,10 +76,10 @@ type ClipRecord struct {
 	Category       string
 	Tags           []string
 	Duration       time.Duration
-	LocalPath      string
+	LocalPath      string `json:"-"`
 	ContentSHA256  string
-	DriveLink      string
-	DriveFileID    string
+	DriveLink      string `json:"-"`
+	DriveFileID    string `json:"-"`
 
 	Summary         string
 	Topics          []string

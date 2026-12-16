@@ -24,13 +24,13 @@ type Record struct {
 	// migration 232 cutover. Callers must read from the media
 	// registry projection instead.
 	Filename      string
-	LocalPath     string
+	LocalPath     string `json:"-"`
 	CleanedPath   string
 	FolderID      string
 	FolderPath    string
-	DriveFileID   string
-	DriveLink     string
-	DownloadLink  string
+	DriveFileID   string `json:"-"`
+	DriveLink     string `json:"-"`
+	DownloadLink  string `json:"-"`
 	ContentSHA256 string
 
 	DurationSeconds float64

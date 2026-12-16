@@ -14,9 +14,9 @@ type AssetIndexRecord struct {
 	SourceID      string
 	GroupName     string
 	Subfolder     string
-	LocalPath     string
-	DriveLink     string
-	DownloadLink  string
+	LocalPath     string `json:"-"`
+	DriveLink     string `json:"-"`
+	DownloadLink  string `json:"-"`
 	ContentSHA256 string
 	ContentHash   string
 	Status        string

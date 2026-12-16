@@ -38,14 +38,14 @@ type AudioInput struct {
 // with callers that read both, but consumers should rely on
 // lifecycleResult for the Drive surface.
 type AudioResult struct {
-	LocalPath     string
+	LocalPath     string `json:"-"`
 	CleanedPath   string
 	ContentSHA256 string
 	Duration      time.Duration
 	// DriveLink / DriveFileID: always zero from audioasset.Processor;
 	// Lifecycle fills. Deprecated for direct read on Processor output.
-	DriveLink   string
-	DriveFileID string
+	DriveLink   string `json:"-"`
+	DriveFileID string `json:"-"`
 	Status      string
 	Error       string
 	// Voice is the canonical TTS voice returned by scripts/bridges/tts_edge.py

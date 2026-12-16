@@ -46,11 +46,11 @@ type AssetDraft struct {
 	SearchText     string
 	LifecycleState string
 	IndexState     string
-	LocalPath      string
+	LocalPath      string `json:"-"`
 	FolderID       string
 	FolderPath     string
 	ThumbnailURL   string
-	DownloadLink   string
+	DownloadLink   string `json:"-"`
 	SourceURL      string
 	ClipPageURL    string
 	Title          string

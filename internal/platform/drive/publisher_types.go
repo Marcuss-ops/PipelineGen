@@ -50,7 +50,8 @@ const (
 // PutFileRequest is the single low-level op the Publisher must route
 // conflict-aware uploads through.
 type PutFileRequest struct {
-	LocalPath string
+	// LocalPath is a process-local runtime value; it never crosses a wire.
+	LocalPath string `json:"-"`
 	// SourceURL is the OPTIONAL remote source. When LocalPath is empty the
 	// uploader streams SourceURL → Drive (locator-first clip.render delivery),
 	// using ExpectedSize as the upload length.

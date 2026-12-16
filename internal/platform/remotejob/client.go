@@ -39,7 +39,7 @@ type Result struct {
 	ArtifactURL       string
 	SHA256            string
 	DeliveryStatus    string
-	DriveFileID       string
+	DriveFileID       string `json:"-"`
 	ArtifactSizeBytes int64
 	// Deliveries is the per-destination outcome of the job's delivery plan.
 	// A job published to several channels reports one entry each, which is

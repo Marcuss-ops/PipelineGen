@@ -12,9 +12,9 @@ type AssetRecord struct {
 	GroupName string
 	Subfolder string
 
-	LocalPath    string
-	DriveLink    string
-	DownloadLink string
+	LocalPath    string `json:"-"`
+	DriveLink    string `json:"-"`
+	DownloadLink string `json:"-"`
 
 	ContentHash string
 

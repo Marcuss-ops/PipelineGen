@@ -133,8 +133,8 @@ type Materialization struct {
 	CandidateID    int64
 	AssetID        string
 	ContentSHA256  string
-	DriveFileID    string
-	DriveLink      string
+	DriveFileID    string `json:"-"`
+	DriveLink      string `json:"-"`
 	Status         string
 	MaterializedAt time.Time
 	LastVerifiedAt time.Time

@@ -21,7 +21,7 @@ type EditorialBackgroundAsset struct {
 	ID string
 	// DriveFileID is the original supplied Drive identity. It is the only
 	// link back to the source bytes.
-	DriveFileID string
+	DriveFileID string `json:"-"`
 	// Filename is the normalized local filename (video-only, no audio).
 	Filename string
 	// SHA256 is the certified content address of the normalized bytes.

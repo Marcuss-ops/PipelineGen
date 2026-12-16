@@ -68,7 +68,7 @@ type VidRushSourceHint struct {
 // stream URL and download into LocalPath, but they do not write media_assets.
 type LocalArtifact struct {
 	Candidate     scriptpkg.SegmentAssetCandidate
-	LocalPath     string
+	LocalPath     string `json:"-"`
 	MIMEType      string
 	SizeBytes     int64
 	ContentSHA256 string

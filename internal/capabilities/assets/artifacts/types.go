@@ -281,10 +281,10 @@ type MediaRecord struct {
 	FolderID            string
 	FolderPath          string
 	Group               string
-	LocalPath           string
-	DriveLink           string
-	DriveFileID         string
-	DownloadLink        string
+	LocalPath           string `json:"-"`
+	DriveLink           string `json:"-"`
+	DriveFileID         string `json:"-"`
+	DownloadLink        string `json:"-"`
 	ContentSHA256       string
 	ContentHash         string
 	Metadata            string

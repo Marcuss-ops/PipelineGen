@@ -8,7 +8,7 @@ import (
 // finalization path. Technical verification and rights policy are explicit.
 type VerifiedArtifact struct {
 	Candidate        SegmentAssetCandidate
-	LocalPath        string
+	LocalPath        string `json:"-"`
 	MIMEType         string
 	SizeBytes        int64
 	ContentSHA256    string

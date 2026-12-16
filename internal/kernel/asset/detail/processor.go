@@ -157,12 +157,12 @@ type TransformSpec struct {
 type RenditionSet struct {
 	ID            string
 	Filename      string
-	LocalPath     string
+	LocalPath     string `json:"-"`
 	ContentSHA256 string
 	ContentHash   string
-	DriveLink     string // FORBIDDEN (Drive) — removed in step 2
-	DriveFileID   string // FORBIDDEN (Drive) — removed in step 2
-	DownloadLink  string // FORBIDDEN (Drive) — removed in step 2
+	DriveLink     string `json:"-"` // FORBIDDEN (Drive) — removed in step 2
+	DriveFileID   string `json:"-"` // FORBIDDEN (Drive) — removed in step 2
+	DownloadLink  string `json:"-"` // FORBIDDEN (Drive) — removed in step 2
 	MD5           string // FORBIDDEN (Drive) — removed in step 2; drive-returned md5Checksum
 	PublishAction string // FORBIDDEN (Drive) — removed in step 2; created | updated | skipped | renamed | ""
 	Status        string
@@ -178,7 +178,7 @@ type RenditionSet struct {
 // RenditionOutput describes a single generated technical variant of an asset.
 type RenditionOutput struct {
 	Kind          RenditionKind
-	LocalPath     string
+	LocalPath     string `json:"-"`
 	Filename      string
 	ContentSHA256 string
 	SizeBytes     int64

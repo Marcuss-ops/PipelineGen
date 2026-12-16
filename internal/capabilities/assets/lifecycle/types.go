@@ -47,13 +47,13 @@ type FinalizeInput struct {
 	// Style is consumed by ImagePath (image style folder).
 	Style string
 
-	LocalPath  string
+	LocalPath  string `json:"-"`
 	FolderID   string
 	FolderPath string
 
-	DriveLink     string
-	DriveFileID   string
-	DownloadLink  string
+	DriveLink     string `json:"-"`
+	DriveFileID   string `json:"-"`
+	DownloadLink  string `json:"-"`
 	ContentSHA256 string
 	Metadata      string
 
@@ -70,10 +70,10 @@ type FinalizeResult struct {
 	DeliveryStatus asset.AssetPublishStatus
 	ContentSHA256  string
 	ContentHash    string
-	DriveLink      string
-	DriveFileID    string
-	DownloadLink   string
-	LocalPath      string
+	DriveLink      string `json:"-"`
+	DriveFileID    string `json:"-"`
+	DownloadLink   string `json:"-"`
+	LocalPath      string `json:"-"`
 	Error          string
 	// ReusedAssetID names the OTHER logical asset that already owned this
 	// content identity (SHA-256) when this call created a new asset whose bytes
@@ -121,10 +121,10 @@ type VoiceoverProjectionInput struct {
 	FolderID      string
 	FolderPath    string
 	MediaType     string // "audio"
-	LocalPath     string
-	DriveFileID   string
-	DriveLink     string
-	DownloadLink  string
+	LocalPath     string `json:"-"`
+	DriveFileID   string `json:"-"`
+	DriveLink     string `json:"-"`
+	DownloadLink  string `json:"-"`
 	ContentSHA256 string
 	Language      string
 	Status        string // "completed" on happy path

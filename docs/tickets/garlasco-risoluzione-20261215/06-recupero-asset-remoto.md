@@ -55,8 +55,8 @@ Per ciascun caso reale (RIS/Pedali `c39f75ec…` ed episodio 03 `final-fragment-
 ## Esito implementazione (15 dicembre 2026)
 
 - `ensureCertifiedFinalJobObjectStored` accetta ora il percorso locale certificato: se l'oggetto manca e i byte locali corrispondono a SHA/size, li ripubblica con lo stesso SHA e prosegue; se assenti restituisce errore con SHA, componente `objectstore` e rimedio.
-- `contract.RenderArtifact` porta `LocalPath`; `finalJobRenderArtifactRef` lo passa alla verifica.
-- Test: `finaljob/final_job_objectstore_recovery_test.go` (republish + ripresa; assenza byte → errore tipizzato) e test esistente reclaimed verde.
+- `contract.RenderArtifact` non porta più `LocalPath` (rimosso in memoria il 2026-12-16, ticket postmortem-sessione-20261215/07 Fase B.2): `finalJobRenderArtifactRef` verifica solo l'identità/StorageKey. Il recupero automatico dei byte locali resta sul confine che possiede il file: `LocalizedRenderResult.LocalPath` → `RenderedClipAssetRef` → `PublishFinalJobLocalObjectVerified`, e `publishFinalJobLocalObject` per i file locali verificati.
+- Test: `finaljob/final_job_objectstore_recovery_test.go` (republish da byte locali verificati; assenza byte → errore tipizzato con rimedio) e test esistente reclaimed verde.
 - Aggiunta la correlazione a quattro stati in `finaljob/final_job_asset_diagnose.go` (`DiagnoseFinalJobAsset`): receipt Producer, registry, object store, worker con verdetto e componente responsabile; `DryRunReport.AssetDetails` espone lo stato per asset.
 - Aggiunto il comando `velox diagnose-asset <evidence.json|->` (`cmd/velox/diagnose_asset.go`) ed esempi/test in `finaljob/final_job_asset_diagnose_test.go` e `final_job_plan_dry_run_test.go` (verdi).
 - Residuo operativo: raccolta dell'evidence JSON dal job reale e riconciliazione manuale dell'asset mancante (canary ticket 09).
