@@ -13,6 +13,8 @@ BASE_URL="${VELOX_BASE_URL:-http://127.0.0.1:8000}"
 ALLOW_SERVER_REVISION="${VELOX_ALLOW_SERVER_REVISION:-0}"
 ACK_PREVIOUS_FAILURE=""
 ACK_PREVIOUS_FAILURE_SET=0
+ACK_PROJECT_SUCCESS=""
+ACK_PROJECT_SUCCESS_SET=0
 if (( $# > 0 )); then
   filtered_args=()
   args=("$@")
@@ -29,6 +31,13 @@ if (( $# > 0 )); then
         ACK_PREVIOUS_FAILURE_SET=1
         ;;
       --ack-previous-failure=*) ACK_PREVIOUS_FAILURE="${arg#*=}"; ACK_PREVIOUS_FAILURE_SET=1 ;;
+      --ack-project-success)
+        (( i+1 < ${#args[@]} )) || { echo "--ack-project-success richiede un motivo" >&2; exit 2; }
+        i=$((i+1))
+        ACK_PROJECT_SUCCESS="${args[$i]}"
+        ACK_PROJECT_SUCCESS_SET=1
+        ;;
+      --ack-project-success=*) ACK_PROJECT_SUCCESS="${arg#*=}"; ACK_PROJECT_SUCCESS_SET=1 ;;
       *) filtered_args+=("$arg") ;;
     esac
   done
@@ -37,11 +46,14 @@ fi
 if (( ACK_PREVIOUS_FAILURE_SET )) && [[ -z "${ACK_PREVIOUS_FAILURE//[[:space:]]/}" ]]; then
   echo "--ack-previous-failure richiede un motivo non vuoto" >&2; exit 2
 fi
+if (( ACK_PROJECT_SUCCESS_SET )) && [[ -z "${ACK_PROJECT_SUCCESS//[[:space:]]/}" ]]; then
+  echo "--ack-project-success richiede un motivo non vuoto" >&2; exit 2
+fi
 GUARD_STATE_FILE="${VELOX_GUARD_STATE_FILE:-${XDG_STATE_HOME:-${HOME:-/tmp}/.local/state}/pipelinegen/submit-circuit-breaker.json}"
 [[ "$ALLOW_SERVER_REVISION" == "0" || "$ALLOW_SERVER_REVISION" == "1" ]] || {
   echo "VELOX_ALLOW_SERVER_REVISION deve essere 0 o 1" >&2; exit 2
 }
-PAYLOAD="${1:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS] [--allow-server-revision|--ack-previous-failure \"<motivo-fix>\"]}"
+PAYLOAD="${1:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS] [--allow-server-revision|--ack-previous-failure \"<motivo-fix>\"|--ack-project-success \"<motivo-rerun>\"]}"
 PROJECT="${2:?usage: submit-and-poll.sh PAYLOAD.json PROJECT [IDEMPOTENCY_KEY] [TIMEOUT_SECONDS]}"
 IDEMPOTENCY_KEY="${3:-$(basename "$PAYLOAD" .json)-$(date -u +%Y%m%dT%H%M%SZ)}"
 TIMEOUT_SECONDS="${4:-3600}"
@@ -326,6 +338,34 @@ check_guard() {
   printf 'CIRCUIT_BREAKER: failure precedente job=%s code=%s acknowledged: %s\n' "$prev_job" "$prev_code" "$ack_previous" >&2
 }
 
+# Ticket 08 (risoluzione-20261216): refuse to recompute an episode that
+# already has a SUCCEEDED script.generate job. On 2026-12-16 four Garlasco
+# episodes were rendered again after a successful v1 (about 2.9 h of wasted
+# GPU time); the deterministic-failure circuit breaker did not cover this case.
+# Override with --ack-project-success "<motivo>" or VELOX_ALLOW_PROJECT_RERUN=1.
+check_existing_success() {
+  local project="$1" ack="$2" db="${VELOX_JOBS_DB:-$ROOT/data/jobs/jobs.db.sqlite}" rows
+  if [[ "${VELOX_ALLOW_PROJECT_RERUN:-0}" == "1" ]]; then
+    printf 'PROJECT_ALREADY_SUCCEEDED: controllo saltato (VELOX_ALLOW_PROJECT_RERUN=1) project=%s\n' "$project" >&2
+    return 0
+  fi
+  [[ -r "$db" ]] || return 0
+  command -v sqlite3 >/dev/null 2>&1 || return 0
+  if [[ ! "$project" =~ ^[A-Za-z0-9_.-]+$ ]]; then
+    printf 'guard: project non valido per il controllo SUCCEEDED: %s\n' "$project" >&2
+    return 0
+  fi
+  rows=$(sqlite3 -readonly "$db" \
+    "select id||' status='||status||' completed='||coalesce(substr(completed_at,1,16),'-')||' key='||idempotency_key from jobs where type='script.generate' and project='$project' and status='SUCCEEDED' order by completed_at desc limit 3;" 2>/dev/null) || return 0
+  [[ -n "$rows" ]] || return 0
+  if [[ -z "$ack" ]]; then
+    printf 'PROJECT_ALREADY_SUCCEEDED: project=%s ha gia un job SUCCEEDED:\n%s\n' "$project" "$rows" >&2
+    printf 'PROJECT_ALREADY_SUCCEEDED: per ri-eseguire serve --ack-project-success "<motivo>"\n' >&2
+    exit 1
+  fi
+  printf 'PROJECT_ALREADY_SUCCEEDED: ri-esecuzione autorizzata project=%s motivo=%s\n%s\n' "$project" "$ack" "$rows" >&2
+}
+
 export -f print_delivery_summary payload_episode_id record_guard_failure clear_guard_failure check_guard
 
 run_submit_or_preflight() {
@@ -370,7 +410,7 @@ run_submit_or_preflight() {
   # the real runs were 4m00s-4m25s (2026-12-09).
   print_timing() {
     local body="$1"
-    printf '%s' "$body" | jq -r "
+    printf "%s" "$body" | jq -r "
       if (.timing == null or .timing.wall_ms == null) then
         \"TIMING unavailable: no persisted run report for this job\"
       else
@@ -464,9 +504,9 @@ run_submit_or_preflight() {
         polling_unavailable=0
       fi
       misses=0
-      new_revision=$(printf "%s" "$status_body" | jq -r '.revision // empty' 2>/dev/null || true)
+      new_revision=$(printf "%s" "$status_body" | jq -r ".revision // empty" 2>/dev/null || true)
       if [[ "$new_revision" =~ ^[0-9]+$ ]]; then status_revision=$new_revision; fi
-      fast_status=$(printf "%s" "$status_body" | jq -r '.status // "UNKNOWN"' 2>/dev/null || echo UNKNOWN)
+      fast_status=$(printf "%s" "$status_body" | jq -r ".status // \"UNKNOWN\"" 2>/dev/null || echo UNKNOWN)
       case "$fast_status" in
         SUCCEEDED|COMPLETED|SUCCESS|DONE|FAILED|ERROR|CANCELLED|REJECTED|DEAD_LETTER)
           full_polling=1
@@ -576,6 +616,10 @@ run_submit_or_preflight() {
   exit 2
 ' _ "$PAYLOAD" "$PROJECT" "$IDEMPOTENCY_KEY" "$BASE_URL" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS" "$WAIT_DRIVE_PUBLISHED" "$api_only" "$MANIFEST" "$ACK_PREVIOUS_FAILURE" "$GUARD_STATE_FILE"
 }
+
+# Ticket 08: runs in both submit and preflight-only mode, before the API
+# preflight/submit, so a duplicate re-run is rejected before any work starts.
+check_existing_success "$PROJECT" "$ACK_PROJECT_SUCCESS"
 
 if [[ "${VELOX_PREFLIGHT_ONLY:-0}" == "1" ]]; then
   run_submit_or_preflight 1 || exit $?

@@ -3,6 +3,7 @@ package imagesregistry
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"time"
 
@@ -54,8 +55,26 @@ func (r *MaintenanceRepositorySQLite) WALCheckpoint(ctx context.Context, mode st
 	return err
 }
 
-// IncrementalVacuum runs PRAGMA incremental_vacuum(pages).
+// ErrIncrementalVacuumUnsupported signals that the database was not created
+// with PRAGMA auto_vacuum=INCREMENTAL (2). SQLite treats
+// PRAGMA incremental_vacuum as a silent no-op in that mode, so returning nil
+// would make callers log a vacuum that never reclaimed a single page. The
+// caller must fall back to a full VACUUM when it sees this error.
+var ErrIncrementalVacuumUnsupported = errors.New("sqlite: incremental_vacuum requires auto_vacuum=INCREMENTAL (2)")
+
+// IncrementalVacuum runs PRAGMA incremental_vacuum(pages) only when the
+// database is actually in auto_vacuum=INCREMENTAL mode.
 func (r *MaintenanceRepositorySQLite) IncrementalVacuum(ctx context.Context, pages int) error {
+	var autoVacuum int
+	if err := r.db.QueryRowContext(ctx, "PRAGMA auto_vacuum").Scan(&autoVacuum); err != nil {
+		return fmt.Errorf("read auto_vacuum: %w", err)
+	}
+	if autoVacuum != 2 {
+		return fmt.Errorf("%w (auto_vacuum=%d)", ErrIncrementalVacuumUnsupported, autoVacuum)
+	}
+	if pages < 0 {
+		pages = 0
+	}
 	_, err := r.db.ExecContext(ctx, fmt.Sprintf("PRAGMA incremental_vacuum(%d)", pages))
 	return err
 }

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -42,6 +43,19 @@ func healthyService() *systemhealth.Service {
 		Drive: m,
 		Jobs:  m,
 	})
+}
+
+type countingHealthyMock struct{ calls atomic.Int64 }
+
+func (c *countingHealthyMock) CheckDB(ctx context.Context) systemhealth.CheckResult {
+	c.calls.Add(1)
+	return systemhealth.CheckResult{"ok": true, "duration_ms": int64(1)}
+}
+func (c *countingHealthyMock) CheckDrive(ctx context.Context) systemhealth.CheckResult {
+	return systemhealth.CheckResult{"ok": true, "duration_ms": int64(1)}
+}
+func (c *countingHealthyMock) CheckJobs(ctx context.Context) systemhealth.CheckResult {
+	return systemhealth.CheckResult{"ok": true, "duration_ms": int64(1)}
 }
 
 type healthyMock struct{}
@@ -452,6 +466,57 @@ func TestHealthHandler_ReadyStatusMapping(t *testing.T) {
 			assert.Equal(t, c.wantStatus, resp["status"])
 		})
 	}
+}
+
+// ── /ready cache TTL and fresh override (ticket 03, 2026-12-16) ───────
+
+func TestReadyCacheTTLFromEnv(t *testing.T) {
+	cases := []struct {
+		name string
+		raw  string
+		want time.Duration
+	}{
+		{name: "default", raw: "", want: 60 * time.Second},
+		{name: "explicit", raw: "120", want: 120 * time.Second},
+		{name: "min", raw: "5", want: 5 * time.Second},
+		{name: "max", raw: "300", want: 300 * time.Second},
+		{name: "too_low", raw: "4", want: 60 * time.Second},
+		{name: "too_high", raw: "301", want: 60 * time.Second},
+		{name: "invalid", raw: "abc", want: 60 * time.Second},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("VELOX_READY_CACHE_TTL_SECONDS", tc.raw)
+			assert.Equal(t, tc.want, readyCacheTTLFromEnv())
+		})
+	}
+}
+
+func TestReadyResponseReusesCacheWithinTTLAndHonorsFresh(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	origTTL := readyCacheTTL
+	readyCacheTTL = 50 * time.Millisecond
+	t.Cleanup(func() { readyCacheTTL = origTTL })
+
+	mock := &countingHealthyMock{}
+	svc := systemhealth.NewService(systemhealth.ServiceDeps{DB: mock, Drive: mock, Jobs: mock})
+	handler := NewHealthHandler(svc, systemhealth.NewReadyChecker(svc))
+	ctx := context.Background()
+
+	handler.readyResponse(ctx, false)
+	first := mock.calls.Load()
+	require.Positive(t, first, "first call must run the probe")
+
+	handler.readyResponse(ctx, false)
+	assert.Equal(t, first, mock.calls.Load(), "second call within TTL must reuse the cached verdict")
+
+	handler.readyResponse(ctx, true)
+	assert.Greater(t, mock.calls.Load(), first, "?fresh=true must bypass the cache")
+
+	beforeExpiry := mock.calls.Load()
+	time.Sleep(70 * time.Millisecond)
+	handler.readyResponse(ctx, false)
+	assert.Greater(t, mock.calls.Load(), beforeExpiry, "call after TTL expiry must run a new probe")
 }
 
 // ── Context timeout ───────────────────────────────────────────────────

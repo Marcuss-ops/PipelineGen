@@ -38,6 +38,13 @@ case "$url" in
     fi
     printf '{"ok":true,"items":1,"clips":0,"unverified":0,"errors":[]}200'; exit 0 ;;
   */api/script/generate) touch "$TEST_STATE/generate_called"; printf '{"job_id":"job-test"}200'; exit 0 ;;
+  */api/jobs/job-test/status*)
+    count=$(cat "$TEST_STATE/status_polls" 2>/dev/null || echo 0)
+    count=$((count + 1))
+    printf '%s\n' "$count" > "$TEST_STATE/status_polls"
+    limit=$(cat "$TEST_STATE/limit" 2>/dev/null || echo 999999)
+    if (( count <= limit )); then exit 7; fi
+    printf '{"revision":%d,"status":"SUCCEEDED"}\n' "$count"; exit 0 ;;
   */api/jobs/job-test/full)
     count=$(cat "$TEST_STATE/polls" 2>/dev/null || echo 0)
     count=$((count + 1))
@@ -370,5 +377,58 @@ code=$?
 set -e
 [[ $code -eq 2 ]] || fail "empty ack exit=$code, want 2; output=$out"
 grep -q 'motivo non vuoto' <<<"$out" || fail "empty ack rejection not reported: $out"
+
+# Ticket 08 (risoluzione-20261216): refuse to re-run a project that already
+# has a SUCCEEDED script.generate job unless --ack-project-success is given.
+GUARD_DB="$TMP/guard.sqlite"
+rm -f "$GUARD_DB"
+sqlite3 "$GUARD_DB" <<'SQL'
+CREATE TABLE jobs (
+  id TEXT PRIMARY KEY, type TEXT NOT NULL, status TEXT NOT NULL,
+  project TEXT NOT NULL DEFAULT '', completed_at TEXT,
+  idempotency_key TEXT NOT NULL DEFAULT ''
+);
+INSERT INTO jobs (id,type,status,project,completed_at,idempotency_key)
+VALUES ('job-old','script.generate','SUCCEEDED','guardproj','2026-12-16T07:53:00Z','guardproj-v1');
+SQL
+
+run_guard() {
+  local project="$1" key="$2"
+  shift 2
+  TEST_STATE="$TMP/state" \
+  VELOX_AUTH_BIN="$TMP/auth" \
+  VELOX_CURL_BIN="$TMP/bin/curl" \
+  VELOX_DF_BIN="$TMP/bin/df" \
+  VELOX_MIN_FREE_BYTES=1 \
+  VELOX_MIN_FREE_PERCENT=0 \
+  VELOX_REQUIRED_STAGING_BYTES=0 \
+  VELOX_WORKER_ROOT="$TMP" \
+  VELOX_EXPECTED_SERVER_COMMIT="$(git -C "$ROOT" rev-parse --short=12 HEAD)" \
+  VELOX_GUARD_STATE_FILE="$TMP/state/guard.json" \
+  VELOX_JOBS_DB="$GUARD_DB" \
+  VELOX_PREFLIGHT_ONLY=1 \
+  "$ROOT/scripts/submit-and-poll.sh" "$TMP/payload.json" "$project" "$key" 10 "$@"
+}
+
+set +e
+out="$(run_guard guardproj key-guard-blocked 2>&1)"
+code=$?
+set -e
+[[ $code -eq 1 ]] || fail "SUCCEEDED guard exit=$code, want 1; output=$out"
+grep -q 'PROJECT_ALREADY_SUCCEEDED' <<<"$out" || fail "SUCCEEDED guard message missing: $out"
+grep -q 'job-old' <<<"$out" || fail "SUCCEEDED guard did not show existing job: $out"
+grep -q -- '--ack-project-success' <<<"$out" || fail "SUCCEEDED guard ack hint missing: $out"
+
+out="$(run_guard guardproj key-guard-ack --ack-project-success "nuova clip sostituita" 2>&1)" || fail "acked re-run failed: $out"
+grep -q 'PROJECT_ALREADY_SUCCEEDED: ri-esecuzione autorizzata' <<<"$out" || fail "acked re-run notice missing: $out"
+
+out="$(run_guard otherproj key-guard-ok 2>&1)" || fail "new project blocked by SUCCEEDED guard: $out"
+
+set +e
+out="$(VELOX_JOBS_DB="$GUARD_DB" "$ROOT/scripts/submit-and-poll.sh" "$TMP/payload.json" guardproj key-guard-empty 10 --ack-project-success '   ' 2>&1)"
+code=$?
+set -e
+[[ $code -eq 2 ]] || fail "empty project ack exit=$code, want 2; output=$out"
+grep -q 'motivo non vuoto' <<<"$out" || fail "empty project ack rejection not reported: $out"
 
 echo "OK: submit-and-poll tests passed"

@@ -19,6 +19,8 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"os"
+	"strconv"
 	"strings"
 	"sync"
 	"syscall"
@@ -34,10 +36,32 @@ import (
 const readyProbeTimeout = 15 * time.Second
 
 // readyCacheTTL bounds how long GET /ready reuses one probe result
-// (ticket 05, 2026-12-16): the endpoint used to run all ~17 live probes
-// (Drive canary/root/folder, yt-dlp, TTS, Ollama) on every request and cost
-// 3.1 s per call. ?fresh=true bypasses the cache for canaries and deploys.
-var readyCacheTTL = 15 * time.Second
+// (ticket 05, 2026-12-16; ticket 03 risoluzione-20261216): the endpoint used
+// to run all ~17 live probes (Drive canary/root/folder, yt-dlp, TTS, Ollama)
+// on every request and cost 3.1-4.4 s per call. The default is 60 s because
+// external pollers hit /ready every 37-70 s: a 15 s TTL expired between two
+// consecutive polls and paid the full probe on every call. Override with
+// VELOX_READY_CACHE_TTL_SECONDS (5..300). ?fresh=true bypasses the cache for
+// canaries and deploys.
+const (
+	readyCacheTTLDefaultSeconds = 60
+	readyCacheTTLMinSeconds     = 5
+	readyCacheTTLMaxSeconds     = 300
+)
+
+func readyCacheTTLFromEnv() time.Duration {
+	raw := strings.TrimSpace(os.Getenv("VELOX_READY_CACHE_TTL_SECONDS"))
+	if raw == "" {
+		return time.Duration(readyCacheTTLDefaultSeconds) * time.Second
+	}
+	s, err := strconv.Atoi(raw)
+	if err != nil || s < readyCacheTTLMinSeconds || s > readyCacheTTLMaxSeconds {
+		return time.Duration(readyCacheTTLDefaultSeconds) * time.Second
+	}
+	return time.Duration(s) * time.Second
+}
+
+var readyCacheTTL = readyCacheTTLFromEnv()
 
 // GPUAdmissionStatus is the admission/worker slot snapshot published on
 // /ready. ParityOK is false when either side is invalid or the two disagree.

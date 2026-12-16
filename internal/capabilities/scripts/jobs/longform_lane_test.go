@@ -47,6 +47,32 @@ func TestLongformLaneSerializesTwoJobs(t *testing.T) {
 	release2()
 }
 
+// Ticket 01 (risoluzione-20261216): capacity 2 admits two heavy jobs at once
+// and defers the third; this is the configured A/B width for the 16/12 wave.
+func TestLongformLaneAllowsTwoJobsAtCapacityTwo(t *testing.T) {
+	h := handlerWithLane(2)
+	release1, deferred1 := h.acquireLongformLane(longformEnvelope(90, 3000))
+	if deferred1 != nil || release1 == nil {
+		t.Fatalf("first acquire deferred=%v (slot=%t); want a slot", deferred1, release1 != nil)
+	}
+	release2, deferred2 := h.acquireLongformLane(longformEnvelope(90, 3000))
+	if deferred2 != nil || release2 == nil {
+		t.Fatalf("second acquire deferred=%v (slot=%t); want a slot with capacity 2", deferred2, release2 != nil)
+	}
+	if _, third := h.acquireLongformLane(longformEnvelope(90, 3000)); third == nil {
+		t.Fatal("third longform must be deferred when both slots are held")
+	} else if _, ok := job.AsDeferral(third); !ok {
+		t.Fatalf("third refusal = %T %v, want a job deferral", third, third)
+	}
+	release1()
+	release3, deferred3 := h.acquireLongformLane(longformEnvelope(90, 3000))
+	if deferred3 != nil || release3 == nil {
+		t.Fatalf("acquire after release deferred=%v (slot=%t); want a slot", deferred3, release3 != nil)
+	}
+	release2()
+	release3()
+}
+
 func TestLongformLaneIgnoresShortJobs(t *testing.T) {
 	h := handlerWithLane(1)
 	release, deferred := h.acquireLongformLane(longformEnvelope(10, 400))
