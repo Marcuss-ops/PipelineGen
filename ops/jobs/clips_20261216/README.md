@@ -58,6 +58,8 @@ Stato: **completato** — 15/15 job `SUCCEEDED`, file caricati e indicizzati su 
 Conteggio file `20261216-clips-*` su Drive (drive-ls ricorsivo):
 - broke 58/58, charleston 22/22, yaya 10/10, fredo 17/17, poetik Sauca Walka 8/8, poetik VladTvVsKevOnStage 9/9, rai 9/9.
 
+`python3 verify_indexed.py`: **133/133 clip indicizzate e ricercabili** (`index_state=INDEXED` nell'inventario operator, `assembly_ready=true`, enumerazione `/api/media/search` per cartella = segmenti attesi).
+
 ## Note ed esclusioni
 
 - I video senza trascritto disponibile (API trascritti HTTP 502: `ZRA20yMldxU`, `kDIZDyVOFmk`, `iPlslbUbxd8`, `w4pZWhvKz7g`; per Charleston restano esclusi anche i video lunghi senza trascritto) non sono stati processati.
