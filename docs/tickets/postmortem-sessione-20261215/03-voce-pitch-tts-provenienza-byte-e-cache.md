@@ -1,6 +1,6 @@
 # Ticket 03 — Voce e pitch TTS non certificati sui byte finali, percorsi di riuso asimmetrici e `force_refresh` globale
 
-**Stato:** PARZIALE — guardie di fingerprint/SHA implementate nel codice locale (non rilasciate); **manca certificazione live sui byte del canarino e completamento dell'invalidazione selettiva**
+**Stato:** CODICE COMPLETATO E PUSHATO su `main` — guardie di fingerprint/SHA e `invalidation_scope` selettivo (`tts`, `render`, `audio_master`, `final_assembly`, `assets`) implementati e testati; **resta solo la certificazione live sui byte del canarino** (deploy, misura F0, ascolto).
 **Priorità:** P0 (difetto uditivo diretto sul prodotto consegnato)
 **Area:** Voiceover / TTS Cache / Checkpoint Resume / Audio Master (`internal/capabilities/scripts`, `internal/capabilities/voiceover`, `internal/capabilities/scripts/audio`)
 

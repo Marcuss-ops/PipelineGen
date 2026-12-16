@@ -1,6 +1,6 @@
 # Ticket 10 — Identità episodio (`episode_id`), overlap invertito, revisioni editoriali e audit di `allow_script_overlap`
 
-**Stato:** PARZIALE — fix query overlap e migration `312_scripts_episode_id.sql` / `313_scripts_episode_revision.sql` scritti localmente (alcuni ancora non committati su `main`); **manca propagazione completa end-to-end a jobs/runs/idempotenza e rilascio**
+**Stato:** CODICE COMPLETATO E PUSHATO su `main` — query overlap, migration `312_scripts_episode_id.sql` / `313_scripts_episode_revision.sql`, propagazione `episode_id`/`episode_revision` a job/run/script/idempotenza, riconciliazione legacy e audit `allow_script_overlap` implementati e testati; **restano applicazione DB live e retry reale del canarino**.
 **Priorità:** P1 (blocca retry tecnici legittimi e rende non auditabili gli override)
 **Area:** Script Lineage / SQLite Persistence / Preflight Overlap (`internal/capabilities/script`, `internal/kernel/script`, `internal/platform/sqlite/scripts`, `migrations/sqlite`)
 

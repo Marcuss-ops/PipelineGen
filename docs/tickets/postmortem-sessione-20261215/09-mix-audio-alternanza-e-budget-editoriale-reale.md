@@ -1,6 +1,6 @@
 # Ticket 09 — Mix audio (`voiceover_with_ducked_clip` vs `voiceover_only`) e budget editoriale reale (25–30m clip + 10–15m epilogo)
 
-**Stato:** PARZIALE — guardie editoriali e separazione layer aggiunte nel codice locale (non rilasciate); **manca prova live sull'MP4 del canarino e validazione budget su secondi TTS effettivi post-sintesi**
+**Stato:** CODICE COMPLETATO E PUSHATO su `main` — guardie editoriali preflight + post-TTS sui secondi reali (`ValidateEditorialBudget`), separazione layer e test implementati; **resta solo la prova live su piano/MP4/ascolto del canarino**.
 **Priorità:** P0 (impatto diretto sulla qualità editoriale e uditiva di tutta la serie)
 **Area:** Editorial Budget / Audio Mix Policy / Preflight (`internal/capabilities/scripts/audio`, `internal/capabilities/scripts/payloadcheck`, `internal/capabilities/scripts/runner_phase_audio.go`)
 
