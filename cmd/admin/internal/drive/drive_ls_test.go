@@ -3,6 +3,7 @@ package drive
 import (
 	"context"
 	"io"
+	"strings"
 	"testing"
 
 	"go.uber.org/zap"
@@ -155,9 +156,12 @@ func newStubReader() *stubDriveReader {
 }
 
 func TestWalkDriveFolder_NonRecursive(t *testing.T) {
-	entries, err := walkDriveFolder(context.Background(), newStubReader(), "root", "", 0, false, 5, false, zap.NewNop())
+	entries, walkErrors, err := walkDriveFolder(context.Background(), newStubReader(), "root", "", 0, false, 5, false, zap.NewNop())
 	if err != nil {
 		t.Fatalf("walkDriveFolder: %v", err)
+	}
+	if len(walkErrors) != 0 {
+		t.Fatalf("walkDriveFolder errors = %v, want none", walkErrors)
 	}
 	if len(entries) != 2 {
 		t.Fatalf("non-recursive entries = %d, want 2 (%+v)", len(entries), entries)
@@ -170,9 +174,12 @@ func TestWalkDriveFolder_NonRecursive(t *testing.T) {
 }
 
 func TestWalkDriveFolder_Recursive(t *testing.T) {
-	entries, err := walkDriveFolder(context.Background(), newStubReader(), "root", "", 0, true, 5, false, zap.NewNop())
+	entries, walkErrors, err := walkDriveFolder(context.Background(), newStubReader(), "root", "", 0, true, 5, false, zap.NewNop())
 	if err != nil {
 		t.Fatalf("walkDriveFolder: %v", err)
+	}
+	if len(walkErrors) != 0 {
+		t.Fatalf("walkDriveFolder errors = %v, want none", walkErrors)
 	}
 	if len(entries) != 3 {
 		t.Fatalf("recursive entries = %d, want 3 (%+v)", len(entries), entries)
@@ -192,9 +199,12 @@ func TestWalkDriveFolder_Recursive(t *testing.T) {
 }
 
 func TestWalkDriveFolder_MaxDepthZeroStopsRecursion(t *testing.T) {
-	entries, err := walkDriveFolder(context.Background(), newStubReader(), "root", "", 0, true, 0, false, zap.NewNop())
+	entries, walkErrors, err := walkDriveFolder(context.Background(), newStubReader(), "root", "", 0, true, 0, false, zap.NewNop())
 	if err != nil {
 		t.Fatalf("walkDriveFolder: %v", err)
+	}
+	if len(walkErrors) != 0 {
+		t.Fatalf("walkDriveFolder errors = %v, want none", walkErrors)
 	}
 	if len(entries) != 2 {
 		t.Fatalf("max-depth=0 entries = %d, want 2 (no descent)", len(entries))
@@ -202,9 +212,12 @@ func TestWalkDriveFolder_MaxDepthZeroStopsRecursion(t *testing.T) {
 }
 
 func TestWalkDriveFolder_FilesOnlyStillWalks(t *testing.T) {
-	entries, err := walkDriveFolder(context.Background(), newStubReader(), "root", "", 0, true, 5, true, zap.NewNop())
+	entries, walkErrors, err := walkDriveFolder(context.Background(), newStubReader(), "root", "", 0, true, 5, true, zap.NewNop())
 	if err != nil {
 		t.Fatalf("walkDriveFolder: %v", err)
+	}
+	if len(walkErrors) != 0 {
+		t.Fatalf("walkDriveFolder errors = %v, want none", walkErrors)
 	}
 	for _, e := range entries {
 		if e.Type == "folder" {
@@ -220,25 +233,29 @@ func TestWalkDriveFolder_FilesOnlyStillWalks(t *testing.T) {
 func TestWalkDriveFolder_RootListErrorPropagates(t *testing.T) {
 	boom := context.Canceled
 	reader := &stubDriveReader{errs: map[string]error{"root": boom}}
-	_, err := walkDriveFolder(context.Background(), reader, "root", "", 0, false, 5, false, zap.NewNop())
+	_, _, err := walkDriveFolder(context.Background(), reader, "root", "", 0, false, 5, false, zap.NewNop())
 	if err == nil {
 		t.Fatal("walkDriveFolder on failing root: expected error, got nil")
 	}
 }
 
-func TestWalkDriveFolder_SubfolderErrorIsSkipped(t *testing.T) {
+func TestWalkDriveFolder_SubfolderErrorIsReported(t *testing.T) {
 	reader := &stubDriveReader{
 		children: map[string][]platformdrive.DriveFileInfo{
 			"root": {{ID: "en-id", Name: "en", MimeType: folderMime}},
 		},
 		errs: map[string]error{"en-id": context.Canceled},
 	}
-	entries, err := walkDriveFolder(context.Background(), reader, "root", "", 0, true, 5, false, zap.NewNop())
+	entries, walkErrors, err := walkDriveFolder(context.Background(), reader, "root", "", 0, true, 5, false, zap.NewNop())
 	if err != nil {
 		t.Fatalf("subfolder error must be non-fatal, got %v", err)
 	}
-	// Only the folder entry survives; descent into it failed silently.
+	// The walk still returns useful entries, but also carries a machine-readable
+	// completeness failure so inventory publishers can retain the prior snapshot.
 	if len(entries) != 1 || entries[0].Name != "en" {
 		t.Fatalf("entries = %+v, want just the unreadable folder entry", entries)
+	}
+	if len(walkErrors) != 1 || !strings.Contains(walkErrors[0], "en") {
+		t.Fatalf("walk errors = %v, want the unreadable en subfolder", walkErrors)
 	}
 }

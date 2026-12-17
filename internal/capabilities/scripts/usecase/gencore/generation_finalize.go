@@ -112,6 +112,9 @@ func (f *GenerationFinalizer) Finalize(
 	provenance := inputs.Provenance
 	result := buildGenerationResultWithCache(item, plan, engineResult, postResult, f.vidRushCache, ctx)
 	result.AudioMode = plan.AudioMode
+	if err := validateActualVoiceoverVisualCoverage(result.Output.SpecScene); err != nil {
+		return result, err
+	}
 
 	if err := enforceClipNativeContract(result, item, plan, engineResult, postResult); err != nil {
 		return nil, err

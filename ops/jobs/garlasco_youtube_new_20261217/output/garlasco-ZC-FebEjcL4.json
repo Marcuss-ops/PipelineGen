@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ZC-FebEjcL4",
+ "title": "Garlasco, Garofano rompe il silenzio in Procura: cosa ha detto ai magistrati",
+ "channel": "TG La7",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:23",
+   "end": "00:33",
+   "topic": "Arriva in taxi alle 4 in punto davanti al palazzo di giustizia di Pavia Luciano",
+   "vector_description": "aver arriva taxi punto davanti palazzo giustizia pavia luciano garofano all epoca luciano garofano Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Arriva in taxi alle 4 in punto davanti al palazzo di giustizia di Pavia Luciano Garofano all'epoca del diritto di Garlasco, comandante del Risti Parma…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:02",
+   "end": "01:12",
+   "topic": "Da quell'analisi, secondo la procura, sarebbero emersi elementi favorevoli alla loro",
+   "vector_description": "quell analisi secondo procura sarebbero emersi elementi favorevoli affidanzato chiara pubblico ministero Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
+   "summary": "Da quell'analisi, secondo la procura, sarebbero emersi elementi favorevoli alla loro affidanzato di Chiara, dei quali però né il pubblico ministero né le parti sono mai stati messi a conoscenza."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:27",
+   "end": "01:38",
+   "topic": "La procura di Milano indaga per falsa perizia Francesco De Stefano, il perito del",
+   "vector_description": "appello finire sotto inchiesta accertamenti scientifici precedettero condanna alberto stasi arrivata processo chiara poggi alberto stasi francesco de stefano Garlasco Luciano Garofano",
+   "summary": "Ma a finire sotto inchiesta sono anche gli accertamenti scientifici che precedettero la condanna di Alberto Stasi, arrivata nel processo d'appello bis del 2014 dopo due sentenze di assoluzione…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:57",
+   "end": "02:06",
+   "topic": "All'epoca il professore era arrivato alla conclusione che tra quel materiale genetico",
+   "vector_description": "conclusione quel genetico stasi albani all epoca professore arrivato materiale potesse escludere alberto stasi andrea sempio denise albani Garlasco Luciano Garofano Chiara Poggi",
+   "summary": "All'epoca il professore era arrivato alla conclusione che tra quel materiale genetico non si potesse escludere il DNA di Alberto Stasi una conclusione smentita 11 anni dopo dalla perizia di Denise Albani, la genetista nominata dal giudice di Pavia nella nuova inchiesta…"
+  },
+  {
+   "clip_id": 5,
+   "start": "02:26",
+   "end": "02:40",
+   "topic": "In quel documento De Stefano parlava di due tracce che mostravano un DNA comparabile",
+   "vector_description": "all origine dell esposto presentato milano difesa scoperta verbale manoscritto laboratorio datato Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
+   "summary": "Ma all'origine dell'esposto, presentato a Milano dalla sua difesa, c'è anche la scoperta di un verbale manoscritto di laboratorio datato 11 settembre 2014. In quel documento De Stefano parlava di due tracce che mostravano un DNA comparabile."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:38",
+   "end": "01:50",
+   "topic": "La procura di Milano indaga per falsa perizia Francesco De Stefano, il perito del (2)",
+   "vector_description": "procura milano indaga falsa perizia francesco stefano perito tribunale corte appello affidato chiara poggi francesco de stefano Garlasco Luciano Garofano Alberto Stasi hook",
+   "summary": "La procura di Milano indaga per falsa perizia Francesco De Stefano, il perito del tribunale al quale la Corte d'Appello aveva affidato il compito di analizzare il DNA trovato sulle unghie di Chiara Poggi."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:15",
+   "end": "00:23",
+   "topic": "Arriva in taxi alle 4 in punto davanti al palazzo di giustizia di Pavia Luciano (2)",
+   "vector_description": "arriva taxi punto davanti palazzo giustizia pavia luciano garofano all epoca diritto luciano garofano Garlasco Chiara Poggi Alberto Stasi hook",
+   "summary": "Arriva in taxi alle 4 in punto davanti al palazzo di giustizia di Pavia Luciano Garofano all'epoca del diritto di Garlasco, comandante del Risti Parma."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:17",
+   "end": "02:26",
+   "topic": "L'esclusione di Stasi, secondo i suoi legali, se fosse stata portata a conoscenza dei",
+   "vector_description": "esclusione stasi secondo suoi legali fosse portata conoscenza giudici già avrebbe potuto Garlasco Luciano Garofano Chiara Poggi Alberto Stasi micro",
+   "summary": "L'esclusione di Stasi, secondo i suoi legali, se fosse stata portata a conoscenza dei giudici già nel 2014, avrebbe potuto cambiare il corso di quel processo…"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:50",
+   "end": "01:57",
+   "topic": "All'epoca il professore era arrivato alla conclusione che tra quel materiale genetico (2)",
+   "vector_description": "all epoca professore arrivato conclusione quel materiale genetico potesse escludere dna alberto alberto stasi Garlasco Luciano Garofano Chiara Poggi micro",
+   "summary": "All'epoca il professore era arrivato alla conclusione che tra quel materiale genetico non si potesse escludere il DNA di Alberto Stasi"
+  }
+ ]
+}

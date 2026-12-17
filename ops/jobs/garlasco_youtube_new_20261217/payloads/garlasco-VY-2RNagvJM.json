@@ -1,0 +1,388 @@
+{
+ "url": "https://www.youtube.com/watch?v=VY-2RNagvJM",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "subfolder_name": "20261217-clips-VY-2RNagvJM",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:10",
+   "end": "00:23",
+   "name": "La aspettiamo facciamolo scendere ragazzi io sono in servizio",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano arriva in procura a Pavia: \"Sono tranquillissimo\"",
+   "source_channel": "La Repubblica",
+   "summary": "la aspettiamo facciamolo scendere ragazzi io sono in servizio",
+   "topics": [
+    "La aspettiamo facciamolo scendere ragazzi io sono in servizio",
+    "aspettiamo",
+    "facciamolo",
+    "scendere",
+    "ragazzi",
+    "servizio",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "aspettiamo",
+    "facciamolo",
+    "scendere",
+    "ragazzi",
+    "servizio",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:42",
+   "end": "00:55",
+   "name": "Non può entrare non può entrare generale come sta sono tranquillissimo però mi dovete",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano arriva in procura a Pavia: \"Sono tranquillissimo\"",
+   "source_channel": "La Repubblica",
+   "summary": "non può entrare non può entrare generale come sta sono tranquillissimo però mi dovete far passare perché ho un appuntamento non ho niente da spiegare",
+   "topics": [
+    "Non può entrare non può entrare generale come sta sono tranquillissimo però mi dovete",
+    "può",
+    "entrare",
+    "generale",
+    "sta",
+    "tranquillissimo",
+    "dovete",
+    "far",
+    "passare",
+    "appuntamento",
+    "niente",
+    "spiegare",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "può",
+    "entrare",
+    "generale",
+    "sta",
+    "tranquillissimo",
+    "dovete",
+    "far",
+    "passare",
+    "appuntamento",
+    "niente",
+    "spiegare",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:52",
+   "end": "01:06",
+   "name": "Mi dovete far passare perché ho un appuntamento non ho niente da spiegare delle cose",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano arriva in procura a Pavia: \"Sono tranquillissimo\"",
+   "source_channel": "La Repubblica",
+   "summary": "però mi dovete far passare perché ho un appuntamento non ho niente da spiegare delle cose importanti generale",
+   "topics": [
+    "Mi dovete far passare perché ho un appuntamento non ho niente da spiegare delle cose",
+    "dovete",
+    "far",
+    "passare",
+    "appuntamento",
+    "niente",
+    "spiegare",
+    "cose",
+    "importanti",
+    "generale",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "dovete",
+    "far",
+    "passare",
+    "appuntamento",
+    "niente",
+    "spiegare",
+    "cose",
+    "importanti",
+    "generale",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:55",
+   "end": "01:07",
+   "name": "Non ho niente da spiegare delle cose importanti generale",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano arriva in procura a Pavia: \"Sono tranquillissimo\"",
+   "source_channel": "La Repubblica",
+   "summary": "non ho niente da spiegare delle cose importanti generale",
+   "topics": [
+    "Non ho niente da spiegare delle cose importanti generale",
+    "niente",
+    "spiegare",
+    "cose",
+    "importanti",
+    "generale",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "niente",
+    "spiegare",
+    "cose",
+    "importanti",
+    "generale",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:42",
+   "end": "00:52",
+   "name": "Non può entrare non può entrare generale come sta sono tranquillissimo però mi dovete (2)",
+   "category": "hook",
+   "source_title": "Garlasco, Garofano arriva in procura a Pavia: \"Sono tranquillissimo\"",
+   "source_channel": "La Repubblica",
+   "summary": "non può entrare non può entrare generale come sta sono tranquillissimo però mi dovete far passare perché ho un appuntamento",
+   "topics": [
+    "Non può entrare non può entrare generale come sta sono tranquillissimo però mi dovete (2)",
+    "può",
+    "entrare",
+    "generale",
+    "sta",
+    "tranquillissimo",
+    "dovete",
+    "far",
+    "passare",
+    "appuntamento",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi",
+    "hook"
+   ],
+   "tags": [
+    "può",
+    "entrare",
+    "generale",
+    "sta",
+    "tranquillissimo",
+    "dovete",
+    "far",
+    "passare",
+    "appuntamento",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi",
+    "hook"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:42",
+   "end": "00:49",
+   "name": "Non può entrare non può entrare generale come sta",
+   "category": "micro",
+   "source_title": "Garlasco, Garofano arriva in procura a Pavia: \"Sono tranquillissimo\"",
+   "source_channel": "La Repubblica",
+   "summary": "non può entrare non può entrare generale come sta",
+   "topics": [
+    "Non può entrare non può entrare generale come sta",
+    "può",
+    "entrare",
+    "generale",
+    "sta",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi",
+    "micro"
+   ],
+   "tags": [
+    "può",
+    "entrare",
+    "generale",
+    "sta",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi",
+    "micro"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  },
+  {
+   "start": "00:49",
+   "end": "00:55",
+   "name": "Generale come sta sono tranquillissimo però mi dovete far passare perché ho un",
+   "category": "micro",
+   "source_title": "Garlasco, Garofano arriva in procura a Pavia: \"Sono tranquillissimo\"",
+   "source_channel": "La Repubblica",
+   "summary": "generale come sta sono tranquillissimo però mi dovete far passare perché ho un appuntamento non ho niente da spiegare",
+   "topics": [
+    "Generale come sta sono tranquillissimo però mi dovete far passare perché ho un",
+    "generale",
+    "sta",
+    "tranquillissimo",
+    "dovete",
+    "far",
+    "passare",
+    "appuntamento",
+    "niente",
+    "spiegare",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi",
+    "micro"
+   ],
+   "tags": [
+    "generale",
+    "sta",
+    "tranquillissimo",
+    "dovete",
+    "far",
+    "passare",
+    "appuntamento",
+    "niente",
+    "spiegare",
+    "Garlasco",
+    "Luciano",
+    "Garofano",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi",
+    "micro"
+   ],
+   "speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "mentioned_people": [
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  }
+ ]
+}

@@ -62,6 +62,7 @@ type driveLSReport struct {
 	Folders  int              `json:"folders"`
 	Files    int              `json:"files"`
 	Entries  []driveListEntry `json:"entries"`
+	Errors   []string         `json:"errors,omitempty"`
 }
 
 func RunDriveLS(args []string) error {
@@ -111,17 +112,23 @@ func RunDriveLS(args []string) error {
 		rootName = ""
 	}
 
-	entries, err := walkDriveFolder(ctx, admin, rootID, "", 0, *recursive, *maxDepth, *filesOnly, log)
+	entries, walkErrors, err := walkDriveFolder(ctx, admin, rootID, "", 0, *recursive, *maxDepth, *filesOnly, log)
 	if err != nil {
 		return fmt.Errorf("drive-ls: %w", err)
 	}
 	sortDriveListEntries(entries)
 
 	if *jsonOut {
-		printDriveLSJSON(rootID, rootName, entries)
+		printDriveLSJSON(rootID, rootName, entries, walkErrors)
+		if len(walkErrors) > 0 {
+			return fmt.Errorf("drive-ls: listing incomplete: %s", strings.Join(walkErrors, "; "))
+		}
 		return nil
 	}
 	printDriveLSText(rootID, rootName, entries, *recursive, *maxDepth)
+	if len(walkErrors) > 0 {
+		return fmt.Errorf("drive-ls: listing incomplete: %s", strings.Join(walkErrors, "; "))
+	}
 	return nil
 }
 
@@ -138,15 +145,16 @@ func walkDriveFolder(
 	maxDepth int,
 	filesOnly bool,
 	log *zap.Logger,
-) ([]driveListEntry, error) {
+) ([]driveListEntry, []string, error) {
 	files, err := reader.ListFiles(ctx, folderID)
 	if err != nil {
-		return nil, fmt.Errorf("list Drive folder %s: %w", folderID, err)
+		return nil, nil, fmt.Errorf("list Drive folder %s: %w", folderID, err)
 	}
 
 	type childFolder struct{ id, path string }
 	children := make([]childFolder, 0)
 	entries := make([]driveListEntry, 0, len(files))
+	walkErrors := make([]string, 0)
 
 	for _, f := range files {
 		isFolder := f.MimeType == driveFolderMimeType
@@ -181,16 +189,18 @@ func walkDriveFolder(
 	}
 
 	for _, c := range children {
-		sub, subErr := walkDriveFolder(ctx, reader, c.id, c.path, depth+1, recursive, maxDepth, filesOnly, log)
+		sub, subErrors, subErr := walkDriveFolder(ctx, reader, c.id, c.path, depth+1, recursive, maxDepth, filesOnly, log)
 		if subErr != nil {
+			walkErrors = append(walkErrors, fmt.Sprintf("%s (%s): %v", c.path, c.id, subErr))
 			if log != nil {
 				log.Warn("drive-ls: skipping unreadable subfolder", zap.String("folder_id", c.id), zap.Error(subErr))
 			}
 			continue
 		}
 		entries = append(entries, sub...)
+		walkErrors = append(walkErrors, subErrors...)
 	}
-	return entries, nil
+	return entries, walkErrors, nil
 }
 
 // sortDriveListEntries orders entries the way a filesystem listing reads:
@@ -243,7 +253,7 @@ func printDriveLSText(rootID, rootName string, entries []driveListEntry, recursi
 	fmt.Printf("\nTotal: %d entries (%d folder(s), %d file(s))\n", len(entries), folders, files)
 }
 
-func printDriveLSJSON(rootID, rootName string, entries []driveListEntry) {
+func printDriveLSJSON(rootID, rootName string, entries []driveListEntry, errors []string) {
 	folders, files := summarizeDriveList(entries)
 	report := driveLSReport{
 		Root:     rootID,
@@ -251,6 +261,7 @@ func printDriveLSJSON(rootID, rootName string, entries []driveListEntry) {
 		Folders:  folders,
 		Files:    files,
 		Entries:  entries,
+		Errors:   errors,
 	}
 	b, err := json.MarshalIndent(report, "", "  ")
 	if err != nil {

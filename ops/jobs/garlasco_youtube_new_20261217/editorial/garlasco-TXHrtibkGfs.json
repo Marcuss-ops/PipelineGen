@@ -1,0 +1,83 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=TXHrtibkGfs",
+ "title": "Garlasco, Garofano si presenta davanti ai pm: \"Io estraneo alle accuse\"",
+ "channel": "Tg1",
+ "celebrity": "Garlasco",
+ "speakers": [
+  "Luciano Garofano",
+  "Marco Travaglio"
+ ],
+ "mentioned_people": [
+  "Luciano Garofano",
+  "Alberto Marino",
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261217-clips-TXHrtibkGfs",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:00",
+   "end": "00:09",
+   "topic": "Ex comandante dei RIS Luciano Garofano si è presentato a sorpresa in procura, vuole",
+   "vector_description": "comandante ris luciano garofano presentato sorpresa procura vuole ribadire aver mentito estraneo luciano garofano Garlasco Chiara Poggi Alberto Stasi",
+   "summary": "Ex comandante dei RIS Luciano Garofano si è presentato a sorpresa in procura, vuole ribadire di non aver mentito e di essere estraneo a quanto gli viene contestato, hanno fatto sapere i suoi legali."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:29",
+   "end": "00:43",
+   "topic": "Non ho ricordi precisi, aveva dichiarato Garofano, ma posso affermare con certezza che",
+   "vector_description": "degli esami dati garofano settembre magistrati chiesto volte fosse venuto conoscenza esiti alberto marino Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
+   "summary": "A settembre i magistrati gli avevano chiesto più volte se fosse venuto a conoscenza degli esiti negativi di alcuni esami che già nel 2007 avrebbero potuto scagionare stasi, dati emersi solo recentemente con le nuove indagini…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:47",
+   "end": "01:01",
+   "topic": "Se fosse accaduto, aveva aggiunto, avremmo subito informato la procura",
+   "vector_description": "fosse accaduto aggiunto avremmo subito informato procura tenente colonnello ris marino intanto Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
+   "summary": "Se fosse accaduto, aveva aggiunto, avremmo subito informato la procura. Il tenente colonnello dei RIS Marino è stato intanto trasferito all'ufficio tecnico-logistico della regione Emilia-Romagna…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:07",
+   "end": "01:21",
+   "topic": "Una settimana fa, con una lettera Marino ammesso di aver cancellato alcuni dati dalle",
+   "vector_description": "indagini genetista sempre impegnato scientifiche avrà incarichi comando investigativi settimana lettera marino Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
+   "summary": "Il genetista, da sempre impegnato nelle indagini scientifiche, non avrà incarichi di comando e investigativi…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:29",
+   "end": "00:35",
+   "topic": "A chiamare in causa Garofano era stato l'allora capitano del RIS Alberto Marino",
+   "vector_description": "degli esami settembre magistrati chiesto volte fosse venuto conoscenza esiti negativi alcuni alberto marino Garlasco Luciano Garofano Chiara Poggi Alberto Stasi hook",
+   "summary": "A settembre i magistrati gli avevano chiesto più volte se fosse venuto a conoscenza degli esiti negativi di alcuni esami che già nel 2007 avrebbero potuto scagionare stasi, dati emersi solo recentemente con le nuove indagini…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:10",
+   "end": "00:17",
+   "topic": "Garofano ha chiesto che venga fissato un interrogatorio dopo la notizia della sua",
+   "vector_description": "garofano chiesto venga fissato interrogatorio dopo notizia iscrizione registro degli indagati false Garlasco Luciano Garofano Chiara Poggi Alberto Stasi micro",
+   "summary": "Garofano ha chiesto che venga fissato un interrogatorio dopo la notizia della sua iscrizione nel registro degli indagati per false dichiarazioni e IPM."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:35",
+   "end": "00:43",
+   "topic": "Non ho ricordi precisi, aveva dichiarato Garofano, ma posso affermare con certezza che (2)",
+   "vector_description": "ricordi precisi dichiarato garofano posso affermare certezza nessuno parlò dati eclatanti grado Garlasco Luciano Garofano Chiara Poggi Alberto Stasi micro",
+   "summary": "Non ho ricordi precisi, aveva dichiarato Garofano, ma posso affermare con certezza che nessuno mi parlò di dati eclatanti in grado di mettere in dubbio l'indagine."
+  }
+ ]
+}
