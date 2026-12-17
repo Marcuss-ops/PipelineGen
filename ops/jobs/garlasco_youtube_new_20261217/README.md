@@ -53,11 +53,15 @@ Totale: **82 segmenti**.
 - **Limite 14 s:** il builder con `max_clip: 14` aveva prodotto 2 hook da 15 s
   (tolleranza +1 s); `gen.py` è stato limitato a `MAX_CLIP` anche per hook e
   micro e il payload è stato rigenerato prima del submit. Ticket 02.
-- **Difetto noto nei metadata:** `speakers` di tutti i 10 payload contiene
-  `Marco Travaglio` hardcoded (ereditato da `gen.py` del batch Travaglio
-  2026-12-16). I clip sono già consegnati: la correzione richiede enrichment
-  metadata, non un nuovo `clips/process` (dedup per
-  `(video_id,start_sec,end_sec)`). Ticket 05.
+- **Metadata speakers:** `gen.py` ora usa `speaker-review-map.json`; i payload
+  hanno `speakers` per-item (nessun `Marco Travaglio`). I 82 asset storici sono
+  stati riparati con `cmd/repairspeakers` (`speaker-repair-report.json`:
+  `applied=81, unchanged=1, errors=0`) e riletti (`speaker-verification.json`:
+  82/82 coerenti, tutti `INDEXED`). Ticket 05.
+- **Copyright:** il batch è stato consegnato prima della ricevuta per-asset;
+  `verify-result.json` è quindi la verifica di consegna con 82/82
+  `copyright_indeterminate`. La ricevuta end-to-end è verificata su un nuovo
+  job staging in `copyright-staging/` (ticket 06).
 
 ## File del batch
 
@@ -66,7 +70,10 @@ Totale: **82 segmenti**.
 - `editorial/garlasco-<vid>.json`, `gen.py`, `gen.log`
 - `payloads/garlasco-<vid>.json`, `output/garlasco-<vid>.json`, `build_payloads.py`
 - `jobs.json`, `submit.py`, `submit.log`, `ack-<vid>.json`
-- `wait.log`, `verify.log`, `verify-result.json`
+- `wait.log`, `wait-result.json`, `verify.log`, `verify-result.json`
+- `speaker-review-map.json`, `speaker-repair-map.json`, `speaker-repair-report.json`, `speaker-verification.json`
+- `folderhierarchy-backfill.json`, `folder-inspection-verification.json`
+- `copyright-staging/` (payload/job/verify-result/asset del nuovo job con ricevuta)
 - `build_payloads.py`, `fetch_transcripts.py`, `wait_all.py` (wrapper canonici)
 
 ## Comandi di verifica eseguiti
@@ -77,15 +84,20 @@ python3 ops/jobs/garlasco_youtube_new_20261217/build_payloads.py --job-dir ops/j
 python3 ops/tools/audit_transcripts.py --job-dir ops/jobs/garlasco_youtube_new_20261217
 ./scripts/with-velox-auth python3 ops/tools/clips_verify.py \
   --job-dir ops/jobs/garlasco_youtube_new_20261217 --drive \
+  --allow-missing-copyright-receipt \
   --output-json ops/jobs/garlasco_youtube_new_20261217/verify-result.json
+./scripts/with-velox-auth ./scripts/velox clips inspect-folder \
+  1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp --recursive --json
 ```
 
-Risultato: validazione `0 violazioni`; audit trascrizioni `10/10 originali`;
-verifica `TOTAL jobs 10/10 segments=82 issues=0`.
+Risultato: validazione `0 violazioni`; audit trascrizioni `10/10 originali`,
+`incompatible_language=false`; verifica `TOTAL jobs 10/10 segments=82 issues=0`
+(82 `copyright_indeterminate` storici); `inspect-folder` `total=1018`,
+`ready=870`, `not_ready=16`, `unmeasured=132`, `folders=107`.
 
-## Ticket aperti da questa sessione
+## Ticket
 
-`docs/tickets/garlasco-youtube-new-20261217/00-INDEX.md` (8 ticket: 3 P1,
-3 P2, 2 P3).
+`docs/tickets/garlasco-youtube-new-20261217/00-INDEX.md` — **10/10 RISOLTI**
+(commit `90890c8cf`, BrainRust `8d8895b6b`; dettagli e comandi in ogni ticket).
 
-Nessun commit/push eseguito.
+Commit locale: `90890c8cf` (nessun push).

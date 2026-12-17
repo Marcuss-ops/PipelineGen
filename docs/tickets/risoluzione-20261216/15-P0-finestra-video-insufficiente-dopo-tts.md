@@ -1,0 +1,96 @@
+# 15 — [P0] Finestra video insufficiente dopo il TTS blocca i canarini
+
+**Stato:** APERTO, verificato il 2026-12-17  
+**Area:** generazione, binding delle scene, render localizzato e riuso del voiceover  
+**Dipendenze:** [05 — Malanga 01](05-P1-consegna-malanga-01.md), [06 — Garlasco 06](06-P1-consegna-garlasco-only-06-canary.md), [10 — verifica post-deploy](10-P1-canary-post-deploy-e-misure-chiusura.md)
+
+## Evidenza
+
+Nel DB job, sui `script.generate` creati dopo le 19:00 UTC del 16/12,
+tutti i 18 fallimenti osservati riportano
+`LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP`. La somma delle durate di esecuzione
+dei tentativi falliti è 673,1 minuti. I tentativi si sovrappongono, quindi
+questa somma misura lavoro accumulato sui job, non tempo trascorso né
+tempo GPU puro.
+
+| Job | Scena | Richiesta render | Copertura |
+|---|---|---:|---:|
+| `job_1797452082015431418_4d2494df` — Garlasco 06 | `cap-06` | 16,0 s | 14,8 s |
+| `job_1797452569305058031_41930f3f` — Garlasco 06, tentativo successivo | `cap-08` | 12,0 s | 11,6 s |
+| `job_1797452109970187236_b6db9c23` — Malanga 01 | `cap-02` | 12,0 s | 11,2 s |
+| `job_1797493375020595596_f2672d4a` — Crepet 03, voiceover riusato | `cap-03` | 8,0 s | 6,4 s |
+
+`00938e996` aggiunge un controllo sulla durata misurata nella
+[finalizzazione della generazione](../../../internal/capabilities/scripts/usecase/gencore/generation_finalize.go).
+`536e2f5ff` corregge il fallback che attribuiva alla clip la durata della
+scena su dati stimati. La presenza nel checkout va distinta dalla prova
+nel binario attivo. Inoltre il renderer convalida anche il limite
+effettivo della richiesta dopo l'allineamento, che può superare la
+durata TTS grezza.
+
+## Come completare
+
+1. Per ogni scena del canarino, estrarre dal job e dagli artefatti
+   durevoli lingua, audio nuovo o riusato, durata TTS misurata, window
+   sorgente certificata e richiesta finale che arriva al renderer.
+   Controllare sia `source_out_ms` sia `max_duration_ms` in
+   [`localized_render_request.go`](../../../internal/app/wiring/localizedrender/localized_render_request.go).
+   Usare la durata fisica o il limite della finestra nel catalogo come
+   fonte. Verificare tutte le scene prima di reinviare.
+2. Correggere per scena il deficit confermato con una clip o uno stock
+   abbastanza lungo, uno split coerente con le finestre o una revisione
+   del parlato. Se cambia il testo, rigenerare la voce interessata e
+   rimisurarla. Conservare durata certificata, frame grid e sincronismo
+   A/V nel piano. Un corretto riallineamento deve stare nella finestra
+   effettivamente decodificabile.
+3. Usare la medesima logica di costruzione e validazione della finestra
+   prima di inviare lavoro alla GPU, anche per il
+   [voiceover riusato](../../../internal/capabilities/scripts/runner_phase_voiceover_metrics.go).
+   Verificare con un test di integrazione se la validazione di
+   `00938e996` intercetta la richiesta effettiva prima del fan-out per
+   entrambi i percorsi. Anticipare il controllo nel percorso che
+   risulti scoperto. Restituire un errore deterministico con scena,
+   asset, durata misurata, richiesta arrotondata e copertura.
+4. Preparare una release attribuibile contenente almeno il gate di
+   copertura e la correzione dei render unit. Dopo il drain, controllare
+   `/health` con commit e `/ready` con parità GPU. Usare
+   `VELOX_PREFLIGHT_ONLY=1 scripts/submit-and-poll.sh` sul payload
+   corretto con `VELOX_REQUIRED_FIX` alla revisione che contiene la
+   correzione. Il preflight certifica l'input prima del submit. La
+   durata TTS effettiva si conferma quando esiste un audio misurato.
+5. Avviare un solo Garlasco 06 con nuova chiave per il payload corretto e
+   ack del fallimento motivato dalla modifica reale, se richiamato dal
+   ledger. Registrare il job ID, attendere la consegna e chiudere i
+   controlli del [ticket 10](10-P1-canary-post-deploy-e-misure-chiusura.md).
+   Usare poi Malanga 01 come secondo canarino con un controllo
+   esplicito delle clip condivise prima di misurare il riuso cache.
+
+Da `refactored/`, dopo aver preparato il payload e drenato la coda, usare
+la stessa chiave e lo stesso payload per preflight e submit. Impostare
+`required_fix` alla revisione minima effettivamente necessaria al canarino
+e usare il motivo del fallimento già risolto nel payload revisionato.
+
+```bash
+payload=ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-06-garofano-modificato-pedali-stasi.generate.json
+project=garlasco_only_06_garofano_modificato_pedali_stasi
+key='NUOVA_CHIAVE_PER_IL_PAYLOAD_CORRETTO'
+required_fix=536e2f5ff
+reason='Finestre delle scene verificate contro copertura certificata dopo il TTS'
+VELOX_REQUIRED_FIX="$required_fix" VELOX_PREFLIGHT_ONLY=1 \
+  scripts/submit-and-poll.sh "$payload" "$project" "$key" 0 \
+  --ack-previous-failure "$reason"
+# Dopo exit 0 del preflight
+VELOX_REQUIRED_FIX="$required_fix" \
+  scripts/submit-and-poll.sh "$payload" "$project" "$key" 4200 \
+  --ack-previous-failure "$reason"
+```
+
+## Prova di chiusura
+
+- Test con dati di `cap-08` (12,0 s richiesti su 11,6 s disponibili)
+  e `cap-02` (12,0 s su 11,2 s). L'errore deve precedere il dispatch
+  GPU, anche con audio già sintetizzato. Coprire il caso conforme
+  dopo split o binding più lungo e il fallback di durata non certificata.
+- Garlasco 06 `SUCCEEDED` con `CERTIFIED_SUMMARY`, file Drive, durata
+  audio/video certificata e nessuna scena fuori finestra. Ripetere la
+  verifica su Malanga 01 prima di rilasciare i batch dipendenti.

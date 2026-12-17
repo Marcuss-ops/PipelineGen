@@ -6,6 +6,12 @@
 
 **Stato live 19:46Z:** `renderinggen-worker` 19:37:15Z (`gpu_lanes=3`, 3 socket), `pipelinegen` 19:39:29Z, `/ready` `gpu_admission {lanes: 3, slots: 3, parity_ok: true}`. Coda vuota, ancora nessun render post-deploy.
 
+**Aggiornamento 17/12, 09:11 UTC:** il [ticket 10](10-P1-canary-post-deploy-e-misure-chiusura.md)
+riporta misure live e l'ordine di completamento. Sono attive 3 corsie GPU e
+2 lane longform. Il [ticket 15](15-P0-finestra-video-insufficiente-dopo-tts.md)
+documenta il blocco dei canarini post-deploy. La mappa sotto riporta
+anche lo stato storico del 16/12.
+
 ## Mappa
 
 | # | Priorità | Problema | Stato 19:40Z |
@@ -23,6 +29,7 @@
 | [11](11-P1-code-finali-audio-compile-remote-final-job.md) | P1 | Code finali: `audio_compile` 100–262 s e `remote_final_job` 150–326 s per episodio | APERTO |
 | [12](12-P2-estrazione-drive-materialize.md) | P2 | Estrazione clip/Drive/`asset.text.materialize`: 25 s/clip, 207 s/job extract, 35 s/job materialize | APERTO |
 | [13](13-P2-garlasco-only-08-payload-v4.md) | P2 | `garlasco_only_08` v4: payload modificato non committato, job annullato dopo 60,9 min | APERTO |
+| [15](15-P0-finestra-video-insufficiente-dopo-tts.md) | P0 | Finestra insufficiente dopo il TTS, 18 fallimenti post-deploy osservati | APERTO 17/12 |
 | [14](14-P2-sprechi-go-claim-aging-ready-retry-embedding-log.md) | P2 | Sprechi Go dall'audit 20:06Z: timeout cleanup 2 min, claim aging, retry sweeper, `/ready` sync, cache embedding, log migrazioni | IMPLEMENTATO E TESTATO in locale; deploy/restart rimandato (sessione parallela attiva) |
 
 ## Ordine consigliato

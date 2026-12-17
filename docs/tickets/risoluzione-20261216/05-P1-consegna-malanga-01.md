@@ -1,7 +1,7 @@
-# 05 — [P1] `malanga_01` annullato alle 15:59 e mai reinviato
+# 05 — [P1] Consegna di `malanga_01` ancora da certificare
 
 **Data:** 2026-12-16
-**Stato:** APERTO — nessun job di questo progetto in coda.
+**Stato al 17/12:** APERTO. Il reinvio del 16/12 alle 20:15 UTC è fallito su `cap-02` con richiesta di 12,0 s e copertura di 11,2 s. Completare prima la verifica del [ticket 15](15-P0-finestra-video-insufficiente-dopo-tts.md).
 **Payload:** `ops/jobs/malanga_serie5_20261216/payloads/malanga-01-ti-stanno-controllando.generate.json`
 **Project:** `malanga_01_ti_stanno_controllando`
 

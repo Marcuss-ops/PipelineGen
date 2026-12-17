@@ -1,6 +1,22 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-16
+**Aggiornato:** 2026-12-17
+
+**Aggiornamento del 2026-12-17 10:45Z — batch Garlasco ricerca YouTube:**
+[garlasco-youtube-new-20261217/00-INDEX.md](garlasco-youtube-new-20261217/00-INDEX.md)
+— 10 video nuovi dalla ricerca YouTube `garlasco` (82 segmenti <=14 s,
+trattamento copyright richiesto, 10/10 job `SUCCEEDED`, `verify` 10/10
+segments=82 issues=0, job dir `ops/jobs/garlasco_youtube_new_20261217/`) e
+**10/10 ticket risolti** (commit `90890c8cf`; BrainRust `8d8895b6b`).
+Chiusi: trascrizioni con provenance/lingua attesa (01), builder `max_clip`
+fail-closed anche hook/micro (02), gate destinazione con ID e ramo Rap B
+escluso (03), gerarchia `media_folder_edges` + ricerca ricorsiva paginata e
+backfill (04), speakers rimossi/riparati su 82 asset (05), ricevuta copyright
+end-to-end e verifica asset (06), buffering/resume `clips_wait` (07/09),
+ricerca YouTube testuale canonica (08), riconciliazione esatta segmenti e
+verifica trasformazioni `clips_verify` (10). Staging nuovo job copyright
+verde; 82 asset storici: consegna verde, copyright `indeterminate` (nessuna
+ricevuta ricostruibile). Runbook aggiornato §0/§2c/§5.
 **Fonte di verità:** questo file per lo stato; il ticket per l'evidenza.
 
 **Aggiornamento del 2026-12-16 19:20Z:**
@@ -26,6 +42,9 @@ ri-esecuzioni dopo `SUCCEEDED`, 09 retention/VACUUM DB e bug
 `incremental_vacuum`, 10 canary e misure di chiusura, 11 `audio_compile` e
 `remote_final_job`, 12 estrazione/Drive/materialize, 13 payload v4
 `garlasco_only_08`.
+**Aggiornamento del 17/12 — velocità render:** stato live, blocco dei
+canarini e sequenza per completare in
+[risoluzione-20261216/10-P1-canary-post-deploy-e-misure-chiusura.md](risoluzione-20261216/10-P1-canary-post-deploy-e-misure-chiusura.md).
 **Regola di chiusura:** un ticket `RISOLTO` deve contenere uno SHA (o un
 comando con output) che lo dimostri. Un ticket senza prova resta `APERTO`.
 

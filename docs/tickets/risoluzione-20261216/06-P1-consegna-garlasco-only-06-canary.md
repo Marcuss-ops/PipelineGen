@@ -1,7 +1,7 @@
-# 06 — [P1] `garlasco_only_06` fallito su `window_past_source` col binario vecchio: è il canary del fix
+# 06 — [P1] Consegna e canarino `garlasco_only_06`
 
 **Data:** 2026-12-16
-**Stato:** APERTO — pronto per il reinvio come canary post-deploy.
+**Stato al 17/12:** APERTO. Due reinvii post-deploy sono falliti su `cap-06` (16,0 s richiesti, 14,8 s disponibili) e `cap-08` (12,0 s richiesti, 11,6 s disponibili). Completare prima la verifica di tutte le scene nel [ticket 15](15-P0-finestra-video-insufficiente-dopo-tts.md).
 **Payload:** `ops/jobs/garlasco_clips_only_serie10_20261215/payloads/garlasco-only-06-garofano-modificato-pedali-stasi.generate.json`
 **Project:** `garlasco_only_06_garofano_modificato_pedali_stasi`
 
