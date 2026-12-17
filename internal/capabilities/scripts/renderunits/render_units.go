@@ -242,6 +242,18 @@ func RenderUnitCount(scenes []contract.Scene) int {
 // scenes. The clip ID doubles as the media asset id (ClipReference.ID is the
 // canonical asset identity) and DurationUS is converted to milliseconds.
 //
+func isEstimatedSourceWindow(scene contract.Scene, clip *contract.ClipReference) bool {
+	if clip == nil {
+		return false
+	}
+	if clip.SourceWindowEstimated {
+		return true
+	}
+	return !scene.NativeClip && !scene.ExecutionMode.Normalize().IsFixedMedia() &&
+		clip.DurationUS <= 0 && clip.Duration <= 0 &&
+		clip.SourceInMS == 0 && clip.SourceOutMS > 0 && clip.SourceOutMS == scene.DurationMS
+}
+
 // Moved verbatim from runner_deps.go (2026-09-28, 603 → 577) to satisfy the
 // strict 600-LOC forward-prevention gate (godlike/08) without changing
 // behaviour: the scene-level helper and its unit-level sibling
@@ -254,14 +266,15 @@ func LocalizedRenderClipFields(scene contract.Scene) (clipID, assetID, sha256 st
 	if clip == nil {
 		return "", "", "", 0
 	}
+	estimated := isEstimatedSourceWindow(scene, clip)
 	durationMS = clip.DurationUS / 1000
 	if durationMS <= 0 && clip.Duration > 0 {
 		durationMS = int64(clip.Duration * 1000)
 	}
-	if durationMS <= 0 && !clip.SourceWindowEstimated && clip.SourceOutMS > clip.SourceInMS {
+	if durationMS <= 0 && !estimated && clip.SourceOutMS > clip.SourceInMS {
 		durationMS = clip.SourceOutMS - clip.SourceInMS
 	}
-	if durationMS <= 0 && !clip.SourceWindowEstimated && (scene.NativeClip || scene.ExecutionMode.Normalize().IsFixedMedia()) && scene.DurationMS > 0 {
+	if durationMS <= 0 && !estimated && (scene.NativeClip || scene.ExecutionMode.Normalize().IsFixedMedia()) && scene.DurationMS > 0 {
 		durationMS = scene.DurationMS
 	}
 	return clip.ID, clip.ID, clip.SHA256, durationMS
@@ -278,6 +291,7 @@ func LocalizedRenderUnitClipFields(unit SceneRenderUnit) (clipID, assetID, sha25
 	if clip == nil {
 		return "", "", "", 0
 	}
+	estimated := isEstimatedSourceWindow(unit.Scene, clip)
 	sourceInMS, sourceOutMS, durationMS := LocalizedRenderUnitWindow(unit)
 	_ = sourceInMS
 	_ = sourceOutMS
@@ -287,7 +301,7 @@ func LocalizedRenderUnitClipFields(unit SceneRenderUnit) (clipID, assetID, sha25
 	if durationMS <= 0 && clip.Duration > 0 {
 		durationMS = int64(clip.Duration * 1000)
 	}
-	if durationMS <= 0 && !clip.SourceWindowEstimated && (unit.Scene.NativeClip || unit.Scene.ExecutionMode.Normalize().IsFixedMedia()) && unit.Scene.DurationMS > 0 {
+	if durationMS <= 0 && !estimated && (unit.Scene.NativeClip || unit.Scene.ExecutionMode.Normalize().IsFixedMedia()) && unit.Scene.DurationMS > 0 {
 		durationMS = unit.Scene.DurationMS
 	}
 	return clip.ID, clip.ID, clip.SHA256, durationMS
@@ -312,7 +326,7 @@ func LocalizedRenderUnitWindow(unit SceneRenderUnit) (sourceInMS, sourceOutMS, d
 	// is not an editorial source trim: render the complete physical clip and
 	// let the final assembly hold its last frame for the remaining narration.
 	// Explicit caller windows still fail closed when they exceed the asset.
-	if clip.SourceWindowEstimated {
+	if isEstimatedSourceWindow(unit.Scene, clip) {
 		if clip.DurationUS > 0 {
 			physicalOutMS := sourceInMS + clip.DurationUS/1000
 			if sourceOutMS > physicalOutMS {

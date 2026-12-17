@@ -85,7 +85,7 @@ type ClipReference struct {
 	// caller. It lets the resolver cap the window to the physical source when
 	// the speech outlasts the clip, while an explicit caller window still fails
 	// closed on an overrun.
-	SourceWindowEstimated bool `json:"-"`
+	SourceWindowEstimated bool `json:"source_window_estimated,omitempty"`
 	// DurationSource is the canonical provenance of DurationUS
 	// (probe / provider_metadata / unknown).
 	DurationSource kernelasset.DurationSource `json:"duration_source,omitempty"`

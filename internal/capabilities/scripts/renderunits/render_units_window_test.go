@@ -52,4 +52,14 @@ func TestLocalizedRenderClipFieldsLeavesUnknownNarrationClipDurationZero(t *test
 	if _, _, _, dur := LocalizedRenderUnitClipFields(unit); dur != 0 {
 		t.Fatalf("LocalizedRenderUnitClipFields durationMS = %d, want 0", dur)
 	}
+	// Even if a pre-fix checkpoint omitted SourceWindowEstimated, an estimated
+	// narration window with zero DurationUS must not become a hard clip duration.
+	checkpointed := scene
+	checkpointed.Clip = &contract.ClipReference{ID: "clip-1", SourceOutMS: 6800}
+	if _, _, _, dur := LocalizedRenderClipFields(checkpointed); dur != 0 {
+		t.Fatalf("checkpointed LocalizedRenderClipFields durationMS = %d, want 0", dur)
+	}
+	if _, _, _, dur := LocalizedRenderUnitClipFields(SceneRenderUnit{Scene: checkpointed, Clip: checkpointed.Clip}); dur != 0 {
+		t.Fatalf("checkpointed LocalizedRenderUnitClipFields durationMS = %d, want 0", dur)
+	}
 }
