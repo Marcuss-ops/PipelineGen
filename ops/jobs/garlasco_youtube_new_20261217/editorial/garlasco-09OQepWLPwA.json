@@ -4,10 +4,10 @@
  "title": "Garlasco, i rapporti tra il perito De Stefano e Marzio Capra - Ore 14 16/12/2026",
  "channel": "Rai",
  "celebrity": "Garlasco",
- "speakers": [
-  "De Stefano Capra",
-  "Marco Travaglio"
+ "editorial_topics": [
+  "De Stefano Capra"
  ],
+ "speakers": [],
  "mentioned_people": [
   "Chiara Poggi",
   "Alberto Stasi",
@@ -23,7 +23,8 @@
    "end": "00:55",
    "topic": "Lui risponde, ma io non le faccio nel mio laboratorio a Milano perché non è",
    "vector_description": "marzio capra teniamo mente nome sentito processo chiesto preferibilmente analisi genetiche lui Garlasco De Stefano Capra Chiara Poggi Alberto Stasi",
-   "summary": "Marzio Capra, quindi teniamo a mente questo nome, viene sentito a processo e gli viene chiesto dove fa preferibilmente le analisi genetiche…"
+   "summary": "Marzio Capra, quindi teniamo a mente questo nome, viene sentito a processo e gli viene chiesto dove fa preferibilmente le analisi genetiche…",
+   "speakers": []
   },
   {
    "clip_id": 2,
@@ -31,7 +32,8 @@
    "end": "01:29",
    "topic": "Perizia che poi viene bocciata sia dall'Albani e sia dai carabinieri di Moscova",
    "vector_description": "perizia tanto vero lui conclude relazione stefano condivisibile affidabile poi bocciata dall Garlasco De Stefano Capra Chiara Poggi Alberto Stasi",
-   "summary": "Tanto è vero che lui conclude nella sua relazione che la perizia di De Stefano era condivisibile e affidabile. Perizia che poi viene bocciata sia dall'Albani e sia dai carabinieri di Moscova."
+   "summary": "Tanto è vero che lui conclude nella sua relazione che la perizia di De Stefano era condivisibile e affidabile. Perizia che poi viene bocciata sia dall'Albani e sia dai carabinieri di Moscova.",
+   "speakers": []
   },
   {
    "clip_id": 3,
@@ -39,7 +41,8 @@
    "end": "02:32",
    "topic": "Questa storia del solito riferimento alle dichiarazioni false rese a Pubblico Ministero",
    "vector_description": "contestato storia solito riferimento dichiarazioni false rese pubblico ministero quant altro convince Garlasco De Stefano Capra Chiara Poggi Alberto Stasi",
-   "summary": "questa storia del solito riferimento alle dichiarazioni false rese a Pubblico Ministero e quant'altro non mi convince più perché, per esempio, a De Stefano non è che possono aver contestato cose di questo genere…"
+   "summary": "questa storia del solito riferimento alle dichiarazioni false rese a Pubblico Ministero e quant'altro non mi convince più perché, per esempio, a De Stefano non è che possono aver contestato cose di questo genere…",
+   "speakers": []
   },
   {
    "clip_id": 4,
@@ -47,7 +50,8 @@
    "end": "03:46",
    "topic": "Sì, ma capra che va da De Stefano, capra che va da De Stefano è veramente inquietante",
    "vector_description": "capra stefano veramente perito giudice inquietante paradosso insomma consulente parte domanda volevo Garlasco De Stefano Capra Chiara Poggi Alberto Stasi",
-   "summary": "Sì, ma capra che va da De Stefano, capra che va da De Stefano è veramente inquietante. Cioè siamo veramente al paradosso, perché insomma, quello era un perito del giudice, non era un consulente di parte, era un perito del giudice…"
+   "summary": "Sì, ma capra che va da De Stefano, capra che va da De Stefano è veramente inquietante. Cioè siamo veramente al paradosso, perché insomma, quello era un perito del giudice, non era un consulente di parte, era un perito del giudice…",
+   "speakers": []
   },
   {
    "clip_id": 5,
@@ -55,7 +59,8 @@
    "end": "05:23",
    "topic": "I pedali, ricordiamoci i pedali, ricordiamoci i DNA sui pedali, che non c'era",
    "vector_description": "pedali ricordiamoci vediamocelo quanto risulta prova regina quella camminata sangue cardineo dna Garlasco De Stefano Capra Chiara Poggi Alberto Stasi",
-   "summary": "Vediamocelo, perché a quanto mi risulta la prova regina non è né quella, ma è la camminata sul sangue, che è il cardineo. I pedali, ricordiamoci i pedali, ricordiamoci i DNA sui pedali, che non c'era…"
+   "summary": "Vediamocelo, perché a quanto mi risulta la prova regina non è né quella, ma è la camminata sul sangue, che è il cardineo. I pedali, ricordiamoci i pedali, ricordiamoci i DNA sui pedali, che non c'era…",
+   "speakers": []
   },
   {
    "clip_id": 6,
@@ -63,7 +68,8 @@
    "end": "05:40",
    "topic": "Eh no, non capito",
    "vector_description": "poi niente capito realtà dopo attribuito dna poterà apotipo sostiene roba serve Garlasco De Stefano Capra Chiara Poggi Alberto Stasi",
-   "summary": "Eh no, non capito. In realtà dopo è stato poi anche attribuito sul DNA…"
+   "summary": "Eh no, non capito. In realtà dopo è stato poi anche attribuito sul DNA…",
+   "speakers": []
   }
  ],
  "hooks": [
@@ -73,7 +79,8 @@
    "end": "00:21",
    "topic": "Bentornati in diretta ore 14",
    "vector_description": "fulvio bentornati diretta ore andiamo subito nostro benelli trova proprio milano davanti Garlasco De Stefano Capra Chiara Poggi Alberto Stasi hook",
-   "summary": "Bentornati in diretta ore 14. Andiamo subito dal nostro Fulvio Benelli che si trova proprio a Milano davanti alla procura che ha indagato De Stefano…"
+   "summary": "Bentornati in diretta ore 14. Andiamo subito dal nostro Fulvio Benelli che si trova proprio a Milano davanti alla procura che ha indagato De Stefano…",
+   "speakers": []
   },
   {
    "hook_id": 2,
@@ -81,7 +88,8 @@
    "end": "05:13",
    "topic": "Beh, è nella sentenza",
    "vector_description": "quella frase altro così assoluta potrei visto maschile può escludere metà popolazione Garlasco De Stefano Capra Chiara Poggi Alberto Stasi hook",
-   "summary": "Tra l'altro quella frase è così assoluta, perché potrei essere io, visto che è maschile, non si può escludere metà della popolazione mondiale, che è quella che ha il cromosoma XY, allora veramente quella frase ha provocato una condanna?…"
+   "summary": "Tra l'altro quella frase è così assoluta, perché potrei essere io, visto che è maschile, non si può escludere metà della popolazione mondiale, che è quella che ha il cromosoma XY, allora veramente quella frase ha provocato una condanna?…",
+   "speakers": []
   }
  ],
  "micro": [
@@ -91,7 +99,8 @@
    "end": "00:10",
    "topic": "Bentornati in diretta ore 14 (2)",
    "vector_description": "bentornati diretta ore andiamo subito nostro fulvio benelli trova proprio milano davanti Garlasco De Stefano Capra Chiara Poggi Alberto Stasi micro",
-   "summary": "Bentornati in diretta ore 14. Andiamo subito dal nostro Fulvio Benelli che si trova proprio a Milano davanti alla procura che ha indagato De Stefano."
+   "summary": "Bentornati in diretta ore 14. Andiamo subito dal nostro Fulvio Benelli che si trova proprio a Milano davanti alla procura che ha indagato De Stefano.",
+   "speakers": []
   },
   {
    "micro_id": 2,
@@ -99,7 +108,8 @@
    "end": "02:52",
    "topic": "Dovremmo saperle queste cose",
    "vector_description": "capo imputazione avvocato garofano qual contenuto oggi base atto convocato contiene certo Garlasco De Stefano Capra Chiara Poggi Alberto Stasi micro",
-   "summary": "perché Garofano non ci dice qual è il contenuto del capo di imputazione, perché oggi, se va lì, ci va in base ad un atto che lo ha convocato che contiene il capo di imputazione. Certo…"
+   "summary": "perché Garofano non ci dice qual è il contenuto del capo di imputazione, perché oggi, se va lì, ci va in base ad un atto che lo ha convocato che contiene il capo di imputazione. Certo…",
+   "speakers": []
   },
   {
    "micro_id": 3,
@@ -107,7 +117,8 @@
    "end": "02:32",
    "topic": "Non mi convince più perché, per esempio, a De Stefano non è che possono aver contestato",
    "vector_description": "contestato convince esempio stefano possono aver cose genere sarebbe interessante capire lui Garlasco De Stefano Capra Chiara Poggi Alberto Stasi micro",
-   "summary": "non mi convince più perché, per esempio, a De Stefano non è che possono aver contestato cose di questo genere…"
+   "summary": "non mi convince più perché, per esempio, a De Stefano non è che possono aver contestato cose di questo genere…",
+   "speakers": []
   }
  ]
 }

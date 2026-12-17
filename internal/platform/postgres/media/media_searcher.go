@@ -632,6 +632,9 @@ type LocalMediaSearchRequest struct {
 	FolderRecursive bool
 	// DurationMSMax is an inclusive upper bound on duration_ms.
 	DurationMSMax int
+	// ExcludeIDs are assets already served on earlier cursor pages; they are
+	// excluded in SQL before LIMIT so pagination continues past MaxLimit.
+	ExcludeIDs []string
 }
 
 // appendMediaFolderScope compiles the folder predicate shared by the lexical
@@ -656,7 +659,20 @@ func appendMediaFolderScope(where string, args []any, folderID string, recursive
 		return fmt.Sprintf("%s\n\t\t  AND %sfolder_id = $%d", where, prefix, idx), args
 	}
 	predicate := fmt.Sprintf(`%s
-		  AND (%[1]sfolder_id = $%[2]d OR (%[1]sfolder_path <> '' AND %[1]sfolder_path IN (
+		  AND (%[1]sfolder_id = $%[2]d
+		       OR %[1]sfolder_id IN (
+		           WITH RECURSIVE folder_tree(folder_id) AS (
+		               SELECT $%[2]d::text
+		               UNION
+		               SELECT e.folder_id FROM media_folder_edges e
+		               JOIN folder_tree t ON e.parent_id = t.folder_id
+		               WHERE e.trashed = FALSE
+		                 AND e.folder_id <> t.folder_id
+		                 AND e.folder_id <> e.parent_id
+		           )
+		           SELECT folder_id FROM folder_tree
+		       )
+		       OR (%[1]sfolder_path <> '' AND %[1]sfolder_path IN (
 		      SELECT f.folder_path FROM clip_folders f
 		      WHERE f.folder_path <> '' AND (
 		        f.folder_path = (SELECT r.folder_path FROM clip_folders r WHERE r.folder_id = $%[2]d AND r.folder_path <> '' LIMIT 1)
@@ -728,6 +744,10 @@ func buildLocalMediaSearchQuery(req LocalMediaSearchRequest) (string, []any) {
 	}
 	if req.ExcludeUnclassified {
 		query += " AND asset_kind <> ''"
+	}
+	if len(req.ExcludeIDs) > 0 {
+		args = append(args, req.ExcludeIDs)
+		query += fmt.Sprintf("\n\t\t  AND NOT (id = ANY($%d::text[]))", len(args))
 	}
 	lifecycleClause, lifecycleArgs := lifecycleStatePlaceholders(len(args) + 1)
 	query += "\n\t\t  AND lifecycle_state IN (" + lifecycleClause + ")"

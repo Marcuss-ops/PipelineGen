@@ -101,12 +101,15 @@ func (a *VideoPipelineAdapter) DownloadAndCutYouTubeVideo(ctx context.Context, r
 	}
 
 	var localPath string
+	var receipt *youtubeapp.TransformReceipt
 	if infraResult != nil {
 		localPath = infraResult.LocalPath
+		receipt = infraResult.CopyrightReceipt
 	}
 
 	return &youtubeapp.VideoCutResult{
-		LocalPath: localPath,
-		Metadata:  meta,
+		LocalPath:        localPath,
+		Metadata:         meta,
+		CopyrightReceipt: receipt,
 	}, nil
 }

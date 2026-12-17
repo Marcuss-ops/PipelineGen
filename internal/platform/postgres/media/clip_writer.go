@@ -80,6 +80,10 @@ func (c *PostgresMediaCommitter) CommitClipAndIndexEvent(
 			}
 		}
 	}
+	if err := UpsertClipDriveEdgesTx(ctx, tx, clipAsset.Drive.FolderID,
+		clipAsset.Drive.ParentFolderID, clipAsset.Drive.FolderPath); err != nil {
+		return fmt.Errorf("PostgresMediaCommitter.CommitClipAndIndexEvent: upsert folder edges: %w", err)
+	}
 
 	if err := tx.Commit(); err != nil {
 		return fmt.Errorf("PostgresMediaCommitter.CommitClipAndIndexEvent: commit: %w", err)
@@ -458,6 +462,9 @@ func metadataPatchFromCanonical(m youtubetypes.CanonicalClipMetadata, out map[st
 	}
 	if m.ContentHash != "" {
 		out["content_hash"] = m.ContentHash
+	}
+	if m.CopyrightReceipt != nil {
+		out["copyright_receipt"] = m.CopyrightReceipt
 	}
 	// index_revision is the SEPARATE indexable-snapshot fingerprint
 	// (folds byte identity + text tracks + metadata). content_hash above

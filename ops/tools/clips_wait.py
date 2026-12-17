@@ -26,6 +26,76 @@ import urllib.error
 import urllib.request
 
 TERMINAL_STATUSES = {"SUCCEEDED", "FAILED", "CANCELLED"}
+NON_TERMINAL_STATUSES = {"RUNNING", "QUEUED", "PENDING", "WAITING", "STARTED", "DEFERRED"}
+FAILED_STATUSES = {"FAILED", "CANCELLED"}
+
+
+def flushed_print(*args, **kwargs):
+    """Print with immediate flush so redirected logs show live progress."""
+    kwargs.setdefault("flush", True)
+    print(*args, **kwargs)
+
+
+def _outcome(done_list: list[dict], pending_list: list[dict], *,
+             timed_out: bool = False) -> tuple[str, int, list[dict]]:
+    """Single cumulative outcome rule shared by polling end and resume."""
+    failed = [d for d in done_list if d.get("status") in FAILED_STATUSES]
+    if timed_out or pending_list:
+        return "TIMEOUT", 2, failed
+    if failed:
+        return "FAILED", 1, failed
+    return "OK", 0, failed
+
+
+def _validate_checkpoint(prev) -> tuple[list[dict], list[dict], str, int]:
+    """Validate a saved wait-result report; returns (done, pending, status, code)."""
+    if not isinstance(prev, dict):
+        raise ValueError("report non oggetto JSON")
+    done = prev.get("done")
+    pending = prev.get("pending")
+    if not isinstance(done, list) or not isinstance(pending, list):
+        raise ValueError("done/pending devono essere liste")
+    if len(done) + len(pending) == 0:
+        raise ValueError("report senza job")
+    names: set[str] = set()
+    ids: set[str] = set()
+    for label, rows, terminal in (("done", done, True), ("pending", pending, False)):
+        for i, row in enumerate(rows):
+            if not isinstance(row, dict):
+                raise ValueError(f"{label}[{i}] non è un oggetto")
+            name = row.get("name")
+            jid = row.get("job_id")
+            if not isinstance(name, str) or not name.strip():
+                raise ValueError(f"{label}[{i}]: name mancante o vuoto")
+            if not isinstance(jid, str) or not jid.strip():
+                raise ValueError(f"{label}[{i}]: job_id mancante o vuoto")
+            if name in names:
+                raise ValueError(f"identità duplicata: name={name!r}")
+            if jid in ids:
+                raise ValueError(f"identità duplicata: job_id={jid!r}")
+            names.add(name)
+            ids.add(jid)
+            status = row.get("status")
+            if not isinstance(status, str) or not status:
+                raise ValueError(f"{label}[{i}] ({name}): status mancante")
+            if terminal and status not in TERMINAL_STATUSES:
+                raise ValueError(f"done[{i}] ({name}): status terminale atteso, trovato {status!r}")
+            if not terminal and (
+                status in TERMINAL_STATUSES
+                or (status not in NON_TERMINAL_STATUSES and row.get("terminal") is False)
+            ):
+                raise ValueError(
+                    f"pending[{i}] ({name}): status non terminale atteso, trovato {status!r}")
+    status, code, _ = _outcome(list(done), list(pending))
+    saved_status = prev.get("status")
+    saved_code = prev.get("exit_code")
+    if saved_status is not None and saved_status != status:
+        raise ValueError(
+            f"status salvato incoerente: {saved_status!r} != {status!r} calcolato")
+    if saved_code is not None and saved_code != code:
+        raise ValueError(
+            f"exit_code salvato incoerente: {saved_code!r} != {code!r} calcolato")
+    return done, pending, status, code
 
 
 def default_timeout_for(payload_dir: pathlib.Path, names: list[str]) -> int:
@@ -88,7 +158,7 @@ def wait_jobs(job_specs: list[dict], client, *, timeout_s: float, poll_s: float,
               json_out: pathlib.Path | None = None,
               done_initial: list[dict] | None = None,
               sleep_fn=time.sleep, clock_fn=time.monotonic,
-              print_fn=print) -> tuple[int, dict]:
+              print_fn=flushed_print) -> tuple[int, dict]:
     """Monitor `job_specs` [{name, job_id}] until terminal or timeout.
 
     Returns (exit_code, result_dict).
@@ -158,20 +228,14 @@ def wait_jobs(job_specs: list[dict], client, *, timeout_s: float, poll_s: float,
     elapsed = round(clock_fn() - t0, 1)
     done_list = list(done.values())
     pending_list = [states[n] for n in pending]
-    failed = [d for d in done_list if d.get("status") in ("FAILED", "CANCELLED")]
-    if timed_out:
-        status = "TIMEOUT"
-        code = 2
+    status, code, failed = _outcome(done_list, pending_list, timed_out=timed_out)
+    if status == "TIMEOUT":
         print_fn(f"TIMEOUT after {elapsed}s; pending: "
                  f"{[(p['name'], p.get('status')) for p in pending_list]}; "
                  f"done: {[d['name'] for d in done_list]}")
-    elif failed:
-        status = "FAILED"
-        code = 1
+    elif status == "FAILED":
         print_fn(f"FAILED jobs: {[(f['name'], f['status'], f.get('error')) for f in failed]}")
     else:
-        status = "OK"
-        code = 0
         print_fn(f"ALL DONE elapsed {elapsed}s; jobs={len(done_list)}")
 
     result = {
@@ -219,18 +283,11 @@ def main(argv=None, default_job_dir=None) -> int:
     payload_dir = pathlib.Path(args.payload_dir) if args.payload_dir else job_dir / "payloads"
     json_out = pathlib.Path(args.json_out) if args.json_out else None
 
-    if not args.token:
-        print("VELOX_ADMIN_TOKEN mancante (usa scripts/with-velox-auth)", file=sys.stderr)
-        return 1
-
     done_initial = []
-    try:
-        job_specs = _load_jobs(jobs_json, args.job_id)
-    except (FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
-        print(f"ERRORE argomenti: {exc}", file=sys.stderr)
-        return 1
-
+    job_specs = []
     if args.resume is not None:
+        # Load and validate the checkpoint BEFORE jobs.json and before any
+        # HTTP client: a complete report needs neither.
         resume_path = pathlib.Path(args.resume) if args.resume else (
             json_out or pathlib.Path("wait-result.json"))
         if not resume_path.exists():
@@ -238,15 +295,32 @@ def main(argv=None, default_job_dir=None) -> int:
             return 1
         try:
             prev = json.loads(resume_path.read_text())
+            done_prev, pending, prev_status, prev_code = _validate_checkpoint(prev)
         except Exception as exc:
-            print(f"ERRORE resume: {exc}", file=sys.stderr)
+            print(f"ERRORE resume: checkpoint non valido {resume_path}: {exc}",
+                  file=sys.stderr)
             return 1
-        pending = prev.get("pending") or []
+        done_initial = list(done_prev)
         if not pending:
-            print("resume: nessun job pending")
-            return 0
-        done_initial = list(prev.get("done") or [])
+            if prev_status == "FAILED":
+                failed = [d for d in done_initial if d.get("status") in FAILED_STATUSES]
+                flushed_print(
+                    f"FAILED jobs: {[(f['name'], f['status'], f.get('error')) for f in failed]}")
+            else:
+                flushed_print(f"ALL DONE jobs={len(done_initial)}")
+            flushed_print(f"resume: checkpoint completo status={prev_status} exit={prev_code}")
+            return prev_code
         job_specs = [{"name": p["name"], "job_id": p["job_id"]} for p in pending]
+    else:
+        try:
+            job_specs = _load_jobs(jobs_json, args.job_id)
+        except (FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
+            print(f"ERRORE argomenti: {exc}", file=sys.stderr)
+            return 1
+
+    if not args.token:
+        print("VELOX_ADMIN_TOKEN mancante (usa scripts/with-velox-auth)", file=sys.stderr)
+        return 1
 
     timeout_s = args.timeout_s
     if timeout_s <= 0:
@@ -255,7 +329,7 @@ def main(argv=None, default_job_dir=None) -> int:
     client = VeloxJobClient(args.base, args.token)
     code, _ = wait_jobs(
         job_specs, client, timeout_s=timeout_s, poll_s=args.poll_s,
-        json_out=json_out, done_initial=done_initial,
+        json_out=json_out, done_initial=done_initial, print_fn=flushed_print,
     )
     return code
 

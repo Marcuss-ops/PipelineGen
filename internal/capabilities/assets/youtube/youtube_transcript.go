@@ -50,6 +50,7 @@ type TranscriptResponse struct {
 	SourceType     string            `json:"source_type"`
 	IsOriginal     bool              `json:"is_original"`
 	Translated     bool              `json:"translated"`
+	Provenance     string            `json:"provenance,omitempty"`
 	Attempts       int               `json:"attempts,omitempty"`
 	Provider       string            `json:"provider,omitempty"`
 	Text           string            `json:"text"`
@@ -79,6 +80,33 @@ func sleepForTranscriptRetry(ctx context.Context, delay time.Duration) error {
 	case <-timer.C:
 		return nil
 	}
+}
+
+func normalizeTranscriptLang(value string) string {
+	return strings.ToLower(strings.TrimSpace(strings.ReplaceAll(value, "_", "-")))
+}
+
+// transcriptLanguageCompatible mirrors platform/youtube BCP-47 matching:
+// "it" matches "it", "it-IT", "it-CH"; "it-IT" matches "it"/"it-IT" but not
+// "it-CH"; different primary subtags never match.
+func transcriptLanguageCompatible(expected, actual string) bool {
+	exp := normalizeTranscriptLang(expected)
+	act := normalizeTranscriptLang(actual)
+	if exp == "" || act == "" {
+		return false
+	}
+	if exp == act {
+		return true
+	}
+	eb, er, _ := strings.Cut(exp, "-")
+	ab, ar, _ := strings.Cut(act, "-")
+	if eb != ab {
+		return false
+	}
+	if er == "" || ar == "" {
+		return true
+	}
+	return er == ar
 }
 
 func parsePreferOriginal(raw string) bool {
@@ -169,15 +197,29 @@ func (h *YouTubeClipHandler) GetTranscript(c *gin.Context) {
 	preferOriginal := parsePreferOriginal(c.Query("prefer_original"))
 	bundle, attempts, err := h.fetchTranscriptWithRetry(c.Request.Context(), videoID, language, startSec, endSec)
 	if err == nil && bundle != nil && !bundle.IsEmpty() && language != "" &&
-		preferOriginal && !bundle.IsOriginal {
-		// The requested language produced a translation: try the original
-		// track before settling for a translation (ticket 09).
+		preferOriginal && !(bundle.IsOriginal && transcriptLanguageCompatible(language, bundle.LanguageCode)) {
+		// The requested language produced a translation or an unverified
+		// original: try the original track, but accept it only when it is a
+		// verified original in the requested language (ticket 01).
 		origBundle, origAttempts, origErr := h.fetchTranscriptWithRetry(
 			c.Request.Context(), videoID, "", startSec, endSec)
 		attempts += origAttempts
-		if origErr == nil && origBundle != nil && !origBundle.IsEmpty() && origBundle.IsOriginal {
+		if origErr == nil && origBundle != nil && !origBundle.IsEmpty() &&
+			origBundle.IsOriginal && transcriptLanguageCompatible(language, origBundle.LanguageCode) {
 			bundle = origBundle
 		}
+	}
+	if err == nil && bundle != nil && !bundle.IsEmpty() && language != "" &&
+		!transcriptLanguageCompatible(language, bundle.LanguageCode) {
+		// A track in a different language is not an answer for an explicit
+		// language request: structured 404 requested_language_missing.
+		h.transcriptNotFound(c, videoID, videoURL, language, attempts)
+		return
+	}
+	if err == nil && bundle != nil && !bundle.IsEmpty() && language != "" &&
+		preferOriginal && !(bundle.IsOriginal && transcriptLanguageCompatible(language, bundle.LanguageCode)) {
+		h.transcriptNotFound(c, videoID, videoURL, language, attempts)
+		return
 	}
 	if err != nil {
 		// An acquisition failure is not "no captions": surface it with a
@@ -327,6 +369,7 @@ func newTranscriptResponse(assetID, videoID string, bundle *detail.ResolvedTextB
 		SourceType:     string(bundle.SourceType),
 		IsOriginal:     bundle.IsOriginal,
 		Translated:     !bundle.IsOriginal,
+		Provenance:     bundle.Provenance,
 		Attempts:       attempts,
 		Provider:       bundle.Provider,
 		Text:           bundle.PlainText,

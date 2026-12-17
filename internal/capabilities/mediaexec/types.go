@@ -46,6 +46,9 @@ type CutAndNormalizeOptions = kernelmedia.CutAndNormalizeOptions
 // CutAndNormalizeOptions (mediaexec.v2 `copyright`).
 type CopyrightTransform = kernelmedia.CopyrightTransform
 
+// TransformReceipt is the executor-confirmed copyright treatment proof.
+type TransformReceipt = kernelmedia.TransformReceipt
+
 // MediaInfo is the canonical probe result of a media file.
 type MediaInfo = kernelmedia.MediaInfo
 

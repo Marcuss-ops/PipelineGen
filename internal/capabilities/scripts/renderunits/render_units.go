@@ -241,7 +241,6 @@ func RenderUnitCount(scenes []contract.Scene) int {
 // falls back to the first multi-clip binding; both are empty for audio-only
 // scenes. The clip ID doubles as the media asset id (ClipReference.ID is the
 // canonical asset identity) and DurationUS is converted to milliseconds.
-//
 func isEstimatedSourceWindow(scene contract.Scene, clip *contract.ClipReference) bool {
 	if clip == nil {
 		return false

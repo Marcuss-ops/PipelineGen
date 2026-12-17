@@ -4,10 +4,10 @@
  "title": "Garlasco, tutti gli errori dei RIS nel 2007 - Storie italiane 16/12/2026",
  "channel": "Rai",
  "celebrity": "Garlasco",
- "speakers": [
-  "errori RIS 2007",
-  "Marco Travaglio"
+ "editorial_topics": [
+  "errori RIS 2007"
  ],
+ "speakers": [],
  "mentioned_people": [
   "Alberto Stasi",
   "Luciano Garofano",
@@ -24,7 +24,8 @@
    "end": "00:10",
    "topic": "Lunedì il consulente della difesa di Alberto Stasi del 2007, Matteo Fabri, ha udito per",
    "vector_description": "alberto lunedì consulente difesa stasi matteo fabri udito oltre tre ore mattina alberto stasi luciano garofano Garlasco errori RIS 2007 Chiara Poggi",
-   "summary": "Lunedì il consulente della difesa di Alberto Stasi del 2007, Matteo Fabri, ha udito per oltre tre ore. Questa mattina il professor Avato, l'altro dei consulenti di Alberto, e poi oggi pomeriggio l'uomo più atteso, il generale Luciano Garofano."
+   "summary": "Lunedì il consulente della difesa di Alberto Stasi del 2007, Matteo Fabri, ha udito per oltre tre ore. Questa mattina il professor Avato, l'altro dei consulenti di Alberto, e poi oggi pomeriggio l'uomo più atteso, il generale Luciano Garofano.",
+   "speakers": []
   },
   {
    "clip_id": 2,
@@ -32,7 +33,8 @@
    "end": "01:08",
    "topic": "Chi c'era nei laboratori ad assistere alle operazioni?",
    "vector_description": "dormo tranquillo aspetto riva fiume tutti questi cadaveri possano passare recuperare dignità alberto stasi Garlasco errori RIS 2007 Chiara Poggi",
-   "summary": "Dormo tranquillo e aspetto sulla riva del fiume che tutti questi cadaveri possano passare per avere e recuperare la dignità che in maniera così scorretta si vuole tentare di toglierlo…"
+   "summary": "Dormo tranquillo e aspetto sulla riva del fiume che tutti questi cadaveri possano passare per avere e recuperare la dignità che in maniera così scorretta si vuole tentare di toglierlo…",
+   "speakers": []
   },
   {
    "clip_id": 3,
@@ -40,7 +42,8 @@
    "end": "01:49",
    "topic": "Non proprio nulla",
    "vector_description": "settembre proprio nulla saputo dall scorso indaga acquisito faldoni ris dati grezzi Garlasco errori RIS 2007 Chiara Poggi Alberto Stasi",
-   "summary": "Non proprio nulla. Lo si è saputo dall'11 settembre scorso, quando chi indaga ha acquisito i faldoni del RIS con i dati grezzi…"
+   "summary": "Non proprio nulla. Lo si è saputo dall'11 settembre scorso, quando chi indaga ha acquisito i faldoni del RIS con i dati grezzi…",
+   "speakers": []
   },
   {
    "clip_id": 4,
@@ -48,7 +51,8 @@
    "end": "02:27",
    "topic": "Tutto spiegabile, sostengono i diretti interessati",
    "vector_description": "tutto spiegabile sostengono diretti interessati procura crede chiediamo scosse vivrà oggi poi Garlasco errori RIS 2007 Chiara Poggi Alberto Stasi",
-   "summary": "Tutto spiegabile, sostengono i diretti interessati. La procura non ci crede…"
+   "summary": "Tutto spiegabile, sostengono i diretti interessati. La procura non ci crede…",
+   "speakers": []
   }
  ],
  "hooks": [
@@ -58,7 +62,8 @@
    "end": "01:05",
    "topic": "Cosa è accaduto, si domandano gli inquirenti in quel settembre 2007, quando provette e",
    "vector_description": "dormo tranquillo aspetto riva fiume tutti questi cadaveri possano passare recuperare dignità alberto stasi Garlasco errori RIS 2007 Chiara Poggi hook",
-   "summary": "Dormo tranquillo e aspetto sulla riva del fiume che tutti questi cadaveri possano passare per avere e recuperare la dignità che in maniera così scorretta si vuole tentare di toglierlo…"
+   "summary": "Dormo tranquillo e aspetto sulla riva del fiume che tutti questi cadaveri possano passare per avere e recuperare la dignità che in maniera così scorretta si vuole tentare di toglierlo…",
+   "speakers": []
   }
  ],
  "micro": [
@@ -68,7 +73,8 @@
    "end": "01:57",
    "topic": "Due corse piatte il 20 settembre, dopo quella bellissima del giorno precedente, che",
    "vector_description": "due corse piatte settembre dopo quella bellissima giorno precedente isolava dna chiara Garlasco errori RIS 2007 Chiara Poggi Alberto Stasi micro",
-   "summary": "Due corse piatte il 20 settembre, dopo quella bellissima del giorno precedente, che isolava il DNA di Chiara sui pedali della bici Bordeaux di Alberto qualcosa più di un indizio…"
+   "summary": "Due corse piatte il 20 settembre, dopo quella bellissima del giorno precedente, che isolava il DNA di Chiara sui pedali della bici Bordeaux di Alberto qualcosa più di un indizio…",
+   "speakers": []
   },
   {
    "micro_id": 2,
@@ -76,7 +82,8 @@
    "end": "02:27",
    "topic": "Tutto spiegabile, sostengono i diretti interessati (2)",
    "vector_description": "tutto spiegabile sostengono diretti interessati procura crede chiediamo scosse vivrà oggi poi Garlasco errori RIS 2007 Chiara Poggi Alberto Stasi micro",
-   "summary": "Tutto spiegabile, sostengono i diretti interessati. La procura non ci crede. Ci chiediamo allora quali scosse vivrà da oggi in poi il terremoto garlasco."
+   "summary": "Tutto spiegabile, sostengono i diretti interessati. La procura non ci crede. Ci chiediamo allora quali scosse vivrà da oggi in poi il terremoto garlasco.",
+   "speakers": []
   }
  ]
 }

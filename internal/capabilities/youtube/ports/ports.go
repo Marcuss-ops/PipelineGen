@@ -33,6 +33,9 @@ import (
 // without a second definition.
 type CopyrightTransform = youtubetypes.CopyrightTransform
 
+// TransformReceipt is the executor-confirmed copyright treatment proof.
+type TransformReceipt = mediaexec.TransformReceipt
+
 // DownloaderMetadata is the canonical app-layer DTO produced by every
 // video-metadata fetcher (yt-dlp dump-json, YouTube Data API, etc.).
 type DownloaderMetadata struct {
@@ -126,8 +129,9 @@ type VideoCutRequest struct {
 // VideoCutResult wraps the output of a video cut operation with the local file path
 // and the full video metadata captured from yt-dlp.
 type VideoCutResult struct {
-	LocalPath string
-	Metadata  *DownloaderMetadata
+	LocalPath        string
+	Metadata         *DownloaderMetadata
+	CopyrightReceipt *mediaexec.TransformReceipt
 }
 
 // VideoPipelinePort is the port for downloading + cutting YouTube video segments.

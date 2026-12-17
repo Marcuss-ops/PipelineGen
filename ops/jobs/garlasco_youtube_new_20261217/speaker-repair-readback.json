@@ -1,0 +1,1921 @@
+{
+ "checked": 82,
+ "bad": [
+  [
+   "yt_09OQepWLPwA_43_55_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_09OQepWLPwA_77_89_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_09OQepWLPwA_139_152_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_09OQepWLPwA_212_226_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_09OQepWLPwA_313_323_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_09OQepWLPwA_326_340_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_09OQepWLPwA_10_21_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_09OQepWLPwA_303_313_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_09OQepWLPwA_1_10_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_09OQepWLPwA_167_172_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_09OQepWLPwA_146_152_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_GZwkAV_1u7Q_0_14_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_GZwkAV_1u7Q_40_53_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_GZwkAV_1u7Q_72_86_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_GZwkAV_1u7Q_102_115_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_GZwkAV_1u7Q_102_112_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_GZwkAV_1u7Q_46_53_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_GZwkAV_1u7Q_53_59_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_Gz_gebKfn4Q_0_10_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_Gz_gebKfn4Q_55_68_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_Gz_gebKfn4Q_99_109_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_Gz_gebKfn4Q_137_147_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_Gz_gebKfn4Q_55_65_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_Gz_gebKfn4Q_109_117_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_Gz_gebKfn4Q_140_147_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_NnaoioJ0yIc_132_141_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_NnaoioJ0yIc_147_156_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_NnaoioJ0yIc_163_172_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_NnaoioJ0yIc_172_181_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_NnaoioJ0yIc_188_199_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_NnaoioJ0yIc_90_99_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_NnaoioJ0yIc_141_147_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_NnaoioJ0yIc_181_187_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_NnaoioJ0yIc_124_132_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_QtQ2n5_QjL0_39_53_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_QtQ2n5_QjL0_129_140_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_QtQ2n5_QjL0_219_233_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_QtQ2n5_QjL0_307_321_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_QtQ2n5_QjL0_407_421_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_QtQ2n5_QjL0_515_528_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_QtQ2n5_QjL0_394_404_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_QtQ2n5_QjL0_15_25_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_QtQ2n5_QjL0_234_242_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_QtQ2n5_QjL0_53_60_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_QtQ2n5_QjL0_394_400_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_TXHrtibkGfs_0_9_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_TXHrtibkGfs_29_43_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_TXHrtibkGfs_47_61_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_TXHrtibkGfs_67_81_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_TXHrtibkGfs_29_35_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_TXHrtibkGfs_10_17_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_TXHrtibkGfs_35_43_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_VY-2RNagvJM_10_23_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_VY-2RNagvJM_42_55_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_VY-2RNagvJM_52_66_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_VY-2RNagvJM_55_67_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_VY-2RNagvJM_42_52_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_VY-2RNagvJM_42_49_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_VY-2RNagvJM_49_55_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_ZC-FebEjcL4_23_33_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_ZC-FebEjcL4_62_72_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_ZC-FebEjcL4_87_98_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_ZC-FebEjcL4_117_126_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_ZC-FebEjcL4_146_160_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_ZC-FebEjcL4_98_110_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_ZC-FebEjcL4_15_23_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_ZC-FebEjcL4_137_146_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_ZC-FebEjcL4_110_117_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_g3Rft3UMqP4_17_26_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_g3Rft3UMqP4_35_49_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_g3Rft3UMqP4_58_70_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_g3Rft3UMqP4_81_89_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_g3Rft3UMqP4_26_36_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_g3Rft3UMqP4_26_35_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_g3Rft3UMqP4_0_8_v1",
+   [
+    "folder_id"
+   ],
+   [],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_hgT-uhf1iNM_0_10_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_hgT-uhf1iNM_23_37_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_hgT-uhf1iNM_61_74_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_hgT-uhf1iNM_68_81_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_hgT-uhf1iNM_68_74_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_hgT-uhf1iNM_61_68_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ],
+  [
+   "yt_hgT-uhf1iNM_74_81_v1",
+   [
+    "folder_id"
+   ],
+   [
+    "Luciano Garofano"
+   ],
+   null,
+   "INDEXED"
+  ]
+ ],
+ "rows": [
+  {
+   "asset_id": "yt_09OQepWLPwA_43_55_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_77_89_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_139_152_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_212_226_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_313_323_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_326_340_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_10_21_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_303_313_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_1_10_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_167_172_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_146_152_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_0_14_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_40_53_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_72_86_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_102_115_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_102_112_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_46_53_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_53_59_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_0_10_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_55_68_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_99_109_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_137_147_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_55_65_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_109_117_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_140_147_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_132_141_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_147_156_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_163_172_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_172_181_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_188_199_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_90_99_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_141_147_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_181_187_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_124_132_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_39_53_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_129_140_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_219_233_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_307_321_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_407_421_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_515_528_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_394_404_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_15_25_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_234_242_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_53_60_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_394_400_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_0_9_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_29_43_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_47_61_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_67_81_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_29_35_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_10_17_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_35_43_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_10_23_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_42_55_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_52_66_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_55_67_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_42_52_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_42_49_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_49_55_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_23_33_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_62_72_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_87_98_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_117_126_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_146_160_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_98_110_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_15_23_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_137_146_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_110_117_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_17_26_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_35_49_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_58_70_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_81_89_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_26_36_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_26_35_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_0_8_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_0_10_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_23_37_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_61_74_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_68_81_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_68_74_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_61_68_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_74_81_v1",
+   "ok": false,
+   "checks": {
+    "speakers": true,
+    "no_travaglio": true,
+    "content_hash": true,
+    "drive_file_id": true,
+    "folder_id": false,
+    "index_state": true,
+    "content_hash_top": true,
+    "receipt_preserved": true
+   }
+  }
+ ]
+}

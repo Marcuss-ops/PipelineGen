@@ -303,12 +303,28 @@ def main():
     durations = sources.get("durations") or [0] * len(urls)
     labels = sources.get("requested_for") or [""] * len(urls)
 
+    review_path = HERE / "speaker-review-map.json"
+    if not review_path.exists():
+        raise SystemExit("speaker-review-map.json mancante: revisione speaker obbligatoria")
+    review_map = json.loads(review_path.read_text()).get("videos") or {}
+
+    def reviewed_speakers(vid, start, end):
+        entry = review_map.get(vid) or {}
+        for seg in entry.get("segments") or []:
+            if seg.get("start") == start and seg.get("end") == end:
+                speakers = seg.get("speakers")
+                if not isinstance(speakers, list) or not all(isinstance(x, str) and x.strip() for x in speakers):
+                    raise SystemExit(f"speakers non valido nella mappa per {vid} {start}-{end}")
+                return list(speakers)
+        raise SystemExit(f"mappa speaker mancante per {vid} {start}-{end}")
+
     tags = {}
     for url, title, label, channel in zip(urls, titles, labels, channels):
         vid = url.split("v=")[-1].split("&")[0]
         subject = label.split(" / ")[0] if label else "Garlasco"
-        speaker = label.split(" / ")[-1] if label else "Garlasco"
-        tags[vid] = (subject, speaker)
+        info = (review_map.get(vid) or {}).get("topics") or {}
+        topic = info.get("editorial_topic") or (label.split(" / ", 1)[1] if " / " in label else "")
+        tags[vid] = (subject, topic)
 
     only = os.environ.get("ONLY", "").strip()
     for url, title, channel, duration_src, label in zip(urls, titles, channels, durations, labels):
@@ -345,8 +361,9 @@ def main():
         else:
             n_clips, n_hooks, n_micro = 8, 2, 2
 
-        subject, speaker = tags[vid]
-        extra = [subject, speaker, "Garlasco", "Chiara Poggi", "Alberto Stasi"]
+        subject, editorial_topic = tags[vid]
+        extra = [subject, editorial_topic, "Garlasco", "Chiara Poggi", "Alberto Stasi"]
+        extra = [x for x in extra if x]
 
         windows = pick_clip_windows(cues, n_clips, dur_i)
         used_pairs = {(w[0], w[1]) for w in windows}
@@ -362,6 +379,7 @@ def main():
                 "topic": topic,
                 "vector_description": make_vec(text, extra),
                 "summary": make_summary(text, 270, 2),
+                "speakers": reviewed_speakers(vid, mmss(s), mmss(e)),
             })
 
         hooks = []
@@ -381,6 +399,7 @@ def main():
                 "topic": make_topic(htext, used_topics, s),
                 "vector_description": make_vec(htext, extra + ["hook"]),
                 "summary": make_summary(htext, 240, 2),
+                "speakers": reviewed_speakers(vid, mmss(s), mmss(e)),
             })
 
         micro = []
@@ -400,6 +419,7 @@ def main():
                 "topic": make_topic(mtext, used_topics, s),
                 "vector_description": make_vec(mtext, extra + ["micro"]),
                 "summary": make_summary(mtext, 220, 5),
+                "speakers": reviewed_speakers(vid, mmss(s), mmss(e)),
             })
 
         all_text = " ".join(c["text"] for c in cues)
@@ -413,7 +433,8 @@ def main():
             "title": title,
             "channel": channel,
             "celebrity": subject,
-            "speakers": [x for x in [speaker, "Marco Travaglio"] if x],
+            "editorial_topics": [editorial_topic] if editorial_topic else [],
+            "speakers": [],
             "mentioned_people": mentioned[:16],
             "folder_id": FOLDER,
             "subfolder_name": f"{SUBFOLDER_PREFIX}{vid}",

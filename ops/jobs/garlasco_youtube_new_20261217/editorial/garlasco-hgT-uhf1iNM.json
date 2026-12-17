@@ -4,10 +4,10 @@
  "title": "Garlasco, Garofano all'uscita dalla procura di Pavia",
  "channel": "Il Mattino",
  "celebrity": "Garlasco",
- "speakers": [
-  "Luciano Garofano",
-  "Marco Travaglio"
+ "editorial_topics": [
+  "Luciano Garofano"
  ],
+ "speakers": [],
  "mentioned_people": [
   "Chiara Poggi",
   "Alberto Stasi",
@@ -23,7 +23,10 @@
    "end": "00:10",
    "topic": "Non c'erano domande, come ha detto il mio avvocato Carra, la procura non ha ritenuto di",
    "vector_description": "domande mio avvocato carra procura ritenuto menti interrogarmi tenuto chiarire tutto già Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
-   "summary": "Non c'erano domande, come ha detto il mio avvocato Carra, la procura non ha ritenuto di avere le menti per interrogarmi, ma io ho tenuto a chiarire tutto quello che già nel frattempo"
+   "summary": "Non c'erano domande, come ha detto il mio avvocato Carra, la procura non ha ritenuto di avere le menti per interrogarmi, ma io ho tenuto a chiarire tutto quello che già nel frattempo",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   },
   {
    "clip_id": 2,
@@ -31,7 +34,10 @@
    "end": "00:37",
    "topic": "L'abbiamo gesuto soltanto dal credito per posizione, quindi ho chiarito tutto quello",
    "vector_description": "abbiamo gesuto soltanto credito posizione chiarito tutto naturalmente mia conoscenza rispondendo tutti Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
-   "summary": "l'abbiamo gesuto soltanto dal credito per posizione, quindi ho chiarito tutto quello che naturalmente è mia conoscenza rispondendo che io e tutti i miei collaboratori abbiamo sempre lavorato onestamente e colgo l'occasione per dirvi che davvero non ho mai visto una…"
+   "summary": "l'abbiamo gesuto soltanto dal credito per posizione, quindi ho chiarito tutto quello che naturalmente è mia conoscenza rispondendo che io e tutti i miei collaboratori abbiamo sempre lavorato onestamente e colgo l'occasione per dirvi che davvero non ho mai visto una…",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   },
   {
    "clip_id": 3,
@@ -39,7 +45,10 @@
    "end": "01:14",
    "topic": "Delle realtà, questo è veramente vergognoso",
    "vector_description": "ricordo realtà veramente vergognoso sereno ricevuto ringrazio procura repubblica chiarito tutto ricordava Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
-   "summary": "delle realtà, questo è veramente vergognoso…"
+   "summary": "delle realtà, questo è veramente vergognoso…",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   },
   {
    "clip_id": 4,
@@ -47,7 +56,10 @@
    "end": "01:21",
    "topic": "La procura della Repubblica e ho chiarito tutto quello che ricordava anche il non",
    "vector_description": "nascondere ricordo procura repubblica chiarito tutto ricordava cui tutti avete strumentalizzato miei Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
-   "summary": "la procura della Repubblica e ho chiarito tutto quello che ricordava anche il non ricordo su cui tutti voi avete strumentalizzato perché i miei non ricordo sono stati presi ad esempio di cose che io volevo nascondere, io non avevo da nascondere nulla e non ho da…"
+   "summary": "la procura della Repubblica e ho chiarito tutto quello che ricordava anche il non ricordo su cui tutti voi avete strumentalizzato perché i miei non ricordo sono stati presi ad esempio di cose che io volevo nascondere, io non avevo da nascondere nulla e non ho da…",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   }
  ],
  "hooks": [
@@ -57,7 +69,10 @@
    "end": "01:14",
    "topic": "La procura della Repubblica e ho chiarito tutto quello che ricordava anche il non (2)",
    "vector_description": "ricordo procura repubblica chiarito tutto ricordava cui tutti avete strumentalizzato miei presi Garlasco Luciano Garofano Chiara Poggi Alberto Stasi hook",
-   "summary": "la procura della Repubblica e ho chiarito tutto quello che ricordava anche il non ricordo su cui tutti voi avete strumentalizzato perché i miei non ricordo sono stati presi ad esempio"
+   "summary": "la procura della Repubblica e ho chiarito tutto quello che ricordava anche il non ricordo su cui tutti voi avete strumentalizzato perché i miei non ricordo sono stati presi ad esempio",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   }
  ],
  "micro": [
@@ -67,7 +82,10 @@
    "end": "01:08",
    "topic": "Delle realtà, questo è veramente vergognoso (2)",
    "vector_description": "realtà veramente vergognoso sereno ricevuto ringrazio procura repubblica chiarito tutto ricordava ricordo Garlasco Luciano Garofano Chiara Poggi Alberto Stasi micro",
-   "summary": "delle realtà, questo è veramente vergognoso. Sono sereno di essere stato ricevuto e ringrazio la procura della Repubblica e ho chiarito tutto quello che ricordava anche il non ricordo"
+   "summary": "delle realtà, questo è veramente vergognoso. Sono sereno di essere stato ricevuto e ringrazio la procura della Repubblica e ho chiarito tutto quello che ricordava anche il non ricordo",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   },
   {
    "micro_id": 2,
@@ -75,7 +93,10 @@
    "end": "01:21",
    "topic": "Su cui tutti voi avete strumentalizzato perché i miei non ricordo sono stati presi ad",
    "vector_description": "nascondere cui tutti avete strumentalizzato miei ricordo presi esempio cose volevo avevo Garlasco Luciano Garofano Chiara Poggi Alberto Stasi micro",
-   "summary": "su cui tutti voi avete strumentalizzato perché i miei non ricordo sono stati presi ad esempio di cose che io volevo nascondere, io non avevo da nascondere nulla e non ho da nascondere."
+   "summary": "su cui tutti voi avete strumentalizzato perché i miei non ricordo sono stati presi ad esempio di cose che io volevo nascondere, io non avevo da nascondere nulla e non ho da nascondere.",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   }
  ]
 }

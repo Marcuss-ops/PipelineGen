@@ -1,0 +1,693 @@
+{
+ "schema_version": 1,
+ "reviewed_at": "2026-12-17",
+ "rules": {
+  "empty_list": "speaker non identificato",
+  "marco_travaglio": "rimosso: non presenta nei video",
+  "tg1_sample": "TXHrtibkGfs verificato: Garofano citato, non parla"
+ },
+ "videos": {
+  "09OQepWLPwA": {
+   "topics": {
+    "requested_for": "Garlasco / De Stefano Capra",
+    "editorial_topic": "De Stefano Capra"
+   },
+   "segments": [
+    {
+     "start": "00:01",
+     "end": "00:10",
+     "speakers": [],
+     "reason": "Commento in studio su De Stefano/Capra; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "00:10",
+     "end": "00:21",
+     "speakers": [],
+     "reason": "Commento in studio su De Stefano/Capra; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "00:43",
+     "end": "00:55",
+     "speakers": [],
+     "reason": "Commento in studio su De Stefano/Capra; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "01:17",
+     "end": "01:29",
+     "speakers": [],
+     "reason": "Commento in studio su De Stefano/Capra; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "02:19",
+     "end": "02:32",
+     "speakers": [],
+     "reason": "Commento in studio su De Stefano/Capra; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "02:26",
+     "end": "02:32",
+     "speakers": [],
+     "reason": "Commento in studio su De Stefano/Capra; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "02:47",
+     "end": "02:52",
+     "speakers": [],
+     "reason": "Commento in studio su De Stefano/Capra; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "03:32",
+     "end": "03:46",
+     "speakers": [],
+     "reason": "Commento in studio su De Stefano/Capra; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "05:03",
+     "end": "05:13",
+     "speakers": [],
+     "reason": "Commento in studio su De Stefano/Capra; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "05:13",
+     "end": "05:23",
+     "speakers": [],
+     "reason": "Commento in studio su De Stefano/Capra; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "05:26",
+     "end": "05:40",
+     "speakers": [],
+     "reason": "Commento in studio su De Stefano/Capra; speaker non diarizzati con certezza.",
+     "review_required": true
+    }
+   ]
+  },
+  "GZwkAV_1u7Q": {
+   "topics": {
+    "requested_for": "Garlasco / prove RIS",
+    "editorial_topic": "prove RIS"
+   },
+   "segments": [
+    {
+     "start": "00:00",
+     "end": "00:14",
+     "speakers": [],
+     "reason": "Label tematica prove RIS; intervistato non identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "00:40",
+     "end": "00:53",
+     "speakers": [],
+     "reason": "Label tematica prove RIS; intervistato non identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "00:46",
+     "end": "00:53",
+     "speakers": [],
+     "reason": "Label tematica prove RIS; intervistato non identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "00:53",
+     "end": "00:59",
+     "speakers": [],
+     "reason": "Label tematica prove RIS; intervistato non identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "01:12",
+     "end": "01:26",
+     "speakers": [],
+     "reason": "Label tematica prove RIS; intervistato non identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "01:42",
+     "end": "01:55",
+     "speakers": [],
+     "reason": "Label tematica prove RIS; intervistato non identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "01:42",
+     "end": "01:52",
+     "speakers": [],
+     "reason": "Label tematica prove RIS; intervistato non identificato con certezza.",
+     "review_required": true
+    }
+   ]
+  },
+  "Gz_gebKfn4Q": {
+   "topics": {
+    "requested_for": "Garlasco / errori RIS 2007",
+    "editorial_topic": "errori RIS 2007"
+   },
+   "segments": [
+    {
+     "start": "00:00",
+     "end": "00:10",
+     "speakers": [],
+     "reason": "Servizio Rai con voce narrante e citazione letta; nessuno speaker identificato.",
+     "review_required": true
+    },
+    {
+     "start": "00:55",
+     "end": "01:08",
+     "speakers": [],
+     "reason": "Servizio Rai con voce narrante e citazione letta; nessuno speaker identificato.",
+     "review_required": true
+    },
+    {
+     "start": "00:55",
+     "end": "01:05",
+     "speakers": [],
+     "reason": "Servizio Rai con voce narrante e citazione letta; nessuno speaker identificato.",
+     "review_required": true
+    },
+    {
+     "start": "01:39",
+     "end": "01:49",
+     "speakers": [],
+     "reason": "Servizio Rai con voce narrante e citazione letta; nessuno speaker identificato.",
+     "review_required": true
+    },
+    {
+     "start": "01:49",
+     "end": "01:57",
+     "speakers": [],
+     "reason": "Servizio Rai con voce narrante e citazione letta; nessuno speaker identificato.",
+     "review_required": true
+    },
+    {
+     "start": "02:17",
+     "end": "02:27",
+     "speakers": [],
+     "reason": "Servizio Rai con voce narrante e citazione letta; nessuno speaker identificato.",
+     "review_required": true
+    },
+    {
+     "start": "02:20",
+     "end": "02:27",
+     "speakers": [],
+     "reason": "Servizio Rai con voce narrante e citazione letta; nessuno speaker identificato.",
+     "review_required": true
+    }
+   ]
+  },
+  "NnaoioJ0yIc": {
+   "topics": {
+    "requested_for": "Garlasco / Giletti Garofano",
+    "editorial_topic": "Giletti Garofano"
+   },
+   "segments": [
+    {
+     "start": "01:30",
+     "end": "01:39",
+     "speakers": [],
+     "reason": "Clip talk Giletti/Garofano; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "02:04",
+     "end": "02:12",
+     "speakers": [],
+     "reason": "Clip talk Giletti/Garofano; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "02:12",
+     "end": "02:21",
+     "speakers": [],
+     "reason": "Clip talk Giletti/Garofano; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "02:21",
+     "end": "02:27",
+     "speakers": [],
+     "reason": "Clip talk Giletti/Garofano; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "02:27",
+     "end": "02:36",
+     "speakers": [],
+     "reason": "Clip talk Giletti/Garofano; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "02:43",
+     "end": "02:52",
+     "speakers": [],
+     "reason": "Clip talk Giletti/Garofano; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "02:52",
+     "end": "03:01",
+     "speakers": [],
+     "reason": "Clip talk Giletti/Garofano; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "03:01",
+     "end": "03:07",
+     "speakers": [],
+     "reason": "Clip talk Giletti/Garofano; speaker non diarizzati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "03:08",
+     "end": "03:19",
+     "speakers": [],
+     "reason": "Clip talk Giletti/Garofano; speaker non diarizzati con certezza.",
+     "review_required": true
+    }
+   ]
+  },
+  "QtQ2n5_QjL0": {
+   "topics": {
+    "requested_for": "Garlasco / perito De Stefano",
+    "editorial_topic": "perito De Stefano"
+   },
+   "segments": [
+    {
+     "start": "00:15",
+     "end": "00:25",
+     "speakers": [],
+     "reason": "Intervista al perito De Stefano con domande della conduttrice; speaker non separati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "00:39",
+     "end": "00:53",
+     "speakers": [],
+     "reason": "Intervista al perito De Stefano con domande della conduttrice; speaker non separati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "00:53",
+     "end": "01:00",
+     "speakers": [],
+     "reason": "Intervista al perito De Stefano con domande della conduttrice; speaker non separati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "02:09",
+     "end": "02:20",
+     "speakers": [],
+     "reason": "Intervista al perito De Stefano con domande della conduttrice; speaker non separati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "03:39",
+     "end": "03:53",
+     "speakers": [],
+     "reason": "Intervista al perito De Stefano con domande della conduttrice; speaker non separati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "03:54",
+     "end": "04:02",
+     "speakers": [],
+     "reason": "Intervista al perito De Stefano con domande della conduttrice; speaker non separati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "05:07",
+     "end": "05:21",
+     "speakers": [],
+     "reason": "Intervista al perito De Stefano con domande della conduttrice; speaker non separati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "06:34",
+     "end": "06:44",
+     "speakers": [],
+     "reason": "Intervista al perito De Stefano con domande della conduttrice; speaker non separati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "06:34",
+     "end": "06:40",
+     "speakers": [],
+     "reason": "Intervista al perito De Stefano con domande della conduttrice; speaker non separati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "06:47",
+     "end": "07:01",
+     "speakers": [],
+     "reason": "Intervista al perito De Stefano con domande della conduttrice; speaker non separati con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "08:35",
+     "end": "08:48",
+     "speakers": [],
+     "reason": "Intervista al perito De Stefano con domande della conduttrice; speaker non separati con certezza.",
+     "review_required": true
+    }
+   ]
+  },
+  "TXHrtibkGfs": {
+   "topics": {
+    "requested_for": "Garlasco / Luciano Garofano",
+    "editorial_topic": "Luciano Garofano"
+   },
+   "segments": [
+    {
+     "start": "00:00",
+     "end": "00:09",
+     "speakers": [],
+     "reason": "Voce narrante del servizio Tg1; Garofano e citato indirettamente e non parla nel segmento.",
+     "review_required": false
+    },
+    {
+     "start": "00:10",
+     "end": "00:17",
+     "speakers": [],
+     "reason": "Voce narrante del servizio Tg1; Garofano e citato indirettamente e non parla nel segmento.",
+     "review_required": false
+    },
+    {
+     "start": "00:29",
+     "end": "00:43",
+     "speakers": [],
+     "reason": "Voce narrante del servizio Tg1; Garofano e citato indirettamente e non parla nel segmento.",
+     "review_required": false
+    },
+    {
+     "start": "00:29",
+     "end": "00:35",
+     "speakers": [],
+     "reason": "Voce narrante del servizio Tg1; Garofano e citato indirettamente e non parla nel segmento.",
+     "review_required": false
+    },
+    {
+     "start": "00:35",
+     "end": "00:43",
+     "speakers": [],
+     "reason": "Voce narrante del servizio Tg1; Garofano e citato indirettamente e non parla nel segmento.",
+     "review_required": false
+    },
+    {
+     "start": "00:47",
+     "end": "01:01",
+     "speakers": [],
+     "reason": "Voce narrante del servizio Tg1; Garofano e citato indirettamente e non parla nel segmento.",
+     "review_required": false
+    },
+    {
+     "start": "01:07",
+     "end": "01:21",
+     "speakers": [],
+     "reason": "Voce narrante del servizio Tg1; Garofano e citato indirettamente e non parla nel segmento.",
+     "review_required": false
+    }
+   ]
+  },
+  "VY-2RNagvJM": {
+   "topics": {
+    "requested_for": "Garlasco / Luciano Garofano",
+    "editorial_topic": "Luciano Garofano"
+   },
+   "segments": [
+    {
+     "start": "00:10",
+     "end": "00:23",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano davanti alla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    },
+    {
+     "start": "00:42",
+     "end": "00:55",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano davanti alla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    },
+    {
+     "start": "00:42",
+     "end": "00:52",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano davanti alla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    },
+    {
+     "start": "00:42",
+     "end": "00:49",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano davanti alla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    },
+    {
+     "start": "00:49",
+     "end": "00:55",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano davanti alla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    },
+    {
+     "start": "00:52",
+     "end": "01:06",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano davanti alla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    },
+    {
+     "start": "00:55",
+     "end": "01:07",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano davanti alla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    }
+   ]
+  },
+  "ZC-FebEjcL4": {
+   "topics": {
+    "requested_for": "Garlasco / Luciano Garofano",
+    "editorial_topic": "Luciano Garofano"
+   },
+   "segments": [
+    {
+     "start": "00:15",
+     "end": "00:23",
+     "speakers": [],
+     "reason": "Servizio TG La7 con voce narrante; nessuno speaker identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "00:23",
+     "end": "00:33",
+     "speakers": [],
+     "reason": "Servizio TG La7 con voce narrante; nessuno speaker identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "01:02",
+     "end": "01:12",
+     "speakers": [],
+     "reason": "Servizio TG La7 con voce narrante; nessuno speaker identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "01:27",
+     "end": "01:38",
+     "speakers": [],
+     "reason": "Servizio TG La7 con voce narrante; nessuno speaker identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "01:38",
+     "end": "01:50",
+     "speakers": [],
+     "reason": "Servizio TG La7 con voce narrante; nessuno speaker identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "01:50",
+     "end": "01:57",
+     "speakers": [],
+     "reason": "Servizio TG La7 con voce narrante; nessuno speaker identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "01:57",
+     "end": "02:06",
+     "speakers": [],
+     "reason": "Servizio TG La7 con voce narrante; nessuno speaker identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "02:17",
+     "end": "02:26",
+     "speakers": [],
+     "reason": "Servizio TG La7 con voce narrante; nessuno speaker identificato con certezza.",
+     "review_required": true
+    },
+    {
+     "start": "02:26",
+     "end": "02:40",
+     "speakers": [],
+     "reason": "Servizio TG La7 con voce narrante; nessuno speaker identificato con certezza.",
+     "review_required": true
+    }
+   ]
+  },
+  "g3Rft3UMqP4": {
+   "topics": {
+    "requested_for": "Garlasco / RIS Palmegiani Taormina",
+    "editorial_topic": "RIS Palmegiani Taormina"
+   },
+   "segments": [
+    {
+     "start": "00:00",
+     "end": "00:08",
+     "speakers": [],
+     "reason": "Label tematica RIS Palmegiani Taormina; speaker non diarizzato, lista vuota conservativa.",
+     "review_required": true
+    },
+    {
+     "start": "00:17",
+     "end": "00:26",
+     "speakers": [],
+     "reason": "Label tematica RIS Palmegiani Taormina; speaker non diarizzato, lista vuota conservativa.",
+     "review_required": true
+    },
+    {
+     "start": "00:26",
+     "end": "00:36",
+     "speakers": [],
+     "reason": "Label tematica RIS Palmegiani Taormina; speaker non diarizzato, lista vuota conservativa.",
+     "review_required": true
+    },
+    {
+     "start": "00:26",
+     "end": "00:35",
+     "speakers": [],
+     "reason": "Label tematica RIS Palmegiani Taormina; speaker non diarizzato, lista vuota conservativa.",
+     "review_required": true
+    },
+    {
+     "start": "00:35",
+     "end": "00:49",
+     "speakers": [],
+     "reason": "Label tematica RIS Palmegiani Taormina; speaker non diarizzato, lista vuota conservativa.",
+     "review_required": true
+    },
+    {
+     "start": "00:58",
+     "end": "01:10",
+     "speakers": [],
+     "reason": "Label tematica RIS Palmegiani Taormina; speaker non diarizzato, lista vuota conservativa.",
+     "review_required": true
+    },
+    {
+     "start": "01:21",
+     "end": "01:29",
+     "speakers": [],
+     "reason": "Label tematica RIS Palmegiani Taormina; speaker non diarizzato, lista vuota conservativa.",
+     "review_required": true
+    }
+   ]
+  },
+  "hgT-uhf1iNM": {
+   "topics": {
+    "requested_for": "Garlasco / Luciano Garofano",
+    "editorial_topic": "Luciano Garofano"
+   },
+   "segments": [
+    {
+     "start": "00:00",
+     "end": "00:10",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano all uscita dalla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    },
+    {
+     "start": "00:23",
+     "end": "00:37",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano all uscita dalla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    },
+    {
+     "start": "01:01",
+     "end": "01:14",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano all uscita dalla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    },
+    {
+     "start": "01:01",
+     "end": "01:08",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano all uscita dalla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    },
+    {
+     "start": "01:08",
+     "end": "01:21",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano all uscita dalla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    },
+    {
+     "start": "01:08",
+     "end": "01:14",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano all uscita dalla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    },
+    {
+     "start": "01:14",
+     "end": "01:21",
+     "speakers": [
+      "Luciano Garofano"
+     ],
+     "reason": "Audio diretto di Luciano Garofano all uscita dalla procura; prima persona verificata nelle cue.",
+     "review_required": false
+    }
+   ]
+  }
+ }
+}

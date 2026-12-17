@@ -3,7 +3,10 @@
 // pure data contracts; no FFmpeg, process, or transport dependencies.
 package media
 
-import "time"
+import (
+	"fmt"
+	"time"
+)
 
 // VideoProfile describes the fully resolved video artifact independently of
 // configuration, transport, or encoder implementation.
@@ -171,4 +174,73 @@ type MediaInfo struct {
 	AudioStreamCount              int
 	FPSNum, FPSDen                int
 	AudioProfile                  string
+}
+
+// CopyrightProfileRevision identifies the exact copyright filter recipe
+// implemented by the media executor (BrainRust config::COPYRIGHT_PROFILE_REVISION).
+const CopyrightProfileRevision = "copyright.v1"
+
+// TransformReceipt is the executor-confirmed proof that a copyright treatment
+// was actually applied to the published output bytes. Emitted by the Rust
+// mediaexec.v2 response only after the filter plan succeeds.
+type TransformReceipt struct {
+	ProfileRevision    string  `json:"profile_revision"`
+	ZoomPercent        float64 `json:"zoom_percent"`
+	Mirror             bool    `json:"mirror"`
+	OldTVAudio         bool    `json:"old_tv_audio"`
+	VideoFilterApplied bool    `json:"video_filter_applied"`
+	AudioFilterApplied bool    `json:"audio_filter_applied"`
+	AudioStatus        string  `json:"audio_status"`
+	OutputSHA256       string  `json:"output_sha256"`
+}
+
+// ValidateFor checks that the receipt proves the requested policy on the
+// exact output file. Fail-closed: a missing/changed operation or a digest
+// mismatch is an error.
+func (r *TransformReceipt) ValidateFor(policy *CopyrightTransform, outputSHA256 string, noAudio bool) error {
+	if policy == nil || !policy.Active() {
+		return nil
+	}
+	if r == nil {
+		return fmt.Errorf("COPYRIGHT_RECEIPT_MISSING: requested treatment has no executor receipt")
+	}
+	if r.ProfileRevision != CopyrightProfileRevision {
+		return fmt.Errorf("COPYRIGHT_RECEIPT_PROFILE: got %q want %q", r.ProfileRevision, CopyrightProfileRevision)
+	}
+	if r.ZoomPercent != policy.ZoomPercent || r.Mirror != policy.Mirror || r.OldTVAudio != policy.OldTVAudio {
+		return fmt.Errorf("COPYRIGHT_RECEIPT_MISMATCH: receipt policy zoom=%v mirror=%v old_tv_audio=%v, requested zoom=%v mirror=%v old_tv_audio=%v",
+			r.ZoomPercent, r.Mirror, r.OldTVAudio, policy.ZoomPercent, policy.Mirror, policy.OldTVAudio)
+	}
+	if !r.VideoFilterApplied {
+		return fmt.Errorf("COPYRIGHT_RECEIPT_UNAPPLIED: video filter was not applied")
+	}
+	if policy.OldTVAudio {
+		if noAudio {
+			return fmt.Errorf("COPYRIGHT_RECEIPT_AUDIO: old_tv_audio requested but audio was discarded")
+		}
+		if r.AudioStatus != "applied" || !r.AudioFilterApplied {
+			return fmt.Errorf("COPYRIGHT_RECEIPT_AUDIO: status=%q applied=%v, want applied", r.AudioStatus, r.AudioFilterApplied)
+		}
+	} else if r.AudioFilterApplied || r.AudioStatus != "not_requested" {
+		return fmt.Errorf("COPYRIGHT_RECEIPT_AUDIO: unexpected audio treatment status=%q applied=%v", r.AudioStatus, r.AudioFilterApplied)
+	}
+	if !isCanonicalSHA256(r.OutputSHA256) {
+		return fmt.Errorf("COPYRIGHT_RECEIPT_SHA: invalid output_sha256 %q", r.OutputSHA256)
+	}
+	if outputSHA256 != "" && r.OutputSHA256 != outputSHA256 {
+		return fmt.Errorf("COPYRIGHT_RECEIPT_SHA: got %s want %s", r.OutputSHA256, outputSHA256)
+	}
+	return nil
+}
+
+func isCanonicalSHA256(value string) bool {
+	if len(value) != 64 {
+		return false
+	}
+	for _, c := range value {
+		if !((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')) {
+			return false
+		}
+	}
+	return true
 }

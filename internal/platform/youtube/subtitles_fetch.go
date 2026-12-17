@@ -62,7 +62,7 @@ import (
 // alongside the -o output template (yt-dlp accepts global options
 // before OR after the positional URL).
 func (a *SubtitleFetcherAdapter) FetchFullVTT(ctx context.Context, videoURL string) ([]TimedEntry, error) {
-	res, err := a.fetchVTTPath(ctx, videoURL, a.langs)
+	res, err := a.fetchVTTPath(ctx, videoURL, a.langs, "")
 	if err != nil || res.Path == "" {
 		return nil, err
 	}
@@ -75,6 +75,12 @@ type fetchedSubtitle struct {
 	Path        string
 	Language    string
 	AutoCaption bool
+	Provenance  subtitleProvenanceRecord
+}
+
+func (a *SubtitleFetcherAdapter) fetchedWithProvenance(videoID, path, lang string, auto bool) fetchedSubtitle {
+	prov := resolveSubtitleProvenance(a.cacheDir, videoID, path, lang, auto)
+	return fetchedSubtitle{Path: path, Language: lang, AutoCaption: auto, Provenance: prov}
 }
 
 // fetchVTTPath is the single download policy for both public entry points:
@@ -86,7 +92,7 @@ type fetchedSubtitle struct {
 //
 // Resolution after a run always prefers a configured language, then the first
 // alphabetical <id>.<lang>.vtt, labelled with its real filename language.
-func (a *SubtitleFetcherAdapter) fetchVTTPath(ctx context.Context, videoURL, langs string) (fetchedSubtitle, error) {
+func (a *SubtitleFetcherAdapter) fetchVTTPath(ctx context.Context, videoURL, langs, explicitLang string) (fetchedSubtitle, error) {
 	if a.cacheDir == "" {
 		return fetchedSubtitle{}, fmt.Errorf("subtitles: cacheDir is required")
 	}
@@ -94,6 +100,7 @@ func (a *SubtitleFetcherAdapter) fetchVTTPath(ctx context.Context, videoURL, lan
 		return fetchedSubtitle{}, fmt.Errorf("subtitles: videoURL is required")
 	}
 	id := extractIDFromURL(videoURL)
+	effectiveLangs := filterCompatibleLangs(langs, explicitLang)
 
 	// The gate is the CONFIGURED-language lookup, not the plain lookup: a
 	// leftover VTT in a language outside media.multilingual (an older run
@@ -101,9 +108,11 @@ func (a *SubtitleFetcherAdapter) fetchVTTPath(ctx context.Context, videoURL, lan
 	// adapter that the requested language is already on disk — otherwise
 	// the configured language is never downloaded and the clip ships
 	// whatever happened to be cached, labelled as if it were the
-	// configured one.
-	if cachedPath, ok := a.resolveConfiguredVTTIn(id, langs); ok {
-		return fetchedSubtitle{Path: cachedPath, Language: vttLanguageToken(id, cachedPath)}, nil
+	// configured one. With an explicit language request only compatible
+	// candidates (and never an unlabelled legacy bare file) are eligible.
+	if cachedPath, ok := a.resolveCompatibleCachedVTT(id, effectiveLangs, explicitLang); ok {
+		lang := vttLanguageToken(id, cachedPath)
+		return a.fetchedWithProvenance(id, cachedPath, lang, false), nil
 	}
 	if err := os.MkdirAll(a.cacheDir, 0o755); err != nil {
 		return fetchedSubtitle{}, fmt.Errorf("subtitles: mkdir cache: %w", err)
@@ -112,19 +121,21 @@ func (a *SubtitleFetcherAdapter) fetchVTTPath(ctx context.Context, videoURL, lan
 	args = append(args,
 		"--write-auto-subs",
 		"--write-subs",
+		"--write-info-json",
 		"--skip-download",
-		"--sub-langs", langs,
+		"--sub-langs", effectiveLangs,
 		"--sub-format", "vtt",
 		"--convert-subs", "vtt",
 	)
 	args = append(args, videoURL)
 	args = append(args, "-o", filepath.Join(a.cacheDir, "%(id)s.%(ext)s"))
 	_, stderr, runErr := a.runner.Run(ctx, a.ytdlpPath, args)
-	if cachedPath, ok := a.resolveConfiguredVTTIn(id, langs); ok {
-		return fetchedSubtitle{Path: cachedPath, Language: vttLanguageToken(id, cachedPath)}, nil
+	if cachedPath, ok := a.resolveCompatibleCachedVTT(id, effectiveLangs, explicitLang); ok {
+		lang := vttLanguageToken(id, cachedPath)
+		return a.fetchedWithProvenance(id, cachedPath, lang, false), nil
 	}
-	if cachedPath, lang, ok := a.resolveCachedVTT(id); ok {
-		return fetchedSubtitle{Path: cachedPath, Language: lang}, nil
+	if cachedPath, lang, ok := a.resolveCachedVTT(id, explicitLang); ok {
+		return a.fetchedWithProvenance(id, cachedPath, lang, false), nil
 	}
 	// A non-zero yt-dlp run with no VTT is NOT the same as "no captions":
 	// bot-check, expired cookies and n-challenge failures used to be dropped
@@ -136,12 +147,18 @@ func (a *SubtitleFetcherAdapter) fetchVTTPath(ctx context.Context, videoURL, lan
 
 	// Second attempt: AUTO captions only, bounded. One run, at most 10
 	// files, same cache dir. No --write-subs: a manual track was already
-	// searched above. Nothing is written outside cacheDir.
+	// searched above. Nothing is written outside cacheDir. An explicit
+	// language request restricts the fallback to compatible languages.
+	autoSubLangs := "all"
+	if strings.TrimSpace(explicitLang) != "" {
+		autoSubLangs = explicitLang
+	}
 	autoArgs := a.cmdBuilder.BaseArgs(videoURL, a.useCookies)
 	autoArgs = append(autoArgs,
 		"--write-auto-subs",
+		"--write-info-json",
 		"--skip-download",
-		"--sub-langs", "all",
+		"--sub-langs", autoSubLangs,
 		"--sub-format", "vtt",
 		"--convert-subs", "vtt",
 		"--max-downloads", "10",
@@ -149,8 +166,8 @@ func (a *SubtitleFetcherAdapter) fetchVTTPath(ctx context.Context, videoURL, lan
 	autoArgs = append(autoArgs, videoURL)
 	autoArgs = append(autoArgs, "-o", filepath.Join(a.cacheDir, "%(id)s.%(ext)s"))
 	_, autoStderr, autoErr := a.runner.Run(ctx, a.ytdlpPath, autoArgs)
-	if path, lang, ok := a.resolveCachedVTT(id); ok {
-		return fetchedSubtitle{Path: path, Language: lang, AutoCaption: true}, nil
+	if path, lang, ok := a.resolveCachedVTT(id, explicitLang); ok {
+		return a.fetchedWithProvenance(id, path, lang, true), nil
 	}
 	if fail := subtitleRunFailure(autoErr, autoStderr); fail != nil {
 		return fetchedSubtitle{}, fail
@@ -219,8 +236,27 @@ func splitLangs(langs string) []string {
 //
 // The returned token is raw ("it", "pt-BR", "zh-Hans", "it-orig"); mapping
 // it to BCP-47 is the facade's job, not this leaf's.
-func (a *SubtitleFetcherAdapter) resolveCachedVTT(videoID string) (string, string, bool) {
+func (a *SubtitleFetcherAdapter) resolveCachedVTT(videoID string, explicitLang ...string) (string, string, bool) {
 	if videoID == "" || a.cacheDir == "" {
+		return "", "", false
+	}
+	explicit := ""
+	if len(explicitLang) > 0 {
+		explicit = strings.TrimSpace(explicitLang[0])
+	}
+	if explicit != "" {
+		langs := filterCompatibleLangs(a.langs, explicit)
+		if p, ok := a.resolveCompatibleCachedVTT(videoID, langs, explicit); ok {
+			return p, vttLanguageToken(videoID, p), true
+		}
+		matches, _ := filepath.Glob(filepath.Join(a.cacheDir, videoID+".*.vtt"))
+		sort.Strings(matches)
+		for _, p := range matches {
+			token := vttLanguageToken(videoID, p)
+			if token != "" && subtitleLanguageCompatible(explicit, token) {
+				return p, token, true
+			}
+		}
 		return "", "", false
 	}
 	if p, ok := a.resolveCachedConfiguredVTT(videoID); ok {
@@ -232,6 +268,42 @@ func (a *SubtitleFetcherAdapter) resolveCachedVTT(videoID string) (string, strin
 		return matches[0], vttLanguageToken(videoID, matches[0]), true
 	}
 	return "", "", false
+}
+
+// resolveCompatibleCachedVTT limits cache lookup to languages compatible with
+// an explicit request. A bare legacy <id>.vtt has no language token and is not
+// accepted when the caller requires a specific language.
+func (a *SubtitleFetcherAdapter) resolveCompatibleCachedVTT(videoID, langs, explicitLang string) (string, bool) {
+	if strings.TrimSpace(explicitLang) == "" {
+		return a.resolveConfiguredVTTIn(videoID, langs)
+	}
+	if videoID == "" || a.cacheDir == "" {
+		return "", false
+	}
+	for _, lang := range splitLangs(langs) {
+		if !subtitleLanguageCompatible(explicitLang, lang) {
+			continue
+		}
+		for _, cand := range []string{
+			filepath.Join(a.cacheDir, videoID+"."+lang+".vtt"),
+			filepath.Join(a.cacheDir, videoID+"."+lang+"-orig.vtt"),
+		} {
+			if fileExists(cand) {
+				return cand, true
+			}
+		}
+	}
+	for _, lang := range splitLangs(langs) {
+		if !subtitleLanguageCompatible(explicitLang, lang) {
+			continue
+		}
+		matches, _ := filepath.Glob(filepath.Join(a.cacheDir, videoID+"."+lang+"-*.vtt"))
+		sort.Strings(matches)
+		if len(matches) > 0 {
+			return matches[0], true
+		}
+	}
+	return "", false
 }
 
 // resolveCachedConfiguredVTT is the CONFIGURED-language lookup: the bare

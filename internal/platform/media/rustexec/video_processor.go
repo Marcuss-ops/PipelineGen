@@ -244,25 +244,55 @@ func (p *VideoProcessor) CutCopy(ctx context.Context, input, output, start, end 
 }
 
 func (p *VideoProcessor) CutAndNormalize(ctx context.Context, input, output, start, end string, opts mediaexec.CutAndNormalizeOptions) error {
+	_, err := p.CutAndNormalizeWithReceipt(ctx, input, output, start, end, opts)
+	return err
+}
+
+// CutAndNormalizeWithReceipt is the receipt-returning canonical cut. When a
+// copyright treatment is requested the executor receipt is verified against
+// the requested policy AND the final output SHA-256 before the result is
+// accepted; any mismatch removes the unpublished output and fails closed.
+func (p *VideoProcessor) CutAndNormalizeWithReceipt(ctx context.Context, input, output, start, end string, opts mediaexec.CutAndNormalizeOptions) (mediaexec.TransformReceipt, error) {
 	startSec, endSec, err := parseCutRange(start, end, false)
 	if err != nil {
-		return err
+		return mediaexec.TransformReceipt{}, err
 	}
 	profile, err := p.resolvedProfile(cutProfile(opts))
 	if err != nil {
-		return err
+		return mediaexec.TransformReceipt{}, err
 	}
 	codec, preset, crf, err := p.policyFor(cutCodec(opts), cutPreset(opts), cutCRF(opts))
 	if err != nil {
-		return err
+		return mediaexec.TransformReceipt{}, err
 	}
 	if err := validateCanonicalEncode(codec, preset, crf, profile); err != nil {
-		return err
+		return mediaexec.TransformReceipt{}, err
 	}
-	if err := p.run(ctx, p.cutAndNormalizeWire(input, output, startSec, endSec, opts, profile, codec, preset, crf)); err != nil {
-		return err
+	resp, err := p.client.call(ctx, p.cutAndNormalizeWire(input, output, startSec, endSec, opts, profile, codec, preset, crf))
+	if err != nil {
+		return mediaexec.TransformReceipt{}, err
 	}
-	return p.verifyCanonicalVideoOutput(ctx, output)
+	var receipt mediaexec.TransformReceipt
+	if opts.Copyright.Active() {
+		if resp.TransformReceipt == nil {
+			_ = os.Remove(output)
+			return mediaexec.TransformReceipt{}, fmt.Errorf("COPYRIGHT_RECEIPT_MISSING: rust media cut_and_normalize returned no transform_receipt")
+		}
+		receipt = *resp.TransformReceipt
+		outputSHA, _, hashErr := kerneldigest.SHA256File(output)
+		if hashErr != nil {
+			_ = os.Remove(output)
+			return mediaexec.TransformReceipt{}, fmt.Errorf("COPYRIGHT_RECEIPT_SHA: hash final output: %w", hashErr)
+		}
+		if err := receipt.ValidateFor(opts.Copyright, outputSHA, opts.NoAudio); err != nil {
+			_ = os.Remove(output)
+			return mediaexec.TransformReceipt{}, err
+		}
+	}
+	if err := p.verifyCanonicalVideoOutput(ctx, output); err != nil {
+		return mediaexec.TransformReceipt{}, err
+	}
+	return receipt, nil
 }
 
 // cutAndNormalizeWire builds the executor request for a canonical clip cut.

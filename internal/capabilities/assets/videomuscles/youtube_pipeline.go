@@ -77,11 +77,25 @@ type ClipProcessor interface {
 	CutAndNormalize(context.Context, string, string, string, string, mediaexec.CutAndNormalizeOptions) error
 }
 
+// ReceiptClipProcessor is implemented by the production executor adapter. It
+// returns the executor-confirmed copyright receipt alongside the cut result.
+type ReceiptClipProcessor interface {
+	CutAndNormalizeWithReceipt(context.Context, string, string, string, string, mediaexec.CutAndNormalizeOptions) (mediaexec.TransformReceipt, error)
+}
+
+func (p *Pipeline) cutAndNormalizeWithReceipt(ctx context.Context, input, output, start, end string, opts mediaexec.CutAndNormalizeOptions) (mediaexec.TransformReceipt, error) {
+	if receiptProcessor, ok := p.clipProcess.(ReceiptClipProcessor); ok {
+		return receiptProcessor.CutAndNormalizeWithReceipt(ctx, input, output, start, end, opts)
+	}
+	return mediaexec.TransformReceipt{}, p.clipProcess.CutAndNormalize(ctx, input, output, start, end, opts)
+}
+
 // YouTubeCutResult wraps the output of a YouTube cut operation with the local file path
 // and the full video metadata captured from yt-dlp.
 type YouTubeCutResult struct {
-	LocalPath string
-	Metadata  *coredl.YouTubeMetadata
+	LocalPath        string
+	Metadata         *coredl.YouTubeMetadata
+	CopyrightReceipt *mediaexec.TransformReceipt
 }
 
 // NewPipeline creates a new video processing pipeline.
@@ -218,6 +232,7 @@ func (p *Pipeline) DownloadAndCutYouTubeVideo(ctx context.Context, req YouTubeCu
 		return nil, fmt.Errorf("source offset %.3fs set without a pre-downloaded path", req.SourceOffsetSec)
 	}
 
+	var receipt *mediaexec.TransformReceipt
 	if req.PreDownloadedPath != "" {
 		p.log.Info("using pre-downloaded video, cutting locally",
 			zap.String("source", req.PreDownloadedPath),
@@ -238,6 +253,7 @@ func (p *Pipeline) DownloadAndCutYouTubeVideo(ctx context.Context, req YouTubeCu
 
 		renderTimer := time.Now()
 		var cutErr error
+		var cutReceipt mediaexec.TransformReceipt
 		if req.CutMode == mediaexec.CutModeCopy && !req.Copyright.Active() {
 			// Stream-copy the segment straight to the final artifact: the
 			// source is already canonical (resolver-verified conformance),
@@ -248,7 +264,7 @@ func (p *Pipeline) DownloadAndCutYouTubeVideo(ctx context.Context, req YouTubeCu
 			// through a temp copy). The source interval is exact; encoder
 			// selection is delegated to clipProcess (central VideoConfig
 			// policy).
-			cutErr = p.clipProcess.CutAndNormalize(ctx, req.PreDownloadedPath, outputPath, startStr, endStr, canonicalYouTubeCutOptions(req.KeepAudio, req.Copyright))
+			cutReceipt, cutErr = p.cutAndNormalizeWithReceipt(ctx, req.PreDownloadedPath, outputPath, startStr, endStr, canonicalYouTubeCutOptions(req.KeepAudio, req.Copyright))
 		}
 
 		status := "success"
@@ -261,6 +277,9 @@ func (p *Pipeline) DownloadAndCutYouTubeVideo(ctx context.Context, req YouTubeCu
 		if cutErr != nil {
 			p.log.Error("local cut from pre-downloaded source failed", zap.Error(cutErr))
 			return nil, fmt.Errorf("failed to cut segment from pre-downloaded file: %w", cutErr)
+		}
+		if req.Copyright.Active() {
+			receipt = &cutReceipt
 		}
 	} else {
 		// Download the specific section using yt-dlp
@@ -318,7 +337,7 @@ func (p *Pipeline) DownloadAndCutYouTubeVideo(ctx context.Context, req YouTubeCu
 		// download path is the fallback when section staging is
 		// unavailable; the segment is always normalized here.)
 		renderTimer := time.Now()
-		normalizeErr := p.clipProcess.CutAndNormalize(ctx, rawFile, outputPath, p.formatTime(cutStart), p.formatTime(cutEnd), canonicalYouTubeCutOptions(req.KeepAudio, req.Copyright))
+		normalizeReceipt, normalizeErr := p.cutAndNormalizeWithReceipt(ctx, rawFile, outputPath, p.formatTime(cutStart), p.formatTime(cutEnd), canonicalYouTubeCutOptions(req.KeepAudio, req.Copyright))
 
 		status := "success"
 		if normalizeErr != nil {
@@ -327,6 +346,9 @@ func (p *Pipeline) DownloadAndCutYouTubeVideo(ctx context.Context, req YouTubeCu
 		metrics.VideoRenderDuration.WithLabelValues(status, "false").Observe(time.Since(renderTimer).Seconds())
 		metrics.VideoRenderTotal.WithLabelValues(status, "false").Inc()
 
+		if normalizeErr == nil && req.Copyright.Active() {
+			receipt = &normalizeReceipt
+		}
 		if normalizeErr != nil {
 			p.log.Error("ffmpeg clip processing failed", zap.Error(normalizeErr))
 			if removeRawAfterCut {
@@ -348,8 +370,9 @@ func (p *Pipeline) DownloadAndCutYouTubeVideo(ctx context.Context, req YouTubeCu
 	p.log.Info("successfully processed youtube clip", zap.Duration("total_duration", time.Since(startTimer)))
 
 	return &YouTubeCutResult{
-		LocalPath: outputPath,
-		Metadata:  meta,
+		LocalPath:        outputPath,
+		Metadata:         meta,
+		CopyrightReceipt: receipt,
 	}, nil
 }
 

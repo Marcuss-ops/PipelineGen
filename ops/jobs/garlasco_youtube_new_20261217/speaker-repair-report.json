@@ -1,0 +1,1507 @@
+{
+ "schema_version": 1,
+ "applied": true,
+ "rows": [
+  {
+   "asset_id": "yt_09OQepWLPwA_10_21_v1",
+   "status": "applied",
+   "old_speakers": [
+    "De Stefano Capra",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "5f7ec4a94100712e",
+   "new_index_revision": "b86eb6cbe0b0b6dc86daf3f5ad8eb7c7dfaba8c25287101720534f503b811191",
+   "old_semantic_hash": "1730691a077e19fd28d08c56adc672da02e4349b818f66da0e81fdebcd93135c",
+   "new_semantic_hash": "122666407e6c00b3f74feb001ebe2156638468312144d10e89a303d712f0e21c",
+   "old_search_text_hash": "218feb158e6a4ccf73946cfdf8f4de55cdca7539c11495068fab0cc8d50038cb",
+   "new_search_text_hash": "8be7671f3a3288e2415305d922825ded5b924e8f62fba569d96c5b89f4e6ddfa",
+   "content_hash": "b6166361e1df5c3bd92c52191f8b3e77cebcdc83693479efdfe255fc48aeccec",
+   "event_key": "metadata:reindex:yt_09OQepWLPwA_10_21_v1:b86eb6cbe0b0b6dc86daf3f5ad8eb7c7dfaba8c25287101720534f503b811191",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_139_152_v1",
+   "status": "applied",
+   "old_speakers": [
+    "De Stefano Capra",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "aeed3646071f60d9",
+   "new_index_revision": "82c7aebe35a9dc6042dca81bfcd53a31ca0725aaab02db2226283545da6eb120",
+   "old_semantic_hash": "0d31f829a1d5729afd4c4e6c2bb32f229aa6d6294fec9770ba46287014809e28",
+   "new_semantic_hash": "7e2bce037d85f3e8c4cd34008d97f5f638a24fbd002fd165d04dd71005a7d136",
+   "old_search_text_hash": "9241dd9ec315f7ce4b0b6a094e8821a825a70ff745d152aa739672b762f5a341",
+   "new_search_text_hash": "2f517547d9866c326690177adfd504c8b46f225642ff66cdd6fa7c68d438931b",
+   "content_hash": "5a2ea73ffb05134ebb1f99c7a2e4519f4675f343d047d314fb3a97298ee1b050",
+   "event_key": "metadata:reindex:yt_09OQepWLPwA_139_152_v1:82c7aebe35a9dc6042dca81bfcd53a31ca0725aaab02db2226283545da6eb120",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_146_152_v1",
+   "status": "applied",
+   "old_speakers": [
+    "De Stefano Capra",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "739940f51de43ff3",
+   "new_index_revision": "f5023e794e69cf992a14c646c9cc192525eab9e5b43df46d60d94e90b6ff1b6e",
+   "old_semantic_hash": "5d80d4cc2d8cad5770725c7f7a820426f5389370f357aba7cd6380ed2269652e",
+   "new_semantic_hash": "196c6e3d478f3241b8a39d0f2275207fc40f7387852afeee3010dfd15ee0482f",
+   "old_search_text_hash": "b96f18ad90ae81bf356e6f10de187096c83503ffd0f7adf8b179db93637676d3",
+   "new_search_text_hash": "0aa20a479b5377c5c3906a611fd3ce66929667d6ac7c3cfb152084ec0461d178",
+   "content_hash": "16ddd0873b279601ba3a9e39df5c6a069a28029e699a4685129bf725958ac858",
+   "event_key": "metadata:reindex:yt_09OQepWLPwA_146_152_v1:f5023e794e69cf992a14c646c9cc192525eab9e5b43df46d60d94e90b6ff1b6e",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_167_172_v1",
+   "status": "applied",
+   "old_speakers": [
+    "De Stefano Capra",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "d8b64b6e8510b6d3",
+   "new_index_revision": "0c7598c23936d16593ab87cbf636f035151ff1f72a4c2d08170dc3655a68dd8b",
+   "old_semantic_hash": "78f4f3747b4339573df282ef023e76cad86b6ee02167d64ac47bc7937b2d300c",
+   "new_semantic_hash": "0b8f998226b44348855a6d9ddacb530cc330ce2e4ec7f5b555872f0b207ae18d",
+   "old_search_text_hash": "5c267424e1f0eb1f749dbd7d021f5690e7d582e233b7f71fb34bd80f944b92c3",
+   "new_search_text_hash": "ccc44bf248f28bfdb7e5491023148b2b1d68ef763d7241ec00aa7613d925f8e4",
+   "content_hash": "d8e9d258e47e8ec672a2c02f051c9a5ccb79dd25a2bdcdcc6dc3d2c5945bc1fa",
+   "event_key": "metadata:reindex:yt_09OQepWLPwA_167_172_v1:0c7598c23936d16593ab87cbf636f035151ff1f72a4c2d08170dc3655a68dd8b",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_1_10_v1",
+   "status": "applied",
+   "old_speakers": [
+    "De Stefano Capra",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "dee733f3f87e22dc",
+   "new_index_revision": "07052335d5933ce5b7dcab0ac8523e2ea4e46872490cd15067bef5c31821c146",
+   "old_semantic_hash": "114463ba2cd45ac861c2a67ba1711bb273e12bcab8d330f28988c4ec24072dbe",
+   "new_semantic_hash": "b5017c7f67a04fb391c326b884a611a17a05f5df1936a058e604cb4b971c41d1",
+   "old_search_text_hash": "ac77407c2d1483e16795135239926e153f4fdc748fc46327cb750f53ad218fcc",
+   "new_search_text_hash": "5d3b68ca048fe288f3155204b38b33d931c35450d709af950fb89dfb59fb384b",
+   "content_hash": "6d669110cfa567d49e333f0c67563a7e5ec10dbc39abe0a1a8c983d926ca9d6a",
+   "event_key": "metadata:reindex:yt_09OQepWLPwA_1_10_v1:07052335d5933ce5b7dcab0ac8523e2ea4e46872490cd15067bef5c31821c146",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_212_226_v1",
+   "status": "applied",
+   "old_speakers": [
+    "De Stefano Capra",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "6f2fad48671753bb",
+   "new_index_revision": "38c2b774c434b17f9b5cba9a908d3d931acfed8942a1879361017c0544fe5ec0",
+   "old_semantic_hash": "eb69d0fd8ddab92548494affe929664f671eb81576ff00bf21992b3d796aa7c4",
+   "new_semantic_hash": "396e37d80b489f036d0eb87fa9a78571030e093d2c7c62357db1c7f70c5135d2",
+   "old_search_text_hash": "9ca6ed0e4a4869b320252c6b037aac29cc44f8019ae40d63a9d5fd140ab41cf4",
+   "new_search_text_hash": "3dfc18bf7da085607b09bfbc52b47ca57b78115a34a8b27c9d2741f7b20f3742",
+   "content_hash": "0b2b8ab55c12c52af0d3fe146de6ab33a65b291a32893d905df1edac0e03ca27",
+   "event_key": "metadata:reindex:yt_09OQepWLPwA_212_226_v1:38c2b774c434b17f9b5cba9a908d3d931acfed8942a1879361017c0544fe5ec0",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_303_313_v1",
+   "status": "applied",
+   "old_speakers": [
+    "De Stefano Capra",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "38458e2010f92aa7",
+   "new_index_revision": "ab6f4c0c09dbaca79e353a1381ee506e95d107128febc1dafea9c4f97dd7b0ca",
+   "old_semantic_hash": "e8719365ad048a6bf191f79a153989d9204c7575614d516ea0d33b56d6307a51",
+   "new_semantic_hash": "5895e13fa973e49b41b067889ad7384548289082c41ce4c50ac18da7c8301fe9",
+   "old_search_text_hash": "3bd628fd15833482de84bcc53c1fa85b59a3bc050754ddbfaf517cd081bf01e6",
+   "new_search_text_hash": "be2a16bfc3635189350f0bcd4b82ef6dee60a8a61e95c2eb4c26971408a74712",
+   "content_hash": "2474b12e4fc59c6c8f757b99abc25c9c943f8df189aa9700fd15930803d8c5f4",
+   "event_key": "metadata:reindex:yt_09OQepWLPwA_303_313_v1:ab6f4c0c09dbaca79e353a1381ee506e95d107128febc1dafea9c4f97dd7b0ca",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_313_323_v1",
+   "status": "applied",
+   "old_speakers": [
+    "De Stefano Capra",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "7b3b60610f39bec4",
+   "new_index_revision": "300b2917525aed7a9820ac0fb3749377a22a908d2d9554da4c519fe03b1fa5d7",
+   "old_semantic_hash": "70e963b10dd8753058a78ada67721355e492b7eab8c1c2473fca2b16f53855e5",
+   "new_semantic_hash": "d0804f36e222b4b43878191fdcee69ceef6f16d5d03ab5fe0485bf4b0aa5b68c",
+   "old_search_text_hash": "29cf7f0f2233fc3017efcb625eed5efbde168a503320a855c6ca4d8f1376ba27",
+   "new_search_text_hash": "7d788eb3e4f6f184626ad95eafc4ec75a1a967c4d426b886e18433206956c17a",
+   "content_hash": "ed118a806f296e52d0ba19f234c210efbe97905607ec3e5bdb54e35d86b1f2e9",
+   "event_key": "metadata:reindex:yt_09OQepWLPwA_313_323_v1:300b2917525aed7a9820ac0fb3749377a22a908d2d9554da4c519fe03b1fa5d7",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_326_340_v1",
+   "status": "applied",
+   "old_speakers": [
+    "De Stefano Capra",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "8df9cdb8292f0add",
+   "new_index_revision": "98c4e67301af1c8f9de20c76d3e6730b880e0afa5551ef38e962902bb52274ac",
+   "old_semantic_hash": "93fab1642c365f427422cb585b85710ca924256469d7d008889c6e3c3143524f",
+   "new_semantic_hash": "53a088f136bdd2b3477df5bbd0c8e792fd925a662118030ef174f016bd542ae7",
+   "old_search_text_hash": "592b2f80ea0ec85dd54b9bffc8b3eaba8be3ab8ff68f5401cac7ab842f729814",
+   "new_search_text_hash": "2f05a6b98ccfad226acfa3de97ec968d565c54c03bc29e516d55197a62d3818f",
+   "content_hash": "7c73ca8ff37708fb1963b3a2c56e8d51344db19b3449115fa25dc4f8b0fb4119",
+   "event_key": "metadata:reindex:yt_09OQepWLPwA_326_340_v1:98c4e67301af1c8f9de20c76d3e6730b880e0afa5551ef38e962902bb52274ac",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_43_55_v1",
+   "status": "applied",
+   "old_speakers": [
+    "De Stefano Capra",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "705c5ed4aef5e6f8",
+   "new_index_revision": "2db3fc9bea75b7102bcf022b1007e29a6eca19da119902cadf268169679c08dc",
+   "old_semantic_hash": "1243becdbd70edd76643e4213e49f7e6e9ccb2277e9461e6caaaf68280fa0370",
+   "new_semantic_hash": "03bcb31d8025a34fa2dff378370f91cda35291b6e7ae06e9e9ce54946698cd5d",
+   "old_search_text_hash": "85a82c73efd44e8bf8e40349cab2ec86db8e237673faee6acf573458b649903e",
+   "new_search_text_hash": "e6413ce5309aaad8c7fce6270dd012848549a4738642edb78b7ca7c9bc71a1cc",
+   "content_hash": "26fbbfac2250f06a0ddb93fe858411a54bda23ad74fe1a6abf9a3652672401e9",
+   "event_key": "metadata:reindex:yt_09OQepWLPwA_43_55_v1:2db3fc9bea75b7102bcf022b1007e29a6eca19da119902cadf268169679c08dc",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_09OQepWLPwA_77_89_v1",
+   "status": "applied",
+   "old_speakers": [
+    "De Stefano Capra",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "1e925c1fe6d31fe1",
+   "new_index_revision": "fe4cc136cb88809f04febb12778b15ad6006cc8cee9db30354b9fda4cb71fa9d",
+   "old_semantic_hash": "58c75ba56521a8014b289867db7e0e2e927d65a392c89b3075958d6fee75b0c1",
+   "new_semantic_hash": "96e3e05de419e8bd5f567e451bf3a848cb938ba3969d2d10c0d75d3d3e30ee83",
+   "old_search_text_hash": "19f87df908cb8ecd8097620e641772a738f92d093156429d10423677f10f6795",
+   "new_search_text_hash": "d21a972a0f9f74e6314d6200db0cbb2fc944d8cfb0f54ff90292c7e3da9943c0",
+   "content_hash": "fa8fd7ace1266c26e2403db8781ad5c0be1bb4fbbb8b0a8d690946e0415746e2",
+   "event_key": "metadata:reindex:yt_09OQepWLPwA_77_89_v1:fe4cc136cb88809f04febb12778b15ad6006cc8cee9db30354b9fda4cb71fa9d",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_0_14_v1",
+   "status": "applied",
+   "old_speakers": [
+    "prove RIS",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "76fe6d259baf0a52",
+   "new_index_revision": "4b1a38c5cdd1f46a946d676b7414488c2a4f38eb57cf1cdeaefb391578138bbf",
+   "old_semantic_hash": "6c16f7fc9c2ede217f00b7df930d4b71eddef38aa232aaab03416566dfa209e5",
+   "new_semantic_hash": "e3269800cd8acc1d38b1cf2ef339b8932b2bd5c885a651c221513593d4f0836e",
+   "old_search_text_hash": "c46ee00180b6fc22f9e58d4510c857b26ad9b7fa98c7ef2176fe55901aee21c4",
+   "new_search_text_hash": "3cebbae65540b1ca339b7568df30de2911f7cf547fa36dc6e90bd89a85c5a508",
+   "content_hash": "13f50464bfbfdd00082d90bd26e1d34e18c627625c01d2b86d076e4515e755c3",
+   "event_key": "metadata:reindex:yt_GZwkAV_1u7Q_0_14_v1:4b1a38c5cdd1f46a946d676b7414488c2a4f38eb57cf1cdeaefb391578138bbf",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_102_112_v1",
+   "status": "applied",
+   "old_speakers": [
+    "prove RIS",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "f983544ee27c34b6",
+   "new_index_revision": "680dcba2ac752acda64c5c5687093960a77e15e29a0fcd8288b54f91dee566c7",
+   "old_semantic_hash": "50235a2b348290d0941f0bbfbb30c960aa899dd418d4ae47ca9bc12905ed0798",
+   "new_semantic_hash": "b53a70f77c758529c64c9c772e1228e5874b63c759f50d2aa8ec7541e3fd2c4c",
+   "old_search_text_hash": "0352b73b96ce17b93ab19d9eb7a9641c8dd8d63bb4116ca76edd92ac92e69898",
+   "new_search_text_hash": "e692b07890740e1ba24b46fe6e0307d4edb282c0ab14ca26e79d1ad70c87fc80",
+   "content_hash": "5f78d599379b4a8f982bcf2bcc4cf08d21a8956317a168da142e52f498fe5660",
+   "event_key": "metadata:reindex:yt_GZwkAV_1u7Q_102_112_v1:680dcba2ac752acda64c5c5687093960a77e15e29a0fcd8288b54f91dee566c7",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_102_115_v1",
+   "status": "applied",
+   "old_speakers": [
+    "prove RIS",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "7369ffc427d031dc",
+   "new_index_revision": "acaf9d1b277e632c7cf3241e687a49a78cca0592479ad0d0f761588aa391b764",
+   "old_semantic_hash": "74b51af21c39a97978f58762b721b2ed61b3d7516f49e0541a5e5b6ee1b96505",
+   "new_semantic_hash": "77717d443a5ea29dcbb0a753d9af7f4c2400c98df3ec8dc6c7bf56d2123ba2e8",
+   "old_search_text_hash": "fedfba69bbc39085860e55a0d6af090ca780c91ade512b9c07061c95ff9cfb47",
+   "new_search_text_hash": "87a57ec2f3adfc8e33bc7eebce0a56b0dc59fdf6677692a51b473ca00a4532f4",
+   "content_hash": "d284a3c203920030b7a68a0310bd199455bbbd0aec7b63d601405bae6ac9e9ce",
+   "event_key": "metadata:reindex:yt_GZwkAV_1u7Q_102_115_v1:acaf9d1b277e632c7cf3241e687a49a78cca0592479ad0d0f761588aa391b764",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_40_53_v1",
+   "status": "applied",
+   "old_speakers": [
+    "prove RIS",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "6489260cac6a761c",
+   "new_index_revision": "a62d5ea90ffd196edc05dd6e5f90039dec65022b809a6e98e4223157a48b3517",
+   "old_semantic_hash": "fa673ea85ef0163f87b4bb7e9bd48ed9e96398626a884ec7fc2f565f2553b26d",
+   "new_semantic_hash": "26c60d7cbae36201876b01e7230d4d530a5bb58ad8be281101b8b221ff77790d",
+   "old_search_text_hash": "71f1e52f8073c1a4775ddb77e91a167b769d7a349d0ec4490c4fadcc555aa2d9",
+   "new_search_text_hash": "205d1f4114c64dd49a90284a775ba655f96b88c0fe1e1e242d023a32993e1dc8",
+   "content_hash": "0afb5ba01391d489f731581dd4ad9ed7664fb0b723a33065f2f90afe00cf782e",
+   "event_key": "metadata:reindex:yt_GZwkAV_1u7Q_40_53_v1:a62d5ea90ffd196edc05dd6e5f90039dec65022b809a6e98e4223157a48b3517",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_46_53_v1",
+   "status": "applied",
+   "old_speakers": [
+    "prove RIS",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "d26d277956f6211b",
+   "new_index_revision": "b682358292655cd1f40035d19b4d0bb16af542bc281145d8563c9739afe4f8a2",
+   "old_semantic_hash": "fd8f50608438f0c40a3eb46d75b0e6db5de5e3473a3844b5bfeb10c256a5026c",
+   "new_semantic_hash": "86de91a01bf8a22ece8e7eddec22350f332b91df73435d18363e4a5e26e09552",
+   "old_search_text_hash": "46d28fd18c3968c2fca4162e43d7e76da7b519311d1f2478c384fb4c3fc4e874",
+   "new_search_text_hash": "5165d0bb9651a7bcbcd1367b83cb807198d7938f4f70ee8d6cd1fce5eaf015cf",
+   "content_hash": "472c62b49531c405a00401c67ee3e89b9dde7bdc601993169548dce21ba2c160",
+   "event_key": "metadata:reindex:yt_GZwkAV_1u7Q_46_53_v1:b682358292655cd1f40035d19b4d0bb16af542bc281145d8563c9739afe4f8a2",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_53_59_v1",
+   "status": "applied",
+   "old_speakers": [
+    "prove RIS",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "b9bdf8c3a7a9e2ff",
+   "new_index_revision": "1aad87493b3fe7865fae5d3eeea6ab7e9ff565a108ae59ffa35e5690928162b8",
+   "old_semantic_hash": "329aacc6fa564b664025afbc5b31941cfea9f47fa5ae8a6eb25b34e982422db8",
+   "new_semantic_hash": "c15cdeba411a605f8517296208367dff34c69aa7ab86c531ed7cdf070a2001ba",
+   "old_search_text_hash": "c7990f18c5778f68aba10480250a67c20bdf7061bf9223b1ce364487efc84b23",
+   "new_search_text_hash": "c13517cff16753906a6884e3eb630fe8ccef5b5fd097c5340d37df07013cba07",
+   "content_hash": "c71c7a4a2f1b43d7a53e8f3880b51465651a38b28921088269bc3e6ac18b0e22",
+   "event_key": "metadata:reindex:yt_GZwkAV_1u7Q_53_59_v1:1aad87493b3fe7865fae5d3eeea6ab7e9ff565a108ae59ffa35e5690928162b8",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_GZwkAV_1u7Q_72_86_v1",
+   "status": "applied",
+   "old_speakers": [
+    "prove RIS",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "ff9175cfabbf02f5",
+   "new_index_revision": "d0a147e1e2cf8169936e2b47c01769ba69bb4c7acbd1c7a3f9691078cbeb14fe",
+   "old_semantic_hash": "9636e894ec6b21b3e03ad3cacd7402dd7eccd9bf320325307e9c621b480295ec",
+   "new_semantic_hash": "0396bdbd73a82b34aa6a232d5cd29bb39fa97c5a1f0a1662caeef0e70059bc47",
+   "old_search_text_hash": "3ed249abbe7fcbea1d5856dcf12fc8b42992771c6ad576e7fb00d3ded85262ab",
+   "new_search_text_hash": "cb4e0b10ae7ebe99c45eb5f0419334834a017bf2f5b7d5e20015c1fd4a2d5fc6",
+   "content_hash": "132c57abee449716eb1910242d9882671798d62e8a6ea8662c544e4017092539",
+   "event_key": "metadata:reindex:yt_GZwkAV_1u7Q_72_86_v1:d0a147e1e2cf8169936e2b47c01769ba69bb4c7acbd1c7a3f9691078cbeb14fe",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_0_10_v1",
+   "status": "applied",
+   "old_speakers": [
+    "errori RIS 2007",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "964943e50432f697",
+   "new_index_revision": "c744a4e3810df4ebbb730e64237b7bdaf2ed5cfb3f4d812a1373b9e0d1d8e5c1",
+   "old_semantic_hash": "4d2769f84ff6488928b59a9cb694fcc9af84f84f3aaf7ddaeb834500a8898d99",
+   "new_semantic_hash": "7db3277fbb77dd63b386b63935bc5d2c648eb876b095002632db2da7f8cac0a3",
+   "old_search_text_hash": "e521c0cf529ba88e686e01c245af12cc003fe353c3bd00cbf5723db90c4a42dd",
+   "new_search_text_hash": "171be23dda66531297df52d331b754126eaa8534115dcad794029121cb45d5c4",
+   "content_hash": "d8a006ea156f6ecaceb5ad020d4cac7cc41ba13b1df00f292b13b9b1183d7b4b",
+   "event_key": "metadata:reindex:yt_Gz_gebKfn4Q_0_10_v1:c744a4e3810df4ebbb730e64237b7bdaf2ed5cfb3f4d812a1373b9e0d1d8e5c1",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_109_117_v1",
+   "status": "applied",
+   "old_speakers": [
+    "errori RIS 2007",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "6b9d812b821749c4",
+   "new_index_revision": "0e4e97b1cc9ee1d00ae632889cd63db7f908d6a6d424543226f2bc6a0f9991c9",
+   "old_semantic_hash": "a21626e5c948813f825ecaf21966fe72358c8e724f0aed1b7a3e50a4ca73e323",
+   "new_semantic_hash": "39f464eebdc81a2f22ebe3c865ba043fdb9447b4cd85d7a2f96a8db3007562f8",
+   "old_search_text_hash": "bc346aa59e4ac43eb0b1cf2c3d90cef8e1c7e026493d26b5c561df6e7579b008",
+   "new_search_text_hash": "734c0a9530aa949de5ca3f89cbc838dcd0818b18c832b8819631a44a6f0a4bb6",
+   "content_hash": "44b2476e3096af70f9f200f02141c09a7b5b7a1ba57a58ea028d2c6097ecbe3b",
+   "event_key": "metadata:reindex:yt_Gz_gebKfn4Q_109_117_v1:0e4e97b1cc9ee1d00ae632889cd63db7f908d6a6d424543226f2bc6a0f9991c9",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_137_147_v1",
+   "status": "applied",
+   "old_speakers": [
+    "errori RIS 2007",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "e58f050344bea434",
+   "new_index_revision": "d8f3685cebe62cba7fe8d55b5e465a07ff8d14718d8fa4ebe773b0079b3ba495",
+   "old_semantic_hash": "cb9875413710c420c1b4d2da3f6a6df8eaba7390522878250af2498ef74b96ad",
+   "new_semantic_hash": "850be52eb9cc1b231e7227b6330b87d57024146e7b83ef9263dc0de594957669",
+   "old_search_text_hash": "0ab12148a6f6c280d3c1225dc96c941b09b31db216790b34460c2fe36ae73939",
+   "new_search_text_hash": "5c2be3600a921d3018398cf0ad501344596493a13de8d7639f6b5b0c210a4110",
+   "content_hash": "880227f0053b246b74110f04052d9a4a8587bcdbe4200d45c32ae449949955a6",
+   "event_key": "metadata:reindex:yt_Gz_gebKfn4Q_137_147_v1:d8f3685cebe62cba7fe8d55b5e465a07ff8d14718d8fa4ebe773b0079b3ba495",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_140_147_v1",
+   "status": "applied",
+   "old_speakers": [
+    "errori RIS 2007",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "82f2896ee84eb0a7",
+   "new_index_revision": "30e42d9cff97e2783a642b09556ba51058aed434790bd904427b31d583a5d946",
+   "old_semantic_hash": "7bb6df8761a45612ba1e030110e3c798bb2b45f682bb1de9a0505b4c67bcf9c4",
+   "new_semantic_hash": "721459970556e6012daa5799b0d0417a2eab590641355fd4a01169f700e02a6e",
+   "old_search_text_hash": "f2905c884cd5ad12aab0de819aacbb2b85b43f4e3535fd98f664ee0d1ad4b120",
+   "new_search_text_hash": "047a615acab85f69e79f0a1ac38f27971c307367c05426f4719b666b823099ef",
+   "content_hash": "9130e5eaf29f3c76b9a4cf6d50d05479035b39e7673e3da8f0bad2d03516a4fc",
+   "event_key": "metadata:reindex:yt_Gz_gebKfn4Q_140_147_v1:30e42d9cff97e2783a642b09556ba51058aed434790bd904427b31d583a5d946",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_55_65_v1",
+   "status": "applied",
+   "old_speakers": [
+    "errori RIS 2007",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "6d63d43e23218fa0",
+   "new_index_revision": "8a28fd9ca9f69285bb55561a4bbbe47dbb3d2ae5c62103e972076d731d6afa47",
+   "old_semantic_hash": "72ea60a0f02142a439f37c1b575da9dce2d369952a3d2b3810bf987c037298cb",
+   "new_semantic_hash": "a5aaa747fc1dff7a98a4afff23d0a0b8590b7d9fde39a12ab0ad610670e87f8b",
+   "old_search_text_hash": "26a168e8bddcbb8fd8d030a408c4695c0048dd626c1a9f77f41cfaa72cf59ab5",
+   "new_search_text_hash": "e108dfefb25ba6bcf4cafc3adea524cf34f06e6d347bd96dc80fc94e6b5586c7",
+   "content_hash": "402cdc699916f9ced21cccf2911ecaae136c957c4327ded86d4941c7ad74357b",
+   "event_key": "metadata:reindex:yt_Gz_gebKfn4Q_55_65_v1:8a28fd9ca9f69285bb55561a4bbbe47dbb3d2ae5c62103e972076d731d6afa47",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_55_68_v1",
+   "status": "applied",
+   "old_speakers": [
+    "errori RIS 2007",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "cd1d1d862d9487d7",
+   "new_index_revision": "e35b6906c2f6d12f1218d0e65a0d74e4249145d2e0892fb2c679074e96718853",
+   "old_semantic_hash": "0b5ec3f06457bef9ba7ba04ccf37a2bd9a7210676183bd486a7a41c99e590cb7",
+   "new_semantic_hash": "1c592339fcc3558cbd54ad62b7a762cff6f381580035002ccefc5d24634a1bea",
+   "old_search_text_hash": "8aae6a06ed7cb984f663c70a4f0756f7ed84c2613ff3623f6cac1af526e6fc50",
+   "new_search_text_hash": "c68a14cb6162e6cce231f81d36c66511e1b22458e161c34c5196e5793f8df6cc",
+   "content_hash": "00e268f01f84ca8d9729a31ab351d17a3afae5e73591ef3bb6bbc294e34d4d90",
+   "event_key": "metadata:reindex:yt_Gz_gebKfn4Q_55_68_v1:e35b6906c2f6d12f1218d0e65a0d74e4249145d2e0892fb2c679074e96718853",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_Gz_gebKfn4Q_99_109_v1",
+   "status": "applied",
+   "old_speakers": [
+    "errori RIS 2007",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "dc03bab1a10ff673",
+   "new_index_revision": "c9e4b03bf466a4aeb954ff6d12499ac0b18ac839a83c68583099f15b771d0651",
+   "old_semantic_hash": "7bc178b959ebb1043c9e442e13add1ee79d8dadabc81a3a6a14ccc85761394fc",
+   "new_semantic_hash": "ef6e2a44707b522844d8485a1fff749e6c4dfde31909c563610f3d519e0bdb8b",
+   "old_search_text_hash": "50cb8ed5f0f7304794fe903ea2e2ea35e25b7a312ed03eaf8d5dcb84d8d11525",
+   "new_search_text_hash": "9695e3c1e9d9e106bd2260db81e64a5f3865118cda22b126fab50aa7ce030751",
+   "content_hash": "f5077919cd59f60bc622c3ed3cdd271a8cf788e80c0d1b934141565b96bc303c",
+   "event_key": "metadata:reindex:yt_Gz_gebKfn4Q_99_109_v1:c9e4b03bf466a4aeb954ff6d12499ac0b18ac839a83c68583099f15b771d0651",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_124_132_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Giletti Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "6a8d3f7f4235c1f0",
+   "new_index_revision": "0d76c949f876b41bcf6cbc93670b97298a5a3cb611f284eccbd40f2a580ba751",
+   "old_semantic_hash": "9c2b4271e36c80f8962c0429affa020854e421608070dc0f28625868cf96e3b3",
+   "new_semantic_hash": "cc6525608b3acca9405be74fa7b3051d8ac0fcc1e185b6c2bf5549d9d66daa50",
+   "old_search_text_hash": "55b46a34aa4f76a80a78c02aa35decf4b93b22a3a4dd2e374d709a60e4cc2ae0",
+   "new_search_text_hash": "9514856f26386cd994cde1ab3e38b99cad3e8be57b4dece16a32c46e4bcb5a8f",
+   "content_hash": "ae8057b5a90a49fba5da37ecf0c0dee230a351e15d3e679e211a5a25249c4704",
+   "event_key": "metadata:reindex:yt_NnaoioJ0yIc_124_132_v1:0d76c949f876b41bcf6cbc93670b97298a5a3cb611f284eccbd40f2a580ba751",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_132_141_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Giletti Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "9e229d7ddf6d4e93",
+   "new_index_revision": "64a5db085deccf66844910c0fec20ae6cc9ee4be96d5cf42e05b83a8275e4f7a",
+   "old_semantic_hash": "47425270d29c37cd004fecd4d7fcf79d022d0dc3fabd79420dc3743e7948198f",
+   "new_semantic_hash": "71e283f57eb0e6f66596ce13e241a93f7c6c8581ad8bf302333fe4c6b5753367",
+   "old_search_text_hash": "c728357a54895c07eef264e40ba04ff4c51eda10bdeb73d51726b06f4de50107",
+   "new_search_text_hash": "54ca40ed341b6b6cdbf57446ba23db0d4531eadab765728528e4c49ae3b359da",
+   "content_hash": "de467e89f2480a4e38164a527d384fa0edb0769116ece1e3d415c233acf0e29e",
+   "event_key": "metadata:reindex:yt_NnaoioJ0yIc_132_141_v1:64a5db085deccf66844910c0fec20ae6cc9ee4be96d5cf42e05b83a8275e4f7a",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_141_147_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Giletti Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "70356439f39c6a49",
+   "new_index_revision": "2720e4ef475e1cf38e2987be9fb4a064f08e1b36feceecaf93664b93b4c47b46",
+   "old_semantic_hash": "e4f1558c08ee16c7eb9b6db8fa4ebe15bee9aa40dea63aeea4ad01a2c26ba832",
+   "new_semantic_hash": "33ed67579ad85c204985bb182d48acdaf82c1b2643662a1365bef7e9573cf694",
+   "old_search_text_hash": "6557368234514bf1f11b1907ce79a9dd5e917d09c4c25f185b8b69c7f0e248ac",
+   "new_search_text_hash": "593395eaea64423d0783e1e52dad5591b9273f5401df09b98bf1a8ba2fb76eae",
+   "content_hash": "17b89fe658273781d234f513d0c7bdf782042565e0e4a982308365532cf1d4fc",
+   "event_key": "metadata:reindex:yt_NnaoioJ0yIc_141_147_v1:2720e4ef475e1cf38e2987be9fb4a064f08e1b36feceecaf93664b93b4c47b46",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_147_156_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Giletti Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "397cd38f2482f301",
+   "new_index_revision": "47c7928ca01f350ecb8861f7247046ddb7493f8d66299e3c8580af49f2367712",
+   "old_semantic_hash": "7b1340b91c3fce205c66ab0a564e422e80800a7527f742027ae51b05af1c76f7",
+   "new_semantic_hash": "0898c98ee78842eadb59f226c70d51611109bc87753b2a0713e5e55ca10f3af4",
+   "old_search_text_hash": "2c7c6c9a00e3e2da82b0565971f052952d19fa8e02d7a6820d59be08700e22a6",
+   "new_search_text_hash": "1d44b68ae22df2348f57382740fd0ca794b71a5f14703ee0cd0ec701044ea3a9",
+   "content_hash": "b80eaa0a316e31bda97c069d163f878dba1e9b2e165582ffd67c2387022534da",
+   "event_key": "metadata:reindex:yt_NnaoioJ0yIc_147_156_v1:47c7928ca01f350ecb8861f7247046ddb7493f8d66299e3c8580af49f2367712",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_163_172_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Giletti Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "788b31b655f720c1",
+   "new_index_revision": "43f2d574e5fdd1d89ac352587903cb5ae7badeebcd0d9baafba6677fd870ea6e",
+   "old_semantic_hash": "6b8c660a2ba5f16c8a75d5340852130dafdc8b7de243d11fa7c60333c858dbe5",
+   "new_semantic_hash": "e0c458badb6505a4fc35c8d2ff22c6ab6332b767c429a3cec7203d500754282e",
+   "old_search_text_hash": "d7851edefab5228eb313972881b558f70763309009551f34510dcb999880bf02",
+   "new_search_text_hash": "6cb43d38e78e8717cf8156a525dddc890a0ce6c6561871c897ac4d6811d6a947",
+   "content_hash": "c7c39a16d61574924768cd00fc775017111e86b4164a6db5be8dd12dc2256b00",
+   "event_key": "metadata:reindex:yt_NnaoioJ0yIc_163_172_v1:43f2d574e5fdd1d89ac352587903cb5ae7badeebcd0d9baafba6677fd870ea6e",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_172_181_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Giletti Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "391e9d59f7c98b98",
+   "new_index_revision": "5ec3fe1f08e7a58c3fd1f21bfe492270f6ff1cd1b2d9db67dd1eec6a9c37fc83",
+   "old_semantic_hash": "beae88ae6ce61a89575120a09d60aaf5e885031e4fb381a0f75ee668ea069d9e",
+   "new_semantic_hash": "7f980b53fc2b308c614e01d3145c1712939fd6fbccea1c8637032322b080d314",
+   "old_search_text_hash": "bd0011c12224121893d405979260a7f5610c0c3a5d1eee9768b6089800697e6e",
+   "new_search_text_hash": "dcf0be36621418f3a6af6c21877439606b8438d6d09501293d37fdb86050b3fe",
+   "content_hash": "6a2eca2c03e1fa02779c8ba23fde269fb592361ae4d3a4d031b112915994de3c",
+   "event_key": "metadata:reindex:yt_NnaoioJ0yIc_172_181_v1:5ec3fe1f08e7a58c3fd1f21bfe492270f6ff1cd1b2d9db67dd1eec6a9c37fc83",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_181_187_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Giletti Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "ecf86aa28c81b499",
+   "new_index_revision": "043cd9ace54348d64f748f0974d382a742f68a2aa420c342d0c54764cdf721f1",
+   "old_semantic_hash": "1026fdf4abf596665cd4520b5469c306f486b4736c1c3778ce8db5cd3e0248b7",
+   "new_semantic_hash": "5daeffe6a3cc1586a73ed2597526fdc09e6f6442c163d350095deaa7c2402a01",
+   "old_search_text_hash": "fc804ae73656c5607bb205d386749242b524afc49ab31a6a7b761f774bf95188",
+   "new_search_text_hash": "408f148c3333107b839c2f7142e0917c70a35aa79687056fc1dd8dad4fa0902b",
+   "content_hash": "3ceceb1bd3f5022325524daf130426237c6632ef425f43da624edeaa8b5e636f",
+   "event_key": "metadata:reindex:yt_NnaoioJ0yIc_181_187_v1:043cd9ace54348d64f748f0974d382a742f68a2aa420c342d0c54764cdf721f1",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_188_199_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Giletti Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "540d96555095bdc2",
+   "new_index_revision": "964970f623cdb01fcd79cfba206bfe9861d0bb7042b7ed5f27f930b58a6ae56e",
+   "old_semantic_hash": "e87d26ba3b164947d0cde3f5ac9d95abfd0da63668004adbfba8f864f3e5e049",
+   "new_semantic_hash": "6f25bb2787801967355e17d4bba2eb5b589764c02764281bc98dc91fd884d27c",
+   "old_search_text_hash": "03d824aba2acdb97f1d85dab212b8d697e0dc01e4d2e26663f5c5b8935511258",
+   "new_search_text_hash": "d356044912ecf47db2962d629196bf128f904a84265091f6848a9de0c3c78bba",
+   "content_hash": "a4907760fba2269ee74e6fdec1d76cd7c105aba5f36f7e3c6df30271ad9aa4eb",
+   "event_key": "metadata:reindex:yt_NnaoioJ0yIc_188_199_v1:964970f623cdb01fcd79cfba206bfe9861d0bb7042b7ed5f27f930b58a6ae56e",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_NnaoioJ0yIc_90_99_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Giletti Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "37a39c84b2ca03a0",
+   "new_index_revision": "594511a2d7708ffa628d07abb10ad0d6d9311b564e92de8618f4a97ed01a4dc5",
+   "old_semantic_hash": "eb2f79fe0839b3ebf1bf71371bdf94d9ba77f4de0ec5fcaa8b5fecce6454527f",
+   "new_semantic_hash": "e23ed3ad06a688b66a5ca44edfa041c6016053e32d62a283e10e79fec1eec735",
+   "old_search_text_hash": "3f574d2b877b7da4e18018fb2ab38abcd473fd7cea1877d0b347bdf39caa98f8",
+   "new_search_text_hash": "bd6ac4a04a02cd698acde7957c79e43a290a5ea683cab6522ef65000ccce9c3e",
+   "content_hash": "1d5f91e0ae1d1e48700759798b4f572ed3924b04bdce72bfeda31219cc80ce84",
+   "event_key": "metadata:reindex:yt_NnaoioJ0yIc_90_99_v1:594511a2d7708ffa628d07abb10ad0d6d9311b564e92de8618f4a97ed01a4dc5",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_129_140_v1",
+   "status": "applied",
+   "old_speakers": [
+    "perito De Stefano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "1b03d0edbb59bccc",
+   "new_index_revision": "815f0f6ee654ad80a416e329315bfb08d861d26ff5ff7c785a2f9107c73894aa",
+   "old_semantic_hash": "a75f9e0f166c1fdcb47dcc5c3d3a4dbda4db4eecb3c76206963eb62bea06fba7",
+   "new_semantic_hash": "fa0c42dc74699282609f969e260c7e8151ba3cda984e82ba5e8a57bfb4d23327",
+   "old_search_text_hash": "c030f0dafd4dc6407b464f299ad351f7b99f1282f5a10bb0bdc614b759ef1a68",
+   "new_search_text_hash": "94230d1fddb49aaa9f201843eeb72131b80268fe1c1a398d9bf1604dadf2f8bb",
+   "content_hash": "faaaec7c8cca05690c788f849f02cbb23ae014fc7733ba197cc111b067055af1",
+   "event_key": "metadata:reindex:yt_QtQ2n5_QjL0_129_140_v1:815f0f6ee654ad80a416e329315bfb08d861d26ff5ff7c785a2f9107c73894aa",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_15_25_v1",
+   "status": "applied",
+   "old_speakers": [
+    "perito De Stefano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "2184d382b9441b31",
+   "new_index_revision": "8d45138714c572bfe342d60a2fe517b2a8bacfa7457cbe0c6321973ba904ed60",
+   "old_semantic_hash": "31d0abe300c57654683b33f5341440d04fd644d4116fd9cdfc9c526d2ecd227d",
+   "new_semantic_hash": "02b107d3377a417510cc85ee0009999ca2fcbd2b7123f8069037fc9e227f4405",
+   "old_search_text_hash": "5ada2717ed19f56805cdedb05f5f1f75b006e2309c3d45e8ff5c8198a5091bdc",
+   "new_search_text_hash": "64d6d5c5131285347f13602bf8ccc325a09b0fbf7a3244806b26cf22a2965ffa",
+   "content_hash": "88b9fa811923a87a42d68292df093738d138c183d30723060527b135513cb959",
+   "event_key": "metadata:reindex:yt_QtQ2n5_QjL0_15_25_v1:8d45138714c572bfe342d60a2fe517b2a8bacfa7457cbe0c6321973ba904ed60",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_219_233_v1",
+   "status": "applied",
+   "old_speakers": [
+    "perito De Stefano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "c84b489c8ee28cee",
+   "new_index_revision": "d0a7bc3acbbd9aee254e2c48b6e546534e56b84ac45d8e6063cb371e07074a29",
+   "old_semantic_hash": "b4f8152f92bf14a88892ae11719973b07937c7274cec93d19bcf7afad009707f",
+   "new_semantic_hash": "8d41148ba2414b14f4e2136f42f7acad3a5c99ef601a5e97fa4c4a47c317807f",
+   "old_search_text_hash": "80cd7e593c6e73c79adfff8a3f0a3dbf1d198dc3c37b196bc3a08ba20d8890cb",
+   "new_search_text_hash": "5f888e68534855c4a686028a86d9ec45f999214819751580a4bd17c285826a11",
+   "content_hash": "8e04972a02f6caaebfaadf7f79333fe6f7155c7b02880cecdaa695ac8db0cb3b",
+   "event_key": "metadata:reindex:yt_QtQ2n5_QjL0_219_233_v1:d0a7bc3acbbd9aee254e2c48b6e546534e56b84ac45d8e6063cb371e07074a29",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_234_242_v1",
+   "status": "applied",
+   "old_speakers": [
+    "perito De Stefano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "a50e8ca1c7b5a11a",
+   "new_index_revision": "f52bb4d44a1973a4ad46dedffc2ffb684027bf5cc3dec3f6b787f11829b54f4d",
+   "old_semantic_hash": "6de134662750cb86c87d1c668dd624e93d469341936560d3a02f1f83810bdde9",
+   "new_semantic_hash": "a19f2847fc1ee44122d52e5657e6881fbb292fe42a4a94e2cef07d26a956dcd0",
+   "old_search_text_hash": "6a2cba3f0e3d2c6c7449d099b5b0a1c6b052d0d9c643ee66d4949b5c024a901b",
+   "new_search_text_hash": "50f6580528928354001830b5875d967fe01fc044f0ce5a60fd5d44d692f7f560",
+   "content_hash": "cf23b227dbf59bc92091363e45e3adf4a9b425202c9adee6bdce395d34aa1931",
+   "event_key": "metadata:reindex:yt_QtQ2n5_QjL0_234_242_v1:f52bb4d44a1973a4ad46dedffc2ffb684027bf5cc3dec3f6b787f11829b54f4d",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_307_321_v1",
+   "status": "applied",
+   "old_speakers": [
+    "perito De Stefano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "fd0a69c126b10dd5",
+   "new_index_revision": "dff0261daa344834d9dd01e8ab8d593bc7196f0102c5915464f9733db119e30e",
+   "old_semantic_hash": "13d48a8e19204a9086f40e3326cd6517765cb3e688f74176daedcda73eea0794",
+   "new_semantic_hash": "0437adf1a586f2bdf2969b374c021042da2d672c53a8519c23621f987e63e557",
+   "old_search_text_hash": "907443878b6fa47f885b66f76e93796732920f569781485c3a8351b9726e8fc6",
+   "new_search_text_hash": "0d1dd4ef71458a6daae728e8266960afe77f8ef978d8e90779bd7f6ddac3a72b",
+   "content_hash": "c4590a42484008a3978faf8dcef1ca1e4c861dfadabc56f8fedd87c9d5f48620",
+   "event_key": "metadata:reindex:yt_QtQ2n5_QjL0_307_321_v1:dff0261daa344834d9dd01e8ab8d593bc7196f0102c5915464f9733db119e30e",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_394_400_v1",
+   "status": "applied",
+   "old_speakers": [
+    "perito De Stefano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "21caa298fd90f2ba",
+   "new_index_revision": "1e526f69b084fba1857d0db07ed35ad0c68c76fd2d4a63c618515a844f3a4d19",
+   "old_semantic_hash": "615d56791b5647675e6ce505babee8977b3da053968bf3e27401cb9b468e1a65",
+   "new_semantic_hash": "005a0c247d4a91e6b5a45663eb86737ce406b49f209c965df22d549ab2be449a",
+   "old_search_text_hash": "93912fcbed13066ef435687920f47fb85de8c44e643f9b20b86007ceef9f71b9",
+   "new_search_text_hash": "40361844f1df0a08a2375c898e9901242b66d944818656ad9b072c4e4accb6dc",
+   "content_hash": "c128a1953770f422ee9c939cae6582b261ee40c4ae9a6c79470ebec425055c19",
+   "event_key": "metadata:reindex:yt_QtQ2n5_QjL0_394_400_v1:1e526f69b084fba1857d0db07ed35ad0c68c76fd2d4a63c618515a844f3a4d19",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_394_404_v1",
+   "status": "applied",
+   "old_speakers": [
+    "perito De Stefano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "56939b28fafda937",
+   "new_index_revision": "a46f1f822f4b503fe2391cb26c66215e76a7998a12db3af8841b5939074b5571",
+   "old_semantic_hash": "b38cc763989c2d40ddb7dc55789899471f4e099050c7c0019d664bcd36e1e8c1",
+   "new_semantic_hash": "69de11f55621a0036afea177887b2306f597819f5752594635b965f7eb6d28a2",
+   "old_search_text_hash": "471bc76f131be6941302d80aa62142449684b7eef3129e8acdeeaa9ddaba0be4",
+   "new_search_text_hash": "fc92b26ff4909f8882fcef5691f7b041e51ce3933a1768f87eef7d14184381e4",
+   "content_hash": "b1e6c8a45783bfac6588de386036928a5f1b267d3cd945762964322e8c14b78e",
+   "event_key": "metadata:reindex:yt_QtQ2n5_QjL0_394_404_v1:a46f1f822f4b503fe2391cb26c66215e76a7998a12db3af8841b5939074b5571",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_39_53_v1",
+   "status": "applied",
+   "old_speakers": [
+    "perito De Stefano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "9ade58aa452ae09e",
+   "new_index_revision": "3b8dc279c3239571fb05bd1fc8193a12c1d9ea9a465ce0d81223626a3bdf84fd",
+   "old_semantic_hash": "63d42bb97ebd0acbd09a9408c44478ee0a04911e61cebe926f66a6cec32b548d",
+   "new_semantic_hash": "afd7373e9f7fe7bbc88ed2995aa6a91cb7344d71f7e698d18b13bb33a0b9f87d",
+   "old_search_text_hash": "a28a0a0d437a49820c86a7da82fb799f526c32329a4b1ed85a2d4b078edc4b47",
+   "new_search_text_hash": "5409a61f64105f88e3ecfcf3751a4eefc57cfe91f5c39985efecfa77282b59c7",
+   "content_hash": "bb7a6c1d5b5b92e9dae7dd9c2da8fe02feaea646d68aec07decdeba3e631992d",
+   "event_key": "metadata:reindex:yt_QtQ2n5_QjL0_39_53_v1:3b8dc279c3239571fb05bd1fc8193a12c1d9ea9a465ce0d81223626a3bdf84fd",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_407_421_v1",
+   "status": "applied",
+   "old_speakers": [
+    "perito De Stefano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "d1d77e3550278ccc",
+   "new_index_revision": "2949ff400872a23f0f63e90e35f3b47e8370cb4d0c463b58b1f44cad1be85e48",
+   "old_semantic_hash": "a1d0ddb94ed583f96ca3b0fd33ec81eb7d9bd2f6f07bd5ad1ea1dbe7ac564e71",
+   "new_semantic_hash": "e17adb56c59d6871dfe4f271fea2ae3cb72723e6adc15b8087f5a85818cffb0e",
+   "old_search_text_hash": "32d10f61f38055f94ac6b29d21da16e8dadea2358d14e3f30923c80d1d2ad276",
+   "new_search_text_hash": "c13105c731e098388ee42e916f41be6578b5a2f68ff210cc3c4167ed139bcf40",
+   "content_hash": "99e8c5278d7fe73ad81a68b0cd80a5db7cf1fa52c7c8402c540dcd2c4449b374",
+   "event_key": "metadata:reindex:yt_QtQ2n5_QjL0_407_421_v1:2949ff400872a23f0f63e90e35f3b47e8370cb4d0c463b58b1f44cad1be85e48",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_515_528_v1",
+   "status": "applied",
+   "old_speakers": [
+    "perito De Stefano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "97d84e4b49b83683",
+   "new_index_revision": "146ce6f4078fe6094c5869b00021aa4d86557e6ca15cc359a4320e59f779756d",
+   "old_semantic_hash": "0e483859da19cdfb94a6dd3970da588e710e51bdf1a7733dad05d053921c38e9",
+   "new_semantic_hash": "25d57db2ee7d4f91018513530eb25d2061827ed0a3e343ce71e5cf6f71777284",
+   "old_search_text_hash": "5788a0c5c3286576d8f7d8d2abe62506646f645bbe1511e596528c6608db7091",
+   "new_search_text_hash": "577868905bc8c72c0ae8bd88fed7fef5010eed6d865ffdd9cedb8f1f130dfad2",
+   "content_hash": "cded313dc1f8ece9b9989927026340f36b8f70246b41bc8a83f80dfb55a71c6e",
+   "event_key": "metadata:reindex:yt_QtQ2n5_QjL0_515_528_v1:146ce6f4078fe6094c5869b00021aa4d86557e6ca15cc359a4320e59f779756d",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_QtQ2n5_QjL0_53_60_v1",
+   "status": "applied",
+   "old_speakers": [
+    "perito De Stefano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "a260fd94ec148cc3",
+   "new_index_revision": "59fead778d1a057032650867cae5a37135aa6693312af82dc00ca8804b3b03bf",
+   "old_semantic_hash": "67b5e7c43d39fd976a673c402caffacd4944dfbd34bfa77885fccfa76d03fb8b",
+   "new_semantic_hash": "7f2eb182493e189586801236aa82409773837fcf2217f8f1cdb8fcabeca5b8ba",
+   "old_search_text_hash": "dee69b55df6bf43ea13c5de79eba0bbac6b5cfdac78bd8f2ddd57940407e36a6",
+   "new_search_text_hash": "08bc59e6682c0013d9f3b27a9e77064c1d0ebd75db7d89a40bf0efa65e87ee5e",
+   "content_hash": "6eb74e0b36629848fbd574c27aa23dcdedfebc2de9c493685953f05f05cfbcc4",
+   "event_key": "metadata:reindex:yt_QtQ2n5_QjL0_53_60_v1:59fead778d1a057032650867cae5a37135aa6693312af82dc00ca8804b3b03bf",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_0_9_v1",
+   "status": "unchanged",
+   "old_speakers": [],
+   "new_speakers": [],
+   "old_index_revision": "9adaae0fed986ac1f142374b28a21e72dad932e16147b2169503690b04a31af8",
+   "old_semantic_hash": "59ab22f9b0b50d191834c3b922e097846329804239ec1f849bc8e27a2b2085fc",
+   "old_search_text_hash": "06ef4c075bde5a620c989b1c30ee4eaee8fc8b3469e2b51c998ec9b9e4d94c06",
+   "content_hash": "53e0c3bb1fc64eff902f1504e18eedd2ab9b995ccbc15cb02cdb1ce3ba9b8837",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_10_17_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "51229a6f2a3a389f",
+   "new_index_revision": "d00efd8c22c865fab1471cd71eb11643c8cbffcaada2277953ab9166de550e25",
+   "old_semantic_hash": "fdeaa9cfa6423c1c580a7daf352c0e3da170ac827248b804f53eb96b4e778810",
+   "new_semantic_hash": "d71400d618660df33a3a0ff3d34a07a1d3099af188f85ac1758d5e04df00b181",
+   "old_search_text_hash": "a2893c4f7bc475a05268d229f61fbaf714f8c6d385657533577b0e26a7c8547f",
+   "new_search_text_hash": "4cc3f6b2e1a96f2203bcd6835b3a3fd3eae6262da5d4183e3b452233d241e665",
+   "content_hash": "896ada6a58a6925a66b731540276bf84bc15d78e02f6afb50a8ea722f8aa0c42",
+   "event_key": "metadata:reindex:yt_TXHrtibkGfs_10_17_v1:d00efd8c22c865fab1471cd71eb11643c8cbffcaada2277953ab9166de550e25",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_29_35_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "305d1b574a8192c7",
+   "new_index_revision": "4cf3fa311475a58e4f1eb3274bb61f83c08d9aa8d97d3fbc6f158ad9fbad43d2",
+   "old_semantic_hash": "7668cf22aee0f55deaf1a28c28cb087660d422b611e9469a49c277a2b172d102",
+   "new_semantic_hash": "5637a4cd2b18790ff6ed0398282a5d9e2fd20db3555d2b101d449f46daf6dbca",
+   "old_search_text_hash": "b65cf127b094fdad4cf0115742864454fe3f2833af2b9784a70673ec57cb1866",
+   "new_search_text_hash": "6f67f822b80bd4f66114b40e5779ec682c3fc82ab7e65eecd1fb6344d6afaafb",
+   "content_hash": "19ede9add2750a0ec0f80c44940d5e9b1dc919ec382c0786966915a62532615f",
+   "event_key": "metadata:reindex:yt_TXHrtibkGfs_29_35_v1:4cf3fa311475a58e4f1eb3274bb61f83c08d9aa8d97d3fbc6f158ad9fbad43d2",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_29_43_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "9ce3bf76e151dcbc",
+   "new_index_revision": "294a20cace31b8abe2536a166b1c51dd6694a6afb3b0f75de90d79a141c797f2",
+   "old_semantic_hash": "112cf54899f17af1f3ac6480b4f20ce4418ca29f2e8175e985cea1b639072e0e",
+   "new_semantic_hash": "ffefb8fafead4eac143b37732e760002b655247f118ffa613d33bcf343d1e463",
+   "old_search_text_hash": "486d50de362fbd929c186fda9e6d88c5931fadbdfea8e4dfa6b12fc22ca49295",
+   "new_search_text_hash": "cbf2a3e858077df5d4bd76d65ed258b067f61be4928287dac959e333cf9d4b49",
+   "content_hash": "3cee8d776d43051f3768fe428db155a5d316e0878c1826d880eb41e8d4731927",
+   "event_key": "metadata:reindex:yt_TXHrtibkGfs_29_43_v1:294a20cace31b8abe2536a166b1c51dd6694a6afb3b0f75de90d79a141c797f2",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_35_43_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "117b88b99e3b070e",
+   "new_index_revision": "f8a875dc61f740139215298363434dae308bdca83f95b4215ab0d390050245e2",
+   "old_semantic_hash": "fd58f70f50f316d03ae28192af8b77fd0a2bb577fd58f2cff5fbe98f8b555b37",
+   "new_semantic_hash": "f69740858ee6b92882e31b6583a2b53a2efc660205c10eb7345beb541346dda3",
+   "old_search_text_hash": "ebb596b278c435222c7f39d3dafd3e7ec91d841503c80540e57b6cc96862fb94",
+   "new_search_text_hash": "95201c69943f1f30f4e565bbb06837e23b2771717fae4483019195c18352e1e1",
+   "content_hash": "d54483a6951afcafca7552b6f41a6569411ad63fb3d3ee117c23143abc070d38",
+   "event_key": "metadata:reindex:yt_TXHrtibkGfs_35_43_v1:f8a875dc61f740139215298363434dae308bdca83f95b4215ab0d390050245e2",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_47_61_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "5a9096ec1a35f160",
+   "new_index_revision": "169f9bbe3346ae3730057af11257b7e1eac157905fdff8dba250accd4ad555db",
+   "old_semantic_hash": "aa4396aa1e3640df4ec86ad8715e1c3008158fd8282475a3c48c6cf3cb9239bd",
+   "new_semantic_hash": "e2e20e841ef44f927eb2a1b5ca2263e5039b274079c2b82ff70f8b01f677d186",
+   "old_search_text_hash": "c3a3a214e297ac38ce6915addcab1020431237f1eddd5eaac86765983de27b7f",
+   "new_search_text_hash": "5b0bbf5d5167271bf7436a74d0584fa1d531e25967e0dfcfe0db97217cbf9836",
+   "content_hash": "35f8cc091f721d96577f9e4cd82d83c04655943c966da101d7f3aaccd4d1e2ab",
+   "event_key": "metadata:reindex:yt_TXHrtibkGfs_47_61_v1:169f9bbe3346ae3730057af11257b7e1eac157905fdff8dba250accd4ad555db",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_TXHrtibkGfs_67_81_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "7d5b070890af4e25",
+   "new_index_revision": "cd99656e5aeac77c3fee3e9added07dab723dd8d28c243b369c90364ab746853",
+   "old_semantic_hash": "ce4e66650b1c83b1c5dd2cd032f2d13075f4b00d02e8506f8093b54e6ae8f28b",
+   "new_semantic_hash": "b872d8776844599bb1f6632297d6bd6155c0cf257d12aa0be5ef7cec46bfd54f",
+   "old_search_text_hash": "e9acf27a147b966f145bcf19ad10b518afce0dca3905d5017545c46c9ae1aaaa",
+   "new_search_text_hash": "e3d894c9ed1f6acb9b5a6d01c6c489135eea25aeb69bc3e3be50394f376a584d",
+   "content_hash": "28955ae6f323d4139e78acd9e4390e2f80152f4204f1cf1f0b2f3d8dc1004f17",
+   "event_key": "metadata:reindex:yt_TXHrtibkGfs_67_81_v1:cd99656e5aeac77c3fee3e9added07dab723dd8d28c243b369c90364ab746853",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_10_23_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "0078baa457ce27a7",
+   "new_index_revision": "05db173670692e2fab106a9e1591582d2b57ffb11e8e66851de191e10e5aa054",
+   "old_semantic_hash": "06fd25db47a3e04993a027eed95ea2cb52ed6fdff98a30c9fc553eaec0568202",
+   "new_semantic_hash": "7f5f79b0ee22668c88f087c1b139e041409ebdf18f48806071671bcb3b94e76b",
+   "old_search_text_hash": "d260bbb398338052a3837c96a151e54214ee4693689aa50f1a7f34dc749d3bd1",
+   "new_search_text_hash": "d505381388cab5c8f31c8b89fc36ecb5afba03a6a67426a5eee886312185285e",
+   "content_hash": "82d2939e1d1105f736b5f7cf63453cb1709283c805fcb225ee44762a048fcadc",
+   "event_key": "metadata:reindex:yt_VY-2RNagvJM_10_23_v1:05db173670692e2fab106a9e1591582d2b57ffb11e8e66851de191e10e5aa054",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_42_49_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "99f11328d587d451",
+   "new_index_revision": "7f74061ff5085ac10db1d5ac0004a89bbde7456a4db718f53bc454872a6fd9fe",
+   "old_semantic_hash": "b3be7ba86f80dc1e17345a4212f1df2f7329c896e83c74e26b4d42c097452d1a",
+   "new_semantic_hash": "2c29f441d739ee02f7d91900db4c3316457622f229a284a99c9228285d5a4dae",
+   "old_search_text_hash": "d469420dfb10348e316af095d62663fb69eba9f12b07f732eb25c318b8d58742",
+   "new_search_text_hash": "3f56906b07e546975a577c0bea3084625ac4dc60019e125dbe654e2fbd562856",
+   "content_hash": "a831316aab9397fab4f6aeef94b22b361dc39388cf2004aa92020461313d1fac",
+   "event_key": "metadata:reindex:yt_VY-2RNagvJM_42_49_v1:7f74061ff5085ac10db1d5ac0004a89bbde7456a4db718f53bc454872a6fd9fe",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_42_52_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "7749d988faf9a306",
+   "new_index_revision": "addd5fcfd586e665c9dd48f129e5ff29e2a4bb5033169e84f77ebf8d6f3ecb4c",
+   "old_semantic_hash": "805cd134a1303614bd69f54e6070cf24619c8ba4bd0937f1e51ca12493d024da",
+   "new_semantic_hash": "9340dbaad0e5acc9e4f6a44ed58191fb2b796acc9d1de734855b8299df199ba7",
+   "old_search_text_hash": "e7a45cf065baac1cd5028de41d320a2f1de595f5260b5f66a821e7c6742dc6e1",
+   "new_search_text_hash": "dac3d724ac45bddf436e7a6054ce17ccbac0cb3b24abd12f3a3ce3513f8be5c8",
+   "content_hash": "e2f1bd3d518f2b05174ac18a6eed5d2976ce76aa11086d57df950c8fb39bd956",
+   "event_key": "metadata:reindex:yt_VY-2RNagvJM_42_52_v1:addd5fcfd586e665c9dd48f129e5ff29e2a4bb5033169e84f77ebf8d6f3ecb4c",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_42_55_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "4b47ffee28277afc",
+   "new_index_revision": "7ccec57d20f789f196dd913da7d25e6b2e3245da5dbcb64f50b453c23d38923d",
+   "old_semantic_hash": "e1867a735c7686fe69ad482ad72c432b0b0b4ebd766e0d2c0d140f5e658eba26",
+   "new_semantic_hash": "3baf0675003a00a0f1a4ac5a19ea3ca6e9ba3f88d9c817b351ac9477717b9325",
+   "old_search_text_hash": "76edc61d0eb8e23bbbe03660e6f81954dd906651e96a46ca8788195ad643fa85",
+   "new_search_text_hash": "3635bb5f765402d94a87b589fbd8cb2c8744714b5dde21e55c6e8fd131c970b5",
+   "content_hash": "5d06e180f6f84d0e2160d9eb41805bc3f85c49e01fd9595d16b0a4f965a70ee7",
+   "event_key": "metadata:reindex:yt_VY-2RNagvJM_42_55_v1:7ccec57d20f789f196dd913da7d25e6b2e3245da5dbcb64f50b453c23d38923d",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_49_55_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "ce4282afbc4549eb",
+   "new_index_revision": "9b7afd7861098e0456f456699adc691baf49391aece6f11e31a0a48bb795d63d",
+   "old_semantic_hash": "e66da9a063b8a2ad67fd11ef64ac002f6832f4bc4eea83f42d3925caecdb6175",
+   "new_semantic_hash": "51af38c5f5236ac37918fb6f6839e71cc7e6a4fa5335b973fb8867a93e51dcfa",
+   "old_search_text_hash": "4e5329c5d6f84f623ea23ab61b28d0080c406750b5252531dd52c2f8f1d32a32",
+   "new_search_text_hash": "d708c62d6eb4277d9b85526c9cbd31a98c36f4ca8196fd3cdf03457903d39bec",
+   "content_hash": "34e0c1f5939e8c91351af1d09b4fc3536032ef49d7877f963e7fe02eccf520fa",
+   "event_key": "metadata:reindex:yt_VY-2RNagvJM_49_55_v1:9b7afd7861098e0456f456699adc691baf49391aece6f11e31a0a48bb795d63d",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_52_66_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "dab7ba56d20c957f",
+   "new_index_revision": "fc1e29c9d71cc0fe93f53f50d3d139453155cf135300471cdc752b5d0c3eee3e",
+   "old_semantic_hash": "22d5a40a52d39678638b58b430b5a70410d19dea63df41d1519c5bf222286cf3",
+   "new_semantic_hash": "ca4421f4eb4bae19fd2482a9012ed20e707945cfbd5eb9a7c013d3075ea64cf7",
+   "old_search_text_hash": "9c350e43207fab54bca5c472865ad22ef15b343a9cc4a91196757159146e37b5",
+   "new_search_text_hash": "1e7ca2d4bb05750ea8c074dd678cd2e9e7dc2589e5e1f124cc7b97818cd2088b",
+   "content_hash": "93dc372c66bdcd4102a81fad095f23648246d04a9cafc14e966c3ec8c66e764f",
+   "event_key": "metadata:reindex:yt_VY-2RNagvJM_52_66_v1:fc1e29c9d71cc0fe93f53f50d3d139453155cf135300471cdc752b5d0c3eee3e",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_VY-2RNagvJM_55_67_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "3c5505432bdaf8fb",
+   "new_index_revision": "21687c31dffef79ce20c562b38d2216515906d70917fe3a4b0f0b1142ddd726b",
+   "old_semantic_hash": "9cfbbb1982bc30ac1352d858145b201f5dc9e797bca3b1cdf1c8da5f640709cb",
+   "new_semantic_hash": "e6632383554ca4ae5849ec14be8e89e65c705e7b6e2a405a9812b471ea8396e3",
+   "old_search_text_hash": "afaa221da407608e5d693e9a016e24d22c9bb6fb440a5d229442639b987b4ec4",
+   "new_search_text_hash": "b3110e2669bc6c5112ef33d5d8420f23db693a9aacb3a151519585f5a57ade08",
+   "content_hash": "92527c934a52e6bd49961b25e3bdd373e3f6c42af240576148740886bdcb8711",
+   "event_key": "metadata:reindex:yt_VY-2RNagvJM_55_67_v1:21687c31dffef79ce20c562b38d2216515906d70917fe3a4b0f0b1142ddd726b",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_110_117_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "addc2aab1e8c92c6",
+   "new_index_revision": "a330b7d4c317410af4a54eb98f2af235ce291a5c8a784380b65fc52639482ce7",
+   "old_semantic_hash": "93798912e29f966485b5ca74aa623da3e45776528856e0634d5fb13c5850f6e3",
+   "new_semantic_hash": "b8efe1070c503679923e2605153c8df7e9fe9903e4203f4fbb73e2ef2dfa2a76",
+   "old_search_text_hash": "6c027543633770a1e9c9b92c24e1129964515eb40db1860e3de9688ad61e3eb0",
+   "new_search_text_hash": "eada6ed3be35ce46123ed9c44a0f0a9f3fb8ca95e6d4fcad9e9b40ed7bbd6e43",
+   "content_hash": "22fd008467d7befbf1913edf4438502793e69e49f32640246d8df7ebdc2867e9",
+   "event_key": "metadata:reindex:yt_ZC-FebEjcL4_110_117_v1:a330b7d4c317410af4a54eb98f2af235ce291a5c8a784380b65fc52639482ce7",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_117_126_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "ff0ef9385e4f8120",
+   "new_index_revision": "174c75d234ef988b3a0e1c507b8e984683e69023fb0739fd3de28e540e6684e9",
+   "old_semantic_hash": "b3ac78aeaebd9c05032190eb087d067a70ca94ca49df5c77d29f12202dc56c25",
+   "new_semantic_hash": "82af3d64717226253f0c55ff6c41d48035dccf8b92bbbc79e9eba17bab261f84",
+   "old_search_text_hash": "a066938e7546d6c6e298185eb0473d7d550b9132310cd0f719e7cfc66381082a",
+   "new_search_text_hash": "27389408461956078540da7ed46251fcd47f4f06209a1ae969fc82c25351f78f",
+   "content_hash": "8a633a1447c4e8ce75a95e38db5beda1d6eec552de060e10ff46cf73124288c0",
+   "event_key": "metadata:reindex:yt_ZC-FebEjcL4_117_126_v1:174c75d234ef988b3a0e1c507b8e984683e69023fb0739fd3de28e540e6684e9",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_137_146_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "eeede1d488844872",
+   "new_index_revision": "a5d62b6c521671512aeb37415e9155318b117336c1acc6023d304c9bf66531d1",
+   "old_semantic_hash": "6199296ea941c9bc4acdf7628428573112e06dfa75041b85ce1591b74e36974d",
+   "new_semantic_hash": "2998e06b15f8287baf1102c856ec99b0b53b37e22811803ab17cd9d947503cd2",
+   "old_search_text_hash": "71968c59c931b920a9922a6335979ade0e0b898df8519ba1f973383fbd3ee426",
+   "new_search_text_hash": "a089cdca914a3686609a7a17a5aceee8e60630dc7e0a99ea1d16e15c9c321359",
+   "content_hash": "14bcdaff0c46db27347bc4c3eb1a47774422d3a8498a02d7a7ae7cb546b1e9e0",
+   "event_key": "metadata:reindex:yt_ZC-FebEjcL4_137_146_v1:a5d62b6c521671512aeb37415e9155318b117336c1acc6023d304c9bf66531d1",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_146_160_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "089e3ad795609f20",
+   "new_index_revision": "dc492184b6cda17c897b192f03b9a5eeac0227a26ce1c116c9cead11de93234c",
+   "old_semantic_hash": "acc83cb416bb2e015fc6297fa3324a90d8abe2776cc0d39d2ed988109a32fbf9",
+   "new_semantic_hash": "b0f80a7452d73b2c641d76ae6e5bd01271fa582af344dba88ed3201c7a4a5190",
+   "old_search_text_hash": "145865a340b94b158ecdbb67fd411568685ae17e9a5d928ea7da4bd963c2ef83",
+   "new_search_text_hash": "11ed5c94eb86ba8bee7e2bc5865f213156af1290d6ff2966f0caa069b6a7bbf8",
+   "content_hash": "e568465f47a6c40693f727690631b6bc7a2da8b53891b2091c42cac38c5d9903",
+   "event_key": "metadata:reindex:yt_ZC-FebEjcL4_146_160_v1:dc492184b6cda17c897b192f03b9a5eeac0227a26ce1c116c9cead11de93234c",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_15_23_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "240c724853e42a72",
+   "new_index_revision": "bb46cc3bfcd2ee1af5e0c98b900e721c2f407846c590721d8df2fd2a4d9a8350",
+   "old_semantic_hash": "90539dbba5f2fb3db40b0e026f96da6ef6780e9932cb05fdbd2e0d90506feda8",
+   "new_semantic_hash": "9b55d4da7ea03d7b8197b55488aa78e1c0707d86937a2d95e050743ad9339576",
+   "old_search_text_hash": "d9aead500ac91ee0023e8800da5eac28317dfdab5f12b33a246be2ff504c0ae1",
+   "new_search_text_hash": "c4a8823f057e4c6d74d23929f47fb22f32d1546debc445ac09ba0bab007cacac",
+   "content_hash": "25a93527e81334c724ddbd6f17d516451ade10e0ccaf64c77e946e1f9362f33f",
+   "event_key": "metadata:reindex:yt_ZC-FebEjcL4_15_23_v1:bb46cc3bfcd2ee1af5e0c98b900e721c2f407846c590721d8df2fd2a4d9a8350",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_23_33_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "cb4cd0cba44ad441",
+   "new_index_revision": "9ce1455f870c483b69a94b077bef6dc55d40bb519e9864e603863868e4282d94",
+   "old_semantic_hash": "9791232b6301ef606de377226df66d15cd8a41417b57b782a4976a107ac50fc3",
+   "new_semantic_hash": "a698a8c806a45eb54a96a5da31c955034dfe974b58afe6b4b980d01f61e21b49",
+   "old_search_text_hash": "ed25b36fdc1cb730086a69933cbe939d96c539a99abcffd957200df98c101c07",
+   "new_search_text_hash": "7511f5f5993b5e5ec5e583792b578ad4d5d541d954714093add0b23a51426ddf",
+   "content_hash": "1a1203f250605d11006df0c01fe2946cb8822d46ced1ad6d6363fe5ec5304d91",
+   "event_key": "metadata:reindex:yt_ZC-FebEjcL4_23_33_v1:9ce1455f870c483b69a94b077bef6dc55d40bb519e9864e603863868e4282d94",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_62_72_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "4a1ffd84cd10927b",
+   "new_index_revision": "4ba976fafb2504b4c0bbc7be8ada5ed8864d801f50975f2b6ef9cf94dd3ee114",
+   "old_semantic_hash": "3874192961e7e9a97fec9df6459055e3c2b5e5368fe8ada3104665dedc2f1ff0",
+   "new_semantic_hash": "6543521a9d8e9332c3af7eddb41fcc09d8ed781649b28a9f8a41398eefa0ad1c",
+   "old_search_text_hash": "617a4168e9b92228c4441ca747d50ad294905435736225e4c0f2de63e7521215",
+   "new_search_text_hash": "97f87f99a04a08e41197cd379a7fddc2090267a335c4a4b9d068a4751ca1c6d4",
+   "content_hash": "455ea59f57fa169a8bf05aba601bd5b688ba7a6b4d90d78d0c365cca96609d9d",
+   "event_key": "metadata:reindex:yt_ZC-FebEjcL4_62_72_v1:4ba976fafb2504b4c0bbc7be8ada5ed8864d801f50975f2b6ef9cf94dd3ee114",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_87_98_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "9de9392db297f0ce",
+   "new_index_revision": "9b818e37ad698478b8a090d02a00060a8e40243846a02825017af82fd2ebb8d7",
+   "old_semantic_hash": "b591c7b80d5553439ec0df6cb6cfb073859c0ef1bc5bcb85de639e3a28ab271a",
+   "new_semantic_hash": "8b3e956e3193bb476a7e22ac199b6dd13797866998d5a0277c339e89553ec50c",
+   "old_search_text_hash": "40fdedf5540f48f8e36cbd2396cbebb874e36bb5a12cd2697a83a1c3781956c1",
+   "new_search_text_hash": "8c042bf65d77d75252bfbeead37967f37446a2893497ddc6989aef6003acfe18",
+   "content_hash": "4d6c94139b34ff5cb6fd3873e820b1ffc0c365c59274757696f2499907d6315d",
+   "event_key": "metadata:reindex:yt_ZC-FebEjcL4_87_98_v1:9b818e37ad698478b8a090d02a00060a8e40243846a02825017af82fd2ebb8d7",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_ZC-FebEjcL4_98_110_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "a597de811f36f626",
+   "new_index_revision": "5ee10f84ba58bb02322bc6ca147eef9107effe98d91072f0b1848072fa876cae",
+   "old_semantic_hash": "fb0b69495428ef8a59a8ce3b7acf66b2635466abb43fbd95f069c9f821729afa",
+   "new_semantic_hash": "a947a382ba2e8bee5f00ef6ec642517d06604636f3639a9d3c7f45ad33cfcb13",
+   "old_search_text_hash": "0782e5d15da6bbdca68b3fd22a29a56fddb317ecdc33a9303ebed7776382da56",
+   "new_search_text_hash": "0fcd9b3b28cf970a96258535c176c63f4c6fa7e3191eeeb09a1cc64f111e9f68",
+   "content_hash": "6cd9b9519dbb4b0731c3159426500751618fa4327d8ec66f9adce8b3ce8a10a4",
+   "event_key": "metadata:reindex:yt_ZC-FebEjcL4_98_110_v1:5ee10f84ba58bb02322bc6ca147eef9107effe98d91072f0b1848072fa876cae",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_0_8_v1",
+   "status": "applied",
+   "old_speakers": [
+    "RIS Palmegiani Taormina",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "43397c88dfa3a4c0",
+   "new_index_revision": "f3b31f916c28cba377b18d5e799eb08616f2a1c78e5f6a36a8e376d3b6e3cbee",
+   "old_semantic_hash": "a6478f152c982a7a5062e7ba5ed89c73ce2f9c4e8fcf8cc5842371e569cd2133",
+   "new_semantic_hash": "121310dbc278b5d25fe08f23dbacde5658037a35353d5bf5bb3669939f1e9e58",
+   "old_search_text_hash": "c7b338f5117a0044262ef6298b07569af36e263893b1e12fc67371d7894d7cfa",
+   "new_search_text_hash": "b1dd10538990e6ffa423cf2a2d601d498dc011db8e9c8c19b4960af6d057de32",
+   "content_hash": "2162b689d1edf36716d49f85173b4a67f278699bde52367fb9cea4e01e0255b4",
+   "event_key": "metadata:reindex:yt_g3Rft3UMqP4_0_8_v1:f3b31f916c28cba377b18d5e799eb08616f2a1c78e5f6a36a8e376d3b6e3cbee",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_17_26_v1",
+   "status": "applied",
+   "old_speakers": [
+    "RIS Palmegiani Taormina",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "2339dcadfc4d315b",
+   "new_index_revision": "7cde5103d62964449a905765b7d8bef712e7fd495bd72d0f4fbd04d083218845",
+   "old_semantic_hash": "09474040ad91b529f671e568ff3ca44b00a48fc68bd086a115859386fb1e7e0d",
+   "new_semantic_hash": "65cc4efedd9bc19ca07a1d1dce11bdd2c6d32650691c8b34106d6c02d858dd15",
+   "old_search_text_hash": "bfe45f35ad626b1eb2571246191c9680c438b5aa31f608e7b5f10cd475ae1b22",
+   "new_search_text_hash": "abb11b6016a661f8550b2512564cf887b9ee787eb90f1e4d88b4a27c2e746825",
+   "content_hash": "631679ed34f775a197bf7ab23aeb4117b646f7ad07f7a46a9bce39d669f50bac",
+   "event_key": "metadata:reindex:yt_g3Rft3UMqP4_17_26_v1:7cde5103d62964449a905765b7d8bef712e7fd495bd72d0f4fbd04d083218845",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_26_35_v1",
+   "status": "applied",
+   "old_speakers": [
+    "RIS Palmegiani Taormina",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "91bc08d07199cfb2",
+   "new_index_revision": "32f49f33cddada74f18c75efe69d3182e8b147758cd0e8cf48f89115b82735dd",
+   "old_semantic_hash": "5967ee9c6dff27a6003ed6960a1b283b142c393a77f1e75a4865584be7fdc0e6",
+   "new_semantic_hash": "d8282481a080f17dbbd942f6ac1951d751e0df750c50405b6b14835b966e3bc7",
+   "old_search_text_hash": "8936ea7eb6dd3726857f4c09ad84e62774f291902411e7a5195b9b48ffbca936",
+   "new_search_text_hash": "dcd72dc75973bbd2f0ba3efc72874238c9f07ec563a3c5c2436b09e632474c30",
+   "content_hash": "ee8ad84e76af121c750f1270b465cfa8ddca6de9417f3f229739c4e87c425313",
+   "event_key": "metadata:reindex:yt_g3Rft3UMqP4_26_35_v1:32f49f33cddada74f18c75efe69d3182e8b147758cd0e8cf48f89115b82735dd",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_26_36_v1",
+   "status": "applied",
+   "old_speakers": [
+    "RIS Palmegiani Taormina",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "00c804923b9ee839",
+   "new_index_revision": "269f90ef29544d92e1b93ecbd1940cb0bce96d1c6bbedd7b15af112c566dbfcf",
+   "old_semantic_hash": "4bfe885330ea76c5911c6fdd237c2f30ec0258e8a17d78efe5d659311ac89a80",
+   "new_semantic_hash": "d04af0ab50e06552e9fa620fea93fc93ff02831203220007ea4a978dd33b998e",
+   "old_search_text_hash": "3d5958c14249177c938cf303431e8ae14d90963907c96c05d41d3593216062c3",
+   "new_search_text_hash": "533c354398ef5b322ab110859979878f886e50ef62cef9e77a62f9e0a350d334",
+   "content_hash": "2f29d5121e85010d8a8d622eb2a394723a92bd3cc49e33459ff36a1f6eb1b75b",
+   "event_key": "metadata:reindex:yt_g3Rft3UMqP4_26_36_v1:269f90ef29544d92e1b93ecbd1940cb0bce96d1c6bbedd7b15af112c566dbfcf",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_35_49_v1",
+   "status": "applied",
+   "old_speakers": [
+    "RIS Palmegiani Taormina",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "841894d0e9e5bc77",
+   "new_index_revision": "55c9292a9c0185ae31689930b254e5d2fe97baacab7c2e8faf22ef1ac3748681",
+   "old_semantic_hash": "fdc80b6818754f7a5573d93e65a91dabd305c1c98945cf29dc3fe36e28b9b3ef",
+   "new_semantic_hash": "bf11ef84b69e3ecab3a7aea21b9c9342205f74c5464baa0f1b6cbe8df4ee405a",
+   "old_search_text_hash": "065ad7255eb81d32930e2cc336d3ef12eefe334758d9d2c4a16c5c7cd87c5521",
+   "new_search_text_hash": "735e72636efbaa31f32b23478645bd346a51b8b651dbdffadc40856d876675d9",
+   "content_hash": "6c9f02a86d6894bb9a2ff757c9ff9d9aa70f26cf6a26605cbeb68bffc69b445e",
+   "event_key": "metadata:reindex:yt_g3Rft3UMqP4_35_49_v1:55c9292a9c0185ae31689930b254e5d2fe97baacab7c2e8faf22ef1ac3748681",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_58_70_v1",
+   "status": "applied",
+   "old_speakers": [
+    "RIS Palmegiani Taormina",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "4cf3afb2f563def3",
+   "new_index_revision": "982efdf34b961cc87cbdae3d16d09753f14624a61cd7f146b5531d5b19a040a2",
+   "old_semantic_hash": "cb994e9c3142023a9deae285be13433e8c1af31b6ad0605b9a847ff2cef1d80e",
+   "new_semantic_hash": "c86071ed1f36530abc3e624abb82d5a543c1053a910f61c98e7826db46f2955f",
+   "old_search_text_hash": "c2048981cbe42d16b2fd64fdcff99f5a2dae06e1a34324a58279c1806ee559c2",
+   "new_search_text_hash": "45cdb78376318854fdca27c58a68cd5407b6fd70cb05ae25986e7217621b9267",
+   "content_hash": "bdbd070ff4a1fb0658f6f70ae445b5a0507e28b29f8703a861b14f2098f93ccb",
+   "event_key": "metadata:reindex:yt_g3Rft3UMqP4_58_70_v1:982efdf34b961cc87cbdae3d16d09753f14624a61cd7f146b5531d5b19a040a2",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_g3Rft3UMqP4_81_89_v1",
+   "status": "applied",
+   "old_speakers": [
+    "RIS Palmegiani Taormina",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [],
+   "old_index_revision": "37cff2eb2933e2c9",
+   "new_index_revision": "5436d1d426fcc185ae71edc8e7183fb7e59573d08947c66e163a9b99e1bef10d",
+   "old_semantic_hash": "96404c4e1ebe5f8a66359181ba065875454cf6f54da86557b4b23487fe8541f1",
+   "new_semantic_hash": "826c8c5490c79637c55792a71b2f0805093d955269c38256d825b4460f1e01d6",
+   "old_search_text_hash": "263003cc3f1f14f7fed3874bbf6f9454f723b3238e8a734d206e68ed62699551",
+   "new_search_text_hash": "1c4f58622a4ebaef28a95c0c850df85d5c25a37718f7580aa10725eaab6e12cb",
+   "content_hash": "70e4242959c1fc65ed909011b74a4700f2cc591d4e5888965b0e5c9177fffb95",
+   "event_key": "metadata:reindex:yt_g3Rft3UMqP4_81_89_v1:5436d1d426fcc185ae71edc8e7183fb7e59573d08947c66e163a9b99e1bef10d",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_0_10_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "b64f9141d644ab69",
+   "new_index_revision": "159f01f4ca5395596fb6ecf4b9808d8b22e95eb0fd6313550608da346be7de6b",
+   "old_semantic_hash": "c519469fb8ea2141bbee58b80d793a7f32b6061d25b8c9e46e9903a2dba4b348",
+   "new_semantic_hash": "5741056c3195702ed3af8f42cc3b780ed8a19e22f28884cb19851867530e9825",
+   "old_search_text_hash": "ba66f701f14f86a82b2241f5b407b3bbd801b22f0bda285eb670c6cb51b682de",
+   "new_search_text_hash": "71c38bb892df4b253d8c1aa1de415f0d118981ccc949a87b7d39f9d04f586815",
+   "content_hash": "514411dd6e888c46685a129e1256b4af94c8c998ecf8b21f58af7a4de8d90bd2",
+   "event_key": "metadata:reindex:yt_hgT-uhf1iNM_0_10_v1:159f01f4ca5395596fb6ecf4b9808d8b22e95eb0fd6313550608da346be7de6b",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_23_37_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "38628d4ddba02120",
+   "new_index_revision": "7f746b8d93740804c4b43c8e999291d9180f76c25b22f05d6e617047973c4588",
+   "old_semantic_hash": "ea920fe4256410034db1bc07199d1c0bde3d473fa675866b7b4a5aa3c10603b1",
+   "new_semantic_hash": "4772b84a6e3af80029041f7c3f6a90fa4301f95328db76eb89e552a2fe94c4e5",
+   "old_search_text_hash": "d0e9d473cbffe0d8f4093ca206518d5c53ab528527606be589cd7b67246a2a7f",
+   "new_search_text_hash": "7c8625d991baa82742427f9893bfbf6f46b485580bd22b6adf5332a33ba54ef5",
+   "content_hash": "f3589c0ccee4460e1e839fca825159627f94062bafc3f99d9968dee154b311d0",
+   "event_key": "metadata:reindex:yt_hgT-uhf1iNM_23_37_v1:7f746b8d93740804c4b43c8e999291d9180f76c25b22f05d6e617047973c4588",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_61_68_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "5ace82e903e64d73",
+   "new_index_revision": "ec2a70d24aed2ce2b62612ae37b6a005b4dbaa7a1d1c9a009b0af250c6422994",
+   "old_semantic_hash": "d46bb984d15611410b26830cdce7163f8eea89396dcb63cb2ef8224b4c74a4c0",
+   "new_semantic_hash": "f9a2967826286cf038a0b64dbaa3035d056fa06af94f0cad9fb4240d82dff582",
+   "old_search_text_hash": "7d6bf47eff7ac1eee9bb0253e9acc397b2efba6c0d1c8adcc08e27f9ab1d837c",
+   "new_search_text_hash": "4a168517ebe35b58c39b9ac22ef006308e86c0848a5eb065f624c5273b0ab589",
+   "content_hash": "7802776075bc764d5c3f0d4d4f114d3b8ffc2b531af5ff3c252802a8a4a6a1d4",
+   "event_key": "metadata:reindex:yt_hgT-uhf1iNM_61_68_v1:ec2a70d24aed2ce2b62612ae37b6a005b4dbaa7a1d1c9a009b0af250c6422994",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_61_74_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "ea3bf7a9ac88ff60",
+   "new_index_revision": "2826986595914665858c4c257a001bd76ec6a60af7070f4a463789f7af5e0691",
+   "old_semantic_hash": "45c2085e7de0a12a6be8a7ba431d93ad7830387e5d59a825b265e354f9002f2a",
+   "new_semantic_hash": "1dd4b3ab1708831c8cfb4a492259c64479e0b673d51d07e963309bcf8b82a8cf",
+   "old_search_text_hash": "ec1563c81d5145f95c69c756def6d23e50b078f7dec41d714a9822f2e951896d",
+   "new_search_text_hash": "d6c85b9b78f6cb46c1a8676e715b93cb32a778b83647effd72c70309d9d4c25c",
+   "content_hash": "23767ca90b27c42fe7eeb48421839a780b7b931bccac4492f9e71c8c520214c1",
+   "event_key": "metadata:reindex:yt_hgT-uhf1iNM_61_74_v1:2826986595914665858c4c257a001bd76ec6a60af7070f4a463789f7af5e0691",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_68_74_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "8bbcf095b0a181a0",
+   "new_index_revision": "5c0b95f77ab035ba790ffec84a32a829f6a2e5443839bfe4193a4721a70b4073",
+   "old_semantic_hash": "2e5cf83f9e61deab43e6a954348e7336e216f80c248cac45d6dcc1f1e98091a1",
+   "new_semantic_hash": "97035a9e65420559c6a39a9392f600ad4e29bdf96561d26837cd0cf5d5320dc4",
+   "old_search_text_hash": "0147c2144163cd9ab7b25f139cdb2aedafc64c976607ee94b1192ae5fcd59278",
+   "new_search_text_hash": "001deb917fefcce6a51dd9980e77754fabb1ad0b33a6e84549d464fca3d9ee46",
+   "content_hash": "310c179bf8e6c586155848994b234391b230446dca0bb7f58eccee8d3e571e13",
+   "event_key": "metadata:reindex:yt_hgT-uhf1iNM_68_74_v1:5c0b95f77ab035ba790ffec84a32a829f6a2e5443839bfe4193a4721a70b4073",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_68_81_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "a880665b026c4495",
+   "new_index_revision": "8e4f2ce45e81534037cc1f249af38e894e773e29e8f3f6d3bea54d4b12c63d79",
+   "old_semantic_hash": "afb4879f314da6a4bfabf2f272ea4d9a3bb724f1f67b6ac97f94cd3a4ee8eeaf",
+   "new_semantic_hash": "7112e5fda0a32494b4e8ff1d5f118fabbe64bd421a0a323c6893e74fe578a7ee",
+   "old_search_text_hash": "31a88336477580e2851ca014704ce68ea7bfd7373187f7d9108d83976d9dc8e3",
+   "new_search_text_hash": "f2f3690f921f3963553587932fa80afb78be17c009dcc90e1d67fbdc8e23c4ae",
+   "content_hash": "6320ceeeac7b49d70a58f4ea3367f104726d47fd03bd798940c2790b99e11349",
+   "event_key": "metadata:reindex:yt_hgT-uhf1iNM_68_81_v1:8e4f2ce45e81534037cc1f249af38e894e773e29e8f3f6d3bea54d4b12c63d79",
+   "index_state": "INDEXED"
+  },
+  {
+   "asset_id": "yt_hgT-uhf1iNM_74_81_v1",
+   "status": "applied",
+   "old_speakers": [
+    "Luciano Garofano",
+    "Marco Travaglio"
+   ],
+   "new_speakers": [
+    "Luciano Garofano"
+   ],
+   "old_index_revision": "daf59e82e2613809",
+   "new_index_revision": "f0cd7f3102d5a6180cc4055d09d6c92261341a58a1af18dd6153b859a14acc6a",
+   "old_semantic_hash": "541af104413785044a5938080750181dfa636229db6d7e182a6fcf4b9d301ed5",
+   "new_semantic_hash": "749b1136adb5848fedd3bd4b76068b3056c8f3821100bdfc937f35890aba4534",
+   "old_search_text_hash": "fbc620300b08e52e3fca41668de7d464654532e0724f412e1f7d1e32a037be5c",
+   "new_search_text_hash": "3cb8c3f2d13d9b824b1eef1fb79009361e3e4484b15436b203305e101f352e65",
+   "content_hash": "5351159927d1b60008230680c856e796f987f06a087c05d13d9ffe9a49506d5c",
+   "event_key": "metadata:reindex:yt_hgT-uhf1iNM_74_81_v1:f0cd7f3102d5a6180cc4055d09d6c92261341a58a1af18dd6153b859a14acc6a",
+   "index_state": "INDEXED"
+  }
+ ],
+ "counts": {
+  "applied": 81,
+  "unchanged": 1
+ }
+}

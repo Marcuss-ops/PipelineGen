@@ -4,10 +4,10 @@
  "title": "GILETTI SU GARLASCO: «SENTIRE GAROFANO IN QUEL FUORIONDA FA PAURA, PERDE CREDIBILITÀ L'ISTITUZIONE»",
  "channel": "AGENZIA ITALIA NEWS",
  "celebrity": "Garlasco",
- "speakers": [
-  "Giletti Garofano",
-  "Marco Travaglio"
+ "editorial_topics": [
+  "Giletti Garofano"
  ],
+ "speakers": [],
  "mentioned_people": [
   "Giada Bocellari",
   "Chiara Poggi",
@@ -24,7 +24,8 @@
    "end": "02:21",
    "topic": "Perché quando si è davanti a una telecamera, come dicevi tu, non è che uno si mette le",
    "vector_description": "telecamera sempre fidanzati davanti dicevi mette dita bocca esce persona vera sai Garlasco Giletti Garofano Chiara Poggi Alberto Stasi",
-   "summary": "perché quando si è davanti a una telecamera, come dicevi tu, non è che uno si mette le dita in bocca a fare, esce la persona vera quando sai che non sei intercettato o non sei con la telecamera, e quello che ho ascoltato dal generale Garofano mi fa un po' rabbia perché…"
+   "summary": "perché quando si è davanti a una telecamera, come dicevi tu, non è che uno si mette le dita in bocca a fare, esce la persona vera quando sai che non sei intercettato o non sei con la telecamera, e quello che ho ascoltato dal generale Garofano mi fa un po' rabbia perché…",
+   "speakers": []
   },
   {
    "clip_id": 2,
@@ -32,7 +33,8 @@
    "end": "02:36",
    "topic": "Perché sentire, ma vai che c***o era stasi, era fidanzato, quindi vabbè tanto gli",
    "vector_description": "sempre fidanzati sentire vai stasi fidanzato vabbè tanto ammazzano modi soluzione paura Garlasco Giletti Garofano Chiara Poggi Alberto Stasi",
-   "summary": "perché sentire, ma vai che c***o era stasi, era fidanzato, quindi vabbè tanto gli ammazzano sempre fidanzati i modi, sono sempre fidanzati e no, non è una soluzione, quindi a me fa paura, questa operazione che poi dovrà essere iper garantisti"
+   "summary": "perché sentire, ma vai che c***o era stasi, era fidanzato, quindi vabbè tanto gli ammazzano sempre fidanzati i modi, sono sempre fidanzati e no, non è una soluzione, quindi a me fa paura, questa operazione che poi dovrà essere iper garantisti",
+   "speakers": []
   },
   {
    "clip_id": 3,
@@ -40,7 +42,8 @@
    "end": "02:52",
    "topic": "Che lo fa oggi, non nel 2007, beh dovrà spiegarmi perché, perché se no è a rischio",
    "vector_description": "rischio abbiamo oggi dovrà spiegarmi istituzione dell arma sempre visto avuto certezze Garlasco Giletti Garofano Chiara Poggi Alberto Stasi",
-   "summary": "che lo fa oggi, non nel 2007, beh dovrà spiegarmi perché, perché se no è a rischio l'istituzione dell'arma perché noi abbiamo sempre visto, abbiamo avuto delle certezze, e se alcuni uomini sbagliano, mettono a rischio le istituzioni"
+   "summary": "che lo fa oggi, non nel 2007, beh dovrà spiegarmi perché, perché se no è a rischio l'istituzione dell'arma perché noi abbiamo sempre visto, abbiamo avuto delle certezze, e se alcuni uomini sbagliano, mettono a rischio le istituzioni",
+   "speakers": []
   },
   {
    "clip_id": 4,
@@ -48,7 +51,8 @@
    "end": "03:01",
    "topic": "Perché noi abbiamo sempre visto, abbiamo avuto delle certezze, e se alcuni uomini",
    "vector_description": "abbiamo sempre visto avuto certezze alcuni uomini sbagliano mettono rischio istituzioni oggi Garlasco Giletti Garofano Chiara Poggi Alberto Stasi",
-   "summary": "perché noi abbiamo sempre visto, abbiamo avuto delle certezze, e se alcuni uomini sbagliano, mettono a rischio le istituzioni noi oggi abbiamo l'unica strada di credere nella politica vera, il populismo è una deriva pericolosa"
+   "summary": "perché noi abbiamo sempre visto, abbiamo avuto delle certezze, e se alcuni uomini sbagliano, mettono a rischio le istituzioni noi oggi abbiamo l'unica strada di credere nella politica vera, il populismo è una deriva pericolosa",
+   "speakers": []
   },
   {
    "clip_id": 5,
@@ -56,7 +60,8 @@
    "end": "03:19",
    "topic": "Perché solo la politica sana, giusta e corretta fa questo, ma se le istituzioni",
    "vector_description": "solo politica sana giusta corretta istituzioni iniziano traballare storia probabilmente vedremo gennaro Garlasco Giletti Garofano Chiara Poggi Alberto Stasi",
-   "summary": "perché solo la politica sana, giusta e corretta fa questo, ma se le istituzioni iniziano a traballare anche su questa storia e su quello che probabilmente vedremo su De Gennaro, sono problemi, tutto qua."
+   "summary": "perché solo la politica sana, giusta e corretta fa questo, ma se le istituzioni iniziano a traballare anche su questa storia e su quello che probabilmente vedremo su De Gennaro, sono problemi, tutto qua.",
+   "speakers": []
   }
  ],
  "hooks": [
@@ -66,7 +71,8 @@
    "end": "01:39",
    "topic": "È del suo avvocato Giada Bocellari, perché è una donna che ha creduto nell'innocenza di",
    "vector_description": "avvocato giada bocellari donna creduto nell innocenza persona sappiamo innocente sapremo adesso giada bocellari Garlasco Giletti Garofano Chiara Poggi Alberto Stasi hook",
-   "summary": "è del suo avvocato Giada Bocellari, perché è una donna che ha creduto nell'innocenza di questa persona, che noi non sappiamo se è innocente non lo sapremo, adesso non è che l'hanno, però ha lottato e ha trovato quello che mi fa venire…"
+   "summary": "è del suo avvocato Giada Bocellari, perché è una donna che ha creduto nell'innocenza di questa persona, che noi non sappiamo se è innocente non lo sapremo, adesso non è che l'hanno, però ha lottato e ha trovato quello che mi fa venire…",
+   "speakers": []
   },
   {
    "hook_id": 2,
@@ -74,7 +80,8 @@
    "end": "02:27",
    "topic": "Perché sentire, ma vai che c***o era stasi, era fidanzato, quindi vabbè tanto gli (2)",
    "vector_description": "sempre fidanzati sentire vai stasi fidanzato vabbè tanto ammazzano modi Garlasco Giletti Garofano Chiara Poggi Alberto Stasi hook",
-   "summary": "perché sentire, ma vai che c***o era stasi, era fidanzato, quindi vabbè tanto gli ammazzano sempre fidanzati i modi, sono sempre fidanzati"
+   "summary": "perché sentire, ma vai che c***o era stasi, era fidanzato, quindi vabbè tanto gli ammazzano sempre fidanzati i modi, sono sempre fidanzati",
+   "speakers": []
   }
  ],
  "micro": [
@@ -84,7 +91,8 @@
    "end": "03:07",
    "topic": "Noi oggi abbiamo l'unica strada di credere nella politica vera, il populismo è una",
    "vector_description": "oggi abbiamo unica strada credere politica vera populismo deriva pericolosa Garlasco Giletti Garofano Chiara Poggi Alberto Stasi micro",
-   "summary": "noi oggi abbiamo l'unica strada di credere nella politica vera, il populismo è una deriva pericolosa"
+   "summary": "noi oggi abbiamo l'unica strada di credere nella politica vera, il populismo è una deriva pericolosa",
+   "speakers": []
   },
   {
    "micro_id": 2,
@@ -92,7 +100,8 @@
    "end": "02:12",
    "topic": "Perché quando si è davanti a una telecamera, come dicevi tu, non è che uno si mette le (2)",
    "vector_description": "davanti telecamera dicevi mette dita bocca esce persona vera Garlasco Giletti Garofano Chiara Poggi Alberto Stasi micro",
-   "summary": "perché quando si è davanti a una telecamera, come dicevi tu, non è che uno si mette le dita in bocca a fare, esce la persona vera"
+   "summary": "perché quando si è davanti a una telecamera, come dicevi tu, non è che uno si mette le dita in bocca a fare, esce la persona vera",
+   "speakers": []
   }
  ]
 }

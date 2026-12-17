@@ -242,13 +242,17 @@ func (f *translationAwareFetcher) FetchSegmentSubtitlesWithLanguage(_ context.Co
 	return f.translation, nil
 }
 
-// TestTranscriptPrefersOriginalWhenRequestedLanguageIsTranslated: ticket 09.
+// TestTranscriptPrefersOriginalWhenRequestedLanguageIsTranslated: with an
+// explicit language=it&prefer_original=1 the endpoint accepts only a verified
+// original in Italian; an English original is not a valid answer (ticket 01).
 func TestTranscriptPrefersOriginalWhenRequestedLanguageIsTranslated(t *testing.T) {
 	translation := sampleBundle()
 	translation.LanguageCode = "it"
 	translation.SourceLanguageCode = "en"
 	translation.IsOriginal = false
 	original := sampleBundle()
+	original.LanguageCode = "en"
+	original.SourceLanguageCode = "en"
 
 	fetcher := &translationAwareFetcher{translation: translation, original: original}
 	h := NewYouTubeClipHandler(&recordingYouTubeClipService{}, zap.NewNop(), nil, nil, nil, nil, nil, nil)
@@ -256,12 +260,38 @@ func TestTranscriptPrefersOriginalWhenRequestedLanguageIsTranslated(t *testing.T
 
 	rec := invokeGetTranscript(t, h, "/api/clips/transcript?url=https%3A%2F%2Fyoutu.be%2F506AyzC7d-k&language=it")
 
+	require.Equal(t, http.StatusNotFound, rec.Code)
+	var body map[string]any
+	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &body))
+	require.Equal(t, "requested_language_missing", body["reason"])
+	require.Equal(t, "it", body["requested_language"])
+	require.Equal(t, []string{"it", ""}, fetcher.gotLangs)
+}
+
+// A verified original in the requested language (even a regional variant) is
+// returned as 200 after the retry.
+func TestTranscriptAcceptsVerifiedOriginalInRequestedLanguage(t *testing.T) {
+	translation := sampleBundle()
+	translation.LanguageCode = "it"
+	translation.SourceLanguageCode = "en"
+	translation.IsOriginal = false
+	original := sampleBundle()
+	original.LanguageCode = "it-IT"
+	original.SourceLanguageCode = "it-IT"
+	original.IsOriginal = true
+	original.Provenance = "manual_original"
+
+	fetcher := &translationAwareFetcher{translation: translation, original: original}
+	h := NewYouTubeClipHandler(&recordingYouTubeClipService{}, zap.NewNop(), nil, nil, nil, nil, nil, nil)
+	h.transcript = fetcher
+
+	rec := invokeGetTranscript(t, h, "/api/clips/transcript?url=https%3A%2F%2Fyoutu.be%2F506AyzC7d-k&language=it")
 	require.Equal(t, http.StatusOK, rec.Code)
 	var resp TranscriptResponse
 	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &resp))
-	require.Equal(t, "en", resp.Language)
+	require.Equal(t, "it-IT", resp.Language)
 	require.True(t, resp.IsOriginal)
-	require.False(t, resp.Translated)
+	require.Equal(t, "manual_original", resp.Provenance)
 	require.Equal(t, []string{"it", ""}, fetcher.gotLangs)
 }
 

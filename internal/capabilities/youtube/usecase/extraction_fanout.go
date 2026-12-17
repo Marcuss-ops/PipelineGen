@@ -64,6 +64,7 @@ func (s *ExtractionService) extractFanOut(
 	cacheHits := 0
 	for i, seg := range segments {
 		cmd := buildSegmentCommand(req, seg, i, videoID, outDir, driveFolderID, driveFolderPath, subtitleFolderID, keepAudio, batch)
+		cmd.ParentDriveFolderID = authorizedParentFolderID(req, driveFolderID)
 		if s.processSeg.SegmentCacheHit(ctx, cmd) {
 			cachedSegments[i] = true
 			cacheHits++
@@ -173,6 +174,7 @@ func (s *ExtractionService) extractFanOut(
 				sem <- struct{}{}
 				defer func() { <-sem }()
 				cmd := buildSegmentCommand(req, seg, i, videoID, outDir, driveFolderID, driveFolderPath, subtitleFolderID, keepAudio, batch)
+				cmd.ParentDriveFolderID = authorizedParentFolderID(req, driveFolderID)
 				// Both fields come from the SAME staged block, so the seek the pipeline
 				// performs (segment start - block start) always refers to the file it
 				// was cut from. Facts were probed once per block, never per segment.
@@ -210,6 +212,17 @@ func (s *ExtractionService) extractFanOut(
 		resp.Error = "one or more segments failed"
 	}
 	return resp, nil
+}
+
+func authorizedParentFolderID(req *youtubetypes.ExtractRequest, leafFolderID string) string {
+	if req == nil || req.Destination == nil {
+		return ""
+	}
+	parent := strings.TrimSpace(req.Destination.FolderID)
+	if parent == "" || parent == strings.TrimSpace(leafFolderID) {
+		return ""
+	}
+	return parent
 }
 
 // fanOutConcurrency is the effective width of one extraction fan-out. The

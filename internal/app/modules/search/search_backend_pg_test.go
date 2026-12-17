@@ -70,3 +70,29 @@ func TestFilterLanguageEmptyStaysEmpty(t *testing.T) {
 		t.Fatalf("local request Language = %q, want empty", got)
 	}
 }
+
+// TestLocalBackendCursorExcludesServedIDs pins pagination past MaxLimit: the
+// local SQL request must receive the IDs encoded in the cursor so LIMIT finds
+// rows beyond the first page.
+func TestLocalBackendCursorExcludesServedIDs(t *testing.T) {
+	store := &recordingLocalStore{}
+	backend := &pgLocalSearchBackend{store: store, scorer: fixedLocalScorer{}}
+	cur, err := search.EncodeCursorFromItems([]search.Candidate{
+		{AssetID: "yt_a", Source: "youtube"},
+		{AssetID: "yt_b", Source: "youtube"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	wire, err := search.EncodeCursor(cur)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := backend.Search(context.Background(), search.Query{Text: "", Limit: 10, Cursor: wire}); err != nil {
+		t.Fatalf("Search: %v", err)
+	}
+	got := store.lastRequest.ExcludeIDs
+	if len(got) != 2 || got[0] != "yt_a" || got[1] != "yt_b" {
+		t.Fatalf("ExcludeIDs = %v, want [yt_a yt_b]", got)
+	}
+}

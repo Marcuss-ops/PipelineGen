@@ -141,3 +141,29 @@ func TestBuildLocalMediaSearchQuery_AllTermsKeepPositionalContract(t *testing.T)
 		t.Fatalf("lifecycle args = %v, want the canonical allow-list [ACTIVE PUBLISHED]", args[12:14])
 	}
 }
+
+// TestBuildLocalMediaSearchQuery_ExcludeIDs pins the cursor skip-set
+// predicate in SQL before LIMIT so folder pagination can exceed MaxLimit.
+func TestBuildLocalMediaSearchQuery_ExcludeIDs(t *testing.T) {
+	query, args := buildLocalMediaSearchQuery(LocalMediaSearchRequest{
+		FolderID:        "root",
+		FolderRecursive: true,
+		ExcludeIDs:      []string{"a1", "a2"},
+		Limit:           100,
+	})
+	if !strings.Contains(query, "AND NOT (id = ANY($") {
+		t.Fatalf("exclude predicate missing:\n%s", query)
+	}
+	found := false
+	for _, a := range args {
+		if ids, ok := a.([]string); ok && len(ids) == 2 && ids[0] == "a1" && ids[1] == "a2" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("exclude IDs arg missing: %v", args)
+	}
+	if got := args[len(args)-1]; got != 100 {
+		t.Fatalf("limit arg = %v, want 100", got)
+	}
+}

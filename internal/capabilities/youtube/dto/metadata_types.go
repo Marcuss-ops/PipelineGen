@@ -1,4 +1,5 @@
 // Package dto — metadata_types.go: canonical types for the YouTube clip
+
 // metadata enrichment pipeline (PR-C-YouTube-Cutover Commit 4/6, P1 #15 + #16).
 //
 // These types are the shared currency between:
@@ -14,6 +15,8 @@
 // of the unreconciled Commit 4/6 cutover that broke compilation.
 
 package dto
+
+import "github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaexec"
 
 // ── Quality Score Weights ────────────────────────────────────────────
 //
@@ -296,6 +299,11 @@ type CanonicalClipMetadata struct {
 	// 64-hex SHA-256 (mediaregistry.ValidateContentSHA256); legacy rows
 	// may still carry an MD5 file_hash until the cutover backfill.
 	ContentHash string `json:"content_hash,omitempty"`
+
+	// CopyrightReceipt is the executor-confirmed proof that the requested
+	// copyright treatment was applied to the final clip bytes. Nil for
+	// untreated clips and legacy rows.
+	CopyrightReceipt *mediaexec.TransformReceipt `json:"copyright_receipt,omitempty"`
 
 	// ── Text track projection (lightweight, no full transcripts) ────
 

@@ -1,0 +1,15 @@
+{
+  "total": 82,
+  "found": 82,
+  "issues": 0,
+  "bad": [],
+  "index_states": {
+    "INDEXED": 82
+  },
+  "outbox_second_apply": {
+    "applied": 82,
+    "unchanged": 82,
+    "outbox_before": 67924,
+    "outbox_after": 67924
+  }
+}

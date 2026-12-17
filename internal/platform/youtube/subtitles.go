@@ -45,6 +45,7 @@ import (
 	"context"
 	"fmt"
 	"net/url"
+	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	ytcfg "github.com/Marcuss-ops/PipelineGen/internal/platform/config"
@@ -148,7 +149,7 @@ func NewSubtitleFetcherAdapter(cfg SubtitleCacheConfig, runner ProcessRunnerPort
 // Whisper). Returns a typed error on network failure, parse failure,
 // or missing cache configuration.
 func (a *SubtitleFetcherAdapter) FetchSegmentSubtitles(ctx context.Context, videoID string, startSec, endSec int) (*detail.ResolvedTextBundle, error) {
-	return a.segmentSubtitles(ctx, videoID, a.langs, startSec, endSec)
+	return a.segmentSubtitles(ctx, videoID, a.langs, "", startSec, endSec)
 }
 
 // FetchSegmentSubtitlesWithLanguage is the optional transcript-endpoint
@@ -156,10 +157,11 @@ func (a *SubtitleFetcherAdapter) FetchSegmentSubtitles(ctx context.Context, vide
 // preference. It adds no new method to the shared SubtitleFetcher port, so
 // existing fakes and callers are untouched.
 func (a *SubtitleFetcherAdapter) FetchSegmentSubtitlesWithLanguage(ctx context.Context, videoID, language string, startSec, endSec int) (*detail.ResolvedTextBundle, error) {
-	return a.segmentSubtitles(ctx, videoID, fetchLangPreference(language, a.langs), startSec, endSec)
+	language = strings.TrimSpace(language)
+	return a.segmentSubtitles(ctx, videoID, fetchLangPreference(language, a.langs), language, startSec, endSec)
 }
 
-func (a *SubtitleFetcherAdapter) segmentSubtitles(ctx context.Context, videoID, langs string, startSec, endSec int) (*detail.ResolvedTextBundle, error) {
+func (a *SubtitleFetcherAdapter) segmentSubtitles(ctx context.Context, videoID, langs, explicitLang string, startSec, endSec int) (*detail.ResolvedTextBundle, error) {
 	if a.cacheDir == "" {
 		return nil, fmt.Errorf("subtitles.FetchSegmentSubtitles: cacheDir is required")
 	}
@@ -173,7 +175,7 @@ func (a *SubtitleFetcherAdapter) segmentSubtitles(ctx context.Context, videoID, 
 	// characters — yt-dlp accepts both but the canonical form is
 	// query-escaped.
 	vttURL := "https://www.youtube.com/watch?v=" + url.QueryEscape(videoID)
-	res, fetchErr := a.fetchVTTPath(ctx, vttURL, langs)
+	res, fetchErr := a.fetchVTTPath(ctx, vttURL, langs, explicitLang)
 	if fetchErr != nil {
 		return nil, fmt.Errorf("subtitles.FetchSegmentSubtitles: fetch: %w", fetchErr)
 	}
@@ -221,6 +223,9 @@ func (a *SubtitleFetcherAdapter) segmentSubtitles(ctx context.Context, videoID, 
 	// is configured correctly" symptom). godlike/07: an unparseable
 	// filename token collapses to "und", never to a configured guess.
 	lang := subtitleLanguageFor(fileLang, langs)
+	if strings.TrimSpace(explicitLang) != "" && !subtitleLanguageCompatible(explicitLang, lang) {
+		return triggerWhisperFallback()
+	}
 
 	if isContentEmpty(len(cues), plain) {
 		// No usable content for the requested window — the fallback
@@ -228,9 +233,18 @@ func (a *SubtitleFetcherAdapter) segmentSubtitles(ctx context.Context, videoID, 
 		return triggerWhisperFallback()
 	}
 
+	prov := res.Provenance
+	if prov.Kind == "" {
+		prov = classifySubtitleProvenance(a.cacheDir, videoID, fileLang, res.AutoCaption)
+	}
+	sourceLang := prov.SourceLanguage
+	if sourceLang == "" {
+		sourceLang = lang
+	}
 	sourceType := detail.TextSourceYouTubeSubtitle
 	provider := "yt-dlp"
-	if res.AutoCaption {
+	if res.AutoCaption || strings.HasPrefix(prov.Kind, "auto_") ||
+		prov.Kind == SubtitleProvenanceAutoUnknown {
 		// The bounded auto-caption fallback ran because no configured or
 		// manual track existed. Label it explicitly: the caller must not
 		// mistake auto text for manual or Whisper output (ticket 16, P2-8).
@@ -240,11 +254,12 @@ func (a *SubtitleFetcherAdapter) segmentSubtitles(ctx context.Context, videoID, 
 
 	return &detail.ResolvedTextBundle{
 		LanguageCode:       lang,
-		SourceLanguageCode: lang, // YT subtitle is original language
+		SourceLanguageCode: sourceLang,
 		PlainText:          plain,
 		Cues:               cues,
 		SourceType:         sourceType,
-		IsOriginal:         true,
+		IsOriginal:         prov.IsOriginal,
+		Provenance:         prov.Kind,
 		Provider:           provider,
 		ModelName:          "yt-auto",
 		ModelVersion:       "",

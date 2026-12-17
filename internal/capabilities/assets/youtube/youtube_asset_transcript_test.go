@@ -93,3 +93,29 @@ func TestGetTranscript_AssetIDErrorSurfaces500(t *testing.T) {
 	require.Equal(t, http.StatusInternalServerError, rec.Code)
 	assert.NotContains(t, rec.Body.String(), `"ok":true`)
 }
+
+func TestGetTranscript_AssetIDLanguageVariantCompatibility(t *testing.T) {
+	stub := &stubAssetTranscriptSource{
+		found: true,
+		bundle: &detail.ResolvedTextBundle{
+			LanguageCode:       "it-IT",
+			SourceLanguageCode: "it-IT",
+			PlainText:          "Ciao dal clip",
+			Cues:               []detail.TimedCue{{StartMs: 0, EndMs: 1000, Text: "Ciao"}},
+			SourceType:         detail.TextSourceWhisper,
+			IsOriginal:         true,
+			Provenance:         "whisper_asr",
+		},
+	}
+	h := NewYouTubeClipHandler(&recordingYouTubeClipService{}, zap.NewNop(), nil, nil, nil, nil, nil, nil)
+	h.assetTranscript = stub
+	rec := invokeGetTranscript(t, h, "/api/clips/transcript?asset_id=cliprender_1&language=it")
+	require.Equal(t, http.StatusOK, rec.Code)
+	var resp TranscriptResponse
+	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &resp))
+	assert.Equal(t, "it", stub.gotLang)
+	assert.Equal(t, "it-IT", resp.Language)
+	assert.True(t, resp.IsOriginal)
+	assert.Equal(t, "whisper_asr", resp.Provenance)
+	assert.True(t, transcriptLanguageCompatible("it", resp.Language))
+}

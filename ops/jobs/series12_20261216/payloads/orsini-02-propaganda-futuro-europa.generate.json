@@ -171,8 +171,8 @@
           {
             "id": "intro-clip-04",
             "kind": "clip",
-            "topic": "yt eYwcHObF 74 37 50 v1 ruth basi americane in italia",
-            "source_text": "yt eYwcHObF 74 37 50 v1 ruth basi americane in italia",
+            "topic": "ruth basi americane in italia",
+            "source_text": "ruth basi americane in italia",
             "clip_ids": [
               "1vrqJTeh5kVrI0tKht3qIoeh1EpuoXrmW"
             ],
@@ -425,8 +425,8 @@
           {
             "id": "cap-09",
             "kind": "narration",
-            "topic": "Raccordo: yt oq etVGj0tw 651 687 v1 zelensky disperato chiede congelare i co",
-            "source_text": "Ascolta con molta attenzione questo passaggio su yt oq etVGj0tw 651 687 prima della prossima sequenza.",
+            "topic": "Raccordo: zelensky disperato chiede congelare i co",
+            "source_text": "Ascolta con molta attenzione questo passaggio su zelensky disperato chiede congelare i prima della prossima sequenza.",
             "target_words": 16,
             "clip_ids": [
               "1LHYbJ26TFFSH3TZCeVLUNCkoR-mHKmNP"
@@ -438,8 +438,8 @@
           {
             "id": "clip-09",
             "kind": "clip",
-            "topic": "yt oq etVGj0tw 651 687 v1 zelensky disperato chiede congelare i co",
-            "source_text": "yt oq etVGj0tw 651 687 v1 zelensky disperato chiede congelare i co",
+            "topic": "zelensky disperato chiede congelare i co",
+            "source_text": "zelensky disperato chiede congelare i co",
             "clip_ids": [
               "1aBCThLaThHVSeZe19Y2qEjea8Y1J3VFv"
             ],
@@ -817,8 +817,8 @@
           {
             "id": "cap-23",
             "kind": "narration",
-            "topic": "Raccordo: yt GkzHwd AX8Y 583 619 v1 la nato le ha rispettate prima volta dis",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a yt GkzHwd AX8Y 583 619 da ascoltare fino in fondo.",
+            "topic": "Raccordo: la nato le ha rispettate prima volta dis",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a la nato le ha rispettate da ascoltare fino in fondo.",
             "target_words": 16,
             "clip_ids": [
               "1b4GcBAuh4MHgUu1iwPhPgs_VZMS5_8ia"
@@ -830,8 +830,8 @@
           {
             "id": "clip-23",
             "kind": "clip",
-            "topic": "yt GkzHwd AX8Y 583 619 v1 la nato le ha rispettate prima volta dis",
-            "source_text": "yt GkzHwd AX8Y 583 619 v1 la nato le ha rispettate prima volta dis",
+            "topic": "la nato le ha rispettate prima volta dis",
+            "source_text": "la nato le ha rispettate prima volta dis",
             "clip_ids": [
               "1nmjkzQNxCDlyZLfi2JXF-FW7cnBIzOQU"
             ],

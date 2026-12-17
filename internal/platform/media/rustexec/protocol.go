@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"math"
 	"strings"
+
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
 const ProtocolVersion = "mediaexec.v2"
@@ -212,7 +214,10 @@ type response struct {
 	// Preflight is present only on a `preflight` response. The envelope OK
 	// reports that the check ran; Preflight.OK reports that the plan passed.
 	Preflight *PreflightReport `json:"preflight,omitempty"`
-	Error     string           `json:"error"`
+	// TransformReceipt is the executor-confirmed copyright proof (absent on
+	// untreated renders and legacy binaries).
+	TransformReceipt *kernelmedia.TransformReceipt `json:"transform_receipt,omitempty"`
+	Error            string                        `json:"error"`
 }
 
 // OperationMetrics is the standard per-operation metrics block returned by
@@ -244,14 +249,15 @@ type cutRequestJob struct {
 }
 
 type cutItem struct {
-	JobID                string  `json:"job_id"`
-	OutputPath           string  `json:"output_path"`
-	Status               string  `json:"status"`
-	SizeBytes            int64   `json:"size_bytes"`
-	DurationSec          float64 `json:"duration_sec"`
-	SHA256               string  `json:"sha256"`
-	VideoExtradataSHA256 string  `json:"video_extradata_sha256"`
-	Error                string  `json:"error"`
+	JobID                string                        `json:"job_id"`
+	OutputPath           string                        `json:"output_path"`
+	Status               string                        `json:"status"`
+	SizeBytes            int64                         `json:"size_bytes"`
+	DurationSec          float64                       `json:"duration_sec"`
+	SHA256               string                        `json:"sha256"`
+	VideoExtradataSHA256 string                        `json:"video_extradata_sha256"`
+	TransformReceipt     *kernelmedia.TransformReceipt `json:"transform_receipt,omitempty"`
+	Error                string                        `json:"error"`
 }
 
 type mediaMetadata struct {

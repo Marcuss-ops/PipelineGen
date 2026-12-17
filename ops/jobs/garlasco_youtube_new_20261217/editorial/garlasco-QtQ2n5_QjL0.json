@@ -4,10 +4,10 @@
  "title": "Garlasco, l'indagine si allarga al perito De Stefano - Storie italiane 16/12/2026",
  "channel": "Rai",
  "celebrity": "Garlasco",
- "speakers": [
-  "perito De Stefano",
-  "Marco Travaglio"
+ "editorial_topics": [
+  "perito De Stefano"
  ],
+ "speakers": [],
  "mentioned_people": [
   "Chiara Poggi",
   "Alberto Stasi",
@@ -23,7 +23,8 @@
    "end": "00:53",
    "topic": "In funzione del fatto che noi raccogliamo DNA ovunque",
    "vector_description": "dna funzione raccogliamo ovunque povera chiara poggi potrebbe aver raccolto maschile chiara poggi Garlasco perito De Stefano Alberto Stasi",
-   "summary": "In funzione del fatto che noi raccogliamo DNA ovunque. Quindi la povera Chiara Poggi potrebbe aver raccolto DNA maschile."
+   "summary": "In funzione del fatto che noi raccogliamo DNA ovunque. Quindi la povera Chiara Poggi potrebbe aver raccolto DNA maschile.",
+   "speakers": []
   },
   {
    "clip_id": 2,
@@ -31,7 +32,8 @@
    "end": "02:20",
    "topic": "A me questo è un punto su cui avevo bisogno di chiarezza",
    "vector_description": "avevo punto cui bisogno chiarezza talmente scasso dna fine venuto granché metodo Garlasco perito De Stefano Chiara Poggi Alberto Stasi",
-   "summary": "A me questo è un punto su cui avevo bisogno di chiarezza. Lì c'era talmente scasso DNA che alla fine non è venuto granché…"
+   "summary": "A me questo è un punto su cui avevo bisogno di chiarezza. Lì c'era talmente scasso DNA che alla fine non è venuto granché…",
+   "speakers": []
   },
   {
    "clip_id": 3,
@@ -39,7 +41,8 @@
    "end": "03:53",
    "topic": "Ecco perché dà risultati differenti",
    "vector_description": "fermato risultati differenti poi importante qui stefano momento cui visto dati confermavano alberto stasi Garlasco perito De Stefano Chiara Poggi",
-   "summary": "Ecco perché dà risultati differenti. Poi dice una cosa importante qui De Stefano…"
+   "summary": "Ecco perché dà risultati differenti. Poi dice una cosa importante qui De Stefano…",
+   "speakers": []
   },
   {
    "clip_id": 4,
@@ -47,7 +50,8 @@
    "end": "05:21",
    "topic": "Peraltro queste non sono neanche opinioni giornalistiche, questi sono fatti",
    "vector_description": "giorno aumentiamo elementi all inizio parziali oggi diventano drammaticamente indiziari peraltro queste Garlasco perito De Stefano Chiara Poggi Alberto Stasi",
-   "summary": "Ogni giorno noi aumentiamo gli elementi che all'inizio erano parziali e oggi diventano drammaticamente indiziari. Peraltro queste non sono neanche opinioni giornalistiche, questi sono fatti…"
+   "summary": "Ogni giorno noi aumentiamo gli elementi che all'inizio erano parziali e oggi diventano drammaticamente indiziari. Peraltro queste non sono neanche opinioni giornalistiche, questi sono fatti…",
+   "speakers": []
   },
   {
    "clip_id": 5,
@@ -55,7 +59,8 @@
    "end": "07:01",
    "topic": "Sì, continuiamo a sentire questa intervista esclusiva",
    "vector_description": "portato probabilmente ora parti condanna stasi sinceramente credo giusto indagine capirla bene Garlasco perito De Stefano Chiara Poggi Alberto Stasi",
-   "summary": "Il 2014 che ha portato probabilmente, ora è una delle parti che ha portato alla condanna di Stasi e quindi io sinceramente credo che sia giusto questa indagine per capirla bene, ma non saprei come... Sì, continuiamo a sentire questa intervista esclusiva."
+   "summary": "Il 2014 che ha portato probabilmente, ora è una delle parti che ha portato alla condanna di Stasi e quindi io sinceramente credo che sia giusto questa indagine per capirla bene, ma non saprei come... Sì, continuiamo a sentire questa intervista esclusiva.",
+   "speakers": []
   },
   {
    "clip_id": 6,
@@ -63,7 +68,8 @@
    "end": "08:48",
    "topic": "Quando ha preso il DNA invece di Stasi lei queste prove le aveva già svolte?",
    "vector_description": "svolte guardi tutte operazioni italia partecipato consulenti qualcuno poteva venire informato telefonicamente Garlasco perito De Stefano Chiara Poggi Alberto Stasi",
-   "summary": "Guardi, a tutte le operazioni per Italia hanno partecipato i consulenti e quando qualcuno non poteva venire era informato telefonicamente di quello che stavano facendo. Quando ha preso il DNA invece di Stasi lei queste prove le aveva già svolte?…"
+   "summary": "Guardi, a tutte le operazioni per Italia hanno partecipato i consulenti e quando qualcuno non poteva venire era informato telefonicamente di quello che stavano facendo. Quando ha preso il DNA invece di Stasi lei queste prove le aveva già svolte?…",
+   "speakers": []
   }
  ],
  "hooks": [
@@ -73,7 +79,8 @@
    "end": "06:44",
    "topic": "Perché viene ripresa anche nella condanna",
    "vector_description": "accordo perfettamente ripresa condanna perfetto ritengo aver metto assolutamente senso perizia hai Garlasco perito De Stefano Chiara Poggi Alberto Stasi hook",
-   "summary": "perché viene ripresa anche nella condanna. No, no, perfettamente…"
+   "summary": "perché viene ripresa anche nella condanna. No, no, perfettamente…",
+   "speakers": []
   },
   {
    "hook_id": 2,
@@ -81,7 +88,8 @@
    "end": "00:25",
    "topic": "In questo caso sto approfondendo la questione del DNA",
    "vector_description": "ancora caso sto approfondendo questione dna farlo partito perizia Garlasco perito De Stefano Chiara Poggi Alberto Stasi hook",
-   "summary": "O ancora? Sì, ancora…"
+   "summary": "O ancora? Sì, ancora…",
+   "speakers": []
   }
  ],
  "micro": [
@@ -91,7 +99,8 @@
    "end": "04:02",
    "topic": "Solo nel momento in cui non c'è stato il match con il DNA di Alberto Stasi quel DNA",
    "vector_description": "dna solo momento cui match alberto stasi quel definito degradato utilizzabile alberto stasi Garlasco perito De Stefano Chiara Poggi micro",
-   "summary": "Solo nel momento in cui non c'è stato il match con il DNA di Alberto Stasi quel DNA viene definito degradato e non utilizzabile."
+   "summary": "Solo nel momento in cui non c'è stato il match con il DNA di Alberto Stasi quel DNA viene definito degradato e non utilizzabile.",
+   "speakers": []
   },
   {
    "micro_id": 2,
@@ -99,7 +108,8 @@
    "end": "01:00",
    "topic": "La povera Chiara Poggi potrebbe aver raccolto DNA maschile",
    "vector_description": "trasferimento povera chiara poggi potrebbe aver raccolto dna maschile secondario chiara poggi Garlasco perito De Stefano Alberto Stasi micro",
-   "summary": "Quindi la povera Chiara Poggi potrebbe aver raccolto DNA maschile. Sì, questo è un trasferimento secondario. Sì, è un trasferimento."
+   "summary": "Quindi la povera Chiara Poggi potrebbe aver raccolto DNA maschile. Sì, questo è un trasferimento secondario. Sì, è un trasferimento.",
+   "speakers": []
   },
   {
    "micro_id": 3,
@@ -107,7 +117,8 @@
    "end": "06:40",
    "topic": "Perché viene ripresa anche nella condanna (2)",
    "vector_description": "accordo ripresa condanna perfettamente perfetto ritengo aver metto assolutamente senso perizia Garlasco perito De Stefano Chiara Poggi Alberto Stasi micro",
-   "summary": "perché viene ripresa anche nella condanna. No, no, perfettamente. Perfetto, sei d'accordo? Ritengo di aver metto una cosa. Assolutamente d'accordo nel senso che è una perizia del 2014."
+   "summary": "perché viene ripresa anche nella condanna. No, no, perfettamente. Perfetto, sei d'accordo? Ritengo di aver metto una cosa. Assolutamente d'accordo nel senso che è una perizia del 2014.",
+   "speakers": []
   }
  ]
 }

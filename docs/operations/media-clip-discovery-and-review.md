@@ -16,15 +16,24 @@ All clip jobs, audits and operator links MUST use these IDs:
 | `Tupac Files` (B, empty) | `1m3-wKQYrCo55j6NllfdBAZVTUqgjxNgR` | `1X0xT…` |
 | `Sauca Walka` (B, empty) | `1X28UnUkx0TaqcvvjowP1Pa2M45wPb4eu` | `1X0xT…` |
 
-The canonical root is configurable as `VELOX_CLIPS_ROOT_ID`. Tree B is
-quarantined under `_excluded/duplicates-20261209` and must never be used for
-new uploads. Run the read-only audit with:
+The canonical root is configurable as `VELOX_CLIPS_ROOT_ID` (default: Rap A
+`1CsceU2THbcXuZ0w4wz7pveHtBPbT7Gyx`). Tree B is quarantined under
+`_excluded/duplicates-20261209` and must never be used for new uploads. Run the
+read-only audit and destination gate with:
 
 ```bash
 scripts/with-velox-auth bash -c 'scripts/audit-drive-duplicates.sh /tmp/drive-duplicates.tsv'
 # before submitting a clips job, prove the destination is inside the canonical root:
-scripts/with-velox-auth bash -c 'scripts/validate-clips-destination.sh <folder_id>'
+scripts/with-velox-auth scripts/validate-clips-destination.sh <folder_id>
+# explicit root (for example the Garlasco subtree under Rap A):
+scripts/with-velox-auth scripts/validate-clips-destination.sh --root 1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp 1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp
 ```
+
+The gate resolves each node through `/api/drive/resolve-by-id`, walks the parent
+chain up to the root and rejects the excluded Rap B branch. Exit codes: `0`
+resolved/authorized, `2` usage, `3` outside root or excluded branch, `4`
+resolution/API error. A folder under `Clips/Saggezza/Garlasco` is authorized
+when the root is either Rap A or the Garlasco folder itself.
 
 The same catalog is available in the operator console at `/admin` (Content Library → Asset Inspector). Use the UI when you want to browse or inspect interactively; use the API steps below when you need reproducible searches, exact IDs, transcript text, or machine-readable locations.
 
@@ -73,16 +82,26 @@ velox clips search --folder-id '<drive_folder_id>' --recursive --assembly-ready 
 
 ## 2c. What is inside a folder (and can I copy it?)
 
-A folder enumeration is a filter, not a text search: `filters.folder_id` is accepted with an empty `query`, and `filters.recursive=true` also returns every descendant folder. The tree is encoded as `media_assets.folder_path` (the `clip_folders` projection has no parent column), so the recursive scope matches the root folder's recorded path prefix and always includes the root's own clips. Both the lexical leg and the pgvector ANN/hybrid leg apply the same SQL predicate, so a hybrid answer cannot mix clips from outside the folder.
+A folder enumeration is a filter, not a text search: `filters.folder_id` is accepted with an empty `query`, and `filters.recursive=true` returns the folder's own clips plus every descendant Drive folder. The hierarchy is stored in PostgreSQL as `media_folder_edges` (migration `022_media_folder_edges.sql`, folder ID → parent ID, with path as a readable label), written by the canonical clip commit and the destination resolver. The recursive predicate uses a cycle-safe `WITH RECURSIVE` CTE over non-trashed edges and keeps the legacy `clip_folders.folder_path` prefix fallback for rows that predate the edge table, so both new leaf folders and historical paths match. Both the lexical leg and the pgvector ANN/hybrid leg apply the same SQL predicate, so a hybrid answer cannot mix clips from outside the folder.
 
 ```bash
-velox stock inspect-folder '<drive_folder_id>'
+velox clips inspect-folder '<drive_folder_id>'
+velox clips inspect-folder '<drive_folder_id>' --recursive --json
 velox stock inspect-folder '<drive_folder_id>' --recursive --json
 ```
 
-The command pages the same `POST /api/media/search` contract the render consumes (`limit 200`, `next_cursor`) and prints per-folder counts of certified / measured-non-ready / unmeasured clips plus the non-ready files with their actual reason (for example `off_gop_grid`).
+The command pages the same `POST /api/media/search` contract the render consumes (`limit 200`, `next_cursor`) and prints per-folder counts of certified / measured-non-ready / unmeasured clips plus the non-ready files with their actual reason (for example `off_gop_grid`). Pagination excludes the cumulative set of asset IDs already served in SQL before `LIMIT`, so a folder larger than the per-page maximum (`100` rows) still enumerates every asset without duplicates. The same membership holds with `mode=lexical`, `ann`, or `hybrid` and with `filters.assembly_ready=true`; the readiness filter scans forward past non-matching rows until the page is full.
 
-The recursion walks the `/`-separated `folder_path` values written at ingest, not the Drive tree: a parent Drive folder whose children were ingested as independent paths (each folder carrying only its own name) enumerates zero clips, so inspect the folder that actually owns the clips. `velox stock inspect-folder 1G4grPoY0ipb7N9yNWjdSDJf55EqXgo40 --recursive` on the Garlasco stock returns the same 19 certified clips as the job's `catalog-verify.json`.
+Backfill/repair of the edge table is a repeatable operator command (dry-run by default):
+
+```bash
+./scripts/with-velox-auth ./scripts/velox ... # API path
+# CLI backfill (preview then --apply):
+./scripts/with-velox-auth env VELOX_MEDIA_POSTGRES_DSN=... bin/folderhierarchy --root 1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp
+./scripts/with-velox-auth env VELOX_MEDIA_POSTGRES_DSN=... bin/folderhierarchy --root 1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp --apply
+```
+
+A zero result is reliable only when the folder is known and resolved; an unknown/uncovered hierarchy is reported as such. `velox clips inspect-folder 1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp --recursive --json` on the Garlasco subtree returns the root and all 107 non-empty leaf folders (for example `total: 1018` on 2026-12-17, `ready: 870`, `not_ready: 16`, `unmeasured: 132`).
 
 ## 2d. Is this clip about the episode?
 
@@ -182,13 +201,14 @@ the contract, not a failed effect.
 Tutti gli strumenti condivisi vivono in `ops/tools/`; le cartelle job contengono
 solo dati (editorial, transcripts, sources, output) e wrapper minimi.
 
-- **Discovery ultimi N video di un canale:** `python3 ops/tools/latest_channel_videos.py --channel <url> --limit N --out sources.json --group <g> --folder-id <id> --celebrity <nome> --path <path>`. Usa `--flat-playlist` solo per gli ID e poi i metadati completi per video; `--check sources.json` valida titoli non troncati, date `YYYYMMDD`, durate e ordine. Non usare `--flat-playlist` per titoli/date/durate.
-- **Trascrizioni:** `./scripts/with-velox-auth python3 ops/tools/clips_fetch_transcripts.py --job-dir ops/jobs/<job> [--retry-failed] [--fallback-audio] [--allow-translated]`. Preferisce sempre la traccia originale (`is_original: true`, nessun ordine fisso `it`→`en`); salva `translated: true` solo con `--allow-translated` o in fallback etichettato; i fallimenti finiscono in `transcripts-index.json` con `error_class`, `attempts`, `http_status`, `retryable`. `--fallback-audio` scarica l'audio e usa il daemon Whisper (`whisper_asr`). Audit: `python3 ops/tools/audit_transcripts.py --job-dir ops/jobs/<job>`. Regola: mai selezionare clip da una traduzione se esiste l'originale.
-- **Builder payload/output:** `python3 ops/tools/clips_payload_builder.py --job-dir ops/jobs/<job> [--dry-run] [--validate-job]`. Limiti clip 40 s (o `max_clip`), hook/micro 15 s, minimo 4 s, applicati **dopo** l'arrotondamento `MM:SS` in modo fail-closed (nessun payload scritto se un segmento viola i limiti). Gate di copertura attivo per i batch nuovi: override solo con `--allow-low-coverage --override-reason "<motivo>"`, registrato in `output/<batch>.coverage-override.json`. I batch già consegnati non vengono bloccati in rebuild.
+- **Discovery ultimi N video di un canale:** `python3 ops/tools/latest_channel_videos.py --channel <url> --limit N --out sources.json --group <g> --folder-id <id> --celebrity <nome> --path <path> [--lang it] [--require-date-order]`. Usa `--flat-playlist` solo per gli ID e poi i metadati completi per video; `--check sources.json` valida titoli non troncati, date `YYYYMMDD`, durate e ordine. Non usare `--flat-playlist` per titoli/date/durate.
+- **Ricerca YouTube testuale (nuovi video non in catalogo):** `python3 ops/tools/youtube_search_videos.py --query "garlasco" --lang it --sort date --limit 40 --exclude-known --group garlasco --folder-id <id> --out sources.json`. Interroga yt-dlp (fallback API), scarta i video già presenti nei manifest dei job e nel catalogo (`velox clips search --source-id`), tiene traccia degli scarti (`rejected`) e scrive un manifest compatibile con il resto della pipeline. Output JSON con statistiche `returned`, `candidates_analyzed`, `known_manifest`, `known_catalog`, `duplicates`, `ignored_entities`, `partial`; exit 0 ok, 1/2/3 per errori/nessun risultato/input.
+- **Trascrizioni:** `./scripts/with-velox-auth python3 ops/tools/clips_fetch_transcripts.py --job-dir ops/jobs/<job> [--retry-failed] [--fallback-audio] [--allow-translated]`. Preferisce sempre la traccia originale (`is_original: true`, nessun ordine fisso `it`→`en`); rispetta `expected_language` di `sources.json` (una traccia di lingua diversa viene messa in quarantena `.incompatible.json`, non usata come originale); salva `translated: true` solo con `--allow-translated` o in fallback etichettato; i fallimenti finiscono in `transcripts-index.json` con `error_class`, `attempts`, `http_status`, `retryable`. `--fallback-audio` scarica l'audio e usa il daemon Whisper (`whisper_asr`). Audit: `python3 ops/tools/audit_transcripts.py --job-dir ops/jobs/<job>` (flag `incompatible_language`). Regola: mai selezionare clip da una traduzione se esiste l'originale.
+- **Builder payload/output:** `python3 ops/tools/clips_payload_builder.py --job-dir ops/jobs/<job> [--dry-run] [--validate-job]`. Limiti clip 40 s (o `max_clip`), hook/micro 15 s, minimo 4 s, applicati **dopo** l'arrotondamento `MM:SS` in modo fail-closed (nessun payload scritto se un segmento viola i limiti). Con `max_clip` configurato il limite vale per tutte le categorie (clip, hook, micro): un segmento più lungo fallisce la build invece di essere tollerato. `--validate-job` verifica durata dichiarata, limiti per categoria e risoluzione editoriale del payload; `speakers` per-item ha precedenza sul campo legacy di video, anche quando è `[]`. Gate di copertura attivo per i batch nuovi: override solo con `--allow-low-coverage --override-reason "<motivo>"`, registrato in `output/<batch>.coverage-override.json`. I batch già consegnati non vengono bloccati in rebuild.
 - **Audit copertura:** `python3 ops/tools/clips_audit_coverage.py --job-dir ops/jobs/<job> --video-id <vid> --editorial <file>` (accetta anche output editoriali). Soglie e buckets documentati nel ticket 05; exit 1 se `COVERAGE_INSUFFICIENT`.
 - **Aggiunta clip a video già processato (append):** `python3 ops/tools/clips_payload_builder.py --job-dir ops/jobs/<job> --video-id <vid> --append --editorial editorial/<gruppo>-<vid>-more.json --dry-run` (togliere `--dry-run` per scrivere). Numera gli ID da `max+1`, rifiuta sovrapposizioni > 2 s e topic duplicati (override esplicito `--allow-overlap`), scrive `output/<batch>-more.json`, `output/<gruppo>-<vid>.json` unito e `.base.json`. Usare una **nuova** idempotency key per il job append e la stessa `folder_id` + `subfolder_name`; se un job fallisce non risottomettere l'intero batch: contare gli asset già presenti e inviare solo il residuo.
-- **Monitor dei job:** `./scripts/with-velox-auth python3 ops/tools/clips_wait.py --jobs-json ops/jobs/<job>/jobs.json --payload-dir ops/jobs/<job>/payloads --json-out wait-result.json [--timeout-s N] [--poll-s 15]`. Timeout dinamico (`max(600, 2*(300+segmenti*15))`). Exit 0 = tutti `SUCCEEDED`, 1 = argomenti/errore o job `FAILED/CANCELLED`, 2 = timeout con job pending: riprendere con `--resume`, **non** risottomettere.
-- **Verifica consegna:** `./scripts/with-velox-auth python3 ops/tools/clips_verify.py --job-dir ops/jobs/<job> --drive --output-json verify-result.json`. Aggrega per cartella i job che condividono `folder_id` + `subfolder_name` (append), controlla job full, `/api/media/search` ricorsivo paginato, inventario `INDEXED`, `assembly_ready`, unicità asset e conteggio file Drive (`SKIPPED_DRIVE` non è verde). Exit 0/1/2 (verde/mismatch/errore API).
+- **Monitor dei job:** `./scripts/with-velox-auth python3 ops/tools/clips_wait.py --jobs-json ops/jobs/<job>/jobs.json --payload-dir ops/jobs/<job>/payloads --json-out wait-result.json [--timeout-s N] [--poll-s 15] [--resume]`. Timeout dinamico (`max(600, 2*(300+segmenti*15))`). Exit 0 = tutti `SUCCEEDED`, 1 = argomenti/errore o job `FAILED/CANCELLED`, 2 = timeout con job pending: riprendere con `--resume`, **non** risottomettere. Il checkpoint viene validato prima di usarlo (identità job/payload); un batch fallito non può diventare verde con `--resume`. L'output è line-buffered e flusha ogni aggiornamento anche quando stdout è rediretto su file.
+- **Verifica consegna:** `./scripts/with-velox-auth python3 ops/tools/clips_verify.py --job-dir ops/jobs/<job> --drive --output-json verify-result.json [--inventory-scope batch_subset] [--allow-missing-copyright-receipt]`. Aggrega per cartella i job che condividono `folder_id` + `subfolder_name` (append), controlla job full, `/api/media/search` ricorsivo paginato, inventario `INDEXED`, `assembly_ready`, unicità asset e conteggio file Drive (`SKIPPED_DRIVE` non è verde). Riconcilia ogni segmento per chiave esatta `(video_id, start_sec, end_sec)` contro payload/result/asset (niente verdi per soli conteggi) e verifica la ricevuta copyright (`metadata.copyright_receipt`: profilo `copyright.v1`, policy, filtri video/audio applicati, SHA output == `content_hash`). Exit 0/1/2 (verde/mismatch/errore API). `--allow-missing-copyright-receipt` serve solo per l'audit storico di consegna: riporta gli asset legacy come `indeterminate` in `copyright_indeterminate`; non è un verde di trasformazione. `--inventory-scope batch_subset` separa gli asset circostanti legittimi dagli extra del batch.
 - **Cue e validazione editoriale:** `python3 ops/tools/clip_cues.py --transcript <file> range MM:SS-MM:SS [--contained]`, `find "frase"`, `around MM:SS --window 15`, `validate-editorial <editorial.json>`. I range usano l'overlap (non serve che la cue sia tutta dentro); senza `:` i valori sono secondi.
 
 ### Quoting sicuro con `with-velox-auth`

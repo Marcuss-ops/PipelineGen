@@ -15,10 +15,47 @@ import pathlib
 import sys
 
 
+def _norm_lang(v):
+    return str(v or "").strip().lower().replace("_", "-")
+
+
+def _lang_matches(expected: str, actual: str) -> bool:
+    expected, actual = _norm_lang(expected), _norm_lang(actual)
+    if not expected or not actual:
+        return False
+    if expected == actual:
+        return True
+    eb, _, er = expected.partition("-")
+    ab, _, ar = actual.partition("-")
+    if eb != ab:
+        return False
+    if not er or not ar:
+        return True
+    return er == ar
+
+
+def _expected_languages(job_dir: pathlib.Path) -> dict:
+    path = job_dir / "sources.json"
+    if not path.exists():
+        return {}
+    try:
+        src = json.loads(path.read_text())
+    except Exception:
+        return {}
+    out = {}
+    for group, value in src.items():
+        if isinstance(value, dict) and value.get("expected_language"):
+            out[group] = _norm_lang(value["expected_language"])
+    return out
+
+
 def audit(job_dir: pathlib.Path) -> dict:
     root = job_dir / "transcripts"
+    expected_langs = _expected_languages(job_dir)
     rows = []
     for path in sorted(root.glob("*/*.json")):
+        if path.name.endswith((".incompatible.json", ".translated.json")):
+            continue
         try:
             doc = json.loads(path.read_text())
         except Exception as exc:
@@ -32,6 +69,9 @@ def audit(job_dir: pathlib.Path) -> dict:
         if translated is None:
             translated = bool(is_original is False or
                               (source_language and language and language != source_language))
+        expected = expected_langs.get(path.parent.name, "")
+        incompatible = bool(expected and not _lang_matches(expected, language))
+        translated = bool(translated) or incompatible
         rows.append({
             "group": path.parent.name,
             "video_id": path.stem,
@@ -41,6 +81,8 @@ def audit(job_dir: pathlib.Path) -> dict:
             "source_language": source_language,
             "is_original": is_original,
             "translated": bool(translated),
+            "expected_language": expected or None,
+            "incompatible_language": incompatible,
             "source_type": doc.get("source_type"),
             "provider": doc.get("provider"),
             "cues": len(doc.get("cues") or []),

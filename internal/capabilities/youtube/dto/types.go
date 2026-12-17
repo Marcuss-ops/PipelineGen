@@ -416,16 +416,17 @@ type ExtractItem struct {
 // callers that want to skip the Items deserialization.
 
 type ProcessSegmentCommand struct {
-	VideoID         string
-	Segment         Segment
-	Index           int
-	PolicyVersion   string
-	OutDir          string
-	DriveFolderID   string
-	DriveFolderPath string
-	VideoURL        string
-	ForceKeyframes  bool
-	KeepAudio       *bool
+	VideoID             string
+	Segment             Segment
+	Index               int
+	PolicyVersion       string
+	OutDir              string
+	DriveFolderID       string
+	ParentDriveFolderID string
+	DriveFolderPath     string
+	VideoURL            string
+	ForceKeyframes      bool
+	KeepAudio           *bool
 	// SourceFacts carries the immutable facts of the staged block this segment
 	// is cut from, probed ONCE per block before fan-out (cut_mode_resolver.go).
 	// nil means either no staging happened (per-segment yt-dlp path) or the
@@ -487,6 +488,7 @@ type ProcessSegmentCommand struct {
 type ProcessSegmentResult struct {
 	ID               string
 	ContentSHA256    string
+	CopyrightReceipt *mediaexec.TransformReceipt
 	DriveFileID      string
 	DriveLink        string
 	IndexedRequestID string
@@ -589,10 +591,11 @@ func (p SegmentPolicy) ValidDuration(duration int) bool {
 // level makes the DB column mapping (10 columns) explicit and
 // refactor-resistant.
 type ClipAssetDrive struct {
-	FolderID    string
-	FolderPath  string
-	FileID      string
-	WebViewLink string
+	FolderID       string
+	ParentFolderID string
+	FolderPath     string
+	FileID         string
+	WebViewLink    string
 	// SizeBytes is the byte size of the artifact that was actually uploaded to
 	// Drive — the same bytes Step 5 measured and hashed. The canonical
 	// asset_locations row records it so a Drive-backed clip declares a real

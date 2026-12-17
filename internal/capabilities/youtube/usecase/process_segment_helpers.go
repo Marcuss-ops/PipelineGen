@@ -85,6 +85,7 @@ func buildClipAsset(
 		PolicyVersion:    policyVersion,
 		DrivePath:        out.Item.DriveLink,
 		ContentHash:      fileHash,
+		CopyrightReceipt: out.CopyrightReceipt,
 		Language:         sourceLanguage,
 		OriginalLanguage: sourceLanguage,
 	}
@@ -121,10 +122,11 @@ func buildClipAsset(
 		SearchText:    composeYouTubeClipSearchText(md, cmd.Segment.Hook),
 		PolicyVersion: policyVersion,
 		Drive: youtubetypes.ClipAssetDrive{
-			FolderID:    cmd.DriveFolderID,
-			FolderPath:  cmd.DriveFolderPath,
-			FileID:      out.Item.DriveFileID,
-			WebViewLink: out.Item.DriveLink,
+			FolderID:       cmd.DriveFolderID,
+			ParentFolderID: cmd.ParentDriveFolderID,
+			FolderPath:     cmd.DriveFolderPath,
+			FileID:         out.Item.DriveFileID,
+			WebViewLink:    out.Item.DriveLink,
 			// godlike/06: the measured artifact size travels with the Drive
 			// identity it belongs to. Step 5 stat'ed the file that Step 8
 			// uploaded, so this is a measured fact, not a guess.

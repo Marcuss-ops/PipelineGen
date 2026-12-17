@@ -3,7 +3,11 @@
 // These are pure data types; no SQL, transport, or DB dependencies.
 package asset
 
-import "strings"
+import (
+	"strings"
+
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
+)
 
 // TypedMetadata is the canonical structured metadata written to
 // media_assets.metadata_json during an atomic asset commit.
@@ -35,7 +39,11 @@ type TypedMetadata struct {
 	Hook            string
 	QualityScore    float64
 	SponsorSegment  bool
-	Extra           map[string]any
+	// CopyrightReceipt is the executor-confirmed proof that a requested
+	// copyright treatment (zoom/mirror/old-TV audio) was physically applied
+	// to the committed bytes. Persisted verbatim as metadata.copyright_receipt.
+	CopyrightReceipt *kernelmedia.TransformReceipt
+	Extra            map[string]any
 }
 
 // ToMap serialises the typed metadata into the canonical map shape
@@ -73,6 +81,9 @@ func (m TypedMetadata) ToMap() map[string]any {
 	}
 	if m.SponsorSegment {
 		out["sponsor_segment"] = true
+	}
+	if m.CopyrightReceipt != nil {
+		out["copyright_receipt"] = m.CopyrightReceipt
 	}
 	if m.SizeBytes != 0 {
 		out["size_bytes"] = m.SizeBytes

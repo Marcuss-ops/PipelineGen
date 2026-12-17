@@ -104,7 +104,8 @@ func buildYouTubeCommitRequest(clipID string, clipAsset youtubetypes.ClipAsset) 
 			// The measured bitstream facts travel with the row that points at
 			// the artifact, so the stock preflight reads the committed truth
 			// instead of probing a file that may already be moving.
-			Extra: videoFactsExtra(clipAsset.VideoFacts),
+			Extra:            videoFactsExtra(clipAsset.VideoFacts),
+			CopyrightReceipt: clipAsset.Metadata.CopyrightReceipt,
 		},
 		SourceURL:      clipAsset.Metadata.SourceURL,
 		SourceProvider: clipAsset.Metadata.SourceProvider,

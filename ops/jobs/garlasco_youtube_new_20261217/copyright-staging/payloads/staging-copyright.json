@@ -1,0 +1,75 @@
+{
+ "url": "https://www.youtube.com/watch?v=TXHrtibkGfs",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1CsceU2THbcXuZ0w4wz7pveHtBPbT7Gyx",
+  "subfolder_name": "20261217-clips-copyright-smoke2",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:63",
+   "end": "00:68",
+   "name": "Verifica staging ricevuta copyright finale",
+   "category": "interview",
+   "source_title": "Garlasco, Garofano si presenta davanti ai pm: \"Io estraneo alle accuse\"",
+   "source_channel": "Tg1",
+   "summary": "Segmento breve di verifica della ricevuta copyright end-to-end.",
+   "topics": [
+    "Ex comandante dei RIS Luciano Garofano si è presentato a sorpresa in procura, vuole",
+    "comandante",
+    "ris",
+    "luciano",
+    "garofano",
+    "presentato",
+    "sorpresa",
+    "procura",
+    "vuole",
+    "ribadire",
+    "aver",
+    "mentito",
+    "estraneo",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "tags": [
+    "comandante",
+    "ris",
+    "luciano",
+    "garofano",
+    "presentato",
+    "sorpresa",
+    "procura",
+    "vuole",
+    "ribadire",
+    "aver",
+    "mentito",
+    "estraneo",
+    "Garlasco",
+    "Chiara",
+    "Poggi",
+    "Alberto",
+    "Stasi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Luciano Garofano",
+    "Alberto Marino",
+    "Chiara Poggi",
+    "Alberto Stasi",
+    "Andrea Sempio"
+   ]
+  }
+ ]
+}

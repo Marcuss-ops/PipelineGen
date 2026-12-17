@@ -194,6 +194,14 @@ func (u *ProcessYouTubeSegmentUseCase) step3to5_CutRetryHash(
 	if dlResult != nil {
 		localPath = dlResult.LocalPath
 	}
+	if cmd.Copyright.Active() {
+		if dlResult == nil || dlResult.CopyrightReceipt == nil {
+			typed := NewExtractionError(FailureCodeVideoProcessingFailed, false,
+				"copyright receipt missing from cut result despite requested treatment", nil)
+			return "", "", u.fail(out, typed)
+		}
+		out.CopyrightReceipt = dlResult.CopyrightReceipt
+	}
 	if localPath == "" {
 		typed := NewExtractionError(FailureCodeEmptyLocalPath, false,
 			"video pipeline returned empty LocalPath", nil)

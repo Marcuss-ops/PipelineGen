@@ -4,10 +4,10 @@
  "title": "GARLASCO: CHI HA MENTITO, DEPISTATO E NASCOSTO LE PROVE?",
  "channel": "Telecittà Official Channel",
  "celebrity": "Garlasco",
- "speakers": [
-  "prove RIS",
-  "Marco Travaglio"
+ "editorial_topics": [
+  "prove RIS"
  ],
+ "speakers": [],
  "mentioned_people": [
   "Chiara Poggi",
   "Alberto Stasi",
@@ -23,7 +23,8 @@
    "end": "00:14",
    "topic": "In continuazione di cosa sono convinto, allora diciamolo qualcosa",
    "vector_description": "continuazione convinto diciamolo qualcosa secondo persona sola poteva far scendere corpo chiara Garlasco prove RIS Chiara Poggi Alberto Stasi",
-   "summary": "In continuazione di cosa sono convinto, allora diciamolo qualcosa. Secondo me una persona da sola non poteva far scendere il corpo di Chiara dalle scale con la testa verso il basso."
+   "summary": "In continuazione di cosa sono convinto, allora diciamolo qualcosa. Secondo me una persona da sola non poteva far scendere il corpo di Chiara dalle scale con la testa verso il basso.",
+   "speakers": []
   },
   {
    "clip_id": 2,
@@ -31,7 +32,8 @@
    "end": "00:53",
    "topic": "Se c'è una persona sola deve aver preso Chiara sotto le ascelle sceso le scale",
    "vector_description": "parte scale leggera quella piedi vuoi trascinarla giù devi anticiparla scendi trascinandola Garlasco prove RIS Chiara Poggi Alberto Stasi",
-   "summary": "e una parte leggera che è quella dei piedi, se vuoi trascinarla giù per le scale devi anticiparla, cioè scendi tu trascinandola per la parte più pesante altrimenti non riesci a muoverla…"
+   "summary": "e una parte leggera che è quella dei piedi, se vuoi trascinarla giù per le scale devi anticiparla, cioè scendi tu trascinandola per la parte più pesante altrimenti non riesci a muoverla…",
+   "speakers": []
   },
   {
    "clip_id": 3,
@@ -39,7 +41,8 @@
    "end": "01:26",
    "topic": "Spingendola dalla parte dei piedi, no, non ci riesci",
    "vector_description": "scalino spingendola parte piedi riesci luigi peso testa blocca sarebbe fatica molto Garlasco prove RIS Chiara Poggi Alberto Stasi",
-   "summary": "Spingendola dalla parte dei piedi, no, non ci riesci. Anche perché Luigi, il peso, la testa blocca, scalino su scalino sarebbe stata una fatica molto forte anche perché, ripeto, i vari..."
+   "summary": "Spingendola dalla parte dei piedi, no, non ci riesci. Anche perché Luigi, il peso, la testa blocca, scalino su scalino sarebbe stata una fatica molto forte anche perché, ripeto, i vari...",
+   "speakers": []
   },
   {
    "clip_id": 4,
@@ -47,7 +50,8 @@
    "end": "01:55",
    "topic": "Lì, secondo me, l'intervento di due persone è intuibile",
    "vector_description": "due può provare abbiamo ignoto secondo intervento persone intuibile poi riusciamo sapere Garlasco prove RIS Chiara Poggi Alberto Stasi",
-   "summary": "Quindi lì, secondo me, l'intervento di due persone è intuibile. Poi non si può provare, ok, non si può provare…"
+   "summary": "Quindi lì, secondo me, l'intervento di due persone è intuibile. Poi non si può provare, ok, non si può provare…",
+   "speakers": []
   }
  ],
  "hooks": [
@@ -57,7 +61,8 @@
    "end": "01:52",
    "topic": "Lì, secondo me, l'intervento di due persone è intuibile (2)",
    "vector_description": "due può provare abbiamo ignoto secondo intervento persone intuibile poi riusciamo sapere Garlasco prove RIS Chiara Poggi Alberto Stasi hook",
-   "summary": "Quindi lì, secondo me, l'intervento di due persone è intuibile. Poi non si può provare, ok, non si può provare…"
+   "summary": "Quindi lì, secondo me, l'intervento di due persone è intuibile. Poi non si può provare, ok, non si può provare…",
+   "speakers": []
   }
  ],
  "micro": [
@@ -67,7 +72,8 @@
    "end": "00:53",
    "topic": "Se c'è una persona sola deve aver preso Chiara sotto le ascelle sceso le scale (2)",
    "vector_description": "devi anticiparla scendi trascinandola parte pesante altrimenti riesci muoverla persona sola deve Garlasco prove RIS Chiara Poggi Alberto Stasi micro",
-   "summary": "devi anticiparla, cioè scendi tu trascinandola per la parte più pesante altrimenti non riesci a muoverla…"
+   "summary": "devi anticiparla, cioè scendi tu trascinandola per la parte più pesante altrimenti non riesci a muoverla…",
+   "speakers": []
   },
   {
    "micro_id": 2,
@@ -75,7 +81,8 @@
    "end": "00:59",
    "topic": "Sceso le scale, trascinando il corpo e risalendo poi",
    "vector_description": "sceso scale trascinando corpo risalendo poi Garlasco prove RIS Chiara Poggi Alberto Stasi micro",
-   "summary": "sceso le scale, trascinando il corpo e risalendo poi."
+   "summary": "sceso le scale, trascinando il corpo e risalendo poi.",
+   "speakers": []
   }
  ]
 }

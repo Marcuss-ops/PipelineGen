@@ -277,7 +277,7 @@ func (a *Aggregator) Search(ctx context.Context, q Query) (*Result, error) {
 
 	var next string
 	if len(merged) > 0 {
-		cursorObj, cerr := EncodeCursorFromItems(merged)
+		cursorObj, cerr := EncodeCursorFromItemsCumulative(cur, merged)
 		if cerr != nil {
 			return nil, fmt.Errorf("%w: %v", ErrCursorEncoding, cerr)
 		}

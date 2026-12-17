@@ -120,3 +120,73 @@ func DecodeCursor(s string) (Cursor, error) {
 	}
 	return Cursor(canonical), nil
 }
+
+// CursorAssetIDs extracts the asset IDs already served in a cursor so
+// catalog backends can exclude them in SQL before applying LIMIT. This makes
+// pagination correct past MaxLimit (the skip-set filter must run in the query,
+// not after a capped page).
+func CursorAssetIDs(c Cursor) ([]string, error) {
+	if c == "" {
+		return nil, nil
+	}
+	var blob fingerprintBlob
+	if err := json.Unmarshal([]byte(string(c)), &blob); err != nil {
+		return nil, ErrInvalidCursor
+	}
+	seen := map[string]struct{}{}
+	out := make([]string, 0, len(blob.Items))
+	for _, item := range blob.Items {
+		if item.AssetID == "" {
+			continue
+		}
+		if _, ok := seen[item.AssetID]; ok {
+			continue
+		}
+		seen[item.AssetID] = struct{}{}
+		out = append(out, item.AssetID)
+	}
+	return out, nil
+}
+
+// EncodeCursorFromItemsCumulative appends the newly served page to the
+// previous cursor's skip list. Pagination cursors must accumulate every
+// previously served identity: a one-page skip list makes page 3 revisit page 1
+// whenever a backend excludes skipped IDs before its SQL LIMIT.
+func EncodeCursorFromItemsCumulative(previous Cursor, items []Candidate) (Cursor, error) {
+	blob := fingerprintBlob{Version: cursorCodecVersion}
+	if previous != "" {
+		if err := json.Unmarshal([]byte(string(previous)), &blob); err != nil {
+			return "", ErrInvalidCursor
+		}
+		blob.Version = cursorCodecVersion
+	}
+	seen := make(map[string]struct{}, len(blob.Items))
+	for _, item := range blob.Items {
+		seen[cursorKey(item.AssetID, item.Source, item.SourceRef)] = struct{}{}
+	}
+	for _, c := range items {
+		if c.AssetID == "" && c.Source == "" && c.SourceRef == "" && c.Score == 0 {
+			continue
+		}
+		k := cursorKey(c.AssetID, c.Source, c.SourceRef)
+		if _, ok := seen[k]; ok {
+			continue
+		}
+		seen[k] = struct{}{}
+		blob.Items = append(blob.Items, fingerprintItem{
+			AssetID: c.AssetID, Score: c.Score, Source: c.Source, SourceRef: c.SourceRef,
+		})
+	}
+	if len(blob.Items) == 0 {
+		return "", ErrEmptyCandidate
+	}
+	raw, err := json.Marshal(blob)
+	if err != nil {
+		return "", err
+	}
+	return Cursor(raw), nil
+}
+
+func cursorKey(assetID, source, sourceRef string) string {
+	return assetID + "\x00" + source + "\x00" + sourceRef
+}

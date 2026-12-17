@@ -67,6 +67,11 @@ type ResolvedTextBundle struct {
 	// original speech. Non-originals: translations.
 	IsOriginal bool
 
+	// Provenance is the versioned acquisition provenance of the text
+	// (e.g. manual_original, auto_original, auto_translated, whisper_asr,
+	// legacy_unknown). Empty when the source does not report it.
+	Provenance string
+
 	// Provider is the source-system label (e.g. "yt-dlp" for
 	// YouTube subtitles, "whisper" for Whisper, "ollama" for an
 	// upstream translation). Empty when provenance is not

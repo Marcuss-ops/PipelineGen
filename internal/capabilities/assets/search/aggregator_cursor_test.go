@@ -186,3 +186,45 @@ func TestAggregatorCursorPagination_NoCursor_NoBackendLimitBump(t *testing.T) {
 		t.Fatalf("first page (no cursor) should NOT bump backend limit: want 5, got %d", seenLimit)
 	}
 }
+
+// TestCursorCumulativeSkipSet pins the multi-page contract past MaxLimit:
+// each NextCursor must carry every previously served identity, not only the
+// last page, otherwise the SQL ExcludeIDs leg revisits page 1 on page 3.
+func TestCursorCumulativeSkipSet(t *testing.T) {
+	page1 := []Candidate{{AssetID: "a1", Source: "youtube"}, {AssetID: "a2", Source: "youtube"}}
+	c1, err := EncodeCursorFromItems(page1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	page2 := []Candidate{{AssetID: "a3", Source: "youtube"}}
+	c2, err := EncodeCursorFromItemsCumulative(c1, page2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids, err := CursorAssetIDs(c2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(ids) != 3 || ids[0] != "a1" || ids[1] != "a2" || ids[2] != "a3" {
+		t.Fatalf("cumulative cursor IDs = %v, want [a1 a2 a3]", ids)
+	}
+	// Appending an already-skipped identity must not duplicate it.
+	c3, err := EncodeCursorFromItemsCumulative(c2, page1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids3, err := CursorAssetIDs(c3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(ids3) != 3 {
+		t.Fatalf("duplicate cursor IDs = %v, want 3 unique", ids3)
+	}
+}
+
+// TestCursorAssetIDsRejectsMalformed pins the invalid-cursor error path.
+func TestCursorAssetIDsRejectsMalformed(t *testing.T) {
+	if _, err := CursorAssetIDs(Cursor("{not-json")); err == nil {
+		t.Fatal("malformed cursor must return an error")
+	}
+}

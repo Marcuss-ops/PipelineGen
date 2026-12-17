@@ -318,7 +318,8 @@ GROUPS = {
 
 
 def clean_clue(title: str) -> str:
-    t = re.sub(r"yt\s+[A-Za-z0-9_-]+\s+\d+\s+\d+\s+v\d+\s+", "", (title or "").strip())
+    t = re.sub(r"^yt\s+.+?\s+\d+\s+\d+\s+v\d+\s+", "", (title or "").strip())
+    t = re.sub(r"^hook\s+", "", t, flags=re.IGNORECASE)
     t = re.sub(r"[\"'«»]+", "", t)
     t = re.sub(r"\s+", " ", t).strip()
     if len(t) > 70:

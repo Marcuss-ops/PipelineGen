@@ -305,3 +305,145 @@ def test_append_dry_run_is_idempotent_and_reports_counts(tmp_path):
     assert res["new_counts"]["clips"] == 1
     assert res["overlaps"] == []
     assert out.read_text() == json.dumps(existing_full)  # dry run writes nothing
+
+
+def test_max_clip_14_rejects_hook_15_without_writing(tmp_path):
+    _write_transcript(tmp_path, "test", "VID12345678", [(0.0, 4.0), (10.0, 20.0), (60.0, 80.0)])
+    ed = _editorial(hooks=[_item("00:10", "00:25", "Hook 15", 1)], duration_s=80,
+                    max_clip=14)
+    path = _write_ed(tmp_path, ed)
+    with pytest.raises(SystemExit) as exc:
+        build_files(tmp_path, [path], enforce_coverage=False)
+    assert "oltre il limite 14s" in str(exc.value)
+    assert not (tmp_path / "payloads").exists() or not list((tmp_path / "payloads").glob("*"))
+    assert not (tmp_path / "output").exists() or not list((tmp_path / "output").glob("*"))
+
+
+def test_max_clip_14_caps_all_categories_and_uses_editorial_policy(tmp_path):
+    _write_transcript(tmp_path, "test", "VID12345678", [
+        (0.0, 14.9), (20.0, 34.8), (50.0, 64.6), (90.0, 104.4),
+    ])
+    ed = _editorial(
+        clips=[_item("00:00", "00:14", "Clip", 1)],
+        hooks=[_item("00:20", "00:34", "Hook", 2)],
+        micro=[_item("00:50", "01:04", "Micro", 3)],
+        duration_s=120, max_clip=14,
+    )
+    path = _write_ed(tmp_path, ed)
+    results = build_files(tmp_path, [path], enforce_coverage=False)
+    segs = results[0]["payload"]["segments"]
+    assert len(segs) == 3
+    for seg in segs:
+        d = sec(seg["end"]) - sec(seg["start"])
+        assert 4 <= d <= 14, seg
+    assert validate_payloads(tmp_path) == []
+
+
+def test_max_clip_invalid_values_rejected(tmp_path):
+    _write_transcript(tmp_path, "test", "VID12345678", [(0.0, 20.0)])
+    for bad_val in (15.5, "14", 3, True):
+        ed = _editorial(clips=[_item("00:00", "00:10", "Clip", 1)], duration_s=20,
+                        max_clip=bad_val)
+        path = _write_ed(tmp_path, ed, f"test-VID12345678-{bad_val}.json")
+        with pytest.raises(SystemExit) as exc:
+            build_files(tmp_path, [path], enforce_coverage=False)
+        assert path.name in str(exc.value)
+
+
+def test_validate_job_uses_editorial_max_clip_and_exits_one(tmp_path, capsys):
+    _write_transcript(tmp_path, "test", "VID12345678", [(0.0, 20.0)])
+    ed = _editorial(hooks=[_item("00:05", "00:19", "Hook", 1)], duration_s=20,
+                    max_clip=14)
+    _write_ed(tmp_path, ed)
+    (tmp_path / "payloads").mkdir()
+    (tmp_path / "payloads" / "test-VID12345678.json").write_text(json.dumps({
+        "url": "https://www.youtube.com/watch?v=VID12345678",
+        "segments": [{"start": "00:04", "end": "00:19", "category": "hook",
+                      "name": "Hook 15"}],
+    }))
+    from clips_payload_builder import main as builder_main
+    assert builder_main(["--job-dir", str(tmp_path), "--validate-job"]) == 1
+    out = capsys.readouterr().out
+    assert "fuori [4,14]" in out
+
+
+def test_validate_job_batch_mixed_caps_and_historical_defaults(tmp_path):
+    # video A cap 14, video B default 40/15, payload C without editorial -> defaults
+    _write_transcript(tmp_path, "test", "VIDAAAAAAAA", [(0.0, 30.0)])
+    _write_transcript(tmp_path, "test", "VIDBBBBBBBB", [(0.0, 30.0)])
+    _write_ed(tmp_path, _editorial(vid="VIDAAAAAAAA", group="test", duration_s=30,
+                                   max_clip=14,
+                                   hooks=[_item("00:00", "00:14", "A hook", 1)]))
+    _write_ed(tmp_path, _editorial(vid="VIDBBBBBBBB", group="test", duration_s=30,
+                                   hooks=[_item("00:00", "00:15", "B hook", 1)]))
+    (tmp_path / "payloads").mkdir()
+    for vid, end in (("VIDAAAAAAAA", "00:15"), ("VIDBBBBBBBB", "00:15"), ("VIDCCCCCCCC", "00:15")):
+        (tmp_path / "payloads" / f"test-{vid}.json").write_text(json.dumps({
+            "url": f"https://www.youtube.com/watch?v={vid}",
+            "segments": [{"start": "00:00", "end": end, "category": "hook", "name": "h"}],
+        }))
+    bad = validate_payloads(tmp_path)
+    assert len(bad) == 1
+    assert "test-VIDAAAAAAAA.json" in bad[0] and "fuori [4,14]" in bad[0]
+
+
+def test_validate_job_ambiguous_or_invalid_editorial_is_violation(tmp_path):
+    payload = {
+        "url": "https://www.youtube.com/watch?v=VID12345678",
+        "segments": [{"start": "00:00", "end": "00:10", "category": "hook", "name": "h"}],
+    }
+    (tmp_path / "payloads").mkdir()
+    (tmp_path / "payloads" / "test-VID12345678.json").write_text(json.dumps(payload))
+    _write_ed(tmp_path, _editorial(duration_s=20), "a.json")
+    _write_ed(tmp_path, _editorial(duration_s=20), "b.json")
+    bad = validate_payloads(tmp_path)
+    assert any("ambiguo" in b for b in bad)
+    # invalid max_clip in the only editorial reference
+    (tmp_path / "editorial" / "b.json").unlink()
+    doc = json.loads((tmp_path / "editorial" / "a.json").read_text())
+    doc["max_clip"] = "quattordici"
+    (tmp_path / "editorial" / "a.json").write_text(json.dumps(doc))
+    bad = validate_payloads(tmp_path)
+    assert any("max_clip" in b for b in bad)
+
+
+def test_validate_job_append_uses_its_own_editorial_cap(tmp_path):
+    existing = {
+        "video_url": "https://www.youtube.com/watch?v=VID12345678",
+        "title": "T", "channel": "C", "subject": "S",
+        "clips": [{"clip_id": 1, "start": "00:00", "end": "00:14", "topic": "base"}],
+        "hook_clips": [], "micro_clips": [],
+    }
+    out = tmp_path / "output" / "test-VID12345678.json"
+    out.parent.mkdir(parents=True)
+    out.write_text(json.dumps(existing))
+    _write_transcript(tmp_path, "test", "VID12345678", [(0.0, 60.0)])
+    _write_ed(tmp_path, _editorial(clips=[_item("00:00", "00:14", "base", 1)],
+                                   duration_s=60, max_clip=14))
+    ed_more = _editorial(clips=[_item("00:20", "00:30", "more", 2)],
+                         duration_s=60, max_clip=10)
+    more_path = _write_ed(tmp_path, ed_more, "test-VID12345678-more.json")
+    build_files(tmp_path, [more_path], append=True, allow_low_coverage=True)
+    assert validate_payloads(tmp_path) == []
+    # 14s clip in append payload respects the append editorial cap 10? base is 14,
+    # -more payload only contains the new 10s clip; craft a violation in -more.
+    more_payload = tmp_path / "payloads" / "test-VID12345678-more.json"
+    doc = json.loads(more_payload.read_text())
+    doc["segments"][0]["start"], doc["segments"][0]["end"] = "00:00", "00:12"
+    more_payload.write_text(json.dumps(doc))
+    bad = validate_payloads(tmp_path)
+    assert len(bad) == 1 and "-more.json" in bad[0] and "fuori [4,10]" in bad[0]
+
+
+def test_item_speakers_override_empty_and_absent_uses_video_level(tmp_path):
+    _write_transcript(tmp_path, "test", "VID12345678", [(0.0, 20.0), (10.0, 30.0)])
+    ed = _editorial(
+        clips=[{**_item("00:00", "00:10", "uno", 1), "speakers": []},
+               _item("00:10", "00:20", "due", 2)],
+        duration_s=30, speakers=["Video Level"],
+    )
+    path = _write_ed(tmp_path, ed)
+    results = build_files(tmp_path, [path], enforce_coverage=False)
+    segs = results[0]["payload"]["segments"]
+    assert segs[0]["speakers"] == []
+    assert segs[1]["speakers"] == ["Video Level"]

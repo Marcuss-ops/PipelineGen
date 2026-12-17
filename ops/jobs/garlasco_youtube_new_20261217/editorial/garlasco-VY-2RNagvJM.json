@@ -4,10 +4,10 @@
  "title": "Garlasco, Garofano arriva in procura a Pavia: \"Sono tranquillissimo\"",
  "channel": "La Repubblica",
  "celebrity": "Garlasco",
- "speakers": [
-  "Luciano Garofano",
-  "Marco Travaglio"
+ "editorial_topics": [
+  "Luciano Garofano"
  ],
+ "speakers": [],
  "mentioned_people": [
   "Chiara Poggi",
   "Alberto Stasi",
@@ -23,7 +23,10 @@
    "end": "00:23",
    "topic": "La aspettiamo facciamolo scendere ragazzi io sono in servizio",
    "vector_description": "aspettiamo facciamolo scendere ragazzi servizio Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
-   "summary": "la aspettiamo facciamolo scendere ragazzi io sono in servizio"
+   "summary": "la aspettiamo facciamolo scendere ragazzi io sono in servizio",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   },
   {
    "clip_id": 2,
@@ -31,7 +34,10 @@
    "end": "00:55",
    "topic": "Non può entrare non può entrare generale come sta sono tranquillissimo però mi dovete",
    "vector_description": "può entrare generale sta tranquillissimo dovete far passare appuntamento niente spiegare Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
-   "summary": "non può entrare non può entrare generale come sta sono tranquillissimo però mi dovete far passare perché ho un appuntamento non ho niente da spiegare"
+   "summary": "non può entrare non può entrare generale come sta sono tranquillissimo però mi dovete far passare perché ho un appuntamento non ho niente da spiegare",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   },
   {
    "clip_id": 3,
@@ -39,7 +45,10 @@
    "end": "01:06",
    "topic": "Mi dovete far passare perché ho un appuntamento non ho niente da spiegare delle cose",
    "vector_description": "dovete far passare appuntamento niente spiegare cose importanti generale Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
-   "summary": "però mi dovete far passare perché ho un appuntamento non ho niente da spiegare delle cose importanti generale"
+   "summary": "però mi dovete far passare perché ho un appuntamento non ho niente da spiegare delle cose importanti generale",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   },
   {
    "clip_id": 4,
@@ -47,7 +56,10 @@
    "end": "01:07",
    "topic": "Non ho niente da spiegare delle cose importanti generale",
    "vector_description": "niente spiegare cose importanti generale Garlasco Luciano Garofano Chiara Poggi Alberto Stasi",
-   "summary": "non ho niente da spiegare delle cose importanti generale"
+   "summary": "non ho niente da spiegare delle cose importanti generale",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   }
  ],
  "hooks": [
@@ -57,7 +69,10 @@
    "end": "00:52",
    "topic": "Non può entrare non può entrare generale come sta sono tranquillissimo però mi dovete (2)",
    "vector_description": "può entrare generale sta tranquillissimo dovete far passare appuntamento Garlasco Luciano Garofano Chiara Poggi Alberto Stasi hook",
-   "summary": "non può entrare non può entrare generale come sta sono tranquillissimo però mi dovete far passare perché ho un appuntamento"
+   "summary": "non può entrare non può entrare generale come sta sono tranquillissimo però mi dovete far passare perché ho un appuntamento",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   }
  ],
  "micro": [
@@ -67,7 +82,10 @@
    "end": "00:49",
    "topic": "Non può entrare non può entrare generale come sta",
    "vector_description": "può entrare generale sta Garlasco Luciano Garofano Chiara Poggi Alberto Stasi micro",
-   "summary": "non può entrare non può entrare generale come sta"
+   "summary": "non può entrare non può entrare generale come sta",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   },
   {
    "micro_id": 2,
@@ -75,7 +93,10 @@
    "end": "00:55",
    "topic": "Generale come sta sono tranquillissimo però mi dovete far passare perché ho un",
    "vector_description": "generale sta tranquillissimo dovete far passare appuntamento niente spiegare Garlasco Luciano Garofano Chiara Poggi Alberto Stasi micro",
-   "summary": "generale come sta sono tranquillissimo però mi dovete far passare perché ho un appuntamento non ho niente da spiegare"
+   "summary": "generale come sta sono tranquillissimo però mi dovete far passare perché ho un appuntamento non ho niente da spiegare",
+   "speakers": [
+    "Luciano Garofano"
+   ]
   }
  ]
 }

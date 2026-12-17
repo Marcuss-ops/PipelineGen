@@ -75,6 +75,7 @@
    "Garlasco / perito De Stefano",
    "Garlasco / De Stefano Capra",
    "Garlasco / Giletti Garofano"
-  ]
+  ],
+  "expected_language": "it"
  }
 }

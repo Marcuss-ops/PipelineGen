@@ -234,6 +234,10 @@ def test_retry_failed_only_retries_ko_records(tmp_path):
         assert "VID22222222" in u
         return _doc("en", "en", True)
 
+    # VID1 has its local transcript file (valid, compatible): only KO/retryable
+    (tmp_path / "transcripts" / "g").mkdir(parents=True)
+    (tmp_path / "transcripts" / "g" / "VID11111111.json").write_text(json.dumps(
+        _doc("en", "en", True)))
     client = FakeClient(responder)
     results, new_records = cft.process_batch(tmp_path, client, retry_failed=True)
     assert len(new_records) == 1
@@ -259,3 +263,161 @@ def test_index_records_failures_with_all_fields(tmp_path):
     assert len(idx) == 1 and idx[0]["ok"] is False
     for field in ("error_class", "attempts", "http_status", "retryable"):
         assert field in idx[0]
+
+
+def _job_lang(tmp_path, urls, expected="it"):
+    (tmp_path / "sources.json").write_text(json.dumps({
+        "g": {"urls": urls, "titles": ["titolo"] * len(urls),
+              "expected_language": expected}
+    }))
+
+
+def test_expected_language_rejects_english_original_and_uses_italian_asr(tmp_path):
+    url = "https://www.youtube.com/watch?v=VID12345678"
+    _job_lang(tmp_path, [url], "it")
+    calls = []
+
+    def responder(u, language):
+        calls.append(language)
+        return _doc("en", "en", True)  # the server's wrong English "original"
+
+    def fetcher(u, vid, language="", work_dir=None):
+        assert language == "it", "expected_language must be propagated to ASR"
+        return cft.whisper_transcript(
+            u, vid, language=language, work_dir=tmp_path / "audio",
+            runner=lambda cmd, timeout=300, retries=1: (
+                (tmp_path / "audio").mkdir(parents=True, exist_ok=True)
+                or (tmp_path / "audio" / f"{vid}.m4a").write_bytes(b"x")),
+            daemon=FakeDaemon(),
+        )
+
+    results, _ = cft.process_batch(tmp_path, FakeClient(responder),
+                                   fallback_audio=True, fetcher=fetcher)
+    assert results[0]["ok"], results[0]
+    assert results[0]["source_type"] == "whisper_asr"
+    assert results[0]["language"] == "it"
+    assert results[0]["requested_language"] == "it"
+    assert "fallback_reason" in results[0]
+    assert calls == ["it"]
+    saved = json.loads((tmp_path / "transcripts/g/VID12345678.json").read_text())
+    assert saved["language"] == "it" and saved["source_type"] == "whisper_asr"
+    idx = json.loads((tmp_path / "transcripts-index.json").read_text())
+    assert idx[0]["requested_language"] == "it"
+    assert idx[0]["provenance"] == "whisper_asr"
+
+
+def test_incompatible_cached_file_is_quarantined_and_refetched(tmp_path):
+    url = "https://www.youtube.com/watch?v=VID12345678"
+    _job_lang(tmp_path, [url], "it")
+    d = tmp_path / "transcripts" / "g"
+    d.mkdir(parents=True)
+    (d / "VID12345678.json").write_text(json.dumps(_doc("en", "en", True)))
+    (tmp_path / "transcripts-index.json").write_text(json.dumps([
+        {"group": "g", "url": url, "title": "t", "video_id": "VID12345678",
+         "ok": True, "language": "en", "is_original": True, "cues": 10}
+    ]))
+
+    def responder(u, language):
+        assert language == "it"
+        return {"ok": False, "error_class": "SUBTITLES_UNAVAILABLE", "http_status": 404,
+                "attempts": 1, "retryable": False, "detail": "no subs"}
+
+    def fetcher(u, vid, language="", work_dir=None):
+        return {"ok": True, "language": "it", "source_language": "it",
+                "source_type": "whisper_asr", "is_original": True, "translated": False,
+                "provider": "whisper-daemon", "text": "ciao " * 120,
+                "cues": [{"start_ms": i * 1000, "end_ms": i * 1000 + 900, "text": "ciao"}
+                         for i in range(10)]}
+
+    results, _ = cft.process_batch(tmp_path, FakeClient(responder),
+                                   fallback_audio=True, fetcher=fetcher)
+    assert results[0]["ok"] and results[0]["language"] == "it"
+    assert (d / "VID12345678.incompatible.json").exists()
+    assert not (d / "VID12345678.json").exists() or json.loads(
+        (d / "VID12345678.json").read_text())["language"] == "it"
+
+
+def test_asr_wrong_language_is_rejected(tmp_path):
+    url = "https://www.youtube.com/watch?v=VID12345678"
+    _job_lang(tmp_path, [url], "it")
+
+    def responder(u, language):
+        return _doc("en", "en", True)
+
+    def wrong_fetcher(u, vid, language="", work_dir=None):
+        return {"ok": True, "language": "en", "source_language": "en",
+                "source_type": "whisper_asr", "is_original": True, "translated": False,
+                "text": "hello " * 120,
+                "cues": [{"start_ms": i * 1000, "end_ms": i * 1000 + 900, "text": "hi"}
+                         for i in range(10)]}
+
+    results, _ = cft.process_batch(tmp_path, FakeClient(responder),
+                                   fallback_audio=True, fetcher=wrong_fetcher)
+    assert not results[0]["ok"]
+    assert results[0]["error_class"] == "ASR_LANGUAGE_MISMATCH"
+
+
+def test_expected_language_translation_rules(tmp_path):
+    url = "https://www.youtube.com/watch?v=VID12345678"
+    _job_lang(tmp_path, [url], "it")
+
+    def responder(u, language):
+        return _doc("it", "en", False)  # translation it from en
+
+    results, _ = cft.process_batch(tmp_path, FakeClient(responder))
+    assert not results[0]["ok"] and results[0]["error_class"] == "TRANSLATION_ONLY"
+
+    results, _ = cft.process_batch(tmp_path, FakeClient(responder), allow_translated=True)
+    assert results[0]["ok"] and results[0]["translated"] and not results[0]["is_original"]
+    assert results[0]["language"] == "it"
+    assert results[0]["source_language"] == "en"
+    assert results[0]["requested_language"] == "it"
+    assert results[0]["fallback_reason"]
+
+
+def test_translation_is_not_accepted_when_language_incompatible(tmp_path):
+    url = "https://www.youtube.com/watch?v=VID12345678"
+    _job_lang(tmp_path, [url], "it")
+
+    def responder(u, language):
+        return _doc("fr", "en", False)
+
+    results, _ = cft.process_batch(tmp_path, FakeClient(responder), allow_translated=True)
+    assert not results[0]["ok"]
+    assert results[0]["error_class"] in ("LANGUAGE_MISMATCH", "TRANSLATION_ONLY")
+
+
+def test_retry_failed_includes_missing_and_incompatible_caches(tmp_path):
+    urls = [f"https://www.youtube.com/watch?v=VID0000000{i}" for i in range(1, 5)]
+    _job_lang(tmp_path, urls, "it")
+    d = tmp_path / "transcripts" / "g"
+    d.mkdir(parents=True)
+    # 1: ok it file
+    (d / "VID00000001.json").write_text(json.dumps({
+        **_doc("it", "it", True), "source_type": "whisper_asr"}))
+    # 2: index ok but incompatible English cache
+    (d / "VID00000002.json").write_text(json.dumps(_doc("en", "en", True)))
+    # 3: missing file (no cache, no index)
+    # 4: failed index record, no file
+    (tmp_path / "transcripts-index.json").write_text(json.dumps([
+        {"group": "g", "url": urls[0], "title": "t", "video_id": "VID00000001",
+         "ok": True, "language": "it", "is_original": True, "cues": 10},
+        {"group": "g", "url": urls[1], "title": "t", "video_id": "VID00000002",
+         "ok": True, "language": "en", "is_original": True, "cues": 10},
+        {"group": "g", "url": urls[3], "title": "t", "video_id": "VID00000004",
+         "ok": False, "error_class": "SUBTITLES_UNAVAILABLE", "cues": 0},
+    ]))
+    fetched = []
+
+    def responder(u, language):
+        fetched.append((u.split("v=")[-1], language))
+        return _doc("it", "it", True)
+
+    results, new_records = cft.process_batch(tmp_path, FakeClient(responder),
+                                             retry_failed=True)
+    assert {v for v, _ in fetched} == {"VID00000002", "VID00000003", "VID00000004"}
+    assert all(lang == "it" for _, lang in fetched)
+    assert len(new_records) == 3
+    by_vid = {r["video_id"]: r for r in results}
+    assert by_vid["VID00000001"]["ok"]
+    assert "VID00000001" not in {v for v, _ in fetched}

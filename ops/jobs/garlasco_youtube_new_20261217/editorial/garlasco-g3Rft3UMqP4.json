@@ -4,10 +4,10 @@
  "title": "GARLASCO, SCONTRO SULLA TABELLA DEL RIS TRA PALMEGIANI E TAORMINA",
  "channel": "Canale 122 - Fatti di Nera",
  "celebrity": "Garlasco",
- "speakers": [
-  "RIS Palmegiani Taormina",
-  "Marco Travaglio"
+ "editorial_topics": [
+  "RIS Palmegiani Taormina"
  ],
+ "speakers": [],
  "mentioned_people": [
   "Chiara Poggi",
   "Alberto Stasi",
@@ -23,7 +23,8 @@
    "end": "00:26",
    "topic": "Gli accertamenti successivi fanno pensare a qualcosa di più, altro che scambio dei",
    "vector_description": "accertamenti successivi fanno pensare qualcosa altro scambio provetti dimenticare poi questi dati Garlasco RIS Palmegiani Taormina Chiara Poggi Alberto Stasi",
-   "summary": "Gli accertamenti successivi fanno pensare a qualcosa di più, altro che scambio dei provetti. Non ti dimenticare che poi su questi dati hanno fatto trasmissione alla procura, rischiando quello che hanno rischiato, dei resoconti sbianchettati."
+   "summary": "Gli accertamenti successivi fanno pensare a qualcosa di più, altro che scambio dei provetti. Non ti dimenticare che poi su questi dati hanno fatto trasmissione alla procura, rischiando quello che hanno rischiato, dei resoconti sbianchettati.",
+   "speakers": []
   },
   {
    "clip_id": 2,
@@ -31,7 +32,8 @@
    "end": "00:49",
    "topic": "Come non è sbianchettata?",
    "vector_description": "sbianchettata mancano due dati iniziali scusa vedi comparazione stanno così preso giorno Garlasco RIS Palmegiani Taormina Chiara Poggi Alberto Stasi",
-   "summary": "Come non è sbianchettata? Mancano i due dati iniziali, scusa…"
+   "summary": "Come non è sbianchettata? Mancano i due dati iniziali, scusa…",
+   "speakers": []
   },
   {
    "clip_id": 3,
@@ -39,7 +41,8 @@
    "end": "01:10",
    "topic": "Allora non andiamo avanti",
    "vector_description": "due scusate andiamo avanti possiamo vedere abbiamo così professore prendo tabella indicatori Garlasco RIS Palmegiani Taormina Chiara Poggi Alberto Stasi",
-   "summary": "E allora non andiamo avanti. Lo possiamo vedere, ce l'abbiamo le due…"
+   "summary": "E allora non andiamo avanti. Lo possiamo vedere, ce l'abbiamo le due…",
+   "speakers": []
   },
   {
    "clip_id": 4,
@@ -47,7 +50,8 @@
    "end": "01:29",
    "topic": "Non stampa i negativi, scusa, ma non ho capito",
    "vector_description": "ancora peggio stampa negativi scusa capito negativo dna maschile altro bis Garlasco RIS Palmegiani Taormina Chiara Poggi Alberto Stasi",
-   "summary": "Non stampa i negativi, scusa, ma non ho capito. Non è negativo, è DNA maschile, che tra l'altro è bis…"
+   "summary": "Non stampa i negativi, scusa, ma non ho capito. Non è negativo, è DNA maschile, che tra l'altro è bis…",
+   "speakers": []
   }
  ],
  "hooks": [
@@ -57,7 +61,8 @@
    "end": "00:36",
    "topic": "Come non è sbianchettata? (2)",
    "vector_description": "dati sbianchettata procura tabella dimenticare poi questi trasmissione rischiando rischiato resoconti sbianchettati Garlasco RIS Palmegiani Taormina Chiara Poggi Alberto Stasi hook",
-   "summary": "Non ti dimenticare che poi su questi dati hanno fatto trasmissione alla procura, rischiando quello che hanno rischiato, dei resoconti sbianchettati…"
+   "summary": "Non ti dimenticare che poi su questi dati hanno fatto trasmissione alla procura, rischiando quello che hanno rischiato, dei resoconti sbianchettati…",
+   "speakers": []
   }
  ],
  "micro": [
@@ -67,7 +72,8 @@
    "end": "00:35",
    "topic": "Come non è sbianchettata? (3)",
    "vector_description": "sbianchettata dati procura tabella dimenticare poi questi trasmissione rischiando rischiato resoconti sbianchettati Garlasco RIS Palmegiani Taormina Chiara Poggi Alberto Stasi micro",
-   "summary": "Non ti dimenticare che poi su questi dati hanno fatto trasmissione alla procura, rischiando quello che hanno rischiato, dei resoconti sbianchettati…"
+   "summary": "Non ti dimenticare che poi su questi dati hanno fatto trasmissione alla procura, rischiando quello che hanno rischiato, dei resoconti sbianchettati…",
+   "speakers": []
   },
   {
    "micro_id": 2,
@@ -75,7 +81,8 @@
    "end": "00:08",
    "topic": "E' la tabella di quantificazione, è una gria",
    "vector_description": "tabella quantificazione gria stampa negativi scusa capito negativo dna maschile altro bis Garlasco RIS Palmegiani Taormina Chiara Poggi Alberto Stasi micro",
-   "summary": "E' la tabella di quantificazione, è una gria. Non stampa i negativi, scusa, ma non ho capito. Non è negativo, è DNA maschile, che tra l'altro è bis."
+   "summary": "E' la tabella di quantificazione, è una gria. Non stampa i negativi, scusa, ma non ho capito. Non è negativo, è DNA maschile, che tra l'altro è bis.",
+   "speakers": []
   }
  ]
 }

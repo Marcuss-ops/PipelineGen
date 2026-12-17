@@ -1,0 +1,267 @@
+{
+ "ok": true,
+ "jobs_total": 1,
+ "jobs_ok": 1,
+ "segments_total": 1,
+ "issues": [],
+ "jobs": {
+  "staging-copyright": {
+   "job_id": "job_1797503142135675965_6d807d09",
+   "video_id": "TXHrtibkGfs",
+   "expected": 1,
+   "folder_id": "1CsceU2THbcXuZ0w4wz7pveHtBPbT7Gyx",
+   "subfolder_name": "20261217-clips-copyright-smoke2",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 1,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 1,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1_b-_HZ3eiUMlNo9jTsNnRJF_XybxM-r4",
+   "drive_folder_path": "20261217-clips-copyright-smoke2"
+  }
+ },
+ "folders": {
+  "1CsceU2THbcXuZ0w4wz7pveHtBPbT7Gyx|20261217-clips-copyright-smoke2": {
+   "folder_id": "1CsceU2THbcXuZ0w4wz7pveHtBPbT7Gyx",
+   "subfolder_name": "20261217-clips-copyright-smoke2",
+   "drive_folder_id": "1_b-_HZ3eiUMlNo9jTsNnRJF_XybxM-r4",
+   "expected": 1,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "staging-copyright"
+   ],
+   "expected_keys": 1,
+   "search_count": 1,
+   "unique_assets": 1,
+   "duplicates": 0,
+   "assembly_ready": 1,
+   "search_indexed": 1,
+   "matched_keys": 1,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "per_video": {
+    "TXHrtibkGfs": 1
+   },
+   "drive_files": 1
+  }
+ },
+ "inventory": {
+  "TXHrtibkGfs": {
+   "expected": 1,
+   "matched": 1,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [
+    [
+     "TXHrtibkGfs",
+     0,
+     9
+    ],
+    [
+     "TXHrtibkGfs",
+     10,
+     17
+    ],
+    [
+     "TXHrtibkGfs",
+     29,
+     35
+    ],
+    [
+     "TXHrtibkGfs",
+     29,
+     43
+    ],
+    [
+     "TXHrtibkGfs",
+     35,
+     43
+    ],
+    [
+     "TXHrtibkGfs",
+     47,
+     61
+    ],
+    [
+     "TXHrtibkGfs",
+     61,
+     67
+    ],
+    [
+     "TXHrtibkGfs",
+     67,
+     81
+    ],
+    [
+     "TXHrtibkGfs",
+     70,
+     75
+    ]
+   ],
+   "ambiguous_keys": [],
+   "surrounding_assets": [
+    {
+     "key": [
+      "TXHrtibkGfs",
+      0,
+      9
+     ],
+     "assets": [
+      "yt_TXHrtibkGfs_0_9_v1"
+     ]
+    },
+    {
+     "key": [
+      "TXHrtibkGfs",
+      10,
+      17
+     ],
+     "assets": [
+      "yt_TXHrtibkGfs_10_17_v1"
+     ]
+    },
+    {
+     "key": [
+      "TXHrtibkGfs",
+      29,
+      35
+     ],
+     "assets": [
+      "yt_TXHrtibkGfs_29_35_v1"
+     ]
+    },
+    {
+     "key": [
+      "TXHrtibkGfs",
+      29,
+      43
+     ],
+     "assets": [
+      "yt_TXHrtibkGfs_29_43_v1"
+     ]
+    },
+    {
+     "key": [
+      "TXHrtibkGfs",
+      35,
+      43
+     ],
+     "assets": [
+      "yt_TXHrtibkGfs_35_43_v1"
+     ]
+    },
+    {
+     "key": [
+      "TXHrtibkGfs",
+      47,
+      61
+     ],
+     "assets": [
+      "yt_TXHrtibkGfs_47_61_v1"
+     ]
+    },
+    {
+     "key": [
+      "TXHrtibkGfs",
+      61,
+      67
+     ],
+     "assets": [
+      "yt_TXHrtibkGfs_61_67_v1"
+     ]
+    },
+    {
+     "key": [
+      "TXHrtibkGfs",
+      67,
+      81
+     ],
+     "assets": [
+      "yt_TXHrtibkGfs_67_81_v1"
+     ]
+    },
+    {
+     "key": [
+      "TXHrtibkGfs",
+      70,
+      75
+     ],
+     "assets": [
+      "yt_TXHrtibkGfs_70_75_v1"
+     ]
+    }
+   ]
+  }
+ },
+ "segments": [
+  {
+   "job": "staging-copyright",
+   "video_id": "TXHrtibkGfs",
+   "key": [
+    "TXHrtibkGfs",
+    63,
+    68
+   ],
+   "start": "00:63",
+   "end": "00:68",
+   "asset_id": "yt_TXHrtibkGfs_63_68_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "f2d1c019bf13a58920ae989ca0efdfc8482aa22858f070b7e435bc3ed09f0779",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_TXHrtibkGfs_63_68_v1"
+   }
+  }
+ ],
+ "copyright": [
+  {
+   "job": "staging-copyright",
+   "asset_id": "yt_TXHrtibkGfs_63_68_v1",
+   "key": [
+    "TXHrtibkGfs",
+    63,
+    68
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "f2d1c019bf13a58920ae989ca0efdfc8482aa22858f070b7e435bc3ed09f0779",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  }
+ ],
+ "copyright_indeterminate": [],
+ "inventory_scope": "batch_subset"
+}

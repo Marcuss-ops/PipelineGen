@@ -176,6 +176,13 @@ var MediaAutovacuumHotTablesDDL string
 //go:embed 020_localized_render_reuse_copy_certificate.sql
 var MediaLocalizedRenderReuseCopyCertificateDDL string
 
+// MediaFolderEdgesDDL is the verbatim DDL of
+// migrations/postgres/022_media_folder_edges.sql — the Drive folder
+// ID->parent-ID hierarchy used by recursive folder search (ticket 04).
+//
+//go:embed 022_media_folder_edges.sql
+var MediaFolderEdgesDDL string
+
 // MediaSchemaMigrationsDDL is the verbatim DDL of
 // migrations/postgres/014_media_schema_migrations.sql — the PostgreSQL media
 // migration ledger (PLANE_INVENTORY.md D2). RunMediaMigrations creates this
@@ -235,6 +242,7 @@ var MediaSelfBootstrapMigrations = []MediaMigration{
 	{Version: 18, Filename: "018_duplicate_index_cleanup.sql", DDL: MediaDuplicateIndexCleanupDDL},
 	{Version: 19, Filename: "019_media_autovacuum_hot_tables.sql", DDL: MediaAutovacuumHotTablesDDL},
 	{Version: 20, Filename: "020_localized_render_reuse_copy_certificate.sql", DDL: MediaLocalizedRenderReuseCopyCertificateDDL},
+	{Version: 22, Filename: "022_media_folder_edges.sql", DDL: MediaFolderEdgesDDL},
 }
 
 // MediaSelfBootstrapDDL is the canonical ORDERED self-bootstrap sequence for

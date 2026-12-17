@@ -83,6 +83,32 @@ def round_end_down(end_s: float, start_s: float, limit: float) -> float:
     return float(end_r)
 
 
+def editorial_limits(max_clip=None) -> dict:
+    """Effective per-kind caps. max_clip=N caps clips at N and hooks/micro at min(N, 15)."""
+    if max_clip is None:
+        return {"clips": LIMITS["clips"], "hooks": LIMITS["hooks"], "micro": LIMITS["micro"]}
+    if isinstance(max_clip, bool) or not isinstance(max_clip, int):
+        raise ValueError(f"max_clip deve essere un intero >= {MIN_S}s (ricevuto {max_clip!r})")
+    if max_clip < MIN_S:
+        raise ValueError(f"max_clip {max_clip}s sotto il minimo {MIN_S}s")
+    return {"clips": max_clip, "hooks": min(max_clip, LIMITS["hooks"]),
+            "micro": min(max_clip, LIMITS["micro"])}
+
+
+def category_limit(category: str, limits: dict) -> int:
+    return {"interview": limits["clips"], "hook": limits["hooks"],
+            "micro": limits["micro"]}.get(category, limits["clips"])
+
+
+def _validate_speakers_field(value, where: str) -> list:
+    errs = []
+    if value is None:
+        return errs
+    if not isinstance(value, list) or any(not isinstance(x, str) or not x.strip() for x in value):
+        errs.append(f"{where}: speakers deve essere una lista di stringhe non vuote")
+    return errs
+
+
 def snap(t: float, starts: list[float], ends: list[float], duration: float) -> float:
     if not starts:
         return max(t, 0.0)
@@ -335,11 +361,14 @@ def _process_editorial(job_dir: pathlib.Path, path: pathlib.Path, *,
     duration = max(cue_duration, video_duration(job_dir, ed, vid))
     starts = [c[0] for c in cue_list]
     ends = [c[1] for c in cue_list]
-    limits = {"clips": int(ed.get("max_clip", LIMITS["clips"])),
-              "hooks": LIMITS["hooks"], "micro": LIMITS["micro"]}
-
     warnings: list[str] = []
     errors: list[str] = []
+    try:
+        limits = editorial_limits(ed.get("max_clip"))
+    except ValueError as exc:
+        errors.append(f"{path.name}: {exc}")
+        limits = editorial_limits(None)
+    errors.extend(_validate_speakers_field(ed.get("speakers"), path.name))
     built = {"clips": [], "hooks": [], "micro": []}
     segments = []
 
@@ -405,44 +434,57 @@ def _process_editorial(job_dir: pathlib.Path, path: pathlib.Path, *,
         limit = limits[kind]
         for item in ed.get(kind, []) or []:
             ident = _item_id(item, kind)
+            if "speakers" in item:
+                errors.extend(_validate_speakers_field(
+                    item.get("speakers"), f"{path.name} {vid} {kind} {ident}"))
             declared = sec(item["end"]) - sec(item["start"])
-            if declared > limit + 1.0:
+            if declared > limit:
                 errors.append(
-                    f"{vid} {kind} {ident}: editoriale {declared:.0f}s oltre il limite "
-                    f"{limit}s (+1s tolleranza)"
+                    f"{path.name} {vid} {kind} {ident}: editoriale {declared:g}s oltre il limite {limit}s"
                 )
                 continue
             start = snap(sec(item["start"]), starts, ends, duration)
             end = snap(sec(item["end"]), starts, ends, duration)
-            start = max(0.0, min(start, duration))
-            end = max(0.0, min(end, duration))
+            if duration > 0:
+                start = max(0.0, min(start, duration))
+                end = max(0.0, min(end, duration))
+            else:
+                start = max(0.0, start)
+                end = max(0.0, end)
             if end - start < MIN_S:
-                end = min(duration, start + MIN_S)
-                if end - start < MIN_S:
-                    start = max(0.0, end - MIN_S)
+                if duration > 0:
+                    end = min(duration, start + MIN_S)
+                    if end - start < MIN_S:
+                        start = max(0.0, end - MIN_S)
+                else:
+                    end = start + MIN_S
                 warnings.append(
-                    f"{ident}: dichiarata {declared:.0f}s, espansa a {end - start:.0f}s (min {MIN_S}s)"
+                    f"{ident}: dichiarata {declared:g}s, espansa a {end - start:.0f}s (min {MIN_S}s)"
                 )
+            trimmed = False
             if end - start > limit:
                 start_r = int(round(start))
                 cap_r = start_r + limit
                 inner = [e for e in ends if start + MIN_S <= e <= cap_r + 1.0]
                 end = max(inner) if inner else min(start + limit, float(cap_r))
-                warnings.append(
-                    f"{ident}: dichiarata {declared:.0f}s, tagliata a {end - start:.0f}s (max {limit}s)"
-                )
+                trimmed = True
             end = round_end_down(end, start, limit)
             start_fmt, end_fmt = mmss(start), mmss(end)
             dur_r = sec(end_fmt) - sec(start_fmt)
             if dur_r < MIN_S or dur_r > limit:
                 errors.append(
-                    f"{vid} {kind} {ident}: durata finale {dur_r:.0f}s fuori [{MIN_S},{limit}] "
-                    f"({start_fmt}-{end_fmt})"
+                    f"{path.name} {vid} {kind} {ident}: durata finale {dur_r:.0f}s fuori "
+                    f"[{MIN_S},{limit}] ({start_fmt}-{end_fmt})"
                 )
                 continue
-            if dur_r != declared:
+            if trimmed:
                 warnings.append(
-                    f"{ident}: dichiarata {declared:.0f}s, finale {dur_r:.0f}s ({start_fmt}-{end_fmt})"
+                    f"{ident}: dichiarata {declared:g}s, tagliata a {start_fmt}-{end_fmt} "
+                    f"({dur_r:.0f}s, max {limit}s)"
+                )
+            elif dur_r != declared:
+                warnings.append(
+                    f"{ident}: dichiarata {declared:g}s, finale {dur_r:.0f}s ({start_fmt}-{end_fmt})"
                 )
             seg = {
                 "start": start_fmt,
@@ -454,7 +496,8 @@ def _process_editorial(job_dir: pathlib.Path, path: pathlib.Path, *,
                 "summary": item.get("summary", ""),
                 "topics": [item["topic"].strip("«» ")] + _vec_words(item),
                 "tags": _vec_words(item),
-                "speakers": ed.get("speakers", []),
+                "speakers": (item["speakers"] if "speakers" in item
+                             else ed.get("speakers", [])),
                 "mentioned_people": ed.get("mentioned_people", []),
             }
             if not cue_list and not ed.get("blind"):
@@ -652,20 +695,95 @@ def resolve_editorial_paths(job_dir: pathlib.Path, args: list[str]) -> list[path
     return sorted((job_dir / "editorial").glob("*.json"))
 
 
+def _load_editorial_refs(job_dir: pathlib.Path, payload: dict, stem: str):
+    """Resolve the editorial that generated a payload.
+
+    Returns (limits_or_None, violations). No editorial for the video -> defaults
+    (historical payload). Ambiguous/invalid reference -> violation.
+    """
+    ed_dir = job_dir / "editorial"
+    if not ed_dir.is_dir():
+        return None, []
+    vid = video_id_from_url(payload.get("url") or "")
+    matches = []
+    invalid = []
+    for f in sorted(ed_dir.glob("*.json")):
+        try:
+            ed = json.loads(f.read_text())
+        except Exception as exc:
+            invalid.append(f"{f.name}: JSON non valido: {exc}")
+            continue
+        if not isinstance(ed, dict):
+            invalid.append(f"{f.name}: editoriale non oggetto")
+            continue
+        ed_vid = video_id_from_url(ed.get("video_url") or "")
+        if vid and ed_vid == vid:
+            matches.append((f, ed))
+    is_append = stem.endswith("-more")
+    if is_append:
+        kind_matches = [(f, ed) for f, ed in matches if f.stem.endswith("-more")]
+    else:
+        kind_matches = [(f, ed) for f, ed in matches if not f.stem.endswith("-more")]
+    if len(kind_matches) == 0:
+        if matches:
+            return None, [f"{stem}: editoriale {'append' if is_append else 'base'} "
+                           f"non trovato per {vid} (presenti: "
+                           f"{', '.join(f.name for f, _ in matches)})"]
+        if invalid:
+            return None, [f"{stem}: riferimento editoriale non valido ({'; '.join(invalid)})"]
+        return None, []
+    if len(kind_matches) > 1:
+        return None, [f"{stem}: riferimento editoriale ambiguo per {vid}: "
+                       f"{', '.join(f.name for f, _ in kind_matches)}"]
+    f, ed = kind_matches[0]
+    try:
+        limits = editorial_limits(ed.get("max_clip"))
+    except ValueError as exc:
+        return None, [f"{stem}: {f.name}: {exc}"]
+    errs = _validate_speakers_field(ed.get("speakers"), f.name)
+    return limits, errs
+
+
 def validate_payloads(job_dir: pathlib.Path, *, max_clip: int | None = None) -> list[str]:
-    """Validate existing payloads' formatted durations; return violations."""
+    """Validate existing payloads against the editorial policy; return violations."""
     bad = []
     payload_dir = job_dir / "payloads"
+    ed_dir = job_dir / "editorial"
+    if ed_dir.is_dir():
+        for f in sorted(ed_dir.glob("*.json")):
+            try:
+                ed = json.loads(f.read_text())
+            except Exception as exc:
+                bad.append(f"{f.name}: editoriale JSON non valido: {exc}")
+                continue
+            if not isinstance(ed, dict):
+                bad.append(f"{f.name}: editoriale non oggetto")
+                continue
+            try:
+                editorial_limits(ed.get("max_clip"))
+            except ValueError as exc:
+                bad.append(f"{f.name}: {exc}")
     for p in sorted(payload_dir.glob("*.json")):
         try:
             payload = json.loads(p.read_text())
         except Exception as exc:
             bad.append(f"{p.name}: JSON non valido: {exc}")
             continue
+        limits, ref_errors = _load_editorial_refs(job_dir, payload, p.stem)
+        if ref_errors:
+            bad.extend(ref_errors)
+        if limits is None:
+            if max_clip is not None:
+                try:
+                    limits = editorial_limits(max_clip)
+                except ValueError as exc:
+                    bad.append(f"{p.name}: {exc}")
+                    limits = editorial_limits(None)
+            else:
+                limits = editorial_limits(None)
         for i, seg in enumerate(payload.get("segments") or []):
             category = seg.get("category")
-            limit = {"interview": max_clip or LIMITS["clips"],
-                     "hook": LIMITS["hooks"], "micro": LIMITS["micro"]}.get(category, 40)
+            limit = category_limit(category, limits)
             try:
                 dur = sec(seg["end"]) - sec(seg["start"])
             except Exception as exc:
@@ -677,7 +795,6 @@ def validate_payloads(job_dir: pathlib.Path, *, max_clip: int | None = None) -> 
                     f"{seg['start']}-{seg['end']} = {dur:.0f}s fuori [{MIN_S},{limit}]"
                 )
     return bad
-
 
 def _strip_wrapper_default(argv):
     return argv

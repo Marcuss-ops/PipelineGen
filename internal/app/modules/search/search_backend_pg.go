@@ -97,73 +97,112 @@ func (b *pgLocalSearchBackend) searchByText(ctx context.Context, q search.Query)
 	if ids := mediaTypesSingleFromString(q.Filters.MediaType); len(ids) > 0 {
 		mediaType = string(ids[0])
 	}
-	hits, err := b.store.SearchLocal(ctx, pgmedia.LocalMediaSearchRequest{
-		Text:     q.Text,
-		Source:   sourceOrAll(q.Filters.Source),
-		Category: strings.TrimSpace(q.Filters.Category),
-		// Taxonomy filters, compiled into the SQL predicate so the catalog leg
-		// narrows in-database. Source alone cannot express "stock clips": a
-		// YouTube-acquired stock clip is source="youtube" with
-		// asset_kind="stock_video".
-		AssetKind:    strings.TrimSpace(q.Filters.AssetKind),
-		SemanticRole: strings.TrimSpace(q.Filters.SemanticRole),
-		// Language is compiled into the SQL predicate: the local backend
-		// must enforce the filter it advertises, not just forward it.
-		Language:            strings.TrimSpace(q.Filters.Language),
-		MediaType:           mediaType,
-		SourceID:            strings.TrimSpace(q.Filters.SourceID),
-		FolderID:            strings.TrimSpace(q.Filters.FolderID),
-		FolderRecursive:     q.Filters.FolderRecursive,
-		DurationMSMax:       q.Filters.DurationMsMax,
-		Limit:               storeLimit,
-		ExcludeUnclassified: true,
-	})
-	if err != nil {
-		return nil, err
+	var excludeIDs []string
+	if q.Cursor != "" {
+		decoded, cerr := search.DecodeCursor(q.Cursor)
+		if cerr != nil {
+			return nil, cerr
+		}
+		excludeIDs, cerr = search.CursorAssetIDs(decoded)
+		if cerr != nil {
+			return nil, cerr
+		}
 	}
-	scoreCandidates := make([]search.LocalScoreCandidate, 0, len(hits))
-	for i := range hits {
-		rec := &hits[i]
-		scoreCandidates = append(scoreCandidates, search.LocalScoreCandidate{
-			ID: rec.ID, Title: rec.Name, Tags: rec.Tags, Source: rec.Source, DurationMS: rec.DurationMS,
-			Language: rec.Language,
+	// Assembly facts live in metadata_json and are filtered after hydration.
+	// When a readiness filter is active, scan forward (excluding every row we
+	// have already examined, including rows rejected by the filter) until the
+	// page is full or the catalog is exhausted. A single capped fetch stops
+	// early whenever the top-N window is crowded with non-matching rows.
+	seen := make(map[string]struct{}, len(excludeIDs))
+	scannedIDs := make([]string, 0, len(excludeIDs))
+	for _, id := range excludeIDs {
+		if _, ok := seen[id]; ok {
+			continue
+		}
+		seen[id] = struct{}{}
+		scannedIDs = append(scannedIDs, id)
+	}
+	out := make([]search.Candidate, 0, limit)
+	for {
+		hits, err := b.store.SearchLocal(ctx, pgmedia.LocalMediaSearchRequest{
+			Text:     q.Text,
+			Source:   sourceOrAll(q.Filters.Source),
+			Category: strings.TrimSpace(q.Filters.Category),
+			// Taxonomy filters, compiled into the SQL predicate so the catalog
+			// leg narrows in-database. Source alone cannot express "stock clips":
+			// a YouTube-acquired stock clip is source="youtube" with
+			// asset_kind="stock_video".
+			AssetKind:    strings.TrimSpace(q.Filters.AssetKind),
+			SemanticRole: strings.TrimSpace(q.Filters.SemanticRole),
+			// Language is compiled into the SQL predicate: the local backend
+			// must enforce the filter it advertises, not just forward it.
+			Language:            strings.TrimSpace(q.Filters.Language),
+			MediaType:           mediaType,
+			SourceID:            strings.TrimSpace(q.Filters.SourceID),
+			FolderID:            strings.TrimSpace(q.Filters.FolderID),
+			FolderRecursive:     q.Filters.FolderRecursive,
+			DurationMSMax:       q.Filters.DurationMsMax,
+			Limit:               storeLimit,
+			ExcludeIDs:          scannedIDs,
+			ExcludeUnclassified: true,
 		})
-	}
-	scores, err := b.scorer.ScoreLocal(ctx, search.LocalScoreQuery{
-		Text: q.Text, Tags: q.Filters.Tags, Source: q.Filters.Source, MinDurationMS: q.Filters.DurationMsMin,
-		Language: strings.TrimSpace(q.Filters.Language),
-	}, scoreCandidates)
-	if err != nil {
-		return nil, fmt.Errorf("postgres local search: Rust score batch: %w", err)
-	}
-	if len(scores) != len(hits) {
-		return nil, fmt.Errorf("postgres local search: Rust scorer returned %d scores for %d rows", len(scores), len(hits))
-	}
-	scoreByID := make(map[string]float64, len(scores))
-	for _, result := range scores {
-		if _, exists := scoreByID[result.ID]; exists {
-			return nil, fmt.Errorf("postgres local search: Rust scorer returned duplicate id %q", result.ID)
+		if err != nil {
+			return nil, err
 		}
-		if math.IsNaN(result.Score) || math.IsInf(result.Score, 0) || result.Score < 0 || result.Score > 1 {
-			return nil, fmt.Errorf("postgres local search: Rust scorer returned invalid score %v for %q", result.Score, result.ID)
+		if len(hits) == 0 {
+			break
 		}
-		scoreByID[result.ID] = result.Score
-	}
-	out := make([]search.Candidate, 0, len(hits))
-	for i := range hits {
-		rec := &hits[i]
-		score, ok := scoreByID[rec.ID]
-		if !ok {
-			return nil, fmt.Errorf("postgres local search: Rust scorer omitted id %q", rec.ID)
+		scoreCandidates := make([]search.LocalScoreCandidate, 0, len(hits))
+		for i := range hits {
+			rec := &hits[i]
+			scoreCandidates = append(scoreCandidates, search.LocalScoreCandidate{
+				ID: rec.ID, Title: rec.Name, Tags: rec.Tags, Source: rec.Source, DurationMS: rec.DurationMS,
+				Language: rec.Language,
+			})
 		}
-		candidate := mediaCandidate(rec, score)
-		if q.Filters.AssemblyReady != nil {
-			if candidate.AssemblyReady == nil || *candidate.AssemblyReady != *q.Filters.AssemblyReady {
+		scores, err := b.scorer.ScoreLocal(ctx, search.LocalScoreQuery{
+			Text: q.Text, Tags: q.Filters.Tags, Source: q.Filters.Source, MinDurationMS: q.Filters.DurationMsMin,
+			Language: strings.TrimSpace(q.Filters.Language),
+		}, scoreCandidates)
+		if err != nil {
+			return nil, fmt.Errorf("postgres local search: Rust score batch: %w", err)
+		}
+		if len(scores) != len(hits) {
+			return nil, fmt.Errorf("postgres local search: Rust scorer returned %d scores for %d rows", len(scores), len(hits))
+		}
+		scoreByID := make(map[string]float64, len(scores))
+		for _, result := range scores {
+			if _, exists := scoreByID[result.ID]; exists {
+				return nil, fmt.Errorf("postgres local search: Rust scorer returned duplicate id %q", result.ID)
+			}
+			if math.IsNaN(result.Score) || math.IsInf(result.Score, 0) || result.Score < 0 || result.Score > 1 {
+				return nil, fmt.Errorf("postgres local search: Rust scorer returned invalid score %v for %q", result.Score, result.ID)
+			}
+			scoreByID[result.ID] = result.Score
+		}
+		for i := range hits {
+			rec := &hits[i]
+			if _, ok := seen[rec.ID]; ok {
 				continue
 			}
+			seen[rec.ID] = struct{}{}
+			scannedIDs = append(scannedIDs, rec.ID)
+			score, ok := scoreByID[rec.ID]
+			if !ok {
+				return nil, fmt.Errorf("postgres local search: Rust scorer omitted id %q", rec.ID)
+			}
+			candidate := mediaCandidate(rec, score)
+			if q.Filters.AssemblyReady != nil {
+				if candidate.AssemblyReady == nil || *candidate.AssemblyReady != *q.Filters.AssemblyReady {
+					continue
+				}
+			}
+			out = append(out, candidate)
+			if len(out) >= limit {
+				return out, nil
+			}
 		}
-		out = append(out, candidate)
-		if len(out) >= limit {
+		if len(hits) < storeLimit {
 			break
 		}
 	}

@@ -134,15 +134,17 @@ def list_channel_ids(channel: str, limit: int, yt_dlp: str = "yt-dlp",
 
 
 def fetch_video_metadata(vid: str, yt_dlp: str = "yt-dlp",
-                         runner=run_command, api_fallback=True) -> dict:
+                         runner=run_command, api_fallback=True,
+                         lang: str = "") -> dict:
     url = f"https://www.youtube.com/watch?v={vid}"
     try:
-        out = runner(
-            [yt_dlp, "--skip-download", "--no-warnings", "--print",
-             "%(id)s\t%(title)s\t%(duration)s\t%(channel)s\t%(upload_date)s\t%(webpage_url)s",
-             url],
-            timeout=60, retries=2,
-        )
+        cmd = [yt_dlp, "--skip-download", "--no-warnings"]
+        if lang:
+            cmd += ["--extractor-args", f"youtube:lang={lang}"]
+        cmd += ["--print",
+                "%(id)s\t%(title)s\t%(duration)s\t%(channel)s\t%(upload_date)s\t%(webpage_url)s",
+                url]
+        out = runner(cmd, timeout=60, retries=2)
         line = next((l for l in out.splitlines() if l.strip()), "")
         parts = (line.split("\t") + [""] * 6)[:6]
         meta = {
@@ -197,7 +199,8 @@ def validate_record(meta: dict, vid: str) -> list[str]:
 
 
 def validate_sources(doc: dict, expected_limit: int | None = None,
-                     require_folder: bool = False) -> list[str]:
+                     require_folder: bool = False,
+                     require_date_order: bool = True) -> list[str]:
     errs = []
     if not isinstance(doc, dict) or not doc:
         return ["sources.json vuoto o non oggetto"]
@@ -217,20 +220,26 @@ def validate_sources(doc: dict, expected_limit: int | None = None,
         if not (n == len(titles) == len(durations) == len(dates)):
             errs.append(f"{group}: lunghezze urls/titles/durations/upload_dates non coerenti "
                         f"({n}/{len(titles)}/{len(durations)}/{len(dates)})")
-        if not value.get("channel"):
+        channels = value.get("channels")
+        if channels is not None:
+            if not isinstance(channels, list) or len(channels) != n or any(
+                    not str(c or "").strip() for c in channels):
+                errs.append(f"{group}: channels non coerente con urls")
+        elif not value.get("channel"):
             errs.append(f"{group}: channel vuoto")
         if require_folder and not value.get("folder_id"):
             errs.append(f"{group}: folder_id vuoto")
         prev_date = None
         for i in range(min(n, len(titles), len(durations), len(dates))):
             vid = video_id_from_url(str(urls[i]))
+            ch = value["channel"] if channels is None else channels[i]
             meta = {
                 "title": titles[i], "duration": durations[i],
-                "channel": value.get("channel"), "upload_date": str(dates[i]),
+                "channel": ch, "upload_date": str(dates[i]),
             }
             errs.extend(f"{group}: {e}" for e in validate_record(meta, vid))
             d = str(dates[i])
-            if DATE_RE.match(d):
+            if require_date_order and DATE_RE.match(d):
                 if prev_date is not None and d > prev_date:
                     errs.append(f"{group}: ordine date non decrescente a {vid} ({d} > {prev_date})")
                 prev_date = d

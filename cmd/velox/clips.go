@@ -262,6 +262,7 @@ func fetchClipPages(ctx context.Context, client *veloxclient.Client, body map[st
 // folderInspection is the per-folder aggregate the operator reads instead of
 // listing the Drive tree by hand.
 type folderInspection struct {
+	FolderID     string
 	Path         string
 	Videos       int
 	Ready        int
@@ -318,18 +319,25 @@ func cmdClipsInspectFolder(args []string) int {
 			root.NotReady++
 			root.NonReadyList = append(root.NonReadyList, item)
 		}
+		folderID := strings.TrimSpace(item.FolderID)
 		path := strings.TrimSpace(item.FolderPath)
 		if path == "" {
-			path = strings.TrimSpace(item.FolderID)
+			path = folderID
 		}
 		if path == "" {
 			unassigned = append(unassigned, item)
 			continue
 		}
-		stats := byPath[path]
+		// Counters belong to the folder ID when the catalog has it; path is a
+		// readable label and two folders may share a leaf name.
+		groupKey := folderID
+		if groupKey == "" {
+			groupKey = path
+		}
+		stats := byPath[groupKey]
 		if stats == nil {
-			stats = &folderInspection{Path: path}
-			byPath[path] = stats
+			stats = &folderInspection{FolderID: folderID, Path: path}
+			byPath[groupKey] = stats
 		}
 		stats.Videos++
 		switch {
@@ -356,7 +364,8 @@ func cmdClipsInspectFolder(args []string) int {
 				continue
 			}
 			folders = append(folders, map[string]any{
-				"path": path, "videos": stats.Videos, "ready": stats.Ready,
+				"folder_id": stats.FolderID, "path": stats.Path,
+				"videos": stats.Videos, "ready": stats.Ready,
 				"not_ready": stats.NotReady, "unmeasured": stats.Unmeasured,
 			})
 		}
@@ -382,7 +391,7 @@ func cmdClipsInspectFolder(args []string) int {
 		}
 		depth := strings.Count(strings.Trim(path, "/"), "/")
 		fmt.Printf("%s├─ %s  video %d (certificati %d, non certificati %d, non indicizzati %d)\n",
-			strings.Repeat("  ", depth+1), path, stats.Videos, stats.Ready, stats.NotReady, stats.Unmeasured)
+			strings.Repeat("  ", depth+1), stats.Path, stats.Videos, stats.Ready, stats.NotReady, stats.Unmeasured)
 	}
 	if len(unassigned) > 0 {
 		fmt.Printf("  senza folder_path: %d\n", len(unassigned))

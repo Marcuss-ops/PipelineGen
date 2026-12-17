@@ -31,6 +31,38 @@ import urllib.parse
 import urllib.request
 
 BAD_LANGS = {"aa", "aa-it", "ceb", "haw", "hmn"}
+
+
+def normalize_lang(value: str) -> str:
+    return str(value or "").strip().lower().replace("_", "-")
+
+
+def language_matches(expected: str, actual: str) -> bool:
+    """Compatible BCP-47 match: it matches it, it-IT, it-CH; it-IT != fr.
+
+    A bare language matches any regional variant; two different regions are
+    not compatible (it-IT vs it-CH stays false).
+    """
+    exp = normalize_lang(expected)
+    act = normalize_lang(actual)
+    if not exp or not act:
+        return False
+    if exp == act:
+        return True
+    eb, _, er = exp.partition("-")
+    ab, _, ar = act.partition("-")
+    if eb != ab:
+        return False
+    if not er or not ar:
+        return True
+    return er == ar
+
+
+def compatible_with_expected(doc: dict, expected_language: str) -> bool:
+    if not expected_language:
+        return True
+    lang = doc.get("language") or doc.get("source_language") or ""
+    return language_matches(expected_language, lang)
 DEFAULT_RETRY_DELAYS = (1.0, 3.0)
 DEFAULT_SOCKET = "/run/velox-whisper/whisper.sock"
 
@@ -68,11 +100,14 @@ def classify_failure(status, body, raw_error: str = "") -> tuple[str, bool]:
 
 
 def usable(d: dict, require_original: bool = True,
-           min_cues: int = 8, min_text: int = 400) -> bool:
+           min_cues: int = 8, min_text: int = 400,
+           expected_language: str = "") -> bool:
     if not d or not d.get("ok"):
         return False
     lang = str(d.get("language") or "").lower()
     if lang in BAD_LANGS:
+        return False
+    if not compatible_with_expected(d, expected_language):
         return False
     if require_original:
         source = str(d.get("source_language") or "").lower()
@@ -80,6 +115,11 @@ def usable(d: dict, require_original: bool = True,
         if is_orig is False:
             return False
         if is_orig is None and source and lang and lang != source:
+            return False
+        # A legacy/unknown-provenance subtitle is not a verified original when
+        # an explicit expected language is required and its own flag is absent.
+        if expected_language and d.get("source_type") == "youtube_subtitle" \
+                and is_orig is None:
             return False
     cues = d.get("cues") or []
     return len(cues) >= min_cues and len(d.get("text") or "") >= min_text
@@ -273,146 +313,266 @@ def _save_transcript(path: pathlib.Path, doc: dict):
     path.write_text(json.dumps(doc, ensure_ascii=False))
 
 
+def _transcript_doc_acceptable(doc: dict, *, expected_language: str,
+                               allow_translated: bool) -> bool:
+    if not usable(doc, require_original=False, expected_language=expected_language):
+        return False
+    if is_translation(doc) or doc.get("is_original") is False:
+        return bool(allow_translated)
+    if expected_language and doc.get("is_original") is not True:
+        # explicit language requires verified original provenance
+        return False
+    return True
+
+
+def _quarantine_incompatible(path: pathlib.Path, doc: dict, expected_language: str):
+    try:
+        target = path.with_suffix(".incompatible.json")
+        target.write_text(json.dumps({
+            "expected_language": expected_language,
+            "reason": "incompatible_cache",
+            "recorded_language": doc.get("language"),
+            "recorded_is_original": doc.get("is_original"),
+            "original_file": path.name,
+            "cached_doc": doc,
+        }, ensure_ascii=False))
+        path.unlink()
+    except Exception:
+        pass
+
+
+def _record(group: str, url: str, title: str, vid: str, doc: dict, *,
+            requested_language: str = "", attempts: int = 0, cached: bool = False,
+            fallback_reason: str = "", fallback: str = "") -> dict:
+    rec = {
+        "group": group, "url": url, "title": title, "video_id": vid,
+        "ok": True,
+        "language": doc.get("language"),
+        "source_language": doc.get("source_language", doc.get("language")),
+        "source_type": doc.get("source_type"),
+        "provenance": doc.get("provenance") or doc.get("source_type"),
+        "is_original": doc.get("is_original") is not False
+        and not bool(doc.get("translated", False)),
+        "translated": bool(doc.get("translated", False)),
+        "provider": doc.get("provider"),
+        "cues": len(doc.get("cues") or []),
+        "requested_language": requested_language or None,
+        "cached": cached,
+    }
+    if attempts:
+        rec["attempts"] = attempts
+    if fallback:
+        rec["fallback"] = fallback
+    if fallback_reason:
+        rec["fallback_reason"] = fallback_reason
+    if doc.get("translated"):
+        rec["translated_from"] = doc.get("translated_from")
+        rec["translated_to"] = doc.get("translated_to")
+    return rec
+
+
+def _try_asr(url: str, vid: str, *, expected_language: str, fetcher,
+             work_dir) -> tuple[dict | None, str]:
+    """Run Whisper ASR and validate its language against expected_language."""
+    try:
+        asr_doc = fetcher(url, vid, language=expected_language or "", work_dir=work_dir)
+    except Exception as exc:  # noqa: BLE001
+        return None, f"asr error: {type(exc).__name__}: {exc}"
+    if not asr_doc.get("ok") or not asr_doc.get("cues"):
+        return None, "asr empty result"
+    asr_doc = dict(asr_doc)
+    asr_doc.setdefault("source_language", asr_doc.get("language"))
+    asr_doc.setdefault("is_original", True)
+    asr_doc.setdefault("translated", False)
+    asr_doc.setdefault("source_type", "whisper_asr")
+    asr_doc.setdefault("provenance", "whisper_asr")
+    if not compatible_with_expected(asr_doc, expected_language):
+        return None, (f"asr language mismatch: got {asr_doc.get('language')} "
+                      f"expected {expected_language}")
+    if not usable(asr_doc, require_original=True, expected_language=expected_language):
+        return None, "asr result unusable (too short)"
+    return asr_doc, ""
+
+
 def fetch_one(group: str, url: str, title: str, job_dir: pathlib.Path,
               client: TranscriptClient, *, allow_translated: bool = False,
               fallback_audio: bool = False, fetcher=whisper_transcript,
-              work_dir: pathlib.Path | None = None) -> tuple[dict, dict | None]:
+              work_dir: pathlib.Path | None = None,
+              expected_language: str = "") -> tuple[dict, dict | None]:
     """Fetch one transcript. Returns (index_record, transcript_doc_or_None)."""
     vid = video_id(url)
     path = job_dir / "transcripts" / group / f"{vid}.json"
+    expected_language = normalize_lang(expected_language)
     if path.exists():
         try:
             cached = json.loads(path.read_text())
-            if cached.get("ok") and usable(cached, require_original=False):
-                return {
-                    "group": group, "url": url, "title": title, "video_id": vid,
-                    "ok": True, "language": cached.get("language"),
-                    "source_language": cached.get("source_language", cached.get("language")),
-                    "source_type": cached.get("source_type"),
-                    "is_original": cached.get("is_original", True),
-                    "translated": bool(cached.get("translated", False)),
-                    "provider": cached.get("provider"),
-                    "cues": len(cached.get("cues") or []),
-                    "cached": True,
-                }, None
+            if _transcript_doc_acceptable(cached, expected_language=expected_language,
+                                          allow_translated=allow_translated) \
+                    and usable(cached, require_original=not is_translation(cached),
+                               expected_language=expected_language):
+                return _record(group, url, title, vid, cached,
+                               requested_language=expected_language, cached=True), None
+            _quarantine_incompatible(path, cached, expected_language)
         except Exception:
             pass
 
     total_attempts = 0
-    primary = client.fetch(url, None)
+    primary = client.fetch(url, expected_language or None)
     total_attempts += int(primary.get("attempts") or 1)
 
-    if usable(primary, require_original=True):
+    if usable(primary, require_original=True, expected_language=expected_language):
         doc = enrich_transcript(primary, translated=False)
+        doc["provenance"] = doc.get("provenance") or doc.get("source_type")
         _save_transcript(path, doc)
-        return {
-            "group": group, "url": url, "title": title, "video_id": vid,
-            "ok": True, "language": doc.get("language"),
-            "source_language": doc.get("source_language"),
-            "source_type": doc.get("source_type"),
-            "is_original": True, "translated": False,
-            "provider": doc.get("provider"), "cues": len(doc.get("cues") or []),
-            "attempts": total_attempts, "cached": False,
-        }, doc
+        return _record(group, url, title, vid, doc,
+                       requested_language=expected_language,
+                       attempts=total_attempts), doc
 
     translation = None
-    if primary.get("ok") and usable(primary, require_original=False) and is_translation(primary):
+    translation_reject_reason = ""
+    if primary.get("ok") and usable(primary, require_original=False,
+                                    expected_language=expected_language) \
+            and is_translation(primary):
         translation = primary
         source_lang = primary.get("source_language") or ""
-        if source_lang and source_lang.lower() != str(primary.get("language") or "").lower():
-            original = client.fetch(url, source_lang)
-            total_attempts += int(original.get("attempts") or 1)
-            if usable(original, require_original=True):
-                doc = enrich_transcript(original, translated=False)
-                _save_transcript(path, doc)
-                return {
-                    "group": group, "url": url, "title": title, "video_id": vid,
-                    "ok": True, "language": doc.get("language"),
-                    "source_language": doc.get("source_language"),
-                    "source_type": doc.get("source_type"),
-                    "is_original": True, "translated": False,
-                    "provider": doc.get("provider"), "cues": len(doc.get("cues") or []),
-                    "attempts": total_attempts, "cached": False,
-                }, doc
+        # Only try to recover an original in the requested language (or in the
+        # source language when no explicit expected language was given).
+        retry_lang = expected_language if expected_language else source_lang
+        if retry_lang and (not expected_language or language_matches(expected_language, retry_lang)):
+            if not expected_language or language_matches(expected_language, retry_lang):
+                original = client.fetch(url, retry_lang)
+                total_attempts += int(original.get("attempts") or 1)
+                if usable(original, require_original=True,
+                          expected_language=expected_language):
+                    doc = enrich_transcript(original, translated=False)
+                    doc["provenance"] = doc.get("provenance") or doc.get("source_type")
+                    _save_transcript(path, doc)
+                    return _record(group, url, title, vid, doc,
+                                   requested_language=expected_language,
+                                   attempts=total_attempts), doc
         translated_path = path.with_suffix(".translated.json")
         _save_transcript(translated_path, primary)
-        if allow_translated:
-            doc = enrich_transcript(
-                primary, translated=True,
-                translated_from=primary.get("source_language") or "",
-                translated_to=primary.get("language") or "",
-            )
-            _save_transcript(path, doc)
-            return {
-                "group": group, "url": url, "title": title, "video_id": vid,
-                "ok": True, "language": doc.get("language"),
-                "source_language": doc.get("source_language"),
-                "source_type": doc.get("source_type"),
-                "is_original": False, "translated": True,
-                "translated_from": doc.get("translated_from"),
-                "translated_to": doc.get("translated_to"),
-                "provider": doc.get("provider"), "cues": len(doc.get("cues") or []),
-                "attempts": total_attempts, "cached": False,
-            }, doc
-        return {
-            "group": group, "url": url, "title": title, "video_id": vid,
-            "ok": False, "error_class": "TRANSLATION_ONLY",
-            "http_status": primary.get("_http_status", 200),
-            "attempts": total_attempts, "retryable": False,
-            "detail": (f"trovata solo traduzione {primary.get('language')} "
-                       f"da {primary.get('source_language')}"),
-            "language": primary.get("language"),
-            "translated_file": str(translated_path.name),
-        }, None
 
-    # Primary unusable: structured failure or empty/404/502.
-    failure = {
+    # Try ASR before accepting a translation or giving up.
+    fallback_reason = ""
+    failure_class = "SUBTITLES_UNAVAILABLE"
+    failure_detail = ""
+    failure_http = primary.get("_http_status")
+    failure_retryable = bool(primary.get("retryable", False))
+    if primary.get("ok"):
+        failure_class = "TRANSCRIPT_EMPTY"
+        failure_detail = (f"cues={len(primary.get('cues') or [])} "
+                          f"text={len(primary.get('text') or '')}")
+    else:
+        failure_class = primary.get("error_class") or "SUBTITLES_UNAVAILABLE"
+        failure_detail = primary.get("detail") or ""
+    if expected_language and primary.get("ok") and not compatible_with_expected(primary, expected_language):
+        fallback_reason = (f"language mismatch: got {primary.get('language')} "
+                           f"expected {expected_language}")
+        failure_class = "LANGUAGE_MISMATCH"
+
+    failure_asr = ""
+    if fallback_audio:
+        asr_doc, asr_err = _try_asr(url, vid, expected_language=expected_language,
+                                    fetcher=fetcher, work_dir=work_dir)
+        if asr_doc is not None:
+            _save_transcript(path, asr_doc)
+            rec = _record(group, url, title, vid, asr_doc,
+                          requested_language=expected_language,
+                          attempts=total_attempts, fallback="audio",
+                          fallback_reason=fallback_reason or "subtitle not usable")
+            rec["source_type"] = "whisper_asr"
+            return rec, asr_doc
+        if asr_err:
+            failure_asr = asr_err
+            failure_detail = (failure_detail + "; " if failure_detail else "") + asr_err
+            if asr_err.startswith("asr language mismatch"):
+                failure_class = "ASR_LANGUAGE_MISMATCH"
+                fallback_reason = asr_err
+            elif asr_err.startswith("asr error") or asr_err == "asr empty result":
+                if failure_class in ("SUBTITLES_UNAVAILABLE", "TRANSCRIPT_EMPTY"):
+                    failure_class = "ASR_FAILED"
+                fallback_reason = asr_err
+
+    if translation is not None:
+        if allow_translated and _transcript_doc_acceptable(
+                translation, expected_language=expected_language, allow_translated=True):
+            doc = enrich_transcript(
+                translation, translated=True,
+                translated_from=translation.get("source_language") or "",
+                translated_to=translation.get("language") or "",
+            )
+            doc["provenance"] = doc.get("provenance") or doc.get("source_type")
+            _save_transcript(path, doc)
+            return _record(group, url, title, vid, doc,
+                           requested_language=expected_language,
+                           attempts=total_attempts, fallback="translated",
+                           fallback_reason=fallback_reason or "only translation available"), doc
+        if not allow_translated:
+            failure_class = "TRANSLATION_ONLY"
+            failure_detail = (f"trovata solo traduzione {translation.get('language')} "
+                              f"da {translation.get('source_language')}")
+        else:
+            translation_reject_reason = (f"translation {translation.get('language')} "
+                                         f"non conforme a {expected_language}")
+            failure_detail = translation_reject_reason
+            failure_class = "LANGUAGE_MISMATCH"
+
+    rec = {
         "group": group, "url": url, "title": title, "video_id": vid,
         "ok": False,
-        "error_class": primary.get("error_class")
-        or ("SUBTITLES_UNAVAILABLE" if not primary.get("ok") else "TRANSCRIPT_EMPTY"),
-        "http_status": primary.get("_http_status"),
+        "error_class": failure_class,
+        "http_status": failure_http,
         "attempts": total_attempts,
-        "retryable": bool(primary.get("retryable", False)),
-        "detail": primary.get("detail") or (
-            f"cues={len(primary.get('cues') or [])} text={len(primary.get('text') or '')}"
-        ),
+        "retryable": failure_retryable,
+        "detail": failure_detail,
         "language": primary.get("language"),
+        "requested_language": expected_language or None,
     }
-
-    if fallback_audio:
-        try:
-            asr_doc = fetcher(url, vid, language="", work_dir=work_dir)
-            if asr_doc.get("ok") and asr_doc.get("cues"):
-                _save_transcript(path, asr_doc)
-                return {
-                    "group": group, "url": url, "title": title, "video_id": vid,
-                    "ok": True, "language": asr_doc.get("language"),
-                    "source_language": asr_doc.get("source_language"),
-                    "source_type": "whisper_asr", "is_original": True,
-                    "translated": False, "provider": asr_doc.get("provider"),
-                    "fallback": "audio", "cues": len(asr_doc.get("cues") or []),
-                    "attempts": total_attempts, "cached": False,
-                }, asr_doc
-        except Exception as exc:  # noqa: BLE001 - ASR failures are tracked
-            failure["fallback_error"] = f"{type(exc).__name__}: {exc}"
-            failure["error_class"] = "ASR_FAILED" if failure["error_class"] == "SUBTITLES_UNAVAILABLE" else failure["error_class"]
-
-    path.parent.mkdir(parents=True, exist_ok=True)
     if translation is not None:
-        _save_transcript(path.with_suffix(".translated.json"), translation)
-    return failure, None
-
+        rec["translated_file"] = path.with_suffix(".translated.json").name
+    if fallback_reason:
+        rec["fallback_reason"] = fallback_reason
+    if failure_asr:
+        rec["fallback_error"] = failure_asr
+    return rec, None
 
 def load_sources(job_dir: pathlib.Path):
+    """Return [(group, url, title, expected_language)] from sources.json."""
     src = json.loads((job_dir / "sources.json").read_text())
     targets = []
     for group, value in src.items():
         if not isinstance(value, dict) or "urls" not in value:
             continue
+        expected = normalize_lang(value.get("expected_language") or "")
         for url, title in zip(value["urls"], value.get("titles") or [""] * len(value["urls"])):
-            targets.append((group, url, title or ""))
+            targets.append((group, url, title or "", expected))
     return targets
+
+
+def _normalize_target(t):
+    if len(t) >= 4:
+        return t[0], t[1], t[2], normalize_lang(t[3] or "")
+    return t[0], t[1], t[2], ""
+
+
+def _needs_retry(job_dir: pathlib.Path, group: str, url: str, expected_language: str,
+                 by_key: dict, allow_translated: bool) -> bool:
+    vid = video_id(url)
+    rec = by_key.get((group, vid))
+    path = job_dir / "transcripts" / group / f"{vid}.json"
+    if rec is None or not rec.get("ok"):
+        return True
+    if not path.exists():
+        return True
+    try:
+        doc = json.loads(path.read_text())
+    except Exception:
+        return True
+    return not (_transcript_doc_acceptable(doc, expected_language=expected_language,
+                                           allow_translated=allow_translated)
+                and usable(doc, require_original=not is_translation(doc),
+                           expected_language=expected_language))
 
 
 def process_batch(job_dir: pathlib.Path, client: TranscriptClient, *,
@@ -430,30 +590,34 @@ def process_batch(job_dir: pathlib.Path, client: TranscriptClient, *,
     by_key = {(r.get("group"), r.get("video_id")): r for r in existing}
 
     if targets_override is not None:
-        targets = list(targets_override)
+        targets = [_normalize_target(t) for t in targets_override]
     elif retry_failed:
         targets = []
+        for group, url, title, expected in load_sources(job_dir):
+            if _needs_retry(job_dir, group, url, expected, by_key, allow_translated):
+                targets.append((group, url, title, expected))
+        # failed index rows with no local source entry are also retried
+        known = {(t[0], video_id(t[1])) for t in targets}
         for r in existing:
             if not r.get("ok"):
-                targets.append((r.get("group", ""), r.get("url", ""), r.get("title", "")))
-        if not targets:
-            # missing transcripts (not in index) are also retried
-            for group, url, title in load_sources(job_dir):
-                vid = video_id(url)
-                if not (job_dir / "transcripts" / group / f"{vid}.json").exists():
-                    targets.append((group, url, title))
+                key = (r.get("group", ""), r.get("video_id", ""))
+                if key not in known and r.get("url"):
+                    targets.append((r.get("group", ""), r.get("url", ""),
+                                    r.get("title", ""),
+                                    normalize_lang(r.get("requested_language") or "")))
     else:
         targets = load_sources(job_dir)
 
     results_map = {k: v for k, v in by_key.items()}
     order = [(r.get("group"), r.get("video_id")) for r in existing]
     new_records = {}
-    for group, url, title in targets:
+    for group, url, title, expected in targets:
         vid = video_id(url)
         rec, _ = fetch_one(
             group, url, title, job_dir, client,
             allow_translated=allow_translated, fallback_audio=fallback_audio,
             fetcher=fetcher, work_dir=work_dir,
+            expected_language=expected,
         )
         key = (group, vid)
         new_records[key] = rec
