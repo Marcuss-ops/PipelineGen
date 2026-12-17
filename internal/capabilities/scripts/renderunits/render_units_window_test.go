@@ -34,3 +34,22 @@ func TestRenderUnitKeyIncludesClipIndexAndWindow(t *testing.T) {
 		t.Fatalf("identical unit key = %q, want %q", got, keyA)
 	}
 }
+
+func TestLocalizedRenderClipFieldsLeavesUnknownNarrationClipDurationZero(t *testing.T) {
+	scene := contract.Scene{
+		ID:         "cap-01",
+		DurationMS: 6800,
+		Clip: &contract.ClipReference{
+			ID:                    "clip-1",
+			SourceOutMS:           6800,
+			SourceWindowEstimated: true,
+		},
+	}
+	if _, _, _, dur := LocalizedRenderClipFields(scene); dur != 0 {
+		t.Fatalf("LocalizedRenderClipFields durationMS = %d, want 0", dur)
+	}
+	unit := SceneRenderUnit{Scene: scene, Clip: scene.Clip}
+	if _, _, _, dur := LocalizedRenderUnitClipFields(unit); dur != 0 {
+		t.Fatalf("LocalizedRenderUnitClipFields durationMS = %d, want 0", dur)
+	}
+}

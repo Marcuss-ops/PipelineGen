@@ -258,10 +258,10 @@ func LocalizedRenderClipFields(scene contract.Scene) (clipID, assetID, sha256 st
 	if durationMS <= 0 && clip.Duration > 0 {
 		durationMS = int64(clip.Duration * 1000)
 	}
-	if durationMS <= 0 && clip.SourceOutMS > clip.SourceInMS {
+	if durationMS <= 0 && !clip.SourceWindowEstimated && clip.SourceOutMS > clip.SourceInMS {
 		durationMS = clip.SourceOutMS - clip.SourceInMS
 	}
-	if durationMS <= 0 && scene.DurationMS > 0 {
+	if durationMS <= 0 && !clip.SourceWindowEstimated && (scene.NativeClip || scene.ExecutionMode.Normalize().IsFixedMedia()) && scene.DurationMS > 0 {
 		durationMS = scene.DurationMS
 	}
 	return clip.ID, clip.ID, clip.SHA256, durationMS
@@ -287,7 +287,7 @@ func LocalizedRenderUnitClipFields(unit SceneRenderUnit) (clipID, assetID, sha25
 	if durationMS <= 0 && clip.Duration > 0 {
 		durationMS = int64(clip.Duration * 1000)
 	}
-	if durationMS <= 0 && unit.Scene.DurationMS > 0 {
+	if durationMS <= 0 && !clip.SourceWindowEstimated && (unit.Scene.NativeClip || unit.Scene.ExecutionMode.Normalize().IsFixedMedia()) && unit.Scene.DurationMS > 0 {
 		durationMS = unit.Scene.DurationMS
 	}
 	return clip.ID, clip.ID, clip.SHA256, durationMS
