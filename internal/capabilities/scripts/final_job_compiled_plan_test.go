@@ -562,11 +562,8 @@ func TestFinalJobCompiledPlanAlignsDurationToCertifiedAudio(t *testing.T) {
 	if err := json.Unmarshal([]byte(raw), &plan); err != nil {
 		t.Fatalf("decode compiled plan: %v", err)
 	}
-	if plan.DurationUS != 19_704_000 {
-		t.Fatalf("plan duration = %d, want the canonical video timeline 19704000", plan.DurationUS)
-	}
-	if plan.FinalAudio.DurationUS != audio.DurationUS {
-		t.Fatalf("final audio duration = %d, want the certified container duration %d", plan.FinalAudio.DurationUS, audio.DurationUS)
+	if plan.DurationUS != 19_704_000 || plan.FinalAudio.DurationUS != 19_704_000 {
+		t.Fatalf("plan/audio durations = %d/%d, want canonical timeline duration 19704000", plan.DurationUS, plan.FinalAudio.DurationUS)
 	}
 	if audio.DurationUS-plan.DurationUS > 65_000 {
 		t.Fatalf("audio padding = %d us, want <= 65000 us", audio.DurationUS-plan.DurationUS)

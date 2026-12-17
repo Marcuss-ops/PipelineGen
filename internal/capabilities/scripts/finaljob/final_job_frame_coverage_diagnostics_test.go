@@ -105,8 +105,8 @@ func TestFinalJobCompiledPlanIgnoresAACPaddingForVideoCoverage92Segments(t *test
 	if plan.DurationUS != timelineUS {
 		t.Fatalf("plan duration = %d, want canonical PCM timeline %d (not padded audio %d)", plan.DurationUS, timelineUS, audio.DurationUS)
 	}
-	if plan.FinalAudio.DurationUS != audio.DurationUS {
-		t.Fatalf("final audio duration = %d, want certified container duration %d", plan.FinalAudio.DurationUS, audio.DurationUS)
+	if plan.FinalAudio.DurationUS != timelineUS {
+		t.Fatalf("final audio duration = %d, want canonical timeline duration %d (within Master 1ms contract)", plan.FinalAudio.DurationUS, timelineUS)
 	}
 	if err := finalJobSealCompiledPlan(plan, scenes, stockAssetIDs); err != nil {
 		t.Fatalf("seal 92-segment plan with 52ms AAC padding: %v", err)

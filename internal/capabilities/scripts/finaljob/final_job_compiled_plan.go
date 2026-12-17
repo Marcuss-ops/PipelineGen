@@ -121,7 +121,7 @@ func buildFinalJobCompiledPlanTyped(scenes []FinalJobRemoteScene, overlayRows []
 	}
 	baseEnd := base[len(base)-1].EndUS
 	delta := timelineDurationUS - baseEnd
-	if delta < -capabilityaudio.FinalAudioDurationToleranceUS || delta > capabilityaudio.FinalAudioDurationToleranceUS {
+	if delta < -capabilityaudio.FinalAudioDurationToleranceUS || delta > finalJobAudioContainerPaddingToleranceUS {
 		return nil, nil, fmt.Errorf("final_job V2 scene duration %dus does not match certified final audio timeline %dus (final audio %dus)", baseEnd, timelineDurationUS, audio.DurationUS)
 	}
 	base[len(base)-1].EndUS = timelineDurationUS
@@ -164,7 +164,9 @@ func buildFinalJobCompiledPlanTyped(scenes []FinalJobRemoteScene, overlayRows []
 			Mode: "FINAL_AUDIO_COPY", AssetID: FinalJobStringValue(audioRef["asset_id"]),
 			SHA256: strings.ToLower(FinalJobStringValue(audioRef["sha256"])), SizeBytes: finalJobInt64(audioRef["size_bytes"]),
 			Codec: delivery.AudioCodec, SampleRateHz: delivery.AudioSampleRate, Channels: delivery.AudioChannels,
-			DurationUS:       audio.DurationUS,
+			// Remote Master V2 enforces abs(final_audio.duration_us - plan.duration_us) <= 1000us;
+			// keep the physical container duration in plan.Assets and bind final_audio to the canonical timeline.
+			DurationUS:       timelineDurationUS,
 			TimelineRevision: timelineRevision, TimelineSHA256: timelineSHA,
 		},
 		VideoTracks: []FinalJobPlanVideoTrack{{TrackID: "main-video", Segments: segments}},
