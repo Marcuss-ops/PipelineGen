@@ -246,6 +246,7 @@ func (r *SQLiteStore) Retry(ctx context.Context, id string) (*job.Job, error) {
 		return nil, fmt.Errorf("retry: commit: %w", err)
 	}
 	job.NotifyJobChanged(id)
+	r.invalidateClaimAgingGuard()
 
 	// PR-Polling / ADR-0002 §D6.5 (June 2026): the requeued job
 	// transitions back to QUEUED; wake every sleeping Worker so the
@@ -307,6 +308,7 @@ func (r *SQLiteStore) RequeueDueRetries(ctx context.Context, now time.Time, limi
 		requeued++
 	}
 	if requeued > 0 {
+		r.invalidateClaimAgingGuard()
 		r.queueChanged()
 	}
 	return requeued, nil
@@ -334,6 +336,7 @@ func (r *SQLiteStore) RequeueDeferredLongform(ctx context.Context, errorPrefix s
 	}
 	affected := mustRowsAffected(res)
 	if affected > 0 {
+		r.invalidateClaimAgingGuard()
 		r.queueChanged()
 	}
 	return affected, nil

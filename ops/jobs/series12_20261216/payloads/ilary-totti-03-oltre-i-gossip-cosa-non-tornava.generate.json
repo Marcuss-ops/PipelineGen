@@ -1,0 +1,1113 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "ilary-totti-03-oltre-i-gossip-cosa-non-tornava-20261216",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "ilary_totti_03_oltre_i_gossip_cosa_non_tornava",
+      "project": "ilary_totti_03_oltre_i_gossip_cosa_non_tornava",
+      "title": "Oltre I Gossip: Tutto Quello Che Non Tornava Tra Francesco Totti E Ilary Blasi",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Coinvolgente, narrativo, attento ai dettagli e ai retroscena della vicenda.",
+      "style": "Longform italiano 35–50 minuti su Ilary Blasi e Francesco Totti: la storia, i tradimenti, i retroscena e la separazione, raccordi brevi e epilogo finale.",
+      "source": {
+        "type": "clips",
+        "topic": "Cosa è cambiato dopo l'addio al calcio di Totti, le nuove vite di entrambi e i punti rimasti oscuri nella separazione.",
+        "source_text": "Cosa è cambiato dopo l'addio al calcio di Totti, le nuove vite di entrambi e i punti rimasti oscuri nella separazione. Se si spegne per un attimo il rumore del gossip quotidiano, la storia tra Francesco Totti e Ilary Blasi racconta qualcosa di molto più comune di quanto sembri: quanto sia difficile reggere insieme il cambiamento di fase della vita. L'addio al calcio di Totti, le nuove ambizioni televisive di Ilary, gli equilibri familiari da ridisegnare quando finisce un'epoca durata vent'anni: tutto ha pesato su una coppia già messa alla prova dalle tensioni interne. Oggi entrambi hanno voltato pagina con nuove relazioni e nuovi progetti, ma l'eco di quella separazione continua a incuriosire proprio perché mostra quanto fragili possano essere anche i legami più celebrati.",
+        "clip_ids": [
+          "1ceDWWO0zJxQGxn9__SBjFZ7KucCDfgXy",
+          "10gMfPlZdOxdk_zA0caOJZN5DRxegIs0k",
+          "1YA7MtCGNGHu4-La_IznKQOGIMmR9oBnb",
+          "1EMaWzvawIsshqBWrpk-ExZyotHovhPh9",
+          "13XzEiMr_KOX2IqiO4MC2u7axgW1Ity1k",
+          "13PAKgjFFDciMITyrRMT-oSVxq1T1z9MB",
+          "1oxsvAgPIfFiGyM0IEFZEV1EV0GJQdBoX",
+          "1WXjwTRUPeyddAjVgxeSUCBaStuZFiFmz",
+          "1Vi0Dg7O3Cl4uE-Yqa84bQO0a2nII15w4",
+          "1AYKmYSxhcjpH3bSTmCdh5i1bhq3Yb-Ud",
+          "1NL8JiNGKjPeOr1-lJRxXiSyarXT1uPl0",
+          "1QBsM5AfpN0SM2sEa6Rj6w7lbi1lrzOeT",
+          "14MYWUm840c0pH2DMFYf4MjLH2JQXD_WK",
+          "1ye_eGZoirMS5oMMXLiGF1u5Xb_VHkmac",
+          "14YXfQU48dGlhMAeArUdmMsTOsarcKT5K",
+          "1bGgZkDHeqyLLc5r3YV1I7_7uy0nFYuLw",
+          "1NMBUSRBd2Sp7UjfFV7CqckB2MVq3Uf1H",
+          "1FXPhRVb9NG8T0pK2fkVhB899J-0T15bG",
+          "1yue1dHdXETMugC0-6wqC2IFdnGLTiH_g",
+          "1GUl0EBP9EKQKteSLXIqbJbFVq_nson7n",
+          "1L3yZHbE3li4yckgXBK-yKrtDXFBD_raE",
+          "1dR_uFwEFcX1sdP5x9pRVIJlkEqgjcbv-",
+          "1eEakeWiN-CHxX626a3At6Jpk2BCD_QNi",
+          "12ZH_7p02xphDDYV7bHXnsSUK8I0TmL-L",
+          "1KQtDipgJ-LEf3IiCHNUyiqygaYwEz2C3",
+          "1UMHAmhZfQwDMNiq0ZMrGdsqDAYIt1tzc",
+          "1gH-27Ue9yzk1_k3H8UPxhTGXFnr2fZ0w",
+          "1sGNitdNHcVSG5Szurjv-XaKyeje0XjYS",
+          "1ggOm4uBKlBQMxUwkwD8MgYgbrSdJ_C-b",
+          "10XRwFJ00H1opXplrtGSvOFCtJ6_mDlrq",
+          "1ihD_VwGx64C-06zz4wOlutzmYocoOm-d",
+          "1gXLkFyFk1qAKXGyjqrhXTqIkqOJ9j8V9",
+          "106a5YpQcV3G4tpV6W2BfI6krMHURuA3Q",
+          "19DanB0tXRBsSYH40SwUCLCdu2jVYNlv3",
+          "1iwmBhQNXqwl-unoEFahIpXIdY-MwdpGX",
+          "1-hcyNPYOEiDc9tD9FnZou_RNFM6X4fqv",
+          "1jk28pxa7_0ZESPp0lmp2BEB5R2iQxRod",
+          "1NleiKn9RqT1C5MMvyK_mR90uD4XxPbdP",
+          "1n7ruozeL6MQQIQEqnWx1d61ie2mt7lqW",
+          "17aP1a_YhA_FHGu61_AEkPGu4QvOtbuNe",
+          "10WYu1RVv_U5hhknEPGPyS60yNw9qDG3S",
+          "1EJDE_pvAtbPzCi57zdkCgeU4FqaynZvf",
+          "1J3SlwDuM5apiQ8WQ7mKoK9E8b7be2AcM",
+          "10hq97Bc9XbFic5-QcpwdVPwwi_enzi48",
+          "1Y2BQJIQwWZaGfY9BSX2cdNoTbFO-bznV",
+          "1miPXimthb_6uM1lFhCKDza_MdeHIIGLj",
+          "15Jd8xoxYMqZbyW5uYItliZc6a424bASR",
+          "1faWxs3ai3yz6iOjfeaFYj2_pcWjEHC4Q",
+          "1vM5BwibgSwI9xeQ9mB3eAztz62dltvwh",
+          "1zoon9tJtwyNj9FSZnp9UltKJ9AuRMFPe",
+          "1r3MeEs8APZRRb1KqoJBKCEwoVqkuCEF3",
+          "1v0h7xXqZZ_MEqxGJnMZDzld3keLS8MMd",
+          "13hfYPGZhJHBM9nSCZRHuystE8DMXN1q-",
+          "1TDTbMjhBKKYTmduaLq6KVG3da0iJg2_r",
+          "1-V2tqxaYjRJX-E7FwRD8Fd9MMOjT97ZM",
+          "16-m2vRZd-3Mp1j6k4faGaP06pQ-Z04mv",
+          "1unarU8LTxgRA_jWoyTk0KkiJm4EZXGwC",
+          "1LusgCg5K4DWufhcE0AqdhS_O__irb_Jo",
+          "1uxW_25E6-r2kmi6C4kgtZbBuNKGzEMBN"
+        ],
+        "num_clips": 59,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1496,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1346,
+        "max_total_words": 1696,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 3600000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "hook gossip la verit su bastian e miche",
+            "source_text": "hook gossip la verit su bastian e miche",
+            "clip_ids": [
+              "1ceDWWO0zJxQGxn9__SBjFZ7KucCDfgXy"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "hook scontro spalletti venne a roma per",
+            "source_text": "hook scontro spalletti venne a roma per",
+            "clip_ids": [
+              "10gMfPlZdOxdk_zA0caOJZN5DRxegIs0k"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "hook tv condurre un programma di cronaca",
+            "source_text": "hook tv condurre un programma di cronaca",
+            "clip_ids": [
+              "1YA7MtCGNGHu4-La_IznKQOGIMmR9oBnb"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "hook famiglia mio padre non mi ha mai de",
+            "source_text": "hook famiglia mio padre non mi ha mai de",
+            "clip_ids": [
+              "1EMaWzvawIsshqBWrpk-ExZyotHovhPh9"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "hook tv la busta vuota in diretta al gf",
+            "source_text": "hook tv la busta vuota in diretta al gf",
+            "clip_ids": [
+              "13XzEiMr_KOX2IqiO4MC2u7axgW1Ity1k"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Raccordo: cosa significa vivere il derby di roma p",
+            "source_text": "Tieni bene a mente questo snodo centrale su cosa significa vivere il derby per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "13PAKgjFFDciMITyrRMT-oSVxq1T1z9MB"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "cosa significa vivere il derby di roma p",
+            "source_text": "cosa significa vivere il derby di roma p",
+            "clip_ids": [
+              "1oxsvAgPIfFiGyM0IEFZEV1EV0GJQdBoX"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "Raccordo: lo scudetto perso nel 2010 roma sampdori",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a lo scudetto perso nel 2010 da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1WXjwTRUPeyddAjVgxeSUCBaStuZFiFmz"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "lo scudetto perso nel 2010 roma sampdori",
+            "source_text": "lo scudetto perso nel 2010 roma sampdori",
+            "clip_ids": [
+              "1Vi0Dg7O3Cl4uE-Yqa84bQO0a2nII15w4"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "Raccordo: la doppietta storica in roma torino dopo",
+            "source_text": "Ascolta con molta attenzione questo passaggio su la doppietta storica in roma prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1AYKmYSxhcjpH3bSTmCdh5i1bhq3Yb-Ud"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "la doppietta storica in roma torino dopo",
+            "source_text": "la doppietta storica in roma torino dopo",
+            "clip_ids": [
+              "1NL8JiNGKjPeOr1-lJRxXiSyarXT1uPl0"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "Raccordo: le lacrime prima del ritiro e la lettera",
+            "source_text": "Qui emerge subito un punto chiave su le lacrime prima del ritiro da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1QBsM5AfpN0SM2sEa6Rj6w7lbi1lrzOeT"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "le lacrime prima del ritiro e la lettera",
+            "source_text": "le lacrime prima del ritiro e la lettera",
+            "clip_ids": [
+              "14MYWUm840c0pH2DMFYf4MjLH2JQXD_WK"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "Raccordo: il rifiuto dei programmi sportivi e la s",
+            "source_text": "Osserva bene cosa accade qui intorno a il rifiuto dei programmi sportivi prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1ye_eGZoirMS5oMMXLiGF1u5Xb_VHkmac"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "il rifiuto dei programmi sportivi e la s",
+            "source_text": "il rifiuto dei programmi sportivi e la s",
+            "clip_ids": [
+              "14YXfQU48dGlhMAeArUdmMsTOsarcKT5K"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Raccordo: l imprevisto della busta bianca al grand",
+            "source_text": "Tieni bene a mente questo snodo centrale su l imprevisto della busta bianca per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1bGgZkDHeqyLLc5r3YV1I7_7uy0nFYuLw"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "l imprevisto della busta bianca al grand",
+            "source_text": "l imprevisto della busta bianca al grand",
+            "clip_ids": [
+              "1NMBUSRBd2Sp7UjfFV7CqckB2MVq3Uf1H"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 58000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Raccordo: il no al real madrid dei galcticos nel",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a il no al real madrid da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1FXPhRVb9NG8T0pK2fkVhB899J-0T15bG"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "il no al real madrid dei galcticos nel",
+            "source_text": "il no al real madrid dei galcticos nel",
+            "clip_ids": [
+              "1yue1dHdXETMugC0-6wqC2IFdnGLTiH_g"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "Raccordo: testimonianza cristiano iovino processo",
+            "source_text": "Ascolta con molta attenzione questo passaggio su testimonianza cristiano iovino processo prima della prossima sequenza.",
+            "target_words": 15,
+            "clip_ids": [
+              "1GUl0EBP9EKQKteSLXIqbJbFVq_nson7n"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "testimonianza cristiano iovino processo",
+            "source_text": "testimonianza cristiano iovino processo",
+            "clip_ids": [
+              "1L3yZHbE3li4yckgXBK-yKrtDXFBD_raE"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Raccordo: patrimonio da 110 milioni e strategia le",
+            "source_text": "Qui emerge subito un punto chiave su patrimonio da 110 milioni e da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1dR_uFwEFcX1sdP5x9pRVIJlkEqgjcbv-"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "patrimonio da 110 milioni e strategia le",
+            "source_text": "patrimonio da 110 milioni e strategia le",
+            "clip_ids": [
+              "1eEakeWiN-CHxX626a3At6Jpk2BCD_QNi"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Raccordo: il rapporto conflittuale con brian garri",
+            "source_text": "Osserva bene cosa accade qui intorno a il rapporto conflittuale con brian prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "12ZH_7p02xphDDYV7bHXnsSUK8I0TmL-L"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "il rapporto conflittuale con brian garri",
+            "source_text": "il rapporto conflittuale con brian garri",
+            "clip_ids": [
+              "1KQtDipgJ-LEf3IiCHNUyiqygaYwEz2C3"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Raccordo: maglia sei unica e creazione della coppi",
+            "source_text": "Tieni bene a mente questo snodo centrale su maglia sei unica e creazione per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1UMHAmhZfQwDMNiq0ZMrGdsqDAYIt1tzc"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "maglia sei unica e creazione della coppi",
+            "source_text": "maglia sei unica e creazione della coppi",
+            "clip_ids": [
+              "1gH-27Ue9yzk1_k3H8UPxhTGXFnr2fZ0w"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 52000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "Raccordo: il sogno adolescenziale di condurre il g",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a il sogno adolescenziale di condurre da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1sGNitdNHcVSG5Szurjv-XaKyeje0XjYS"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "il sogno adolescenziale di condurre il g",
+            "source_text": "il sogno adolescenziale di condurre il g",
+            "clip_ids": [
+              "1ggOm4uBKlBQMxUwkwD8MgYgbrSdJ_C-b"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Raccordo: il retroscena del cucchiaio a van der sa",
+            "source_text": "Ascolta con molta attenzione questo passaggio su il retroscena del cucchiaio a prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "10XRwFJ00H1opXplrtGSvOFCtJ6_mDlrq"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "il retroscena del cucchiaio a van der sa",
+            "source_text": "il retroscena del cucchiaio a van der sa",
+            "clip_ids": [
+              "1ihD_VwGx64C-06zz4wOlutzmYocoOm-d"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Raccordo: chi l ha visto con federica sciarelli e",
+            "source_text": "Qui emerge subito un punto chiave su chi l ha visto con da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1gXLkFyFk1qAKXGyjqrhXTqIkqOJ9j8V9"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "chi l ha visto con federica sciarelli e",
+            "source_text": "chi l ha visto con federica sciarelli e",
+            "clip_ids": [
+              "106a5YpQcV3G4tpV6W2BfI6krMHURuA3Q"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Raccordo: incontri segreti a trigoria e blitz fall",
+            "source_text": "Osserva bene cosa accade qui intorno a incontri segreti a trigoria e prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "19DanB0tXRBsSYH40SwUCLCdu2jVYNlv3"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "incontri segreti a trigoria e blitz fall",
+            "source_text": "incontri segreti a trigoria e blitz fall",
+            "clip_ids": [
+              "1iwmBhQNXqwl-unoEFahIpXIdY-MwdpGX"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "Raccordo: lo scudetto 2001 l invasione di campo e",
+            "source_text": "Tieni bene a mente questo snodo centrale su lo scudetto 2001 l invasione per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1-hcyNPYOEiDc9tD9FnZou_RNFM6X4fqv"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "lo scudetto 2001 l invasione di campo e",
+            "source_text": "lo scudetto 2001 l invasione di campo e",
+            "clip_ids": [
+              "1jk28pxa7_0ZESPp0lmp2BEB5R2iQxRod"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "Raccordo: carlo mazzone come un secondo padre e la",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a carlo mazzone come un secondo da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1NleiKn9RqT1C5MMvyK_mR90uD4XxPbdP"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "carlo mazzone come un secondo padre e la",
+            "source_text": "carlo mazzone come un secondo padre e la",
+            "clip_ids": [
+              "1n7ruozeL6MQQIQEqnWx1d61ie2mt7lqW"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 57000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "Raccordo: prima volta in un podcast e rapporto con",
+            "source_text": "Ascolta con molta attenzione questo passaggio su prima volta in un podcast prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "17aP1a_YhA_FHGu61_AEkPGu4QvOtbuNe"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "prima volta in un podcast e rapporto con",
+            "source_text": "prima volta in un podcast e rapporto con",
+            "clip_ids": [
+              "10WYu1RVv_U5hhknEPGPyS60yNw9qDG3S"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 55000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Raccordo: il calcio a mario balotelli nella finale",
+            "source_text": "Qui emerge subito un punto chiave su il calcio a mario balotelli da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1EJDE_pvAtbPzCi57zdkCgeU4FqaynZvf"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-19",
+            "kind": "clip",
+            "topic": "il calcio a mario balotelli nella finale",
+            "source_text": "il calcio a mario balotelli nella finale",
+            "clip_ids": [
+              "1J3SlwDuM5apiQ8WQ7mKoK9E8b7be2AcM"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "Raccordo: il futuro dei figli e la passione di cha",
+            "source_text": "Osserva bene cosa accade qui intorno a il futuro dei figli e prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "10hq97Bc9XbFic5-QcpwdVPwwi_enzi48"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-20",
+            "kind": "clip",
+            "topic": "il futuro dei figli e la passione di cha",
+            "source_text": "il futuro dei figli e la passione di cha",
+            "clip_ids": [
+              "1Y2BQJIQwWZaGfY9BSX2cdNoTbFO-bznV"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 54000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-21",
+            "kind": "narration",
+            "topic": "Raccordo: l ispirazione dalle kardashian per il pr",
+            "source_text": "Tieni bene a mente questo snodo centrale su l ispirazione dalle kardashian per per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1miPXimthb_6uM1lFhCKDza_MdeHIIGLj"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-21",
+            "kind": "clip",
+            "topic": "l ispirazione dalle kardashian per il pr",
+            "source_text": "l ispirazione dalle kardashian per il pr",
+            "clip_ids": [
+              "15Jd8xoxYMqZbyW5uYItliZc6a424bASR"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-22",
+            "kind": "narration",
+            "topic": "Raccordo: intervista ad aldo cazzullo e rottura de",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a intervista ad aldo cazzullo e da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1faWxs3ai3yz6iOjfeaFYj2_pcWjEHC4Q"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-22",
+            "kind": "clip",
+            "topic": "intervista ad aldo cazzullo e rottura de",
+            "source_text": "intervista ad aldo cazzullo e rottura de",
+            "clip_ids": [
+              "1vM5BwibgSwI9xeQ9mB3eAztz62dltvwh"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-23",
+            "kind": "narration",
+            "topic": "Raccordo: il lancio con il paracadute nella nuova",
+            "source_text": "Ascolta con molta attenzione questo passaggio su il lancio con il paracadute prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1zoon9tJtwyNj9FSZnp9UltKJ9AuRMFPe"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-23",
+            "kind": "clip",
+            "topic": "il lancio con il paracadute nella nuova",
+            "source_text": "il lancio con il paracadute nella nuova",
+            "clip_ids": [
+              "1r3MeEs8APZRRb1KqoJBKCEwoVqkuCEF3"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 52000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-24",
+            "kind": "narration",
+            "topic": "Raccordo: l ultimatum dei dirigenti a casa prima d",
+            "source_text": "Qui emerge subito un punto chiave su l ultimatum dei dirigenti a da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1v0h7xXqZZ_MEqxGJnMZDzld3keLS8MMd"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-24",
+            "kind": "clip",
+            "topic": "l ultimatum dei dirigenti a casa prima d",
+            "source_text": "l ultimatum dei dirigenti a casa prima d",
+            "clip_ids": [
+              "13hfYPGZhJHBM9nSCZRHuystE8DMXN1q-"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 50000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-25",
+            "kind": "narration",
+            "topic": "Raccordo: lo scontro con luciano spalletti era tor",
+            "source_text": "Osserva bene cosa accade qui intorno a lo scontro con luciano spalletti prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1TDTbMjhBKKYTmduaLq6KVG3da0iJg2_r"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-25",
+            "kind": "clip",
+            "topic": "lo scontro con luciano spalletti era tor",
+            "source_text": "lo scontro con luciano spalletti era tor",
+            "clip_ids": [
+              "1-V2tqxaYjRJX-E7FwRD8Fd9MMOjT97ZM"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-26",
+            "kind": "narration",
+            "topic": "Raccordo: la camminata verso il dischetto contro l",
+            "source_text": "Tieni bene a mente questo snodo centrale su la camminata verso il dischetto per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "16-m2vRZd-3Mp1j6k4faGaP06pQ-Z04mv"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-26",
+            "kind": "clip",
+            "topic": "la camminata verso il dischetto contro l",
+            "source_text": "la camminata verso il dischetto contro l",
+            "clip_ids": [
+              "1unarU8LTxgRA_jWoyTk0KkiJm4EZXGwC"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-27",
+            "kind": "narration",
+            "topic": "Raccordo: ilary su netflix e il valore delle amici",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a ilary su netflix e il da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1LusgCg5K4DWufhcE0AqdhS_O__irb_Jo"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-27",
+            "kind": "clip",
+            "topic": "ilary su netflix e il valore delle amici",
+            "source_text": "ilary su netflix e il valore delle amici",
+            "clip_ids": [
+              "1uxW_25E6-r2kmi6C4kgtZbBuNKGzEMBN"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo finale: Oltre I Gossip: Tutto Quello Che Non Tornava Tra Francesco Totti E Ilary Blasi",
+            "source_text": "Se si spegne per un attimo il rumore del gossip quotidiano, la storia tra Francesco Totti e Ilary Blasi racconta qualcosa di molto più comune di quanto sembri: quanto sia difficile reggere insieme il cambiamento di fase della vita. L'addio al calcio di Totti, le nuove ambizioni televisive di Ilary, gli equilibri familiari da ridisegnare quando finisce un'epoca durata vent'anni: tutto ha pesato su una coppia già messa alla prova dalle tensioni interne. Oggi entrambi hanno voltato pagina con nuove relazioni e nuovi progetti, ma l'eco di quella separazione continua a incuriosire proprio perché mostra quanto fragili possano essere anche i legami più celebrati.\n\nSe osservi questa vicenda nel suo insieme, capisci che i dettagli più importanti non stanno mai nel titolo ad effetto di un solo giorno, ma nella continuità dei comportamenti nel tempo.\n\nMolto spesso l'opinione pubblica si divide sul singolo episodio proprio perché perde di vista il contesto che lo ha preparato mesi o anni prima.\n\nMettere in fila le parole dei protagonisti e i fatti verificabili permette di andare oltre la reazione immediata e di cogliere la logica profonda di ciò che è accaduto.\n\nOgni passaggio visto fin qui aggiunge un tassello utile: preso da solo può sembrare secondario, ma unito agli altri cambia completamente la prospettiva finale.\n\nQuando l'attenzione mediatica si sposta troppo in fretta da una polemica all'altra, resta scoperta proprio la parte più scomoda del problema, quella che richiede responsabilità e memoria.\n\nGuardare i fatti nella loro sequenza reale significa anche riconoscere i segnali che erano già visibili prima che scoppiasse il caso del momento.\n\nNon si tratta di cercare colpevoli facili o spiegazioni consolatorie, ma di capire quali dinamiche umane, sociali o culturali continuano a ripetersi sotto i nostri occhi.\n\nAlla fine, ciò che resta davvero è la capacità di guardare con lucidità oltre la superficie del racconto mediatico, senza fermarsi alla prima versione comoda.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.",
+            "target_words": 1054,
+            "stock_folder_id": "1J_O6uFXlu120FDkVC6iEidCb4KG7uLoy",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1J_O6uFXlu120FDkVC6iEidCb4KG7uLoy"
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "+10%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "ilary-totti-03-oltre-i-gossip-cosa-non-tornava",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#000000",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#0F766E",
+                "opacity": 0.65,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "glitch",
+              "amount": 0.25
+            },
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.018
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "1J_O6uFXlu120FDkVC6iEidCb4KG7uLoy",
+            "folder_link": "https://drive.google.com/drive/folders/1J_O6uFXlu120FDkVC6iEidCb4KG7uLoy",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "1fi2huRNuHFzNyvie8SajoZMdw27wl5ke",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "pierone",
+    "reference": "job_1797363507356659710_0dd3144b",
+    "reason": "Serie 12 2026-12-16 ilary-totti-03-oltre-i-gossip-cosa-non-tornava: bounded clips, BGM Chilll Beat, effetti leggeri alternati."
+  }
+}

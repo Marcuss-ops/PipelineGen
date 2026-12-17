@@ -2,6 +2,7 @@ package jobs
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 	"sort"
 	"strings"
@@ -160,8 +161,16 @@ type claimCandidateScanner struct {
 // to its current full-hour score, so a long pause does not require one update
 // per missed hour. Invalid legacy timestamps retain the historical age-zero
 // behavior and are excluded from future refreshes.
+// The due boundary is cached in memory so a polling pool of ~42 workers does
+// not issue an UPDATE (and take SQLite's write lock) on every claim while no
+// queued row has crossed its hourly aging boundary.
 func (r *SQLiteStore) refreshClaimAging(ctx context.Context, now time.Time) error {
 	now = time.UnixMilli(now.UTC().UnixMilli()).UTC()
+	r.agingMu.Lock()
+	defer r.agingMu.Unlock()
+	if !r.agingNextCheck.IsZero() && now.Before(r.agingNextCheck) {
+		return nil
+	}
 	nowText := now.Format(time.RFC3339Nano)
 	nowMillis := now.UnixMilli()
 	_, err := r.db.ExecContext(ctx, `
@@ -177,5 +186,32 @@ func (r *SQLiteStore) refreshClaimAging(ctx context.Context, now time.Time) erro
 	if err != nil {
 		return fmt.Errorf("update queued aging scores: %w", err)
 	}
+
+	var minNext sql.NullInt64
+	if err := r.db.QueryRowContext(ctx,
+		`SELECT MIN(claim_next_age_millis) FROM jobs WHERE status = 'QUEUED'`).Scan(&minNext); err != nil {
+		return fmt.Errorf("read next queued aging boundary: %w", err)
+	}
+	next := now.Add(time.Duration(claimAgingHourMillis) * time.Millisecond)
+	if minNext.Valid {
+		if minNext.Int64 <= nowMillis {
+			// A concurrent insert/reentry produced an already-due row; retry
+			// after a short pause instead of every claim.
+			next = now.Add(time.Second)
+		} else if boundary := time.UnixMilli(minNext.Int64).UTC(); boundary.Before(next) {
+			next = boundary
+		}
+	}
+	r.agingNextCheck = next
 	return nil
+}
+
+// invalidateClaimAgingGuard forces the next claim to re-check queued aging
+// boundaries. Paths that put a row back into QUEUED with an old created_at
+// (create, retry, requeue) call it so the row is not skipped until the cached
+// boundary.
+func (r *SQLiteStore) invalidateClaimAgingGuard() {
+	r.agingMu.Lock()
+	r.agingNextCheck = time.Time{}
+	r.agingMu.Unlock()
 }

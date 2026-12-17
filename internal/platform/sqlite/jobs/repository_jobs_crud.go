@@ -182,6 +182,7 @@ func (r *SQLiteStore) CreateInTx(ctx context.Context, tx sqlport.Tx, j *job.Job)
 	if err != nil {
 		return fmt.Errorf("jobs.CreateInTx: %w", err)
 	}
+	r.invalidateClaimAgingGuard()
 	if err := persistJobPayload(ctx, tx, j.ID, payloadJSON); err != nil {
 		return err
 	}
@@ -266,6 +267,7 @@ func (r *SQLiteStore) Create(ctx context.Context, j *job.Job) error {
 		return fmt.Errorf("failed to create job: commit: %w", err)
 	}
 
+	r.invalidateClaimAgingGuard()
 	r.queueChanged()
 
 	return nil

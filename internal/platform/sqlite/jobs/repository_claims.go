@@ -493,6 +493,9 @@ func (r *SQLiteStore) RequeueExpiredLeases(ctx context.Context, now time.Time, l
 	for _, item := range items {
 		results = append(results, r.requeueSingle(ctx, item.jobID, item.retryCount, item.maxRetries, item.revision, now))
 	}
+	if len(results) > 0 {
+		r.invalidateClaimAgingGuard()
+	}
 	return results, nil
 }
 

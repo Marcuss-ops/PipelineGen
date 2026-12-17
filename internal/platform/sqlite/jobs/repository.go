@@ -38,6 +38,8 @@ package jobs
 
 import (
 	"database/sql"
+	"sync"
+	"time"
 
 	"go.uber.org/zap"
 
@@ -60,6 +62,12 @@ type SQLiteStore struct {
 	log               *zap.Logger
 	notifier          *notifier
 	producesArtifacts map[string]bool // job types that MUST use CompleteWithArtifacts
+
+	// claim aging guard: ClaimNext runs from ~42 polling workers, so the
+	// hourly aging UPDATE is skipped in memory until the next queued
+	// boundary (see refreshClaimAging).
+	agingMu        sync.Mutex
+	agingNextCheck time.Time
 }
 
 func NewSQLiteStore(db *sql.DB, log *zap.Logger) *SQLiteStore {

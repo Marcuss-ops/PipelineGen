@@ -1,0 +1,1728 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "crepet-01-reagisce-riccardo-argento-20261216",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "crepet_01_reagisce_riccardo_argento",
+      "project": "crepet_01_reagisce_riccardo_argento",
+      "title": "Paolo Crepet Reagisce Ai Nuovi Video Di Riccardo Argento",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Riflessivo, lucido, diretto e critico sul disagio giovanile e i fatti di Milano.",
+      "style": "Longform italiano 35–50 minuti: Paolo Crepet, i fatti di Milano e Riccardo Argento, raccordi brevi e epilogo finale.",
+      "source": {
+        "type": "clips",
+        "topic": "Le parole di Paolo Crepet sul disagio giovanile, la dipendenza dagli schermi e i nuovi video su quanto accaduto a Milano e a Riccardo Argento.",
+        "source_text": "Le parole di Paolo Crepet sul disagio giovanile, la dipendenza dagli schermi e i nuovi video su quanto accaduto a Milano e a Riccardo Argento. Quando si mettono uno accanto all'altro i passaggi di Paolo Crepet e le immagini che arrivano da Milano, il filo rosso diventa impossibile da ignorare. Non si tratta soltanto di un singolo episodio di cronaca, né di una reazione isolata da archiviare in quarantotto ore. È il risultato di un vuoto costruito giorno dopo giorno, fatto di adulti assenti, di schermi che sostituiscono il dialogo e di una rabbia che non trova più argini. Crepet lo ripete da tempo: quando una generazione cresce senza limiti, senza ascolto e immersa in una competizione permanente sui social, l'esplosione in piazza o per strada smette di essere un'eccezione. I video su Riccardo Argento e sulle tensioni milanesi mostrano esattamente questo corto circuito: da una parte la spettacolarizzazione immediata, dall'altra la sorpresa tardiva di chi non ha voluto vedere i segnali. Non basta indignarsi dopo che i fatti sono già avvenuti, né limitarsi a cercare il colpevole più comodo per chiudere il dibattito televisivo della sera. Serve il coraggio di guardare dentro le famiglie, nelle scuole e nel modo in cui stiamo lasciando i ragazzi soli davanti a modelli tossici. Finché continueremo a scambiare la provocazione per libertà e l'indifferenza per modernità, continueremo a commentare le stesse tragedie con le stesse parole di circostanza.",
+        "clip_ids": [
+          "1YVNXZPXVbZzGUn3fXwcwr-bkC2vCi1y9",
+          "1J-GQc9zD4FlMJDl40I0jZLEoTsgIPdHv",
+          "180lX7W5tVQo3NHDOPS9vOV6f0n_saRCP",
+          "1GEu5yYCSAMfrBxkcYbYA7rS5z544vIl9",
+          "1i6U0wdFD9nIHVcG74ELQ-r14jmFZs4DX",
+          "1yFjndWQ-Yfj3N9BByZZ7aNpOFDVKTfLu",
+          "1zPbBtQ_j886j1KrHpBGs4YKOnMjy1CLj",
+          "1GvE6I-NLPGlUFn4vQehvCuRH3J4VFKlU",
+          "12noRQNKUtbcE7PwhYS5KDXldOCRcZV76",
+          "1SLAd_Fp9f5bcYYboffETnWuWr00mlxhV",
+          "10A6H5U1LnpI4Sbv_OwViFOVKc-Q1ye1j",
+          "1YkmoypNnhFk9UR3iiMISa7lRJJl5Y-8y",
+          "1OB48CtIJ_5PW7QN_KuvNpblPN7SHCYEu",
+          "1SIGYVdusm_wAzFYl1AYMRzsItx-o1nVO",
+          "1JdvYO_lOXl9I9IHc9qY1R2mmoVUi3Lgr",
+          "1Y3zciXKoNJdk5jyZlpdUigHeXsb2umfX",
+          "1qY0m-tdoOI4ioGXfQ_2JHmL0Sg8xdW_A",
+          "1GuT_7E9kmIyN8aWEvOjjhVN3TUYd-PwN",
+          "1bPJQv2tX5xE08nXPkhJhpKcp379_U0q0",
+          "1JM4oh52Vopgz1VyTrES7IXeLDgTqdvaj",
+          "1B1hT73_EaKmxUDP-7ZRdVUfLIVIu9EFN",
+          "1ovnYiNxhJvtaqs1rN8axD4AeMNruE69V",
+          "1U-PWafqzsTWLGSiaaxzv7vf2-8oSNFlg",
+          "1AtZ-CAFB3R573xJjSgSBTSkqx8krzbQ5",
+          "1X5Dc0_zeW7NxXZ6OWN_h3BOIyg5XYKek",
+          "1nNVgQSDB4jonDhHT2325yxZxt7oVyCmO",
+          "1XQp1cJfzbj4APsZ5w3sJXrRteTZm4Wqk",
+          "1iyzsjX2cl9CpqZHfvH7M1DlN_WfxjEx0",
+          "14b62XL5uIziqi4_mJOaOvk38IIGuZ84Y",
+          "1vvGw1wrHkbFDk-QXVGbMhBFyuOn_rA2t",
+          "1_IJbMClT8d8kS2UKwRSNIYxhKDc2FEkz",
+          "1Vn9otutfw0lMkP8t0Ix_YJyX6Xy0ugYm",
+          "1uTSbBxZ7WgiZqscokbzgRsORfq7obq_0",
+          "1Ka42Qn1bSSG90XtRodwgPYf3Nmcr0QUV",
+          "1mBOmlSBqB6OOloJwVozmz2YQ0hAa_ofU",
+          "1hoqODsSMroTHlQcvw95gLO5CiXc3dmrC",
+          "1T_SDAv0nkR4KlfGr8A_c9AtCbefiGVpQ",
+          "1p7PHgr_NC0vuCj5iUBo8LDVybx_XCRZy",
+          "1oqIViiCdIGL8aZEBkRh2J7O82-65VrFu",
+          "1waqQQDyh3VWYYCLikptlsc1zyAsOeU1e",
+          "19gEsKCOMV3s4ZpdgAPEKxxyX5UQbTMnf",
+          "19fypWqLHwrm-Mh7Ne-ULnngHojRA9-cm",
+          "1zugxPG32Zbr12PTvBS0L7Af4R6iWWbpy",
+          "1_pQVxpdxov1A56i9hwB2dCwRRnIU3ifj",
+          "1hJ2-a0NJ0PbDe3lCC-4P_13SVdyUFPH3",
+          "1K78Blvl-yviJ7hpo-x9SXXHVecurJ7Dy",
+          "1fC2uu8lcyJDhPyO5yGVAsUzJM76SZP_5",
+          "14EYHXz6lyHgmrCjG6ttVZ4G0Xh5UsVw3",
+          "1jlLvuutJlpPq-G3DgHYFTqDmKBnWdH75",
+          "1LqVNCb2zy1hKan_MidOQ0PC89jBobDAV",
+          "1utzRGLUmOt50wKWnPFXGDWRMed1oM1qQ",
+          "1NSDoxjnk_cEEb-rqHuGB1RhqzVmw1zzJ",
+          "1NwoMv0bhjdwzLr1JUzGh8iEubuNKEq1H",
+          "1CYCyx5_FWLwnV2qAgrx27Z0F3prQPRUO",
+          "1BLFNcMDWSig17wxqz3Kp2crg6Gl_gqqs",
+          "1glCouVXOSaxPdZCOG1JZGcfA6q5Lc8wK",
+          "1n832jK9S9Zs_KQLADgHxaTUvJhN58G-N",
+          "1ywXRL0Hr7TCqGi6vpdKvE9_RAU5DptHi",
+          "1KJwTEhJ49sgpvP22L6RD6I28fgv6ycNk",
+          "1sfdy15A7jGUclPre4cjpRkeHyiCrWHoB",
+          "1rF5CAlRV1hM0ODREBCl0xuSoSD8ZyFUX",
+          "1LO7MV_D9-QIhTnlI-U68RMhEz-NUL01V",
+          "12bPicbSo_HUYgy-DAsP8rK_Lat6o9ph9",
+          "1gajgZYtUfoIakc0TU8OjvSwtpdBIDIeO",
+          "1yAkIVPMRh7uWBcZSYw0MOPW6L5sBh6KG",
+          "1KLAMm49XtK6rS731lD0DfoqNeQXOoPDl",
+          "1TzxLsK-0RI-EGO5T_vMJvpE7NeT2Tk27",
+          "1svbo3AQuzCo_svk5PQYBdmRm_TyCuFzk",
+          "1a9fEd371Bfn4DjOkjG8PCRVSxWlwS_GK",
+          "1qSpZAsUF3IrUQZ3megx5qDpRRoVPZD5L",
+          "1JCl_maclD6Agy9941zduyFLj5zsA1JfL",
+          "1WoJpEVB1s1vDWVcSEIihQXUALTRfz2zx",
+          "1GkF1orank0ky6-icpjMRzxfAuaa_BORK",
+          "1vdlaAorWCQqypXrqsFzqIoo3ldVeqrhV",
+          "1aZArnBqIvGaKe1BBEdMA75e_ebSikIWA",
+          "1jx23ebiHCj6Hllb3YWToEMjD4xZSm7wW",
+          "1lRsFS3U1rzbgCSrvybC0AkrLyhA9Qa5d",
+          "1fRsALCqLOtzDQYxUkvZ-JkDEndxRmz5w",
+          "1XL1f5qbcDr_QyrkA2rYbhtaeb_9bBDl7",
+          "1J9y1wH0UfliDH0Zwef_3ROZzDzxJ-4uT",
+          "1l4JFGHoDbLS7F-ONUt_iZboSl0VOoYLR",
+          "1SX5qnO2PMJkA7nnPk2Mh0Cv9x80eVyEr",
+          "1jDggm4JHJbMRc-tBAHQr-uPAkjHZ6wom",
+          "13I4Pe9mBhL2O0Toig10hdaBwQnA1nYIc",
+          "193KZ1LqPh-Iq3P0_zsgGh7B1FtVYCsSQ",
+          "1WPd-PGy9vZRbIgKt1xkLJw0owX1_Py0v",
+          "14M2Tj0corP2bxbz2mdq9480Vl3z4JUMA",
+          "1Z_KLh7jmeJQdKLYkLf8pTQx9tPUrbjcz",
+          "1JG7mYZYct0GxLFTplXXLUz8jKKTmAdS_",
+          "1czSiQyU7aaD3nAiv7Wgo3C7MB8YGB4VE",
+          "1iPbpuPagEaRQstMpddjBfc8K33BeGY-d",
+          "1OzbvdnP22XPk8UYEXTLe5WtU8_MSLWsw",
+          "1O8pK_16uoD3vOo2atHRyS0wystODJ0t-",
+          "1mEFntt2eyVTALllbtPYXqkHpgD7uosE4",
+          "1c5jvTN0q_C24a-r181JMiySadTrW-gED",
+          "1rQcFA5stbZNIl8R0yGIz1YRzrSa5mQ3Z"
+        ],
+        "num_clips": 96,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1431,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1281,
+        "max_total_words": 1631,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 3600000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "violenza giovanile l analisi di crepet p",
+            "source_text": "violenza giovanile l analisi di crepet p",
+            "clip_ids": [
+              "1YVNXZPXVbZzGUn3fXwcwr-bkC2vCi1y9"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "violenza giovanile l analisi di crepet p",
+            "source_text": "violenza giovanile l analisi di crepet p",
+            "clip_ids": [
+              "1J-GQc9zD4FlMJDl40I0jZLEoTsgIPdHv"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "hook barricate nel cuore di milano",
+            "source_text": "hook barricate nel cuore di milano",
+            "clip_ids": [
+              "180lX7W5tVQo3NHDOPS9vOV6f0n_saRCP"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "hook l undicenne identificato a milano",
+            "source_text": "hook l undicenne identificato a milano",
+            "clip_ids": [
+              "1GEu5yYCSAMfrBxkcYbYA7rS5z544vIl9"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "coltellata ti ammazzano a milano",
+            "source_text": "coltellata ti ammazzano a milano",
+            "clip_ids": [
+              "1i6U0wdFD9nIHVcG74ELQ-r14jmFZs4DX"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Raccordo: violenza giovanile l analisi di crepet p",
+            "source_text": "Qui emerge subito un punto chiave su violenza giovanile l analisi di da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1yFjndWQ-Yfj3N9BByZZ7aNpOFDVKTfLu"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "violenza giovanile l analisi di crepet p",
+            "source_text": "violenza giovanile l analisi di crepet p",
+            "clip_ids": [
+              "1zPbBtQ_j886j1KrHpBGs4YKOnMjy1CLj"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "yt zAH2g QyyrI 50 89 v1 social o playstation la dipendenza dal",
+            "source_text": "yt zAH2g QyyrI 50 89 v1 social o playstation la dipendenza dal",
+            "clip_ids": [
+              "1GvE6I-NLPGlUFn4vQehvCuRH3J4VFKlU"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "condannare il ribellismo capirne le caus",
+            "source_text": "condannare il ribellismo capirne le caus",
+            "clip_ids": [
+              "12noRQNKUtbcE7PwhYS5KDXldOCRcZV76"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "diseguaglianze e societ dei consumi",
+            "source_text": "diseguaglianze e societ dei consumi",
+            "clip_ids": [
+              "1SLAd_Fp9f5bcYYboffETnWuWr00mlxhV"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "proteste n di destra n di sinistra",
+            "source_text": "proteste n di destra n di sinistra",
+            "clip_ids": [
+              "10A6H5U1LnpI4Sbv_OwViFOVKc-Q1ye1j"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 51000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "yt zAH2g QyyrI 346 379 v1 gli adulti sono i primi tossicodipendent",
+            "source_text": "yt zAH2g QyyrI 346 379 v1 gli adulti sono i primi tossicodipendent",
+            "clip_ids": [
+              "1YkmoypNnhFk9UR3iiMISa7lRJJl5Y-8y"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 33000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "Raccordo: yt zAH2g QyyrI 168 209 v1 il social asociale venti persone virtu",
+            "source_text": "Osserva bene cosa accade qui intorno a yt zAH2g QyyrI 168 209 prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1OB48CtIJ_5PW7QN_KuvNpblPN7SHCYEu"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "yt zAH2g QyyrI 168 209 v1 il social asociale venti persone virtu",
+            "source_text": "yt zAH2g QyyrI 168 209 v1 il social asociale venti persone virtu",
+            "clip_ids": [
+              "1SIGYVdusm_wAzFYl1AYMRzsItx-o1nVO"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 41000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "c_500 militari in pi a milano",
+            "source_text": "c_500 militari in pi a milano",
+            "clip_ids": [
+              "1JdvYO_lOXl9I9IHc9qY1R2mmoVUi3Lgr"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 30000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "nuovo reato partecipazione violenta alla",
+            "source_text": "nuovo reato partecipazione violenta alla",
+            "clip_ids": [
+              "1Y3zciXKoNJdk5jyZlpdUigHeXsb2umfX"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 31000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "devastare e rubare non protesta",
+            "source_text": "devastare e rubare non protesta",
+            "clip_ids": [
+              "1qY0m-tdoOI4ioGXfQ_2JHmL0Sg8xdW_A"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 30000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "piazza duomo campo di battaglia",
+            "source_text": "piazza duomo campo di battaglia",
+            "clip_ids": [
+              "1GuT_7E9kmIyN8aWEvOjjhVN3TUYd-PwN"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 30000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "dodicenni in piazza mobilitati sui socia",
+            "source_text": "dodicenni in piazza mobilitati sui socia",
+            "clip_ids": [
+              "1bPJQv2tX5xE08nXPkhJhpKcp379_U0q0"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 30000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "Raccordo: yt zAH2g QyyrI 248 281 v1 disciplinare lo smartphone nelle ore sco",
+            "source_text": "Tieni bene a mente questo snodo centrale su yt zAH2g QyyrI 248 281 per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1JM4oh52Vopgz1VyTrES7IXeLDgTqdvaj"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "yt zAH2g QyyrI 248 281 v1 disciplinare lo smartphone nelle ore sco",
+            "source_text": "yt zAH2g QyyrI 248 281 v1 disciplinare lo smartphone nelle ore sco",
+            "clip_ids": [
+              "1B1hT73_EaKmxUDP-7ZRdVUfLIVIu9EFN"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 33000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "chi rompe paga pagano i genitori",
+            "source_text": "chi rompe paga pagano i genitori",
+            "clip_ids": [
+              "1ovnYiNxhJvtaqs1rN8axD4AeMNruE69V"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 29000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "c_271 in questura 220 minorenni",
+            "source_text": "c_271 in questura 220 minorenni",
+            "clip_ids": [
+              "1U-PWafqzsTWLGSiaaxzv7vf2-8oSNFlg"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 28000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "c_500 euro una coltellata",
+            "source_text": "c_500 euro una coltellata",
+            "clip_ids": [
+              "1AtZ-CAFB3R573xJjSgSBTSkqx8krzbQ5"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "riccardo secondo la versione riferita da",
+            "source_text": "riccardo secondo la versione riferita da",
+            "clip_ids": [
+              "1X5Dc0_zeW7NxXZ6OWN_h3BOIyg5XYKek"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "riccardo era uscito di casa dicendo alla",
+            "source_text": "riccardo era uscito di casa dicendo alla",
+            "clip_ids": [
+              "1nNVgQSDB4jonDhHT2325yxZxt7oVyCmO"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "Raccordo: yt kfg77u yY I 401 415 v1 presente quando riccardo stato colpito",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a yt kfg77u yY I 401 da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1XQp1cJfzbj4APsZ5w3sJXrRteTZm4Wqk"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-19",
+            "kind": "clip",
+            "topic": "yt kfg77u yY I 401 415 v1 presente quando riccardo stato colpito",
+            "source_text": "yt kfg77u yY I 401 415 v1 presente quando riccardo stato colpito",
+            "clip_ids": [
+              "1iyzsjX2cl9CpqZHfvH7M1DlN_WfxjEx0"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-20",
+            "kind": "clip",
+            "topic": "omicidio commessi da minorenni a milano",
+            "source_text": "omicidio commessi da minorenni a milano",
+            "clip_ids": [
+              "14b62XL5uIziqi4_mJOaOvk38IIGuZ84Y"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-21",
+            "kind": "clip",
+            "topic": "la gip di milano lorenza pasquinelli ha",
+            "source_text": "la gip di milano lorenza pasquinelli ha",
+            "clip_ids": [
+              "1vvGw1wrHkbFDk-QXVGbMhBFyuOn_rA2t"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-22",
+            "kind": "clip",
+            "topic": "ciao riccardo il tuo futuro era ancora t",
+            "source_text": "ciao riccardo il tuo futuro era ancora t",
+            "clip_ids": [
+              "1_IJbMClT8d8kS2UKwRSNIYxhKDc2FEkz"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-23",
+            "kind": "clip",
+            "topic": "un quartiere per chi vive a milano lo",
+            "source_text": "un quartiere per chi vive a milano lo",
+            "clip_ids": [
+              "1Vn9otutfw0lMkP8t0Ix_YJyX6Xy0ugYm"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-24",
+            "kind": "clip",
+            "topic": "intimidire non ammazzare riccardo argint",
+            "source_text": "intimidire non ammazzare riccardo argint",
+            "clip_ids": [
+              "1uTSbBxZ7WgiZqscokbzgRsORfq7obq_0"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "Raccordo: l analisi di crepet in apertura",
+            "source_text": "Ascolta con molta attenzione questo passaggio su l analisi di crepet in prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1Ka42Qn1bSSG90XtRodwgPYf3Nmcr0QUV"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-25",
+            "kind": "clip",
+            "topic": "l analisi di crepet in apertura",
+            "source_text": "l analisi di crepet in apertura",
+            "clip_ids": [
+              "1mBOmlSBqB6OOloJwVozmz2YQ0hAa_ofU"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-26",
+            "kind": "clip",
+            "topic": "aver sferrato la coltellata mortale dopo",
+            "source_text": "aver sferrato la coltellata mortale dopo",
+            "clip_ids": [
+              "1hoqODsSMroTHlQcvw95gLO5CiXc3dmrC"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-27",
+            "kind": "clip",
+            "topic": "probabilmente un coltello non c",
+            "source_text": "probabilmente un coltello non c",
+            "clip_ids": [
+              "1T_SDAv0nkR4KlfGr8A_c9AtCbefiGVpQ"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-28",
+            "kind": "clip",
+            "topic": "hashish e cocaina senza pagare per dargl",
+            "source_text": "hashish e cocaina senza pagare per dargl",
+            "clip_ids": [
+              "1p7PHgr_NC0vuCj5iUBo8LDVybx_XCRZy"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-29",
+            "kind": "clip",
+            "topic": "figlio eh in ottobre stato aggredito",
+            "source_text": "figlio eh in ottobre stato aggredito",
+            "clip_ids": [
+              "1oqIViiCdIGL8aZEBkRh2J7O82-65VrFu"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-30",
+            "kind": "clip",
+            "topic": "stupefacente senza pagarlo",
+            "source_text": "stupefacente senza pagarlo",
+            "clip_ids": [
+              "1waqQQDyh3VWYYCLikptlsc1zyAsOeU1e"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Raccordo: un amico con cui abbiamo passato tanti b",
+            "source_text": "Qui emerge subito un punto chiave su un amico con cui abbiamo da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "19gEsKCOMV3s4ZpdgAPEKxxyX5UQbTMnf"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-31",
+            "kind": "clip",
+            "topic": "un amico con cui abbiamo passato tanti b",
+            "source_text": "un amico con cui abbiamo passato tanti b",
+            "clip_ids": [
+              "19fypWqLHwrm-Mh7Ne-ULnngHojRA9-cm"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-32",
+            "kind": "clip",
+            "topic": "sono due i ragazzi indagati dalla procur",
+            "source_text": "sono due i ragazzi indagati dalla procur",
+            "clip_ids": [
+              "1zugxPG32Zbr12PTvBS0L7Af4R6iWWbpy"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-33",
+            "kind": "clip",
+            "topic": "chi porta un fiore chi stringe tra le ma",
+            "source_text": "chi porta un fiore chi stringe tra le ma",
+            "clip_ids": [
+              "1_pQVxpdxov1A56i9hwB2dCwRRnIU3ifj"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-34",
+            "kind": "clip",
+            "topic": "nell ordinanza emergono anche i dettagli",
+            "source_text": "nell ordinanza emergono anche i dettagli",
+            "clip_ids": [
+              "1hJ2-a0NJ0PbDe3lCC-4P_13SVdyUFPH3"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-35",
+            "kind": "clip",
+            "topic": "mentre si attendono gli esiti dell autop",
+            "source_text": "mentre si attendono gli esiti dell autop",
+            "clip_ids": [
+              "1K78Blvl-yviJ7hpo-x9SXXHVecurJ7Dy"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-36",
+            "kind": "clip",
+            "topic": "s s s certo",
+            "source_text": "s s s certo",
+            "clip_ids": [
+              "1fC2uu8lcyJDhPyO5yGVAsUzJM76SZP_5"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Raccordo: fa stava danneggiando un bar",
+            "source_text": "Osserva bene cosa accade qui intorno a fa stava danneggiando un bar prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "14EYHXz6lyHgmrCjG6ttVZ4G0Xh5UsVw3"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-37",
+            "kind": "clip",
+            "topic": "fa stava danneggiando un bar",
+            "source_text": "fa stava danneggiando un bar",
+            "clip_ids": [
+              "1jlLvuutJlpPq-G3DgHYFTqDmKBnWdH75"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-38",
+            "kind": "clip",
+            "topic": "adesso negli occhi di tutti si legge sgo",
+            "source_text": "adesso negli occhi di tutti si legge sgo",
+            "clip_ids": [
+              "1LqVNCb2zy1hKan_MidOQ0PC89jBobDAV"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-39",
+            "kind": "clip",
+            "topic": "ha confessato stato fermato e naturalm",
+            "source_text": "ha confessato stato fermato e naturalm",
+            "clip_ids": [
+              "1utzRGLUmOt50wKWnPFXGDWRMed1oM1qQ"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-40",
+            "kind": "clip",
+            "topic": "distrutti e devastati per un epilogo che",
+            "source_text": "distrutti e devastati per un epilogo che",
+            "clip_ids": [
+              "1NSDoxjnk_cEEb-rqHuGB1RhqzVmw1zzJ"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-41",
+            "kind": "clip",
+            "topic": "lui sapeva del coltello",
+            "source_text": "lui sapeva del coltello",
+            "clip_ids": [
+              "1NwoMv0bhjdwzLr1JUzGh8iEubuNKEq1H"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-42",
+            "kind": "clip",
+            "topic": "ragazzo di 16 anni cresciuto tra il lice",
+            "source_text": "ragazzo di 16 anni cresciuto tra il lice",
+            "clip_ids": [
+              "1CYCyx5_FWLwnV2qAgrx27Z0F3prQPRUO"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "Raccordo: materiale o morale causale alla persona",
+            "source_text": "Tieni bene a mente questo snodo centrale su materiale o morale causale alla per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1BLFNcMDWSig17wxqz3Kp2crg6Gl_gqqs"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-43",
+            "kind": "clip",
+            "topic": "materiale o morale causale alla persona",
+            "source_text": "materiale o morale causale alla persona",
+            "clip_ids": [
+              "1glCouVXOSaxPdZCOG1JZGcfA6q5Lc8wK"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-44",
+            "kind": "clip",
+            "topic": "dicevamo che i gatti che andato ad",
+            "source_text": "dicevamo che i gatti che andato ad",
+            "clip_ids": [
+              "1n832jK9S9Zs_KQLADgHxaTUvJhN58G-N"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-45",
+            "kind": "clip",
+            "topic": "l agguato prosegue il viavai di amici",
+            "source_text": "l agguato prosegue il viavai di amici",
+            "clip_ids": [
+              "1ywXRL0Hr7TCqGi6vpdKvE9_RAU5DptHi"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-46",
+            "kind": "clip",
+            "topic": "ha confessato stato fermato e 2",
+            "source_text": "ha confessato stato fermato e 2",
+            "clip_ids": [
+              "1KJwTEhJ49sgpvP22L6RD6I28fgv6ycNk"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-47",
+            "kind": "clip",
+            "topic": "dichiarazioni con le prove tecniche e te",
+            "source_text": "dichiarazioni con le prove tecniche e te",
+            "clip_ids": [
+              "1sfdy15A7jGUclPre4cjpRkeHyiCrWHoB"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-48",
+            "kind": "clip",
+            "topic": "stato fermato ieri anche il secondo gi",
+            "source_text": "stato fermato ieri anche il secondo gi",
+            "clip_ids": [
+              "1rF5CAlRV1hM0ODREBCl0xuSoSD8ZyFUX"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Raccordo: dall istituto minotauro nel giugno 2025",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a dall istituto minotauro nel giugno da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1LO7MV_D9-QIhTnlI-U68RMhEz-NUL01V"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-49",
+            "kind": "clip",
+            "topic": "dall istituto minotauro nel giugno 2025",
+            "source_text": "dall istituto minotauro nel giugno 2025",
+            "clip_ids": [
+              "12bPicbSo_HUYgy-DAsP8rK_Lat6o9ph9"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-50",
+            "kind": "clip",
+            "topic": "stato visto accasciarsi a terra in una",
+            "source_text": "stato visto accasciarsi a terra in una",
+            "clip_ids": [
+              "1gajgZYtUfoIakc0TU8OjvSwtpdBIDIeO"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-51",
+            "kind": "clip",
+            "topic": "questi due ragazzi tra l altro in queste",
+            "source_text": "questi due ragazzi tra l altro in queste",
+            "clip_ids": [
+              "1yAkIVPMRh7uWBcZSYw0MOPW6L5sBh6KG"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-52",
+            "kind": "clip",
+            "topic": "non ci sono testimoni dei fatti e sono i",
+            "source_text": "non ci sono testimoni dei fatti e sono i",
+            "clip_ids": [
+              "1KLAMm49XtK6rS731lD0DfoqNeQXOoPDl"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-53",
+            "kind": "clip",
+            "topic": "confessa e racconta di aver creduto di a",
+            "source_text": "confessa e racconta di aver creduto di a",
+            "clip_ids": [
+              "1TzxLsK-0RI-EGO5T_vMJvpE7NeT2Tk27"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-54",
+            "kind": "clip",
+            "topic": "recente quello di domenica 13 dicembre",
+            "source_text": "recente quello di domenica 13 dicembre",
+            "clip_ids": [
+              "1svbo3AQuzCo_svk5PQYBdmRm_TyCuFzk"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Raccordo: non hanno potuto far nulla",
+            "source_text": "Ascolta con molta attenzione questo passaggio su non hanno potuto far nulla prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1a9fEd371Bfn4DjOkjG8PCRVSxWlwS_GK"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-55",
+            "kind": "clip",
+            "topic": "non hanno potuto far nulla",
+            "source_text": "non hanno potuto far nulla",
+            "clip_ids": [
+              "1qSpZAsUF3IrUQZ3megx5qDpRRoVPZD5L"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-56",
+            "kind": "clip",
+            "topic": "nel quadrante sud della citt",
+            "source_text": "nel quadrante sud della citt",
+            "clip_ids": [
+              "1JCl_maclD6Agy9941zduyFLj5zsA1JfL"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-57",
+            "kind": "clip",
+            "topic": "provati dai due giovani accusati per l o",
+            "source_text": "provati dai due giovani accusati per l o",
+            "clip_ids": [
+              "1WoJpEVB1s1vDWVcSEIihQXUALTRfz2zx"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-58",
+            "kind": "clip",
+            "topic": "detto questo mi sento di dirvi solo una",
+            "source_text": "detto questo mi sento di dirvi solo una",
+            "clip_ids": [
+              "1GkF1orank0ky6-icpjMRzxfAuaa_BORK"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-59",
+            "kind": "clip",
+            "topic": "costituisce ma la confessione non chiude",
+            "source_text": "costituisce ma la confessione non chiude",
+            "clip_ids": [
+              "1vdlaAorWCQqypXrqsFzqIoo3ldVeqrhV"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-60",
+            "kind": "clip",
+            "topic": "addosso gli sono stati trovati soldi e c",
+            "source_text": "addosso gli sono stati trovati soldi e c",
+            "clip_ids": [
+              "1aZArnBqIvGaKe1BBEdMA75e_ebSikIWA"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Raccordo: secondo la ricostruzione dell accusa l i",
+            "source_text": "Qui emerge subito un punto chiave su secondo la ricostruzione dell accusa da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1jx23ebiHCj6Hllb3YWToEMjD4xZSm7wW"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-61",
+            "kind": "clip",
+            "topic": "secondo la ricostruzione dell accusa l i",
+            "source_text": "secondo la ricostruzione dell accusa l i",
+            "clip_ids": [
+              "1lRsFS3U1rzbgCSrvybC0AkrLyhA9Qa5d"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-62",
+            "kind": "clip",
+            "topic": "chi erano queste persone",
+            "source_text": "chi erano queste persone",
+            "clip_ids": [
+              "1fRsALCqLOtzDQYxUkvZ-JkDEndxRmz5w"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-63",
+            "kind": "clip",
+            "topic": "la legale ha precisato di non voler",
+            "source_text": "la legale ha precisato di non voler",
+            "clip_ids": [
+              "1XL1f5qbcDr_QyrkA2rYbhtaeb_9bBDl7"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-64",
+            "kind": "clip",
+            "topic": "quando torna non pu tornar da sola non",
+            "source_text": "quando torna non pu tornar da sola non",
+            "clip_ids": [
+              "1J9y1wH0UfliDH0Zwef_3ROZzDzxJ-4uT"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-65",
+            "kind": "clip",
+            "topic": "ciao riccardo il tuo futuro era ancora t",
+            "source_text": "ciao riccardo il tuo futuro era ancora t",
+            "clip_ids": [
+              "1l4JFGHoDbLS7F-ONUt_iZboSl0VOoYLR"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-66",
+            "kind": "clip",
+            "topic": "la gip di milano lorenza pasquinelli ha",
+            "source_text": "la gip di milano lorenza pasquinelli ha",
+            "clip_ids": [
+              "1SX5qnO2PMJkA7nnPk2Mh0Cv9x80eVyEr"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "Raccordo: yt zAH2g QyyrI 177 191 v1 il social asociale",
+            "source_text": "Osserva bene cosa accade qui intorno a yt zAH2g QyyrI 177 191 prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1jDggm4JHJbMRc-tBAHQr-uPAkjHZ6wom"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-67",
+            "kind": "clip",
+            "topic": "yt zAH2g QyyrI 177 191 v1 il social asociale",
+            "source_text": "yt zAH2g QyyrI 177 191 v1 il social asociale",
+            "clip_ids": [
+              "13I4Pe9mBhL2O0Toig10hdaBwQnA1nYIc"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-68",
+            "kind": "clip",
+            "topic": "si chiama riccardo argint",
+            "source_text": "si chiama riccardo argint",
+            "clip_ids": [
+              "193KZ1LqPh-Iq3P0_zsgGh7B1FtVYCsSQ"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-69",
+            "kind": "clip",
+            "topic": "quella che abbiamo visto ieri a milano",
+            "source_text": "quella che abbiamo visto ieri a milano",
+            "clip_ids": [
+              "1WPd-PGy9vZRbIgKt1xkLJw0owX1_Py0v"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-70",
+            "kind": "clip",
+            "topic": "come hai detto per mi trovo a milano",
+            "source_text": "come hai detto per mi trovo a milano",
+            "clip_ids": [
+              "14M2Tj0corP2bxbz2mdq9480Vl3z4JUMA"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-71",
+            "kind": "clip",
+            "topic": "durante la notte riccardo muore",
+            "source_text": "durante la notte riccardo muore",
+            "clip_ids": [
+              "1Z_KLh7jmeJQdKLYkLf8pTQx9tPUrbjcz"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-72",
+            "kind": "clip",
+            "topic": "ciao riccardo il tuo futuro era ancora t",
+            "source_text": "ciao riccardo il tuo futuro era ancora t",
+            "clip_ids": [
+              "1JG7mYZYct0GxLFTplXXLUz8jKKTmAdS_"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Raccordo: la legale ha precisato di non voler entr",
+            "source_text": "Tieni bene a mente questo snodo centrale su la legale ha precisato di per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1czSiQyU7aaD3nAiv7Wgo3C7MB8YGB4VE"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-73",
+            "kind": "clip",
+            "topic": "la legale ha precisato di non voler entr",
+            "source_text": "la legale ha precisato di non voler entr",
+            "clip_ids": [
+              "1iPbpuPagEaRQstMpddjBfc8K33BeGY-d"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-74",
+            "kind": "clip",
+            "topic": "per il controllo del piccolo spaccio tra",
+            "source_text": "per il controllo del piccolo spaccio tra",
+            "clip_ids": [
+              "1OzbvdnP22XPk8UYEXTLe5WtU8_MSLWsw"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-75",
+            "kind": "clip",
+            "topic": "averla utilizzata per uccidere il ragazz",
+            "source_text": "averla utilizzata per uccidere il ragazz",
+            "clip_ids": [
+              "1O8pK_16uoD3vOo2atHRyS0wystODJ0t-"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-76",
+            "kind": "clip",
+            "topic": "che ruolo ha avuto il secondo indagato",
+            "source_text": "che ruolo ha avuto il secondo indagato",
+            "clip_ids": [
+              "1mEFntt2eyVTALllbtPYXqkHpgD7uosE4"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-77",
+            "kind": "clip",
+            "topic": "nelle prossime ore si aspetta la convali",
+            "source_text": "nelle prossime ore si aspetta la convali",
+            "clip_ids": [
+              "1c5jvTN0q_C24a-r181JMiySadTrW-gED"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-78",
+            "kind": "clip",
+            "topic": "intimidazione e sfruttamento",
+            "source_text": "intimidazione e sfruttamento",
+            "clip_ids": [
+              "1rQcFA5stbZNIl8R0yGIz1YRzrSa5mQ3Z"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo finale: Paolo Crepet Reagisce Ai Nuovi Video Di Riccardo Argento",
+            "source_text": "Quando si mettono uno accanto all'altro i passaggi di Paolo Crepet e le immagini che arrivano da Milano, il filo rosso diventa impossibile da ignorare. Non si tratta soltanto di un singolo episodio di cronaca, né di una reazione isolata da archiviare in quarantotto ore. È il risultato di un vuoto costruito giorno dopo giorno, fatto di adulti assenti, di schermi che sostituiscono il dialogo e di una rabbia che non trova più argini. Crepet lo ripete da tempo: quando una generazione cresce senza limiti, senza ascolto e immersa in una competizione permanente sui social, l'esplosione in piazza o per strada smette di essere un'eccezione. I video su Riccardo Argento e sulle tensioni milanesi mostrano esattamente questo corto circuito: da una parte la spettacolarizzazione immediata, dall'altra la sorpresa tardiva di chi non ha voluto vedere i segnali. Non basta indignarsi dopo che i fatti sono già avvenuti, né limitarsi a cercare il colpevole più comodo per chiudere il dibattito televisivo della sera. Serve il coraggio di guardare dentro le famiglie, nelle scuole e nel modo in cui stiamo lasciando i ragazzi soli davanti a modelli tossici. Finché continueremo a scambiare la provocazione per libertà e l'indifferenza per modernità, continueremo a commentare le stesse tragedie con le stesse parole di circostanza.\n\nSe osservi questa vicenda nel suo insieme, capisci che i dettagli più importanti non stanno mai nel titolo ad effetto di un solo giorno, ma nella continuità dei comportamenti nel tempo.\n\nMolto spesso l'opinione pubblica si divide sul singolo episodio proprio perché perde di vista il contesto che lo ha preparato mesi o anni prima.\n\nMettere in fila le parole dei protagonisti e i fatti verificabili permette di andare oltre la reazione immediata e di cogliere la logica profonda di ciò che è accaduto.\n\nOgni passaggio visto fin qui aggiunge un tassello utile: preso da solo può sembrare secondario, ma unito agli altri cambia completamente la prospettiva finale.\n\nQuando l'attenzione mediatica si sposta troppo in fretta da una polemica all'altra, resta scoperta proprio la parte più scomoda del problema, quella che richiede responsabilità e memoria.\n\nGuardare i fatti nella loro sequenza reale significa anche riconoscere i segnali che erano già visibili prima che scoppiasse il caso del momento.\n\nNon si tratta di cercare colpevoli facili o spiegazioni consolatorie, ma di capire quali dinamiche umane, sociali o culturali continuano a ripetersi sotto i nostri occhi.\n\nAlla fine, ciò che resta davvero è la capacità di guardare con lucidità oltre la superficie del racconto mediatico, senza fermarsi alla prima versione comoda.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.",
+            "target_words": 1217,
+            "stock_folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+            "stock_folder_link": "https://drive.google.com/drive/folders/19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2"
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "+10%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "crepet-01-reagisce-riccardo-argento",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#000000",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 2
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+            "folder_link": "https://drive.google.com/drive/folders/19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "1OmVstjygP2SsX7748ylyzGDdmYxcrE8C",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "pierone",
+    "reference": "job_1797363507356659710_0dd3144b",
+    "reason": "Serie 12 2026-12-16 crepet-01-reagisce-riccardo-argento: bounded clips, BGM Chill Beat 2, effetti leggeri alternati."
+  }
+}

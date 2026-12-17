@@ -1,7 +1,7 @@
 # Audit forense velocità massima e sprechi — 2026-12-16
 
 **Data:** 2026-12-16
-**Stato:** CHIUSURA PARZIALE (2026-12-16): deployati in produzione `chronon3d_cli` Release (`-O3`, 173 MB), `renderinggen` (fix `chronon.report: false`) e il nuovo binario `pipelinegen` (commit `164648f30`, `/ready` ok `git_dirty=false`). Chiusi sul piano codice+deploy i ticket 02, 05, 06, 08 (e parte di 01/04); restano aperti 03, 07, 09 e i residui di 01/04/05. **Aggiornamento 19:20Z:** stato live verificato e analisi misurata dei job Garlasco/Malanga in [10](10-stato-live-e-analisi-job-garlasco-malanga-20261216.md): deploy attivo, coda vuota, nessun render post-deploy; 34 job `script.generate` Garlasco/Malanga del 16/12 = 15 riusciti, 6 falliti, 13 annullati, 547 min di attesa lane su 363 min di esecuzione; da consegnare malanga 01, garlasco_only 06 e 9 episodi garofano del 15/12.
+**Stato:** CHIUSURA PARZIALE (2026-12-16): deployati in produzione `chronon3d_cli` Release (`-O3`, 173 MB), `renderinggen` (fix `chronon.report: false`) e il nuovo binario `pipelinegen` (commit `164648f30`, `/ready` ok `git_dirty=false`). Chiusi sul piano codice+deploy i ticket 02, 05, 06, 08 (e parte di 01/04); restano aperti 03, 07, 09 e i residui di 01/04/05. **Aggiornamento 19:20Z:** stato live verificato e analisi misurata dei job Garlasco/Malanga in [10](10-stato-live-e-analisi-job-garlasco-malanga-20261216.md): deploy attivo, coda vuota, nessun render post-deploy; 34 job `script.generate` Garlasco/Malanga del 16/12 = 15 riusciti, 6 falliti, 13 annullati, 547 min di attesa lane su 363 min di esecuzione; da consegnare malanga 01, garlasco_only 06 e 9 episodi garofano del 15/12. **Aggiornamento 20:00Z:** chiusi operativamente 01 e 04 — nuovo `chronon3d_cli` Release con fix leak/build_type (SHA `2c5624fe…`), guard Release in `renderinggen`, `/ready` `gpu_admission {lanes:3, slots:3, parity_ok:true}`, VRAM a riposo 1161 MiB; restano solo le misure su batch reale (coda vuota).
 **Scopo:** Verifica puntuale (vero vs falso/impreciso/mancante) degli 8 ticket aperti in [`../perf-waste-20261216/00-INDEX.md`](../perf-waste-20261216/00-INDEX.md) + piani operativi completi **per filo e per segno** per ogni problema reale riscontrato su endpoint, render, GPU, estrazione, audio, preflight e database.
 
 ---
@@ -63,3 +63,27 @@ Tutto il dettaglio in [10 — Stato live e analisi job Garlasco/Malanga](10-stat
 - **Dove si perde tempo (misurato):** attesa lane longform 547 min su 15 job riusciti (60% dell'end-to-end; max 294 min) perché `script_longform_max_concurrent` resta default 1; `VOICEOVER` 83–91% del wall di episodio = render GPU (40–91 ms/frame su Debug, 2221 s su 2 corsie per 83 clip) + canonico x264 (5,5–6,6 s/clip, 552 s); code finali `remote_final_job` 150–326 s e `audio_compile` 100–262 s.
 - **Prossimi passi:** (1) canary `garlasco_only_06` o `malanga_01`; (2) `script_longform_max_concurrent: 2`; (3) `gpu_lanes` 3–4 con istanze c/d e VRAM ~15,9 GB libera; (4) ticket 07 (`audio_render`, Drive async); (5) TTL `/ready` 15 s → 60–120 s; (6) reinstallare vcpkg e poi ticket 03.
 - **Gap di consegna:** `malanga_01` (annullato, mai reinviato), `garlasco_only_06` (fallito col binario vecchio), `garlasco_garofano` ep. 01 e 03–10 (annullati il 15/12, mai reinviati).
+
+---
+
+## 5. Wave di risoluzione 2026-12-16 19:40Z
+
+Un ticket `.md` per ogni problema ancora aperto, con evidenza, causa, passi di
+risoluzione completi, verifica e rollback:
+[risoluzione-20261216/00-INDEX.md](../risoluzione-20261216/00-INDEX.md).
+
+| Nuovo ticket | Problema | Collegato a |
+|---|---|---|
+| [01](../risoluzione-20261216/01-P1-lane-longform-capacity-1.md) | `script_longform_max_concurrent` 1 → A/B a 2 | audit 06 |
+| [02](../risoluzione-20261216/02-P1-gpu-lanes-3-restart-parita.md) | GPU 3 corsie: commit, restart worker/pipelinegen, parità `/ready`, VRAM | audit 04 |
+| [03](../risoluzione-20261216/03-P1-ready-cache-ttl-15s-endpoint-lenti.md) | `/ready` 3,3–4,4 s: TTL 15 s; endpoint lenti | audit 05 |
+| [04](../risoluzione-20261216/04-P1-chronon-cache-per-pass-build-release.md) | Passo 0 per-pass + cache statici/testo; build Release ora possibile | audit 03 |
+| [05](../risoluzione-20261216/05-P1-consegna-malanga-01.md) | consegna `malanga_01` | audit 10 |
+| [06](../risoluzione-20261216/06-P1-consegna-garlasco-only-06-canary.md) | canary `garlasco_only_06` post-fix `window_past_source` | audit 08 |
+| [07](../risoluzione-20261216/07-P1-consegna-garlasco-garofano-9-episodi.md) | consegna 9 episodi `garlasco_garofano` | audit 10 |
+| [08](../risoluzione-20261216/08-P1-riesecuzioni-duplicate-guardrail.md) | guardrail contro ri-esecuzione dopo `SUCCEEDED` | audit 06/10 |
+| [09](../risoluzione-20261216/09-P2-retention-db-e-dimensioni.md) | retention col nuovo binario, VACUUM, bug `incremental_vacuum` | audit 06 |
+| [10](../risoluzione-20261216/10-P1-canary-post-deploy-e-misure-chiusura.md) | canary post-deploy e misure di chiusura | audit 01/02/04/08/09 |
+| [11](../risoluzione-20261216/11-P1-code-finali-audio-compile-remote-final-job.md) | `audio_compile` e `remote_final_job` | audit 07 |
+| [12](../risoluzione-20261216/12-P2-estrazione-drive-materialize.md) | estrazione YouTube, Drive async, materialize | audit 07 |
+| [13](../risoluzione-20261216/13-P2-garlasco-only-08-payload-v4.md) | payload v4 `garlasco_only_08` non committato | audit 10 |

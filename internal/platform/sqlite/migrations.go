@@ -250,7 +250,7 @@ func prepareMigrationRun(db queryable, log *zap.Logger, targetDir, targetDB stri
 	// Validate: log gaps as warnings (not errors) since real migration dirs
 	// may have gaps from historical renumbering / removed migrations.
 	// Gaps are informational; the runner proceeds normally.
-	warnOnGaps(migrations, log)
+	warnOnGaps(targetDir, migrations, log)
 
 	// Load already-applied migrations for checksum validation
 	if _, err := loadAppliedMigrations(db); err != nil {

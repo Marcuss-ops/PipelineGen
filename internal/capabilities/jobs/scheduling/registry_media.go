@@ -32,7 +32,11 @@ func registerMediaEntries(r *Registry) {
 	registerMediaPolicy(r, JobPolicy{Completion: CompletionDeclaration{JobType: TypeClipRender, ArtifactOwnership: ArtifactOwnershipApplication, FinalizationStrategy: FinalizationStrategyLegacyComplete}, Description: "Clip render (background/watermark/subtitles baked in one render pass -> VeloxEditing-compatible derived media asset + provenance)", Timeout: 30 * time.Minute, DefaultMaxRetries: 2, Concurrency: 2})
 
 	// ── System ──
-	registerMediaPolicy(r, JobPolicy{Completion: CompletionDeclaration{JobType: TypeSystemCleanup, ArtifactOwnership: ArtifactOwnershipNone, FinalizationStrategy: FinalizationStrategyLegacyComplete}, Description: "System cleanup", Timeout: 2 * time.Minute, DefaultMaxRetries: 1}) // ── AI Image Generation ──
+	// Maintenance VACUUM regularly exceeds 2 minutes on a multi-GB jobs DB
+	// (measured 2026-12-16: context deadline exceeded mid-VACUUM on jobs.db
+	// and the remaining planes). 30 minutes covers retention + VACUUM for all
+	// four SQLite planes without cutting them off mid-write.
+	registerMediaPolicy(r, JobPolicy{Completion: CompletionDeclaration{JobType: TypeSystemCleanup, ArtifactOwnership: ArtifactOwnershipNone, FinalizationStrategy: FinalizationStrategyLegacyComplete}, Description: "System cleanup", Timeout: 30 * time.Minute, DefaultMaxRetries: 1}) // ── AI Image Generation ──
 	// FASE 2 (June 2026): ChromeImageProvider → Playwright → slides.new → Nano Banana Pro.
 	registerMediaPolicy(r, JobPolicy{Completion: CompletionDeclaration{JobType: TypeImageGenerateGoogle, ArtifactOwnership: ArtifactOwnershipWorkerSpine, FinalizationStrategy: FinalizationStrategyCompleteWithArtifacts}, Description: "Google Slides AI image generation (Chrome + Playwright)", Timeout: 15 * time.Minute, DefaultMaxRetries: 2, RequiredCapabilities: []string{"image_gen_chrome"}})
 }

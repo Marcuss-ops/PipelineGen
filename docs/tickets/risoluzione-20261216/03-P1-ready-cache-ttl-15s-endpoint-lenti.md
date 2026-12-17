@@ -1,7 +1,7 @@
 # 03 — [P1] `/ready` risponde ancora 3,3–4,4 s: TTL 15 s scade tra un poll e l'altro
 
 **Data:** 2026-12-16
-**Stato:** APERTO
+**Stato:** PARZIALE — parte A chiusa e live; parte B (endpoint lenti) aperta. **Chiusura parte A (20:13Z):** commit `9dddca580` + `cc03093a3`, deploy live `cc03093a3` (`/health` `git_dirty=false`), test `go test ./internal/platform/httpserver/transport/ -run TestReady|TestHealthHandler_Ready` verdi e `bash scripts/tests/submit-and-poll_test.sh` verde. TTL default 60 s, override `VELOX_READY_CACHE_TTL_SECONDS` (5..300), `?fresh=true` invariato; i probe falliti non vengono più messi in cache (durante il VACUUM del cleanup il 503 restava 60 s) e il gate `ready_is_green` di `submit-and-poll.sh` aspetta 20 s invece di 3 (il probe freddo costa 2,6–3,1 s). Verifica live: prima chiamata `GET /ready` 2,63 s, seconda 1,71 ms, `gpu_admission 3/3 parity_ok=true`.
 **Area:** `internal/platform/httpserver/transport/health.go:36-40, 381-421`, `health_test.go`; endpoint residui: `internal/capabilities/assets/youtube/`, `/api/clips/info`, `/api/assets/:id/assets`
 
 ## Evidenza (19:03–19:14Z, binario 164648f30)
@@ -63,3 +63,16 @@ Riporta `VELOX_READY_CACHE_TTL_SECONDS=15` (o il default 15 s) e riavvia: lo sta
 - [ ] 3 chiamate `/ready` a 40 s di distanza: solo la prima > 1 s.
 - [ ] Test cache verdi; `?fresh=true` ignora la cache.
 - [ ] Endpoint della parte B con numeri p95 registrati.
+
+## Esito 20:13Z (parte A)
+
+- `go test ./internal/platform/httpserver/transport/ -run 'TestReadyCacheTTLFromEnv|TestReadyResponseReusesCacheWithinTTLAndHonorsFresh|TestHealthHandler_Ready' -count=1` → `ok`.
+- `bash scripts/tests/submit-and-poll_test.sh` → `PASS`.
+- Live: `/ready` prima 2,63 s, seconda 1,71 ms (TTL 60 s).
+- Resta aperta la parte B (cache/singleflight `/api/clips/transcript`, `/api/clips/info`, `/api/assets/:id/assets`, preflight riusato in generate): nessuna modifica di codice in questa tornata.
+
+## Esito 20:22Z (stale-while-revalidate, non ancora deployato)
+
+- `readyResponse` ora serve l'ultimo esito buono scaduto e lancia UN probe in background (`refreshReadyCache`); cache fredda e `?fresh=true` restano sincroni. Vedi ticket 14.
+- Test: `TestReadyResponseReusesCacheWithinTTLAndHonorsFresh` e `TestReadyResponseServesStaleWhileBackgroundProbeRuns` → `ok`; build `./cmd/server` ok.
+- Deploy/restart rimandati: servizio e repo in uso da un'altra sessione (`onboard-folder` attivo).

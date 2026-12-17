@@ -1,22 +1,23 @@
 # 02 — [P1] Corsie GPU ferme a 2: daemon C e YAML già a 3, mancano commit, restart e verifica parità
 
 **Data:** 2026-12-16
-**Stato:** PARZIALE — preparato tra 19:24Z e 19:34Z (in parte da un'altra sessione); mancano commit, restart e misure.
+**Stato:** QUASI CHIUSO (verificato 19:46Z) — infrastruttura a 3 corsie attiva: commit `0d265db21`, `renderinggen-worker` riavviato 19:37:15Z (`gpu_lanes=3`, `sockets=3`, `lanes_per_socket=1`), `pipelinegen` riavviato 19:39:29Z, `/ready` `gpu_admission {lanes: 3, slots: 3, parity_ok: true}`. Restano solo verifica VRAM/OOM sotto carico reale e misura su job (ticket 10). **Aggiornato 20:00Z:** corretto anche l'override residuo in `/etc/pipelinegen/pipelinegen.env` (`RENDERINGGEN_GPU_LANES/SLOTS=1` via `EnvironmentFile` di `agent-auth.conf`); `/ready` conferma 3/3 `parity_ok=true`; VRAM a riposo 1161 MiB (Whisper 168, chronon 3×121+673, embedding 0, Ollama 0).
 **Area:** `scripts/systemd/chronon3d-c.service`, `scripts/systemd/install.sh`, `scripts/systemd/pipelinegen.service.d/gpu-slots.conf`, `/etc/renderinggen/renderinggen.yaml`, `/etc/systemd/system/chronon3d-c.service.d/*`, pipelinegen e renderinggen-worker
 
-## Stato verificato alle 19:35Z
+## Stato verificato alle 19:35Z, aggiornato alle 19:46Z
 
-| Voce | Stato |
-|---|---|
-| `chronon3d-c.service` | **active** dal 19:34:00Z, PID 705258, 4 drop-in (`10-protect-production`, `10-runtime`, `10-session-reuse`, `30-vram-budget`) |
-| socket | 3 presenti: `/run/chronon3d/chronon.sock`, `/run/chronon3d-b/chronon.sock`, `/run/chronon3d-c/chronon.sock` |
-| `/etc/renderinggen/renderinggen.yaml` | `gpu_lanes: 3`; `socket_paths` con 3 socket |
-| `/etc/systemd/system/pipelinegen.service.d/gpu-slots.conf` | `RENDERINGGEN_GPU_LANES=3`, `RENDERINGGEN_GPU_SLOTS=3` installato |
-| `renderinggen-worker` | **non riavviato**: attivo dalle 18:46:40Z, gira ancora con `gpu_lanes=2` |
-| `pipelinegen` | **non riavviato**: attivo dalle 19:00:00Z, env vecchio → `/ready` riporta `gpu_admission {lanes: 1, slots: 1, parity_ok: true}` |
-| VRAM a riposo (19:35Z) | 3 chronon × 121 MiB + Whisper 168 MiB + Ollama 160 MiB; nessun OOM |
-| Whisper idle-unload | attivo dal 19:12:04Z (`VELOX_WHISPER_IDLE_UNLOAD_SECONDS=120`) |
-| Working tree | `scripts/systemd/chronon3d-c.service` **untracked**, `install.sh` e `gpu-slots.conf` **modified** |
+| Voce | Stato 19:35Z | Stato 19:46Z |
+|---|---|---|
+| `chronon3d-c.service` | **active** dal 19:34:00Z, PID 705258, 4 drop-in (`10-protect-production`, `10-runtime`, `10-session-reuse`, `30-vram-budget`) | invariato, attivo |
+| socket | 3 presenti | invariato |
+| `/etc/renderinggen/renderinggen.yaml` | `gpu_lanes: 3`; 3 `socket_paths` | invariato |
+| `gpu-slots.conf` + `chronon3d-c.service` + `install.sh` | live 3/3; working tree con file non committati | **committati in `0d265db21`** |
+| `renderinggen-worker` | non riavviato (18:46Z, `gpu_lanes=2`) | **riavviato 19:37:15Z**: `gpu_lanes=3`, `sockets=3`, `lanes_per_socket=1` |
+| `pipelinegen` | non riavviato (19:00Z), `/ready` dava `lanes:1, slots:1` | **riavviato 19:39:29Z**: `/ready` → `gpu_admission {lanes: 3, slots: 3, parity_ok: true}` |
+| VRAM a riposo (19:35Z) | 3 chronon × 121 MiB + Whisper 168 MiB + Ollama 160 MiB | da verificare il picco sotto 3 render |
+| Whisper idle-unload | attivo dal 19:12:04Z (`VELOX_WHISPER_IDLE_UNLOAD_SECONDS=120`) | invariato |
+
+I passi 1–4 sotto sono già stati eseguiti in parallelo (commit `0d265db21` + restart). Restano Passo 5 (VRAM sotto carico) e la misura nel ticket 10.
 
 ## Perché conta
 
@@ -78,7 +79,7 @@ sudo systemctl daemon-reload && sudo systemctl restart pipelinegen.service
 
 ## Criteri di chiusura
 
-- [ ] `renderinggen-worker` logga `gpu_lanes=3` e 3 socket; `/ready` `gpu_admission` = 3/3 `parity_ok=true`.
+- [x] `renderinggen-worker` logga `gpu_lanes=3` e 3 socket (19:37:16Z); `/ready` `gpu_admission` = 3/3 `parity_ok=true` (19:46Z).
 - [ ] Un episodio da 83 clip mostra il render distribuito su 3 daemon (log con 3 `chronon` PID distinti) e wall di render ≤ 2/3 del pre-deploy.
 - [ ] Nessun OOM/hard-budget durante il job; picco VRAM misurato e registrato.
-- [ ] File tracciati committati (unit C, `install.sh`, `gpu-slots.conf`).
+- [x] File tracciati committati in `0d265db21` (unit C, `install.sh`, `gpu-slots.conf`).

@@ -515,8 +515,73 @@ func TestReadyResponseReusesCacheWithinTTLAndHonorsFresh(t *testing.T) {
 
 	beforeExpiry := mock.calls.Load()
 	time.Sleep(70 * time.Millisecond)
-	handler.readyResponse(ctx, false)
-	assert.Greater(t, mock.calls.Load(), beforeExpiry, "call after TTL expiry must run a new probe")
+	staleAt := time.Now()
+	start := staleAt
+	stale := handler.readyResponse(ctx, false)
+	assert.Less(t, time.Since(start), 40*time.Millisecond, "expired verdict must be served stale without waiting for the probe")
+	assert.True(t, stale.OK, "stale response must keep the last good verdict")
+	require.Eventually(t, func() bool { return mock.calls.Load() > beforeExpiry }, time.Second, 5*time.Millisecond,
+		"stale-while-revalidate must trigger a background probe after TTL expiry")
+
+	require.Eventually(t, func() bool {
+		handler.readyCacheMu.Lock()
+		defer handler.readyCacheMu.Unlock()
+		return handler.readyCacheInflight == nil && handler.readyCacheAt.After(staleAt)
+	}, time.Second, 5*time.Millisecond, "background probe must publish a fresh cached verdict")
+}
+
+type gatedHealthyMock struct {
+	calls atomic.Int64
+	gate  chan struct{}
+}
+
+func (g *gatedHealthyMock) CheckDB(ctx context.Context) systemhealth.CheckResult {
+	if g.calls.Add(1) > 1 {
+		select {
+		case <-g.gate:
+		case <-ctx.Done():
+			return systemhealth.CheckResult{"ok": false, "error": "context done", "duration_ms": int64(0)}
+		}
+	}
+	return systemhealth.CheckResult{"ok": true, "duration_ms": int64(1)}
+}
+func (g *gatedHealthyMock) CheckDrive(ctx context.Context) systemhealth.CheckResult {
+	return systemhealth.CheckResult{"ok": true, "duration_ms": int64(1)}
+}
+func (g *gatedHealthyMock) CheckJobs(ctx context.Context) systemhealth.CheckResult {
+	return systemhealth.CheckResult{"ok": true, "duration_ms": int64(1)}
+}
+
+func TestReadyResponseServesStaleWhileBackgroundProbeRuns(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	origTTL := readyCacheTTL
+	readyCacheTTL = 30 * time.Millisecond
+	t.Cleanup(func() { readyCacheTTL = origTTL })
+
+	mock := &gatedHealthyMock{gate: make(chan struct{})}
+	svc := systemhealth.NewService(systemhealth.ServiceDeps{DB: mock, Drive: mock, Jobs: mock})
+	handler := NewHealthHandler(svc, systemhealth.NewReadyChecker(svc))
+	ctx := context.Background()
+
+	first := handler.readyResponse(ctx, false)
+	require.True(t, first.OK, "warm-up probe must succeed")
+	time.Sleep(50 * time.Millisecond)
+
+	staleAt := time.Now()
+	start := staleAt
+	stale := handler.readyResponse(ctx, false)
+	assert.Less(t, time.Since(start), 150*time.Millisecond,
+		"expired cache must answer immediately even while the refresh probe is blocked")
+	assert.True(t, stale.OK, "stale response keeps the last good verdict")
+
+	require.Eventually(t, func() bool { return mock.calls.Load() >= 2 }, time.Second, 5*time.Millisecond,
+		"a background probe must start after TTL expiry")
+	close(mock.gate)
+	require.Eventually(t, func() bool {
+		handler.readyCacheMu.Lock()
+		defer handler.readyCacheMu.Unlock()
+		return handler.readyCacheInflight == nil && handler.readyCacheAt.After(staleAt)
+	}, time.Second, 5*time.Millisecond, "background probe must publish a fresh cached verdict")
 }
 
 // ── Context timeout ───────────────────────────────────────────────────

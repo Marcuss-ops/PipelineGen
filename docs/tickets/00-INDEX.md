@@ -15,6 +15,17 @@ finali `remote_final_job` 150–326 s e `audio_compile` 100–262 s. Da consegna
 `malanga_01`, `garlasco_only_06`, 9 episodi `garlasco_garofano` del 15/12.
 Residui aperti: `script_longform_max_concurrent` default 1, `gpu_lanes` 2,
 TTL `/ready` 15 s, ticket 03 bloccato da `vcpkg_installed`, ticket 07 aperto.
+**Aggiornamento del 2026-12-16 19:40Z — nuova wave di risoluzione:**
+[risoluzione-20261216/00-INDEX.md](risoluzione-20261216/00-INDEX.md) — un
+ticket `.md` per ogni problema ancora aperto, con causa, passi esatti, verifica
+e rollback: 01 lane longform (A/B a 2 corsie), 02 GPU a 3 corsie (daemon C
+attivo, mancano commit/restart/parità), 03 TTL `/ready` 15 s, 04 cache per-pass
+Chronon (vcpkg ripristinato alle 19:09Z), 05 consegna `malanga_01`, 06 canary
+`garlasco_only_06`, 07 consegna 9 episodi `garlasco_garofano`, 08 guardrail
+ri-esecuzioni dopo `SUCCEEDED`, 09 retention/VACUUM DB e bug
+`incremental_vacuum`, 10 canary e misure di chiusura, 11 `audio_compile` e
+`remote_final_job`, 12 estrazione/Drive/materialize, 13 payload v4
+`garlasco_only_08`.
 **Regola di chiusura:** un ticket `RISOLTO` deve contenere uno SHA (o un
 comando con output) che lo dimostri. Un ticket senza prova resta `APERTO`.
 

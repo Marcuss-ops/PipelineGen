@@ -267,6 +267,9 @@ func (r *SQLiteStore) Transition(ctx context.Context, req TransitionRequest) (*j
 		return nil, fmt.Errorf("transition: commit: %w", err)
 	}
 	job.NotifyJobChanged(req.JobID)
+	if req.NewStatus == job.StatusQueued {
+		r.invalidateClaimAgingGuard()
+	}
 
 	// Re-fetch the updated row.
 	updated, err := r.Get(ctx, req.JobID)

@@ -6,9 +6,15 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
 
 	"go.uber.org/zap"
 )
+
+// migrationGapWarned dedupes gap warnings per migration directory per
+// process: startup migrates four SQLite planes and each plane logged the
+// same ~9 warnings on every boot.
+var migrationGapWarned sync.Map
 
 // discoverMigrations scans a directory for .sql migration files and
 // returns them sorted by version.
@@ -531,7 +537,7 @@ func migrationTableExists(db queryable, name string) bool {
 // Gaps are informational only — the runner proceeds normally. Real migration
 // directories may have gaps from historical renumbering or removed migrations.
 // The consolidated baseline (version 0) is excluded from gap detection.
-func warnOnGaps(migrations []migrationFile, log *zap.Logger) {
+func warnOnGaps(targetDir string, migrations []migrationFile, log *zap.Logger) {
 	if len(migrations) == 0 {
 		return
 	}
@@ -548,6 +554,9 @@ func warnOnGaps(migrations []migrationFile, log *zap.Logger) {
 	if len(filtered) == 0 {
 		return
 	}
+	if _, alreadyLogged := migrationGapWarned.LoadOrStore(targetDir, struct{}{}); alreadyLogged {
+		return
+	}
 
 	if filtered[0].version != 1 {
 		log.Warn("first migration is not version 001 — possible orphaned migrations",
@@ -555,6 +564,7 @@ func warnOnGaps(migrations []migrationFile, log *zap.Logger) {
 			zap.String("filename", filtered[0].filename))
 	}
 
+	var gaps []string
 	expected := filtered[0].version
 	for i := 1; i < len(filtered); i++ {
 		expected++
@@ -562,14 +572,17 @@ func warnOnGaps(migrations []migrationFile, log *zap.Logger) {
 			gapStart := expected
 			gapEnd := filtered[i].version - 1
 			if gapStart == gapEnd {
-				log.Warn("migration version gap detected",
-					zap.Int("gap", gapStart))
+				gaps = append(gaps, fmt.Sprintf("%d", gapStart))
 			} else {
-				log.Warn("migration version gap detected",
-					zap.Int("gap_start", gapStart),
-					zap.Int("gap_end", gapEnd))
+				gaps = append(gaps, fmt.Sprintf("%d-%d", gapStart, gapEnd))
 			}
 			expected = filtered[i].version
 		}
+	}
+	if len(gaps) > 0 {
+		log.Warn("migration version gap detected",
+			zap.String("dir", targetDir),
+			zap.Int("gap_count", len(gaps)),
+			zap.Strings("gaps", gaps))
 	}
 }

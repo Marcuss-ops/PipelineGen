@@ -1,18 +1,18 @@
 # Risoluzione 2026-12-16 — un ticket per ogni problema ancora aperto
 
-**Data:** 2026-12-16 19:40Z
+**Data:** 2026-12-16 19:46Z
 **Fonte:** [analisi 10](../perf-max-speed-audit-20261216/10-stato-live-e-analisi-job-garlasco-malanga-20261216.md) + verifica live di codice, systemd, `/etc/renderinggen/renderinggen.yaml`, `config.yaml`, DB SQLite (sola lettura), journal.
 **Regola:** ogni ticket ha evidenza, causa, passi esatti, verifica e rollback. Un ticket si chiude solo con una prova (comando e output, oppure misure su job reale).
 
-**Nota di concorrenza:** tra le 19:09Z e le 19:35Z un'altra sessione ha già preparato parte dei fix in working tree e in parte live (ripristino `Chronon3d/vcpkg_installed`, `chronon3d-c.service`, `gpu-slots.conf` a 3, `renderinggen.yaml` a 3 corsie, Whisper idle-unload). Questa wave non tocca quei file e registra per ogni ticket cosa è già fatto e cosa manca.
+**Stato live 19:46Z:** `renderinggen-worker` 19:37:15Z (`gpu_lanes=3`, 3 socket), `pipelinegen` 19:39:29Z, `/ready` `gpu_admission {lanes: 3, slots: 3, parity_ok: true}`. Coda vuota, ancora nessun render post-deploy.
 
 ## Mappa
 
 | # | Priorità | Problema | Stato 19:40Z |
 |---|---|---|---|
 | [01](01-P1-lane-longform-capacity-1.md) | P1 | Coda longform seriale: `script_longform_max_concurrent` resta 1 (547 min di attesa su 15 job) | APERTO |
-| [02](02-P1-gpu-lanes-3-restart-parita.md) | P1 | Corsie GPU ferme a 2: daemon C e YAML già a 3, mancano commit, restart e verifica parità | PARZIALE (fatto in parte dall'altra sessione) |
-| [03](03-P1-ready-cache-ttl-15s-endpoint-lenti.md) | P1 | `/ready` risponde ancora 3,3–4,4 s: TTL 15 s scade tra un poll e l'altro; restano endpoint lenti | APERTO |
+| [02](02-P1-gpu-lanes-3-restart-parita.md) | P1 | Corsie GPU ferme a 2: daemon C e YAML già a 3, mancano commit, restart e verifica parità | QUASI CHIUSO dal 20:00Z: 3/3 live (commit `0d265db21`), override env `/etc/pipelinegen/pipelinegen.env` corretto, VRAM a riposo 1161 MiB; manca verifica sotto carico + canary |
+| [03](03-P1-ready-cache-ttl-15s-endpoint-lenti.md) | P1 | `/ready` risponde ancora 3,3–4,4 s: TTL 15 s scade tra un poll e l'altro; restano endpoint lenti | PARZIALE (parte A live 20:13Z; stale-while-revalidate nel working tree, non deployato; parte B aperta) |
 | [04](04-P1-chronon-cache-per-pass-build-release.md) | P1 | Cache per-pass Chronon non implementate; build ora sbloccabile (vcpkg ripristinato) | APERTO |
 | [05](05-P1-consegna-malanga-01.md) | P1 | `malanga_01` annullato alle 15:59 e mai reinviato | APERTO |
 | [06](06-P1-consegna-garlasco-only-06-canary.md) | P1 | `garlasco_only_06` fallito su `window_past_source` col binario vecchio | APERTO |
@@ -23,6 +23,7 @@
 | [11](11-P1-code-finali-audio-compile-remote-final-job.md) | P1 | Code finali: `audio_compile` 100–262 s e `remote_final_job` 150–326 s per episodio | APERTO |
 | [12](12-P2-estrazione-drive-materialize.md) | P2 | Estrazione clip/Drive/`asset.text.materialize`: 25 s/clip, 207 s/job extract, 35 s/job materialize | APERTO |
 | [13](13-P2-garlasco-only-08-payload-v4.md) | P2 | `garlasco_only_08` v4: payload modificato non committato, job annullato dopo 60,9 min | APERTO |
+| [14](14-P2-sprechi-go-claim-aging-ready-retry-embedding-log.md) | P2 | Sprechi Go dall'audit 20:06Z: timeout cleanup 2 min, claim aging, retry sweeper, `/ready` sync, cache embedding, log migrazioni | IMPLEMENTATO E TESTATO in locale; deploy/restart rimandato (sessione parallela attiva) |
 
 ## Ordine consigliato
 

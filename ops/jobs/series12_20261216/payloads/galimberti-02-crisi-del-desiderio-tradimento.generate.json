@@ -1,0 +1,1595 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "galimberti-02-crisi-del-desiderio-tradimento-20261216",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "galimberti_02_crisi_del_desiderio_tradimento",
+      "project": "galimberti_02_crisi_del_desiderio_tradimento",
+      "title": "Crisi Del Desiderio E Tradimento: La Spiegazione Di Umberto Galimberti",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Filosofico, incisivo, profondo e lucido sulle relazioni umane.",
+      "style": "Longform italiano 35–50 minuti su Umberto Galimberti: amore, desiderio, crisi dei legami e società contemporanea, raccordi brevi e epilogo finale.",
+      "source": {
+        "type": "clips",
+        "topic": "Perché nasce il tradimento, cosa succede quando il desiderio si spegne e come Galimberti legge la crisi delle coppie moderne.",
+        "source_text": "Perché nasce il tradimento, cosa succede quando il desiderio si spegne e come Galimberti legge la crisi delle coppie moderne. Il tradimento, nella lettura di Umberto Galimberti, raramente è soltanto un incidente morale da giudicare con superficialità. Spesso è il sintomo rumoroso di un desiderio che nella coppia si era spento molto tempo prima, soffocato dal silenzio, dalla routine o dalla paura di dirsi la verità. Quando il corpo smette di parlare e la relazione diventa pura amministrazione domestica, la vita cerca comunque una fessura da cui tornare a respirare. Questo non assolve le bugie né cancella il dolore di chi subisce una rottura, ma costringe a guardare più in profondità di un semplice pettegolezzo. Chiedersi perché si tradisce significa chiedersi che cosa abbiamo smesso di coltivare quando davamo l'altro per scontato. Solo chi accetta questa domanda scomoda può capire se un legame ha ancora linfa vitale oppure se sta sopravvivendo soltanto per inerzia.",
+        "clip_ids": [
+          "1zo8R1OV38u3wF0Q__bmJo1B-e6CzXXk4",
+          "1mS6Rwv0OjQSqtMSJCIh6PAiBUVjM12Z-",
+          "1Rafdare78JsMY9IWLCVx7ClxPeQYnnEm",
+          "1A4Z2vKvY8elb4Z3bJRIlDe_1cm0_HSyG",
+          "1v641ZR7IDGHL0SJDxXJcEKPyAmQrJJit",
+          "1ovumHbrhInDMfaDx5Sb_WCowBsUCGZ-s",
+          "1qsrdy9f03hMKEjre1a6EDlhQvRFp3iIs",
+          "1KoNZr5LlJfEg2Ll7ubtF5fRZ5nHdzdT9",
+          "1nPs5KBIHX2_VLooCPz4BiVo7qn9ylrov",
+          "1n5JkjLnbeA4KEjPMuTpQTh4vSxWIGJOm",
+          "1ZFmE8nh4SCMAv2I6JuVJuBEnlw7rfqQp",
+          "1wC4HEEsLNu-JBCArBQnltqW_qr5lT2hY",
+          "1midsG9b9NijF6u3yD3REJjZdr6RqWzQe",
+          "13nLG55atd4Nc_HnwMdY1Lo6_EXs0Z9dF",
+          "1Qfjk2WqVcW9BSCjvM0Blm9e0lHzgurXT",
+          "16P4gn7ToKyN_P1Q4axBWJLfKLSI8iipL",
+          "17FouOoVnLvVTgI7iWKVolZmPD8rxx0Zl",
+          "1eNS1kkGopNB1dI5vPjLh5au-sITorFra",
+          "1ezaCTx5zS04qlHS_UUlvn41TX5gxi9-t",
+          "1DOM70BAbYgKhSUZXt4kj5FjA46TCWjtF",
+          "1fBYsTgHsW2dDDwkeGu8YFplE5xg2gIrz",
+          "1ksi_PklR774oC1SNWDF4QI3Ex8S-xaNy",
+          "1M4-10iEoSEJgVs7nHkcy8QlKLJH6imKg",
+          "1b2lzJGh8OIttGJ9QonhMzvuBsWQZZ21o",
+          "1GyXfjQ-3WkKtsKZ7_pXR2GgIalXYBbZO",
+          "13XK2AsBSadaqvZK6r2tnxa2uwgsGPJx6",
+          "1pXLKxXZP3iq6re1P949bEa5ah2n5Uv-p",
+          "1BDLX-OT6t79GEmcNR0wyFFq9RzaX03bu",
+          "1ujbM6cel4qC38kiDNBuf031KWuYbQpVo",
+          "1se_J8YoPEovGL0qGMjnevmlJWbEgvBo4",
+          "1D3zIQS49s14VMVZI0cvx-sI-nrya7MlF",
+          "19tF5gcWvJwq0c5qIlYdSRMZK3nAniUvK",
+          "1vONmGGI-Hy3ceXfxCtxW_uJFwhU-n8Ql",
+          "1wmaqeKjD8HBVxHCXbJYM_FvKrFGJRgIf",
+          "1Of3hr1ubAmiON4ndnPKBP1twVIT5vm8R",
+          "1GIdPK5Slth9Wkx6efv325_qsKbG3hKQk",
+          "1D5kZqNBfu_1MRdgY7dQB1qAJQ-hC_fp8",
+          "1lDlheVnoLA9bytxXoyNT5kYVqe5IB7Pe",
+          "1WlesT7QZ8wa9alytg39mSaRuS5Av9AD3",
+          "1Mmksj0_4QF1Fy_Lm3xB4ceWybEhauzaW",
+          "1YA0WCOXD8Z3oswoKmXggI6jxwwx7RgHc",
+          "16tAeQBHv6SIWEpx1H4XqX-84szfWT4jv",
+          "1z4Y8MlAA7DiNXScs1x8txwHzEW7mcE55",
+          "1c1D2O3FAGcKUDTnMAHr7tBZqlC_ez8s1",
+          "1tG04gioaLHANIpHrBuQMpKqwQrZgAZ6a",
+          "12HWUJXZBJuy1cxP3Khw_62DBJrUGH1j2",
+          "174wDgcS69Eh9bKpBAYHEXHueSPFPPCSg",
+          "126LqZ6z8WQfGVCYG4o6sQnpL4A2qJrNG",
+          "1pmmLFGpInN4W87y0Nu_N-zmZBFczIhgO",
+          "1X0LJosPCqH-P2qBcN21msct6FkOalVTN",
+          "1wEep-ayRIRKmKkeLBTdIGNf4xp_uaj12",
+          "1TxTKPyowfTRb2atUrgzEUucr87IQfrtX",
+          "131HqeMHzuI16WkxvUV04GBh_A7craiHA",
+          "1ivIWxawJkRVx96Erb-ZwQhIxhrMC_xib",
+          "1q6uwkwM5SfYr1JZmNOdIJ1vo-WvJnEyq",
+          "1im3ERfO3h2x8gWYJOREi9GQZzSVlN5Zj",
+          "1CKI4J_6NOzQPngRsl0loplU_Ndx8HiLU",
+          "1NAVsmEeRTHlx_NIdf4GgHu79gwWhSoa_",
+          "1_HBm_LGtNk30Oe-Tet1-gKuKhaAr4qJm",
+          "1fowr5UBR7UIAAbEjDCBmAO9sMMPpcRc-",
+          "1-OVlShZR5IUCWxOrzavtoNencNycAI5f",
+          "10ilJHAhP_7O1RAd2NXY4whX7NmRtwtot",
+          "1MOT599kZTmyHS2dBwT7aeKJMTOui43Lj",
+          "17c1I8oigbkCCUuDKgNWHChBL-V9YCuIK",
+          "1kF9CrPIVHIE-gUZ1QkzlxA1ID9B1szdL",
+          "12MoKyuXR0DKGTDJWD00937gYX1eujXDG",
+          "1FwCX91soNLKiwB3kobUeZ1rTZxguVRJW",
+          "1Rvej0okjyb1gfzxJAIioOXz3bJ4lU4af",
+          "1gtl92f77IURJOq8HyjdEQxOWxfkddCS-",
+          "1Txg2nq1KqnI39GVX5SNfFv2WdA2Kx9g-",
+          "1mOUvODIfJtzgIa8Q8_iIcPjXO4gHwbSr",
+          "15HKP_cps9nI219235KdGsTT3TzmtkTt3",
+          "1mVvfIIdy-pNTuMrwcfJNAPfdeM63rCT_",
+          "1Vtge8UGGon5kO9uriEtlji1-Ql--3e57",
+          "1rr8sfFJNOnza46g26s_ngYoAl57B2DTA",
+          "1jdQq2TTnNHhmvLnBQi4wGgta7kRN_mj1",
+          "1YDh1x2Ig5KIid4ALEdKvmZ_fwyF4SGYY",
+          "1JEDH-WAIYAdUGo29R38ABLzCq0hXSkUz",
+          "1ncOvvi1xsQYt1qO30EOwAn34X_hpXqKt",
+          "1i4syoXjgEYT_LDCo4471i1m1rlqsln4F",
+          "1MJUMGGOuInvDMvgTTS82jVylx1ROagQj",
+          "1QU7hEGVTp8BXSuxz9x-UDUiyRfwgvdbU",
+          "1mDa-6iOKOIPU8OAB-HDxuz1Xcxdka-D0",
+          "1iu2eYTopmPN21v4tBTUG43sI4d8BRK04",
+          "14S1kEjj01Vl3Zn9_EmryxdLJtDZNNFez",
+          "1yJJ4dTeNl9FI2VyyUO7jcZogPhZ6yeVu",
+          "1i4y8xFE69Wsj0axdevxt8_5sI8zSiCZf",
+          "1vwu7ovQy4-npRoX_I0O65RndOCmJCz7T",
+          "1YLQJFPF9wMn_dX6ti0EQWCHLtQ-c80Ss",
+          "1-oNaSLBMYLOVGaDx4HCJFOzjxJZzmNkh",
+          "19jkOxmo5ePnEI1o1ZrbLrVL1LcFYH2i7"
+        ],
+        "num_clips": 91,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1755,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1605,
+        "max_total_words": 1955,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 3600000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "yt bz0AW5K5 GE 3349 3362 v1 siamo tutti uomini di frontiera",
+            "source_text": "yt bz0AW5K5 GE 3349 3362 v1 siamo tutti uomini di frontiera",
+            "clip_ids": [
+              "1zo8R1OV38u3wF0Q__bmJo1B-e6CzXXk4"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "desiderio e azione",
+            "source_text": "desiderio e azione",
+            "clip_ids": [
+              "1mS6Rwv0OjQSqtMSJCIh6PAiBUVjM12Z-"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "perch tradiscono",
+            "source_text": "perch tradiscono",
+            "clip_ids": [
+              "1Rafdare78JsMY9IWLCVx7ClxPeQYnnEm"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "nichilisti attivi agiscono",
+            "source_text": "nichilisti attivi agiscono",
+            "clip_ids": [
+              "1A4Z2vKvY8elb4Z3bJRIlDe_1cm0_HSyG"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "non ripiegarti sul dolore",
+            "source_text": "non ripiegarti sul dolore",
+            "clip_ids": [
+              "1v641ZR7IDGHL0SJDxXJcEKPyAmQrJJit"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Raccordo: perch si tradisce",
+            "source_text": "Osserva bene cosa accade qui intorno a perch si tradisce prima del prossimo estratto.",
+            "target_words": 14,
+            "clip_ids": [
+              "1ovumHbrhInDMfaDx5Sb_WCowBsUCGZ-s"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "perch si tradisce",
+            "source_text": "perch si tradisce",
+            "clip_ids": [
+              "1qsrdy9f03hMKEjre1a6EDlhQvRFp3iIs"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "Raccordo: 19NjZoCqdhs Empatia spenta e nascita del bullo",
+            "source_text": "Tieni bene a mente questo snodo centrale su 19NjZoCqdhs Empatia spenta e nascita per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1KoNZr5LlJfEg2Ll7ubtF5fRZ5nHdzdT9"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "19NjZoCqdhs Empatia spenta e nascita del bullo",
+            "source_text": "19NjZoCqdhs Empatia spenta e nascita del bullo",
+            "clip_ids": [
+              "1nPs5KBIHX2_VLooCPz4BiVo7qn9ylrov"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "Raccordo: 19NjZoCqdhs Paura e angoscia lesperienza del nulla",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a 19NjZoCqdhs Paura e angoscia lesperienza da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1n5JkjLnbeA4KEjPMuTpQTh4vSxWIGJOm"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "19NjZoCqdhs Paura e angoscia lesperienza del nulla",
+            "source_text": "19NjZoCqdhs Paura e angoscia lesperienza del nulla",
+            "clip_ids": [
+              "1ZFmE8nh4SCMAv2I6JuVJuBEnlw7rfqQp"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "Raccordo: 19NjZoCqdhs La rete un mondo non un mezzo",
+            "source_text": "Ascolta con molta attenzione questo passaggio su 19NjZoCqdhs La rete un mondo prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1wC4HEEsLNu-JBCArBQnltqW_qr5lT2hY"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "19NjZoCqdhs La rete un mondo non un mezzo",
+            "source_text": "19NjZoCqdhs La rete un mondo non un mezzo",
+            "clip_ids": [
+              "1midsG9b9NijF6u3yD3REJjZdr6RqWzQe"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "Raccordo: democrazia vera asili salute istruzione",
+            "source_text": "Qui emerge subito un punto chiave su democrazia vera asili salute istruzione da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "13nLG55atd4Nc_HnwMdY1Lo6_EXs0Z9dF"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "democrazia vera asili salute istruzione",
+            "source_text": "democrazia vera asili salute istruzione",
+            "clip_ids": [
+              "1Qfjk2WqVcW9BSCjvM0Blm9e0lHzgurXT"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Raccordo: yt bz0AW5K5 GE 3531 3571 v1 i diritti dell uomo valgono solo se incl",
+            "source_text": "Osserva bene cosa accade qui intorno a yt bz0AW5K5 GE 3531 3571 prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "16P4gn7ToKyN_P1Q4axBWJLfKLSI8iipL"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "yt bz0AW5K5 GE 3531 3571 v1 i diritti dell uomo valgono solo se incl",
+            "source_text": "yt bz0AW5K5 GE 3531 3571 v1 i diritti dell uomo valgono solo se incl",
+            "clip_ids": [
+              "17FouOoVnLvVTgI7iWKVolZmPD8rxx0Zl"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Raccordo: libia deserto e barca il coraggio biolog",
+            "source_text": "Tieni bene a mente questo snodo centrale su libia deserto e barca il per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1eNS1kkGopNB1dI5vPjLh5au-sITorFra"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "libia deserto e barca il coraggio biolog",
+            "source_text": "libia deserto e barca il coraggio biolog",
+            "clip_ids": [
+              "1ezaCTx5zS04qlHS_UUlvn41TX5gxi9-t"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "Raccordo: come essere felici",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a come essere felici da ascoltare fino in fondo.",
+            "target_words": 14,
+            "clip_ids": [
+              "1DOM70BAbYgKhSUZXt4kj5FjA46TCWjtF"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "come essere felici",
+            "source_text": "come essere felici",
+            "clip_ids": [
+              "1fBYsTgHsW2dDDwkeGu8YFplE5xg2gIrz"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Raccordo: nihilisti attivi contro tristi passivi",
+            "source_text": "Ascolta con molta attenzione questo passaggio su nihilisti attivi contro tristi passivi prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1ksi_PklR774oC1SNWDF4QI3Ex8S-xaNy"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "nihilisti attivi contro tristi passivi",
+            "source_text": "nihilisti attivi contro tristi passivi",
+            "clip_ids": [
+              "1M4-10iEoSEJgVs7nHkcy8QlKLJH6imKg"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Raccordo: yt bz0AW5K5 GE 3338 3377 v1 i migranti confondono i confini siamo uo",
+            "source_text": "Qui emerge subito un punto chiave su yt bz0AW5K5 GE 3338 3377 da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1b2lzJGh8OIttGJ9QonhMzvuBsWQZZ21o"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "yt bz0AW5K5 GE 3338 3377 v1 i migranti confondono i confini siamo uo",
+            "source_text": "yt bz0AW5K5 GE 3338 3377 v1 i migranti confondono i confini siamo uo",
+            "clip_ids": [
+              "1GyXfjQ-3WkKtsKZ7_pXR2GgIalXYBbZO"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Raccordo: 19NjZoCqdhs Il cellulare la libert e la dipendenza",
+            "source_text": "Osserva bene cosa accade qui intorno a 19NjZoCqdhs Il cellulare la libert prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "13XK2AsBSadaqvZK6r2tnxa2uwgsGPJx6"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "19NjZoCqdhs Il cellulare la libert e la dipendenza",
+            "source_text": "19NjZoCqdhs Il cellulare la libert e la dipendenza",
+            "clip_ids": [
+              "1pXLKxXZP3iq6re1P949bEa5ah2n5Uv-p"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "Raccordo: 19NjZoCqdhs La pubblicit produce bisogni non beni",
+            "source_text": "Tieni bene a mente questo snodo centrale su 19NjZoCqdhs La pubblicit produce bisogni per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1BDLX-OT6t79GEmcNR0wyFFq9RzaX03bu"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "19NjZoCqdhs La pubblicit produce bisogni non beni",
+            "source_text": "19NjZoCqdhs La pubblicit produce bisogni non beni",
+            "clip_ids": [
+              "1ujbM6cel4qC38kiDNBuf031KWuYbQpVo"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Raccordo: i bulli non hanno risonanza emotiva insu",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a i bulli non hanno risonanza da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1se_J8YoPEovGL0qGMjnevmlJWbEgvBo4"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "i bulli non hanno risonanza emotiva insu",
+            "source_text": "i bulli non hanno risonanza emotiva insu",
+            "clip_ids": [
+              "1D3zIQS49s14VMVZI0cvx-sI-nrya7MlF"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Raccordo: classi da 15 non 30 la scuola deve segui",
+            "source_text": "Ascolta con molta attenzione questo passaggio su classi da 15 non 30 prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "19tF5gcWvJwq0c5qIlYdSRMZK3nAniUvK"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "classi da 15 non 30 la scuola deve segui",
+            "source_text": "classi da 15 non 30 la scuola deve segui",
+            "clip_ids": [
+              "1vONmGGI-Hy3ceXfxCtxW_uJFwhU-n8Ql"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Raccordo: abbiamo tolto il futuro ai giovani",
+            "source_text": "Qui emerge subito un punto chiave su abbiamo tolto il futuro ai da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1wmaqeKjD8HBVxHCXbJYM_FvKrFGJRgIf"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "abbiamo tolto il futuro ai giovani",
+            "source_text": "abbiamo tolto il futuro ai giovani",
+            "clip_ids": [
+              "1Of3hr1ubAmiON4ndnPKBP1twVIT5vm8R"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "Raccordo: yt bz0AW5K5 GE 3286 3325 v1 siamo viaggiatori professionisti di spos",
+            "source_text": "Osserva bene cosa accade qui intorno a yt bz0AW5K5 GE 3286 3325 prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1GIdPK5Slth9Wkx6efv325_qsKbG3hKQk"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "yt bz0AW5K5 GE 3286 3325 v1 siamo viaggiatori professionisti di spos",
+            "source_text": "yt bz0AW5K5 GE 3286 3325 v1 siamo viaggiatori professionisti di spos",
+            "clip_ids": [
+              "1D5kZqNBfu_1MRdgY7dQB1qAJQ-hC_fp8"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "Raccordo: nevrosi conflitto psicosi disgregazi",
+            "source_text": "Tieni bene a mente questo snodo centrale su nevrosi conflitto psicosi disgregazi per capire il seguito.",
+            "target_words": 16,
+            "clip_ids": [
+              "1lDlheVnoLA9bytxXoyNT5kYVqe5IB7Pe"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "nevrosi conflitto psicosi disgregazi",
+            "source_text": "nevrosi conflitto psicosi disgregazi",
+            "clip_ids": [
+              "1WlesT7QZ8wa9alytg39mSaRuS5Av9AD3"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "Raccordo: la salvezza nell azione",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a la salvezza nell azione da ascoltare fino in fondo.",
+            "target_words": 15,
+            "clip_ids": [
+              "1Mmksj0_4QF1Fy_Lm3xB4ceWybEhauzaW"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "la salvezza nell azione",
+            "source_text": "la salvezza nell azione",
+            "clip_ids": [
+              "1YA0WCOXD8Z3oswoKmXggI6jxwwx7RgHc"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Raccordo: zetos i greci chiamavano l uomo mortale",
+            "source_text": "Ascolta con molta attenzione questo passaggio su zetos i greci chiamavano l prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "16tAeQBHv6SIWEpx1H4XqX-84szfWT4jv"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-19",
+            "kind": "clip",
+            "topic": "zetos i greci chiamavano l uomo mortale",
+            "source_text": "zetos i greci chiamavano l uomo mortale",
+            "clip_ids": [
+              "1z4Y8MlAA7DiNXScs1x8txwHzEW7mcE55"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "Raccordo: prometeo e la tecnica scatenata il senso",
+            "source_text": "Qui emerge subito un punto chiave su prometeo e la tecnica scatenata da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1c1D2O3FAGcKUDTnMAHr7tBZqlC_ez8s1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-20",
+            "kind": "clip",
+            "topic": "prometeo e la tecnica scatenata il senso",
+            "source_text": "prometeo e la tecnica scatenata il senso",
+            "clip_ids": [
+              "1tG04gioaLHANIpHrBuQMpKqwQrZgAZ6a"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-21",
+            "kind": "narration",
+            "topic": "Raccordo: 19NjZoCqdhs Franz Stangl e le emozioni rimosse nella macchina",
+            "source_text": "Osserva bene cosa accade qui intorno a 19NjZoCqdhs Franz Stangl e le prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "12HWUJXZBJuy1cxP3Khw_62DBJrUGH1j2"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-21",
+            "kind": "clip",
+            "topic": "19NjZoCqdhs Franz Stangl e le emozioni rimosse nella macchina",
+            "source_text": "19NjZoCqdhs Franz Stangl e le emozioni rimosse nella macchina",
+            "clip_ids": [
+              "174wDgcS69Eh9bKpBAYHEXHueSPFPPCSg"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-22",
+            "kind": "narration",
+            "topic": "Raccordo: 19NjZoCqdhs Let della tecnica razionalit senza senso",
+            "source_text": "Tieni bene a mente questo snodo centrale su 19NjZoCqdhs Let della tecnica razionalit per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "126LqZ6z8WQfGVCYG4o6sQnpL4A2qJrNG"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-22",
+            "kind": "clip",
+            "topic": "19NjZoCqdhs Let della tecnica razionalit senza senso",
+            "source_text": "19NjZoCqdhs Let della tecnica razionalit senza senso",
+            "clip_ids": [
+              "1pmmLFGpInN4W87y0Nu_N-zmZBFczIhgO"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 60000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-23",
+            "kind": "narration",
+            "topic": "Raccordo: 19NjZoCqdhs Le emozioni sono reazioni affettive del cervello antico",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a 19NjZoCqdhs Le emozioni sono reazioni da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1X0LJosPCqH-P2qBcN21msct6FkOalVTN"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-23",
+            "kind": "clip",
+            "topic": "19NjZoCqdhs Le emozioni sono reazioni affettive del cervello antico",
+            "source_text": "19NjZoCqdhs Le emozioni sono reazioni affettive del cervello antico",
+            "clip_ids": [
+              "1wEep-ayRIRKmKkeLBTdIGNf4xp_uaj12"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-24",
+            "kind": "narration",
+            "topic": "Raccordo: in ricordo di severino",
+            "source_text": "Ascolta con molta attenzione questo passaggio su in ricordo di severino prima della prossima sequenza.",
+            "target_words": 15,
+            "clip_ids": [
+              "1TxTKPyowfTRb2atUrgzEUucr87IQfrtX"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-24",
+            "kind": "clip",
+            "topic": "in ricordo di severino",
+            "source_text": "in ricordo di severino",
+            "clip_ids": [
+              "131HqeMHzuI16WkxvUV04GBh_A7craiHA"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-25",
+            "kind": "narration",
+            "topic": "Raccordo: nefesh non vuol dire anima vuol dire vit",
+            "source_text": "Qui emerge subito un punto chiave su nefesh non vuol dire anima da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1ivIWxawJkRVx96Erb-ZwQhIxhrMC_xib"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-25",
+            "kind": "clip",
+            "topic": "nefesh non vuol dire anima vuol dire vit",
+            "source_text": "nefesh non vuol dire anima vuol dire vit",
+            "clip_ids": [
+              "1q6uwkwM5SfYr1JZmNOdIJ1vo-WvJnEyq"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-26",
+            "kind": "narration",
+            "topic": "Raccordo: in analisi si parla del mondo dell infan",
+            "source_text": "Osserva bene cosa accade qui intorno a in analisi si parla del prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1im3ERfO3h2x8gWYJOREi9GQZzSVlN5Zj"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-26",
+            "kind": "clip",
+            "topic": "in analisi si parla del mondo dell infan",
+            "source_text": "in analisi si parla del mondo dell infan",
+            "clip_ids": [
+              "1CKI4J_6NOzQPngRsl0loplU_Ndx8HiLU"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-27",
+            "kind": "narration",
+            "topic": "Raccordo: aristotele senza comunit o sei bestia o",
+            "source_text": "Tieni bene a mente questo snodo centrale su aristotele senza comunit o sei per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1NAVsmEeRTHlx_NIdf4GgHu79gwWhSoa_"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-27",
+            "kind": "clip",
+            "topic": "aristotele senza comunit o sei bestia o",
+            "source_text": "aristotele senza comunit o sei bestia o",
+            "clip_ids": [
+              "1_HBm_LGtNk30Oe-Tet1-gKuKhaAr4qJm"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-28",
+            "kind": "narration",
+            "topic": "Raccordo: ulisse irato dai proci ecco il rapporto",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a ulisse irato dai proci ecco da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1fowr5UBR7UIAAbEjDCBmAO9sMMPpcRc-"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-28",
+            "kind": "clip",
+            "topic": "ulisse irato dai proci ecco il rapporto",
+            "source_text": "ulisse irato dai proci ecco il rapporto",
+            "clip_ids": [
+              "1-OVlShZR5IUCWxOrzavtoNencNycAI5f"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-29",
+            "kind": "narration",
+            "topic": "Raccordo: depressione nuova dal senso di colpa al",
+            "source_text": "Ascolta con molta attenzione questo passaggio su depressione nuova dal senso di prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "10ilJHAhP_7O1RAd2NXY4whX7NmRtwtot"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-29",
+            "kind": "clip",
+            "topic": "depressione nuova dal senso di colpa al",
+            "source_text": "depressione nuova dal senso di colpa al",
+            "clip_ids": [
+              "1MOT599kZTmyHS2dBwT7aeKJMTOui43Lj"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-30",
+            "kind": "narration",
+            "topic": "Raccordo: quando la vita ti ribalta",
+            "source_text": "Qui emerge subito un punto chiave su quando la vita ti ribalta da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "17c1I8oigbkCCUuDKgNWHChBL-V9YCuIK"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-30",
+            "kind": "clip",
+            "topic": "quando la vita ti ribalta",
+            "source_text": "quando la vita ti ribalta",
+            "clip_ids": [
+              "1kF9CrPIVHIE-gUZ1QkzlxA1ID9B1szdL"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-31",
+            "kind": "narration",
+            "topic": "Raccordo: devi agire devi agire",
+            "source_text": "Osserva bene cosa accade qui intorno a devi agire devi agire prima del prossimo estratto.",
+            "target_words": 15,
+            "clip_ids": [
+              "12MoKyuXR0DKGTDJWD00937gYX1eujXDG"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-31",
+            "kind": "clip",
+            "topic": "devi agire devi agire",
+            "source_text": "devi agire devi agire",
+            "clip_ids": [
+              "1FwCX91soNLKiwB3kobUeZ1rTZxguVRJW"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-32",
+            "kind": "narration",
+            "topic": "Raccordo: al libro possibile 2026",
+            "source_text": "Tieni bene a mente questo snodo centrale su al libro possibile 2026 per capire il seguito.",
+            "target_words": 16,
+            "clip_ids": [
+              "1Rvej0okjyb1gfzxJAIioOXz3bJ4lU4af"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-32",
+            "kind": "clip",
+            "topic": "al libro possibile 2026",
+            "source_text": "al libro possibile 2026",
+            "clip_ids": [
+              "1gtl92f77IURJOq8HyjdEQxOWxfkddCS-"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-33",
+            "kind": "narration",
+            "topic": "Raccordo: ci che fai ci che sei",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a ci che fai ci che da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1Txg2nq1KqnI39GVX5SNfFv2WdA2Kx9g-"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-33",
+            "kind": "clip",
+            "topic": "ci che fai ci che sei",
+            "source_text": "ci che fai ci che sei",
+            "clip_ids": [
+              "1mOUvODIfJtzgIa8Q8_iIcPjXO4gHwbSr"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-34",
+            "kind": "narration",
+            "topic": "Raccordo: nevrosi conflitto psicosi disgregazione",
+            "source_text": "Ascolta con molta attenzione questo passaggio su nevrosi conflitto psicosi disgregazione prima della prossima sequenza.",
+            "target_words": 15,
+            "clip_ids": [
+              "15HKP_cps9nI219235KdGsTT3TzmtkTt3"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-34",
+            "kind": "clip",
+            "topic": "nevrosi conflitto psicosi disgregazione",
+            "source_text": "nevrosi conflitto psicosi disgregazione",
+            "clip_ids": [
+              "1mVvfIIdy-pNTuMrwcfJNAPfdeM63rCT_"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-35",
+            "kind": "narration",
+            "topic": "Raccordo: yt bz0AW5K5 GE 2690 2703 v1 lascia solo la razionalit della tecnica",
+            "source_text": "Qui emerge subito un punto chiave su yt bz0AW5K5 GE 2690 2703 da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1Vtge8UGGon5kO9uriEtlji1-Ql--3e57"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-35",
+            "kind": "clip",
+            "topic": "yt bz0AW5K5 GE 2690 2703 v1 lascia solo la razionalit della tecnica",
+            "source_text": "yt bz0AW5K5 GE 2690 2703 v1 lascia solo la razionalit della tecnica",
+            "clip_ids": [
+              "1rr8sfFJNOnza46g26s_ngYoAl57B2DTA"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-36",
+            "kind": "narration",
+            "topic": "Raccordo: contro natura",
+            "source_text": "Osserva bene cosa accade qui intorno a contro natura prima del prossimo estratto.",
+            "target_words": 13,
+            "clip_ids": [
+              "1jdQq2TTnNHhmvLnBQi4wGgta7kRN_mj1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-36",
+            "kind": "clip",
+            "topic": "contro natura",
+            "source_text": "contro natura",
+            "clip_ids": [
+              "1YDh1x2Ig5KIid4ALEdKvmZ_fwyF4SGYY"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-37",
+            "kind": "narration",
+            "topic": "Raccordo: nefesh vuol dire vita non anima",
+            "source_text": "Tieni bene a mente questo snodo centrale su nefesh vuol dire vita non per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1JEDH-WAIYAdUGo29R38ABLzCq0hXSkUz"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-37",
+            "kind": "clip",
+            "topic": "nefesh vuol dire vita non anima",
+            "source_text": "nefesh vuol dire vita non anima",
+            "clip_ids": [
+              "1ncOvvi1xsQYt1qO30EOwAn34X_hpXqKt"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-38",
+            "kind": "narration",
+            "topic": "Raccordo: crisi del desiderio",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a crisi del desiderio da ascoltare fino in fondo.",
+            "target_words": 14,
+            "clip_ids": [
+              "1i4syoXjgEYT_LDCo4471i1m1rlqsln4F"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-38",
+            "kind": "clip",
+            "topic": "crisi del desiderio",
+            "source_text": "crisi del desiderio",
+            "clip_ids": [
+              "1MJUMGGOuInvDMvgTTS82jVylx1ROagQj"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-39",
+            "kind": "narration",
+            "topic": "Raccordo: il futuro tolto ai giovani",
+            "source_text": "Ascolta con molta attenzione questo passaggio su il futuro tolto ai giovani prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1QU7hEGVTp8BXSuxz9x-UDUiyRfwgvdbU"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-39",
+            "kind": "clip",
+            "topic": "il futuro tolto ai giovani",
+            "source_text": "il futuro tolto ai giovani",
+            "clip_ids": [
+              "1mDa-6iOKOIPU8OAB-HDxuz1Xcxdka-D0"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-40",
+            "kind": "narration",
+            "topic": "Raccordo: 19NjZoCqdhs HOOK Langoscia lesperienza del nulla",
+            "source_text": "Qui emerge subito un punto chiave su 19NjZoCqdhs HOOK Langoscia lesperienza del da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1iu2eYTopmPN21v4tBTUG43sI4d8BRK04"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-40",
+            "kind": "clip",
+            "topic": "19NjZoCqdhs HOOK Langoscia lesperienza del nulla",
+            "source_text": "19NjZoCqdhs HOOK Langoscia lesperienza del nulla",
+            "clip_ids": [
+              "14S1kEjj01Vl3Zn9_EmryxdLJtDZNNFez"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-41",
+            "kind": "narration",
+            "topic": "Raccordo: yt bz0AW5K5 GE 3352 3366 v1 storie sommerse dei popoli che non conos",
+            "source_text": "Osserva bene cosa accade qui intorno a yt bz0AW5K5 GE 3352 3366 prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1yJJ4dTeNl9FI2VyyUO7jcZogPhZ6yeVu"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-41",
+            "kind": "clip",
+            "topic": "yt bz0AW5K5 GE 3352 3366 v1 storie sommerse dei popoli che non conos",
+            "source_text": "yt bz0AW5K5 GE 3352 3366 v1 storie sommerse dei popoli che non conos",
+            "clip_ids": [
+              "1i4y8xFE69Wsj0axdevxt8_5sI8zSiCZf"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-42",
+            "kind": "narration",
+            "topic": "Raccordo: i giovani stanno male perch non hanno f",
+            "source_text": "Tieni bene a mente questo snodo centrale su i giovani stanno male perch per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1vwu7ovQy4-npRoX_I0O65RndOCmJCz7T"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-42",
+            "kind": "clip",
+            "topic": "i giovani stanno male perch non hanno f",
+            "source_text": "i giovani stanno male perch non hanno f",
+            "clip_ids": [
+              "1YLQJFPF9wMn_dX6ti0EQWCHLtQ-c80Ss"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-43",
+            "kind": "narration",
+            "topic": "Raccordo: 19NjZoCqdhs HOOK Le emozioni non sono razionalit",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a 19NjZoCqdhs HOOK Le emozioni non da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1-oNaSLBMYLOVGaDx4HCJFOzjxJZzmNkh"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-43",
+            "kind": "clip",
+            "topic": "19NjZoCqdhs HOOK Le emozioni non sono razionalit",
+            "source_text": "19NjZoCqdhs HOOK Le emozioni non sono razionalit",
+            "clip_ids": [
+              "19jkOxmo5ePnEI1o1ZrbLrVL1LcFYH2i7"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo finale: Crisi Del Desiderio E Tradimento: La Spiegazione Di Umberto Galimberti",
+            "source_text": "Il tradimento, nella lettura di Umberto Galimberti, raramente è soltanto un incidente morale da giudicare con superficialità. Spesso è il sintomo rumoroso di un desiderio che nella coppia si era spento molto tempo prima, soffocato dal silenzio, dalla routine o dalla paura di dirsi la verità. Quando il corpo smette di parlare e la relazione diventa pura amministrazione domestica, la vita cerca comunque una fessura da cui tornare a respirare. Questo non assolve le bugie né cancella il dolore di chi subisce una rottura, ma costringe a guardare più in profondità di un semplice pettegolezzo. Chiedersi perché si tradisce significa chiedersi che cosa abbiamo smesso di coltivare quando davamo l'altro per scontato. Solo chi accetta questa domanda scomoda può capire se un legame ha ancora linfa vitale oppure se sta sopravvivendo soltanto per inerzia.\n\nSe osservi questa vicenda nel suo insieme, capisci che i dettagli più importanti non stanno mai nel titolo ad effetto di un solo giorno, ma nella continuità dei comportamenti nel tempo.\n\nMolto spesso l'opinione pubblica si divide sul singolo episodio proprio perché perde di vista il contesto che lo ha preparato mesi o anni prima.\n\nMettere in fila le parole dei protagonisti e i fatti verificabili permette di andare oltre la reazione immediata e di cogliere la logica profonda di ciò che è accaduto.\n\nOgni passaggio visto fin qui aggiunge un tassello utile: preso da solo può sembrare secondario, ma unito agli altri cambia completamente la prospettiva finale.\n\nQuando l'attenzione mediatica si sposta troppo in fretta da una polemica all'altra, resta scoperta proprio la parte più scomoda del problema, quella che richiede responsabilità e memoria.\n\nGuardare i fatti nella loro sequenza reale significa anche riconoscere i segnali che erano già visibili prima che scoppiasse il caso del momento.\n\nNon si tratta di cercare colpevoli facili o spiegazioni consolatorie, ma di capire quali dinamiche umane, sociali o culturali continuano a ripetersi sotto i nostri occhi.\n\nAlla fine, ciò che resta davvero è la capacità di guardare con lucidità oltre la superficie del racconto mediatico, senza fermarsi alla prima versione comoda.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.",
+            "target_words": 1065,
+            "stock_folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN"
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "+10%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "galimberti-02-crisi-del-desiderio-tradimento",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#000000",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#1D4ED8",
+                "opacity": 0.65,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "bloom",
+              "radius": 14,
+              "intensity": 0.35,
+              "threshold": 0.85
+            },
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.02
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+            "folder_link": "https://drive.google.com/drive/folders/1JFriKTZ5q6s7rbs23DIMAuxx_LRoZGwN",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "1OmVstjygP2SsX7748ylyzGDdmYxcrE8C",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "pierone",
+    "reference": "job_1797363507356659710_0dd3144b",
+    "reason": "Serie 12 2026-12-16 galimberti-02-crisi-del-desiderio-tradimento: bounded clips, BGM Chill Beat 2, effetti leggeri alternati."
+  }
+}

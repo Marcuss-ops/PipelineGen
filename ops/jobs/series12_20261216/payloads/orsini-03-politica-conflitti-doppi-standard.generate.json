@@ -1,0 +1,1563 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "orsini-03-politica-conflitti-doppi-standard-20261216",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "orsini_03_politica_conflitti_doppi_standard",
+      "project": "orsini_03_politica_conflitti_doppi_standard",
+      "title": "Politica, Conflitti E Doppi Standard: L'Affondo Di Alessandro Orsini",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Tagliente, analitico, polemico e diretto su geopolitica e informazione.",
+      "style": "Longform italiano 35–50 minuti su Alessandro Orsini: guerra, geopolitica, NATO, Europa e politica italiana, raccordi brevi e epilogo finale.",
+      "source": {
+        "type": "clips",
+        "topic": "Politica italiana, conflitti internazionali e contraddizioni dell'Occidente negli interventi di Alessandro Orsini.",
+        "source_text": "Politica italiana, conflitti internazionali e contraddizioni dell'Occidente negli interventi di Alessandro Orsini. Quando si confrontano crisi diverse con metri di giudizio opposti, la credibilità internazionale crolla in un istante. È questo il nervo scoperto su cui insiste Alessandro Orsini ogni volta che mette a confronto le reazioni politiche e mediatiche dell'Occidente nei diversi teatri di guerra. Il diritto internazionale o vale per tutti, oppure si trasforma in un'arma retorica usata a intermittenza a seconda delle alleanze del momento. Portare alla luce queste contraddizioni dà fastidio perché toglie la vernice morale a scelte dettate dalla pura convenienza geopolitica. Ed è proprio per questo che continuare a confrontare le dichiarazioni di ieri con i fatti di oggi resta l'unico modo per non farsi raccontare una realtà a senso unico.",
+        "clip_ids": [
+          "1steIU2AnGoA989BGR1UQS0AgsJDTAIj8",
+          "1CPsihQeHAc3T01pV6MY7lau_iBKiWBZL",
+          "1NLhVP2hF8ZANtLvmrnGUccjxIvBxmC9p",
+          "1WOd7hnwi0YTb7WCxLpMK-ufhZz8m5jq8",
+          "1UvNG4-g9x3hw3_vUc_zHJNunGhtMLWND",
+          "1Msv8IkwD4Wnmu6HDw-LzU7nfsK-ZlOqB",
+          "1v1VX-TEFeJQxDVAshqHPZ80tbDKJ0Aim",
+          "1yhvUQDOcoaIR6l02buvAJ6ewhfYSU9an",
+          "128lmYMMTquXi88TbnUTkyX1zT8tQ35vy",
+          "1Ei8QogbsQznt9GUqKRtZJkvBClZLToct",
+          "1HKywOoq-xooIBLBFPJWwaOUsyDQVgDEL",
+          "1KDSDDNairhoZRTXFnU79Wu_ubKnrExjl",
+          "1xOS6SF-qtKqYfNc-9Nxv3_rXlcO835K-",
+          "145H_4kaNlCioJtW0LjrdR3qgjgAoZmEu",
+          "1QmQOzGm4sLJNreWwb7CWjqeGoUhuxAPK",
+          "1q91drsAEeDo1rM90GsRYeIGE_Qo54nhN",
+          "1eF3acuZbhYo41cUuKbbIlz-pE50YCFB_",
+          "1Nh7BjvkAT9Emlp5PELtkBoPIbTut3p4O",
+          "1PagHUtdUdyeXZRnAuwwCv4NfWuhC6Uqq",
+          "1b4GcBAuh4MHgUu1iwPhPgs_VZMS5_8ia",
+          "1OL10FcPAiWMPA_NImnbScI12YqpBAAUs",
+          "1ZlCWIojT9SYQ8HPSLHSZtF_PvtR0jZRi",
+          "1zSMmzlzjm9jYPkk5lq-hzhaA50bilrXu",
+          "1DvquMA6GyoHv7ul_Cgov--EJNwhQliga",
+          "1ktDve-DWZZxS1s2e2uwaHy1XT2HJDwE1",
+          "1tOaf1PsYoS3MANA2N-kaufx5jSv4Axih",
+          "1vFX6O7E5ymqv1VWwdBRUO97ODdv9LOi1",
+          "1SUB94vdJrRcfkgChCPvyRm3a7_8rZTYf",
+          "1Opsl3_7nEyEDcKy1Uex8KDYJPWQMS-eT",
+          "16imiVDW1bGxLyLZZW5a1WzNSjVrmzCEG",
+          "1uVe_fGga2pk8Vmo99zYKUfCU7wkT7WEx",
+          "1PQBDvGh8jJpB-wKMTUl4z2gQhHPcGAa4",
+          "1LID2J1ztAaudA3UuWE02k8tNFuR-67a_",
+          "1fr8l4boxMPEISEbh35wWRjc7NXtbzr-C",
+          "1puC2Owntt-urcpfiQX-yh6fFUoQOZFhZ",
+          "1s31zJ420tX1FhlrKW6Lug2qPPKCw2Lkm",
+          "1eeQb_2ZC9-OCZmh9b0D1oOKr3rE04_mh",
+          "1dm-3Q0VgiudUeeN2x0qKf6TpPfCTM-em",
+          "1neofy7DPCpISIepQrPSM9it6T_wN2idh",
+          "1JGZVGFKnwT0qeGZ09CN9F-qJPGCpE-Ql",
+          "1KVFNG0TrvG3tbH0BsoEo1OkVNHQvvjHb",
+          "1PMnn5QQ97vUZ_lgzxA_RBxtQWrXBWAJo",
+          "1Aw8TnpSl0p4nUUhvvHTWtWYZtc4UtZ2C",
+          "1Wzumbo1TAausOmf1v17zHxr9d1SDien7",
+          "1PkRIUjw5OOvFlkH8K5khFzzSndjcwl3s",
+          "1zjSfIt2X6rT3qr5U0Q4cmadHiDkRGocy",
+          "1enLG_xKTCtnxZO979QPMEGm2lBjjLstL",
+          "1LHYbJ26TFFSH3TZCeVLUNCkoR-mHKmNP",
+          "1isisGsvPPkHYeuV-VvllZ5TmM3_IFzzr",
+          "1ixD-aZFWTIQPxnpXmEMMWcLfhb38ziux",
+          "1aBCThLaThHVSeZe19Y2qEjea8Y1J3VFv",
+          "1zO9BWmpOWtg_CdfxkoNOvS0inJ_2JHjp",
+          "1ha0-OKvsRykZd0LTC8HHtGtZuDoeOtYG",
+          "1w3Ph3exzFVELxRYFq4MPeijY9Unv4Doq",
+          "1dGS412nMn9le03BhkttWYQN9wp6Oh4eQ",
+          "1PpuGUFEaPUGyD9KfH_s7SeHXN_o7AL71",
+          "1EiPkKVpiSQvtBTwrV9yjdU2DT2zCqNrn",
+          "12Y5rCP69iL7SYrAxvKgN_XYJibSfccW_",
+          "1IgJd2nbL5gMbHztT67rfJRqQwhfKJ2Ra",
+          "1H2lY6zXViYNSV5belsG2QBtXxmlGe-t6",
+          "1wvG4BCm1_79kNMIuA50j3PPl73do_F1i",
+          "1yC-vz8COg01lY1yD33jYmbuk5X6xatBt",
+          "1CbFqxierwqpHH0l5hpeEyrb0iPLrqFDs",
+          "1iD7P8SkpfdsaGlkyyb8SPleL22ML9hLK",
+          "1ELELsq8neyHm_CA8qhWj5s5rihPqRtPw",
+          "12_f2hSA3REp75RviAw8BPUUIvmcSc4I0",
+          "1JQFnePDkDWvl4Xyg4FjpknPby0FBPO1_",
+          "1SEmD0IfOF3-r7aobKVOj9_y3Lf2ZNycD",
+          "1Apbh_DrJc89mB2al5WgznW_s_DxXTHcH",
+          "1e3Rgi6gU995FZoFYMZTHbQAg54hQ9yVZ",
+          "1QFil8tcF8YGA3l167aWs0RDeKOVSO16m",
+          "1-vVsIBFW9ICn3_LLiUpe_hM0WvTcSfzm",
+          "1v68yCNA5Wbd7PasW9F1kUSOx3dt7ubJn",
+          "1BVGUFbKvlrrifJK81iMPT41QNOchdArz",
+          "1epJB0wpPHnhlSgHTE1xJSdQCvbLhUobl",
+          "1vusyzGKi35lHGkij-i4GXjB0YkDtPrpM",
+          "1nmjkzQNxCDlyZLfi2JXF-FW7cnBIzOQU",
+          "1W8vNXq7VJdtYyYstc97Z9OZ6LnaKqpRl",
+          "1xjzHgcxzoQu5v_UJoGzpgceSe4nvLUgX",
+          "1h6QAmonIovW2z4YdLWk8VuZbrnVOc9my",
+          "1n4Zfve12_H2gqUiP9ZwrIuEs0fh0EI_p",
+          "1Wh0eObYn7FFtKGpYazrWII3_fIEgxGP8",
+          "1K-a8-V2WA9IdzGuMVpkuyf9vH1s9MLNs",
+          "1Nha0Ks7mXE_CYPvfbI-xqBR4DsQh-Pr_",
+          "1-R9Jnm9766OcBJfWvHMKCdlIkAv_k9-x",
+          "1LN-fPSuZc9IZwQjIuKMt1i45-4YsnheV",
+          "1yL1DVXwnnDorePZimYzn2VcrZtZvvBI0",
+          "1ohgsZN3cewBO4hdyRuvz9WnlMSaMJtoT",
+          "1UD7mPpiWq0NCIrEJ22Bn0w3Vo2hAf4b1"
+        ],
+        "num_clips": 89,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1754,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1604,
+        "max_total_words": 1954,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 3600000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "meloni complice genocidio palestinese li",
+            "source_text": "meloni complice genocidio palestinese li",
+            "clip_ids": [
+              "1steIU2AnGoA989BGR1UQS0AgsJDTAIj8"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "vilfredo pareto sociologia politica",
+            "source_text": "vilfredo pareto sociologia politica",
+            "clip_ids": [
+              "1CPsihQeHAc3T01pV6MY7lau_iBKiWBZL"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "a gaza abbiamo un genocidio",
+            "source_text": "a gaza abbiamo un genocidio",
+            "clip_ids": [
+              "1NLhVP2hF8ZANtLvmrnGUccjxIvBxmC9p"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "un attacco contro giorgia meloni",
+            "source_text": "un attacco contro giorgia meloni",
+            "clip_ids": [
+              "1WOd7hnwi0YTb7WCxLpMK-ufhZz8m5jq8"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "meloni non inviare armi",
+            "source_text": "meloni non inviare armi",
+            "clip_ids": [
+              "1UvNG4-g9x3hw3_vUc_zHJNunGhtMLWND"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Raccordo: c_47 ebrei israeliani genocidio gaza sonda",
+            "source_text": "Tieni bene a mente questo snodo centrale su c_47 ebrei israeliani genocidio gaza per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1Msv8IkwD4Wnmu6HDw-LzU7nfsK-ZlOqB"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "c_47 ebrei israeliani genocidio gaza sonda",
+            "source_text": "c_47 ebrei israeliani genocidio gaza sonda",
+            "clip_ids": [
+              "1v1VX-TEFeJQxDVAshqHPZ80tbDKJ0Aim"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "Raccordo: crosetto governo fantoccio della casa bi",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a crosetto governo fantoccio della casa da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1yhvUQDOcoaIR6l02buvAJ6ewhfYSU9an"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "crosetto governo fantoccio della casa bi",
+            "source_text": "crosetto governo fantoccio della casa bi",
+            "clip_ids": [
+              "128lmYMMTquXi88TbnUTkyX1zT8tQ35vy"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "Raccordo: zelensky ricatta l occidente con la sogl",
+            "source_text": "Ascolta con molta attenzione questo passaggio su zelensky ricatta l occidente con prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1Ei8QogbsQznt9GUqKRtZJkvBClZLToct"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "zelensky ricatta l occidente con la sogl",
+            "source_text": "zelensky ricatta l occidente con la sogl",
+            "clip_ids": [
+              "1HKywOoq-xooIBLBFPJWwaOUsyDQVgDEL"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "Raccordo: evoluzione della dottrina nucleare russa",
+            "source_text": "Qui emerge subito un punto chiave su evoluzione della dottrina nucleare russa da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1KDSDDNairhoZRTXFnU79Wu_ubKnrExjl"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "evoluzione della dottrina nucleare russa",
+            "source_text": "evoluzione della dottrina nucleare russa",
+            "clip_ids": [
+              "1xOS6SF-qtKqYfNc-9Nxv3_rXlcO835K-"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "Raccordo: bombardamenti di trump jake sullivan con",
+            "source_text": "Osserva bene cosa accade qui intorno a bombardamenti di trump jake sullivan prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "145H_4kaNlCioJtW0LjrdR3qgjgAoZmEu"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "bombardamenti di trump jake sullivan con",
+            "source_text": "bombardamenti di trump jake sullivan con",
+            "clip_ids": [
+              "1QmQOzGm4sLJNreWwb7CWjqeGoUhuxAPK"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Raccordo: sfida pubblica cavo dragone smontare dal",
+            "source_text": "Tieni bene a mente questo snodo centrale su sfida pubblica cavo dragone smontare per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1q91drsAEeDo1rM90GsRYeIGE_Qo54nhN"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "sfida pubblica cavo dragone smontare dal",
+            "source_text": "sfida pubblica cavo dragone smontare dal",
+            "clip_ids": [
+              "1eF3acuZbhYo41cUuKbbIlz-pE50YCFB_"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Raccordo: zelensky ricatta trump a fox news minacc",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a zelensky ricatta trump a fox da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1Nh7BjvkAT9Emlp5PELtkBoPIbTut3p4O"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "zelensky ricatta trump a fox news minacc",
+            "source_text": "zelensky ricatta trump a fox news minacc",
+            "clip_ids": [
+              "1PagHUtdUdyeXZRnAuwwCv4NfWuhC6Uqq"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "Raccordo: trump 3 giorni perche non ha munizioni p",
+            "source_text": "Ascolta con molta attenzione questo passaggio su trump 3 giorni perche non prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1b4GcBAuh4MHgUu1iwPhPgs_VZMS5_8ia"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "trump 3 giorni perche non ha munizioni p",
+            "source_text": "trump 3 giorni perche non ha munizioni p",
+            "clip_ids": [
+              "1OL10FcPAiWMPA_NImnbScI12YqpBAAUs"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Raccordo: soluzione solo militare sul campo niente",
+            "source_text": "Qui emerge subito un punto chiave su soluzione solo militare sul campo da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1ZlCWIojT9SYQ8HPSLHSZtF_PvtR0jZRi"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "soluzione solo militare sul campo niente",
+            "source_text": "soluzione solo militare sul campo niente",
+            "clip_ids": [
+              "1zSMmzlzjm9jYPkk5lq-hzhaA50bilrXu"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Raccordo: patriot germania gia consegnati tempi ri",
+            "source_text": "Osserva bene cosa accade qui intorno a patriot germania gia consegnati tempi prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1DvquMA6GyoHv7ul_Cgov--EJNwhQliga"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "patriot germania gia consegnati tempi ri",
+            "source_text": "patriot germania gia consegnati tempi ri",
+            "clip_ids": [
+              "1ktDve-DWZZxS1s2e2uwaHy1XT2HJDwE1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Raccordo: dottrina nucleare russa testate anche su",
+            "source_text": "Tieni bene a mente questo snodo centrale su dottrina nucleare russa testate anche per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1tOaf1PsYoS3MANA2N-kaufx5jSv4Axih"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "dottrina nucleare russa testate anche su",
+            "source_text": "dottrina nucleare russa testate anche su",
+            "clip_ids": [
+              "1vFX6O7E5ymqv1VWwdBRUO97ODdv9LOi1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "Raccordo: attacco nucleare contro l ucraina senza",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a attacco nucleare contro l ucraina da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1SUB94vdJrRcfkgChCPvyRm3a7_8rZTYf"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "attacco nucleare contro l ucraina senza",
+            "source_text": "attacco nucleare contro l ucraina senza",
+            "clip_ids": [
+              "1Opsl3_7nEyEDcKy1Uex8KDYJPWQMS-eT"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Raccordo: situazione trump piuttosto tragica svilu",
+            "source_text": "Ascolta con molta attenzione questo passaggio su situazione trump piuttosto tragica svilu prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "16imiVDW1bGxLyLZZW5a1WzNSjVrmzCEG"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "situazione trump piuttosto tragica svilu",
+            "source_text": "situazione trump piuttosto tragica svilu",
+            "clip_ids": [
+              "1uVe_fGga2pk8Vmo99zYKUfCU7wkT7WEx"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Raccordo: testate nucleari se la cia scena dell uc",
+            "source_text": "Qui emerge subito un punto chiave su testate nucleari se la cia da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1PQBDvGh8jJpB-wKMTUl4z2gQhHPcGAa4"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "testate nucleari se la cia scena dell uc",
+            "source_text": "testate nucleari se la cia scena dell uc",
+            "clip_ids": [
+              "1LID2J1ztAaudA3UuWE02k8tNFuR-67a_"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Raccordo: yt GkzHwd AX8Y 936 971 v1 non pensavano assolutamente di entrare n",
+            "source_text": "Osserva bene cosa accade qui intorno a yt GkzHwd AX8Y 936 971 prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1fr8l4boxMPEISEbh35wWRjc7NXtbzr-C"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "yt GkzHwd AX8Y 936 971 v1 non pensavano assolutamente di entrare n",
+            "source_text": "yt GkzHwd AX8Y 936 971 v1 non pensavano assolutamente di entrare n",
+            "clip_ids": [
+              "1puC2Owntt-urcpfiQX-yh6fFUoQOZFhZ"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "Raccordo: bomba atomica iraniana medio oriente men",
+            "source_text": "Tieni bene a mente questo snodo centrale su bomba atomica iraniana medio oriente per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1s31zJ420tX1FhlrKW6Lug2qPPKCw2Lkm"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "bomba atomica iraniana medio oriente men",
+            "source_text": "bomba atomica iraniana medio oriente men",
+            "clip_ids": [
+              "1eeQb_2ZC9-OCZmh9b0D1oOKr3rE04_mh"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "Raccordo: falso zelensky mai proposto fine guerra",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a falso zelensky mai proposto fine da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1dm-3Q0VgiudUeeN2x0qKf6TpPfCTM-em"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "falso zelensky mai proposto fine guerra",
+            "source_text": "falso zelensky mai proposto fine guerra",
+            "clip_ids": [
+              "1neofy7DPCpISIepQrPSM9it6T_wN2idh"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "Raccordo: sconfitta strategica nato ucraina sventr",
+            "source_text": "Ascolta con molta attenzione questo passaggio su sconfitta strategica nato ucraina sventr prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1JGZVGFKnwT0qeGZ09CN9F-qJPGCpE-Ql"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "sconfitta strategica nato ucraina sventr",
+            "source_text": "sconfitta strategica nato ucraina sventr",
+            "clip_ids": [
+              "1KVFNG0TrvG3tbH0BsoEo1OkVNHQvvjHb"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Raccordo: nato senza armi non puo dare a zelensky",
+            "source_text": "Qui emerge subito un punto chiave su nato senza armi non puo da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1PMnn5QQ97vUZ_lgzxA_RBxtQWrXBWAJo"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-19",
+            "kind": "clip",
+            "topic": "nato senza armi non puo dare a zelensky",
+            "source_text": "nato senza armi non puo dare a zelensky",
+            "clip_ids": [
+              "1Aw8TnpSl0p4nUUhvvHTWtWYZtc4UtZ2C"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "Raccordo: russia unita controlla 343 seggi vittori",
+            "source_text": "Osserva bene cosa accade qui intorno a russia unita controlla 343 seggi prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1Wzumbo1TAausOmf1v17zHxr9d1SDien7"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-20",
+            "kind": "clip",
+            "topic": "russia unita controlla 343 seggi vittori",
+            "source_text": "russia unita controlla 343 seggi vittori",
+            "clip_ids": [
+              "1PkRIUjw5OOvFlkH8K5khFzzSndjcwl3s"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-21",
+            "kind": "narration",
+            "topic": "Raccordo: trump non sta fermando mai rilasciato in",
+            "source_text": "Tieni bene a mente questo snodo centrale su trump non sta fermando mai per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1zjSfIt2X6rT3qr5U0Q4cmadHiDkRGocy"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-21",
+            "kind": "clip",
+            "topic": "trump non sta fermando mai rilasciato in",
+            "source_text": "trump non sta fermando mai rilasciato in",
+            "clip_ids": [
+              "1enLG_xKTCtnxZO979QPMEGm2lBjjLstL"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-22",
+            "kind": "narration",
+            "topic": "Raccordo: nato deve ridiscutere ingresso ufficiale",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a nato deve ridiscutere ingresso ufficiale da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1LHYbJ26TFFSH3TZCeVLUNCkoR-mHKmNP"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-22",
+            "kind": "clip",
+            "topic": "nato deve ridiscutere ingresso ufficiale",
+            "source_text": "nato deve ridiscutere ingresso ufficiale",
+            "clip_ids": [
+              "1isisGsvPPkHYeuV-VvllZ5TmM3_IFzzr"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-23",
+            "kind": "narration",
+            "topic": "Raccordo: yt oq etVGj0tw 651 687 v1 zelensky disperato chiede congelare i co",
+            "source_text": "Ascolta con molta attenzione questo passaggio su yt oq etVGj0tw 651 687 prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1ixD-aZFWTIQPxnpXmEMMWcLfhb38ziux"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-23",
+            "kind": "clip",
+            "topic": "yt oq etVGj0tw 651 687 v1 zelensky disperato chiede congelare i co",
+            "source_text": "yt oq etVGj0tw 651 687 v1 zelensky disperato chiede congelare i co",
+            "clip_ids": [
+              "1aBCThLaThHVSeZe19Y2qEjea8Y1J3VFv"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-24",
+            "kind": "narration",
+            "topic": "Raccordo: oltre 80 ebrei israeliani favorevole gen",
+            "source_text": "Qui emerge subito un punto chiave su oltre 80 ebrei israeliani favorevole da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1zO9BWmpOWtg_CdfxkoNOvS0inJ_2JHjp"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-24",
+            "kind": "clip",
+            "topic": "oltre 80 ebrei israeliani favorevole gen",
+            "source_text": "oltre 80 ebrei israeliani favorevole gen",
+            "clip_ids": [
+              "1ha0-OKvsRykZd0LTC8HHtGtZuDoeOtYG"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-25",
+            "kind": "narration",
+            "topic": "Raccordo: nessuna concessione a putin scontro con",
+            "source_text": "Osserva bene cosa accade qui intorno a nessuna concessione a putin scontro prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1w3Ph3exzFVELxRYFq4MPeijY9Unv4Doq"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-25",
+            "kind": "clip",
+            "topic": "nessuna concessione a putin scontro con",
+            "source_text": "nessuna concessione a putin scontro con",
+            "clip_ids": [
+              "1dGS412nMn9le03BhkttWYQN9wp6Oh4eQ"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-26",
+            "kind": "narration",
+            "topic": "Raccordo: crosetto e zelensky putin si rivolse a g",
+            "source_text": "Tieni bene a mente questo snodo centrale su crosetto e zelensky putin si per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1PpuGUFEaPUGyD9KfH_s7SeHXN_o7AL71"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-26",
+            "kind": "clip",
+            "topic": "crosetto e zelensky putin si rivolse a g",
+            "source_text": "crosetto e zelensky putin si rivolse a g",
+            "clip_ids": [
+              "1EiPkKVpiSQvtBTwrV9yjdU2DT2zCqNrn"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-27",
+            "kind": "narration",
+            "topic": "Raccordo: soldati italiani bersagliati dai missili",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a soldati italiani bersagliati dai missili da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "12Y5rCP69iL7SYrAxvKgN_XYJibSfccW_"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-27",
+            "kind": "clip",
+            "topic": "soldati italiani bersagliati dai missili",
+            "source_text": "soldati italiani bersagliati dai missili",
+            "clip_ids": [
+              "1IgJd2nbL5gMbHztT67rfJRqQwhfKJ2Ra"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-28",
+            "kind": "narration",
+            "topic": "Raccordo: yt oq etVGj0tw 1249 1284 v1 trump smette patriot ucraina giro per gu",
+            "source_text": "Ascolta con molta attenzione questo passaggio su yt oq etVGj0tw 1249 1284 prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1H2lY6zXViYNSV5belsG2QBtXxmlGe-t6"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-28",
+            "kind": "clip",
+            "topic": "yt oq etVGj0tw 1249 1284 v1 trump smette patriot ucraina giro per gu",
+            "source_text": "yt oq etVGj0tw 1249 1284 v1 trump smette patriot ucraina giro per gu",
+            "clip_ids": [
+              "1wvG4BCm1_79kNMIuA50j3PPl73do_F1i"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-29",
+            "kind": "narration",
+            "topic": "Raccordo: trump vuole stop bombardamenti prezzo di",
+            "source_text": "Qui emerge subito un punto chiave su trump vuole stop bombardamenti prezzo da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1yC-vz8COg01lY1yD33jYmbuk5X6xatBt"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-29",
+            "kind": "clip",
+            "topic": "trump vuole stop bombardamenti prezzo di",
+            "source_text": "trump vuole stop bombardamenti prezzo di",
+            "clip_ids": [
+              "1CbFqxierwqpHH0l5hpeEyrb0iPLrqFDs"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-30",
+            "kind": "narration",
+            "topic": "Raccordo: draghi boston pareggio confuso controffe",
+            "source_text": "Osserva bene cosa accade qui intorno a draghi boston pareggio confuso controffe prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1iD7P8SkpfdsaGlkyyb8SPleL22ML9hLK"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-30",
+            "kind": "clip",
+            "topic": "draghi boston pareggio confuso controffe",
+            "source_text": "draghi boston pareggio confuso controffe",
+            "clip_ids": [
+              "1ELELsq8neyHm_CA8qhWj5s5rihPqRtPw"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-31",
+            "kind": "narration",
+            "topic": "Raccordo: obiettivo usa ingresso ucraina nato da o",
+            "source_text": "Tieni bene a mente questo snodo centrale su obiettivo usa ingresso ucraina nato per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "12_f2hSA3REp75RviAw8BPUUIvmcSc4I0"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-31",
+            "kind": "clip",
+            "topic": "obiettivo usa ingresso ucraina nato da o",
+            "source_text": "obiettivo usa ingresso ucraina nato da o",
+            "clip_ids": [
+              "1JQFnePDkDWvl4Xyg4FjpknPby0FBPO1_"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-32",
+            "kind": "narration",
+            "topic": "Raccordo: referendum 1 dicembre 1991 ucraina indip",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a referendum 1 dicembre 1991 ucraina da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1SEmD0IfOF3-r7aobKVOj9_y3Lf2ZNycD"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-32",
+            "kind": "clip",
+            "topic": "referendum 1 dicembre 1991 ucraina indip",
+            "source_text": "referendum 1 dicembre 1991 ucraina indip",
+            "clip_ids": [
+              "1Apbh_DrJc89mB2al5WgznW_s_DxXTHcH"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-33",
+            "kind": "narration",
+            "topic": "Raccordo: opinione pubblica italiana influenzata d",
+            "source_text": "Ascolta con molta attenzione questo passaggio su opinione pubblica italiana influenzata d prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1e3Rgi6gU995FZoFYMZTHbQAg54hQ9yVZ"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-33",
+            "kind": "clip",
+            "topic": "opinione pubblica italiana influenzata d",
+            "source_text": "opinione pubblica italiana influenzata d",
+            "clip_ids": [
+              "1QFil8tcF8YGA3l167aWs0RDeKOVSO16m"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-34",
+            "kind": "narration",
+            "topic": "Raccordo: ucraina senza patriot uscire dalla guerr",
+            "source_text": "Qui emerge subito un punto chiave su ucraina senza patriot uscire dalla da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1-vVsIBFW9ICn3_LLiUpe_hM0WvTcSfzm"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-34",
+            "kind": "clip",
+            "topic": "ucraina senza patriot uscire dalla guerr",
+            "source_text": "ucraina senza patriot uscire dalla guerr",
+            "clip_ids": [
+              "1v68yCNA5Wbd7PasW9F1kUSOx3dt7ubJn"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-35",
+            "kind": "narration",
+            "topic": "Raccordo: verit sostanziale guerra massacra impre",
+            "source_text": "Osserva bene cosa accade qui intorno a verit sostanziale guerra massacra impre prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1BVGUFbKvlrrifJK81iMPT41QNOchdArz"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-35",
+            "kind": "clip",
+            "topic": "verit sostanziale guerra massacra impre",
+            "source_text": "verit sostanziale guerra massacra impre",
+            "clip_ids": [
+              "1epJB0wpPHnhlSgHTE1xJSdQCvbLhUobl"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-36",
+            "kind": "narration",
+            "topic": "Raccordo: yt GkzHwd AX8Y 583 619 v1 la nato le ha rispettate prima volta dis",
+            "source_text": "Tieni bene a mente questo snodo centrale su yt GkzHwd AX8Y 583 619 per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1vusyzGKi35lHGkij-i4GXjB0YkDtPrpM"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-36",
+            "kind": "clip",
+            "topic": "yt GkzHwd AX8Y 583 619 v1 la nato le ha rispettate prima volta dis",
+            "source_text": "yt GkzHwd AX8Y 583 619 v1 la nato le ha rispettate prima volta dis",
+            "clip_ids": [
+              "1nmjkzQNxCDlyZLfi2JXF-FW7cnBIzOQU"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-37",
+            "kind": "narration",
+            "topic": "Raccordo: russia ha gia ottenuto ucraina fuori dal",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a russia ha gia ottenuto ucraina da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1W8vNXq7VJdtYyYstc97Z9OZ6LnaKqpRl"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-37",
+            "kind": "clip",
+            "topic": "russia ha gia ottenuto ucraina fuori dal",
+            "source_text": "russia ha gia ottenuto ucraina fuori dal",
+            "clip_ids": [
+              "1xjzHgcxzoQu5v_UJoGzpgceSe4nvLUgX"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-38",
+            "kind": "narration",
+            "topic": "Raccordo: legger tre documenti putin si oppone al",
+            "source_text": "Ascolta con molta attenzione questo passaggio su legger tre documenti putin si prima della prossima sequenza.",
+            "target_words": 16,
+            "clip_ids": [
+              "1h6QAmonIovW2z4YdLWk8VuZbrnVOc9my"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-38",
+            "kind": "clip",
+            "topic": "legger tre documenti putin si oppone al",
+            "source_text": "legger tre documenti putin si oppone al",
+            "clip_ids": [
+              "1n4Zfve12_H2gqUiP9ZwrIuEs0fh0EI_p"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-39",
+            "kind": "narration",
+            "topic": "Raccordo: non esiste trattativa condizioni occiden",
+            "source_text": "Qui emerge subito un punto chiave su non esiste trattativa condizioni occiden da seguire con grande attenzione.",
+            "target_words": 17,
+            "clip_ids": [
+              "1Wh0eObYn7FFtKGpYazrWII3_fIEgxGP8"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-39",
+            "kind": "clip",
+            "topic": "non esiste trattativa condizioni occiden",
+            "source_text": "non esiste trattativa condizioni occiden",
+            "clip_ids": [
+              "1K-a8-V2WA9IdzGuMVpkuyf9vH1s9MLNs"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-40",
+            "kind": "narration",
+            "topic": "Raccordo: la cina ritratta come nemico guerra per",
+            "source_text": "Osserva bene cosa accade qui intorno a la cina ritratta come nemico prima del prossimo estratto.",
+            "target_words": 16,
+            "clip_ids": [
+              "1Nha0Ks7mXE_CYPvfbI-xqBR4DsQh-Pr_"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-40",
+            "kind": "clip",
+            "topic": "la cina ritratta come nemico guerra per",
+            "source_text": "la cina ritratta come nemico guerra per",
+            "clip_ids": [
+              "1-R9Jnm9766OcBJfWvHMKCdlIkAv_k9-x"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-41",
+            "kind": "narration",
+            "topic": "Raccordo: zelensky vuole trascinare guerra sa che",
+            "source_text": "Tieni bene a mente questo snodo centrale su zelensky vuole trascinare guerra sa per capire il seguito.",
+            "target_words": 17,
+            "clip_ids": [
+              "1LN-fPSuZc9IZwQjIuKMt1i45-4YsnheV"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-41",
+            "kind": "clip",
+            "topic": "zelensky vuole trascinare guerra sa che",
+            "source_text": "zelensky vuole trascinare guerra sa che",
+            "clip_ids": [
+              "1yL1DVXwnnDorePZimYzn2VcrZtZvvBI0"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "cap-42",
+            "kind": "narration",
+            "topic": "Raccordo: russia puo caricare 15 testate nucleari",
+            "source_text": "Ecco l'estratto diretto dedicato proprio a russia puo caricare 15 testate da ascoltare fino in fondo.",
+            "target_words": 16,
+            "clip_ids": [
+              "1ohgsZN3cewBO4hdyRuvz9WnlMSaMJtoT"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-42",
+            "kind": "clip",
+            "topic": "russia puo caricare 15 testate nucleari",
+            "source_text": "russia puo caricare 15 testate nucleari",
+            "clip_ids": [
+              "1UD7mPpiWq0NCIrEJ22Bn0w3Vo2hAf4b1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo finale: Politica, Conflitti E Doppi Standard: L'Affondo Di Alessandro Orsini",
+            "source_text": "Quando si confrontano crisi diverse con metri di giudizio opposti, la credibilità internazionale crolla in un istante. È questo il nervo scoperto su cui insiste Alessandro Orsini ogni volta che mette a confronto le reazioni politiche e mediatiche dell'Occidente nei diversi teatri di guerra. Il diritto internazionale o vale per tutti, oppure si trasforma in un'arma retorica usata a intermittenza a seconda delle alleanze del momento. Portare alla luce queste contraddizioni dà fastidio perché toglie la vernice morale a scelte dettate dalla pura convenienza geopolitica. Ed è proprio per questo che continuare a confrontare le dichiarazioni di ieri con i fatti di oggi resta l'unico modo per non farsi raccontare una realtà a senso unico.\n\nSe osservi questa vicenda nel suo insieme, capisci che i dettagli più importanti non stanno mai nel titolo ad effetto di un solo giorno, ma nella continuità dei comportamenti nel tempo.\n\nMolto spesso l'opinione pubblica si divide sul singolo episodio proprio perché perde di vista il contesto che lo ha preparato mesi o anni prima.\n\nMettere in fila le parole dei protagonisti e i fatti verificabili permette di andare oltre la reazione immediata e di cogliere la logica profonda di ciò che è accaduto.\n\nOgni passaggio visto fin qui aggiunge un tassello utile: preso da solo può sembrare secondario, ma unito agli altri cambia completamente la prospettiva finale.\n\nQuando l'attenzione mediatica si sposta troppo in fretta da una polemica all'altra, resta scoperta proprio la parte più scomoda del problema, quella che richiede responsabilità e memoria.\n\nGuardare i fatti nella loro sequenza reale significa anche riconoscere i segnali che erano già visibili prima che scoppiasse il caso del momento.\n\nNon si tratta di cercare colpevoli facili o spiegazioni consolatorie, ma di capire quali dinamiche umane, sociali o culturali continuano a ripetersi sotto i nostri occhi.\n\nAlla fine, ciò che resta davvero è la capacità di guardare con lucidità oltre la superficie del racconto mediatico, senza fermarsi alla prima versione comoda.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.",
+            "target_words": 1065,
+            "stock_folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+            "stock_folder_link": "https://drive.google.com/drive/folders/1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT"
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "+10%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "orsini-03-politica-conflitti-doppi-standard",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#000000",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#E65100",
+                "opacity": 0.65,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "scanlines",
+              "amount": 0.1,
+              "wavelength": 0.018
+            },
+            {
+              "type": "chromatic_aberration",
+              "amount": 2
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+            "folder_link": "https://drive.google.com/drive/folders/1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "1OmVstjygP2SsX7748ylyzGDdmYxcrE8C",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "pierone",
+    "reference": "job_1797363507356659710_0dd3144b",
+    "reason": "Serie 12 2026-12-16 orsini-03-politica-conflitti-doppi-standard: bounded clips, BGM Chill Beat 2, effetti leggeri alternati."
+  }
+}

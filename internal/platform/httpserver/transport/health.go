@@ -406,9 +406,26 @@ func (h *HealthHandler) Ready(c *gin.Context) {
 // verdict for readyCacheTTL unless fresh is requested. Concurrent callers
 // share the single in-flight probe (singleflight) instead of each launching
 // the full probe set.
+//
+// Stale-while-revalidate: once a good verdict exists and its TTL expires, the
+// request returns the stale verdict immediately and one background goroutine
+// refreshes it. The ~17 live probes cost 3-4 s; before this change every poll
+// after TTL expiry paid that cost synchronously. A cold cache and ?fresh=true
+// still probe synchronously.
 func (h *HealthHandler) readyResponse(ctx context.Context, fresh bool) systemhealth.HealthResponse {
 	h.readyCacheMu.Lock()
-	if !fresh && !h.readyCacheAt.IsZero() && time.Since(h.readyCacheAt) < readyCacheTTL {
+	hasCache := !h.readyCacheAt.IsZero()
+	if !fresh && hasCache && time.Since(h.readyCacheAt) < readyCacheTTL {
+		resp := h.readyCacheResp
+		h.readyCacheMu.Unlock()
+		return resp
+	}
+	if !fresh && hasCache {
+		if h.readyCacheInflight == nil {
+			wait := make(chan struct{})
+			h.readyCacheInflight = wait
+			go h.refreshReadyCache(wait)
+		}
 		resp := h.readyCacheResp
 		h.readyCacheMu.Unlock()
 		return resp
@@ -434,6 +451,20 @@ func (h *HealthHandler) readyResponse(ctx context.Context, fresh bool) systemhea
 	resp := h.ready.CheckReady(probeCtx)
 	cancel()
 
+	h.storeReadyResult(resp, wait)
+	return resp
+}
+
+// refreshReadyCache runs one background probe (not tied to the HTTP request
+// context) and publishes its result.
+func (h *HealthHandler) refreshReadyCache(wait chan struct{}) {
+	probeCtx, cancel := context.WithTimeout(context.Background(), readyProbeTimeout)
+	defer cancel()
+	resp := h.ready.CheckReady(probeCtx)
+	h.storeReadyResult(resp, wait)
+}
+
+func (h *HealthHandler) storeReadyResult(resp systemhealth.HealthResponse, wait chan struct{}) {
 	h.readyCacheMu.Lock()
 	h.readyCacheResp = resp
 	// Never cache a failed probe: during a maintenance VACUUM /ready can
@@ -447,7 +478,6 @@ func (h *HealthHandler) readyResponse(ctx context.Context, fresh bool) systemhea
 	h.readyCacheInflight = nil
 	close(wait)
 	h.readyCacheMu.Unlock()
-	return resp
 }
 
 // /ready JSON shape is stable for operator tooling.

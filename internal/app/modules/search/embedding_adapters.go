@@ -8,7 +8,12 @@ import (
 	systemapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/system"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/embeddings"
+	"github.com/Marcuss-ops/PipelineGen/pkg/cacheutil"
 )
+
+// embeddingQueryCacheCapacity bounds the in-process query-vector cache. Each
+// E5 query vector is 768 float32 (~3 KB): 512 entries cap memory at ~1.5 MB.
+const embeddingQueryCacheCapacity = 512
 
 // searchEmbedAdapter was DELETED here on 2026-09-20. It bridged the
 // infrastructure embeddings.TextEmbedder to the application search.QueryEmbedder
@@ -23,6 +28,7 @@ import (
 // canonical embedding-channel registry.
 type embeddingRegistryAdapter struct {
 	adapters map[string]searchpkg.ChannelEncoder
+	cache    *cacheutil.LRU
 }
 
 var _ searchpkg.EmbeddingChannelRegistry = (*embeddingRegistryAdapter)(nil)
@@ -48,7 +54,7 @@ func NewEmbeddingRegistryAdapter(textEmbedder embeddings.TextEmbedder, siglipEnc
 	adapters[searchpkg.ChannelAudio] = notConfiguredAdapter{}
 	adapters[searchpkg.ChannelSparse] = notApplicableAdapter{}
 
-	return &embeddingRegistryAdapter{adapters: adapters}
+	return &embeddingRegistryAdapter{adapters: adapters, cache: cacheutil.NewLRU(embeddingQueryCacheCapacity)}
 }
 
 func (r *embeddingRegistryAdapter) EmbedQuery(ctx context.Context, channel string, text string) ([]float32, error) {
@@ -65,7 +71,25 @@ func (r *embeddingRegistryAdapter) EmbedQuery(ctx context.Context, channel strin
 	if !ok || adapter == nil {
 		return nil, fmt.Errorf("embeddingRegistryAdapter: channel %q: %w", channel, searchpkg.ErrChannelNotConfigured)
 	}
-	return adapter.EmbedTextQuery(ctx, text)
+	cacheKey := channel + "\x00" + text
+	if r.cache != nil {
+		if cached, hit := r.cache.Get(cacheKey); hit {
+			vec := cached.([]float32)
+			out := make([]float32, len(vec))
+			copy(out, vec)
+			return out, nil
+		}
+	}
+	vec, err := adapter.EmbedTextQuery(ctx, text)
+	if err != nil {
+		return nil, err
+	}
+	if r.cache != nil && len(vec) > 0 {
+		stored := make([]float32, len(vec))
+		copy(stored, vec)
+		r.cache.Put(cacheKey, stored)
+	}
+	return vec, nil
 }
 
 type textChannelEncoderAdapter struct {
