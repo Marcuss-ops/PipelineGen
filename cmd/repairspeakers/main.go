@@ -23,7 +23,6 @@ type mapRow struct {
 	Start          string   `json:"start"`
 	End            string   `json:"end"`
 	ContentHash    string   `json:"content_hash"`
-	DriveFileID    string   `json:"drive_file_id"`
 	FolderID       string   `json:"folder_id"`
 	OldSpeakers    []string `json:"old_speakers"`
 	NewSpeakers    []string `json:"new_speakers"`

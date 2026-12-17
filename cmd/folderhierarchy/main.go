@@ -301,25 +301,16 @@ func run(args []string) int {
 	}
 	rep := report{Subtrees: map[string]int{}}
 	catalogPaths := map[string]string{}
-	rows, err := db.QueryContext(ctx, `
-		SELECT DISTINCT folder_id, COALESCE(MAX(folder_path), '')
-		FROM media_assets WHERE folder_id <> '' GROUP BY folder_id ORDER BY folder_id`)
+	catalogLeaves, err := pgmedia.LoadFolderCatalogLeaves(ctx, db)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "folderhierarchy: catalog query: %v\n", err)
 		return 1
 	}
 	var leaves []string
-	for rows.Next() {
-		var id, path string
-		if err := rows.Scan(&id, &path); err != nil {
-			rows.Close()
-			fmt.Fprintf(os.Stderr, "folderhierarchy: scan catalog: %v\n", err)
-			return 1
-		}
-		leaves = append(leaves, id)
-		catalogPaths[id] = path
+	for _, leaf := range catalogLeaves {
+		leaves = append(leaves, leaf.FolderID)
+		catalogPaths[leaf.FolderID] = leaf.FolderPath
 	}
-	rows.Close()
 	rep.CatalogLeaves = len(leaves)
 	httpClient := &http.Client{Timeout: 120 * time.Second}
 	expect, err := loadJobExpectations(ctx, *jobsDir, *base, *token, httpClient)
