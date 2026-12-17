@@ -109,6 +109,10 @@ func buildFinalJobCompiledPlanTyped(scenes []FinalJobRemoteScene, overlayRows []
 	if delta := audio.DurationUS - timelineDurationUS; delta < -capabilityaudio.FinalAudioDurationToleranceUS || delta > finalJobAudioContainerPaddingToleranceUS {
 		return nil, nil, fmt.Errorf("final_job V2 final audio duration %dus does not match canonical timeline %dus", audio.DurationUS, timelineDurationUS)
 	}
+	// Remote Master V2 enforces BOTH abs(final_audio.duration_us - plan.duration_us) <= 1000us
+	// AND final_audio.duration_us == assets[final_audio].duration_us; align timelineDurationUS
+	// to audio.DurationUS so all three match the certified AAC container.
+	timelineDurationUS = audio.DurationUS
 	delivery := finalJobPlanDelivery()
 	fpsNum, fpsDen := int64(delivery.FPS.Num), int64(delivery.FPS.Den)
 	assets := &finalJobPlanAssets{}
@@ -164,8 +168,8 @@ func buildFinalJobCompiledPlanTyped(scenes []FinalJobRemoteScene, overlayRows []
 			Mode: "FINAL_AUDIO_COPY", AssetID: FinalJobStringValue(audioRef["asset_id"]),
 			SHA256: strings.ToLower(FinalJobStringValue(audioRef["sha256"])), SizeBytes: finalJobInt64(audioRef["size_bytes"]),
 			Codec: delivery.AudioCodec, SampleRateHz: delivery.AudioSampleRate, Channels: delivery.AudioChannels,
-			// Remote Master V2 enforces abs(final_audio.duration_us - plan.duration_us) <= 1000us;
-			// keep the physical container duration in plan.Assets and bind final_audio to the canonical timeline.
+			// Remote Master V2 enforces BOTH abs(final_audio.duration_us - plan.duration_us) <= 1000us
+			// AND final_audio.duration_us == assets[final_audio].duration_us; timelineDurationUS is aligned to audio.DurationUS.
 			DurationUS:       timelineDurationUS,
 			TimelineRevision: timelineRevision, TimelineSHA256: timelineSHA,
 		},

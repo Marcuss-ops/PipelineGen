@@ -496,8 +496,8 @@ func TestFinalJobCompiledPlanRepeatsWholeFileStockForTheAacTail(t *testing.T) {
 	if err := json.Unmarshal([]byte(raw), &plan); err != nil {
 		t.Fatal(err)
 	}
-	if plan.DurationUS != 4_979_000 {
-		t.Fatalf("plan duration = %d, want the canonical video timeline 4979000", plan.DurationUS)
+	if plan.DurationUS != 4_991_000 {
+		t.Fatalf("plan duration = %d, want the certified audio duration 4991000", plan.DurationUS)
 	}
 	if audio.DurationUS-plan.DurationUS > 65_000 {
 		t.Fatalf("audio padding = %d us, want <= 65000 us", audio.DurationUS-plan.DurationUS)
@@ -562,8 +562,8 @@ func TestFinalJobCompiledPlanAlignsDurationToCertifiedAudio(t *testing.T) {
 	if err := json.Unmarshal([]byte(raw), &plan); err != nil {
 		t.Fatalf("decode compiled plan: %v", err)
 	}
-	if plan.DurationUS != 19_704_000 || plan.FinalAudio.DurationUS != 19_704_000 {
-		t.Fatalf("plan/audio durations = %d/%d, want canonical timeline duration 19704000", plan.DurationUS, plan.FinalAudio.DurationUS)
+	if plan.DurationUS != audio.DurationUS || plan.FinalAudio.DurationUS != audio.DurationUS {
+		t.Fatalf("plan/audio durations = %d/%d, want certified audio duration %d", plan.DurationUS, plan.FinalAudio.DurationUS, audio.DurationUS)
 	}
 	if audio.DurationUS-plan.DurationUS > 65_000 {
 		t.Fatalf("audio padding = %d us, want <= 65000 us", audio.DurationUS-plan.DurationUS)
@@ -577,7 +577,7 @@ func TestFinalJobCompiledPlanAlignsDurationToCertifiedAudio(t *testing.T) {
 			timelineEnd = end
 		}
 	}
-	if timelineEnd != 473 {
-		t.Fatalf("video timeline ends at frame %d, want 473 frames for the canonical video duration", timelineEnd)
+	if timelineEnd != 474 {
+		t.Fatalf("video timeline ends at frame %d, want 474 frames for the certified audio duration", timelineEnd)
 	}
 }
