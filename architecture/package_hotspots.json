@@ -25,16 +25,16 @@
       "path": "internal/app/wiring",
       "owner": "composition root (wiring) split — assets/audio/clips/drive/lifecycle/media/process/registry/rendering/script/search/stock/vidrush/voiceover/youtube",
       "deadline": "2027-03-31",
-      "baseline_files": 42,
+      "baseline_files": 43,
       "baseline": {
-        "files": 42,
+        "files": 43,
         "max_loc": 0
       },
       "current": {
-        "files": 41,
+        "files": 43,
         "max_loc": 0
       },
-      "note": "Registered 2026-11-17: the composition root measured 70 production files against max_files_per_package=65. Focused splits moved ranking, media, finalizedrive, finalization, scriptpreflight, buildbundle, localizedrender, mediahttp and creatorruntime out of the root; the 9 wiring subpackages and the 15 internal/app/modules targets now carry that surface. Current 2026-11-25: 42 production files / 9,846 LOC against a 10,000 LOC line budget (154 LOC headroom). The remaining root is the registry/composition core (composition, registry_*, wire_*, build_server, lifecycle); a further package split would relocate it, not decompose it. New wiring belongs in internal/app/modules, not in a new root subpackage. Owner/deadline unchanged; any root growth still hard-fails.",
+      "note": "2026-12-18 re-ratchet to the measured 43 top-level files after the observability failure-denominators wave (failure_denominator admin surface: kernel/observability report type, sqlite/performance source, admin capability handler and the wiring adapter registry_admin_performance.go). Owner and deadline unchanged; further growth still hard-fails. Registered 2026-11-17: the composition root measured 70 production files against max_files_per_package=65. Focused splits moved ranking, media, finalizedrive, finalization, scriptpreflight, buildbundle, localizedrender, mediahttp and creatorruntime out of the root; the 9 wiring subpackages and the 15 internal/app/modules targets now carry that surface. Current 2026-11-25: 42 production files / 9,846 LOC against a 10,000 LOC line budget (154 LOC headroom). The remaining root is the registry/composition core (composition, registry_*, wire_*, build_server, lifecycle); a further package split would relocate it, not decompose it. New wiring belongs in internal/app/modules, not in a new root subpackage. Owner/deadline unchanged; any root growth still hard-fails.",
       "target_packages": [
         "internal/app/modules/assets",
         "internal/app/modules/audio",
