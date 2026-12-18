@@ -183,3 +183,162 @@ func TestBudgetAndMissingAssetViolations(t *testing.T) {
 		t.Fatalf("codes = %v, want budget_exceeded and missing_asset", codes)
 	}
 }
+
+func TestInvalidIntervalsAndNegativeStartAreDeterministic422(t *testing.T) {
+	c := cert("clip-a", FPS{24, 1}, 240, []int64{0}, true)
+	certs := map[string]MediaCertificate{"clip-a": c}
+	cases := []struct {
+		name string
+		p    Placement
+	}{
+		{"negative-start", Placement{SceneID: "s-neg", ClipID: "clip-a", SourceInMS: -100, SourceOutMS: 1000, Resolved: true}},
+		{"non-positive-window", Placement{SceneID: "s-zero", ClipID: "clip-a", SourceInMS: 1000, SourceOutMS: 1000, Resolved: true}},
+		{"inverted-window", Placement{SceneID: "s-inv", ClipID: "clip-a", SourceInMS: 2000, SourceOutMS: 1000, Resolved: true}},
+	}
+	for _, tc := range cases {
+		rep := Gate2(Plan{Revision: "rev", Placements: []Placement{tc.p}}, certs)
+		if rep.Valid || rep.Receipt != nil {
+			t.Fatalf("%s: report = %+v, want rejection without receipt", tc.name, rep)
+		}
+		if len(rep.Violations) != 1 || rep.Violations[0].Code != "invalid_interval" {
+			t.Fatalf("%s: violations = %+v, want one invalid_interval", tc.name, rep.Violations)
+		}
+		if rep.Violations[0].HTTPStatus != 422 || rep.Violations[0].Retryable {
+			t.Fatalf("%s: status/retryable = %d/%v, want deterministic 422", tc.name, rep.Violations[0].HTTPStatus, rep.Violations[0].Retryable)
+		}
+		if rep.Violations[0].Remediation == "" {
+			t.Fatalf("%s: remediation must be actionable", tc.name)
+		}
+	}
+}
+
+func TestWindowMappingToZeroFramesIsRejected(t *testing.T) {
+	// 1 fps source: a 400ms window rounds to zero frames.
+	c := cert("clip-low", FPS{1, 1}, 10, []int64{0}, true)
+	rep := Gate2(Plan{Revision: "rev", Placements: []Placement{{
+		SceneID: "s0", ClipID: "clip-low", SourceInMS: 0, SourceOutMS: 400, Resolved: true,
+	}}}, map[string]MediaCertificate{"clip-low": c})
+	if rep.Valid || len(rep.Violations) != 1 || rep.Violations[0].Code != "invalid_interval" || rep.Violations[0].RequestedFrames != 0 {
+		t.Fatalf("report = %+v, want invalid_interval with 0 frames", rep)
+	}
+}
+
+func TestInvalidCertificateIsRefusedPerScene(t *testing.T) {
+	plan := Plan{Revision: "rev", Placements: []Placement{{
+		SceneID: "s1", ClipID: "clip-a", SourceInMS: 0, SourceOutMS: 1000, Resolved: true,
+	}}}
+	broken := []struct {
+		name string
+		cert MediaCertificate
+	}{
+		{"missing-sha", MediaCertificate{AssetID: "clip-a", FPS: FPS{24, 1}, FrameCount: 240}},
+		{"zero-frames", MediaCertificate{AssetID: "clip-a", SHA256: "sha", FPS: FPS{24, 1}, FrameCount: 0}},
+		{"invalid-fps", MediaCertificate{AssetID: "clip-a", SHA256: "sha", FPS: FPS{0, 1}, FrameCount: 240}},
+	}
+	for _, tc := range broken {
+		rep := Gate2(plan, map[string]MediaCertificate{"clip-a": tc.cert})
+		if rep.Valid || rep.Receipt != nil || len(rep.Violations) != 1 || rep.Violations[0].Code != "certificate_invalid" {
+			t.Fatalf("%s: report = %+v, want certificate_invalid without receipt", tc.name, rep)
+		}
+	}
+}
+
+func TestGate1ValidatesKnownWindowsWithoutEmittingReceipt(t *testing.T) {
+	c := cert("clip-a", FPS{24, 1}, 240, []int64{0}, true)
+	certs := map[string]MediaCertificate{"clip-a": c}
+	okPlan := Plan{Revision: "rev", Placements: []Placement{{
+		SceneID: "s1", ClipID: "clip-a", SourceInMS: 0, SourceOutMS: 4000, Resolved: true,
+	}}}
+	rep := Gate1(okPlan, certs)
+	if !rep.Valid || rep.Receipt != nil || rep.NeedGate2 {
+		t.Fatalf("gate1 known valid window = %+v, want valid without receipt", rep)
+	}
+	badPlan := Plan{Revision: "rev", Placements: []Placement{{
+		SceneID: "s1", ClipID: "clip-a", SourceInMS: 0, SourceOutMS: 12000, Resolved: true,
+	}}}
+	rep = Gate1(badPlan, certs)
+	if rep.Valid || rep.Receipt != nil || len(rep.Violations) != 1 || rep.Violations[0].Code != "window_past_source" {
+		t.Fatalf("gate1 known overflow = %+v, want window_past_source", rep)
+	}
+}
+
+func TestMissingRevisionAndEmptyPlacementsRefused(t *testing.T) {
+	c := cert("clip-a", FPS{24, 1}, 240, []int64{0}, true)
+	certs := map[string]MediaCertificate{"clip-a": c}
+	rep := Gate1(Plan{Placements: []Placement{{SceneID: "s", ClipID: "clip-a", SourceInMS: 0, SourceOutMS: 1000, Resolved: true}}}, certs)
+	if rep.Valid || len(rep.Violations) != 1 || rep.Violations[0].Code != "plan_revision_missing" {
+		t.Fatalf("missing revision = %+v", rep)
+	}
+	rep = Gate1(Plan{Revision: "rev"}, certs)
+	if rep.Valid || len(rep.Violations) != 1 || rep.Violations[0].Code != "placements_missing" {
+		t.Fatalf("empty placements = %+v", rep)
+	}
+}
+
+func TestReceiptTamperedScenesOrWrongVersionRejected(t *testing.T) {
+	c := cert("clip-a", FPS{24, 1}, 240, []int64{0}, true)
+	plan := Plan{Revision: "rev", Placements: []Placement{{
+		SceneID: "s1", ClipID: "clip-a", SourceInMS: 0, SourceOutMS: 4000, Resolved: true,
+	}}}
+	certs := map[string]MediaCertificate{"clip-a": c}
+	rep := Gate2(plan, certs)
+	if !rep.Valid {
+		t.Fatalf("unexpected violations: %+v", rep.Violations)
+	}
+	// A tampered scene row (end frame widened) must not verify even though the
+	// plan digest is untouched.
+	tampered := *rep.Receipt
+	tampered.Scenes = append([]SceneReceipt(nil), rep.Receipt.Scenes...)
+	tampered.Scenes[0].EndFrame++
+	if err := VerifyReceipt(&tampered, plan, certs); err == nil {
+		t.Fatal("tampered receipt scene table accepted")
+	}
+	wrongVersion := *rep.Receipt
+	wrongVersion.Version = "framegate.receipt.v0"
+	if err := VerifyReceipt(&wrongVersion, plan, certs); err == nil {
+		t.Fatal("stale receipt version accepted")
+	}
+	if err := VerifyReceipt(nil, plan, certs); err == nil {
+		t.Fatal("nil receipt accepted")
+	}
+	// Asset replaced by a re-ingested copy with a different frame count.
+	replaced := cert("clip-a", FPS{24, 1}, 239, []int64{0}, true)
+	replaced.SHA256 = "sha-clip-a-reencoded"
+	if err := VerifyReceipt(rep.Receipt, plan, map[string]MediaCertificate{"clip-a": replaced}); err == nil {
+		t.Fatal("receipt accepted after the asset was replaced (new SHA and frame count)")
+	}
+	// Certificate removed from the catalog.
+	if err := VerifyReceipt(rep.Receipt, plan, map[string]MediaCertificate{}); err == nil {
+		t.Fatal("receipt accepted with the certificate missing")
+	}
+}
+
+func TestPlanDigestStableAcrossCertificateOrderAndKeyframeOrder(t *testing.T) {
+	c1 := cert("clip-a", FPS{24, 1}, 240, []int64{96, 0, 48}, true)
+	c2 := cert("clip-b", FPS{25, 1}, 250, []int64{0, 50}, true)
+	plan := Plan{Revision: "rev", ProjectScope: "p1", Policy: "canonical", Placements: []Placement{
+		{SceneID: "s1", ClipID: "clip-a", SourceInMS: 0, SourceOutMS: 4000, Resolved: true},
+		{SceneID: "s2", ClipID: "clip-b", SourceInMS: 0, SourceOutMS: 4000, Resolved: true},
+	}}
+	a := Gate2(plan, map[string]MediaCertificate{"clip-a": c1, "clip-b": c2})
+	b := Gate2(plan, map[string]MediaCertificate{"clip-b": c2, "clip-a": c1})
+	if !a.Valid || !b.Valid {
+		t.Fatalf("valid plans rejected: %+v / %+v", a.Violations, b.Violations)
+	}
+	if a.Receipt.PlanSHA256 != b.Receipt.PlanSHA256 {
+		t.Fatalf("plan digest depends on map order: %s vs %s", a.Receipt.PlanSHA256, b.Receipt.PlanSHA256)
+	}
+	if a.Receipt.ProjectScope != "p1" || a.Receipt.Policy != "canonical" {
+		t.Fatalf("receipt lost scope/policy: %+v", a.Receipt)
+	}
+}
+
+func TestBudgetExceededProducesNoReceipt(t *testing.T) {
+	c := cert("clip-a", FPS{24, 1}, 240, []int64{0}, true)
+	rep := Gate2(Plan{Revision: "rev", BudgetMS: 3000, Placements: []Placement{{
+		SceneID: "s1", ClipID: "clip-a", SourceInMS: 0, SourceOutMS: 4000, Resolved: true,
+	}}}, map[string]MediaCertificate{"clip-a": c})
+	if rep.Valid || rep.Receipt != nil || len(rep.Violations) != 1 || rep.Violations[0].Code != "budget_exceeded" {
+		t.Fatalf("report = %+v, want budget_exceeded without receipt", rep)
+	}
+}

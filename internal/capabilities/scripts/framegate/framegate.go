@@ -424,6 +424,9 @@ func VerifyReceipt(receipt *Receipt, plan Plan, certs map[string]MediaCertificat
 	if receipt.Version != ReceiptVersion {
 		return fmt.Errorf("framegate: receipt version %q is not %q", receipt.Version, ReceiptVersion)
 	}
+	if receipt.Gate != "gate2" {
+		return fmt.Errorf("framegate: receipt gate %q cannot certify a render plan (gate2 required)", receipt.Gate)
+	}
 	if receipt.PlanRevision != plan.Revision {
 		return fmt.Errorf("framegate: receipt plan revision %q does not match plan %q", receipt.PlanRevision, plan.Revision)
 	}
@@ -431,5 +434,24 @@ func VerifyReceipt(receipt *Receipt, plan Plan, certs map[string]MediaCertificat
 	if receipt.PlanSHA256 != expected {
 		return fmt.Errorf("framegate: receipt digest %s does not match current plan/certificates %s (stale preflight)", receipt.PlanSHA256, expected)
 	}
+	recomputed := Gate2(plan, certs)
+	if !recomputed.Valid || recomputed.Receipt == nil {
+		return fmt.Errorf("framegate: plan/certificates no longer pass gate2 (%d violations)", len(recomputed.Violations))
+	}
+	if !sameScenes(receipt.Scenes, recomputed.Receipt.Scenes) {
+		return errors.New("framegate: receipt scene table does not match the current plan/certificates (stale or tampered receipt)")
+	}
 	return nil
+}
+
+func sameScenes(a, b []SceneReceipt) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
 }

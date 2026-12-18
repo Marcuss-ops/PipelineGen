@@ -94,3 +94,49 @@ VELOX_REQUIRED_FIX="$required_fix" \
 - Garlasco 06 `SUCCEEDED` con `CERTIFIED_SUMMARY`, file Drive, durata
   audio/video certificata e nessuna scena fuori finestra. Ripetere la
   verifica su Malanga 01 prima di rilasciare i batch dipendenti.
+
+## Evidenza verificata — 2026-12-18
+
+**La "copertura" della tabella sopra era la stima TTS della scena, non la durata
+fisica della clip.** Le quattro cifre coincidono esattamente con `parole / 150 wpm`:
+37 parole → 14,8 s (cap-06), 29 parole → 11,6 s (cap-08), 28 parole → 11,2 s
+(cap-02), 16 parole → 6,4 s (cap-03).
+
+**Durata fisica certificata nel catalogo media** (`media_assets.duration_ms`,
+`metadata_json.video_stream_duration_ms`, `video_fps`, query read-only su
+`pipelinegen_media`):
+
+| Scena | Clip | Parole | Stima TTS (vecchia "copertura") | Durata fisica catalogo | fps | Richiesta render |
+|---|---|---:|---:|---:|---:|---:|
+| Garlasco 06 `cap-06` | `yt_o7RqneY0p7Y_1202_1237_v1` | 37→34 | 14,8 s | **35,0 s** | 24/1 | 16,0 s |
+| Garlasco 06 `cap-08` | `yt_0qYStIsqLOo_70_85_v1` | 29 | 11,6 s | **15,0 s** | 24/1 | 12,0 s |
+| Malanga 01 `cap-02` | `yt_fJkLLRZiMhQ_440_464_v1` | 28 | 11,2 s | **24,0 s** | 24/1 | 12,0 s |
+| Crepet 03 `cap-03` | `yt_fJkLLRZiMhQ_91_118_v1` | 16 | 6,4 s | **27,0 s** | 24/1 | 8,0 s |
+
+Con `536e2f5ff` (la durata fisica della clip non ricade più sulla durata della
+scena su finestre stimate) e `7b4514f5b` (propagazione di `SourceWindowEstimated`
+attraverso i checkpoint) tutte e quattro le richieste stanno dentro la clip
+fisica: **nessuno split o cambio clip necessario** per questi casi. Il payload
+di Garlasco 06 ha già `cap-06` a 34 parole (`11c8ffa83`).
+
+**Test di regressione aggiunti** (`internal/capabilities/scripts/renderunits/render_units_ticket15_test.go`):
+- `TestTicket15CatalogPhysicalDurationCoversEveryFailedScene` — le 4 scene con le
+  durate reali da catalogo: finestra ≤ copertura fisica, durata fisica = catalogo.
+- `TestTicket15EstimatedWindowNeverExceedsPhysicalClip` — stima TTS più lunga
+  della clip: finestra tagliata al fine fisico (15 s), nessuna richiesta di
+  frame mancanti.
+- `TestTicket15UnknownPhysicalDurationIsNeverTheTTSEstimate` — clip senza durata
+  misurata: `LocalizedRenderClipFields` restituisce 0 e la finestra resta non
+  risolta (misurata dall'adapter), mai la stima TTS (28 parole → 11,2 s).
+- Verdi insieme ai test di `internal/app/wiring/localizedrender`
+  (`LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP` su `source_out_ms` e `clip_duration_ms`)
+  e di `internal/capabilities/scripts/usecase/gencore` (copertura voiceover).
+
+**Residuo (ticket ancora aperto)**
+- La prova di chiusura richiede un job reale `SUCCEEDED` (Garlasco 06, poi Malanga 01).
+  Oggi il preflight di `garlasco_only_06` è rifiutato a monte:
+  `FINAL_JOB_CAPABILITY_UNAVAILABLE: video_source_certification.v1`, perché il
+  Master 51 risponde `GET /api/v1/jobs/capabilities` → `{"capabilities":[]}`.
+  Bloccante lato server (RemoteMasterWorker 04), non lato Producer.
+- Durata TTS effettivamente misurata e riuso voiceover: si confermano solo con
+  audio reale nel job; il preflight certifica l'input, non la durata finale.

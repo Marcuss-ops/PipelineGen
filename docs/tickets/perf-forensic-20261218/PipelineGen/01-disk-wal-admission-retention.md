@@ -19,3 +19,47 @@ Disabilitare solo nuovo gate in emergenza autorizzata; mai ripristinare DB mentr
 
 ## Tracciamento
 https://github.com/Marcuss-ops/PipelineGen/issues/136
+
+## Evidenza live verificata — 2026-12-18 (letture read-only + dry-run)
+
+Host `YOutube`, servizio `pipelinegen` attivo (`/health` ok, git_commit `b1ffe9981`, `git_dirty=false`).
+
+**Filesystem e mount**
+- `df -hT /`: ext4 319G, **243G usati, 63G liberi, 80%** (tmpfs `/tmp` 8.0G, 1.1G usati, 7.0G liberi).
+- `df -i /`: inode 1,866,878 / 21,184,512 (**9%**).
+- `journalctl --disk-usage`: **248.0 MB**.
+- `du -x --max-depth=2 data`: **28G** totali — `data/media/clips` 9.8G, `data/cas/sha256` 8.3G, `data/final-job-fragments/sources` 1.4G, `data/stock/workspaces` 1.7G, `data/jobs` 2.3G. Repo 37G (inclusi `.venv` 2.5G, `.venv-whisper` 2.8G, `bin` 844M).
+- File cancellati ancora aperti (`lsof +L1`): nessun DB/asset di produzione; solo memfd di pipewire e file temporanei SQLite di test in `/tmp`.
+
+**SQLite (dimensioni e integrità)**
+- `data/jobs/jobs.db.sqlite` 2,368,245,760 B, WAL **3.4 MB**;
+  `data/media/media.db.sqlite` 933,646,336 B, WAL **5.5 MB**;
+  `data/observability/api_requests.db.sqlite` 464,965,632 B, WAL **1.1 MB**;
+  `data/cache/cache.db.sqlite` 4.8 MB, WAL 4.9 MB.
+- `PRAGMA quick_check(1)` (read-only): **ok** su tutti e tre i DB (13.2s / 4.2s / 1.2s).
+- Il WAL jobs del report (2,38 GB) **non è presente** oggi (3.4 MB); resta il DB principale da 2.3 GB.
+
+**Retention: dry-run e run schedulato reale**
+- `./bin/admin db-retention --dry-run` (cutoff telemetria 2026-12-11, storico 2026-11-18):
+  5,215 righe eleggibili — `job_registry_metrics` 62, `resource_observations` 4,723, `api_requests` media 430; **0** su storico jobs (`job_events`/`job_payloads`/`job_results`/`job_registry_events`) e su osservabilità. `checkpoint_busy=false`, `vacuumed=false`, `bytes_reclaimed=0` (dry-run), 1.4 s totali.
+- `pipelinegen-retention.timer` (giornaliero 03:30) → run reale di oggi 03:31→03:37 (`journalctl -u pipelinegen-retention.service`):
+  14,559 righe cancellate (jobs 5, media observations 29, media `api_requests` 14,525);
+  `vacuumed=true` su jobs (200 s, `bytes_reclaimed=-32,768`) e media (140 s, **3,911,680 B**); osservabilità senza VACUUM; `checkpoint_busy=false`; `wal_bytes=0` dopo il run; totale reclamato **3,854,336 B**.
+  Nota: il VACUUM di `jobs.db` non recupera spazio (DB quasi tutto live entro i 30 giorni); la crescita di quel file va affrontata con retention storica/archiviazione, non con VACUUM.
+- Cron ops `/home/pierone/retention_ops_jobs.sh --apply` (04:15): run 06:34 con `kept_recent=10 kept_young=122`, 0 file rimossi, disco riportato da 98% (8.8G liberi) a **81% (61G liberi)** dopo la pulizia precedente.
+- `internal/platform/sqlite/assets/imagesregistry/maintenance_repository.go` rigetta `PRAGMA incremental_vacuum` quando `auto_vacuum != INCREMENTAL` (`ErrIncrementalVacuumUnsupported`), con test dedicato.
+
+**Admission gate e configurazione deployata**
+- `internal/app/wiring/disk_admission_adapter.go` implementa `scriptjobs.DiskAdmissionGate`; wired in `internal/app/wiring/wire_script_usecases.go:199` quando `cfg.Jobs.DiskAdmissionEnabled`.
+- Config attiva (nessun override `VELOX_RETENTION_*`/`VELOX_DISK_ADMISSION_*` negli env dei servizi, `config.yaml` imposta solo `maintenance_interval=24h`, `backup_interval=6h`): default `retention_days=30`, `retention_interval=12h`, `disk_admission_enabled=true`, warning 80%, **stop 90%**, hysteresis 5%, reserve 512 MB, TTL 1800 s, stima 1024 MB/job.
+- A disco 80% il gate è in zona **warning**, lo stop non è scattato.
+
+**Test verdi eseguiti**
+- `go test ./internal/platform/diskbudget/...` — soglie 80/90, isteresi, prenotazioni concorrenti atomiche, TTL lease, inode e fail-closed su statfs, release idempotente.
+- `go test ./internal/platform/sqlite` (subset retention) — dry-run non cancella, VACUUM, tripla checkpoint pinned, solo payload terminali, tabelle mancanti, identificatori invalidi.
+- `go test ./internal/capabilities/assets/maintenance/...` — retention ops/piani e guardia VACUUM.
+
+**Residui (ticket non chiudibile oggi)**
+- Finestra di monitoraggio **72 ore** (e una wave) senza ENOSPC e con WAL non crescente: servono più giorni di evidenza, oggi c'è solo lo snapshot 18/12.
+- Simulazione ENOSPC e reader SQLite lungo su volume di test: nessun test nel repo (`grep ENOSPC` su `*_test.go` = 0); resta da aggiungere (es. tmpfs montato in test o FS iniettato).
+- `PRAGMA wal_checkpoint(TRUNCATE)` offline e test di restore in ambiente isolato: non eseguiti (richiedono drain/stop concordato).
