@@ -18,6 +18,24 @@ import (
 // three visual decisions (fixed media, clip-only, concrete stock) separate so
 // the payload orchestration stays readable and each lane can be tested without
 // rebuilding the whole handoff. It changes no wire field and no ordering.
+// finalJobMasterCapabilities is the negotiated Master V2 contract used at the
+// Producer-side preflight gate. It is a variable only so contract tests can
+// simulate a Master that does not offer a capability; production uses the
+// deployed default and never broadens it silently.
+var finalJobMasterCapabilities = finaljob.DefaultMasterCapabilities()
+
+// enforceFinalJobV2DryRun is the single client-side preflight gate: it checks
+// the exact canonical plan string that will be handed off, against the same
+// runtime assets, with the negotiated Master capabilities. No I/O happens
+// here, so a deterministic refusal cannot leave a remote job behind.
+func enforceFinalJobV2DryRun(compiledPlan string, runtimeAssets []finaljob.RuntimeAssetV1) error {
+	report := DryRunFinalJobPlanStrict([]byte(compiledPlan), runtimeAssets, finalJobMasterCapabilities)
+	if err := report.Error(); err != nil {
+		return fmt.Errorf("final_job V2 dry-run refused handoff before submit: %w", err)
+	}
+	return nil
+}
+
 type finalJobSceneBuilder struct {
 	ctx                    context.Context
 	req                    contract.GenerateRequest
@@ -909,6 +927,16 @@ func finalJobFinalizeEnvelope(ctx context.Context, runID string, req contract.Ge
 	}
 	compiledPlan, compiledPlanSHA, err := marshalFinalJobCompiledPlan(compiledPlanObject)
 	if err != nil {
+		return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, err
+	}
+	// Ticket #140: the Producer-side client re-validates the exact bytes it is
+	// about to hand off with the same strict decoder and capability profile the
+	// Master uses. This is still pure (no submit, render, transfer or upload),
+	// but it now also rejects unknown fields, unsupported schema/capabilities,
+	// audio-timeline drift and mixed avcC identities before any GPU work is
+	// submitted. The canonical JSON above is the only document checked, so the
+	// verified SHA is the SHA the Master will receive.
+	if err := enforceFinalJobV2DryRun(compiledPlan, runtimeAssets); err != nil {
 		return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, err
 	}
 	attempt := 1
