@@ -2,7 +2,7 @@
 
 **Commit:** RenderingGen `0a6f085`; PipelineGen `9c6ee83a7` (ticket).
 
-**Stato:** RISOLTO — gate RenderingGen implementato e cablato in `prepareSubtitles`; gate simmetrico Chronon3D aggiunto nel decoder; rilevamento burned-in OCR dichiarato FUORI SCOPE (decisione operatore 2026-12-18).
+**Stato:** PARZIALE — gate RenderingGen implementato e cablato in `prepareSubtitles`; gate simmetrico Chronon3D aggiunto nel decoder ma build/test/commit restano da verificare; rilevamento burned-in OCR dichiarato FUORI SCOPE (decisione operatore 2026-12-18).
 **Repo:** RenderingGen (`renderinggen/internal/overlay/subtitle_frame_gate.go`,
 `internal/processor/prepare_stages.go`) + Chronon3D.
 
@@ -47,14 +47,9 @@ Nuovo file `renderinggen/internal/overlay/subtitle_frame_gate.go`:
   mancante / zero cue / box troppo basso.
 
 ## Residui e passi esatti per chiudere
-1. **Chronon3D**: il motore C++ non ha ancora un controllo simmetrico prima
-   dell'encode. Passi:
-   - in `Chronon3d/apps/...` (render plan validator) verificare che ogni layer
-     text abbia `\n` ≤ 1 (≤2 righe) e che il box stia nel canvas;
-   - compilare Chronon3D (`./build-fast.sh`) e aggiungere test C++ in
-     `Chronon3d/tests/text/` che rifiuti 3 righe e box fuori canvas;
-   - rieseguire i test con `chronon3d_cli doctor --deep` su GPU libera.
-   Il gate RenderingGen è già fail-closed, quindi Chronon è difesa in profondità.
+1. **Chronon3D**: il gate C++ è stato aggiunto al decoder e copre righe,
+   posizione nel canvas/metà inferiore, durata e overlap. Restano build,
+   test mirati, commit e verifica del binario distribuito.
 2. **Burned-in duplicate guard**: dichiarato FUORI SCOPE su richiesta operatore (2026-12-18): non serve OCR tesseract né rilevamento testo impresso. Resta solo il guard strutturale (niente cue duplicate/overlap).
 3. **Certificazione GPU**: allegare al ticket 10 l'output del gate su render
    reali con light leak + SFX + sottotitoli + font differenti.

@@ -1,10 +1,13 @@
 # 10 — [P1] Certificazione GPU combinata: light leak + SFX + sottotitoli + font (RenderingGen #6)
 
-**Commit pronto:** PipelineGen `9c6ee83a7`, RenderingGen `0a6f085`; certificazione GPU ancora da eseguire (Vulkan bloccato).
+**Commit pronto:** PipelineGen `9c6ee83a7` + `827b38dad`, RenderingGen `0a6f085`; gate Chronon3D e font bundle in verifica locale.
 
-**Stato:** BLOCCATO — codice pronto e testato a livello Producer/overlay;
-manca il render reale su GPU perché nel container RenderingGen Vulkan fallisce
-con `VK_ERROR_INCOMPATIBLE_DRIVER (-9)` e la GPU ha solo 1.5/16 GB liberi.
+**Stato:** PARZIALE — un render Vulkan nativo esplicito a 320×180 è passato
+sul binario live con sink raw (1 frame, 230400 byte; frame hash
+`52c4cdbb0eb526ad64a435d5be68bcb1144e2642016524bb3bb1f7a82298a588`), ma
+`doctor --deep` salta il proprio smoke perché il binario non include C ABI.
+La ricerca ANN per selezionare asset reali fallisce perché PostgreSQL su
+`127.0.0.1:16432` non è in ascolto. Nessun caso A–I è stato certificato.
 **Repo:** RenderingGen (certificazione), PipelineGen (payload), Chronon3D
 (esecuzione GPU/NVENC). Nessuna modifica a Master 51 / Worker 57 richiesta.
 
@@ -44,11 +47,13 @@ sbloccare il verticale in `clip.render` (vedi ticket 05 residui).
 
 ## Procedura di certificazione (per filo e per segno)
 1. **Sbloccare la GPU**:
-   - verificare driver/host: `nvidia-smi` (oggi 1.5/16 GB liberi; liberare
-     processi GPU o usare una finestra dedicata);
-   - dentro il container RenderingGen:
-     `chronon3d_cli doctor --deep` deve riportare Vulkan OK (oggi
-     `VK_ERROR_INCOMPATIBLE_DRIVER (-9)`);
+   - verificare driver/host: `nvidia-smi` (ultimo snapshot: 13.1 GiB liberi,
+     GPU allo 0%; non avviare wave concorrenti);
+   - il vecchio errore del container RenderingGen
+     `VK_ERROR_INCOMPATIBLE_DRIVER (-9)` non è stato riprodotto in questo
+     controllo. Il `doctor` bare-metal registra Vulkan/NVENC, ma
+     `doctor --deep` salta il render smoke perché il binario installato ha
+     `CHRONON3D_BUILD_C_API=OFF`; serve una build che esegua davvero uno smoke.
    - in alternativa eseguire la certificazione su Worker 57 con la stessa
      immagine RenderingGen + Chronon3D aggiornate, senza modificare Master 51.
 2. **Preparare payload di certificazione** (uno per caso A–I) tramite
@@ -83,14 +88,32 @@ sbloccare il verticale in `clip.render` (vedi ticket 05 residui).
 5. **Allegare evidenza** al ticket: comandi, job id, output json/ffprobe,
    screenshot/frame campione, tabella A–I con esito.
 
+## Closeout checklist
+- [x] Confermare con controlli read-only che worker, queue e tre daemon Chronon
+  sono attivi e la GPU è inattiva.
+- [x] Cercare un asset reale tramite API media indicizzata; registrare il
+  blocker PostgreSQL su `127.0.0.1:16432` (`connection refused`).
+- [x] Eseguire un singolo frame 320×180 con `--backend vulkan`,
+  `--gpu-hot-path-mode require_gpu_native` e `--video-sink raw`; ispezionare il
+  PNG derivato dal frame raw. La lane ha riportato `vulkan_native`.
+- [x] Aggiungere allo staging Chronon3D i 26 TTF del bundle RenderingGen e le
+  licenze disponibili; verificare gli SHA identici.
+- [x] Aggiungere il gate C++ per righe, posizione e finestre cue con test.
+- [ ] Completare build seriale e test C++; il build locale è in attesa di un
+  build vcpkg concorrente; il binario installato non include C ABI.
+- [ ] Committare/pushare Chronon3D e aggiornare il binario solo dopo i test.
+- [ ] Ottenere un asset attivo via media API e completare casi A–I, preset
+  batch, ffprobe/frame/audio/cache e remote-assembly.
+- [ ] Segnare la wave `RISOLTO` solo dopo la matrice verde.
+
 ## Residui noti prima della certificazione
-1. **Vulkan/GPU**: bloccante ambientale (`VK_ERROR_INCOMPATIBLE_DRIVER -9`,
-   GPU 1.5/16 GB). Non risolvibile da codice Producer.
-2. **Immagini da ricostruire**: RenderingGen con nuovi font embeddati e
-   `subtitle_frame_gate.go`; Chronon3D con i TTF copiati in `assets/fonts`.
-3. **Chronon3D side gate**: aggiungere controllo C++ ≤2 righe/box prima
-   dell'encode (ticket 06).
-4. **Preset riusabili per batch**: gli stili personalizzati sono già
+1. **Build/runtime**: il binario installato ha Vulkan/NVENC registrati, ma il
+   smoke `doctor --deep` è saltato perché C ABI è disabilitato; il render raw
+   esplicito prova la lane Vulkan base, mentre i servizi attivi usano ancora il
+   binario precedente al gate Chronon3D.
+2. **Asset media**: PostgreSQL non è disponibile; senza un asset reale non si
+   può preparare in modo affidabile la matrice A–I.
+3. **Preset riusabili per batch**: gli stili personalizzati sono già
    trasportati nel payload e nella cache identity; per una riusabilità "per
    lotto" va confermato che il batch applichi lo stesso blocco style a tutte le
    clip (test payload batch con stesso preset e font diverso).
@@ -98,5 +121,5 @@ sbloccare il verticale in `clip.render` (vedi ticket 05 residui).
 ## Criterio di chiusura
 Tabella A–I verde su GPU reale, con prova comando+output per frame, audio,
 light leak, font, cache e remote-assembly. Fino ad allora il ticket resta
-BLOCCATO e le feature sono da considerarsi implementate e testate solo a
+PARZIALE e le feature sono da considerarsi implementate e testate solo a
 livello unitario/integrazione locale.

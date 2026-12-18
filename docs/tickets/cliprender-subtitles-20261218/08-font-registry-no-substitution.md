@@ -3,8 +3,9 @@
 **Commit:** PipelineGen `9c6ee83a7`; RenderingGen `0a6f085`.
 
 **Stato:** PARZIALE — registry, mapping, materializzazione e bundle RG fatti e
-testati; resta la certificazione real render (ticket 10) e l'allineamento
-immagine Chronon3D in deploy.
+testati; i 26 TTF runtime del bundle RG e le licenze disponibili sono stati
+aggiunti allo staging Chronon3D. Restano build/deploy e certificazione render
+reale (ticket 10).
 **Area:** `internal/platform/fontface/` (nuovo),
 `internal/platform/renderinggen/{font_assets,clip_plan_mapper,clip_plan_assets}.go`,
 `internal/kernel/script/output_spec_fonts.go`, `assets/fonts/`,
