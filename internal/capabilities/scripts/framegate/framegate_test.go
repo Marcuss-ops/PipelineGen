@@ -1,15 +1,46 @@
 package framegate
 
 import (
+	"crypto/sha256"
 	"fmt"
+	"sort"
 	"testing"
+	"time"
 )
 
 func cert(asset string, fps FPS, frames int64, keyframes []int64, closed bool) MediaCertificate {
 	return MediaCertificate{
-		AssetID: asset, SHA256: "sha-" + asset, FPS: fps,
+		AssetID: asset, SHA256: testSHA(asset), FPS: fps,
 		FrameCount: frames, DurationMS: fps.DurationMS(frames),
 		Keyframes: keyframes, ClosedGOP: closed,
+	}
+}
+
+func testSHA(value string) string { sum := sha256.Sum256([]byte(value)); return fmt.Sprintf("%x", sum) }
+
+func TestGate1CachedP95For90ScenesUnder200ms(t *testing.T) {
+	certs := make(map[string]MediaCertificate, 90)
+	plan := Plan{Revision: "p95-fixed-revision"}
+	for i := 0; i < 90; i++ {
+		id, scene := fmt.Sprintf("clip-%02d", i), fmt.Sprintf("scene-%02d", i)
+		certs[id] = cert(id, FPS{24, 1}, 24*60, []int64{0}, true)
+		plan.Placements = append(plan.Placements, Placement{SceneID: scene, ClipID: id, SourceInMS: 0, SourceOutMS: 10_000, Resolved: true})
+	}
+	const samples = 500
+	latencies := make([]time.Duration, 0, samples)
+	for i := 0; i < samples; i++ {
+		started := time.Now()
+		report := Gate1(plan, certs)
+		latencies = append(latencies, time.Since(started))
+		if !report.Valid {
+			t.Fatalf("cached Gate1 rejected 90-scene plan: %+v", report.Violations)
+		}
+	}
+	sort.Slice(latencies, func(i, j int) bool { return latencies[i] < latencies[j] })
+	p95 := latencies[(samples*95+99)/100-1]
+	t.Logf("cached Gate1 90-scene P95: %s (%d samples)", p95, samples)
+	if p95 >= 200*time.Millisecond {
+		t.Fatalf("cached Gate1 P95=%s exceeds 200ms", p95)
 	}
 }
 
@@ -43,7 +74,7 @@ func TestFrameMismatchViolationCarriesFullTuple(t *testing.T) {
 	// identity, frame_count, source_in/out, timebase and the requested frame
 	// range, so the refusal is reproducible without re-probing the artifact.
 	c := cert("clip-tuple", FPS{24, 1}, 243, []int64{0}, true)
-	plan := Plan{Revision: "rev-tuple", Placements: []Placement{ {
+	plan := Plan{Revision: "rev-tuple", Placements: []Placement{{
 		SceneID: "scene-9", ClipID: "clip-tuple", SourceInMS: 125, SourceOutMS: 10292, Resolved: true,
 	}}}
 	rep := Gate2(plan, map[string]MediaCertificate{"clip-tuple": c})
@@ -51,7 +82,7 @@ func TestFrameMismatchViolationCarriesFullTuple(t *testing.T) {
 		t.Fatalf("report = %+v, want exactly one violation", rep)
 	}
 	v := rep.Violations[0]
-	if v.SourceSHA256 != "sha-clip-tuple" {
+	if v.SourceSHA256 != testSHA("clip-tuple") {
 		t.Fatalf("violation artifact identity = %q, want the certified SHA-256", v.SourceSHA256)
 	}
 	if v.FPSNum != 24 || v.FPSDen != 1 {
@@ -183,7 +214,7 @@ func TestVerifyReceiptRejectsStaleCertificateOrSource(t *testing.T) {
 	}
 	// Source changed (re-ingested bytes / new SHA) invalidates the receipt.
 	changed := certs["clip-a"]
-	changed.SHA256 = "sha-clip-a-v2"
+	changed.SHA256 = testSHA("clip-a-v2")
 	if err := VerifyReceipt(rep.Receipt, plan, map[string]MediaCertificate{"clip-a": changed}); err == nil {
 		t.Fatal("stale receipt accepted after source SHA change")
 	}
@@ -260,7 +291,8 @@ func TestInvalidCertificateIsRefusedPerScene(t *testing.T) {
 	}{
 		{"missing-sha", MediaCertificate{AssetID: "clip-a", FPS: FPS{24, 1}, FrameCount: 240}},
 		{"zero-frames", MediaCertificate{AssetID: "clip-a", SHA256: "sha", FPS: FPS{24, 1}, FrameCount: 0}},
-		{"invalid-fps", MediaCertificate{AssetID: "clip-a", SHA256: "sha", FPS: FPS{0, 1}, FrameCount: 240}},
+		{"invalid-fps", MediaCertificate{AssetID: "clip-a", SHA256: testSHA("clip-a"), FPS: FPS{0, 1}, FrameCount: 240}},
+		{"invalid-sha", MediaCertificate{AssetID: "clip-a", SHA256: "not-a-sha256", FPS: FPS{24, 1}, FrameCount: 240}},
 	}
 	for _, tc := range broken {
 		rep := Gate2(plan, map[string]MediaCertificate{"clip-a": tc.cert})
@@ -330,7 +362,7 @@ func TestReceiptTamperedScenesOrWrongVersionRejected(t *testing.T) {
 	}
 	// Asset replaced by a re-ingested copy with a different frame count.
 	replaced := cert("clip-a", FPS{24, 1}, 239, []int64{0}, true)
-	replaced.SHA256 = "sha-clip-a-reencoded"
+	replaced.SHA256 = testSHA("clip-a-reencoded")
 	if err := VerifyReceipt(rep.Receipt, plan, map[string]MediaCertificate{"clip-a": replaced}); err == nil {
 		t.Fatal("receipt accepted after the asset was replaced (new SHA and frame count)")
 	}
