@@ -137,6 +137,19 @@ func TestScriptsOverlayRenderConcurrencyResolution(t *testing.T) {
 	}
 }
 
+func TestScriptsAudioRenderOverlapRollbackResolution(t *testing.T) {
+	cfg := &Config{}
+	applyDefaults(cfg)
+	if !cfg.Scripts.AudioRenderOverlap {
+		t.Fatal("AudioRenderOverlap default = false, want true")
+	}
+	t.Setenv("VELOX_SCRIPTS_AUDIO_RENDER_OVERLAP", "false")
+	applyEnvVars(cfg)
+	if cfg.Scripts.AudioRenderOverlap {
+		t.Fatal("AudioRenderOverlap ignored explicit rollback env")
+	}
+}
+
 // TestScriptsConfigWithDefaults_DoesNotFakeTTSDefault locks the defer semantics:
 // WithDefaults clamps NLP to 4 but must NOT invent a TTS default, because 0
 // means "follow the voiceover provider bound" at the wiring boundary.

@@ -37,6 +37,11 @@ type ScriptCapabilityConfig struct {
 //
 // Defaults match the previous hard-coded values to preserve behavior.
 type ScriptsConfig struct {
+	// AudioRenderOverlap allows independent localized scene renders to continue
+	// while the frozen audio plan is compiled. Disable to restore the serial
+	// render-then-audio order during an incident.
+	AudioRenderOverlap bool `yaml:"audio_render_overlap" env:"VELOX_SCRIPTS_AUDIO_RENDER_OVERLAP" default:"true"`
+
 	// Defaults is the canonical script-generation default set. It is
 	// resolved after YAML and environment overrides during bootstrap.
 	Defaults ScriptDefaultsConfig `yaml:"defaults"`
