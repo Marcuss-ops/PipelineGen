@@ -217,6 +217,7 @@ func NewComposition(ctx context.Context, cfg *config.Config, dbs *Databases, log
 		MediaExec:            mediaConfig,
 		DriveUploadGate:      driveUploadGate,
 		DB:                   dbs.Main,
+		JobsDB:               dbs.Jobs,
 		ObservabilityDB:      dbs.Logs,
 		CacheDB:              dbs.Cache,
 		MediaPostgres:        mediaPG,

@@ -10,6 +10,7 @@ import (
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	audiocontract "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contracts/audio"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
 	scriptrunner "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runner"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
@@ -54,7 +55,8 @@ type LocalizedRenderInput struct {
 	SourceInMS  int64 `json:"source_in_ms,omitempty"`
 	SourceOutMS int64 `json:"source_out_ms,omitempty"`
 	// PlacementIndex is the 0-based position of this clip inside the scene.
-	PlacementIndex int `json:"placement_index,omitempty"`
+	PlacementIndex   int                `json:"placement_index,omitempty"`
+	FrameGateReceipt *framegate.Receipt `json:"framegate_receipt,omitempty"`
 
 	Render   scriptpkg.VideoRenderSpec `json:"render,omitempty"`
 	Overlays []LocalizedOverlayLineage `json:"-"`
@@ -89,6 +91,12 @@ type LocalizedOverlayLineage struct {
 
 type LocalizedRenderEnqueuer interface {
 	EnqueueLocalizedRender(context.Context, LocalizedRenderInput) error
+}
+
+// FrameCertificateReader resolves the current catalog evidence at enqueue
+// time, so a Gate1 verdict cannot authorize a changed or stale source.
+type FrameCertificateReader interface {
+	FrameCertificate(context.Context, string) (framegate.MediaCertificate, bool, error)
 }
 
 type LocalizedRenderRecoveryEnqueuer interface {

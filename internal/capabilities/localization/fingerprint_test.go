@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -29,6 +30,18 @@ func basePlan() LocalizedClipPlan {
 		OutputProfileHash: "profile-sha",
 		RendererVersion:   "renderer-v1",
 		Priority:          1,
+	}
+}
+
+func TestFingerprintChangesWhenFrameGateReceiptChanges(t *testing.T) {
+	base := basePlan()
+	base.FrameGateReceipt = &framegate.Receipt{Version: framegate.ReceiptVersion, Gate: "gate2", PlanRevision: "rev-a", PlanSHA256: strings.Repeat("a", 64)}
+	changed := base
+	receipt := *base.FrameGateReceipt
+	receipt.PlanSHA256 = strings.Repeat("b", 64)
+	changed.FrameGateReceipt = &receipt
+	if Fingerprint(base) == Fingerprint(changed) {
+		t.Fatal("framegate receipt change must invalidate localization cache fingerprint")
 	}
 }
 

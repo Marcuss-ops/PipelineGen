@@ -59,6 +59,7 @@ type ComposeRoot struct {
 	DriveUploadGate *concurrent.FairSemaphore
 
 	DB              *storage.SQLiteDB
+	JobsDB          *storage.SQLiteDB
 	ObservabilityDB *storage.SQLiteDB
 	CacheDB         *storage.SQLiteDB
 	MediaPostgres   *sql.DB

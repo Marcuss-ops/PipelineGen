@@ -1,6 +1,6 @@
 # 15 — [P0] Finestra video insufficiente dopo il TTS blocca i canarini
 
-**Stato:** APERTO, verificato il 2026-12-17  
+**Stato:** IMPLEMENTAZIONE LOCALE E REGRESSIONI VERIFICATE, ANCORA APERTO — i canary live dipendono dalla capability remota `video_source_certification.v1`. **Aggiornato il 2026-12-18.**
 **Area:** generazione, binding delle scene, render localizzato e riuso del voiceover  
 **Dipendenze:** [05 — Malanga 01](05-P1-consegna-malanga-01.md), [06 — Garlasco 06](06-P1-consegna-garlasco-only-06-canary.md), [10 — verifica post-deploy](10-P1-canary-post-deploy-e-misure-chiusura.md)
 
@@ -138,5 +138,42 @@ di Garlasco 06 ha già `cap-06` a 34 parole (`11c8ffa83`).
   `FINAL_JOB_CAPABILITY_UNAVAILABLE: video_source_certification.v1`, perché il
   Master 51 risponde `GET /api/v1/jobs/capabilities` → `{"capabilities":[]}`.
   Bloccante lato server (RemoteMasterWorker 04), non lato Producer.
+
+**Aggiornamento regressione cap-06/cap-08 — 2026-12-18:**
+I valori 14,8 s e 11,6 s sono stime del parlato ricavate dalle parole, non
+durate fisiche delle clip. Le durate fisiche da catalogo sono rispettivamente
+35 s e 15 s, quindi le richieste da 16 s e 12 s sono valide. I test sono stati
+corretti per fissare questa distinzione: le finestre stimate si risolvono dopo
+il TTS misurato, restano vincolate alla durata fisica e vengono rifiutate solo
+quando il TTS supera davvero la sorgente fisica. Le clip senza misura fisica
+restano fail-closed. Questa è prova locale del guard, non prova di consegna.
+
+## Checklist di completamento
+
+- [x] Verificare le durate fisiche da catalogo per le quattro scene del ticket:
+  cap-06 35 s, cap-08 15 s, cap-02 24 s, cap-03 27 s.
+- [x] Coprire cap-06 richiesta 16 s e cap-08 richiesta 12 s con test usando i
+  valori fisici, non le stime 14,8 s/11,6 s.
+- [x] Risolvere la finestra stimata col TTS misurato, limitandola alla sorgente
+  fisica; rifiutare deficit fisici reali e durata fisica non verificata.
+- [x] Applicare il controllo post-TTS anche al batch, al voiceover riusato e al
+  percorso streaming; il batch trattiene il fan-out render finché tutti i gate
+  TTS non passano; `TestRunVoiceoverPhaseLateInvalidSceneSubmitsZeroLocalizedRenders`
+  verifica che una scena finale invalida produca zero submit renderer e
+  `TestApplySceneVoiceoversUsesSourceLanguageDurationForEstimatedWindow` fissa
+  la durata scena sulla lingua sorgente.
+- [x] Test mirati verdi e regressione completa: `go test ./internal/capabilities/scripts/... ./internal/capabilities/script/... ./internal/app/wiring/localizedrender/... -count=1`.
+- [x] `git diff --check` completato senza errori.
+- [ ] `make verify-agent`: fermato da `verify-no-secrets`/Gitleaks con 2
+  rilevamenti della checkout; verifica complessiva non certificata.
+- [ ] Verificare binario/release deployata, salute `/health` e parità `/ready`.
+- [ ] Ottenere esito preflight dal Master con capability `video_source_certification.v1`.
+- [ ] Eseguire un canary Garlasco 06 riuscito; quindi Malanga 01 e i controlli
+  del ticket 10. Nessun job live è stato inviato in questa sessione.
+
+**Prossimi passi:** completare prima la capability del Master e il preflight
+readiness; quindi distribuire la revisione, attendere il drain, lanciare il
+canary Garlasco 06 seguendo `scripts/submit-and-poll.sh`, verificare asset e
+durate finali, ripetere su Malanga 01 e aggiornare i ticket 10/15 con ID dei job.
 - Durata TTS effettivamente misurata e riuso voiceover: si confermano solo con
   audio reale nel job; il preflight certifica l'input, non la durata finale.

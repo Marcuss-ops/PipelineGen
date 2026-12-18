@@ -40,6 +40,72 @@ func TestValidateNarrationVisualCoverageAllowsOneFrameHold(t *testing.T) {
 	}
 }
 
+func TestTicket15MeasuredTTSIsBoundByPhysicalClipForCap06AndCap08(t *testing.T) {
+	for _, tc := range []struct {
+		name            string
+		physicalMS      int64
+		sceneEstimateMS int64
+		windowMS        int64
+		measuredTTSMS   int64
+		estimated       bool
+	}{
+		// cap-06's old 14.8s coverage was only a speech estimate. Its
+		// certified physical source is 35s and covers the measured 16s TTS.
+		{name: "cap-06", physicalMS: 35_000, sceneEstimateMS: 14_800, windowMS: 14_800, measuredTTSMS: 16_000, estimated: true},
+		// cap-08's old 11.6s coverage was only a speech estimate; the
+		// physical source is 15s and covers its 12s render request.
+		{name: "cap-08", physicalMS: 15_000, sceneEstimateMS: 11_600, windowMS: 11_600, measuredTTSMS: 12_000, estimated: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			clip := &contract.ClipReference{
+				ID: tc.name, DurationUS: tc.physicalMS * 1000,
+				SourceOutMS: tc.windowMS, SourceWindowEstimated: tc.estimated,
+			}
+			scene := contract.Scene{
+				ID: tc.name, DurationMS: tc.sceneEstimateMS,
+				Clip: clip, Clips: []*contract.ClipReference{clip},
+				ExecutionMode: scriptpkg.SceneExecutionGenerated,
+			}
+			if err := validateNarrationVisualCoverage(scene, tc.measuredTTSMS); err != nil {
+				t.Fatalf("measured %dms TTS must fit the %dms physical clip despite the %dms speech estimate: %v", tc.measuredTTSMS, tc.physicalMS, tc.sceneEstimateMS, err)
+			}
+		})
+	}
+}
+
+func TestValidateNarrationVisualCoverageRejectsRealPhysicalShortfall(t *testing.T) {
+	clip := &contract.ClipReference{
+		ID: "short-physical-source", DurationUS: 14_800_000,
+		SourceOutMS: 14_800, SourceWindowEstimated: true,
+	}
+	scene := contract.Scene{ID: "cap-06-short-source", DurationMS: 14_800, Clip: clip, Clips: []*contract.ClipReference{clip}}
+	if err := validateNarrationVisualCoverage(scene, 16_000); err == nil || !strings.Contains(err.Error(), "TTS_DURATION_EXCEEDS_CLIP_SOURCE") {
+		t.Fatalf("16s measured TTS on a genuinely 14.8s source = %v, want source coverage rejection", err)
+	}
+}
+
+func TestValidateNarrationVisualCoverageRequiresPhysicalDurationForEstimatedWindow(t *testing.T) {
+	clip := &contract.ClipReference{ID: "unmeasured", SourceOutMS: 14_800, SourceWindowEstimated: true}
+	scene := contract.Scene{ID: "unknown-source", DurationMS: 14_800, Clip: clip, Clips: []*contract.ClipReference{clip}}
+	if err := validateNarrationVisualCoverage(scene, 14_000); err == nil || !strings.Contains(err.Error(), "VISUAL_SOURCE_DURATION_UNVERIFIED") {
+		t.Fatalf("unmeasured physical source = %v, want fail-closed unverified-duration error", err)
+	}
+}
+
+func TestResolveEstimatedNarrationWindowUsesMeasuredTTSInsidePhysicalClip(t *testing.T) {
+	clip := &contract.ClipReference{
+		ID: "cap-06", DurationUS: 35_000_000,
+		SourceOutMS: 14_800, SourceWindowEstimated: true,
+	}
+	scene := contract.Scene{ID: "cap-06", DurationMS: 14_800, Clip: clip, Clips: []*contract.ClipReference{clip}}
+	if !resolveEstimatedNarrationWindow(&scene, 16_000) {
+		t.Fatal("estimated source window was not resolved")
+	}
+	if scene.DurationMS != 16_000 || scene.DurationUS != 16_000_000 || clip.SourceOutMS != 16_000 {
+		t.Fatalf("resolved scene duration/window = %dms/%dµs/[0,%d), want 16000ms/16000000µs/[0,16000)", scene.DurationMS, scene.DurationUS, clip.SourceOutMS)
+	}
+}
+
 func TestValidateNarrationVisualCoverageExemptsStockAndFixedMedia(t *testing.T) {
 	folder := "stock-folder"
 	stock := clipBoundNarrationScene()

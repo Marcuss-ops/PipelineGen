@@ -253,6 +253,43 @@ func isEstimatedSourceWindow(scene contract.Scene, clip *contract.ClipReference)
 		clip.SourceInMS == 0 && clip.SourceOutMS > 0 && clip.SourceOutMS == scene.DurationMS
 }
 
+// LocalizedRenderUnitWindowIsEstimated reports whether the unit's source end
+// came from a narration estimate instead of an authored source trim. Callers
+// that compare measured TTS against visual coverage must use the physical
+// source bound for these windows.
+func LocalizedRenderUnitWindowIsEstimated(unit SceneRenderUnit) bool {
+	return isEstimatedSourceWindow(unit.Scene, unit.Clip)
+}
+
+// LocalizedRenderUnitWindowForNarration resolves an estimated source window
+// from the window frozen after TTS. Estimated speech timing is not an
+// editorial trim; the resolved window may be longer, but it must still end
+// within the physical source. Authored source windows remain unchanged.
+func LocalizedRenderUnitWindowForNarration(unit SceneRenderUnit, renderWindowMS int64) (sourceInMS, sourceOutMS, durationMS int64) {
+	sourceInMS, sourceOutMS, durationMS = LocalizedRenderUnitWindow(unit)
+	if !LocalizedRenderUnitWindowIsEstimated(unit) || renderWindowMS <= 0 || unit.Clip == nil {
+		return sourceInMS, sourceOutMS, durationMS
+	}
+	physicalMS := unit.Clip.DurationUS / 1000
+	if physicalMS <= 0 && unit.Clip.Duration > 0 {
+		physicalMS = int64(unit.Clip.Duration * 1000)
+	}
+	if physicalMS <= 0 {
+		return sourceInMS, 0, 0
+	}
+	sourceOutMS = sourceInMS + renderWindowMS
+	physicalOutMS := sourceInMS + physicalMS
+	if sourceOutMS > physicalOutMS {
+		sourceOutMS = physicalOutMS
+	}
+	if sourceOutMS > sourceInMS {
+		durationMS = sourceOutMS - sourceInMS
+	} else {
+		durationMS = 0
+	}
+	return sourceInMS, sourceOutMS, durationMS
+}
+
 // Moved verbatim from runner_deps.go (2026-09-28, 603 → 577) to satisfy the
 // strict 600-LOC forward-prevention gate (godlike/08) without changing
 // behaviour: the scene-level helper and its unit-level sibling
@@ -291,14 +328,16 @@ func LocalizedRenderUnitClipFields(unit SceneRenderUnit) (clipID, assetID, sha25
 		return "", "", "", 0
 	}
 	estimated := isEstimatedSourceWindow(unit.Scene, clip)
-	sourceInMS, sourceOutMS, durationMS := LocalizedRenderUnitWindow(unit)
-	_ = sourceInMS
-	_ = sourceOutMS
-	if durationMS <= 0 {
-		durationMS = clip.DurationUS / 1000
-	}
+	_, sourceOutMS, windowMS := LocalizedRenderUnitWindow(unit)
+	durationMS = clip.DurationUS / 1000
 	if durationMS <= 0 && clip.Duration > 0 {
 		durationMS = int64(clip.Duration * 1000)
+	}
+	if durationMS <= 0 && !estimated && sourceOutMS > clip.SourceInMS {
+		durationMS = sourceOutMS - clip.SourceInMS
+	}
+	if durationMS <= 0 && !estimated && windowMS > 0 {
+		durationMS = windowMS
 	}
 	if durationMS <= 0 && !estimated && (unit.Scene.NativeClip || unit.Scene.ExecutionMode.Normalize().IsFixedMedia()) && unit.Scene.DurationMS > 0 {
 		durationMS = unit.Scene.DurationMS

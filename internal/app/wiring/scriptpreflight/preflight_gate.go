@@ -17,6 +17,8 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/operator"
 	scriptapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 	"github.com/Marcuss-ops/PipelineGen/pkg/urlutil"
 )
@@ -84,6 +86,10 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 		AssetState:       string(inspection.AssetState),
 		DurationMS:       inspection.DurationMS,
 		StreamDurationMS: metadataInt64(inspection.Metadata, "video_stream_duration_ms"),
+		FrameCount:       metadataInt64(inspection.Metadata, assemblyready.MetaVideoFrameCount),
+		FPSNum:           fpsPart(metadataString(inspection.Metadata, assemblyready.MetaVideoFPS), 0),
+		FPSDen:           fpsPart(metadataString(inspection.Metadata, assemblyready.MetaVideoFPS), 1),
+		ContentSHA256:    asset.ResolveContentAddress(inspection.ContentHash, inspection.IndexedContentHash),
 		TextTracks:       len(inspection.TextTracks),
 		// The 360-degree inspection carries both the location projection
 		// (has_local_file / has_drive_file, derived from the same CTE the
@@ -99,6 +105,29 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 		VideoAssemblyReady: videoReady,
 		VideoProblems:      videoProblems,
 	}, true, nil
+}
+
+// FrameCertificate rereads the current catalog row for Gate2. No cached Gate1
+// facts or duration-derived frame estimates are accepted here.
+func (g scriptAssetPreflightGate) FrameCertificate(ctx context.Context, clipID string) (framegate.MediaCertificate, bool, error) {
+	fact, found, err := g.PreflightAssetFacts(ctx, clipID)
+	if err != nil || !found {
+		return framegate.MediaCertificate{}, found, err
+	}
+	if !strings.EqualFold(strings.TrimSpace(fact.MediaType), "video") {
+		return framegate.MediaCertificate{}, false, nil
+	}
+	return framegate.MediaCertificate{AssetID: fact.ClipID, SHA256: fact.ContentSHA256,
+		FPS: framegate.FPS{Num: fact.FPSNum, Den: fact.FPSDen}, FrameCount: fact.FrameCount, DurationMS: fact.StreamDurationMS}, true, nil
+}
+
+func fpsPart(raw string, part int) int64 {
+	pieces := strings.Split(strings.TrimSpace(raw), "/")
+	if len(pieces) != 2 || part < 0 || part > 1 {
+		return 0
+	}
+	value, _ := strconv.ParseInt(strings.TrimSpace(pieces[part]), 10, 64)
+	return value
 }
 
 func resolveInspectionLocations(inspection *operator.AssetInspection) (localPath, driveLink, objectStoreSHA256 string) {

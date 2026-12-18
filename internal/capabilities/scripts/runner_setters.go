@@ -128,6 +128,14 @@ func (r *Runner) SetLocalizedRenderEnqueuer(enqueuer LocalizedRenderEnqueuer) {
 	}
 }
 
+// SetFrameCertificateReader wires the current catalog certificate used by
+// Gate2 immediately before each localized render enqueue.
+func (r *Runner) SetFrameCertificateReader(reader FrameCertificateReader) {
+	if r != nil {
+		r.frameCertificateReader = reader
+	}
+}
+
 // SetGeocoder wires the provider-neutral geocoder used to enrich grounded
 // place annotations when the request enables media_plan.provider_policy.geocoding. A nil
 // adapter with an enabled policy fails closed at enrichment time.
@@ -479,6 +487,14 @@ func (r *Runner) SetOverlayRenderConcurrency(concurrency int) {
 		concurrency = DefaultOverlayRenderConcurrency
 	}
 	r.overlayRenderConcurrency = concurrency
+}
+
+// SetAudioRenderOverlap toggles the localized-render/audio-compile DAG edge.
+// False restores the serial order for incident rollback.
+func (r *Runner) SetAudioRenderOverlap(enabled bool) {
+	if r != nil {
+		r.audioRenderOverlap = enabled
+	}
 }
 
 // overlayRenderWorkers resolves the effective overlay render fan-out width,

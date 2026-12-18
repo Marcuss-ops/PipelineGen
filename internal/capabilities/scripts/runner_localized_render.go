@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	"go.uber.org/zap"
 )
@@ -28,6 +29,11 @@ func (r *Runner) enqueueLocalizedRender(ctx context.Context, input LocalizedRend
 	if r.localizedRenderEnqueuer == nil {
 		return ErrLocalizedRendererNotWired
 	}
+	if r.frameCertificateReader != nil {
+		if err := r.sealFrameGateReceipt(ctx, &input); err != nil {
+			return err
+		}
+	}
 	prepared, err := r.prepareLocalizedRenderInput(ctx, input, false)
 	if err != nil {
 		return err
@@ -41,6 +47,51 @@ func (r *Runner) enqueueLocalizedRender(ctx context.Context, input LocalizedRend
 		return coalescer.enqueue(ctx, input)
 	}
 	return r.enqueueLocalizedRenderDirect(ctx, input)
+}
+
+func (r *Runner) sealFrameGateReceipt(ctx context.Context, input *LocalizedRenderInput) error {
+	clipID := strings.TrimSpace(input.ClipAssetID)
+	if clipID == "" {
+		clipID = strings.TrimSpace(input.ClipID)
+	}
+	if clipID == "" {
+		return fmt.Errorf("framegate gate2: clip asset id is required")
+	}
+	cert, found, err := r.frameCertificateReader.FrameCertificate(ctx, clipID)
+	if err != nil {
+		return fmt.Errorf("framegate gate2: read current certificate for %q: %w", clipID, err)
+	}
+	if !found {
+		return fmt.Errorf("framegate gate2: current certificate for %q is missing", clipID)
+	}
+	if strings.TrimSpace(cert.AssetID) != clipID {
+		return fmt.Errorf("framegate gate2: catalog returned certificate for %q while %q was requested", cert.AssetID, clipID)
+	}
+	if input.ClipSHA256 != "" && !strings.EqualFold(input.ClipSHA256, cert.SHA256) {
+		return fmt.Errorf("framegate gate2: source SHA changed for %q (input %s, catalog %s)", clipID, input.ClipSHA256, cert.SHA256)
+	}
+	outMS := input.SourceOutMS
+	if input.MaxDurationMS > 0 && outMS > input.SourceInMS+input.MaxDurationMS {
+		outMS = input.SourceInMS + input.MaxDurationMS
+	}
+	if outMS <= input.SourceInMS && input.MaxDurationMS > 0 {
+		outMS = input.SourceInMS + input.MaxDurationMS
+	}
+	if outMS <= input.SourceInMS && input.ClipDurationMS > 0 {
+		outMS = input.SourceInMS + input.ClipDurationMS
+	}
+	plan := framegate.Plan{Revision: strings.Join([]string{input.RunID, input.SceneID, clipID, fmt.Sprint(input.SourceInMS), fmt.Sprint(outMS), fmt.Sprint(input.MaxDurationMS)}, ":"),
+		Placements: []framegate.Placement{{SceneID: input.SceneID, ClipID: clipID, SourceInMS: input.SourceInMS, SourceOutMS: outMS, Resolved: true}}}
+	certs := map[string]framegate.MediaCertificate{clipID: cert}
+	verdict := framegate.Gate2(plan, certs)
+	if !verdict.Valid || verdict.Receipt == nil {
+		return fmt.Errorf("framegate gate2 rejected scene %q: %v", input.SceneID, verdict.Violations)
+	}
+	if err := framegate.VerifyReceipt(verdict.Receipt, plan, certs); err != nil {
+		return fmt.Errorf("framegate gate2 receipt: %w", err)
+	}
+	input.FrameGateReceipt = verdict.Receipt
+	return nil
 }
 
 // enqueueLocalizedRenderDirect executes one render without coalescing.

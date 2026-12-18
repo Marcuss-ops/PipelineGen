@@ -151,6 +151,15 @@ func (e *Execution) start() bool {
 		// that owns the render.
 		var repaired bool
 		resumeStage, repaired = e.host.RepairOverlayCheckpointOnResume(e.ctx, e.runID, resumeStage, e.result)
+		if needsLocalizedRenderResume(e.req, e.result, resumeStage) {
+			resumeStage = runstate.StageGeneratingVoiceovers
+			repaired = true
+			e.host.Logger().Warn("localized render checkpoint is incomplete; resuming voiceover-owned render fan-out",
+				zap.String("run_id", e.runID),
+				zap.Int("expected_renders", e.result.ExpectedRenderCount),
+				zap.Int("certified_renders", len(e.result.LocalizedRenders)),
+			)
+		}
 		if repaired {
 			// The repair moved the durable stage back to COMPILING_AUDIO. Keep
 			// the in-memory aggregate consistent too: phases inspect it and the
@@ -184,6 +193,12 @@ func (e *Execution) start() bool {
 		}
 	}
 	return true
+}
+
+func needsLocalizedRenderResume(req contract.GenerateRequest, result *contract.GenerateResult, resumeStage runstate.Stage) bool {
+	return result != nil && req.Render.Enabled && result.ExpectedRenderCount > 0 &&
+		len(result.LocalizedRenders) < result.ExpectedRenderCount &&
+		runstate.StageIndex(resumeStage) > runstate.StageIndex(runstate.StageGeneratingVoiceovers)
 }
 
 func missingUnpublishedFinalAudio(result *contract.GenerateResult) bool {

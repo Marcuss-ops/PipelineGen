@@ -93,6 +93,18 @@ func TestScriptPreflightAcceptsHealthyCatalog(t *testing.T) {
 	}
 }
 
+func TestScriptPreflightRejectsVideoWithoutCertifiedFrameCount(t *testing.T) {
+	ready := true
+	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
+		"clip-ok":   {ClipID: "clip-ok", MediaType: "video", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 15000, TextTracks: 1, ContentSHA256: strings.Repeat("a", 64), FPSNum: 24, FPSDen: 1, VideoAssemblyReady: &ready, LocalPath: "/media/clip-ok.mp4", HasLocalFile: true},
+		"clip-mute": {ClipID: "clip-mute", MediaType: "video", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 8000, ContentSHA256: strings.Repeat("b", 64), FPSNum: 24, FPSDen: 1, VideoAssemblyReady: &ready, LocalPath: "/media/clip-mute.mp4", HasLocalFile: true},
+	}}
+	rec := postPreflight(t, reader, preflightRoutePayload)
+	if rec.Code != http.StatusUnprocessableEntity || !strings.Contains(rec.Body.String(), "certificate_invalid") || !strings.Contains(rec.Body.String(), "frame_count must be positive") {
+		t.Fatalf("status=%d body=%s; missing measured frame_count must fail preflight", rec.Code, rec.Body.String())
+	}
+}
+
 // TestScriptPreflightWarnsWhenClipDurationIsNotFrameAligned pins ticket 12 at
 // the gate that used to stay green: a 75,010ms catalog duration is 1,800
 // frames at 24 fps (75,000ms), so the final job would certify 75,000ms. The
@@ -100,11 +112,15 @@ func TestScriptPreflightAcceptsHealthyCatalog(t *testing.T) {
 // PUBLISHING_DOCUMENTS.
 func TestScriptPreflightWarnsWhenClipDurationIsNotFrameAligned(t *testing.T) {
 	ready := true
+	cert := func(id string) AssetPreflightFact {
+		return AssetPreflightFact{ClipID: id, MediaType: "video", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 75_000, StreamDurationMS: 75_000, TextTracks: 1,
+			FrameCount: 1800, FPSNum: 24, FPSDen: 1, ContentSHA256: strings.Repeat("a", 64), VideoAssemblyReady: &ready, LocalPath: "data/media/clips/general/" + id + ".mp4", HasLocalFile: true}
+	}
+	clipOK := cert("clip-ok")
+	clipOK.DurationMS = 75010
 	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
-		"clip-ok": {ClipID: "clip-ok", MediaType: "video", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 75010, TextTracks: 1,
-			VideoAssemblyReady: &ready, LocalPath: "data/media/clips/general/clip-ok.mp4", HasLocalFile: true},
-		"clip-mute": {ClipID: "clip-mute", MediaType: "video", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 8000,
-			VideoAssemblyReady: &ready, LocalPath: "data/media/clips/general/clip-mute.mp4", HasLocalFile: true},
+		"clip-ok":   clipOK,
+		"clip-mute": cert("clip-mute"),
 	}}
 	rec := postPreflight(t, reader, preflightRoutePayload)
 	if rec.Code != http.StatusOK {

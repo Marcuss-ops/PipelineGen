@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"math"
 
+	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
 )
@@ -41,8 +42,39 @@ func validateNarrationVisualCoverage(scene contract.Scene, audioDurationMS int64
 	}
 	var availableMS int64
 	for _, unit := range units {
-		if _, _, durationMS := renderunits.LocalizedRenderUnitWindow(unit); durationMS > 0 {
-			availableMS += durationMS
+		sourceInMS, _, windowMS := renderunits.LocalizedRenderUnitWindow(unit)
+		estimatedWindow := renderunits.LocalizedRenderUnitWindowIsEstimated(unit)
+		var physicalDurationMS int64
+		if unit.Clip != nil {
+			physicalDurationMS = unit.Clip.DurationUS / 1000
+			if physicalDurationMS <= 0 && unit.Clip.Duration > 0 {
+				physicalDurationMS = int64(unit.Clip.Duration * 1000)
+			}
+		}
+		if estimatedWindow && physicalDurationMS <= 0 {
+			clipID := ""
+			if unit.Clip != nil {
+				clipID = unit.Clip.ID
+			}
+			return fmt.Errorf(
+				"VISUAL_SOURCE_DURATION_UNVERIFIED: scene %q clip %q has a narration-estimated window but no measured physical duration; certify the source before render",
+				scene.ID, clipID)
+		}
+		if physicalDurationMS > 0 {
+			physicalWindowMS := physicalDurationMS - sourceInMS
+			if physicalWindowMS < 0 {
+				physicalWindowMS = 0
+			}
+			if estimatedWindow {
+				// A narration-derived end is only an estimate, not an editorial
+				// trim. Compare measured TTS to the complete certified source.
+				windowMS = physicalWindowMS
+			} else if windowMS <= 0 || physicalWindowMS < windowMS {
+				windowMS = physicalWindowMS
+			}
+		}
+		if windowMS > 0 {
+			availableMS += windowMS
 		}
 	}
 	if availableMS <= 0 || audioDurationMS <= availableMS+visualCoverageToleranceMS {
@@ -55,4 +87,57 @@ func validateNarrationVisualCoverage(scene contract.Scene, audioDurationMS int64
 	return fmt.Errorf(
 		"TTS_DURATION_EXCEEDS_CLIP_SOURCE: scene %q clip %q narration is %dms but bound source window covers only %dms (single-frame tolerance %dms); bind a certified stock_pool/stock_binding, add more clips, or split the scene",
 		scene.ID, clipID, audioDurationMS, availableMS, visualCoverageToleranceMS)
+}
+
+// resolveEstimatedNarrationWindow replaces a speech-derived placeholder
+// window with the measured TTS window after the source coverage gate passes.
+// It leaves authored cuts unchanged and never lets an estimated end exceed
+// the probed physical source.
+func resolveEstimatedNarrationWindow(scene *contract.Scene, audioDurationMS int64) bool {
+	if scene == nil || audioDurationMS <= 0 {
+		return false
+	}
+	units := renderunits.RenderUnitsForScene(*scene)
+	if len(units) != 1 || !renderunits.LocalizedRenderUnitWindowIsEstimated(units[0]) || units[0].Clip == nil {
+		return false
+	}
+	clip := units[0].Clip
+	physicalMS := clip.DurationUS / 1000
+	if physicalMS <= 0 && clip.Duration > 0 {
+		physicalMS = int64(clip.Duration * 1000)
+	}
+	if physicalMS <= 0 {
+		return false
+	}
+	sourceInMS := clip.SourceInMS
+	if sourceInMS < 0 {
+		sourceInMS = 0
+	}
+	physicalOutMS := sourceInMS + physicalMS
+	measuredOutMS := sourceInMS + audioDurationMS
+	if measuredOutMS > physicalOutMS {
+		measuredOutMS = physicalOutMS
+	}
+	clip.SourceInMS = sourceInMS
+	clip.SourceOutMS = measuredOutMS
+	scene.DurationMS = audioDurationMS
+	scene.DurationUS = audioDurationMS * 1000
+	sourceDurationUS := (measuredOutMS - sourceInMS) * 1000
+	for i := range scene.AudioIntents {
+		intent := &scene.AudioIntents[i]
+		if intent.Mode != capabilityaudio.AudioClip || intent.ClipAssetID != clip.ID {
+			continue
+		}
+		intent.SourceInUS = sourceInMS * 1000
+		intent.SourceDurationUS = sourceDurationUS
+		intent.TimelineOffsetUS = 0
+		intent.TimelineDurationUS = scene.DurationUS
+	}
+	if scene.Audio.Mode == capabilityaudio.AudioClip && scene.Audio.ClipAssetID == clip.ID {
+		scene.Audio.SourceInUS = sourceInMS * 1000
+		scene.Audio.SourceDurationUS = sourceDurationUS
+		scene.Audio.TimelineOffsetUS = 0
+		scene.Audio.TimelineDurationUS = scene.DurationUS
+	}
+	return true
 }

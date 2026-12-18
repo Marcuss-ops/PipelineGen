@@ -2,10 +2,12 @@ package scriptpreflight
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/operator"
 	scriptapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 )
 
@@ -36,6 +38,26 @@ func TestScriptAssetPreflightGateDerivesDriveLinkFromFileID(t *testing.T) {
 	}
 	if want := "https://drive.google.com/file/d/drive-file-123/view"; fact.DriveLink != want {
 		t.Fatalf("DriveLink = %q, want %q", fact.DriveLink, want)
+	}
+}
+
+func TestScriptAssetPreflightGateProjectsCertifiedFrameFacts(t *testing.T) {
+	sha := strings.Repeat("a", 64)
+	inspection := &operator.AssetInspection{
+		AssetInventoryItem: operator.AssetInventoryItem{ID: "clip-frame", MediaType: "video", ContentHash: sha, LifecycleState: "ACTIVE", AssetState: "READY"},
+		Metadata:           map[string]any{"video_probe": "ffprobe", "video_frame_count": "360", "video_fps": "30000/1001", "video_stream_duration_ms": "12012"},
+	}
+	gate := scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}
+	fact, found, err := gate.PreflightAssetFacts(context.Background(), "clip-frame")
+	if err != nil || !found {
+		t.Fatalf("PreflightAssetFacts found=%v err=%v", found, err)
+	}
+	if fact.FrameCount != 360 || fact.FPSNum != 30000 || fact.FPSDen != 1001 || fact.ContentSHA256 != sha {
+		t.Fatalf("projected certificate facts = %+v", fact)
+	}
+	cert, found, err := gate.FrameCertificate(context.Background(), "clip-frame")
+	if err != nil || !found || cert.FrameCount != 360 || cert.FPS != (framegate.FPS{Num: 30000, Den: 1001}) || cert.SHA256 != sha {
+		t.Fatalf("FrameCertificate = %+v found=%v err=%v", cert, found, err)
 	}
 }
 

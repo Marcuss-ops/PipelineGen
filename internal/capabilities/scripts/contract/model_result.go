@@ -259,10 +259,11 @@ type GenerateResult struct {
 	// whose Drive publication has not yet been confirmed. It is the durable
 	// hand-off point used by resume: these entries must be uploaded without
 	// invoking Chronon again.
-	LocalizedRenderStaged   []LocalizedRenderResult  `json:"localized_render_staged,omitempty"`
-	LocalizedRenderFailures []LocalizedRenderFailure `json:"localized_render_failures,omitempty"`
-	RenderMetrics           *RenderMetrics           `json:"render_metrics,omitempty"`
-	ExpectedRenderCount     int                      `json:"expected_render_count,omitempty"`
+	LocalizedRenderStaged         []LocalizedRenderResult  `json:"localized_render_staged,omitempty"`
+	LocalizedRenderFailures       []LocalizedRenderFailure `json:"localized_render_failures,omitempty"`
+	RenderMetrics                 *RenderMetrics           `json:"render_metrics,omitempty"`
+	ExpectedRenderCount           int                      `json:"expected_render_count,omitempty"`
+	LocalizedRenderAudioOverlapMS int64                    `json:"localized_render_audio_overlap_ms,omitempty"`
 
 	// StageProgress is the parent-facing workflow-progress projection of THIS
 	// run, keyed by job.StageName. It is the durable lane's counterpart of the

@@ -37,6 +37,7 @@ const (
 	MetaVideoHeight          = "video_height"
 	MetaVideoPixelFormat     = "video_pix_fmt"
 	MetaVideoFPS             = "video_fps"
+	MetaVideoFrameCount      = "video_frame_count"
 	MetaVideoExtradataSHA256 = "video_extradata_sha256"
 	// MetaLegacyExtradataSHA256 is the pre-audit spelling. It is READ for
 	// backward compatibility; every writer uses MetaVideoExtradataSHA256.
@@ -84,15 +85,18 @@ type VideoFacts struct {
 	// count when ffprobe also reports nb_frames. Source windows use video
 	// duration, never the longer container/audio duration.
 	StreamDuration time.Duration
-	Codec          string // ffprobe codec_name, lower-case ("h264")
-	Profile        string // ffprobe profile, lower-case ("high")
-	Level          int    // ffprobe level (40 == 4.0)
-	HasBFrames     int    // ffprobe has_b_frames
-	Width          int
-	Height         int
-	PixelFormat    string
-	FPSNum         int
-	FPSDen         int
+	// FrameCount is ffprobe's measured nb_read_frames (or nb_frames when the
+	// demuxer reports that exact count). Zero means no certified count.
+	FrameCount  int64
+	Codec       string // ffprobe codec_name, lower-case ("h264")
+	Profile     string // ffprobe profile, lower-case ("high")
+	Level       int    // ffprobe level (40 == 4.0)
+	HasBFrames  int    // ffprobe has_b_frames
+	Width       int
+	Height      int
+	PixelFormat string
+	FPSNum      int
+	FPSDen      int
 	// SAR is the sample (pixel) aspect ratio. 1:1 is the only shape the
 	// delivery contract accepts: a non-square ratio makes the same 1920x1080
 	// frame describe different pixels.
@@ -270,6 +274,7 @@ func (f VideoFacts) Metadata() map[string]string {
 		MetaVideoHeight:             strconv.Itoa(f.Height),
 		MetaVideoPixelFormat:        strings.ToLower(strings.TrimSpace(f.PixelFormat)),
 		MetaVideoFPS:                f.FPSLabel(),
+		MetaVideoFrameCount:         strconv.FormatInt(f.FrameCount, 10),
 		MetaVideoSAR:                f.SARLabel(),
 		MetaVideoTimeBase:           f.TimeBaseLabel(),
 		MetaVideoColorRange:         strings.ToLower(strings.TrimSpace(f.ColorRange)),
@@ -318,6 +323,7 @@ func FromMetadata(get func(string) string) (VideoFacts, bool) {
 		PixelFormat:        get(MetaVideoPixelFormat),
 		FPSNum:             fpsPart(get(MetaVideoFPS), 0),
 		FPSDen:             fpsPart(get(MetaVideoFPS), 1),
+		FrameCount:         int64OrZero(get(MetaVideoFrameCount)),
 		SARNum:             ratioPart(get(MetaVideoSAR), 0),
 		SARDen:             ratioPart(get(MetaVideoSAR), 1),
 		TimeBaseNum:        ratioPart(get(MetaVideoTimeBase), 0),
@@ -418,6 +424,14 @@ func atoiOrZero(raw string) int {
 		return 0
 	}
 	return value
+}
+
+func int64OrZero(raw string) int64 {
+	v, err := strconv.ParseInt(strings.TrimSpace(raw), 10, 64)
+	if err != nil || v < 0 {
+		return 0
+	}
+	return v
 }
 
 func parseBool(raw string) bool {

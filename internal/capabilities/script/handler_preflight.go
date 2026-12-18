@@ -47,6 +47,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/payloadcheck"
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
@@ -68,6 +69,10 @@ type AssetPreflightFact struct {
 	// It is bounded by nb_frames and can be shorter than the container
 	// DurationMS; the frame-budget check prefers it when present.
 	StreamDurationMS int64
+	FrameCount       int64
+	FPSNum           int64
+	FPSDen           int64
+	ContentSHA256    string
 	TextTracks       int
 
 	// Reachability facts (OVL-06): the resolver needs a local binary, or a
@@ -345,6 +350,7 @@ type preflightReport struct {
 	EffectiveTTSRate string                `json:"effective_tts_rate,omitempty"`
 	TTSRateSource    string                `json:"tts_rate_source,omitempty"`
 	Assets           []assetPreflightCheck `json:"assets,omitempty"`
+	FrameGate        *framegate.Report     `json:"framegate,omitempty"`
 	// StockRefs counts the declared stock sources, Stock carries the verdict of
 	// each one. A payload with stock but no wired reader is unverified, never ok.
 	StockRefs int                   `json:"stock_refs"`
@@ -536,6 +542,7 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	reqs := scriptpkg.CollectClipRequirements(env)
 	report.Clips = len(reqs)
 	h.collectPreflightAssets(ctx, reqs, &report)
+	h.collectPreflightFrameGate(ctx, env, reqs, &report)
 	h.collectPreflightStock(ctx, env, &report)
 	collectSceneVisualCoverage(env, &report)
 	h.collectPreflightPublishing(ctx, env, &report)

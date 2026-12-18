@@ -1,6 +1,6 @@
 # 07 — [P0] Preflight a due gate: finestre video e griglia frame prima del render
 
-**Stato:** aperto / da implementare o certificare. **Data:** 2026-12-18. **Owner tecnico:** PipelineGen. Fonte: report telemetrico fornito (13–17/12), repository main consultato il 18/12; i dati live non sono stati riletti. I target sono proposti, non risultati già ottenuti.
+**Stato:** PARZIALE — fixture e gate TTS/render locale implementati; ticket ancora aperto per wiring certificato, test fan-out zero-render, canary/E2E e P95. **Aggiornato:** 2026-12-18. **Owner tecnico:** PipelineGen. Fonte iniziale: report telemetrico fornito (13–17/12), repository main consultato il 18/12; i dati live non sono stati riletti.
 
 ## Evidenza
 Report LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP e perdita 15,5 h aggregata local render; non tutto il tempo è attribuibile a questo solo codice. internal/app/wiring/localizedrender/localized_render_request.go:380–385 controlla source_out/max_duration in costruzione request. #121 e #124 già aperti: questo approfondisce #121, collega #124 per certificazione frame.
@@ -58,17 +58,90 @@ https://github.com/Marcuss-ops/PipelineGen/issues/121
 | copy lane: closed GOP + keyframe di partenza | `TestCopyLaneRequiresClosedGOPAndKeyframeStart` |
 | 90 scene valide, SHA ripetibile, ultima scena invalida | `TestGate2CollectsAllViolationsIncludingLastSceneAndReceiptDeterministic` |
 
-**Residui (ticket aperto)**
-- **Wiring**: il pacchetto non ha ancora chiamanti fuori dai test (`grep framegate`
-  su codice non-test = 0). Il preflight HTTP (`internal/capabilities/script/handler_preflight.go`)
-  e il localized render builder non lo invocano ancora.
-- **Fonte certificati**: sul Producer il catalogo espone `video_stream_duration_ms`
-  e `video_fps` (`24/1`), ma non un `frame_count` certificato per asset; il
-  contratto `MediaCertificate` lo richiede, quindi il wiring deve leggere/derivare
-  un conteggio frame probato (probe ffprobe `nb_frames` o campo dedicato in
-  `internal/platform/media/assemblyready`), mai stimarlo dalla durata.
-  `AssetPreflightFact` oggi non porta fps né frame count.
-- E2E 90 scene con render reale, integrazione BrainRust #2 e canary Garlasco 06
-  restano bloccati dal preflight remoto (Master 51 senza capability
-  `video_source_certification.v1`, risposta `{"capabilities":[]}`).
-- Target P95 cached <200 ms non misurato (la libreria pura non ha chiamate I/O).
+**Residui dopo wiring locale**
+- Nessun residuo locale noto per frame_count, Gate1/Gate2, barrier streaming,
+  fixture Framegate, E2E deterministico a 90 scene o misura P95.
+- Restano integrazione BrainRust #2 e canary Garlasco 06 sul Master/worker 51.
+  L'ultimo riscontro documentato è `capabilities: []` senza
+  `video_source_certification.v1`; il canary va eseguito dopo l'aggiornamento
+  remoto e deve includere i 12 payload e un longform completo.
+
+### Aggiornamento verifica locale — 2026-12-18
+
+- Fixture Framegate: intervalli negativi/vuoti e a zero frame, certificato
+  invalido, receipt stale/manomesso o con versione errata, digest stabile,
+  budget senza receipt e 90 scene con ultima scena invalida.
+- Regressione Ticket 15: i test usano cap-06 fisico 35 s e cap-08 fisico 15 s;
+  le vecchie cifre 14,8 s e 11,6 s sono stime TTS, non durate fisiche.
+- Verifiche verdi:
+  `go test ./internal/capabilities/scripts/... ./internal/capabilities/script/... ./internal/app/wiring/localizedrender/... -count=1`
+  e `git diff --check`.
+- `make verify-agent` non è verde: `verify-no-secrets` ha segnalato due
+  rilevamenti Gitleaks nella checkout locale. Il gate va risolto/triagiato
+  prima della certificazione complessiva; nessun valore è riportato qui.
+- Al momento di quella verifica il wiring non era ancora presente; l'aggiornamento
+  successivo qui sotto registra le modifiche completate in questa sessione.
+
+### Checklist di completamento — 2026-12-18
+
+- [x] Fixture Framegate per finestre invalide/vuote, zero frame, certificato
+  invalido, receipt stale/manomesso/versione mutata, budget e 90 scene con
+  ultima scena invalida.
+- [x] Gate post-TTS del percorso batch prima dell'invio dei render: i render
+  vengono accodati localmente e il fan-out avviene solo se tutte le sintesi e
+  validazioni terminano senza errore.
+- [x] Regressioni cap-06/cap-08 corrette usando le durate fisiche 35 s/15 s,
+  separandole dalle stime TTS 14,8 s/11,6 s.
+- [x] Verificati `go test ./internal/capabilities/scripts/... ./internal/capabilities/script/... ./internal/app/wiring/localizedrender/... -count=1` e i package mirati.
+- [x] `TestRunVoiceoverPhaseLateInvalidSceneSubmitsZeroLocalizedRenders` prova
+  zero submit renderer quando fallisce l'ultima scena del batch.
+- [x] Il percorso streaming sigilla la finestra stimata usando la durata TTS
+  della lingua sorgente; `TestApplySceneVoiceoversUsesSourceLanguageDurationForEstimatedWindow`
+  evita che il risultato dipenda dall'ordine delle lingue.
+- [x] Portare `frame_count` certificato (non derivato dalla durata) nel catalogo
+  e nei fatti di preflight, quindi invocare Gate1/Gate2 e vincolare il receipt
+  all'enqueue.
+- [x] Chiudere il barrier multi-scena anche nel percorso streaming.
+- [x] E2E deterministico 90 scene, SHA deterministico e P95 cached <200 ms.
+- [ ] E2E con renderer reale e integrazione BrainRust #2 sul Master remoto.
+- [ ] Canary e verifica di capacità sul Master: al controllo disponibile il
+  worker non esponeva `video_source_certification.v1`; nessun job live è stato
+  inviato.
+
+### Aggiornamento wiring locale — 2026-12-18
+
+- [x] Il probe usa `ffprobe -count_frames`, preferisce `nb_read_frames` e usa
+  `nb_frames` solo come conteggio dichiarato esatto; non stima mai i frame dalla
+  durata. `VideoFacts.Metadata()` pubblica `video_frame_count`.
+- [x] Il read model catalogo proietta SHA-256, fps razionale e frame_count nei
+  fatti preflight; Gate1 compila le finestre dichiarate e rifiuta certificati
+  assenti/incompleti.
+- [x] Gate2 rilegge il certificato corrente prima di ogni localized enqueue,
+  controlla la SHA attesa, produce e verifica il receipt, e lo include nel piano
+  di localizzazione e nel fingerprint cache.
+- [x] Il percorso streaming attende che tutte le scene/NLP siano validate prima
+  di avviare qualsiasi render, con regressione che prova zero enqueue quando
+  l'ultima scena è invalida.
+- [x] P95 Gate1 cached su 90 scene: **6,937 µs** su 500 campioni in questa
+  checkout; regressione con soglia <200 ms aggiunta.
+- [x] E2E deterministico del compilatore su 90 scene, digest ripetibile e
+  rifiuto dell'ultima scena, più test enqueue Gate2 valid/missing/zero-frame.
+- [ ] BrainRust #2 e canary Master/worker 51 non completabili da questa
+  checkout: l'ultimo riscontro documentato del Master è `capabilities: []` e
+  manca `video_source_certification.v1`. Per chiudere il ticket, il deployment
+  remoto deve esporre tale capability e poi va eseguito il canary dei 12 payload
+  più un longform completo, verificando durata master, scene e MP4 pubblicato.
+- Verifiche locali eseguite dopo il wiring: `go test` dei package assemblyready,
+  scriptpreflight, script, scripts/framegate, scripts, localization,
+  localizedrender e wiring; `git diff --check`.
+- [x] `git diff --check` completato senza errori.
+- [ ] `make verify-agent`: bloccato da `verify-no-secrets`/Gitleaks (2 rilevamenti
+  nella checkout; il controllo non ha prodotto percorsi o valori utilizzabili
+  per una triage sicura).
+
+### Prova locale successiva
+
+Il batch TTS trattiene gli input di rendering fino al successo dell'intera
+fan-out. `TestRunVoiceoverPhaseLateInvalidSceneSubmitsZeroLocalizedRenders`
+verifica che una scena invalida finale impedisca tutti i submit render. Il
+percorso streaming resta per scena e non offre ancora lo stesso barrier globale.

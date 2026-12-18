@@ -214,6 +214,9 @@ func WireRegistry(ctx context.Context, cfg *config.Config, log *zap.Logger, root
 	if err := registerResearchCacheAdminModule(registry, log, cfg, root); err != nil {
 		return nil, fmt.Errorf("wire registry: admin research cache: %w", err)
 	}
+	if err := registerFailureDenominatorsAdminModule(registry, log, cfg, root); err != nil {
+		return nil, fmt.Errorf("wire registry: admin failure denominators: %w", err)
+	}
 
 	// Step 2 — Internal modules (bundle-driven). MUST run before
 	// registerImages (consumes MediaIngest.Service) and

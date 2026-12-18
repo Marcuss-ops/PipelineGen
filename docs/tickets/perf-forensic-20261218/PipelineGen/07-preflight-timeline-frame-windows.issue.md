@@ -35,3 +35,19 @@ Report LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP e perdita 15,5 h aggregata local ren
 
 ## Documento operativo
 [Ticket Markdown](https://github.com/Marcuss-ops/PipelineGen/blob/docs/perf-forensic-20261218/docs/tickets/perf-forensic-20261218/07-preflight-timeline-frame-windows.md) (branch di documentazione, non produzione).
+
+## Aggiornamento implementazione locale — 2026-12-18
+
+- Completati nel checkout attivo `refactored/`: frame_count misurato da ffprobe
+  e pubblicato nei facts catalogo; Gate1 su preflight HTTP; Gate2 con lettura
+  certificato corrente prima dell'enqueue; receipt conservato nel piano di
+  localizzazione e incluso nel fingerprint cache; barrier streaming multi-scena.
+- Verifiche mirate verdi: assemblyready, scriptpreflight, script, scripts,
+  framegate, localization, localizedrender e wiring. P95 Gate1 cached su 90
+  scene: 6,937 µs (500 campioni).
+- Restano non certificabili da questo ambiente: integrazione BrainRust #2 e
+  canary reale sul Master/worker 51. L'ultimo riscontro operativo disponibile
+  dichiara `capabilities: []` senza `video_source_certification.v1`.
+- La ricerca dell'issue #121 nel repository ticket autorizzato
+  `Marcuss-ops/VeloxEditiingg` non ha trovato una issue; aggiornati i documenti
+  locali del ticket PipelineGen. L'issue remota non è stata modificata.

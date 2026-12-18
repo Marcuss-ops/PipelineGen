@@ -1,0 +1,58 @@
+package script
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"strings"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+)
+
+// collectPreflightFrameGate compiles all declared video windows against the
+// catalog's measured certificates. Missing measurements are explicit Gate1
+// violations; duration is never converted into a guessed frame count.
+func (h *HandlerGenerate) collectPreflightFrameGate(ctx context.Context, env *scriptpkg.GenerationEnvelopeV2, reqs []scriptpkg.ClipRequirement, report *preflightReport) {
+	if h == nil || h.preflightAssets == nil || len(reqs) == 0 {
+		return
+	}
+	raw, _ := json.Marshal(env)
+	sum := sha256.Sum256(raw)
+	plan := framegate.Plan{Revision: "preflight:" + hex.EncodeToString(sum[:])}
+	certs := make(map[string]framegate.MediaCertificate)
+	for _, req := range reqs {
+		fact, found, err := h.preflightAssets.PreflightAssetFacts(ctx, req.ClipID)
+		if err != nil || !found || !strings.EqualFold(strings.TrimSpace(fact.MediaType), "video") {
+			continue
+		}
+		certs[req.ClipID] = framegate.MediaCertificate{AssetID: req.ClipID, SHA256: fact.ContentSHA256,
+			FPS: framegate.FPS{Num: fact.FPSNum, Den: fact.FPSDen}, FrameCount: fact.FrameCount,
+			DurationMS: fact.StreamDurationMS}
+		scenes := req.Scenes
+		if len(scenes) == 0 {
+			scenes = []string{req.ClipID}
+		}
+		for _, scene := range scenes {
+			p := framegate.Placement{SceneID: scene, ClipID: req.ClipID, SourceInMS: req.StartMS}
+			if req.DurationMS > 0 {
+				p.SourceOutMS = req.StartMS + req.DurationMS
+				p.DurationMS = req.DurationMS
+				p.Resolved = true
+			} else {
+				p.TTSDependent = true
+			}
+			plan.Placements = append(plan.Placements, p)
+		}
+	}
+	if len(plan.Placements) == 0 {
+		return
+	}
+	verdict := framegate.Gate1(plan, certs)
+	report.FrameGate = &verdict
+	for _, v := range verdict.Violations {
+		report.Errors = append(report.Errors, fmt.Sprintf("framegate %s: %s", v.Code, v.Error()))
+	}
+}

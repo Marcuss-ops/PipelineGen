@@ -32,6 +32,7 @@ func TestLocalizedRenderIPCFailureIsAttributedAndRetried(t *testing.T) {
 
 	ipcCause := &retry.TransientInfrastructureError{Err: fmt.Errorf("localized render IPC timeout: %w", context.DeadlineExceeded)}
 	runner.SetLocalizedRenderEnqueuer(&recordingLocalizedRenderEnqueuer{err: ipcCause})
+	runner.SetAudioRenderOverlap(false)
 	req := defaultTestRequest()
 	req.Languages = []Language{"en"}
 	req.Render = scriptpkg.VideoRenderSpec{Enabled: true}
@@ -52,9 +53,9 @@ func TestLocalizedRenderIPCFailureIsAttributedAndRetried(t *testing.T) {
 		var renderWg sync.WaitGroup
 		renderErrors := make(chan error, 1)
 		continued := runner.projectVoiceoverMetrics(
-			ctx, runID, req, scriptpkg.ArtifactRoutingContext{}, exec,
+			ctx, ctx, func() {}, runID, req, scriptpkg.ArtifactRoutingContext{}, exec,
 			capabilityaudio.AudioModeChunkedVoiceover, newResult(), nil, 0,
-			&renderWg, renderErrors, ExecutionStep{StepID: "voiceover-step"}, nil,
+			&renderWg, renderErrors, ExecutionStep{StepID: "voiceover-step"}, nil, new(bool),
 		)
 		require.False(t, continued, "the real render fan-out error consumer must fail the run")
 	}

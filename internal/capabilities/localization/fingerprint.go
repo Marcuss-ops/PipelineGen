@@ -76,6 +76,14 @@ func Fingerprint(plan LocalizedClipPlan) string {
 		// a cache identity with it.
 		fmt.Sprintf("video-only:%t", plan.VideoOnly),
 	}
+	if plan.FrameGateReceipt != nil {
+		raw, err := json.Marshal(plan.FrameGateReceipt)
+		if err != nil {
+			parts = append(parts, "framegate-receipt:invalid")
+		} else {
+			parts = append(parts, "framegate-receipt:"+string(raw))
+		}
+	}
 	// The required decoder configuration is a byte-variant fact: two plans
 	// that differ only in the demanded avcC must never share a cache entry.
 	// Empty omits the component so historical fingerprints stay byte-identical.

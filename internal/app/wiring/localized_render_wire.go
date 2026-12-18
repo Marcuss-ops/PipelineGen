@@ -3,9 +3,11 @@ package wiring
 import (
 	clipswiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/clips"
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring/localizedrender"
+	scriptpreflight "github.com/Marcuss-ops/PipelineGen/internal/app/wiring/scriptpreflight"
 	clipadapters "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender/adapters"
 	scriptgeneration "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
+	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 	"go.uber.org/zap"
 )
 
@@ -78,6 +80,9 @@ func wireLocalizedRenderEnqueuer(cfg *config.Config, root *ComposeRoot, log *zap
 		}
 	}
 	runner.SetLocalizedRenderEnqueuer(adapter)
+	if root.MediaPostgres != nil {
+		runner.SetFrameCertificateReader(scriptpreflight.NewScriptAssetPreflightGate(pgmedia.NewOperatorInventoryReader(root.MediaPostgres, log)).(scriptgeneration.FrameCertificateReader))
+	}
 	log.Info("wireScriptFlow: localized render fan-out wired to LocalizationService (RenderingGen/Chronon)",
 		zap.String("source_language", localizedrender.LocalizationConfigFromConfig(cfg).SourceLanguage),
 		zap.String("clips_folder", cfg.Drive.ClipsFolder()))

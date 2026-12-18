@@ -4,12 +4,14 @@ import (
 	"context"
 	"fmt"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
+	"sort"
 	"strings"
 	"sync"
 	"time"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
@@ -27,15 +29,17 @@ type sceneReadyCoordinator struct {
 	ctx     context.Context
 	exec    ExecutionContext
 
-	mu         sync.Mutex
-	results    map[int]contract.Scene
-	errors     []error
-	wg         sync.WaitGroup
-	nlpWg      sync.WaitGroup
-	renderWg   sync.WaitGroup
-	started    time.Time
-	transCalls int
-	ttsCalls   int
+	mu             sync.Mutex
+	results        map[int]contract.Scene
+	errors         []error
+	pendingRenders []pendingSceneLocalizedRender
+	pendingFixed   []contract.Scene
+	wg             sync.WaitGroup
+	nlpWg          sync.WaitGroup
+	renderWg       sync.WaitGroup
+	started        time.Time
+	transCalls     int
+	ttsCalls       int
 
 	// translationSlots and ttsSlots are the coordinator's own bounded pools.
 	// A (scene, language) task acquires a translation slot only for its own
@@ -65,6 +69,12 @@ type sceneReadyCoordinator struct {
 	// It is nil-safe: tests and callers that do not own a heartbeat leave it
 	// unset, and the coordinator stays decoupled from the runner's stage.
 	waitObserver func(operation string, completed, total int)
+}
+
+type pendingSceneLocalizedRender struct {
+	sceneIndex int
+	language   contract.Language
+	input      LocalizedRenderInput
 }
 
 // sceneReadyRenderWaitReportInterval is how often the render barrier
@@ -320,6 +330,12 @@ func (c *sceneReadyCoordinator) applySceneTranslations(out *contract.Scene, outc
 		}
 	}
 	for _, res := range outcomes {
+		if res.lang == c.req.SourceLanguage && res.audioRef.ID != "" {
+			resolveEstimatedNarrationWindow(out, ttsDurationMS(res.audioRef.Duration))
+			break
+		}
+	}
+	for _, res := range outcomes {
 		if !res.translated {
 			continue
 		}
@@ -359,8 +375,19 @@ func (c *sceneReadyCoordinator) applySceneVoiceovers(out *contract.Scene, outcom
 	// twice (once per scene). Sealing first keeps the bridge at its ~12 s
 	// voiceover window and the two scenes distinct.
 	if len(outcomes) > 0 {
-		out.DurationMS = sealedSceneDurationMS(pipeline.explicitDurationMS, pipeline.mode, out.Clip != nil, outcomes[0].audioRef.Duration)
-		if out.DurationMS > 0 && pipeline.explicitDurationMS <= 0 {
+		explicitDurationMS := pipeline.explicitDurationMS
+		if out.Clip != nil && out.Clip.SourceWindowEstimated {
+			explicitDurationMS = 0
+		}
+		sealedAudioDuration := outcomes[0].audioRef.Duration
+		for _, res := range outcomes {
+			if res.lang == c.req.SourceLanguage && res.audioRef.ID != "" {
+				sealedAudioDuration = res.audioRef.Duration
+				break
+			}
+		}
+		out.DurationMS = sealedSceneDurationMS(explicitDurationMS, pipeline.mode, out.Clip != nil, sealedAudioDuration)
+		if out.DurationMS > 0 && explicitDurationMS <= 0 {
 			out.DurationUS = out.DurationMS * 1000
 		}
 	}
@@ -414,54 +441,50 @@ func (c *sceneReadyCoordinator) dispatchSceneLocalizedRender(scene contract.Scen
 		renderText = renderSourceText
 	}
 	clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderClipFields(scene)
+	units := RenderUnitsForScene(scene)
+	maxDurationMS := timeline.NarratedRenderWindowMS(scene)
+	if len(units) == 1 && renderunits.LocalizedRenderUnitWindowIsEstimated(units[0]) && audioRef.Duration > 0 && !scene.ExecutionMode.IsFixedMedia() {
+		measuredScene := scene
+		measuredMS := ttsDurationMS(audioRef.Duration)
+		measuredScene.DurationMS = measuredMS
+		measuredScene.DurationUS = measuredMS * 1000
+		maxDurationMS = timeline.NarratedRenderWindowMS(measuredScene)
+	}
 	sourceInMS, sourceOutMS, placementIndex := int64(0), int64(0), 0
-	if units := RenderUnitsForScene(scene); len(units) > 0 {
-		sourceInMS, sourceOutMS, _ = localizedRenderUnitWindow(units[0])
+	if len(units) > 0 {
+		sourceInMS, sourceOutMS, _ = renderunits.LocalizedRenderUnitWindowForNarration(units[0], maxDurationMS)
 		placementIndex = units[0].ClipIndex
 	}
 	renderSpec := sceneRenderSpec(c.req, scene)
 	sceneID, sceneIndex := scene.ID, scene.Index
-	// The voiceover is already sealed here: render exactly its window instead
-	// of the whole source clip (contesto-* used 6–8s of a 48–50s clip and the
-	// worker rendered every frame).
-	maxDurationMS := timeline.NarratedRenderWindowMS(scene)
-	c.mu.Lock()
-	c.rendersDispatched++
-	c.mu.Unlock()
-	c.renderWg.Add(1)
-	go func() {
-		defer c.renderWg.Done()
-		if err := c.runner.enqueueLocalizedRender(c.ctx, LocalizedRenderInput{
-			RunID: c.runID, InvalidateCache: c.req.Invalidates("render"), FinalJob: c.req.FinalJob, RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(c.req), ParentJobID: c.exec.JobID, JobID: c.exec.JobID,
-			SceneID: sceneID, SceneIndex: sceneIndex, Language: lang, Text: renderText,
-			Voiceover: audioRef, SourceLanguage: c.req.SourceLanguage, SourceText: renderSourceText,
-			ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256, ClipDurationMS: clipDurationMS,
-			SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: placementIndex,
-			MaxDurationMS: maxDurationMS,
-			Render:        renderSpec,
-			FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
-			OnRendered: func(rendered contract.LocalizedRenderResult) error {
-				c.mu.Lock()
-				c.rendered = append(c.rendered, rendered)
-				c.mu.Unlock()
-				return c.runner.recordLocalizedRender(c.ctx, c.runID, c.exec, nil, rendered)
-			},
-			OnFailed: func(failure contract.LocalizedRenderFailure) error {
-				c.mu.Lock()
-				c.failures = append(c.failures, failure)
-				c.mu.Unlock()
-				return nil
-			},
-		}); err != nil {
-			c.runner.log.Error("streaming localized render enqueue failed", zap.String("scene_id", sceneID), zap.String("clip_id", clipID), zap.Error(err))
+	// Build the immutable render request now, while this scene's measured TTS
+	// and source window are available, but defer dispatch until every streamed
+	// scene has passed its post-TTS gate.
+	input := LocalizedRenderInput{
+		RunID: c.runID, InvalidateCache: c.req.Invalidates("render"), FinalJob: c.req.FinalJob, RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(c.req), ParentJobID: c.exec.JobID, JobID: c.exec.JobID,
+		SceneID: sceneID, SceneIndex: sceneIndex, Language: lang, Text: renderText,
+		Voiceover: audioRef, SourceLanguage: c.req.SourceLanguage, SourceText: renderSourceText,
+		ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256, ClipDurationMS: clipDurationMS,
+		SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: placementIndex,
+		MaxDurationMS: maxDurationMS,
+		Render:        renderSpec,
+		FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
+		OnRendered: func(rendered contract.LocalizedRenderResult) error {
 			c.mu.Lock()
-			c.failures = append(c.failures, contract.LocalizedRenderFailure{
-				SceneID: sceneID, Language: lang, ClipID: clipID,
-				ErrorCode: "LOCALIZED_RENDER_ENQUEUE_FAILED", Error: err.Error(),
-			})
+			c.rendered = append(c.rendered, rendered)
 			c.mu.Unlock()
-		}
-	}()
+			return c.runner.recordLocalizedRender(c.ctx, c.runID, c.exec, nil, rendered)
+		},
+		OnFailed: func(failure contract.LocalizedRenderFailure) error {
+			c.mu.Lock()
+			c.failures = append(c.failures, failure)
+			c.mu.Unlock()
+			return nil
+		},
+	}
+	c.mu.Lock()
+	c.pendingRenders = append(c.pendingRenders, pendingSceneLocalizedRender{sceneIndex: sceneIndex, language: lang, input: input})
+	c.mu.Unlock()
 	return nil
 }
 
@@ -475,6 +498,53 @@ func (c *sceneReadyCoordinator) launchFixedMediaRenders(scene contract.Scene) {
 	if c == nil {
 		return
 	}
+	c.mu.Lock()
+	c.pendingFixed = append(c.pendingFixed, scene)
+	c.mu.Unlock()
+}
+
+func (c *sceneReadyCoordinator) dispatchPendingRenders() {
+	c.mu.Lock()
+	regular := append([]pendingSceneLocalizedRender(nil), c.pendingRenders...)
+	fixed := append([]contract.Scene(nil), c.pendingFixed...)
+	c.pendingRenders = nil
+	c.pendingFixed = nil
+	c.mu.Unlock()
+	sort.SliceStable(regular, func(i, j int) bool {
+		if regular[i].sceneIndex != regular[j].sceneIndex {
+			return regular[i].sceneIndex < regular[j].sceneIndex
+		}
+		return regular[i].language < regular[j].language
+	})
+	sort.SliceStable(fixed, func(i, j int) bool { return fixed[i].Index < fixed[j].Index })
+	for _, scene := range fixed {
+		c.launchFixedMediaRenderNow(scene)
+	}
+	for _, pending := range regular {
+		c.enqueueSceneLocalizedRender(pending.input)
+	}
+}
+
+func (c *sceneReadyCoordinator) enqueueSceneLocalizedRender(input LocalizedRenderInput) {
+	c.mu.Lock()
+	c.rendersDispatched++
+	c.mu.Unlock()
+	c.renderWg.Add(1)
+	go func() {
+		defer c.renderWg.Done()
+		if err := c.runner.enqueueLocalizedRender(c.ctx, input); err != nil {
+			c.runner.log.Error("streaming localized render enqueue failed", zap.String("scene_id", input.SceneID), zap.String("clip_id", input.ClipID), zap.Error(err))
+			c.mu.Lock()
+			c.failures = append(c.failures, contract.LocalizedRenderFailure{
+				SceneID: input.SceneID, Language: input.Language, ClipID: input.ClipID,
+				ErrorCode: "LOCALIZED_RENDER_ENQUEUE_FAILED", Error: err.Error(),
+			})
+			c.mu.Unlock()
+		}
+	}()
+}
+
+func (c *sceneReadyCoordinator) launchFixedMediaRenderNow(scene contract.Scene) {
 	if c.req.Render.Enabled && fixedMediaNeedsLocalizedRender(c.req, scene) {
 		if units, langs := len(RenderUnitsForScene(scene)), len(fixedRenderLanguages(c.req, scene)); units > 0 && langs > 0 {
 			c.mu.Lock()
@@ -520,6 +590,21 @@ func (c *sceneReadyCoordinator) wait(ctx context.Context, scenes []contract.Scen
 	case <-ctx.Done():
 		return nil, nil, nil, ctx.Err()
 	}
+	// Streaming scene workers may finish in any order. Do not let a successful
+	// early scene submit render work while a later scene's TTS/source gate is
+	// still unresolved or has failed.
+	c.mu.Lock()
+	var gateErr error
+	if len(c.errors) > 0 {
+		gateErr = c.errors[0]
+	} else if len(c.nlpErrors) > 0 {
+		gateErr = c.nlpErrors[0]
+	}
+	c.mu.Unlock()
+	if gateErr != nil {
+		return nil, nil, nil, gateErr
+	}
+	c.dispatchPendingRenders()
 	// Wait for all async render goroutines to finish so renderedVideos()
 	// and renderFailures() are complete when the caller collects them.
 	// Report the render barrier once on entry, on every tick while blocked,

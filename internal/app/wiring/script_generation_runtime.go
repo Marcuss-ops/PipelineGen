@@ -241,6 +241,7 @@ func BuildScriptGenerationRuntime(cfg *config.Config, root *ComposeRoot, runRepo
 	// reuse) was invisible in production logs while the same code logged
 	// normally in tests. Nil-safe.
 	runner.SetLogger(log)
+	runner.SetAudioRenderOverlap(cfg.Scripts.AudioRenderOverlap)
 	// The semantic cache is an optimization, never a correctness boundary: a
 	// missing table or a failed write degrades to the process-local cache and
 	// must not fail composition.

@@ -32,6 +32,7 @@ import (
 
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/localization"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
@@ -207,6 +208,7 @@ type LocalizeInput struct {
 	VideoOnly bool
 	// RequiredExtradataSHA256 pins the avcC the episode assembly requires.
 	RequiredExtradataSHA256 string
+	FrameGateReceipt        *framegate.Receipt
 	OnRendered              func(localization.LocalizedClipArtifact) error
 }
 
@@ -271,6 +273,7 @@ func (s *LocalizationService) Localize(ctx context.Context, in LocalizeInput) (*
 		VideoOnly:               in.VideoOnly,
 		OutputProfileHash:       s.cfg.OutputProfileHash,
 		RequiredExtradataSHA256: in.RequiredExtradataSHA256,
+		FrameGateReceipt:        in.FrameGateReceipt,
 		RendererVersion:         s.cfg.RendererVersion,
 		SubtitleStyleHash:       s.resolveSubtitleStyleHash(in.SubtitlesStyle),
 		Watermark:               in.Watermark,

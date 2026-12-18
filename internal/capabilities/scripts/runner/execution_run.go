@@ -44,6 +44,11 @@ func (e *Execution) Run() {
 		return
 	}
 	if !e.sceneTextReady() {
+		if cleanup, ok := e.host.(interface {
+			CancelPendingLocalizedRenders(context.Context, string)
+		}); ok {
+			cleanup.CancelPendingLocalizedRenders(e.ctx, e.runID)
+		}
 		return
 	}
 	if !e.host.AudioCompilePhase(e.ctx, e.runID, e.req, e.routing, e.exec, e.resumeIdx, e.result) {

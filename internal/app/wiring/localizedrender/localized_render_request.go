@@ -370,6 +370,7 @@ func (a *localizedRenderEnqueuerAdapter) localizeInput(in scriptgeneration.Local
 		// video-only under the copy-compatible profile.
 		VideoOnly:               in.FinalJob,
 		RequiredExtradataSHA256: in.RequiredExtradataSHA256,
+		FrameGateReceipt:        in.FrameGateReceipt,
 		Watermark:               built.watermark, WatermarkSpec: built.watermarkSpec,
 		Background: built.background, BackgroundMode: built.backgroundMode, BackgroundKind: built.backgroundKind,
 		BackgroundBlurPX: built.backgroundBlurPX, BackgroundZoom: built.backgroundZoom,

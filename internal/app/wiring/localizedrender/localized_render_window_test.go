@@ -45,6 +45,30 @@ func TestLocalizedRenderRejectsWindowLongerThanClip(t *testing.T) {
 	}
 }
 
+func TestTicket15PhysicalClipDurationAllowsCap06AndCap08AfterTTS(t *testing.T) {
+	for _, tc := range []struct {
+		name         string
+		clipDuration int64
+		sourceOut    int64
+		ttsWindow    int64
+	}{
+		// The old 14.8s number is TTS estimate; clip physical duration is 35s.
+		{name: "cap-06", clipDuration: 35_000, sourceOut: 16_000, ttsWindow: 16_000},
+		// The old 11.6s number is TTS estimate; clip physical duration is 15s.
+		{name: "cap-08", clipDuration: 15_000, sourceOut: 12_000, ttsWindow: 12_000},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			in := scriptgeneration.LocalizedRenderInput{
+				SceneID: tc.name, ClipDurationMS: tc.clipDuration,
+				SourceOutMS: tc.sourceOut, MaxDurationMS: tc.ttsWindow,
+			}
+			if err := validateLocalizedRenderSourceWindow(in); err != nil {
+				t.Fatalf("physical clip duration %dms must cover source window %dms and TTS window %dms: %v", tc.clipDuration, tc.sourceOut, tc.ttsWindow, err)
+			}
+		})
+	}
+}
+
 func TestValidateLocalizedRenderSourceWindowAcceptsWithinClip(t *testing.T) {
 	for _, in := range []scriptgeneration.LocalizedRenderInput{
 		{ClipDurationMS: 62_000, SourceOutMS: 62_000, MaxDurationMS: 62_000},

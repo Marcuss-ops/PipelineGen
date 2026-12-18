@@ -30,6 +30,7 @@ type ffprobeStream struct {
 	CodecName         string `json:"codec_name"`
 	Duration          string `json:"duration"`
 	NBFrames          string `json:"nb_frames"`
+	NBReadFrames      string `json:"nb_read_frames"`
 	Profile           string `json:"profile"`
 	Level             int    `json:"level"`
 	Width             int    `json:"width"`
@@ -85,8 +86,9 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 	args := []string{
 		"-v", "error",
 		"-select_streams", "v:0",
+		"-count_frames",
 		"-show_streams",
-		"-show_entries", "packet=flags,pts_time",
+		"-show_entries", "stream=codec_name,duration,nb_frames,nb_read_frames,profile,level,width,height,pix_fmt,has_b_frames,r_frame_rate,avg_frame_rate,extradata_hash,sample_aspect_ratio,time_base,color_range,color_space,color_transfer,color_primaries,field_order:packet=flags,pts_time",
 		"-show_data_hash", "sha256",
 		"-of", "json",
 		path,
@@ -106,6 +108,7 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 		return VideoFacts{}, fmt.Errorf("probe video %s: no video stream", filepath.Base(path))
 	}
 	stream := report.Streams[0]
+	frameCount := measuredFrameCount(stream.NBReadFrames, stream.NBFrames)
 	fpsNum, fpsDen := parseFrameRate(stream.AvgFrameRate)
 	if fpsNum <= 0 || fpsDen <= 0 {
 		fpsNum, fpsDen = parseFrameRate(stream.RFrameRate)
@@ -113,7 +116,8 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 	sarNum, sarDen := parseSampleAspectRatio(stream.SampleAspectRatio)
 	timeBaseNum, timeBaseDen := parseFrameRate(stream.TimeBase)
 	facts := VideoFacts{
-		StreamDuration:  measuredVideoStreamDuration(stream.Duration, stream.NBFrames, fpsNum, fpsDen),
+		StreamDuration:  measuredVideoStreamDuration(stream.Duration, strconv.FormatInt(frameCount, 10), fpsNum, fpsDen),
+		FrameCount:      frameCount,
 		Codec:           strings.ToLower(strings.TrimSpace(stream.CodecName)),
 		Profile:         strings.ToLower(strings.TrimSpace(stream.Profile)),
 		Level:           stream.Level,
@@ -144,6 +148,19 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 		}
 	}
 	return facts, nil
+}
+
+// measuredFrameCount prefers nb_read_frames, which is counted by ffprobe over
+// the selected video stream. nb_frames is a valid fallback when the demuxer
+// declares an exact count. A duration-derived estimate is never a certificate.
+func measuredFrameCount(rawRead, rawDeclared string) int64 {
+	for _, raw := range []string{rawRead, rawDeclared} {
+		frames, err := strconv.ParseInt(strings.TrimSpace(raw), 10, 64)
+		if err == nil && frames > 0 {
+			return frames
+		}
+	}
+	return 0
 }
 
 // measuredVideoStreamDuration takes the most conservative positive duration

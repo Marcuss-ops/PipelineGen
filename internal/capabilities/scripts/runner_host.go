@@ -2,6 +2,7 @@ package scriptgeneration
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptrunner "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runner"
@@ -82,7 +83,61 @@ func (r *Runner) RunVoiceoverPhase(ctx context.Context, runID string, req contra
 }
 
 func (r *Runner) AudioCompilePhase(ctx context.Context, runID string, req contract.GenerateRequest, routing scriptpkg.ArtifactRoutingContext, exec ExecutionContext, resumeIdx int, result *contract.GenerateResult) bool {
-	return r.audioCompilePhase(ctx, runID, req, routing, exec, resumeIdx, result)
+	join := r.takeLocalizedRenderJoin(runID)
+	if join == nil || !r.audioRenderOverlap {
+		return r.audioCompilePhase(ctx, runID, req, routing, exec, resumeIdx, result)
+	}
+	compiledResult, err := detachCheckpointResult(result)
+	if err != nil {
+		join.cancel()
+		_ = r.finishLocalizedRenderJoin(ctx, join, true)
+		r.failRunWithRetry(ctx, runID, StageCompilingAudio, fmt.Errorf("audio/render DAG snapshot: %w", err))
+		return false
+	}
+	compiled := r.audioCompilePhase(ctx, runID, req, routing, exec, resumeIdx, compiledResult)
+	if !compiled {
+		join.cancel()
+	}
+	joined := r.finishLocalizedRenderJoin(ctx, join, !compiled)
+	mergeCompiledAudioResult(result, compiledResult)
+	if snapshot, snapshotErr := detachCheckpointResult(result); snapshotErr == nil && snapshot != nil {
+		_ = r.checkpoint(ctx, runID, snapshot)
+	} else if snapshotErr != nil {
+		r.log.Warn("audio/render DAG checkpoint snapshot failed", zap.String("run_id", runID), zap.Error(snapshotErr))
+	}
+	return compiled && joined
+}
+
+func (r *Runner) CancelPendingLocalizedRenders(ctx context.Context, runID string) {
+	join := r.takeLocalizedRenderJoin(runID)
+	if join == nil {
+		return
+	}
+	join.cancel()
+	_ = r.finishLocalizedRenderJoin(context.WithoutCancel(ctx), join, true)
+}
+
+// mergeCompiledAudioResult adopts the isolated audio/DAG phase writes while
+// retaining the concurrent localized-render projection owned by the live run.
+func mergeCompiledAudioResult(dst, compiled *contract.GenerateResult) {
+	if dst == nil || compiled == nil {
+		return
+	}
+	r := *dst
+	aligner := dst.Aligner
+	first, last := dst.RenderFirstStartedAt, dst.RenderLastFinishedAt
+	*dst = *compiled
+	dst.Scenes = r.Scenes
+	dst.LocalizedRenders = r.LocalizedRenders
+	dst.LocalizedRenderStaged = r.LocalizedRenderStaged
+	dst.LocalizedRenderFailures = r.LocalizedRenderFailures
+	dst.RenderMetrics = r.RenderMetrics
+	dst.ExpectedRenderCount = r.ExpectedRenderCount
+	dst.LocalizedRenderAudioOverlapMS = r.LocalizedRenderAudioOverlapMS
+	dst.StageProgress = r.StageProgress
+	dst.Aligner = aligner
+	dst.RenderFirstStartedAt = first
+	dst.RenderLastFinishedAt = last
 }
 
 func (r *Runner) SubmitFinalJob(ctx context.Context, runID string, req contract.GenerateRequest, result *contract.GenerateResult) bool {

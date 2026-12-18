@@ -19,6 +19,7 @@ import (
 	"strings"
 
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
@@ -60,6 +61,7 @@ type SourceInput struct {
 	// RequiredExtradataSHA256 pins the avcC the episode assembly requires
 	// (empty = renderer default lane).
 	RequiredExtradataSHA256 string
+	FrameGateReceipt        *framegate.Receipt
 	RendererVersion         string
 	SubtitleStyleHash       string
 	Watermark               *cliprender.MaterializedAsset
@@ -244,6 +246,7 @@ func (b *LocalizationPlanBuilder) Build(ctx context.Context, source SourceInput,
 			DurationMS:              source.DurationMS,
 			SourceInMS:              source.SourceInMS,
 			SourceOutMS:             source.SourceInMS + source.DurationMS,
+			FrameGateReceipt:        source.FrameGateReceipt,
 			VideoOnly:               source.VideoOnly,
 			OutputProfileHash:       source.OutputProfileHash,
 			RequiredExtradataSHA256: source.RequiredExtradataSHA256,

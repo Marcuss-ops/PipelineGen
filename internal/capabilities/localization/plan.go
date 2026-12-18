@@ -27,6 +27,7 @@ import (
 	"strings"
 
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
 	asset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -108,7 +109,8 @@ type LocalizedClipPlan struct {
 	// PlacementIndex is the 0-based clip position inside the scene. It is
 	// editorial identity, not render content: two identical placements may
 	// share the same artifact.
-	PlacementIndex int `json:"placement_index,omitempty"`
+	PlacementIndex   int                `json:"placement_index,omitempty"`
+	FrameGateReceipt *framegate.Receipt `json:"framegate_receipt,omitempty"`
 
 	// VideoOnly renders the clip as an assembly input: no audio stream in the
 	// container and the VELOX_OVERLAY_VIDEO_ONLY_V3 profile (1/90000 timescale,

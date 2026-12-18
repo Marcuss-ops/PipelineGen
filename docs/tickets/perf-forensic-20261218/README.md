@@ -11,7 +11,7 @@
 | Chronon3d #73 | [03-bloom-radius-parity](Chronon3d/03-bloom-radius-parity.md) | [issue](Chronon3d/03-bloom-radius-parity.issue.md) | Da verificare / open |
 | Chronon3d #74 | [04-postfx-fusion-fp16-surface-pool](Chronon3d/04-postfx-fusion-fp16-surface-pool.md) | [issue](Chronon3d/04-postfx-fusion-fp16-surface-pool.issue.md) | Da verificare / open |
 | PipelineGen #136 | [01-disk-wal-admission-retention](PipelineGen/01-disk-wal-admission-retention.md) | [issue](PipelineGen/01-disk-wal-admission-retention.issue.md) | Parziale: checkpoint incompleto rilevato e testato; live 77%/72 GB liberi; admission, retention e finestra 72 h restano |
-| PipelineGen #121 | [07-preflight-timeline-frame-windows](PipelineGen/07-preflight-timeline-frame-windows.md) | [issue](PipelineGen/07-preflight-timeline-frame-windows.issue.md) | Da verificare / open |
+| PipelineGen #121 | [07-preflight-timeline-frame-windows](PipelineGen/07-preflight-timeline-frame-windows.md) | [issue](PipelineGen/07-preflight-timeline-frame-windows.issue.md) | Wiring locale completato: frame_count ffprobe/catalogo, Gate1/Gate2, receipt nel piano/fingerprint, barrier streaming, E2E 90 scene e P95 6,937 µs; BrainRust e canary worker 51 restano bloccati dalla capability remota mancante |
 | PipelineGen #137 | [08-preflight-subtitle-window-all-scenes](PipelineGen/08-preflight-subtitle-window-all-scenes.md) | [issue](PipelineGen/08-preflight-subtitle-window-all-scenes.issue.md) | Da verificare / open |
 | PipelineGen #123 | [09-preflight-original-audio](PipelineGen/09-preflight-original-audio.md) | [issue](PipelineGen/09-preflight-original-audio.issue.md) | Da verificare / open |
 | PipelineGen #140 | [10-final-plan-v2-dryrun](PipelineGen/10-final-plan-v2-dryrun.md) | [issue](PipelineGen/10-final-plan-v2-dryrun.issue.md) | Da verificare / open |
@@ -52,3 +52,40 @@ Mappatura problemi → ticket esistenti (nessun duplicato aperto): disco/WAL →
 Le build locali PipelineGen e RenderingGen, i digest, gli smoke test e il blocco Vulkan sono registrati in [IMMAGINI-DOCKER-20261218.md](IMMAGINI-DOCKER-20261218.md). Non sono state pubblicate né distribuite.
 
 La prima lettura live in sola lettura di `job-timings` è riassunta in [EVIDENZA-LIVE-20261218.md](EVIDENZA-LIVE-20261218.md); mostra fasi mancanti e non certifica ancora un miglioramento o la chiusura dei ticket.
+
+## Piano di completamento richiesto
+
+Il completamento si marca solo con il relativo test, benchmark o riscontro operativo. `BLOCKED` significa che il criterio richiede un host o un servizio non disponibile in questo checkout; non equivale a PASS.
+
+### 1. Chronon3d GPU — #72, #73, #74
+
+- [ ] Registrare baseline e timestamp GPU per blur, bloom e stack su clip riproducibili.
+- [ ] #73: correggere selezione della piramide bloom e certificare continuità/parità ai raggi di soglia.
+- [ ] #72: ottimizzare Gaussian blur con tiling/downsample solo dove misurato e certificare parità visiva.
+- [ ] #74: completare pool scratch/fp16/fusion compatibile con lifetime Vulkan e rollback indipendenti.
+- [ ] Certificare qualità, validazione Vulkan, VRAM e throughput aggregato sullo stesso host/build.
+
+### 2. RenderingGen GPU — #05, #11
+
+- [ ] Misurare VRAM per processo, modello, daemon e lane; stabilire budget con headroom e cause OOM.
+- [ ] Applicare unload/admission GPU coordinati e verificare rilascio VRAM, senza perdere richieste LLM.
+- [ ] Aumentare la concorrenza solo dopo la prova A/B su wave e peak VRAM.
+- [ ] Verificare identità avcC/cache/assembly e mantenere il profilo canonico quando gli asset sono misti.
+- [ ] Certificare output decodificabile, sincronismo A/V, tempi e rollback su canary.
+
+### 3. PipelineGen locale — #145, #138, #146, #144, #133
+
+- [ ] Chiudere #145: report/API/CLI dei denominatori; includere `job_payloads` e `items[].source_language`; runbook e test.
+- [ ] Chiudere #138: collegare fencing al commit effettivo di manifest/publish e testare resume/race.
+- [ ] #146: avviare audio e render indipendenti dopo il freeze; join su `plan_sha`, receipt e durata; flag rollback.
+- [ ] #144: riconciliare job remoto con idempotency key/stato; riprendere checkpoint senza rerender.
+- [ ] #133: chiudere wake-up/fairness/fallback e misurare wave concorrenti senza OOM.
+- [ ] Eseguire i gate repository richiesti e documentare separatamente i canary che richiedono produzione.
+
+### 4. Master 51 / Worker 57 — ticket server-side
+
+- [ ] Individuare checkout/branch attivi di Master 51 e Worker 57 e verificare specifiche/API reali.
+- [ ] Implementare lease heartbeat/progresso/fencing; PREPARE idempotente e CAS prewarm incrementale.
+- [ ] Implementare delivery asincrona, capability in memoria, dry-run e status long-poll.
+- [ ] Allineare avcC tra PipelineGen, RenderingGen, Master e Worker con prove di mux/decode.
+- [ ] Verificare deploy compatibile e canary; aggiornare le acceptance solo con evidenza osservata.

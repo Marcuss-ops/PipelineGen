@@ -85,8 +85,10 @@ func (c MediaCertificate) Validate() error {
 	if strings.TrimSpace(c.AssetID) == "" {
 		return errors.New("media certificate asset_id is required")
 	}
-	if strings.TrimSpace(c.SHA256) == "" {
-		return fmt.Errorf("media certificate %q sha256 is required", c.AssetID)
+	sha := strings.TrimSpace(c.SHA256)
+	decodedSHA, shaErr := hex.DecodeString(sha)
+	if shaErr != nil || len(decodedSHA) != sha256.Size {
+		return fmt.Errorf("media certificate %q sha256 must be 64 hexadecimal characters", c.AssetID)
 	}
 	if err := c.FPS.Validate(); err != nil {
 		return fmt.Errorf("media certificate %q: %w", c.AssetID, err)

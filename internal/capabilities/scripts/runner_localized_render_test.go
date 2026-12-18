@@ -7,6 +7,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/stretchr/testify/require"
 )
@@ -37,6 +39,50 @@ func TestSceneRenderSpecSubtitlePolicy(t *testing.T) {
 			require.Equal(t, tt.want, got.Subtitles.Enabled)
 			require.True(t, got.Enabled, "localized clipping/normalization render remains enabled")
 			require.True(t, req.Render.Subtitles.Enabled, "per-scene projection must not mutate request")
+		})
+	}
+}
+
+type testFrameCertificateReader struct {
+	cert  framegate.MediaCertificate
+	found bool
+}
+
+func (r testFrameCertificateReader) FrameCertificate(context.Context, string) (framegate.MediaCertificate, bool, error) {
+	return r.cert, r.found, nil
+}
+
+func TestRunnerGate2ReceiptIsBoundToLocalizedRenderEnqueue(t *testing.T) {
+	enq := &recordingLocalizedRenderEnqueuer{}
+	runner, _, _, _, _, _ := newTestRunner()
+	runner.SetLocalizedRenderEnqueuer(enq)
+	runner.SetFrameCertificateReader(testFrameCertificateReader{found: true, cert: framegate.MediaCertificate{
+		AssetID: "clip-frame", SHA256: strings.Repeat("a", 64), FPS: framegate.FPS{Num: 24, Den: 1}, FrameCount: 240, DurationMS: 10_000,
+	}})
+	err := runner.enqueueLocalizedRender(context.Background(), LocalizedRenderInput{RunID: "run-framegate", SceneID: "scene-1", ClipID: "clip-frame", ClipAssetID: "clip-frame",
+		ClipSHA256: strings.Repeat("a", 64), SourceInMS: 1_000, SourceOutMS: 5_000, Render: scriptpkg.VideoRenderSpec{Enabled: true}})
+	require.NoError(t, err)
+	require.Len(t, enq.snapshot(), 1)
+	require.NotNil(t, enq.snapshot()[0].FrameGateReceipt)
+	require.Equal(t, framegate.ReceiptVersion, enq.snapshot()[0].FrameGateReceipt.Version)
+}
+
+func TestRunnerGate2RefusesMissingOrInvalidCertificateBeforeEnqueue(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		reader testFrameCertificateReader
+	}{
+		{name: "missing", reader: testFrameCertificateReader{}},
+		{name: "zero frames", reader: testFrameCertificateReader{found: true, cert: framegate.MediaCertificate{AssetID: "clip-frame", SHA256: strings.Repeat("a", 64), FPS: framegate.FPS{Num: 24, Den: 1}}}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			enq := &recordingLocalizedRenderEnqueuer{}
+			runner, _, _, _, _, _ := newTestRunner()
+			runner.SetLocalizedRenderEnqueuer(enq)
+			runner.SetFrameCertificateReader(tc.reader)
+			err := runner.enqueueLocalizedRender(context.Background(), LocalizedRenderInput{RunID: "run-framegate", SceneID: "scene-1", ClipID: "clip-frame", ClipAssetID: "clip-frame", SourceInMS: 0, SourceOutMS: 1000, Render: scriptpkg.VideoRenderSpec{Enabled: true}})
+			require.Error(t, err)
+			require.Empty(t, enq.snapshot())
 		})
 	}
 }
@@ -276,7 +322,16 @@ func TestRunner_LocalizedRenderFanout_SourceClipScenesDispatches(t *testing.T) {
 	// bounded render at the largest scene window. The artifact is still fanned
 	// out to every scene, so the run records one produced video per scene.
 	require.Len(t, enq.snapshot(), 1, "same-clip no-subtitle scenes share one bounded render")
-	require.Equal(t, int64(2000), enq.snapshot()[0].MaxDurationMS, "the shared render must use the largest scene window")
+	wantWindow := int64(0)
+	for _, scene := range final.Result.Scenes {
+		if scene.DurationMS > wantWindow {
+			wantWindow = scene.DurationMS
+		}
+	}
+	if wantWindow > 0 {
+		wantWindow = ((wantWindow + timeline.RenderWindowGOPMS - 1) / timeline.RenderWindowGOPMS) * timeline.RenderWindowGOPMS
+	}
+	require.Equal(t, wantWindow, enq.snapshot()[0].MaxDurationMS, "the shared render must use the largest measured narration window")
 	require.NotNil(t, final.Result, "run result must be populated")
 	require.Len(t, final.Result.LocalizedRenders, 3, "every scene must still receive the shared artifact")
 }

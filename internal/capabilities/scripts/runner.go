@@ -108,6 +108,13 @@ type Runner struct {
 	// byte-determinism before the operator moves beyond 2.
 	overlayRenderConcurrency int
 
+	// audioRenderOverlap runs frozen-plan audio compile alongside the already
+	// dispatched localized scene renders. The serial path remains available as
+	// an operator rollback; pending joins are scoped by run ID.
+	audioRenderOverlap bool
+	pendingRenderMu    sync.Mutex
+	pendingRenderJoins map[string]*localizedRenderJoin
+
 	// vidRushRegistry is the per-run VidRush wiring registry. beginVidRush
 	// registers the fresh coordinator for its run so concurrent runs on this
 	// shared Runner never observe each other's coordinator (the pre-registry
@@ -138,6 +145,7 @@ type Runner struct {
 	// fail-closed. It is the seam the SceneTextReady fan-out fires the moment
 	// one scene's translation + TTS for a language are ready.
 	localizedRenderEnqueuer LocalizedRenderEnqueuer
+	frameCertificateReader  FrameCertificateReader
 
 	// checkpoints is the optional durable per-unit checkpoint resolver. Nil
 	// keeps the legacy best-effort idempotency (restored partial result
@@ -259,6 +267,8 @@ func NewRunner(
 		nlpConcurrency:           DefaultNLPConcurrency,
 		translationConcurrency:   DefaultTranslationConcurrency,
 		overlayRenderConcurrency: DefaultOverlayRenderConcurrency,
+		audioRenderOverlap:       true,
+		pendingRenderJoins:       make(map[string]*localizedRenderJoin),
 		log:                      zap.NewNop(),
 	}
 }
