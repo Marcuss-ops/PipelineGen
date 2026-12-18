@@ -11,7 +11,7 @@ Codice già contiene assetSubtitleProber.ProbeClipSubtitleWindow (internal/app/m
 4. Congelare track SHA, language e window nel certificate, verificare digest all'enqueue e invalidare su cambi asset/track/timeline; tutti gli errori riportati insieme con scene_id, track coverage, expected range e reason. Bloccare fallback non richiesto a lingua errata.
 ## Accettazione
 - Fixture cue 20–24s vs richiesta 0–6,917s, boundary esatto, cue parziale, NO_SPEECH, traccia cambiata, scena 90 errata, source_in non zero, traduzione on-demand concorrente, cache READY vecchia.
-- Test esistenti preflight_subtitles, localized_render_enqueuer e integration 전체 episodio; 0 job render emessi per input noto invalid e nessun falso rifiuto su golden validi. Monitor fallimenti tardivi distinti da missing track.
+- Test esistenti preflight_subtitles, localized_render_enqueuer e integration intero episodio; 0 job render emessi per input noto invalid e nessun falso rifiuto su golden validi. Monitor fallimenti tardivi distinti da missing track.
 - Rollback shadow/feature flag per binding nuovo, guardie attuali restano; non chiudere senza riprodurre almeno un errore reale o fixture equivalente documentata.
 
 ## Tracciamento
