@@ -102,6 +102,10 @@ func logSubtitleDemand(s *BackfillService, assetID, sourceLanguage, targetLangua
 		zap.String("source_language", sourceLanguage),
 		zap.String("target_language", targetLanguage),
 		zap.String("outcome", outcome),
+		// Demand-driven calls are inline materializations, never eager fan-out
+		// jobs. The reason is explicit so the 8.02h it→en runtime can be
+		// attributed to a real request instead of reported as a saving.
+		zap.String("reason", MaterializeReasonOnDemand),
 		zap.Bool("singleflight_shared", shared),
 		zap.Int64("duration_ms", time.Since(started).Milliseconds()),
 	)

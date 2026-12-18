@@ -613,3 +613,28 @@ func TestFanOutSourceOnlySubsetDoesNotExpandToAllLanguages(t *testing.T) {
 		t.Fatalf("unexpected translation: %+v", ps)
 	}
 }
+
+// Ticket #143: the durable job payload must say WHY the materialization was
+// enqueued. Without it the measured it→en runtime cannot be attributed to an
+// eager ingest fan-out and gets mistaken for on-demand savings.
+func TestFanOut_EnqueueMaterializeOne_RecordsEagerReason(t *testing.T) {
+	stub := &stubEnqueuer{}
+	f := NewMaterializeFanOut(stub, nil)
+	if err := f.EnqueueMaterializeOne(context.Background(), "asset-reason", "it", "hash-reason", []detail.TextTrackKind{detail.TextTrackTranscript}); err != nil {
+		t.Fatalf("EnqueueMaterializeOne: %v", err)
+	}
+	payload, ok := stub.last().Payload.(MaterializeJobPayload)
+	if !ok {
+		t.Fatalf("payload type = %T, want MaterializeJobPayload", stub.last().Payload)
+	}
+	if payload.Reason != MaterializeReasonEager {
+		t.Fatalf("reason = %q, want %q", payload.Reason, MaterializeReasonEager)
+	}
+	raw, err := json.Marshal(payload)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(raw), `"reason":"eager"`) {
+		t.Fatalf("persisted payload lost the reason: %s", raw)
+	}
+}

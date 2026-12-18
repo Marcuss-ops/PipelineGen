@@ -19,12 +19,26 @@ import (
 	"go.uber.org/zap"
 )
 
+// MaterializeReason is the durable enqueue reason (ticket #143): "eager"
+// jobs come from the post-commit fan-out, while on-demand materialization is
+// executed inline by EnsureTranslatedSubtitleTrack and logged as
+// "on_demand". The distinction is what makes the measured it→en runtime
+// attributable instead of presented as an unproven saving.
+const (
+	MaterializeReasonEager    = "eager"
+	MaterializeReasonOnDemand = "on_demand"
+)
+
 type MaterializeJobPayload struct {
 	AssetID         string   `json:"asset_id"`
 	SourceLanguage  string   `json:"source_language"`
 	SourceTextHash  string   `json:"source_text_hash"`
 	TargetLanguages []string `json:"target_languages,omitempty"`
 	TextKinds       []string `json:"text_kinds"`
+	// Reason is persisted on the job row so telemetry can separate eager
+	// ingest fan-out from demand-driven materialization. Absent means a legacy
+	// job enqueued before the field existed.
+	Reason string `json:"reason,omitempty"`
 
 	// SourceID names the source video an extraction batch belongs to. It is
 	// optional for single-asset jobs and set by the batched fan-out so the job

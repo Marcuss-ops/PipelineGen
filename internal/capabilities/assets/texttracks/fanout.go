@@ -259,6 +259,7 @@ func (f *MaterializeFanOut) EnqueueMaterializeOne(
 		SourceTextHash:  sourceTextHash,
 		TargetLanguages: targets,
 		TextKinds:       make([]string, 0, len(kinds)),
+		Reason:          MaterializeReasonEager,
 	}
 	for _, k := range kinds {
 		payload.TextKinds = append(payload.TextKinds, string(k))
@@ -277,6 +278,7 @@ func (f *MaterializeFanOut) EnqueueMaterializeOne(
 		zap.String("source_text_hash", sourceTextHash),
 		zap.Strings("text_kinds", payload.TextKinds),
 		zap.Strings("target_languages", payload.TargetLanguages),
+		zap.String("reason", payload.Reason),
 		zap.String("active_key", activeKey),
 	)
 
@@ -463,6 +465,7 @@ func (f *MaterializeFanOut) enqueueMaterializeChunk(
 		TargetLanguages: append([]string(nil), targets...),
 		TextKinds:       []string{string(detail.TextTrackTranscript)},
 		Items:           append([]detail.MaterializeItem(nil), items...),
+		Reason:          MaterializeReasonEager,
 	}
 	chunkDigest := materializeItemsDigest(items)
 	activeKey := fmt.Sprintf(
@@ -475,6 +478,7 @@ func (f *MaterializeFanOut) enqueueMaterializeChunk(
 		zap.Int("chunk_index", chunkIndex),
 		zap.Int("item_count", len(items)),
 		zap.Strings("target_languages", payload.TargetLanguages),
+		zap.String("reason", payload.Reason),
 		zap.String("active_key", activeKey),
 	)
 
@@ -535,6 +539,7 @@ func (f *MaterializeFanOut) EnqueueAcquireOne(
 		AssetID:        assetID,
 		SourceLanguage: sourceLanguage,
 		TextKinds:      make([]string, 0, len(kinds)),
+		Reason:         MaterializeReasonEager,
 	}
 	for _, kind := range kinds {
 		payload.TextKinds = append(payload.TextKinds, string(kind))

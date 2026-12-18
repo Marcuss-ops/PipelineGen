@@ -12,6 +12,7 @@ import (
 	asset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	"go.uber.org/zap"
+	"go.uber.org/zap/zaptest/observer"
 )
 
 func TestEnsureTranslatedSubtitleTrack_ReusesReadyTargetWithoutAssetLister(t *testing.T) {
@@ -189,5 +190,28 @@ func TestEnsureTranslatedSubtitleTrack_PropagatesRecheckError(t *testing.T) {
 	err := svc.EnsureTranslatedSubtitleTrack(context.Background(), "asset-1", "en", "it")
 	if !errors.Is(err, want) || !strings.Contains(err.Error(), "recheck") {
 		t.Fatalf("error = %v, want wrapped singleflight recheck error", err)
+	}
+}
+
+// Ticket #143: an on-demand request must be logged with an explicit reason,
+// distinct from the eager fan-out job payload. This is the evidence that
+// separates real demand from translations that were never consumed.
+func TestEnsureTranslatedSubtitleTrack_LogsOnDemandReason(t *testing.T) {
+	core, logs := observer.New(zap.InfoLevel)
+	svc := &BackfillService{
+		repo: &subtitleTrackRepoStub{ready: map[string][]detail.TimedCue{
+			"it": {{StartMs: 0, EndMs: 1000, Text: "ciao"}},
+		}},
+		log: zap.New(core),
+	}
+	if err := svc.EnsureTranslatedSubtitleTrack(context.Background(), "asset-reason", "es", "it"); err != nil {
+		t.Fatalf("EnsureTranslatedSubtitleTrack: %v", err)
+	}
+	entries := logs.FilterMessage("texttracks.translation.demand").All()
+	if len(entries) != 1 {
+		t.Fatalf("demand log entries = %d, want 1", len(entries))
+	}
+	if got := entries[0].ContextMap()["reason"]; got != MaterializeReasonOnDemand {
+		t.Fatalf("reason = %v, want %q", got, MaterializeReasonOnDemand)
 	}
 }
