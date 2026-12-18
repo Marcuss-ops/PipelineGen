@@ -365,6 +365,7 @@ scripts:
   # bound: the RenderingGen worker owns worker.gpu_lanes and stays the only
   # authority on concurrent GPU work.
   localized_render_global_concurrency: 6   # VELOX_SCRIPTS_LOCALIZED_RENDER_GLOBAL_CONCURRENCY
+  audio_render_overlap: true                # VELOX_SCRIPTS_AUDIO_RENDER_OVERLAP; set false for render-then-audio rollback
   # Drive uploads are bounded separately so a slow publish never holds a
   # render slot. Keep it >= the render width or the final clip's upload
   # re-serialises the tail.

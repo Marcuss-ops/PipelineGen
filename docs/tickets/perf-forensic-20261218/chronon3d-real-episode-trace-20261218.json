@@ -1,0 +1,152 @@
+{
+  "captured_at_utc": "2026-12-18T14:45:41Z",
+  "source_api_path": "/api/jobs/job_1797289718198708783_bfd74e99/full",
+  "job_id": "job_1797289718198708783_bfd74e99",
+  "correlation_id": "garlasco-ep03-pedali-settembre-2007-v3",
+  "project": "garlasco_ep03_pedali_settembre_2007_v3",
+  "status": "SUCCEEDED",
+  "final_video_delivered": true,
+  "drive_publication": "published",
+  "render_settings": {
+    "enabled": true,
+    "background": {
+      "mode": "blur_source",
+      "blur_px": 24,
+      "zoom": 1.08
+    }
+  },
+  "localized_render_records": {
+    "count": 42,
+    "statuses": [
+      {
+        "status": "RENDERED",
+        "count": 42
+      }
+    ],
+    "backends": [
+      {
+        "backend": "chronon_vulkan",
+        "count": 42
+      }
+    ],
+    "sources": [
+      {
+        "render_source": "deterministic_render_cache",
+        "count": 42
+      }
+    ],
+    "reused_count": 42,
+    "not_reused_count": 0,
+    "frame_count": 24696,
+    "reported_item_wall_min_ms": 44,
+    "reported_item_wall_p50_ms": 145,
+    "reported_item_wall_p95_ms": 359,
+    "reported_item_wall_max_ms": 544
+  },
+  "render_metrics_reported": {
+    "expected": 42,
+    "successful": 42,
+    "failed": 0,
+    "wall_ms": 96002,
+    "work_ms": 7743,
+    "concurrency": 2
+  },
+  "pipeline_timing": {
+    "wall_ms": 338795,
+    "attributed_ms": 338303,
+    "unattributed_ms": 492,
+    "bottleneck_stage": "audio_compile",
+    "critical_path": [
+      {
+        "name": "normalize",
+        "duration_ms": 0,
+        "percent": 0
+      },
+      {
+        "name": "MEDIA_PREFLIGHT",
+        "duration_ms": 0,
+        "percent": 0
+      },
+      {
+        "name": "begin_vidrush",
+        "duration_ms": 0,
+        "percent": 0
+      },
+      {
+        "name": "generate",
+        "duration_ms": 21,
+        "percent": 0.006198438583804365
+      },
+      {
+        "name": "translation",
+        "duration_ms": 17,
+        "percent": 0.005017783615460677
+      },
+      {
+        "name": "voiceover",
+        "duration_ms": 100668,
+        "percent": 29.713543588305612
+      },
+      {
+        "name": "prepare_join",
+        "duration_ms": 0,
+        "percent": 0
+      },
+      {
+        "name": "checkpoint",
+        "duration_ms": 19,
+        "percent": 0.005608111099632521
+      },
+      {
+        "name": "audio_compile",
+        "duration_ms": 119193,
+        "percent": 35.18145191044732
+      },
+      {
+        "name": "overlay_render",
+        "duration_ms": 0,
+        "percent": 0
+      },
+      {
+        "name": "audio_finalize",
+        "duration_ms": 33,
+        "percent": 0.00974040348883543
+      },
+      {
+        "name": "persistence",
+        "duration_ms": 127,
+        "percent": 0.037485795244912114
+      },
+      {
+        "name": "remote_final_job",
+        "duration_ms": 117988,
+        "percent": 34.82577960123378
+      },
+      {
+        "name": "publish_pool_drain",
+        "duration_ms": 0,
+        "percent": 0
+      },
+      {
+        "name": "complete_finalize",
+        "duration_ms": 123,
+        "percent": 0.03630514027656843
+      },
+      {
+        "name": "post_writer_finalize",
+        "duration_ms": 108,
+        "percent": 0.0318776841452796
+      }
+    ]
+  },
+  "remote_final_job": {
+    "status": "SUCCEEDED",
+    "queue_ms": 58000,
+    "execution_ms": 37000,
+    "handoff_ms": 22455,
+    "wait_ms": 95328,
+    "polls": 78,
+    "worker_frames": 0,
+    "worker_encode_ms": 0
+  }
+}
