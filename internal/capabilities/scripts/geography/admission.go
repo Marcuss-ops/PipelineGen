@@ -74,7 +74,7 @@ func (p sceneAdmission) decide(entity scriptpkg.AnnotatedEntity, requirePlace bo
 			capitalizedNameFragment(p.sceneText, entity.CanonicalName))) {
 			return GeoAdmissionDecision{Reason: GeoRejectedPersonName, ClearGeo: true}
 		}
-		if !containsGroundedPlaceName(p.sceneText, entity.CanonicalName) {
+		if !containsGroundedPlaceNameForLanguage(p.sceneText, entity.CanonicalName, p.language) {
 			return GeoAdmissionDecision{Reason: GeoRejectedUngroundedName}
 		}
 	}

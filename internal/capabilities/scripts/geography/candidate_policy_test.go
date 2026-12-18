@@ -344,3 +344,36 @@ func TestSentenceInitialSingleWordNeedsRecognizedPlaceEntity(t *testing.T) {
 		t.Fatalf("recognized GPE calls = %+v, want Pavia", geocoder.calls)
 	}
 }
+
+// TestMultilangPlaceGroundingRegression pins the ticket #32 regression set:
+// real toponyms must ground across the four failing languages and the known
+// false positives must stay rejected, so a payload can run with
+// overlay_categories.maps enabled under the strict editorial gate.
+func TestMultilangPlaceGroundingRegression(t *testing.T) {
+	// Real toponyms.
+	if !containsGroundedPlaceNameForLanguage("Путь Тотти оставался связан с Римом.", "Рим", "ru") {
+		t.Fatal("Russian oblique form must ground the nominative canonical Рим")
+	}
+	if !containsGroundedPlaceNameForLanguage("Летом они были в Риме.", "Рим", "ru") {
+		t.Fatal("Russian locative Риме must ground the nominative canonical Рим")
+	}
+	if !containsGroundedPlaceNameForLanguage("Ayrılmaz çift Roma'da bir maç izledi.", "Roma", "tr") {
+		t.Fatal("Turkish suffixed form Roma'da must ground Roma")
+	}
+	if !containsGroundedPlaceNameForLanguage("Lokasinya di Roma.", "Roma", "id") {
+		t.Fatal("Indonesian prepositional form must ground Roma")
+	}
+	if !containsGroundedPlaceNameForLanguage("Był w Rzymie.", "Rzymie", "pl") {
+		t.Fatal("Polish spoken locative form must ground itself")
+	}
+	// A language without an oblique rule must NOT gain one implicitly.
+	if containsGroundedPlaceNameForLanguage("w Rzymie.", "Rzym", "pl") {
+		t.Fatal("Polish must not adopt the Russian oblique acceptance")
+	}
+	if containsGroundedPlaceNameForLanguage("Das Spiel war faszinierend.", "Roma", "de") {
+		t.Fatal("Text without the candidate stem must not ground it")
+	}
+	if containsGroundedPlaceNameForLanguage("римская мозаика украшала зал.", "Рим", "ru") {
+		t.Fatal("A derived adjective is not the place name: the inflected word must appear whole")
+	}
+}

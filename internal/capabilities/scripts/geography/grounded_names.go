@@ -112,6 +112,57 @@ func personNameFragment(annotation *scriptpkg.SceneAnnotations, candidate string
 // homonym from creating a map stop for a name that the scene never says.
 // Compare Unicode letters/digits while treating punctuation and spacing as
 // separators, so possessives and sentence punctuation remain harmless.
+//
+// Language-aware: for Russian the entity extractor may hand back the
+// NOMINATIVE form while the scene text only contains an OBLIQUE one
+// (canonical "Рим", text "в Риме"). A strict word-boundary match would
+// reject every Russian place and empty the maps category, which is what
+// failed ru run job_1796164694648724879_74d8e36d with
+// `category_population: maps` (ticket #32). The oblique acceptance mirrors
+// the suffix set normalizeGeocodePlaceQuery already strips for the provider
+// query, and still requires the inflected word to appear WHOLE and the raw
+// stem to appear verbatim — evidence, not a license.
+func containsGroundedPlaceNameForLanguage(sceneText, candidate, language string) bool {
+	if containsGroundedPlaceName(sceneText, candidate) {
+		return true
+	}
+	lang := strings.ToLower(strings.SplitN(strings.TrimSpace(language), "-", 2)[0])
+	if lang != "ru" {
+		return false
+	}
+	normalize := func(s string) string {
+		var b strings.Builder
+		space := true
+		for _, r := range s {
+			r = unicode.ToLower(r)
+			if unicode.IsLetter(r) || unicode.IsDigit(r) {
+				b.WriteRune(r)
+				space = false
+			} else if !space {
+				b.WriteByte(' ')
+				space = true
+			}
+		}
+		return strings.TrimSpace(b.String())
+	}
+	needle := normalize(candidate)
+	if needle == "" {
+		return false
+	}
+	// The raw stem must still appear verbatim and case-sensitive in the
+	// scene text: case folding alone must not ground a name.
+	if !strings.Contains(sceneText, candidate) {
+		return false
+	}
+	text := " " + normalize(sceneText) + " "
+	for _, suffix := range []string{"ом", "ем", "е", "а", "у", "ы"} {
+		if strings.Contains(text, " "+needle+suffix+" ") {
+			return true
+		}
+	}
+	return false
+}
+
 func containsGroundedPlaceName(sceneText, candidate string) bool {
 	normalize := func(s string) string {
 		var b strings.Builder
