@@ -2,12 +2,15 @@
 
 **Commit pronto:** PipelineGen `9c6ee83a7` + `827b38dad`, RenderingGen `0a6f085`; gate Chronon3D e font bundle in verifica locale.
 
-**Stato:** PARZIALE — un render Vulkan nativo esplicito a 320×180 è passato
-sul binario live con sink raw (1 frame, 230400 byte; frame hash
-`52c4cdbb0eb526ad64a435d5be68bcb1144e2642016524bb3bb1f7a82298a588`), ma
-`doctor --deep` salta il proprio smoke perché il binario non include C ABI.
-La ricerca ANN per selezionare asset reali fallisce perché PostgreSQL su
-`127.0.0.1:16432` non è in ascolto. Nessun caso A–I è stato certificato.
+**Stato:** PARZIALE — `chronon3d_cli` nel tree Release locale è stato
+ricollegato dopo la compilazione incrementale del decoder aggiornato; il suo
+`build_sha` resta però `f0afbaed3` perché il tree CMake è stato configurato
+prima del commit corrente. Il render raw Vulkan esplicito a 320×180 è passato
+(1 frame, 230400 byte; SHA-256
+`6fcc5f81ad4155bd7f5ea7224a626a122cc2eb5fc90c5b125065ec98ed197c52`).
+`doctor --deep` salta il proprio smoke perché la build non include C ABI. La
+ricerca ANN per asset reali fallisce perché PostgreSQL su `127.0.0.1:16432`
+non è in ascolto. Nessun caso A–I è stato certificato.
 **Repo:** RenderingGen (certificazione), PipelineGen (payload), Chronon3D
 (esecuzione GPU/NVENC). Nessuna modifica a Master 51 / Worker 57 richiesta.
 
@@ -50,9 +53,9 @@ regressioni:
 - [x] Gate cue C++ implementato e test aggiunti in Chronon3D (commit `f0f823f87`); compilazione e test mirati ancora da eseguire.
 - [x] Bundle font runtime completo allineato tra RenderingGen e Chronon3D (commit Chronon3D `4221588e4`; hash file confrontati).
 - [x] Supporto verticale `clip.render` presente e testato a livello di validazione (`go test` del package passato); caso GPU E ancora da certificare.
-- [x] Smoke Vulkan nativo raw 320×180 passato sul binario installato; non certifica il nuovo sorgente C++.
+- [x] Compilati il decoder aggiornato e `chronon3d_cli` nel tree Release locale; render Vulkan raw 320×180 passato (1 frame, 230400 byte, SHA-256 `6fcc5f81ad4155bd7f5ea7224a626a122cc2eb5fc90c5b125065ec98ed197c52`). Il `build_sha` del tree è stale (`f0afbaed3`), quindi va rifatta la configurazione canonica prima del deploy.
 - [x] Test mirati Go per fontface, texttracks, adapter ClipRender e validazione ClipRender passati.
-- [ ] Compilare e testare il commit Chronon3D aggiornato, senza build concorrenti (vcpkg/CMake condiviso ancora in corso).
+- [ ] Configurare `linux-video-test`, compilare ed eseguire il test C++ del gate, poi rigenerare il tree Release così il `build_sha` corrisponde al commit corrente (vcpkg/CMake condiviso ancora in corso).
 - [ ] Ripristinare il backend media indicizzato e selezionare gli asset A–I con la ricerca ANN prescritta.
 - [ ] Eseguire e archiviare i render A–I; raccogliere frame, ffprobe/audio, hash/cache e prova di remote assembly.
 - [ ] Verificare/purgare eventuali artefatti `ass-compiler-v2` e aggiornare esiti e job ID.
