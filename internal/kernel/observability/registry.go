@@ -54,8 +54,8 @@ const (
 	StageRunNormalize      StageName = "normalize"
 	StageRunMediaPreflight StageName = "MEDIA_PREFLIGHT"
 	StageBeginVidRush      StageName = "begin_vidrush"
-	StageRunTranslation StageName = "translation"
-	StageRunVoiceover   StageName = "voiceover"
+	StageRunTranslation    StageName = "translation"
+	StageRunVoiceover      StageName = "voiceover"
 	// StageLocalizedRender is the per-scene localized render fan-out
 	// (Chronon/RenderingGen clip renders). It is an INDEPENDENT sibling of
 	// voiceover: it starts as soon as a scene's TTS is ready and overlaps
@@ -63,8 +63,8 @@ const (
 	// (ticket #145).
 	StageLocalizedRender StageName = "localized_render"
 	StageRunAudioCompile StageName = "audio_compile"
-	StageRunPersistence    StageName = "persistence"
-	StageRunFinalJob       StageName = "remote_final_job"
+	StageRunPersistence  StageName = "persistence"
+	StageRunFinalJob     StageName = "remote_final_job"
 
 	// StageRunCoreReady is the CORE_READY milestone: a milestone, NOT a work
 	// phase — it is declared here so the name has one owner, and it is
