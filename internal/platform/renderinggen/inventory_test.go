@@ -6,6 +6,8 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -185,5 +187,37 @@ func TestInventoryNilClientFailsClosed(t *testing.T) {
 	var invErr *InventoryError
 	if !errors.As(err, &invErr) || invErr.Retryable {
 		t.Fatalf("nil client error = %v, want a fail-closed inventory error", err)
+	}
+}
+
+// TestParseInventoryDocumentMatchesTheSharedContractFixture pins the shared
+// contract fixture (testdata/inventory_contract_v1.json) — the same file the
+// RenderingGen queue server test asserts its GET /capabilities answer against.
+// One file, two repos: a producer-side parse change that breaks the queue's
+// emitted shape fails here before a deploy can.
+func TestParseInventoryDocumentMatchesTheSharedContractFixture(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("testdata", "inventory_contract_v1.json"))
+	if err != nil {
+		t.Fatalf("read shared contract fixture: %v", err)
+	}
+	doc, err := ParseInventoryDocument(raw)
+	if err != nil {
+		t.Fatalf("parse shared contract fixture: %v", err)
+	}
+	if doc.ContractVersion != InventoryContractVersion {
+		t.Fatalf("contract_version = %d, want %d", doc.ContractVersion, InventoryContractVersion)
+	}
+	if doc.MasterRevision != "queue-sha-test" || doc.WorkerRevision != "0.1.2" {
+		t.Fatalf("revisions = (%q, %q), want the fixture's issuing revisions", doc.MasterRevision, doc.WorkerRevision)
+	}
+	if doc.TTLSeconds != 90 || !doc.CopyOnly || len(doc.Codecs) != 2 || len(doc.Capabilities) != 4 {
+		t.Fatalf("document %+v does not match the pinned contract values", doc)
+	}
+	probe, err := time.Parse(time.RFC3339, "2026-12-18T11:02:00Z")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !doc.Expired(probe) {
+		t.Fatalf("fixture issued 11:00 with ttl 90 must be expired at 11:02")
 	}
 }

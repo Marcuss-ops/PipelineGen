@@ -1,0 +1,10 @@
+{
+  "contract_version": 1,
+  "master_revision": "queue-sha-test",
+  "worker_revision": "0.1.2",
+  "issued_at": "2026-12-18T11:00:00Z",
+  "ttl_seconds": 90,
+  "codecs": ["codec.h264_nvenc", "codec.libx264"],
+  "copy_only": true,
+  "capabilities": ["codec.h264_nvenc", "codec.libx264", "finaljob.copy_only.v1", "overlay.effect.vignette"]
+}
