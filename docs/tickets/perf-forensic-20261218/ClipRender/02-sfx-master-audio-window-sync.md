@@ -1,0 +1,20 @@
+# 02 — [P0] ClipRender: SFX udibili e allineati al light leak, anche con audio sorgente corto/assente
+
+**Stato:** aperto, da implementare o certificare. **Data:** 2026-12-18. **Scope:** ClipRender Producer 77; RenderingGen e Chronon3d coordinati. Non cambia l'assembly remoto. La verifica è statica su main e documentazione dei run precedenti, non un nuovo GPU test su host live.
+
+## Evidenza verificata
+internal/capabilities/cliprender/worker_sound_effect.go:32–142 già risolve cue e genera audio-with-sfx.m4a (-vn) separato mantenendo SHA video; mapper clip_plan_mapper.go:430–442 trasporta audio.asset_refs. Il fix 824f913 RenderingGen + a361c993c PipelineGen è documentato come codice/test verdi ma rollout cross-repo da certificare su clip reali (cross-repo-waste-audit-20261211/08).
+Rischio concreto: mixSoundEffectsAudioOnly usa [0:a] e amix duration=first, non aggiunge una bed a durata video. Una sorgente senza stream audio può fallire su [0:a]; se audio finisce prima del video, SFX in coda può troncare/non entrare e -t è un limite, non padding. applySoundEffects assegna DurationMS:source.DurationMS senza misurare l'M4A; validateResolvedExternalAudio controlla metadata, non campioni reali. Confermare in test. worker_audio.go:91–93 rifiuta esplicitamente clip senza audio se contract lo richiede nella lane senza SFX: definire policy, non inventare parlato.
+## Implementazione
+1. Probe fisico video frame count/tick e audio stream/sample count, start PTS e priming. Stabilire master duration da frame grid effettiva. Se audio assente e output richiede audio, allow SFX-only con silence bed esplicito se policy autorizza, altrimenti errore typed prima GPU; per sorgente corta preservare audio originale e pad silenzio fino alla durata video solo se esplicitamente accettato.
+2. Costruire bed stereo 48 kHz sample-accurate, normalizzare ogni input, azzerare PTS conservando offset A/V dichiarato, trim/pad del base a master. Miscelare cue del catalogo verificati su bytes (audio only, SHA, durata, transient) con start/duration/gain effettivi, non oltre finestra; mantenere trim silenzio iniziale, limiter sul mix totale, controllare peak e parlato. SFX 200–300 ms dove appropriato, gain iniziale a scelta editoriale es. -18 dB; non rimuovere audio sorgente.
+3. Per abbinamento light leak offrire preset/calcolatore opzionale a Producer: start leak = durata clip risolta - leak duration; SFX at_ms = start leak + offset deterministico (e durata <= clip end). Attuale SoundEffectSpec ha at_ms assoluto, non auto-link. Dopo trim risolvere su timeline nuova; evitare clamp invisibile; preset può essere override esplicito dal caller. Conservare max 8 cue e cap 300 ms salvo modifica contratto motivata.
+4. Codificare M4A una sola volta, poi ffprobe/decode per verificare 1 stream AAC-LC stereo 48 kHz, sample duration entro tolleranza contrattuale, cue non muta, e SHA reale prima upload; passare verified duration, asset hash nel plan e cache. Renderer verifica capability external audio, mux copia audio e video dentro confine certificato. Nessun remux finale fuori receipt, no source-with-sfx.mp4.
+5. Preflight supply SFX asset catalog (whop1..6/whoosh1..3 dove risolti o asset_id canonico), policy deterministic choice+source SHA; missing/mute/overrun typed. Gauge mix_ms, cue count/hash, clipping/peak e bytes.
+## Prova di chiusura
+- Fixture 8 s mono/stereo; audio 2 s su video 8 s; no audio con SFX-only autorizzato; cue a 7.1 s, trim non-zero, boundary ultimo frame; gain -18/0 e mute asset. Confrontare PCM e output decoded al source baseline, transiente nella finestra attesa e dialogo preservato. Nessun SFX perso o fake duration.
+- E2E Producer→RenderingGen/Chronon su GPU reale con light leak e burn subs, verificare audio master hash, source video SHA immutato, decoded stereo e output receipt. Test cold/hit, modifica SFX = miss; field unknown/consumer vecchio fail closed.
+- Rollback policy esplicita a clip con audio compatibile, non vecchio silenzioso omission. Collegare BrainRust #2, ticket 08 SFX e PipelineGen #123 senza duplicare preflight longform.
+
+## Tracciamento
+https://github.com/Marcuss-ops/PipelineGen/issues/148
