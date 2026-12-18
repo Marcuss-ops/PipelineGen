@@ -103,13 +103,13 @@ Il completamento si marca solo con il relativo test, benchmark o riscontro opera
 - [ ] Verificare deploy compatibile e canary; aggiornare le acceptance solo con evidenza osservata.
 ## Immediate closeout — live drift, WIP, disk
 
-- [x] Capture current service PIDs, binary timestamps, repo heads, working trees, and disk usage. After fetching `origin/main`, PipelineGen is 29 commits ahead (26 at initial inspection; three additional local commits appeared in the shared reflog during this run). No force push or cleanup of those commits.
-- [x] Recheck the in-flight PipelineGen job before restart; job `job_1797607179055668447_df554b78` is `completed`.
-- [x] Recoverable disk pressure is cleared: `/` is now 54% used with 141 GiB free. This closeout did not issue deletion commands against the yt-dlp mirror, Git pack, models, databases, or canary artifacts.
-- [x] RenderingGen WIP: `go test ./internal/vramprobe -count=1` passes; worker and queue binaries compile to temporary build outputs. Install/restart and live health verification remain.
-- [x] BrainRust WIP: `PIPELINE_MUSCLES_AUDIO_BLOCK_MIXER=1 cargo test -p pipelinegen-muscles` passes (183 unit, 4 canonical, 4 preflight, 8 audio integration; one long benchmark ignored); release binary builds. Install/restart and consumer pin update remain gated by longform performance acceptance.
-- [ ] Chronon3d WIP: release target builds; compile/run the focused C ABI test lane for the changed decoder and recheck Vulkan import/lifetime. No shader edits.
-- [ ] Build PipelineGen from a clean worktree at the current `main` SHA; install with rollback copy and verify `/health` reports the expected commit.
-- [ ] Commit only the three declared WIP sets and these three Chronon evidence/checklist files; do not stage generated job records or the existing operational retention deletions.
-- [ ] Push the resulting fast-forward commits to their configured `origin/main` remotes and verify remote SHAs.
-- [ ] Once the render queue is drained, install binaries with timestamped backups, restart PipelineGen, RenderingGen worker/queue, and all three Chronon daemons; verify each process uses the installed binary and passes its health/capability check.
+- [x] Capture current service PIDs, binary timestamps, repository heads, working trees, and disk usage. PipelineGen `main` is synchronized with `origin/main` at `23483a5f4`; no force push was used.
+- [x] Recheck the in-flight PipelineGen job before restart; `job_1797607179055668447_df554b78` is `completed`.
+- [x] Disk pressure recovered: `/` is 45% used with 170 GiB free at last check. This closeout issued no deletion commands against the yt-dlp mirror, Git pack, models, databases, or canary artifacts.
+- [x] RenderingGen WIP committed and pushed at `8f485c9`; `go test ./internal/vramprobe -count=1` passes and worker/queue binaries compile. Live processes still need install/restart verification.
+- [x] BrainRust WIP committed and pushed at `e4069f3`; opt-in test suite and release build pass. The mixer remains disabled pending longform performance acceptance.
+- [ ] Chronon3d WIP: release target is current; the focused C ABI test lane is still configuring its Vulkan/FFmpeg dependencies. Three source files only; no shader edits.
+- [x] Build PipelineGen from a clean worktree at `23483a5f4`; output SHA-256 `c7a53021c4ba713e71c752f44712a0752fd1cfe7aedee796d69fa859ad8c9a8b`. `make -j2 verify-main` passed.
+- [x] PipelineGen commits and the three Chronon evidence/checklist documents are committed and synchronized with their configured `origin/main` at the last fetch. Chronon’s three source WIP files still need their isolated commit.
+- [ ] Install PipelineGen with a rollback copy and verify `/health` reports `23483a5f4`.
+- [ ] After confirming the render queue is drained, install/restart PipelineGen, RenderingGen worker/queue, and all three Chronon daemons; verify process binary versions and health/capabilities. Queue `/jobs/depth` currently returns `ok:false`; PostgreSQL at `127.0.0.1:16432` refuses connections, so queue drain is not yet verifiable.
