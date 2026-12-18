@@ -97,6 +97,12 @@ func (r *Runner) AudioCompilePhase(ctx context.Context, runID string, req contra
 	compiled := r.audioCompilePhase(ctx, runID, req, routing, exec, resumeIdx, compiledResult)
 	if !compiled {
 		join.cancel()
+	} else if err := join.binding.validateAudioSnapshot(compiledResult); err != nil {
+		// The audio branch compiled a different plan revision: tearing down both
+		// branches is the only safe outcome (ticket #146, no wrong-revision join).
+		compiled = false
+		join.cancel()
+		r.failRunWithRetry(ctx, runID, StageCompilingAudio, err)
 	}
 	joined := r.finishLocalizedRenderJoin(ctx, join, !compiled)
 	mergeCompiledAudioResult(result, compiledResult)

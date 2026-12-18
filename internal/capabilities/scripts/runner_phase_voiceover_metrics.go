@@ -157,7 +157,13 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 	// callbacks own the live render projection, so there is no shared-result race.
 	renderDone := make(chan struct{})
 	go func() { renderWg.Wait(); close(renderErrors); close(renderDone) }()
-	join := &localizedRenderJoin{done: renderDone, errors: renderErrors, cancel: renderCancel, clock: renderClock, runID: runID, exec: exec, voiceoverStep: voiceoverStep, result: result}
+	// Freeze the plan identity BEFORE the audio branch starts on its isolated
+	// snapshot. Render callbacks may still be appending receipts, so read the
+	// live projection under the same mutex they write with (ticket #146).
+	r.localizedRenderMu.Lock()
+	binding := freezeDAGJoinBinding(result)
+	r.localizedRenderMu.Unlock()
+	join := &localizedRenderJoin{done: renderDone, errors: renderErrors, cancel: renderCancel, clock: renderClock, runID: runID, exec: exec, voiceoverStep: voiceoverStep, result: result, binding: binding}
 	if r.audioRenderOverlap && deferred != nil {
 		r.pendingRenderMu.Lock()
 		if r.pendingRenderJoins == nil {
@@ -180,6 +186,7 @@ type localizedRenderJoin struct {
 	exec          ExecutionContext
 	voiceoverStep ExecutionStep
 	result        *contract.GenerateResult
+	binding       dagJoinBinding
 }
 
 func (r *Runner) takeLocalizedRenderJoin(runID string) *localizedRenderJoin {
@@ -215,6 +222,15 @@ func (r *Runner) finishLocalizedRenderJoin(ctx context.Context, join *localizedR
 	}
 	if ctx.Err() != nil && joinErr == nil && !cancelExpected {
 		joinErr = ctx.Err()
+	}
+	if !cancelExpected && joinErr == nil {
+		r.localizedRenderMu.Lock()
+		receiptErr := join.binding.validateRenderReceipts(join.result)
+		r.localizedRenderMu.Unlock()
+		if receiptErr != nil {
+			joinErr = receiptErr
+			r.failRunWithRetry(ctx, join.runID, StageRenderingVideo, receiptErr)
+		}
 	}
 	if cancelExpected && joinErr == nil {
 		joinErr = context.Canceled

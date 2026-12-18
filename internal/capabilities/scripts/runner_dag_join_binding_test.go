@@ -1,0 +1,78 @@
+package scriptgeneration
+
+import (
+	"errors"
+	"testing"
+
+	"github.com/stretchr/testify/require"
+
+	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+)
+
+func dagBindingFixture() (*contract.GenerateResult, dagJoinBinding) {
+	frozen := &contract.GenerateResult{
+		AudioOutput: contract.AudioOutput{
+			AudioPlan:         &capabilityaudio.CompiledAudioPlan{PlanSHA256: "plan-a"},
+			CanonicalTimeline: &capabilityaudio.CanonicalTimeline{DurationUS: 12_000_000},
+			FinalAudio:        &contract.FinalAudioReference{PlanSHA256: "plan-a", FinalAudioSHA256: "audio-a"},
+		},
+		LocalizedRenders: []contract.LocalizedRenderResult{{
+			SceneID: "scene-0", Language: "en", ClipID: "clip-a", PlacementIndex: 0,
+			SHA256: "render-a", CheckpointFingerprint: "fingerprint-a", RenderJobID: "job-a",
+		}},
+	}
+	return frozen, freezeDAGJoinBinding(frozen)
+}
+
+func TestDAGJoinBindingPinsAudioPlanAndMasterDuration(t *testing.T) {
+	frozen, binding := dagBindingFixture()
+	require.NoError(t, binding.validateAudioSnapshot(frozen))
+
+	changedPlan := *frozen
+	plan := *frozen.AudioPlan
+	plan.PlanSHA256 = "plan-b"
+	changedPlan.AudioPlan = &plan
+	require.ErrorIs(t, binding.validateAudioSnapshot(&changedPlan), errDAGJoinBinding)
+
+	changedAudio := *frozen
+	audio := *frozen.FinalAudio
+	audio.FinalAudioSHA256 = "audio-b"
+	changedAudio.FinalAudio = &audio
+	require.ErrorIs(t, binding.validateAudioSnapshot(&changedAudio), errDAGJoinBinding)
+
+	changedTimeline := *frozen
+	timeline := *frozen.CanonicalTimeline
+	timeline.DurationUS = 13_000_000
+	changedTimeline.CanonicalTimeline = &timeline
+	err := binding.validateAudioSnapshot(&changedTimeline)
+	require.ErrorIs(t, err, errDAGJoinBinding)
+	require.Contains(t, err.Error(), "canonical timeline")
+}
+
+func TestDAGJoinBindingAllowsNewRendersButRejectsRewrites(t *testing.T) {
+	frozen, binding := dagBindingFixture()
+	require.NoError(t, binding.validateRenderReceipts(frozen))
+
+	grown := *frozen
+	grown.LocalizedRenders = append([]contract.LocalizedRenderResult{}, frozen.LocalizedRenders...)
+	grown.LocalizedRenders = append(grown.LocalizedRenders, contract.LocalizedRenderResult{
+		SceneID: "scene-1", Language: "en", ClipID: "clip-b", SHA256: "render-b",
+	})
+	require.NoError(t, binding.validateRenderReceipts(&grown))
+
+	rewritten := *frozen
+	rewritten.LocalizedRenders = append([]contract.LocalizedRenderResult{}, frozen.LocalizedRenders...)
+	rewritten.LocalizedRenders[0].SHA256 = "render-tampered"
+	err := binding.validateRenderReceipts(&rewritten)
+	require.True(t, errors.Is(err, errDAGJoinBinding))
+	require.Contains(t, err.Error(), "render receipt")
+}
+
+func TestDAGJoinBindingIgnoresEmptyPlanIdentity(t *testing.T) {
+	// Legacy runs without a compiled plan keep the pre-certification behaviour:
+	// an empty frozen identity cannot reject an empty compiled snapshot.
+	binding := freezeDAGJoinBinding(&contract.GenerateResult{})
+	require.NoError(t, binding.validateAudioSnapshot(&contract.GenerateResult{}))
+	require.NoError(t, binding.validateRenderReceipts(&contract.GenerateResult{}))
+}
