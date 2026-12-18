@@ -1,6 +1,7 @@
 package jobs
 
 import (
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -202,5 +203,56 @@ func TestLongformDiskAdmissionDeniedDefersAndFreeLaneSlot(t *testing.T) {
 	release2()
 	if gate.lease.released != 1 {
 		t.Fatalf("disk lease releases = %d, want 1", gate.lease.released)
+	}
+}
+
+// Ticket #133: one released slot must produce ONE wake-up, not a wake-up per
+// deferred job (the 17,488-deferral storm). Releasing a slot that was never
+// acquired is a no-op, so duplicate releases cannot wake a second row.
+func TestLongformLaneReleaseWakesOneJobWithoutHerd(t *testing.T) {
+	lane := NewLongformLane(1)
+	var wakes atomic.Int32
+	lane.SetOnRelease(func() { wakes.Add(1) })
+
+	if !lane.TryAcquire() {
+		t.Fatal("first acquire must get the only slot")
+	}
+	if lane.TryAcquire() {
+		t.Fatal("second acquire must be deferred while the slot is held")
+	}
+	lane.Release()
+	deadline := time.Now().Add(time.Second)
+	for wakes.Load() == 0 && time.Now().Before(deadline) {
+		time.Sleep(time.Millisecond)
+	}
+	if wakes.Load() != 1 {
+		t.Fatalf("wake-ups = %d, want exactly 1 per release", wakes.Load())
+	}
+	lane.Release()
+	time.Sleep(10 * time.Millisecond)
+	if wakes.Load() != 1 {
+		t.Fatalf("duplicate release caused %d wake-ups, want 1", wakes.Load())
+	}
+}
+
+func TestLongformLaneOnReleaseIsNilSafeAndReplaceable(t *testing.T) {
+	var nilLane *LongformLane
+	nilLane.SetOnRelease(func() {})
+	nilLane.Release()
+
+	lane := NewLongformLane(2)
+	var first, second atomic.Int32
+	lane.SetOnRelease(func() { first.Add(1) })
+	lane.SetOnRelease(func() { second.Add(1) })
+	if !lane.TryAcquire() {
+		t.Fatal("acquire failed")
+	}
+	lane.Release()
+	deadline := time.Now().Add(time.Second)
+	for second.Load() == 0 && time.Now().Before(deadline) {
+		time.Sleep(time.Millisecond)
+	}
+	if first.Load() != 0 || second.Load() != 1 {
+		t.Fatalf("callbacks first=%d second=%d, want only the replacement to fire", first.Load(), second.Load())
 	}
 }
