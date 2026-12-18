@@ -19,6 +19,18 @@ import (
 )
 
 func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, resumeIdx int, result *contract.GenerateResult) (ok bool) {
+	renderCtx, renderCancel := context.WithCancel(ctx)
+	renderDeferred := false
+	defer func() {
+		if renderDeferred && !ok {
+			if join := r.takeLocalizedRenderJoin(runID); join != nil {
+				join.cancel()
+				_ = r.finishLocalizedRenderJoin(ctx, join, true)
+			}
+		} else if !renderDeferred {
+			renderCancel()
+		}
+	}()
 	// The voiceover stage measures TTS/voiceover work ONLY. The localized
 	// render fan-out dispatched by the TTS workers and joined after is an
 	// independent sibling stage (ticket #145); recordVoiceover is called
@@ -153,12 +165,13 @@ func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contra
 		renderErrors := make(chan error, localizedRenderErrorCapacity(req, result.Scenes))
 		if len(work) > 0 {
 
-			results, err := r.synthesizeVoiceoverWork(ctx, runID, req, routing, exec, mode, result, work, &renderWg, renderErrors, renderClock)
+			results, err := r.synthesizeVoiceoverWork(ctx, renderCtx, runID, req, routing, exec, mode, result, work, &renderWg, renderErrors, renderClock)
 			if err != nil {
 				// concurrent.Map has joined the TTS workers, but successful
 				// siblings may already have launched localized render callbacks.
 				// Join them before taking the failure snapshot so the partial
 				// result is race-free and includes every completed sibling.
+				renderCancel()
 				renderWg.Wait()
 				if snapshot, snapshotErr := detachCheckpointResult(result); snapshotErr != nil {
 					r.log.Warn("voiceover failure checkpoint snapshot failed", zap.String("run_id", runID), zap.Error(snapshotErr))
@@ -223,9 +236,11 @@ func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contra
 		// dispatching/joining rendered clips so the render wall is attributed
 		// to localized_render, not to voiceover.
 		recordVoiceover(nil)
-		if !r.projectVoiceoverMetrics(ctx, runID, req, routing, exec, mode, result, work, dbCacheHits, &renderWg, renderErrors, voiceoverStep, renderClock) {
+		deferred := false
+		if !r.projectVoiceoverMetrics(ctx, renderCtx, renderCancel, runID, req, routing, exec, mode, result, work, dbCacheHits, &renderWg, renderErrors, voiceoverStep, renderClock, &deferred) {
 			return false
 		}
+		renderDeferred = deferred
 		r.log.Info("stage complete", zap.String("run_id", runID), zap.String("stage", string(StageGeneratingVoiceovers)))
 	}
 	if voiceoverSkipped {

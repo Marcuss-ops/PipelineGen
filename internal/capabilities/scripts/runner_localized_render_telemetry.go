@@ -20,6 +20,27 @@ const localizedRenderStage = string(kernobs.StageLocalizedRender)
 type localizedRenderClock struct {
 	mu    sync.Mutex
 	first time.Time
+	last  time.Time
+}
+
+func (c *localizedRenderClock) finish(at time.Time) {
+	if c == nil {
+		return
+	}
+	c.mu.Lock()
+	if at.After(c.last) {
+		c.last = at
+	}
+	c.mu.Unlock()
+}
+
+func (c *localizedRenderClock) FinishedAt() time.Time {
+	if c == nil {
+		return time.Time{}
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.last
 }
 
 // start records the dispatch instant, keeping the earliest one.
@@ -59,6 +80,7 @@ func recordLocalizedRenderStage(ctx context.Context, clock *localizedRenderClock
 	if finished.IsZero() || finished.Before(started) {
 		finished = started
 	}
+	clock.finish(finished)
 	kernobs.RecordStage(ctx, kernobs.StageInfo{
 		Stage:       kernobs.StageLocalizedRender,
 		Independent: true,

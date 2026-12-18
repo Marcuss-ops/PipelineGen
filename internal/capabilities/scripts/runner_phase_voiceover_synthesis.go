@@ -13,6 +13,7 @@ import (
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -74,10 +75,12 @@ func markSceneTTSWindow(scene *contract.Scene, startedAt, completedAt time.Time)
 	}
 }
 
-func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, mode capabilityaudio.AudioMode, result *contract.GenerateResult, work []voiceoverWork, renderWg *sync.WaitGroup, renderErrors chan<- error, renderClock *localizedRenderClock) ([]voiceoverResult, error) {
+func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, renderCtx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, mode capabilityaudio.AudioMode, result *contract.GenerateResult, work []voiceoverWork, renderWg *sync.WaitGroup, renderErrors chan<- error, renderClock *localizedRenderClock) ([]voiceoverResult, error) {
 	// applyMu serializes per-unit result mutation + checkpoint so a
 	// crash mid-phase (kill -9) preserves already-completed scenes.
 	var applyMu sync.Mutex
+	var pendingMu sync.Mutex
+	var pendingRenders []LocalizedRenderInput
 	var checkpointDue checkpointGate
 	var ttsStartedOnce, renderStartedOnce sync.Once
 	// §7.3 trace: the batch path has no per-scene ready boundary, so the TTS
@@ -167,6 +170,9 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 			applyMu.Unlock()
 			return voiceoverResult{}, fmt.Errorf("scene %s lang %s: %w", item.sceneID, item.lang, err)
 		}
+		if item.lang == req.SourceLanguage {
+			resolveEstimatedNarrationWindow(item.scene, ttsDurationMS(audioRef.Duration))
+		}
 		if item.scene.Voiceover == nil {
 			item.scene.Voiceover = make(map[contract.Language]contract.AudioReference)
 		}
@@ -212,9 +218,18 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 		// held; the render goroutine must receive a value snapshot, never
 		// dereference the mutable scene after this lock is released.
 		clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderClipFields(*item.scene)
+		units := RenderUnitsForScene(*item.scene)
+		maxDurationMS := timeline.SceneRenderWindowMS(item.scene)
+		if len(units) == 1 && renderunits.LocalizedRenderUnitWindowIsEstimated(units[0]) && audioRef.Duration > 0 && !item.scene.ExecutionMode.IsFixedMedia() {
+			measuredScene := *item.scene
+			measuredMS := ttsDurationMS(audioRef.Duration)
+			measuredScene.DurationMS = measuredMS
+			measuredScene.DurationUS = measuredMS * 1000
+			maxDurationMS = timeline.SceneRenderWindowMS(&measuredScene)
+		}
 		sourceInMS, sourceOutMS, placementIndex := int64(0), int64(0), 0
-		if units := RenderUnitsForScene(*item.scene); len(units) > 0 {
-			sourceInMS, sourceOutMS, _ = localizedRenderUnitWindow(units[0])
+		if len(units) > 0 {
+			sourceInMS, sourceOutMS, _ = renderunits.LocalizedRenderUnitWindowForNarration(units[0], maxDurationMS)
 			placementIndex = units[0].ClipIndex
 		}
 		renderSpec := sceneRenderSpec(req, *item.scene)
@@ -248,66 +263,75 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 		}
 
 		if needsRender {
-			// Localized render fan-out: fire the render in a separate
-			// goroutine the moment this language's TTS is final, so the
-			// TTS worker slot is freed immediately instead of being held
-			// for the entire render duration. The renderGate inside the
-			// adapter already bounds render concurrency; OnRendered /
-			// OnFailed capture the certified result asynchronously.
-			// ── Pipeline KPI: first render enqueue ───────────
-			renderStartedOnce.Do(func() {
-				if run := kernobs.FromContext(ctx); run != nil {
-					kernobs.RecordKPIMilestone(ctx, "render_first_started_ms", run.ElapsedMs())
-				}
-			})
-			renderClock.start(time.Now())
-			renderWg.Add(1)
-			go func(item voiceoverWork, audioRef contract.AudioReference) {
-				defer renderWg.Done()
-				if err := r.enqueueLocalizedRender(ctx, LocalizedRenderInput{
-					RunID:                   runID,
-					InvalidateCache:         req.Invalidates("render"),
-					FinalJob:                req.FinalJob,
-					RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(req),
-					ParentJobID:             exec.JobID,
-					JobID:                   exec.JobID,
-					SceneID:                 item.sceneID,
-					SceneIndex:              sceneIndex,
-					Language:                item.lang,
-					Text:                    renderText,
-					Voiceover:               audioRef,
-					SourceLanguage:          req.SourceLanguage,
-					SourceText:              sourceText,
-					ClipID:                  clipID,
-					ClipAssetID:             clipAssetID,
-					ClipSHA256:              clipSHA256,
-					ClipDurationMS:          clipDurationMS,
-					SourceInMS:              sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: placementIndex,
-					MaxDurationMS: timeline.SceneRenderWindowMS(item.scene),
-					Render:        renderSpec,
-					FixedMedia:    item.scene.ExecutionMode.IsFixedMedia(),
-					ResumeFrom:    r.stagedLocalizedRender(result, item.sceneID, item.lang, clipID),
-					OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
-						return r.recordLocalizedRenderReady(ctx, runID, exec, result, rendered)
-					},
-					OnRendered: func(rendered contract.LocalizedRenderResult) error {
-						return r.recordLocalizedRender(ctx, runID, exec, result, rendered)
-					},
-					OnFailed: func(failure contract.LocalizedRenderFailure) error {
-						r.localizedRenderMu.Lock()
-						result.LocalizedRenderFailures = append(result.LocalizedRenderFailures, failure)
-						r.localizedRenderMu.Unlock()
-						return nil
-					},
-				}); err != nil {
-					renderErrors <- fmt.Errorf("localized render scene %s language %s failed: %w", item.sceneID, item.lang, err)
-				}
-
-			}(item, audioRef)
+			pending := LocalizedRenderInput{
+				RunID:                   runID,
+				InvalidateCache:         req.Invalidates("render"),
+				FinalJob:                req.FinalJob,
+				RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(req),
+				ParentJobID:             exec.JobID,
+				JobID:                   exec.JobID,
+				SceneID:                 item.sceneID,
+				SceneIndex:              sceneIndex,
+				Language:                item.lang,
+				Text:                    renderText,
+				Voiceover:               audioRef,
+				SourceLanguage:          req.SourceLanguage,
+				SourceText:              sourceText,
+				ClipID:                  clipID,
+				ClipAssetID:             clipAssetID,
+				ClipSHA256:              clipSHA256,
+				ClipDurationMS:          clipDurationMS,
+				SourceInMS:              sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: placementIndex,
+				MaxDurationMS: maxDurationMS,
+				Render:        renderSpec,
+				FixedMedia:    item.scene.ExecutionMode.IsFixedMedia(),
+				ResumeFrom:    r.stagedLocalizedRender(result, item.sceneID, item.lang, clipID),
+				OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
+					return r.recordLocalizedRenderReady(renderCtx, runID, exec, result, rendered)
+				},
+				OnRendered: func(rendered contract.LocalizedRenderResult) error {
+					return r.recordLocalizedRender(renderCtx, runID, exec, result, rendered)
+				},
+				OnFailed: func(failure contract.LocalizedRenderFailure) error {
+					r.localizedRenderMu.Lock()
+					result.LocalizedRenderFailures = append(result.LocalizedRenderFailures, failure)
+					r.localizedRenderMu.Unlock()
+					return nil
+				},
+			}
+			pendingMu.Lock()
+			pendingRenders = append(pendingRenders, pending)
+			pendingMu.Unlock()
 		}
 		return voiceoverResult{audioRef: audioRef, metric: metric}, nil
 	})
-	return results, err
+	if err != nil {
+		// Gate every synthesized placement before any localized-render fan-out.
+		// A late invalid scene must not allow earlier scenes to consume render
+		// capacity while concurrent TTS workers are still resolving.
+		return results, err
+	}
+	pendingMu.Lock()
+	readyRenders := append([]LocalizedRenderInput(nil), pendingRenders...)
+	pendingRenders = nil
+	pendingMu.Unlock()
+	for _, input := range readyRenders {
+		input := input
+		renderStartedOnce.Do(func() {
+			if run := kernobs.FromContext(renderCtx); run != nil {
+				kernobs.RecordKPIMilestone(renderCtx, "render_first_started_ms", run.ElapsedMs())
+			}
+		})
+		renderClock.start(time.Now())
+		renderWg.Add(1)
+		go func() {
+			defer renderWg.Done()
+			if err := r.enqueueLocalizedRender(renderCtx, input); err != nil {
+				renderErrors <- fmt.Errorf("localized render scene %s language %s failed: %w", input.SceneID, input.Language, err)
+			}
+		}()
+	}
+	return results, nil
 }
 
 // ── Voiceover provider-call metrics + render join ──────────────────

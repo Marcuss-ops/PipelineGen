@@ -12,12 +12,13 @@ import (
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
-func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, mode capabilityaudio.AudioMode, result *contract.GenerateResult, work []voiceoverWork, dbCacheHits int, renderWg *sync.WaitGroup, renderErrors chan error, voiceoverStep ExecutionStep, renderClock *localizedRenderClock) bool {
+func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.Context, renderCancel context.CancelFunc, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, mode capabilityaudio.AudioMode, result *contract.GenerateResult, work []voiceoverWork, dbCacheHits int, renderWg *sync.WaitGroup, renderErrors chan error, voiceoverStep ExecutionStep, renderClock *localizedRenderClock, deferred *bool) bool {
 	// Project TTS provider calls only for work dispatched by this phase; the
 	// streaming coordinator has already projected its own synthesis count.
 	phaseCalls := int64(len(work) - dbCacheHits)
@@ -64,7 +65,15 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 			}
 			for _, unit := range RenderUnitsForScene(*scene) {
 				clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderUnitClipFields(unit)
-				sourceInMS, sourceOutMS, _ := localizedRenderUnitWindow(unit)
+				maxDurationMS := timeline.NarratedRenderWindowMS(*scene)
+				if renderunits.LocalizedRenderUnitWindowIsEstimated(unit) && audioRef.Duration > 0 && !scene.ExecutionMode.IsFixedMedia() {
+					measuredScene := *scene
+					measuredMS := ttsDurationMS(audioRef.Duration)
+					measuredScene.DurationMS = measuredMS
+					measuredScene.DurationUS = measuredMS * 1000
+					maxDurationMS = timeline.NarratedRenderWindowMS(measuredScene)
+				}
+				sourceInMS, sourceOutMS, _ := renderunits.LocalizedRenderUnitWindowForNarration(unit, maxDurationMS)
 				if clipID == "" {
 					continue
 				}
@@ -92,7 +101,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 				renderWg.Add(1)
 				go func(sceneID string, lang contract.Language, text, sourceText string, audioRef contract.AudioReference, sceneIndex int, clipID, clipAssetID, clipSHA256 string, clipDurationMS int64, renderSpec kernelscript.VideoRenderSpec) {
 					defer renderWg.Done()
-					if err := r.enqueueLocalizedRender(ctx, LocalizedRenderInput{
+					if err := r.enqueueLocalizedRender(renderCtx, LocalizedRenderInput{
 						RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, JobID: exec.JobID, FinalJob: req.FinalJob, RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(req),
 						SceneID: sceneID, SceneIndex: sceneIndex, Language: lang, Text: text,
 						Voiceover: audioRef, SourceLanguage: req.SourceLanguage, SourceText: sourceText,
@@ -100,13 +109,13 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 						ClipDurationMS: clipDurationMS, Render: renderSpec,
 						SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
 						FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
-						MaxDurationMS: timeline.NarratedRenderWindowMS(*scene),
+						MaxDurationMS: maxDurationMS,
 						ResumeFrom:    r.stagedLocalizedRender(result, sceneID, lang, clipID),
 						OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
-							return r.recordLocalizedRenderReady(ctx, runID, exec, result, rendered)
+							return r.recordLocalizedRenderReady(renderCtx, runID, exec, result, rendered)
 						},
 						OnRendered: func(rendered contract.LocalizedRenderResult) error {
-							return r.recordLocalizedRender(ctx, runID, exec, result, rendered)
+							return r.recordLocalizedRender(renderCtx, runID, exec, result, rendered)
 						},
 						OnFailed: func(failure contract.LocalizedRenderFailure) error {
 							r.localizedRenderMu.Lock()
@@ -129,9 +138,9 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 			continue
 		}
 		renderClock.start(time.Now())
-		r.launchFixedMediaRenders(ctx, runID, req, routing, exec, result.Scenes[i], renderWg, renderErrors, fixedMediaRenderSink{
+		r.launchFixedMediaRenders(renderCtx, runID, req, routing, exec, result.Scenes[i], renderWg, renderErrors, fixedMediaRenderSink{
 			OnRendered: func(rendered contract.LocalizedRenderResult) error {
-				return r.recordLocalizedRender(ctx, runID, exec, result, rendered)
+				return r.recordLocalizedRender(renderCtx, runID, exec, result, rendered)
 			},
 			OnFailed: func(failure contract.LocalizedRenderFailure) error {
 				r.localizedRenderMu.Lock()
@@ -142,49 +151,127 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 		})
 	}
 
-	// Join render callbacks before projecting links and making the final
-	// durable snapshot. The scene/result graph has one writer after the join.
+	// Join render callbacks before projecting links and making the final durable
+	// snapshot. With overlap enabled, defer that barrier to AudioCompilePhase:
+	// the audio compiler receives an isolated result snapshot while render
+	// callbacks own the live render projection, so there is no shared-result race.
 	renderDone := make(chan struct{})
-	go func() {
-		renderWg.Wait()
-		close(renderErrors)
-		close(renderDone)
-	}()
+	go func() { renderWg.Wait(); close(renderErrors); close(renderDone) }()
+	join := &localizedRenderJoin{done: renderDone, errors: renderErrors, cancel: renderCancel, clock: renderClock, runID: runID, exec: exec, voiceoverStep: voiceoverStep, result: result}
+	if r.audioRenderOverlap && deferred != nil {
+		r.pendingRenderMu.Lock()
+		if r.pendingRenderJoins == nil {
+			r.pendingRenderJoins = make(map[string]*localizedRenderJoin)
+		}
+		r.pendingRenderJoins[runID] = join
+		r.pendingRenderMu.Unlock()
+		*deferred = true
+		return true
+	}
+	return r.finishLocalizedRenderJoin(ctx, join, false)
+}
+
+type localizedRenderJoin struct {
+	done          <-chan struct{}
+	errors        <-chan error
+	cancel        context.CancelFunc
+	clock         *localizedRenderClock
+	runID         string
+	exec          ExecutionContext
+	voiceoverStep ExecutionStep
+	result        *contract.GenerateResult
+}
+
+func (r *Runner) takeLocalizedRenderJoin(runID string) *localizedRenderJoin {
+	r.pendingRenderMu.Lock()
+	defer r.pendingRenderMu.Unlock()
+	join := r.pendingRenderJoins[runID]
+	delete(r.pendingRenderJoins, runID)
+	return join
+}
+
+func (r *Runner) finishLocalizedRenderJoin(ctx context.Context, join *localizedRenderJoin, cancelExpected bool) bool {
+	if join == nil {
+		return true
+	}
 	select {
-	case <-renderDone:
-		var joinErr error
-		for renderErr := range renderErrors {
-			classified := errors.Join(ErrLocalizedRenderFailure, renderErr)
-			if joinErr == nil {
-				joinErr = classified
-			}
-			// Attribute the failure to the render fan-out, not to TTS. The
-			// stage index deliberately aliases the voiceover index so a retry
-			// still re-enters the phase that dispatches these renders.
-			r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, classified)
-			r.failRunWithRetry(ctx, runID, StageRenderingVideo, classified)
-		}
-		// Owner-measured sibling stage: dispatch → join, independent of TTS.
-		recordLocalizedRenderStage(ctx, renderClock, time.Now(), joinErr)
-		if joinErr != nil {
-			return false
-		}
-		r.localizedRenderMu.Lock()
-		for _, rendered := range result.LocalizedRenders {
-			applyLocalizedRenderLinkLocked(result, rendered)
-		}
-		r.localizedRenderMu.Unlock()
-		if snapshot, snapshotErr := detachCheckpointResult(result); snapshotErr != nil {
-			r.log.Warn("voiceover final checkpoint snapshot failed", zap.String("run_id", runID), zap.Error(snapshotErr))
-		} else if snapshot != nil {
-			recordCheckpointFlush()
-			_ = r.checkpoint(ctx, runID, snapshot)
-		}
+	case <-join.done:
 	case <-ctx.Done():
-		recordLocalizedRenderStage(ctx, renderClock, time.Now(), ctx.Err())
-		r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, ctx.Err())
-		r.failRunWithRetry(ctx, runID, StageGeneratingVoiceovers, ctx.Err())
+		join.cancel()
+		<-join.done // always join child work before releasing run-owned state
+	}
+	join.cancel()
+	var joinErr error
+	for renderErr := range join.errors {
+		if cancelExpected {
+			continue
+		}
+		classified := errors.Join(ErrLocalizedRenderFailure, renderErr)
+		if joinErr == nil {
+			joinErr = classified
+		}
+		r.failExecutionStepBestEffort(ctx, join.exec, join.voiceoverStep, classified)
+		r.failRunWithRetry(ctx, join.runID, StageRenderingVideo, classified)
+	}
+	if ctx.Err() != nil && joinErr == nil && !cancelExpected {
+		joinErr = ctx.Err()
+	}
+	if cancelExpected && joinErr == nil {
+		joinErr = context.Canceled
+	}
+	recordLocalizedRenderStage(ctx, join.clock, time.Now(), joinErr)
+	if run := kernobs.FromContext(ctx); run != nil && join.result != nil {
+		join.result.LocalizedRenderAudioOverlapMS = stageOverlapMilliseconds(
+			run.Report(), string(kernobs.StageLocalizedRender), string(kernobs.StageRunAudioCompile))
+	}
+	if cancelExpected {
+		return true
+	}
+	if joinErr != nil {
 		return false
 	}
+	r.localizedRenderMu.Lock()
+	for _, rendered := range join.result.LocalizedRenders {
+		applyLocalizedRenderLinkLocked(join.result, rendered)
+	}
+	snapshot, snapshotErr := detachCheckpointResult(join.result)
+	r.localizedRenderMu.Unlock()
+	if snapshotErr != nil {
+		r.log.Warn("voiceover final checkpoint snapshot failed", zap.String("run_id", join.runID), zap.Error(snapshotErr))
+	} else if snapshot != nil {
+		recordCheckpointFlush()
+		_ = r.checkpoint(ctx, join.runID, snapshot)
+	}
 	return true
+}
+
+func stageOverlapMilliseconds(report *kernobs.RunReport, firstName, secondName string) int64 {
+	if report == nil {
+		return 0
+	}
+	var first, second *kernobs.StageReport
+	for i := range report.Stages {
+		stage := &report.Stages[i]
+		if stage.Name == firstName {
+			first = stage
+		}
+		if stage.Name == secondName {
+			second = stage
+		}
+	}
+	if first == nil || second == nil || first.StartedAt.IsZero() || first.FinishedAt.IsZero() || second.StartedAt.IsZero() || second.FinishedAt.IsZero() {
+		return 0
+	}
+	start := first.StartedAt
+	if second.StartedAt.After(start) {
+		start = second.StartedAt
+	}
+	end := first.FinishedAt
+	if second.FinishedAt.Before(end) {
+		end = second.FinishedAt
+	}
+	if !end.After(start) {
+		return 0
+	}
+	return end.Sub(start).Milliseconds()
 }
