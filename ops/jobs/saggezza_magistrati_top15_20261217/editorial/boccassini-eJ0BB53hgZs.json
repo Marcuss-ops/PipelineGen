@@ -1,0 +1,97 @@
+{
+ "group": "boccassini",
+ "video_url": "https://www.youtube.com/watch?v=eJ0BB53hgZs",
+ "title": "Ruby, scotro in aula tra Ghedini e il pm Boccassini",
+ "channel": "Il Fatto Quotidiano",
+ "celebrity": "Ilda Boccassini",
+ "speakers": [
+  "Ilda Boccassini"
+ ],
+ "mentioned_people": [
+  "Ilda Boccassini",
+  "Falcone",
+  "Borsellino",
+  "Cosa Nostra"
+ ],
+ "folder_id": "1CRE0Ud0zhWH_TQNyCjs3t-sSdjriRFBA",
+ "subfolder_name": "20261217-clips-eJ0BB53hgZs",
+ "max_clip": 40,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:34",
+   "topic": "È inutile che io ripeto ma forse sento il dovere di ripetere perché penso conoscendo",
+   "vector_description": "inutile ripeto forse sento dovere ripetere penso conoscendo ovviamente strategie tempo contatto Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "e è inutile che io ripeto ma forse sento il dovere di ripetere perché penso conoscendo ovviamente Quali sono le strategie da più tempo o il contatto con la difesa dell'imputato Berlusconi che vi sia una dilatazione temporale che naturalmente perché non è possibile Mi…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:04",
+   "end": "01:32",
+   "topic": "Può cioè se ha delle cose da dire ritiene che abbiamo commesso degli leciti C Man dal",
+   "vector_description": "può commesso tribunale dilatazione oggetto processo cose dire ritiene abbiamo degli leciti Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "può cioè se ha delle cose da dire ritiene che abbiamo commesso degli leciti C Man dal Consiglio dell'or commesso altro ci manda in una Procura della Repubblica questo non è tollerabile non può il tribunale consentire che ci sia un'aggressione nei confronti della…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:38",
+   "end": "02:07",
+   "topic": "Avuto nessun atteggiamento aggressivo nei confronti della procura in questo processo",
+   "vector_description": "citazione teste avuto nessun atteggiamento aggressivo confronti procura processo venga trattata così Ilda Boccassini magistrato magistratura giustizia antimafia mafia indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "avuto nessun atteggiamento aggressivo nei confronti della procura in questo processo venga trattata così io le chiedo di intervenire pubblico ministero Si può completare cercando di essere sintetica Perché la domanda era soltanto di interloquire sulla citazione della…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:14",
+   "end": "02:42",
+   "topic": "Ci viene prospettato di non credere a quello che ci viene prospettato in udienza Quindi",
+   "vector_description": "prospettato credere udienza interpretare volere dilatare tempi processo arrivare campagna elettorale penso Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "ci viene prospettato di non credere a quello che ci viene prospettato in udienza Quindi questo è da interpretare come non volere e dilatare i tempi del processo per arrivare in campagna elettorale questo io è quello che penso di non crere all collega di non credere a…"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:01",
+   "end": "03:29",
+   "topic": "Presidente datus abbiamo capito in estrema sintesi che il pubblico ministero chiede che",
+   "vector_description": "presidente recuperate udienze datus abbiamo capito estrema sintesi pubblico ministero chiede difesa Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "presidente datus abbiamo capito in estrema sintesi che il pubblico ministero chiede che la difesa venga dichiarata decaduta dalla situazione del test bene con una subordinata presidente Mi scusi che qualora il collegio sia di contrario avviso io chiedo che vengono…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:34",
+   "end": "00:42",
+   "topic": "Avanti un processo delicato che coinvolge l'ex presidente del consiglio non abbiano",
+   "vector_description": "avanti processo delicato coinvolge presidente consiglio abbiano avuto tempo appianare Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "avanti un processo delicato che coinvolge l'ex presidente del consiglio non abbiano avuto il tempo di appianare"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:42",
+   "end": "00:52",
+   "topic": "Non abbiano avuto il tempo di appianare una difesa tale che consentiva non solo e",
+   "vector_description": "abbiano avuto tempo appianare difesa tale consentiva solo ovviamente tutte accusa Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "non abbiano avuto il tempo di appianare una difesa tale che consentiva non solo e ovviamente ve ne sono tutte come ce l'ha l'accusa se non di più la"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:54",
+   "end": "01:01",
+   "topic": "Possibilità di reperire i testi se effettivamente se effettivamente la difesa voleva",
+   "vector_description": "effettivamente possibilità reperire testi difesa voleva ascoltare presidente Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "possibilità di reperire i testi se effettivamente se effettivamente la difesa voleva ascoltare qu no presidente"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:31",
+   "end": "01:38",
+   "topic": "Quello che volete ma non si può consentire che ad una difesa che non ha avuto nessun",
+   "vector_description": "volete può consentire difesa avuto nessun atteggiamento aggressivo Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "quello che volete ma non si può consentire che ad una difesa che non ha avuto nessun atteggiamento aggressivo"
+  }
+ ]
+}

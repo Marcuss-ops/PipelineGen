@@ -1,0 +1,36 @@
+{
+ "dolci": {
+  "query": "Alessandra Dolci antimafia intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Alessandra Dolci antimafia intervista",
+  "channel": "Cremona Sera",
+  "channels": [
+   "Cremona Sera",
+   "Premio Giorgio Ambrosoli",
+   "Antenna Tre"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=4I5JtkwT86k",
+   "https://www.youtube.com/watch?v=1c5QXuL0Ou4",
+   "https://www.youtube.com/watch?v=2OglItqPZ3o"
+  ],
+  "titles": [
+   "La cremonese Alessandra Dolci. Punto di riferimento nella lotta alla mafia nel Nord Italia",
+   "Alessandra Dolci: menzione speciale Premio Giorgio Ambrosoli per l'ex procuratore antimafia milanese",
+   "MAFIE ED ECONOMIA: IL RICHIAMO ALLA LEGALITA’ DI ALESSANDRA DOLCI AGLI STUDENTI  | 30/03/2026"
+  ],
+  "durations": [
+   798,
+   378,
+   141
+  ],
+  "upload_dates": [
+   "20260328",
+   "20260724",
+   "20260330"
+  ]
+ }
+}

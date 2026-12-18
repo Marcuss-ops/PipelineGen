@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=nl1kUt_K3lo",
+ "title": "Intervista a Giuseppe Santalucia - 35° Congresso Nazionale ANM",
+ "channel": "ANM Associazione Nazionale Magistrati",
+ "subject": "Giuseppe Santalucia",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:30",
+   "topic": "Questo congresso per la situazione Nazionale magistrati è un congresso lo è sempre il",
+   "vector_description": "congresso ripresa situazione nazionale magistrati sempre momento importante particolarmente oggi cade temperie Giuseppe Santalucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "questo congresso per la situazione Nazionale magistrati è un congresso lo è sempre il momento importante lo è particolarmente oggi perché cade in un temperie di crisi che segnano un epoca Avevamo pensato il titolo La giurisdizione dei diritti al tempo della ripresa…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:47",
+   "end": "01:16",
+   "topic": "La giurisdizione nei limiti del proprio ruolo delle proprie responsabilità per favorire",
+   "vector_description": "responsabilità crisi giurisdizione quella limiti proprio ruolo proprie favorire superamento punto solo Giuseppe Santalucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "la giurisdizione nei limiti del proprio ruolo delle proprie responsabilità per favorire un superamento di una crisi che non a questo punto non è solo la crisi della giurisdizione perché anche quella ha interessato i temi congresso cioè gli scandali che sono scoppiati…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:29",
+   "end": "02:07",
+   "topic": "Dell'amministrazione della Giustizia quindi l'avvocatura che vogliamo come dire co",
+   "vector_description": "risorse ripresa riforme dell amministrazione giustizia avvocatura vogliamo dire protagonista politica devono Giuseppe Santalucia magistrato magistratura antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "dell'amministrazione della Giustizia quindi l'avvocatura che vogliamo come dire co protagonista della ripresa Ecco la politica perché le riforme ci sono state Ma le riforme devono essere accompagnate e non seguite in tempi non si sa poi quanto ravvicinati con l'Impiego…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:02",
+   "end": "02:30",
+   "topic": "Arretrati Secondo le previsioni del piano di ripresa e residenza l'organico della",
+   "vector_description": "organico piano unità faremo arretrati secondo previsioni ripresa residenza magistratura sconta oggi Giuseppe Santalucia magistrato giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "arretrati Secondo le previsioni del piano di ripresa e residenza l'organico della magistratura Sconta 1.700 unità e oggi il vice presidente del Consiglio Superiore della magistrale ci ha detto che arriveranno presto a 2000 unità su un organico di 10.000 si tratta come…"
+  },
+  {
+   "clip_id": 5,
+   "start": "02:10",
+   "end": "02:41",
+   "topic": "Superiore della magistrale ci ha detto che arriveranno presto a 2000 unità su un",
+   "vector_description": "organico faremo parte superiore magistrale arriveranno presto unità tratta dire vuoto consistente Giuseppe Santalucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "Superiore della magistrale ci ha detto che arriveranno presto a 2000 unità su un organico di 10.000 si tratta come dire di un vuoto organico consistente proprio nel momento in cui si richiede il maggior sforzo questo lo diciamo Non per giustificare un nostro chiamarci…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:18",
+   "end": "01:28",
+   "topic": "Senso di responsabilizzazione sui doveri che oggi incombono su di noi per fare la panna",
+   "vector_description": "senso responsabilizzazione sui doveri oggi incombono panna nostra parte ovviamente chiamando tutti Giuseppe Santalucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "senso di responsabilizzazione sui doveri che oggi incombono su di noi per fare la panna la nostra parte ovviamente chiamando tutti gli attori che giocano sul piano della giurisdizione dell'amministrazione della Giustizia"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:30",
+   "end": "00:40",
+   "topic": "Ripresa resilienza dopo la crisi pandemica nel frattempo non sono scoppiate altre o",
+   "vector_description": "crisi sta ripresa resilienza dopo pandemica frattempo scoppiate altre meglio bellica poi Giuseppe Santalucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "ripresa resilienza dopo la crisi pandemica nel frattempo non sono scoppiate altre o meglio c'è la crisi bellica e poi c'è la crisi climatica per carità c'era anche prima Ma che sta si sta manifestando in"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:40",
+   "end": "00:47",
+   "topic": "Prima Ma che sta si sta manifestando in tutta la sua drammaticità Cosa può fare la",
+   "vector_description": "sta prima manifestando tutta drammaticità può giurisdizione limiti proprio Giuseppe Santalucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "prima Ma che sta si sta manifestando in tutta la sua drammaticità Cosa può fare la giurisdizione nei limiti del proprio"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:11",
+   "end": "01:18",
+   "topic": "Riflettere sulla responsabilità della magistratura responsabilità intensa in senso di",
+   "vector_description": "responsabilità riflettere magistratura intensa senso responsabilizzazione sui doveri Giuseppe Santalucia magistrato giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "riflettere sulla responsabilità della magistratura responsabilità intensa in senso di responsabilizzazione sui doveri"
+  }
+ ]
+}

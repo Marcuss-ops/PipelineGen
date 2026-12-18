@@ -32,6 +32,53 @@ anche lo stato storico del 16/12.
 | [15](15-P0-finestra-video-insufficiente-dopo-tts.md) | P0 | Finestra insufficiente dopo il TTS, 18 fallimenti post-deploy osservati | APERTO 17/12 |
 | [14](14-P2-sprechi-go-claim-aging-ready-retry-embedding-log.md) | P2 | Sprechi Go dall'audit 20:06Z: timeout cleanup 2 min, claim aging, retry sweeper, `/ready` sync, cache embedding, log migrazioni | IMPLEMENTATO E TESTATO in locale; deploy/restart rimandato (sessione parallela attiva) |
 
+## Ticket sul profilo video aggiunti il 17/12
+
+| Ticket | Priorità | Problema verificato | Stato |
+|---|---|---|---|
+| [16](16-P0-final-job-avcc-incompatibile-dopo-render.md) | P0 | Due overlay NVENC verificati sui byte sono stati rifiutati da piani misti x264 | REPO COMPLETATO 17/12 (required avcC propagato + rifiuto anticipato); resta canarino live |
+| [17](17-P1-renderinggen-doppia-codifica-overlay.md) | P1 | Il percorso canonico overlay può eseguire NVENC seguito da x264 | TEST REPO PRONTI 17/12; A/B live da eseguire, switch off |
+| [18](18-P1-riuso-overlay-senza-avcc-richiesto.md) | P1 | Il riuso localizzato non controlla l'identità richiesta dall'episodio | IMPLEMENTATO E TESTATO 17/12; resta canarino misto live |
+| [19](19-P2-stock-varianti-nvenc-negoziazione.md) | P2 | Lo stock gestito dal Master forza la lane x264 | DECISIONE ANTICIPATA TESTATA 17/12; variante NVENC stock rinviata al gate economico |
+| [20](20-P2-metriche-remux-e-ricodifica.md) | P2 | Il contatore di canonicalizzazione unisce remux e ricodifica | IMPLEMENTATO E TESTATO 17/12; resta conferma live su piano di staging |
+| [21](21-P2-verify-agent-tmpfs-saturo.md) | P2 | Cache RenderingGen su tmpfs satura `/tmp` e blocca `verify-agent` | PREFLIGHT RUNNER IMPLEMENTATO E TESTATO 17/12; migrazione cache worker live operativa |
+
+### Cosa resta da fare (solo live, aggiornato 17/12)
+
+Il codice, i test e la documentazione dei ticket 16–21 sono completati in
+repository; queste sono le prove live che mancano per chiuderli:
+
+1. **16 + 18 — canarino misto stock + overlay.** Commit/deploy drenato, poi
+   episodio breve misto con release SHA identificabile: verificare
+   `handoff_avcc=7201ce80…`, nessun `source_decoder_configuration`, tutti i
+   segmenti con la stessa identità, `SUCCEEDED`, durata A/V, ricevute e
+   destinazione. Ripetere a cache calda e registrare hit/miss, render effettivi
+   e hit validati. Solo allora chiudere 16 e 18.
+2. **20 — conferma metriche.** Sul piano di staging verificare che la somma
+   degli esiti (`passthrough_receipt`, `passthrough_probe`, `remux_copy`,
+   `encode_x264`, failure) coincida con gli artifact esaminati e che
+   `canonicalize_overlay_ms` resti il wall totale; conservare p50/p95 a cache
+   fredda e calda. La misura supporta l'A/B di 17.
+3. **17 — A/B sessione diretta x264.** Stesso piano/hardware/versione Chronon:
+   `canonical_x264` esplicito contro `NVENC + post-pass`, clip brevi/lunghe/con
+   effetti a 1 e 3 corsie; misurare wall, GPU, CPU, memoria e contatori,
+   verificare un solo encode e parità di output. Attivare lo switch solo se
+   migliora end-to-end; altrimenti chiudere con il profilo della risorsa
+   limitante.
+4. **19 — gate economico stock NVENC.** Inventariare un episodio misto,
+   preparare in staging rendition NVENC solo per gli asset bloccanti, estendere
+   il contratto Master per selezionarle esplicitamente, eseguire due run
+   comparabili (x264 vs NVENC omogeneo, cache fredda/calda) e misurare wall e
+   spazio. Nessuna variante al catalogo prima di questa prova.
+5. **21 — migrazione cache worker.** A render attivi terminati, spostare
+   `artifact_store.local_cache_dir` da `/tmp` a un disco capiente, dimensionare
+   `l2_max_bytes` con margine (40 GiB non entra nei ~39 GiB liberi del root),
+   preparare directory/workspace, riavviare drenato, verificare `/ready`, 3
+   corsie, hit/miss/evizioni, render freddo/caldo e `make verify-agent` con
+   worker attivo; recuperare la vecchia cache solo dopo retention approvata.
+
+La mappa del 16/12 e l'ordine storico sotto restano invariati.
+
 ## Ordine consigliato
 
 1. **02** (chiudere il restart a 3 corsie già preparato) → **01** (A/B misurato su 2 lane longform) → **10** (canary di chiusura).

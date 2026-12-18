@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=KYEXheO1ANc",
+ "title": "Operazione Provinciale - Intervista Procuratore Maurizio De Lucia",
+ "channel": "Nazario Nulli",
+ "subject": "Maurizio de Lucia",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:14",
+   "end": "00:47",
+   "topic": "Dei redditi di organizzazioni mafiose sono presenti e tendono costantemente espandere",
+   "vector_description": "territorio redditi organizzazioni mafiose presenti tendono costantemente espandere potere devo dire certa Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "dei redditi di organizzazioni mafiose sono presenti e tendono costantemente espandere il loro potere e devo dire c'è una certa continuità nell'azione di repressione che le forze di polizia e la procura della repubblica operano sul territorio questo costringe…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:52",
+   "end": "01:31",
+   "topic": "Messina ma questa è una tendenza di tutte le mafie in questo momento le attività legate",
+   "vector_description": "messina mafie attività gioco scommesse denaro organizzazioni mafiose dire altri mafia salotti Maurizio de Lucia magistrato magistratura giustizia antimafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "messina ma questa è una tendenza di tutte le mafie in questo momento le attività legate al gioco e le scommesse dove circola molto denaro contante che viene poi canalizzato verso i canali del denaro elettronico sono una grande occasione per le mafie di riciclaggio le…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:33",
+   "end": "02:00",
+   "topic": "Di acquistare voti per soggetti vicini alle organizzazioni mafiose che poi",
+   "vector_description": "mafia parlare istituzioni crescere acquistare voti soggetti vicini organizzazioni mafiose poi evidentemente Maurizio de Lucia magistrato magistratura giustizia antimafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "di acquistare voti per soggetti vicini alle organizzazioni mafiose che poi evidentemente diventano serventi all'organizzazione mafiosa e nell insieme della mafia la necessità di parlare con le istituzioni e parlare in maniera ambigua con le istituzioni naturalmente…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:04",
+   "end": "02:22",
+   "topic": "Consente di scoprire i reati dall'altro lato c'è la pulsione delle famiglie delle",
+   "vector_description": "famiglie consente scoprire reati dall altro lato pulsione storiche appunto spara citati Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "consente di scoprire i reati dall'altro lato c'è la pulsione delle famiglie delle famiglie storiche appunto gli spara ci sono stati citati di crescere di rafforzarsi è un conflitto stabile fra lo stato e l'antistato ma devo dire è fortunatamente in questo periodo vince…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:11",
+   "topic": "Le organizzazioni mafiose cercano di coprire sia gli spazi che le attività economiche",
+   "vector_description": "produce organizzazioni mafiose cercano coprire spazi attività economiche intercettare tutto quanto profitto Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "le organizzazioni mafiose cercano di coprire sia gli spazi che le attività economiche di intercettare tutto quanto produce profitto messina e nonostante il momento di crisi una città che produce"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:47",
+   "end": "00:52",
+   "topic": "Giacevano alle loro minacce non soddisfacevano i loro interessi messina ma questa è una",
+   "vector_description": "giacevano minacce soddisfacevano interessi messina tendenza Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "giacevano alle loro minacce non soddisfacevano i loro interessi messina ma questa è una tendenza di"
+  },
+  {
+   "micro_id": 2,
+   "start": "02:00",
+   "end": "02:05",
+   "topic": "Delle forze dell'ordine sul territorio e è molto importante sentita e quindi ci",
+   "vector_description": "forze dell ordine territorio molto importante sentita consente scoprire reati Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "delle forze dell'ordine sul territorio e è molto importante sentita e quindi ci consente di scoprire i reati"
+  }
+ ]
+}

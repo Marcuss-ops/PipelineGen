@@ -1,0 +1,33 @@
+{
+ "reason": "Puntata GoodMorning Milano 42:48: solo la finestra 04:38-09:05 riguarda la rapina; il resto tratta altri temi",
+ "date": "2026-12-17",
+ "video_id": "-ED-FCFYXpA",
+ "batch": "ruscica--ED-FCFYXpA",
+ "report": {
+  "video_id": "-ED-FCFYXpA",
+  "duration_s": 2564.6,
+  "clips": 4,
+  "hooks": 1,
+  "micros": 2,
+  "min_clips": 8,
+  "min_hooks": 2,
+  "min_micro": 2,
+  "bucket_min": 10,
+  "buckets_covered": 1,
+  "min_buckets": 3,
+  "max_gap_min": 34.5,
+  "missing_buckets": [
+   "10:00-20:00",
+   "20:00-30:00",
+   "30:00-40:00",
+   "40:00-50:00"
+  ],
+  "duplicate_topics": [],
+  "failures": [
+   "clips 4 < 8",
+   "hooks 1 < 2",
+   "buckets 1 < 3"
+  ],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

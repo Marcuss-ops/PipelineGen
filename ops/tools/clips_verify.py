@@ -629,6 +629,12 @@ def verify_batch(job_dir: pathlib.Path, client, *, sources: dict | None = None,
         inv = client.inventory_indexed(vid)
         inv_map: dict = {}
         for a in inv:
+            # Only canonical clip assets (yt_<vid>_<start>_<end>_<policy>) belong
+            # to the clip inventory; render artifacts (cliprender_*), Drive file
+            # ids (source=clip_drive) and source-segment assets from older jobs
+            # match the free-text search but carry no clip identity.
+            if not str(a.get("id") or "").startswith(f"yt_{vid}_"):
+                continue
             try:
                 ikey, asset_id = _item_key(a, vid)
             except ValueError as exc:

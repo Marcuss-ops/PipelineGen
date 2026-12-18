@@ -69,6 +69,15 @@ func (r *Runner) prepareLocalizedRenderInput(ctx context.Context, in LocalizedRe
 	// authoritative. It still receives the fingerprint so the writer records
 	// a v2 row after the upload.
 	if in.ResumeFrom != nil {
+		if reason := localizedRenderResumeVariantMiss(in, *in.ResumeFrom); reason != "" {
+			if r != nil && r.log != nil {
+				r.log.Warn("localized render staged result does not certify the required byte variant; regenerating this variant",
+					zap.String("run_id", in.RunID), zap.String("scene_id", in.SceneID),
+					zap.String("clip_id", in.ClipID), zap.String("reason", reason))
+			}
+			in.ResumeFrom = nil
+			return in, nil
+		}
 		restored := *in.ResumeFrom
 		restored.CheckpointFingerprint = fingerprint
 		in.ResumeFrom = &restored
@@ -82,6 +91,14 @@ func (r *Runner) prepareLocalizedRenderInput(ctx context.Context, in LocalizedRe
 		return in, err
 	}
 	if restored != nil {
+		if reason := localizedRenderResumeVariantMiss(in, *restored); reason != "" {
+			if r != nil && r.log != nil {
+				r.log.Warn("localized render checkpoint does not certify the required byte variant; regenerating this variant",
+					zap.String("run_id", in.RunID), zap.String("scene_id", in.SceneID),
+					zap.String("clip_id", in.ClipID), zap.String("reason", reason))
+			}
+			return in, nil
+		}
 		in.ResumeFrom = restored
 	}
 	return in, nil

@@ -332,8 +332,9 @@ func (a *localizedRenderEnqueuerAdapter) localizeInput(in scriptgeneration.Local
 		// A final-job visual is an assembly input, not the deliverable: its
 		// audio is mixed separately into the final mix, so the clip is rendered
 		// video-only under the copy-compatible profile.
-		VideoOnly: in.FinalJob,
-		Watermark: built.watermark, WatermarkSpec: built.watermarkSpec,
+		VideoOnly:               in.FinalJob,
+		RequiredExtradataSHA256: in.RequiredExtradataSHA256,
+		Watermark:               built.watermark, WatermarkSpec: built.watermarkSpec,
 		Background: built.background, BackgroundMode: built.backgroundMode, BackgroundKind: built.backgroundKind,
 		BackgroundBlurPX: built.backgroundBlurPX, BackgroundZoom: built.backgroundZoom,
 		Overlays:               built.overlays,

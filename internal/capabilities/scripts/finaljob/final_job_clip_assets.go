@@ -422,9 +422,11 @@ func finalJobRenderedCertification(asset map[string]any, rendered contract.Local
 	if asset == nil {
 		return asset
 	}
+	extradata := strings.ToLower(strings.TrimSpace(rendered.ExtradataSHA256))
 	if rendered.ProfileID != kernelmedia.OverlayVideoOnlyProfileID ||
 		!rendered.CopyEligible || !rendered.FirstFrameKeyframe || !rendered.ClosedGOP ||
-		rendered.FrameCount <= 0 || rendered.DurationUS <= 0 || len(strings.TrimSpace(rendered.ExtradataSHA256)) != 64 {
+		rendered.FrameCount <= 0 || rendered.DurationUS <= 0 ||
+		!kernelmedia.IsCertifiedVideoExtradata(extradata) {
 		return asset
 	}
 	delivery := kernelmedia.DefaultAssemblyMediaContract()
@@ -432,7 +434,7 @@ func finalJobRenderedCertification(asset map[string]any, rendered contract.Local
 	asset["frame_count"] = rendered.FrameCount
 	asset["duration_us"] = rendered.DurationUS
 	asset["profile_id"] = rendered.ProfileID
-	asset["extradata_sha256"] = strings.ToLower(strings.TrimSpace(rendered.ExtradataSHA256))
+	asset["extradata_sha256"] = extradata
 	asset["copy_eligible"] = true
 	asset["first_frame_keyframe"] = true
 	asset["closed_gop"] = true

@@ -1,6 +1,12 @@
 # 02 — [P0] Attivare `pipeline.native_avcc_sha256` (`remuxCanonicalV3`) ed eliminare 1,81 ore/giorno di ricodifica x264 dopo NVENC
 
 **Data:** 2026-12-16
+**Aggiornamento 17/12, 11:21 UTC:** l'allowlist live è tornata vuota
+per allineare gli overlay allo stock x264. Misure e procedure aggiornate
+nei [ticket 16–20](../risoluzione-20261216/00-INDEX.md#ticket-sul-profilo-video-aggiunti-il-1712).
+La procedura storica di attivazione sotto si applica quando l'intero
+episodio è stato certificato per la stessa identità NVENC.
+
 **Stato:** DEPLOYATO E ATTIVO (2026-12-16): `pipeline.native_avcc_sha256` contiene l'hash NVENC certificato `fee62853c6f6e500c24bf2b83b4c0f7b4a9a143fc7b747da0f2410d7e4bddd4d`; log startup `renderinggen-worker` conferma `NVENC avcC recertification: 1 allowlisted canonical parameter-set hash(es)`. Fix pix_fmt in `packet_assembler_session.cpp` incluso nel binario Release installato. Fallback x264 mantenuto se l'avcC non matcha. Non eseguito A/B PSNR su plan.json reale. **Aggiornamento 19:20Z:** worker 18:46:41Z con `NVENC avcC recertification: 1` e `chronon report telemetry: false`; nessun render dopo il deploy, quindi il risparmio (5,5–6,6 s/clip pre-deploy, 552 s su 83 clip di malanga 05) va misurato sul primo canary.
 **Priorità:** P0 — 1,81 ore CPU sprecate oggi su codice fast-path **GIÀ SCRITTO E TESTATO**
 **Area:** `/etc/renderinggen/renderinggen.yaml`, `RenderingGen/renderinggen/config.yaml`, `RenderingGen/renderinggen/internal/processor/canonical_encode.go`, `refactored/internal/kernel/media/certified_video_identity.go`, `Chronon3d` (warning `pix_fmt=cuda`)

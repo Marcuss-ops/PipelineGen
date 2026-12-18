@@ -486,7 +486,7 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 		if sourceDriveID == "" {
 			sourceDriveID = strings.TrimSpace(stringValue(source["drive_file_id"]))
 		}
-		return nil, finalJobLocalEncodeForbidden(request, sourceAssetID, sourceDriveID, inputSHA, reason)
+		return nil, finalJobLocalEncodeForbiddenDetailed(request, sourceAssetID, sourceDriveID, inputSHA, reason, census, identity, stringValue(source["profile_id"]), stringValue(source["role"]))
 	}
 	sha, size, err := p.verifyLocalFile(outPath)
 	if err != nil {
@@ -547,7 +547,35 @@ func (p *SegmentPreparer) prepareFinalJobVideoSegmentMap(ctx context.Context, so
 // The message names the segment, the asset and the bounded reason so an
 // operator can act without opening the receipt.
 func finalJobLocalEncodeForbidden(request segment.VideoSegmentRequest, assetID, driveID, sha, reason string) error {
-	return fmt.Errorf("LOCAL_ENCODE_FORBIDDEN: segment %q asset %s drive_file_id %s source_sha256 %s is not copyable (%s); normalize and certify the source off-runtime", request.SegmentID, assetID, driveID, sha, reason)
+	return finalJobLocalEncodeForbiddenDetailed(request, assetID, driveID, sha, reason, finalJobSourceCensus{}, "", "", "")
+}
+
+// finalJobLocalEncodeForbiddenDetailed keeps every fact an operator needs to
+// diagnose a refusal before the mux: segment, source digest, required and
+// measured avcC, profile, provenance and the requested window. The compact
+// wrapper above stays source-compatible for existing callers/tests.
+func finalJobLocalEncodeForbiddenDetailed(request segment.VideoSegmentRequest, assetID, driveID, sha, reason string, census finalJobSourceCensus, identity, profile, role string) error {
+	detail := ""
+	if strings.TrimSpace(identity) != "" || strings.TrimSpace(census.extradataSHA256) != "" {
+		detail = fmt.Sprintf(" required_avcc=%s measured_avcc=%s", firstNonEmptyFinalJobValue(identity, kernelmedia.CanonicalVideoExtradataSHA256), census.extradataSHA256)
+	}
+	if strings.TrimSpace(profile) != "" {
+		detail += " profile=" + strings.TrimSpace(profile)
+	}
+	if strings.TrimSpace(role) != "" {
+		detail += " provenance=" + strings.TrimSpace(role)
+	}
+	detail += fmt.Sprintf(" window=[%d,%d) frames=%d", request.SourceInUS, request.SourceInUS+request.FrameCount, request.FrameCount)
+	return fmt.Errorf("LOCAL_ENCODE_FORBIDDEN: segment %q asset %s drive_file_id %s source_sha256 %s is not copyable (%s);%s; normalize and certify the source off-runtime", request.SegmentID, assetID, driveID, sha, reason, detail)
+}
+
+func firstNonEmptyFinalJobValue(values ...string) string {
+	for _, value := range values {
+		if strings.TrimSpace(value) != "" {
+			return strings.TrimSpace(value)
+		}
+	}
+	return ""
 }
 
 // finishFragment is the ONE exit of every fragment-producing lane: it stamps the

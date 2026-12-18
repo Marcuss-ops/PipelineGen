@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=7BBzTm56uRo",
+ "title": "RAPINA CHOC A MILANO: I DUE NOTI IMPRENDITORI PICCHIATI IN CASA DAVANTI AI FIGLI. FURTO DA 1 MILIONE",
+ "channel": "FlashTV®",
+ "subject": "Andrea Ruscica e Maria Sole Barbieri",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:13",
+   "end": "00:27",
+   "topic": "Una rapina violenta consumata all'interno di un'abitazione dove un'intera famiglia è",
+   "vector_description": "rapina violenta consumata all interno abitazione intera famiglia sorpresa banda malviventi armati Andrea Ruscica e Maria Sole Barbieri FlashTV® Andrea Ruscica Maria Sole Barbieri Milano San Siro villa sequestro",
+   "summary": "Una rapina violenta consumata all'interno di un'abitazione dove un'intera famiglia è stata sorpresa da una banda di malviventi armati e incappucciati…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:40",
+   "end": "00:54",
+   "topic": "Dell'ordine, sono riusciti a dileguarsi",
+   "vector_description": "anni dell ordine riusciti dileguarsi accaduto serata ieri milano via loredan zona andrea ruscica maria sole barbieri maria sole ruscica barbieri via dei loredan san siro Andrea Ruscica e Maria Sole Barbieri FlashTV® rapina villa banda sequestro",
+   "summary": "dell'ordine, sono riusciti a dileguarsi. È accaduto nella serata di ieri a Milano in Via dei Loredan, nella zona di San Siro…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:12",
+   "end": "01:25",
+   "topic": "Utilizzando fascette da elettricista",
+   "vector_description": "utilizzando fascette elettricista minacciandoli pistola banda riuscita impossessarsi circa contanti custoditi cassaforte Andrea Ruscica e Maria Sole Barbieri FlashTV® Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa sequestro",
+   "summary": "utilizzando fascette da elettricista. Minacciandoli con una pistola, la banda è riuscita a impossessarsi di circa €100.000 in contanti custoditi nella cassaforte, oltre a numerosi gioielli e orologi preziosi, il cui valore sarebbe stimato intorno al milione di euro."
+  },
+  {
+   "clip_id": 4,
+   "start": "02:01",
+   "end": "02:15",
+   "topic": "Perdere le proprie tracce nella zona industriale di Settimo Milanese",
+   "vector_description": "villa perdere proprie tracce zona industriale settimo milanese frattempo maria sole barbieri maria sole barbieri maria sole Andrea Ruscica e Maria Sole Barbieri FlashTV® Andrea Ruscica Milano rapina San Siro banda sequestro",
+   "summary": "perdere le proprie tracce nella zona industriale di Settimo Milanese. Nel frattempo Maria Sole Barbieri ha pubblicato sui propri profili social le impressionanti immagini registrate dalle telecamere di videosorveglianza della villa…"
+  },
+  {
+   "clip_id": 5,
+   "start": "02:25",
+   "end": "02:39",
+   "topic": "Rapinatori che successivamente la rinchiudono in uno sgabuzzino",
+   "vector_description": "rapinatori successivamente rinchiudono sgabuzzino carabinieri stanno effettuando accertamenti provenienza dell automobile utilizzata Andrea Ruscica e Maria Sole Barbieri FlashTV® Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "rapinatori che successivamente la rinchiudono in uno sgabuzzino. I carabinieri stanno effettuando accertamenti sulla provenienza dell'automobile utilizzata per la fuga e sulle targhe rinvenute a bordo…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "02:14",
+   "end": "02:25",
+   "topic": "Telecamere di videosorveglianza della villa",
+   "vector_description": "villa telecamere videosorveglianza filmato vede donna mentre allena palestra casa prima improvvisamente Andrea Ruscica e Maria Sole Barbieri FlashTV® Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro banda sequestro hook",
+   "summary": "telecamere di videosorveglianza della villa. villa…"
+  },
+  {
+   "hook_id": 2,
+   "start": "01:25",
+   "end": "01:34",
+   "topic": "Stimato intorno al milione di euro",
+   "vector_description": "stimato intorno milione euro rapinatori tuttavia accorti presenza tata all interno dell Andrea Ruscica e Maria Sole Barbieri FlashTV® Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "stimato intorno al milione di euro. I rapinatori, tuttavia, non si erano accorti della presenza della tata all'interno dell'abitazione…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:30",
+   "end": "00:37",
+   "topic": "Gioielli e orologi di grande valore",
+   "vector_description": "gioielli orologi grande valore bottino complessivo supererebbe milione euro mentre responsabili nonostante Andrea Ruscica e Maria Sole Barbieri FlashTV® Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "gioielli e orologi di grande valore. Il bottino complessivo supererebbe il milione di euro, mentre i responsabili nonostante un inseguimento delle forze"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:46",
+   "end": "01:53",
+   "topic": "Bordo di un'Audi S4",
+   "vector_description": "bordo audi scaturito inseguimento alta velocità proseguito fino tangenziale ovest all altezza cusago audi s4 Andrea Ruscica e Maria Sole Barbieri FlashTV® Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "bordo di un'Audi S4. Ne è scaturito un inseguimento ad alta velocità proseguito fino alla tangenziale ovest all'altezza dell'uscita di Cusago. I malviventi hanno abbandonato la"
+  }
+ ]
+}

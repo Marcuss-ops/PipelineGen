@@ -165,6 +165,9 @@ type PlanOutput struct {
 	SourceFrame *PlanSourceFrame `json:"source_frame,omitempty"`
 	Effects     []ClipEffectSpec `json:"effects,omitempty"`
 	Grid        *ClipGridSpec    `json:"grid,omitempty"`
+	// RequiredExtradataSHA256 pins the avcC (SPS/PPS) the episode assembly
+	// requires. Empty means the renderer profile default lane.
+	RequiredExtradataSHA256 string `json:"required_extradata_sha256,omitempty"`
 }
 
 // PlanSourceFrame is the card treatment of the clip (and, per overlay segment,
@@ -439,4 +442,6 @@ type CompileInput struct {
 	// window against the final clip duration.
 	LightLeak *LightLeakSpec
 	Grid      *ClipGridSpec
+	// RequiredExtradataSHA256 pins the avcC the episode assembly requires.
+	RequiredExtradataSHA256 string
 }

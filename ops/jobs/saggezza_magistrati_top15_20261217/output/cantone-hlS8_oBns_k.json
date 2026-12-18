@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=hlS8_oBns_k",
+ "title": "Intervista a Raffaele Cantone, presidente dell'Autorità Nazionale Anticorruzione",
+ "channel": "VareseNews",
+ "subject": "Raffaele Cantone",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:00",
+   "end": "00:31",
+   "topic": "Io non sono abituato a fare proclami prima di cominciare",
+   "vector_description": "corruzione paese prima cominciare dottor cantone italia valutata miliardi euro anno cifra Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "Dottor Cantone, in Italia la corruzione è valutata in 60 miliardi di euro l'anno, una cifra enorme che mina la stabilità e la credibilità del Paese. Come Presidente dell'Autorità Anticorruzione, quali strumenti metterà in campo per combattere questo crimine?…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:24",
+   "end": "02:03",
+   "topic": "È il danaro che viene dalle associazioni, soprattutto di tipo mafioso, ma non solo",
+   "vector_description": "crisi momento cui rischio danaro associazioni soprattutto tipo mafioso solo guardassimo esperienze Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "È il danaro che viene dalle associazioni, soprattutto di tipo mafioso, ma non solo…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:09",
+   "end": "02:37",
+   "topic": "Una relazione con cui abbiamo fatto una serie di proposte, una serie di proposte che",
+   "vector_description": "serie proposte pensare lotta mafia possa solo sequestri relazione cui abbiamo nuove Raffaele Cantone magistrato magistratura giustizia antimafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "una relazione con cui abbiamo fatto una serie di proposte, una serie di proposte che sono anche un po' nuove cioè smettendola all'idea di pensare che la lotta alla mafia si possa fare solo e unicamente con gli arresti e i sequestri provando a pensare che la lotta alla…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:11",
+   "end": "03:44",
+   "topic": "Quando noi parliamo per esempio di Stato colluso è un clamoroso errore perché esistono",
+   "vector_description": "bisogna giovani pezzi dell italia credo ovviamente pensare futuro evitare equivoco spesso Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "Io credo che ovviamente bisogna pensare che i giovani sono il futuro però bisogna evitare un equivoco che spesso noi della nostra generazione facciamo quello di dire ai giovani ci pensate voi, no questo non basta…"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:45",
+   "end": "04:17",
+   "topic": "Quei pezzi di collusione sono stati scoperti grazie a un'altra parte dello Stato delle",
+   "vector_description": "istituzioni proprio dovere far capire ragazzi famosa volte scelte quei pezzi collusione Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "ma quei pezzi di collusione sono stati scoperti grazie a un'altra parte dello Stato delle istituzioni che il proprio dovere lo fa. Io credo che bisogna far capire ai ragazzi che l'esempio da seguire è quel pezzo delle istituzioni che fa il proprio dovere…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "02:03",
+   "end": "02:09",
+   "topic": "Noi abbiamo presentato una relazione, una relazione che si chiama Per una moderna",
+   "vector_description": "relazione antimafia cui abbiamo serie proposte continuerà ora lavoro task force membro Raffaele Cantone magistrato magistratura giustizia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "Come continuerà ora il lavoro della task force antimafia di cui lei era membro e voluta dall'ex governo Letta?…"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:31",
+   "end": "00:39",
+   "topic": "Io credo moltissimo alla lotta, alla corruzione, anche come strumento fondamentale di",
+   "vector_description": "credo moltissimo lotta corruzione strumento fondamentale recupero economico paese convintissimo punto vista Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "Io credo moltissimo alla lotta, alla corruzione, anche come strumento fondamentale di recupero economico del Paese…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:37",
+   "end": "02:43",
+   "topic": "Che attenzione non è più solo un istituto che interessa il meridione, quello che le",
+   "vector_description": "attenzione solo istituto interessa meridione confisca sequestri abbiamo presentato relazione credo potrebbe Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "che attenzione non è più solo un istituto che interessa il meridione, quello che le confisca e i sequestri…"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:57",
+   "end": "01:04",
+   "topic": "In una recente intervista ha detto che questo particolare momento storico, quello di",
+   "vector_description": "momento recente intervista particolare storico crisi economica grande pericolosità Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "In una recente intervista ha detto che questo particolare momento storico, quello di crisi economica, è un momento di grande pericolosità. Perché?"
+  }
+ ]
+}

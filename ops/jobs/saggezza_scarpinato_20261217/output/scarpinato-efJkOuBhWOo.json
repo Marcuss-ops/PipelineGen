@@ -1,0 +1,100 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=efJkOuBhWOo",
+ "title": "Scarpinato: “La Commissione Antimafia è morta”. Il M5S abbandona i lavori",
+ "channel": "Il Fatto Quotidiano",
+ "subject": "Roberto Scarpinato",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:43",
+   "end": "01:11",
+   "topic": "Diciamo che il fatto che resti fuori dalla relazione un tema così importante come",
+   "vector_description": "relazione ufficio presidenza acquisiti faranno parte quella cui bozza comunque depositata riconvocato Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "acquisiti, ma non faranno parte però di quella relazione la cui bozza comunque è depositata per l'ufficio di presidenza…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:54",
+   "end": "02:22",
+   "topic": "Queste iniziative devono tener conto di un quadro granitico e chiaro, non un quadro che",
+   "vector_description": "metodo quadro queste iniziative devono tener conto granitico chiaro smentito già stesso falcone Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Borsellino depistaggi potere Procura di Palermo",
+   "summary": "Queste iniziative devono tener conto di un quadro granitico e chiaro, non un quadro che viene smentito già dallo stesso De Gennaro, il quale ha parlato di Mafia Capitale come un qualcosa che dimostra come la commissione non abbia compreso nulla di ciò che…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:46",
+   "end": "03:25",
+   "topic": "Falcone e non il metodo Carnevale",
+   "vector_description": "valutazione fine così sola strage falcone metodo carnevale chiedo partendo parole giorgia giorgia meloni meloni Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Borsellino depistaggi potere Procura di Palermo",
+   "summary": "Falcone e non il metodo Carnevale. Le chiedo una valutazione partendo anche dalle parole di Giorgia Meloni in Senato contro di lei e la valutazione di questi lavori alla fine…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:36",
+   "end": "04:08",
+   "topic": "Di Mafia Capitale",
+   "vector_description": "problema italia finta parte mafia capitale diceva convinto stragi fosse coinvolta destra Roberto Scarpinato Palermo Antimafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "di Mafia Capitale. Di più diceva che era convinto che nelle stragi fosse coinvolta la destra eversiva…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:44",
+   "end": "05:12",
+   "topic": "Cosa farà il MoVimento 5 Stelle all'interno della commissione antimafia?",
+   "vector_description": "pista causa palestinese strage bologna abbiamo anni argomentativa tutto resto mafia capitale commissione antimafia Roberto Scarpinato Palermo Antimafia stragi Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "argomentativa. Per tutto il resto, causa con causa, la pista mafia capitale è la pista è l'equivalente della pista palestinese nella strage di Bologna…"
+  },
+  {
+   "clip_id": 6,
+   "start": "05:44",
+   "end": "06:13",
+   "topic": "Cosa vogliono fare per continuare a insistere su questa relazione di maggioranza",
+   "vector_description": "dici vogliono continuare insistere relazione maggioranza resto commissione parlamentare antimafia defunta morta Roberto Scarpinato Palermo stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "cosa vogliono fare per continuare a insistere su questa relazione di maggioranza…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:06",
+   "end": "00:18",
+   "topic": "Cosa è stato deciso oggi?",
+   "vector_description": "bozza relazione annunciata deciso oggi conclusiva presentata solo concernerà esclusivamente mafia capitale Roberto Scarpinato Palermo Antimafia stragi Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo hook",
+   "summary": "Cosa è stato deciso oggi? Questa bozza di relazione conclusiva vi è stata presentata o solo annunciata?…"
+  },
+  {
+   "hook_id": 2,
+   "start": "03:25",
+   "end": "03:36",
+   "topic": "Di più diceva che era",
+   "vector_description": "mafia capitale diceva sola pista strage gennaro intercettato importato nulla Roberto Scarpinato Palermo Antimafia stragi Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo hook",
+   "summary": "una sola pista della strage, Mafia Capitale, e De Gennaro intercettato diceva che non gli era importato nulla di Mafia Capitale. Di più diceva che era"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:18",
+   "end": "00:26",
+   "topic": "Eh La invieranno via mail e diciamo tutte le indagini, le acquisizioni",
+   "vector_description": "mafia capitale invieranno via mail diciamo tutte indagini acquisizioni Roberto Scarpinato Palermo Antimafia stragi Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo micro",
+   "summary": "Mafia a Capitale. Eh La invieranno via mail e diciamo tutte le indagini, le acquisizioni"
+  },
+  {
+   "micro_id": 2,
+   "start": "02:41",
+   "end": "02:46",
+   "topic": "Come dire, un'informazione più completa e più rispondente a verità",
+   "vector_description": "metodo dire informazione completa rispondente verità abbiamo chiesto falcone carnevale Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Borsellino depistaggi potere Procura di Palermo micro",
+   "summary": "come dire, un'informazione più completa e più rispondente a verità. E noi questo abbiamo chiesto, il metodo Falcone e non il metodo Carnevale."
+  },
+  {
+   "micro_id": 3,
+   "start": "01:11",
+   "end": "01:18",
+   "topic": "Sui depistaggi e su ciò che insieme ai depistaggi si accompagna, quindi evasione nera e",
+   "vector_description": "depistaggi sui ciò insieme accompagna evasione nera investimenti Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino potere Procura di Palermo micro",
+   "summary": "sui depistaggi e su ciò che insieme ai depistaggi si accompagna, quindi evasione nera e quindi gli investimenti"
+  }
+ ]
+}

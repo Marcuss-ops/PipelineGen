@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=pe6bkHZNY9M",
+ "title": "Roberto Scarpinato respinge le accuse e difende il suo ruolo - Agorà 08/10/2026",
+ "channel": "Rai",
+ "subject": "Roberto Scarpinato",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:36",
+   "end": "01:15",
+   "topic": "Depistaggio vuol dire concordare una versione falsa",
+   "vector_description": "magistrati intercettazioni stessa esistono testimonianze commissione antimafia depistaggio vuol dire concordare versione gioacchino natoli natoli colosimo commissione antimafia Roberto Scarpinato Palermo stragi mafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "intercettazioni. intercettazioni…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:21",
+   "end": "01:50",
+   "topic": "Stiamo facendo un depistaggio noi due?",
+   "vector_description": "commissione parlamentare ascoltato data possibilità dare spiegazione quella conversazione spiegare dottore natoli Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "io non sono stato ascoltato e non mi è stata data la possibilità di dare la spiegazione di quella conversazione e quindi spiegare che di questo fatto il dottore Natoli mi aveva parlato prima e io gli avevo detto \"Questo fatto lo devi riferire alla commissione…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:33",
+   "end": "03:06",
+   "topic": "Dai depistaggi perché tutte le indagini sulla strage di Via D'Amelio e Via Capaci sono",
+   "vector_description": "depistaggi stragi fatte riina provenzano via anni fatti coprire vero soltanto interessi Roberto Scarpinato Palermo Antimafia mafia Commissione Antimafia Falcone Borsellino potere Procura di Palermo",
+   "summary": "e cioè che non è vero che le stragi del '92 e '93 le hanno fatte soltanto Riina e Provenzano per interessi economici e gli appalti ma che quelle stragi sono state fatte anche da pezzi deviati dello Stato e della politica e lo Stato a che cosa deriva da questo?…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:33",
+   "end": "04:12",
+   "topic": "Vogliono un passo indietro da me, farò un passo avanti",
+   "vector_description": "intimidire responsabilità politica vogliono bocca passo quelle stragi tanti collaboratori giustizia fatti riina commissione antimafia Roberto Scarpinato Palermo Antimafia mafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "questa politica perché quelle stragi come ci hanno detto tanti collaboratori di giustizia, sono stati fatti per fare crollare la prima Repubblica e per creare un nuovo ordine politico ed è esattamente quello che è successo…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:14",
+   "end": "04:41",
+   "topic": "L'istituzione, lei ha pensato di poterle valutare?",
+   "vector_description": "mio contributo istituzione valutare dare quelle devo pensato poterle assolutamente tutelare voglio Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "l'istituzione, lei ha pensato di poterle valutare? valutare?…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:10",
+   "end": "03:25",
+   "topic": "Chi sono i mandanti",
+   "vector_description": "colleghi abbiamo cercato queste indagini sempre penalizzati carriera attaccati linciati devono distruggere riina provenzano Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo hook",
+   "summary": "colleghi che abbiamo cercato di fare queste indagini siamo sempre stati penalizzati nella carriera, siamo stati attaccati, siamo stati linciati perché devono distruggere la nostra credibilità ma di che cosa hanno paura?…"
+  },
+  {
+   "hook_id": 2,
+   "start": "03:25",
+   "end": "03:33",
+   "topic": "Riina e Provenzano?",
+   "vector_description": "arriviamo riina provenzano mandanti esterni paura casa politica quelle stragi Roberto Scarpinato Palermo Antimafia mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo hook",
+   "summary": "Riina e Provenzano? Chi sono i mandanti esterni?…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:23",
+   "end": "00:30",
+   "topic": "Secondo, io non sono stato mai indagato",
+   "vector_description": "archiviazione pista mafia appalti portato nulla neanche all incriminazione sola persona secondo Roberto Scarpinato Palermo Antimafia stragi Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo micro",
+   "summary": "archiviazione, perché la pista mafia appalti non ha portato a nulla, neanche all'incriminazione di una sola persona. Secondo, io non sono stato mai indagato."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:50",
+   "end": "01:56",
+   "topic": "Depistaggio noi due?",
+   "vector_description": "depistaggio due esattamente successo col dottore natoli difendere sue ragioni puntato dito Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo micro",
+   "summary": "depistaggio noi due? È esattamente quello che è successo col dottore Natoli. Ma lei nel difendere le sue ragioni ha puntato il dito contro il GIP di"
+  }
+ ]
+}

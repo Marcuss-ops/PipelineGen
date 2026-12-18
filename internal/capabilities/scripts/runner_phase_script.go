@@ -420,7 +420,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 							defer func() { <-sem }()
 							renderStarted := time.Now()
 							if err := r.enqueueLocalizedRender(ctx, LocalizedRenderInput{
-								RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, FinalJob: req.FinalJob, SceneID: scene.ID, SceneIndex: scene.Index,
+								RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, FinalJob: req.FinalJob, RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(req), SceneID: scene.ID, SceneIndex: scene.Index,
 								JobID:    exec.JobID,
 								Language: lang, Text: text,
 								SourceLanguage: req.SourceLanguage, SourceText: sourceText,
@@ -495,7 +495,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 						defer func() { <-sem }()
 						renderStarted := time.Now()
 						if err := r.enqueueLocalizedRender(ctx, LocalizedRenderInput{
-							RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, SceneID: scene.ID, SceneIndex: scene.Index,
+							RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(req), SceneID: scene.ID, SceneIndex: scene.Index,
 							JobID:    exec.JobID,
 							Language: lang, Text: text,
 							SourceLanguage: req.SourceLanguage, SourceText: text,

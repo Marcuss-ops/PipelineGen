@@ -177,7 +177,13 @@ verify-changed:
 # canonical target for agent iterations; per AGENTS.md, agents must not run
 # verify-main during development (verify-main runs exactly once, immediately
 # before push).
-verify-agent: verify-dev verify-changed verify-lexicon-parity
+# verify-agent runs its prerequisites through verify-with-tmp.sh so the Go
+# build/linker temporaries (TMPDIR + GOTMPDIR) live on a checked capacious
+# filesystem, never on the RenderingGen cache tmpfs. The wrapper fails before
+# compilation when bytes or inodes are insufficient and names the filesystem.
+# Defaults: VELOX_VERIFY_TMP_ROOT=/var/tmp, VELOX_VERIFY_MIN_FREE_BYTES=4 GiB.
+verify-agent:
+	@bash scripts/ci/verify-with-tmp.sh $(MAKE) verify-dev verify-changed verify-lexicon-parity
 	@echo "✅ agent development verification passed"
 
 # verify-push — daily foundation/static/unit gate plus registry-driven
@@ -237,6 +243,9 @@ verify-full: verify-main verify-race
 # (and therefore CI) would pass green without ever running them.
 
 # verify-integration — operational, integration, and E2E tests under ./tests/.
+verify-agent-tmp-selftest:
+	@bash scripts/ci/test-verify-with-tmp.sh
+
 verify-integration: go-version-check
 	@$(MAKE) verify-go-tests
 	@echo "✅ Integration verification passed"

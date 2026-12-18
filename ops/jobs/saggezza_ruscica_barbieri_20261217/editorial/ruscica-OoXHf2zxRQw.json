@@ -1,0 +1,84 @@
+{
+ "group": "ruscica",
+ "video_url": "https://www.youtube.com/watch?v=OoXHf2zxRQw",
+ "title": "Rapina in villa a Milano: bloccata con fascette durante l'allenamento",
+ "channel": "Modo News",
+ "celebrity": "Andrea Ruscica e Maria Sole Barbieri",
+ "speakers": [
+  "Modo News"
+ ],
+ "mentioned_people": [
+  "Andrea Ruscica",
+  "Maria Sole Barbieri",
+  "Maria Sole",
+  "Ruscica",
+  "Barbieri",
+  "Milano",
+  "San Siro"
+ ],
+ "folder_id": "1zZR5lQPuqZ7-GceZmA_j0n1e3PC1it21",
+ "subfolder_name": "20261217-clips-OoXHf2zxRQw",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:18",
+   "topic": "Il video della rapina l'ha pubblicato lei stessa",
+   "vector_description": "anni incappucciati video rapina pubblicato stessa successo milano villa andrea ruscica imprenditore andrea ruscica maria sole barbieri maria sole barbieri Andrea Ruscica e Maria Sole Barbieri Modo News San Siro banda sequestro",
+   "summary": "incappucciati. Il video della rapina l'ha pubblicato lei stessa…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:04",
+   "end": "00:17",
+   "topic": "Il video della rapina l'ha pubblicato lei stessa (2)",
+   "vector_description": "anni incappucciati video rapina pubblicato stessa successo milano villa andrea ruscica imprenditore andrea ruscica maria sole barbieri maria sole barbieri Andrea Ruscica e Maria Sole Barbieri Modo News San Siro banda sequestro",
+   "summary": "incappucciati. Il video della rapina l'ha pubblicato lei stessa…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:20",
+   "end": "00:32",
+   "topic": "Casa e hanno sospeso la donna mentre si allenava",
+   "vector_description": "casa sospeso donna mentre allenava immobilizzata fascette tutta scena ripresa telecamere sicurezza maria sole Andrea Ruscica e Maria Sole Barbieri Modo News Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "casa e hanno sospeso la donna mentre si allenava. L'hanno immobilizzata con delle fascette e tutta la scena è stata ripresa dalle telecamere di sicurezza della casa…"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:35",
+   "end": "00:49",
+   "topic": "Sulla rapina indagano le forze dell'ordine e le immagini catturate dalle telecamere",
+   "vector_description": "personal trainer specializzata nell allenamento femminile fondato piattaforma fitness donne lui invece Andrea Ruscica e Maria Sole Barbieri Modo News Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "personal trainer specializzata nell'allenamento femminile e ha fondato una piattaforma di fitness per donne. Lui invece è un ingegnere fondatore di una società di trasformazione digitale con sede in Italia e in Svizzera…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:18",
+   "end": "00:30",
+   "topic": "Quelle immagini Maria Sole le ha poi pubblicate sui social, dove la",
+   "vector_description": "casa cinque uomini volto coperto irruzione palestra sospeso donna mentre allenava immobilizzata maria sole Andrea Ruscica e Maria Sole Barbieri Modo News Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "Cinque uomini con il volto coperto hanno fatto irruzione nella palestra della casa e hanno sospeso la donna mentre si allenava…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:32",
+   "end": "00:36",
+   "topic": "Seguono oltre 230.000 persone",
+   "vector_description": "seguono oltre persone personal trainer specializzata Andrea Ruscica e Maria Sole Barbieri Modo News Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "seguono oltre 230.000 persone. Lei è una personal trainer specializzata"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:48",
+   "end": "00:52",
+   "topic": "Le immagini catturate dalle telecamere potrebbero aiutare a identificare i responsabili",
+   "vector_description": "immagini catturate telecamere potrebbero aiutare identificare responsabili Andrea Ruscica e Maria Sole Barbieri Modo News Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "le immagini catturate dalle telecamere potrebbero aiutare a identificare i responsabili."
+  }
+ ]
+}

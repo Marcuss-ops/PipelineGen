@@ -1,0 +1,46 @@
+{
+ "ingroia2": {
+  "query": "Antonio Ingroia intervista magistrato",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Antonio Ingroia intervista magistrato",
+  "channel": "Il Giornalista Scomodo",
+  "channels": [
+   "Il Giornalista Scomodo",
+   "altro",
+   "ANTIMAFIADuemila TV",
+   "Giovani e attualità",
+   "Beppe Grillo"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=FCingV0B0iE",
+   "https://www.youtube.com/watch?v=d6pk1yzT2xY",
+   "https://www.youtube.com/watch?v=NjqG7OIwDRA",
+   "https://www.youtube.com/watch?v=Au4lLRz7LdI",
+   "https://www.youtube.com/watch?v=c7ZtthB-N8U"
+  ],
+  "titles": [
+   "De Gennaro: intervista al'ex magistrato Antonio Ingroia",
+   "altro / ep.26 - antonio ingroia: la vita con falcone e borsellino, le stragi e lo stato-mafia",
+   "Antonio Ingroia: \"Bellini mi parlò della trattativa Americana e Cia\"",
+   "INTERVISTA ANTONIO INGROIA",
+   "Intervista sul processo breve ad Antonio Ingroia- Procuratore antimafia"
+  ],
+  "durations": [
+   550,
+   7799,
+   3384,
+   4118,
+   719
+  ],
+  "upload_dates": [
+   "20261123",
+   "20260712",
+   "20250809",
+   "20210828",
+   "20100128"
+  ]
+ }
+}

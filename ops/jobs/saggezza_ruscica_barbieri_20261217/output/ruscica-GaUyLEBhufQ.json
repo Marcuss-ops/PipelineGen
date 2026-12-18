@@ -1,0 +1,100 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=GaUyLEBhufQ",
+ "title": "Milano, rapina milionaria ai danni dell'influencer Maria Sole Barbieri - Ore 14 16/12/2026",
+ "channel": "Rai",
+ "subject": "Andrea Ruscica e Maria Sole Barbieri",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:17",
+   "end": "00:31",
+   "topic": "Qui stiamo vedendo l'influencer Maria Sole Barbieri legata dai banditi",
+   "vector_description": "immagini ieri pomeriggio invaso social mostrano violenza ferocia banda vedete sequestrato due maria sole barbieri maria sole barbieri Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Milano rapina San Siro villa sequestro",
+   "summary": "Sono immagini che da ieri pomeriggio hanno invaso le TV e i social perché mostrano la violenza e la ferocia di una banda che, come vedete, ha sequestrato due imprenditori entrando nella loro casa. Qui stiamo vedendo l'influencer Maria Sole Barbieri legata dai banditi"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:36",
+   "end": "01:48",
+   "topic": "Parole della donna aggredita, Maria Sole Barbieri",
+   "vector_description": "parole donna aggredita maria sole barbieri ascoltiamole immobilizzato secondo provato diciamo divincolarmi maria sole barbieri maria sole Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Milano rapina San Siro villa banda sequestro",
+   "summary": "parole della donna aggredita, Maria Sole Barbieri. Ascoltiamole…"
+  },
+  {
+   "clip_id": 3,
+   "start": "03:13",
+   "end": "03:27",
+   "topic": "Intanto sapevano benissimo che c'erano delle persone in casa e quindi è una rapina a",
+   "vector_description": "sembrano inseriti commando vero proprio organizzato quelli così improvvisati introducono appartamento rubare Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "sono inseriti, ma sembrano un commando vero e proprio organizzato, cioè non sembrano eh quelli che così improvvisati si introducono in un appartamento per rubare…"
+  },
+  {
+   "clip_id": 4,
+   "start": "04:04",
+   "end": "04:18",
+   "topic": "Insomma, ci può scappare che solo una rapina",
+   "vector_description": "pomeriggio può inquietante insomma scappare solo rapina sapere tutto accadeva magari possono barbieri Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano San Siro villa banda sequestro",
+   "summary": "insomma, ci può scappare che solo una rapina. Ma è inquietante sapere che tutto questo accadeva alle 6:00 di pomeriggio…"
+  },
+  {
+   "clip_id": 5,
+   "start": "05:19",
+   "end": "05:33",
+   "topic": "Stata questa piccola polemica da parte dell'influencer",
+   "vector_description": "persone piccola polemica parte dell influencer queste molto forti degli armadi preparate Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "stata questa piccola polemica da parte dell'influencer. E ha detto che queste persone erano molto forti, degli armadi di persone preparate fisicamente, alte nonostante lei anche sia una che si allena quotidianamente…"
+  },
+  {
+   "clip_id": 6,
+   "start": "07:02",
+   "end": "07:16",
+   "topic": "Eh, anche lì questo forse è un modo anche per",
+   "vector_description": "social certo queste persone barbieri eccetera fanno continuamente storie cui dicono vacanze Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "social, no? Certo…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:14",
+   "topic": "Far vedere un video shock",
+   "vector_description": "video far vedere shock vediamolo insieme rapina avvenuta tardo pomeriggio lunedì milano san siro Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri villa banda sequestro hook",
+   "summary": "far vedere un video shock. Vediamolo insieme…"
+  },
+  {
+   "hook_id": 2,
+   "start": "06:53",
+   "end": "07:03",
+   "topic": "Quindi, o ci vuole la sicurezza personale, te la devi pagare",
+   "vector_description": "devi pagare certo vuole sicurezza personale francesca tema torniamo sempre solito discorso barbieri Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "Quindi, o ci vuole la sicurezza personale, te la devi pagare. Certo…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:31",
+   "end": "00:36",
+   "topic": "Maria Sole Barbieri legata dai banditi mentre stanno svaligiando casa",
+   "vector_description": "casa maria sole barbieri legata dai banditi mentre stanno svaligiando maria sole barbieri maria sole Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Milano rapina San Siro villa banda sequestro micro",
+   "summary": "Maria Sole Barbieri legata dai banditi mentre stanno svaligiando casa. La casa"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:47",
+   "end": "00:56",
+   "topic": "Lei è stata messa in ginocchio in un'altra stanza mentre i banditi, armati di pistole",
+   "vector_description": "persone messa ginocchio altra stanza mentre banditi armati pistole stavano svuotando cassaforte Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "sei persone. Lei è stata messa in ginocchio in un'altra stanza mentre i banditi, armati di pistole, stavano svuotando la cassaforte. Bottino circa"
+  },
+  {
+   "micro_id": 3,
+   "start": "03:50",
+   "end": "03:57",
+   "topic": "Una rapina",
+   "vector_description": "violenza rapina genere secondo danaro contante ovviamente può scongiurare maggiore escalation Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano San Siro villa banda sequestro micro",
+   "summary": "Una rapina. una cosa del genere e quindi, secondo loro, avere del danaro contante ovviamente, può scongiurare una maggiore violenza, un'escalation di violenza"
+  }
+ ]
+}

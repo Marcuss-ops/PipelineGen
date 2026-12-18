@@ -292,7 +292,7 @@ func checkOutboxTerminalAfterCommitPG(
 	if inserted {
 		return nil
 	}
-	if !isTerminalOutboxStatus(existingStatus) {
+	if !isFailedOutboxStatus(existingStatus) {
 		return nil
 	}
 	err := fmt.Errorf("%w: clip %q event_key=%q suppressed by existing terminal row (status=%q)",

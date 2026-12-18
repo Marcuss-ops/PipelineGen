@@ -102,12 +102,12 @@ func (c *PostgresAssetCommitter) CommitAndIndex(ctx context.Context, req persist
 	// trigger explicit recovery instead of reporting an unqualified success.
 	if !res.OutboxInserted && res.OutboxEventKey != "" {
 		status, err := c.queryOutboxStatus(ctx, res.OutboxEventKey)
-		if err == nil && isTerminalOutboxStatus(status) {
+		if err == nil && isFailedOutboxStatus(status) {
 			return res, fmt.Errorf("%w: event_key=%q status=%q", persistence.ErrAssetCommitOutboxTerminal, res.OutboxEventKey, status)
 		}
 	}
 	for _, additional := range res.AdditionalOutbox {
-		if !additional.Inserted && isTerminalOutboxStatus(additional.ExistingStatus) {
+		if !additional.Inserted && isFailedOutboxStatus(additional.ExistingStatus) {
 			return res, fmt.Errorf("%w: event_key=%q status=%q", persistence.ErrAssetCommitOutboxTerminal, additional.EventKey, additional.ExistingStatus)
 		}
 	}

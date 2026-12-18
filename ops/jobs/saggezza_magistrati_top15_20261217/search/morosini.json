@@ -1,0 +1,36 @@
+{
+ "morosini": {
+  "query": "Piergiorgio Morosini intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Piergiorgio Morosini intervista",
+  "channel": "Strill Strill",
+  "channels": [
+   "Strill Strill",
+   "Strill Strill",
+   "Strill Strill"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=P5pbfFbj8PM",
+   "https://www.youtube.com/watch?v=zEUQ9kyGHkQ",
+   "https://www.youtube.com/watch?v=tZX4fzeyuJ4"
+  ],
+  "titles": [
+   "Intervista a Piergiorgio Morosini (Strill.it, 16-12-11).mov",
+   "Intervista a Piergiorgio Morosini 2 (Strill.it 16-12-2011)",
+   "Intervista a Piergiorgio Morosini 3 (Strill.it, 16-12-11)"
+  ],
+  "durations": [
+   275,
+   71,
+   80
+  ],
+  "upload_dates": [
+   "20111216",
+   "20111216",
+   "20111216"
+  ]
+ }
+}

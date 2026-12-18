@@ -1,0 +1,84 @@
+{
+ "group": "ruscica",
+ "video_url": "https://www.youtube.com/watch?v=P_bc9GVgSfc",
+ "title": "Maria Sole Barbieri: \"Ho una costola rotta e ho temuto di morire, ma non voglio… #barbieri #sole",
+ "channel": "TRS TiVù",
+ "celebrity": "Andrea Ruscica e Maria Sole Barbieri",
+ "speakers": [
+  "TRS TiVù"
+ ],
+ "mentioned_people": [
+  "Andrea Ruscica",
+  "Maria Sole Barbieri",
+  "Maria Sole",
+  "Ruscica",
+  "Barbieri",
+  "Milano",
+  "San Siro"
+ ],
+ "folder_id": "1zZR5lQPuqZ7-GceZmA_j0n1e3PC1it21",
+ "subfolder_name": "20261217-clips-P_bc9GVgSfc",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "Ho una costola rotta, tanti lividi, però sono salva e sono viva",
+   "vector_description": "costola rotta tanti lividi salva viva meno ore violenta rapina villa milano maria sole barbieri maria sole barbieri Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica San Siro banda sequestro",
+   "summary": "Ho una costola rotta, tanti lividi, però sono salva e sono viva. A meno di 24 ore dalla violenta rapina nella sua villa a Milano, Maria Sole Barbieri, 38 anni imprenditrice e influencer del fitness cerca di tornare alla normalità…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:27",
+   "end": "00:41",
+   "topic": "Di MSB Training ed è sposata con Andrea Ruscica, imprenditore del settore tecnologico",
+   "vector_description": "msb training sposata andrea ruscica imprenditore settore tecnologico villa circa teatro aggressione andrea ruscica barbieri Andrea Ruscica e Maria Sole Barbieri TRS TiVù Maria Sole Barbieri Milano rapina San Siro banda sequestro",
+   "summary": "di MSB Training ed è sposata con Andrea Ruscica, imprenditore del settore tecnologico. La loro villa di circa 1000 m² è stata teatro di un'aggressione che ha coinvolto anche altri familiari e collaboratori domestici…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:55",
+   "end": "01:09",
+   "topic": "Descritti come veri professionisti e con accento slavo l'hanno aggredita",
+   "vector_description": "babysitter descritti veri professionisti accento slavo aggredita villa presenti marito madre collaboratrice Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro banda sequestro",
+   "summary": "descritti come veri professionisti e con accento slavo l'hanno aggredita. Nella villa erano presenti anche il marito, la madre, la collaboratrice domestica, la babysitter e il figlio più piccolo…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:19",
+   "end": "01:32",
+   "topic": "Momento dell'irruzione, ha consegnato del denaro, ma gli aggressori non erano",
+   "vector_description": "momento dell irruzione consegnato denaro aggressori soddisfatti barbieri legata minacciata temendo vita Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "momento dell'irruzione, ha consegnato del denaro, ma gli aggressori non erano soddisfatti. Barbieri è stata legata e minacciata temendo per la vita dei presenti…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:41",
+   "end": "00:51",
+   "topic": "L'incidente è iniziato mentre Barbieri si trovava nella palestra di casa",
+   "vector_description": "incidente iniziato mentre barbieri trovava palestra casa aperto portafinestra caldo ignara presenza Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "L'incidente è iniziato mentre Barbieri si trovava nella palestra di casa. Aveva aperto una portafinestra per il caldo…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:09",
+   "end": "01:15",
+   "topic": "Roscica, presente in bagno al",
+   "vector_description": "locale caldaia rapinatori mentre cercavano denaro oggetti valore picchiato immobilizzato adulti roscica Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "locale caldaia. I rapinatori, mentre cercavano denaro e oggetti di valore hanno picchiato e immobilizzato gli adulti. Roscica, presente in bagno al"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:18",
+   "end": "00:27",
+   "topic": "Nonostante le ferite e la paura, ha deciso di non chiudersi in casa",
+   "vector_description": "nonostante ferite paura deciso chiudersi casa stasera esco fuori cena faccio niente barbieri Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "Nonostante le ferite e la paura, ha deciso di non chiudersi in casa. \"Stasera esco fuori a cena, faccio come se niente fosse\", ha dichiarato in un'intervista…"
+  }
+ ]
+}

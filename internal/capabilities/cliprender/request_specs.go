@@ -245,12 +245,15 @@ type OutputSpec struct {
 	Effects []ClipEffectSpec `json:"effects,omitempty"`
 	// Grid is a procedural full-canvas overlay, distinct from image filters.
 	Grid *ClipGridSpec `json:"grid,omitempty"`
+	// RequiredExtradataSHA256 pins the avcC (SPS/PPS) the episode assembly
+	// requires. Empty keeps the renderer profile default lane.
+	RequiredExtradataSHA256 string `json:"required_extradata_sha256,omitempty"`
 
 	present map[string]bool
 }
 
 func (o *OutputSpec) UnmarshalJSON(data []byte) error {
-	present, err := strictObjectKeys(data, "contract", "width", "height", "fps_num", "fps_den", "foreground_scale_percent", "source_frame", "effects", "grid")
+	present, err := strictObjectKeys(data, "contract", "width", "height", "fps_num", "fps_den", "foreground_scale_percent", "source_frame", "effects", "grid", "required_extradata_sha256")
 	if err != nil {
 		return err
 	}

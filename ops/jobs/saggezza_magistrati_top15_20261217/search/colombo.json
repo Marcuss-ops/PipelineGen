@@ -1,0 +1,36 @@
+{
+ "colombo": {
+  "query": "Gherardo Colombo intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Gherardo Colombo intervista",
+  "channel": "Pulp Podcast",
+  "channels": [
+   "Pulp Podcast",
+   "Associazione Sulleregole",
+   "NOVE"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=4v5MC6LNU4E",
+   "https://www.youtube.com/watch?v=xrVPpUFCKqc",
+   "https://www.youtube.com/watch?v=TmusfkOAVjA"
+  ],
+  "titles": [
+   "Loggia P2 con l’ex magistrato Gherardo Colombo | Pulp Podcast #37",
+   "Che cos'è la giustizia? Gherardo Colombo, Paolo Kessisoglu e Luca Bizzarri. Sulleregole 2016",
+   "Gherardo Colombo e l'arresto di Enzo Tortora nel 1983 | Che tempo che fa"
+  ],
+  "durations": [
+   4593,
+   9125,
+   101
+  ],
+  "upload_dates": [
+   "20251110",
+   "20170316",
+   "20260209"
+  ]
+ }
+}

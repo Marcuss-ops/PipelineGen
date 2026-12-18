@@ -1,0 +1,36 @@
+{
+ "cafieroderaho": {
+  "query": "Cafiero de Raho intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Cafiero de Raho intervista",
+  "channel": "SINTESI DIALETTICA",
+  "channels": [
+   "SINTESI DIALETTICA",
+   "Italia Inchieste",
+   "Italia Notizie"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=Ac7dNmQZ-5k",
+   "https://www.youtube.com/watch?v=Bl_FjEsekhs",
+   "https://www.youtube.com/watch?v=316T0Y28FbI"
+  ],
+  "titles": [
+   "Lezioni di mafia. Intervista a Federico Cafiero de Raho, Procuratore nazionale antimafia.",
+   "Intervista Cafiero De Raho",
+   "Intervista a Cafiero De Raho e Natale"
+  ],
+  "durations": [
+   5227,
+   303,
+   123
+  ],
+  "upload_dates": [
+   "20210615",
+   "20160715",
+   "20141202"
+  ]
+ }
+}

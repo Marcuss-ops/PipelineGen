@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=_aN97Nukq_c",
+ "title": "Milano, il video della rapina: il ladro che carica la pistola - Vita in diretta 16/12/2026",
+ "channel": "Rai",
+ "subject": "Andrea Ruscica e Maria Sole Barbieri",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:28",
+   "end": "00:42",
+   "topic": "Questo con delle armi?",
+   "vector_description": "pistola armi armati queste spranghe mio marito lui minacciato malmenato chiuso stanza maria sole barbieri maria sole barbieri Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Milano rapina San Siro villa banda sequestro",
+   "summary": "Questo con delle armi? Sì, sì, erano armati, avevano la pistola, avevano queste spranghe…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:56",
+   "end": "01:10",
+   "topic": "Non erano solo degli uomini",
+   "vector_description": "solo degli uomini tenevano proprio punti giusti impedire alzare testa volevano guardassi maria sole Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "non erano solo degli uomini. Mi tenevano proprio nei punti giusti per impedire anche di alzare la testa…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:23",
+   "end": "01:36",
+   "topic": "Lui era al sicuro con la babysitter che era uscita a nascondersi con lui",
+   "vector_description": "lui vedevo pensato preso ancora trovato pensavo costantemente sicuro babysitter uscita nascondersi maria sole Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "Non lo vedevo lì, quindi ho anche pensato non l'hanno preso, non l'hanno ancora trovato, però ci pensavo costantemente. E lui era al sicuro con la babysitter che era uscita a nascondersi con lui…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:42",
+   "end": "01:56",
+   "topic": "Istanti prima di addormentarsi, che il terrore di quella rapina riaffiora",
+   "vector_description": "soprattutto istanti prima addormentarsi terrore quella rapina riaffiora immagini ricorrenti sempre notte Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano San Siro villa banda sequestro",
+   "summary": "istanti prima di addormentarsi, che il terrore di quella rapina riaffiora. Le immagini sono ricorrenti sempre soprattutto la notte e continuo a rivivere l'immagine di loro soprattutto che entrano…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:15",
+   "topic": "Era una minaccia continua, ti uccido, uccido tuo marito, ti butto giù dalle scale, ti",
+   "vector_description": "uccido minaccia continua tuo marito butto giù scale sparo pistola puntata contro Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "Era una minaccia continua, ti uccido, uccido tuo marito, ti butto giù dalle scale, ti sparo. La pistola puntata contro, i polsi legati, la paura che quelle minacce potessero diventare realtà."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:10",
+   "end": "01:15",
+   "topic": "Di morte, Maria Sole non teme soltanto per la propria vita",
+   "vector_description": "morte maria sole teme soltanto propria vita casa suoi quattro figli lui maria sole Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "di morte, Maria Sole non teme soltanto per la propria vita. In casa c'è anche uno dei suoi quattro figli ed è a lui che va il suo pensiero."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:35",
+   "end": "01:42",
+   "topic": "Di giorno Maria Sole cerca di riprendere in mano la sua vita",
+   "vector_description": "rimasta giorno maria sole cerca riprendere mano vita sera pochi istanti prima maria sole Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "rimasta. Di giorno Maria Sole cerca di riprendere in mano la sua vita. È la sera, pochi istanti prima di addormentarsi, che il"
+  }
+ ]
+}

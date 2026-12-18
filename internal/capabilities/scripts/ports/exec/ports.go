@@ -65,11 +65,12 @@ type LocalizedRenderInput struct {
 	// Generated media keeps the fail-closed behaviour.
 	FixedMedia bool `json:"-"`
 
-	OnRendered           func(contract.LocalizedRenderResult) error `json:"-"`
-	OnRenderReady        func(contract.LocalizedRenderResult) error `json:"-"`
-	FinalJob             bool                                       `json:"-"`
-	SkipDrivePublication bool                                       `json:"-"`
-	ResumeFrom           *contract.LocalizedRenderResult            `json:"-"`
+	OnRendered              func(contract.LocalizedRenderResult) error `json:"-"`
+	OnRenderReady           func(contract.LocalizedRenderResult) error `json:"-"`
+	FinalJob                bool                                       `json:"-"`
+	RequiredExtradataSHA256 string                                     `json:"required_extradata_sha256,omitempty"`
+	SkipDrivePublication    bool                                       `json:"-"`
+	ResumeFrom              *contract.LocalizedRenderResult            `json:"-"`
 	// InvalidateCache forces a fresh localized render: staged envelope,
 	// durable checkpoint and localization reuse cache are bypassed for this
 	// run (targeted invalidation scope "render").

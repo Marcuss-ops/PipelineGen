@@ -121,6 +121,12 @@ type LocalizedClipPlan struct {
 	// OutputProfileHash identifies the canonical render output profile
 	// (codec/pixel/resolution). It is a fingerprint input.
 	OutputProfileHash string `json:"output_profile_hash"`
+	// RequiredExtradataSHA256 pins the avcC (SPS/PPS) identity the episode
+	// assembly requires for this render. Empty means the renderer negotiates
+	// its default lane. When set, the renderer must emit exactly these
+	// parameter sets, the reuse cache must key on them, and a result with a
+	// different configuration is rejected before it can enter a timeline.
+	RequiredExtradataSHA256 string `json:"required_extradata_sha256,omitempty"`
 	// RendererVersion pins the renderer binary/behavior version. It is a
 	// fingerprint input.
 	RendererVersion string `json:"renderer_version"`
@@ -350,6 +356,9 @@ func (p LocalizedClipPlan) Validate() error {
 	}
 	if strings.TrimSpace(p.OutputProfileHash) == "" {
 		return fmt.Errorf("%w: output_profile_hash is required", ErrInvalidLocalizedClipPlan)
+	}
+	if p.RequiredExtradataSHA256 != "" && !digest.IsCanonicalSHA256(strings.ToLower(strings.TrimSpace(p.RequiredExtradataSHA256))) {
+		return fmt.Errorf("%w: required_extradata_sha256 must be a 64-hex SHA-256 (got %q)", ErrInvalidLocalizedClipPlan, p.RequiredExtradataSHA256)
 	}
 	if expected := Fingerprint(p); p.Fingerprint != expected {
 		return fmt.Errorf("%w: got %q want %q", ErrLocalizedClipPlanFingerprintMismatch, p.Fingerprint, expected)

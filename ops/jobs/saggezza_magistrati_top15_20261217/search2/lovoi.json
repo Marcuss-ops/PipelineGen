@@ -1,0 +1,61 @@
+{
+ "lovoi": {
+  "query": "Francesco Lo Voi procuratore Palermo intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Francesco Lo Voi procuratore Palermo intervista",
+  "channel": "TELE ONE",
+  "channels": [
+   "TELE ONE",
+   "alanews",
+   "TV Española LAD 24 horas 9",
+   "TrmWeb Sicilia",
+   "alanews",
+   "L'anticonformista 3",
+   "zoom sull'attualità italiana🇮🇹",
+   "Pupia News"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=VJ1JruUm2dU",
+   "https://www.youtube.com/watch?v=TcNkrLoQaLk",
+   "https://www.youtube.com/watch?v=EnGk--sI_2c",
+   "https://www.youtube.com/watch?v=Cnz5EF4nbqM",
+   "https://www.youtube.com/watch?v=AZpbViw-FOQ",
+   "https://www.youtube.com/watch?v=mQlGDeKLpQM",
+   "https://www.youtube.com/watch?v=dkcpSVIiI8o",
+   "https://www.youtube.com/watch?v=EWZ7mnWoC2Q"
+  ],
+  "titles": [
+   "Palermo. CSM, Francesco Lo Voi procuratore di Roma",
+   "Lo Voi a congresso Md: \"porto mio saluto e quello del plotone...\"",
+   "Accuse e polemiche richiesta di protezione per il procuratore di Roma Francesco Lo Voi",
+   "Il discorso di insediamento del nuovo Procuratore di Palermo Lo Voi [TRMWeb 30/12/2014]",
+   "Lo Voi: \"chi definisce Csm paramafioso non capisce di magistratura\"",
+   "🔴 Commissione Antimafia ► Audizione di: Francesco Lo Voi, Maria Cristina Palaia e Francesco Cascini.",
+   "🔴chi è francesco lo voi, il procuratore che ha iscritto meloni nel registro degli indagati.",
+   "Roma - Antimafia, audizione procuratore Lo Voi  (12.07.23)"
+  ],
+  "durations": [
+   134,
+   237,
+   210,
+   835,
+   214,
+   4996,
+   281,
+   9239
+  ],
+  "upload_dates": [
+   "20211224",
+   "20260313",
+   "20250208",
+   "20141230",
+   "20260313",
+   "20260429",
+   "20250130",
+   "20230712"
+  ]
+ }
+}

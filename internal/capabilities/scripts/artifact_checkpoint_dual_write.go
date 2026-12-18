@@ -183,22 +183,24 @@ func localizedRenderCheckpointFingerprint(in LocalizedRenderInput) string {
 			ID       string  `json:"id"`
 			Duration float64 `json:"duration,omitempty"`
 		} `json:"voiceover"`
-		Render   kernelscript.VideoRenderSpec `json:"render"`
-		Overlays []LocalizedOverlayLineage    `json:"overlays,omitempty"`
+		Render                  kernelscript.VideoRenderSpec `json:"render"`
+		Overlays                []LocalizedOverlayLineage    `json:"overlays,omitempty"`
+		RequiredExtradataSHA256 string                       `json:"required_extradata_sha256,omitempty"`
 	}{
-		SceneID:        in.SceneID,
-		SceneIndex:     in.SceneIndex,
-		Language:       in.Language,
-		Text:           in.Text,
-		SourceLanguage: in.SourceLanguage,
-		SourceText:     in.SourceText,
-		ClipID:         in.ClipID,
-		ClipAssetID:    in.ClipAssetID,
-		ClipSHA256:     in.ClipSHA256,
-		ClipDurationMS: in.ClipDurationMS,
-		Voiceover:      voiceover,
-		Render:         in.Render,
-		Overlays:       in.Overlays,
+		SceneID:                 in.SceneID,
+		SceneIndex:              in.SceneIndex,
+		Language:                in.Language,
+		Text:                    in.Text,
+		SourceLanguage:          in.SourceLanguage,
+		SourceText:              in.SourceText,
+		ClipID:                  in.ClipID,
+		ClipAssetID:             in.ClipAssetID,
+		ClipSHA256:              in.ClipSHA256,
+		ClipDurationMS:          in.ClipDurationMS,
+		Voiceover:               voiceover,
+		Render:                  in.Render,
+		Overlays:                in.Overlays,
+		RequiredExtradataSHA256: in.RequiredExtradataSHA256,
 	}
 	body, err := json.Marshal(input)
 	if err != nil {

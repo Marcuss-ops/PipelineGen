@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=q53RJPPOOgQ",
+ "title": "MARIA SOLE BARBIERI rapinata in VILLA a Milano: «È il FAR WEST». Ma per il web «se l'è cercata»",
+ "channel": "Radar Politico",
+ "subject": "Andrea Ruscica e Maria Sole Barbieri",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:17",
+   "topic": "Lunedì, alle 6:00 di sera, a Milano",
+   "vector_description": "lunedì sera milano cinque uomini incappucciati entrano villa san siro legano marito maria sole barbieri maria sole barbieri san siro Andrea Ruscica e Maria Sole Barbieri Radar Politico Andrea Ruscica rapina banda sequestro",
+   "summary": "Lunedì, alle 6:00 di sera, a Milano. Cinque uomini incappucciati entrano in una villa di San Siro, legano marito e moglie con le fascette e se ne vanno con un bottino che potrebbe superare il milione di euro, con i bambini in casa…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:04",
+   "end": "01:18",
+   "topic": "Con la pistola puntata, li costringono ad aprire la cassaforte",
+   "vector_description": "ruscica imprenditore dell informatica azienda oltre milioni fatturato stessa fine pistola puntata Andrea Ruscica e Maria Sole Barbieri Radar Politico Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "Ruscica, imprenditore dell'informatica con un'azienda da oltre 200 milioni di fatturato, fa la stessa fine. Con la pistola puntata, li costringono ad aprire la cassaforte…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:52",
+   "end": "02:06",
+   "topic": "Non è una frase a effetto",
+   "vector_description": "parecchio tempo frase effetto secondo sky tg24 banda jammer apparecchio disturba radio carabinieri Andrea Ruscica e Maria Sole Barbieri Radar Politico Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa sequestro",
+   "summary": "parecchio tempo. Non è una frase a effetto…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:30",
+   "end": "02:43",
+   "topic": "In casa alle 6:00 di sera nel cuore di Milano, cosa deve pensare una famiglia normale?",
+   "vector_description": "casa sera cuore milano deve pensare famiglia normale poi secondo processo social Andrea Ruscica e Maria Sole Barbieri Radar Politico Andrea Ruscica Maria Sole Barbieri rapina San Siro villa banda sequestro",
+   "summary": "in casa alle 6:00 di sera nel cuore di Milano, cosa deve pensare una famiglia normale? E poi c'è il secondo processo, quello dei social…"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:34",
+   "end": "03:47",
+   "topic": "Dimmi tu, la colpa è di chi ostenta o di un sistema che non riesce a",
+   "vector_description": "ricapitoliamo cinque uomini armati famiglia legata casa bambini bottino potrebbe superare milione Andrea Ruscica e Maria Sole Barbieri Radar Politico Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "Ricapitoliamo. Cinque uomini armati, una famiglia legata in casa con i bambini un bottino che potrebbe superare il milione e una banda che sparisce nei campi e metà dei commenti se la prende con lei…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:30",
+   "end": "00:44",
+   "topic": "Se l'è cercata, perché ostenta",
+   "vector_description": "cercata ostenta davvero colpa andiamo ordine villa zona signorile tranquilla secondo ricostruzione Andrea Ruscica e Maria Sole Barbieri Radar Politico Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro banda sequestro hook",
+   "summary": "Se l'è cercata, perché ostenta. Allora, di chi è davvero la colpa?…"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:17",
+   "end": "00:30",
+   "topic": "Lei è Maria Sole Barbieri, influencer del fitness con 235.000 follower",
+   "vector_description": "maria sole barbieri influencer fitness follower giorno dopo pronuncia frase pesa macigno maria sole barbieri maria sole Andrea Ruscica e Maria Sole Barbieri Radar Politico Andrea Ruscica Milano rapina San Siro villa banda sequestro hook",
+   "summary": "Lei è Maria Sole Barbieri, influencer del fitness con 235.000 follower. E il giorno dopo pronuncia una frase che pesa come un macigno…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:18",
+   "end": "01:26",
+   "topic": "Secondo lei, i rapinatori erano furiosi, perché si aspettavano di più",
+   "vector_description": "orologi secondo rapinatori furiosi aspettavano piano sopra babysitter figlio piccolo nasconde Andrea Ruscica e Maria Sole Barbieri Radar Politico Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "orologi. E secondo lei, i rapinatori erano furiosi, perché si aspettavano di più. più. Al piano di sopra c'è la babysitter con il figlio più piccolo. Si nasconde con"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:57",
+   "end": "01:04",
+   "topic": "In un attimo, le legano i polsi con le fascette e le caviglie con il nastro adesivo",
+   "vector_description": "attimo legano polsi fascette caviglie nastro adesivo marito andrea ruscica imprenditore dell andrea ruscica Andrea Ruscica e Maria Sole Barbieri Radar Politico Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "in un attimo, le legano i polsi con le fascette e le caviglie con il nastro adesivo. Il marito, Andrea Ruscica, imprenditore dell'informatica"
+  }
+ ]
+}

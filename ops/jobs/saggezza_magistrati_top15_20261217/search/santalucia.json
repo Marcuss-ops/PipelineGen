@@ -1,0 +1,36 @@
+{
+ "santalucia": {
+  "query": "Giuseppe Santalucia ANM magistratura intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Giuseppe Santalucia ANM magistratura intervista",
+  "channel": "ANM Associazione Nazionale Magistrati",
+  "channels": [
+   "ANM Associazione Nazionale Magistrati",
+   "ANM Associazione Nazionale Magistrati",
+   "alanews"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=6Iga2w7i0EU",
+   "https://www.youtube.com/watch?v=nl1kUt_K3lo",
+   "https://www.youtube.com/watch?v=TOaJNgp216Q"
+  ],
+  "titles": [
+   "Giuseppe Santalucia presidente dell’Anm ospite a Tagadà 18 ottobre 2024",
+   "Intervista a Giuseppe Santalucia - 35° Congresso Nazionale ANM",
+   "Giustizia, Santalucia (Anm): \"Magistratura contraria alla riforma\""
+  ],
+  "durations": [
+   931,
+   164,
+   131
+  ],
+  "upload_dates": [
+   "20241018",
+   "20221018",
+   "20240507"
+  ]
+ }
+}

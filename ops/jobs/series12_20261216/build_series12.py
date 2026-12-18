@@ -30,13 +30,13 @@ BGM_TRACKS = [
 STYLES = [
     {
         "plate_color": "#C3132B",
-        "plate_opacity": 0.58,
+        "plate_opacity": 0.59,
         "stroke_color": "#000000",
         "effects": [{"type": "chromatic_aberration", "amount": 2}],
     },
     {
         "plate_color": "#D99B00",
-        "plate_opacity": 0.68,
+        "plate_opacity": 0.69,
         "stroke_color": "#000000",
         "effects": [
             {"type": "bloom", "radius": 14, "intensity": 0.35, "threshold": 0.85},
@@ -45,7 +45,7 @@ STYLES = [
     },
     {
         "plate_color": "#E65100",
-        "plate_opacity": 0.65,
+        "plate_opacity": 0.66,
         "stroke_color": "#000000",
         "effects": [
             {"type": "scanlines", "amount": 0.10, "wavelength": 0.018},
@@ -54,7 +54,7 @@ STYLES = [
     },
     {
         "plate_color": "#111111",
-        "plate_opacity": 0.72,
+        "plate_opacity": 0.73,
         "stroke_color": "#C3132B",
         "effects": [
             {"type": "glitch", "amount": 0.25},
@@ -63,7 +63,7 @@ STYLES = [
     },
     {
         "plate_color": "#1D4ED8",
-        "plate_opacity": 0.65,
+        "plate_opacity": 0.66,
         "stroke_color": "#000000",
         "effects": [
             {"type": "bloom", "radius": 14, "intensity": 0.35, "threshold": 0.85},
@@ -72,7 +72,7 @@ STYLES = [
     },
     {
         "plate_color": "#0F766E",
-        "plate_opacity": 0.65,
+        "plate_opacity": 0.66,
         "stroke_color": "#000000",
         "effects": [
             {"type": "glitch", "amount": 0.25},
@@ -80,6 +80,12 @@ STYLES = [
         ],
     },
 ]
+
+BAD_ASSET_IDS = {
+    "16tAeQBHv6SIWEpx1H4XqX-84szfWT4jv",
+    "1gtl92f77IURJOq8HyjdEQxOWxfkddCS-",
+    "15HKP_cps9nI219235KdGsTT3TzmtkTt3",
+}
 
 BAD_PREFIXES = (
     "yt_gM_7UnW1YZw_",
@@ -364,16 +370,16 @@ def load_catalog(names: list[str]) -> list[dict]:
             raise FileNotFoundError(f"Missing catalog: {p}")
         for c in json.loads(p.read_text()):
             aid = c["asset_id"]
-            if aid in seen:
+            if aid in seen or aid in BAD_ASSET_IDS:
                 continue
             if (c.get("duration_ms") or 0) < 10000:
                 continue
             if any(c.get("name", "").startswith(pref) for pref in BAD_PREFIXES):
                 continue
             c = dict(c)
-            # Avoid off-by-1-frame container vs stream duration mismatch (CLIP_FRAME_MISMATCH)
+            # Snap non-integer durations to exact 24fps 3-frame (125ms) grid <= physical duration
             if c["duration_ms"] % 1000 != 0:
-                c["duration_ms"] = max(10000, c["duration_ms"] - 85)
+                c["duration_ms"] = max(10000, ((c["duration_ms"] - 50) // 125) * 125)
             c["_group_source"] = name
             seen.add(aid)
             items.append(c)

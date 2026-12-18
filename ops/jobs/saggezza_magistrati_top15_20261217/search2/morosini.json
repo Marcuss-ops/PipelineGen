@@ -1,0 +1,61 @@
+{
+ "morosini": {
+  "query": "Piergiorgio Morosini magistrato Locri intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Piergiorgio Morosini magistrato Locri intervista",
+  "channel": "CAMERE PENALI",
+  "channels": [
+   "CAMERE PENALI",
+   "ANTIMAFIADuemila TV",
+   "Liceo Scientifico, Musicale e Coreutico G. Marconi",
+   "Paeselegalepaeseillegale",
+   "ANTIMAFIADuemila TV",
+   "Our Voice",
+   "icaroplay",
+   "Tp24"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=LYD2K1S1--g",
+   "https://www.youtube.com/watch?v=PZ8ORRY5Dbw",
+   "https://www.youtube.com/watch?v=jmzZNlBcHo4",
+   "https://www.youtube.com/watch?v=n29DfZ_pq0c",
+   "https://www.youtube.com/watch?v=bGDHWBbMs_U",
+   "https://www.youtube.com/watch?v=MiBFZFDsKGw",
+   "https://www.youtube.com/watch?v=sy9olfip9JQ",
+   "https://www.youtube.com/watch?v=Ba1IdJYL_EQ"
+  ],
+  "titles": [
+   "Congresso UCPI 2017: intervista a Piergiorgio Morosini, Consigliere del CSM",
+   "Separazione Carriere, Morosini: “Ci giochiamo una fetta importante della Costituzione”",
+   "Incontro con il magistrato Piergiorgio Morosini Presidente del Tribunale di Palermo",
+   "Trattativa Stato-Mafia: la decisione del giudice Piergiorgio Morosini",
+   "Riforma Nordio, Morosini: ''È in gioco la nostra democrazia. Votiamo NO!''",
+   "Piergiorgio Morosini: «Così la riforma mette a rischio l’indipendenza della magistratura»",
+   "Icaro Tv. Il magistrato Morosini sulle intercettazioni",
+   "Trapani, Morosini contro la riforma: “Così si indebolisce la magistratura e il CSM”"
+  ],
+  "durations": [
+   604,
+   6067,
+   6026,
+   101,
+   302,
+   1060,
+   88,
+   183
+  ],
+  "upload_dates": [
+   "20171008",
+   "20260128",
+   "20260306",
+   "20130720",
+   "20251218",
+   "20260226",
+   "20120319",
+   "20250608"
+  ]
+ }
+}

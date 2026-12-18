@@ -353,26 +353,27 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 	runID := localization.RenderJobID(plan.Revision, subtitleSHA256(subtitle))
 	compileStart := time.Now()
 	clipPlan, err := cliprender.Compile(cliprender.CompileInput{
-		RunID:                  runID,
-		DurationMS:             plan.Timeline.DurationUS / 1000,
-		Source:                 &cliprender.MaterializedAsset{AssetID: src.AssetID, LocalPath: src.Path, SHA256: src.SHA256},
-		Watermark:              opts.Watermark,
-		WatermarkSpec:          opts.WatermarkSpec,
-		Background:             opts.Background,
-		BackgroundMode:         opts.BackgroundMode,
-		BackgroundKind:         opts.BackgroundKind,
-		BackgroundBlurPX:       opts.BackgroundBlurPX,
-		BackgroundZoom:         opts.BackgroundZoom,
-		ForegroundScalePercent: opts.ForegroundScalePercent,
-		SourceFrame:            opts.SourceFrame,
-		Effects:                opts.Effects,
-		Grid:                   opts.Grid,
-		Subtitles:              sub,
-		SubtitlesStyle:         opts.SubtitlesStyle,
-		Contract:               contract,
-		AudioMode:              cliprender.AudioModeCopyIfCompatible,
-		Overlay:                overlay,
-		OutputPath:             plan.OutputPath,
+		RunID:                   runID,
+		DurationMS:              plan.Timeline.DurationUS / 1000,
+		Source:                  &cliprender.MaterializedAsset{AssetID: src.AssetID, LocalPath: src.Path, SHA256: src.SHA256},
+		Watermark:               opts.Watermark,
+		WatermarkSpec:           opts.WatermarkSpec,
+		Background:              opts.Background,
+		BackgroundMode:          opts.BackgroundMode,
+		BackgroundKind:          opts.BackgroundKind,
+		BackgroundBlurPX:        opts.BackgroundBlurPX,
+		BackgroundZoom:          opts.BackgroundZoom,
+		ForegroundScalePercent:  opts.ForegroundScalePercent,
+		SourceFrame:             opts.SourceFrame,
+		Effects:                 opts.Effects,
+		Grid:                    opts.Grid,
+		Subtitles:               sub,
+		SubtitlesStyle:          opts.SubtitlesStyle,
+		Contract:                contract,
+		RequiredExtradataSHA256: opts.RequiredExtradataSHA256,
+		AudioMode:               cliprender.AudioModeCopyIfCompatible,
+		Overlay:                 overlay,
+		OutputPath:              plan.OutputPath,
 	})
 	compileMS := time.Since(compileStart).Milliseconds()
 	if err != nil {
@@ -501,6 +502,10 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 	extradataSHA256 := ""
 	if certified != nil {
 		extradataSHA256 = certified.CodecConfigSHA256
+	}
+	if required := strings.ToLower(strings.TrimSpace(opts.RequiredExtradataSHA256)); required != "" &&
+		!strings.EqualFold(strings.TrimSpace(extradataSHA256), required) {
+		return localization.RenderFacts{}, fmt.Errorf("localization: render output avcC %q does not match required %q", extradataSHA256, required)
 	}
 	return localization.RenderFacts{
 		RenderJobID: renderJobID,

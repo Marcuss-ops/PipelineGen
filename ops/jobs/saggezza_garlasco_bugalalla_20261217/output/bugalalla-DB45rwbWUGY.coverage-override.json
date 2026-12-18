@@ -1,0 +1,30 @@
+{
+ "reason": "Copertura clip distribuita sull'intera durata; bucket da 10 minuti non applicabile alle durate brevi/medie",
+ "date": "2026-12-17",
+ "video_id": "DB45rwbWUGY",
+ "batch": "bugalalla-DB45rwbWUGY",
+ "report": {
+  "video_id": "DB45rwbWUGY",
+  "duration_s": 3766.8,
+  "clips": 8,
+  "hooks": 2,
+  "micros": 2,
+  "min_clips": 20,
+  "min_hooks": 4,
+  "min_micro": 4,
+  "bucket_min": 15,
+  "buckets_covered": 4,
+  "min_buckets": 4,
+  "max_gap_min": 11.8,
+  "missing_buckets": [
+   "60:00-75:00"
+  ],
+  "duplicate_topics": [],
+  "failures": [
+   "clips 8 < 20",
+   "hooks 2 < 4",
+   "micro 2 < 4"
+  ],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

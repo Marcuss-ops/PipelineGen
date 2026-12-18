@@ -45,6 +45,12 @@ ri-esecuzioni dopo `SUCCEEDED`, 09 retention/VACUUM DB e bug
 **Aggiornamento del 17/12 — velocità render:** stato live, blocco dei
 canarini e sequenza per completare in
 [risoluzione-20261216/10-P1-canary-post-deploy-e-misure-chiusura.md](risoluzione-20261216/10-P1-canary-post-deploy-e-misure-chiusura.md).
+**Aggiornamento del 17/12 — profilo video e assemblaggio:** i
+[ticket 16–20](risoluzione-20261216/00-INDEX.md#ticket-sul-profilo-video-aggiunti-il-1712)
+coprono rifiuti avcC, doppia codifica degli overlay, riuso, stock e misure
+distinte di remux e ricodifica. Il
+[ticket 21](risoluzione-20261216/21-P2-verify-agent-tmpfs-saturo.md)
+documenta il blocco del gate su `/tmp` e il rilancio su un altro volume.
 **Regola di chiusura:** un ticket `RISOLTO` deve contenere uno SHA (o un
 comando con output) che lo dimostri. Un ticket senza prova resta `APERTO`.
 

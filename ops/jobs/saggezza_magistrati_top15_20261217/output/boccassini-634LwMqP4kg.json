@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=634LwMqP4kg",
+ "title": "Ilda, la toga e una missione",
+ "channel": "TG La7",
+ "subject": "Ilda Boccassini",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:44",
+   "topic": "Le televisioni di Mezzomondo gli hanno chiesto un'intervista, tutte rifiutate",
+   "vector_description": "soldato italiana ilda boccassini volta dichiarato davvero sempre comportata diventando presto simboli giovanni falcone falcone ilda boccassini magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "Ilda Boccassini una volta ha dichiarato io sono un soldato e davvero soldato si è sempre comportata diventando presto uno dei simboli positivi della magistratura italiana…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:50",
+   "end": "02:30",
+   "topic": "Quando mi si chiede se la magistratura in questi anni è stata supplente, è un termine",
+   "vector_description": "peso determinate situazioni venga vissuto maniera anormale fuori qualsiasi sistema accertare commessi Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "Che il peso di determinate situazioni venga vissuto in una maniera anormale, che è fuori da qualsiasi sistema di accertare se sono stati commessi dei reati veramente qui di cercare le prove e quant'altro…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:51",
+   "end": "03:21",
+   "topic": "Si è certamente verificato, ed è inaccettabile, che l'utilizzo da parte di alcuni",
+   "vector_description": "alcuni giù soldati certamente verificato inaccettabile utilizzo parte magistrati pubblici ministeri indagini Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura processo sentenza Palermo Milano Roma Calabria",
+   "summary": "Si è certamente verificato, ed è inaccettabile, che l'utilizzo da parte di alcuni magistrati, alcuni pubblici ministeri, delle indagini sono servite per altro…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:35",
+   "end": "04:05",
+   "topic": "Quindi io ho vissuto questa situazione che, credetemi, pazzesca",
+   "vector_description": "potevo interno tornavo milano schizofrera venivo qui passavo palazzo salutare miei colleghi Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Roma Calabria",
+   "summary": "Tornavo a Milano, quindi questa per me schizofrera, venivo qui e passavo a palazzo a salutare i miei colleghi e vedevi tutta gente fuori, mani pulite, telecamere cioè non potevo io nella mia stanza, quel pezzo di corridoio, a volte non potevo neanche passare perché eri…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:16",
+   "end": "04:47",
+   "topic": "Io penso che questo non si debba fare",
+   "vector_description": "paletti soprattutto all interno magistratura riflessione critica rispetto comportamenti assunti ritengo siano Ilda Boccassini magistrato giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "direi soprattutto all'interno della magistratura, una riflessione critica rispetto a comportamenti assunti…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "04:05",
+   "end": "04:16",
+   "topic": "Direi soprattutto all'interno della magistratura, una riflessione critica rispetto a",
+   "vector_description": "soprattutto all interno magistratura riflessione critica rispetto comportamenti assunti Ilda Boccassini magistrato giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "direi soprattutto all'interno della magistratura, una riflessione critica rispetto a comportamenti assunti."
+  },
+  {
+   "hook_id": 2,
+   "start": "01:22",
+   "end": "01:32",
+   "topic": "Che è fortissima e sulla quale bisogna essere attrezzati, e qui non solo l'equilibrio",
+   "vector_description": "persone normali cerchiamo affrontare normalità invasione mediatica fortissima bisogna attrezzati qui solo Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "Siamo delle persone normali e che cerchiamo di affrontare nella normalità una invasione mediatica…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:13",
+   "end": "01:22",
+   "topic": "Qui è chiaro che la riflessione induce anche una riflessione privata, cioè di quello",
+   "vector_description": "riflessione qui chiaro induce privata costa mestiere Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "Quindi qui è chiaro che la riflessione induce anche una riflessione privata, cioè di quello che costa questo mestiere."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:54",
+   "end": "01:03",
+   "topic": "Se oggi sono qui, lo ripeto, voi per chi non so quanti possano conoscermi, io invece",
+   "vector_description": "forse oggi qui ripeto quanti possano conoscermi invece rifugia tutto timidezza penso Ilda Boccassini magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "Se oggi sono qui, lo ripeto, voi per chi non so quanti possano conoscermi, io invece sono una che rifugia tutto questo…"
+  }
+ ]
+}

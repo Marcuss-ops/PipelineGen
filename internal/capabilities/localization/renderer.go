@@ -100,6 +100,8 @@ type RenderOptions struct {
 	SubtitlesStyle         *scriptpkg.VideoVisualStyleSpec
 	// VideoOnly renders without an audio stream under the V3 assembly profile.
 	VideoOnly bool
+	// RequiredExtradataSHA256 pins the avcC the episode assembly requires.
+	RequiredExtradataSHA256 string
 	// Overlays carries the reused entity overlay lineages this variant
 	// composites in the SAME render pass, one per certified overlay.render
 	// artifact (a scene's phrase, entity card and keyword are three segments).
@@ -206,20 +208,21 @@ func (r *LocalizedClipRenderer) Render(ctx context.Context, plan LocalizedClipPl
 	// 4. Chronon render boundary.
 	var facts RenderFacts
 	opts := RenderOptions{
-		Watermark:              plan.Watermark,
-		WatermarkSpec:          plan.WatermarkSpec,
-		Background:             plan.Background,
-		BackgroundMode:         plan.BackgroundMode,
-		BackgroundKind:         plan.BackgroundKind,
-		BackgroundBlurPX:       plan.BackgroundBlurPX,
-		BackgroundZoom:         plan.BackgroundZoom,
-		ForegroundScalePercent: plan.ForegroundScalePercent,
-		SourceFrame:            plan.SourceFrame,
-		Effects:                plan.Effects,
-		Grid:                   plan.Grid,
-		SubtitlesStyle:         plan.SubtitlesStyle,
-		VideoOnly:              plan.VideoOnly,
-		Overlays:               plan.Overlays,
+		Watermark:               plan.Watermark,
+		WatermarkSpec:           plan.WatermarkSpec,
+		Background:              plan.Background,
+		BackgroundMode:          plan.BackgroundMode,
+		BackgroundKind:          plan.BackgroundKind,
+		BackgroundBlurPX:        plan.BackgroundBlurPX,
+		BackgroundZoom:          plan.BackgroundZoom,
+		ForegroundScalePercent:  plan.ForegroundScalePercent,
+		SourceFrame:             plan.SourceFrame,
+		Effects:                 plan.Effects,
+		Grid:                    plan.Grid,
+		SubtitlesStyle:          plan.SubtitlesStyle,
+		VideoOnly:               plan.VideoOnly,
+		RequiredExtradataSHA256: plan.RequiredExtradataSHA256,
+		Overlays:                plan.Overlays,
 	}
 	// hasVisual selects the full-fidelity executor. The overlays belong in this
 	// set: an overlay-only clip (no watermark, no background) would otherwise
@@ -255,6 +258,13 @@ func (r *LocalizedClipRenderer) Render(ctx context.Context, plan LocalizedClipPl
 	// artifact is never RENDERED without verified bytes + media facts).
 	if facts.LocalPath == "" || !isSHA256Hex(facts.SHA256) || facts.SizeBytes <= 0 || facts.DurationMS <= 0 {
 		return LocalizedClipArtifact{Status: LocalizedClipFailed}, fmt.Errorf("localization: render: executor returned incomplete render facts")
+	}
+	// The certified bytes must carry the variant this episode requires before
+	// they are accepted into a timeline or written to the reuse cache. A
+	// mismatch is a deterministic failure of this render variant; storing it
+	// would let a later cache hit serve incompatible bytes again.
+	if err := renderFactsSatisfyVariant(plan, facts); err != nil {
+		return LocalizedClipArtifact{Status: LocalizedClipFailed}, fmt.Errorf("localization: render: %w", err)
 	}
 
 	// Record the certified bytes so the next identical plan skips this render
@@ -336,10 +346,13 @@ func RenderJobID(revision, assSHA256 string) string {
 // only return video burned with THIS subtitle artifact.
 func RenderReuseKey(plan LocalizedClipPlan, ass *SubtitleAsset) string {
 	key := strings.TrimSpace(plan.Fingerprint)
-	if ass == nil || strings.TrimSpace(ass.SHA256) == "" {
-		return key
+	if ass != nil && strings.TrimSpace(ass.SHA256) != "" {
+		key += ":ass:" + strings.ToLower(strings.TrimSpace(ass.SHA256))
 	}
-	return key + ":ass:" + strings.ToLower(strings.TrimSpace(ass.SHA256))
+	if required := normalizeRequiredExtradata(plan.RequiredExtradataSHA256); required != "" {
+		key += ":avcc:" + required
+	}
+	return key
 }
 
 func metricsJSON(metrics map[string]float64) string {

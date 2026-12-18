@@ -1,0 +1,36 @@
+{
+ "delucia": {
+  "query": "Maurizio de Lucia procuratore Palermo intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Maurizio de Lucia procuratore Palermo intervista",
+  "channel": "Gli eroi della legalita'",
+  "channels": [
+   "Gli eroi della legalita'",
+   "Nazario Nulli",
+   "Nazario Nulli"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=pcWwpEJrvm8",
+   "https://www.youtube.com/watch?v=KYEXheO1ANc",
+   "https://www.youtube.com/watch?v=ikQqQ2X5nuw"
+  ],
+  "titles": [
+   "Intervista integrale al procuratore Maurizio De Lucia su Messina Denaro",
+   "Operazione Provinciale - Intervista Procuratore Maurizio De Lucia",
+   "Operazione “Market Place\" - Intervista procuratore Maurizio De Lucia"
+  ],
+  "durations": [
+   91,
+   143,
+   86
+  ],
+  "upload_dates": [
+   "20260116",
+   "20210409",
+   "20210504"
+  ]
+ }
+}

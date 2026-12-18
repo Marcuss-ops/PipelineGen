@@ -1,0 +1,61 @@
+{
+ "boccassini": {
+  "query": "Ilda Boccassini procuratrice intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Ilda Boccassini procuratrice intervista",
+  "channel": "Marcello Quinci",
+  "channels": [
+   "Marcello Quinci",
+   "Ateneo Veneto",
+   "Malgradotutto",
+   "Corriere della Sera",
+   "TG La7",
+   "Malgradotutto",
+   "Il Fatto Quotidiano",
+   "WikiMafia"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=3eJFfmgZqjI",
+   "https://www.youtube.com/watch?v=cSYbUTU1DRc",
+   "https://www.youtube.com/watch?v=5L_3kE0gGMY",
+   "https://www.youtube.com/watch?v=oFqJiIO00kM",
+   "https://www.youtube.com/watch?v=634LwMqP4kg",
+   "https://www.youtube.com/watch?v=Od4eEPuf1Vs",
+   "https://www.youtube.com/watch?v=eJ0BB53hgZs",
+   "https://www.youtube.com/watch?v=QKkwmtZ7Utw"
+  ],
+  "titles": [
+   "ILDA BOCCASSINI - LA STANZA NUMERO 30 - CRONACHE DI UNA VITA",
+   "Ilda Boccassini e le cronache di una vita da magistrato",
+   "Processo Borsellino quater: le domande che restano sulla testimonianza della Boccassini",
+   "Ilda Boccassini: «A Meloni auguro di non vivere ciò che ho vissuto io»",
+   "Ilda, la toga e una missione",
+   "Le domande dell'avvocato Repici a Boccassini al processo su depistaggio indagini strage Via D'Amelio",
+   "Ruby, scotro in aula tra Ghedini e il pm Boccassini",
+   "Ilda Boccassini: \"La 'ndrangheta al Nord\""
+  ],
+  "durations": [
+   3455,
+   5311,
+   3150,
+   251,
+   296,
+   5604,
+   214,
+   1360
+  ],
+  "upload_dates": [
+   "20260320",
+   "20231024",
+   "20210610",
+   "20221023",
+   "20130914",
+   "20220314",
+   "20121210",
+   "20160309"
+  ]
+ }
+}

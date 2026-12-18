@@ -1,0 +1,36 @@
+{
+ "davigo": {
+  "query": "Piercamillo Davigo intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Piercamillo Davigo intervista",
+  "channel": "Peter Gomez",
+  "channels": [
+   "Peter Gomez",
+   "Il Travaglio Quotidiano",
+   "Punto e Virgola ;"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=poB_jAoyrk4",
+   "https://www.youtube.com/watch?v=VACKtXC_lV8",
+   "https://www.youtube.com/watch?v=kFWY3ANiiBU"
+  ],
+  "titles": [
+   "La Confessione di Piercamillo Davigo",
+   "Intervista Bomba: Travaglio Scava nel Passato di Davigo",
+   "DIALOGO CON PIERCAMILLO DAVIGO -  DL sicurezza, riforma giudiziaria, giurisprudenza, USA e altro"
+  ],
+  "durations": [
+   1778,
+   6190,
+   3812
+  ],
+  "upload_dates": [
+   "20260724",
+   "20250408",
+   "20250813"
+  ]
+ }
+}

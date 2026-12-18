@@ -62,7 +62,7 @@ func (r *Runner) launchFixedMediaRenders(
 			go func() {
 				defer wg.Done()
 				if err := r.enqueueLocalizedRender(ctx, LocalizedRenderInput{
-					RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, FinalJob: req.FinalJob,
+					RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, FinalJob: req.FinalJob, RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(req),
 					JobID:   exec.JobID,
 					SceneID: scene.ID, SceneIndex: scene.Index,
 					Language: lang, Text: text,

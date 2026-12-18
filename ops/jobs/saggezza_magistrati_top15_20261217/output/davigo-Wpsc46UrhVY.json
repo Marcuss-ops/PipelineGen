@@ -1,0 +1,116 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Wpsc46UrhVY",
+ "title": "referendum, davigo: ecco perché le carriere di pm e giudici non vanno separate",
+ "channel": "altro",
+ "subject": "Piercamillo Davigo",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:39",
+   "end": "01:17",
+   "topic": "Un altro magistrato che ha fatto le indagini",
+   "vector_description": "indagini giudice altro avete inutile pubblico ministero poi magistrato rappresentante dell ufficio Piercamillo Davigo magistratura giustizia antimafia mafia procura processo sentenza Palermo Milano Roma Calabria",
+   "summary": "un altro magistrato che ha fatto le indagini. indagini…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:49",
+   "end": "02:29",
+   "topic": "In futuro potrebbe accadere",
+   "vector_description": "pubblico ministero giudice senso sarà collega riforma indebolirà affatto renderà terribilmente forte Piercamillo Davigo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "questa riforma non indebolirà affatto il pubblico ministero, lo renderà terribilmente più forte…"
+  },
+  {
+   "clip_id": 3,
+   "start": "04:20",
+   "end": "04:52",
+   "topic": "Polizia giudiziaria presso ogni procura della Repubblica c'è un ufficio che si chiama",
+   "vector_description": "polizia due giudiziaria carabinieri guardia finanza numero tre presso procura repubblica ufficio Piercamillo Davigo magistrato magistratura giustizia antimafia mafia processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "polizia giudiziaria presso ogni procura della Repubblica c'è un ufficio che si chiama sezione di polizia giudiziaria che è composto in base 221, cioè ogni cinque persone due sono dei Carabinieri, due della Polizia di Stato e uno della Guardia di Finanza più o meno in…"
+  },
+  {
+   "clip_id": 4,
+   "start": "06:33",
+   "end": "07:07",
+   "topic": "Eh La conseguenza eh della violazione",
+   "vector_description": "polizia giudiziaria ufficiali agenti controllo servizio competenza ampia circondario verso procuratore generale viola Piercamillo Davigo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "servizio ha una competenza più ampia del circondario, anche verso il procuratore generale presso la Corte d'Appello degli ufficiali e agenti di polizia giudiziaria da lui dipendenti, quindi tenendo il controllo di questo soggetto si tiene il controllo di tutto…"
+  },
+  {
+   "clip_id": 5,
+   "start": "08:29",
+   "end": "09:09",
+   "topic": "Per evitare che sia sottoposto al controllo dell'autorità giudiziaria anche lui",
+   "vector_description": "giudiziaria certo esecutivo lui dell autorità polizia indagini direttamente potere fida sennò Piercamillo Davigo magistrato magistratura giustizia antimafia mafia procura processo sentenza Palermo Milano Roma Calabria",
+   "summary": "certo perché il potere esecutivo non si fida di lui, perché sennò non lo metteva non lo mettevano a fare il generale. Per evitare che sia sottoposto al controllo dell'autorità giudiziaria anche lui…"
+  },
+  {
+   "clip_id": 6,
+   "start": "09:11",
+   "end": "09:39",
+   "topic": "Riforma costituzionale",
+   "vector_description": "consiglio firmate quasi tutte quelle riforma costituzionale fortuna possono legge ordinaria quantomeno Piercamillo Davigo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "riforma costituzionale. Beh, per fortuna non la possono fare con legge ordinaria però, quantomeno…"
+  },
+  {
+   "clip_id": 7,
+   "start": "11:14",
+   "end": "11:42",
+   "topic": "Primo, l'azione penale è discrezionale",
+   "vector_description": "azione mentre penale discrezionale obbligatoria può volta pubblico ministero atti giudice pronunciare Piercamillo Davigo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "Primo, l'azione penale è discrezionale. Quindi se non è sicuro non procede…"
+  },
+  {
+   "clip_id": 8,
+   "start": "13:43",
+   "end": "14:11",
+   "topic": "Eh con complicazioni infinite perché dovendo motivare il giudice diventa incompatibile",
+   "vector_description": "giudice elevatissimo incompatibile bisogna rigetto istanza eccetera tutto deve motivato comporta dispendio Piercamillo Davigo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "il rigetto di un'istanza, eccetera tutto deve essere motivato, il che comporta un dispendio di energia elevatissimo. elevatissimo…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "08:19",
+   "end": "08:29",
+   "topic": "Certo perché il potere esecutivo non si",
+   "vector_description": "vuoi tutta problematica qui semplice generale fuori troppo alto grado rispetto gerarchia Piercamillo Davigo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "vuoi?\". Quindi c'è tutta una problematica su questa cosa qui che non è semplice da E perché il generale è fuori dal Perché è troppo in alto in grado rispetto al alla gerarchia interna?…"
+  },
+  {
+   "hook_id": 2,
+   "start": "06:22",
+   "end": "06:33",
+   "topic": "Una totale eh separazione e messa a disposizione, però l'ufficiale di polizia",
+   "vector_description": "totale separazione messa disposizione ufficiale polizia giudiziaria elevato grado personalmente responsabile verso Piercamillo Davigo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "una totale eh separazione e messa a disposizione, però l'ufficiale di polizia giudiziaria più elevato in grado è personalmente responsabile verso il procuratore della Repubblica e se il servizio ha una competenza più ampia del"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "03:14",
+   "end": "03:21",
+   "topic": "Temeva la potenza di una procura separata in cui il procuratore generale dell'Unione",
+   "vector_description": "temeva potenza procura separata cui procuratore generale dell unione sovietica membro soviet Piercamillo Davigo magistrato magistratura giustizia antimafia mafia processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "temeva la potenza di una procura separata in cui il procuratore generale dell'Unione Sovietica era membro del Soviet Supremo e quindi eh Era"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:34",
+   "end": "00:40",
+   "topic": "Normalmente non è lui il destinatario della critica perché è un altro magistrato che ha",
+   "vector_description": "normalmente lui destinatario critica altro magistrato indagini Piercamillo Davigo magistratura giustizia antimafia mafia procura processo sentenza Palermo Milano Roma Calabria micro",
+   "summary": "Normalmente non è lui il destinatario della critica perché è un altro magistrato che ha fatto le indagini."
+  },
+  {
+   "micro_id": 3,
+   "start": "02:51",
+   "end": "02:58",
+   "topic": "I processi della procuratura sovietica ai tempi di Stalin",
+   "vector_description": "stalin processi procuratura sovietica tempi diverso avviso esisteva nessun giudice osava Piercamillo Davigo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "i processi della procuratura sovietica ai tempi di Stalin. Stalin. Il diverso avviso non esisteva, nessun giudice osava"
+  }
+ ]
+}

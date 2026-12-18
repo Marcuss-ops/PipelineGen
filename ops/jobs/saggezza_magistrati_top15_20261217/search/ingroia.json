@@ -1,0 +1,36 @@
+{
+ "ingroia": {
+  "query": "Antonio Ingroia intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Antonio Ingroia intervista",
+  "channel": "altro",
+  "channels": [
+   "altro",
+   "Visione TV",
+   "Pubble"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=d6pk1yzT2xY",
+   "https://www.youtube.com/watch?v=imvkA1mRs6k",
+   "https://www.youtube.com/watch?v=LhPOatqnPQs"
+  ],
+  "titles": [
+   "altro / ep.26 - antonio ingroia: la vita con falcone e borsellino, le stragi e lo stato-mafia",
+   "I vertici dello Stato complici della strategia stragista sono individuabili - Con Antonio Ingroia",
+   "IL CASO DE GENNARO con Antonio Ingroia"
+  ],
+  "durations": [
+   7799,
+   3206,
+   4042
+  ],
+  "upload_dates": [
+   "20260712",
+   "20261030",
+   "20261125"
+  ]
+ }
+}

@@ -21,6 +21,7 @@ import (
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -56,10 +57,13 @@ type SourceInput struct {
 	// OutputProfileHash / RendererVersion / SubtitleStyleHash are the
 	// deployment-scoped render facts every plan fingerprints.
 	OutputProfileHash string
-	RendererVersion   string
-	SubtitleStyleHash string
-	Watermark         *cliprender.MaterializedAsset
-	WatermarkSpec     *cliprender.WatermarkSpec
+	// RequiredExtradataSHA256 pins the avcC the episode assembly requires
+	// (empty = renderer default lane).
+	RequiredExtradataSHA256 string
+	RendererVersion         string
+	SubtitleStyleHash       string
+	Watermark               *cliprender.MaterializedAsset
+	WatermarkSpec           *cliprender.WatermarkSpec
 
 	// Background / BackgroundMode are the resolved background selection
 	// (materialized asset only for mode=asset). BackgroundKind is the resolved
@@ -223,40 +227,41 @@ func (b *LocalizationPlanBuilder) Build(ctx context.Context, source SourceInput,
 		}
 
 		plan := LocalizedClipPlan{
-			Version:                LocalizedClipPlanVersion,
-			JobID:                  jobID,
-			SceneID:                source.SceneID,
-			ClipID:                 clipID,
-			SourceAssetID:          source.AssetID,
-			SourceSHA256:           source.SourceSHA256,
-			SourceLanguage:         source.SourceLanguage,
-			TargetLanguage:         lang,
-			TranscriptTrackID:      transcriptTrackID,
-			TranscriptSHA256:       transcriptSHA256,
-			SubtitleTrackID:        subtitleTrackID,
-			SubtitleSHA256:         subtitleSHA256,
-			DisableSubtitleBurn:    source.DisableSubtitleBurn,
-			SubtitleStyleHash:      subtitleStyleHash,
-			DurationMS:             source.DurationMS,
-			SourceInMS:             source.SourceInMS,
-			SourceOutMS:            source.SourceInMS + source.DurationMS,
-			VideoOnly:              source.VideoOnly,
-			OutputProfileHash:      source.OutputProfileHash,
-			RendererVersion:        source.RendererVersion,
-			Priority:               lr.Priority,
-			Watermark:              source.Watermark,
-			WatermarkSpec:          source.WatermarkSpec,
-			Background:             source.Background,
-			BackgroundMode:         source.BackgroundMode,
-			BackgroundKind:         source.BackgroundKind,
-			BackgroundBlurPX:       source.BackgroundBlurPX,
-			BackgroundZoom:         source.BackgroundZoom,
-			ForegroundScalePercent: source.ForegroundScalePercent,
-			SourceFrame:            source.SourceFrame,
-			Effects:                source.Effects,
-			Grid:                   source.Grid,
-			SubtitlesStyle:         subtitlesStyle,
-			BypassRenderReuse:      source.BypassRenderReuse,
+			Version:                 LocalizedClipPlanVersion,
+			JobID:                   jobID,
+			SceneID:                 source.SceneID,
+			ClipID:                  clipID,
+			SourceAssetID:           source.AssetID,
+			SourceSHA256:            source.SourceSHA256,
+			SourceLanguage:          source.SourceLanguage,
+			TargetLanguage:          lang,
+			TranscriptTrackID:       transcriptTrackID,
+			TranscriptSHA256:        transcriptSHA256,
+			SubtitleTrackID:         subtitleTrackID,
+			SubtitleSHA256:          subtitleSHA256,
+			DisableSubtitleBurn:     source.DisableSubtitleBurn,
+			SubtitleStyleHash:       subtitleStyleHash,
+			DurationMS:              source.DurationMS,
+			SourceInMS:              source.SourceInMS,
+			SourceOutMS:             source.SourceInMS + source.DurationMS,
+			VideoOnly:               source.VideoOnly,
+			OutputProfileHash:       source.OutputProfileHash,
+			RequiredExtradataSHA256: source.RequiredExtradataSHA256,
+			RendererVersion:         source.RendererVersion,
+			Priority:                lr.Priority,
+			Watermark:               source.Watermark,
+			WatermarkSpec:           source.WatermarkSpec,
+			Background:              source.Background,
+			BackgroundMode:          source.BackgroundMode,
+			BackgroundKind:          source.BackgroundKind,
+			BackgroundBlurPX:        source.BackgroundBlurPX,
+			BackgroundZoom:          source.BackgroundZoom,
+			ForegroundScalePercent:  source.ForegroundScalePercent,
+			SourceFrame:             source.SourceFrame,
+			Effects:                 source.Effects,
+			Grid:                    source.Grid,
+			SubtitlesStyle:          subtitlesStyle,
+			BypassRenderReuse:       source.BypassRenderReuse,
 			// Language-independent reuse: the SAME overlay identities land on
 			// every plan, so one certified overlay render per item serves all N
 			// languages.
@@ -309,6 +314,9 @@ func (s SourceInput) validate() error {
 	}
 	if strings.TrimSpace(s.RendererVersion) == "" {
 		return fmt.Errorf("localization: plan builder: renderer_version is required")
+	}
+	if s.RequiredExtradataSHA256 != "" && !digest.IsCanonicalSHA256(strings.ToLower(strings.TrimSpace(s.RequiredExtradataSHA256))) {
+		return fmt.Errorf("localization: plan builder: required_extradata_sha256 must be a 64-hex SHA-256 (got %q)", s.RequiredExtradataSHA256)
 	}
 	return nil
 }

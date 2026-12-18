@@ -1,0 +1,101 @@
+{
+ "group": "ruscica",
+ "video_url": "https://www.youtube.com/watch?v=3Zr1ZhA3vug",
+ "title": "Milano, imprenditore e influencer sequestrati nella loro villa: il bottino da un milione",
+ "channel": "TG La7",
+ "celebrity": "Andrea Ruscica e Maria Sole Barbieri",
+ "speakers": [
+  "TG La7"
+ ],
+ "mentioned_people": [
+  "Andrea Ruscica",
+  "Maria Sole Barbieri",
+  "Maria Sole",
+  "Ruscica",
+  "Barbieri",
+  "San Siro",
+  "Milano",
+  "Carabinieri"
+ ],
+ "folder_id": "1zZR5lQPuqZ7-GceZmA_j0n1e3PC1it21",
+ "subfolder_name": "20261217-clips-3Zr1ZhA3vug",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:36",
+   "end": "02:48",
+   "topic": "Lei a postare oggi il video della rapina sui social",
+   "vector_description": "casa presa assalto vive marito andrea ruscica manager azienda innovazione tecnologica immobilizzata andrea ruscica san siro milano Andrea Ruscica e Maria Sole Barbieri TG La7 Maria Sole Barbieri rapina villa banda sequestro",
+   "summary": "Nella casa presa d'assalto vive con il marito Andrea Ruscica, manager di un'azienda di innovazione tecnologica. E lei ad essere immobilizzata dai ladri mentre si sta allenando nella palestra della sua villa nell'area residenziale della zona San Siro a Milano…"
+  },
+  {
+   "clip_id": 2,
+   "start": "02:45",
+   "end": "02:59",
+   "topic": "Lei a postare oggi il video della rapina sui social (2)",
+   "vector_description": "dopo postare oggi video rapina sui social assalto ieri poco sera cinque Andrea Ruscica e Maria Sole Barbieri TG La7 Andrea Ruscica Maria Sole Barbieri Milano San Siro villa banda sequestro",
+   "summary": "E lei a postare oggi il video della rapina sui social. L'assalto, ieri poco dopo le sei di sera…"
+  },
+  {
+   "clip_id": 3,
+   "start": "03:13",
+   "end": "03:26",
+   "topic": "Il valore totale della rapina, secondo la coppia, si aggira intorno al milione di euro",
+   "vector_description": "coppia valore totale rapina secondo aggira intorno milione euro dare allarme babysitter carabinieri Andrea Ruscica e Maria Sole Barbieri TG La7 Andrea Ruscica Maria Sole Barbieri Milano San Siro villa banda sequestro",
+   "summary": "Il valore totale della rapina, secondo la coppia, si aggira intorno al milione di euro. A dare l'allarme la babysitter, di cui i ladri non si erano accorti…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:53",
+   "end": "04:07",
+   "topic": "Nell'auto, che risulta rubata, anche diverse targhe contraffatte",
+   "vector_description": "nell auto risulta rubata diverse targhe contraffatte seguivano sicuramente parecchio tempo sostiene barbieri Andrea Ruscica e Maria Sole Barbieri TG La7 Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "Nell'auto, che risulta rubata, anche diverse targhe contraffatte. Ci seguivano sicuramente da parecchio tempo, sostiene Barbieri…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:07",
+   "end": "04:21",
+   "topic": "Della banda, dice, erano completamente coperti, armati, con spranghe, bastoni e pistola",
+   "vector_description": "dell banda completamente coperti armati spranghe bastoni pistola professionisti atleti est europa Andrea Ruscica e Maria Sole Barbieri TG La7 Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa sequestro",
+   "summary": "Della banda, dice, erano completamente coperti, armati, con spranghe, bastoni e pistola. Dei professionisti, atleti dell'est Europa e l'idea dell'influencer, che spiega mi hanno immobilizzata in un secondo, anche se ho provato a divincolarmi…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "02:21",
+   "end": "02:30",
+   "topic": "Le immagini, un video da poco meno di un minuto, provengono dalla pagina social di",
+   "vector_description": "immagini video poco meno minuto provengono pagina social maria sole barbieri imprenditrice maria sole barbieri maria sole Andrea Ruscica e Maria Sole Barbieri TG La7 Andrea Ruscica Milano rapina San Siro villa banda sequestro hook",
+   "summary": "Le immagini, un video da poco meno di un minuto, provengono dalla pagina social di Maria Sole Barbieri, imprenditrice e influencer nel settore del fitness."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:26",
+   "end": "03:35",
+   "topic": "I carabinieri sono riusciti a intercettare l'auto dei rapinatori in fuga, bloccati nel",
+   "vector_description": "auto carabinieri riusciti intercettare rapinatori fuga bloccati traffico città tanto militare arriva Andrea Ruscica e Maria Sole Barbieri TG La7 Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "I carabinieri sono riusciti a intercettare l'auto dei rapinatori in fuga, bloccati nel traffico della città tanto che un militare arriva quasi ad aprire lo sportello dell'auto."
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "03:41",
+   "end": "03:49",
+   "topic": "L'inseguimento fino in tangenziale, poi i rapinatori abbandonano l'auto per una gomma a",
+   "vector_description": "inseguimento fino tangenziale poi rapinatori abbandonano auto gomma terra scappano piedi campi Andrea Ruscica e Maria Sole Barbieri TG La7 Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "L'inseguimento fino in tangenziale, poi i rapinatori abbandonano l'auto per una gomma a terra e scappano a piedi nei campi facendo perdere le loro tracce."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:30",
+   "end": "02:36",
+   "topic": "Nella casa presa d'assalto vive con il marito Andrea Ruscica, manager di un'azienda di",
+   "vector_description": "casa presa assalto vive marito andrea ruscica manager azienda innovazione tecnologica andrea ruscica Andrea Ruscica e Maria Sole Barbieri TG La7 Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "Nella casa presa d'assalto vive con il marito Andrea Ruscica, manager di un'azienda di innovazione tecnologica."
+  }
+ ]
+}

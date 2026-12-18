@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=L7SyFlbMvEY",
+ "title": "Giustizia, Santalucia: \"Con referendum rischio indebolimento autonomia magistratura\"",
+ "channel": "alanews",
+ "subject": "Giuseppe Santalucia",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:51",
+   "end": "01:21",
+   "topic": "Siccome ha un contenuto",
+   "vector_description": "comitato fine tutti così oggi rappresento promosso dall associazione nazionale magistrati articolazione Giuseppe Santalucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "di tutti, così come il comitato che io oggi rappresento, il comitato per il no promosso dall'Associazione Nazionale Magistrati Articolazione per il Lazio si propone lo stesso fine, cioè un fine informativo di rendere i cittadini nelle condizioni migliori per poter…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:43",
+   "end": "02:23",
+   "topic": "La principale criticità è l'indebolimento del Consiglio Superiore della Magistratura",
+   "vector_description": "diritto criticità politica tratta esercitare doveri cittadinanza esplica appunto capacità mestiere professione Giuseppe Santalucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "politica…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:34",
+   "end": "03:04",
+   "topic": "Difesa dell'autonomia e dell'indipendenza della magistratura",
+   "vector_description": "errori dell magistratura esperienza bisogna difesa autonomia indipendenza autonoma indipendente dico tutti Giuseppe Santalucia magistrato giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "difesa dell'autonomia e dell'indipendenza della magistratura. Se non c'è una magistratura autonoma indipendente, questo lo dico con tutti eh non ci potranno essere una ci potrà essere un'effettiva garanzia dei diritti delle persone…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:25",
+   "end": "04:02",
+   "topic": "Questa riforma non interferisce con quel tipo di problemi",
+   "vector_description": "politica giustizia quel termini riforma interferisce tipo problemi vorrei cittadinanza comprendesse risposta Giuseppe Santalucia magistrato magistratura antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "giustizia. questa riforma non interferisce con quel tipo di problemi…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:04",
+   "end": "04:16",
+   "topic": "Primato della politica, ma che non si esercita in questi termini, non in termini di",
+   "vector_description": "politica primato termini oggi vuole chiudere quel quella stagione segnando disconosciamo esercita Giuseppe Santalucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "politica e che oggi vuole chiudere quel quella stagione segnando una un primato che non noi non disconosciamo. primato della politica, ma che non si esercita in questi termini, non in termini di alterazione dell'equilibrio tra i poteri"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:15",
+   "end": "03:25",
+   "topic": "Questa riforma non",
+   "vector_description": "attenzionati vanno contenuti ovviamente errore umano accade nell amministrazione giustizia riforma Giuseppe Santalucia magistrato magistratura antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "attenzionati, che vanno contenuti perché ovviamente l'errore è umano ed è accade anche nell'amministrazione della giustizia. questa riforma non"
+  },
+  {
+   "hook_id": 2,
+   "start": "01:21",
+   "end": "01:30",
+   "topic": "Magistratura",
+   "vector_description": "magistratura siccome contenuto tecnico importante cercheremo spiegare ragioni dissenso poi cittadini coloro Giuseppe Santalucia magistrato giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "magistratura. Siccome ha un contenuto tecnico importante, noi cercheremo di spiegare le ragioni di questo dissenso e poi i cittadini, coloro che vorranno ascoltare, potranno determinarsi come"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:23",
+   "end": "02:30",
+   "topic": "Dalla Costituzione repubblicana che abbiamo adottato l'indomani del dopoguerra, quello",
+   "vector_description": "costituzione repubblicana abbiamo adottato indomani dopoguerra rappresentato uso parole corte Giuseppe Santalucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "dalla Costituzione repubblicana che abbiamo adottato l'indomani del dopoguerra, quello che ha rappresentato uso le parole della Corte"
+  },
+  {
+   "micro_id": 2,
+   "start": "03:04",
+   "end": "03:12",
+   "topic": "Bisogna fare questa riforma",
+   "vector_description": "vanno riforma bisogna avrà alcuna incidenza quel tipo fenomeni studiati Giuseppe Santalucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "allora bisogna fare questa riforma. questa riforma non avrà alcuna incidenza su quel tipo di fenomeni che vanno che vanno studiati, che vanno"
+  }
+ ]
+}

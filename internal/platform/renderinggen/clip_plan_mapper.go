@@ -257,14 +257,15 @@ func mapClipPlanToOverlayPlan(plan cliprender.ClipRenderPlanV1, includeAudio boo
 	}
 
 	op := overlayPlan{
-		SchemaVersion:   SemanticSchema,
-		PlanID:          plan.RunID,
-		VideoID:         plan.Source.AssetID,
-		Width:           plan.Output.Width,
-		Height:          plan.Output.Height,
-		FPSNum:          plan.Output.FPSNum,
-		FPSDen:          plan.Output.FPSDen,
-		OutputProfileID: plan.Output.ContractID,
+		SchemaVersion:           SemanticSchema,
+		PlanID:                  plan.RunID,
+		VideoID:                 plan.Source.AssetID,
+		Width:                   plan.Output.Width,
+		Height:                  plan.Output.Height,
+		FPSNum:                  plan.Output.FPSNum,
+		FPSDen:                  plan.Output.FPSDen,
+		OutputProfileID:         plan.Output.ContractID,
+		RequiredExtradataSHA256: plan.Output.RequiredExtradataSHA256,
 		Source: &overlaySource{
 			AssetID: plan.Source.AssetID,
 			Path:    hashAddressedPath(plan.Source.AssetID, "source.mp4"),

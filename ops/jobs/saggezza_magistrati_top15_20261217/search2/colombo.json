@@ -1,0 +1,61 @@
+{
+ "colombo": {
+  "query": "Gherardo Colombo magistrato mani pulite intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Gherardo Colombo magistrato mani pulite intervista",
+  "channel": "Il Travaglio Quotidiano",
+  "channels": [
+   "Il Travaglio Quotidiano",
+   "Fondazione Corriere della Sera",
+   "TEDx Talks",
+   "altro",
+   "ANM Associazione Nazionale Magistrati",
+   "Tv2000it",
+   "Università Ca' Foscari Venezia",
+   "Feltrinelli Editore"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=x0JbtrezwAc",
+   "https://www.youtube.com/watch?v=tun_Wzo7zoE",
+   "https://www.youtube.com/watch?v=ZbgzoFHAED8",
+   "https://www.youtube.com/watch?v=zsfMrSbYsBo",
+   "https://www.youtube.com/watch?v=Lr2QRpKmIzo",
+   "https://www.youtube.com/watch?v=uyDHn4YmBTQ",
+   "https://www.youtube.com/watch?v=Uw5cas1pzHk",
+   "https://www.youtube.com/watch?v=L1mzYafPjU4"
+  ],
+  "titles": [
+   "Davigo vs Colombo: La Lotta tra Due Visioni della Legge",
+   "LEGALITÀ E GIUSTIZIA QUOTIDIANA. “ESSERE GIUSTI” NELLA VITA DI OGNI GIORNO",
+   "A state without prisons: Gherardo Colombo at TEDxLakeComo",
+   "altro / ep.16 - gherardo colombo: il cuore nero d'italia, tra sindona, gelli, la p2 e tangentopoli",
+   "MANI PULITE 30 ANNI DOPO",
+   "#SOUL, Gherardo Colombo",
+   "Gherardo Colombo - Piercamillo Davigo: La tua giustizia non è la mia",
+   "Gherardo Colombo - Sulle regole: giustizia, Costituzione e cittadinanza | Feltrinelli Editore"
+  ],
+  "durations": [
+   5485,
+   4728,
+   1077,
+   4604,
+   12672,
+   1752,
+   6057,
+   858
+  ],
+  "upload_dates": [
+   "20250410",
+   "20261014",
+   "20131118",
+   "20251024",
+   "20220218",
+   "20210417",
+   "20170210",
+   "20080310"
+  ]
+ }
+}

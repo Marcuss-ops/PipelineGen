@@ -259,6 +259,9 @@ func validateOutputSpec(output *OutputSpec) error {
 	if err := ValidateClipEffects(output.Effects, output.Grid); err != nil {
 		return fmt.Errorf("%w: output.%w", ErrInvalidRequest, err)
 	}
+	if output.RequiredExtradataSHA256 != "" && normalizeSHA256(output.RequiredExtradataSHA256) == "" {
+		return fmt.Errorf("%w: output.required_extradata_sha256 must be a 64-hex SHA-256 (got %q)", ErrInvalidRequest, output.RequiredExtradataSHA256)
+	}
 	return nil
 }
 

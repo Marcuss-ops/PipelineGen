@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Bl_FjEsekhs",
+ "title": "Intervista Cafiero De Raho",
+ "channel": "Italia Inchieste",
+ "subject": "Federico Cafiero De Raho",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:41",
+   "topic": "È stato un lavoro investigativo particolarmente complesso una ricostruzione che si è",
+   "vector_description": "indagini componente riservata lavoro investigativo particolarmente complesso ricostruzione avvantaggiata degli esiti pregresse Federico Cafiero De Raho magistrato magistratura giustizia antimafia mafia procura processo sentenza Palermo Milano Roma Calabria",
+   "summary": "è stato un lavoro investigativo particolarmente complesso una ricostruzione che si è avvantaggiata degli esiti delle indagini pregresse oltre che di indagini attuali che il rosso ha svolto devo dire con grandissima e altissima specializzazione e che ha dimostrato che…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:59",
+   "end": "02:35",
+   "topic": "Formando uomini per la politica e quindi diciamo che questo è l'aspetto che forse è più",
+   "vector_description": "uomini politica formando diciamo aspetto forse straordinario anomalo rispetto riusciti vedere passato Federico Cafiero De Raho magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "formando uomini per la politica e quindi diciamo che questo è l'aspetto che forse è più straordinario è più anomalo rispetto a quello che siamo riusciti a vedere in passato prima avevamo i politici che erano disponibili verso le organizzazioni criminali Qui abbiamo…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:39",
+   "end": "03:08",
+   "topic": "Dopo i tempi che vi hanno fatto aspettare per il senatore bilardi Ma io non mi aspetto",
+   "vector_description": "lavoro particolare magistrati quanto riguarda ufficio dopo tempi aspettare senatore bilardi aspetto Federico Cafiero De Raho magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "dopo i tempi che vi hanno fatto aspettare per il senatore bilardi Ma io non mi aspetto niente svolgo semplicemente il mio lavoro e apprezzando in modo particolare il lavoro che è stato fatto dai magistrati che ci tengo a sottolineare magistrati straordinari sia per…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:41",
+   "end": "04:21",
+   "topic": "Evidente che anche per questo spero che al più presto il nostro organico possa essere",
+   "vector_description": "possa evidente spero presto nostro organico nuovamente riempito considerazione revisione piante organiche Federico Cafiero De Raho magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "evidente che anche per questo spero che al più presto il nostro organico possa essere nuovamente riempito e che in considerazione della revisione delle piante organiche distrettuali la procura Distrettuale di Reggio Calabria nel cui distretto ha sede l'organo di…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:23",
+   "end": "04:51",
+   "topic": "Elezioni e anche di drhe disti che tranquillizzava quora il sindaco si fosse comportato",
+   "vector_description": "determinati enti elezioni drhe disti tranquillizzava quora sindaco fosse comportato male sarebbe Federico Cafiero De Raho magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "elezioni e anche di drhe disti che tranquillizzava quora il sindaco si fosse comportato male Sarebbe stato molto facile ribaltare la situazione politica grazie a altri magari 5in sei consiglieri comunali e questa è la modalità operativa della componente riservata…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:25",
+   "end": "01:35",
+   "topic": "Economica e politica di questa città procuratore l'immagine del burattinaio con i",
+   "vector_description": "economica politica città procuratore immagine burattinaio burattini quanto rende diciamo operazione ricostruzione Federico Cafiero De Raho magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "economica e politica di questa città procuratore l'immagine del burattinaio con i burattini Quanto rende questa diciamo questa operazione questa ricostruzione che avete fatto Beh"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:41",
+   "end": "00:52",
+   "topic": "Della andrangheta che si muove per attuare il progetto strategico che attiene ai",
+   "vector_description": "andrangheta muove attuare progetto strategico attiene settori economici politici Federico Cafiero De Raho magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "della andrangheta che si muove per attuare il progetto strategico che attiene ai settori economici politici"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:35",
+   "end": "02:39",
+   "topic": "L'arresto al Parlamento del senatore carii cosa si aspetta anche Soprattutto dopo i",
+   "vector_description": "arresto parlamento senatore carii aspetta soprattutto dopo tempi Federico Cafiero De Raho magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "l'arresto al Parlamento del senatore carii cosa si aspetta anche Soprattutto dopo i tempi che vi hanno fatto"
+  },
+  {
+   "micro_id": 2,
+   "start": "03:15",
+   "end": "03:22",
+   "topic": "Tende tenderà ad allargarsi ci saranno ci dobbiamo aspettare qualche novità sono 2000",
+   "vector_description": "tende tenderà allargarsi saranno dobbiamo aspettare qualche novità pagine ordinanza custodia cautelare Federico Cafiero De Raho magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "tende tenderà ad allargarsi ci saranno ci dobbiamo aspettare qualche novità sono 2000 pagine di ordinanza di custodia cautelare con una richiesta"
+  }
+ ]
+}

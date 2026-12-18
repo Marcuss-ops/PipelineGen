@@ -1,0 +1,36 @@
+{
+ "cantone": {
+  "query": "Raffaele Cantone intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Raffaele Cantone intervista",
+  "channel": "Rai",
+  "channels": [
+   "Rai",
+   "Festivaletteratura",
+   "Fanpage.it"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=DJq_HcpVGxw",
+   "https://www.youtube.com/watch?v=TSha84Bsfu8",
+   "https://www.youtube.com/watch?v=7V_Ly1YIM2o"
+  ],
+  "titles": [
+   "Riccardo Iacona intervista Raffaele Cantone, presidente ANAC - Presadiretta 21/01/2019",
+   "Festivaletteratura 2015 - Intervista a Raffaele Cantone",
+   "Intervista a Raffaele Cantone: la lotta alla corruzione in Italia e la tela di Penelope"
+  ],
+  "durations": [
+   613,
+   215,
+   336
+  ],
+  "upload_dates": [
+   "20190122",
+   "20150910",
+   "20120506"
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "ingroia": {
+  "query": "Antonio Ingroia procura Palermo trattativa intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Antonio Ingroia procura Palermo trattativa intervista",
+  "channel": "altro",
+  "channels": [
+   "altro",
+   "altro",
+   "Altra News",
+   "ANTIMAFIADuemila TV",
+   "Cortocircuito Associazione",
+   "freeitalianpress",
+   "Antonio Ingroia",
+   "PandoraTV"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=d6pk1yzT2xY",
+   "https://www.youtube.com/watch?v=hj4kvdj-81E",
+   "https://www.youtube.com/watch?v=kH_na5Fu4us",
+   "https://www.youtube.com/watch?v=NjqG7OIwDRA",
+   "https://www.youtube.com/watch?v=d3b-Sf4ZdxI",
+   "https://www.youtube.com/watch?v=7-UwD-ZAvWg",
+   "https://www.youtube.com/watch?v=KFp8Q1mZnWE",
+   "https://www.youtube.com/watch?v=eb1Jp4JW74c"
+  ],
+  "titles": [
+   "altro / ep.26 - antonio ingroia: la vita con falcone e borsellino, le stragi e lo stato-mafia",
+   "trattativa stato-mafia e scontro con napolitano: le verità di antonio ingroia",
+   "Antonio Ingroia - Conferenza stampa sull'indagine aperta a suo carico dalla Procura di Palermo",
+   "Antonio Ingroia: \"Bellini mi parlò della trattativa Americana e Cia\"",
+   "Intervista a Antonio Ingroia, Procuratore Antimafia di Palermo",
+   "Intervista ad Antonio Ingroia procuratore aggiunto di Palermo",
+   "Antonio Ingroia racconta la trattativa Stato Mafia",
+   "Pandora Tv speciale: Intervista a Antonio Ingroia: La trattativa"
+  ],
+  "durations": [
+   7799,
+   1326,
+   2066,
+   3384,
+   543,
+   82,
+   6569,
+   505
+  ],
+  "upload_dates": [
+   "20260712",
+   "20260802",
+   "20180321",
+   "20250809",
+   "20110316",
+   "20110613",
+   "20161027",
+   "20141022"
+  ]
+ }
+}

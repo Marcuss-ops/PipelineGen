@@ -114,11 +114,11 @@
         "fallback_policy": "strict"
       },
       "script_params": {
-        "target_words": 1756,
+        "target_words": 2697,
         "segment_words": 150,
         "concurrency": 3,
-        "min_total_words": 1606,
-        "max_total_words": 1956,
+        "min_total_words": 2547,
+        "max_total_words": 2897,
         "min_duration_ms": 1800000,
         "max_duration_ms": 3600000,
         "source_text_verbatim": true,
@@ -202,8 +202,8 @@
             "id": "cap-01",
             "kind": "narration",
             "topic": "Raccordo: falso zelensky mai proposto fine guerra",
-            "source_text": "Osserva bene cosa accade qui intorno a falso zelensky mai proposto fine prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza l'analisi si concentra su falso zelensky mai proposto fine guerra, mettendo a confronto le dichiarazioni ufficiali dei governi con le conseguenze concrete sul piano strategico, economico e informativo.",
+            "target_words": 31,
             "clip_ids": [
               "1PMnn5QQ97vUZ_lgzxA_RBxtQWrXBWAJo"
             ],
@@ -230,8 +230,8 @@
             "id": "cap-02",
             "kind": "narration",
             "topic": "Raccordo: ucraina senza patriot uscire dalla guerr",
-            "source_text": "Tieni bene a mente questo snodo centrale su ucraina senza patriot uscire dalla per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo snodo su ucraina senza patriot uscire dalla guerr: è uno dei passaggi più netti di Orsini per capire chi orienta davvero le scelte politiche e mediatiche in tempo di guerra.",
+            "target_words": 39,
             "clip_ids": [
               "1BVGUFbKvlrrifJK81iMPT41QNOchdArz"
             ],
@@ -258,8 +258,8 @@
             "id": "cap-03",
             "kind": "narration",
             "topic": "Raccordo: verit sostanziale guerra massacra impre",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a verit sostanziale guerra massacra impre da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Qui Orsini entra senza giri di parole sul nodo di verit sostanziale guerra massacra impre: osserva bene i collegamenti storici e geopolitici che propone, perché preparano direttamente la parte successiva del ragionamento.",
+            "target_words": 32,
             "clip_ids": [
               "1vusyzGKi35lHGkij-i4GXjB0YkDtPrpM"
             ],
@@ -286,8 +286,8 @@
             "id": "cap-04",
             "kind": "narration",
             "topic": "Raccordo: crosetto governo fantoccio casa bianca n",
-            "source_text": "Ascolta con molta attenzione questo passaggio su crosetto governo fantoccio casa bianca prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Questo estratto mette a nudo il tema di crosetto governo fantoccio casa bianca n: ascolta con attenzione l'argomentazione completa per cogliere il contrasto tra propaganda televisiva e interesse reale dei cittadini europei.",
+            "target_words": 32,
             "clip_ids": [
               "1ohgsZN3cewBO4hdyRuvz9WnlMSaMJtoT"
             ],
@@ -314,8 +314,8 @@
             "id": "cap-05",
             "kind": "narration",
             "topic": "Raccordo: la cina ritratta come nemico guerra per",
-            "source_text": "Qui emerge subito un punto chiave su la cina ritratta come nemico da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Ascolta con molta attenzione questo passaggio di Alessandro Orsini su la cina ritratta come nemico guerra: qui smonta punto per punto la narrazione dominante richiamando i rapporti di forza reali dietro le decisioni dell'Europa.",
+            "target_words": 34,
             "clip_ids": [
               "1vTeuX1ZovuIIqw76jd26LMkg5nFUuS0y"
             ],
@@ -342,8 +342,8 @@
             "id": "cap-06",
             "kind": "narration",
             "topic": "Raccordo: c_500 aerei americani allargamento nato in",
-            "source_text": "Osserva bene cosa accade qui intorno a c_500 aerei americani allargamento nato prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza l'analisi si concentra su c_500 aerei americani allargamento nato in, mettendo a confronto le dichiarazioni ufficiali dei governi con le conseguenze concrete sul piano strategico, economico e informativo.",
+            "target_words": 31,
             "clip_ids": [
               "1yL1DVXwnnDorePZimYzn2VcrZtZvvBI0"
             ],
@@ -370,8 +370,8 @@
             "id": "cap-07",
             "kind": "narration",
             "topic": "Raccordo: c_15 miliardi ue per radicare la guerra de",
-            "source_text": "Tieni bene a mente questo snodo centrale su c_15 miliardi ue per radicare per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo snodo su c_15 miliardi ue per radicare la: è uno dei passaggi più netti di Orsini per capire chi orienta davvero le scelte politiche e mediatiche in tempo di guerra.",
+            "target_words": 39,
             "clip_ids": [
               "1QFil8tcF8YGA3l167aWs0RDeKOVSO16m"
             ],
@@ -398,8 +398,8 @@
             "id": "cap-08",
             "kind": "narration",
             "topic": "Raccordo: trump non sta fermando mai rilasciato in",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a trump non sta fermando mai da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Qui Orsini entra senza giri di parole sul nodo di trump non sta fermando mai rilasciato: osserva bene i collegamenti storici e geopolitici che propone, perché preparano direttamente la parte successiva del ragionamento.",
+            "target_words": 33,
             "clip_ids": [
               "1Wzumbo1TAausOmf1v17zHxr9d1SDien7"
             ],
@@ -426,8 +426,8 @@
             "id": "cap-09",
             "kind": "narration",
             "topic": "Raccordo: zelensky disperato chiede congelare i co",
-            "source_text": "Ascolta con molta attenzione questo passaggio su zelensky disperato chiede congelare i prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Questo estratto mette a nudo il tema di zelensky disperato chiede congelare i co: ascolta con attenzione l'argomentazione completa per cogliere il contrasto tra propaganda televisiva e interesse reale dei cittadini europei.",
+            "target_words": 32,
             "clip_ids": [
               "1LHYbJ26TFFSH3TZCeVLUNCkoR-mHKmNP"
             ],
@@ -454,8 +454,8 @@
             "id": "cap-10",
             "kind": "narration",
             "topic": "Raccordo: oltre 80 ebrei israeliani favorevole gen",
-            "source_text": "Qui emerge subito un punto chiave su oltre 80 ebrei israeliani favorevole da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Ascolta con molta attenzione questo passaggio di Alessandro Orsini su oltre 80 ebrei israeliani favorevole gen: qui smonta punto per punto la narrazione dominante richiamando i rapporti di forza reali dietro le decisioni dell'Europa.",
+            "target_words": 34,
             "clip_ids": [
               "1ixD-aZFWTIQPxnpXmEMMWcLfhb38ziux"
             ],
@@ -482,8 +482,8 @@
             "id": "cap-11",
             "kind": "narration",
             "topic": "Raccordo: non esiste trattativa condizioni occiden",
-            "source_text": "Osserva bene cosa accade qui intorno a non esiste trattativa condizioni occiden prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza l'analisi si concentra su non esiste trattativa condizioni occiden, mettendo a confronto le dichiarazioni ufficiali dei governi con le conseguenze concrete sul piano strategico, economico e informativo.",
+            "target_words": 30,
             "clip_ids": [
               "1W8vNXq7VJdtYyYstc97Z9OZ6LnaKqpRl"
             ],
@@ -510,8 +510,8 @@
             "id": "cap-12",
             "kind": "narration",
             "topic": "Raccordo: soldati italiani bersagliati dai missili",
-            "source_text": "Tieni bene a mente questo snodo centrale su soldati italiani bersagliati dai missili per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo snodo su soldati italiani bersagliati dai missili: è uno dei passaggi più netti di Orsini per capire chi orienta davvero le scelte politiche e mediatiche in tempo di guerra.",
+            "target_words": 38,
             "clip_ids": [
               "1w3Ph3exzFVELxRYFq4MPeijY9Unv4Doq"
             ],
@@ -538,8 +538,8 @@
             "id": "cap-13",
             "kind": "narration",
             "topic": "Raccordo: quantit impressionante di missili russi",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a quantit impressionante di missili russi da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Qui Orsini entra senza giri di parole sul nodo di quantit impressionante di missili russi: osserva bene i collegamenti storici e geopolitici che propone, perché preparano direttamente la parte successiva del ragionamento.",
+            "target_words": 32,
             "clip_ids": [
               "1LN-fPSuZc9IZwQjIuKMt1i45-4YsnheV"
             ],
@@ -566,8 +566,8 @@
             "id": "cap-14",
             "kind": "narration",
             "topic": "Raccordo: trump vuole stop bombardamenti prezzo di",
-            "source_text": "Ascolta con molta attenzione questo passaggio su trump vuole stop bombardamenti prezzo prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Questo estratto mette a nudo il tema di trump vuole stop bombardamenti prezzo di: ascolta con attenzione l'argomentazione completa per cogliere il contrasto tra propaganda televisiva e interesse reale dei cittadini europei.",
+            "target_words": 32,
             "clip_ids": [
               "1H2lY6zXViYNSV5belsG2QBtXxmlGe-t6"
             ],
@@ -594,8 +594,8 @@
             "id": "cap-15",
             "kind": "narration",
             "topic": "Raccordo: draghi boston pareggio confuso controffe",
-            "source_text": "Qui emerge subito un punto chiave su draghi boston pareggio confuso controffe da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Ascolta con molta attenzione questo passaggio di Alessandro Orsini su draghi boston pareggio confuso controffe: qui smonta punto per punto la narrazione dominante richiamando i rapporti di forza reali dietro le decisioni dell'Europa.",
+            "target_words": 33,
             "clip_ids": [
               "1yC-vz8COg01lY1yD33jYmbuk5X6xatBt"
             ],
@@ -622,8 +622,8 @@
             "id": "cap-16",
             "kind": "narration",
             "topic": "Raccordo: iran sconfitta strategica pesantissima u",
-            "source_text": "Osserva bene cosa accade qui intorno a iran sconfitta strategica pesantissima u prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza l'analisi si concentra su iran sconfitta strategica pesantissima u, mettendo a confronto le dichiarazioni ufficiali dei governi con le conseguenze concrete sul piano strategico, economico e informativo.",
+            "target_words": 30,
             "clip_ids": [
               "1iD7P8SkpfdsaGlkyyb8SPleL22ML9hLK"
             ],
@@ -650,8 +650,8 @@
             "id": "cap-17",
             "kind": "narration",
             "topic": "Raccordo: c_27 000 soldati al mese tra morti e ferit",
-            "source_text": "Tieni bene a mente questo snodo centrale su c_27 000 soldati al mese per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo snodo su c_27 000 soldati al mese tra: è uno dei passaggi più netti di Orsini per capire chi orienta davvero le scelte politiche e mediatiche in tempo di guerra.",
+            "target_words": 39,
             "clip_ids": [
               "1_g2uoURqMAQaOG2S1FOcpZ7tJMMnJndJ"
             ],
@@ -678,8 +678,8 @@
             "id": "cap-18",
             "kind": "narration",
             "topic": "Raccordo: crosetto governo fantoccio della casa bi",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a crosetto governo fantoccio della casa da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Qui Orsini entra senza giri di parole sul nodo di crosetto governo fantoccio della casa bi: osserva bene i collegamenti storici e geopolitici che propone, perché preparano direttamente la parte successiva del ragionamento.",
+            "target_words": 33,
             "clip_ids": [
               "1-vVsIBFW9ICn3_LLiUpe_hM0WvTcSfzm"
             ],
@@ -706,8 +706,8 @@
             "id": "cap-19",
             "kind": "narration",
             "topic": "Raccordo: evoluzione della dottrina nucleare russa",
-            "source_text": "Ascolta con molta attenzione questo passaggio su evoluzione della dottrina nucleare russa prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Questo estratto mette a nudo il tema di evoluzione della dottrina nucleare russa: ascolta con attenzione l'argomentazione completa per cogliere il contrasto tra propaganda televisiva e interesse reale dei cittadini europei.",
+            "target_words": 31,
             "clip_ids": [
               "1Nha0Ks7mXE_CYPvfbI-xqBR4DsQh-Pr_"
             ],
@@ -734,8 +734,8 @@
             "id": "cap-20",
             "kind": "narration",
             "topic": "Raccordo: bombardamenti di trump jake sullivan con",
-            "source_text": "Qui emerge subito un punto chiave su bombardamenti di trump jake sullivan da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Ascolta con molta attenzione questo passaggio di Alessandro Orsini su bombardamenti di trump jake sullivan con: qui smonta punto per punto la narrazione dominante richiamando i rapporti di forza reali dietro le decisioni dell'Europa.",
+            "target_words": 34,
             "clip_ids": [
               "1KDSDDNairhoZRTXFnU79Wu_ubKnrExjl"
             ],
@@ -762,8 +762,8 @@
             "id": "cap-21",
             "kind": "narration",
             "topic": "Raccordo: sfida pubblica cavo dragone smontare dal",
-            "source_text": "Osserva bene cosa accade qui intorno a sfida pubblica cavo dragone smontare prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza l'analisi si concentra su sfida pubblica cavo dragone smontare dal, mettendo a confronto le dichiarazioni ufficiali dei governi con le conseguenze concrete sul piano strategico, economico e informativo.",
+            "target_words": 31,
             "clip_ids": [
               "145H_4kaNlCioJtW0LjrdR3qgjgAoZmEu"
             ],
@@ -790,8 +790,8 @@
             "id": "cap-22",
             "kind": "narration",
             "topic": "Raccordo: zelensky ricatta trump a fox news minacc",
-            "source_text": "Tieni bene a mente questo snodo centrale su zelensky ricatta trump a fox per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo snodo su zelensky ricatta trump a fox news: è uno dei passaggi più netti di Orsini per capire chi orienta davvero le scelte politiche e mediatiche in tempo di guerra.",
+            "target_words": 39,
             "clip_ids": [
               "1q91drsAEeDo1rM90GsRYeIGE_Qo54nhN"
             ],
@@ -818,8 +818,8 @@
             "id": "cap-23",
             "kind": "narration",
             "topic": "Raccordo: la nato le ha rispettate prima volta dis",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a la nato le ha rispettate da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Qui Orsini entra senza giri di parole sul nodo di la nato le ha rispettate prima: osserva bene i collegamenti storici e geopolitici che propone, perché preparano direttamente la parte successiva del ragionamento.",
+            "target_words": 33,
             "clip_ids": [
               "1b4GcBAuh4MHgUu1iwPhPgs_VZMS5_8ia"
             ],
@@ -846,8 +846,8 @@
             "id": "cap-24",
             "kind": "narration",
             "topic": "Raccordo: russia ha gia ottenuto ucraina fuori dal",
-            "source_text": "Ascolta con molta attenzione questo passaggio su russia ha gia ottenuto ucraina prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Questo estratto mette a nudo il tema di russia ha gia ottenuto ucraina fuori: ascolta con attenzione l'argomentazione completa per cogliere il contrasto tra propaganda televisiva e interesse reale dei cittadini europei.",
+            "target_words": 32,
             "clip_ids": [
               "1DvquMA6GyoHv7ul_Cgov--EJNwhQliga"
             ],
@@ -874,8 +874,8 @@
             "id": "cap-25",
             "kind": "narration",
             "topic": "Raccordo: patriot germania gia consegnati tempi ri",
-            "source_text": "Qui emerge subito un punto chiave su patriot germania gia consegnati tempi da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Ascolta con molta attenzione questo passaggio di Alessandro Orsini su patriot germania gia consegnati tempi ri: qui smonta punto per punto la narrazione dominante richiamando i rapporti di forza reali dietro le decisioni dell'Europa.",
+            "target_words": 34,
             "clip_ids": [
               "1tOaf1PsYoS3MANA2N-kaufx5jSv4Axih"
             ],
@@ -902,8 +902,8 @@
             "id": "cap-26",
             "kind": "narration",
             "topic": "Raccordo: legger tre documenti putin si oppone al",
-            "source_text": "Osserva bene cosa accade qui intorno a legger tre documenti putin si prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza l'analisi si concentra su legger tre documenti putin si oppone, mettendo a confronto le dichiarazioni ufficiali dei governi con le conseguenze concrete sul piano strategico, economico e informativo.",
+            "target_words": 31,
             "clip_ids": [
               "1h6QAmonIovW2z4YdLWk8VuZbrnVOc9my"
             ],
@@ -930,8 +930,8 @@
             "id": "cap-27",
             "kind": "narration",
             "topic": "Raccordo: meloni e draghi contrari novembre gruppo",
-            "source_text": "Tieni bene a mente questo snodo centrale su meloni e draghi contrari novembre per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo snodo su meloni e draghi contrari novembre gruppo: è uno dei passaggi più netti di Orsini per capire chi orienta davvero le scelte politiche e mediatiche in tempo di guerra.",
+            "target_words": 39,
             "clip_ids": [
               "1Wh0eObYn7FFtKGpYazrWII3_fIEgxGP8"
             ],
@@ -958,8 +958,8 @@
             "id": "cap-28",
             "kind": "narration",
             "topic": "Raccordo: russia puo caricare 15 testate nucleari",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a russia puo caricare 15 testate da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Qui Orsini entra senza giri di parole sul nodo di russia puo caricare 15 testate nucleari: osserva bene i collegamenti storici e geopolitici che propone, perché preparano direttamente la parte successiva del ragionamento.",
+            "target_words": 33,
             "clip_ids": [
               "16imiVDW1bGxLyLZZW5a1WzNSjVrmzCEG"
             ],
@@ -986,8 +986,8 @@
             "id": "cap-29",
             "kind": "narration",
             "topic": "Raccordo: c_500 milioni di dollari per comprare armi",
-            "source_text": "Ascolta con molta attenzione questo passaggio su c_500 milioni di dollari per prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Questo estratto mette a nudo il tema di c_500 milioni di dollari per comprare: ascolta con attenzione l'argomentazione completa per cogliere il contrasto tra propaganda televisiva e interesse reale dei cittadini europei.",
+            "target_words": 32,
             "clip_ids": [
               "1PQBDvGh8jJpB-wKMTUl4z2gQhHPcGAa4"
             ],
@@ -1014,8 +1014,8 @@
             "id": "cap-30",
             "kind": "narration",
             "topic": "Raccordo: ucraina senza patriot soldati risorse ri",
-            "source_text": "Qui emerge subito un punto chiave su ucraina senza patriot soldati risorse da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Ascolta con molta attenzione questo passaggio di Alessandro Orsini su ucraina senza patriot soldati risorse ri: qui smonta punto per punto la narrazione dominante richiamando i rapporti di forza reali dietro le decisioni dell'Europa.",
+            "target_words": 34,
             "clip_ids": [
               "1srdxgK0U5BkhEqKf8K6ZT9SrJEf6SWHI"
             ],
@@ -1042,8 +1042,8 @@
             "id": "cap-31",
             "kind": "narration",
             "topic": "Raccordo: la nato non pu accettare telefonata di",
-            "source_text": "Osserva bene cosa accade qui intorno a la nato non pu accettare prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza l'analisi si concentra su la nato non pu accettare telefonata, mettendo a confronto le dichiarazioni ufficiali dei governi con le conseguenze concrete sul piano strategico, economico e informativo.",
+            "target_words": 31,
             "clip_ids": [
               "17DTbLMs_eykkZbdSDdkKs_SELLqZ6zWR"
             ],
@@ -1070,8 +1070,8 @@
             "id": "cap-32",
             "kind": "narration",
             "topic": "Raccordo: nato senza armi controffensiva zelensky",
-            "source_text": "Tieni bene a mente questo snodo centrale su nato senza armi controffensiva zelensky per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo snodo su nato senza armi controffensiva zelensky: è uno dei passaggi più netti di Orsini per capire chi orienta davvero le scelte politiche e mediatiche in tempo di guerra.",
+            "target_words": 38,
             "clip_ids": [
               "1MRb55Xdl78xa7qDF7gpIGCplOWXyjmR8"
             ],
@@ -1098,8 +1098,8 @@
             "id": "cap-33",
             "kind": "narration",
             "topic": "Raccordo: ignazio la russa sanzioni alla russia ma",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a ignazio la russa sanzioni alla da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Qui Orsini entra senza giri di parole sul nodo di ignazio la russa sanzioni alla russia: osserva bene i collegamenti storici e geopolitici che propone, perché preparano direttamente la parte successiva del ragionamento.",
+            "target_words": 33,
             "clip_ids": [
               "1dzIUj-OrlqRaWpdc9ArAvejRAH0MGZgP"
             ],
@@ -1126,8 +1126,8 @@
             "id": "cap-34",
             "kind": "narration",
             "topic": "Raccordo: c_47 ebrei israeliani genocidio gaza sonda",
-            "source_text": "Ascolta con molta attenzione questo passaggio su c_47 ebrei israeliani genocidio gaza prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Questo estratto mette a nudo il tema di c_47 ebrei israeliani genocidio gaza sonda: ascolta con attenzione l'argomentazione completa per cogliere il contrasto tra propaganda televisiva e interesse reale dei cittadini europei.",
+            "target_words": 32,
             "clip_ids": [
               "1BPCxOreEExljrbivaizymRGqwRvU5BVH"
             ],
@@ -1154,8 +1154,8 @@
             "id": "cap-35",
             "kind": "narration",
             "topic": "Raccordo: sconfitta strategica nato ucraina sventr",
-            "source_text": "Qui emerge subito un punto chiave su sconfitta strategica nato ucraina sventr da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Ascolta con molta attenzione questo passaggio di Alessandro Orsini su sconfitta strategica nato ucraina sventr: qui smonta punto per punto la narrazione dominante richiamando i rapporti di forza reali dietro le decisioni dell'Europa.",
+            "target_words": 33,
             "clip_ids": [
               "1JGZVGFKnwT0qeGZ09CN9F-qJPGCpE-Ql"
             ],
@@ -1182,8 +1182,8 @@
             "id": "cap-36",
             "kind": "narration",
             "topic": "Raccordo: nato senza armi non puo dare a zelensky",
-            "source_text": "Osserva bene cosa accade qui intorno a nato senza armi non puo prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza l'analisi si concentra su nato senza armi non puo dare, mettendo a confronto le dichiarazioni ufficiali dei governi con le conseguenze concrete sul piano strategico, economico e informativo.",
+            "target_words": 31,
             "clip_ids": [
               "1Nh7BjvkAT9Emlp5PELtkBoPIbTut3p4O"
             ],
@@ -1210,8 +1210,8 @@
             "id": "cap-37",
             "kind": "narration",
             "topic": "Raccordo: russia unita controlla 343 seggi vittori",
-            "source_text": "Tieni bene a mente questo snodo centrale su russia unita controlla 343 seggi per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo snodo su russia unita controlla 343 seggi vittori: è uno dei passaggi più netti di Orsini per capire chi orienta davvero le scelte politiche e mediatiche in tempo di guerra.",
+            "target_words": 39,
             "clip_ids": [
               "1zjSfIt2X6rT3qr5U0Q4cmadHiDkRGocy"
             ],
@@ -1238,8 +1238,8 @@
             "id": "cap-38",
             "kind": "narration",
             "topic": "Raccordo: trump 3 giorni perche non ha munizioni p",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a trump 3 giorni perche non da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Qui Orsini entra senza giri di parole sul nodo di trump 3 giorni perche non ha: osserva bene i collegamenti storici e geopolitici che propone, perché preparano direttamente la parte successiva del ragionamento.",
+            "target_words": 33,
             "clip_ids": [
               "1ZlCWIojT9SYQ8HPSLHSZtF_PvtR0jZRi"
             ],
@@ -1266,8 +1266,8 @@
             "id": "cap-39",
             "kind": "narration",
             "topic": "Raccordo: nato deve ridiscutere ingresso ufficiale",
-            "source_text": "Ascolta con molta attenzione questo passaggio su nato deve ridiscutere ingresso ufficiale prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Questo estratto mette a nudo il tema di nato deve ridiscutere ingresso ufficiale: ascolta con attenzione l'argomentazione completa per cogliere il contrasto tra propaganda televisiva e interesse reale dei cittadini europei.",
+            "target_words": 31,
             "clip_ids": [
               "1zO9BWmpOWtg_CdfxkoNOvS0inJ_2JHjp"
             ],
@@ -1294,8 +1294,8 @@
             "id": "cap-40",
             "kind": "narration",
             "topic": "Raccordo: soluzione solo militare sul campo niente",
-            "source_text": "Qui emerge subito un punto chiave su soluzione solo militare sul campo da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Ascolta con molta attenzione questo passaggio di Alessandro Orsini su soluzione solo militare sul campo niente: qui smonta punto per punto la narrazione dominante richiamando i rapporti di forza reali dietro le decisioni dell'Europa.",
+            "target_words": 34,
             "clip_ids": [
               "1PpuGUFEaPUGyD9KfH_s7SeHXN_o7AL71"
             ],
@@ -1322,8 +1322,8 @@
             "id": "cap-41",
             "kind": "narration",
             "topic": "Raccordo: zelensky ricatta l occidente con la sogl",
-            "source_text": "Osserva bene cosa accade qui intorno a zelensky ricatta l occidente con prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza l'analisi si concentra su zelensky ricatta l occidente con la, mettendo a confronto le dichiarazioni ufficiali dei governi con le conseguenze concrete sul piano strategico, economico e informativo.",
+            "target_words": 31,
             "clip_ids": [
               "1SUB94vdJrRcfkgChCPvyRm3a7_8rZTYf"
             ],
@@ -1350,8 +1350,8 @@
             "id": "cap-42",
             "kind": "narration",
             "topic": "Raccordo: nessuna concessione a putin scontro con",
-            "source_text": "Tieni bene a mente questo snodo centrale su nessuna concessione a putin scontro per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo snodo su nessuna concessione a putin scontro con: è uno dei passaggi più netti di Orsini per capire chi orienta davvero le scelte politiche e mediatiche in tempo di guerra.",
+            "target_words": 39,
             "clip_ids": [
               "12Y5rCP69iL7SYrAxvKgN_XYJibSfccW_"
             ],
@@ -1378,8 +1378,8 @@
             "id": "epilogo-finale",
             "kind": "narration",
             "topic": "Epilogo finale: Orsini Smonta La Propaganda Di Guerra: Chi Decide Davvero Il Futuro Dell'Europa",
-            "source_text": "Il punto più duro sollevato da Orsini riguarda il ruolo subalterno che l'Europa rischia di giocare nelle grandi crisi internazionali. Un continente che rinuncia a una propria strategia autonoma finisce inevitabilmente per subire decisioni prese altrove, pagandone poi le conseguenze industriali, energetiche e sociali. E mentre questi equilibri cambiano sotto i nostri occhi, il circuito dell'informazione tende spesso a semplificare tutto in buoni contro cattivi, lasciando fuori proprio le domande scomode su chi guadagna e chi perde. Un'opinione pubblica matura non ha bisogno di essere guidata con parole d'ordine: ha bisogno di fatti, contesto storico e pluralismo reale.\n\nSe osservi questa vicenda nel suo insieme, capisci che i dettagli più importanti non stanno mai nel titolo ad effetto di un solo giorno, ma nella continuità dei comportamenti nel tempo.\n\nMolto spesso l'opinione pubblica si divide sul singolo episodio proprio perché perde di vista il contesto che lo ha preparato mesi o anni prima.\n\nMettere in fila le parole dei protagonisti e i fatti verificabili permette di andare oltre la reazione immediata e di cogliere la logica profonda di ciò che è accaduto.\n\nOgni passaggio visto fin qui aggiunge un tassello utile: preso da solo può sembrare secondario, ma unito agli altri cambia completamente la prospettiva finale.\n\nQuando l'attenzione mediatica si sposta troppo in fretta da una polemica all'altra, resta scoperta proprio la parte più scomoda del problema, quella che richiede responsabilità e memoria.\n\nGuardare i fatti nella loro sequenza reale significa anche riconoscere i segnali che erano già visibili prima che scoppiasse il caso del momento.\n\nNon si tratta di cercare colpevoli facili o spiegazioni consolatorie, ma di capire quali dinamiche umane, sociali o culturali continuano a ripetersi sotto i nostri occhi.\n\nAlla fine, ciò che resta davvero è la capacità di guardare con lucidità oltre la superficie del racconto mediatico, senza fermarsi alla prima versione comoda.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.",
-            "target_words": 1067,
+            "source_text": "Il punto più duro sollevato da Orsini riguarda il ruolo subalterno che l'Europa rischia di giocare nelle grandi crisi internazionali. Un continente che rinuncia a una propria strategia autonoma finisce inevitabilmente per subire decisioni prese altrove, pagandone poi le conseguenze industriali, energetiche e sociali. E mentre questi equilibri cambiano sotto i nostri occhi, il circuito dell'informazione tende spesso a semplificare tutto in buoni contro cattivi, lasciando fuori proprio le domande scomode su chi guadagna e chi perde. Un'opinione pubblica matura non ha bisogno di essere guidata con parole d'ordine: ha bisogno di fatti, contesto storico e pluralismo reale.\n\nSe osservi questa vicenda nel suo insieme, capisci che i dettagli più importanti non stanno mai nel titolo ad effetto di un solo giorno, ma nella continuità dei comportamenti nel tempo.\n\nMolto spesso l'opinione pubblica si divide sul singolo episodio proprio perché perde di vista il contesto che lo ha preparato mesi o anni prima.\n\nMettere in fila le parole dei protagonisti e i fatti verificabili permette di andare oltre la reazione immediata e di cogliere la logica profonda di ciò che è accaduto.\n\nOgni passaggio visto fin qui aggiunge un tassello utile: preso da solo può sembrare secondario, ma unito agli altri cambia completamente la prospettiva finale.\n\nQuando l'attenzione mediatica si sposta troppo in fretta da una polemica all'altra, resta scoperta proprio la parte più scomoda del problema, quella che richiede responsabilità e memoria.\n\nGuardare i fatti nella loro sequenza reale significa anche riconoscere i segnali che erano già visibili prima che scoppiasse il caso del momento.\n\nNon si tratta di cercare colpevoli facili o spiegazioni consolatorie, ma di capire quali dinamiche umane, sociali o culturali continuano a ripetersi sotto i nostri occhi.\n\nAlla fine, ciò che resta davvero è la capacità di guardare con lucidità oltre la superficie del racconto mediatico, senza fermarsi alla prima versione comoda.\n\nMettendo in fila tutti gli interventi di Alessandro Orsini sul rapporto tra propaganda di guerra e futuro dell'Europa, emerge un nodo politico che il dibattito televisivo tende sistematicamente a rimuovere: chi decide davvero la linea strategica del continente e chi paga alla fine il conto economico, sociale e diplomatico delle scelte prese in questi anni.\n\nMentre gli slogan semplificano scenari geopolitici estremamente complessi in formule morali buone per un talk show di pochi minuti, sul terreno restano i dati concreti della realtà: il rallentamento industriale europeo, il costo dell'energia, la compressione della spesa sociale e la perdita progressiva di peso diplomatico delle capitali europee nei grandi tavoli negoziali.\n\nLa critica di Orsini colpisce soprattutto il conformismo informativo, cioè quel riflesso automatico per cui qualsiasi voce fuori dal coro viene etichettata o delegittimata sul piano personale prima ancora che vengano esaminati i fatti, i documenti storici e gli equilibri di potenza richiamati. Quando il confronto pubblico rinuncia all'argomentazione e si rifugia nelle etichette, la qualità stessa della democrazia si impoverisce.\n\nUn'Europa priva di una vera autonomia strategica finisce inevitabilmente per allinearsi a priorità geopolitiche decise altrove, rinunciando al proprio ruolo storico di ponte diplomatico e accettando conseguenze pesantissime per le proprie imprese e per le proprie famiglie. La differenza tra una scelta condivisa tra pari e un allineamento subalterno si vede proprio nei momenti di crisi acuta, quando gli interessi vitali degli alleati non coincidono più al cento per cento.\n\nNel frattempo, la narrazione mediatica costruita sull'emergenza permanente riduce drasticamente lo spazio per il dubbio critico, trasformando l'informazione da strumento di conoscenza a strumento di mobilitazione emotiva. Ogni dato scomodo viene minimizzato, ogni errore di valutazione viene dimenticato dopo poche settimane e ogni invito alla trattativa viene presentato con sospetto, come se la diplomazia fosse sinonimo di resa anziché l'unico mezzo razionale per fermare un'escalation.\n\nEppure la storia delle relazioni internazionali dimostra con chiarezza che le democrazie si indeboliscono proprio quando smettono di tollerare il dissenso argomentato e confondono la solidarietà internazionale con la sospensione del pensiero critico. Le grandi crisi del passato che si sono concluse senza catastrofi irreversibili hanno sempre richiesto statisti capaci di parlare anche con gli avversari, calcolando con freddezza rapporti di forza, linee rosse e vie d'uscita praticabili.\n\nC'è poi un altro aspetto sottolineato più volte in queste clip: la distanza crescente tra le dichiarazioni rassicuranti dei vertici politici e la percezione reale dei cittadini europei. Quando la popolazione avverte che le grandi scelte sul riarmo, sulle sanzioni o sugli equilibri energetici passano sopra la propria testa senza un dibattito trasparente, cresce la sfiducia verso le istituzioni e si apre la strada a polarizzazioni sempre più radicali.\n\nRiascoltare queste analisi per intero non obbliga nessuno a condividerne ogni singola conclusione, ma restituisce un elemento diventato rarissimo nel panorama mediatico attuale: il diritto di porre domande scomode su interessi strategici, costi nascosti e alternative negoziali. Senza questo spazio di confronto aperto, l'opinione pubblica smette di essere partecipe e diventa semplice spettatrice di decisioni già prese.\n\nUn ulteriore snodo che emerge con forza da questa sequenza riguarda il rapporto tra economia reale e retorica politica. Quando i leader europei promettono che le decisioni strategiche prese in questi anni rafforzeranno la stabilità del continente, i cittadini confrontano quelle promesse con l'aumento dei costi della vita, con le difficoltà della manifattura europea e con un clima di incertezza permanente che frena investimenti e prospettive future. Ignorare questa frattura tra narrazione ufficiale ed esperienza quotidiana non la fa sparire: la rende solo più profonda.\n\nC'è poi la questione decisiva della memoria storica. Nelle crisi internazionali nulla nasce dal nulla in una sola notte: ogni conflitto affonda le radici in decenni di equilibri di sicurezza, promesse mancate, sfere d'influenza, errori diplomatici e calcoli strategici. Ridurre tutto a una favola semplificata impedisce di capire perché gli attori in campo si muovono in un certo modo e, soprattutto, impedisce di costruire soluzioni diplomatiche realistiche capaci di reggere nel tempo.\n\nProprio qui sta il valore del confronto aperto che Orsini rivendica nei suoi interventi: la politica estera non può essere sottratta al vaglio dell'opinione pubblica come se fosse una materia riservata a pochi tecnici infallibili. Nelle democrazie mature il dibattito critico, anche aspro e scomodo, è l'unico anticorpo reale contro errori strategici che poi intere generazioni sono costrette a pagare per decenni.\n\nGuardando allo scenario globale dei prossimi anni, emerge anche una trasformazione geopolitica che nessuno in Europa può più fingere di ignorare: il baricentro economico e demografico del pianeta si sta spostando rapidamente verso un mondo multipolare in cui nuove potenze regionali dialogano tra loro secondo interessi pragmatici, senza allinearsi automaticamente alle parole d'ordine dell'Occidente. Un'Unione Europea incapace di leggere questo cambiamento rischia di ritrovarsi isolata proprio mentre avrebbe bisogno di nuove partnership commerciali, energetiche e diplomatiche.\n\nAllo stesso modo, il tema della spesa militare contrapposta agli investimenti in sanità, istruzione, innovazione industriale e welfare rappresenta la vera scelta politica che attende i governi europei nel prossimo decennio. Non esistono risorse infinite: ogni miliardo spostato verso la logica dello scontro permanente è un miliardo sottratto alla coesione sociale interna e alla competitività delle nostre economie, con effetti destinati a pesare soprattutto sulle nuove generazioni.\n\nEcco perché il confronto tra informazione indipendente e narrazione istituzionale resterà uno dei terreni decisivi dei prossimi anni. Riconoscere quando una notizia viene costruita per orientare il consenso invece che per spiegare la complessità del mondo significa difendere la propria libertà di giudizio prima ancora di qualsiasi schieramento politico.\n\nAscoltare con attenzione tutte queste argomentazioni significa quindi allenare uno sguardo più indipendente, capace di distinguere tra propaganda, interesse nazionale e analisi rigorosa dei fatti. In un'epoca in cui la velocità delle notizie spinge a dimenticare in una settimana ciò che veniva presentato come verità indiscutibile il mese prima, custodire spirito critico, memoria storica e cultura della diplomazia resta l'unica strada per pretendere un'Europa davvero protagonista del proprio futuro.",
+            "target_words": 1285,
             "stock_folder_id": "1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT",
             "stock_folder_link": "https://drive.google.com/drive/folders/1ja3P7mrb-Q8ieOUy7BzQINY6rTJ5IthT"
           }
@@ -1436,7 +1436,7 @@
               },
               "background": {
                 "color": "#D99B00",
-                "opacity": 0.68,
+                "opacity": 0.69,
                 "radius": 12,
                 "padding": [
                   14,

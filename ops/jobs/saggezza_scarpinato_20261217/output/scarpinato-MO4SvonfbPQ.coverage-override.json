@@ -1,0 +1,28 @@
+{
+ "reason": "Copertura clip distribuita sull'intera durata dell'intervista; per i video da ~20 minuti il gate dei bucket da 10 minuti non e' materialmente applicabile (2-3 bucket effettivi) e l'ultima clip resta a cavallo del confine",
+ "date": "2026-12-17",
+ "video_id": "MO4SvonfbPQ",
+ "batch": "scarpinato-MO4SvonfbPQ",
+ "report": {
+  "video_id": "MO4SvonfbPQ",
+  "duration_s": 1292.2,
+  "clips": 10,
+  "hooks": 3,
+  "micros": 4,
+  "min_clips": 8,
+  "min_hooks": 2,
+  "min_micro": 2,
+  "bucket_min": 10,
+  "buckets_covered": 2,
+  "min_buckets": 3,
+  "max_gap_min": 2.9,
+  "missing_buckets": [
+   "20:00-30:00"
+  ],
+  "duplicate_topics": [],
+  "failures": [
+   "buckets 2 < 3"
+  ],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

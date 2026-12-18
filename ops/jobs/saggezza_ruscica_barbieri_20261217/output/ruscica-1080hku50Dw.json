@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=1080hku50Dw",
+ "title": "Imprenditori sequestrati e rapinati in casa a Milano, bottino da 1 milione - Vita in diretta",
+ "channel": "Rai",
+ "subject": "Andrea Ruscica e Maria Sole Barbieri",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:34",
+   "end": "00:48",
+   "topic": "Di questa villetta vive l'influencer e suo marito 61 anni",
+   "vector_description": "marito anni villetta vive influencer qua dentro stava allenando sorpresa tre malviventi Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "di questa villetta vive l'influencer e suo marito 61 anni. Erano qua dentro lei si stava allenando, è stata sorpresa da tre malviventi che l'hanno strattonata e messa nell'angolo…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:32",
+   "end": "01:45",
+   "topic": "All'interno c'erano anche due dei quattro figli della coppia",
+   "vector_description": "due all interno quattro figli coppia nascosti babysitter talmente tanto pronta chiamato carabinieri Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "All'interno c'erano anche due dei quattro figli della coppia. I due si sono nascosti e la babysitter è stata talmente tanto pronta che ha chiamato subito i soccorsi…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:38",
+   "end": "02:52",
+   "topic": "Allora, guardate perché poco fa Mariasole Barbieri, la donna rimasta vittima di questa",
+   "vector_description": "verificare milioni ovviamente queste ultime indiscrezioni uscite adesso informazioni certo guardate poco barbieri Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "milioni. Ovviamente queste sono le ultime indiscrezioni uscite, adesso Però informazioni Certo, da verificare…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:07",
+   "end": "03:21",
+   "topic": "Guardate cosa ha raccontato lei",
+   "vector_description": "entrare forse sapevano ciò avrebbero trovato certamente orologi preziosi contanti sappiamo poi Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "come entrare e forse sapevano ciò che avrebbero trovato, certamente orologi preziosi, €100.000 in contanti, non sappiamo poi cosa ci fosse nella cassaforte di questa famiglia\". Guardate cosa ha raccontato lei…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:21",
+   "end": "04:35",
+   "topic": "Erano ancora in casa i ladri?",
+   "vector_description": "ancora casa chiamare ladri nascosta riuscita carabinieri ovviamente avuto pochissimi istanti silenzio Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "erano ancora in casa i ladri? Erano ancora in casa, si è nascosta e è riuscita a chiamare a chiamare i Carabinieri, sì…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "02:11",
+   "end": "02:24",
+   "topic": "Quei bambini che hanno sentito delle urla, si sono nascosti e lì la tata ha dato",
+   "vector_description": "bambini immobilizzata immaginate terrore mamma sapeva piano sopra suoi babysitter quei sentito Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "immobilizzata. Immaginate il terrore di questa mamma che sapeva che al piano di sopra c'erano i suoi bambini con la babysitter…"
+  },
+  {
+   "hook_id": 2,
+   "start": "03:59",
+   "end": "04:09",
+   "topic": "Ci hanno seguito e hanno tentato un colpo",
+   "vector_description": "colpo bambini babysitter west nascosta seguito tentato ero casa nascosto far poi carabinieri Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "ci hanno seguito e hanno tentato un colpo. colpo…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:45",
+   "end": "01:54",
+   "topic": "Arrivato sono arrivati i carabinieri",
+   "vector_description": "arrivato arrivati carabinieri all interno macchina trovati degli oggetti sembra quasi banda Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa sequestro micro",
+   "summary": "arrivato sono arrivati i carabinieri. All'interno della macchina sono stati trovati degli oggetti. Sembra quasi che questa banda sia stata organizzata questo colpo forse è stato organizzato"
+  },
+  {
+   "micro_id": 2,
+   "start": "02:31",
+   "end": "02:38",
+   "topic": "Sì, esatto Alberto, quasi €100.000 di eh bottino, gioielli, eh orologi, ma anche denaro",
+   "vector_description": "quasi esatto alberto bottino gioielli orologi denaro forse arriverebbe milioni ovviamente queste Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "Sì, esatto Alberto, quasi €100.000 di eh bottino, gioielli, eh orologi, ma anche denaro. Forse arriverebbe quasi a €2 milioni. Ovviamente queste sono le"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "davigo": {
+  "query": "Piercamillo Davigo giudice intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Piercamillo Davigo giudice intervista",
+  "channel": "Benedetto Baiardi",
+  "channels": [
+   "Benedetto Baiardi",
+   "MuschioSelvaggio",
+   "Il Travaglio Quotidiano",
+   "EFIS - Centro di servizio Università di Cagliari",
+   "NOVE",
+   "altro",
+   "nimal4",
+   "Malgradotutto"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=Qp2XPaDuaOo",
+   "https://www.youtube.com/watch?v=ai2PNhtJozQ",
+   "https://www.youtube.com/watch?v=VACKtXC_lV8",
+   "https://www.youtube.com/watch?v=h0Fsj-Jbfbw",
+   "https://www.youtube.com/watch?v=j0zb9VjzolQ",
+   "https://www.youtube.com/watch?v=Wpsc46UrhVY",
+   "https://www.youtube.com/watch?v=bYu14rK77fA",
+   "https://www.youtube.com/watch?v=7INhJwNfbUk"
+  ],
+  "titles": [
+   "Piazzapulita  del 26 01 2017  Intervista denuncia del giudice Piercamillo Davigo",
+   "Ep.135 Mani Pulite e Massoneria con Piercamillo Davigo - Muschio Selvaggio Podcast",
+   "Intervista Bomba: Travaglio Scava nel Passato di Davigo",
+   "Il Dottor Piercamillo Davigo all'Università di Cagliari",
+   "Crozza è Piercamillo Davigo",
+   "referendum, davigo: ecco perché le carriere di pm e giudici non vanno separate",
+   "Davigo sull'immigrazione",
+   "Processo Davigo, Repici: ”Unico fine di Davigo era abbattere Ardita”"
+  ],
+  "durations": [
+   11052,
+   6335,
+   6190,
+   3585,
+   234,
+   855,
+   1596,
+   6176
+  ],
+  "upload_dates": [
+   "20170128",
+   "20231211",
+   "20250408",
+   "20170801",
+   "20200229",
+   "20260219",
+   "20190225",
+   "20240110"
+  ]
+ }
+}

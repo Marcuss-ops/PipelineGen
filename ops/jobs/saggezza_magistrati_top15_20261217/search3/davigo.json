@@ -1,0 +1,61 @@
+{
+ "davigo": {
+  "query": "Piercamillo Davigo magistrato intervista giustizia referendum",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Piercamillo Davigo magistrato intervista giustizia referendum",
+  "channel": "Conoscere per deliberare",
+  "channels": [
+   "Conoscere per deliberare",
+   "altro",
+   "altro",
+   "Il Fatto Quotidiano",
+   "altro",
+   "altro",
+   "altro",
+   "Milano Pavia NEWS, l'informazione di MilanoPaviaTV"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=La-EZFgXE_w",
+   "https://www.youtube.com/watch?v=Wpsc46UrhVY",
+   "https://www.youtube.com/watch?v=6LTUkJ2ncS4",
+   "https://www.youtube.com/watch?v=ItMc4u3A8zo",
+   "https://www.youtube.com/watch?v=Bpm5EaBfuk4",
+   "https://www.youtube.com/watch?v=7EB1a1DG2ck",
+   "https://www.youtube.com/watch?v=z8dQcVK4d-U",
+   "https://www.youtube.com/watch?v=ITm9EfZTx6A"
+  ],
+  "titles": [
+   "REFERENDUM GIUSTIZIA: Dott. DAVIGO - Avv. RIPAMONTI. CONOSCERE PER DELIBERARE.",
+   "referendum, davigo: ecco perché le carriere di pm e giudici non vanno separate",
+   "referendum, davigo: ecco come funziona il csm e cosa sono le correnti",
+   "“Separare i magistrati sì o no?”Piercamillo Davigo e Francesco Paolo Sisto",
+   "altro / ep.20 - il ritorno di davigo: carriere e referendum, la politica all'assalto della giustizia",
+   "referendum, davigo: il pm e la difesa non possono essere uguali in un processo",
+   "di pietro contro davigo e colombo: il referendum sulla giustizia divide il pool di mani pulite",
+   "Davigo: \"Vi spiego perché la giustizia italiana non funziona\""
+  ],
+  "durations": [
+   7103,
+   855,
+   695,
+   3985,
+   5460,
+   1106,
+   840,
+   205
+  ],
+  "upload_dates": [
+   "20260318",
+   "20260219",
+   "20260301",
+   "20250914",
+   "20260221",
+   "20260225",
+   "20260311",
+   "20160407"
+  ]
+ }
+}

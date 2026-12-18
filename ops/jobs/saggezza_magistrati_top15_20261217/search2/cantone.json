@@ -1,0 +1,61 @@
+{
+ "cantone": {
+  "query": "Raffaele Cantone magistrato intervista corruzione",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Raffaele Cantone magistrato intervista corruzione",
+  "channel": "RadioSiani",
+  "channels": [
+   "RadioSiani",
+   "VareseNews",
+   "Tv2000it",
+   "Il Fatto Quotidiano",
+   "Associazione Il Borgo",
+   "Osservatorio Permanente Legalità",
+   "Videoinformazioni News",
+   "Teleclub"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=abH_p0FcKkA",
+   "https://www.youtube.com/watch?v=hlS8_oBns_k",
+   "https://www.youtube.com/watch?v=rKXXUchSeg8",
+   "https://www.youtube.com/watch?v=NTqdRq1-Bek",
+   "https://www.youtube.com/watch?v=_JwnTKGy1Lg",
+   "https://www.youtube.com/watch?v=tuHlp_RLPc8",
+   "https://www.youtube.com/watch?v=CrGC73Dhm9Y",
+   "https://www.youtube.com/watch?v=RhXA3dURoho"
+  ],
+  "titles": [
+   "Il sottile confine tra corruzione e mafie - intervista a Raffaele Cantone",
+   "Intervista a Raffaele Cantone, presidente dell'Autorità Nazionale Anticorruzione",
+   "A \"Siamo Noi\" parliamo di corruzione. Come combatterla? Intervista a Raffaele Cantone",
+   "Liste pulite, Cantone: “Politica deve fare scelte autonome, ci sono impresentabili incensurati”",
+   "Evento formativo sulla prevenzione della corruzione con ospite il magistrato Raffaele Cantone",
+   "Evento formativo sulla prevenzione della corruzione con ospite il magistrato Raffaele Cantone",
+   "La corruzione fenomeno gravissimo da porre rimedio per Raffaele Cantone Napoli 19 01 2015",
+   "\"La corruzione spuzza\", Raffaele Cantone presenta il nuovo libro a Giugliano"
+  ],
+  "durations": [
+   1935,
+   267,
+   156,
+   264,
+   8336,
+   8335,
+   148,
+   112
+  ],
+  "upload_dates": [
+   "20141108",
+   "20140403",
+   "20150220",
+   "20160427",
+   "20210217",
+   "20210204",
+   "20150120",
+   "20170915"
+  ]
+ }
+}

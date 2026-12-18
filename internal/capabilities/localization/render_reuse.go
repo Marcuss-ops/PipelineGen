@@ -191,6 +191,13 @@ func (r *LocalizedClipRenderer) reusedArtifact(ctx context.Context, plan Localiz
 		recordReuseMiss("no_entry")
 		return LocalizedClipArtifact{}, false
 	}
+	// A row that does not certify the plan's required byte variant is a MISS
+	// for this variant, even when its bytes are perfectly valid for another
+	// episode (for example an NVENC row answering an x264-locked episode).
+	if reason := cachedVariantMissReason(plan, cached); reason != "" {
+		recordReuseMiss(reason)
+		return LocalizedClipArtifact{}, false
+	}
 	if reason := r.ensureReusableBytes(ctx, cached); reason != "" {
 		recordReuseMiss(reason)
 		return LocalizedClipArtifact{}, false

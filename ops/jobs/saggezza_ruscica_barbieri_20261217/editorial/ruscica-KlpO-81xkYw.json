@@ -1,0 +1,82 @@
+{
+ "group": "ruscica",
+ "video_url": "https://www.youtube.com/watch?v=KlpO-81xkYw",
+ "title": "Sequestrati in villa a Milano: la baby sitter, nascosta, chiama il 112 #shorts",
+ "channel": "Fuori Norma · Roberto Conti",
+ "celebrity": "Andrea Ruscica e Maria Sole Barbieri",
+ "speakers": [
+  "Fuori Norma · Roberto Conti"
+ ],
+ "mentioned_people": [
+  "Carabinieri",
+  "Andrea Ruscica",
+  "Maria Sole Barbieri",
+  "Milano",
+  "San Siro"
+ ],
+ "folder_id": "1zZR5lQPuqZ7-GceZmA_j0n1e3PC1it21",
+ "subfolder_name": "20261217-clips-KlpO-81xkYw",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "Come cosa si può raccontare?",
+   "vector_description": "può raccontare cinque tutti addosso stavo allenando palestra avevo lasciato finestra aperta Andrea Ruscica e Maria Sole Barbieri Fuori Norma · Roberto Conti Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "Come cosa si può raccontare? In cinque tutti addosso…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:29",
+   "end": "00:43",
+   "topic": "Eh spranghe, tutto",
+   "vector_description": "chiamare spranghe tutto nascosta riuscita carabinieri ovviamente avuto pochissimi istanti Andrea Ruscica e Maria Sole Barbieri Fuori Norma · Roberto Conti Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "eh spranghe, tutto. Allora si è nascosta, è riuscita a chiamare a chiamare i Carabinieri, sì…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:39",
+   "end": "00:50",
+   "topic": "Si è nascosta, è riuscita a chiamare a chiamare i Carabinieri, sì",
+   "vector_description": "chiamare nascosta riuscita carabinieri ovviamente avuto pochissimi istanti silenzio fatta Andrea Ruscica e Maria Sole Barbieri Fuori Norma · Roberto Conti Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "Allora si è nascosta, è riuscita a chiamare a chiamare i Carabinieri, sì. Quindi ovviamente ha avuto pochissimi istanti di silenzio e ce l'ha fatta."
+  },
+  {
+   "clip_id": 4,
+   "start": "01:12",
+   "end": "01:25",
+   "topic": "Verso le 6:00 di sera, quindi non c'è nessun orario sicuro perché era l'unico momento",
+   "vector_description": "verso sera nessun orario sicuro unico momento cui eravamo scoperti sicurezza sbuffare Andrea Ruscica e Maria Sole Barbieri Fuori Norma · Roberto Conti Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "Verso le 6:00 di sera, quindi non c'è nessun orario sicuro perché era l'unico momento in cui eravamo scoperti dalla sicurezza e quindi c'hanno c'hanno [sbuffare] seguito e hanno tentato un colpo."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:16",
+   "end": "00:29",
+   "topic": "Aperta, sono entrati da lì e mi sono venuti addosso",
+   "vector_description": "addosso aperta entrati venuti ven puntato armi pistola Andrea Ruscica e Maria Sole Barbieri Fuori Norma · Roberto Conti Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "aperta, sono entrati da lì e mi sono venuti addosso. Ven a puntato armi addosso?…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:02",
+   "end": "00:07",
+   "topic": "Come cosa si può raccontare? (2)",
+   "vector_description": "può raccontare cinque tutti addosso Andrea Ruscica e Maria Sole Barbieri Fuori Norma · Roberto Conti Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "Come cosa si può raccontare? In cinque tutti addosso."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:43",
+   "end": "00:50",
+   "topic": "Ovviamente ha avuto pochissimi istanti di silenzio e ce l'ha fatta",
+   "vector_description": "ovviamente avuto pochissimi istanti silenzio fatta Andrea Ruscica e Maria Sole Barbieri Fuori Norma · Roberto Conti Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "ovviamente ha avuto pochissimi istanti di silenzio e ce l'ha fatta."
+  }
+ ]
+}

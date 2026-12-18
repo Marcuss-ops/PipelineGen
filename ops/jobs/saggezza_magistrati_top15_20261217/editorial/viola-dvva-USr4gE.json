@@ -1,0 +1,82 @@
+{
+ "group": "viola",
+ "video_url": "https://www.youtube.com/watch?v=dvva-USr4gE",
+ "title": "E Truffa fu. Il PM Marcello Viola archivia il caso Arbitropoli.",
+ "channel": "marco",
+ "celebrity": "Marcello Viola",
+ "speakers": [
+  "Marcello Viola"
+ ],
+ "mentioned_people": [
+  "Marcello Viola",
+  "Viola",
+  "Falcone",
+  "Borsellino",
+  "Cosa Nostra"
+ ],
+ "folder_id": "1S9-i3KfcdhGxTmGM8LA1fgmmRSbQxGMn",
+ "subfolder_name": "20261217-clips-dvva-USr4gE",
+ "max_clip": 40,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:09",
+   "end": "00:42",
+   "topic": "Conseguenza dell'esclusione del reato presupposto",
+   "vector_description": "presupposto ritiene procuratore all archiviazione conseguenza dell esclusione reato sone materiale raccolto viola Marcello Viola magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "conseguenza dell'esclusione del reato presupposto. presupposto…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:16",
+   "end": "00:51",
+   "topic": "All'archiviazione",
+   "vector_description": "procuratore viola all archiviazione raccolto corso indagini sufficiente aprire processo approfondire vicenda marcello viola magistrato magistratura giustizia antimafia mafia procura sentenza Palermo Milano Roma Calabria",
+   "summary": "raccolto nel corso delle indagini sia sufficiente per aprire un processo e approfondire la vicenda in aula…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:44",
+   "end": "01:00",
+   "topic": "All'archiviazione (2)",
+   "vector_description": "procuratore viola all archiviazione frattempo ricordiamo amore tifo colori neroazzurri dottor marcello marcello viola magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "all'archiviazione. E nel frattempo ricordiamo l'amore per il tifo del procuratore Viola per i colori neroazzurri…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:09",
+   "end": "01:37",
+   "topic": "Quant'è bella la mafia?",
+   "vector_description": "poi anni inter ormai risalente all infanzia segue dappertutto posto lavoro possa Marcello Viola magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "ormai risalente a all'infanzia e io poi ti segue dappertutto, viene sul posto di lavoro e che poi possa qua passiamo gran parte della giornata…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:37",
+   "end": "01:43",
+   "topic": "Quant'è bella la mafia? (2)",
+   "vector_description": "quant bella mafia avete capita devo spiegare Marcello Viola magistrato magistratura giustizia antimafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "Ma quant'è bella la mafia? L'avete capita?…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:00",
+   "end": "01:07",
+   "topic": "Fotografie istituzionali, le carte e i codici, si respira aria di Inter",
+   "vector_description": "passione fotografie istituzionali carte codici respira aria inter racconti colori neroazzurri Marcello Viola magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "fotografie istituzionali, le carte e i codici, si respira aria di Inter. Ci racconti un po' questa sua passione per i colori neroazzurri. Passione"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:03",
+   "end": "00:09",
+   "topic": "Clamoroso Inter, indagata e archiviata nell'inchiesta arbitri",
+   "vector_description": "clamoroso inter indagata archiviata nell inchiesta arbitri diretta conseguenza dell esclusione reato Marcello Viola magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "Clamoroso Inter, indagata e archiviata nell'inchiesta arbitri. I PM diretta conseguenza dell'esclusione del reato"
+  }
+ ]
+}

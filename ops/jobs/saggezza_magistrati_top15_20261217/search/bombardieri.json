@@ -1,0 +1,36 @@
+{
+ "bombardieri": {
+  "query": "Giovanni Bombardieri procuratore Reggio Calabria intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Giovanni Bombardieri procuratore Reggio Calabria intervista",
+  "channel": "StrettoWebTV",
+  "channels": [
+   "StrettoWebTV",
+   "StrettoWebTV",
+   "L'Arciere Luigi Palamara"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=Rfh7W6ntvPg",
+   "https://www.youtube.com/watch?v=5J8z82S83es",
+   "https://www.youtube.com/watch?v=AWXPImw9QeQ"
+  ],
+  "titles": [
+   "Reggio Calabria, 10 arresti: intervista a Giovanni Bombardieri, Procuratore di Reggio Calabria",
+   "Operazione \"Via col Vento\": intervista al Procuratore Giovanni Bombardieri",
+   "INTERVISTA AL PROCURATORE CAPO DELLA REPUBBLICA SI REGGIO CALABRIA DOTTOR GIOVANNI BOMBARDIERI.I"
+  ],
+  "durations": [
+   199,
+   150,
+   126
+  ],
+  "upload_dates": [
+   "20180703",
+   "20180713",
+   "20200226"
+  ]
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=4hjZ74dmdk8",
+ "title": "#Imprenditore e #influencer #MariaSoleBarbieri sequestrati e #bottino da un #milione #Milano",
+ "channel": "SQUAD SMPD",
+ "subject": "Andrea Ruscica e Maria Sole Barbieri",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:27",
+   "end": "00:41",
+   "topic": "Marito Andrea Ruscica, manager di un'azienda di innovazione tecnologica",
+   "vector_description": "marito andrea ruscica manager azienda innovazione tecnologica immobilizzata dai ladri mentre sta andrea ruscica san siro milano Andrea Ruscica e Maria Sole Barbieri SQUAD SMPD Maria Sole Barbieri rapina villa banda sequestro",
+   "summary": "marito Andrea Ruscica, manager di un'azienda di innovazione tecnologica. È lei ad essere immobilizzata dai ladri mentre si sta allenando nella palestra della sua villa nell'area residenziale della zona San Siro a Milano…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:42",
+   "end": "00:55",
+   "topic": "Postare oggi il video della rapina sui social",
+   "vector_description": "dopo postare oggi video rapina sui social assalto ieri poco sera cinque Andrea Ruscica e Maria Sole Barbieri SQUAD SMPD Andrea Ruscica Maria Sole Barbieri Milano San Siro villa banda sequestro",
+   "summary": "postare oggi il video della rapina sui social. L'assalto ieri poco dopo le 6:00 di sera…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:10",
+   "end": "01:23",
+   "topic": "Coppia, si aggira intorno al milione di euro",
+   "vector_description": "coppia euro aggira intorno milione dare allarme babysitter cui ladri accorti donna carabinieri Andrea Ruscica e Maria Sole Barbieri SQUAD SMPD Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "coppia, si aggira intorno al milione di euro. euro…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:50",
+   "end": "02:04",
+   "topic": "Da parecchio tempo, sostiene Barbieri",
+   "vector_description": "dell parecchio tempo sostiene barbieri trovato finestra aperta tentato colpo far west Andrea Ruscica e Maria Sole Barbieri SQUAD SMPD Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "da parecchio tempo, sostiene Barbieri. Hanno trovato la finestra aperta e hanno tentato il colpo…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:06",
+   "end": "00:20",
+   "topic": "Le immagini, un video da poco meno di un minuto, provengono dalla pagina social di",
+   "vector_description": "cinque coperti passamontagna fanno irruzione palestra casa porta finestra gettano donna immobilizzarla maria sole barbieri maria sole barbieri Andrea Ruscica e Maria Sole Barbieri SQUAD SMPD Andrea Ruscica Milano rapina San Siro villa banda sequestro hook",
+   "summary": "In cinque, coperti con i passamontagna, fanno irruzione nella palestra di casa da una porta finestra. Si gettano sulla donna per immobilizzarla, lei prova a divincolarsi finché non viene legata con le fascette da elettricista…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:20",
+   "end": "00:27",
+   "topic": "Di Maria Sole Barbieri, imprenditrice e influencer nel settore del fitness",
+   "vector_description": "maria sole barbieri imprenditrice influencer settore fitness casa presa assalto vive marito andrea ruscica maria sole barbieri maria sole ruscica Andrea Ruscica e Maria Sole Barbieri SQUAD SMPD Milano rapina San Siro villa banda sequestro micro",
+   "summary": "di Maria Sole Barbieri, imprenditrice e influencer nel settore del fitness. Nella casa presa d'assalto vive con il marito Andrea Ruscica, manager di"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:01",
+   "end": "01:10",
+   "topic": "Il valore totale della rapina, secondo la coppia, si aggira intorno al milione di",
+   "vector_description": "cassaforte dentro diversi orologi gioielli oro contanti somma investigatori fanno domande valore Andrea Ruscica e Maria Sole Barbieri SQUAD SMPD Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "cassaforte. Dentro diversi orologi e gioielli in oro e anche €100.000 in contanti, somma per la quale anche gli investigatori si fanno domande…"
+  }
+ ]
+}

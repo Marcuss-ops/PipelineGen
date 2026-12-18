@@ -75,8 +75,14 @@ func Fingerprint(plan LocalizedClipPlan) string {
 		// from the same window rendered for the local lane: it can never share
 		// a cache identity with it.
 		fmt.Sprintf("video-only:%t", plan.VideoOnly),
-		strings.TrimSpace(plan.Version),
 	}
+	// The required decoder configuration is a byte-variant fact: two plans
+	// that differ only in the demanded avcC must never share a cache entry.
+	// Empty omits the component so historical fingerprints stay byte-identical.
+	if required := strings.ToLower(strings.TrimSpace(plan.RequiredExtradataSHA256)); required != "" {
+		parts = append(parts, "required-extradata:"+required)
+	}
+	parts = append(parts, strings.TrimSpace(plan.Version))
 	return digest.Fingerprint(parts...)
 }
 

@@ -116,6 +116,9 @@ func validateCompileInput(in CompileInput) error {
 	if strings.TrimSpace(in.OutputPath) == "" {
 		return fmt.Errorf("%w: output_path is required", ErrInvalidClipPlan)
 	}
+	if in.RequiredExtradataSHA256 != "" && normalizeSHA256(in.RequiredExtradataSHA256) == "" {
+		return fmt.Errorf("%w: required_extradata_sha256 must be a 64-hex SHA-256 (got %q)", ErrInvalidClipPlan, in.RequiredExtradataSHA256)
+	}
 	switch in.AudioMode {
 	case AudioModeCopyIfCompatible:
 	case AudioModeTranscode:
@@ -171,19 +174,20 @@ func newPlanSkeleton(in CompileInput) ClipRenderPlanV1 {
 			SHA256:  in.Source.SHA256,
 		},
 		Output: PlanOutput{
-			ContractID:             in.Contract.ID,
-			Container:              in.Contract.Container,
-			VideoCodec:             in.Contract.VideoCodec,
-			VideoProfile:           in.Contract.VideoProfile,
-			PixelFormat:            in.Contract.PixelFormat,
-			Width:                  in.Contract.Width,
-			Height:                 in.Contract.Height,
-			FPSNum:                 in.Contract.FPS.Num,
-			FPSDen:                 in.Contract.FPS.Den,
-			ForegroundScalePercent: normalizeForegroundScale(in.ForegroundScalePercent),
-			SourceFrame:            in.SourceFrame,
-			Effects:                append([]ClipEffectSpec(nil), in.Effects...),
-			Grid:                   in.Grid,
+			ContractID:              in.Contract.ID,
+			Container:               in.Contract.Container,
+			VideoCodec:              in.Contract.VideoCodec,
+			VideoProfile:            in.Contract.VideoProfile,
+			PixelFormat:             in.Contract.PixelFormat,
+			Width:                   in.Contract.Width,
+			Height:                  in.Contract.Height,
+			FPSNum:                  in.Contract.FPS.Num,
+			FPSDen:                  in.Contract.FPS.Den,
+			ForegroundScalePercent:  normalizeForegroundScale(in.ForegroundScalePercent),
+			SourceFrame:             in.SourceFrame,
+			Effects:                 append([]ClipEffectSpec(nil), in.Effects...),
+			Grid:                    in.Grid,
+			RequiredExtradataSHA256: strings.ToLower(strings.TrimSpace(in.RequiredExtradataSHA256)),
 		},
 		Audio: PlanAudio{
 			Mode:       in.AudioMode,

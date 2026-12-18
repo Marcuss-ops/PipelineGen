@@ -1,0 +1,84 @@
+{
+ "group": "ruscica",
+ "video_url": "https://www.youtube.com/watch?v=teE0CHVbf18",
+ "title": "Rapina in villa a Milano: «succede solo a chi ostenta». Perché sbagliano tutti",
+ "channel": "DIEGO DOLCIAMI",
+ "celebrity": "Andrea Ruscica e Maria Sole Barbieri",
+ "speakers": [
+  "DIEGO DOLCIAMI"
+ ],
+ "mentioned_people": [
+  "Maria Sole Barbieri",
+  "Maria Sole",
+  "Barbieri",
+  "San Siro",
+  "Milano",
+  "Carabinieri",
+  "Andrea Ruscica"
+ ],
+ "folder_id": "1zZR5lQPuqZ7-GceZmA_j0n1e3PC1it21",
+ "subfolder_name": "20261217-clips-teE0CHVbf18",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:10",
+   "end": "00:24",
+   "topic": "Chiama Maria Sole Barbieri e lunedì era nella sua villa a San Siro",
+   "vector_description": "chiama maria sole barbieri lunedì villa san siro entrano cinque uomini coperti maria sole barbieri maria sole san siro Andrea Ruscica e Maria Sole Barbieri DIEGO DOLCIAMI Andrea Ruscica Milano rapina banda sequestro",
+   "summary": "chiama Maria Sole Barbieri e lunedì era nella sua villa a San Siro. Entrano cinque uomini coperti e armati…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:43",
+   "end": "00:57",
+   "topic": "Gli errori sono due",
+   "vector_description": "sbaglia errori due scrive cercata lista puoi mostrare scrivono rapinatori pistola puntata Andrea Ruscica e Maria Sole Barbieri DIEGO DOLCIAMI Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "gli errori sono due. Sbaglia chi scrive che se l'è cercata, perché la lista di quello che puoi mostrare non la scrivono i rapinatori…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:13",
+   "end": "01:27",
+   "topic": "Quel commento non parla di lei, parla di chi lo scrive",
+   "vector_description": "parla colpa cerca vero altro quel commento scrive succede ostento sicuro bugia Andrea Ruscica e Maria Sole Barbieri DIEGO DOLCIAMI Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "vero è un altro. Quel commento non parla di lei, parla di chi lo scrive…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:30",
+   "end": "01:42",
+   "topic": "La tua finestra socchiusa vale quanto la sua",
+   "vector_description": "tua colpa giro finestra socchiusa vale quanto sui social mostra meno buon Andrea Ruscica e Maria Sole Barbieri DIEGO DOLCIAMI Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "in giro. La tua finestra socchiusa vale quanto la sua…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:10",
+   "topic": "Lei si chiama Maria Sole Barbieri e lunedì era",
+   "vector_description": "legata rapinata casa sera milano online processo fanno cinque scappati chiama maria maria sole barbieri maria sole barbieri Andrea Ruscica e Maria Sole Barbieri DIEGO DOLCIAMI Andrea Ruscica rapina San Siro villa banda sequestro hook",
+   "summary": "legata e rapinata in casa alle 6:00 di sera a Milano e online il processo lo fanno a lei, non ai cinque che sono scappati. Lei si chiama Maria Sole Barbieri e lunedì era"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:23",
+   "end": "00:31",
+   "topic": "Gioielli, un bottino milionario",
+   "vector_description": "gioielli bottino milionario tata nasconde chiama carabinieri scappano macchina speronano auto trovano Andrea Ruscica e Maria Sole Barbieri DIEGO DOLCIAMI Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "gioielli, un bottino milionario. La tata si nasconde e chiama i carabinieri. Loro scappano in macchina speronano le auto che trovano, la mollano in tangenziale e spariscono a piedi. Lei pubblica il video delle"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:02",
+   "end": "01:09",
+   "topic": "A chi dice che tanto è ricca, le fascette",
+   "vector_description": "prudenza ottimo consiglio prima dopo detta donna legata casa sentenza tanto ricca Andrea Ruscica e Maria Sole Barbieri DIEGO DOLCIAMI Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "La prudenza è un ottimo consiglio prima, dopo, detta a una donna legata in casa sua, è una sentenza. E a chi dice che tanto è ricca, le fascette"
+  }
+ ]
+}

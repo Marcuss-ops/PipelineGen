@@ -1,0 +1,84 @@
+{
+ "group": "ruscica",
+ "video_url": "https://www.youtube.com/watch?v=B1j6h4yxVLk",
+ "title": "MARIA SOLE BARBIERI ED ANDREA RUSCICA SONO STATI SEQUESTRATI E RAPINATA NELLA LORO ABITAZIONE.",
+ "channel": "Lorenzo Ruzza",
+ "celebrity": "Andrea Ruscica e Maria Sole Barbieri",
+ "speakers": [
+  "Lorenzo Ruzza"
+ ],
+ "mentioned_people": [
+  "Andrea Ruscica",
+  "Maria Sole Barbieri",
+  "Maria Sole",
+  "Ruscica",
+  "Barbieri",
+  "Milano",
+  "San Siro"
+ ],
+ "folder_id": "1zZR5lQPuqZ7-GceZmA_j0n1e3PC1it21",
+ "subfolder_name": "20261217-clips-B1j6h4yxVLk",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "Legati, sequestrati in casa e rapinati per un valore di oltre un milione di euro",
+   "vector_description": "legati sequestrati casa rapinati valore oltre milione euro successo qualche ora all andrea ruscica maria sole barbieri maria sole ruscica barbieri Andrea Ruscica e Maria Sole Barbieri Lorenzo Ruzza Milano rapina San Siro villa banda sequestro",
+   "summary": "Legati, sequestrati in casa e rapinati per un valore di oltre un milione di euro. È successo qualche ora fa all'imprenditore Andrea Ruscica e la compagna Maria Sole Barbieri…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:25",
+   "end": "00:39",
+   "topic": "Magari se la pianta di ostentare i suoi guadagni sui social, questo non succedeva",
+   "vector_description": "sentite qua magari pianta ostentare suoi guadagni sui social succedeva poi addirittura Andrea Ruscica e Maria Sole Barbieri Lorenzo Ruzza Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "Sentite qua. Magari se la pianta di ostentare i suoi guadagni sui social, questo non succedeva…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:03",
+   "end": "01:17",
+   "topic": "Una famiglia ricca e godere del fatto che sia stata rapinata",
+   "vector_description": "dico vittima famiglia ricca godere rapinata sta cazzo ostenta semplice seguitelo esprimere Andrea Ruscica e Maria Sole Barbieri Lorenzo Ruzza Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "una famiglia ricca e godere del fatto che sia stata rapinata. Dico, vi sta sul cazzo chi ostenta?…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:23",
+   "end": "01:37",
+   "topic": "Spero che non mi capiti mai una cosa del genere, ma se per caso dovesse capitarmi una",
+   "vector_description": "genere dovesse sociale spero capiti mai caso capitarmi qualcuno venirmi dire colpa Andrea Ruscica e Maria Sole Barbieri Lorenzo Ruzza Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "sociale. Spero che non mi capiti mai una cosa del genere, ma se per caso dovesse capitarmi una cosa del genere e qualcuno dovesse venirmi a dire la colpa è tua perché hai quattro soldi, giuro che sarebbe la volta buona che finirei in"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:17",
+   "end": "00:26",
+   "topic": "Poi, ecco cosa succede ad ostentare sui social facendo i pagliacci",
+   "vector_description": "ostentare povero poi succede sui social facendo pagliacci altro grammatica evince proprio Andrea Ruscica e Maria Sole Barbieri Lorenzo Ruzza Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "povero. Poi, ecco cosa succede ad ostentare sui social facendo i pagliacci…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:17",
+   "end": "01:23",
+   "topic": "Vittima, il problema, più che di sicurezza, è diventato un problema sociale",
+   "vector_description": "problema vittima sicurezza diventato sociale spero capiti mai Andrea Ruscica e Maria Sole Barbieri Lorenzo Ruzza Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "vittima, il problema, più che di sicurezza, è diventato un problema sociale. Spero che non mi capiti mai una"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:53",
+   "end": "01:00",
+   "topic": "Chiamarla lotta di classe, lotta sociale tra ricchi e poveri, ma pure un comunista",
+   "vector_description": "lotta chiamarla classe sociale ricchi poveri pure comunista dovrebbe capire differenza criticare Andrea Ruscica e Maria Sole Barbieri Lorenzo Ruzza Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "chiamarla lotta di classe, lotta sociale tra ricchi e poveri, ma pure un comunista dovrebbe capire la differenza tra criticare una famiglia benestante"
+  }
+ ]
+}

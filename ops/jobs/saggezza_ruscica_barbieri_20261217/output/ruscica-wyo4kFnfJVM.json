@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=wyo4kFnfJVM",
+ "title": "Maria Sole Barbieri sequestrata in villa a Milano: bottino da un milione",
+ "channel": "ne parliamo dopo",
+ "subject": "Andrea Ruscica e Maria Sole Barbieri",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:15",
+   "topic": "Lunedì sera cinque uomini incappucciati sono entrati in casa, a San Siro, con una",
+   "vector_description": "barbieri europa maria sole marito andrea ruscica sequestrati rapinati villa milano lunedì andrea ruscica maria sole barbieri maria sole san siro carabinieri Andrea Ruscica e Maria Sole Barbieri ne parliamo dopo rapina banda sequestro",
+   "summary": "Maria Sole Barbieri e il marito Andrea Ruscica sono stati sequestrati e rapinati nella loro villa di Milano. Lunedì sera cinque uomini incappucciati sono entrati in casa, a San Siro, con una pistola…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:04",
+   "end": "00:17",
+   "topic": "Lunedì sera cinque uomini incappucciati sono entrati in casa, a San Siro, con una (2)",
+   "vector_description": "barbieri europa maria sole marito andrea ruscica sequestrati rapinati villa milano lunedì andrea ruscica maria sole barbieri maria sole san siro carabinieri Andrea Ruscica e Maria Sole Barbieri ne parliamo dopo rapina banda sequestro",
+   "summary": "Maria Sole Barbieri e il marito Andrea Ruscica sono stati sequestrati e rapinati nella loro villa di Milano. Lunedì sera cinque uomini incappucciati sono entrati in casa, a San Siro, con una pistola…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:17",
+   "end": "00:30",
+   "topic": "Barbieri, ex tennista di 38 anni, era nella sala pesi",
+   "vector_description": "euro europa barbieri tennista anni sala pesi buttata terra legato fascette marito ruscica Andrea Ruscica e Maria Sole Barbieri ne parliamo dopo Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "Europa. Barbieri, ex tennista di 38 anni, era nella sala pesi…"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:32",
+   "end": "00:40",
+   "topic": "I banditi sono fuggiti su un'Audi inseguiti dai carabinieri fino alla tangenziale",
+   "vector_description": "ancora banditi fuggiti audi inseguiti dai carabinieri fino tangenziale ricercati milano città Andrea Ruscica e Maria Sole Barbieri ne parliamo dopo Andrea Ruscica Maria Sole Barbieri rapina San Siro villa banda sequestro",
+   "summary": "I banditi sono fuggiti su un'Audi inseguiti dai carabinieri fino alla tangenziale. Sono ancora ricercati…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:17",
+   "end": "00:29",
+   "topic": "Barbieri, ex tennista di 38 anni, era nella sala pesi (2)",
+   "vector_description": "euro europa barbieri tennista anni sala pesi buttata terra legato fascette marito ruscica Andrea Ruscica e Maria Sole Barbieri ne parliamo dopo Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "Europa. Barbieri, ex tennista di 38 anni, era nella sala pesi…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:30",
+   "end": "00:40",
+   "topic": "Bottino supererebbe il milione di euro",
+   "vector_description": "ancora bottino supererebbe milione euro banditi fuggiti audi inseguiti dai carabinieri fino milano Andrea Ruscica e Maria Sole Barbieri ne parliamo dopo Andrea Ruscica Maria Sole Barbieri rapina San Siro villa banda sequestro micro",
+   "summary": "bottino supererebbe il milione di euro. I banditi sono fuggiti su un'Audi inseguiti dai carabinieri fino alla tangenziale. Sono ancora ricercati. Milano è ancora una città sicura?"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:04",
+   "end": "00:12",
+   "topic": "Lunedì sera cinque uomini incappucciati sono entrati in casa, a San Siro, con una (3)",
+   "vector_description": "maria sole barbieri marito andrea ruscica sequestrati rapinati villa milano lunedì sera andrea ruscica maria sole barbieri maria sole san siro carabinieri Andrea Ruscica e Maria Sole Barbieri ne parliamo dopo rapina banda sequestro micro",
+   "summary": "Maria Sole Barbieri e il marito Andrea Ruscica sono stati sequestrati e rapinati nella loro villa di Milano. Lunedì sera cinque uomini incappucciati sono entrati in casa, a San Siro, con una pistola…"
+  }
+ ]
+}

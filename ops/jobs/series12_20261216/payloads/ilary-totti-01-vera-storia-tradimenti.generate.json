@@ -84,11 +84,11 @@
         "fallback_policy": "strict"
       },
       "script_params": {
-        "target_words": 1501,
+        "target_words": 2260,
         "segment_words": 150,
         "concurrency": 3,
-        "min_total_words": 1351,
-        "max_total_words": 1701,
+        "min_total_words": 2110,
+        "max_total_words": 2460,
         "min_duration_ms": 1800000,
         "max_duration_ms": 3600000,
         "source_text_verbatim": true,
@@ -172,8 +172,8 @@
             "id": "cap-01",
             "kind": "narration",
             "topic": "Raccordo: ilary su netflix e il valore delle amici",
-            "source_text": "Qui emerge subito un punto chiave su ilary su netflix e il da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Qui viene fuori un altro tassello decisivo legato a ilary su netflix e il valore: osserva bene il tono e i particolari citati, perché mettono a confronto diretto le due versioni sulla rottura del loro matrimonio.",
+            "target_words": 36,
             "clip_ids": [
               "1-0GVkNSB_bUf54Le3rtLb80Aypo8KZoW"
             ],
@@ -200,8 +200,8 @@
             "id": "cap-02",
             "kind": "narration",
             "topic": "Raccordo: retroscena foto di ilary blasi a 17 anni",
-            "source_text": "Osserva bene cosa accade qui intorno a retroscena foto di ilary blasi prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza il racconto si ferma su retroscena foto di ilary blasi a, uno snodo fondamentale per ricostruire il clima di sospetti, silenzi e tensioni che ha preceduto la separazione davanti a tutta l'Italia.",
+            "target_words": 35,
             "clip_ids": [
               "1910xLCXAedXy5jzhpNJVp_5fc2Ggh-YL"
             ],
@@ -228,8 +228,8 @@
             "id": "cap-03",
             "kind": "narration",
             "topic": "Raccordo: il ruolo di noemi bocchi nell intervista",
-            "source_text": "Tieni bene a mente questo snodo centrale su il ruolo di noemi bocchi per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo dettaglio su il ruolo di noemi bocchi nell: preso da solo può sembrare secondario, ma unito ai fatti successivi cambia completamente la lettura dell'intera vicenda.",
+            "target_words": 34,
             "clip_ids": [
               "1NleiKn9RqT1C5MMvyK_mR90uD4XxPbdP"
             ],
@@ -256,8 +256,8 @@
             "id": "cap-04",
             "kind": "narration",
             "topic": "Raccordo: l accusa di ilary sui fatti di 13 anni p",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a l accusa di ilary sui da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Questo estratto riaccende i riflettori su l accusa di ilary sui fatti: è uno dei passaggi più commentati di questa storia perché mostra quanto fosse ormai profonda la frattura lontana dalle telecamere ufficiali.",
+            "target_words": 33,
             "clip_ids": [
               "17aP1a_YhA_FHGu61_AEkPGu4QvOtbuNe"
             ],
@@ -284,8 +284,8 @@
             "id": "cap-05",
             "kind": "narration",
             "topic": "Raccordo: ilary blasi smentisce il veto all ingres",
-            "source_text": "Ascolta con molta attenzione questo passaggio su ilary blasi smentisce il veto prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Ascolta con molta attenzione questo passaggio su ilary blasi smentisce il veto all: dietro le parole pubbliche emergono dettagli precisi che aiutano a capire come si è davvero incrinato il rapporto tra Francesco Totti e Ilary Blasi.",
+            "target_words": 37,
             "clip_ids": [
               "1qC0K0KSQzoMjeUGara7u31shCbDhVuxW"
             ],
@@ -312,8 +312,8 @@
             "id": "cap-06",
             "kind": "narration",
             "topic": "Raccordo: incontri segreti a trigoria e blitz fall",
-            "source_text": "Qui emerge subito un punto chiave su incontri segreti a trigoria e da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Qui viene fuori un altro tassello decisivo legato a incontri segreti a trigoria e blitz: osserva bene il tono e i particolari citati, perché mettono a confronto diretto le due versioni sulla rottura del loro matrimonio.",
+            "target_words": 36,
             "clip_ids": [
               "1NbyWfX3cQV_HD5ndGx32tTb4Vp_bBbZ2"
             ],
@@ -340,8 +340,8 @@
             "id": "cap-07",
             "kind": "narration",
             "topic": "Raccordo: lo scudetto 2001 l invasione di campo e",
-            "source_text": "Osserva bene cosa accade qui intorno a lo scudetto 2001 l invasione prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza il racconto si ferma su lo scudetto 2001 l invasione di, uno snodo fondamentale per ricostruire il clima di sospetti, silenzi e tensioni che ha preceduto la separazione davanti a tutta l'Italia.",
+            "target_words": 35,
             "clip_ids": [
               "1-hcyNPYOEiDc9tD9FnZou_RNFM6X4fqv"
             ],
@@ -368,8 +368,8 @@
             "id": "cap-08",
             "kind": "narration",
             "topic": "Raccordo: prima volta in un podcast e rapporto con",
-            "source_text": "Tieni bene a mente questo snodo centrale su prima volta in un podcast per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo dettaglio su prima volta in un podcast e: preso da solo può sembrare secondario, ma unito ai fatti successivi cambia completamente la lettura dell'intera vicenda.",
+            "target_words": 34,
             "clip_ids": [
               "1iJzIbjWTIhSE0oLrIRLl8j5mwr93H9_j"
             ],
@@ -396,8 +396,8 @@
             "id": "cap-09",
             "kind": "narration",
             "topic": "Raccordo: il calcio a mario balotelli nella finale",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a il calcio a mario balotelli da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Questo estratto riaccende i riflettori su il calcio a mario balotelli nella: è uno dei passaggi più commentati di questa storia perché mostra quanto fosse ormai profonda la frattura lontana dalle telecamere ufficiali.",
+            "target_words": 33,
             "clip_ids": [
               "1ztqOO0xkw6ub72GjzmLiAleYe2Pvpx4l"
             ],
@@ -424,8 +424,8 @@
             "id": "cap-10",
             "kind": "narration",
             "topic": "Raccordo: l odio per lo sport e l uscita in bici c",
-            "source_text": "Ascolta con molta attenzione questo passaggio su l odio per lo sport prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Ascolta con molta attenzione questo passaggio su l odio per lo sport e: dietro le parole pubbliche emergono dettagli precisi che aiutano a capire come si è davvero incrinato il rapporto tra Francesco Totti e Ilary Blasi.",
+            "target_words": 37,
             "clip_ids": [
               "10hq97Bc9XbFic5-QcpwdVPwwi_enzi48"
             ],
@@ -452,8 +452,8 @@
             "id": "cap-11",
             "kind": "narration",
             "topic": "Raccordo: accusa pagamento 150 000 euro intervista",
-            "source_text": "Qui emerge subito un punto chiave su accusa pagamento 150 000 euro da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Qui viene fuori un altro tassello decisivo legato a accusa pagamento 150 000 euro intervista: osserva bene il tono e i particolari citati, perché mettono a confronto diretto le due versioni sulla rottura del loro matrimonio.",
+            "target_words": 36,
             "clip_ids": [
               "1uuvuhgg5yfPtALYw-AXAeMaU_Uz1dV9_"
             ],
@@ -480,8 +480,8 @@
             "id": "cap-12",
             "kind": "narration",
             "topic": "Raccordo: il lancio con il paracadute nella nuova",
-            "source_text": "Osserva bene cosa accade qui intorno a il lancio con il paracadute prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza il racconto si ferma su il lancio con il paracadute nella, uno snodo fondamentale per ricostruire il clima di sospetti, silenzi e tensioni che ha preceduto la separazione davanti a tutta l'Italia.",
+            "target_words": 35,
             "clip_ids": [
               "1zoon9tJtwyNj9FSZnp9UltKJ9AuRMFPe"
             ],
@@ -508,8 +508,8 @@
             "id": "cap-13",
             "kind": "narration",
             "topic": "Raccordo: lo scontro con luciano spalletti era tor",
-            "source_text": "Tieni bene a mente questo snodo centrale su lo scontro con luciano spalletti per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo dettaglio su lo scontro con luciano spalletti era: preso da solo può sembrare secondario, ma unito ai fatti successivi cambia completamente la lettura dell'intera vicenda.",
+            "target_words": 34,
             "clip_ids": [
               "1TDTbMjhBKKYTmduaLq6KVG3da0iJg2_r"
             ],
@@ -536,8 +536,8 @@
             "id": "cap-14",
             "kind": "narration",
             "topic": "Raccordo: la camminata verso il dischetto contro l",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a la camminata verso il dischetto da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Questo estratto riaccende i riflettori su la camminata verso il dischetto contro: è uno dei passaggi più commentati di questa storia perché mostra quanto fosse ormai profonda la frattura lontana dalle telecamere ufficiali.",
+            "target_words": 33,
             "clip_ids": [
               "16-m2vRZd-3Mp1j6k4faGaP06pQ-Z04mv"
             ],
@@ -564,8 +564,8 @@
             "id": "cap-15",
             "kind": "narration",
             "topic": "Raccordo: il rifiuto dei programmi sportivi e la s",
-            "source_text": "Ascolta con molta attenzione questo passaggio su il rifiuto dei programmi sportivi prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Ascolta con molta attenzione questo passaggio su il rifiuto dei programmi sportivi e: dietro le parole pubbliche emergono dettagli precisi che aiutano a capire come si è davvero incrinato il rapporto tra Francesco Totti e Ilary Blasi.",
+            "target_words": 37,
             "clip_ids": [
               "1LusgCg5K4DWufhcE0AqdhS_O__irb_Jo"
             ],
@@ -592,8 +592,8 @@
             "id": "cap-16",
             "kind": "narration",
             "topic": "Raccordo: il pentimento per lo sputo a poulsen a e",
-            "source_text": "Qui emerge subito un punto chiave su il pentimento per lo sputo da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Qui viene fuori un altro tassello decisivo legato a il pentimento per lo sputo a: osserva bene il tono e i particolari citati, perché mettono a confronto diretto le due versioni sulla rottura del loro matrimonio.",
+            "target_words": 36,
             "clip_ids": [
               "1bGgZkDHeqyLLc5r3YV1I7_7uy0nFYuLw"
             ],
@@ -620,8 +620,8 @@
             "id": "cap-17",
             "kind": "narration",
             "topic": "Raccordo: le lacrime prima del ritiro e la lettera",
-            "source_text": "Osserva bene cosa accade qui intorno a le lacrime prima del ritiro prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza il racconto si ferma su le lacrime prima del ritiro e, uno snodo fondamentale per ricostruire il clima di sospetti, silenzi e tensioni che ha preceduto la separazione davanti a tutta l'Italia.",
+            "target_words": 35,
             "clip_ids": [
               "1wJLgSmQT9AdsfFJtzrX1ByPal8aKAZng"
             ],
@@ -648,8 +648,8 @@
             "id": "cap-18",
             "kind": "narration",
             "topic": "Raccordo: l incontro casuale con bastian e le diff",
-            "source_text": "Tieni bene a mente questo snodo centrale su l incontro casuale con bastian per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo dettaglio su l incontro casuale con bastian e: preso da solo può sembrare secondario, ma unito ai fatti successivi cambia completamente la lettura dell'intera vicenda.",
+            "target_words": 34,
             "clip_ids": [
               "1SCHnngS_39dZLijQXV_HhlfGK3hB5m41"
             ],
@@ -676,8 +676,8 @@
             "id": "cap-19",
             "kind": "narration",
             "topic": "Raccordo: il grave infortunio alla caviglia prima",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a il grave infortunio alla caviglia da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Questo estratto riaccende i riflettori su il grave infortunio alla caviglia prima: è uno dei passaggi più commentati di questa storia perché mostra quanto fosse ormai profonda la frattura lontana dalle telecamere ufficiali.",
+            "target_words": 33,
             "clip_ids": [
               "1GUl0EBP9EKQKteSLXIqbJbFVq_nson7n"
             ],
@@ -704,8 +704,8 @@
             "id": "cap-20",
             "kind": "narration",
             "topic": "Raccordo: testimonianza cristiano iovino processo",
-            "source_text": "Ascolta con molta attenzione questo passaggio su testimonianza cristiano iovino processo prima della prossima sequenza.",
-            "target_words": 15,
+            "source_text": "Ascolta con molta attenzione questo passaggio su testimonianza cristiano iovino processo: dietro le parole pubbliche emergono dettagli precisi che aiutano a capire come si è davvero incrinato il rapporto tra Francesco Totti e Ilary Blasi.",
+            "target_words": 35,
             "clip_ids": [
               "1dR_uFwEFcX1sdP5x9pRVIJlkEqgjcbv-"
             ],
@@ -732,8 +732,8 @@
             "id": "cap-21",
             "kind": "narration",
             "topic": "Raccordo: scontro al grande fratello vip e patto i",
-            "source_text": "Qui emerge subito un punto chiave su scontro al grande fratello vip da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Qui viene fuori un altro tassello decisivo legato a scontro al grande fratello vip e: osserva bene il tono e i particolari citati, perché mettono a confronto diretto le due versioni sulla rottura del loro matrimonio.",
+            "target_words": 36,
             "clip_ids": [
               "1WK9qYnswOdZYpQKDpiROPUv-unQGNwj5"
             ],
@@ -760,8 +760,8 @@
             "id": "cap-22",
             "kind": "narration",
             "topic": "Raccordo: il rapporto conflittuale con brian garri",
-            "source_text": "Osserva bene cosa accade qui intorno a il rapporto conflittuale con brian prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza il racconto si ferma su il rapporto conflittuale con brian garri, uno snodo fondamentale per ricostruire il clima di sospetti, silenzi e tensioni che ha preceduto la separazione davanti a tutta l'Italia.",
+            "target_words": 35,
             "clip_ids": [
               "1WXjwTRUPeyddAjVgxeSUCBaStuZFiFmz"
             ],
@@ -788,8 +788,8 @@
             "id": "cap-23",
             "kind": "narration",
             "topic": "Raccordo: il bivio giovanile tra roma e lazio e la",
-            "source_text": "Tieni bene a mente questo snodo centrale su il bivio giovanile tra roma per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima clip tieni bene a mente questo dettaglio su il bivio giovanile tra roma e: preso da solo può sembrare secondario, ma unito ai fatti successivi cambia completamente la lettura dell'intera vicenda.",
+            "target_words": 34,
             "clip_ids": [
               "1UMHAmhZfQwDMNiq0ZMrGdsqDAYIt1tzc"
             ],
@@ -816,8 +816,8 @@
             "id": "cap-24",
             "kind": "narration",
             "topic": "Raccordo: provino passaparola e sistema televisivo",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a provino passaparola e sistema televisivo da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Questo estratto riaccende i riflettori su provino passaparola e sistema televisivo: è uno dei passaggi più commentati di questa storia perché mostra quanto fosse ormai profonda la frattura lontana dalle telecamere ufficiali.",
+            "target_words": 32,
             "clip_ids": [
               "1AYKmYSxhcjpH3bSTmCdh5i1bhq3Yb-Ud"
             ],
@@ -844,8 +844,8 @@
             "id": "cap-25",
             "kind": "narration",
             "topic": "Raccordo: il retroscena del cucchiaio a van der sa",
-            "source_text": "Ascolta con molta attenzione questo passaggio su il retroscena del cucchiaio a prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Ascolta con molta attenzione questo passaggio su il retroscena del cucchiaio a van: dietro le parole pubbliche emergono dettagli precisi che aiutano a capire come si è davvero incrinato il rapporto tra Francesco Totti e Ilary Blasi.",
+            "target_words": 37,
             "clip_ids": [
               "1gXLkFyFk1qAKXGyjqrhXTqIkqOJ9j8V9"
             ],
@@ -872,8 +872,8 @@
             "id": "cap-26",
             "kind": "narration",
             "topic": "Raccordo: cosa significa vivere il derby di roma p",
-            "source_text": "Qui emerge subito un punto chiave su cosa significa vivere il derby da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Qui viene fuori un altro tassello decisivo legato a cosa significa vivere il derby di: osserva bene il tono e i particolari citati, perché mettono a confronto diretto le due versioni sulla rottura del loro matrimonio.",
+            "target_words": 36,
             "clip_ids": [
               "13PAKgjFFDciMITyrRMT-oSVxq1T1z9MB"
             ],
@@ -900,8 +900,8 @@
             "id": "cap-27",
             "kind": "narration",
             "topic": "Raccordo: lo scudetto perso nel 2010 roma sampdori",
-            "source_text": "Osserva bene cosa accade qui intorno a lo scudetto perso nel 2010 prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "In questa sequenza il racconto si ferma su lo scudetto perso nel 2010 roma, uno snodo fondamentale per ricostruire il clima di sospetti, silenzi e tensioni che ha preceduto la separazione davanti a tutta l'Italia.",
+            "target_words": 35,
             "clip_ids": [
               "19DanB0tXRBsSYH40SwUCLCdu2jVYNlv3"
             ],
@@ -928,8 +928,8 @@
             "id": "epilogo-finale",
             "kind": "narration",
             "topic": "Epilogo finale: Ilary Blasi E Francesco Totti: La Vera Storia Dei Tradimenti E Della Rottura",
-            "source_text": "Ripercorrere dall'inizio la storia tra Francesco Totti e Ilary Blasi significa osservare da vicino come una favola pubblica possa trasformarsi, pezzo dopo pezzo, in una guerra fredda combattuta a colpi di interviste e silenzi. Per quasi vent'anni sono stati percepiti come una coppia intoccabile, simbolo di stabilità dentro e fuori i riflettori romani. Poi, dietro le foto ufficiali, sono iniziate a emergere le prime crepe: sospetti, messaggi letti di nascosto, versioni contrastanti su chi abbia fatto il primo passo fuori dal matrimonio. Quando la fiducia si rompe dopo così tanti anni, non crolla soltanto un rapporto privato: crolla l'intera narrazione costruita insieme davanti al Paese. E ogni dettaglio — un caffè, una borsa, un orologio, una vacanza — diventa improvvisamente la prova di un processo mediatico senza fine.\n\nSe osservi questa vicenda nel suo insieme, capisci che i dettagli più importanti non stanno mai nel titolo ad effetto di un solo giorno, ma nella continuità dei comportamenti nel tempo.\n\nMolto spesso l'opinione pubblica si divide sul singolo episodio proprio perché perde di vista il contesto che lo ha preparato mesi o anni prima.\n\nMettere in fila le parole dei protagonisti e i fatti verificabili permette di andare oltre la reazione immediata e di cogliere la logica profonda di ciò che è accaduto.\n\nOgni passaggio visto fin qui aggiunge un tassello utile: preso da solo può sembrare secondario, ma unito agli altri cambia completamente la prospettiva finale.\n\nQuando l'attenzione mediatica si sposta troppo in fretta da una polemica all'altra, resta scoperta proprio la parte più scomoda del problema, quella che richiede responsabilità e memoria.\n\nGuardare i fatti nella loro sequenza reale significa anche riconoscere i segnali che erano già visibili prima che scoppiasse il caso del momento.\n\nNon si tratta di cercare colpevoli facili o spiegazioni consolatorie, ma di capire quali dinamiche umane, sociali o culturali continuano a ripetersi sotto i nostri occhi.\n\nAlla fine, ciò che resta davvero è la capacità di guardare con lucidità oltre la superficie del racconto mediatico, senza fermarsi alla prima versione comoda.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.",
-            "target_words": 1059,
+            "source_text": "Ripercorrere dall'inizio la storia tra Francesco Totti e Ilary Blasi significa osservare da vicino come una favola pubblica possa trasformarsi, pezzo dopo pezzo, in una guerra fredda combattuta a colpi di interviste e silenzi. Per quasi vent'anni sono stati percepiti come una coppia intoccabile, simbolo di stabilità dentro e fuori i riflettori romani. Poi, dietro le foto ufficiali, sono iniziate a emergere le prime crepe: sospetti, messaggi letti di nascosto, versioni contrastanti su chi abbia fatto il primo passo fuori dal matrimonio. Quando la fiducia si rompe dopo così tanti anni, non crolla soltanto un rapporto privato: crolla l'intera narrazione costruita insieme davanti al Paese. E ogni dettaglio — un caffè, una borsa, un orologio, una vacanza — diventa improvvisamente la prova di un processo mediatico senza fine.\n\nSe osservi questa vicenda nel suo insieme, capisci che i dettagli più importanti non stanno mai nel titolo ad effetto di un solo giorno, ma nella continuità dei comportamenti nel tempo.\n\nMolto spesso l'opinione pubblica si divide sul singolo episodio proprio perché perde di vista il contesto che lo ha preparato mesi o anni prima.\n\nMettere in fila le parole dei protagonisti e i fatti verificabili permette di andare oltre la reazione immediata e di cogliere la logica profonda di ciò che è accaduto.\n\nOgni passaggio visto fin qui aggiunge un tassello utile: preso da solo può sembrare secondario, ma unito agli altri cambia completamente la prospettiva finale.\n\nQuando l'attenzione mediatica si sposta troppo in fretta da una polemica all'altra, resta scoperta proprio la parte più scomoda del problema, quella che richiede responsabilità e memoria.\n\nGuardare i fatti nella loro sequenza reale significa anche riconoscere i segnali che erano già visibili prima che scoppiasse il caso del momento.\n\nNon si tratta di cercare colpevoli facili o spiegazioni consolatorie, ma di capire quali dinamiche umane, sociali o culturali continuano a ripetersi sotto i nostri occhi.\n\nAlla fine, ciò che resta davvero è la capacità di guardare con lucidità oltre la superficie del racconto mediatico, senza fermarsi alla prima versione comoda.\n\nQuando si ripercorrono in sequenza tutte le tappe della storia tra Francesco Totti e Ilary Blasi, emerge con chiarezza come la rottura non sia nata da un solo gesto improvviso, ma da una lunga catena di silenzi, sospetti e accuse incrociate cresciute mese dopo mese. Per capire davvero la portata di quello strappo bisogna tornare al punto di partenza, a quando sembravano la coppia più solida e invidiata d'Italia.\n\nAll'inizio sembrava davvero la favola popolare perfetta: il capitano simbolo di Roma, la conduttrice brillante e ironica, il matrimonio seguito in diretta televisiva e tre figli cresciuti sotto lo sguardo affettuoso di un intero Paese. Quella complicità fatta di battute, dediche allo stadio e apparizioni sorridenti aveva convinto il pubblico che tra loro esistesse un equilibrio speciale, capace di resistere a qualsiasi tempesta.\n\nEppure, proprio mentre quell'immagine pubblica continuava a sembrare solidissima, dentro casa iniziavano a pesare le distanze, le gelosie mai del tutto risolte e la sensazione crescente di non camminare più nella stessa direzione. I momenti di difficoltà personale, i cambiamenti lavorativi e le pressioni quotidiane hanno aperto fenditure sottili che all'inizio nessuno dei due ha mostrato all'esterno, scegliendo di difendere la facciata fino all'ultimo istante utile.\n\nIl tema dei tradimenti, con i presunti messaggi scoperti sul telefono, gli incontri negati, le mezze ammissioni e le versioni opposte su chi abbia incrinato per primo il patto coniugale, è diventato la miccia definitiva di una guerra comunicativa senza esclusione di colpi. Da un sospetto nato in privato si è passati nel giro di poche settimane a una controffensiva pubblica in cui ogni dettaglio veniva pesato per convincere l'opinione pubblica della propria buona fede.\n\nDa quel momento in poi ogni episodio, persino i dettagli materiali come orologi preziosi, borse sparite, chiavi di casa o vacanze separate, ha smesso di essere una questione privata ed è stato trasformato in prova simbolica davanti al tribunale mediatico. Oggetti comuni sono diventati il riassunto visivo di una sfiducia ormai totale, il segno che tra i due non c'era più spazio nemmeno per una tregua silenziosa.\n\nChi ascolta entrambe le campane si accorge subito che non esiste una cronologia condivisa: ognuno racconta il proprio dolore partendo dal momento esatto in cui si è sentito tradito, solo o messo da parte, lasciando inevitabilmente in ombra le proprie mancanze precedenti. È una dinamica classica di ogni grande separazione, resa qui ancora più esplosiva dal fatto che ogni parola veniva registrata, rilanciata e commentata da milioni di spettatori.\n\nA rendere ancora più dura questa vicenda è stato il passaggio brusco dalla protezione gelosa della privacy all'esposizione totale. Prima interviste sui quotidiani, poi repliche televisive, infine documentari e memorie depositate in tribunale: un crescendo in cui la ferita personale ha finito per intrecciarsi con la difesa della propria immagine pubblica, rendendo quasi impossibile fare un passo indietro senza apparire sconfitti.\n\nÈ esattamente ciò che accade quando un legame profondo si spezza senza un confronto sincero e tempestivo: la delusione si trasforma lentamente in risentimento, e il bisogno di dimostrare di avere ragione supera persino il desiderio di chiudere in pace. In quel clima anche i ricordi più belli di quasi vent'anni insieme vengono riletti col filtro del sospetto, come se il presente avesse il potere di riscrivere l'intero passato.\n\nRivedere dall'inizio alla fine queste clip permette di cogliere l'intera parabola emotiva di una storia che ha segnato la cultura pop italiana, dall'entusiasmo spontaneo dei primi anni fino alla freddezza delle udienze e delle dichiarazioni a distanza. Non serve trasformarsi in giudici per capire quanto dolore e quanta fatica ci siano dietro una frattura di questa portata.\n\nC'è poi un ulteriore livello di lettura che riguarda il rapporto tra vita privata e costruzione del personaggio pubblico. Per vent'anni il pubblico ha sentito di conoscere Francesco e Ilary come persone di famiglia, abituato a vederli scherzare, punzecchiarsi e condividere tappe fondamentali della loro vita davanti alle telecamere. Proprio questa familiarità prolungata ha reso lo strappo così clamoroso: quando cade un simbolo affettivo condiviso, chi guarda da casa non reagisce con distacco ma prende posizione, rilegge vecchie interviste, cerca indizi nel passato e si chiede da quanto tempo il sorriso mostrato in pubblico non corrispondesse più alla realtà privata.\n\nAnche le tempistiche delle dichiarazioni raccontano molto del clima che si era creato. Prima le smentite secche per difendere la tranquillità dei figli e spegnere le indiscrezioni, poi i comunicati separati che hanno ufficializzato la fine del matrimonio, infine la lunga stagione delle repliche indirette, dei servizi fotografici e delle ricostruzioni legali. Ogni passo ha segnato un progressivo irrigidimento, dimostrando quanto sia difficile gestire una separazione serena quando attorno ruotano interessi mediatici enormi, aspettative del pubblico e ferite emotive ancora aperte.\n\nGuardando avanti, resta evidente che entrambi stanno costruendo una fase completamente nuova della propria esistenza, con affetti diversi, nuovi progetti e una diversa consapevolezza del confine tra ciò che conviene mostrare e ciò che va protetto. Eppure, ogni volta che riemergono nuove clip o dettagli giudiziari, la memoria collettiva torna inevitabilmente a quel ventennio insieme, a ciò che ha funzionato a lungo e a ciò che a un certo punto si è spezzato senza possibilità di recupero.\n\nIn definitiva, mettere in ordine tutti i tasselli di questa vicenda non serve ad alimentare nuovo rumore, ma a restituire misura e prospettiva a una storia spesso raccontata solo per titoli sensazionalistici. Dietro i riflettori, i retroscena e le versioni contrastanti rimane il ritratto molto umano di due persone che si sono amate davanti all'Italia intera e che poi hanno dovuto affrontare, sotto lo stesso sguardo impietoso, la fine più difficile di tutte.\n\nAl di là delle tifoserie e delle indiscrezioni che continueranno a circolare ancora a lungo, questa vicenda insegna che ciò che salva o distrugge una coppia non sono mai i riflettori esterni ma la verità quotidiana costruita lontano dalle telecamere. È lì che si decide davvero il destino di ogni grande storia d'amore.",
+            "target_words": 1317,
             "stock_folder_id": "1J_O6uFXlu120FDkVC6iEidCb4KG7uLoy",
             "stock_folder_link": "https://drive.google.com/drive/folders/1J_O6uFXlu120FDkVC6iEidCb4KG7uLoy"
           }
@@ -986,7 +986,7 @@
               },
               "background": {
                 "color": "#111111",
-                "opacity": 0.72,
+                "opacity": 0.73,
                 "radius": 12,
                 "padding": [
                   14,

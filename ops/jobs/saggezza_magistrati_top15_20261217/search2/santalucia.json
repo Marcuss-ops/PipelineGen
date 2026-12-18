@@ -1,0 +1,61 @@
+{
+ "santalucia": {
+  "query": "Giuseppe Santalucia ANM magistratura intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Giuseppe Santalucia ANM magistratura intervista",
+  "channel": "ANM Associazione Nazionale Magistrati",
+  "channels": [
+   "ANM Associazione Nazionale Magistrati",
+   "ANM Associazione Nazionale Magistrati",
+   "Corriere Università e Lavoro",
+   "alanews",
+   "ANM Associazione Nazionale Magistrati",
+   "Pupia News",
+   "ANM Associazione Nazionale Magistrati",
+   "alanews"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=6Iga2w7i0EU",
+   "https://www.youtube.com/watch?v=nl1kUt_K3lo",
+   "https://www.youtube.com/watch?v=ZFWA9gAg4mY",
+   "https://www.youtube.com/watch?v=L7SyFlbMvEY",
+   "https://www.youtube.com/watch?v=mf0hxlJRpws",
+   "https://www.youtube.com/watch?v=2Se7gffgMsA",
+   "https://www.youtube.com/watch?v=lrHPGMyGi40",
+   "https://www.youtube.com/watch?v=zOAdpTpbgxE"
+  ],
+  "titles": [
+   "Giuseppe Santalucia presidente dell’Anm ospite a Tagadà 18 ottobre 2024",
+   "Intervista a Giuseppe Santalucia - 35° Congresso Nazionale ANM",
+   "Referendum Giustizia 2026 – Intervista a Giuseppe Santalucia: le ragioni del no",
+   "Giustizia, Santalucia: \"Con referendum rischio indebolimento autonomia magistratura\"",
+   "Giuseppe Santalucia a Tagadà",
+   "Roma - Intercettazioni - Audizioni - Giuseppe Santalucia (ANM)... (20.11.24)",
+   "Intervista a Giuseppe Santalucia, presidente ANM | 36º Congresso ANM",
+   "Giustizia, Santalucia: \"Riforma di un testo costituzionale ha indubbia politicità\""
+  ],
+  "durations": [
+   931,
+   164,
+   1385,
+   258,
+   982,
+   4337,
+   102,
+   141
+  ],
+  "upload_dates": [
+   "20241018",
+   "20221018",
+   "20260309",
+   "20260108",
+   "20250114",
+   "20241120",
+   "20240512",
+   "20260210"
+  ]
+ }
+}

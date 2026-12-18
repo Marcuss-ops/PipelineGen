@@ -101,6 +101,14 @@ func prepareFinalJobVideoSegments(ctx context.Context, plan *FinalJobCompiledPla
 	// failure. The decision is one value for the whole handoff because every
 	// fragment must carry the same decoder configuration.
 	identity = finalJobEarlyLaneIdentity(work, identity)
+	// Fail before any fragment is produced when a certified source declares a
+	// decoder configuration different from the ONE identity this handoff will
+	// carry. v12 forbids runtime encoding in the final job, so this mismatch
+	// can only be repaired before delivery (re-render the variant in the
+	// required lane) instead of being discovered after the full preparation.
+	if err := finalJobVerifyDeclaredSourceIdentities(work, identity); err != nil {
+		return nil, err
+	}
 	for index := range work {
 		work[index].request.ExtradataSHA256 = identity
 	}
@@ -372,6 +380,32 @@ func finalJobEarlyLaneIdentity(work []finalJobSegmentWork, identity string) stri
 		}
 	}
 	return identity
+}
+
+// finalJobVerifyDeclaredSourceIdentities rejects a plan whose already-
+// certified source metadata contradicts the handoff identity before any
+// fragment bytes are produced. Sources without a declared certificate keep the
+// historical byte-census path. The error names the segment, source digest,
+// declared avcC and required avcC so an operator can regenerate exactly that
+// variant instead of restarting the whole episode.
+func finalJobVerifyDeclaredSourceIdentities(work []finalJobSegmentWork, identity string) error {
+	expected := strings.ToLower(strings.TrimSpace(firstNonEmptyExtradata(identity)))
+	var mismatches []string
+	for _, item := range work {
+		declared := strings.ToLower(strings.TrimSpace(FinalJobStringValue(item.source["extradata_sha256"])))
+		if declared == "" {
+			continue
+		}
+		if declared != expected {
+			mismatches = append(mismatches, fmt.Sprintf("segment=%s source=%s declared_avcc=%s required_avcc=%s",
+				item.request.SegmentID, item.request.SourceSHA256, declared, expected))
+		}
+	}
+	if len(mismatches) > 0 {
+		return fmt.Errorf("final_job source decoder identity mismatch before preparation: %s; regenerate the incompatible overlay/asset variant in the %s lane or select an episode identity all sources carry",
+			strings.Join(mismatches, "; "), expected)
+	}
+	return nil
 }
 
 // prepareFinalJobSegmentsWithLaneFallback prepares the fragments on the

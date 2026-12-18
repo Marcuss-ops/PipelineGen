@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=-ED-FCFYXpA",
+ "title": "Ep. 368, 16 dicembre. Rapina in casa, Don Chisciotte senza Mancia, Cosa fare ad est di Milano",
+ "channel": "GoodMorning Milano",
+ "subject": "Andrea Ruscica e Maria Sole Barbieri",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "04:38",
+   "end": "04:52",
+   "topic": "Come si può chiamare?",
+   "vector_description": "incursione può chiamare rapina pina avvenuta casa maria sole barbieri appunto andrea andrea ruscica maria sole barbieri maria sole ruscica Andrea Ruscica e Maria Sole Barbieri GoodMorning Milano Milano San Siro villa banda sequestro",
+   "summary": "la... la…"
+  },
+  {
+   "clip_id": 2,
+   "start": "05:53",
+   "end": "06:07",
+   "topic": "Visivamente violenta, nel senso che vorrei vedere chi di noi riuscir",
+   "vector_description": "poi tutto grazie visivamente violenta senso vorrei vedere riuscir roba veramente casa maria sole barbieri maria sole barbieri Andrea Ruscica e Maria Sole Barbieri GoodMorning Milano Andrea Ruscica Milano rapina San Siro villa banda sequestro",
+   "summary": "visivamente violenta, nel senso che vorrei vedere chi di noi riuscir... cioè è una roba veramente, tu sei in casa poi perché tutto questo è avvenuto, in che maniera?…"
+  },
+  {
+   "clip_id": 3,
+   "start": "07:23",
+   "end": "07:37",
+   "topic": "Della Sera ne fa altri tre",
+   "vector_description": "tre deve sera altri lui numero giusto così fai clic colpe imprenditori Andrea Ruscica e Maria Sole Barbieri GoodMorning Milano Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "della Sera ne fa altri tre. Anche lui deve essere tre deve essere il numero giusto per perché così fai i clic…"
+  },
+  {
+   "clip_id": 4,
+   "start": "08:02",
+   "end": "08:16",
+   "topic": "Miao Today ne ha fatti, vediamo quanti",
+   "vector_description": "sui today fatti quattro gestire informazione social giornali davvero qualsiasi giornale sta Andrea Ruscica e Maria Sole Barbieri GoodMorning Milano Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "gestire è l'informazione sia sui social che sui giornali, davvero qualsiasi giornale ne sta parlando. Miao Today ne ha fatti, vediamo quanti…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "05:13",
+   "end": "05:24",
+   "topic": "Qui è difficilissimo",
+   "vector_description": "casa comunque cinque rapinatori entrano immobilizzano fascette polsi rapinano contanti via bottino Andrea Ruscica e Maria Sole Barbieri GoodMorning Milano Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "comunque cinque rapinatori entrano in casa, li immobilizzano, fascette ai polsi e rapinano la casa. €100.000 €000 in contanti via e un bottino tra gioielli e tutto che si aggira torno al milione di euro…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "06:53",
+   "end": "06:59",
+   "topic": "Lo The Show must gone sui social ed è Micid",
+   "vector_description": "the show must gone sui social micid andate vedere stories maria sole maria sole barbieri maria sole barbieri Andrea Ruscica e Maria Sole Barbieri GoodMorning Milano Andrea Ruscica Milano rapina San Siro villa banda sequestro micro",
+   "summary": "lo The Show must gone sui social ed è Micid. Se voi andate a vedere le stories di Maria Sole Barbieri, in questo momento c'è lei che sta facendo"
+  },
+  {
+   "micro_id": 2,
+   "start": "05:06",
+   "end": "05:13",
+   "topic": "Vai comunque cinque rapinatori entrano in",
+   "vector_description": "due notti pomeriggio infatti cita dire così vai comunque cinque rapinatori entrano Andrea Ruscica e Maria Sole Barbieri GoodMorning Milano Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "è due notti fa, alle 18:00 del pomeriggio, perché infatti un po' cita questa cosa anche dire 18 così. Vai comunque cinque rapinatori entrano in"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "group": "delucia",
+ "video_url": "https://www.youtube.com/watch?v=ACwHv3PdYRA",
+ "title": "Matteo Messina Denaro, le dichiarazioni del procuratore Maurizio De Lucia (25.01.24)",
+ "channel": "Contrastotv | Canale 268",
+ "celebrity": "Maurizio de Lucia",
+ "speakers": [
+  "Maurizio de Lucia"
+ ],
+ "mentioned_people": [
+  "Maurizio de Lucia",
+  "Falcone",
+  "Borsellino",
+  "Cosa Nostra"
+ ],
+ "folder_id": "1AFV4mhQTksqSskoYbEVhzlSl2a4XiXyi",
+ "subfolder_name": "20261217-clips-ACwHv3PdYRA",
+ "max_clip": 40,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:31",
+   "topic": "Nel senso che le nostre indagini ci portano a dire che la malattia non ha inciso sul",
+   "vector_description": "dire lui malattia inciso tranquillamente senso nostre indagini portano modo vivere preso Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo sentenza Palermo Milano Roma Calabria",
+   "summary": "Nel senso che le nostre indagini ci portano a dire che la malattia non ha inciso sul suo modo di vivere Cioè lui non è che è stato preso perché era malato lui viveva così cioè lui andava anche al mare tranquillamente occhiali da sole e camicia avaiana il che semmai ci…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:35",
+   "end": "01:02",
+   "topic": "Sulla attenuazione eventuale delle sue cautele perché quello cautele non ne usava nel",
+   "vector_description": "cautele attenuazione eventuale sue usava senso proteggeva evidentemente avvisava investigatori stavano facendo Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "sulla attenuazione eventuale delle sue cautele perché quello cautele non ne usava nel senso che c'era chi lo proteggeva evidentemente lo avvisava di quello che gli investigatori stavano facendo e poi c'era un enorme vantaggio che tu Se non c'hai la faccia di uno se non…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:05",
+   "end": "01:22",
+   "topic": "Noi risulta anche ora un controllo lui fu fermato non molti anni prima della cattura da",
+   "vector_description": "lui documento risulta ora controllo fermato molti anni prima cattura pattuglia carabinieri Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "noi risulta anche ora un controllo lui fu fermato non molti anni prima della cattura da una pattuglia di Carabinieri fu controllato con le identità che aveva la foto che aveva il documento era corretto e giustamente quelli lo hanno rimandato via e lui da perfetto…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:24",
+   "end": "01:32",
+   "topic": "Se ne andò quindi e c'è un problema evidentemente di investigazione in generale ma la",
+   "vector_description": "andò problema evidentemente investigazione generale malattia inciso tranne naturalmente abbiamo trovato documenti Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "se ne andò quindi e c'è un problema evidentemente di investigazione in generale ma la malattia non ha inciso su quello tranne Naturalmente il fatto che abbiamo trovato i documenti che ci hanno consentito di identificarlo ma quello è unaltra storia"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:13",
+   "topic": "Nel senso che le nostre indagini ci portano a dire che la malattia non ha inciso sul (2)",
+   "vector_description": "lui senso nostre indagini portano dire malattia inciso modo vivere preso malato Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo sentenza Palermo Milano Roma Calabria hook",
+   "summary": "Nel senso che le nostre indagini ci portano a dire che la malattia non ha inciso sul suo modo di vivere Cioè lui non è che è stato preso perché era malato lui viveva così cioè lui andava anche al mare tranquillamente occhiali"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:31",
+   "end": "00:35",
+   "topic": "Che la malattia non ha inciso per nulla sulla attenuazione eventuale delle sue",
+   "vector_description": "malattia inciso nulla attenuazione eventuale sue Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "che la malattia non ha inciso per nulla sulla attenuazione eventuale delle sue"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:16",
+   "end": "00:23",
+   "topic": "Da sole e camicia avaiana il che semmai ci deve porre come dire una riflessione a noi",
+   "vector_description": "sole camicia avaiana semmai deve porre dire riflessione Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "da sole e camicia avaiana il che semmai ci deve porre come dire una riflessione a noi"
+  }
+ ]
+}

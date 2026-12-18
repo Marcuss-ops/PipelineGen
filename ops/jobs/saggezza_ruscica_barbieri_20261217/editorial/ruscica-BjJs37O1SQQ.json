@@ -1,0 +1,84 @@
+{
+ "group": "ruscica",
+ "video_url": "https://www.youtube.com/watch?v=BjJs37O1SQQ",
+ "title": "Sequestrai e rapinati in casa, erano in cinque e armati #rapina",
+ "channel": "Otilia Lorena",
+ "celebrity": "Andrea Ruscica e Maria Sole Barbieri",
+ "speakers": [
+  "Otilia Lorena"
+ ],
+ "mentioned_people": [
+  "Maria Sole Barbieri",
+  "Maria Sole",
+  "Barbieri",
+  "Milano",
+  "Carabinieri",
+  "Andrea Ruscica",
+  "San Siro"
+ ],
+ "folder_id": "1zZR5lQPuqZ7-GceZmA_j0n1e3PC1it21",
+ "subfolder_name": "20261217-clips-BjJs37O1SQQ",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:07",
+   "end": "00:21",
+   "topic": "Questa scena è ripresa dalle telecamere di sicurezza e si vedono",
+   "vector_description": "maria pubblicato sole barbieri lunedì dicembre villa milano intorno trovava palestra privata maria sole barbieri maria sole Andrea Ruscica e Maria Sole Barbieri Otilia Lorena Andrea Ruscica rapina San Siro banda sequestro",
+   "summary": "pubblicato da Maria Sole Barbieri, che lunedì 14 dicembre, nella sua villa a Milano, intorno alle 18:00, Maria si trovava nella sua palestra privata in casa sua. Si stava allenando tranquillamente quando, all'improvviso cinque uomini incappucciati fanno irruzione…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:38",
+   "end": "00:52",
+   "topic": "Poi Maria è stata legata e portata di peso in un'altra stanza",
+   "vector_description": "poi maria forte legata portata peso altra stanza aggressori andati giro villa Andrea Ruscica e Maria Sole Barbieri Otilia Lorena Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro banda sequestro",
+   "summary": "forte. Poi Maria è stata legata e portata di peso in un'altra stanza…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:06",
+   "end": "01:19",
+   "topic": "Il valore complessivo della refurtiva è stato stimato in oltre €1 milione",
+   "vector_description": "rapinatori riusciti scappare circa contanti orologi lusso gioielli altri oggetti preziosi valore maria sole Andrea Ruscica e Maria Sole Barbieri Otilia Lorena Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "I rapinatori sono riusciti a scappare con circa €100.000 in contanti, orologi di lusso, gioielli e altri oggetti preziosi. Il valore complessivo della refurtiva è stato stimato in oltre €1 milione…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:21",
+   "end": "01:35",
+   "topic": "Al momento, i cinque responsabili risultano ancora ricercati",
+   "vector_description": "aver scelto parlarne pubblicamente pubblicare quel video cercare elaborare successo momento cinque carabinieri Andrea Ruscica e Maria Sole Barbieri Otilia Lorena Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "aver scelto di parlarne pubblicamente e di pubblicare quel video anche per cercare di elaborare quello che le è successo. Al momento, i cinque responsabili risultano ancora ricercati…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:52",
+   "end": "01:06",
+   "topic": "Cassaforte, dove dentro c'erano gioielli e altre cose preziose",
+   "vector_description": "cassaforte dentro gioielli altre cose preziose bambino casa trovava babysitter sentendo stava Andrea Ruscica e Maria Sole Barbieri Otilia Lorena Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "cassaforte, dove dentro c'erano gioielli e altre cose preziose. Anche il loro bambino era in casa, che si trovava con la babysitter al E lei, sentendo quello che stava succedendo, si è nascosta con lui ed è riuscita a chiamare la polizia…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:02",
+   "end": "00:07",
+   "topic": "Questo video è stato pubblicato da Maria Sole Barbieri, che",
+   "vector_description": "dopo succede genere difficile sentirsi nuovo sicuro casa propria video pubblicato maria maria sole barbieri maria sole barbieri Andrea Ruscica e Maria Sole Barbieri Otilia Lorena Andrea Ruscica Milano rapina San Siro villa banda sequestro micro",
+   "summary": "Dopo che ti succede una cosa del genere, è difficile sentirsi di nuovo al sicuro in casa propria. Questo video è stato pubblicato da Maria Sole Barbieri, che"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:26",
+   "end": "00:32",
+   "topic": "Maria si è anche rotta una costola, ha sbattuto la testa, le hanno procurato moltissimi",
+   "vector_description": "maria rotta costola sbattuto testa procurato moltissimi lividi raccontato poteva muoversi alcun Andrea Ruscica e Maria Sole Barbieri Otilia Lorena Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "Maria si è anche rotta una costola, ha sbattuto la testa, le hanno procurato moltissimi lividi e ha raccontato che non poteva muoversi in alcun modo"
+  }
+ ]
+}

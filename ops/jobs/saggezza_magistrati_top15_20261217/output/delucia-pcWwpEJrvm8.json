@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=pcWwpEJrvm8",
+ "title": "Intervista integrale al procuratore Maurizio De Lucia su Messina Denaro",
+ "channel": "Gli eroi della legalita'",
+ "subject": "Maurizio de Lucia",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:31",
+   "topic": "Procuratore De Lucia, sono trascorsi 3 anni dall'arresto di Matteo Messina Denaro",
+   "vector_description": "denaro ancora procuratore lucia trascorsi anni dall arresto matteo messina caccia oltre di matteo de lucia messina denaro matteo messina denaro Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "Procuratore De Lucia, sono trascorsi 3 anni dall'arresto di Matteo Messina Denaro. È ancora caccia, oltre ai favoreggiatori non ancora identificati anche ai soldi, l'immenso patrimonio accumulato dal boss…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:34",
+   "end": "01:03",
+   "topic": "Si è parlato dell'archivio di Matteo Messina Denaro, voi lo state ancora cercando",
+   "vector_description": "molto indagini ancora obiettivo proprio individuare ricchezze giudichiamo importanti sparse diversi territori cosa nostra di matteo messina denaro matteo messina denaro Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo sentenza Palermo Milano Roma Calabria",
+   "summary": "obiettivo è proprio quello di individuare ricchezze che noi giudichiamo essere molto importanti che sono sparse su diversi territori, non solo nazionali, quindi sono indagini complicate, ma sono indagini che in questo momento sono abbastanza avanzate…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:43",
+   "end": "01:22",
+   "topic": "Complicate, ma sono indagini che in questo momento sono abbastanza avanzate",
+   "vector_description": "ancora mafia pezzi complicate indagini momento abbastanza avanzate parlato dell archivio matteo cosa nostra di matteo messina denaro matteo messina denaro Maurizio de Lucia magistrato magistratura giustizia antimafia procura processo sentenza Palermo Milano Roma Calabria",
+   "summary": "complicate, ma sono indagini che in questo momento sono abbastanza avanzate. Si è parlato dell'archivio di Matteo Messina Denaro, voi lo state ancora cercando…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:22",
+   "end": "01:31",
+   "topic": "Definire, che la mafia conosce bene e devo dire anche questi pezzi di borghesia mafiosa",
+   "vector_description": "mafia bene definire conosce devo dire questi pezzi borghesia mafiosa conoscono sufficientemente Maurizio de Lucia magistrato magistratura giustizia antimafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "definire, che la mafia conosce bene e devo dire anche questi pezzi di borghesia mafiosa conoscono sufficientemente bene la mafia Да."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:04",
+   "end": "00:14",
+   "topic": "Procuratore De Lucia, sono trascorsi 3 anni dall'arresto di Matteo Messina Denaro (2)",
+   "vector_description": "ancora procuratore lucia trascorsi anni dall arresto matteo messina denaro caccia oltre di matteo de lucia messina denaro matteo messina denaro Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "Procuratore De Lucia, sono trascorsi 3 anni dall'arresto di Matteo Messina Denaro. È ancora caccia, oltre ai favoreggiatori non ancora identificati anche ai soldi, l'immenso patrimonio accumulato dal boss…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:03",
+   "end": "01:08",
+   "topic": "Tra virgolette di Cosa Nostra?",
+   "vector_description": "virgolette nostra mafia sempre organizzazione guerra anni corleonesi cercato cosa nostra Maurizio de Lucia magistrato magistratura giustizia antimafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "tra virgolette di Cosa Nostra? La mafia è sempre stata un'organizzazione che più che fare la guerra allo Stato, come è stato nei 30 anni corleonesi, ha cercato"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:15",
+   "end": "01:22",
+   "topic": "L'intenzione è proprio quella di tornare a dialogare, diciamo così, con questi pezzi di",
+   "vector_description": "intenzione proprio quella tornare dialogare diciamo così questi pezzi borghesia mafiosa suol Maurizio de Lucia magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "l'intenzione è proprio quella di tornare a dialogare, diciamo così, con questi pezzi di borghesia mafiosa, come si suol definire, che la mafia conosce bene e"
+  }
+ ]
+}

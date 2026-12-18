@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=pOA3O3BYrWs",
+ "title": "Sequestrati e rapinati influencer e imprenditore. Un bottino da quasi un milione di euro.",
+ "channel": "Stefano Corradino",
+ "subject": "Andrea Ruscica e Maria Sole Barbieri",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:18",
+   "topic": "Sono cinque a volto coperto dell'Est Europa, ipotizzano i carabinieri",
+   "vector_description": "marito cinque volto coperto dell est europa ipotizzano carabinieri fanno irruzione villa andrea ruscica maria sole ruscica barbieri san siro milano Andrea Ruscica e Maria Sole Barbieri Stefano Corradino Maria Sole Barbieri rapina banda sequestro",
+   "summary": "Sono cinque a volto coperto dell'Est Europa, ipotizzano i carabinieri. Fanno irruzione nella villa, zona San Siro a Milano…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:24",
+   "end": "00:38",
+   "topic": "Riuscivo a muovermi",
+   "vector_description": "riuscivo muovermi malviventi trafugano contanti gioielli orologi valore circa milione euro babysitter carabinieri Andrea Ruscica e Maria Sole Barbieri Stefano Corradino Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "riuscivo a muovermi. I malviventi trafugano €100.000 in contanti e gioielli e orologi per un valore di circa 1 milione di euro…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:49",
+   "end": "01:02",
+   "topic": "Lasciano l'auto e fuggono a piedi",
+   "vector_description": "lasciano auto fuggono piedi veicolo trovati arnesi scasso radioportatili targhe gemmer dispositivo Andrea Ruscica e Maria Sole Barbieri Stefano Corradino Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "lasciano l'auto e fuggono a piedi. Nel veicolo vengono trovati arnesi per lo scasso, radioportatili, sei targhe e un gemmer, un dispositivo che disturba i segnali di comunicazione…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:05",
+   "end": "01:16",
+   "topic": "È stata pubblicata dalla stessa influencer sul suo profilo Instagram",
+   "vector_description": "pubblicata stessa influencer profilo instagram post accompagnato musica hard rock frase entra Andrea Ruscica e Maria Sole Barbieri Stefano Corradino Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "ed è stata pubblicata dalla stessa influencer sul suo profilo Instagram. Il post è accompagnato da una musica hard rock e dalla frase \"Entra nel mio film ti accompagno\"."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:38",
+   "end": "00:49",
+   "topic": "Poi lasciano l'auto e fuggono a piedi",
+   "vector_description": "auto poi salgono bordo vetri oscurati restano bloccati traffico carabinieri tentano aprire Andrea Ruscica e Maria Sole Barbieri Stefano Corradino Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "salgono a bordo di un'auto con i vetri oscurati, poi restano bloccati nel traffico e quando i carabinieri tentano di aprire lo sportello ripartono a tutta velocità speronando altre macchine. Poi lasciano l'auto e fuggono a piedi…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:01",
+   "end": "01:05",
+   "topic": "Della rapina è stata ripresa dalle telecamere della zona fitness della casa ed è stata",
+   "vector_description": "rapina ripresa telecamere zona fitness casa pubblicata stessa Andrea Ruscica e Maria Sole Barbieri Stefano Corradino Andrea Ruscica Maria Sole Barbieri Milano San Siro villa banda sequestro micro",
+   "summary": "della rapina è stata ripresa dalle telecamere della zona fitness della casa ed è stata pubblicata dalla stessa"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:18",
+   "end": "00:25",
+   "topic": "Marito vengono legati e minacciati con le armi",
+   "vector_description": "marito legati minacciati armi provato diciamo divincolarmi riuscita riuscivo muovermi malviventi trafugano Andrea Ruscica e Maria Sole Barbieri Stefano Corradino Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "marito vengono legati e minacciati con le armi. Io ho provato anche, diciamo, a divincolarmi, non ci sono riuscita, non riuscivo a muovermi. I malviventi trafugano €100.000 in"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "dolci": {
+  "query": "Alessandra Dolci magistrata antimafia intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Alessandra Dolci magistrata antimafia intervista",
+  "channel": "Roberto Dall'Acqua",
+  "channels": [
+   "Roberto Dall'Acqua",
+   "Premio Giorgio Ambrosoli",
+   "Espansione Tv",
+   "Rai",
+   "Voglio Scendere",
+   "Qui Como",
+   "WordNews",
+   "WikiMafia"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=9IMiO5i9R6A",
+   "https://www.youtube.com/watch?v=1c5QXuL0Ou4",
+   "https://www.youtube.com/watch?v=Y2xXsNWbsFY",
+   "https://www.youtube.com/watch?v=IZP37lkkR8s",
+   "https://www.youtube.com/watch?v=irX_4QxtODk",
+   "https://www.youtube.com/watch?v=Tu-r0aCJqnw",
+   "https://www.youtube.com/watch?v=Dd924HVwh90",
+   "https://www.youtube.com/watch?v=wfnHrEvpH4o"
+  ],
+  "titles": [
+   "Alessandra Dolci magistrato",
+   "Alessandra Dolci: menzione speciale Premio Giorgio Ambrosoli per l'ex procuratore antimafia milanese",
+   "Etg - 'Ndrangheta nel Comasco, parla il pm Dolci",
+   "Nord: parla la direzione antimafia - Anni 20 del 15/04/2021",
+   "Ndrangheta a Milano - Alessandra Dolci",
+   "alessandra dolci intervista",
+   "Intervento di Alessandra Dolci, Procuratrice Antimafia, coordinatrice DDA di Milano",
+   "LA MAFIA DENTRO DI NOI - 9 - Alessandra Dolci"
+  ],
+  "durations": [
+   119,
+   378,
+   168,
+   305,
+   79,
+   437,
+   1519,
+   420
+  ],
+  "upload_dates": [
+   "20251213",
+   "20260724",
+   "20160226",
+   "20210415",
+   "20111201",
+   "20141219",
+   "20251130",
+   "20190223"
+  ]
+ }
+}

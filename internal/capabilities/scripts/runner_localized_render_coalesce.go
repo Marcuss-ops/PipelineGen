@@ -437,29 +437,31 @@ func localizedRenderCoalesceKey(in LocalizedRenderInput) (string, bool) {
 		return "", false
 	}
 	doc := struct {
-		RunID                string `json:"run_id"`
-		ClipID               string `json:"clip_id"`
-		ClipAssetID          string `json:"clip_asset_id"`
-		ClipSHA256           string `json:"clip_sha256"`
-		ClipDurationMS       int64  `json:"clip_duration_ms"`
-		Language             string `json:"language"`
-		SourceLanguage       string `json:"source_language"`
-		FinalJob             bool   `json:"final_job"`
-		SkipDrivePublication bool   `json:"skip_drive_publication"`
-		Render               string `json:"render"`
-		Overlays             string `json:"overlays"`
+		RunID                   string `json:"run_id"`
+		ClipID                  string `json:"clip_id"`
+		ClipAssetID             string `json:"clip_asset_id"`
+		ClipSHA256              string `json:"clip_sha256"`
+		ClipDurationMS          int64  `json:"clip_duration_ms"`
+		Language                string `json:"language"`
+		SourceLanguage          string `json:"source_language"`
+		FinalJob                bool   `json:"final_job"`
+		RequiredExtradataSHA256 string `json:"required_extradata_sha256,omitempty"`
+		SkipDrivePublication    bool   `json:"skip_drive_publication"`
+		Render                  string `json:"render"`
+		Overlays                string `json:"overlays"`
 	}{
-		RunID:                in.RunID,
-		ClipID:               in.ClipID,
-		ClipAssetID:          in.ClipAssetID,
-		ClipSHA256:           in.ClipSHA256,
-		ClipDurationMS:       in.ClipDurationMS,
-		Language:             string(in.Language),
-		SourceLanguage:       string(in.SourceLanguage),
-		FinalJob:             in.FinalJob,
-		SkipDrivePublication: in.SkipDrivePublication,
-		Render:               string(render),
-		Overlays:             string(overlays),
+		RunID:                   in.RunID,
+		ClipID:                  in.ClipID,
+		ClipAssetID:             in.ClipAssetID,
+		ClipSHA256:              in.ClipSHA256,
+		ClipDurationMS:          in.ClipDurationMS,
+		Language:                string(in.Language),
+		SourceLanguage:          string(in.SourceLanguage),
+		FinalJob:                in.FinalJob,
+		RequiredExtradataSHA256: in.RequiredExtradataSHA256,
+		SkipDrivePublication:    in.SkipDrivePublication,
+		Render:                  string(render),
+		Overlays:                string(overlays),
 	}
 	body, err := json.Marshal(doc)
 	if err != nil {

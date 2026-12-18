@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=TmusfkOAVjA",
+ "title": "Gherardo Colombo e l'arresto di Enzo Tortora nel 1983 | Che tempo che fa",
+ "channel": "NOVE",
+ "subject": "Gherardo Colombo",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:00",
+   "end": "00:40",
+   "topic": "Non c'entravo niente perché stavo a Milano e i fatti sono avvenuti a Napoli",
+   "vector_description": "mai facevo vede giugno torto arrestato giudice istruttore entravo niente stavo milano Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Roma Calabria",
+   "summary": "Vede, io nel 1983, era il giugno 83 quando Torto è stato arrestato, facevo il giudice istruttore. Non c'entravo niente perché stavo a Milano e i fatti sono avvenuti a Napoli…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:50",
+   "end": "01:21",
+   "topic": "Che non si siano andati a cercare di verificare quello che dicevano",
+   "vector_description": "volte bisogna successo siano andati cercare verificare dicevano difficile difficilissimo secondo estremamente Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "e che non si siano andati a cercare di verificare quello che dicevano. Delle volte è difficile, difficilissimo…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:10",
+   "end": "01:40",
+   "topic": "È una cosa, a me è successo di farlo, mi è successo anche più volte, no?",
+   "vector_description": "successo libertà caspita ciao farlo volte sempre messo grandissimo imbarazzo stesso personale Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "È una cosa, a me è successo di farlo, mi è successo anche più volte, no? E' una cosa che mi ha sempre messo in grandissimo imbarazzo con me stesso…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:22",
+   "end": "01:40",
+   "topic": "Perché la libertà personale è qualche cosa di preziosissimo",
+   "vector_description": "libertà caspita ciao personale qualche preziosissimo preziosa mondo abbiamo costituzione cura qualsiasi Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "Perché la libertà personale è qualche cosa di preziosissimo. È la cosa più preziosa al mondo…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:40",
+   "end": "00:50",
+   "topic": "Gli unici elementi, per quello che ne so, erano costituiti dalle dichiarazioni di",
+   "vector_description": "unici elementi costituiti dichiarazioni alcuni collaboratori giustizia fin fine qualcosa incredibile credo Gherardo Colombo magistrato magistratura antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "Gli unici elementi, per quello che ne so, erano costituiti dalle dichiarazioni di alcuni collaboratori di giustizia che hanno fatto alla fin fine qualcosa di incredibile perché io credo, gli altri non li ho letti e che non si siano andati…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:00",
+   "end": "00:10",
+   "topic": "Vede, io nel 1983, era il giugno 83 quando Torto è stato arrestato, facevo il giudice",
+   "vector_description": "vede giugno torto arrestato facevo giudice istruttore Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "Vede, io nel 1983, era il giugno 83 quando Torto è stato arrestato, facevo il giudice istruttore."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:32",
+   "end": "00:40",
+   "topic": "È stata una cosa terribile che non dovrebbe succedere mai, mai e poi mai",
+   "vector_description": "mai terribile dovrebbe succedere poi unici elementi costituiti dichiarazioni alcuni collaboratori giustizia Gherardo Colombo magistrato magistratura antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "È stata una cosa terribile che non dovrebbe succedere mai, mai e poi mai. Gli unici elementi, per quello che ne so, erano costituiti dalle dichiarazioni di alcuni collaboratori di giustizia"
+  }
+ ]
+}

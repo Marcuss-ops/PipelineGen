@@ -513,6 +513,13 @@ func isTerminalOutboxStatus(status string) bool {
 	return event.IsTerminalOutboxStatus(status)
 }
 
+// isFailedOutboxStatus delegates to the canonical failed-terminal predicate
+// (dead_letter / legacy dead). completed and superseded are success terminals
+// and must not be treated as a suppressed delivery by idempotent producers.
+func isFailedOutboxStatus(status string) bool {
+	return event.IsFailedOutboxStatus(status)
+}
+
 // ── absorbed from metadata_export_resolver.go ──
 
 // MetadataExportResolver reads media identity and event scope from the

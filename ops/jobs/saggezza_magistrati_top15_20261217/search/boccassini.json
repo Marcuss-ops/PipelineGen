@@ -1,0 +1,36 @@
+{
+ "boccassini": {
+  "query": "Ilda Boccassini intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Ilda Boccassini intervista",
+  "channel": "filippo sangalli",
+  "channels": [
+   "filippo sangalli",
+   "Marcello Quinci",
+   "Ateneo Veneto"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=x4QLboJ6nUI",
+   "https://www.youtube.com/watch?v=3eJFfmgZqjI",
+   "https://www.youtube.com/watch?v=cSYbUTU1DRc"
+  ],
+  "titles": [
+   "Enzo Biagi intervista Ilda Boccassini Il Fatto 20 2 1998",
+   "ILDA BOCCASSINI - LA STANZA NUMERO 30 - CRONACHE DI UNA VITA",
+   "Ilda Boccassini e le cronache di una vita da magistrato"
+  ],
+  "durations": [
+   258,
+   3455,
+   5311
+  ],
+  "upload_dates": [
+   "20140331",
+   "20260320",
+   "20231024"
+  ]
+ }
+}

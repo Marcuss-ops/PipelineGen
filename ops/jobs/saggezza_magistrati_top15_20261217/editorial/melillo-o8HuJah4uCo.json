@@ -1,0 +1,81 @@
+{
+ "group": "melillo",
+ "video_url": "https://www.youtube.com/watch?v=o8HuJah4uCo",
+ "title": "Messina: Giovanni Melillo, Procuratore Nazionale Antimafia e Antiterrorismo all'Unime",
+ "channel": "StrettoWebTV",
+ "celebrity": "Giovanni Melillo",
+ "speakers": [
+  "Giovanni Melillo"
+ ],
+ "mentioned_people": [
+  "Giovanni Melillo",
+  "Falcone",
+  "Borsellino",
+  "Cosa Nostra"
+ ],
+ "folder_id": "1iTe4io--01t0YEt8P-Rnj5npAP3Io8k3",
+ "subfolder_name": "20261217-clips-o8HuJah4uCo",
+ "max_clip": 40,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:33",
+   "topic": "Dimensione del pericolo è globale questo ovviamente evento molto più con le cose quindi",
+   "vector_description": "prego nazionale tantissimo europeo bisogna creare registrazione qualche modo combattere occorre soprattutto Giovanni Melillo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "Prego. Prego…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:35",
+   "end": "00:59",
+   "topic": "Ovviamente evento molto più con le cose quindi mi fa importante perché sono confronto",
+   "vector_description": "ovviamente evento molto cose importante confronto suioni generale stiamo dirazione traitoozione Giovanni Melillo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "ovviamente evento molto più con le cose quindi mi fa importante perché sono confronto suioni che sono quali sono in generale stiamo dirazione traitoozione"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:59",
+   "end": "01:31",
+   "topic": "Dirazione traitoozione sempre più perché seono massiva energetico e che compò che",
+   "vector_description": "dirazione traitoozione sempre seono massiva energetico compò comportano tecniche simulazione diamento Giovanni Melillo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "dirazione traitoozione sempre più perché seono massiva energetico e che compò che comportano di tecniche di simulazione diamento. Come ci si"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:13",
+   "end": "01:36",
+   "topic": "Come ci si beh, non è una domanda una battuta",
+   "vector_description": "sempre seono massiva energetico compò comportano tecniche simulazione diamento domanda battuta Giovanni Melillo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "sempre più perché seono massiva energetico e che compò che comportano di tecniche di simulazione diamento. Come ci si beh, non è una domanda una battuta."
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:25",
+   "end": "00:35",
+   "topic": "Sono un legame forte per paesi europei",
+   "vector_description": "legame forte paesi europei dimensione pericolo globale ovviamente evento molto cose Giovanni Melillo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "sono un legame forte per paesi europei. dimensione del pericolo è globale questo ovviamente evento molto più con le cose quindi mi"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:13",
+   "end": "00:20",
+   "topic": "Europeo bisogna creare una registrazione che in qualche modo combattere di occorre",
+   "vector_description": "europeo bisogna creare registrazione qualche modo combattere occorre soprattutto sviluppare applicazione degli Giovanni Melillo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "europeo bisogna creare una registrazione che in qualche modo combattere di occorre soprattutto sviluppare l'applicazione degli strumenti di"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:05",
+   "end": "00:11",
+   "topic": "Anche di nazionale tantissimo perché europeo bisogna creare una registrazione",
+   "vector_description": "prego nazionale tantissimo europeo bisogna creare registrazione Giovanni Melillo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "Prego. Prego. Anche di nazionale tantissimo perché europeo bisogna creare una registrazione"
+  }
+ ]
+}

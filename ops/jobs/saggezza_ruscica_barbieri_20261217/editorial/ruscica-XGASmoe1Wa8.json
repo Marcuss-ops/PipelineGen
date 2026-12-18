@@ -1,0 +1,85 @@
+{
+ "group": "ruscica",
+ "video_url": "https://www.youtube.com/watch?v=XGASmoe1Wa8",
+ "title": "Rapina da film in villa a Milano: famiglia sotto choc - 1mattina News 16/12/2026",
+ "channel": "Rai",
+ "celebrity": "Andrea Ruscica e Maria Sole Barbieri",
+ "speakers": [
+  "Rai"
+ ],
+ "mentioned_people": [
+  "Andrea Ruscica",
+  "Maria Sole Barbieri",
+  "Maria Sole",
+  "Ruscica",
+  "Barbieri",
+  "San Siro",
+  "Carabinieri",
+  "Milano"
+ ],
+ "folder_id": "1zZR5lQPuqZ7-GceZmA_j0n1e3PC1it21",
+ "subfolder_name": "20261217-clips-XGASmoe1Wa8",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:20",
+   "topic": "Telecamere in casa di una coppia di imprenditori",
+   "vector_description": "telecamere casa coppia imprenditori maria sole barbieri personal trainer influencer prima bloccata maria sole barbieri maria sole Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Milano rapina San Siro villa banda sequestro",
+   "summary": "telecamere in casa di una coppia di imprenditori. Lei, Maria Sole Barbieri personal trainer e influencer, è la prima a essere bloccata dai ladri…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:19",
+   "end": "00:33",
+   "topic": "Riuscivo a muovermi",
+   "vector_description": "riuscivo muovermi mostrano aggressivi pistola spranghe tutto pochi attimi immobilizzati domestica madre andrea ruscica ruscica Andrea Ruscica e Maria Sole Barbieri Rai Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "riuscivo a muovermi. Si mostrano aggressivi…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:21",
+   "end": "00:35",
+   "topic": "Si mostrano aggressivi",
+   "vector_description": "orologi mostrano aggressivi pistola spranghe tutto pochi attimi immobilizzati domestica madre marito andrea ruscica ruscica Andrea Ruscica e Maria Sole Barbieri Rai Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "Si mostrano aggressivi. Pistola eh spranghe, tutto…"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:45",
+   "end": "00:59",
+   "topic": "Piccolo e quindi ho detto, se si fa sentire, piange, lo prendono",
+   "vector_description": "parte babysitter piccolo sentire piange prendono riusciti nascondersi dietro valigia bunker abbiamo san siro carabinieri Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina villa banda sequestro",
+   "summary": "babysitter. Piccolo e quindi ho detto, se si fa sentire, piange, lo prendono…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:35",
+   "end": "00:45",
+   "topic": "Loro volevano molto di più",
+   "vector_description": "molto pesanti babysitter orologi volevano arrabbiati insomma son casa figli coppia mesi Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "orologi. E loro volevano molto di più…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:59",
+   "end": "01:05",
+   "topic": "Vicino a San Siro",
+   "vector_description": "vicino san siro parte inseguimento fino tangenziale auto abbandonata ruota bucata san siro Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina villa banda sequestro micro",
+   "summary": "vicino a San Siro. Parte un inseguimento fino alla tangenziale. L'auto viene abbandonata con una ruota bucata."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:06",
+   "end": "00:13",
+   "topic": "Telecamere in casa di una coppia di imprenditori (2)",
+   "vector_description": "telecamere casa coppia imprenditori maria sole barbieri personal trainer influencer prima bloccata maria sole barbieri maria sole Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Milano rapina San Siro villa banda sequestro micro",
+   "summary": "telecamere in casa di una coppia di imprenditori. Lei, Maria Sole Barbieri personal trainer e influencer, è la prima a essere bloccata dai ladri."
+  }
+ ]
+}

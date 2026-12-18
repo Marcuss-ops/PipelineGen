@@ -1,0 +1,97 @@
+{
+ "group": "lovoi",
+ "video_url": "https://www.youtube.com/watch?v=TcNkrLoQaLk",
+ "title": "Lo Voi a congresso Md: \"porto mio saluto e quello del plotone...\"",
+ "channel": "alanews",
+ "celebrity": "Francesco Lo Voi",
+ "speakers": [
+  "Francesco Lo Voi"
+ ],
+ "mentioned_people": [
+  "Francesco Lo Voi",
+  "Falcone",
+  "Borsellino",
+  "Cosa Nostra"
+ ],
+ "folder_id": "1YEfJXnC8dKMrxfrQdAUCc5fVzut33XrF",
+ "subfolder_name": "20261217-clips-TcNkrLoQaLk",
+ "max_clip": 40,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:31",
+   "end": "01:01",
+   "topic": "Avrei voluto esporre, sono già stati abbondantemente affront ontati, scavati, proposti",
+   "vector_description": "mio avrei voluto esporre già abbondantemente affront ontati scavati proposti illustrati ovviamente Francesco Lo Voi magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "avrei voluto esporre, sono già stati abbondantemente affront ontati, scavati, proposti illustrati, il che ovviamente riduce a vostro beneficio il tempo del mio intervento e non solo al saluto che porto a nome mio personale e del Plutone della Procura della Repubblica"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:19",
+   "end": "01:47",
+   "topic": "Vorrei fare gaffe perché anche i miei 45 ormai anni di servizio possono giustificare",
+   "vector_description": "vorrei gaffe miei ormai anni servizio possono giustificare qualche defaglianza pneonica impressione Francesco Lo Voi magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "vorrei fare gaffe perché anche i miei 45 ormai anni di servizio possono giustificare qualche defaglianza pneonica, ma mi viene l'impressione che questa sia la prima volta di in cui sono stato invitato a un congresso di magistratura democratica e il che non comportava…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:58",
+   "end": "02:26",
+   "topic": "Ecco, io credo che questa occasione, questo e questo congresso, specie per il momento",
+   "vector_description": "stesso particolarmente tempo sospetto potessi inquinato evoluzioni rivoluzionarie progressiste devo dire tanti Francesco Lo Voi magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "stesso tempo e non c'era il sospetto che potessi io stesso essere inquinato AT e dalle evoluzioni rivoluzionarie e particolarmente progressiste e devo dire in tanti casi particolarmente necessarie e ideate e portate avanti da magistratura democratica…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:28",
+   "end": "02:56",
+   "topic": "Ci troviamo debba rappresentare eh un qualcosa in più rispetto a quanto e noi, mi ci",
+   "vector_description": "abbiamo vissuto nell associazionismo troviamo debba rappresentare qualcosa rispetto quanto metto anch Francesco Lo Voi magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "ci troviamo debba rappresentare eh un qualcosa in più rispetto a quanto e noi, mi ci metto anch'io, e abbiamo vissuto e nell'associazionismo…"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:10",
+   "end": "03:38",
+   "topic": "Indicazione in termini negativi, ma in quanto sommatoria di gruppi associativi diversi",
+   "vector_description": "riuscivano diversi diverse dell associazionismo indicazione termini negativi quanto sommatoria gruppi associativi Francesco Lo Voi magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "indicazione in termini negativi, ma in quanto sommatoria di gruppi associativi diversi…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:47",
+   "end": "01:58",
+   "topic": "Inquinare con le mie idee notoriamente reazionarie e le prospettive e rivoluzionarie di",
+   "vector_description": "inquinare mie idee notoriamente reazionarie prospettive rivoluzionarie magistratura democratica stesso tempo sospetto Francesco Lo Voi magistrato giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "inquinare con le mie idee notoriamente reazionarie e le prospettive e rivoluzionarie di magistratura democratica, ma allo stesso tempo e non c'era il sospetto che"
+  },
+  {
+   "hook_id": 2,
+   "start": "01:01",
+   "end": "01:15",
+   "topic": "Della Procura della Repubblica che non ma che porto con particolare piacere per avere",
+   "vector_description": "procura repubblica porto particolare piacere ricevuto invito Francesco Lo Voi magistrato magistratura giustizia antimafia mafia processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "della Procura della Repubblica che non ma che porto con particolare piacere per avere ricevuto questo invito e io non"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:12",
+   "end": "00:19",
+   "topic": "Intervengo dopo una tavola rotonda particolarmente ricca e coinvolgente che ha fatto sì",
+   "vector_description": "intervengo dopo tavola rotonda particolarmente ricca coinvolgente buona parte Francesco Lo Voi magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "Intervengo dopo una tavola rotonda particolarmente ricca e coinvolgente che ha fatto sì che buona parte dei"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:24",
+   "end": "00:31",
+   "topic": "Concetti che brevemente, come si avvice a un saluto in realtà avrei voluto esporre",
+   "vector_description": "concetti brevemente avvice saluto realtà avrei voluto esporre già Francesco Lo Voi magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "concetti che brevemente, come si avvice a un saluto in realtà avrei voluto esporre, sono già stati"
+  }
+ ]
+}

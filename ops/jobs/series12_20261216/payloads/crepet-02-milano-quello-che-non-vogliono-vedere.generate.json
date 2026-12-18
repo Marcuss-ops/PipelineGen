@@ -121,11 +121,11 @@
         "fallback_policy": "strict"
       },
       "script_params": {
-        "target_words": 1422,
+        "target_words": 1635,
         "segment_words": 150,
         "concurrency": 3,
-        "min_total_words": 1272,
-        "max_total_words": 1622,
+        "min_total_words": 1485,
+        "max_total_words": 1835,
         "min_duration_ms": 1800000,
         "max_duration_ms": 3600000,
         "source_text_verbatim": true,
@@ -209,8 +209,8 @@
             "id": "cap-01",
             "kind": "narration",
             "topic": "Raccordo: piazza duomo campo di battaglia",
-            "source_text": "Osserva bene cosa accade qui intorno a piazza duomo campo di battaglia prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "Osserva bene cosa viene raccontato su piazza duomo campo di battaglia: è uno snodo chiave per leggere la cronaca milanese oltre i soliti titoli rapidi dei social.",
+            "target_words": 27,
             "clip_ids": [
               "19gEsKCOMV3s4ZpdgAPEKxxyX5UQbTMnf"
             ],
@@ -312,8 +312,8 @@
             "id": "cap-02",
             "kind": "narration",
             "topic": "Raccordo: violenza giovanile l analisi di crepet p",
-            "source_text": "Tieni bene a mente questo snodo centrale su violenza giovanile l analisi di per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Prima della prossima sequenza tieni a mente questo punto su violenza giovanile l analisi di crepet: mostra senza filtri la distanza crescente tra il mondo degli adulti e quello dei ragazzi.",
+            "target_words": 31,
             "clip_ids": [
               "14EYHXz6lyHgmrCjG6ttVZ4G0Xh5UsVw3"
             ],
@@ -415,8 +415,8 @@
             "id": "cap-03",
             "kind": "narration",
             "topic": "Raccordo: diseguaglianze e societ dei consumi",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a diseguaglianze e societ dei consumi da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Ecco un estratto diretto su diseguaglianze e societ dei consumi: ascolta i dettagli fino in fondo perché si collegano subito con le immagini e le analisi che seguono.",
+            "target_words": 28,
             "clip_ids": [
               "1BLFNcMDWSig17wxqz3Kp2crg6Gl_gqqs"
             ],
@@ -518,8 +518,8 @@
             "id": "cap-04",
             "kind": "narration",
             "topic": "Raccordo: insomma questa roba qui a milano in ques",
-            "source_text": "Ascolta con molta attenzione questo passaggio su insomma questa roba qui a prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Ascolta con attenzione questo passaggio su insomma questa roba qui a milano: qui emerge chiaramente il legame tra quanto accaduto a Milano e il vuoto educativo denunciato da Paolo Crepet.",
+            "target_words": 30,
             "clip_ids": [
               "1OB48CtIJ_5PW7QN_KuvNpblPN7SHCYEu"
             ],
@@ -621,8 +621,8 @@
             "id": "cap-05",
             "kind": "narration",
             "topic": "Raccordo: sembra aver avuto effetti inibitori dal",
-            "source_text": "Qui emerge subito un punto chiave su sembra aver avuto effetti inibitori da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Osserva bene cosa viene raccontato su sembra aver avuto effetti inibitori dal: è uno snodo chiave per leggere la cronaca milanese oltre i soliti titoli rapidi dei social.",
+            "target_words": 28,
             "clip_ids": [
               "1JM4oh52Vopgz1VyTrES7IXeLDgTqdvaj"
             ],
@@ -724,8 +724,8 @@
             "id": "cap-06",
             "kind": "narration",
             "topic": "Raccordo: il giovane si era presentato",
-            "source_text": "Osserva bene cosa accade qui intorno a il giovane si era presentato prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "Prima della prossima sequenza tieni a mente questo punto su il giovane si era presentato: mostra senza filtri la distanza crescente tra il mondo degli adulti e quello dei ragazzi.",
+            "target_words": 30,
             "clip_ids": [
               "1XQp1cJfzbj4APsZ5w3sJXrRteTZm4Wqk"
             ],
@@ -827,8 +827,8 @@
             "id": "cap-07",
             "kind": "narration",
             "topic": "Raccordo: semplicemente per dare fastidio cercare",
-            "source_text": "Tieni bene a mente questo snodo centrale su semplicemente per dare fastidio cercare per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Ecco un estratto diretto su semplicemente per dare fastidio cercare: ascolta i dettagli fino in fondo perché si collegano subito con le immagini e le analisi che seguono.",
+            "target_words": 28,
             "clip_ids": [
               "1Ka42Qn1bSSG90XtRodwgPYf3Nmcr0QUV"
             ],
@@ -930,8 +930,8 @@
             "id": "cap-08",
             "kind": "narration",
             "topic": "Raccordo: non si era presentato da solo e aveva co",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a non si era presentato da da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Ascolta con molta attenzione questo passaggio su non si era presentato da solo: tocca un nodo centrale dei fatti di Milano e dell'analisi di Crepet.",
+            "target_words": 25,
             "clip_ids": [
               "1YUDKV5dua21PvlcP4QkVRTtm_5PsI8pf"
             ],
@@ -1033,8 +1033,8 @@
             "id": "cap-09",
             "kind": "narration",
             "topic": "Raccordo: si tratterebbe di un secondo",
-            "source_text": "Ascolta con molta attenzione questo passaggio su si tratterebbe di un secondo prima della prossima sequenza.",
-            "target_words": 16,
+            "source_text": "Osserva bene questo dettaglio su si tratterebbe di un secondo: è uno snodo essenziale per comprendere la sequenza che stai per vedere.",
+            "target_words": 22,
             "clip_ids": [
               "1QSr8ssL2EDWU7nqcJJiYF4TNNBHI0qee"
             ],
@@ -1136,8 +1136,8 @@
             "id": "cap-10",
             "kind": "narration",
             "topic": "Raccordo: sono stato io l ho fatto per difendermi",
-            "source_text": "Qui emerge subito un punto chiave su sono stato io l ho da seguire con grande attenzione.",
-            "target_words": 17,
+            "source_text": "Ascolta con molta attenzione questo passaggio su sono stato io l ho fatto: tocca un nodo centrale dei fatti di Milano e dell'analisi di Crepet.",
+            "target_words": 25,
             "clip_ids": [
               "1_tD04hygksqhBRpLayH-ERECbZWJECS7"
             ],
@@ -1239,8 +1239,8 @@
             "id": "cap-11",
             "kind": "narration",
             "topic": "Raccordo: la procura di milano ha aperto un fascic",
-            "source_text": "Osserva bene cosa accade qui intorno a la procura di milano ha prima del prossimo estratto.",
-            "target_words": 16,
+            "source_text": "Osserva bene questo dettaglio su la procura di milano ha aperto: è uno snodo essenziale per comprendere la sequenza che stai per vedere.",
+            "target_words": 23,
             "clip_ids": [
               "1GEu5yYCSAMfrBxkcYbYA7rS5z544vIl9"
             ],
@@ -1342,8 +1342,8 @@
             "id": "cap-12",
             "kind": "narration",
             "topic": "Raccordo: non una citt di quelle",
-            "source_text": "Tieni bene a mente questo snodo centrale su non una citt di quelle per capire il seguito.",
-            "target_words": 17,
+            "source_text": "Ascolta con molta attenzione questo passaggio su non una citt di quelle: tocca un nodo centrale dei fatti di Milano e dell'analisi di Crepet.",
+            "target_words": 24,
             "clip_ids": [
               "1MbCq9yJ9VAfjiY0lXulAmQBbZY0Q1ThP"
             ],
@@ -1445,8 +1445,8 @@
             "id": "cap-13",
             "kind": "narration",
             "topic": "Raccordo: per la procura c anche un concreto per",
-            "source_text": "Ecco l'estratto diretto dedicato proprio a per la procura c anche da ascoltare fino in fondo.",
-            "target_words": 16,
+            "source_text": "Osserva bene questo dettaglio su per la procura c anche un: è uno snodo essenziale per comprendere la sequenza che stai per vedere.",
+            "target_words": 23,
             "clip_ids": [
               "1LO7MV_D9-QIhTnlI-U68RMhEz-NUL01V"
             ],
@@ -1548,8 +1548,8 @@
             "id": "epilogo-finale",
             "kind": "narration",
             "topic": "Epilogo finale: Paolo Crepet Sulla Notte Di Milano: Quello Che I Genitori Non Vogliono Vedere",
-            "source_text": "Le immagini delle strade di Milano e dei giovanissimi coinvolti negli scontri lasciano addosso una domanda scomoda che riguarda tutti, non soltanto chi era in piazza. Come è possibile arrivare a vedere ragazzi di undici o dodici anni mobilitati via social per trasformare la protesta in devastazione? Paolo Crepet indica da anni il punto cieco di questa società: genitori che vogliono essere amici invece che guide, regole negoziate all'infinito e nessuna educazione al limite. Quando manca una cornice educativa solida, il branco digitale diventa la nuova famiglia e la visibilità immediata diventa l'unica misura del valore personale. In quel vuoto si infilano sia il ribellismo sterile sia la violenza gratuita che poi esplode nei quartieri della città. Punire il singolo gesto serve a ristabilire un principio minimo di realtà, ma non cura la radice del problema se attorno tutto resta identico. Occorre tornare a dire dei no chiari, a togliere i ragazzi dall'ipnosi continua dello smartphone e a restituire loro un futuro credibile fuori dagli schermi. Altrimenti la prossima notte di tensione sarà soltanto la replica annunciata di ciò che abbiamo già visto.\n\nSe osservi questa vicenda nel suo insieme, capisci che i dettagli più importanti non stanno mai nel titolo ad effetto di un solo giorno, ma nella continuità dei comportamenti nel tempo.\n\nMolto spesso l'opinione pubblica si divide sul singolo episodio proprio perché perde di vista il contesto che lo ha preparato mesi o anni prima.\n\nMettere in fila le parole dei protagonisti e i fatti verificabili permette di andare oltre la reazione immediata e di cogliere la logica profonda di ciò che è accaduto.\n\nOgni passaggio visto fin qui aggiunge un tassello utile: preso da solo può sembrare secondario, ma unito agli altri cambia completamente la prospettiva finale.\n\nQuando l'attenzione mediatica si sposta troppo in fretta da una polemica all'altra, resta scoperta proprio la parte più scomoda del problema, quella che richiede responsabilità e memoria.\n\nGuardare i fatti nella loro sequenza reale significa anche riconoscere i segnali che erano già visibili prima che scoppiasse il caso del momento.\n\nNon si tratta di cercare colpevoli facili o spiegazioni consolatorie, ma di capire quali dinamiche umane, sociali o culturali continuano a ripetersi sotto i nostri occhi.\n\nAlla fine, ciò che resta davvero è la capacità di guardare con lucidità oltre la superficie del racconto mediatico, senza fermarsi alla prima versione comoda.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.\n\nResta sempre attento ai dettagli, confronta le parole con i fatti e non accontentarti mai di una lettura superficiale.",
-            "target_words": 1209,
+            "source_text": "Le immagini delle strade di Milano e dei giovanissimi coinvolti negli scontri lasciano addosso una domanda scomoda che riguarda tutti, non soltanto chi era in piazza. Come è possibile arrivare a vedere ragazzi di undici o dodici anni mobilitati via social per trasformare la protesta in devastazione? Paolo Crepet indica da anni il punto cieco di questa società: genitori che vogliono essere amici invece che guide, regole negoziate all'infinito e nessuna educazione al limite. Quando manca una cornice educativa solida, il branco digitale diventa la nuova famiglia e la visibilità immediata diventa l'unica misura del valore personale. In quel vuoto si infilano sia il ribellismo sterile sia la violenza gratuita che poi esplode nei quartieri della città. Punire il singolo gesto serve a ristabilire un principio minimo di realtà, ma non cura la radice del problema se attorno tutto resta identico. Occorre tornare a dire dei no chiari, a togliere i ragazzi dall'ipnosi continua dello smartphone e a restituire loro un futuro credibile fuori dagli schermi. Altrimenti la prossima notte di tensione sarà soltanto la replica annunciata di ciò che abbiamo già visto.\n\nSe osservi questa vicenda nel suo insieme, capisci che i dettagli più importanti non stanno mai nel titolo ad effetto di un solo giorno, ma nella continuità dei comportamenti nel tempo.\n\nMolto spesso l'opinione pubblica si divide sul singolo episodio proprio perché perde di vista il contesto che lo ha preparato mesi o anni prima.\n\nMettere in fila le parole dei protagonisti e i fatti verificabili permette di andare oltre la reazione immediata e di cogliere la logica profonda di ciò che è accaduto.\n\nOgni passaggio visto fin qui aggiunge un tassello utile: preso da solo può sembrare secondario, ma unito agli altri cambia completamente la prospettiva finale.\n\nQuando l'attenzione mediatica si sposta troppo in fretta da una polemica all'altra, resta scoperta proprio la parte più scomoda del problema, quella che richiede responsabilità e memoria.\n\nGuardare i fatti nella loro sequenza reale significa anche riconoscere i segnali che erano già visibili prima che scoppiasse il caso del momento.\n\nNon si tratta di cercare colpevoli facili o spiegazioni consolatorie, ma di capire quali dinamiche umane, sociali o culturali continuano a ripetersi sotto i nostri occhi.\n\nAlla fine, ciò che resta davvero è la capacità di guardare con lucidità oltre la superficie del racconto mediatico, senza fermarsi alla prima versione comoda.\n\nRiguardare insieme le immagini delle notti di tensione a Milano e gli interventi di Paolo Crepet costringe a spostare lo sguardo dal singolo episodio di cronaca alla responsabilità silenziosa che lo ha preparato per anni. Quando vediamo ragazzi giovanissimi trasformare una piazza o un quartiere in un teatro di scontro, la tentazione più comoda è liquidare tutto come una follia improvvisa, come un fulmine a ciel sereno che non riguarda il nostro modo quotidiano di vivere.\n\nTroppo spesso ci si indigna per ventiquattro ore davanti a una vetrina infranta, a un'auto danneggiata o a un video diventato virale in pochi minuti, salvo poi tornare subito alla routine di sempre senza cambiare nulla nel modo in cui cresciamo ed educhiamo i nostri figli. L'indignazione veloce dei talk show e dei commenti online serve a scaricare la coscienza collettiva, ma non sposta di un millimetro le cause profonde del disagio.\n\nIl punto decisivo indicato da Crepet è proprio ciò che molti genitori preferiscono non vedere: l'abitudine consolidata a giustificare tutto, a rimuovere ogni piccola frustrazione e a delegare la compagnia quotidiana dei ragazzi allo schermo luminoso di uno smartphone. Per anni si è creduto che proteggere i figli da qualsiasi fatica o da qualsiasi no fosse una forma moderna d'amore, senza accorgersi che così li si lasciava disarmati davanti alla realtà.\n\nQuando un bambino o un preadolescente cresce senza confini chiari, senza orari rispettati e senza adulti capaci di reggere un conflitto educativo sano, finisce inevitabilmente per cercare riconoscimento altrove. Quel vuoto viene riempito subito dal branco digitale, dalle sfide lanciate nelle chat di gruppo e dalla ricerca spasmodica dell'applauso istantaneo sui social network, dove conta soltanto quanto rumore riesci a fare davanti a una telecamera.\n\nIn quel meccanismo perverso la trasgressione smette di essere ribellione creativa o desiderio di cambiare il mondo e diventa esibizione vuota, sfida continua al limite, bisogno compulsivo di essere ripresi per sentirsi finalmente esistenti. Non c'è un progetto politico né un ideale condiviso dietro chi devasta una strada per pubblicare una storia di quindici secondi: c'è piuttosto la noia cronica, la rabbia senza linguaggio e la convinzione che nessuna azione avrà mai conseguenze reali.\n\nNon si esce da questa spirale soltanto invocando sanzioni a posteriori o scaricando tutta la colpa sulla scuola e sulle forze dell'ordine. La legge deve certamente intervenire per ristabilire un principio minimo di responsabilità individuale, ma nessuna istituzione esterna può sostituire la presenza autorevole, coerente e affettuosa di una famiglia che sa ascoltare ma sa anche fermare un comportamento sbagliato prima che degeneri.\n\nC'è poi la questione dello specchio che gli adulti offrono ogni giorno. Come possiamo chiedere a un ragazzino di dodici anni di avere pazienza, misura, rispetto per gli altri e distacco dal telefono se vede genitori perennemente distratti dalle notifiche, incapaci di tollerare una fila o pronti a insultare chiunque la pensi diversamente online? I ragazzi imparano molto meno dalle prediche e infinitamente di più dai comportamenti che osservano in casa.\n\nEducare oggi significa accettare la fatica di risultare impopolari, dire dei no comprensibili ma fermi, spegnere i dispositivi a tavola e tornare a guardare i ragazzi negli occhi quando parlano delle loro paure, delle loro insicurezze e del loro senso di solitudine. Significa anche restituire valore alla fatica, allo sport, all'arte, ai luoghi fisici di incontro dove un giovane può scoprire il proprio talento senza doverlo barattare con un pugno di visualizzazioni.\n\nUn altro elemento centrale che emerge mettendo insieme queste testimonianze riguarda la solitudine strutturale delle città contemporanee. Quartieri sempre più veloci, spazi aggregativi gratuiti sempre più rari, famiglie spesso schiacciate da ritmi lavorativi estenuanti: tutto questo crea un terreno fertile in cui il disagio giovanile non trova adulti disponibili ad ascoltarlo in tempo. Così, quando la frustrazione accumulata si incontra con l'effetto amplificatore dei social network, basta una scintilla minima per trasformare una serata qualunque in un'esplosione di rabbia collettiva.\n\nAnche il ruolo dell'informazione e delle piattaforme digitali merita una riflessione seria. Gli algoritmi premiano sistematicamente il conflitto, la provocazione estrema e l'immagine più scioccante, offrendo una visibilità immediata proprio ai comportamenti più distruttivi. Per un adolescente fragile o alla ricerca di identità, vedere che un gesto violento o una sfida assurda generano decine di migliaia di visualizzazioni in pochi minuti diventa un incentivo pericolosissimo, capace di deformare il senso stesso del limite e delle conseguenze.\n\nPer questo le parole di Paolo Crepet risuonano così scomode: perché non offrono scorciatoie né colpevoli lontani su cui scaricare la responsabilità. Chiamano in causa la coerenza quotidiana di mamme, papà, insegnanti e istituzioni, chiedendo di ritrovare il coraggio della presenza fisica, dell'esempio concreto e di una disciplina che non è autoritarismo ma cura reale verso chi sta crescendo.\n\nRestare lucidi davanti ai fatti di Milano e alle storie dei ragazzi di oggi significa dunque rifiutare sia l'indifferenza sia l'indignazione passeggera di un solo telegiornale. Significa trasformare la preoccupazione in scelte concrete dentro le case, nelle scuole e nei quartieri, restituendo ai giovani una speranza credibile, limiti sani e adulti capaci di camminare davvero al loro fianco prima che esploda la prossima emergenza annunciata.\n\nOgni volta che una città si risveglia stupita davanti alla rabbia dei più giovani, la domanda non dovrebbe essere soltanto chi ha acceso la miccia quella sera, ma quale silenzio adulto l'abbia resa così infiammabile negli anni precedenti. Rispondere oggi con presenza vera è l'unica scelta all'altezza del futuro che vogliamo consegnare ai nostri ragazzi.",
+            "target_words": 1291,
             "stock_folder_id": "19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2",
             "stock_folder_link": "https://drive.google.com/drive/folders/19iZzC393RVVm7Mtcg2rBL7J_SEh4yVn2"
           }
@@ -1606,7 +1606,7 @@
               },
               "background": {
                 "color": "#D99B00",
-                "opacity": 0.68,
+                "opacity": 0.69,
                 "radius": 12,
                 "padding": [
                   14,

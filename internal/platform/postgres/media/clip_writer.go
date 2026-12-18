@@ -66,6 +66,9 @@ func (c *PostgresMediaCommitter) CommitClipAndIndexEvent(
 	if err != nil {
 		return fmt.Errorf("PostgresMediaCommitter.CommitClipAndIndexEvent: build commit request: %w", err)
 	}
+	if _, err := prepareClipDeliveryRecommitTx(ctx, tx, &req, clipID, ""); err != nil {
+		return fmt.Errorf("PostgresMediaCommitter.CommitClipAndIndexEvent: prepare delivery recommit: %w", err)
+	}
 	res, err := c.CommitTx(ctx, tx, req)
 	if err != nil {
 		return fmt.Errorf("PostgresMediaCommitter.CommitClipAndIndexEvent: commit asset: %w", err)
@@ -180,13 +183,21 @@ func (c *PostgresMediaCommitter) CommitClipTextAndIndexEvent(
 	// intent is in the same tx, so a committed clip can never be silently
 	// missing from Drive, and the outbox worker retries the upload instead of
 	// failing a job whose bytes are already correct on disk.
+	var deliveryEventKey string
+	if cmd.DriveDeliveryJSON != "" {
+		deliveryEventKey = BuildClipDriveDeliveryEventKey(cmd.Clip.ID, cmd.Clip.ContentSHA256, cmd.DriveDeliveryJSON)
+	}
+	deliveryEventKey, err = prepareClipDeliveryRecommitTx(ctx, tx, &req, cmd.Clip.ID, deliveryEventKey)
+	if err != nil {
+		return fmt.Errorf("PostgresMediaCommitter.CommitClipTextAndIndexEvent: prepare delivery recommit: %w", err)
+	}
 	if cmd.DriveDeliveryJSON != "" {
 		req.AdditionalOutboxEvents = append(req.AdditionalOutboxEvents, assetspersistence.OutboxEvent{
 			EventType:     EventClipDriveDeliveryRequested,
 			AggregateID:   cmd.Clip.ID,
 			AggregateType: "media_asset",
 			PayloadJSON:   cmd.DriveDeliveryJSON,
-			EventKey:      BuildClipDriveDeliveryEventKey(cmd.Clip.ID, cmd.Clip.ContentSHA256, cmd.DriveDeliveryJSON),
+			EventKey:      deliveryEventKey,
 		})
 	}
 
@@ -668,7 +679,7 @@ func (c *PostgresMediaCommitter) updateClipMetadataAndRequestIndex(
 		// (dead_letter/superseded): the write committed but its re-index
 		// event was squelched — operators must be able to spot the
 		// dead_letter pinned row.
-		if requestIndex && !enqResult.Inserted && isTerminalOutboxStatus(enqResult.ExistingStatus) {
+		if requestIndex && !enqResult.Inserted && isFailedOutboxStatus(enqResult.ExistingStatus) {
 			c.log.Warn("canonical clip metadata writer: outbox event suppressed by existing terminal row",
 				zap.String("clip_id", clipID),
 				zap.String("event_key", eventKey),

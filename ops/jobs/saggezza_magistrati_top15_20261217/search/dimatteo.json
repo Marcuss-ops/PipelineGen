@@ -1,0 +1,36 @@
+{
+ "dimatteo": {
+  "query": "Nino Di Matteo intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Nino Di Matteo intervista",
+  "channel": "Università di Genova",
+  "channels": [
+   "Università di Genova",
+   "ANTIMAFIADuemila TV",
+   "WikiMafia"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=IqDJwnJXPEc",
+   "https://www.youtube.com/watch?v=kMHJkanaX4o",
+   "https://www.youtube.com/watch?v=ILe0U-7UVUE"
+  ],
+  "titles": [
+   "Intervista al Magistrato Nino Di Matteo",
+   "A colloquio con Nino Di Matteo. Mafia, giustizia e Costituzione - Seconda parte",
+   "I nemici della giustizia - Nino Di Matteo e Saverio Lodato a Milano"
+  ],
+  "durations": [
+   676,
+   2349,
+   5734
+  ],
+  "upload_dates": [
+   "20161128",
+   "20241214",
+   "20220407"
+  ]
+ }
+}

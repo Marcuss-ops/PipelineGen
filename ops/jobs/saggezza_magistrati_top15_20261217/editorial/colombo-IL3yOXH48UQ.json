@@ -1,0 +1,98 @@
+{
+ "group": "colombo",
+ "video_url": "https://www.youtube.com/watch?v=IL3yOXH48UQ",
+ "title": "Educare alla legalità. Dott  Gherardo Colombo",
+ "channel": "Angelo Scebba",
+ "celebrity": "Gherardo Colombo",
+ "speakers": [
+  "Gherardo Colombo"
+ ],
+ "mentioned_people": [
+  "Colombo",
+  "Gherardo Colombo",
+  "Falcone",
+  "Borsellino",
+  "Cosa Nostra"
+ ],
+ "folder_id": "1lWn8Frfeeb5dC7zO8uM_eWUHvQXTxhsb",
+ "subfolder_name": "20261217-clips-IL3yOXH48UQ",
+ "max_clip": 40,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:17",
+   "end": "00:49",
+   "topic": "Buonasera dottor Colombo",
+   "vector_description": "molto incontrato studenti risposta ragazzi siano buonasera dottor colombo occupa dell educazione Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "Buonasera dottor Colombo. Lei dal 2007 si occupa dell'educazione alla legalità e quindi da quell'anno ha incontrato tanti studenti in molte scuole italiane…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:22",
+   "end": "01:50",
+   "topic": "No, sono sempre interessati moltissimo",
+   "vector_description": "bisogna linguaggio usa elementari superiori ragazzi dipende veramente com sempre interessati moltissimo Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "Veramente. E com'è stato?…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:43",
+   "end": "03:11",
+   "topic": "Che alla fine è un po' lo spirito del suddito, piuttosto che quello del cittadino",
+   "vector_description": "impostazione fine spirito suddito piuttosto cittadino credo molto importante giusto stimolare persone Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "Che alla fine è un po' lo spirito del suddito, piuttosto che quello del cittadino. E allora io credo che sia molto importante giusto stimolare le persone, anche gli adulti a passare da questa impostazione mentale di sudditanza a una impostazione di cittadinanza…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:18",
+   "end": "03:49",
+   "topic": "Perché fino a quando non saremo noi convinti che è vero, non sarà mai vero",
+   "vector_description": "vero fino saremo convinti sarà mai molto interessante pensa continuare ancora lavoro Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "perché fino a quando non saremo noi convinti che è vero, non sarà mai vero. È molto interessante…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:30",
+   "end": "04:58",
+   "topic": "Già ce n'è una trentina almeno",
+   "vector_description": "avvocati insegnanti pensione già trentina almeno queste persone tutti magistrati oppure qualche colombo Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "E già ce n'è una trentina almeno. Queste persone sono tutti magistrati, avvocati oppure sono anche insegnanti?…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:09",
+   "end": "01:21",
+   "topic": "Lei ha incontrato studenti della scuola superiore o anche studenti delle scuole",
+   "vector_description": "studenti scuola incontrato superiore scuole inferiori elementari medie superiori bimbi volta infanzia Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "Lei ha incontrato studenti della scuola superiore o anche studenti delle scuole inferiori? Elementari, medie e superiori…"
+  },
+  {
+   "hook_id": 2,
+   "start": "02:06",
+   "end": "02:16",
+   "topic": "Invece altre volte una cinquantina creano una confusione",
+   "vector_description": "scuola discorso invece altre volte cinquantina creano confusione posso chiederle tema portato Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "E invece altre volte una cinquantina creano una confusione. Posso chiederle che tema ha portato ai bambini della scuola primaria, della scuola elementare?…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:28",
+   "end": "02:35",
+   "topic": "La responsabilità propria, perché noi siamo in un paese in cui devono fare sempre gli",
+   "vector_description": "altri responsabilità propria paese cui devono sempre soltanto Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "la responsabilità propria, perché noi siamo in un paese in cui devono fare sempre gli altri, soltanto gli altri."
+  },
+  {
+   "micro_id": 2,
+   "start": "04:08",
+   "end": "04:15",
+   "topic": "Insomma, il problema è un problema di inadeguatezza sotto il profilo del tempo",
+   "vector_description": "problema insomma inadeguatezza sotto profilo tempo Gherardo Colombo magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "Insomma, il problema è un problema di inadeguatezza sotto il profilo del tempo."
+  }
+ ]
+}

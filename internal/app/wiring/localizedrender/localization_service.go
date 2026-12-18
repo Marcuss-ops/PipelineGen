@@ -204,8 +204,10 @@ type LocalizeInput struct {
 	PlacementIndex int
 	// VideoOnly renders without an audio stream under the assembly profile.
 	// Final-job runs set it: their audio is a separate final mix.
-	VideoOnly  bool
-	OnRendered func(localization.LocalizedClipArtifact) error
+	VideoOnly bool
+	// RequiredExtradataSHA256 pins the avcC the episode assembly requires.
+	RequiredExtradataSHA256 string
+	OnRendered              func(localization.LocalizedClipArtifact) error
 }
 
 func (s *LocalizationService) Localize(ctx context.Context, in LocalizeInput) (*localization.LocalizeResult, error) {
@@ -257,33 +259,34 @@ func (s *LocalizationService) Localize(ctx context.Context, in LocalizeInput) (*
 		return nil, fmt.Errorf("localization: localize: source window [%dms, +%dms] has no renderable duration", startMS, durationMS)
 	}
 	sourceInput := localization.SourceInput{
-		DisableSubtitleBurn:    in.DisableSubtitleBurn,
-		JobID:                  in.JobID,
-		SceneID:                in.SceneID,
-		AssetID:                facts.AssetID,
-		ClipID:                 in.ClipID,
-		SourceLanguage:         sourceLanguage,
-		SourceSHA256:           facts.SHA256,
-		DurationMS:             durationMS,
-		SourceInMS:             startMS,
-		VideoOnly:              in.VideoOnly,
-		OutputProfileHash:      s.cfg.OutputProfileHash,
-		RendererVersion:        s.cfg.RendererVersion,
-		SubtitleStyleHash:      s.resolveSubtitleStyleHash(in.SubtitlesStyle),
-		Watermark:              in.Watermark,
-		WatermarkSpec:          in.WatermarkSpec,
-		Background:             in.Background,
-		BackgroundMode:         in.BackgroundMode,
-		BackgroundKind:         in.BackgroundKind,
-		BackgroundBlurPX:       in.BackgroundBlurPX,
-		BackgroundZoom:         in.BackgroundZoom,
-		ForegroundScalePercent: in.ForegroundScalePercent,
-		SourceFrame:            in.SourceFrame,
-		Effects:                in.Effects,
-		Grid:                   in.Grid,
-		SubtitlesStyle:         in.SubtitlesStyle,
-		Overlays:               in.Overlays,
-		BypassRenderReuse:      in.Request.BypassRenderReuse,
+		DisableSubtitleBurn:     in.DisableSubtitleBurn,
+		JobID:                   in.JobID,
+		SceneID:                 in.SceneID,
+		AssetID:                 facts.AssetID,
+		ClipID:                  in.ClipID,
+		SourceLanguage:          sourceLanguage,
+		SourceSHA256:            facts.SHA256,
+		DurationMS:              durationMS,
+		SourceInMS:              startMS,
+		VideoOnly:               in.VideoOnly,
+		OutputProfileHash:       s.cfg.OutputProfileHash,
+		RequiredExtradataSHA256: in.RequiredExtradataSHA256,
+		RendererVersion:         s.cfg.RendererVersion,
+		SubtitleStyleHash:       s.resolveSubtitleStyleHash(in.SubtitlesStyle),
+		Watermark:               in.Watermark,
+		WatermarkSpec:           in.WatermarkSpec,
+		Background:              in.Background,
+		BackgroundMode:          in.BackgroundMode,
+		BackgroundKind:          in.BackgroundKind,
+		BackgroundBlurPX:        in.BackgroundBlurPX,
+		BackgroundZoom:          in.BackgroundZoom,
+		ForegroundScalePercent:  in.ForegroundScalePercent,
+		SourceFrame:             in.SourceFrame,
+		Effects:                 in.Effects,
+		Grid:                    in.Grid,
+		SubtitlesStyle:          in.SubtitlesStyle,
+		Overlays:                in.Overlays,
+		BypassRenderReuse:       in.Request.BypassRenderReuse,
 	}
 
 	plans, err := s.plans.Build(ctx, sourceInput, in.Request.Languages)

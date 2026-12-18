@@ -1,0 +1,84 @@
+{
+ "group": "ruscica",
+ "video_url": "https://www.youtube.com/watch?v=RnpLCSxz77U",
+ "title": "Rapina nella villa di Milano, spunta un nuovo video #milano #rapina",
+ "channel": "TRS TiVù",
+ "celebrity": "Andrea Ruscica e Maria Sole Barbieri",
+ "speakers": [
+  "TRS TiVù"
+ ],
+ "mentioned_people": [
+  "Andrea Ruscica",
+  "Maria Sole Barbieri",
+  "Maria Sole",
+  "Ruscica",
+  "Barbieri",
+  "Milano",
+  "San Siro"
+ ],
+ "folder_id": "1zZR5lQPuqZ7-GceZmA_j0n1e3PC1it21",
+ "subfolder_name": "20261217-clips-RnpLCSxz77U",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:17",
+   "topic": "La coppia ha vissuto circa 25 minuti di terrore",
+   "vector_description": "ruscica nuovo video rivelato dettagli inquietanti rapina avvenuta villa milanese maria sole andrea ruscica maria sole barbieri maria sole barbieri Andrea Ruscica e Maria Sole Barbieri TRS TiVù Milano San Siro banda sequestro",
+   "summary": "Un nuovo video ha rivelato dettagli inquietanti sulla rapina avvenuta nella villa milanese di Maria Sole Barbieri e Andrea Ruscica…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:44",
+   "end": "00:58",
+   "topic": "Ribottino della rapina ha stimato intorno a 1 milione di euro, ma Barbieri ha affermato",
+   "vector_description": "barbieri lavori corso nonostante conseguenze fisiche dell aggressione dichiarato sentirsi meglio psicologicamente Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "lavori in corso. Nonostante le conseguenze fisiche dell'aggressione Barbieri ha dichiarato di sentirsi meglio psicologicamente, anche se una costola rotta le causa ancora dolori…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:04",
+   "end": "01:18",
+   "topic": "Insinuato che la rapina potesse essere una messa in scena per un risarcimento",
+   "vector_description": "insinuato rapina potesse messa scena risarcimento assicurativo difeso propria posizione affermando avrebbero barbieri Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano San Siro villa banda sequestro",
+   "summary": "insinuato che la rapina potesse essere una messa in scena per un risarcimento assicurativo, ha difeso la propria posizione, affermando che non avrebbero mai intrapreso una simile azione per denaro…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:21",
+   "end": "01:32",
+   "topic": "Ha ricevuto messaggi di persone che dopo aver visto il video hanno deciso di migliorare",
+   "vector_description": "ricevuto messaggi persone dopo aver visto video deciso migliorare sicurezza abitazioni nonostante Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "ha ricevuto messaggi di persone che dopo aver visto il video hanno deciso di migliorare la sicurezza delle loro abitazioni. Nonostante l'accaduto, ha affermato di voler continuare la sua vita pubblica senza rinunciare alle"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:19",
+   "end": "00:29",
+   "topic": "Barbieri ha descritto l'irruzione come un momento indimenticabile, sottolineando che i",
+   "vector_description": "barbieri vissuto circa minuti terrore durante malviventi minacciato chiesto informazioni sui figli Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "vissuto circa 25 minuti di terrore durante i quali i malviventi hanno minacciato Barbieri e chiesto informazioni sui figli…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:58",
+   "end": "01:05",
+   "topic": "Ha affermato di aver preferito cedere parte dei beni per proteggere la propria",
+   "vector_description": "affermato aver preferito cedere parte beni proteggere propria incolumità risposta insinuato rapina Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano San Siro villa banda sequestro micro",
+   "summary": "ha affermato di aver preferito cedere parte dei beni per proteggere la propria incolumità. In risposta a chi ha insinuato che la rapina potesse essere"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:29",
+   "end": "00:35",
+   "topic": "Rapinatori sembravano conoscere bene la disposizione della casa",
+   "vector_description": "rapinatori sembravano conoscere bene disposizione casa ipotizzato potrebbero aver ricevuto Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "rapinatori sembravano conoscere bene la disposizione della casa. ha ipotizzato che potrebbero aver ricevuto"
+  }
+ ]
+}

@@ -48,8 +48,8 @@
     "payload": "ops/jobs/series12_20261216/payloads/galimberti-01-perche-non-sappiamo-piu-amare.generate.json",
     "segments": 92,
     "unique_clips": 91,
-    "clip_audio_min": 26.07,
-    "total_words": 1748
+    "clip_audio_min": 26.05,
+    "total_words": 1747
   },
   {
     "index": 5,
@@ -61,8 +61,8 @@
     "payload": "ops/jobs/series12_20261216/payloads/galimberti-02-crisi-del-desiderio-tradimento.generate.json",
     "segments": 92,
     "unique_clips": 91,
-    "clip_audio_min": 26.0,
-    "total_words": 1755
+    "clip_audio_min": 26.07,
+    "total_words": 1759
   },
   {
     "index": 6,
@@ -74,8 +74,8 @@
     "payload": "ops/jobs/series12_20261216/payloads/galimberti-03-vuoto-emotivo-plastica-fredda.generate.json",
     "segments": 92,
     "unique_clips": 91,
-    "clip_audio_min": 26.08,
-    "total_words": 1756
+    "clip_audio_min": 26.05,
+    "total_words": 1752
   },
   {
     "index": 7,

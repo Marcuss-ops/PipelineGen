@@ -12,7 +12,7 @@ import (
 // download and probe: without it the final-job prepare lane can only discover
 // the avcC and frame window by reading the bytes.
 func TestFinalJobRenderedCertificationProjectsCopyReadyV3(t *testing.T) {
-	extradata := strings.Repeat("a", 64)
+	extradata := kernelmedia.CanonicalVideoExtradataSHA256
 	rendered := contract.LocalizedRenderResult{
 		ProfileID:          kernelmedia.OverlayVideoOnlyProfileID,
 		CopyEligible:       true,
@@ -50,7 +50,7 @@ func TestFinalJobRenderedCertificationRefusesUncertifiedArtifacts(t *testing.T) 
 	ready := contract.LocalizedRenderResult{
 		ProfileID: kernelmedia.OverlayVideoOnlyProfileID, CopyEligible: true,
 		FirstFrameKeyframe: true, ClosedGOP: true, FrameCount: 48,
-		DurationUS: kernelmedia.FrameDurationUS(48), ExtradataSHA256: strings.Repeat("a", 64),
+		DurationUS: kernelmedia.FrameDurationUS(48), ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
 	}
 	cases := map[string]func(*contract.LocalizedRenderResult){
 		"not copy eligible": func(r *contract.LocalizedRenderResult) { r.CopyEligible = false },
@@ -58,6 +58,7 @@ func TestFinalJobRenderedCertificationRefusesUncertifiedArtifacts(t *testing.T) 
 		"other profile":     func(r *contract.LocalizedRenderResult) { r.ProfileID = kernelmedia.AssemblyMediaContractID },
 		"no frame count":    func(r *contract.LocalizedRenderResult) { r.FrameCount = 0 },
 		"no extradata":      func(r *contract.LocalizedRenderResult) { r.ExtradataSHA256 = "" },
+		"uncertified avcC":  func(r *contract.LocalizedRenderResult) { r.ExtradataSHA256 = strings.Repeat("a", 64) },
 	}
 	for name, mutate := range cases {
 		rendered := ready

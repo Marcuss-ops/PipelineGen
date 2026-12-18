@@ -1,0 +1,85 @@
+{
+ "group": "ruscica",
+ "video_url": "https://www.youtube.com/watch?v=wMhoLeVfico",
+ "title": "Irruzione armata nella villa a Milano: terrore in casa e fuga in tangenziale #milano #irruzione",
+ "channel": "TRS TiVù",
+ "celebrity": "Andrea Ruscica e Maria Sole Barbieri",
+ "speakers": [
+  "TRS TiVù"
+ ],
+ "mentioned_people": [
+  "Andrea Ruscica",
+  "Maria Sole Barbieri",
+  "Maria Sole",
+  "Ruscica",
+  "Barbieri",
+  "San Siro",
+  "Milano",
+  "Carabinieri"
+ ],
+ "folder_id": "1zZR5lQPuqZ7-GceZmA_j0n1e3PC1it21",
+ "subfolder_name": "20261217-clips-wMhoLeVfico",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:15",
+   "topic": "Cinque uomini a volto coperto e armati hanno fatto irruzione nella villa di Maria Sole",
+   "vector_description": "cinque uomini volto coperto armati irruzione villa maria sole barbieri andrea ruscica andrea ruscica maria sole barbieri maria sole milano Andrea Ruscica e Maria Sole Barbieri TRS TiVù rapina San Siro banda sequestro",
+   "summary": "Cinque uomini a volto coperto e armati hanno fatto irruzione nella villa di Maria Sole Barbieri e Andrea Ruscica a Milano, entrando da una finestra aperta mentre la donna si allenava in palestra…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:04",
+   "end": "00:18",
+   "topic": "Maria Sole Barbieri e Andrea Ruscica a Milano, entrando da una finestra aperta mentre",
+   "vector_description": "maria sole barbieri andrea ruscica milano entrando finestra aperta mentre donna allenava andrea ruscica maria sole barbieri maria sole Andrea Ruscica e Maria Sole Barbieri TRS TiVù rapina San Siro villa banda sequestro",
+   "summary": "Maria Sole Barbieri e Andrea Ruscica a Milano, entrando da una finestra aperta mentre la donna si allenava in palestra…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:19",
+   "end": "00:33",
+   "topic": "Orologi, e hanno minacciato di richiedere ulteriori oggetti",
+   "vector_description": "orologi minacciato richiedere ulteriori oggetti situazione destato particolare preoccupazione figlio mesi babysitter Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "orologi, e hanno minacciato di richiedere ulteriori oggetti. La situazione ha destato particolare preoccupazione per il figlio di 19 mesi e la babysitter, che sono riusciti a nascondersi in un bunker e a contattare il 112 in modo discreto…"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:31",
+   "end": "00:42",
+   "topic": "Il 112 in modo discreto",
+   "vector_description": "modo discreto sentendo rumori esterni ladri deciso fuggire intercettati pressi san siro san siro carabinieri Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina villa banda sequestro",
+   "summary": "il 112 in modo discreto. Sentendo rumori esterni, i ladri hanno deciso di fuggire…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:33",
+   "end": "00:42",
+   "topic": "Sono stati intercettati nei pressi di San Siro e, dopo un inseguimento in tangenziale",
+   "vector_description": "fuggire intercettati pressi san siro dopo inseguimento tangenziale parte carabinieri abbandonato auto san siro Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina villa banda sequestro hook",
+   "summary": "fuggire. Sono stati intercettati nei pressi di San Siro e, dopo un inseguimento in tangenziale da parte dei carabinieri, hanno abbandonato l'auto con una ruota bucata, dileguandosi a"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:18",
+   "end": "00:25",
+   "topic": "Orologi, e hanno minacciato di richiedere ulteriori oggetti (2)",
+   "vector_description": "orologi minacciato richiedere ulteriori oggetti situazione destato particolare preoccupazione figlio mesi babysitter Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "orologi, e hanno minacciato di richiedere ulteriori oggetti. La situazione ha destato particolare preoccupazione per il figlio di 19 mesi e la babysitter, che sono riusciti a"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:14",
+   "end": "00:19",
+   "topic": "Portando via beni per un valore di circa €100.000, tra cui contanti, gioielli e",
+   "vector_description": "portando via beni valore circa cui contanti gioielli orologi minacciato Andrea Ruscica e Maria Sole Barbieri TRS TiVù Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "portando via beni per un valore di circa €100.000, tra cui contanti, gioielli e orologi, e hanno minacciato di"
+  }
+ ]
+}

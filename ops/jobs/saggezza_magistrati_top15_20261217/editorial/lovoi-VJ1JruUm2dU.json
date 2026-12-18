@@ -1,0 +1,88 @@
+{
+ "group": "lovoi",
+ "video_url": "https://www.youtube.com/watch?v=VJ1JruUm2dU",
+ "title": "Palermo. CSM, Francesco Lo Voi procuratore di Roma",
+ "channel": "TELE ONE",
+ "celebrity": "Francesco Lo Voi",
+ "speakers": [
+  "Francesco Lo Voi"
+ ],
+ "mentioned_people": [
+  "Giovanni Falcone",
+  "Paolo Borsellino",
+  "Falcone",
+  "Borsellino",
+  "Palermo",
+  "Francesco Lo Voi",
+  "Lo Voi",
+  "Marcello Viola",
+  "Viola",
+  "Csm",
+  "Cosa Nostra"
+ ],
+ "folder_id": "1YEfJXnC8dKMrxfrQdAUCc5fVzut33XrF",
+ "subfolder_name": "20261217-clips-VJ1JruUm2dU",
+ "max_clip": 40,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:32",
+   "end": "01:12",
+   "topic": "Due preferenze tra gli astenuti i laici cavanna basile gigliotti ringrazio il csm ha",
+   "vector_description": "procuratore grande pretore sostituto due preferenze astenuti laici cavanna basile gigliotti ringrazio giovanni falcone paolo borsellino falcone borsellino palermo francesco lo voi lo voi csm magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Milano Roma Calabria",
+   "summary": "due preferenze tra gli astenuti i laici cavanna basile gigliotti ringrazio il csm ha detto all adnkronos il nuovo procuratore di roma e abbraccio michele prestipino che è e rimane un grande amico ed un grande magistrato entrato in magistratura nel maggio 1981 francesco…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:42",
+   "end": "01:17",
+   "topic": "Grande amico ed un grande magistrato entrato in magistratura nel maggio 1981 francesco",
+   "vector_description": "grande pretore sostituto procuratore amico magistrato entrato magistratura maggio francesco iniziato carriera giovanni falcone paolo borsellino falcone borsellino palermo francesco lo voi lo voi giustizia antimafia mafia procura processo indagini sentenza Milano Roma Calabria",
+   "summary": "grande amico ed un grande magistrato entrato in magistratura nel maggio 1981 francesco lo voi ha iniziato la carriera come pretore a sanluri nel cagliaritano nel 1984 è stato giudice a caltanissetta poi pretore a palermo dove dal 1990 è diventato sostituto procuratore…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:15",
+   "end": "01:52",
+   "topic": "Numerosi processi di mafia tra cui quello sui fratelli salvo sulla strage di capaci",
+   "vector_description": "procuratore cui processi mafia numerosi sui fratelli salvo strage capaci luca bagarella palermo lo voi Francesco Lo Voi magistrato magistratura giustizia antimafia procura processo indagini sentenza Milano Roma Calabria",
+   "summary": "numerosi processi di mafia tra cui quello sui fratelli salvo sulla strage di capaci sulle luca bagarella e su giovanni brusca dal 1997 ha svolto le funzioni di sostituto procuratore generale continuando ad occuparsi anche di processi di mafia tra cui quello agli…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:54",
+   "end": "02:11",
+   "topic": "Maria elisabetta alberti casellati oggi presidente del senato rivolgo i miei più",
+   "vector_description": "maria elisabetta alberti casellati oggi presidente senato rivolgo miei sentiti auguri francesco palermo francesco lo voi lo voi magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Milano Roma Calabria",
+   "summary": "maria elisabetta alberti casellati oggi presidente del senato rivolgo i miei più sentiti auguri a francesco lo voi per il nuovo incarico ha dichiarato il sindaco di palermo lo re o parlando che sono certo saprà affrontare con professionalità e competenza grazie alla…"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:10",
+   "end": "00:23",
+   "topic": "Favore l'ormai ex procuratore di palermo prende il posto di michele prestipino la cui",
+   "vector_description": "favore ormai procuratore palermo prende posto michele prestipino cui nomina deliberata csm lo voi Francesco Lo Voi magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Milano Roma Calabria hook",
+   "summary": "favore l'ormai ex procuratore di palermo prende il posto di michele prestipino la cui nomina deliberata dal csm il 4 marzo del 2020 era stata annullata dal consiglio di stato che aveva accolto i ricorsi dei due candidati allora sconfitti…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:03",
+   "end": "00:10",
+   "topic": "Il plenum del csm nella giornata di ieri ha nominato l'attuale procuratore di palermo",
+   "vector_description": "procuratore palermo plenum csm giornata ieri nominato attuale francesco capo procura roma francesco lo voi lo voi magistrato magistratura giustizia antimafia mafia processo indagini sentenza Milano Calabria micro",
+   "summary": "il plenum del csm nella giornata di ieri ha nominato l'attuale procuratore di palermo francesco lo voi capo della procura di roma eletto a larga maggioranza con 19 voti a favore l'ormai ex procuratore di palermo"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:25",
+   "end": "00:32",
+   "topic": "Sconfitti il neoeletto lo voi e marcello viola procuratore generale di firenze che in",
+   "vector_description": "sconfitti neoeletto marcello viola procuratore generale firenze nuova tornata ferma due preferenze lo voi marcello viola Francesco Lo Voi magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "sconfitti il neoeletto lo voi e marcello viola procuratore generale di firenze che in questa nuova tornata si ferma a due preferenze tra gli astenuti i laici"
+  }
+ ]
+}

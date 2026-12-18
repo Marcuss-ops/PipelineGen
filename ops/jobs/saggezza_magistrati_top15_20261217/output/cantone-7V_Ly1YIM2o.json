@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=7V_Ly1YIM2o",
+ "title": "Intervista a Raffaele Cantone: la lotta alla corruzione in Italia e la tela di Penelope",
+ "channel": "Fanpage.it",
+ "subject": "Raffaele Cantone",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:31",
+   "topic": "Siamo qui con il dottor cantone per la presentazione del suo nuovo libro operazione",
+   "vector_description": "idea operazione penelope temi qui dottor cantone presentazione nuovo libro prendi tutto Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "siamo qui con il dottor cantone per la presentazione del suo nuovo libro operazione penelope prendi tutto una raccolta di saggi che riguardano i temi della criminalità organizzata della corruzione è il filo conduttore è l'idea della del fatto è la idea che questi temi…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:11",
+   "end": "01:51",
+   "topic": "Galla ma io sulla corruzione non faccio un discorso tipicamente campano mentre per",
+   "vector_description": "faccio discorso quanto riguarda affrontato vicende invece galla corruzione tipicamente campano mentre camorra Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "galla ma io sulla corruzione non faccio un discorso tipicamente campano mentre per quanto riguarda l'aver affrontato i temi della criminalità organizzata evidentemente faccio riferimento alle vicende napoletane alla camorra per quanto riguarda invece le vicende della…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:27",
+   "end": "03:04",
+   "topic": "Come si è passati dai boss di quartiere ai grandi imprenditori è il vero problema nella",
+   "vector_description": "vero capacità importanti camorra passati dai boss quartiere grandi imprenditori problema nuove Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "come si è passati dai boss di quartiere ai grandi imprenditori è il vero problema nella nuove mafie sta proprio nel fatto che della capacità di coinvolgere pezzi importanti della borghesia percy importanti della dell'economia del sistema imprenditoriale purtroppo…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:26",
+   "end": "03:54",
+   "topic": "Iovine che erano nate e cresciute alla corte di b di bardellino oggi tutto questo è",
+   "vector_description": "tutto rischio provincia napoli iovine nate cresciute corte bardellino oggi cambiato evidentemente Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "iovine che erano nate e cresciute alla corte di b di bardellino oggi tutto questo è cambiato evidentemente è questo cambiamento è tutto ancora da verificare la mia idea è che il rischio che c'è il rischio è la possibilità che anche provincia di caserta si verifichi…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:28",
+   "end": "04:56",
+   "topic": "Settore a rischio di infiltrazioni problema è che io credo che l'emergenza rifiuti non",
+   "vector_description": "rifiuti emergenza diciamo interventi tampone soluzioni settore rischio infiltrazioni problema credo risolta Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria",
+   "summary": "settore a rischio di infiltrazioni problema è che io credo che l'emergenza rifiuti non sia risolta l'emergenza rifiuti purtroppo e diciamo e fuoco che cova sotto la cenere si sta cercando di risolverlo in modo provvisorio con interventi diciamo tampone ma questi…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:55",
+   "end": "01:04",
+   "topic": "Poi seguono periti di disinteresse assoluto nei party down analisi basata su quello che",
+   "vector_description": "poi succede seguono periti disinteresse assoluto party down analisi basata campania camorra Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "e poi seguono periti di disinteresse assoluto nei party down analisi basata su quello che succede in campania con la camorra ma poi sembra anche analizzare quello che succede in tutto il paese della corruzione dilagante che anche le"
+  },
+  {
+   "hook_id": 2,
+   "start": "01:56",
+   "end": "02:06",
+   "topic": "Magistrati esiste forse può essere anche meglio regolata ma l'idea di una",
+   "vector_description": "magistrati esiste forse può meglio regolata idea responsabilità diretta qualcuno vorrebbe approvato Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria hook",
+   "summary": "magistrati esiste forse può essere anche meglio regolata ma l'idea di una responsabilità diretta dei magistrati come qualcuno vorrebbe come è stato approvato almeno parzialmente in un ramo"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "03:12",
+   "end": "03:19",
+   "topic": "Riferimento a quelle dei mazzoni di bufala ri io lo confermo nel libro questa idea è",
+   "vector_description": "significa riferimento quelle mazzoni bufala confermo libro idea ciò finita camorra finito Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "riferimento a quelle dei mazzoni di bufala ri io lo confermo nel libro questa idea è ciò che non significa è finita la camorra significa che è finito un certo"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:04",
+   "end": "01:11",
+   "topic": "Della corruzione dilagante che anche le ultime inchieste sembrano portare a galla ma io",
+   "vector_description": "corruzione dilagante ultime inchieste sembrano portare galla faccio Raffaele Cantone magistrato magistratura giustizia antimafia mafia procura processo indagini sentenza Palermo Milano Roma Calabria micro",
+   "summary": "della corruzione dilagante che anche le ultime inchieste sembrano portare a galla ma io sulla corruzione non faccio"
+  }
+ ]
+}

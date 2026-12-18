@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=krX6yjOR0NY",
+ "title": "«FASCISTI, SCIACQUATEVI LA BOCCA» - SCONTRO TRA SCARPINATO E GASPARRI SULLA COMMISSIONE ANTIMAFIA",
+ "channel": "AGENZIA ITALIA NEWS",
+ "subject": "Roberto Scarpinato",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:23",
+   "end": "01:03",
+   "topic": "Consiglio che perde le staffe e comincia a inveire contro un senatore",
+   "vector_description": "cuore giavardini condannato strage bologna corde storia consiglio perde staffe comincia inveire colosimo meloni ciavardini Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "Consiglio che perde le staffe e comincia a inveire contro un senatore…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:17",
+   "end": "01:56",
+   "topic": "A chi la volete raccontare questa storia?",
+   "vector_description": "volete natoli stessa raccontare intercettazioni paolo bellini condannato stagia bologna poi venuto palermo Roberto Scarpinato Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "con Paolo Bellini che è stato condannato per la stagia di Bologna e poi è venuto a Palermo nel 92 e il 93 a suggerire mafiosi a fare gli attentati beni artistici nazionali…"
+  },
+  {
+   "clip_id": 3,
+   "start": "03:02",
+   "end": "03:32",
+   "topic": "Chi parla o chi non parla, io intendo intervenire sulle offese fatte al presidente del",
+   "vector_description": "parla presidente consiglio ministri jeep caltanissetta intendo intervenire offese fatte esprimere solidarietà scarpinato Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "chi parla o chi non parla, io intendo intervenire sulle offese fatte al presidente del Consiglio dei Ministri per esprimere solidarietà al Presidente del Consiglio dei Ministri e anche in verità di fatti dire che essendo membro dell'antimafia io le carte le ho lette e…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:50",
+   "end": "04:24",
+   "topic": "C'è stata un'attività depistante anche nell'impostare processi basati sul nulla",
+   "vector_description": "nulla antimafia inchiesta nell archiviazione parziale siede appartenenza commissione cose dette prima borsellino commissione antimafia Roberto Scarpinato Palermo stragi mafia Falcone depistaggi potere Procura di Palermo",
+   "summary": "l'appartenenza alla Commissione antimafia e anche le cose dette prima, se le posso citare collegare le stragi 92-93 ad altre vicende. L'inchiesta sistemi criminali è finita nel nulla le accuse al generale Mori sono finite nel nulla…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:29",
+   "end": "05:01",
+   "topic": "Non ci sarà nessuna censura",
+   "vector_description": "antimafia siede scusa tutto depositata commissione sarà quell archiviazione parziale quest aula scarpinato colosimo commissione antimafia Roberto Scarpinato Palermo stragi mafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "quell'archiviazione parziale siede in quest'aula, siede nell'antimafia e dovrebbe chiedere scusa agli italiani per tutte le inchieste fallite che ha alimentato…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "05:07",
+   "end": "05:15",
+   "topic": "Come sap Sì, sì, sì",
+   "vector_description": "commissione antimafia ovunque scarpinato rilegga chieda scusa agli italiani bene sap sull commissione antimafia Roberto Scarpinato Palermo stragi mafia Falcone Borsellino depistaggi potere Procura di Palermo hook",
+   "summary": "nella commissione antimafia, ovunque e Scarpinato si rilegga quello che ha fatto e chieda scusa agli italiani. Va bene…"
+  },
+  {
+   "hook_id": 2,
+   "start": "03:39",
+   "end": "03:50",
+   "topic": "Scarpinato e scritto in atti giudiziari della sentenza del Jeep di Caltanissetta",
+   "vector_description": "abbiamo scarpinato scritto atti giudiziari sentenza jeep caltanissetta dato siccome letto quelle commissione antimafia Roberto Scarpinato Palermo Antimafia stragi mafia Falcone Borsellino depistaggi potere Procura di Palermo hook",
+   "summary": "Scarpinato e scritto in atti giudiziari della sentenza del Jeep di Caltanissetta. È un dato di fatto…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "05:01",
+   "end": "05:07",
+   "topic": "Nella commissione antimafia, ovunque e Scarpinato si rilegga quello che ha fatto e",
+   "vector_description": "commissione antimafia ovunque scarpinato rilegga chieda scusa commissione antimafia Roberto Scarpinato Palermo stragi mafia Falcone Borsellino depistaggi potere Procura di Palermo micro",
+   "summary": "nella commissione antimafia, ovunque e Scarpinato si rilegga quello che ha fatto e chieda scusa"
+  },
+  {
+   "micro_id": 2,
+   "start": "02:09",
+   "end": "02:18",
+   "topic": "Sciacquatevi la bocca",
+   "vector_description": "bocca depista sciacquatevi parlate stragi fascisti bravo bene senatore gasparri usi senza Roberto Scarpinato Palermo Antimafia mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo micro",
+   "summary": "non si depista. Sciacquatevi la bocca. quando parlate delle stragi del 92 fascisti. Bravo. Bene, senatore Gasparri, lei la usi la bocca senza sciacquarsela al diritto di parola."
+  }
+ ]
+}

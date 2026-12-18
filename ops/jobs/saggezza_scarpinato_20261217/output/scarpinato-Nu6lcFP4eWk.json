@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Nu6lcFP4eWk",
+ "title": "Scarpinato: \"Meloni perde le staffe perché su Ciavardini colpite le corde del cuore\"",
+ "channel": "Vista Agenzia Televisiva Nazionale",
+ "subject": "Roberto Scarpinato",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:15",
+   "end": "00:48",
+   "topic": "Un Presidente del Consiglio che perde le staffe e comincia a inveire contro un senatore",
+   "vector_description": "senatore presidente capisco gasparri giacopi titolo fine seduta precedenza scarpinato personale prego colosimo Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "Gasparri e Giacopi a titolo di fine seduta, ma do la precedenza al senatore Scarpinato per fatto personale. Prego…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:59",
+   "end": "01:34",
+   "topic": "Quando si toccano le corde del cuore",
+   "vector_description": "giavardini strage bologna corde cuore storia condannato stessa meloni partecipato stesso catania palermo Roberto Scarpinato Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "Perché la stessa Meloni ha partecipato con lo stesso Giavardini a Catania il 2 agosto del 1904 ha una manifestazione in sua difesa per la strage di Bologna. Quindi quando si toccano le corde del cuore…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:27",
+   "end": "01:59",
+   "topic": "Chi la volete raccontare questa storia?",
+   "vector_description": "volete condannato raccontare paolo bellini strage bologna poi venuto palermo suggerire mafiosi natoli Roberto Scarpinato Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "Perché è stato condannato con Paolo Bellini, che è stato condannato per la strage di Bologna e poi è venuto a Palermo nel 92 e nel 93 a suggerire mafiosi a fare gli attentati ben artistici nazionali…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:50",
+   "end": "02:20",
+   "topic": "Chi la volete raccontare questa storia? (2)",
+   "vector_description": "natoli volete raccontare intercettazioni stessa storia sappia procura repubblica caltanissetta trasmesso cui Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "Ma chi la volete raccontare questa storia? Chi la volete raccontare?…"
+  },
+  {
+   "clip_id": 5,
+   "start": "02:45",
+   "end": "03:13",
+   "topic": "Venendo sull'intervento di fine seduta sulle offese al Presidente del Consiglio",
+   "vector_description": "fine seduta interventi parlo sui venendo sull intervento offese presidente consiglio chiedo Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo",
+   "summary": "Parlo sui... ...venendo sull'intervento di fine seduta sulle offese al Presidente del Consiglio…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:09",
+   "end": "00:15",
+   "topic": "No, no, faccio io",
+   "vector_description": "faccio poi altri due interventi gasparri giacopi titolo fine seduta precedenza senatore scarpinato Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo hook",
+   "summary": "No, no, faccio io. Ci sono poi altri due interventi…"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:48",
+   "end": "00:59",
+   "topic": "Perché la stessa Meloni ha partecipato con lo stesso Giavardini a Catania il 2 agosto",
+   "vector_description": "giavardini fotografata atteggiamento affettuosa luigi condannato sentenza definitiva strage bologna toccata cuore meloni Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo hook",
+   "summary": "fotografata in atteggiamento affettuosa con Luigi Giavardini condannato con sentenza definitiva per la strage di Bologna è stata toccata nel cuore…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:00",
+   "end": "00:07",
+   "topic": "Prima che usciate è giusto che sappiate che il senatore Scarpinato ha chiesto di",
+   "vector_description": "prima usciate giusto sappiate senatore scarpinato chiesto intervenire personale Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo micro",
+   "summary": "Prima che usciate è giusto che sappiate che il senatore Scarpinato ha chiesto di intervenire per fatto personale."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:37",
+   "end": "02:45",
+   "topic": "Grazie Presidente, ma in riferimento",
+   "vector_description": "grazie presidente riferimento parlo sui Roberto Scarpinato Palermo Antimafia stragi mafia Commissione Antimafia Falcone Borsellino depistaggi potere Procura di Palermo micro",
+   "summary": "Grazie Presidente, ma in riferimento... Parlo sui..."
+  }
+ ]
+}

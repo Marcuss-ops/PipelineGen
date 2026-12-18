@@ -1,0 +1,36 @@
+{
+ "lovoi": {
+  "query": "Francesco Lo Voi procuratore Palermo intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Francesco Lo Voi procuratore Palermo intervista",
+  "channel": "TELE ONE",
+  "channels": [
+   "TELE ONE",
+   "Premio Paolo Borsellino",
+   "TrmWeb Sicilia"
+  ],
+  "folder_id": "PENDING",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=VJ1JruUm2dU",
+   "https://www.youtube.com/watch?v=mfvX0pxxvuk",
+   "https://www.youtube.com/watch?v=Cnz5EF4nbqM"
+  ],
+  "titles": [
+   "Palermo. CSM, Francesco Lo Voi procuratore di Roma",
+   "Premio Paolo Borsellino 2015   17 Francesco Lo Voi",
+   "Il discorso di insediamento del nuovo Procuratore di Palermo Lo Voi [TRMWeb 30/12/2014]"
+  ],
+  "durations": [
+   134,
+   700,
+   835
+  ],
+  "upload_dates": [
+   "20211224",
+   "20181202",
+   "20141230"
+  ]
+ }
+}

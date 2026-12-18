@@ -116,6 +116,9 @@ func (p ClipRenderPlanV1) Validate() error {
 		p.Output.FPSNum <= 0 || p.Output.FPSDen <= 0 {
 		return fmt.Errorf("%w: output contract is incomplete", ErrInvalidClipPlan)
 	}
+	if p.Output.RequiredExtradataSHA256 != "" && !digest.IsCanonicalSHA256(p.Output.RequiredExtradataSHA256) {
+		return fmt.Errorf("%w: output.required_extradata_sha256 must be a 64-hex SHA-256", ErrInvalidClipPlan)
+	}
 	if p.Output.ForegroundScalePercent != 0 && (p.Output.ForegroundScalePercent < 1 || p.Output.ForegroundScalePercent > 100) {
 		return fmt.Errorf("%w: foreground_scale_percent must be within [1,100]", ErrInvalidClipPlan)
 	}

@@ -29,3 +29,26 @@ func TestForeignDecoderConfigurationRequiresNormalizationNotEncode(t *testing.T)
 		}
 	}
 }
+
+// The detailed refusal names the measured and required decoder configuration,
+// the profile, provenance and window so an operator can regenerate the exact
+// incompatible variant without re-running the whole episode.
+func TestLocalEncodeRefusalNamesIdentityProfileProvenanceAndWindow(t *testing.T) {
+	request := segment.VideoSegmentRequest{SegmentID: "segment-0004", SourceInUS: 2_000_000, FrameCount: 48}
+	census := finalJobSourceCensus{extradataSHA256: "fee62853c6f6e500c24bf2b83b4c0f7b4a9a143fc7b747da0f2410d7e4bddd4d"}
+	err := finalJobLocalEncodeForbiddenDetailed(request, "asset-1", "drive-1", strings.Repeat("c", 64), finalJobReasonSourceDecoder, census, "", "VELOX_OVERLAY_VIDEO_ONLY_V3", "overlay")
+	if err == nil {
+		t.Fatal("expected refusal")
+	}
+	for _, want := range []string{
+		"required_avcc=7201ce80",
+		"measured_avcc=fee62853c6f6e500c24bf2b83b4c0f7b4a9a143fc7b747da0f2410d7e4bddd4d",
+		"profile=VELOX_OVERLAY_VIDEO_ONLY_V3",
+		"provenance=overlay",
+		"window=[2000000,2000048) frames=48",
+	} {
+		if !strings.Contains(err.Error(), want) {
+			t.Fatalf("refusal %q is missing %q", err, want)
+		}
+	}
+}

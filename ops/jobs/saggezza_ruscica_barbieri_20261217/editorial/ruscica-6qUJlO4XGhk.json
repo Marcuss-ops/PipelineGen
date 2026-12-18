@@ -1,0 +1,85 @@
+{
+ "group": "ruscica",
+ "video_url": "https://www.youtube.com/watch?v=6qUJlO4XGhk",
+ "title": "Rapina in villa a Milano, le nuove immagini dell'assalto - 1mattina News 17/12/2026",
+ "channel": "Rai",
+ "celebrity": "Andrea Ruscica e Maria Sole Barbieri",
+ "speakers": [
+  "Rai"
+ ],
+ "mentioned_people": [
+  "Andrea Ruscica",
+  "Maria Sole Barbieri",
+  "Maria Sole",
+  "Ruscica",
+  "Barbieri",
+  "San Siro",
+  "Milano",
+  "Carabinieri"
+ ],
+ "folder_id": "1zZR5lQPuqZ7-GceZmA_j0n1e3PC1it21",
+ "subfolder_name": "20261217-clips-6qUJlO4XGhk",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:08",
+   "end": "00:22",
+   "topic": "Uno impugna una pistola e sembra caricarla",
+   "vector_description": "impugna pistola sembra caricarla nuove immagini rapina lunedì sera villa san siro andrea ruscica maria sole barbieri maria sole ruscica barbieri san siro milano Andrea Ruscica e Maria Sole Barbieri Rai banda sequestro",
+   "summary": "Uno impugna una pistola e sembra caricarla. Sono le nuove immagini della rapina di lunedì sera in una villa di San Siro, a Milano…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:37",
+   "end": "00:50",
+   "topic": "Ecco perché pubblicarlo",
+   "vector_description": "leggerlo pubblicarlo niente privato tutto questi piccoli segni barbieri prima aggredita poi Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro",
+   "summary": "leggerlo. Ecco perché pubblicarlo…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:52",
+   "end": "01:02",
+   "topic": "A metterli in fuga l'arrivo dei carabinieri",
+   "vector_description": "coppia teneva cassaforte diverse migliaia euro contanti donna consegnare caso rapina malviventi carabinieri Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano San Siro villa banda sequestro",
+   "summary": "18:00. La coppia teneva in cassaforte diverse migliaia di euro in contanti, ha detto la donna, da consegnare in caso di rapina, ma i malviventi cercavano soprattutto orologi di lusso…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:04",
+   "end": "01:14",
+   "topic": "A bordo targhe straniere e",
+   "vector_description": "pattuglia intercettato auto rapinatori carabiniere provato aprire portiera banda ripartita tangenziale ovest Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa sequestro",
+   "summary": "pattuglia ha intercettato l'auto dei rapinatori e un carabiniere ha provato ad aprire la portiera, ma la banda è ripartita e in tangenziale ovest ha lasciato la macchina scappando a piedi nei campi. A bordo targhe straniere e"
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:27",
+   "end": "00:37",
+   "topic": "Social seguiti da oltre 260.000 utenti",
+   "vector_description": "testimonianza vederlo diverso social seguiti oltre utenti difende scelta parla sentirlo raccontare Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro hook",
+   "summary": "social seguiti da oltre 260.000 utenti. Lei difende la scelta e parla di testimonianza…"
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:01",
+   "end": "01:05",
+   "topic": "In fuga l'arrivo dei carabinieri allertati dalla babysitter",
+   "vector_description": "fuga arrivo carabinieri allertati babysitter pattuglia intercettato auto Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "in fuga l'arrivo dei carabinieri allertati dalla babysitter. Una pattuglia ha intercettato l'auto dei"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:04",
+   "end": "00:08",
+   "topic": "Un corridoio, due uomini a volto coperto entrano in una stanza, poi in un'altra",
+   "vector_description": "corridoio due uomini volto coperto entrano stanza poi altra impugna pistola sembra Andrea Ruscica e Maria Sole Barbieri Rai Andrea Ruscica Maria Sole Barbieri Milano rapina San Siro villa banda sequestro micro",
+   "summary": "Un corridoio, due uomini a volto coperto entrano in una stanza, poi in un'altra. Uno impugna una pistola e sembra"
+  }
+ ]
+}
