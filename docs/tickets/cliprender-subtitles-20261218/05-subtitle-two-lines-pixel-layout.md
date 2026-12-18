@@ -65,16 +65,16 @@ fisso di caratteri (40) invece che dalla larghezza reale del font.
 | Nessuna duplicazione su clip già sottotitolate | guard strutturale RG (no cue duplicate/overlap) | ticket 06; OCR burned-in fuori scope |
 
 ## Residui e passi per chiudere del tutto
-1. Il payload `clip.render` rifiuta ancora output verticale (`validateOutput`:
-   `width > height` richiesto). Se serve verticale via ClipRender, rimuovere
-   quel vincolo con test dedicato e allineare RenderingGen (non fatto qui per
-   non cambiare il contratto YouTube orizzontale).
-2. Certificazione visiva reale su GPU: eseguire i 4 casi della lista test
-   (frase lunga/parlato veloce, tutti i font, orizzontale+verticale, con/senza
-   plate) e allegare frame campione + conteggio righe = 2 al ticket 10.
-3. Purge degli artefatti ASS v2 eventualmente presenti in object store: il
-   riuso è già bloccato dalla versione, ma una verifica `subtitle_artifacts`
-   con `compiler_version=v2` va fatta in fase di certificazione.
+1. **Verticale in `clip.render`: codice implementato.** `validateOutputSpec`
+   accetta canvas orizzontali, verticali e quadrati;
+   `TestValidate_*` copre 1080×1920, 1080×1080 e 1920×1080. Il vecchio
+   vincolo `width > height` citato nelle note precedenti è superato.
+2. **Certificazione visiva reale su GPU ancora da eseguire:** coprire frase
+   lunga/parlato veloce, font, orientamenti orizzontale+verticale e plate;
+   allegare frame campione e conteggio righe al ticket 10.
+3. **Cache ASS v2:** il riuso è bloccato dalla versione; la verifica/purge di
+   eventuali artefatti `subtitle_artifacts` con `compiler_version=v2` resta
+   parte della certificazione operativa.
 
 ## Comandi di verifica
 ```bash

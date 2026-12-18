@@ -41,9 +41,22 @@ regressioni:
 | H | sorgente audio 1 s su video 3 s | Montserrat | — | — | padding, nessun troncamento |
 | I | sorgente video muta | Montserrat | — | — | bed sintetico + cue |
 
-\* Il payload ClipRender attuale rifiuta output verticale: il caso E richiede
-o di usare il render verticale della lane localized (stessi componenti) o di
-sbloccare il verticale in `clip.render` (vedi ticket 05 residui).
+\* `clip.render` accetta ora canvas verticali (coperto dal test di validazione
+  1080×1920); il caso E può usare lo stesso payload ClipRender. La verifica GPU
+  reale del caso E resta da eseguire.
+
+## Checklist di chiusura
+
+- [x] Gate cue C++ implementato e test aggiunti in Chronon3D (commit `f0f823f87`); compilazione e test mirati ancora da eseguire.
+- [x] Bundle font runtime completo allineato tra RenderingGen e Chronon3D (commit Chronon3D `4221588e4`; hash file confrontati).
+- [x] Supporto verticale `clip.render` presente e testato a livello di validazione (`go test` del package passato); caso GPU E ancora da certificare.
+- [x] Smoke Vulkan nativo raw 320×180 passato sul binario installato; non certifica il nuovo sorgente C++.
+- [x] Test mirati Go per fontface, texttracks, adapter ClipRender e validazione ClipRender passati.
+- [ ] Compilare e testare il commit Chronon3D aggiornato, senza build concorrenti (vcpkg/CMake condiviso ancora in corso).
+- [ ] Ripristinare il backend media indicizzato e selezionare gli asset A–I con la ricerca ANN prescritta.
+- [ ] Eseguire e archiviare i render A–I; raccogliere frame, ffprobe/audio, hash/cache e prova di remote assembly.
+- [ ] Verificare/purgare eventuali artefatti `ass-compiler-v2` e aggiornare esiti e job ID.
+- [ ] Deploy controllato dei binari certificati e verifica di salute dopo il render reale.
 
 ## Procedura di certificazione (per filo e per segno)
 1. **Sbloccare la GPU**:
