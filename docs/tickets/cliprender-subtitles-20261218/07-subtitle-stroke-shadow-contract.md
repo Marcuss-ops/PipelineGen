@@ -1,5 +1,7 @@
 # 07 — [P0] Contratto unico stroke/shadow sottotitoli (CR-07 / PipelineGen #151)
 
+**Commit:** PipelineGen `9c6ee83a7`.
+
 **Stato:** RISOLTO lato contratto, preset e test; verifica visiva su frame
 reali demandata al ticket 10 (GPU bloccata).
 **Area:** `internal/kernel/script/subtitle_presets.go`,

@@ -1,5 +1,7 @@
 # 09 — [P0] SFX sincronizzati e audio sorgente corto/assente (PipelineGen #148)
 
+**Commit:** PipelineGen `9c6ee83a7`.
+
 **Stato:** RISOLTO lato codice e test audio (misure ffmpeg reali); certificazione
 render combinato su GPU nel ticket 10.
 **Area:** `internal/capabilities/cliprender/{request_specs.go,sound_effect.go,

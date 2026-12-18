@@ -1,5 +1,7 @@
 # 08 — [P0] Font veri: registry unico, SHA-256, coverage glifi, nessuna sostituzione (PipelineGen #147)
 
+**Commit:** PipelineGen `9c6ee83a7`; RenderingGen `0a6f085`.
+
 **Stato:** PARZIALE — registry, mapping, materializzazione e bundle RG fatti e
 testati; resta la certificazione real render (ticket 10) e l'allineamento
 immagine Chronon3D in deploy.

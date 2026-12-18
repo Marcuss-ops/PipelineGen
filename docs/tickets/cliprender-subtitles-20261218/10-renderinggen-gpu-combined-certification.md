@@ -1,5 +1,7 @@
 # 10 — [P1] Certificazione GPU combinata: light leak + SFX + sottotitoli + font (RenderingGen #6)
 
+**Commit pronto:** PipelineGen `9c6ee83a7`, RenderingGen `0a6f085`; certificazione GPU ancora da eseguire (Vulkan bloccato).
+
 **Stato:** BLOCCATO — codice pronto e testato a livello Producer/overlay;
 manca il render reale su GPU perché nel container RenderingGen Vulkan fallisce
 con `VK_ERROR_INCOMPATIBLE_DRIVER (-9)` e la GPU ha solo 1.5/16 GB liberi.

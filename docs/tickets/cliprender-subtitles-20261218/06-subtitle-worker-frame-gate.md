@@ -1,5 +1,7 @@
 # 06 — [P0] Gate frame sottotitoli prima di NVENC (CR-06 / RenderingGen #7)
 
+**Commit:** RenderingGen `0a6f085`; PipelineGen `9c6ee83a7` (ticket).
+
 **Stato:** PARZIALE — gate RenderingGen implementato e cablato in
 `prepareSubtitles`; restano OCR burned-in e verifica lato Chronon3D.
 **Repo:** RenderingGen (`renderinggen/internal/overlay/subtitle_frame_gate.go`,

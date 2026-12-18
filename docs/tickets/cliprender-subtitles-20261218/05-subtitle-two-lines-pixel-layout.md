@@ -1,5 +1,7 @@
 # 05 — [P0] Sottotitoli su massimo 2 righe reali (CR-05 / PipelineGen #150)
 
+**Commit:** PipelineGen `9c6ee83a7`.
+
 **Stato:** RISOLTO lato Producer (verificato con test); visual GPU da certificare
 nel ticket 10.
 **Area:** `internal/capabilities/assets/texttracks`, `internal/capabilities/cliprender/adapters`,

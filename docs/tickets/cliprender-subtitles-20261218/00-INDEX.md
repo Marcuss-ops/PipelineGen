@@ -52,5 +52,11 @@ cd ../RenderingGen/renderinggen
 go test ./internal/overlay/ ./internal/processor/
 ```
 
-I commit di riferimento di questa wave sono registrati in coda a ogni ticket
-dopo il commit (vedi `git log -- docs/tickets/cliprender-subtitles-20261218`).
+## Commit di riferimento
+- PipelineGen (Producer): `9c6ee83a7` — pixel layout, fontface registry,
+  contratto stroke/shadow, SFX anchor/padding, ticket di questa wave.
+- RenderingGen: `` — gate pre-NVENC `ValidateSubtitleBurn`, bundle font
+  esteso (31 TTF), famiglie runtime registrate.
+- Chronon3D: TTF copiati in `assets/fonts/` (Impact, Anton, Bebas Neue,
+  Roboto Bold e registry completo); gate C++ e certificazione GPU restano
+  residui dei ticket 06 e 10.
