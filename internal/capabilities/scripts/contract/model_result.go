@@ -3,6 +3,7 @@ package contract
 import (
 	"time"
 
+	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	capabilityentities "github.com/Marcuss-ops/PipelineGen/internal/capabilities/entities"
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
@@ -84,6 +85,11 @@ type GenerateResult struct {
 	// timeline/audio/render compilation. Scenes remain editorial input.
 	ResolvedScenes []ResolvedScene `json:"resolved_scenes,omitempty"`
 
+	// AudioCertificates carries the probed original-audio source certificates
+	// (ticket #123) keyed by clip asset ID. When populated, the audio compiler
+	// gates every fixed-playback original-clip window against decoded samples
+	// before any render or audio compile is submitted.
+	AudioCertificates map[string]capabilityaudio.SourceAudioCertificate `json:"audio_certificates,omitempty"`
 	// AudioOutput is the audio-phase result contract: canonical timeline,
 	// compiled plan, speech timings and certified final audio. It is embedded
 	// so the durable result keeps its flat wire keys while contracts/audio

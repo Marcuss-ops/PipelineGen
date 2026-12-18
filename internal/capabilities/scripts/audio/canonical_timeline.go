@@ -357,6 +357,12 @@ func compileCanonicalAudioPlanWithTimings(result contract.GenerateResult, langua
 }
 
 func compileCanonicalAudioPlanWithTimingsAndPolicy(result contract.GenerateResult, language contract.Language, profile audio.CanonicalAudioProfile, includeClipAudio bool, policy audio.AudioMixPolicy) (audio.CanonicalTimeline, audio.CompiledAudioPlan, audio.ResolvedAudioAssets, AudioCompileTimings, error) {
+	// Gate 2 (#123): reject an original-clip window beyond the certified decoded
+	// samples BEFORE the plan is compiled or any render is submitted. The
+	// receipt is bound to the frozen window plan and its certificate digest.
+	if _, err := ValidateFixedAudioCertificates(result, true); err != nil {
+		return audio.CanonicalTimeline{}, audio.CompiledAudioPlan{}, nil, AudioCompileTimings{}, err
+	}
 	timeline, assets, timings, err := BuildCanonicalTimelineAndPrimaryAssetsWithMixPolicy(result, language, includeClipAudio, policy)
 	if err != nil {
 		return audio.CanonicalTimeline{}, audio.CompiledAudioPlan{}, nil, timings, err
