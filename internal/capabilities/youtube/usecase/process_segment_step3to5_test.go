@@ -153,3 +153,46 @@ func TestResolveSegmentCutModePolicy_CopyFirstCanaryFlag(t *testing.T) {
 		t.Fatalf("copy-first disabled = %q, want %q", got, mediaexec.CutModeNormalize)
 	}
 }
+
+// Every unproven input must fall back to the certified x264 path: no staged
+// facts, a mid-block start (no opening IDR), or no staged file at all.
+func TestResolveSegmentCutModePolicy_FallbackOnUnprovenInputs(t *testing.T) {
+	facts := canonicalStagedFacts()
+	target := mediaexec.VideoProfile{}.WithDefaults()
+	cases := []struct {
+		name string
+		cmd  youtubetypes.ProcessSegmentCommand
+		at   int
+	}{
+		{
+			name: "no probed facts",
+			cmd: youtubetypes.ProcessSegmentCommand{
+				PreDownloadedPath: "/tmp/staged.mp4",
+			},
+			at: 0,
+		},
+		{
+			name: "no staged source",
+			cmd: youtubetypes.ProcessSegmentCommand{
+				SourceFacts: &facts,
+			},
+			at: 0,
+		},
+		{
+			name: "mid-block start without opening IDR",
+			cmd: youtubetypes.ProcessSegmentCommand{
+				PreDownloadedPath:      "/tmp/staged.mp4",
+				PreDownloadedOffsetSec: 120,
+				SourceFacts:            &facts,
+			},
+			at: 140,
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := resolveSegmentCutModePolicy(tc.cmd, target, tc.at, tc.at+30, true, true); got != mediaexec.CutModeNormalize {
+				t.Fatalf("cut mode = %q, want %q", got, mediaexec.CutModeNormalize)
+			}
+		})
+	}
+}

@@ -664,3 +664,38 @@ func TestSectionBlocksForSegments_ElevenMixedWindowsDeterministic(t *testing.T) 
 		t.Fatalf("blocks = %d, want 4: %+v", len(first), first)
 	}
 }
+
+// A source change must never reuse a staged section from the previous video:
+// the cache key is derived from the full SourceRef (URL, window, forced
+// keyframes, merge format, policy version), so the same window on a different
+// source is a distinct prepare and a distinct idempotency key.
+func TestStageSectionBlocks_SourceChangeUsesDifferentCacheKey(t *testing.T) {
+	stager := &sectionStager{}
+	svc := newStagingTestService(stager)
+	blocks := sectionBlocksForSegments([]youtubetypes.Segment{segment(0, 30)})
+
+	firstReq := stagingRequest()
+	firstReq.URL = "https://www.youtube.com/watch?v=source-A"
+	svc.stageSectionBlocks(context.Background(), firstReq, "source-A", blocks)
+	secondReq := stagingRequest()
+	secondReq.URL = "https://www.youtube.com/watch?v=source-B"
+	svc.stageSectionBlocks(context.Background(), secondReq, "source-B", blocks)
+
+	prepares := stager.recordedPrepares()
+	if len(prepares) != 2 {
+		t.Fatalf("prepares = %d, want one per source", len(prepares))
+	}
+	first, second := prepares[0], prepares[1]
+	if first.Source.URL == second.Source.URL {
+		t.Fatal("source change did not reach the staging SourceRef")
+	}
+	if first.Source.DownloadSection != second.Source.DownloadSection {
+		t.Fatalf("windows differ: %q vs %q", first.Source.DownloadSection, second.Source.DownloadSection)
+	}
+	if acquisition.DeriveIdempotencyKey(first.Source) == acquisition.DeriveIdempotencyKey(second.Source) {
+		t.Fatal("same window on a different source must not share a staging cache key")
+	}
+	if !first.Source.ForceKeyframes || !second.Source.ForceKeyframes {
+		t.Fatal("staged sections must always force keyframes for block-relative cuts")
+	}
+}
