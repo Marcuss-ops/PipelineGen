@@ -26,6 +26,7 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 )
 
@@ -274,7 +275,7 @@ func main() {
 func run(args []string) int {
 	fs := flag.NewFlagSet("folderhierarchy", flag.ContinueOnError)
 	dsn := fs.String("media-dsn", strings.TrimSpace(os.Getenv("PIPELINEGEN_MEDIA_POSTGRES_DSN")), "PostgreSQL media DSN")
-	base := fs.String("base-url", envDefault("VELOX_BASE_URL", "http://127.0.0.1:8000"), "Velox API base URL")
+	base := fs.String("base-url", envDefault("VELOX_BASE_URL", config.LoopbackBaseURL(8000)), "Velox API base URL")
 	token := fs.String("token", strings.TrimSpace(os.Getenv("VELOX_ADMIN_TOKEN")), "admin token")
 	jobsDir := fs.String("jobs-dir", "ops/jobs", "job directory with jobs.json+payloads")
 	apply := fs.Bool("apply", false, "write the previewed edges")

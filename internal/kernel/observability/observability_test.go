@@ -849,8 +849,8 @@ func TestRun_ConcurrentCounters(t *testing.T) {
 // ── registry ─────────────────────────────────────────────────────────
 
 func TestRegistry_CanonicalNames(t *testing.T) {
-	if len(AllStages()) != 70 {
-		t.Fatalf("stages = %d, want 70", len(AllStages()))
+	if len(AllStages()) != 71 {
+		t.Fatalf("stages = %d, want 71", len(AllStages()))
 	}
 	if len(AllComponents()) != 15 {
 		t.Fatalf("components = %d, want 15", len(AllComponents()))

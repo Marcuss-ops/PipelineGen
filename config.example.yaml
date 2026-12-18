@@ -373,6 +373,10 @@ scripts:
   # so it is NOT the knob for widening rendering (raising it changes the
   # certified voiceover fan-out).
   # localized_render_concurrency: 4        # VELOX_SCRIPTS_LOCALIZED_RENDER_CONCURRENCY
+  # Ticket #137 rollback switch. false (default) enforces the subtitle-window
+  # certificate binding at build + enqueue; true logs the violation and keeps
+  # only the pre-existing preflight/prober and window guards.
+  subtitle_window_gate_shadow: false     # VELOX_SCRIPTS_SUBTITLE_WINDOW_GATE_SHADOW
 
 concurrency:
   max_concurrent_video_extracts: 5

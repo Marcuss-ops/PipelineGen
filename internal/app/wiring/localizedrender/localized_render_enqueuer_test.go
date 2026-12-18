@@ -9,6 +9,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"go.uber.org/zap"
 
@@ -180,19 +181,34 @@ func (w *recordingCueWriter) last(assetID string) map[string][]detail.TimedCue {
 // into the repository the adapter reads back. It can fail on demand so the
 // fail-closed path is proven rather than assumed.
 type recordingSubtitleMaterializer struct {
+	mu         sync.Mutex
 	calls      []string
 	repo       *recordingTrackRepo
 	targetCues []detail.TimedCue
 	err        error
+	delay      time.Duration
 }
 
 func (m *recordingSubtitleMaterializer) EnsureTranslatedSubtitleTrack(_ context.Context, assetID, sourceLang, targetLang string) error {
+	m.mu.Lock()
 	m.calls = append(m.calls, assetID+":"+sourceLang+"->"+targetLang)
-	if m.err != nil {
-		return m.err
+	delay := m.delay
+	err := m.err
+	m.mu.Unlock()
+	if delay > 0 {
+		time.Sleep(delay)
+	}
+	if err != nil {
+		return err
 	}
 	m.repo.setReady(targetLang, m.targetCues)
 	return nil
+}
+
+func (m *recordingSubtitleMaterializer) callCount() int {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return len(m.calls)
 }
 
 var _ localizedSubtitleMaterializer = (*recordingSubtitleMaterializer)(nil)

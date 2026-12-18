@@ -18,17 +18,43 @@ type DrainMode struct {
 	mu        sync.RWMutex
 	enteredAt time.Time
 	reason    string
+	done      chan struct{}
+}
+
+// NewDrainMode constructs a DrainMode that is not yet drained.
+func NewDrainMode() *DrainMode {
+	return &DrainMode{}
 }
 
 // Enter sets drain mode with an optional reason. Returns immediately if already
 // drained; subsequent calls are no-ops preserving the original entry time/reason.
+// The Done channel is closed exactly once when drain begins.
 func (d *DrainMode) Enter(reason string) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	if d.enteredAt.IsZero() {
 		d.enteredAt = time.Now()
 		d.reason = reason
+		if d.done == nil {
+			d.done = make(chan struct{})
+		}
+		close(d.done)
 	}
+}
+
+// Done returns a channel closed the instant drain mode is entered. A claim
+// loop selects on it to stop accepting new work while in-flight leases keep
+// renewing until the grace window expires.
+func (d *DrainMode) Done() <-chan struct{} {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	if d.done == nil {
+		d.done = make(chan struct{})
+		if !d.enteredAt.IsZero() {
+			close(d.done)
+		}
+	}
+	return d.done
 }
 
 // IsDrained reports whether the worker has entered drain mode.
@@ -110,7 +136,70 @@ type LeaseResult struct {
 	Fenced    bool          `json:"fenced"`
 	Duration  time.Duration `json:"duration,omitempty"`
 	Cancelled bool          `json:"cancelled,omitempty"`
+	Resumed   bool          `json:"resumed,omitempty"`
+	Token     int64         `json:"token,omitempty"`
 	Reason    string        `json:"reason,omitempty"`
+}
+
+// FencedCommitter is a monotonic attempt-token CAS for artifact manifests and
+// publish commits (ticket #138). A new owner issues a strictly greater token;
+// commits from an older token are rejected (the previous owner's terminal
+// write loses) while an identical (token, sha) retry is idempotent. Certified
+// artifacts already accepted are never overwritten by a lower token.
+type FencedCommitter struct {
+	mu       sync.Mutex
+	accepted map[string]fencedArtifact
+}
+
+type fencedArtifact struct {
+	token int64
+	sha   string
+}
+
+// NewFencedCommitter constructs an empty committer.
+func NewFencedCommitter() *FencedCommitter {
+	return &FencedCommitter{accepted: make(map[string]fencedArtifact)}
+}
+
+// Accept records a commit for key when its token is not older than the last
+// accepted one. Rules:
+//   - token < accepted token: refused (stale owner).
+//   - token == accepted token and sha differs: rejected (replay/tamper).
+//   - token > accepted token: newer token wins and replaces the record.
+//
+// An empty key is rejected. The same digest under a newer token is accepted
+// because a resumed attempt may re-verify the same certified artifact.
+func (c *FencedCommitter) Accept(key string, token int64, sha string) bool {
+	if c == nil || key == "" || sha == "" {
+		return false
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.accepted == nil {
+		c.accepted = make(map[string]fencedArtifact)
+	}
+	prev, ok := c.accepted[key]
+	if ok {
+		if token < prev.token {
+			return false
+		}
+		if token == prev.token {
+			return prev.sha == sha
+		}
+	}
+	c.accepted[key] = fencedArtifact{token: token, sha: sha}
+	return true
+}
+
+// Current returns the accepted token and digest for key.
+func (c *FencedCommitter) Current(key string) (token int64, sha string, ok bool) {
+	if c == nil {
+		return 0, "", false
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	v, found := c.accepted[key]
+	return v.token, v.sha, found
 }
 
 // ResumeChecker inspects whether a job's artifacts are already verified so
@@ -195,11 +284,21 @@ func (t *DrainTracker) Snapshot() []LeaseResult {
 
 // Summary summarizes success rate and drain duration.
 func (t *DrainTracker) Summary() string {
+	total, succeeded, cancelled, fenced := t.Counters()
+	dur := t.Duration()
+	return fmt.Sprintf("drain=%s total=%d succeeded=%d cancelled=%d fenced=%d", dur.Round(time.Millisecond), total, succeeded, cancelled, fenced)
+}
+
+// Duration returns how long this tracker has been observing the drain window.
+func (t *DrainTracker) Duration() time.Duration {
+	return time.Since(t.start)
+}
+
+// Counters returns the aggregate totals for telemetry (ticket #138).
+func (t *DrainTracker) Counters() (total, succeeded, cancelled, fenced int) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	total := len(t.results)
-	succeeded := 0
-	cancelled := 0
+	total = len(t.results)
 	for _, r := range t.results {
 		if r.Succeeded {
 			succeeded++
@@ -207,9 +306,11 @@ func (t *DrainTracker) Summary() string {
 		if r.Cancelled {
 			cancelled++
 		}
+		if r.Fenced {
+			fenced++
+		}
 	}
-	dur := time.Since(t.start)
-	return fmt.Sprintf("drain=%s total=%d succeeded=%d cancelled=%d", dur.Round(time.Millisecond), total, succeeded, cancelled)
+	return total, succeeded, cancelled, fenced
 }
 
 // GracefulStop represents a controllable stop signal for a worker group.

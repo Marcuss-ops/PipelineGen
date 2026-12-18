@@ -54,9 +54,15 @@ const (
 	StageRunNormalize      StageName = "normalize"
 	StageRunMediaPreflight StageName = "MEDIA_PREFLIGHT"
 	StageBeginVidRush      StageName = "begin_vidrush"
-	StageRunTranslation    StageName = "translation"
-	StageRunVoiceover      StageName = "voiceover"
-	StageRunAudioCompile   StageName = "audio_compile"
+	StageRunTranslation StageName = "translation"
+	StageRunVoiceover   StageName = "voiceover"
+	// StageLocalizedRender is the per-scene localized render fan-out
+	// (Chronon/RenderingGen clip renders). It is an INDEPENDENT sibling of
+	// voiceover: it starts as soon as a scene's TTS is ready and overlaps
+	// TTS, so its wall must never be charged to the voiceover stage
+	// (ticket #145).
+	StageLocalizedRender StageName = "localized_render"
+	StageRunAudioCompile StageName = "audio_compile"
 	StageRunPersistence    StageName = "persistence"
 	StageRunFinalJob       StageName = "remote_final_job"
 
@@ -177,7 +183,7 @@ var allStageRegistry = []StageName{
 	StageScriptNormalize, StageSourceResolve, StageScriptValidate, StageScriptPlan,
 	StageScriptEngine, StageSceneAnalysis, StageScriptPostprocess,
 	StageRunTranslation, StageOverlayPrepare, StageRunVoiceover,
-	StageTTS, StageAudioPost, StageOverlayRender, StageRunAudioCompile,
+	StageLocalizedRender, StageTTS, StageAudioPost, StageOverlayRender, StageRunAudioCompile,
 	StageAudioPipeline, StageAudioFinalize, StageAudioPublish,
 	StageRunPersistence, StageRunFinalJob, StagePersistenceSQLite, StageFinalize,
 	StagePostWriterFinalize,

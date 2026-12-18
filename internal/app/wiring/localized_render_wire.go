@@ -56,13 +56,14 @@ func wireLocalizedRenderEnqueuer(cfg *config.Config, root *ComposeRoot, log *zap
 		log.Warn("wireScriptFlow: streaming subtitle generation unavailable; using acquisition fallback", zap.Error(streamErr))
 	}
 	adapter := localizedrender.NewLocalizedRenderEnqueuerAdapter(svc, root.Repos.TextTrackRepo, root.Domains.CueWriter, localizedrender.LocalizedRenderEnqueuerConfig{
-		SourceLanguage:    localizedrender.LocalizationConfigFromConfig(cfg).SourceLanguage,
-		FolderID:          cfg.Drive.ClipsFolder(),
-		FolderAdmin:       root.Drive.Admin,
-		JobBroker:         root.Jobs.Repo,
-		SubtitleFolderID:  "1noSFMK_UeF_Xo-RRZWvH10U7tiL1jPP1",
-		Concurrency:       cfg.Scripts.LocalizedRenderConcurrency,
-		GlobalConcurrency: cfg.Scripts.LocalizedRenderGlobalConcurrency,
+		SourceLanguage:           localizedrender.LocalizationConfigFromConfig(cfg).SourceLanguage,
+		FolderID:                 cfg.Drive.ClipsFolder(),
+		FolderAdmin:              root.Drive.Admin,
+		JobBroker:                root.Jobs.Repo,
+		SubtitleFolderID:         "1noSFMK_UeF_Xo-RRZWvH10U7tiL1jPP1",
+		Concurrency:              cfg.Scripts.LocalizedRenderConcurrency,
+		GlobalConcurrency:        cfg.Scripts.LocalizedRenderGlobalConcurrency,
+		SubtitleWindowGateShadow: cfg.Scripts.SubtitleWindowGateShadow,
 	}, log, resolver, materializer, transcriptResolver, root.Repos.SubtitleArtifactRepo, root.CanonicalAssetWriter)
 	// A requested language whose track the fan-out has not created yet is
 	// materialized on demand through the SAME canonical pipeline as

@@ -83,6 +83,10 @@ type LocalizedRenderEnqueuerConfig struct {
 	// GlobalConcurrency bounds Localize calls across the runner. GPU rendering
 	// starts at one slot until VRAM peak usage has been measured safely.
 	GlobalConcurrency int
+	// SubtitleWindowGateShadow disables the new subtitle-window certificate
+	// binding (ticket #137) while keeping the existing window/prober guards.
+	// It is the rollback switch for the binding only.
+	SubtitleWindowGateShadow bool
 }
 
 // localizedRenderEnqueuerAdapter implements scriptgeneration.LocalizedRenderEnqueuer
@@ -225,14 +229,8 @@ func (a *localizedRenderEnqueuerAdapter) EnqueueLocalizedRender(ctx context.Cont
 		return err
 	}
 	clipID := built.identity.clipID
-	if built.subtitleCertificate != nil {
-		track, cues, trackErr := a.tracks.FindReady(ctx, built.identity.assetID, string(built.identity.targetLang), detail.TextTrackTranscript)
-		if trackErr != nil {
-			return fmt.Errorf("localized render: re-read subtitle track for certificate %q/%q: %w", built.identity.assetID, built.identity.targetLang, trackErr)
-		}
-		if verifyErr := subtitlegate.Verify(*built.subtitleCertificate, built.subtitleWindow, track, cues); verifyErr != nil {
-			return fmt.Errorf("localized render: scene %q subtitle window certificate refused: %w", in.SceneID, verifyErr)
-		}
+	if err := a.verifySubtitleCertificate(ctx, built, in.SceneID); err != nil {
+		return err
 	}
 	res, err := a.svc.Localize(ctx, a.localizeInput(in, built))
 	if err != nil {
@@ -382,6 +380,30 @@ func metricsMapFromJSON(raw string) map[string]float64 {
 		return nil
 	}
 	return metrics
+}
+
+// verifySubtitleCertificate re-reads the target track after build and refuses a
+// stale certificate (changed track/cues/language/window) before any Localize
+// call. In shadow rollback mode the refusal is logged but does not block the
+// render; the pre-existing window and prober guards still apply.
+func (a *localizedRenderEnqueuerAdapter) verifySubtitleCertificate(ctx context.Context, built localizedRenderRequest, sceneID string) error {
+	if built.subtitleCertificate == nil {
+		return nil
+	}
+	track, cues, trackErr := a.tracks.FindReady(ctx, built.identity.assetID, string(built.identity.targetLang), detail.TextTrackTranscript)
+	if trackErr != nil {
+		return fmt.Errorf("localized render: re-read subtitle track for certificate %q/%q: %w", built.identity.assetID, built.identity.targetLang, trackErr)
+	}
+	if verifyErr := subtitlegate.Verify(*built.subtitleCertificate, built.subtitleWindow, track, cues); verifyErr != nil {
+		if a.cfg.SubtitleWindowGateShadow {
+			a.log.Warn("localized render: subtitle window certificate refused in shadow mode",
+				zap.String("scene_id", sceneID),
+				zap.Error(verifyErr))
+			return nil
+		}
+		return fmt.Errorf("localized render: scene %q subtitle window certificate refused: %w", sceneID, verifyErr)
+	}
+	return nil
 }
 
 // resolveExistingSubtitleLanguage picks the source language of a localized

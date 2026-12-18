@@ -3,6 +3,7 @@ package worker
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"time"
 
@@ -15,6 +16,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 
 	jobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs/shutdown"
 )
 
 // runLease is the main job execution pipeline. Called from the Run
@@ -31,6 +33,41 @@ import (
 func (r *Runner) runLease(parent context.Context, lease *jobs.Lease) (retErr error) {
 	job := lease.Job
 	attempt := newLeaseAttempt(r, job)
+	// Monotonic fencing token per attempt: a resumed/restarted worker advances
+	// the token so a stale owner's terminal commit cannot win (ticket #138).
+	attemptToken := int64(0)
+	if r.fence != nil {
+		r.fence.Step()
+		attemptToken = r.fence.CurrentNonce()
+	}
+	leaseStarted := time.Now()
+	// The tracker records the outcome of every leased attempt for drain
+	// telemetry (reason, duration, cancelled/fenced flags, resumed artifacts).
+	defer func() {
+		if r.tracker == nil {
+			return
+		}
+		terminalErr := retErr
+		if terminalErr == nil {
+			terminalErr = attempt.terminalErr
+		}
+		fenced := errors.Is(terminalErr, ErrLeaseLostDuringRun) || errors.Is(terminalErr, kerneljob.ErrLeaseLost)
+		cancelled := errors.Is(terminalErr, context.Canceled) || errors.Is(terminalErr, context.DeadlineExceeded)
+		reason := ""
+		if terminalErr != nil {
+			reason = terminalErr.Error()
+		}
+		r.tracker.Record(shutdown.LeaseResult{
+			JobID:     job.ID,
+			Phase:     job.Type,
+			Succeeded: terminalErr == nil,
+			Fenced:    fenced,
+			Cancelled: cancelled,
+			Token:     attemptToken,
+			Duration:  time.Since(leaseStarted),
+			Reason:    reason,
+		})
+	}()
 
 	// A worker that cannot run the claimed job at all must fail closed BEFORE any
 	// work: a nil registry would silently degrade artifact jobs to tools.Complete
@@ -85,6 +122,19 @@ func (r *Runner) runLease(parent context.Context, lease *jobs.Lease) (retErr err
 		return r.fail(jobCtx, lease, err)
 	}
 	defer func() {
+		terminalErr := retErr
+		if terminalErr == nil {
+			terminalErr = attempt.terminalErr
+		}
+		if errors.Is(terminalErr, ErrLeaseLostDuringRun) || errors.Is(terminalErr, kerneljob.ErrLeaseLost) {
+			// The lease now belongs to a newer owner: keep the workspace so a
+			// resumed attempt can verify and reuse its certified artifacts
+			// instead of racing a cleanup against the new owner (ticket #138).
+			r.log.Warn("worker: lease lost; keeping workspace for the new owner",
+				zap.String("job_id", job.ID),
+				zap.Int64("attempt_token", attemptToken))
+			return
+		}
 		_ = r.workspace.Cleanup(job.ID)
 	}()
 	// Keep the workspace marker fresh for the GC while the job runs.

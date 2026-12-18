@@ -123,6 +123,67 @@ func TestGracefulStopIdempotent(t *testing.T) {
 	}
 }
 
+func TestDrainModeDoneClosesOnce(t *testing.T) {
+	d := &DrainMode{}
+	done := d.Done()
+	select {
+	case <-done:
+		t.Fatal("Done closed before Enter")
+	default:
+	}
+	d.Enter("SIGTERM")
+	select {
+	case <-done:
+	case <-time.After(100 * time.Millisecond):
+		t.Fatal("Done did not close on Enter")
+	}
+	// Idempotent second Enter must not panic on a closed channel.
+	d.Enter("again")
+	if d.Reason() != "SIGTERM" {
+		t.Fatalf("reason = %q, want SIGTERM", d.Reason())
+	}
+}
+
+func TestFencedCommitterRejectsStaleAndIsIdempotent(t *testing.T) {
+	c := NewFencedCommitter()
+	if !c.Accept("scene-45", 2, "sha-a") {
+		t.Fatal("first commit must be accepted")
+	}
+	if c.Accept("scene-45", 1, "sha-old") {
+		t.Fatal("older owner commit must be refused")
+	}
+	if !c.Accept("scene-45", 2, "sha-a") {
+		t.Fatal("identical retry must be idempotent")
+	}
+	if c.Accept("scene-45", 2, "sha-other") {
+		t.Fatal("same token with a different digest must be refused")
+	}
+	if !c.Accept("scene-45", 3, "sha-a") {
+		t.Fatal("newer owner reverifying same certified artifact must be accepted")
+	}
+	tok, sha, ok := c.Current("scene-45")
+	if !ok || tok != 3 || sha != "sha-a" {
+		t.Fatalf("current = (%d,%q,%t)", tok, sha, ok)
+	}
+	if c.Accept("", 1, "sha") || c.Accept("k", 1, "") {
+		t.Fatal("empty key/sha must be refused")
+	}
+}
+
+func TestDrainTrackerCountersIncludeFencedAndCancelled(t *testing.T) {
+	tr := NewDrainTracker()
+	tr.Record(LeaseResult{JobID: "j1", Succeeded: true})
+	tr.Record(LeaseResult{JobID: "j2", Cancelled: true, Reason: "drain grace elapsed"})
+	tr.Record(LeaseResult{JobID: "j3", Fenced: true, Reason: "lease lost"})
+	total, succeeded, cancelled, fenced := tr.Counters()
+	if total != 3 || succeeded != 1 || cancelled != 1 || fenced != 1 {
+		t.Fatalf("counters = total=%d succeeded=%d cancelled=%d fenced=%d", total, succeeded, cancelled, fenced)
+	}
+	if tr.Duration() < 0 {
+		t.Fatal("duration must be non-negative")
+	}
+}
+
 func TestResumePlanSkipsVerified(t *testing.T) {
 	mock := &mockChecker{verified: map[string]bool{"ok.mp4": true}}
 	r, err := ResumePlan(context.Background(), mock, "job-1", []string{"ok.mp4", "bad.mp4"})

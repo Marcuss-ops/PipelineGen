@@ -185,6 +185,7 @@ type stubVoiceoverGenerator struct {
 	failAfter int
 	callCount int
 	inputs    []VoiceoverInput
+	delay     time.Duration
 }
 
 func newStubVoiceoverGenerator() *stubVoiceoverGenerator {
@@ -199,6 +200,9 @@ func newStubVoiceoverGenerator() *stubVoiceoverGenerator {
 }
 
 func (v *stubVoiceoverGenerator) Generate(ctx context.Context, input VoiceoverInput) (AudioReference, error) {
+	if v.delay > 0 {
+		time.Sleep(v.delay)
+	}
 	v.mu.Lock()
 	defer v.mu.Unlock()
 	v.callCount++

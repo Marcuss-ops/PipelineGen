@@ -26,6 +26,7 @@ package workerruntime
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -37,6 +38,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/app/wiring"
 	capjobregistry "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobregistry"
 	appjobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs/shutdown"
 	worker "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs/worker"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
@@ -387,11 +389,42 @@ func Run(ctx context.Context, cfgPath string) error {
 		zap.String("session_id", session.SessionID),
 	)
 
-	runCtx, cancel := context.WithCancel(ctx)
+	// Graceful shutdown (ticket #138): the signal context only ENTERS drain mode.
+	// The runner stops claiming new leases immediately, keeps renewing the
+	// in-flight lease, and finally gets a hard-cancelled context once the
+	// configurable grace window elapses. The heartbeat loop stays alive during
+	// the grace window so the active lease stays reaped-safe.
+	drain := shutdown.NewDrainMode()
+	tracker := shutdown.NewDrainTracker()
+	grace := workerDrainGrace()
+	runCtx, cancel := context.WithCancel(context.WithoutCancel(ctx))
 	defer cancel()
+	runDone := make(chan struct{})
+	defer close(runDone)
+	go func() {
+		select {
+		case <-ctx.Done():
+		case <-runDone:
+			return
+		}
+		drain.Enter("signal")
+		log.Info("worker drain started",
+			zap.String("reason", drain.Reason()),
+			zap.Duration("grace", grace))
+		timer := time.NewTimer(grace)
+		defer timer.Stop()
+		select {
+		case <-timer.C:
+			log.Warn("worker drain grace elapsed — cancelling in-flight jobs",
+				zap.Duration("grace", grace),
+				zap.String("summary", tracker.Summary()))
+			cancel()
+		case <-runDone:
+		}
+	}()
 	go HeartbeatLoop(runCtx, broker, identity.WorkerID, session.SessionID, log)
 
-	runner := worker.NewRunner(broker, comp.Registry, comp.Workspace, assetClient, log, identity.WorkerID, session.SessionID, comp.Caps.JobTypes)
+	runner := worker.NewRunner(broker, comp.Registry, comp.Workspace, assetClient, log, identity.WorkerID, session.SessionID, comp.Caps.JobTypes).WithDrain(drain, tracker)
 	// Canonical observability: durable run lifecycle is written to the
 	// dedicated observability DB; Prometheus remains a projection.
 	var recorder kernobs.Recorder
@@ -407,9 +440,35 @@ func Run(ctx context.Context, cfgPath string) error {
 	}
 	runner.WithObserver(kernobs.NewRunObserverWithCollector(recorder, obsmetrics.NewRunReportsCollector()))
 	runner.WithJobRegistry(comp.JobLedger)
-	if rErr := runner.Run(runCtx); rErr != nil && runCtx.Err() == nil {
+	if rErr := runner.Run(runCtx); rErr != nil &&
+		!errors.Is(rErr, shutdown.ErrDrainNoNewClaims) &&
+		runCtx.Err() == nil {
 		log.Error("worker runner failed", zap.Error(rErr))
 		return fmt.Errorf("worker runner: %w", rErr)
 	}
+	if drain.IsDrained() {
+		log.Info("worker drain complete",
+			zap.String("reason", drain.Reason()),
+			zap.Duration("drain_duration", drain.Duration()),
+			zap.String("summary", tracker.Summary()))
+	}
 	return nil
+}
+
+// defaultWorkerDrainGrace bounds how long an in-flight job may finish after a
+// SIGTERM before its context is hard-cancelled (ticket #138). The value must
+// exceed the safe boundary of a single idempotent step; operators override it
+// with VELOX_WORKER_DRAIN_GRACE (Go duration, e.g. 10m).
+const defaultWorkerDrainGrace = 10 * time.Minute
+
+func workerDrainGrace() time.Duration {
+	raw := Env("VELOX_WORKER_DRAIN_GRACE", "")
+	if raw == "" {
+		return defaultWorkerDrainGrace
+	}
+	d, err := time.ParseDuration(raw)
+	if err != nil || d <= 0 {
+		return defaultWorkerDrainGrace
+	}
+	return d
 }

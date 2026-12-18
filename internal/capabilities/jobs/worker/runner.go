@@ -27,6 +27,7 @@ import (
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 
 	jobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs/shutdown"
 )
 
 // DefaultLeaseTTL is the canonical lease TTL used by the runner's
@@ -77,6 +78,14 @@ type Runner struct {
 	// successfully claimed lease snapshots its job (best-effort, never
 	// blocks the claim path). nil = legacy un-instrumented behaviour.
 	claimSnapshot jobs.ClaimSnapshotter
+
+	// drain/tracker/fence implement graceful worker shutdown (ticket #138):
+	// while drained no new lease is claimed, in-flight leases keep renewing
+	// until the grace context is cancelled, and every attempt advances a
+	// monotonic fencing token. Nil keeps the legacy un-instrumented loop.
+	drain   *shutdown.DrainMode
+	tracker *shutdown.DrainTracker
+	fence   *shutdown.Fence
 }
 
 // NewRunner constructs a Runner with the default renewal cadence
@@ -94,7 +103,25 @@ func NewRunner(broker jobs.Broker, registry *Registry, workspace *Workspace, ass
 		sessionID:     sessionID,
 		caps:          caps,
 		renewInterval: DefaultRenewInterval,
+		fence:         shutdown.NewFence(),
 	}
+}
+
+// WithDrain attaches the shutdown drain state and tracker (ticket #138).
+// When drain mode enters, Run stops claiming new leases and returns
+// shutdown.ErrDrainNoNewClaims once the in-flight lease (if any) finishes.
+func (r *Runner) WithDrain(mode *shutdown.DrainMode, tracker *shutdown.DrainTracker) *Runner {
+	r.drain = mode
+	r.tracker = tracker
+	return r
+}
+
+// WithFence overrides the per-attempt fencing token source (tests).
+func (r *Runner) WithFence(f *shutdown.Fence) *Runner {
+	if f != nil {
+		r.fence = f
+	}
+	return r
 }
 
 // WithObserver attaches the kernel observability RunObserver to the

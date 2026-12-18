@@ -105,6 +105,13 @@ type ScriptsConfig struct {
 	// host; render_concurrency is clamped with a WARN (not silently capped).
 	LocalizedRenderGlobalConcurrency int `yaml:"localized_render_global_concurrency" env:"VELOX_SCRIPTS_LOCALIZED_RENDER_GLOBAL_CONCURRENCY" default:"6"`
 
+	// SubtitleWindowGateShadow rolls back the ticket-#137 subtitle window
+	// certificate binding WITHOUT removing the existing preflight/prober and
+	// window guards. false (default) enforces the certificate; true logs the
+	// violation and proceeds so an operator can disable only the new binding
+	// during an incident rollback.
+	SubtitleWindowGateShadow bool `yaml:"subtitle_window_gate_shadow" env:"VELOX_SCRIPTS_SUBTITLE_WINDOW_GATE_SHADOW" default:"false"`
+
 	// LocalizedRenderDriveReuse reuses the Drive file a localized clip was
 	// already published under when the exact same bytes are rendered again
 	// (same plan fingerprint + content hash). ON by default since 2026-11-23:

@@ -12,6 +12,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 
 	jobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs/shutdown"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 )
 
@@ -120,16 +121,39 @@ func (r *Runner) Run(ctx context.Context) error {
 	if r.registry == nil {
 		r.registry = NewRegistry()
 	}
+	// Drain only stops NEW claims: the claim context is cancelled the instant
+	// drain mode enters while the parent execution context keeps running for
+	// the in-flight lease until the grace window expires (ticket #138).
+	claimCtx, cancelClaim := context.WithCancel(ctx)
+	defer cancelClaim()
+	stopDrainWatch := make(chan struct{})
+	defer close(stopDrainWatch)
+	if r.drain != nil {
+		go func() {
+			select {
+			case <-r.drain.Done():
+				cancelClaim()
+			case <-ctx.Done():
+			case <-stopDrainWatch:
+			}
+		}()
+	}
 	for {
+		if r.drain != nil && r.drain.IsDrained() {
+			return shutdown.ErrDrainNoNewClaims
+		}
 		select {
 		case <-ctx.Done():
 			return ctx.Err()
 		default:
 		}
 		var lease *jobs.Lease
-		err := retry.Do(ctx, func() error {
+		err := retry.Do(claimCtx, func() error {
+			if r.drain != nil && r.drain.IsDrained() {
+				return shutdown.ErrDrainNoNewClaims
+			}
 			var claimErr error
-			lease, claimErr = r.broker.Claim(ctx, jobs.ClaimCommand{
+			lease, claimErr = r.broker.Claim(claimCtx, jobs.ClaimCommand{
 				WorkerID:        r.workerID,
 				WorkerSessionID: r.sessionID,
 				Capabilities:    r.caps,
@@ -146,6 +170,12 @@ func (r *Runner) Run(ctx context.Context) error {
 			IsRetryable:    retry.IsTransient,
 		})
 		if err != nil {
+			if errors.Is(err, shutdown.ErrDrainNoNewClaims) || (r.drain != nil && r.drain.IsDrained()) {
+				return shutdown.ErrDrainNoNewClaims
+			}
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
 			// pre-P0 #6 contract preserved: ErrNoWorkerCapabilities
 			// (IsRetryable returned false) surfaces here as non-nil
 			// immediately on first attempt.

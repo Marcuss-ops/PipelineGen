@@ -537,9 +537,11 @@ func (e *Execution) parallelFanOut() bool {
 	}()
 
 	// TTS runs in the main goroutine, in parallel with the prepare branch.
-	if !e.measure(kernobs.StageName(kernobs.StageRunVoiceover), func(c context.Context) bool {
-		return e.host.RunVoiceoverPhase(c, e.runID, e.req, e.routing, e.exec, e.resumeIdx, e.result)
-	}) {
+	// The voiceover stage is measured by the host around the TTS work ONLY:
+	// the localized render fan-out (dispatched from the TTS workers and joined
+	// after) is recorded as its own independent localized_render stage, so the
+	// render wall is never attributed to voiceover (ticket #145).
+	if !e.host.RunVoiceoverPhase(e.ctx, e.runID, e.req, e.routing, e.exec, e.resumeIdx, e.result) {
 		// TTS failed: the deferred cancelPrepare stops the prepare branch.
 		return false
 	}

@@ -54,7 +54,7 @@ func TestLocalizedRenderIPCFailureIsAttributedAndRetried(t *testing.T) {
 		continued := runner.projectVoiceoverMetrics(
 			ctx, runID, req, scriptpkg.ArtifactRoutingContext{}, exec,
 			capabilityaudio.AudioModeChunkedVoiceover, newResult(), nil, 0,
-			&renderWg, renderErrors, ExecutionStep{StepID: "voiceover-step"},
+			&renderWg, renderErrors, ExecutionStep{StepID: "voiceover-step"}, nil,
 		)
 		require.False(t, continued, "the real render fan-out error consumer must fail the run")
 	}

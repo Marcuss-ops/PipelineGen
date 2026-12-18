@@ -110,9 +110,18 @@ func (a *localizedRenderEnqueuerAdapter) buildLocalizedRenderRequest(ctx context
 			}
 			cert, violation := subtitlegate.Issue(req, track, cues)
 			if violation != nil {
-				return localizedRenderRequest{}, fmt.Errorf("localized render: subtitle window gate: %w", violation)
+				if !a.cfg.SubtitleWindowGateShadow {
+					return localizedRenderRequest{}, fmt.Errorf("localized render: subtitle window gate: %w", violation)
+				}
+				if a.log != nil {
+					a.log.Warn("localized render: subtitle window gate violation in shadow mode (existing guards still apply)",
+						zap.String("scene_id", in.SceneID),
+						zap.String("code", violation.Code),
+						zap.Error(violation))
+				}
+			} else {
+				subtitleCert, subtitleReq = &cert, req
 			}
-			subtitleCert, subtitleReq = &cert, req
 		}
 	}
 	watermark, watermarkSpec, err := a.resolveWatermark(ctx, in)

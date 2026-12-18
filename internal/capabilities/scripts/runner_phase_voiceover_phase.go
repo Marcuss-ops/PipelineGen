@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strings"
 	"sync"
+	"time"
 
 	"go.uber.org/zap"
 
@@ -13,10 +14,38 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	kernelaudio "github.com/Marcuss-ops/PipelineGen/internal/kernel/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
-func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, resumeIdx int, result *contract.GenerateResult) bool {
+func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, resumeIdx int, result *contract.GenerateResult) (ok bool) {
+	// The voiceover stage measures TTS/voiceover work ONLY. The localized
+	// render fan-out dispatched by the TTS workers and joined after is an
+	// independent sibling stage (ticket #145); recordVoiceover is called
+	// explicitly before the render join so the join never inflates voiceover.
+	voiceoverStarted := time.Now()
+	voiceoverRecorded := false
+	recordVoiceover := func(err error) {
+		if voiceoverRecorded {
+			return
+		}
+		voiceoverRecorded = true
+		finished := time.Now()
+		if finished.Before(voiceoverStarted) {
+			finished = voiceoverStarted
+		}
+		kernobs.RecordStage(ctx, kernobs.StageInfo{Stage: kernobs.StageRunVoiceover}, voiceoverStarted, finished, err)
+	}
+	defer func() {
+		if !voiceoverRecorded {
+			var err error
+			if !ok {
+				err = errPhaseFailed
+			}
+			recordVoiceover(err)
+		}
+	}()
+	renderClock := &localizedRenderClock{}
 	// ── Stage 4: Generate Voiceovers (scene-level idempotent) ───
 	voiceoverStep, startErr := r.startExecutionStep(ctx, exec, "VOICEOVER", "audio")
 	if startErr != nil {
@@ -124,7 +153,7 @@ func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contra
 		renderErrors := make(chan error, localizedRenderErrorCapacity(req, result.Scenes))
 		if len(work) > 0 {
 
-			results, err := r.synthesizeVoiceoverWork(ctx, runID, req, routing, exec, mode, result, work, &renderWg, renderErrors)
+			results, err := r.synthesizeVoiceoverWork(ctx, runID, req, routing, exec, mode, result, work, &renderWg, renderErrors, renderClock)
 			if err != nil {
 				// concurrent.Map has joined the TTS workers, but successful
 				// siblings may already have launched localized render callbacks.
@@ -137,6 +166,7 @@ func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contra
 					_ = r.checkpoint(ctx, runID, snapshot)
 				}
 				cause := fmt.Errorf("voiceover generation failed: %w", err)
+				recordLocalizedRenderStage(ctx, renderClock, time.Now(), cause)
 				r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, cause)
 				r.failRunWithRetry(ctx, runID, StageGeneratingVoiceovers, cause)
 				return false
@@ -189,7 +219,11 @@ func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contra
 				}
 			}
 		}
-		if !r.projectVoiceoverMetrics(ctx, runID, req, routing, exec, mode, result, work, dbCacheHits, &renderWg, renderErrors, voiceoverStep) {
+		// TTS is complete here (ticket #145): close the voiceover stage BEFORE
+		// dispatching/joining rendered clips so the render wall is attributed
+		// to localized_render, not to voiceover.
+		recordVoiceover(nil)
+		if !r.projectVoiceoverMetrics(ctx, runID, req, routing, exec, mode, result, work, dbCacheHits, &renderWg, renderErrors, voiceoverStep, renderClock) {
 			return false
 		}
 		r.log.Info("stage complete", zap.String("run_id", runID), zap.String("stage", string(StageGeneratingVoiceovers)))

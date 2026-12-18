@@ -4,19 +4,20 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	"strings"
 	"sync"
+	"time"
 
 	"go.uber.org/zap"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
-func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, mode capabilityaudio.AudioMode, result *contract.GenerateResult, work []voiceoverWork, dbCacheHits int, renderWg *sync.WaitGroup, renderErrors chan error, voiceoverStep ExecutionStep) bool {
+func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, mode capabilityaudio.AudioMode, result *contract.GenerateResult, work []voiceoverWork, dbCacheHits int, renderWg *sync.WaitGroup, renderErrors chan error, voiceoverStep ExecutionStep, renderClock *localizedRenderClock) bool {
 	// Project TTS provider calls only for work dispatched by this phase; the
 	// streaming coordinator has already projected its own synthesis count.
 	phaseCalls := int64(len(work) - dbCacheHits)
@@ -87,6 +88,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 				}
 				sceneIndex := scene.Index
 				renderSpec := sceneRenderSpec(req, *scene)
+				renderClock.start(time.Now())
 				renderWg.Add(1)
 				go func(sceneID string, lang contract.Language, text, sourceText string, audioRef contract.AudioReference, sceneIndex int, clipID, clipAssetID, clipSHA256 string, clipDurationMS int64, renderSpec kernelscript.VideoRenderSpec) {
 					defer renderWg.Done()
@@ -126,6 +128,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 		if !result.Scenes[i].ExecutionMode.IsFixedMedia() {
 			continue
 		}
+		renderClock.start(time.Now())
 		r.launchFixedMediaRenders(ctx, runID, req, routing, exec, result.Scenes[i], renderWg, renderErrors, fixedMediaRenderSink{
 			OnRendered: func(rendered contract.LocalizedRenderResult) error {
 				return r.recordLocalizedRender(ctx, runID, exec, result, rendered)
@@ -149,13 +152,21 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 	}()
 	select {
 	case <-renderDone:
+		var joinErr error
 		for renderErr := range renderErrors {
 			classified := errors.Join(ErrLocalizedRenderFailure, renderErr)
-			r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, classified)
+			if joinErr == nil {
+				joinErr = classified
+			}
 			// Attribute the failure to the render fan-out, not to TTS. The
 			// stage index deliberately aliases the voiceover index so a retry
 			// still re-enters the phase that dispatches these renders.
+			r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, classified)
 			r.failRunWithRetry(ctx, runID, StageRenderingVideo, classified)
+		}
+		// Owner-measured sibling stage: dispatch → join, independent of TTS.
+		recordLocalizedRenderStage(ctx, renderClock, time.Now(), joinErr)
+		if joinErr != nil {
 			return false
 		}
 		r.localizedRenderMu.Lock()
@@ -170,6 +181,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, runID string, req 
 			_ = r.checkpoint(ctx, runID, snapshot)
 		}
 	case <-ctx.Done():
+		recordLocalizedRenderStage(ctx, renderClock, time.Now(), ctx.Err())
 		r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, ctx.Err())
 		r.failRunWithRetry(ctx, runID, StageGeneratingVoiceovers, ctx.Err())
 		return false

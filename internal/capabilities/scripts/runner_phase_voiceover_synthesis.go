@@ -74,7 +74,7 @@ func markSceneTTSWindow(scene *contract.Scene, startedAt, completedAt time.Time)
 	}
 }
 
-func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, mode capabilityaudio.AudioMode, result *contract.GenerateResult, work []voiceoverWork, renderWg *sync.WaitGroup, renderErrors chan<- error) ([]voiceoverResult, error) {
+func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, mode capabilityaudio.AudioMode, result *contract.GenerateResult, work []voiceoverWork, renderWg *sync.WaitGroup, renderErrors chan<- error, renderClock *localizedRenderClock) ([]voiceoverResult, error) {
 	// applyMu serializes per-unit result mutation + checkpoint so a
 	// crash mid-phase (kill -9) preserves already-completed scenes.
 	var applyMu sync.Mutex
@@ -260,6 +260,7 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, runID string, req 
 					kernobs.RecordKPIMilestone(ctx, "render_first_started_ms", run.ElapsedMs())
 				}
 			})
+			renderClock.start(time.Now())
 			renderWg.Add(1)
 			go func(item voiceoverWork, audioRef contract.AudioReference) {
 				defer renderWg.Done()
