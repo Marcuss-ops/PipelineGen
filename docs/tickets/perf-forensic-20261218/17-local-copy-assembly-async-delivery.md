@@ -11,7 +11,7 @@ Report 150–432s remote_final_job (queue 144–347s su un worker, 40–85s exec
 4. Outbox finale durable (analogo ticket 14): LOCAL_READY non equivale a PUBLISHED/DELIVERED se Drive è richiesto. Rilasciare slot generation/assembly, job parent waiting delivery senza occupazione; upload resumable/idempotente per SHA+destination, checksum remoto, retry e reconciliation, pin file fino a conferma.
 5. Contratto consumer/UI: stati distinti, output disponibile localmente quando verificato, notifiche/URL finali solo dopo consegna, policy cancellation e failure delivery separata. Gradual rollout su singolo episodio omogeneo.
 ## Accettazione
-- Golden 동일 piano local/remote, metadata/frame sequence, audio sync e output decode equivalenti (container hash può variare con mux metadata), no encode. Test stock non locale, mix avcC, disk insufficiente, crash durante mux/upload, duplicate request e retry.
+- Golden sullo stesso piano local/remote, metadata/frame sequence, audio sync e output decode equivalenti (container hash può variare con mux metadata), no encode. Test stock non locale, mix avcC, disk insufficiente, crash durante mux/upload, duplicate request e retry.
 - A/B >=3 video da 40 min: handoff/queue/assemble/verification/upload separati, bytes WAN e P95 time LOCAL_READY/DELIVERED; target iniziale ridurre tempo prima output locale, non garantire 3–5s. Rollback route remote con outbox riconciliata; dipende 01/10/11/19.
 
 ## Tracciamento
