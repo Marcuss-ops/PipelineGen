@@ -1,0 +1,46 @@
+{
+ "ivan_graziani": {
+  "query": "Ivan Graziani intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Ivan Graziani",
+  "channel": "Luigi Cellini",
+  "channels": [
+   "Luigi Cellini",
+   "Videoteca Michele Patucca",
+   "Fiorella Gentile",
+   "Paolo Ivan",
+   "Redazione Il Ducato"
+  ],
+  "folder_id": "1zJeMnsXBrSBVMXcJrYXFeuN4ooTxBCms",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=yj0R6gBQ7A0",
+   "https://www.youtube.com/watch?v=twa_F1o4Kek",
+   "https://www.youtube.com/watch?v=qH14jFVIdGo",
+   "https://www.youtube.com/watch?v=8ZIDa63Pgpk",
+   "https://www.youtube.com/watch?v=opWtzg0yNQM"
+  ],
+  "titles": [
+   "intervista inedita a Ivan Graziani - inedito",
+   "Ivan Graziani - Intervista inedita | Radio AUT (agosto 1979)",
+   "FIORELLA GENTILE INTERVISTA IVAN GRAZIANI - L'ALTRA DOMENICA",
+   "Ivan Graziani intervista con Cesare Cadeo",
+   "Intervista alla moglie di Ivan Graziani: \"Urbino è la nostra vita\""
+  ],
+  "durations": [
+   1936,
+   1406,
+   500,
+   301,
+   172
+  ],
+  "upload_dates": [
+   "20210228",
+   "20260805",
+   "20241006",
+   "20150918",
+   "20190522"
+  ]
+ }
+}

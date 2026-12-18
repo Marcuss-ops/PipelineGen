@@ -1,0 +1,46 @@
+{
+ "luigi_tenco": {
+  "query": "Luigi Tenco intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Luigi Tenco",
+  "channel": "Luxien S",
+  "channels": [
+   "Luxien S",
+   "Luigi Tenco (tema)",
+   "notedeltempo",
+   "Spettakolo!",
+   "iCompany"
+  ],
+  "folder_id": "1fCeMCN2uVLXwn3AaKi82AsduvZmNppRB",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=Nmv6m2YT0g4",
+   "https://www.youtube.com/watch?v=_EOmdbhd5wg",
+   "https://www.youtube.com/watch?v=3nWaFtxgW2k",
+   "https://www.youtube.com/watch?v=IgjGxctABIY",
+   "https://www.youtube.com/watch?v=T0h1u7qGjt8"
+  ],
+  "titles": [
+   "Luigi Tenco  / L'ultima intervista radiofonica 1967 / Ciao Amore",
+   "Intervista e frammento di Ti Ricorderai",
+   "Incontro con Luigi Tenco 1966 (Completo)",
+   "Gino Paoli ricorda Luigi Tenco: «Non era una persona cupa, in realtà amava ridere e scherzare»",
+   "Morgan su Luigi Tenco"
+  ],
+  "durations": [
+   146,
+   315,
+   1981,
+   146,
+   163
+  ],
+  "upload_dates": [
+   "20191022",
+   "20180401",
+   "20220113",
+   "20240206",
+   "20180127"
+  ]
+ }
+}

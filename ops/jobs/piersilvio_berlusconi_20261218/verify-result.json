@@ -1,41 +1,9 @@
 {
- "ok": false,
+ "ok": true,
  "jobs_total": 4,
  "jobs_ok": 4,
  "segments_total": 53,
- "issues": [
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_7_20_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_20_33_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_37_49_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_69_83_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_153_167_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_186_196_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_253_265_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_269_283_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_301_315_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_333_347_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_430_444_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_561_575_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_87_99_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_384_398_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_478_492_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio--OQ0dR49_S0: copyright missing per yt_-OQ0dR49_S0_529_541_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-2hQ76lItZTs: copyright missing per yt_2hQ76lItZTs_3_15_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-2hQ76lItZTs: copyright missing per yt_2hQ76lItZTs_22_33_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-2hQ76lItZTs: copyright missing per yt_2hQ76lItZTs_37_50_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-2hQ76lItZTs: copyright missing per yt_2hQ76lItZTs_53_66_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-2hQ76lItZTs: copyright missing per yt_2hQ76lItZTs_69_83_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-2hQ76lItZTs: copyright missing per yt_2hQ76lItZTs_121_134_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-2hQ76lItZTs: copyright missing per yt_2hQ76lItZTs_169_183_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-2hQ76lItZTs: copyright missing per yt_2hQ76lItZTs_86_99_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-2hQ76lItZTs: copyright missing per yt_2hQ76lItZTs_137_151_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-2hQ76lItZTs: copyright missing per yt_2hQ76lItZTs_18_22_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-2hQ76lItZTs: copyright missing per yt_2hQ76lItZTs_102_116_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-9kH7gpoJhmc: copyright missing per yt_9kH7gpoJhmc_97_109_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-9kH7gpoJhmc: copyright missing per yt_9kH7gpoJhmc_119_131_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-9kH7gpoJhmc: copyright missing per yt_9kH7gpoJhmc_152_164_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
-  "piersilvio-9kH7gpoJhmc: copyright missing per yt_9kH7gpoJhmc_101_114_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)"
- ],
+ "issues": [],
  "jobs": {
   "piersilvio--OQ0dR49_S0": {
    "job_id": "job_1797581018337559616_7395afa4",
@@ -128,8 +96,7 @@
    "ambiguous_keys": [],
    "per_video": {
     "-OQ0dR49_S0": 16
-   },
-   "drive_files": 16
+   }
   },
   "14k1X5EIYQJzJf93wENO5hKjC8eiqunTD|20261218-clips-2hQ76lItZTs": {
    "folder_id": "14k1X5EIYQJzJf93wENO5hKjC8eiqunTD",
@@ -152,8 +119,7 @@
    "ambiguous_keys": [],
    "per_video": {
     "2hQ76lItZTs": 11
-   },
-   "drive_files": 11
+   }
   },
   "14k1X5EIYQJzJf93wENO5hKjC8eiqunTD|20261218-clips-9kH7gpoJhmc": {
    "folder_id": "14k1X5EIYQJzJf93wENO5hKjC8eiqunTD",
@@ -176,8 +142,7 @@
    "ambiguous_keys": [],
    "per_video": {
     "9kH7gpoJhmc": 14
-   },
-   "drive_files": 14
+   }
   },
   "14k1X5EIYQJzJf93wENO5hKjC8eiqunTD|20261218-clips-mur_zdOzDWY": {
    "folder_id": "14k1X5EIYQJzJf93wENO5hKjC8eiqunTD",
@@ -200,8 +165,7 @@
    "ambiguous_keys": [],
    "per_video": {
     "mur_zdOzDWY": 12
-   },
-   "drive_files": 12
+   }
   }
  },
  "inventory": {
@@ -257,14 +221,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "f04b11821ba162d7314e85b51b0e2f3858e1ec036b1714689410dccf93bf4cf2",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_7_20_v1"
    }
   },
@@ -282,14 +255,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "303cbec65cd9b4f03d6720148a091e1ef8c0be62b0a2f63529498e0e8147a3f8",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_20_33_v1"
    }
   },
@@ -307,14 +289,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "5cff0d08b9f7ea1248bdaeccb50b5dd127131728b2d3a90d9136153801236cb0",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_37_49_v1"
    }
   },
@@ -332,14 +323,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "c619449dd367002b0c0bbe7f57032946c9c1a118be986c9b8546424ee0ef871c",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_69_83_v1"
    }
   },
@@ -357,14 +357,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "6c2688a2d7551d27aa157ffcf75fa8a519506ddd0701660e87802ae54021bacd",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_153_167_v1"
    }
   },
@@ -382,14 +391,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "b113ab3115c63941cd4dc7292f07ab300fddbeefb12a836e68140822bc2df9a8",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_186_196_v1"
    }
   },
@@ -407,14 +425,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "0b46db36763ec1108da11a6520b71556925ecbe96eafb3e5192dee96fbc5bf61",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_253_265_v1"
    }
   },
@@ -432,14 +459,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "593b2d5c3bb8a1c1237e11701be13812e254a6c5ab91f1f29e5e0a5b2fa976d6",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_269_283_v1"
    }
   },
@@ -457,14 +493,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "782f2518fe064b30287acbc32f8055cd053fbef8d3205c5527c680a123599831",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_301_315_v1"
    }
   },
@@ -482,14 +527,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "af526600c94a9ea8437038c63a070ff2c23fc6357944f6506d84b72d61bedd41",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_333_347_v1"
    }
   },
@@ -507,14 +561,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "a57702b49d4b859cfa9c65062040cfca4bcfb35b6045f310f4b8af3bbefed867",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_430_444_v1"
    }
   },
@@ -532,14 +595,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "27f88e2c4623e3a3cc572e5f6becf595623f5ab960b91d94d046c1d25b568aa5",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_561_575_v1"
    }
   },
@@ -557,14 +629,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "059d1e80bbe6daa1d8e607407e2c0ef64e908f11b2edbceaf58cb3f97c5fb689",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_87_99_v1"
    }
   },
@@ -582,14 +663,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "d3bdbf762e45f3a42fa9169cdfde9f92d525eeeeea9f5985bbb61128b6951e2b",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_384_398_v1"
    }
   },
@@ -607,14 +697,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "6ae31068415ee1a3f7bf5e1c73eeb10fc6c3b655b0008b3d4c5b1268f1c055f2",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_478_492_v1"
    }
   },
@@ -632,14 +731,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "ad64e2377f6b6a7d5e9fd334d489250ede4db050c57845604baa29db5d98b40e",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_-OQ0dR49_S0_529_541_v1"
    }
   },
@@ -657,14 +765,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "98301ad5da4085566a88d25a86fa08e32f5167ddf5d8c2d70cfd1e7c1139ad5f",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_2hQ76lItZTs_3_15_v1"
    }
   },
@@ -682,14 +799,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "27857230e0264bb6ba303be7dc5c1b7bdc984cd2e89c0eb37cf289602b76ecf2",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_2hQ76lItZTs_22_33_v1"
    }
   },
@@ -707,14 +833,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "fc55ecd248b411d22956a7fd7afdbdf60c3817f3c6a394ddd38aa01004648cd8",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_2hQ76lItZTs_37_50_v1"
    }
   },
@@ -732,14 +867,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "53d9758ce5219d57b28a49ddc8a8f8ad9a629e233ed72df3dd433250f6b36ba6",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_2hQ76lItZTs_53_66_v1"
    }
   },
@@ -757,14 +901,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "e3e10e59a4d02a3ee960743b90a4f4756ff37a575e315691b0ae9aaa68253f1c",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_2hQ76lItZTs_69_83_v1"
    }
   },
@@ -782,14 +935,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "0bebd0b37d51d193b05d4a2efbc9f610906f76f6d7ef781b659a166b5120bf53",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_2hQ76lItZTs_121_134_v1"
    }
   },
@@ -807,14 +969,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "e5bbd2e04dc289f088529a163bc0bc82182e943cb7c1f871ec7d4430a001fc4a",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_2hQ76lItZTs_169_183_v1"
    }
   },
@@ -832,14 +1003,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "0bdc60d899edfafd5bb5ad507fb80957230b0e4f290122f61437f33a420a25f8",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_2hQ76lItZTs_86_99_v1"
    }
   },
@@ -857,14 +1037,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "dafe955bbb1c939fd0cf9756a13dfe4556346d80a5d7b96013669b16086a88d9",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_2hQ76lItZTs_137_151_v1"
    }
   },
@@ -882,14 +1071,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "05f266aed159154ab94be7c172c368d4036344e54f3ae5360410764524d03297",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_2hQ76lItZTs_18_22_v1"
    }
   },
@@ -907,14 +1105,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "b358bbc2000ee87b94a617cbf83a81b836bee9c32f2f66db2322c5489a9f90d5",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_2hQ76lItZTs_102_116_v1"
    }
   },
@@ -1102,14 +1309,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "7447a901228ba62f959490b96c0784bb591badb5517b5a59d670ab337a95ecc7",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_9kH7gpoJhmc_97_109_v1"
    }
   },
@@ -1127,14 +1343,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "bd02f6b99296c7edc7fc376b8b140a6528ae579f42a4ff2efd9635d1db88eae6",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_9kH7gpoJhmc_119_131_v1"
    }
   },
@@ -1186,14 +1411,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "15e2c298460238ca9c278a0361a04d136154de2f93a04f4f7a0c666eec86d930",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_9kH7gpoJhmc_152_164_v1"
    }
   },
@@ -1279,14 +1513,23 @@
    "outcome": "matched",
    "cause": "processed",
    "copyright": {
-    "outcome": "missing",
-    "cause": "copyright_receipt assente nei metadati",
+    "outcome": "verified",
+    "cause": "",
     "requested": {
      "zoom_percent": 5.0,
      "mirror": true,
      "old_tv_audio": true
     },
-    "receipt": null,
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "a8cafb897a00612d0366ca413cbd65a38966ffb8f984a203f8ffece700977974",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
     "asset_id": "yt_9kH7gpoJhmc_101_114_v1"
    }
   },
@@ -1781,9 +2024,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "f04b11821ba162d7314e85b51b0e2f3858e1ec036b1714689410dccf93bf4cf2",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -1798,9 +2050,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "303cbec65cd9b4f03d6720148a091e1ef8c0be62b0a2f63529498e0e8147a3f8",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -1815,9 +2076,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "5cff0d08b9f7ea1248bdaeccb50b5dd127131728b2d3a90d9136153801236cb0",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -1832,9 +2102,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "c619449dd367002b0c0bbe7f57032946c9c1a118be986c9b8546424ee0ef871c",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -1849,9 +2128,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "6c2688a2d7551d27aa157ffcf75fa8a519506ddd0701660e87802ae54021bacd",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -1866,9 +2154,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "b113ab3115c63941cd4dc7292f07ab300fddbeefb12a836e68140822bc2df9a8",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -1883,9 +2180,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "0b46db36763ec1108da11a6520b71556925ecbe96eafb3e5192dee96fbc5bf61",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -1900,9 +2206,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "593b2d5c3bb8a1c1237e11701be13812e254a6c5ab91f1f29e5e0a5b2fa976d6",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -1917,9 +2232,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "782f2518fe064b30287acbc32f8055cd053fbef8d3205c5527c680a123599831",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -1934,9 +2258,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "af526600c94a9ea8437038c63a070ff2c23fc6357944f6506d84b72d61bedd41",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -1951,9 +2284,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "a57702b49d4b859cfa9c65062040cfca4bcfb35b6045f310f4b8af3bbefed867",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -1968,9 +2310,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "27f88e2c4623e3a3cc572e5f6becf595623f5ab960b91d94d046c1d25b568aa5",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -1985,9 +2336,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "059d1e80bbe6daa1d8e607407e2c0ef64e908f11b2edbceaf58cb3f97c5fb689",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -2002,9 +2362,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "d3bdbf762e45f3a42fa9169cdfde9f92d525eeeeea9f5985bbb61128b6951e2b",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -2019,9 +2388,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "6ae31068415ee1a3f7bf5e1c73eeb10fc6c3b655b0008b3d4c5b1268f1c055f2",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio--OQ0dR49_S0",
@@ -2036,9 +2414,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "ad64e2377f6b6a7d5e9fd334d489250ede4db050c57845604baa29db5d98b40e",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-2hQ76lItZTs",
@@ -2053,9 +2440,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "98301ad5da4085566a88d25a86fa08e32f5167ddf5d8c2d70cfd1e7c1139ad5f",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-2hQ76lItZTs",
@@ -2070,9 +2466,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "27857230e0264bb6ba303be7dc5c1b7bdc984cd2e89c0eb37cf289602b76ecf2",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-2hQ76lItZTs",
@@ -2087,9 +2492,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "fc55ecd248b411d22956a7fd7afdbdf60c3817f3c6a394ddd38aa01004648cd8",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-2hQ76lItZTs",
@@ -2104,9 +2518,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "53d9758ce5219d57b28a49ddc8a8f8ad9a629e233ed72df3dd433250f6b36ba6",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-2hQ76lItZTs",
@@ -2121,9 +2544,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "e3e10e59a4d02a3ee960743b90a4f4756ff37a575e315691b0ae9aaa68253f1c",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-2hQ76lItZTs",
@@ -2138,9 +2570,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "0bebd0b37d51d193b05d4a2efbc9f610906f76f6d7ef781b659a166b5120bf53",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-2hQ76lItZTs",
@@ -2155,9 +2596,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "e5bbd2e04dc289f088529a163bc0bc82182e943cb7c1f871ec7d4430a001fc4a",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-2hQ76lItZTs",
@@ -2172,9 +2622,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "0bdc60d899edfafd5bb5ad507fb80957230b0e4f290122f61437f33a420a25f8",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-2hQ76lItZTs",
@@ -2189,9 +2648,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "dafe955bbb1c939fd0cf9756a13dfe4556346d80a5d7b96013669b16086a88d9",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-2hQ76lItZTs",
@@ -2206,9 +2674,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "05f266aed159154ab94be7c172c368d4036344e54f3ae5360410764524d03297",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-2hQ76lItZTs",
@@ -2223,9 +2700,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "b358bbc2000ee87b94a617cbf83a81b836bee9c32f2f66db2322c5489a9f90d5",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-9kH7gpoJhmc",
@@ -2370,9 +2856,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "7447a901228ba62f959490b96c0784bb591badb5517b5a59d670ab337a95ecc7",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-9kH7gpoJhmc",
@@ -2387,9 +2882,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "bd02f6b99296c7edc7fc376b8b140a6528ae579f42a4ff2efd9635d1db88eae6",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-9kH7gpoJhmc",
@@ -2430,9 +2934,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "15e2c298460238ca9c278a0361a04d136154de2f93a04f4f7a0c666eec86d930",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-9kH7gpoJhmc",
@@ -2499,9 +3012,18 @@
     "mirror": true,
     "old_tv_audio": true
    },
-   "receipt": null,
-   "outcome": "missing",
-   "cause": "copyright_receipt assente nei metadati"
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "a8cafb897a00612d0366ca413cbd65a38966ffb8f984a203f8ffece700977974",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
   },
   {
    "job": "piersilvio-9kH7gpoJhmc",

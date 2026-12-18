@@ -1,0 +1,46 @@
+{
+ "rino_gaetano": {
+  "query": "Rino Gaetano intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Rino Gaetano",
+  "channel": "Manux Network Channel",
+  "channels": [
+   "Manux Network Channel",
+   "RedBull31791",
+   "Radio Aut Marche - Archivio Digitale",
+   "Toranja",
+   "Videoteca Michele Patucca"
+  ],
+  "folder_id": "1wXNa1MdG5hzpZhXtyf5PcCZ2szq-T3ix",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=iosLfPGGvyI",
+   "https://www.youtube.com/watch?v=C9RbEUVxbvA",
+   "https://www.youtube.com/watch?v=IyCC-bv1tEU",
+   "https://www.youtube.com/watch?v=Fi__2m7l_ag",
+   "https://www.youtube.com/watch?v=4BroXFLkq9E"
+  ],
+  "titles": [
+   "L'imbarazzante intervista di Maurizio Costanzo a Rino Gaetano",
+   "Intervista di Enzo Siciliano a Rino Gaetano",
+   "20/07/1978 - Giancarlo Guardabassi intervista in esclusiva Rino Gaetano",
+   "Rino Gaetano intervista con Pippo Baudo (3 novembre 1979)",
+   "Rino Gaetano presenta 'Mio Fratello è Figlio Unico' a Radio AUT | intervista Inedita (1976)"
+  ],
+  "durations": [
+   342,
+   672,
+   1667,
+   307,
+   2468
+  ],
+  "upload_dates": [
+   "20210610",
+   "20100830",
+   "20260604",
+   "20070818",
+   "20220425"
+  ]
+ }
+}

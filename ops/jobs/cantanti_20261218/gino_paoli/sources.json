@@ -1,0 +1,46 @@
+{
+ "gino_paoli": {
+  "query": "Gino Paoli intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Gino Paoli",
+  "channel": "Tg1",
+  "channels": [
+   "Tg1",
+   "Rockol",
+   "Talent Genova per Voi",
+   "Mentelocale.it",
+   "Rai"
+  ],
+  "folder_id": "1yaTvh3iOo95ALf3v-E6VkoS39GmYhX2E",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=lH3hyYzsyXc",
+   "https://www.youtube.com/watch?v=PMuSdr_PvTg",
+   "https://www.youtube.com/watch?v=aCno0dglYmo",
+   "https://www.youtube.com/watch?v=WnFnRmCXvVQ",
+   "https://www.youtube.com/watch?v=_AsVpQBvTuU"
+  ],
+  "titles": [
+   "Addio a Gino Paoli: l'ultima intervista al Tg1",
+   "Gino Paoli, le interviste di Rockol: il doppio album “Appunti di un lungo viaggio”",
+   "Gino Paoli - Genova per Voi 2024 - Intervista",
+   "Gino Paoli si racconta a Genova",
+   "Ornella Vanoni racconta gli amori della sua vita - Domenica In 24/03/2019"
+  ],
+  "durations": [
+   1217,
+   189,
+   1464,
+   191,
+   602
+  ],
+  "upload_dates": [
+   "20260324",
+   "20190424",
+   "20260423",
+   "20151003",
+   "20190326"
+  ]
+ }
+}

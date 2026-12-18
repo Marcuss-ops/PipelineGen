@@ -1,0 +1,46 @@
+{
+ "bruno_lauzi": {
+  "query": "Bruno Lauzi intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Bruno Lauzi",
+  "channel": "EmaP",
+  "channels": [
+   "EmaP",
+   "Igiogio",
+   "Il Rifugio di Pino Mango",
+   "chezmimimiamartini",
+   "GOGGI-CARRA'"
+  ],
+  "folder_id": "15N9veBFObldbqnVjVfZn16TH4xZyZG3e",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=mXO4WLv91Eo",
+   "https://www.youtube.com/watch?v=5yeKEnyN9uI",
+   "https://www.youtube.com/watch?v=AHAAXnh8iew",
+   "https://www.youtube.com/watch?v=O4Z8K49zsF8",
+   "https://www.youtube.com/watch?v=Jsr5pM65mv8"
+  ],
+  "titles": [
+   "Bruno Lauzi - Fai Fai (A Vinicius) + Intervista (Superflash 1983)",
+   "Intervista a Bruno Lauzi (Adesso Musica 1974)",
+   "Bruno Lauzi intervista Mango.wmv",
+   "Bruno Lauzi in Piccolo uomo e intervista. Premio Mia Martini 2005",
+   "VIA TEULADA 66-1989 Loretta Goggi intervista Bruno Lauzi"
+  ],
+  "durations": [
+   348,
+   438,
+   421,
+   481,
+   97
+  ],
+  "upload_dates": [
+   "20160520",
+   "20090311",
+   "20110106",
+   "20120617",
+   "20240712"
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "francesco_de_gregori": {
+  "query": "Francesco De Gregori intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Francesco De Gregori",
+  "channel": "Sky",
+  "channels": [
+   "Sky",
+   "Sky",
+   "Serj",
+   "Rai",
+   "giulio129"
+  ],
+  "folder_id": "15cdD7krV-5rnZKYmATt-wtZ38XeEOHlx",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=knH2jgPgGH4",
+   "https://www.youtube.com/watch?v=9d1j3iBRUPo",
+   "https://www.youtube.com/watch?v=uANfPpHAwjA",
+   "https://www.youtube.com/watch?v=dimq-8cDemg",
+   "https://www.youtube.com/watch?v=uAexk43v77o"
+  ],
+  "titles": [
+   "E poi c'è Cattelan #EPCC - Intervista a Francesco De Gregori",
+   "E poi c'è Cattelan #EPCC – Intervista a Francesco De Gregori",
+   "Francesco De Gregori, interviste Rai",
+   "Intervista a Francesco De Gregori e Antonello Venditti - Lui è peggio di me - 11/02/2021",
+   "Intervista a Francesco De Gregori dal Programma TV Top20 del 1991"
+  ],
+  "durations": [
+   227,
+   217,
+   692,
+   1040,
+   1227
+  ],
+  "upload_dates": [
+   "20150227",
+   "20160226",
+   "20240522",
+   "20210212",
+   "20260202"
+  ]
+ }
+}

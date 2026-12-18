@@ -1,0 +1,46 @@
+{
+ "umberto_bindi": {
+  "query": "Umberto Bindi intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Umberto Bindi",
+  "channel": "informazioni",
+  "channels": [
+   "informazioni",
+   "Parole e Suoni Podcast",
+   "Rai",
+   "HotCorn",
+   "Billi Foster"
+  ],
+  "folder_id": "1HJ1B9AeZ8tlEdFaoYjVdcVnPa0NT0K2a",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=C0jV2TRgijg",
+   "https://www.youtube.com/watch?v=t3H2f4stsWw",
+   "https://www.youtube.com/watch?v=46qPZWfU_C0",
+   "https://www.youtube.com/watch?v=qNWJPuf0AOU",
+   "https://www.youtube.com/watch?v=2CHZn31aOf4"
+  ],
+  "titles": [
+   "Umberto Bindi intervista e canzone Dott Crepas sui dischi ricordi 1959",
+   "UMBERTO BINDI: Il genio CANCELLATO dalla TV italiana",
+   "Gino Paoli, Umberto Bindi e le canzoni d'amore - StraMorgan 11/04/2023",
+   "DIEGO ABATANTUONO | L'aneddoto sulla dentiera di Umberto Bindi I HOT CORN",
+   "Il primo COMING OUT della TV ITALIANA"
+  ],
+  "durations": [
+   273,
+   878,
+   259,
+   182,
+   582
+  ],
+  "upload_dates": [
+   "20180410",
+   "20260330",
+   "20230412",
+   "20250519",
+   "20230417"
+  ]
+ }
+}

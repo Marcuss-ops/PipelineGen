@@ -1,0 +1,46 @@
+{
+ "pooh": {
+  "query": "Pooh intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Pooh",
+  "channel": "Vito Robbiani",
+  "channels": [
+   "Vito Robbiani",
+   "Rai",
+   "Radio Monte Carlo",
+   "Rai",
+   "Rai"
+  ],
+  "folder_id": "1BSj4r5p7MbDf1ma-D9mdoIRalUrSFKXM",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=ynWhkjY4YLg",
+   "https://www.youtube.com/watch?v=oRfEDt9gIK0",
+   "https://www.youtube.com/watch?v=gSv6p8rrsk8",
+   "https://www.youtube.com/watch?v=_rf4KRNLD3A",
+   "https://www.youtube.com/watch?v=C0domqERUY0"
+  ],
+  "titles": [
+   "Pooh e Winnie (intervista)",
+   "Intervista ai Pooh - Radio2 a Sanremo",
+   "Pooh: «State tranquilli, non ci chiuderemo in frigorifero!»",
+   "I Pooh ricordano Stefano D'Orazio - Domenica In 26/04/2026",
+   "Pooh, il ricordo di Stefano D'Orazio - Domenica In 07/04/2024"
+  ],
+  "durations": [
+   414,
+   259,
+   702,
+   542,
+   907
+  ],
+  "upload_dates": [
+   "20260331",
+   "20230208",
+   "20160214",
+   "20260428",
+   "20240408"
+  ]
+ }
+}

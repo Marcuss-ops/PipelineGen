@@ -1,0 +1,46 @@
+{
+ "zucchero": {
+  "query": "Zucchero intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Zucchero",
+  "channel": "Un Po’ Di Zucchero",
+  "channels": [
+   "Un Po’ Di Zucchero",
+   "Radio Number One",
+   "Un Po’ Di Zucchero",
+   "Sugar 97",
+   "Radio Kiss Kiss"
+  ],
+  "folder_id": "1yLQCrnvAFYB36V2He4ItA-7J1LBDuHvW",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=3QsjClPIUq4",
+   "https://www.youtube.com/watch?v=DaftloR8ZTM",
+   "https://www.youtube.com/watch?v=IKHLKDjUwlc",
+   "https://www.youtube.com/watch?v=gOFkoaTUkzw",
+   "https://www.youtube.com/watch?v=_kKbzurRNwo"
+  ],
+  "titles": [
+   "Zucchero - Intervista TV7 14/06/2025",
+   "ZUCCHERO: «Avevo toccato il fondo, poi è arrivato Brian May» | Intervista integrale Radio Number One",
+   "*RARO* Zucchero & Adriano Celentano - Intervista a Fantastico 8 (1987)",
+   "Zucchero - Intervista a Che Tempo Che Fa (20 dicembre 2008)",
+   "Zucchero - Intervista a Radio Kiss Kiss - 29/04/2016"
+  ],
+  "durations": [
+   504,
+   1735,
+   242,
+   589,
+   2624
+  ],
+  "upload_dates": [
+   "20250614",
+   "20241115",
+   "20261109",
+   "20250814",
+   "20160509"
+  ]
+ }
+}

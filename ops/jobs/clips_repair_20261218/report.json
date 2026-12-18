@@ -1,0 +1,26 @@
+{
+ "jobs": {
+  "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/clips_youtube_20261218_yara": {
+   "payloads": 1,
+   "assets": 17,
+   "patched": 17,
+   "ok": 0
+  },
+  "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/piersilvio_berlusconi_20261218": {
+   "payloads": 4,
+   "assets": 53,
+   "patched": 31,
+   "ok": 22
+  },
+  "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/piersilvio_berlusconi_20261218_7rj": {
+   "payloads": 1,
+   "assets": 11,
+   "patched": 10,
+   "ok": 1
+  }
+ },
+ "assets_total": 81,
+ "assets_patched": 58,
+ "assets_ok": 23,
+ "missing_assets": []
+}

@@ -1,0 +1,46 @@
+{
+ "franco_battiato": {
+  "query": "Franco Battiato intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Franco Battiato",
+  "channel": "FRANCO BATTIATO : Le Interviste piu' belle",
+  "channels": [
+   "FRANCO BATTIATO : Le Interviste piu' belle",
+   "LeTheFilmBeMusic",
+   "LeTheFilmBeMusic",
+   "Maria Bernasconi",
+   "LeTheFilmBeMusic2"
+  ],
+  "folder_id": "19E0fghN-vZKoI4p_ZAQbs6inlIlh-CB6",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=uF78vrzGqbg",
+   "https://www.youtube.com/watch?v=etFs1PWlV8U",
+   "https://www.youtube.com/watch?v=6THhLnI-8Uw",
+   "https://www.youtube.com/watch?v=UzHM1w7_XlM",
+   "https://www.youtube.com/watch?v=0_7nk90UJMU"
+  ],
+  "titles": [
+   "Linus Intervista Franco Battiato - Un Incontro tra Musica e Filosofia - Deejay Chiama Italia",
+   "Franco Battiato: Intervista svizzera (2007)",
+   "Franco Battiato: intervista storica del 1996 [RARO]",
+   "Franco Battiato Intervista",
+   "Franco Battiato - Intervista a “Babele” 1992"
+  ],
+  "durations": [
+   604,
+   2178,
+   1248,
+   544,
+   1205
+  ],
+  "upload_dates": [
+   "20261215",
+   "20240306",
+   "20251202",
+   "20080201",
+   "20231206"
+  ]
+ }
+}

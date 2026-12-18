@@ -1,0 +1,46 @@
+{
+ "umberto_tozzi": {
+  "query": "Umberto Tozzi intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Umberto Tozzi",
+  "channel": "Vito Robbiani",
+  "channels": [
+   "Vito Robbiani",
+   "Radio Bellla&Monella",
+   "Giuseppe Di Mauro",
+   "suonarelabatteria",
+   "RSI Info"
+  ],
+  "folder_id": "1lu7OJlFTSviq4iullaGGtLK15xC8ahO5",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=nn_LSKx5I-g",
+   "https://www.youtube.com/watch?v=8JSzw6tWL5E",
+   "https://www.youtube.com/watch?v=XhxCOFitLrs",
+   "https://www.youtube.com/watch?v=Rya-EWzszyg",
+   "https://www.youtube.com/watch?v=5cX7ebQ2W0E"
+  ],
+  "titles": [
+   "Umberto Tozzi e Mogol (intervista)",
+   "Intervista Umberto Tozzi - Radio Bellla&Monella",
+   "Tozzi/Masini  intervista alla \"Vita in diretta\"",
+   "Sul Palco con Umberto Tozzi (RICKY ROMA - Intervista + Strumentazione)",
+   "Ospite: Umberto Tozzi | Lo Specchio | RSI Info"
+  ],
+  "durations": [
+   165,
+   272,
+   293,
+   1022,
+   1893
+  ],
+  "upload_dates": [
+   "20260331",
+   "20210330",
+   "20090812",
+   "20221223",
+   "20240424"
+  ]
+ }
+}

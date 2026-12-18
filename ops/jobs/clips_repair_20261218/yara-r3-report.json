@@ -1,0 +1,14 @@
+{
+ "jobs": {
+  "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/clips_youtube_20261218_yara": {
+   "payloads": 1,
+   "assets": 17,
+   "patched": 17,
+   "ok": 0
+  }
+ },
+ "assets_total": 17,
+ "assets_patched": 17,
+ "assets_ok": 0,
+ "missing_assets": []
+}

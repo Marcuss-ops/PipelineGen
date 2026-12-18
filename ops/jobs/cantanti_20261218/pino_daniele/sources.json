@@ -1,0 +1,46 @@
+{
+ "pino_daniele": {
+  "query": "Pino Daniele intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Pino Daniele",
+  "channel": "rendarte piaz",
+  "channels": [
+   "rendarte piaz",
+   "Radio Kiss Kiss",
+   "Gigi D'Alessio Bootleg",
+   "Simone Altamura",
+   "Alessandro Lugli"
+  ],
+  "folder_id": "1-qE3jcuVqjtYaKHq9XEcffj6r3tTRCau",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=TcnY4dElFS4",
+   "https://www.youtube.com/watch?v=eWWXS7GoFcc",
+   "https://www.youtube.com/watch?v=6xrHWia8AZ4",
+   "https://www.youtube.com/watch?v=PUCNdBficL4",
+   "https://www.youtube.com/watch?v=zO-Ez6ifu1A"
+  ],
+  "titles": [
+   "Pino Daniele intervista 1979",
+   "Pino Daniele - Ultima intervista a Radio Kiss Kiss",
+   "Gigi D'Alessio e Pino Daniele Intervista doppia 2008 (Parte 1)",
+   "Pino Daniele e Massimo Troisi Intervista Luglio 1991 (VIDEO RARO COMPLETO) in Hotel a NAPOLI",
+   "Pino Daniele: Intervista 1984 #pinodaniele"
+  ],
+  "durations": [
+   254,
+   1376,
+   145,
+   697,
+   393
+  ],
+  "upload_dates": [
+   "20140616",
+   "20180417",
+   "20200627",
+   "20200417",
+   "20230406"
+  ]
+ }
+}

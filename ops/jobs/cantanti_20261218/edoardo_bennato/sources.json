@@ -1,0 +1,46 @@
+{
+ "edoardo_bennato": {
+  "query": "Edoardo Bennato intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Edoardo Bennato",
+  "channel": "RaiNews",
+  "channels": [
+   "RaiNews",
+   "fanclub amsterdam Edoardo Bennato Brescia Italia",
+   "ITALIA 90",
+   "Rockol",
+   "Panorama"
+  ],
+  "folder_id": "1PvYbwvIOm1a73GPjv8YWAyHN1CaURnDC",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=RPdmcf39Okc",
+   "https://www.youtube.com/watch?v=75RA73Ip8t8",
+   "https://www.youtube.com/watch?v=n8xVqygSa84",
+   "https://www.youtube.com/watch?v=2ehT-kgYIgo",
+   "https://www.youtube.com/watch?v=LAor2UbDTkY"
+  ],
+  "titles": [
+   "Intervista a Edoardo Bennato",
+   "Edoardo Bennato intervista 1992",
+   "ITALIA 90   Intervista a Edoardo Bennato",
+   "Edoardo Bennato: l'intervista",
+   "Intervista esclusiva a Edoardo Bennato"
+  ],
+  "durations": [
+   1229,
+   863,
+   896,
+   273,
+   213
+  ],
+  "upload_dates": [
+   "20260619",
+   "20150416",
+   "20210726",
+   "20090309",
+   "20120530"
+  ]
+ }
+}

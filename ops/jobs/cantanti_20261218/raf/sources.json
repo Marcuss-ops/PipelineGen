@@ -1,0 +1,46 @@
+{
+ "raf": {
+  "query": "Raf intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Raf",
+  "channel": "Radio Norba",
+  "channels": [
+   "Radio Norba",
+   "Rai",
+   "Rai",
+   "Rai",
+   "Chora Media"
+  ],
+  "folder_id": "18eOnX4rsi3K6NUGzQ4wROHuljQ3FzpTh",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=yaroUXATvE8",
+   "https://www.youtube.com/watch?v=GoA8bUzzBVQ",
+   "https://www.youtube.com/watch?v=d11rOaHFjpU",
+   "https://www.youtube.com/watch?v=-2guF0MTEOU",
+   "https://www.youtube.com/watch?v=Y1ip-X97HB8"
+  ],
+  "titles": [
+   "Road to Battiti a Martina Franca  - Intervista a Raf",
+   "Raf:  40 anni di carriera - Da noi a ruota libera 26/10/2025",
+   "Raf: grinta e poesia di un \"rocker\" gentiluomo - Da Noi... a ruota libera 26/05/2024",
+   "Raf e Gabriella Labate: 36 anni d'amore e bellezza - Da Noi... a ruota libera 26/05/2024",
+   "Raf tra Pino Daniele, i Beatles e il pop italiano – L’intervista a DICONO DI TE"
+  ],
+  "durations": [
+   632,
+   1376,
+   470,
+   458,
+   4760
+  ],
+  "upload_dates": [
+   "20260615",
+   "20251026",
+   "20240528",
+   "20240528",
+   "20260409"
+  ]
+ }
+}

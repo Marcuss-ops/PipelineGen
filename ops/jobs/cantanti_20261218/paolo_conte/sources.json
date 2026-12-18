@@ -1,0 +1,46 @@
+{
+ "paolo_conte": {
+  "query": "Paolo Conte intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Paolo Conte",
+  "channel": "magnificol",
+  "channels": [
+   "magnificol",
+   "Videoteca Michele Patucca",
+   "vincenzo vinz",
+   "vincenzo vinz",
+   "vincenzo vinz"
+  ],
+  "folder_id": "1L6BJd4BrDFcwB15Rf0iB00HF8r0v0y-h",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=_juIU_2HeJA",
+   "https://www.youtube.com/watch?v=tVAlFU6HE1s",
+   "https://www.youtube.com/watch?v=GzyZy7xdO-M",
+   "https://www.youtube.com/watch?v=wVYpY6skX_o",
+   "https://www.youtube.com/watch?v=Fp8WqDxX5JQ"
+  ],
+  "titles": [
+   "1 Paolo Conte intervistato da V.Mollica - 2003",
+   "Paolo Conte - Intervista inedita | Radio AUT (1987)",
+   "Paolo Conte - Intervista (Lucio Dalla)",
+   "Paolo Conte - Intervista rara (1981)",
+   "Paolo Conte - Audiointervista parte 1"
+  ],
+  "durations": [
+   514,
+   864,
+   277,
+   1331,
+   2277
+  ],
+  "upload_dates": [
+   "20081117",
+   "20260805",
+   "20151116",
+   "20240313",
+   "20160523"
+  ]
+ }
+}

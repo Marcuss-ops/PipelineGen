@@ -1,0 +1,46 @@
+{
+ "riccardo_cocciante": {
+  "query": "Riccardo Cocciante intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Riccardo Cocciante",
+  "channel": "La7 Attualità",
+  "channels": [
+   "La7 Attualità",
+   "Gabriella Roda",
+   "Exclusive Magazine",
+   "QuotidianoNazionale",
+   "Fanpage.it"
+  ],
+  "folder_id": "161byPRjNd0S2_pEMFGTxYXfP6vSHILbC",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=YinIiyDamzA",
+   "https://www.youtube.com/watch?v=pvfIyYm0YAA",
+   "https://www.youtube.com/watch?v=Gc9GAYF9nSw",
+   "https://www.youtube.com/watch?v=ebGGk2klxNc",
+   "https://www.youtube.com/watch?v=mXYyZny1ytI"
+  ],
+  "titles": [
+   "\"Ero così timido che esibirmi era una guerra\", l'intervista completa a Riccardo Cocciante",
+   "Riccardo Cocciante - Intervista a Mosca (in english)",
+   "RICCARDO COCCIANTE, SONO TORNATO! - INTERVISTA ESCLUSIVA",
+   "Soundcheck | L'intervista a Riccardo Cocciante",
+   "Riccardo Cocciante: \"Sono nato artista e tale resterò fino alla fine, non saprei andare altrove\""
+  ],
+  "durations": [
+   1337,
+   1496,
+   658,
+   706,
+   1135
+  ],
+  "upload_dates": [
+   "20260515",
+   "20150125",
+   "20260311",
+   "20260312",
+   "20250321"
+  ]
+ }
+}

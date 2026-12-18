@@ -1,0 +1,46 @@
+{
+ "giorgio_gaber": {
+  "query": "Giorgio Gaber intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Giorgio Gaber",
+  "channel": "Tutto Gaber",
+  "channels": [
+   "Tutto Gaber",
+   "Nicoletta Arici",
+   "Nicoletta Arici",
+   "Donato",
+   "No Damno"
+  ],
+  "folder_id": "1PTFyzwHdq9w8101q_sylpaJR5RFk8aiU",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=jBiI7UqGVLc",
+   "https://www.youtube.com/watch?v=7ybXlJhq5SM",
+   "https://www.youtube.com/watch?v=zzbw1XJ-NVM",
+   "https://www.youtube.com/watch?v=3xVJE6JRf1g",
+   "https://www.youtube.com/watch?v=m_ZYTTK3fFg"
+  ],
+  "titles": [
+   "Io se fossi Gaber [Intervista 1985] - Giorgio Gaber",
+   "ITA Giorgio Gaber   L'ultima intervista",
+   "Massimo Bernardini Intervista Giorgio Gaber",
+   "Intervista Gaber - Io se fossi Gaber - 1985",
+   "Franco Battiato racconta Giorgio Gaber (intervista Radio2)"
+  ],
+  "durations": [
+   487,
+   236,
+   1472,
+   400,
+   327
+  ],
+  "upload_dates": [
+   "20200413",
+   "20240229",
+   "20260219",
+   "20081213",
+   "20121229"
+  ]
+ }
+}

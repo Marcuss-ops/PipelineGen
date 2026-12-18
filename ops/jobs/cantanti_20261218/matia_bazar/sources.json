@@ -1,0 +1,46 @@
+{
+ "matia_bazar": {
+  "query": "Matia Bazar intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Matia Bazar",
+  "channel": "Valerio Tomei",
+  "channels": [
+   "Valerio Tomei",
+   "Valerio Tomei",
+   "Paperi Nik",
+   "All Music Italia",
+   "Rockol"
+  ],
+  "folder_id": "1bCiqgIi5tdmkfE6wYsvaGxZhtIvvFK-f",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=qZ7yx851XFA",
+   "https://www.youtube.com/watch?v=dqxnjuAW3KU",
+   "https://www.youtube.com/watch?v=muQHgzph8MM",
+   "https://www.youtube.com/watch?v=RWI3F8EL9Og",
+   "https://www.youtube.com/watch?v=1XHhCfBP3Bc"
+  ],
+  "titles": [
+   "Matia Bazar Antonella Ruggiero Intervista 1987",
+   "Matia Bazar Antonella Ruggiero Intervista 1981",
+   "Matia Bazar con Antonella Ruggiero - Intervista + Stringimi",
+   "MATIA BAZAR Intervista Dietro Sanremo 2018",
+   "Matia Bazar: l'intervista"
+  ],
+  "durations": [
+   140,
+   287,
+   364,
+   413,
+   323
+  ],
+  "upload_dates": [
+   "20210608",
+   "20201222",
+   "20210203",
+   "20180205",
+   "20090312"
+  ]
+ }
+}
