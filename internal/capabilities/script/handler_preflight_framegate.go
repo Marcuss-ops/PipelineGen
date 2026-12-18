@@ -2,10 +2,9 @@ package script
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	kgdigest "github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
@@ -20,8 +19,7 @@ func (h *HandlerGenerate) collectPreflightFrameGate(ctx context.Context, env *sc
 		return
 	}
 	raw, _ := json.Marshal(env)
-	sum := sha256.Sum256(raw)
-	plan := framegate.Plan{Revision: "preflight:" + hex.EncodeToString(sum[:])}
+	plan := framegate.Plan{Revision: "preflight:" + kgdigest.SHA256Bytes(raw)}
 	certs := make(map[string]framegate.MediaCertificate)
 	for _, req := range reqs {
 		fact, found, err := h.preflightAssets.PreflightAssetFacts(ctx, req.ClipID)

@@ -10,11 +10,10 @@
 package subtitlegate
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	kgdigest "github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"sort"
 	"strings"
 
@@ -238,8 +237,7 @@ func trackTextHash(track *detail.TextTrack) string {
 		return ""
 	}
 	body := strings.TrimSpace(track.TextHash) + "\x00" + strings.TrimSpace(track.TextContent)
-	sum := sha256.Sum256([]byte(body))
-	return hex.EncodeToString(sum[:])
+	return kgdigest.SHA256String(body)
 }
 
 func certificateDigest(cert Certificate, cues []detail.TimedCue) string {
@@ -278,8 +276,7 @@ func certificateDigest(cert Certificate, cues []detail.TimedCue) string {
 		})
 	}
 	raw, _ := json.Marshal(c)
-	sum := sha256.Sum256(raw)
-	return hex.EncodeToString(sum[:])
+	return kgdigest.SHA256Bytes(raw)
 }
 
 var ErrStaleCertificate = errors.New("subtitle window certificate is stale")

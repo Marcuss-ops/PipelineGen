@@ -17,11 +17,11 @@
 package framegate
 
 import (
-	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	kgdigest "github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"sort"
 	"strings"
 )
@@ -87,7 +87,7 @@ func (c MediaCertificate) Validate() error {
 	}
 	sha := strings.TrimSpace(c.SHA256)
 	decodedSHA, shaErr := hex.DecodeString(sha)
-	if shaErr != nil || len(decodedSHA) != sha256.Size {
+	if shaErr != nil || len(decodedSHA) != kgdigest.SHA256Size {
 		return fmt.Errorf("media certificate %q sha256 must be 64 hexadecimal characters", c.AssetID)
 	}
 	if err := c.FPS.Validate(); err != nil {
@@ -433,8 +433,7 @@ func planDigest(plan Plan, certs map[string]MediaCertificate) string {
 		cp.Certificates = append(cp.Certificates, c)
 	}
 	raw, _ := json.Marshal(cp)
-	sum := sha256.Sum256(raw)
-	return hex.EncodeToString(sum[:])
+	return kgdigest.SHA256Bytes(raw)
 }
 
 // VerifyReceipt fails closed when the plan, a certificate or a source SHA

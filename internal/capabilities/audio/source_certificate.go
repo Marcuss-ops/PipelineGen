@@ -9,11 +9,11 @@
 package audio
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
+	kgdigest "github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"sort"
 	"strings"
 )
@@ -129,8 +129,7 @@ func (c SourceAudioCertificate) AvailableEndCanonicalSamples() int64 {
 // CertificateDigest hashes the identity + measured facts of the certificate.
 func CertificateDigest(c SourceAudioCertificate) string {
 	raw, _ := json.Marshal(c)
-	sum := sha256.Sum256(raw)
-	return hex.EncodeToString(sum[:])
+	return kgdigest.SHA256Bytes(raw)
 }
 
 // ParseFFProbeAudioCertificate converts one ffprobe `-show_streams` JSON
@@ -426,8 +425,7 @@ func audioPlanDigest(plan AudioPlan) string {
 		return cp.Windows[i].ClipID < cp.Windows[j].ClipID
 	})
 	raw, _ := json.Marshal(cp)
-	sum := sha256.Sum256(raw)
-	return hex.EncodeToString(sum[:])
+	return kgdigest.SHA256Bytes(raw)
 }
 
 func audioCertDigest(certs map[string]SourceAudioCertificate, plan AudioPlan) string {
@@ -438,17 +436,17 @@ func audioCertDigest(certs map[string]SourceAudioCertificate, plan AudioPlan) st
 		}
 	}
 	sort.Strings(ids)
-	h := sha256.New()
+	var canonical bytes.Buffer
 	seen := map[string]bool{}
 	for _, id := range ids {
 		if seen[id] {
 			continue
 		}
 		seen[id] = true
-		h.Write([]byte(id))
-		h.Write([]byte{0})
-		h.Write([]byte(CertificateDigest(certs[id])))
-		h.Write([]byte{0})
+		canonical.WriteString(id)
+		canonical.WriteByte(0)
+		canonical.WriteString(CertificateDigest(certs[id]))
+		canonical.WriteByte(0)
 	}
-	return hex.EncodeToString(h.Sum(nil))
+	return kgdigest.SHA256Bytes(canonical.Bytes())
 }
