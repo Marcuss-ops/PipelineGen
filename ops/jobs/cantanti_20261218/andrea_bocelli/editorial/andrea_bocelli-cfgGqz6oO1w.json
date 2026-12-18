@@ -1,0 +1,104 @@
+{
+ "group": "andrea_bocelli",
+ "video_url": "https://www.youtube.com/watch?v=cfgGqz6oO1w",
+ "title": "Radio Italia: INTERVISTA A ANDREA, MATTEO E VIRGINIA BOCELLI (21/11/2022)",
+ "channel": "Radio Italia - Solo musica Italiana",
+ "celebrity": "Andrea Bocelli",
+ "editorial_topics": [
+  "Andrea Bocelli"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Andrea Bocelli"
+ ],
+ "folder_id": "1fseLfzCm1yE-gkMvGivf4ZWvtEs_cxEZ",
+ "subfolder_name": "20261218-clips-cfgGqz6oO1w",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:49",
+   "end": "00:59",
+   "topic": "sue attività poco tempo fa, con Andrea anche in altre occasioni e anche qui a Radio Italia solo musica italian",
+   "vector_description": "attività poco tempo andrea altre occasioni radio italia solo musica italiana volta andrea bocelli",
+   "summary": "sue attività poco tempo fa, con Andrea anche in altre occasioni e anche qui a Radio Italia solo musica italiana, però questa volta insieme per questo album bellissimo, Family Christmas.",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "05:15",
+   "end": "05:28",
+   "topic": "perché la famiglia, insomma, è un valore importante per ciascuno di noi.",
+   "vector_description": "famiglia insomma valore importante ciascuno meno sarà andrea matteo virginia boccelli italia andrea bocelli",
+   "summary": "perché la famiglia, insomma, è un valore importante per ciascuno di noi. A meno, per me lo è stato, lo è e lo sarà sempre. Andrea Matteo Virginia Boccelli era l'Italia Sono Musica Italiana,",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "07:48",
+   "end": "08:02",
+   "topic": "Perci scarico da 90, capito?",
+   "vector_description": "perci scarico capito davanti uomo potente mondo bellissima tornare album molto bello andrea bocelli",
+   "summary": "Perci scarico da 90, capito? Davanti all'uomo più potente del mondo è bellissima. Allora, prima di tornare su questo album molto bello e prima di ascoltarci un altro brano, io volevo anche dire che Matteo continua a lavorare ormai a una carriera, diciamo,",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "09:42",
+   "end": "09:55",
+   "topic": "Matteo e Virginia, vocelli, prima accennavi a questa canzone.",
+   "vector_description": "matteo virginia vocelli accennavi canzone buon natale andrea vuoi raccontare scelto voluta andrea bocelli",
+   "summary": "Matteo e Virginia, vocelli, prima accennavi a questa canzone. Buon Natale, Andrea, ce la vuoi raccontare? Sì, questa è una canzone che ho scelto io, l'ho voluta veramente inserire in questo album,",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "11:19",
+   "end": "11:31",
+   "topic": "Ma consigli di babbo a Virginia e Matteo, perché tu ormai hai una super carriera alle spalle.",
+   "vector_description": "consigli babbo virginia matteo ormai super carriera spalle metto panni papà insomma andrea bocelli",
+   "summary": "Ma consigli di babbo a Virginia e Matteo, perché tu ormai hai una super carriera alle spalle. Però mi metto nei panni di un papà che, insomma, vede i figli intraprendere più o meno la stessa carriera.",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "07:01",
+   "end": "07:10",
+   "topic": "Sì, all'inizio prima di andare al Sifalco.",
+   "vector_description": "inizio andare sifalco devo raccontare molto paura finito calmo andrea bocelli",
+   "summary": "Sì, all'inizio prima di andare al Sifalco. Devo raccontare una cosa. E' molto paura, però dopo, quando ho finito, ero più calmo.",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "13:00",
+   "end": "13:10",
+   "topic": "Grazie.",
+   "vector_description": "grazie andrea matteo riuscini bocelli radio italia solo musica italiana mille andrea bocelli",
+   "summary": "Grazie. Grazie ad Andrea, Matteo, Riuscini e Bocelli per essere state qui Radio Italia solo musica italiana. Grazie mille.",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "05:45",
+   "end": "05:55",
+   "topic": "Adodio Virginia ancora vicina, però sicuramente ci sarà stata una canzone su tutte, due, via.",
+   "vector_description": "adodio virginia vicina sicuramente sarà canzone album canzoni natale tanti anni andrea bocelli",
+   "summary": "Adodio Virginia ancora vicina, però sicuramente ci sarà stata una canzone su tutte, due, via. Io ho fatto un'album di canzoni di Natale tanti anni fa,",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "08:15",
+   "end": "08:25",
+   "topic": "ma via via quando trovo tempo, continuo a scrivere nuove canzoni.",
+   "vector_description": "trovo tempo continuo scrivere nuove canzoni gennaio invece saremo completamente testa primissimo andrea bocelli",
+   "summary": "ma via via quando trovo tempo, continuo a scrivere nuove canzoni. E da gennaio invece saremo completamente con la testa sul mio primissimo album,",
+   "speakers": []
+  }
+ ]
+}

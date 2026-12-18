@@ -1,0 +1,46 @@
+{
+ "eros_ramazzotti": {
+  "query": "Eros Ramazzotti intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Eros Ramazzotti",
+  "channel": "Radio Italia - Solo musica Italiana",
+  "channels": [
+   "Radio Italia - Solo musica Italiana",
+   "SpettacoloEU",
+   "GOGGI-CARRA'",
+   "EmaP",
+   "GOGGI-CARRA'"
+  ],
+  "folder_id": "1QwOu-zDiBG2TEKGawP6SlWlAb1QboxBy",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=Wc7XIa4trsU",
+   "https://www.youtube.com/watch?v=bBQ3BWcshdE",
+   "https://www.youtube.com/watch?v=qqMhjQMcahg",
+   "https://www.youtube.com/watch?v=RWx-wEODiUM",
+   "https://www.youtube.com/watch?v=kKW3UdjIbuQ"
+  ],
+  "titles": [
+   "Radio Italia: INTERVISTA A EROS RAMAZZOTTI (29/09/2022)",
+   "Eros Ramazzotti, Una storia importante intervista: «Compagni di viaggio hanno scelto brani duetti»",
+   "Miss Italia 2007- Loretta Goggi ospita e intervista Eros Ramazzotti",
+   "Eros Ramazzotti - Intervista + Terra promessa (Un milione al secondo 1984)",
+   "Pronto, Raffaella? 1984-85-Raffaella Carra' intervista Eros Ramazzotti"
+  ],
+  "durations": [
+   1495,
+   132,
+   216,
+   356,
+   261
+  ],
+  "upload_dates": [
+   "20221003",
+   "20251211",
+   "20240901",
+   "20230508",
+   "20250115"
+  ]
+ }
+}

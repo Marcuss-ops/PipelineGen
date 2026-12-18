@@ -48,6 +48,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
 	"go.uber.org/zap"
+	"golang.org/x/sync/singleflight"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 )
@@ -123,6 +124,10 @@ type BackfillService struct {
 	// word count and can split a sentence mid-phrase.
 	cueTranslator *CueTranslator
 	log           *zap.Logger
+	// inflight deduplicates concurrent on-demand subtitle materializations
+	// for the same (asset, source, target) tuple (ticket #143). Zero value is
+	// ready to use, so literal struct fixtures in tests keep working.
+	inflight singleflight.Group
 }
 
 // BackfillServiceDeps groups constructor dependencies by real

@@ -1,0 +1,389 @@
+{
+ "url": "https://www.youtube.com/watch?v=mow2sfqB9G8",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1knjrFBilAQb2yj0JjW-rMiGR-NCrHgq2",
+  "subfolder_name": "20261218-clips-mow2sfqB9G8",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:31",
+   "end": "00:45",
+   "name": "Allora.",
+   "category": "interview",
+   "source_title": "Bobby Solo - Intervista + Straniero (Un milione al secondo 1983)",
+   "source_channel": "EmaP",
+   "summary": "Allora. Senti, Roberto Satti, in arte Bobby Solo, tu fai parte ormai della categoria di cantanti cosiddetti intramontabili, diciamo la verità. Eh, insomma, grazie al pubblico che ci vuole bene e mi vuole bene e mi dà una",
+   "topics": [
+    "Allora.",
+    "senti",
+    "roberto",
+    "satti",
+    "arte",
+    "bobby",
+    "solo",
+    "parte",
+    "ormai",
+    "categoria",
+    "cantanti",
+    "cosiddetti",
+    "intramontabili"
+   ],
+   "tags": [
+    "senti",
+    "roberto",
+    "satti",
+    "arte",
+    "bobby",
+    "solo",
+    "parte",
+    "ormai",
+    "categoria",
+    "cantanti",
+    "cosiddetti",
+    "intramontabili"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "01:04",
+   "end": "01:17",
+   "name": "contratto.",
+   "category": "interview",
+   "source_title": "Bobby Solo - Intervista + Straniero (Un milione al secondo 1983)",
+   "source_channel": "EmaP",
+   "summary": "contratto. la EMI e la ringrazio perché è una prova di fiducia e anche perché il momento discografico è un pochettino in crisi, come forse tante bisogna affidarsi ai purosangue, come te. Non lo so, speriamo. Che canzone ci dedichi stasera?",
+   "topics": [
+    "contratto.",
+    "contratto",
+    "ringrazio",
+    "prova",
+    "fiducia",
+    "momento",
+    "discografico",
+    "pochettino",
+    "crisi",
+    "forse",
+    "tante",
+    "bisogna",
+    "affidarsi",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "contratto",
+    "ringrazio",
+    "prova",
+    "fiducia",
+    "momento",
+    "discografico",
+    "pochettino",
+    "crisi",
+    "forse",
+    "tante",
+    "bisogna",
+    "affidarsi",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "01:17",
+   "end": "01:24",
+   "name": "una canzone nuova che ho composto io e si chiama Straniero fra le stelle, abbreviativo Straniero.",
+   "category": "interview",
+   "source_title": "Bobby Solo - Intervista + Straniero (Un milione al secondo 1983)",
+   "source_channel": "EmaP",
+   "summary": "una canzone nuova che ho composto io e si chiama Straniero fra le stelle, abbreviativo Straniero. Straniero, Bobby Solo.",
+   "topics": [
+    "una canzone nuova che ho composto io e si chiama Straniero fra le stelle, abbreviativo Straniero.",
+    "canzone",
+    "nuova",
+    "composto",
+    "chiama",
+    "straniero",
+    "stelle",
+    "abbreviativo",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "canzone",
+    "nuova",
+    "composto",
+    "chiama",
+    "straniero",
+    "stelle",
+    "abbreviativo",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "05:06",
+   "end": "05:19",
+   "name": "Detto così sembrava contro di me.",
+   "category": "interview",
+   "source_title": "Bobby Solo - Intervista + Straniero (Un milione al secondo 1983)",
+   "source_channel": "EmaP",
+   "summary": "Detto così sembrava contro di me. Si merita il successo non solo Bobby Solo ma tutti gli ospiti compri il suo disco. Grazie. Compri il suo disco perché Bobby Solo ha famiglia.",
+   "topics": [
+    "Detto così sembrava contro di me.",
+    "così",
+    "sembrava",
+    "contro",
+    "merita",
+    "successo",
+    "solo",
+    "bobby",
+    "ospiti",
+    "compri",
+    "disco",
+    "grazie",
+    "famiglia"
+   ],
+   "tags": [
+    "così",
+    "sembrava",
+    "contro",
+    "merita",
+    "successo",
+    "solo",
+    "bobby",
+    "ospiti",
+    "compri",
+    "disco",
+    "grazie",
+    "famiglia"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "05:21",
+   "end": "05:33",
+   "name": "A questo punto facciamo un caloroso applauso a Bobby Solo.",
+   "category": "interview",
+   "source_title": "Bobby Solo - Intervista + Straniero (Un milione al secondo 1983)",
+   "source_channel": "EmaP",
+   "summary": "A questo punto facciamo un caloroso applauso a Bobby Solo. Ciao straniero, grande successo, successo dell'estate, straniero. Adesso c'è il super premio ancora per Daniele Zanatta. Abbiamo visite.",
+   "topics": [
+    "A questo punto facciamo un caloroso applauso a Bobby Solo.",
+    "punto",
+    "facciamo",
+    "caloroso",
+    "applauso",
+    "bobby",
+    "solo",
+    "ciao",
+    "straniero",
+    "grande",
+    "successo",
+    "dell",
+    "estate"
+   ],
+   "tags": [
+    "punto",
+    "facciamo",
+    "caloroso",
+    "applauso",
+    "bobby",
+    "solo",
+    "ciao",
+    "straniero",
+    "grande",
+    "successo",
+    "dell",
+    "estate"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "00:15",
+   "end": "00:25",
+   "name": "Dunque, hai visto che brava che è stata?",
+   "category": "hook",
+   "source_title": "Bobby Solo - Intervista + Straniero (Un milione al secondo 1983)",
+   "source_channel": "EmaP",
+   "summary": "Dunque, hai visto che brava che è stata? Eh, voglio fare anch'io i miei complimenti, è stata veramente brava, caspita. caspita. un personaggio del rock. E io non so se lei sa tante cose pure sulla mia vita come su questi grandissimi complessi,",
+   "topics": [
+    "Dunque, hai visto che brava che è stata?",
+    "dunque",
+    "visto",
+    "brava",
+    "voglio",
+    "anch",
+    "complimenti",
+    "veramente",
+    "caspita",
+    "personaggio",
+    "rock",
+    "tante",
+    "cose",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "dunque",
+    "visto",
+    "brava",
+    "voglio",
+    "anch",
+    "complimenti",
+    "veramente",
+    "caspita",
+    "personaggio",
+    "rock",
+    "tante",
+    "cose",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "04:55",
+   "end": "05:04",
+   "name": "Ciao Roberto.",
+   "category": "hook",
+   "source_title": "Bobby Solo - Intervista + Straniero (Un milione al secondo 1983)",
+   "source_channel": "EmaP",
+   "summary": "Ciao Roberto. Eh? Eh? Che sudata. Che sudata. Eh beh, il successo bisogna meritarselo anche col sudore della fronte. Lui, lui sì che se lo merita. Ah io no?",
+   "topics": [
+    "Ciao Roberto.",
+    "ciao",
+    "roberto",
+    "sudata",
+    "successo",
+    "bisogna",
+    "meritarselo",
+    "sudore",
+    "fronte",
+    "merita",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "ciao",
+    "roberto",
+    "sudata",
+    "successo",
+    "bisogna",
+    "meritarselo",
+    "sudore",
+    "fronte",
+    "merita",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "00:54",
+   "end": "01:04",
+   "name": "ci sono stati momenti sì, momenti no, adesso è un periodo e tocchiamo legno tutto quanto, sì, subito.",
+   "category": "micro",
+   "source_title": "Bobby Solo - Intervista + Straniero (Un milione al secondo 1983)",
+   "source_channel": "EmaP",
+   "summary": "ci sono stati momenti sì, momenti no, adesso è un periodo e tocchiamo legno tutto quanto, sì, subito. Che questo momento positivo continua, la tua casa discografica ti ha rinnovato il contratto.",
+   "topics": [
+    "ci sono stati momenti sì, momenti no, adesso è un periodo e tocchiamo legno tutto quanto, sì, subito.",
+    "momenti",
+    "adesso",
+    "periodo",
+    "tocchiamo",
+    "legno",
+    "quanto",
+    "subito",
+    "momento",
+    "positivo",
+    "continua",
+    "casa",
+    "discografica",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "momenti",
+    "adesso",
+    "periodo",
+    "tocchiamo",
+    "legno",
+    "quanto",
+    "subito",
+    "momento",
+    "positivo",
+    "continua",
+    "casa",
+    "discografica",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "03:08",
+   "end": "03:17",
+   "name": "E così vivo così più ci penso e più non trovo il perché.",
+   "category": "micro",
+   "source_title": "Bobby Solo - Intervista + Straniero (Un milione al secondo 1983)",
+   "source_channel": "EmaP",
+   "summary": "E così vivo così più ci penso e più non trovo il perché.",
+   "topics": [
+    "E così vivo così più ci penso e più non trovo il perché.",
+    "così",
+    "vivo",
+    "penso",
+    "trovo",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "così",
+    "vivo",
+    "penso",
+    "trovo",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  }
+ ]
+}

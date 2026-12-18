@@ -641,6 +641,7 @@ func buildProcessYouTubeSegment(
 	processSegMedia := youtube.ProcessSegmentMediaDeps{
 		DriveFolderMgr:     youtubePubAdapter,
 		DeferDriveDelivery: youtubeClipDeliveryMode == config.YouTubeClipDeliveryDeferred,
+		DisableCopyFirst:   !cfg.Jobs.YoutubeCutCopyFirst,
 		TextTrackResolver:  textTrackResolver,
 		FFProbe:            ytinfra.NewFFProbeAdapter(clipProcessor),
 		Stager:             youtubeSourceStager,

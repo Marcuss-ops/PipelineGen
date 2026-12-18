@@ -1,0 +1,13 @@
+{
+ "known_manifest": 1,
+ "known_catalog": 0,
+ "catalog_errors": 0,
+ "rejected": [
+  {
+   "id": "glGJlMG-PLQ",
+   "reason": "glGJlMG-PLQ: upload_date non valida ('')"
+  }
+ ],
+ "candidates": 40,
+ "returned": 5
+}

@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=PWE3pRYeykU",
+ "title": "Lucio Dalla e Claudio Baglioni. Intervista a Taratata di Enrico Silvestrin",
+ "channel": "JoeMartini47",
+ "subject": "Claudio Baglioni",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:42",
+   "end": "00:55",
+   "topic": "veramente che ormai lontane nel tempo La prima volta che vidi Claudio io cantavo già eravamo alla Allora si ch",
+   "vector_description": "veramente ormai lontane tempo volta vidi claudio cantavo eravamo chiamava sentivo cantava claudio baglioni",
+   "summary": "veramente che ormai lontane nel tempo La prima volta che vidi Claudio io cantavo già eravamo alla Allora si chiamava la RCA e sentivo uno che cantava benissimo er in una saletta ti ricordi al primo piano Andai non era nessuno credo che"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:44",
+   "end": "01:57",
+   "topic": "concerto però è una canzone che ha avuto il merito di non avere avuto un grande successo per cui pur essendo u",
+   "vector_description": "concerto canzone avuto merito grande successo essendo intensa volte voglio farla ascoltare claudio baglioni",
+   "summary": "concerto però è una canzone che ha avuto il merito di non avere avuto un grande successo per cui pur essendo una canzone intensa io tutte le volte la voglio fare voglio farla ascoltare la gente voglio coinvolgere gli amici perché credo in questo tipo di musica anche se non è una"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:57",
+   "end": "02:11",
+   "topic": "musica che apparentemente paga subito è una delle ragioni per cui ho invitato Claudio a cantare Gli ho propost",
+   "vector_description": "musica apparentemente paga subito ragioni invitato claudio cantare proposto proprio magico fuori claudio baglioni",
+   "summary": "musica che apparentemente paga subito è una delle ragioni per cui ho invitato Claudio a cantare Gli ho proposto questa è proprio perché è magico essere fuori non dico fuori dal business che si sta male tutto sommato però essere fuori dai"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:47",
+   "end": "04:00",
+   "topic": "versione della canzone La gente non è andata giù non non non non è piaciuto non l'ha riconosciuto No io ho sub",
+   "vector_description": "versione canzone gente andata piaciuto riconosciuto subito attacco fisico proprio palermo addirittura claudio baglioni",
+   "summary": "versione della canzone La gente non è andata giù non non non non è piaciuto non l'ha riconosciuto No io ho subito un attacco fisico proprio a Palermo addirittura sono stato aggredito Sì alla fine di di Proprio di quel concerto di Assolo facevo questo piccolo d'amore che"
+  },
+  {
+   "clip_id": 5,
+   "start": "07:02",
+   "end": "07:16",
+   "topic": "Baglioni E ha la sua Ca discografica perché mi ero innamorato di una canzone che si chiama domani mai e allora",
+   "vector_description": "baglioni discografica innamorato canzone chiama domani invidiato avrei voluto scriverla dicevo altro claudio baglioni",
+   "summary": "Baglioni E ha la sua Ca discografica perché mi ero innamorato di una canzone che si chiama domani mai e allora l'ho invidiato avrei voluto scriverla io e gli dicevo Fra l'altro"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "04:41",
+   "end": "04:50",
+   "topic": "canzoni Cioè io non potrei immaginarmi di scrivere una canzone per me stesso veramente E come in fondo le stor",
+   "vector_description": "canzoni potrei immaginarmi scrivere canzone stesso veramente fondo storie nascono claudio baglioni",
+   "summary": "canzoni Cioè io non potrei immaginarmi di scrivere una canzone per me stesso veramente E come in fondo le storie nascono da voi"
+  },
+  {
+   "hook_id": 2,
+   "start": "08:13",
+   "end": "08:22",
+   "topic": "annunciato domani mai sarà il prossimo Scusami Claudio sarà il prossimo duetto tra Lucio Dalla e soprattutto C",
+   "vector_description": "annunciato domani sarà prossimo scusami claudio duetto lucio soprattutto baglioni claudio baglioni",
+   "summary": "annunciato domani mai sarà il prossimo Scusami Claudio sarà il prossimo duetto tra Lucio Dalla e soprattutto Claudio Baglioni che è il"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:30",
+   "end": "02:40",
+   "topic": "successi proprio con quelli invece che sono più famosi se prendi le canzoni quelle che poi fanno la vostra sto",
+   "vector_description": "successi proprio quelli invece famosi prendi canzoni quelle fanno vostra storia pezzi claudio baglioni",
+   "summary": "successi proprio con quelli invece che sono più famosi se prendi le canzoni quelle che poi fanno la vostra storia i pezzi che vi caratterizzano dall'inizio alla fine sono quelli che poi la gente viene a cantare al palazzetto sono"
+  },
+  {
+   "micro_id": 2,
+   "start": "07:56",
+   "end": "08:05",
+   "topic": "ascoltavo tutti i giorni per capire cosa avessi scritto quindi per avevi scritto una delle canzoni più belle c",
+   "vector_description": "ascoltavo giorni capire avessi scritto avevi canzoni belle sentito canzone avrei voluto claudio baglioni",
+   "summary": "ascoltavo tutti i giorni per capire cosa avessi scritto quindi per avevi scritto una delle canzoni più belle che io ho sentito una canzone che avrei voluto scrivere io veramente io poi sono"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=dny4SM3My6Q",
+ "title": "Antonello Venditti intervista: «Notte prima degli esami fu bomba inesplosa, Caracalla l'ho rivoluta»",
+ "channel": "SpettacoloEU",
+ "subject": "Antonello Venditti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:17",
+   "topic": "[Musica] Antonello Benditti, quando hai scritto notte prima degli esami, c'avevi pensato che potesse diventare",
+   "vector_description": "musica antonello benditti scritto notte degli esami avevi pensato potesse diventare insomma antonello venditti",
+   "summary": "[Musica] Antonello Benditti, quando hai scritto notte prima degli esami, c'avevi pensato che potesse diventare, insomma, la colonna sonora per generazioni intere, poi in un momento così importante come gli esami di maturità? E inoltre, secondo te, qual è il segreto e la forza"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:20",
+   "end": "01:33",
+   "topic": "questo questa cioè questo questa palpitazione, questo sa di vita di futuro.",
+   "vector_description": "palpitazione vita futuro parte caracalla roma tour anni notte degli esami canzone antonello venditti",
+   "summary": "questo questa cioè questo questa palpitazione, questo sa di vita di futuro. Parte da Caracalla, dalla tua Roma, questo tour dei 40 anni di notte prima degli esami, una canzone iconica"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:37",
+   "end": "02:50",
+   "topic": "perché perché è una canzone contro il femminicidio, in realtà, eh, di una parola se non vuoi più, sì o no?",
+   "vector_description": "canzone contro femminicidio realtà parola vuoi proprio confine bene male antonello venditti",
+   "summary": "perché perché è una canzone contro il femminicidio, in realtà, eh, di una parola se non vuoi più, sì o no? La il proprio il confine tra il bene e il male"
+  },
+  {
+   "clip_id": 4,
+   "start": "04:18",
+   "end": "04:31",
+   "topic": "onestamente onestamente quando vedo le foto, sì, le foto sono una cosa, ma poi aver vissuto il momento di quel",
+   "vector_description": "onestamente vedo foto aver vissuto momento altra scritto canzone nessun antonello venditti",
+   "summary": "onestamente onestamente quando vedo le foto, sì, le foto sono una cosa, ma poi aver vissuto il momento di quella foto è un'altra cosa. Quindi poi ho scritto una canzone, mai nessun"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:55",
+   "end": "05:08",
+   "topic": "sono contrario veramente a tutto, cioè e poi non me la bevo.",
+   "vector_description": "contrario veramente bevo grazie complimenti bocca lupo nuovo tour musica antonello venditti",
+   "summary": "sono contrario veramente a tutto, cioè e poi non me la bevo. Ecco. E allora grazie, complimenti e in bocca al lupo per questo nuovo tour. [Musica]"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "02:29",
+   "end": "02:37",
+   "topic": "parola.",
+   "vector_description": "parola legato altri brani album canzone importantissima antonello venditti",
+   "summary": "parola. come l'hai legato a tutti gli altri brani di questo album? Beh, di una parola è una canzone importantissima"
+  },
+  {
+   "hook_id": 2,
+   "start": "02:57",
+   "end": "03:07",
+   "topic": "vuoi.",
+   "vector_description": "vuoi tour anni notte degli esami repertorio pieno significati personali pubblici momento antonello venditti",
+   "summary": "vuoi. Ecco, questo tour dei 40 anni di notte prima degli esami eh ha un repertorio pieno di significati personali e pubblici. Ma c'è un momento"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:28",
+   "end": "00:37",
+   "topic": "ha avuto troppo successo ci vorrebbe un amico.",
+   "vector_description": "avuto troppo successo vorrebbe amico notte degli esami messa niente antonello venditti",
+   "summary": "ha avuto troppo successo ci vorrebbe un amico. Poi notte prima degli esami è stata messa lì ed era un niente una"
+  },
+  {
+   "micro_id": 2,
+   "start": "03:50",
+   "end": "04:00",
+   "topic": "che pensi che sia riuscita davvero a cogliere l'essenza di quel momento per te importante?",
+   "vector_description": "pensi riuscita davvero cogliere essenza quel momento importante difficilissimo realtà preferisco ricordo antonello venditti",
+   "summary": "che pensi che sia riuscita davvero a cogliere l'essenza di quel momento per te importante? Ma è difficilissimo. In realtà io preferisco il ricordo, il"
+  }
+ ]
+}

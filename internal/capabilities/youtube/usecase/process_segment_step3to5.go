@@ -83,6 +83,24 @@ func resolveSegmentCutMode(
 	startSec, endSec int,
 	keepAudio bool,
 ) mediaexec.CutMode {
+	return resolveSegmentCutModePolicy(cmd, profile, startSec, endSec, keepAudio, true)
+}
+
+// resolveSegmentCutModePolicy is the same decision with the copy-first canary
+// flag (jobs.youtube_cut_copy_first). When copyFirst is false every segment
+// renders once through the certified x264 profile, which is the documented
+// rollback path for new assets. The flag never changes the target profile or
+// the audio contract, only whether the copy branch is reachable.
+func resolveSegmentCutModePolicy(
+	cmd youtubetypes.ProcessSegmentCommand,
+	profile mediaexec.VideoProfile,
+	startSec, endSec int,
+	keepAudio bool,
+	copyFirst bool,
+) mediaexec.CutMode {
+	if !copyFirst {
+		return mediaexec.CutModeNormalize
+	}
 	if cmd.Copyright.Active() {
 		return mediaexec.CutModeNormalize
 	}
@@ -125,7 +143,7 @@ func (u *ProcessYouTubeSegmentUseCase) step3to5_CutRetryHash(
 	// otherwise. There is no longer a copy-then-render chain, and the
 	// caller-facing Normalize flag is retired (the resolver decides, not
 	// the API).
-	cutMode := resolveSegmentCutMode(cmd, u.media.CutProfile, startSec, endSec, keepAudio)
+	cutMode := resolveSegmentCutModePolicy(cmd, u.media.CutProfile, startSec, endSec, keepAudio, !u.media.DisableCopyFirst)
 	cutReq := youtubeports.VideoCutRequest{
 		URL:               cmd.VideoURL,
 		VideoID:           cmd.VideoID,

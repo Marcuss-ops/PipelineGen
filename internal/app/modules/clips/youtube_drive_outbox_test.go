@@ -3,9 +3,11 @@ package clipswiring
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -136,6 +138,50 @@ func TestYouTubeClipDriveDelivery_FailsClosedOnMissingBytes(t *testing.T) {
 	err := h.Handle(context.Background(), deferredClaim(payload))
 	require.Error(t, err)
 	require.Empty(t, pub.all())
+}
+
+// flakyYouTubePublisher simulates Drive accepting/rejecting an upload while
+// the outbox event itself remains retryable. The first call fails; subsequent
+// calls succeed, as they would after the remote service recovers.
+type flakyYouTubePublisher struct {
+	calls atomic.Int32
+}
+
+func (p *flakyYouTubePublisher) Publish(_ context.Context, req delivery.PublishRequest) (*delivery.PublishResult, error) {
+	if p.calls.Add(1) == 1 {
+		return nil, errors.New("simulated Drive 503")
+	}
+	return &delivery.PublishResult{
+		FileID:       "file-" + req.Filename,
+		WebViewLink:  "https://drive.google.com/file/d/file-" + req.Filename + "/view",
+		DownloadLink: "https://drive.google.com/uc?id=file-" + req.Filename,
+	}, nil
+}
+
+func (p *flakyYouTubePublisher) ResolveFolder(_ context.Context, req delivery.PublishRequest) (string, error) {
+	return req.DestinationFolderID, nil
+}
+
+// A delivery retry replays the durable intent after a transient upload error.
+// The first attempt must not reconcile or mark completion; a later successful
+// attempt completes the same event without re-running clip extraction.
+func TestYouTubeClipDriveDelivery_RetryAfterTransientUploadFailure(t *testing.T) {
+	_, payload := youtubeClipDeliveryFixture(t)
+	pub := &flakyYouTubePublisher{}
+	mut := &outboxTestMutator{}
+	h, err := NewYouTubeClipDriveDeliveryHandler(pub, mut, zap.NewNop())
+	require.NoError(t, err)
+	claim := deferredClaim(payload)
+
+	require.Error(t, h.Handle(context.Background(), claim), "transient Drive failure must leave the event retryable")
+	require.Empty(t, mut.reconciled, "do not publish an incomplete delivery as ready")
+	require.Empty(t, mut.patches, "do not mark delivery completed on failure")
+
+	require.NoError(t, h.Handle(context.Background(), claim), "the same durable intent must succeed on retry")
+	require.EqualValues(t, 4, pub.calls.Load(), "both idempotent objects are replayed after one upload failed")
+	require.Len(t, mut.reconciled, 1)
+	require.Len(t, mut.patches, 1)
+	require.Contains(t, *mut.patches[0].MetadataPatchJSON, `"delivery_status":"completed"`)
 }
 
 // TestYouTubeClipDriveDelivery_RejectsIncompletePayload pins the fail-closed

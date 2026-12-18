@@ -1,0 +1,387 @@
+{
+ "url": "https://www.youtube.com/watch?v=dJixdIxtXPs",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1cki3pRGrDKy64m4AYb4NnmU1FMx4yUQz",
+  "subfolder_name": "20261218-clips-dJixdIxtXPs",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:07",
+   "end": "01:20",
+   "name": "non attraverso la letteratura, no, o la cultura.",
+   "category": "interview",
+   "source_title": "Biagio Antonacci a Pompei intervistato da Federico Vacalebre",
+   "source_channel": "Il Mattino",
+   "summary": "non attraverso la letteratura, no, o la cultura. Io conosco Pompei perché i Pink Floyd sono venuti, pensa quanto è importante la musica nei siti, no? E questo tour comunque rappresenta questo passaggio mio, no?",
+   "topics": [
+    "non attraverso la letteratura, no, o la cultura.",
+    "attraverso",
+    "letteratura",
+    "cultura",
+    "conosco",
+    "pompei",
+    "pink",
+    "floyd",
+    "venuti",
+    "pensa",
+    "quanto",
+    "importante",
+    "musica",
+    "biagio",
+    "antonacci"
+   ],
+   "tags": [
+    "attraverso",
+    "letteratura",
+    "cultura",
+    "conosco",
+    "pompei",
+    "pink",
+    "floyd",
+    "venuti",
+    "pensa",
+    "quanto",
+    "importante",
+    "musica",
+    "biagio",
+    "antonacci"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Biagio Antonacci"
+   ]
+  },
+  {
+   "start": "01:20",
+   "end": "01:33",
+   "name": "Portare la musica, a parte Pompei che non ha bisogno di presentazione, ma in altri posti meno popolari che div",
+   "category": "interview",
+   "source_title": "Biagio Antonacci a Pompei intervistato da Federico Vacalebre",
+   "source_channel": "Il Mattino",
+   "summary": "Portare la musica, a parte Pompei che non ha bisogno di presentazione, ma in altri posti meno popolari che diventano curiosità perché viene ascoltare un artista. artista. >> Assolutamente. In in concerto canti",
+   "topics": [
+    "Portare la musica, a parte Pompei che non ha bisogno di presentazione, ma in altri posti meno popolari che div",
+    "portare",
+    "musica",
+    "parte",
+    "pompei",
+    "bisogno",
+    "presentazione",
+    "altri",
+    "posti",
+    "meno",
+    "popolari",
+    "diventano",
+    "curiosità",
+    "biagio",
+    "antonacci"
+   ],
+   "tags": [
+    "portare",
+    "musica",
+    "parte",
+    "pompei",
+    "bisogno",
+    "presentazione",
+    "altri",
+    "posti",
+    "meno",
+    "popolari",
+    "diventano",
+    "curiosità",
+    "biagio",
+    "antonacci"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Biagio Antonacci"
+   ]
+  },
+  {
+   "start": "01:55",
+   "end": "02:07",
+   "name": "Ho la fortuna di avere un dei figli che che che che ascoltano musica nuova e quindi mi ritrovo ad essere stato",
+   "category": "interview",
+   "source_title": "Biagio Antonacci a Pompei intervistato da Federico Vacalebre",
+   "source_channel": "Il Mattino",
+   "summary": "Ho la fortuna di avere un dei figli che che che che ascoltano musica nuova e quindi mi ritrovo ad essere stato un padre che ha insegnato a loro il classico, ma mi ritrovo oggi di ad essere un padre che",
+   "topics": [
+    "Ho la fortuna di avere un dei figli che che che che ascoltano musica nuova e quindi mi ritrovo ad essere stato",
+    "fortuna",
+    "figli",
+    "ascoltano",
+    "musica",
+    "nuova",
+    "ritrovo",
+    "padre",
+    "insegnato",
+    "classico",
+    "oggi",
+    "biagio",
+    "antonacci"
+   ],
+   "tags": [
+    "fortuna",
+    "figli",
+    "ascoltano",
+    "musica",
+    "nuova",
+    "ritrovo",
+    "padre",
+    "insegnato",
+    "classico",
+    "oggi",
+    "biagio",
+    "antonacci"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Biagio Antonacci"
+   ]
+  },
+  {
+   "start": "02:49",
+   "end": "03:02",
+   "name": "Perché se tu metti un groove elettronico su una chitarra acustica e se hai una voce che sa >> Certo.",
+   "category": "interview",
+   "source_title": "Biagio Antonacci a Pompei intervistato da Federico Vacalebre",
+   "source_channel": "Il Mattino",
+   "summary": "Perché se tu metti un groove elettronico su una chitarra acustica e se hai una voce che sa >> Certo. >> rappresentare, no? Sa rendere credibile, perché con la la fortuna delle voci certe voci hanno la credibilità.",
+   "topics": [
+    "Perché se tu metti un groove elettronico su una chitarra acustica e se hai una voce che sa >> Certo.",
+    "metti",
+    "groove",
+    "elettronico",
+    "chitarra",
+    "acustica",
+    "voce",
+    "certo",
+    "rappresentare",
+    "rendere",
+    "credibile",
+    "fortuna",
+    "voci",
+    "biagio",
+    "antonacci"
+   ],
+   "tags": [
+    "metti",
+    "groove",
+    "elettronico",
+    "chitarra",
+    "acustica",
+    "voce",
+    "certo",
+    "rappresentare",
+    "rendere",
+    "credibile",
+    "fortuna",
+    "voci",
+    "biagio",
+    "antonacci"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Biagio Antonacci"
+   ]
+  },
+  {
+   "start": "03:21",
+   "end": "03:35",
+   "name": "Cioè, capisci?",
+   "category": "interview",
+   "source_title": "Biagio Antonacci a Pompei intervistato da Federico Vacalebre",
+   "source_channel": "Il Mattino",
+   "summary": "Cioè, capisci? Questo io vengo da quella generazione, dalla difesa della voce. Nel mio caso addirittura io parlo come canto, a me mi si riconosce, mi dicono \"Ma tu sei Biagio?\". E dico \"Sì\". Eh si sente dalla voce. Questa è una cosa per me incredibile.",
+   "topics": [
+    "Cioè, capisci?",
+    "capisci",
+    "vengo",
+    "generazione",
+    "difesa",
+    "voce",
+    "caso",
+    "addirittura",
+    "parlo",
+    "canto",
+    "riconosce",
+    "dicono",
+    "biagio",
+    "antonacci"
+   ],
+   "tags": [
+    "capisci",
+    "vengo",
+    "generazione",
+    "difesa",
+    "voce",
+    "caso",
+    "addirittura",
+    "parlo",
+    "canto",
+    "riconosce",
+    "dicono",
+    "biagio",
+    "antonacci"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Biagio Antonacci"
+   ]
+  },
+  {
+   "start": "00:03",
+   "end": "00:11",
+   "name": "Ehm, in un giorno di di pausa dei 10 concerti al Teatro Grande parte da Pompei la corsa di questo cavallo Biag",
+   "category": "hook",
+   "source_title": "Biagio Antonacci a Pompei intervistato da Federico Vacalebre",
+   "source_channel": "Il Mattino",
+   "summary": "Ehm, in un giorno di di pausa dei 10 concerti al Teatro Grande parte da Pompei la corsa di questo cavallo Biagio Antonacci, di questo Mustang.",
+   "topics": [
+    "Ehm, in un giorno di di pausa dei 10 concerti al Teatro Grande parte da Pompei la corsa di questo cavallo Biag",
+    "giorno",
+    "pausa",
+    "concerti",
+    "teatro",
+    "grande",
+    "parte",
+    "pompei",
+    "corsa",
+    "cavallo",
+    "biagio",
+    "antonacci",
+    "mustang"
+   ],
+   "tags": [
+    "giorno",
+    "pausa",
+    "concerti",
+    "teatro",
+    "grande",
+    "parte",
+    "pompei",
+    "corsa",
+    "cavallo",
+    "biagio",
+    "antonacci",
+    "mustang"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Biagio Antonacci"
+   ]
+  },
+  {
+   "start": "00:32",
+   "end": "00:38",
+   "name": "Ehm, e mi salvava tanto perché sono cresciuto in un quartiere molto difficile.",
+   "category": "hook",
+   "source_title": "Biagio Antonacci a Pompei intervistato da Federico Vacalebre",
+   "source_channel": "Il Mattino",
+   "summary": "Ehm, e mi salvava tanto perché sono cresciuto in un quartiere molto difficile. La periferia di Milano.",
+   "topics": [
+    "Ehm, e mi salvava tanto perché sono cresciuto in un quartiere molto difficile.",
+    "salvava",
+    "tanto",
+    "cresciuto",
+    "quartiere",
+    "molto",
+    "difficile",
+    "periferia",
+    "milano",
+    "biagio",
+    "antonacci"
+   ],
+   "tags": [
+    "salvava",
+    "tanto",
+    "cresciuto",
+    "quartiere",
+    "molto",
+    "difficile",
+    "periferia",
+    "milano",
+    "biagio",
+    "antonacci"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Biagio Antonacci"
+   ]
+  },
+  {
+   "start": "00:19",
+   "end": "00:27",
+   "name": "Ehm, perché ero sempre fertile di curiosità, mi dicevano \"Tu sei troppo troppo troppo acceso\".",
+   "category": "micro",
+   "source_title": "Biagio Antonacci a Pompei intervistato da Federico Vacalebre",
+   "source_channel": "Il Mattino",
+   "summary": "Ehm, perché ero sempre fertile di curiosità, mi dicevano \"Tu sei troppo troppo troppo acceso\".",
+   "topics": [
+    "Ehm, perché ero sempre fertile di curiosità, mi dicevano \"Tu sei troppo troppo troppo acceso\".",
+    "fertile",
+    "curiosità",
+    "dicevano",
+    "troppo",
+    "acceso",
+    "biagio",
+    "antonacci"
+   ],
+   "tags": [
+    "fertile",
+    "curiosità",
+    "dicevano",
+    "troppo",
+    "acceso",
+    "biagio",
+    "antonacci"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Biagio Antonacci"
+   ]
+  },
+  {
+   "start": "02:41",
+   "end": "02:49",
+   "name": ">> Forse elettronico.",
+   "category": "micro",
+   "source_title": "Biagio Antonacci a Pompei intervistato da Federico Vacalebre",
+   "source_channel": "Il Mattino",
+   "summary": ">> Forse elettronico. Infatti eh però sia acustico che elettronico non sono sono sono compatibilissimi, no?",
+   "topics": [
+    ">> Forse elettronico.",
+    "forse",
+    "elettronico",
+    "infatti",
+    "acustico",
+    "compatibilissimi",
+    "biagio",
+    "antonacci"
+   ],
+   "tags": [
+    "forse",
+    "elettronico",
+    "infatti",
+    "acustico",
+    "compatibilissimi",
+    "biagio",
+    "antonacci"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Biagio Antonacci"
+   ]
+  }
+ ]
+}

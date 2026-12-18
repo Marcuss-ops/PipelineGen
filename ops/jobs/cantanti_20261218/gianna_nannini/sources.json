@@ -1,0 +1,46 @@
+{
+ "gianna_nannini": {
+  "query": "Gianna Nannini intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Gianna Nannini",
+  "channel": "chiors",
+  "channels": [
+   "chiors",
+   "Radio Bellla&Monella",
+   "MALARAZZA",
+   "Videoteca Michele Patucca",
+   "All Music Italia"
+  ],
+  "folder_id": "1V2zDqEP5TSpwpXCmF28o8ENyz5pxR28K",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=qJWOaB3k1R4",
+   "https://www.youtube.com/watch?v=BQvS17XkAB0",
+   "https://www.youtube.com/watch?v=v1599gNGJy4",
+   "https://www.youtube.com/watch?v=ijePJTpo_5s",
+   "https://www.youtube.com/watch?v=J44qThitn5k"
+  ],
+  "titles": [
+   "Gianna Nannini - Intervista - 3/6.",
+   "Intervista - Gianna Nannini - Radio Bellla & Monella",
+   "Gianna Nannini intervista MTV 1990 pt4",
+   "Gianna Nannini - Intervistata da Red Ronnie 'io sono nata libera' | (1988)",
+   "Gianna Nannini: i fischi ai concerti, America non capita e poi Giannagold - Intervista"
+  ],
+  "durations": [
+   286,
+   2006,
+   238,
+   259,
+   630
+  ],
+  "upload_dates": [
+   "20071009",
+   "20160516",
+   "20080808",
+   "20220427",
+   "20261104"
+  ]
+ }
+}

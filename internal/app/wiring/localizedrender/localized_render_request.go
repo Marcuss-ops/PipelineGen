@@ -13,7 +13,9 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/localization"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	scriptgeneration "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/subtitlegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"go.uber.org/zap"
 )
@@ -36,6 +38,10 @@ type localizedRenderRequest struct {
 	// the caller disabled subtitles, or when a fixed-media clip proved to have
 	// no speech and must render clean instead of failing the whole job.
 	disableSubtitleBurn bool
+	// subtitleCertificate freezes the target subtitle track + effective window
+	// between build and enqueue (ticket #137).
+	subtitleCertificate *subtitlegate.Certificate
+	subtitleWindow      subtitlegate.Request
 }
 
 func (a *localizedRenderEnqueuerAdapter) buildLocalizedRenderRequest(ctx context.Context, in scriptgeneration.LocalizedRenderInput) (localizedRenderRequest, error) {
@@ -90,6 +96,25 @@ func (a *localizedRenderEnqueuerAdapter) buildLocalizedRenderRequest(ctx context
 			generated = false
 		}
 	}
+	var subtitleCert *subtitlegate.Certificate
+	var subtitleReq subtitlegate.Request
+	if subtitlesRequested && !disableSubtitleBurn {
+		if s, e, bounded := subtitlegate.EffectiveWindow(in.SourceInMS, in.SourceOutMS, in.MaxDurationMS); bounded {
+			req := subtitlegate.Request{
+				SceneID: in.SceneID, AssetID: identity.assetID,
+				Language: string(identity.targetLang), StartMS: s, EndMS: e,
+			}
+			track, cues, trackErr := a.tracks.FindReady(ctx, identity.assetID, string(identity.targetLang), detail.TextTrackTranscript)
+			if trackErr != nil {
+				return localizedRenderRequest{}, fmt.Errorf("localized render: read subtitle track for certificate %q/%q: %w", identity.assetID, identity.targetLang, trackErr)
+			}
+			cert, violation := subtitlegate.Issue(req, track, cues)
+			if violation != nil {
+				return localizedRenderRequest{}, fmt.Errorf("localized render: subtitle window gate: %w", violation)
+			}
+			subtitleCert, subtitleReq = &cert, req
+		}
+	}
 	watermark, watermarkSpec, err := a.resolveWatermark(ctx, in)
 	if err != nil {
 		return localizedRenderRequest{}, err
@@ -123,6 +148,8 @@ func (a *localizedRenderEnqueuerAdapter) buildLocalizedRenderRequest(ctx context
 		destinationFolder:   destination,
 		subtitleFolder:      subtitle,
 		disableSubtitleBurn: disableSubtitleBurn,
+		subtitleCertificate: subtitleCert,
+		subtitleWindow:      subtitleReq,
 	}, nil
 }
 
@@ -622,12 +649,15 @@ func (a *localizedRenderEnqueuerAdapter) resolveRenderIdentity(ctx context.Conte
 	}
 	// The sealed window bounds what the renderer will actually draw. Fixed
 	// media montages may be legitimately speech-free inside the window, so the
-	// window rule only applies to narrated units.
-	windowMS := in.MaxDurationMS
-	if in.FixedMedia {
-		windowMS = 0
+	// window rule only applies to narrated units. Use the effective
+	// [source_in,source_out) window, not 0..max_duration (ticket #137).
+	startMS, endMS := int64(0), int64(0)
+	if !in.FixedMedia {
+		if s, e, bounded := subtitlegate.EffectiveWindow(in.SourceInMS, in.SourceOutMS, in.MaxDurationMS); bounded {
+			startMS, endMS = s, e
+		}
 	}
-	resolved, err := a.resolveExistingSubtitleLanguage(ctx, assetID, sourceLang, windowMS)
+	resolved, err := a.resolveExistingSubtitleLanguageWindow(ctx, assetID, sourceLang, startMS, endMS)
 	if err != nil {
 		return localizedRenderIdentity{}, err
 	}

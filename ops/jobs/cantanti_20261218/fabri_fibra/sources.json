@@ -1,0 +1,46 @@
+{
+ "fabri_fibra": {
+  "query": "Fabri Fibra intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Fabri Fibra",
+  "channel": "frAMOn",
+  "channels": [
+   "frAMOn",
+   "Alessio Ugolini SW",
+   "Rai",
+   "MayB 2Late?",
+   "Radio m2o"
+  ],
+  "folder_id": "1ivuHOvWFydo2lwsi8f32U5Z8J3qCUgYa",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=tUz7qNZAL3E",
+   "https://www.youtube.com/watch?v=wMqnbHThQjs",
+   "https://www.youtube.com/watch?v=VwwJZUWGoTg",
+   "https://www.youtube.com/watch?v=yoqNufEPVAw",
+   "https://www.youtube.com/watch?v=DypHz_r5D2s"
+  ],
+  "titles": [
+   "Alvin e Ambra intervistano Fabri Fibra (\"Cornetto Free Music Festival\" 2006)",
+   "Intervista a Radio Deejay con Fabri Fibra e Rose Villain 19/2/2024",
+   "L'intervista a Fabri Fibra - Stasera c'è Cattelan su Rai2 del 21/02/2024",
+   "Fabri Fibra racconta il disco \"Mentre Los Angeles Brucia\" - Intervista",
+   "Fabri Fibra • l’intervista di m2o"
+  ],
+  "durations": [
+   361,
+   752,
+   556,
+   1422,
+   1356
+  ],
+  "upload_dates": [
+   "20220629",
+   "20240220",
+   "20240222",
+   "20250624",
+   "20250623"
+  ]
+ }
+}

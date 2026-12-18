@@ -1,0 +1,46 @@
+{
+ "massimo_ranieri": {
+  "query": "Massimo Ranieri intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Massimo Ranieri",
+  "channel": "Rai",
+  "channels": [
+   "Rai",
+   "EmaP",
+   "San Marino RTV",
+   "Rai",
+   "Piccolo Teatro di Milano"
+  ],
+  "folder_id": "12BYm7AQ1qJkQcmO5e0_9Sz_iB0EKDDeO",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=1ElKwxEwooY",
+   "https://www.youtube.com/watch?v=cvg7HbrH6Ow",
+   "https://www.youtube.com/watch?v=4cNITYMs1uQ",
+   "https://www.youtube.com/watch?v=EAqewVDgHWg",
+   "https://www.youtube.com/watch?v=zxX4gJbFz6E"
+  ],
+  "titles": [
+   "L'intervista a Massimo Ranieri - Domenica In 02/03/2025",
+   "Massimo Ranieri - Intervista + Ti penso (Top Venti 1992)",
+   "Massimo Ranieri si racconta: teatro, musica e vita | Intervista del 2002",
+   "\"L'intervista vip\" - Massimo Ranieri - Citofonare Rai2  20/02/2022",
+   "Strehler100 | Intervista a Massimo Ranieri"
+  ],
+  "durations": [
+   1175,
+   485,
+   1093,
+   1388,
+   1363
+  ],
+  "upload_dates": [
+   "20250304",
+   "20231022",
+   "20261204",
+   "20220220",
+   "20220218"
+  ]
+ }
+}

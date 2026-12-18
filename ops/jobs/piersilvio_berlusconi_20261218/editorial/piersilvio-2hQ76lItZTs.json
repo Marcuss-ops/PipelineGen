@@ -1,0 +1,150 @@
+{
+ "group": "piersilvio",
+ "video_url": "https://www.youtube.com/watch?v=2hQ76lItZTs",
+ "title": "MFE-MediaForEurope, l’intervista di Pier Silvio Berlusconi",
+ "channel": "Mediaset Infinity",
+ "celebrity": "Pier Silvio Berlusconi",
+ "editorial_topics": [
+  "Pier Silvio Berlusconi",
+  "Mediaset",
+  "MFE",
+  "intervista"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Pier Silvio Berlusconi",
+  "Silvia Toffanin",
+  "Maria De Filippi",
+  "Urbano Cairo"
+ ],
+ "folder_id": "14k1X5EIYQJzJf93wENO5hKjC8eiqunTD",
+ "subfolder_name": "20261218-clips-2hQ76lItZTs",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "L'OPA su ProSiebenSat è un passo decisivo verso un broadcaster paneuropeo",
+   "vector_description": "prosiebensat passo decisivo verso broadcaster paneuropeo piervio berlusconi annunciato pronensatin anni primo pier silvio mediaset mfe intervista",
+   "summary": "Piervio Berlusconi, MFE ha annunciato un OPA su Pronensatin e questo a 6 anni dal primo investimento. Qual è il suo obiettivo? Noi pensiamo che l'operazione di ieri possa essere un passo decisivo verso la creazione di un broadcaster, di",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "clip_id": 2,
+   "start": "00:22",
+   "end": "00:36",
+   "topic": "Non è una mossa finanziaria: noi non siamo dei rider",
+   "vector_description": "mossa finanziaria rider progetto lavoriamo alcuni anni tengo precisare nostra vedere base pier silvio berlusconi mediaset mfe intervista",
+   "summary": "un progetto a cui lavoriamo da alcuni anni. Ci tengo a precisare che la nostra non è da vedere come una mossa finanziaria. Noi non siamo dei rider. Alla base di questo progetto ci sono",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "clip_id": 3,
+   "start": "00:37",
+   "end": "00:51",
+   "topic": "Forti motivazioni industriali: vogliamo imprimere la strategia in Germania",
+   "vector_description": "forti motivazioni industriali vogliamo imprimere strategia germania base progetto provare incidere nostra pier silvio berlusconi mediaset mfe intervista",
+   "summary": "Alla base di questo progetto ci sono delle forti motivazioni industriali. Vogliamo provare a incidere e a imprimere la nostra strategia anche in Germania. strategia che, ci tengo a dire ha portato l'Italia e la nostra azienda",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "clip_id": 4,
+   "start": "00:53",
+   "end": "01:07",
+   "topic": "Italia e Spagna: risultati migliori degli altri competitor in Europa",
+   "vector_description": "italia spagna risultati migliori degli altri competitor europa spagnola davvero ottimi appunto pier silvio berlusconi mediaset mfe intervista",
+   "summary": "spagnola a dei risultati davvero ottimi, migliori degli altri competitor in Europa. Ecco, appunto, non succede tutti i giorni un'azienda italiana che si espande all'estero, quasi sempre succede il contrario. Da imprenditore lei è",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "clip_id": 5,
+   "start": "01:09",
+   "end": "01:23",
+   "topic": "Un'azienda italiana che si espande all'estero: orgoglio per il Paese",
+   "vector_description": "azienda italiana espande estero orgoglio paese contrario imprenditore orgoglioso facendo nostro alcuni pier silvio berlusconi mediaset mfe intervista",
+   "summary": "il contrario. Da imprenditore lei è orgoglioso di quello che sta facendo anche per il nostro paese. Da alcuni anni, ahimè, in Italia siamo abituati a vedere delle realtà eh imprenditoriali, industriali che vengono acquisite,",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "clip_id": 6,
+   "start": "02:01",
+   "end": "02:15",
+   "topic": "Mai ricevuto finanziamenti pubblici: facciamo tutto con le nostre forze",
+   "vector_description": "ricevuto finanziamenti pubblici facciamo tutto nostre forze finanziamento pubblico azienda motore progetto pier silvio berlusconi mediaset mfe intervista",
+   "summary": "finanziamento pubblico, quindi azienda motore di un progetto europeo e internazionale che fa tutto con le sue forze, quindi sì, un po' di orgoglio c'è. molto orgoglio e tutto questo lei",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "clip_id": 7,
+   "start": "02:49",
+   "end": "03:03",
+   "topic": "Un bel segnale politico: il primo vero gruppo media europeo",
+   "vector_description": "segnale politico primo vero gruppo media europeo appunto qualcosa positivo solo livello pier silvio berlusconi mediaset mfe intervista",
+   "summary": "appunto il primo vero gruppo media europeo sia un qualcosa di positivo non solo a livello economico, ma che sia anche un bel segnale politico e spero che i governi dei singoli paesi vedano a",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:26",
+   "end": "01:40",
+   "topic": "Un progetto ambizioso sul primo mercato d'Europa: la Germania",
+   "vector_description": "progetto ambizioso primo mercato europa germania conquistate aziende estere vero nascondo così pier silvio berlusconi mediaset mfe intervista",
+   "summary": "conquistate da aziende estere. Questo è vero. Non nascondo che un progetto così ambizioso che riguarda anche il primo mercato d'Europa, cioè la Germania, in un settore iper competitivo, dominato dai giganti del web come quello dei",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "hook_id": 2,
+   "start": "02:17",
+   "end": "02:31",
+   "topic": "Davano la TV per morta, altro che morta",
+   "vector_description": "davano morta altro sottolineato molte volte direbbe parlando tanto europa operazione veramente pier silvio berlusconi mediaset mfe intervista",
+   "summary": "l'ha sottolineato molte volte, davano la TV per morta, altro che morta, si direbbe. Si sta parlando tanto di Europa, anche per l'Europa questa è un'operazione veramente molto importante. Direi di sì. Eh, oggi appunto si parla soprattutto in ambito",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:17",
+   "end": "00:22",
+   "topic": "Un progetto a cui lavoriamo da alcuni anni",
+   "vector_description": "progetto lavoriamo alcuni anni verso creazione broadcaster media company davvero pane europea pier silvio berlusconi mediaset mfe intervista",
+   "summary": "verso la creazione di un broadcaster, di una media company davvero pane europea, un progetto a cui lavoriamo da alcuni",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "micro_id": 2,
+   "start": "01:42",
+   "end": "01:56",
+   "topic": "In un settore iper competitivo dominato dai giganti del web",
+   "vector_description": "settore iper competitivo dominato giganti media qualcosa orgoglio vorrei ricordare mediaset offre pier silvio berlusconi mfe intervista",
+   "summary": "media, è un qualcosa che ci dà orgoglio. Anche perché vorrei ricordare, Mediaset offre non solo un prodotto gratuito al suo pubblico, ma negli anni non ha",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  }
+ ]
+}

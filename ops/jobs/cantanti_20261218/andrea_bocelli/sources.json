@@ -1,0 +1,46 @@
+{
+ "andrea_bocelli": {
+  "query": "Andrea Bocelli intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Andrea Bocelli",
+  "channel": "NOVE",
+  "channels": [
+   "NOVE",
+   "Rai",
+   "Tv2000it",
+   "Radio Italia - Solo musica Italiana",
+   "Paolo Limiti"
+  ],
+  "folder_id": "1fseLfzCm1yE-gkMvGivf4ZWvtEs_cxEZ",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=TWgCbLneFxg",
+   "https://www.youtube.com/watch?v=FaKeV25_qIA",
+   "https://www.youtube.com/watch?v=ic7WOR07lt4",
+   "https://www.youtube.com/watch?v=cfgGqz6oO1w",
+   "https://www.youtube.com/watch?v=73vx57HGAgg"
+  ],
+  "titles": [
+   "L'intervista ad Andrea Bocelli | Che tempo che fa",
+   "Intervista ad Andrea Bocelli (Serata Finale) - Radio2 a Sanremo 2026",
+   "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "Radio Italia: INTERVISTA A ANDREA, MATTEO E VIRGINIA BOCELLI (21/11/2022)",
+   "Paolo Limiti intervista Andrea Bocelli"
+  ],
+  "durations": [
+   1118,
+   342,
+   1292,
+   809,
+   573
+  ],
+  "upload_dates": [
+   "20241118",
+   "20260228",
+   "20151013",
+   "20221121",
+   "20090119"
+  ]
+ }
+}

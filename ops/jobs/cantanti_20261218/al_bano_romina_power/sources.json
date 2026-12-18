@@ -1,0 +1,46 @@
+{
+ "al_bano_romina_power": {
+  "query": "Al Bano & Romina Power intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Al Bano & Romina Power",
+  "channel": "AnnaRita Tof",
+  "channels": [
+   "AnnaRita Tof",
+   "Rai",
+   "Historias que No Contaron",
+   "Al bano & Romina Power",
+   "Al Bano e Romina: Un'Amore Grande"
+  ],
+  "folder_id": "1KkkEadIJALzQkyf0jOQKLyh5Bo_1Ebjh",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=cN812a1aOmo",
+   "https://www.youtube.com/watch?v=57RcFueEi_4",
+   "https://www.youtube.com/watch?v=nAI8UJGKNVA",
+   "https://www.youtube.com/watch?v=nU7M9Dl-6VE",
+   "https://www.youtube.com/watch?v=lRx2F9pWz2E"
+  ],
+  "titles": [
+   "Albano e Romina Power intervista fatta da Markus Lanz",
+   "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026",
+   "Intervista a Romina Power: Il matrimonio con Al Bano - Believe 15/05/2026",
+   "Al Bano & Romina - Intervista del 1980",
+   "Al Bano & Romina Power - Intervista Sanremo 1984 - Ci Sarà"
+  ],
+  "durations": [
+   1406,
+   484,
+   779,
+   489,
+   299
+  ],
+  "upload_dates": [
+   "20150718",
+   "20260505",
+   "20260515",
+   "20150118",
+   "20181101"
+  ]
+ }
+}

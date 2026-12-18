@@ -1,0 +1,46 @@
+{
+ "milva": {
+  "query": "Milva intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Milva",
+  "channel": "Cantanti Italiane",
+  "channels": [
+   "Cantanti Italiane",
+   "TVL",
+   "LeTheFilmBeMusic",
+   "LeTheFilmBeMusic2",
+   "Cantanti Italiane"
+  ],
+  "folder_id": "1KwCGP4bYjHY2gg0a_Ti0vuSBvxddjMN0",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=LC7HZJa-OjU",
+   "https://www.youtube.com/watch?v=9Mj32GHKtds",
+   "https://www.youtube.com/watch?v=HxHuPI8RMlY",
+   "https://www.youtube.com/watch?v=ItMhVh7uYKU",
+   "https://www.youtube.com/watch?v=RNS__Gxdlvw"
+  ],
+  "titles": [
+   "MILVA - L'ULTIMA INTERVISTA",
+   "Un ricordo di Milva con un'intervista realizzata da Luigi Bardelli",
+   "MILVA | Intervista al programma Tv \"Mixer\" (1986)",
+   "MILVA a \"Otto e mezzo\" Parte1 (Intervista, 2010)",
+   "Milva intervistata da Pino Strabioli (2009)"
+  ],
+  "durations": [
+   1749,
+   159,
+   158,
+   601,
+   1426
+  ],
+  "upload_dates": [
+   "20210424",
+   "20210424",
+   "20251120",
+   "20250921",
+   "20210426"
+  ]
+ }
+}

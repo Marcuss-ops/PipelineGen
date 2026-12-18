@@ -1,0 +1,104 @@
+{
+ "group": "adriano_celentano",
+ "video_url": "https://www.youtube.com/watch?v=bNZ5yktkgH8",
+ "title": "Adriano Celentano intervista 85",
+ "channel": "agd33",
+ "celebrity": "Adriano Celentano",
+ "editorial_topics": [
+  "Adriano Celentano"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Adriano Celentano"
+ ],
+ "folder_id": "1jmZAkyNH78JnbUbpxVOVtgFor9LpkByc",
+ "subfolder_name": "20261218-clips-bNZ5yktkgH8",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:11",
+   "end": "00:24",
+   "topic": "Allora è la prima volta forse che televisione Sovietica ha il piacere di intervistarli sì allora ci fa piacere",
+   "vector_description": "volta forse televisione sovietica piacere intervistarli domanda adriano senti adesso cantante attore adriano celentano",
+   "summary": "Allora è la prima volta forse che televisione Sovietica ha il piacere di intervistarli sì allora ci fa piacere è la prima domanda Adriano ti senti adesso più cantante o attore ma io mi sono sentito sempre più cantante perché io",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "01:20",
+   "end": "01:33",
+   "topic": "il mio punto di vista sia in Italia che in America che dappertutto in tutto il mondo sono un po' sempre quelle",
+   "vector_description": "punto vista italia america dappertutto mondo quelle ripetono succede canzone anni adriano celentano",
+   "summary": "il mio punto di vista sia in Italia che in America che dappertutto in tutto il mondo sono un po' sempre quelle che si ripetono E quindi cosa succede che non è detto che una canzone di 30 anni fa non",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "02:10",
+   "end": "02:24",
+   "topic": "d'amore oppure anche Prison Colin NY chuser che è una canzone un po' folle dove non ha delle parole una canzon",
+   "vector_description": "amore oppure prison colin chuser canzone folle parole così completamente inventata adriano celentano",
+   "summary": "d'amore oppure anche Prison Colin NY chuser che è una canzone un po' folle dove non ha delle parole una canzone così completamente inventata però ha un",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "02:44",
+   "end": "02:56",
+   "topic": "di vita allora è difficile stra difficilissimo si può morire anche se invece la popolarità è soltanto un gioco",
+   "vector_description": "vita difficile stra difficilissimo morire invece popolarità soltanto gioco rimane altra amore adriano celentano",
+   "summary": "di vita allora è difficile stra difficilissimo si può morire anche se invece la popolarità è soltanto un gioco e rimane sempre un gioco e perché la vita invece è un'altra la vita è l'amore",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "02:57",
+   "end": "03:11",
+   "topic": "l'amicizia e e e l'amore per la natura così allora la popolarità non non pesa tanto parliamo dei tuoi piani fu",
+   "vector_description": "amicizia amore natura così popolarità pesa tanto parliamo tuoi piani futuri pensi adriano celentano",
+   "summary": "l'amicizia e e e l'amore per la natura così allora la popolarità non non pesa tanto parliamo dei tuoi piani futuri che a che cosa pensi dal punto di vista di canzone di",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:54",
+   "end": "02:02",
+   "topic": "quale canzone tua ti piace di più di tutti tutti quanti difficile Sì è un po' difficile",
+   "vector_description": "canzone piace quanti difficile adriano celentano",
+   "summary": "quale canzone tua ti piace di più di tutti tutti quanti difficile Sì è un po' difficile",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "03:29",
+   "end": "03:39",
+   "topic": "abbastanza impeg per me perché è il primo film musicale nella storia del cinema italiano è un film grosso un f",
+   "vector_description": "abbastanza impeg primo film musicale storia cinema italiano grosso costa oltre miliardi adriano celentano",
+   "summary": "abbastanza impeg per me perché è il primo film musicale nella storia del cinema italiano è un film grosso un film che costa oltre 15 miliardi",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "04:01",
+   "end": "04:10",
+   "topic": "Ok però in più Questo è musicale ci saranno le tue canzoni lì Sì sì ci sono tutte canzoni nuove tutti tutti",
+   "vector_description": "musicale saranno canzoni nuove adriano celentano",
+   "summary": "Ok però in più Questo è musicale ci saranno le tue canzoni lì Sì sì ci sono tutte canzoni nuove tutti tutti",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "04:28",
+   "end": "04:38",
+   "topic": "ammiratori cosa potresti dire a questo pubblico che veramente ti vuole bene Io è da tempo che ho saputo questa",
+   "vector_description": "ammiratori potresti dire pubblico veramente vuole bene tempo saputo popolarità russia adriano celentano",
+   "summary": "ammiratori cosa potresti dire a questo pubblico che veramente ti vuole bene Io è da tempo che ho saputo questa cosa questa mia popolarità in Russia e",
+   "speakers": []
+  }
+ ]
+}

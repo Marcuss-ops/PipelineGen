@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=nAI8UJGKNVA",
+ "title": "Intervista a Romina Power: Il matrimonio con Al Bano - Believe 15/05/2026",
+ "channel": "Historias que No Contaron",
+ "subject": "Al Bano & Romina Power",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "05:25",
+   "end": "05:38",
+   "topic": "insieme, l'amore, la famiglia, il palcoscenico e persino le tragedie.",
+   "vector_description": "insieme amore famiglia palcoscenico persino tragedie avete smesso davvero amare albano pubblico al bano & romina power",
+   "summary": "insieme, l'amore, la famiglia, il palcoscenico e persino le tragedie. Avete mai smesso davvero di amare Albano? Albano? Il pubblico tacque. Romina non rispose subito."
+  },
+  {
+   "clip_id": 2,
+   "start": "07:10",
+   "end": "07:23",
+   "topic": "Romina abbassò a lungo la testa prima di rispondere.",
+   "vector_description": "romina abbassò lungo testa rispondere cambiato voce spense madre vive esperienza genere al bano & romina power",
+   "summary": "Romina abbassò a lungo la testa prima di rispondere. rispondere. Ha cambiato tutto. La sua voce si spense. Quando una madre vive un'esperienza del genere genere non è mai più la stessa persona."
+  },
+  {
+   "clip_id": 3,
+   "start": "08:57",
+   "end": "09:10",
+   "topic": "Sembra che il pubblico non abbia mai veramente accettato che voi due non foste più una coppia.",
+   "vector_description": "sembra pubblico abbia veramente accettato foste coppia romina sorrise dolcemente cuori albano al bano & romina power",
+   "summary": "Sembra che il pubblico non abbia mai veramente accettato che voi due non foste più una coppia. Romina sorrise dolcemente. Perché nei loro cuori Albano e Romina sono sempre stati in qualche modo"
+  },
+  {
+   "clip_id": 4,
+   "start": "09:21",
+   "end": "09:35",
+   "topic": "spalle.",
+   "vector_description": "spalle vita dire pubblico applaudì romina rimase seduta sorridendo appena sorriso donna al bano & romina power",
+   "summary": "spalle. Nella vita mai dire mai. Il pubblico applaudì e Romina rimase seduta lì, sorridendo appena. Il sorriso di una donna che aveva vissuto l'amore, la perdita, la gloria e che alla fine"
+  },
+  {
+   "clip_id": 5,
+   "start": "09:39",
+   "end": "09:53",
+   "topic": "Credi che nel corso della sua vita Albano ti abbia amata più di quanto abbia mai detto?",
+   "vector_description": "credi corso vita albano abbia amata quanto romina sorrise appena tipo parlare al bano & romina power",
+   "summary": "Credi che nel corso della sua vita Albano ti abbia amata più di quanto abbia mai detto? Romina sorrise appena. Albano non è il tipo da parlare di sentimenti, rispose. È un uomo d'azione."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "05:43",
+   "end": "05:53",
+   "topic": "Sapete ci sono persone che non importa quanto lontano ti porti la vita, faranno sempre parte di te.",
+   "vector_description": "sapete persone importa quanto lontano porti vita faranno parte albano padre figli al bano & romina power",
+   "summary": "Sapete ci sono persone che non importa quanto lontano ti porti la vita, faranno sempre parte di te. Albano è il padre dei miei figli."
+  },
+  {
+   "hook_id": 2,
+   "start": "06:34",
+   "end": "06:44",
+   "topic": "sempre.",
+   "vector_description": "conduttrice chiese bassa voce pensato aver sacrificato troppo quel matrimonio romina sorrise al bano & romina power",
+   "summary": "sempre. La conduttrice chiese a bassa voce. Ha mai pensato di aver sacrificato troppo per quel matrimonio? Romina sorrise tristemente."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "04:28",
+   "end": "04:36",
+   "topic": "L'intervistatore chiese: \"Ricorda quel periodo?\" periodo?\" Romina guardò nel vuoto.",
+   "vector_description": "intervistatore chiese ricorda quel periodo romina guardò vuoto vita insegna vivere al bano & romina power",
+   "summary": "L'intervistatore chiese: \"Ricorda quel periodo?\" periodo?\" Romina guardò nel vuoto. Sì. Sì. Ma la vita ci insegna a vivere ogni"
+  },
+  {
+   "micro_id": 2,
+   "start": "06:07",
+   "end": "06:17",
+   "topic": "finito?",
+   "vector_description": "finito romina annuì leggermente molto solo fine matrimonio difficile rendi conto vita al bano & romina power",
+   "summary": "finito? Romina annuì leggermente. Sì, molto. Ma non solo per la fine del matrimonio. La cosa più difficile è quando ti rendi conto che la vita che hai costruito in"
+  }
+ ]
+}

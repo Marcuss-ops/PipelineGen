@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"go.uber.org/zap"
@@ -31,6 +32,14 @@ func (s *BackfillService) ProcessAsset(
 		res.Err = "asset is nil or has empty id"
 		res.DurationMs = time.Since(start).Milliseconds()
 		return res, errors.New(res.Err)
+	}
+
+	if assetDeclaresNoSpeech(assetItem) {
+		res.Err = (&ErrNoSpeech{AssetID: assetItem.ID, TargetLanguage: strings.Join(opts.TargetLanguages, ",")}).Error()
+		res.DurationMs = time.Since(start).Milliseconds()
+		s.log.Info("backfill: asset declares NO_SPEECH; skipping acquisition and translation",
+			zap.String("asset_id", assetItem.ID))
+		return res, nil
 	}
 
 	resolverCfg := s.materializer.resolverCfg

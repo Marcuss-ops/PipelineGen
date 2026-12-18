@@ -1,8 +1,12 @@
 package usecase
 
 import (
+	"context"
+	"os"
 	"path/filepath"
 	"testing"
+
+	"go.uber.org/zap"
 
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	"github.com/stretchr/testify/assert"
@@ -145,4 +149,58 @@ func TestBuildClipAsset_SearchText_NotJustFilename(t *testing.T) {
 			"DoD 10: mentioned_people segment must be present (=MentionedPeople, person refs; "+
 				"uniquely attributable — Hook no longer overlaps post-CR fixup)")
 	})
+}
+
+// pendingDeliveryCache returns a clip committed with a durable delivery
+// intent pending (no Drive ID yet) and the certified local artifact on disk.
+type pendingDeliveryCache struct {
+	item *youtubetypes.ExtractItem
+}
+
+func (c pendingDeliveryCache) GetExisting(_ context.Context, _ string) (*youtubetypes.ExtractItem, bool, error) {
+	return c.item, c.item != nil, nil
+}
+
+// TestCacheLookup_ReusesDeferredPendingArtifactWithoutRecut pins ticket #135:
+// a clip whose Drive delivery is pending is still a cache hit when its
+// certified bytes are on disk, so re-entering the job to observe delivery
+// never re-cuts or re-downloads the segment.
+func TestCacheLookup_ReusesDeferredPendingArtifactWithoutRecut(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "clip.mp4")
+	require.NoError(t, os.WriteFile(path, []byte("certified-bytes"), 0o644))
+
+	uc := &ProcessYouTubeSegmentUseCase{core: ProcessSegmentCoreDeps{
+		Cache: pendingDeliveryCache{item: &youtubetypes.ExtractItem{
+			LocalPath:      path,
+			Duration:       30,
+			ContentSHA256:  "sha-deferred",
+			DeliveryStatus: youtubetypes.DeliveryStatusPending,
+		}},
+		Log: zap.NewNop(),
+	}}
+	out := &youtubetypes.ProcessSegmentResult{}
+
+	hit, err := uc.step2_CacheLookup(context.Background(), youtubetypes.ProcessSegmentCommand{}, out, "clip-1")
+	require.NoError(t, err)
+	require.True(t, hit, "pending deferred artifact on disk must be a cache hit")
+	require.Equal(t, path, out.Item.LocalPath)
+	require.Equal(t, "sha-deferred", out.Item.ContentSHA256)
+}
+
+// A pending row whose local bytes vanished is not reusable: re-cut is required.
+func TestCacheLookup_RejectsDeferredPendingWhenArtifactMissing(t *testing.T) {
+	uc := &ProcessYouTubeSegmentUseCase{core: ProcessSegmentCoreDeps{
+		Cache: pendingDeliveryCache{item: &youtubetypes.ExtractItem{
+			LocalPath:      filepath.Join(t.TempDir(), "gone.mp4"),
+			Duration:       30,
+			ContentSHA256:  "sha-deferred",
+			DeliveryStatus: youtubetypes.DeliveryStatusPending,
+		}},
+		Log: zap.NewNop(),
+	}}
+	out := &youtubetypes.ProcessSegmentResult{}
+	hit, err := uc.step2_CacheLookup(context.Background(), youtubetypes.ProcessSegmentCommand{}, out, "clip-1")
+	require.NoError(t, err)
+	require.False(t, hit)
 }

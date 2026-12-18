@@ -152,6 +152,11 @@ media:
   multilingual:
     enabled: true
     source_language: "en"
+    # Ingest translation fan-out subset (ticket #143). Empty = every enabled
+    # language (historical full expansion). A subset (e.g. [it]) keeps only the
+    # languages a series consumes; any other target requested by a localized
+    # render is materialized on demand.
+    # materialize_languages: [it]
     # source_priority: "captions_first" (default) or "whisper_first"
     # (local Whisper leads, YouTube captions fall back).
     languages:
@@ -314,9 +319,13 @@ jobs:
   # Commit a durable Drive outbox intent instead of blocking extraction on
   # the upload.
   youtube_clip_delivery_mode: "deferred"
+  # Copy-first cut canary (ticket #139): true lets the canonical CutModeResolver
+  # stream-copy canonical, keyframe-aligned staged sources; false forces one
+  # certified x264 render per segment (rollback lever, no rebuild).
+  youtube_cut_copy_first: true
   # Deferrals persist DeferredUntil, so Release cannot wake the row directly;
   # 5s keeps the longform hand-off out of the 60s blind spot.
-  script_longform_retry_seconds: 5
+  script_longform_retry_seconds: 60
   # ── Deferred job scheduling ───────────────────────────────────────
   # A job submitted with a future scheduled_at (POST /api/jobs or the
   # batch POST /api/jobs/schedule) is persisted as SCHEDULED and promoted

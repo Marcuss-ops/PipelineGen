@@ -200,6 +200,11 @@ func (b *finalJobPrewarmBatcher) flush(parent context.Context) {
 		ctx, cancel := context.WithTimeout(context.WithoutCancel(parent), finalJobPrewarmRequestTimeout)
 		defer cancel()
 		started := time.Now()
+		// Master CAS prewarm (RemoteMasterWorker ticket 03): push only the
+		// blobs the Master reports missing, before the worker prewarm. Best
+		// effort: a Master without the CAS endpoints degrades to this same
+		// worker prewarm path.
+		b.pushCAS(ctx, items)
 		receipt, err := b.prewarmWithRetry(ctx, remotejob.AssetPrewarmRequest{
 			RequestID: requestID, WorkerID: b.workerID, Assets: items,
 		})
@@ -364,4 +369,68 @@ func (b *finalJobPrewarmBatcher) refreshAfterConflict(ctx context.Context, sent 
 		out = append(out, item)
 	}
 	return out
+}
+
+// pushCAS offers the batch's content-addressed blobs to the Master CAS before
+// the worker prewarm runs. Only items with an HTTPS source can be pushed by
+// this host (a Drive-only stock item is fetched by the Master itself); the
+// Master answers which SHA-256 it lacks and only those are streamed. Best
+// effort by contract: any failure is logged and the worker prewarm continues.
+func (b *finalJobPrewarmBatcher) pushCAS(ctx context.Context, items []remotejob.AssetPrewarmItem) {
+	if b == nil || b.client == nil || len(items) == 0 {
+		return
+	}
+	refs := make([]remotejob.CASBlobRef, 0, len(items))
+	bySHA := make(map[string]remotejob.AssetPrewarmItem, len(items))
+	for _, item := range items {
+		if !strings.HasPrefix(strings.ToLower(strings.TrimSpace(item.SourceURI)), "https://") {
+			continue
+		}
+		refs = append(refs, remotejob.CASBlobRef{SHA256: item.SHA256, SizeBytes: item.SizeBytes})
+		bySHA[item.SHA256] = item
+	}
+	if len(refs) == 0 {
+		return
+	}
+	missing, err := b.client.MissingBlobs(ctx, refs)
+	if err != nil {
+		if !errors.Is(err, remotejob.ErrCASUnsupported) {
+			log.Printf("master cas missing-check failed (best effort) run_id=%s assets=%d err=%v", b.runID, len(refs), err)
+		}
+		return
+	}
+	pushed := 0
+	for _, sha := range missing {
+		item, ok := bySHA[sha]
+		if !ok {
+			continue
+		}
+		if err := b.pushOneCAS(ctx, item); err != nil {
+			if errors.Is(err, remotejob.ErrCASUnsupported) {
+				return
+			}
+			log.Printf("master cas put failed (best effort) run_id=%s sha=%s err=%v", b.runID, sha, err)
+			continue
+		}
+		pushed++
+	}
+	if pushed > 0 {
+		log.Printf("master cas warm run_id=%s checked=%d missing=%d pushed=%d", b.runID, len(refs), len(missing), pushed)
+	}
+}
+
+func (b *finalJobPrewarmBatcher) pushOneCAS(ctx context.Context, item remotejob.AssetPrewarmItem) error {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, item.SourceURI, nil)
+	if err != nil {
+		return err
+	}
+	resp, err := b.client.HTTP.Do(req)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = resp.Body.Close() }()
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("source fetch HTTP %d", resp.StatusCode)
+	}
+	return b.client.PutBlob(ctx, item.SHA256, item.SizeBytes, resp.Body)
 }

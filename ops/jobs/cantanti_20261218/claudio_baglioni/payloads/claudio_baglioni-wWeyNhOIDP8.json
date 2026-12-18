@@ -1,0 +1,413 @@
+{
+ "url": "https://www.youtube.com/watch?v=wWeyNhOIDP8",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Tp6ib0M2WUJ-PvBHk6hlahGzAE0liXJJ",
+  "subfolder_name": "20261218-clips-wWeyNhOIDP8",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "05:41",
+   "end": "05:55",
+   "name": "Un successo improvviso con le canzoni.",
+   "category": "interview",
+   "source_title": "Che tempo che fa | L'intervista a Claudio Baglioni",
+   "source_channel": "NOVE",
+   "summary": "Un successo improvviso con le canzoni. Te lo ricordi quel momento preciso in cui... Sì. Doveri? Allora, me lo ricordo perché ero tornato alla RCA, la mia casa discografica, a Roma,",
+   "topics": [
+    "Un successo improvviso con le canzoni.",
+    "successo",
+    "improvviso",
+    "canzoni",
+    "ricordi",
+    "quel",
+    "momento",
+    "preciso",
+    "doveri",
+    "ricordo",
+    "tornato",
+    "casa",
+    "discografica",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "successo",
+    "improvviso",
+    "canzoni",
+    "ricordi",
+    "quel",
+    "momento",
+    "preciso",
+    "doveri",
+    "ricordo",
+    "tornato",
+    "casa",
+    "discografica",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "06:15",
+   "end": "06:29",
+   "name": "Cioè, cosa hai cantato?",
+   "category": "interview",
+   "source_title": "Che tempo che fa | L'intervista a Claudio Baglioni",
+   "source_channel": "NOVE",
+   "summary": "Cioè, cosa hai cantato? La spada nel cuore. Bello. Era una spada nel cuore. Ho cantato un brano di Modugno, che poi Modugno lo fece cantare a me per presentarlo a Sanremo, e poi andò lui a Sanremo. E questo è lui, eh?",
+   "topics": [
+    "Cioè, cosa hai cantato?",
+    "cantato",
+    "spada",
+    "cuore",
+    "bello",
+    "brano",
+    "modugno",
+    "fece",
+    "cantare",
+    "presentarlo",
+    "sanremo",
+    "andò",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "cantato",
+    "spada",
+    "cuore",
+    "bello",
+    "brano",
+    "modugno",
+    "fece",
+    "cantare",
+    "presentarlo",
+    "sanremo",
+    "andò",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "07:03",
+   "end": "07:13",
+   "name": "Però io non riuscivo veramente a ottenere successo.",
+   "category": "interview",
+   "source_title": "Che tempo che fa | L'intervista a Claudio Baglioni",
+   "source_channel": "NOVE",
+   "summary": "Però io non riuscivo veramente a ottenere successo. Malgrado mia madre mi dicesse, Claudio, canta perché a studiare ti si rovinano gli occhi.",
+   "topics": [
+    "Però io non riuscivo veramente a ottenere successo.",
+    "riuscivo",
+    "veramente",
+    "ottenere",
+    "successo",
+    "malgrado",
+    "madre",
+    "dicesse",
+    "claudio",
+    "canta",
+    "studiare",
+    "rovinano",
+    "occhi",
+    "baglioni"
+   ],
+   "tags": [
+    "riuscivo",
+    "veramente",
+    "ottenere",
+    "successo",
+    "malgrado",
+    "madre",
+    "dicesse",
+    "claudio",
+    "canta",
+    "studiare",
+    "rovinano",
+    "occhi",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "07:39",
+   "end": "07:49",
+   "name": "Claudio, non sai cosa è successo?",
+   "category": "interview",
+   "source_title": "Che tempo che fa | L'intervista a Claudio Baglioni",
+   "source_channel": "NOVE",
+   "summary": "Claudio, non sai cosa è successo? Intanto era uscito il disco, sei secondo in classifica. E io feci finta di niente, così. Ah, sì?",
+   "topics": [
+    "Claudio, non sai cosa è successo?",
+    "claudio",
+    "successo",
+    "intanto",
+    "uscito",
+    "disco",
+    "secondo",
+    "classifica",
+    "feci",
+    "finta",
+    "niente",
+    "così",
+    "baglioni"
+   ],
+   "tags": [
+    "claudio",
+    "successo",
+    "intanto",
+    "uscito",
+    "disco",
+    "secondo",
+    "classifica",
+    "feci",
+    "finta",
+    "niente",
+    "così",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "11:53",
+   "end": "12:07",
+   "name": "Perché mi è andata tutto sommato bene, perché in una carriera di 55 anni, dal primo disco, non sto dicendo tra",
+   "category": "interview",
+   "source_title": "Che tempo che fa | L'intervista a Claudio Baglioni",
+   "source_channel": "NOVE",
+   "summary": "Perché mi è andata tutto sommato bene, perché in una carriera di 55 anni, dal primo disco, non sto dicendo tra l'altro, da quando ho cominciato, perché l'anno prossimo saranno 60. 60, sì. Ero molto piccolo quando ho cominciato.",
+   "topics": [
+    "Perché mi è andata tutto sommato bene, perché in una carriera di 55 anni, dal primo disco, non sto dicendo tra",
+    "andata",
+    "sommato",
+    "bene",
+    "carriera",
+    "anni",
+    "primo",
+    "disco",
+    "dicendo",
+    "altro",
+    "cominciato",
+    "anno",
+    "prossimo",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "andata",
+    "sommato",
+    "bene",
+    "carriera",
+    "anni",
+    "primo",
+    "disco",
+    "dicendo",
+    "altro",
+    "cominciato",
+    "anno",
+    "prossimo",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:28",
+   "name": "Ma d'altronde sai cosa c'è?",
+   "category": "hook",
+   "source_title": "Che tempo che fa | L'intervista a Claudio Baglioni",
+   "source_channel": "NOVE",
+   "summary": "Ma d'altronde sai cosa c'è? Chi ha una lunga carriera, purtroppo, poi alla fine ripete sempre le stesse cose facendole peggio.",
+   "topics": [
+    "Ma d'altronde sai cosa c'è?",
+    "altronde",
+    "lunga",
+    "carriera",
+    "purtroppo",
+    "fine",
+    "ripete",
+    "stesse",
+    "cose",
+    "facendole",
+    "peggio",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "altronde",
+    "lunga",
+    "carriera",
+    "purtroppo",
+    "fine",
+    "ripete",
+    "stesse",
+    "cose",
+    "facendole",
+    "peggio",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "11:28",
+   "end": "11:37",
+   "name": "Hai detto anche che se oggi andassi tu con la tua musica in una cassa discografica, non ti prenderebbe.",
+   "category": "hook",
+   "source_title": "Che tempo che fa | L'intervista a Claudio Baglioni",
+   "source_channel": "NOVE",
+   "summary": "Hai detto anche che se oggi andassi tu con la tua musica in una cassa discografica, non ti prenderebbe. Sono sicuro. Ma perché dici questo?",
+   "topics": [
+    "Hai detto anche che se oggi andassi tu con la tua musica in una cassa discografica, non ti prenderebbe.",
+    "oggi",
+    "andassi",
+    "musica",
+    "cassa",
+    "discografica",
+    "prenderebbe",
+    "sicuro",
+    "dici",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "oggi",
+    "andassi",
+    "musica",
+    "cassa",
+    "discografica",
+    "prenderebbe",
+    "sicuro",
+    "dici",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "00:44",
+   "end": "00:54",
+   "name": "Dunque, insomma, il palcoscenico poi ha davvero la tua macchina del tempo e vabbè, le immagini del tour a tutt",
+   "category": "micro",
+   "source_title": "Che tempo che fa | L'intervista a Claudio Baglioni",
+   "source_channel": "NOVE",
+   "summary": "Dunque, insomma, il palcoscenico poi ha davvero la tua macchina del tempo e vabbè, le immagini del tour a tutto cuore nell'arena sono pazzesche.",
+   "topics": [
+    "Dunque, insomma, il palcoscenico poi ha davvero la tua macchina del tempo e vabbè, le immagini del tour a tutt",
+    "dunque",
+    "insomma",
+    "palcoscenico",
+    "davvero",
+    "macchina",
+    "tempo",
+    "vabbè",
+    "immagini",
+    "tour",
+    "cuore",
+    "nell",
+    "arena",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "dunque",
+    "insomma",
+    "palcoscenico",
+    "davvero",
+    "macchina",
+    "tempo",
+    "vabbè",
+    "immagini",
+    "tour",
+    "cuore",
+    "nell",
+    "arena",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "09:17",
+   "end": "09:27",
+   "name": "E io tutto il pomeriggio studiavo al pianoforte questa canzone.",
+   "category": "micro",
+   "source_title": "Che tempo che fa | L'intervista a Claudio Baglioni",
+   "source_channel": "NOVE",
+   "summary": "E io tutto il pomeriggio studiavo al pianoforte questa canzone. Arrivarono degli ospiti, si misero al tavolo e io suonavo come se fossi in un piano bar. Piano bar?",
+   "topics": [
+    "E io tutto il pomeriggio studiavo al pianoforte questa canzone.",
+    "pomeriggio",
+    "studiavo",
+    "pianoforte",
+    "canzone",
+    "arrivarono",
+    "degli",
+    "ospiti",
+    "misero",
+    "tavolo",
+    "suonavo",
+    "fossi",
+    "piano",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "pomeriggio",
+    "studiavo",
+    "pianoforte",
+    "canzone",
+    "arrivarono",
+    "degli",
+    "ospiti",
+    "misero",
+    "tavolo",
+    "suonavo",
+    "fossi",
+    "piano",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,627 @@
+{
+ "url": "https://www.youtube.com/watch?v=ic7WOR07lt4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1fseLfzCm1yE-gkMvGivf4ZWvtEs_cxEZ",
+  "subfolder_name": "20261218-clips-ic7WOR07lt4",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:55",
+   "end": "03:06",
+   "name": "con quelle opere di solidarietà e di attenzione all'altro, che non sono da tutti, non sono per tutti gli artis",
+   "category": "interview",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "con quelle opere di solidarietà e di attenzione all'altro, che non sono da tutti, non sono per tutti gli artisti. Come è entrata la musica nella vita di Andrea?",
+   "topics": [
+    "con quelle opere di solidarietà e di attenzione all'altro, che non sono da tutti, non sono per tutti gli artis",
+    "quelle",
+    "opere",
+    "solidarietà",
+    "attenzione",
+    "altro",
+    "artisti",
+    "entrata",
+    "musica",
+    "vita",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "quelle",
+    "opere",
+    "solidarietà",
+    "attenzione",
+    "altro",
+    "artisti",
+    "entrata",
+    "musica",
+    "vita",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "05:43",
+   "end": "05:56",
+   "name": "Una voce come la sua diventa così familiare, perché l'ascolti spesso nei dischi, comunque, alla radio, che all",
+   "category": "interview",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "Una voce come la sua diventa così familiare, perché l'ascolti spesso nei dischi, comunque, alla radio, che alla fine diventa sua parte della famiglia.",
+   "topics": [
+    "Una voce come la sua diventa così familiare, perché l'ascolti spesso nei dischi, comunque, alla radio, che all",
+    "voce",
+    "diventa",
+    "così",
+    "familiare",
+    "ascolti",
+    "spesso",
+    "dischi",
+    "comunque",
+    "radio",
+    "fine",
+    "parte",
+    "famiglia",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "voce",
+    "diventa",
+    "così",
+    "familiare",
+    "ascolti",
+    "spesso",
+    "dischi",
+    "comunque",
+    "radio",
+    "fine",
+    "parte",
+    "famiglia",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "07:14",
+   "end": "07:20",
+   "name": "Come è nata l'idea della fondazione Andrea Bocelli?",
+   "category": "interview",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "Come è nata l'idea della fondazione Andrea Bocelli?",
+   "topics": [
+    "Come è nata l'idea della fondazione Andrea Bocelli?",
+    "nata",
+    "idea",
+    "fondazione",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "nata",
+    "idea",
+    "fondazione",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "08:06",
+   "end": "08:20",
+   "name": "Sono stata chiamata un giorno da Andrea, il quale mi ha detto non è più possibile fare qualcosa in maniera spo",
+   "category": "interview",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "Sono stata chiamata un giorno da Andrea, il quale mi ha detto non è più possibile fare qualcosa in maniera sporadica perché le richieste sono sempre di più e io voglio sorvegliare tutto quello che succede rispetto a quello che faccio in ambito di filantropia.",
+   "topics": [
+    "Sono stata chiamata un giorno da Andrea, il quale mi ha detto non è più possibile fare qualcosa in maniera spo",
+    "chiamata",
+    "giorno",
+    "andrea",
+    "possibile",
+    "qualcosa",
+    "maniera",
+    "sporadica",
+    "richieste",
+    "voglio",
+    "sorvegliare",
+    "succede",
+    "rispetto",
+    "bocelli"
+   ],
+   "tags": [
+    "chiamata",
+    "giorno",
+    "andrea",
+    "possibile",
+    "qualcosa",
+    "maniera",
+    "sporadica",
+    "richieste",
+    "voglio",
+    "sorvegliare",
+    "succede",
+    "rispetto",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "11:19",
+   "end": "11:33",
+   "name": "queste terre, questi profumi avessero influito poi nella vita di Andrea.",
+   "category": "interview",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "queste terre, questi profumi avessero influito poi nella vita di Andrea. Io non ho mai abbandonato l'Aiatico, anche quando mi sono trasferito a Forte Marmi ho mantenuto fortissimi legami con questo territorio,",
+   "topics": [
+    "queste terre, questi profumi avessero influito poi nella vita di Andrea.",
+    "queste",
+    "terre",
+    "questi",
+    "profumi",
+    "avessero",
+    "influito",
+    "vita",
+    "andrea",
+    "abbandonato",
+    "aiatico",
+    "trasferito",
+    "forte",
+    "bocelli"
+   ],
+   "tags": [
+    "queste",
+    "terre",
+    "questi",
+    "profumi",
+    "avessero",
+    "influito",
+    "vita",
+    "andrea",
+    "abbandonato",
+    "aiatico",
+    "trasferito",
+    "forte",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "12:16",
+   "end": "12:30",
+   "name": "quest'anno festeggiamo i 10 anni, grazie a tutti gli amici, che come voi vengono e ci fanno compagnia, proprio",
+   "category": "interview",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "quest'anno festeggiamo i 10 anni, grazie a tutti gli amici, che come voi vengono e ci fanno compagnia, proprio ci aiutano a diffondere i progetti dell'Andrea Vocelli Foundation, di cui sono immediatamente il vicepresidente, ma rappresento la famiglia.",
+   "topics": [
+    "quest'anno festeggiamo i 10 anni, grazie a tutti gli amici, che come voi vengono e ci fanno compagnia, proprio",
+    "quest",
+    "anno",
+    "festeggiamo",
+    "anni",
+    "grazie",
+    "amici",
+    "fanno",
+    "compagnia",
+    "proprio",
+    "aiutano",
+    "diffondere",
+    "progetti",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "quest",
+    "anno",
+    "festeggiamo",
+    "anni",
+    "grazie",
+    "amici",
+    "fanno",
+    "compagnia",
+    "proprio",
+    "aiutano",
+    "diffondere",
+    "progetti",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "12:50",
+   "end": "13:01",
+   "name": "È sempre bello poter aiutare e non costa niente, cantare per queste cose è bellissimo, non c'è nessuno sforzo,",
+   "category": "interview",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "È sempre bello poter aiutare e non costa niente, cantare per queste cose è bellissimo, non c'è nessuno sforzo,",
+   "topics": [
+    "È sempre bello poter aiutare e non costa niente, cantare per queste cose è bellissimo, non c'è nessuno sforzo,",
+    "bello",
+    "poter",
+    "aiutare",
+    "costa",
+    "niente",
+    "cantare",
+    "queste",
+    "cose",
+    "bellissimo",
+    "nessuno",
+    "sforzo",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "bello",
+    "poter",
+    "aiutare",
+    "costa",
+    "niente",
+    "cantare",
+    "queste",
+    "cose",
+    "bellissimo",
+    "nessuno",
+    "sforzo",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "19:50",
+   "end": "20:01",
+   "name": "quando c'è un grande evento da promuovere, quando si pensa alla cultura italiana del mondo e se si parla di mu",
+   "category": "interview",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "quando c'è un grande evento da promuovere, quando si pensa alla cultura italiana del mondo e se si parla di musica il primo pensiero è Andrea Bocelli.",
+   "topics": [
+    "quando c'è un grande evento da promuovere, quando si pensa alla cultura italiana del mondo e se si parla di mu",
+    "grande",
+    "evento",
+    "promuovere",
+    "pensa",
+    "cultura",
+    "italiana",
+    "mondo",
+    "parla",
+    "musica",
+    "primo",
+    "pensiero",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "grande",
+    "evento",
+    "promuovere",
+    "pensa",
+    "cultura",
+    "italiana",
+    "mondo",
+    "parla",
+    "musica",
+    "primo",
+    "pensiero",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "20:38",
+   "end": "20:51",
+   "name": "Andrea, grazie di questo incontro, anche al nome del nostro editore, di tutta TV2000, il nostro programma Bell",
+   "category": "interview",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "Andrea, grazie di questo incontro, anche al nome del nostro editore, di tutta TV2000, il nostro programma Bell Tempo si spera. Grazie a voi, grazie alla visita. E in bocca al lupo per tutto e soprattutto per i progetti della Andrea Bocelli Foundation.",
+   "topics": [
+    "Andrea, grazie di questo incontro, anche al nome del nostro editore, di tutta TV2000, il nostro programma Bell",
+    "andrea",
+    "grazie",
+    "incontro",
+    "nome",
+    "nostro",
+    "editore",
+    "tutta",
+    "tv2000",
+    "programma",
+    "bell",
+    "tempo",
+    "spera",
+    "bocelli"
+   ],
+   "tags": [
+    "andrea",
+    "grazie",
+    "incontro",
+    "nome",
+    "nostro",
+    "editore",
+    "tutta",
+    "tv2000",
+    "programma",
+    "bell",
+    "tempo",
+    "spera",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "00:05",
+   "end": "00:14",
+   "name": "Vogliamo anche noi Fabio.",
+   "category": "hook",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "Vogliamo anche noi Fabio. Che onore! Dillo tu, guarda, ci guarda, dillo tu. Il grande, una voce straordinaria, veramente unica è la voce dell'anima.",
+   "topics": [
+    "Vogliamo anche noi Fabio.",
+    "vogliamo",
+    "fabio",
+    "onore",
+    "dillo",
+    "guarda",
+    "grande",
+    "voce",
+    "straordinaria",
+    "veramente",
+    "unica",
+    "dell",
+    "anima",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "vogliamo",
+    "fabio",
+    "onore",
+    "dillo",
+    "guarda",
+    "grande",
+    "voce",
+    "straordinaria",
+    "veramente",
+    "unica",
+    "dell",
+    "anima",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "03:06",
+   "end": "03:15",
+   "name": "La musica è entrata nella mia vita, è entrata nella mia vita, perché sono cose con cui nasci, naturalmente, un",
+   "category": "hook",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "La musica è entrata nella mia vita, è entrata nella mia vita, perché sono cose con cui nasci, naturalmente, una passione dentro di te,",
+   "topics": [
+    "La musica è entrata nella mia vita, è entrata nella mia vita, perché sono cose con cui nasci, naturalmente, un",
+    "musica",
+    "entrata",
+    "vita",
+    "cose",
+    "nasci",
+    "naturalmente",
+    "passione",
+    "dentro",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "musica",
+    "entrata",
+    "vita",
+    "cose",
+    "nasci",
+    "naturalmente",
+    "passione",
+    "dentro",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "08:20",
+   "end": "08:30",
+   "name": "Operiamo sia in Italia che in alcuni paesi in via di sviluppo, in particolare in Haiti, che è un paese molto c",
+   "category": "hook",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "Operiamo sia in Italia che in alcuni paesi in via di sviluppo, in particolare in Haiti, che è un paese molto caro alla famiglia di Andrea,",
+   "topics": [
+    "Operiamo sia in Italia che in alcuni paesi in via di sviluppo, in particolare in Haiti, che è un paese molto c",
+    "operiamo",
+    "italia",
+    "alcuni",
+    "paesi",
+    "sviluppo",
+    "particolare",
+    "haiti",
+    "paese",
+    "molto",
+    "caro",
+    "famiglia",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "operiamo",
+    "italia",
+    "alcuni",
+    "paesi",
+    "sviluppo",
+    "particolare",
+    "haiti",
+    "paese",
+    "molto",
+    "caro",
+    "famiglia",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "14:33",
+   "end": "14:40",
+   "name": "Io sono nato in una famiglia molto unita dove c'è sempre stata grande armonia,",
+   "category": "micro",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "Io sono nato in una famiglia molto unita dove c'è sempre stata grande armonia,",
+   "topics": [
+    "Io sono nato in una famiglia molto unita dove c'è sempre stata grande armonia,",
+    "nato",
+    "famiglia",
+    "molto",
+    "unita",
+    "grande",
+    "armonia",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "nato",
+    "famiglia",
+    "molto",
+    "unita",
+    "grande",
+    "armonia",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "15:45",
+   "end": "15:54",
+   "name": "si è creata una bella collaborazione con Andrea Bocelli Foundation, un rapporto di collaborazione che sta port",
+   "category": "micro",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "si è creata una bella collaborazione con Andrea Bocelli Foundation, un rapporto di collaborazione che sta portando i suoi frutti.",
+   "topics": [
+    "si è creata una bella collaborazione con Andrea Bocelli Foundation, un rapporto di collaborazione che sta port",
+    "creata",
+    "bella",
+    "collaborazione",
+    "andrea",
+    "bocelli",
+    "foundation",
+    "rapporto",
+    "portando",
+    "frutti"
+   ],
+   "tags": [
+    "creata",
+    "bella",
+    "collaborazione",
+    "andrea",
+    "bocelli",
+    "foundation",
+    "rapporto",
+    "portando",
+    "frutti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "17:51",
+   "end": "17:55",
+   "name": "non riuscirei mai a credere di essere figli del caso,",
+   "category": "micro",
+   "source_title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+   "source_channel": "Tv2000it",
+   "summary": "non riuscirei mai a credere di essere figli del caso,",
+   "topics": [
+    "non riuscirei mai a credere di essere figli del caso,",
+    "riuscirei",
+    "credere",
+    "figli",
+    "caso",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "riuscirei",
+    "credere",
+    "figli",
+    "caso",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  }
+ ]
+}

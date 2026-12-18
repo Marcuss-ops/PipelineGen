@@ -1,0 +1,46 @@
+{
+ "elodie": {
+  "query": "Elodie intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Elodie",
+  "channel": "NOVE",
+  "channels": [
+   "NOVE",
+   "Movieplayer - Cinema, TV e Streaming",
+   "NOVE",
+   "Rai",
+   "R101"
+  ],
+  "folder_id": "1Ip4psA55ovOwhL87QZbOWqJMhZtGEm5G",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=_7EccIWtB5g",
+   "https://www.youtube.com/watch?v=q5y8iHrrdbw",
+   "https://www.youtube.com/watch?v=0_ZPBZZgr78",
+   "https://www.youtube.com/watch?v=nHjWuz12pgo",
+   "https://www.youtube.com/watch?v=RLSdX5joluU"
+  ],
+  "titles": [
+   "L'intervista a Elodie | Che tempo che fa",
+   "Fuori, intervista a Matilda De Angelis ed Elodie: \"Raccontiamo la libertà di essere noi stesse\"",
+   "L'intervista a Elodie ❤️🌈 | Che tempo che fa",
+   "Intervista a Elodie - Stasera c'è Cattelan su RaiDue 27/09/2022",
+   "Giulia Salemi intervista Elodie"
+  ],
+  "durations": [
+   800,
+   408,
+   806,
+   872,
+   411
+  ],
+  "upload_dates": [
+   "20250505",
+   "20250520",
+   "20241125",
+   "20220928",
+   "20230210"
+  ]
+ }
+}

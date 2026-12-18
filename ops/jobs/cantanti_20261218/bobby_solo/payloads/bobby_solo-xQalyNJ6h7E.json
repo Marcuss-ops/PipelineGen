@@ -1,0 +1,413 @@
+{
+ "url": "https://www.youtube.com/watch?v=xQalyNJ6h7E",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1knjrFBilAQb2yj0JjW-rMiGR-NCrHgq2",
+  "subfolder_name": "20261218-clips-xQalyNJ6h7E",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:04",
+   "end": "00:16",
+   "name": "Bob Solo, buonasera.",
+   "category": "interview",
+   "source_title": "Bobby Solo o solamente... (intervista)",
+   "source_channel": "Vito Robbiani",
+   "summary": "Bob Solo, buonasera. Buisolo è un è una è un nome che mi è stato dato perché mio papà era un po' un uomo di vedute antiche e si vergognava che il figlio facesse il cantante. Lui",
+   "topics": [
+    "Bob Solo, buonasera.",
+    "solo",
+    "buonasera",
+    "buisolo",
+    "nome",
+    "dato",
+    "papà",
+    "uomo",
+    "vedute",
+    "antiche",
+    "vergognava",
+    "figlio",
+    "facesse",
+    "bobby"
+   ],
+   "tags": [
+    "solo",
+    "buonasera",
+    "buisolo",
+    "nome",
+    "dato",
+    "papà",
+    "uomo",
+    "vedute",
+    "antiche",
+    "vergognava",
+    "figlio",
+    "facesse",
+    "bobby"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "00:16",
+   "end": "00:29",
+   "name": "voleva un figlio avvocato, medico o notaio.",
+   "category": "interview",
+   "source_title": "Bobby Solo o solamente... (intervista)",
+   "source_channel": "Vito Robbiani",
+   "summary": "voleva un figlio avvocato, medico o notaio. Mia mamma mi voleva addirittura sacerdote. Io volevo fare il cantante, quindi mio padre chiese alla casa discografica di cambiare il mio cognome",
+   "topics": [
+    "voleva un figlio avvocato, medico o notaio.",
+    "voleva",
+    "figlio",
+    "avvocato",
+    "medico",
+    "notaio",
+    "mamma",
+    "addirittura",
+    "sacerdote",
+    "volevo",
+    "cantante",
+    "padre",
+    "chiese",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "voleva",
+    "figlio",
+    "avvocato",
+    "medico",
+    "notaio",
+    "mamma",
+    "addirittura",
+    "sacerdote",
+    "volevo",
+    "cantante",
+    "padre",
+    "chiese",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "00:54",
+   "end": "01:07",
+   "name": "un avventore che viene sempre al pepe Sale.",
+   "category": "interview",
+   "source_title": "Bobby Solo o solamente... (intervista)",
+   "source_channel": "Vito Robbiani",
+   "summary": "un avventore che viene sempre al pepe Sale. Com'è nata questa collaborazione? Devo dire che Andrea è stata la persona chiave della mia carriera perché ho incontrato suo fratello in un posto non molto musicale, era un un appartamento",
+   "topics": [
+    "un avventore che viene sempre al pepe Sale.",
+    "avventore",
+    "pepe",
+    "sale",
+    "nata",
+    "collaborazione",
+    "devo",
+    "dire",
+    "andrea",
+    "persona",
+    "chiave",
+    "carriera",
+    "incontrato",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "avventore",
+    "pepe",
+    "sale",
+    "nata",
+    "collaborazione",
+    "devo",
+    "dire",
+    "andrea",
+    "persona",
+    "chiave",
+    "carriera",
+    "incontrato",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "01:09",
+   "end": "01:23",
+   "name": "Greco e io andavo male a scuola e anche suo fratello Lorenzo.",
+   "category": "interview",
+   "source_title": "Bobby Solo o solamente... (intervista)",
+   "source_channel": "Vito Robbiani",
+   "summary": "Greco e io andavo male a scuola e anche suo fratello Lorenzo. Fratello Lorenzo combinò questo [musica] incontro tra di noi. Andrea mi spiegò che conosceva molte persone in una grande casa discografica e io gli chiesi",
+   "topics": [
+    "Greco e io andavo male a scuola e anche suo fratello Lorenzo.",
+    "greco",
+    "andavo",
+    "male",
+    "scuola",
+    "fratello",
+    "lorenzo",
+    "combinò",
+    "musica",
+    "incontro",
+    "andrea",
+    "spiegò",
+    "conosceva",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "greco",
+    "andavo",
+    "male",
+    "scuola",
+    "fratello",
+    "lorenzo",
+    "combinò",
+    "musica",
+    "incontro",
+    "andrea",
+    "spiegò",
+    "conosceva",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "01:49",
+   "end": "02:02",
+   "name": "voi avete iniziato da giovanissimi a cantare, non è che ci si brucia un po' a iniziare così molti anni?",
+   "category": "interview",
+   "source_title": "Bobby Solo o solamente... (intervista)",
+   "source_channel": "Vito Robbiani",
+   "summary": "voi avete iniziato da giovanissimi a cantare, non è che ci si brucia un po' a iniziare così molti anni? Ma io ammetto di avere avuto qualche problema perché non ero in grado di gestire questo tipo di successo [musica] in quanto che ero",
+   "topics": [
+    "voi avete iniziato da giovanissimi a cantare, non è che ci si brucia un po' a iniziare così molti anni?",
+    "avete",
+    "iniziato",
+    "giovanissimi",
+    "cantare",
+    "brucia",
+    "iniziare",
+    "così",
+    "molti",
+    "anni",
+    "ammetto",
+    "avuto",
+    "qualche",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "avete",
+    "iniziato",
+    "giovanissimi",
+    "cantare",
+    "brucia",
+    "iniziare",
+    "così",
+    "molti",
+    "anni",
+    "ammetto",
+    "avuto",
+    "qualche",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "00:34",
+   "end": "00:43",
+   "name": "Dorelli, eccetera eccetera, Tony del Monaco, dissero Roberto, Bobby, Bobby e basta, Bobby solamente, solo Bobb",
+   "category": "hook",
+   "source_title": "Bobby Solo o solamente... (intervista)",
+   "source_channel": "Vito Robbiani",
+   "summary": "Dorelli, eccetera eccetera, Tony del Monaco, dissero Roberto, Bobby, Bobby e basta, Bobby solamente, solo Bobby Bobby",
+   "topics": [
+    "Dorelli, eccetera eccetera, Tony del Monaco, dissero Roberto, Bobby, Bobby e basta, Bobby solamente, solo Bobb",
+    "dorelli",
+    "eccetera",
+    "tony",
+    "monaco",
+    "dissero",
+    "roberto",
+    "bobby",
+    "basta",
+    "solamente",
+    "solo"
+   ],
+   "tags": [
+    "dorelli",
+    "eccetera",
+    "tony",
+    "monaco",
+    "dissero",
+    "roberto",
+    "bobby",
+    "basta",
+    "solamente",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "02:34",
+   "end": "02:43",
+   "name": "problema di non gestione di me stesso.",
+   "category": "hook",
+   "source_title": "Bobby Solo o solamente... (intervista)",
+   "source_channel": "Vito Robbiani",
+   "summary": "problema di non gestione di me stesso. Poi dopo alla fine ho imparato come funziona la faccenda. Ah.",
+   "topics": [
+    "problema di non gestione di me stesso.",
+    "problema",
+    "gestione",
+    "stesso",
+    "fine",
+    "imparato",
+    "funziona",
+    "faccenda",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "problema",
+    "gestione",
+    "stesso",
+    "fine",
+    "imparato",
+    "funziona",
+    "faccenda",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "01:28",
+   "end": "01:36",
+   "name": "quella del direttore artistico, trovai una chitarra e feci una piccola improvvisata alla segretaria cantandogl",
+   "category": "micro",
+   "source_title": "Bobby Solo o solamente... (intervista)",
+   "source_channel": "Vito Robbiani",
+   "summary": "quella del direttore artistico, trovai una chitarra e feci una piccola improvvisata alla segretaria cantandogli una canzone di Elvis. Si aprì una porta",
+   "topics": [
+    "quella del direttore artistico, trovai una chitarra e feci una piccola improvvisata alla segretaria cantandogl",
+    "direttore",
+    "artistico",
+    "trovai",
+    "chitarra",
+    "feci",
+    "piccola",
+    "improvvisata",
+    "segretaria",
+    "cantandogli",
+    "canzone",
+    "elvis",
+    "aprì",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "direttore",
+    "artistico",
+    "trovai",
+    "chitarra",
+    "feci",
+    "piccola",
+    "improvvisata",
+    "segretaria",
+    "cantandogli",
+    "canzone",
+    "elvis",
+    "aprì",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "02:16",
+   "end": "02:25",
+   "name": "il proprietario, qualcuno che non ti paga, le autostrade, le nottate, eccetera.",
+   "category": "micro",
+   "source_title": "Bobby Solo o solamente... (intervista)",
+   "source_channel": "Vito Robbiani",
+   "summary": "il proprietario, qualcuno che non ti paga, le autostrade, le nottate, eccetera. Io ho cominciato come per incanto e mi sono trovato subito proiettato [musica]",
+   "topics": [
+    "il proprietario, qualcuno che non ti paga, le autostrade, le nottate, eccetera.",
+    "proprietario",
+    "qualcuno",
+    "paga",
+    "autostrade",
+    "nottate",
+    "eccetera",
+    "cominciato",
+    "incanto",
+    "trovato",
+    "subito",
+    "proiettato",
+    "musica",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "proprietario",
+    "qualcuno",
+    "paga",
+    "autostrade",
+    "nottate",
+    "eccetera",
+    "cominciato",
+    "incanto",
+    "trovato",
+    "subito",
+    "proiettato",
+    "musica",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  }
+ ]
+}

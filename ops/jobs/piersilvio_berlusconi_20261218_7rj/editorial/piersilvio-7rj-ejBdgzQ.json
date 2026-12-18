@@ -1,0 +1,150 @@
+{
+ "group": "piersilvio",
+ "video_url": "https://www.youtube.com/watch?v=7rj-ejBdgzQ",
+ "title": "Intervista Pier Silvio Berlusconi",
+ "channel": "Corriere della Sera",
+ "celebrity": "Pier Silvio Berlusconi",
+ "editorial_topics": [
+  "Pier Silvio Berlusconi",
+  "Mediaset",
+  "MFE",
+  "intervista"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Pier Silvio Berlusconi",
+  "Silvia Toffanin",
+  "Maria De Filippi",
+  "Urbano Cairo"
+ ],
+ "folder_id": "14k1X5EIYQJzJf93wENO5hKjC8eiqunTD",
+ "subfolder_name": "20261218-clips-7rj-ejBdgzQ",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "Mediaset è un caso unico: leader in Spagna e presenza in Germania",
+   "vector_description": "mediaset caso unico leader spagna presenza germania piers stivio berlusconi operiamo settore pier silvio mfe intervista",
+   "summary": "Piers stivio Berlusconi noi operiamo in un settore veramente molto complicato quello dei media con la concorrenza delle multinazionali Eppure Mediaset azienda italiana continua ad andare benissimo sì Mediaset da questo punto di vista è un caso abbastanza unico siamo",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "clip_id": 2,
+   "start": "00:34",
+   "end": "00:48",
+   "topic": "Il mercato pubblicitario è passato da 10 a 6 miliardi: perso il 40%",
+   "vector_description": "mercato pubblicitario passato miliardi perso euro pubblicità perdita buona parte questi investimenti pier silvio berlusconi mediaset mfe intervista",
+   "summary": "il mercato è passato da 10 miliardi di euro il mercato della pubblicità a 6 miliardi una perdita del 40 ora buona parte di questi investimenti sono stati recuperati Ma c'è tantissima concorrenza anche da parte del web nonostante questo",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "clip_id": 3,
+   "start": "00:50",
+   "end": "01:04",
+   "topic": "Nonostante il web siamo riusciti a investire e crescere",
+   "vector_description": "nonostante riusciti investire crescere parte continuare grande competitività prodotto sempre ricchissimo abbiamo pier silvio berlusconi mediaset mfe intervista",
+   "summary": "anche da parte del web nonostante questo Noi siamo riusciti a continuare a investire e anche a crescere Ecco nonostante la grande competitività il prodotto è sempre ricchissimo Sì ne abbiamo tenuto molto alta l'asticella",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "clip_id": 4,
+   "start": "01:07",
+   "end": "01:21",
+   "topic": "Intrattenimento, informazione e fiction gratis, senza canone né abbonamenti",
+   "vector_description": "intrattenimento informazione fiction gratis senza canone abbonamenti quantità qualità prodotto offriamo maniera pier silvio berlusconi mediaset mfe intervista",
+   "summary": "per quantità e qualità di prodotto in cui offriamo intrattenimento informazione e fiction in maniera totalmente gratuita senza canone senza abbonamenti e anche questo è un dato importante dati sorprendenti sono quelli",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "clip_id": 5,
+   "start": "01:23",
+   "end": "01:36",
+   "topic": "Semestrale: ricavi, risultato operativo e utile tutti in crescita",
+   "vector_description": "semestrale ricavi risultato operativo utile tutti crescita approvata consiglio amministrazione velocissimo abbiamo pier silvio berlusconi mediaset mfe intervista",
+   "summary": "della semestrale che è stata approvata dal consiglio d'amministrazione velocissimo abbiamo tutti fondamentali in crescita ricavi in crescita risultato operativo in crescita utile in crescita posizione finanziaria netta migliorata",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "clip_id": 6,
+   "start": "01:41",
+   "end": "01:55",
+   "topic": "Il titolo cresce più della media dei broadcaster europei",
+   "vector_description": "titolo cresce media broadcaster europei milioni ultimissimo nostro tutti europa consente continuare pier silvio berlusconi mediaset mfe intervista",
+   "summary": "milioni ultimissimo il nostro titolo cresce di più della media di tutti i broadcaster in Europa e questo le consente di continuare in un piano che lei ha già avviato e cioè l'assunzione di giovani mentre gli altri licenziano",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "clip_id": 7,
+   "start": "01:56",
+   "end": "02:10",
+   "topic": "990.000 licenziamenti nel settore, noi assumiamo under 30 e donne",
+   "vector_description": "licenziamenti settore assumiamo under donne ricordiamo oltre così visto cose stanno andando pier silvio berlusconi mediaset mfe intervista",
+   "summary": "ricordiamo che sono stati 990.000 i licenziamenti oltre 90.000 in questo settore è così noi visto che le cose stanno andando bene e pensando di fare il migliore investimento per il futuro abbiamo lanciato questo programma di",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:19",
+   "end": "00:33",
+   "topic": "Tutto parte dall'Italia e il mercato della pubblicità ha perso il 40%",
+   "vector_description": "tutto parte dall italia mercato pubblicità perso riusciti diventare leader spagna abbiamo pier silvio berlusconi mediaset mfe intervista",
+   "summary": "riusciti a diventare leader anche in Spagna e abbiamo una importante presenza in Germania ma tutto parte dall'Italia non voglio annoiare i nostri telespettatori ma durante le varie crisi il mercato è passato da 10 miliardi di",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "hook_id": 2,
+   "start": "02:12",
+   "end": "02:26",
+   "topic": "Nuove assunzioni concentrate su under 30 e donne",
+   "vector_description": "nuove assunzioni concentrate under donne concentrato stiamo riuscendo posso dire bilancio attesta pier silvio berlusconi mediaset mfe intervista",
+   "summary": "nuove assunzioni concentrato su under 30 e Donne e ci stiamo riuscendo posso dire che il bilancio attesta che il nostro organico non è in discesa ma è in",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:36",
+   "end": "01:41",
+   "topic": "Posizione finanziaria netta migliorata di 240 milioni",
+   "vector_description": "posizione finanziaria netta migliorata milioni fine dell anno scorso ultimissimo nostro titolo pier silvio berlusconi mediaset mfe intervista",
+   "summary": "posizione finanziaria netta migliorata dalla fine dell'anno scorso di 240 milioni ultimissimo il nostro titolo",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  },
+  {
+   "micro_id": 2,
+   "start": "02:26",
+   "end": "02:32",
+   "topic": "Mediaset sta creando nuova occupazione",
+   "vector_description": "mediaset creando nuova occupazione crescita pier silvio berlusconi mfe intervista",
+   "summary": "crescita cioè Mediaset sta cre nuova occupazione",
+   "speakers": [
+    "Pier Silvio Berlusconi"
+   ]
+  }
+ ]
+}

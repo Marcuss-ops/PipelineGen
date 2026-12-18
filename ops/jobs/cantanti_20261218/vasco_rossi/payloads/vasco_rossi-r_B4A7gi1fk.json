@@ -1,0 +1,329 @@
+{
+ "url": "https://www.youtube.com/watch?v=r_B4A7gi1fk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "16sXz8kIGM7OXdSIg37xmFTz0o-a9mRu8",
+  "subfolder_name": "20261218-clips-r_B4A7gi1fk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:01",
+   "end": "00:12",
+   "name": "Ci sono praticamente tre personaggi, no?",
+   "category": "interview",
+   "source_title": "Vasco Rossi  spiega  \"Vivere senza te\"  INTERVISTA STORICA 1989 con il solito Red Ronnie",
+   "source_channel": "Pikio Viola",
+   "summary": "Ci sono praticamente tre personaggi, no? Che cosa c'è secondo te? Che so, non va bene cos'è. Com'è?",
+   "topics": [
+    "Ci sono praticamente tre personaggi, no?",
+    "praticamente",
+    "personaggi",
+    "secondo",
+    "bene",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "praticamente",
+    "personaggi",
+    "secondo",
+    "bene",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "01:14",
+   "end": "01:28",
+   "name": "E via!",
+   "category": "interview",
+   "source_title": "Vasco Rossi  spiega  \"Vivere senza te\"  INTERVISTA STORICA 1989 con il solito Red Ronnie",
+   "source_channel": "Pikio Viola",
+   "summary": "E via! Proprio tu che sei una roccia, che sai quando ho fermato ti. Perfetto. E proprio tu, dì, ma come mai hai perso?",
+   "topics": [
+    "E via!",
+    "proprio",
+    "roccia",
+    "fermato",
+    "perfetto",
+    "perso",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "proprio",
+    "roccia",
+    "fermato",
+    "perfetto",
+    "perso",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "02:19",
+   "end": "02:33",
+   "name": "Poi ti svegli alle otto.",
+   "category": "interview",
+   "source_title": "Vasco Rossi  spiega  \"Vivere senza te\"  INTERVISTA STORICA 1989 con il solito Red Ronnie",
+   "source_channel": "Pikio Viola",
+   "summary": "Poi ti svegli alle otto. Ma non, è una libidina. Questo concetto secondo me è anche della trasgressione bello. Ma tradisci anche parecchio in amore, tu?",
+   "topics": [
+    "Poi ti svegli alle otto.",
+    "svegli",
+    "otto",
+    "libidina",
+    "concetto",
+    "secondo",
+    "trasgressione",
+    "bello",
+    "tradisci",
+    "parecchio",
+    "amore",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "svegli",
+    "otto",
+    "libidina",
+    "concetto",
+    "secondo",
+    "trasgressione",
+    "bello",
+    "tradisci",
+    "parecchio",
+    "amore",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "02:51",
+   "end": "03:04",
+   "name": "La sorpresa è proprio te.",
+   "category": "interview",
+   "source_title": "Vasco Rossi  spiega  \"Vivere senza te\"  INTERVISTA STORICA 1989 con il solito Red Ronnie",
+   "source_channel": "Pikio Viola",
+   "summary": "La sorpresa è proprio te. Quella che non è mai scesa a compromessi. Sei solamente sole ancora quella.",
+   "topics": [
+    "La sorpresa è proprio te.",
+    "sorpresa",
+    "proprio",
+    "scesa",
+    "compromessi",
+    "solamente",
+    "sole",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "sorpresa",
+    "proprio",
+    "scesa",
+    "compromessi",
+    "solamente",
+    "sole",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "03:37",
+   "end": "03:44",
+   "name": "Non è neanche una libidina.",
+   "category": "interview",
+   "source_title": "Vasco Rossi  spiega  \"Vivere senza te\"  INTERVISTA STORICA 1989 con il solito Red Ronnie",
+   "source_channel": "Pikio Viola",
+   "summary": "Non è neanche una libidina. È ancora peggio, è un'abitudine ormai. Siamo diventati tutti singoli.",
+   "topics": [
+    "Non è neanche una libidina.",
+    "neanche",
+    "libidina",
+    "peggio",
+    "abitudine",
+    "ormai",
+    "diventati",
+    "singoli",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "neanche",
+    "libidina",
+    "peggio",
+    "abitudine",
+    "ormai",
+    "diventati",
+    "singoli",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "00:20",
+   "end": "00:29",
+   "name": "Ma quello che per lui è tranquillo.",
+   "category": "hook",
+   "source_title": "Vasco Rossi  spiega  \"Vivere senza te\"  INTERVISTA STORICA 1989 con il solito Red Ronnie",
+   "source_channel": "Pikio Viola",
+   "summary": "Ma quello che per lui è tranquillo. Che cosa fai quando c'è più di un? Che non mi dire che non vuoi nessuno.",
+   "topics": [
+    "Ma quello che per lui è tranquillo.",
+    "tranquillo",
+    "dire",
+    "vuoi",
+    "nessuno",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "tranquillo",
+    "dire",
+    "vuoi",
+    "nessuno",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "01:36",
+   "end": "01:46",
+   "name": "Se ti fai prendere, ti gira sopra un dito e tu.",
+   "category": "hook",
+   "source_title": "Vasco Rossi  spiega  \"Vivere senza te\"  INTERVISTA STORICA 1989 con il solito Red Ronnie",
+   "source_channel": "Pikio Viola",
+   "summary": "Se ti fai prendere, ti gira sopra un dito e tu. Oh. Quello che non conviene. Cioè?",
+   "topics": [
+    "Se ti fai prendere, ti gira sopra un dito e tu.",
+    "prendere",
+    "gira",
+    "sopra",
+    "dito",
+    "conviene",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "prendere",
+    "gira",
+    "sopra",
+    "dito",
+    "conviene",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "02:00",
+   "end": "02:07",
+   "name": "Che è divertente tradirsi, capisci?",
+   "category": "micro",
+   "source_title": "Vasco Rossi  spiega  \"Vivere senza te\"  INTERVISTA STORICA 1989 con il solito Red Ronnie",
+   "source_channel": "Pikio Viola",
+   "summary": "Che è divertente tradirsi, capisci? E' divertente. E' alla mattina, che ti devi alzare alle nove.",
+   "topics": [
+    "Che è divertente tradirsi, capisci?",
+    "divertente",
+    "tradirsi",
+    "capisci",
+    "mattina",
+    "devi",
+    "alzare",
+    "nove",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "divertente",
+    "tradirsi",
+    "capisci",
+    "mattina",
+    "devi",
+    "alzare",
+    "nove",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "02:41",
+   "end": "02:48",
+   "name": "Senti, quello che adesso invece è lei.",
+   "category": "micro",
+   "source_title": "Vasco Rossi  spiega  \"Vivere senza te\"  INTERVISTA STORICA 1989 con il solito Red Ronnie",
+   "source_channel": "Pikio Viola",
+   "summary": "Senti, quello che adesso invece è lei. Quella che, capito, potevamo sposarci, chissà. Quella che ognuno ce n'ha una, capito?",
+   "topics": [
+    "Senti, quello che adesso invece è lei.",
+    "senti",
+    "adesso",
+    "invece",
+    "capito",
+    "potevamo",
+    "sposarci",
+    "chissà",
+    "ognuno",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "senti",
+    "adesso",
+    "invece",
+    "capito",
+    "potevamo",
+    "sposarci",
+    "chissà",
+    "ognuno",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  }
+ ]
+}

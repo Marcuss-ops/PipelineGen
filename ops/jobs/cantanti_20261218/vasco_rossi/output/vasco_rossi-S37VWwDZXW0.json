@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=S37VWwDZXW0",
+ "title": "Vasco magico ed esemplare in un'intervista.. del 1985",
+ "channel": "Franco Tempesta",
+ "subject": "Vasco Rossi",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:49",
+   "end": "02:03",
+   "topic": "Tu cosa ti aspetti dalla vita?",
+   "vector_description": "aspetti vita tanti soldi soprattutto star bene tranquillo successo momento grosso casino vasco rossi",
+   "summary": "Tu cosa ti aspetti dalla vita? Tanti soldi e soprattutto di star bene, di star tranquillo. tranquillo. Il successo cos'è per te? Ma per il momento un grosso casino."
+  },
+  {
+   "clip_id": 2,
+   "start": "02:03",
+   "end": "02:15",
+   "topic": "È un po' una complicazione della vita.",
+   "vector_description": "complicazione vita volevo bene senti primo classifica toppi piaci tanto vasco rossi",
+   "summary": "È un po' una complicazione della vita. Però è quello che volevo, cioè e quindi va bene. Senti, sei primo in classifica sempre, non toppi mai, perché piaci tanto?"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:28",
+   "end": "02:41",
+   "topic": "E ne ho un sacco di domande, certo.",
+   "vector_description": "sacco domande certo abbiamo vasco rossi minimo teniamo almeno minuti chiacchierare sotto vasco rossi",
+   "summary": "E ne ho un sacco di domande, certo. Beh, abbiamo qui Vasco Rossi, come minimo ti ti teniamo almeno 10 minuti qui a chiacchierare con noi. Sei sempre sotto stress, sempre una vita spericolata, come dici tu. Che cosa o chi ti dà forza?"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:42",
+   "end": "02:55",
+   "topic": "Mhm.",
+   "vector_description": "molto passione capito canzoni faccio cantare davanti gente piacere enorme difficile rapporto vasco rossi",
+   "summary": "Mhm. Ma molto il fatto della il fatto delle della passione, capito? Io le canzoni le faccio perché mi vengono e cantare davanti alla gente è un è un piacere enorme. enorme. È difficile il rapporto con il pubblico?"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:41",
+   "end": "03:55",
+   "topic": "Senti, io sono una grossa vaschista, pensando alla tua musica mi viene in mente un Vasco Rossi duro, spietato,",
+   "vector_description": "senti grossa vaschista pensando musica mente vasco rossi duro spietato ironico portatemi vasco rossi",
+   "summary": "Senti, io sono una grossa vaschista, pensando alla tua musica mi viene in mente un Vasco Rossi duro, spietato, ironico, Portatemi Dio, Ti taglio la gola, così l'ultimo album, e un Vasco Rossi dolcissimo, invece, che parla anche d'amore, come una canzone per te,"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:26",
+   "end": "01:36",
+   "topic": "Quando hai deciso di così di cantare, di diventare cantautore, di entrare nel mondo della musica?",
+   "vector_description": "deciso così cantare diventare cantautore entrare mondo musica canzoni cominciato farle anni vasco rossi",
+   "summary": "Quando hai deciso di così di cantare, di diventare cantautore, di entrare nel mondo della musica? Ma io le canzoni ho cominciato a farle a 20 anni per scherzo, le facevo per me."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:11",
+   "end": "03:19",
+   "topic": "Nel rapporto proprio diretto tutte le sere con il pubblico.",
+   "vector_description": "rapporto proprio diretto sere pubblico nasce canzone ispira vasco rossi",
+   "summary": "Nel rapporto proprio diretto tutte le sere con il pubblico. Come nasce una tua canzone? Cosa ti ispira?"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:21",
+   "end": "00:31",
+   "topic": "Senti una cosa, cosa ti fa paura?",
+   "vector_description": "senti paura solitudine cambieresti mondo vasco rossi",
+   "summary": "Senti una cosa, cosa ti fa paura? Mi fa paura Mi fa paura la solitudine un po'. po'. E cosa cambieresti nel mondo tu?"
+  },
+  {
+   "micro_id": 2,
+   "start": "03:56",
+   "end": "04:03",
+   "topic": "Chi è il vero Vasco Rossi?",
+   "vector_description": "vero vasco rossi volte incazzato capito vasco rossi",
+   "summary": "Chi è il vero Vasco Rossi? Beh, tutti e due, cioè, io non sono sono a volte incazzato e a volte, capito, no?"
+  }
+ ]
+}

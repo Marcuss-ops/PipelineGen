@@ -1,0 +1,29 @@
+{
+ "known_manifest": 0,
+ "known_catalog": 0,
+ "catalog_errors": 0,
+ "rejected": [
+  {
+   "id": "S1S0GDHxfv4",
+   "reason": "metadata: S1S0GDHxfv4: yt-dlp e fallback API falliti (yt-dlp --skip-download --no-warnings: ERROR: [youtube] S1S0GDHxfv4: Accedi per confermare di non essere un bot; API fallback failed: HTTPError: HTTP Error 500: Internal Server Error)"
+  },
+  {
+   "id": "f4841jZx7Gc",
+   "reason": "metadata: f4841jZx7Gc: yt-dlp e fallback API falliti (yt-dlp --skip-download --no-warnings: ERROR: [youtube] f4841jZx7Gc: Accedi per confermare di non essere un bot; API fallback failed: HTTPError: HTTP Error 500: Internal Server Error)"
+  },
+  {
+   "id": "w6L86HMN9W0",
+   "reason": "metadata: w6L86HMN9W0: yt-dlp e fallback API falliti (yt-dlp --skip-download --no-warnings: ERROR: [youtube] w6L86HMN9W0: Accedi per confermare di non essere un bot; API fallback failed: HTTPError: HTTP Error 500: Internal Server Error)"
+  },
+  {
+   "id": "ijEHZufmKU8",
+   "reason": "metadata: ijEHZufmKU8: yt-dlp e fallback API falliti (yt-dlp --skip-download --no-warnings: ERROR: [youtube] ijEHZufmKU8: Accedi per confermare di non essere un bot; API fallback failed: HTTPError: HTTP Error 500: Internal Server Error)"
+  },
+  {
+   "id": "x4OnjYQBSbc",
+   "reason": "metadata: x4OnjYQBSbc: yt-dlp e fallback API falliti (yt-dlp --skip-download --no-warnings: ERROR: [youtube] x4OnjYQBSbc: Accedi per confermare di non essere un bot; API fallback failed: HTTPError: HTTP Error 500: Internal Server Error)"
+  }
+ ],
+ "candidates": 40,
+ "returned": 5
+}

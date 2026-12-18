@@ -317,8 +317,9 @@ func (r *SQLiteStore) RequeueDueRetries(ctx context.Context, now time.Time, limi
 // RequeueDeferredLongform wakes script.generate jobs that returned a
 // longform-lane deferral (RETRY_WAIT whose error carries errorPrefix) as soon
 // as the running longform releases its slot, instead of waiting for the retry
-// cadence. The UPDATE is a bulk CAS on status, so a job already claimed by a
-// worker is untouched.
+// cadence. One release wakes one job, oldest first, instead of making the
+// entire backlog contend for a single slot. Selection and update are one
+// statement, so concurrent releases cannot select the same parked row.
 func (r *SQLiteStore) RequeueDeferredLongform(ctx context.Context, errorPrefix string) (int, error) {
 	if errorPrefix == "" {
 		errorPrefix = "script longform lane busy"
@@ -328,8 +329,9 @@ func (r *SQLiteStore) RequeueDeferredLongform(ctx context.Context, errorPrefix s
 		`UPDATE jobs SET status = 'QUEUED', progress = 0, error = '',
 		 worker_id = '', lease_id = '', lease_expiry = NULL,
 		 deferred_until = NULL, revision = revision + 1, updated_at = ?
-		 WHERE status = 'RETRY_WAIT' AND type = 'script.generate'
-		 AND error LIKE ?`,
+		 WHERE status = 'RETRY_WAIT' AND id IN (
+		 SELECT id FROM jobs WHERE status = 'RETRY_WAIT' AND type = 'script.generate'
+		 AND error LIKE ? ORDER BY created_at ASC, id ASC LIMIT 1)`,
 		nowStr, errorPrefix+"%")
 	if err != nil {
 		return 0, fmt.Errorf("requeueDeferredLongform: %w", err)

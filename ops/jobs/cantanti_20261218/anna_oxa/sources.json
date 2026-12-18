@@ -1,0 +1,46 @@
+{
+ "anna_oxa": {
+  "query": "Anna Oxa intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Anna Oxa",
+  "channel": "nerevarine81",
+  "channels": [
+   "nerevarine81",
+   "MrAlessandrogatta",
+   "LeiTv",
+   "Firenzeprima",
+   "Mikele Nencini"
+  ],
+  "folder_id": "1l4acrfLzUZ82CZJeq8zfTmuDUqcgb8vf",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=-RMFSlYB0DM",
+   "https://www.youtube.com/watch?v=oT6hdgfKRKY",
+   "https://www.youtube.com/watch?v=HfUmJp7VJSM",
+   "https://www.youtube.com/watch?v=AP9g7hDmyTw",
+   "https://www.youtube.com/watch?v=opmOsHqbEvg"
+  ],
+  "titles": [
+   "Anna Oxa intervistata da Licia Colò - Alle falde del Kilimangiaro (05 12 2010)",
+   "anna oxa intervista",
+   "Scusi Lei è favorevole o contrario? - Intervista ad Anna Oxa",
+   "Rarissima intervista di Narciso Parigi ad Anna Oxa e Franco Ciani. Canale 48 - Firenze - 09 02 1980",
+   "Gigi Marzullo intervista Anna Oxa Per fare mezzanotte"
+  ],
+  "durations": [
+   872,
+   280,
+   1509,
+   309,
+   318
+  ],
+  "upload_dates": [
+   "20101205",
+   "20101115",
+   "20110328",
+   "20201214",
+   "20181125"
+  ]
+ }
+}

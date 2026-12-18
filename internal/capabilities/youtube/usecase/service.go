@@ -350,3 +350,11 @@ func ValidateServiceDepsFromSubBundles(
 	}
 	return nil
 }
+
+// DeferredDriveDelivery reports whether this extraction composition commits a
+// durable Drive delivery intent instead of uploading before the row commit
+// (jobs.youtube_clip_delivery_mode=deferred). The job handler uses it to hand
+// the extraction slot back instead of waiting on the delivery barrier.
+func (s *Service) DeferredDriveDelivery() bool {
+	return s != nil && s.processSeg != nil && s.processSeg.deferDriveDeliveryEnabled()
+}

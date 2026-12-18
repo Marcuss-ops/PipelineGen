@@ -73,6 +73,14 @@ func (f *FilesystemStager) Prepare(ctx context.Context, req appacq.PrepareReques
 		}
 	}
 
+	// ── Staging disk budget (ticket #142) ────────────────────────
+	// Refuse to start a fetch that would run the staging filesystem out of
+	// space. Cache hits never reach this point, so a reused stage is not
+	// penalised by the disk level.
+	if err := f.checkStagingBudget(); err != nil {
+		return nil, err
+	}
+
 	// ── Download path ────────────────────────────────────────────
 	partialPath := stagedPath + ".partial"
 	// Remove the closure's stale FINAL output from a prior Prepare that

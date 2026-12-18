@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=57RcFueEi_4",
+ "title": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026",
+ "channel": "Rai",
+ "subject": "Al Bano & Romina Power",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:35",
+   "end": "00:48",
+   "topic": "ha segnato per sempre, no, la vita vostra, perché sia quella di Romina e anche quella >> già era già Eravamo a",
+   "vector_description": "segnato vita vostra romina eravamo agli sgoccioli verità tentavo al bano & romina power",
+   "summary": "ha segnato per sempre, no, la vita vostra, perché sia quella di Romina e anche quella >> già era già Eravamo agli sgoccioli, questa è la verità. Io tentavo di fare tutto quello"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:14",
+   "end": "01:27",
+   "topic": "questi figli vivono o vivano una una vita Non dico edulcorata perché sarebbe sbagliato, ma una vita per impara",
+   "vector_description": "questi figli vivono vivano vita dico edulcorata sarebbe sbagliato imparare vivere padre al bano & romina power",
+   "summary": "questi figli vivono o vivano una una vita Non dico edulcorata perché sarebbe sbagliato, ma una vita per imparare a vivere vivere e un padre e una madre sono"
+  },
+  {
+   "clip_id": 3,
+   "start": "03:58",
+   "end": "04:10",
+   "topic": "E lo dico da padre e so di essere un grande padre, l'ho sempre dimostrato e sempre lo dimostrerò, non solo con",
+   "vector_description": "dico padre grande dimostrato dimostrerò solo figli molto male al bano & romina power",
+   "summary": "E lo dico da padre e so di essere un grande padre, l'ho sempre dimostrato e sempre lo dimostrerò, non solo con lei, ma con tutti i miei figli. Questo mi ha fatto molto male, non"
+  },
+  {
+   "clip_id": 4,
+   "start": "05:36",
+   "end": "05:48",
+   "topic": "di reagire quando la vita ti schiaffeggia.",
+   "vector_description": "reagire vita schiaffeggia devi saper esempio stesso madre padre figli al bano & romina power",
+   "summary": "di reagire quando la vita ti schiaffeggia. schiaffeggia. Devi saper reagire. È È un esempio per te stesso, per tua madre, per tuo padre, per i miei figli."
+  },
+  {
+   "clip_id": 5,
+   "start": "07:23",
+   "end": "07:35",
+   "topic": "Poi mi è venuta questa canzone Felicità dopo un periodo di 10 anni di terrorismo in Italia, che era successo t",
+   "vector_description": "venuta canzone felicità periodo anni terrorismo italia successo molti al bano & romina power",
+   "summary": "Poi mi è venuta questa canzone Felicità dopo un periodo di 10 anni di terrorismo in Italia, che era successo tutto quello che è successo e molti anche del mio del"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:27",
+   "end": "00:35",
+   "topic": "Io mi auguro che >> era [schiarire la voce] sempre parlavamo di Ilene, New Orleans e di quel momento terribile",
+   "vector_description": "auguro schiarire voce parlavamo ilene orleans quel momento terribile drammatico al bano & romina power",
+   "summary": "Io mi auguro che >> era [schiarire la voce] sempre parlavamo di Ilene, New Orleans e di quel momento terribile, drammatico che"
+  },
+  {
+   "hook_id": 2,
+   "start": "06:23",
+   "end": "06:32",
+   "topic": "Ma come mai?",
+   "vector_description": "cambiare realtà quel periodo scritta divertita al bano & romina power",
+   "summary": "Ma come mai? Come si fa a cambiare la realtà di quel periodo, di come l'hai scritta, di come sei divertita?"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:00",
+   "end": "01:09",
+   "topic": "l'obbligo di Per me la famiglia è sacra ed rimane sacra e ogni sacra perché i figli non ti chiedono di venire",
+   "vector_description": "obbligo famiglia sacra rimane figli chiedono venire al bano & romina power",
+   "summary": "l'obbligo di Per me la famiglia è sacra ed rimane sacra e ogni sacra perché i figli non ti chiedono di venire al"
+  },
+  {
+   "micro_id": 2,
+   "start": "06:05",
+   "end": "06:14",
+   "topic": "anche un duo che ha avuto un successo non sta scritto da nessuna parte che tu o io debbano fare dobbiamo fare",
+   "vector_description": "avuto successo scritto nessuna parte debbano dobbiamo nato al bano & romina power",
+   "summary": "anche un duo che ha avuto un successo non sta scritto da nessuna parte che tu o io debbano fare dobbiamo fare successo, ma è nato anche il successo."
+  }
+ ]
+}

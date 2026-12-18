@@ -1,0 +1,46 @@
+{
+ "negramaro": {
+  "query": "Negramaro intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Negramaro",
+  "channel": "TelebariWeb",
+  "channels": [
+   "TelebariWeb",
+   "gaetano gorgoni",
+   "Radio Italia - Solo musica Italiana",
+   "Radio Italia - Solo musica Italiana",
+   "tufertafer7"
+  ],
+  "folder_id": "1ArrX5RTXDe9KV7wO3IK6wulHUO1P1f8x",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=IwyppXercJo",
+   "https://www.youtube.com/watch?v=HvVtRoI2t3c",
+   "https://www.youtube.com/watch?v=eAlfJG6150Q",
+   "https://www.youtube.com/watch?v=7LeQ3946JeM",
+   "https://www.youtube.com/watch?v=Pe3fOIp2F1o"
+  ],
+  "titles": [
+   "Social Night - Speciale Negramaro. Andrea C intervista la band e i fedelissimi fan pugliesi",
+   "Negramaro intervista di Gaetano Gorgoni (2005).wmv",
+   "Intervista ai Negramaro! (25/05/2026)",
+   "Mentre tutto scorre - Negramaro (Intervista 25/05/2026)",
+   "negramaro tra conflitti e sogni (intervista 2006) pt. 3"
+  ],
+  "durations": [
+   685,
+   504,
+   2055,
+   262,
+   633
+  ],
+  "upload_dates": [
+   "20251021",
+   "20111018",
+   "20260525",
+   "20260525",
+   "20260616"
+  ]
+ }
+}

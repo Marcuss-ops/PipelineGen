@@ -1,0 +1,46 @@
+{
+ "fiorella_mannoia": {
+  "query": "Fiorella Mannoia intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Fiorella Mannoia",
+  "channel": "Rai",
+  "channels": [
+   "Rai",
+   "Rai",
+   "Rai",
+   "Rai",
+   "Radio Italia - Solo musica Italiana"
+  ],
+  "folder_id": "1Tg8f5SeTli6gnl3IT1fg4geJZhfgjQoz",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=GY1psDkDeVw",
+   "https://www.youtube.com/watch?v=5pUCd8f4yw4",
+   "https://www.youtube.com/watch?v=eEjwi3NUJx4",
+   "https://www.youtube.com/watch?v=XX0kszQrYw8",
+   "https://www.youtube.com/watch?v=7BBI-isIBAk"
+  ],
+  "titles": [
+   "L'intervista a Fiorella Mannoia e Carlo Conti - Speciale RaiPlay: Pino è",
+   "Monica Maggioni intervista Fiorella Mannoia - Sette Storie 18/01/2021",
+   "L'intervista a Fiorella Mannoia - Splendida Cornice 02/11/2023",
+   "Intervista a Fiorella Mannoia, anima combattente - La Vita in Diretta 15/09/2017",
+   "INTERVISTA A FIORELLA MANNOIA (28/02/2024)"
+  ],
+  "durations": [
+   493,
+   1655,
+   354,
+   1074,
+   1647
+  ],
+  "upload_dates": [
+   "20250922",
+   "20210119",
+   "20231103",
+   "20170918",
+   "20240228"
+  ]
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ic7WOR07lt4",
+ "title": "Andrea Bocelli: “La mia fede frutto di un ragionamento”. L'intervista di Enrico Selleri",
+ "channel": "Tv2000it",
+ "subject": "Andrea Bocelli",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:55",
+   "end": "03:06",
+   "topic": "con quelle opere di solidarietà e di attenzione all'altro, che non sono da tutti, non sono per tutti gli artis",
+   "vector_description": "quelle opere solidarietà attenzione altro artisti entrata musica vita andrea andrea bocelli",
+   "summary": "con quelle opere di solidarietà e di attenzione all'altro, che non sono da tutti, non sono per tutti gli artisti. Come è entrata la musica nella vita di Andrea?"
+  },
+  {
+   "clip_id": 2,
+   "start": "05:43",
+   "end": "05:56",
+   "topic": "Una voce come la sua diventa così familiare, perché l'ascolti spesso nei dischi, comunque, alla radio, che all",
+   "vector_description": "voce diventa così familiare ascolti spesso dischi comunque radio fine parte famiglia andrea bocelli",
+   "summary": "Una voce come la sua diventa così familiare, perché l'ascolti spesso nei dischi, comunque, alla radio, che alla fine diventa sua parte della famiglia."
+  },
+  {
+   "clip_id": 3,
+   "start": "07:14",
+   "end": "07:20",
+   "topic": "Come è nata l'idea della fondazione Andrea Bocelli?",
+   "vector_description": "nata idea fondazione andrea bocelli andrea bocelli",
+   "summary": "Come è nata l'idea della fondazione Andrea Bocelli?"
+  },
+  {
+   "clip_id": 4,
+   "start": "08:06",
+   "end": "08:20",
+   "topic": "Sono stata chiamata un giorno da Andrea, il quale mi ha detto non è più possibile fare qualcosa in maniera spo",
+   "vector_description": "chiamata giorno andrea possibile qualcosa maniera sporadica richieste voglio sorvegliare succede rispetto andrea bocelli",
+   "summary": "Sono stata chiamata un giorno da Andrea, il quale mi ha detto non è più possibile fare qualcosa in maniera sporadica perché le richieste sono sempre di più e io voglio sorvegliare tutto quello che succede rispetto a quello che faccio in ambito di filantropia."
+  },
+  {
+   "clip_id": 5,
+   "start": "11:19",
+   "end": "11:33",
+   "topic": "queste terre, questi profumi avessero influito poi nella vita di Andrea.",
+   "vector_description": "queste terre questi profumi avessero influito vita andrea abbandonato aiatico trasferito forte andrea bocelli",
+   "summary": "queste terre, questi profumi avessero influito poi nella vita di Andrea. Io non ho mai abbandonato l'Aiatico, anche quando mi sono trasferito a Forte Marmi ho mantenuto fortissimi legami con questo territorio,"
+  },
+  {
+   "clip_id": 6,
+   "start": "12:16",
+   "end": "12:30",
+   "topic": "quest'anno festeggiamo i 10 anni, grazie a tutti gli amici, che come voi vengono e ci fanno compagnia, proprio",
+   "vector_description": "quest anno festeggiamo anni grazie amici fanno compagnia proprio aiutano diffondere progetti andrea bocelli",
+   "summary": "quest'anno festeggiamo i 10 anni, grazie a tutti gli amici, che come voi vengono e ci fanno compagnia, proprio ci aiutano a diffondere i progetti dell'Andrea Vocelli Foundation, di cui sono immediatamente il vicepresidente, ma rappresento la famiglia."
+  },
+  {
+   "clip_id": 7,
+   "start": "12:50",
+   "end": "13:01",
+   "topic": "È sempre bello poter aiutare e non costa niente, cantare per queste cose è bellissimo, non c'è nessuno sforzo,",
+   "vector_description": "bello poter aiutare costa niente cantare queste cose bellissimo nessuno sforzo andrea bocelli",
+   "summary": "È sempre bello poter aiutare e non costa niente, cantare per queste cose è bellissimo, non c'è nessuno sforzo,"
+  },
+  {
+   "clip_id": 8,
+   "start": "19:50",
+   "end": "20:01",
+   "topic": "quando c'è un grande evento da promuovere, quando si pensa alla cultura italiana del mondo e se si parla di mu",
+   "vector_description": "grande evento promuovere pensa cultura italiana mondo parla musica primo pensiero andrea andrea bocelli",
+   "summary": "quando c'è un grande evento da promuovere, quando si pensa alla cultura italiana del mondo e se si parla di musica il primo pensiero è Andrea Bocelli."
+  },
+  {
+   "clip_id": 9,
+   "start": "20:38",
+   "end": "20:51",
+   "topic": "Andrea, grazie di questo incontro, anche al nome del nostro editore, di tutta TV2000, il nostro programma Bell",
+   "vector_description": "andrea grazie incontro nome nostro editore tutta tv2000 programma bell tempo spera andrea bocelli",
+   "summary": "Andrea, grazie di questo incontro, anche al nome del nostro editore, di tutta TV2000, il nostro programma Bell Tempo si spera. Grazie a voi, grazie alla visita. E in bocca al lupo per tutto e soprattutto per i progetti della Andrea Bocelli Foundation."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:14",
+   "topic": "Vogliamo anche noi Fabio.",
+   "vector_description": "vogliamo fabio onore dillo guarda grande voce straordinaria veramente unica dell anima andrea bocelli",
+   "summary": "Vogliamo anche noi Fabio. Che onore! Dillo tu, guarda, ci guarda, dillo tu. Il grande, una voce straordinaria, veramente unica è la voce dell'anima."
+  },
+  {
+   "hook_id": 2,
+   "start": "03:06",
+   "end": "03:15",
+   "topic": "La musica è entrata nella mia vita, è entrata nella mia vita, perché sono cose con cui nasci, naturalmente, un",
+   "vector_description": "musica entrata vita cose nasci naturalmente passione dentro andrea bocelli",
+   "summary": "La musica è entrata nella mia vita, è entrata nella mia vita, perché sono cose con cui nasci, naturalmente, una passione dentro di te,"
+  },
+  {
+   "hook_id": 3,
+   "start": "08:20",
+   "end": "08:30",
+   "topic": "Operiamo sia in Italia che in alcuni paesi in via di sviluppo, in particolare in Haiti, che è un paese molto c",
+   "vector_description": "operiamo italia alcuni paesi sviluppo particolare haiti paese molto caro famiglia andrea andrea bocelli",
+   "summary": "Operiamo sia in Italia che in alcuni paesi in via di sviluppo, in particolare in Haiti, che è un paese molto caro alla famiglia di Andrea,"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "14:33",
+   "end": "14:40",
+   "topic": "Io sono nato in una famiglia molto unita dove c'è sempre stata grande armonia,",
+   "vector_description": "nato famiglia molto unita grande armonia andrea bocelli",
+   "summary": "Io sono nato in una famiglia molto unita dove c'è sempre stata grande armonia,"
+  },
+  {
+   "micro_id": 2,
+   "start": "15:45",
+   "end": "15:54",
+   "topic": "si è creata una bella collaborazione con Andrea Bocelli Foundation, un rapporto di collaborazione che sta port",
+   "vector_description": "creata bella collaborazione andrea bocelli foundation rapporto portando frutti andrea bocelli",
+   "summary": "si è creata una bella collaborazione con Andrea Bocelli Foundation, un rapporto di collaborazione che sta portando i suoi frutti."
+  },
+  {
+   "micro_id": 3,
+   "start": "17:51",
+   "end": "17:55",
+   "topic": "non riuscirei mai a credere di essere figli del caso,",
+   "vector_description": "riuscirei credere figli caso andrea bocelli",
+   "summary": "non riuscirei mai a credere di essere figli del caso,"
+  }
+ ]
+}

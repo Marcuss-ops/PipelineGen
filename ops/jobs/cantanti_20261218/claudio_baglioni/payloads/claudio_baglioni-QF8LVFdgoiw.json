@@ -1,0 +1,411 @@
+{
+ "url": "https://www.youtube.com/watch?v=QF8LVFdgoiw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1Tp6ib0M2WUJ-PvBHk6hlahGzAE0liXJJ",
+  "subfolder_name": "20261218-clips-QF8LVFdgoiw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:06",
+   "end": "00:19",
+   "name": "1982 in nei grandi spazi negli stadi italiani eh eh il giro si chiamava Al O e forse insieme a Banana Republic",
+   "category": "interview",
+   "source_title": "Claudio Baglioni, Che notte è questa! - Intervista",
+   "source_channel": "XtraCult",
+   "summary": "1982 in nei grandi spazi negli stadi italiani eh eh il giro si chiamava Al O e forse insieme a Banana Republic è stato il primo eh la prima grande tournée appunto in",
+   "topics": [
+    "1982 in nei grandi spazi negli stadi italiani eh eh il giro si chiamava Al O e forse insieme a Banana Republic",
+    "grandi",
+    "spazi",
+    "stadi",
+    "italiani",
+    "giro",
+    "chiamava",
+    "forse",
+    "insieme",
+    "banana",
+    "republic",
+    "primo",
+    "grande",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "grandi",
+    "spazi",
+    "stadi",
+    "italiani",
+    "giro",
+    "chiamava",
+    "forse",
+    "insieme",
+    "banana",
+    "republic",
+    "primo",
+    "grande",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "00:42",
+   "end": "00:52",
+   "name": "E allora diventò appunto il primo mega raduno proprio della storia della della musica dal vivo nel nostro paes",
+   "category": "interview",
+   "source_title": "Claudio Baglioni, Che notte è questa! - Intervista",
+   "source_channel": "XtraCult",
+   "summary": "E allora diventò appunto il primo mega raduno proprio della storia della della musica dal vivo nel nostro paese.",
+   "topics": [
+    "E allora diventò appunto il primo mega raduno proprio della storia della della musica dal vivo nel nostro paes",
+    "diventò",
+    "appunto",
+    "primo",
+    "mega",
+    "raduno",
+    "proprio",
+    "storia",
+    "musica",
+    "vivo",
+    "nostro",
+    "paese",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "diventò",
+    "appunto",
+    "primo",
+    "mega",
+    "raduno",
+    "proprio",
+    "storia",
+    "musica",
+    "vivo",
+    "nostro",
+    "paese",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "01:07",
+   "end": "01:20",
+   "name": "intero anno questo eh progetto musicale.",
+   "category": "interview",
+   "source_title": "Claudio Baglioni, Che notte è questa! - Intervista",
+   "source_channel": "XtraCult",
+   "summary": "intero anno questo eh progetto musicale. E allora eh è tornata così un la voglia innanzitutto di occupare un po' di questo tempo di attesa e Roma non era nelle rotte del gran tour",
+   "topics": [
+    "intero anno questo eh progetto musicale.",
+    "intero",
+    "anno",
+    "progetto",
+    "musicale",
+    "tornata",
+    "così",
+    "voglia",
+    "innanzitutto",
+    "occupare",
+    "tempo",
+    "attesa",
+    "roma",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "intero",
+    "anno",
+    "progetto",
+    "musicale",
+    "tornata",
+    "così",
+    "voglia",
+    "innanzitutto",
+    "occupare",
+    "tempo",
+    "attesa",
+    "roma",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "01:39",
+   "end": "01:52",
+   "name": "incredibilmente iconico, che diventò allora persino leggendario perché poi fu un concerto difficile da mettere",
+   "category": "interview",
+   "source_title": "Claudio Baglioni, Che notte è questa! - Intervista",
+   "source_channel": "XtraCult",
+   "summary": "incredibilmente iconico, che diventò allora persino leggendario perché poi fu un concerto difficile da mettere su ma che ebbe un successo straordinario però con l'intenzione di ecco ricreare",
+   "topics": [
+    "incredibilmente iconico, che diventò allora persino leggendario perché poi fu un concerto difficile da mettere",
+    "incredibilmente",
+    "iconico",
+    "diventò",
+    "persino",
+    "leggendario",
+    "concerto",
+    "difficile",
+    "mettere",
+    "ebbe",
+    "successo",
+    "straordinario",
+    "intenzione",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "incredibilmente",
+    "iconico",
+    "diventò",
+    "persino",
+    "leggendario",
+    "concerto",
+    "difficile",
+    "mettere",
+    "ebbe",
+    "successo",
+    "straordinario",
+    "intenzione",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "02:25",
+   "end": "02:39",
+   "name": "Eh Eh e poi ecco e in effetti di nuovo insomma eh una ripartenza proprio per quello che riguarderà il Gran Tou",
+   "category": "interview",
+   "source_title": "Claudio Baglioni, Che notte è questa! - Intervista",
+   "source_channel": "XtraCult",
+   "summary": "Eh Eh e poi ecco e in effetti di nuovo insomma eh una ripartenza proprio per quello che riguarderà il Gran Tour perché poi dopo questo arriveremo a un gran finale, veramente il gran finale con uno",
+   "topics": [
+    "Eh Eh e poi ecco e in effetti di nuovo insomma eh una ripartenza proprio per quello che riguarderà il Gran Tou",
+    "effetti",
+    "nuovo",
+    "insomma",
+    "ripartenza",
+    "proprio",
+    "riguarderà",
+    "gran",
+    "tour",
+    "arriveremo",
+    "finale",
+    "veramente",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "effetti",
+    "nuovo",
+    "insomma",
+    "ripartenza",
+    "proprio",
+    "riguarderà",
+    "gran",
+    "tour",
+    "arriveremo",
+    "finale",
+    "veramente",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "00:54",
+   "end": "01:03",
+   "name": "Dopo un un diciamo un incidente di percorso, un infortunio di salute che mi è capitato a maggio mentre stavo p",
+   "category": "hook",
+   "source_title": "Claudio Baglioni, Che notte è questa! - Intervista",
+   "source_channel": "XtraCult",
+   "summary": "Dopo un un diciamo un incidente di percorso, un infortunio di salute che mi è capitato a maggio mentre stavo preparandomi per il tour",
+   "topics": [
+    "Dopo un un diciamo un incidente di percorso, un infortunio di salute che mi è capitato a maggio mentre stavo p",
+    "diciamo",
+    "incidente",
+    "percorso",
+    "infortunio",
+    "salute",
+    "capitato",
+    "maggio",
+    "mentre",
+    "stavo",
+    "preparandomi",
+    "tour",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "diciamo",
+    "incidente",
+    "percorso",
+    "infortunio",
+    "salute",
+    "capitato",
+    "maggio",
+    "mentre",
+    "stavo",
+    "preparandomi",
+    "tour",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "01:58",
+   "end": "02:07",
+   "name": "con eh un repertorio che questa occasione è molto più ricco perché allora ero solamente a 10 anni dall'inizio",
+   "category": "hook",
+   "source_title": "Claudio Baglioni, Che notte è questa! - Intervista",
+   "source_channel": "XtraCult",
+   "summary": "con eh un repertorio che questa occasione è molto più ricco perché allora ero solamente a 10 anni dall'inizio della mia carriera popolare,",
+   "topics": [
+    "con eh un repertorio che questa occasione è molto più ricco perché allora ero solamente a 10 anni dall'inizio",
+    "repertorio",
+    "occasione",
+    "molto",
+    "ricco",
+    "solamente",
+    "anni",
+    "dall",
+    "inizio",
+    "carriera",
+    "popolare",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "repertorio",
+    "occasione",
+    "molto",
+    "ricco",
+    "solamente",
+    "anni",
+    "dall",
+    "inizio",
+    "carriera",
+    "popolare",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "01:27",
+   "end": "01:34",
+   "name": "È un ritorno eh però senza avere le caratteristiche che voglio dire della sola celebrazione, insomma, è anzi u",
+   "category": "micro",
+   "source_title": "Claudio Baglioni, Che notte è questa! - Intervista",
+   "source_channel": "XtraCult",
+   "summary": "È un ritorno eh però senza avere le caratteristiche che voglio dire della sola celebrazione, insomma, è anzi un è",
+   "topics": [
+    "È un ritorno eh però senza avere le caratteristiche che voglio dire della sola celebrazione, insomma, è anzi u",
+    "ritorno",
+    "caratteristiche",
+    "voglio",
+    "dire",
+    "sola",
+    "celebrazione",
+    "insomma",
+    "anzi",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "ritorno",
+    "caratteristiche",
+    "voglio",
+    "dire",
+    "sola",
+    "celebrazione",
+    "insomma",
+    "anzi",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  },
+  {
+   "start": "02:16",
+   "end": "02:25",
+   "name": "in termini di eh proposte parallele dal punto di vista dell'illustrazione, della proiezione proiezione eh eh e",
+   "category": "micro",
+   "source_title": "Claudio Baglioni, Che notte è questa! - Intervista",
+   "source_channel": "XtraCult",
+   "summary": "in termini di eh proposte parallele dal punto di vista dell'illustrazione, della proiezione proiezione eh eh e del racconto per immagini.",
+   "topics": [
+    "in termini di eh proposte parallele dal punto di vista dell'illustrazione, della proiezione proiezione eh eh e",
+    "termini",
+    "proposte",
+    "parallele",
+    "punto",
+    "vista",
+    "dell",
+    "illustrazione",
+    "proiezione",
+    "racconto",
+    "immagini",
+    "claudio",
+    "baglioni"
+   ],
+   "tags": [
+    "termini",
+    "proposte",
+    "parallele",
+    "punto",
+    "vista",
+    "dell",
+    "illustrazione",
+    "proiezione",
+    "racconto",
+    "immagini",
+    "claudio",
+    "baglioni"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Claudio Baglioni"
+   ]
+  }
+ ]
+}

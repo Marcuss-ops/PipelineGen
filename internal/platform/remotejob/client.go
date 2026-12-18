@@ -17,6 +17,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"golang.org/x/sync/singleflight"
@@ -26,7 +27,14 @@ type Client struct {
 	BaseURL, Token string
 	HTTP           *http.Client
 	PollInterval   time.Duration
-	PollTimeout    time.Duration
+	// PollLongWait is the server-side wait requested on each status read
+	// (`GET /api/v1/jobs/{id}?wait=25s`). A Master that supports long polling
+	// answers on the first state change or at expiry, so an episode costs a
+	// handful of requests instead of one every PollInterval. Zero disables it;
+	// a Master that ignores the parameter or refuses it degrades to the plain
+	// poll automatically.
+	PollLongWait time.Duration
+	PollTimeout  time.Duration
 
 	// Capability inventory cache: 60s fresh TTL, stale-while-revalidate up to
 	// 5 minutes on a transient transport fault, singleflight to collapse
@@ -41,6 +49,9 @@ type Client struct {
 	// already handed the wait back once and waits the job out, so its prefetch
 	// phase is bounded by the attach budget instead. Zero disables the rule.
 	QueueTimeout time.Duration
+	// casUnsupported latches once the Master answers 404/405/501 on the CAS
+	// endpoints, so a prewarm burst does not repeat a doomed probe per batch.
+	casUnsupported atomic.Bool
 }
 
 type Result struct {
@@ -211,7 +222,7 @@ type workerTimingWire struct {
 }
 
 func New(baseURL, token string) *Client {
-	return &Client{BaseURL: strings.TrimRight(strings.TrimSpace(baseURL), "/"), Token: strings.TrimSpace(token), HTTP: &http.Client{Timeout: 5 * time.Minute}, PollInterval: 3 * time.Second, PollTimeout: 2 * time.Hour}
+	return &Client{BaseURL: strings.TrimRight(strings.TrimSpace(baseURL), "/"), Token: strings.TrimSpace(token), HTTP: &http.Client{Timeout: 5 * time.Minute}, PollInterval: 3 * time.Second, PollLongWait: 25 * time.Second, PollTimeout: 2 * time.Hour}
 }
 
 func ReadTokenFile(path string) (string, error) {
@@ -455,7 +466,13 @@ func (c *Client) PrepareJob(ctx context.Context, pre map[string]any) (Result, er
 		return Result{}, err
 	}
 	var prepared jobEnvelope
-	if err := c.request(ctx, http.MethodPost, "/api/v1/jobs/pre", pre, &prepared, http.StatusAccepted); err != nil {
+	// The PREPARE body already carries the stable attempt idempotency key
+	// (`idempotency_key`). Forwarding it as the HTTP header lets the Master's
+	// generic idempotency middleware dedup before parsing the payload, and it
+	// makes a PREPARE with a key replay-safe: a response lost after creation is
+	// retried and reconciles to the same job instead of creating a second one.
+	headers := idempotencyHeaders(pre)
+	if err := c.requestWithHeaders(ctx, http.MethodPost, "/api/v1/jobs/pre", pre, &prepared, http.StatusAccepted, headers); err != nil {
 		return Result{}, fmt.Errorf("remote PREPARE: %w", err)
 	}
 	jobID := strings.TrimSpace(prepared.JobID)
@@ -498,7 +515,7 @@ func (c *Client) Finalize(ctx context.Context, jobID string, finalize map[string
 	if strings.TrimSpace(jobID) == "" {
 		return fmt.Errorf("remote FINALIZE requires a job id")
 	}
-	if err := c.request(ctx, http.MethodPost, "/api/v1/jobs/"+url.PathEscape(jobID)+"/finalize", finalize, nil, http.StatusAccepted); err != nil {
+	if err := c.requestWithHeaders(ctx, http.MethodPost, "/api/v1/jobs/"+url.PathEscape(jobID)+"/finalize", finalize, nil, http.StatusAccepted, idempotencyHeaders(finalize)); err != nil {
 		wrapped := fmt.Errorf("remote FINALIZE job %s: %w", jobID, err)
 		if staleJobResponse(wrapped.Error()) {
 			return &StaleJobError{JobID: jobID, Status: "LEASE_CONFLICT", Cause: wrapped}
@@ -529,46 +546,68 @@ func (c *Client) PollRender(ctx context.Context, jobID string) (Result, error) {
 	return c.poll(ctx, jobID, false)
 }
 
+// errRemoteLongPollUnsupported marks a Master that refuses the wait parameter.
+// The attach loop degrades to plain polling instead of failing the wait.
+var errRemoteLongPollUnsupported = errors.New("remote status long-poll unsupported")
+
 func (c *Client) poll(ctx context.Context, jobID string, awaitDelivery bool) (Result, error) {
+	return c.pollWithWait(ctx, jobID, awaitDelivery, 0)
+}
+
+func (c *Client) pollWithWait(ctx context.Context, jobID string, awaitDelivery bool, wait time.Duration) (Result, error) {
 	if err := c.ready(); err != nil {
 		return Result{}, err
 	}
 	if strings.TrimSpace(jobID) == "" {
 		return Result{}, fmt.Errorf("remote poll requires a job id")
 	}
+	path := "/api/v1/jobs/" + url.PathEscape(jobID)
+	if wait > 0 {
+		path += "?wait=" + url.QueryEscape(wait.Round(time.Second).String())
+	}
 	var state jobEnvelope
-	if err := c.request(ctx, http.MethodGet, "/api/v1/jobs/"+url.PathEscape(jobID), nil, &state, http.StatusOK); err != nil {
+	if err := c.request(ctx, http.MethodGet, path, nil, &state, http.StatusOK); err != nil {
+		if wait > 0 {
+			var statusErr *HTTPStatusError
+			if errors.As(err, &statusErr) && longPollRefused(statusErr.StatusCode) {
+				return Result{JobID: jobID}, errRemoteLongPollUnsupported
+			}
+		}
 		return Result{JobID: jobID}, fmt.Errorf("poll remote job %s: %w", jobID, err)
 	}
 	state = unwrap(state)
-	// The Master can leave a preparation job marked RUNNING while a window
-	// preparation executor has failed and runtime assets are still pending.
-	// That state cannot reach rendering by polling: this identity needs to be
-	// replaced so the producer can submit a fresh preparation. Keep the check
-	// narrow to the explicit waiting-for-assets phase and a reported error; a
-	// transient error on an otherwise progressing render remains observable as
-	// RUNNING.
-	if strings.EqualFold(strings.TrimSpace(state.Status), "RUNNING") &&
-		strings.EqualFold(strings.TrimSpace(state.DispatchStatus), "waiting_runtime_assets") &&
-		strings.EqualFold(strings.TrimSpace(state.FinalizationStatus), "WAITING_PREPARATION") &&
-		state.RuntimeAssetsPending && strings.TrimSpace(state.Error) != "" {
-		return resultFrom(jobID, state), &StaleJobError{
-			JobID: jobID, Status: state.Status,
-			Cause: fmt.Errorf("master preparation failed while runtime assets remain pending: %s", strings.TrimSpace(state.Error)),
-		}
-	} // A preparation that FAILED permanently must not be polled forever: the
+	// A preparation that FAILED permanently must not be polled forever: the
 	// Master reports RUNNING while the error names the definitive cause
-	// (r-Kaufmann: WINDOW_EXTRADATA_IDENTITY_MISMATCH). Classifying it as a
-	// stale identity ends the wait without a concurrent retry, and the
-	// caller rotates the attempt instead of replaying a job that can only
-	// reproduce the same rejection. A transient or unrecognised error stays
-	// RUNNING, because the same job may still finish.
+	// (r-Kaufmann: WINDOW_EXTRADATA_IDENTITY_MISMATCH). This classification runs
+	// BEFORE the stale-lease window below: a permanent plan defect that happens
+	// to sit in the waiting-for-assets posture satisfies both predicates, and
+	// letting the stale window win would rotate the attempt into resubmitting
+	// the same plan — reproducing the exact rejection InvalidPlanError exists
+	// to stop.
 	if code, permanent := remotePermanentPreparationFailure(state); permanent {
 		// A plan/prepare defect is terminal but NOT a stale identity: rotating
 		// the attempt would resubmit the same plan and reproduce it exactly.
 		return resultFrom(jobID, state), &InvalidPlanError{
 			JobID: jobID, Status: state.Status, Code: code,
 			Cause: fmt.Errorf("master preparation failed permanently (%s): %s", code, strings.TrimSpace(state.Error)),
+		}
+	}
+	// The Master can leave a preparation job marked RUNNING while a window
+	// preparation executor has failed and runtime assets are still pending.
+	// That state cannot reach rendering by polling: this identity needs to be
+	// replaced so the producer can submit a fresh preparation. The window is
+	// narrow (explicit waiting-for-assets phase and a reported error) and it
+	// applies the same transient-hint filter as the permanent classifier: a
+	// recoverable error on an otherwise progressing render stays observable as
+	// RUNNING and never rotates the identity.
+	if strings.EqualFold(strings.TrimSpace(state.Status), "RUNNING") &&
+		strings.EqualFold(strings.TrimSpace(state.DispatchStatus), "waiting_runtime_assets") &&
+		strings.EqualFold(strings.TrimSpace(state.FinalizationStatus), "WAITING_PREPARATION") &&
+		state.RuntimeAssetsPending && strings.TrimSpace(state.Error) != "" &&
+		!remoteTransientPreparationError(state) {
+		return resultFrom(jobID, state), &StaleJobError{
+			JobID: jobID, Status: state.Status,
+			Cause: fmt.Errorf("master preparation failed while runtime assets remain pending: %s", strings.TrimSpace(state.Error)),
 		}
 	}
 	switch strings.ToUpper(strings.TrimSpace(state.Status)) {
@@ -630,6 +669,8 @@ func (c *Client) attach(ctx context.Context, jobID string, budget time.Duration,
 	if interval <= 0 {
 		interval = 3 * time.Second
 	}
+	longPoll := c.PollLongWait > 0
+	deadlineAt := time.Now().Add(wait)
 	deadline := time.NewTimer(wait)
 	defer deadline.Stop()
 	// The first observation is immediate; the gaps after it start short and back
@@ -654,9 +695,29 @@ func (c *Client) attach(ctx context.Context, jobID string, budget time.Duration,
 		return result, err
 	}
 	for {
-		result, err := c.poll(ctx, jobID, awaitDelivery)
+		pollWait := time.Duration(0)
+		if longPoll {
+			if remaining := time.Until(deadlineAt); remaining > 0 {
+				pollWait = c.PollLongWait
+				if pollWait > remaining {
+					pollWait = remaining
+				}
+			}
+		}
+		callStarted := time.Now()
+		result, err := c.pollWithWait(ctx, jobID, awaitDelivery, pollWait)
 		polls++
 		last = result
+		if errors.Is(err, errRemoteLongPollUnsupported) {
+			// The Master refuses the wait parameter: plain polling, same state.
+			longPoll = false
+			continue
+		}
+		if pollWait > 0 && errors.Is(err, ErrRemotePending) && time.Since(callStarted) < longPollImmediateReturn {
+			// The Master answered immediately with the wait parameter: it ignores
+			// it. Degrade once instead of hammering it with back-to-back reads.
+			longPoll = false
+		}
 		if err == nil {
 			return finish(result, nil)
 		}
@@ -718,6 +779,15 @@ func (c *Client) attach(ctx context.Context, jobID string, budget time.Duration,
 		// poll_lag over 11 polls at a 3 s ceiling: bound the gap to one second
 		// for the rest of the wait, which is the window where it is measurable.
 		next = boundPollGap(next, result.Timing.StartedAt)
+		if pollWait > 0 && longPoll {
+			// The long poll already waited (up to pollWait) for this state; only
+			// the remainder of the paced gap is left to sleep.
+			if waited := time.Since(callStarted); waited < next {
+				next -= waited
+			} else {
+				next = 0
+			}
+		}
 		select {
 		case <-ctx.Done():
 			return finish(last, ctx.Err())
@@ -731,6 +801,23 @@ func (c *Client) attach(ctx context.Context, jobID string, budget time.Duration,
 		if next *= 2; next > interval {
 			next = interval
 		}
+	}
+}
+
+// longPollImmediateReturn is the threshold under which a pending answer to a
+// long-poll request proves the server ignored the wait parameter.
+const longPollImmediateReturn = 500 * time.Millisecond
+
+// longPollRefused reports the HTTP statuses with which a Master that does not
+// implement the wait parameter refuses the request. A 404 is NOT here: a
+// missing job is a real terminal answer.
+func longPollRefused(status int) bool {
+	switch status {
+	case http.StatusBadRequest, http.StatusMethodNotAllowed, http.StatusNotAcceptable,
+		http.StatusUnprocessableEntity, http.StatusNotImplemented:
+		return true
+	default:
+		return false
 	}
 }
 
@@ -781,6 +868,28 @@ func (c *Client) Submit(ctx context.Context, pre, finalize map[string]any) (Resu
 }
 
 func (c *Client) request(ctx context.Context, method, path string, body any, out any, wantStatus int) error {
+	return c.requestWithHeaders(ctx, method, path, body, out, wantStatus, nil)
+}
+
+// idempotencyHeaders extracts the body's stable idempotency key, when present,
+// and projects it onto the request header the Master's idempotency middleware
+// reads. A body without a key stays a plain request.
+func idempotencyHeaders(body any) map[string]string {
+	const header = "Idempotency-Key"
+	switch payload := body.(type) {
+	case map[string]any:
+		if key, ok := payload["idempotency_key"].(string); ok && strings.TrimSpace(key) != "" {
+			return map[string]string{header: strings.TrimSpace(key)}
+		}
+	case interface{ HeaderIdempotencyKey() string }:
+		if key := strings.TrimSpace(payload.HeaderIdempotencyKey()); key != "" {
+			return map[string]string{header: key}
+		}
+	}
+	return nil
+}
+
+func (c *Client) requestWithHeaders(ctx context.Context, method, path string, body any, out any, wantStatus int, headers map[string]string) error {
 	var encoded []byte
 	if body != nil {
 		var err error
@@ -789,10 +898,11 @@ func (c *Client) request(ctx context.Context, method, path string, body any, out
 			return fmt.Errorf("encode request: %w", err)
 		}
 	}
+	replaySafe := strings.TrimSpace(headers["Idempotency-Key"]) != ""
 	delays := [...]time.Duration{2 * time.Second, 5 * time.Second, 10 * time.Second}
 	for attempt := 0; ; attempt++ {
-		err := c.requestOnce(ctx, method, path, encoded, out, wantStatus)
-		if err == nil || attempt == len(delays) || !retryableRemoteRequest(method, path, err) {
+		err := c.requestOnce(ctx, method, path, encoded, out, wantStatus, headers)
+		if err == nil || attempt == len(delays) || !retryableRemoteRequest(method, path, err, replaySafe) {
 			return err
 		}
 		timer := time.NewTimer(delays[attempt])
@@ -809,7 +919,7 @@ func (c *Client) request(ctx context.Context, method, path string, body any, out
 // callers may replay it only when the connection failed during DNS/dial before
 // the request could reach the Master. FINALIZE is keyed by an existing job id
 // and is safe to retry, as are reads and DELETE.
-func (c *Client) requestOnce(ctx context.Context, method, path string, encoded []byte, out any, wantStatus int) error {
+func (c *Client) requestOnce(ctx context.Context, method, path string, encoded []byte, out any, wantStatus int, headers map[string]string) error {
 	var reader io.Reader
 	if encoded != nil {
 		reader = bytes.NewReader(encoded)
@@ -821,6 +931,11 @@ func (c *Client) requestOnce(ctx context.Context, method, path string, encoded [
 	req.Header.Set("Authorization", "Bearer "+c.Token)
 	if encoded != nil {
 		req.Header.Set("Content-Type", "application/json")
+	}
+	for name, value := range headers {
+		if strings.TrimSpace(value) != "" {
+			req.Header.Set(name, value)
+		}
 	}
 	resp, err := c.HTTP.Do(req)
 	if err != nil {
@@ -874,9 +989,9 @@ func parseRetryAfter(raw string) time.Duration {
 	return 0
 }
 
-func retryableRemoteRequest(method, path string, err error) bool {
+func retryableRemoteRequest(method, path string, err error, replaySafe bool) bool {
 	method = strings.ToUpper(strings.TrimSpace(method))
-	safeReplay := method == http.MethodGet || method == http.MethodDelete ||
+	safeReplay := replaySafe || method == http.MethodGet || method == http.MethodDelete ||
 		(method == http.MethodPost && strings.HasSuffix(strings.TrimRight(path, "/"), "/finalize"))
 	if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
 		return false

@@ -1,0 +1,389 @@
+{
+ "url": "https://www.youtube.com/watch?v=qPbue1vZcgk",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1V7tot1GV_BzBrM3yhOKeRM0-KEZnzWMO",
+  "subfolder_name": "20261218-clips-qPbue1vZcgk",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:19",
+   "end": "00:32",
+   "name": ">> How do you know I'm not an alien?",
+   "category": "interview",
+   "source_title": "I momenti top delle interviste di Emma Stone | MTV Celeb",
+   "source_channel": "MTV Italia",
+   "summary": ">> How do you know I'm not an alien? >> So, yes, I'm coming out with it. I believe in aliens. Thank you, Emma. I don't know if you noticed, but when you when you won, Taylor Swift gave you a",
+   "topics": [
+    ">> How do you know I'm not an alien?",
+    "know",
+    "alien",
+    "coming",
+    "with",
+    "believe",
+    "aliens",
+    "thank",
+    "emma",
+    "noticed",
+    "when",
+    "taylor",
+    "swift"
+   ],
+   "tags": [
+    "know",
+    "alien",
+    "coming",
+    "with",
+    "believe",
+    "aliens",
+    "thank",
+    "emma",
+    "noticed",
+    "when",
+    "taylor",
+    "swift"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "00:32",
+   "end": "00:44",
+   "name": "huge applause.",
+   "category": "interview",
+   "source_title": "I momenti top delle interviste di Emma Stone | MTV Celeb",
+   "source_channel": "MTV Italia",
+   "summary": "huge applause. You know, what are your thoughts on on on her cheering your uh your win? >> What an Am I right?",
+   "topics": [
+    "huge applause.",
+    "huge",
+    "applause",
+    "know",
+    "what",
+    "your",
+    "thoughts",
+    "cheering",
+    "right",
+    "emma"
+   ],
+   "tags": [
+    "huge",
+    "applause",
+    "know",
+    "what",
+    "your",
+    "thoughts",
+    "cheering",
+    "right",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "01:28",
+   "end": "01:33",
+   "name": ">> You've spoken out a lot about anxiety.",
+   "category": "interview",
+   "source_title": "I momenti top delle interviste di Emma Stone | MTV Celeb",
+   "source_channel": "MTV Italia",
+   "summary": ">> You've spoken out a lot about anxiety. Why is it important that people just speak out about their emotions and feel comfortable doing that?",
+   "topics": [
+    ">> You've spoken out a lot about anxiety.",
+    "spoken",
+    "about",
+    "anxiety",
+    "important",
+    "that",
+    "people",
+    "just",
+    "speak",
+    "their",
+    "emotions",
+    "feel",
+    "comfortable",
+    "emma"
+   ],
+   "tags": [
+    "spoken",
+    "about",
+    "anxiety",
+    "important",
+    "that",
+    "people",
+    "just",
+    "speak",
+    "their",
+    "emotions",
+    "feel",
+    "comfortable",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "02:40",
+   "end": "02:50",
+   "name": ">> It's like a life goal to zipline over some type of rainforest.",
+   "category": "interview",
+   "source_title": "I momenti top delle interviste di Emma Stone | MTV Celeb",
+   "source_channel": "MTV Italia",
+   "summary": ">> It's like a life goal to zipline over some type of rainforest. >> In terms of Gwen, she's an amazing character. What about playing a superhero yourself?",
+   "topics": [
+    ">> It's like a life goal to zipline over some type of rainforest.",
+    "like",
+    "life",
+    "goal",
+    "zipline",
+    "over",
+    "some",
+    "type",
+    "rainforest",
+    "terms",
+    "gwen",
+    "amazing",
+    "character",
+    "emma"
+   ],
+   "tags": [
+    "like",
+    "life",
+    "goal",
+    "zipline",
+    "over",
+    "some",
+    "type",
+    "rainforest",
+    "terms",
+    "gwen",
+    "amazing",
+    "character",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:26",
+   "name": ">> Awesome.",
+   "category": "interview",
+   "source_title": "I momenti top delle interviste di Emma Stone | MTV Celeb",
+   "source_channel": "MTV Italia",
+   "summary": ">> Awesome. >> What kind of work do you hope to be doing?",
+   "topics": [
+    ">> Awesome.",
+    "awesome",
+    "what",
+    "kind",
+    "work",
+    "hope",
+    "doing",
+    "emma"
+   ],
+   "tags": [
+    "awesome",
+    "what",
+    "kind",
+    "work",
+    "hope",
+    "doing",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:10",
+   "name": "How do you know I'm not an alien?",
+   "category": "hook",
+   "source_title": "I momenti top delle interviste di Emma Stone | MTV Celeb",
+   "source_channel": "MTV Italia",
+   "summary": "How do you know I'm not an alien? >> It's like a life goal to zipline over some type of rainforest. I just went to Paris and gorged myself completely.",
+   "topics": [
+    "How do you know I'm not an alien?",
+    "know",
+    "alien",
+    "like",
+    "life",
+    "goal",
+    "zipline",
+    "over",
+    "some",
+    "type",
+    "rainforest",
+    "just",
+    "went",
+    "emma"
+   ],
+   "tags": [
+    "know",
+    "alien",
+    "like",
+    "life",
+    "goal",
+    "zipline",
+    "over",
+    "some",
+    "type",
+    "rainforest",
+    "just",
+    "went",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "00:10",
+   "end": "00:19",
+   "name": "Paris and gorged myself completely.",
+   "category": "hook",
+   "source_title": "I momenti top delle interviste di Emma Stone | MTV Celeb",
+   "source_channel": "MTV Italia",
+   "summary": "Paris and gorged myself completely. >> Was it easy for me to shave my hair? That's the easiest thing. You just take the razor.",
+   "topics": [
+    "Paris and gorged myself completely.",
+    "paris",
+    "gorged",
+    "myself",
+    "completely",
+    "easy",
+    "shave",
+    "hair",
+    "that",
+    "easiest",
+    "thing",
+    "just",
+    "take",
+    "emma"
+   ],
+   "tags": [
+    "paris",
+    "gorged",
+    "myself",
+    "completely",
+    "easy",
+    "shave",
+    "hair",
+    "that",
+    "easiest",
+    "thing",
+    "just",
+    "take",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "03:11",
+   "end": "03:20",
+   "name": ">> Um, I'm receiving exciting new face.",
+   "category": "micro",
+   "source_title": "I momenti top delle interviste di Emma Stone | MTV Celeb",
+   "source_channel": "MTV Italia",
+   "summary": ">> Um, I'm receiving exciting new face. So, uh, it's pretty it's pretty cool. You know, it's nice to be told you have an exciting face that is new.",
+   "topics": [
+    ">> Um, I'm receiving exciting new face.",
+    "receiving",
+    "exciting",
+    "face",
+    "pretty",
+    "cool",
+    "know",
+    "nice",
+    "told",
+    "have",
+    "that",
+    "emma"
+   ],
+   "tags": [
+    "receiving",
+    "exciting",
+    "face",
+    "pretty",
+    "cool",
+    "know",
+    "nice",
+    "told",
+    "have",
+    "that",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "03:26",
+   "end": "03:36",
+   "name": "doing?",
+   "category": "micro",
+   "source_title": "I momenti top delle interviste di Emma Stone | MTV Celeb",
+   "source_channel": "MTV Italia",
+   "summary": "doing? Ooh, I well, first off, I hope to be working, but then secondly, uh I I'd really love to be producing and and uh comedy. I I love comedy, but you know,",
+   "topics": [
+    "doing?",
+    "doing",
+    "well",
+    "first",
+    "hope",
+    "working",
+    "then",
+    "secondly",
+    "really",
+    "love",
+    "producing",
+    "comedy",
+    "know",
+    "emma"
+   ],
+   "tags": [
+    "doing",
+    "well",
+    "first",
+    "hope",
+    "working",
+    "then",
+    "secondly",
+    "really",
+    "love",
+    "producing",
+    "comedy",
+    "know",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  }
+ ]
+}

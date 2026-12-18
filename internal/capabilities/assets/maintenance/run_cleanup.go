@@ -121,6 +121,21 @@ func (s *Service) runRetention(ctx context.Context, dryRun bool, results map[str
 			continue
 		}
 		results[fmt.Sprintf("retention_db_%d", i)] = res
+		if res != nil && res.CheckpointBusy {
+			s.log.Warn("retention WAL checkpoint incomplete",
+				zap.Int("db_index", i),
+				zap.String("db", plan.Name),
+				zap.Int("log_frames", res.CheckpointLogFrames),
+				zap.Int("checkpointed_frames", res.CheckpointedFrames),
+				zap.Int64("wal_bytes", res.WALBytes))
+		} else if res != nil && !res.DryRun {
+			s.log.Info("retention WAL checkpoint completed",
+				zap.Int("db_index", i),
+				zap.Int("log_frames", res.CheckpointLogFrames),
+				zap.Int("checkpointed_frames", res.CheckpointedFrames),
+				zap.Int64("wal_bytes", res.WALBytes),
+				zap.Bool("vacuumed", res.Vacuumed))
+		}
 	}
 }
 
@@ -158,7 +173,7 @@ func (s *Service) runDBOptimize(ctx context.Context, i int, repo assets.Maintena
 	if err := repo.WALCheckpoint(ctx, checkpointMode); err != nil {
 		s.log.Warn("WAL checkpoint failed", zap.Int("db_index", i), zap.Error(err))
 	} else {
-		s.log.Info("WAL checkpoint completed", zap.Int("db_index", i))
+		s.log.Info("WAL checkpoint completed", zap.Int("db_index", i), zap.String("mode", checkpointMode))
 	}
 
 	if alreadyVacuumed && rowsAffected == 0 {

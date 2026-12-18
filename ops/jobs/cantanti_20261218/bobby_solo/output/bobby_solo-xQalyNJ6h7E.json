@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=xQalyNJ6h7E",
+ "title": "Bobby Solo o solamente... (intervista)",
+ "channel": "Vito Robbiani",
+ "subject": "Bobby Solo",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:16",
+   "topic": "Bob Solo, buonasera.",
+   "vector_description": "solo buonasera buisolo nome dato papà uomo vedute antiche vergognava figlio facesse bobby solo",
+   "summary": "Bob Solo, buonasera. Buisolo è un è una è un nome che mi è stato dato perché mio papà era un po' un uomo di vedute antiche e si vergognava che il figlio facesse il cantante. Lui"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:16",
+   "end": "00:29",
+   "topic": "voleva un figlio avvocato, medico o notaio.",
+   "vector_description": "voleva figlio avvocato medico notaio mamma addirittura sacerdote volevo cantante padre chiese bobby solo",
+   "summary": "voleva un figlio avvocato, medico o notaio. Mia mamma mi voleva addirittura sacerdote. Io volevo fare il cantante, quindi mio padre chiese alla casa discografica di cambiare il mio cognome"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:54",
+   "end": "01:07",
+   "topic": "un avventore che viene sempre al pepe Sale.",
+   "vector_description": "avventore pepe sale nata collaborazione devo dire andrea persona chiave carriera incontrato bobby solo",
+   "summary": "un avventore che viene sempre al pepe Sale. Com'è nata questa collaborazione? Devo dire che Andrea è stata la persona chiave della mia carriera perché ho incontrato suo fratello in un posto non molto musicale, era un un appartamento"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:09",
+   "end": "01:23",
+   "topic": "Greco e io andavo male a scuola e anche suo fratello Lorenzo.",
+   "vector_description": "greco andavo male scuola fratello lorenzo combinò musica incontro andrea spiegò conosceva bobby solo",
+   "summary": "Greco e io andavo male a scuola e anche suo fratello Lorenzo. Fratello Lorenzo combinò questo [musica] incontro tra di noi. Andrea mi spiegò che conosceva molte persone in una grande casa discografica e io gli chiesi"
+  },
+  {
+   "clip_id": 5,
+   "start": "01:49",
+   "end": "02:02",
+   "topic": "voi avete iniziato da giovanissimi a cantare, non è che ci si brucia un po' a iniziare così molti anni?",
+   "vector_description": "avete iniziato giovanissimi cantare brucia iniziare così molti anni ammetto avuto qualche bobby solo",
+   "summary": "voi avete iniziato da giovanissimi a cantare, non è che ci si brucia un po' a iniziare così molti anni? Ma io ammetto di avere avuto qualche problema perché non ero in grado di gestire questo tipo di successo [musica] in quanto che ero"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:34",
+   "end": "00:43",
+   "topic": "Dorelli, eccetera eccetera, Tony del Monaco, dissero Roberto, Bobby, Bobby e basta, Bobby solamente, solo Bobb",
+   "vector_description": "dorelli eccetera tony monaco dissero roberto bobby basta solamente solo bobby solo",
+   "summary": "Dorelli, eccetera eccetera, Tony del Monaco, dissero Roberto, Bobby, Bobby e basta, Bobby solamente, solo Bobby Bobby"
+  },
+  {
+   "hook_id": 2,
+   "start": "02:34",
+   "end": "02:43",
+   "topic": "problema di non gestione di me stesso.",
+   "vector_description": "problema gestione stesso fine imparato funziona faccenda bobby solo",
+   "summary": "problema di non gestione di me stesso. Poi dopo alla fine ho imparato come funziona la faccenda. Ah."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:28",
+   "end": "01:36",
+   "topic": "quella del direttore artistico, trovai una chitarra e feci una piccola improvvisata alla segretaria cantandogl",
+   "vector_description": "direttore artistico trovai chitarra feci piccola improvvisata segretaria cantandogli canzone elvis aprì bobby solo",
+   "summary": "quella del direttore artistico, trovai una chitarra e feci una piccola improvvisata alla segretaria cantandogli una canzone di Elvis. Si aprì una porta"
+  },
+  {
+   "micro_id": 2,
+   "start": "02:16",
+   "end": "02:25",
+   "topic": "il proprietario, qualcuno che non ti paga, le autostrade, le nottate, eccetera.",
+   "vector_description": "proprietario qualcuno paga autostrade nottate eccetera cominciato incanto trovato subito proiettato musica bobby solo",
+   "summary": "il proprietario, qualcuno che non ti paga, le autostrade, le nottate, eccetera. Io ho cominciato come per incanto e mi sono trovato subito proiettato [musica]"
+  }
+ ]
+}

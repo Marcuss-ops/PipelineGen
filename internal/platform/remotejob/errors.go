@@ -297,6 +297,24 @@ var remotePermanentPreparationErrorCodes = map[string]struct{}{
 // shape can classify a failure; ordinary words cannot.
 var remoteDiagnosticTokenPattern = regexp.MustCompile(`\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){2,}\b`)
 
+// remoteTransientPreparationError reports whether the reported error text
+// carries a known recoverable hint. It is the shared filter used by every
+// classification that would otherwise end a wait or rotate the identity: an
+// error that names a timeout, a rate limit or a temporary outage must stay
+// observable as RUNNING, never become terminal or stale.
+func remoteTransientPreparationError(state jobEnvelope) bool {
+	lower := strings.ToLower(strings.TrimSpace(state.Error))
+	if lower == "" {
+		return false
+	}
+	for _, hint := range remoteTransientErrorHints {
+		if strings.Contains(lower, hint) {
+			return true
+		}
+	}
+	return false
+}
+
 // remotePreparationPosture reports a job that has NOT reached rendering, i.e.
 // one whose failure is a preparation defect rather than a render fault. A job
 // the Master already STARTED is never classified from this path: its error may

@@ -1,0 +1,46 @@
+{
+ "patty_pravo": {
+  "query": "Patty Pravo intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Patty Pravo",
+  "channel": "Rai",
+  "channels": [
+   "Rai",
+   "Rai",
+   "San Marino RTV",
+   "Alba T. 85",
+   "Nunzio"
+  ],
+  "folder_id": "19KY1IdMvNGlCXqPTwpTsFxyJdjbQsICl",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=B_Rbd9u6L_0",
+   "https://www.youtube.com/watch?v=_b3jCu-SL1E",
+   "https://www.youtube.com/watch?v=r6x4FIATX3E",
+   "https://www.youtube.com/watch?v=5WzIoHZMvyE",
+   "https://www.youtube.com/watch?v=KL2YhpKIqXw"
+  ],
+  "titles": [
+   "L'intervista di Patty Pravo - Domenica In Speciale Sanremo 2026",
+   "L'intervista a Patty Pravo - Domenica in 30/03/2025",
+   "Intervista a Patty Pravo - Una voce, mille donne - La tv che racconta (2003)",
+   "Patty Pravo - intervista Radio 105 25/03/19",
+   "Patty Pravo - Intervista a La farina del diavolo, 2001 2/3"
+  ],
+  "durations": [
+   419,
+   1391,
+   749,
+   733,
+   1812
+  ],
+  "upload_dates": [
+   "20260303",
+   "20250401",
+   "20251117",
+   "20190424",
+   "20200410"
+  ]
+ }
+}

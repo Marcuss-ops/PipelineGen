@@ -1,0 +1,32 @@
+{
+ "yara": {
+  "celebrity": "Yara Gambirasio",
+  "channel": "Canale 122 - Fatti di Nera",
+  "folder_id": "15J1xk98gV9EG8jc4J--3km-zaYFhnd7r",
+  "path": "Clips/Crime/Yara Gambirasio",
+  "copyright": true,
+  "max_clip": 14,
+  "expected_language": "it",
+  "urls": [
+   "https://www.youtube.com/watch?v=TAs-BQqK75s"
+  ],
+  "titles": [
+   "Yara Gambirasio, le ultime CLAMOROSE novità sul dna di Bossetti"
+  ],
+  "channels": [
+   "Canale 122 - Fatti di Nera"
+  ],
+  "durations": [
+   2386
+  ],
+  "uploads": [
+   "20261207"
+  ],
+  "appearances": [],
+  "editorial_topics": [
+   "Yara Gambirasio",
+   "Bossetti",
+   "DNA"
+  ]
+ }
+}

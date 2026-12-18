@@ -1,0 +1,46 @@
+{
+ "mia_martini": {
+  "query": "Mia Martini intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Mia Martini",
+  "channel": "itatini",
+  "channels": [
+   "itatini",
+   "Tucano Tucanissimo",
+   "chezmimimiamartini",
+   "Tucano Tucanissimo",
+   "chezmimimiamartini"
+  ],
+  "folder_id": "1ZL2nib-_lPIM-J9_c9BmMqyX2GeusPUs",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=72K-CZ4xhmA",
+   "https://www.youtube.com/watch?v=_5HWLuanUwE",
+   "https://www.youtube.com/watch?v=jEbacnZEew4",
+   "https://www.youtube.com/watch?v=TbRQRh8aYoM",
+   "https://www.youtube.com/watch?v=7wGgsqXqy3Y"
+  ],
+  "titles": [
+   "Mia Martini intervistata da Elisabetta Gardini (1992)",
+   "Mia Martini Intervista inedita 1985. MARTINI MIA OFFICIAL (pagina Facebook)",
+   "Mia Martini a \"Serata d'onore\"  intervistata da Maurisa Laurito insieme a Papà Bertè",
+   "Mia Martini \"Gente comune\"1991. Intervista. Danza pagana",
+   "Mia Martini. Intervista a \"In famiglia\" e \"I treni a vapore\" di Ivano Fossati"
+  ],
+  "durations": [
+   470,
+   1741,
+   319,
+   391,
+   591
+  ],
+  "upload_dates": [
+   "20111208",
+   "20210204",
+   "20111016",
+   "20210124",
+   "20110522"
+  ]
+ }
+}

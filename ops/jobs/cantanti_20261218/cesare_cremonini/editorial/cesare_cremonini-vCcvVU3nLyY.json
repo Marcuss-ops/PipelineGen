@@ -1,0 +1,104 @@
+{
+ "group": "cesare_cremonini",
+ "video_url": "https://www.youtube.com/watch?v=vCcvVU3nLyY",
+ "title": "E poi c'è Cattelan #EPCC - Intervista a Cesare Cremonini",
+ "channel": "Sky",
+ "celebrity": "Cesare Cremonini",
+ "editorial_topics": [
+  "Cesare Cremonini"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Cesare Cremonini"
+ ],
+ "folder_id": "1fMJyaGqriUy50criYa2kAq0jmW_8lVtM",
+ "subfolder_name": "20261218-clips-vCcvVU3nLyY",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:00",
+   "end": "00:08",
+   "topic": "Un grandissimo talento, una grandissima persona, l'avete visto nell'anteprima, non mi somiglia per niente, è q",
+   "vector_description": "grandissimo talento grandissima persona avete visto nell anteprima somiglia niente cesare cremonini cesare cremonini",
+   "summary": "Un grandissimo talento, una grandissima persona, l'avete visto nell'anteprima, non mi somiglia per niente, è qui con noi Cesare Cremonini!",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:46",
+   "end": "00:58",
+   "topic": "Non è passato tanto tempo dall'ultima volta che ci siamo visti, ma credo che in questo periodo ti siano fischi",
+   "vector_description": "passato tanto tempo dall ultima volta visti credo periodo siano fischiate orecchie cesare cremonini",
+   "summary": "Non è passato tanto tempo dall'ultima volta che ci siamo visti, ma credo che in questo periodo ti siano fischiate le orecchie, perché Grey Goose è la canzone preferita di mia figlia, il che mi ha creato dei piccoli problemi. Quanto anni ha la tua figlia?",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "03:14",
+   "end": "03:24",
+   "topic": "Anagraficamente non eravamo, quindi eravamo anche molto molesti.",
+   "vector_description": "anagraficamente eravamo molto molesti eravate tanti luna avete distrutto studio provavo farvi cesare cremonini",
+   "summary": "Anagraficamente non eravamo, quindi eravamo anche molto molesti. Eravate i tanti Luna Pop, perché eravate tanti e avete distrutto lo studio. Io provavo a farvi delle domande, tipo... Farete un tour, come sta andando il disco?",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "05:01",
+   "end": "05:14",
+   "topic": "Mai lavato, però neanche mai sporcato.",
+   "vector_description": "lavato neanche sporcato devo dire verità tengo cimeglio grazie maglione cesare cremonini cesare cremonini",
+   "summary": "Mai lavato, però neanche mai sporcato. Devo dire la verità, lo tengo come un cimeglio. Grazie. Il maglione di Cesare Cremonini utilizzato nel video Padre e Madre. Padre e Madre, sì, io andai a una trasmissione in cui c'era Ale e glielo regalai. Momento dal libro cuore, ragazzi, grazie.",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "07:18",
+   "end": "07:32",
+   "topic": "Rappresenta un po' l'inizio della carriera, da lì è partito tutto.",
+   "vector_description": "rappresenta inizio carriera partito canzone scritta anni ricordi ricordo scritto abita madre cesare cremonini",
+   "summary": "Rappresenta un po' l'inizio della carriera, da lì è partito tutto. Prima canzone, scritta a 16 anni. Ti ricordi? Sì, sì, io mi ricordo sempre dove ho scritto... Cioè, non ricordo dove abita mia madre come indirizzo, ma so dove ho scritto tutte le canzoni della mia carriera.",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "06:52",
+   "end": "06:59",
+   "topic": "Perché le mette o le mangia?",
+   "vector_description": "mette mangia veterinario volta parlato vita cane stavo rivolendo successo cesare cremonini",
+   "summary": "Perché le mette o le mangia? No, le mangia, le mangia. Il veterinario una volta l'ho parlato in fin di vita, il mio cane. Stavo rivolendo, cosa è successo?",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "09:09",
+   "end": "09:17",
+   "topic": "La storia finisce a breve.",
+   "vector_description": "storia finisce breve madre convinta avermi messo schiena testa posto dico chitarra cesare cremonini",
+   "summary": "La storia finisce a breve. Mia madre è convinta di avermi messo la schiena e la testa a posto, se ne va, e io dico, non c'è la chitarra, sai che c'è?",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "04:14",
+   "end": "04:23",
+   "topic": "E mi ricordo che tornai terrorizzato e mi diceva, oddio, il mio produttore cosa dirà?",
+   "vector_description": "ricordo tornai terrorizzato diceva oddio produttore dirà bravo fantastico cesare cremonini",
+   "summary": "E mi ricordo che tornai terrorizzato e mi diceva, oddio, il mio produttore cosa dirà? E lui era qui, bravo, bravo, bravo, è fantastico!",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "04:45",
+   "end": "04:54",
+   "topic": "Perché ho imparato le lezioni.",
+   "vector_description": "imparato lezioni finalmente uomo maturo uscendo cesare cremonini testimonianza primo disastroso incontro cesare cremonini",
+   "summary": "Perché ho imparato le lezioni. Finalmente l'uomo maturo che sta uscendo da Cesare Cremonini. No, la testimonianza poi del fatto che dopo questo primo disastroso incontro si può dire è nata un'amicizia",
+   "speakers": []
+  }
+ ]
+}

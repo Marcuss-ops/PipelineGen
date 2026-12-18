@@ -1,0 +1,393 @@
+{
+ "url": "https://www.youtube.com/watch?v=57RcFueEi_4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1KkkEadIJALzQkyf0jOQKLyh5Bo_1Ebjh",
+  "subfolder_name": "20261218-clips-57RcFueEi_4",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:35",
+   "end": "00:48",
+   "name": "ha segnato per sempre, no, la vita vostra, perché sia quella di Romina e anche quella >> già era già Eravamo a",
+   "category": "interview",
+   "source_title": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026",
+   "source_channel": "Rai",
+   "summary": "ha segnato per sempre, no, la vita vostra, perché sia quella di Romina e anche quella >> già era già Eravamo agli sgoccioli, questa è la verità. Io tentavo di fare tutto quello",
+   "topics": [
+    "ha segnato per sempre, no, la vita vostra, perché sia quella di Romina e anche quella >> già era già Eravamo a",
+    "segnato",
+    "vita",
+    "vostra",
+    "romina",
+    "eravamo",
+    "agli",
+    "sgoccioli",
+    "verità",
+    "tentavo",
+    "bano",
+    "power"
+   ],
+   "tags": [
+    "segnato",
+    "vita",
+    "vostra",
+    "romina",
+    "eravamo",
+    "agli",
+    "sgoccioli",
+    "verità",
+    "tentavo",
+    "bano",
+    "power"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Al Bano & Romina Power"
+   ]
+  },
+  {
+   "start": "01:14",
+   "end": "01:27",
+   "name": "questi figli vivono o vivano una una vita Non dico edulcorata perché sarebbe sbagliato, ma una vita per impara",
+   "category": "interview",
+   "source_title": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026",
+   "source_channel": "Rai",
+   "summary": "questi figli vivono o vivano una una vita Non dico edulcorata perché sarebbe sbagliato, ma una vita per imparare a vivere vivere e un padre e una madre sono",
+   "topics": [
+    "questi figli vivono o vivano una una vita Non dico edulcorata perché sarebbe sbagliato, ma una vita per impara",
+    "questi",
+    "figli",
+    "vivono",
+    "vivano",
+    "vita",
+    "dico",
+    "edulcorata",
+    "sarebbe",
+    "sbagliato",
+    "imparare",
+    "vivere",
+    "padre",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "tags": [
+    "questi",
+    "figli",
+    "vivono",
+    "vivano",
+    "vita",
+    "dico",
+    "edulcorata",
+    "sarebbe",
+    "sbagliato",
+    "imparare",
+    "vivere",
+    "padre",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Al Bano & Romina Power"
+   ]
+  },
+  {
+   "start": "03:58",
+   "end": "04:10",
+   "name": "E lo dico da padre e so di essere un grande padre, l'ho sempre dimostrato e sempre lo dimostrerò, non solo con",
+   "category": "interview",
+   "source_title": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026",
+   "source_channel": "Rai",
+   "summary": "E lo dico da padre e so di essere un grande padre, l'ho sempre dimostrato e sempre lo dimostrerò, non solo con lei, ma con tutti i miei figli. Questo mi ha fatto molto male, non",
+   "topics": [
+    "E lo dico da padre e so di essere un grande padre, l'ho sempre dimostrato e sempre lo dimostrerò, non solo con",
+    "dico",
+    "padre",
+    "grande",
+    "dimostrato",
+    "dimostrerò",
+    "solo",
+    "figli",
+    "molto",
+    "male",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "tags": [
+    "dico",
+    "padre",
+    "grande",
+    "dimostrato",
+    "dimostrerò",
+    "solo",
+    "figli",
+    "molto",
+    "male",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Al Bano & Romina Power"
+   ]
+  },
+  {
+   "start": "05:36",
+   "end": "05:48",
+   "name": "di reagire quando la vita ti schiaffeggia.",
+   "category": "interview",
+   "source_title": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026",
+   "source_channel": "Rai",
+   "summary": "di reagire quando la vita ti schiaffeggia. schiaffeggia. Devi saper reagire. È È un esempio per te stesso, per tua madre, per tuo padre, per i miei figli.",
+   "topics": [
+    "di reagire quando la vita ti schiaffeggia.",
+    "reagire",
+    "vita",
+    "schiaffeggia",
+    "devi",
+    "saper",
+    "esempio",
+    "stesso",
+    "madre",
+    "padre",
+    "figli",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "tags": [
+    "reagire",
+    "vita",
+    "schiaffeggia",
+    "devi",
+    "saper",
+    "esempio",
+    "stesso",
+    "madre",
+    "padre",
+    "figli",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Al Bano & Romina Power"
+   ]
+  },
+  {
+   "start": "07:23",
+   "end": "07:35",
+   "name": "Poi mi è venuta questa canzone Felicità dopo un periodo di 10 anni di terrorismo in Italia, che era successo t",
+   "category": "interview",
+   "source_title": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026",
+   "source_channel": "Rai",
+   "summary": "Poi mi è venuta questa canzone Felicità dopo un periodo di 10 anni di terrorismo in Italia, che era successo tutto quello che è successo e molti anche del mio del",
+   "topics": [
+    "Poi mi è venuta questa canzone Felicità dopo un periodo di 10 anni di terrorismo in Italia, che era successo t",
+    "venuta",
+    "canzone",
+    "felicità",
+    "periodo",
+    "anni",
+    "terrorismo",
+    "italia",
+    "successo",
+    "molti",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "tags": [
+    "venuta",
+    "canzone",
+    "felicità",
+    "periodo",
+    "anni",
+    "terrorismo",
+    "italia",
+    "successo",
+    "molti",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Al Bano & Romina Power"
+   ]
+  },
+  {
+   "start": "00:27",
+   "end": "00:35",
+   "name": "Io mi auguro che >> era [schiarire la voce] sempre parlavamo di Ilene, New Orleans e di quel momento terribile",
+   "category": "hook",
+   "source_title": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026",
+   "source_channel": "Rai",
+   "summary": "Io mi auguro che >> era [schiarire la voce] sempre parlavamo di Ilene, New Orleans e di quel momento terribile, drammatico che",
+   "topics": [
+    "Io mi auguro che >> era [schiarire la voce] sempre parlavamo di Ilene, New Orleans e di quel momento terribile",
+    "auguro",
+    "schiarire",
+    "voce",
+    "parlavamo",
+    "ilene",
+    "orleans",
+    "quel",
+    "momento",
+    "terribile",
+    "drammatico",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "tags": [
+    "auguro",
+    "schiarire",
+    "voce",
+    "parlavamo",
+    "ilene",
+    "orleans",
+    "quel",
+    "momento",
+    "terribile",
+    "drammatico",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Al Bano & Romina Power"
+   ]
+  },
+  {
+   "start": "06:23",
+   "end": "06:32",
+   "name": "Ma come mai?",
+   "category": "hook",
+   "source_title": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026",
+   "source_channel": "Rai",
+   "summary": "Ma come mai? Come si fa a cambiare la realtà di quel periodo, di come l'hai scritta, di come sei divertita?",
+   "topics": [
+    "Ma come mai?",
+    "cambiare",
+    "realtà",
+    "quel",
+    "periodo",
+    "scritta",
+    "divertita",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "tags": [
+    "cambiare",
+    "realtà",
+    "quel",
+    "periodo",
+    "scritta",
+    "divertita",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Al Bano & Romina Power"
+   ]
+  },
+  {
+   "start": "01:00",
+   "end": "01:09",
+   "name": "l'obbligo di Per me la famiglia è sacra ed rimane sacra e ogni sacra perché i figli non ti chiedono di venire",
+   "category": "micro",
+   "source_title": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026",
+   "source_channel": "Rai",
+   "summary": "l'obbligo di Per me la famiglia è sacra ed rimane sacra e ogni sacra perché i figli non ti chiedono di venire al",
+   "topics": [
+    "l'obbligo di Per me la famiglia è sacra ed rimane sacra e ogni sacra perché i figli non ti chiedono di venire",
+    "obbligo",
+    "famiglia",
+    "sacra",
+    "rimane",
+    "figli",
+    "chiedono",
+    "venire",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "tags": [
+    "obbligo",
+    "famiglia",
+    "sacra",
+    "rimane",
+    "figli",
+    "chiedono",
+    "venire",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Al Bano & Romina Power"
+   ]
+  },
+  {
+   "start": "06:05",
+   "end": "06:14",
+   "name": "anche un duo che ha avuto un successo non sta scritto da nessuna parte che tu o io debbano fare dobbiamo fare",
+   "category": "micro",
+   "source_title": "Al Bano risponde all'intervista di Romina Power a \"Belve\" - Domenica In 03/05/2026",
+   "source_channel": "Rai",
+   "summary": "anche un duo che ha avuto un successo non sta scritto da nessuna parte che tu o io debbano fare dobbiamo fare successo, ma è nato anche il successo.",
+   "topics": [
+    "anche un duo che ha avuto un successo non sta scritto da nessuna parte che tu o io debbano fare dobbiamo fare",
+    "avuto",
+    "successo",
+    "scritto",
+    "nessuna",
+    "parte",
+    "debbano",
+    "dobbiamo",
+    "nato",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "tags": [
+    "avuto",
+    "successo",
+    "scritto",
+    "nessuna",
+    "parte",
+    "debbano",
+    "dobbiamo",
+    "nato",
+    "bano",
+    "romina",
+    "power"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Al Bano & Romina Power"
+   ]
+  }
+ ]
+}

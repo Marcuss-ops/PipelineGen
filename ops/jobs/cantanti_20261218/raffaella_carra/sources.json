@@ -1,0 +1,46 @@
+{
+ "raffaella_carra": {
+  "query": "Raffaella Carrà intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Raffaella Carrà",
+  "channel": "Rai",
+  "channels": [
+   "Rai",
+   "volgo",
+   "Il Salotto di Raffaella",
+   "Carramba che Carrà!",
+   "Il Salotto di Raffaella"
+  ],
+  "folder_id": "1Vh01YuoNQBrHn_c3y_n_ooYs24fWn406",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=1vsD5bqFUEc",
+   "https://www.youtube.com/watch?v=0PiEuoknWVc",
+   "https://www.youtube.com/watch?v=NpKOVGIWlzY",
+   "https://www.youtube.com/watch?v=8g6Fb9ZNYCs",
+   "https://www.youtube.com/watch?v=hnyEFA3LbbE"
+  ],
+  "titles": [
+   "Intervista a Raffaella Carrà - Che tempo che fa 14/04/2019",
+   "Raffaella Carrà intervista Sophia Loren caffè con rosa ,Canzonissima,la fame,Greta Garbo",
+   "Raffaella Carrà intervista Francesco Nuti - Fantastico 12 1991",
+   "Raffaella Carrà intervista per Blitz di Gianni Minà",
+   "Lilli Gruber intervista Raffaella Carrà - Tg2 (1990)"
+  ],
+  "durations": [
+   1189,
+   900,
+   937,
+   479,
+   262
+  ],
+  "upload_dates": [
+   "20190415",
+   "20210807",
+   "20230613",
+   "20260413",
+   "20260416"
+  ]
+ }
+}

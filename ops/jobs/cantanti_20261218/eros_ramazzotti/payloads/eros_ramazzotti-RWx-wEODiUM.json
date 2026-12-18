@@ -1,0 +1,379 @@
+{
+ "url": "https://www.youtube.com/watch?v=RWx-wEODiUM",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1QwOu-zDiBG2TEKGawP6SlWlAb1QboxBy",
+  "subfolder_name": "20261218-clips-RWx-wEODiUM",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:23",
+   "end": "00:37",
+   "name": "Devete sapere che lui ha un dubbio molto profondo, amletico, perché sei un'atleta vero, tu sei un calciatore b",
+   "category": "interview",
+   "source_title": "Eros Ramazzotti - Intervista + Terra promessa (Un milione al secondo 1984)",
+   "source_channel": "EmaP",
+   "summary": "Devete sapere che lui ha un dubbio molto profondo, amletico, perché sei un'atleta vero, tu sei un calciatore bravissimo, mi hanno detto. E addirittura c'è anche il dubbio, se continuare a cantare o fare il calciatore?",
+   "topics": [
+    "Devete sapere che lui ha un dubbio molto profondo, amletico, perché sei un'atleta vero, tu sei un calciatore b",
+    "devete",
+    "sapere",
+    "dubbio",
+    "molto",
+    "profondo",
+    "amletico",
+    "atleta",
+    "vero",
+    "calciatore",
+    "bravissimo",
+    "addirittura",
+    "continuare",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "devete",
+    "sapere",
+    "dubbio",
+    "molto",
+    "profondo",
+    "amletico",
+    "atleta",
+    "vero",
+    "calciatore",
+    "bravissimo",
+    "addirittura",
+    "continuare",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "00:44",
+   "end": "00:56",
+   "name": "Abbiamo fatto due partite, io ho fatto due partite per adesso.",
+   "category": "interview",
+   "source_title": "Eros Ramazzotti - Intervista + Terra promessa (Un milione al secondo 1984)",
+   "source_channel": "EmaP",
+   "summary": "Abbiamo fatto due partite, io ho fatto due partite per adesso. E quante volte hai segnato? Una volta. Una volta. Sei sempre emozionato, però questo in... Giova, adesso c'è Isabella. Che c'è, Isabella, cosa vuoi dire?",
+   "topics": [
+    "Abbiamo fatto due partite, io ho fatto due partite per adesso.",
+    "abbiamo",
+    "partite",
+    "adesso",
+    "quante",
+    "volte",
+    "segnato",
+    "volta",
+    "emozionato",
+    "giova",
+    "isabella",
+    "vuoi",
+    "dire",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "abbiamo",
+    "partite",
+    "adesso",
+    "quante",
+    "volte",
+    "segnato",
+    "volta",
+    "emozionato",
+    "giova",
+    "isabella",
+    "vuoi",
+    "dire",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "01:40",
+   "end": "01:53",
+   "name": "Ti vesto io, perché qui...",
+   "category": "interview",
+   "source_title": "Eros Ramazzotti - Intervista + Terra promessa (Un milione al secondo 1984)",
+   "source_channel": "EmaP",
+   "summary": "Ti vesto io, perché qui... Ti vesto io, eh. Allora, la canzone di Sarremo, sapete un'altra cosa? Erosi, che ti riguarda, c'è che tuo padre e tuo nonno hanno fatti cantanti professionisti. No, però amavano molto la musica leggera.",
+   "topics": [
+    "Ti vesto io, perché qui...",
+    "vesto",
+    "canzone",
+    "sarremo",
+    "sapete",
+    "altra",
+    "erosi",
+    "riguarda",
+    "padre",
+    "nonno",
+    "fatti",
+    "cantanti",
+    "professionisti",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "vesto",
+    "canzone",
+    "sarremo",
+    "sapete",
+    "altra",
+    "erosi",
+    "riguarda",
+    "padre",
+    "nonno",
+    "fatti",
+    "cantanti",
+    "professionisti",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "01:55",
+   "end": "02:09",
+   "name": "Tu nonno, no, ha saltato tuo padre.",
+   "category": "interview",
+   "source_title": "Eros Ramazzotti - Intervista + Terra promessa (Un milione al secondo 1984)",
+   "source_channel": "EmaP",
+   "summary": "Tu nonno, no, ha saltato tuo padre. Allora, ascoltiamo la canzone, ovviamente, di Sarremo, che è molto bella, che è i primi posti, che è gratidissima. Tutti piace, non solo ai giovani, i tuoi covitani, ma anche i grandi. Questo è il vero successo. Terra promessa, Eros Ramazzotti.",
+   "topics": [
+    "Tu nonno, no, ha saltato tuo padre.",
+    "nonno",
+    "saltato",
+    "padre",
+    "ascoltiamo",
+    "canzone",
+    "ovviamente",
+    "sarremo",
+    "molto",
+    "bella",
+    "primi",
+    "posti",
+    "gratidissima",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "nonno",
+    "saltato",
+    "padre",
+    "ascoltiamo",
+    "canzone",
+    "ovviamente",
+    "sarremo",
+    "molto",
+    "bella",
+    "primi",
+    "posti",
+    "gratidissima",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "05:49",
+   "end": "05:55",
+   "name": "Io mi avrò questa canzone anche, siamo sicuri, non resterà isolata.",
+   "category": "interview",
+   "source_title": "Eros Ramazzotti - Intervista + Terra promessa (Un milione al secondo 1984)",
+   "source_channel": "EmaP",
+   "summary": "Io mi avrò questa canzone anche, siamo sicuri, non resterà isolata. Questa è la prima tappa di un grande successo.",
+   "topics": [
+    "Io mi avrò questa canzone anche, siamo sicuri, non resterà isolata.",
+    "avrò",
+    "canzone",
+    "sicuri",
+    "resterà",
+    "isolata",
+    "tappa",
+    "grande",
+    "successo",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "avrò",
+    "canzone",
+    "sicuri",
+    "resterà",
+    "isolata",
+    "tappa",
+    "grande",
+    "successo",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "00:01",
+   "end": "00:07",
+   "name": "I vincitore assarremo nella categoria nuove proposte Eros Ramazzotti.",
+   "category": "hook",
+   "source_title": "Eros Ramazzotti - Intervista + Terra promessa (Un milione al secondo 1984)",
+   "source_channel": "EmaP",
+   "summary": "I vincitore assarremo nella categoria nuove proposte Eros Ramazzotti.",
+   "topics": [
+    "I vincitore assarremo nella categoria nuove proposte Eros Ramazzotti.",
+    "vincitore",
+    "assarremo",
+    "categoria",
+    "nuove",
+    "proposte",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "vincitore",
+    "assarremo",
+    "categoria",
+    "nuove",
+    "proposte",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "01:14",
+   "end": "01:22",
+   "name": "Eros, guarda qua, chiede.",
+   "category": "hook",
+   "source_title": "Eros Ramazzotti - Intervista + Terra promessa (Un milione al secondo 1984)",
+   "source_channel": "EmaP",
+   "summary": "Eros, guarda qua, chiede. No, perché tanti dicono che invece grasso e magro e strano, qui bisogna fa vedere il muscoletto.",
+   "topics": [
+    "Eros, guarda qua, chiede.",
+    "eros",
+    "guarda",
+    "chiede",
+    "tanti",
+    "dicono",
+    "invece",
+    "grasso",
+    "magro",
+    "strano",
+    "bisogna",
+    "vedere",
+    "muscoletto",
+    "ramazzotti"
+   ],
+   "tags": [
+    "eros",
+    "guarda",
+    "chiede",
+    "tanti",
+    "dicono",
+    "invece",
+    "grasso",
+    "magro",
+    "strano",
+    "bisogna",
+    "vedere",
+    "muscoletto",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "01:10",
+   "end": "01:14",
+   "name": "No, devo fare una fotografia ad ogni ospite.",
+   "category": "micro",
+   "source_title": "Eros Ramazzotti - Intervista + Terra promessa (Un milione al secondo 1984)",
+   "source_channel": "EmaP",
+   "summary": "No, devo fare una fotografia ad ogni ospite. Ti piace, Eros, sono ammazzato, innanzitutto, ti piace.",
+   "topics": [
+    "No, devo fare una fotografia ad ogni ospite.",
+    "devo",
+    "fotografia",
+    "ospite",
+    "piace",
+    "eros",
+    "ammazzato",
+    "innanzitutto",
+    "ramazzotti"
+   ],
+   "tags": [
+    "devo",
+    "fotografia",
+    "ospite",
+    "piace",
+    "eros",
+    "ammazzato",
+    "innanzitutto",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "01:25",
+   "end": "01:35",
+   "name": "No, almeno così.",
+   "category": "micro",
+   "source_title": "Eros Ramazzotti - Intervista + Terra promessa (Un milione al secondo 1984)",
+   "source_channel": "EmaP",
+   "summary": "No, almeno così. Questo è per te. Vediamo dopo, eh?",
+   "topics": [
+    "No, almeno così.",
+    "almeno",
+    "così",
+    "vediamo",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "almeno",
+    "così",
+    "vediamo",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  }
+ ]
+}

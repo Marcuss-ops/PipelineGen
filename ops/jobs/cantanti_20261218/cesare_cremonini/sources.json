@@ -1,0 +1,46 @@
+{
+ "cesare_cremonini": {
+  "query": "Cesare Cremonini intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Cesare Cremonini",
+  "channel": "Rockol",
+  "channels": [
+   "Rockol",
+   "Sky",
+   "Vincy8484",
+   "radiodeejay",
+   "RadioLombardia TV"
+  ],
+  "folder_id": "1fMJyaGqriUy50criYa2kAq0jmW_8lVtM",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=7nyjU0dR8nM",
+   "https://www.youtube.com/watch?v=vCcvVU3nLyY",
+   "https://www.youtube.com/watch?v=aihQTeo_KwU",
+   "https://www.youtube.com/watch?v=HfOud9MTmms",
+   "https://www.youtube.com/watch?v=Ul3nx5U52uU"
+  ],
+  "titles": [
+   "Cesare Cremonini, le interviste di Rockol: i suoi \"Possibili scenari\"",
+   "E poi c'è Cattelan #EPCC - Intervista a Cesare Cremonini",
+   "cesare cremonini - intervista (invasioni barbariche) 1-2",
+   "Cesare Cremonini: il Best Of  \"2C2C\" e la nuova fidanzata 21enne. Intervista completa con fuori-onda",
+   "Cesare Cremonini - intervista @ Mattino Lombardia"
+  ],
+  "durations": [
+   345,
+   815,
+   790,
+   1912,
+   1310
+  ],
+  "upload_dates": [
+   "20171123",
+   "20150130",
+   "20101213",
+   "20191128",
+   "20171128"
+  ]
+ }
+}

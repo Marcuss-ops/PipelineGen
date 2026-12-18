@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=fHzbrhjqe4A",
+ "title": "L'intervista a Biagio Antonacci",
+ "channel": "Università di Foggia",
+ "subject": "Biagio Antonacci",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:00",
+   "end": "01:13",
+   "topic": ">> Il successo Il successo è arrivato quando ho capito che la musica per me era un contorno.",
+   "vector_description": "successo arrivato capito musica contorno contava canzoni modo scrivere suono chitarra autodidatta biagio antonacci",
+   "summary": ">> Il successo Il successo è arrivato quando ho capito che la musica per me era un contorno. Quello che quello che contava erano le mie canzoni in modo di scrivere, di essere quello. quello. Suono la chitarra d'autodidatta, suono"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:21",
+   "end": "01:29",
+   "topic": "una lunga carriera e da subito grandi collaborazioni.",
+   "vector_description": "lunga carriera subito grandi collaborazioni stadio martini ricordo quel periodo degli inizi biagio antonacci",
+   "summary": "una lunga carriera e da subito grandi collaborazioni. Ron, gli stadio, Mia Martini, che ricordo ha di quel periodo, degli inizi?"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:33",
+   "end": "01:46",
+   "topic": "Martini, avevo la stima da parte degli stadio, di Gaetano Correri, tutto di tutto l'ambiente bolognese, di Luc",
+   "vector_description": "martini avevo stima parte degli stadio gaetano correri ambiente bolognese lucio creduto biagio antonacci",
+   "summary": "Martini, avevo la stima da parte degli stadio, di Gaetano Correri, tutto di tutto l'ambiente bolognese, di Lucio Dalla Dalla che che mi ha creduto mi portò in touré con lui. Nella turné di cambio quando"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:21",
+   "end": "02:33",
+   "topic": "però dicono dalla voce che assomiglio a Biagio Tonacci.",
+   "vector_description": "dicono voce assomiglio biagio tonacci risate successo vero unica resta classifiche canzoni biagio antonacci",
+   "summary": "però dicono dalla voce che assomiglio a Biagio Tonacci. [risate] Questo è successo mio vero. Se se quella l'unica cosa che resta è quella. Non sono più le classifiche o la voce e le canzoni."
+  },
+  {
+   "clip_id": 5,
+   "start": "02:49",
+   "end": "03:01",
+   "topic": ">> Se dovesse dedicare, fare un augurio stasera alla comunità dell'Università di Foggia, prendendo spunto da u",
+   "vector_description": "dovesse dedicare augurio stasera comunità dell università foggia prendendo spunto canzone citerebbe biagio antonacci",
+   "summary": ">> Se dovesse dedicare, fare un augurio stasera alla comunità dell'Università di Foggia, prendendo spunto da una sua canzone, quale citerebbe? Ma liberatemi. È stata la canzone che mi ha liberato. Bisogna dire la verità. Nessuno dice la"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:51",
+   "end": "01:59",
+   "topic": "suo tour.",
+   "vector_description": "tour lucio vedeva lungo capiva giovane talento devo riconoscerglielo assolutamente biagio antonacci",
+   "summary": "suo tour. Quindi Lucio era uno che vedeva lungo, capiva se un giovane aveva talento o no e questo devo sempre riconoscerglielo assolutamente. Non mai"
+  },
+  {
+   "hook_id": 2,
+   "start": "02:05",
+   "end": "02:14",
+   "topic": "compleanno.",
+   "vector_description": "compleanno esatto epoca successo dettato numeri follower biaggio antonacci qual definizione avercela biagio antonacci",
+   "summary": "compleanno. >> Sì, esatto. In un'epoca in cui il successo è dettato dai numeri, dai follower, per Biaggio Antonacci, qual è la definizione di avercela fatta? Ma"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:51",
+   "end": "01:00",
+   "topic": "perché ero un animale da cortile, suonavo a modo mio di strumenti, non studiavo, non volevo studiarla.",
+   "vector_description": "animale cortile suonavo modo strumenti studiavo volevo studiarla successo sconfessato questi inizi biagio antonacci",
+   "summary": "perché ero un animale da cortile, suonavo a modo mio di strumenti, non studiavo, non volevo studiarla. Il successo ha sconfessato questi inizi?"
+  },
+  {
+   "micro_id": 2,
+   "start": "03:36",
+   "end": "03:46",
+   "topic": ">> Grazie per l'invito.",
+   "vector_description": "grazie invito vediamo concerto vieni certo perfetto quanta vita insieme musica biagio antonacci",
+   "summary": ">> Grazie per l'invito. Ci vediamo a concerto. Vieni. >> Certo. >> Perfetto. >> Quanta vita c'è. Quanta vita insieme a voi. Quanta vita [musica]"
+  }
+ ]
+}

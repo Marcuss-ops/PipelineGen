@@ -1,0 +1,401 @@
+{
+ "url": "https://www.youtube.com/watch?v=qWq3ChNka6M",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1V7tot1GV_BzBrM3yhOKeRM0-KEZnzWMO",
+  "subfolder_name": "20261218-clips-qWq3ChNka6M",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:12",
+   "end": "00:25",
+   "name": "gustando fino alla fine, perché insomma questi sono i primi ascolti e ed è sempre bello ascoltare una canzone",
+   "category": "interview",
+   "source_title": "Casa Battiti - intervista a Emma",
+   "source_channel": "Radio Norba",
+   "summary": "gustando fino alla fine, perché insomma questi sono i primi ascolti e ed è sempre bello ascoltare una canzone all'inizio e poi vedere man mano che cosa ti lascia. È bella anche la dicotomia utilizzata, no? Cioè il senso",
+   "topics": [
+    "gustando fino alla fine, perché insomma questi sono i primi ascolti e ed è sempre bello ascoltare una canzone",
+    "gustando",
+    "fino",
+    "fine",
+    "insomma",
+    "questi",
+    "primi",
+    "ascolti",
+    "bello",
+    "ascoltare",
+    "canzone",
+    "inizio",
+    "vedere",
+    "emma"
+   ],
+   "tags": [
+    "gustando",
+    "fino",
+    "fine",
+    "insomma",
+    "questi",
+    "primi",
+    "ascolti",
+    "bello",
+    "ascoltare",
+    "canzone",
+    "inizio",
+    "vedere",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "00:59",
+   "end": "01:12",
+   "name": "di tutto con serenità, anche con quel pizzico di malinconia.",
+   "category": "interview",
+   "source_title": "Casa Battiti - intervista a Emma",
+   "source_channel": "Radio Norba",
+   "summary": "di tutto con serenità, anche con quel pizzico di malinconia. E poi quando arriva la strofa di Fabri mi è devastante, quindi sono molto contenta di questa canzone. >> Hai chiamato tu lui, Emma? Cioè com'è nata questa collaborazione?",
+   "topics": [
+    "di tutto con serenità, anche con quel pizzico di malinconia.",
+    "serenità",
+    "quel",
+    "pizzico",
+    "malinconia",
+    "arriva",
+    "strofa",
+    "fabri",
+    "devastante",
+    "molto",
+    "contenta",
+    "canzone",
+    "chiamato",
+    "emma"
+   ],
+   "tags": [
+    "serenità",
+    "quel",
+    "pizzico",
+    "malinconia",
+    "arriva",
+    "strofa",
+    "fabri",
+    "devastante",
+    "molto",
+    "contenta",
+    "canzone",
+    "chiamato",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "01:58",
+   "end": "02:11",
+   "name": ">> Quindi mai con la FOMO tu.",
+   "category": "interview",
+   "source_title": "Casa Battiti - intervista a Emma",
+   "source_channel": "Radio Norba",
+   "summary": ">> Quindi mai con la FOMO tu. Sai la FOMO, la FOMO, ormai tutti con la FOMO. >> È un problema per il mio lavoro, ma io io sto vivo meglio e vivo bene con me stessa senza FOMO. >> Malinconica, ecco. >> Mi piace non mi piace a me piace fare le canzoni.",
+   "topics": [
+    ">> Quindi mai con la FOMO tu.",
+    "fomo",
+    "ormai",
+    "problema",
+    "lavoro",
+    "vivo",
+    "meglio",
+    "bene",
+    "stessa",
+    "malinconica",
+    "piace",
+    "canzoni",
+    "emma"
+   ],
+   "tags": [
+    "fomo",
+    "ormai",
+    "problema",
+    "lavoro",
+    "vivo",
+    "meglio",
+    "bene",
+    "stessa",
+    "malinconica",
+    "piace",
+    "canzoni",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "03:20",
+   "end": "03:34",
+   "name": "Eh.",
+   "category": "interview",
+   "source_title": "Casa Battiti - intervista a Emma",
+   "source_channel": "Radio Norba",
+   "summary": "Eh. >> Eh, non vedo l'ora. >> Cosa stai cucinando di buono? >> Ragà, tanta roba, posso dire un grandissimo grandissimo Vorrei sembrare presuntuosa, però la verità, è un grandissimo show, ci saranno tanti ospiti, dei momenti musicali proprio altissimi,",
+   "topics": [
+    "Eh.",
+    "vedo",
+    "stai",
+    "cucinando",
+    "buono",
+    "ragà",
+    "tanta",
+    "roba",
+    "posso",
+    "dire",
+    "grandissimo",
+    "vorrei",
+    "sembrare",
+    "emma"
+   ],
+   "tags": [
+    "vedo",
+    "stai",
+    "cucinando",
+    "buono",
+    "ragà",
+    "tanta",
+    "roba",
+    "posso",
+    "dire",
+    "grandissimo",
+    "vorrei",
+    "sembrare",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "03:52",
+   "end": "04:06",
+   "name": "Milano.",
+   "category": "interview",
+   "source_title": "Casa Battiti - intervista a Emma",
+   "source_channel": "Radio Norba",
+   "summary": "Milano. >> Perfetto, bello, bellissimo. >> Allora, Emma, ultima cosa, lo stiamo lo stiamo facendo con tutti gli artisti, ci parli di una canzone, il tuo battito dell'estate, quella canzone o di quest'anno, comunque, della tua vita che ti fa pensare >> dell'esta degli stati tue.",
+   "topics": [
+    "Milano.",
+    "milano",
+    "perfetto",
+    "bello",
+    "bellissimo",
+    "emma",
+    "ultima",
+    "stiamo",
+    "facendo",
+    "artisti",
+    "parli",
+    "canzone",
+    "battito"
+   ],
+   "tags": [
+    "milano",
+    "perfetto",
+    "bello",
+    "bellissimo",
+    "emma",
+    "ultima",
+    "stiamo",
+    "facendo",
+    "artisti",
+    "parli",
+    "canzone",
+    "battito"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "03:12",
+   "end": "03:20",
+   "name": ">> Tour, visto che abbiamo parlato di città, da Roma che ormai è casa tua, cioè c'è poco da fare.",
+   "category": "hook",
+   "source_title": "Casa Battiti - intervista a Emma",
+   "source_channel": "Radio Norba",
+   "summary": ">> Tour, visto che abbiamo parlato di città, da Roma che ormai è casa tua, cioè c'è poco da fare. Il 2 luglio si parte con questo tour. Eh.",
+   "topics": [
+    ">> Tour, visto che abbiamo parlato di città, da Roma che ormai è casa tua, cioè c'è poco da fare.",
+    "tour",
+    "visto",
+    "abbiamo",
+    "parlato",
+    "città",
+    "roma",
+    "ormai",
+    "casa",
+    "poco",
+    "luglio",
+    "parte",
+    "emma"
+   ],
+   "tags": [
+    "tour",
+    "visto",
+    "abbiamo",
+    "parlato",
+    "città",
+    "roma",
+    "ormai",
+    "casa",
+    "poco",
+    "luglio",
+    "parte",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "04:08",
+   "end": "04:17",
+   "name": ">> Una canzone?",
+   "category": "hook",
+   "source_title": "Casa Battiti - intervista a Emma",
+   "source_channel": "Radio Norba",
+   "summary": ">> Una canzone? >> Sì, una canzone che ti riporta a momenti belli che hai vissuto, anche lenti, eh, anzi, soprattutto forse lenti, che ti hanno fatto stare bene.",
+   "topics": [
+    ">> Una canzone?",
+    "canzone",
+    "riporta",
+    "momenti",
+    "belli",
+    "vissuto",
+    "lenti",
+    "anzi",
+    "soprattutto",
+    "forse",
+    "stare",
+    "bene",
+    "emma"
+   ],
+   "tags": [
+    "canzone",
+    "riporta",
+    "momenti",
+    "belli",
+    "vissuto",
+    "lenti",
+    "anzi",
+    "soprattutto",
+    "forse",
+    "stare",
+    "bene",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "00:04",
+   "end": "00:12",
+   "name": "[musica] >> Ed Emma ha di nuovo fatto centro, meravigliosa questa antidroga con Fabri Fibra.",
+   "category": "micro",
+   "source_title": "Casa Battiti - intervista a Emma",
+   "source_channel": "Radio Norba",
+   "summary": "[musica] >> Ed Emma ha di nuovo fatto centro, meravigliosa questa antidroga con Fabri Fibra. >> Grazie, grazie mille. Ce la stiamo",
+   "topics": [
+    "[musica] >> Ed Emma ha di nuovo fatto centro, meravigliosa questa antidroga con Fabri Fibra.",
+    "musica",
+    "emma",
+    "nuovo",
+    "centro",
+    "meravigliosa",
+    "antidroga",
+    "fabri",
+    "fibra",
+    "grazie",
+    "mille",
+    "stiamo"
+   ],
+   "tags": [
+    "musica",
+    "emma",
+    "nuovo",
+    "centro",
+    "meravigliosa",
+    "antidroga",
+    "fabri",
+    "fibra",
+    "grazie",
+    "mille",
+    "stiamo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "01:38",
+   "end": "01:47",
+   "name": "perché ecco, adesso parliamo per massimi sistemi, no?",
+   "category": "micro",
+   "source_title": "Casa Battiti - intervista a Emma",
+   "source_channel": "Radio Norba",
+   "summary": "perché ecco, adesso parliamo per massimi sistemi, no? L'estate ci vorrebbe sempre allegri, pronti, invece io odio l'estate, tipo, no?",
+   "topics": [
+    "perché ecco, adesso parliamo per massimi sistemi, no?",
+    "adesso",
+    "parliamo",
+    "massimi",
+    "sistemi",
+    "estate",
+    "vorrebbe",
+    "allegri",
+    "pronti",
+    "invece",
+    "odio",
+    "tipo",
+    "emma"
+   ],
+   "tags": [
+    "adesso",
+    "parliamo",
+    "massimi",
+    "sistemi",
+    "estate",
+    "vorrebbe",
+    "allegri",
+    "pronti",
+    "invece",
+    "odio",
+    "tipo",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  }
+ ]
+}

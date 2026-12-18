@@ -1,0 +1,46 @@
+{
+ "bobby_solo": {
+  "query": "Bobby Solo intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Bobby Solo",
+  "channel": "Rai",
+  "channels": [
+   "Rai",
+   "Vito Robbiani",
+   "EmaP",
+   "Simona Ventura Official",
+   "Alessandro Bonafiglia Riardo"
+  ],
+  "folder_id": "1knjrFBilAQb2yj0JjW-rMiGR-NCrHgq2",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=7t9LSwNEGKc",
+   "https://www.youtube.com/watch?v=xQalyNJ6h7E",
+   "https://www.youtube.com/watch?v=mow2sfqB9G8",
+   "https://www.youtube.com/watch?v=j6lJi1VVSos",
+   "https://www.youtube.com/watch?v=8eegGuSBHXw"
+  ],
+  "titles": [
+   "L'intervista a Bobby Solo - Domenica In 29/12/2024",
+   "Bobby Solo o solamente... (intervista)",
+   "Bobby Solo - Intervista + Straniero (Un milione al secondo 1983)",
+   "Simona Ventura intervista Bobby Solo",
+   "Intervista a BOBBY SOLO - La sua storia in 33 min"
+  ],
+  "durations": [
+   1113,
+   162,
+   338,
+   638,
+   2034
+  ],
+  "upload_dates": [
+   "20241231",
+   "20260327",
+   "20230422",
+   "20210801",
+   "20201117"
+  ]
+ }
+}

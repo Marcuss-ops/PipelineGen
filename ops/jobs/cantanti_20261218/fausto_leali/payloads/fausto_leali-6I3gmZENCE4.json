@@ -1,0 +1,631 @@
+{
+ "url": "https://www.youtube.com/watch?v=6I3gmZENCE4",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1O83iJJLriUcV1LH0xDcOUuYnF4ZbSTKM",
+  "subfolder_name": "20261218-clips-6I3gmZENCE4",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:09",
+   "end": "02:21",
+   "name": "Amore, amor, che mai sarà di me, don, don, don, don, don, don, don, don, don, don, don, così, per io.",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Amore, amor, che mai sarà di me, don, don, don, don, don, don, don, don, don, don, don, così, per io. Beh, con più voce, ovviamente.",
+   "topics": [
+    "Amore, amor, che mai sarà di me, don, don, don, don, don, don, don, don, don, don, don, così, per io.",
+    "amore",
+    "amor",
+    "sarà",
+    "così",
+    "voce",
+    "ovviamente",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "amore",
+    "amor",
+    "sarà",
+    "così",
+    "voce",
+    "ovviamente",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "02:28",
+   "end": "02:42",
+   "name": "Sai che non si può più dire, no?",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Sai che non si può più dire, no? Ah, me lo dici, ho pagato la vera. No, ti dirò, bianco e diversamente bianco, va bene? Diversamente bianco, esatto. Però, insomma, tu sei sempre stato quello con la voce più nera, ma la voce nera, da Rocker, da questa canzone.",
+   "topics": [
+    "Sai che non si può più dire, no?",
+    "dire",
+    "dici",
+    "pagato",
+    "vera",
+    "dirò",
+    "bianco",
+    "diversamente",
+    "bene",
+    "esatto",
+    "insomma",
+    "voce",
+    "nera",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "dire",
+    "dici",
+    "pagato",
+    "vera",
+    "dirò",
+    "bianco",
+    "diversamente",
+    "bene",
+    "esatto",
+    "insomma",
+    "voce",
+    "nera",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "04:38",
+   "end": "04:51",
+   "name": "Sono disoccupato due anni a casa.",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Sono disoccupato due anni a casa. Però in due anni avrei avuto maniera di poterci pensare. Continuo scrivere i canzoni e fare cose, spero che poi piacciono la gente, inutilemente. Fantastico. Un altro a chi? Ultimo?",
+   "topics": [
+    "Sono disoccupato due anni a casa.",
+    "disoccupato",
+    "anni",
+    "casa",
+    "avrei",
+    "avuto",
+    "maniera",
+    "poterci",
+    "pensare",
+    "continuo",
+    "scrivere",
+    "canzoni",
+    "cose",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "disoccupato",
+    "anni",
+    "casa",
+    "avrei",
+    "avuto",
+    "maniera",
+    "poterci",
+    "pensare",
+    "continuo",
+    "scrivere",
+    "canzoni",
+    "cose",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "04:56",
+   "end": "05:09",
+   "name": "Sempre meglio, viene.",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Sempre meglio, viene. Sempre meglio, vedi che ti faccio scaldare la voce, guarda i vocali. A chi daresti il prossimo scetro del festival di San Remo? A questi ragazzi giovani, che però dal pubblico un po' così,",
+   "topics": [
+    "Sempre meglio, viene.",
+    "meglio",
+    "vedi",
+    "faccio",
+    "scaldare",
+    "voce",
+    "guarda",
+    "vocali",
+    "daresti",
+    "prossimo",
+    "scetro",
+    "festival",
+    "remo",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "meglio",
+    "vedi",
+    "faccio",
+    "scaldare",
+    "voce",
+    "guarda",
+    "vocali",
+    "daresti",
+    "prossimo",
+    "scetro",
+    "festival",
+    "remo",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "06:09",
+   "end": "06:23",
+   "name": "Hanno visto che dopo il successo di Eretta Berti, tutti vanno cercando.",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Hanno visto che dopo il successo di Eretta Berti, tutti vanno cercando. No, ma anche prima. No, ma anche prima c'erano delle collaborazioni. Sono stato io che, quando ho fatto il disco più importante nella mia vita, quindi parlo 2016",
+   "topics": [
+    "Hanno visto che dopo il successo di Eretta Berti, tutti vanno cercando.",
+    "visto",
+    "successo",
+    "eretta",
+    "berti",
+    "vanno",
+    "cercando",
+    "collaborazioni",
+    "disco",
+    "importante",
+    "vita",
+    "parlo",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "visto",
+    "successo",
+    "eretta",
+    "berti",
+    "vanno",
+    "cercando",
+    "collaborazioni",
+    "disco",
+    "importante",
+    "vita",
+    "parlo",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "06:44",
+   "end": "06:58",
+   "name": "un reggae di una canzone classica napoletana, Vierno, e andò anche in classifica.",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "un reggae di una canzone classica napoletana, Vierno, e andò anche in classifica. Fu un discreto successo. Ho voluto riprenderla pensando a Clementino, che lo chiamai dicendo...",
+   "topics": [
+    "un reggae di una canzone classica napoletana, Vierno, e andò anche in classifica.",
+    "reggae",
+    "canzone",
+    "classica",
+    "napoletana",
+    "vierno",
+    "andò",
+    "classifica",
+    "discreto",
+    "successo",
+    "voluto",
+    "riprenderla",
+    "pensando",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "reggae",
+    "canzone",
+    "classica",
+    "napoletana",
+    "vierno",
+    "andò",
+    "classifica",
+    "discreto",
+    "successo",
+    "voluto",
+    "riprenderla",
+    "pensando",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "09:40",
+   "end": "09:54",
+   "name": "Va bene, benissimo.",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Va bene, benissimo. Non è male, no? Siamo un po' fuori in quadratura. Però... Con la musica non c'entra niente, oppure sono un uomo di colore. Però, ecco, quella canzone lì aveva invece",
+   "topics": [
+    "Va bene, benissimo.",
+    "bene",
+    "benissimo",
+    "male",
+    "fuori",
+    "quadratura",
+    "musica",
+    "entra",
+    "niente",
+    "oppure",
+    "uomo",
+    "colore",
+    "canzone",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "bene",
+    "benissimo",
+    "male",
+    "fuori",
+    "quadratura",
+    "musica",
+    "entra",
+    "niente",
+    "oppure",
+    "uomo",
+    "colore",
+    "canzone",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "10:30",
+   "end": "10:43",
+   "name": "Quindi, dicendo bianco-nero, non sono della Juve, capisci?",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Quindi, dicendo bianco-nero, non sono della Juve, capisci? Ecco, per me, che davvero penso è che no. Va bene. Ti accontenterò. Senti Fausto, che cosa possiamo dire ancora della tua vita?",
+   "topics": [
+    "Quindi, dicendo bianco-nero, non sono della Juve, capisci?",
+    "dicendo",
+    "bianco",
+    "nero",
+    "juve",
+    "capisci",
+    "davvero",
+    "penso",
+    "bene",
+    "accontenterò",
+    "senti",
+    "fausto",
+    "possiamo",
+    "leali"
+   ],
+   "tags": [
+    "dicendo",
+    "bianco",
+    "nero",
+    "juve",
+    "capisci",
+    "davvero",
+    "penso",
+    "bene",
+    "accontenterò",
+    "senti",
+    "fausto",
+    "possiamo",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "18:08",
+   "end": "18:22",
+   "name": "Sì, no!",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Sì, no! Voglio dire, hai fatto un'altra tonalità? Hai fatto un'altra tonalità? Qual era la mia tonalità? Tu dovessi cantare tre toni sopra di me. Perché la donna ha questa vocalità. Ah!",
+   "topics": [
+    "Sì, no!",
+    "voglio",
+    "dire",
+    "altra",
+    "tonalità",
+    "qual",
+    "dovessi",
+    "cantare",
+    "toni",
+    "sopra",
+    "donna",
+    "vocalità",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "voglio",
+    "dire",
+    "altra",
+    "tonalità",
+    "qual",
+    "dovessi",
+    "cantare",
+    "toni",
+    "sopra",
+    "donna",
+    "vocalità",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "13:03",
+   "end": "13:13",
+   "name": "chitarra, arrangiati.",
+   "category": "hook",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "chitarra, arrangiati. Perché chi suonava la chitarra, tuo padre? No, nessuno. Nessuno? Io mi sono arrangiato, ho messo in piedi due o tre accordi, poi dopo ho trovato, pensa uno che poi",
+   "topics": [
+    "chitarra, arrangiati.",
+    "chitarra",
+    "arrangiati",
+    "suonava",
+    "padre",
+    "nessuno",
+    "arrangiato",
+    "messo",
+    "piedi",
+    "accordi",
+    "trovato",
+    "pensa",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "chitarra",
+    "arrangiati",
+    "suonava",
+    "padre",
+    "nessuno",
+    "arrangiato",
+    "messo",
+    "piedi",
+    "accordi",
+    "trovato",
+    "pensa",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "16:40",
+   "end": "16:49",
+   "name": "Se tu hai lavorato con tanti donne, quale è stata la migliore?",
+   "category": "hook",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Se tu hai lavorato con tanti donne, quale è stata la migliore? Questo non potrò mai dirtelo, però... No, lo devi dire!",
+   "topics": [
+    "Se tu hai lavorato con tanti donne, quale è stata la migliore?",
+    "lavorato",
+    "tanti",
+    "donne",
+    "migliore",
+    "potrò",
+    "dirtelo",
+    "devi",
+    "dire",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "lavorato",
+    "tanti",
+    "donne",
+    "migliore",
+    "potrò",
+    "dirtelo",
+    "devi",
+    "dire",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "17:25",
+   "end": "17:33",
+   "name": "E' stata lei a chiamarmi, quindi poi io l'ho richiamata nel 2016 per invitarla a cantare...",
+   "category": "hook",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "E' stata lei a chiamarmi, quindi poi io l'ho richiamata nel 2016 per invitarla a cantare... E l'ha fatto?",
+   "topics": [
+    "E' stata lei a chiamarmi, quindi poi io l'ho richiamata nel 2016 per invitarla a cantare...",
+    "chiamarmi",
+    "richiamata",
+    "invitarla",
+    "cantare",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "chiamarmi",
+    "richiamata",
+    "invitarla",
+    "cantare",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "04:01",
+   "end": "04:09",
+   "name": "Sì, ma allora quest'anno chiaramente dire che uno sta preparando un tour...",
+   "category": "micro",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Sì, ma allora quest'anno chiaramente dire che uno sta preparando un tour... Ci sarà un tour? Un tour è un po' difficile.",
+   "topics": [
+    "Sì, ma allora quest'anno chiaramente dire che uno sta preparando un tour...",
+    "quest",
+    "anno",
+    "chiaramente",
+    "dire",
+    "preparando",
+    "tour",
+    "sarà",
+    "difficile",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "quest",
+    "anno",
+    "chiaramente",
+    "dire",
+    "preparando",
+    "tour",
+    "sarà",
+    "difficile",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "05:21",
+   "end": "05:31",
+   "name": "Ah, bravo.",
+   "category": "micro",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Ah, bravo. Perché? Perché ha fatto una cosa straordinaria. Ma io non sono contro i giovani, ci mancherebbe. E' stato giovane anche io.",
+   "topics": [
+    "Ah, bravo.",
+    "bravo",
+    "straordinaria",
+    "contro",
+    "giovani",
+    "mancherebbe",
+    "giovane",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "bravo",
+    "straordinaria",
+    "contro",
+    "giovani",
+    "mancherebbe",
+    "giovane",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  },
+  {
+   "start": "11:19",
+   "end": "11:28",
+   "name": "Sfere basta?",
+   "category": "micro",
+   "source_title": "Simona Ventura intervista Fausto Leali",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Sfere basta? Ma lo lanciamo, Sfere basta, ragazzi. È bellissimo Fausto Leali, Sfere basta, ragazzi.",
+   "topics": [
+    "Sfere basta?",
+    "sfere",
+    "basta",
+    "lanciamo",
+    "ragazzi",
+    "bellissimo",
+    "fausto",
+    "leali"
+   ],
+   "tags": [
+    "sfere",
+    "basta",
+    "lanciamo",
+    "ragazzi",
+    "bellissimo",
+    "fausto",
+    "leali"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Fausto Leali"
+   ]
+  }
+ ]
+}

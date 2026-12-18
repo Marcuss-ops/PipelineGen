@@ -19,6 +19,7 @@ package usecase
 
 import (
 	"context"
+	"os"
 
 	"go.uber.org/zap"
 
@@ -87,8 +88,15 @@ func (u *ProcessYouTubeSegmentUseCase) step2_CacheLookup(
 		// complete enough to satisfy the canonical SQLite/Drive gate. Older
 		// rows may have a Drive ID but missing duration/hash; those must be
 		// reprocessed so a green cache response cannot preserve partial state.
+		//
+		// Deferred delivery (ticket #135): a clip committed with a durable
+		// delivery intent legitimately has no Drive ID yet while status is
+		// pending. Reusing its certified local artifact avoids re-cutting the
+		// segment when the job re-enters to observe delivery completion; the
+		// pending intent is already committed with the row.
 		cacheComplete := existingItem != nil && existingItem.Duration > 0 &&
-			existingItem.ContentSHA256 != "" && existingItem.DriveFileID != ""
+			existingItem.ContentSHA256 != "" &&
+			(existingItem.DriveFileID != "" || deferredArtifactReusable(existingItem))
 		if cacheErr == nil && exists && cacheComplete {
 			out.Item.LocalPath = existingItem.LocalPath
 			out.Item.ContentSHA256 = existingItem.ContentSHA256
@@ -103,4 +111,19 @@ func (u *ProcessYouTubeSegmentUseCase) step2_CacheLookup(
 		}
 	}
 	return false, nil
+}
+
+// deferredArtifactReusable reports whether a clip committed with deferred
+// Drive delivery still has the certified local bytes on disk. The pending
+// outbox intent carries the same SHA/size, so serving this artifact again
+// cannot publish different bytes.
+func deferredArtifactReusable(item *youtubetypes.ExtractItem) bool {
+	if item == nil || item.DeliveryStatus != youtubetypes.DeliveryStatusPending {
+		return false
+	}
+	if item.LocalPath == "" {
+		return false
+	}
+	info, err := os.Stat(item.LocalPath)
+	return err == nil && !info.IsDir() && info.Size() > 0
 }

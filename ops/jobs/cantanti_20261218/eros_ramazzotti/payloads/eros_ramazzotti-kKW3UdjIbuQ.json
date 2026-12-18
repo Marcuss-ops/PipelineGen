@@ -1,0 +1,403 @@
+{
+ "url": "https://www.youtube.com/watch?v=kKW3UdjIbuQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1QwOu-zDiBG2TEKGawP6SlWlAb1QboxBy",
+  "subfolder_name": "20261218-clips-kKW3UdjIbuQ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:00",
+   "end": "00:08",
+   "name": "E adesso facciamo un po' di musica con un ragazzo molto simpatico e molto bravo, Eros Ramazzotti!",
+   "category": "interview",
+   "source_title": "Pronto, Raffaella? 1984-85-Raffaella Carra' intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "E adesso facciamo un po' di musica con un ragazzo molto simpatico e molto bravo, Eros Ramazzotti! Eccolo qua!",
+   "topics": [
+    "E adesso facciamo un po' di musica con un ragazzo molto simpatico e molto bravo, Eros Ramazzotti!",
+    "adesso",
+    "facciamo",
+    "musica",
+    "ragazzo",
+    "molto",
+    "simpatico",
+    "bravo",
+    "eros",
+    "ramazzotti",
+    "eccolo"
+   ],
+   "tags": [
+    "adesso",
+    "facciamo",
+    "musica",
+    "ragazzo",
+    "molto",
+    "simpatico",
+    "bravo",
+    "eros",
+    "ramazzotti",
+    "eccolo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "02:08",
+   "end": "02:22",
+   "name": "subito dopo la tua vittoria a Sanremo, nel girone dei debuttanti, dei giovani, nel Sanremo 84, esattamente.",
+   "category": "interview",
+   "source_title": "Pronto, Raffaella? 1984-85-Raffaella Carra' intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "subito dopo la tua vittoria a Sanremo, nel girone dei debuttanti, dei giovani, nel Sanremo 84, esattamente. Adesso, è cambiata la tua vita da allora?",
+   "topics": [
+    "subito dopo la tua vittoria a Sanremo, nel girone dei debuttanti, dei giovani, nel Sanremo 84, esattamente.",
+    "subito",
+    "vittoria",
+    "sanremo",
+    "girone",
+    "debuttanti",
+    "giovani",
+    "esattamente",
+    "adesso",
+    "cambiata",
+    "vita",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "subito",
+    "vittoria",
+    "sanremo",
+    "girone",
+    "debuttanti",
+    "giovani",
+    "esattamente",
+    "adesso",
+    "cambiata",
+    "vita",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "02:33",
+   "end": "02:46",
+   "name": "Non è cambiato il carattro?",
+   "category": "interview",
+   "source_title": "Pronto, Raffaella? 1984-85-Raffaella Carra' intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "Non è cambiato il carattro? Ti vedo un po' più maturo, un po' più calmo, un po' più... No, sono emozionadissimo lo stesso anche. Sì, è emozionato anche dopo un anno. Senti, adesso a Sanremo, ti presenterai nel girone dei big, nel 85, no?",
+   "topics": [
+    "Non è cambiato il carattro?",
+    "cambiato",
+    "carattro",
+    "vedo",
+    "maturo",
+    "calmo",
+    "emozionadissimo",
+    "stesso",
+    "emozionato",
+    "anno",
+    "senti",
+    "adesso",
+    "sanremo",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "cambiato",
+    "carattro",
+    "vedo",
+    "maturo",
+    "calmo",
+    "emozionadissimo",
+    "stesso",
+    "emozionato",
+    "anno",
+    "senti",
+    "adesso",
+    "sanremo",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "03:35",
+   "end": "03:49",
+   "name": "E poi porgi agli altri.",
+   "category": "interview",
+   "source_title": "Pronto, Raffaella? 1984-85-Raffaella Carra' intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "E poi porgi agli altri. Allora, adesso io ti faccio cantare la canzone e dopo il telegiornale chiacchieremo un altro po' perché hai un sacco di ammiratrici che volevano che tu venissi al programma. E oggi abbiamo qui Eros Ramazzotti, che passo dall'altra parte e ci cantrà...",
+   "topics": [
+    "E poi porgi agli altri.",
+    "porgi",
+    "agli",
+    "altri",
+    "adesso",
+    "faccio",
+    "cantare",
+    "canzone",
+    "telegiornale",
+    "chiacchieremo",
+    "altro",
+    "sacco",
+    "ammiratrici",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "porgi",
+    "agli",
+    "altri",
+    "adesso",
+    "faccio",
+    "cantare",
+    "canzone",
+    "telegiornale",
+    "chiacchieremo",
+    "altro",
+    "sacco",
+    "ammiratrici",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "03:49",
+   "end": "04:02",
+   "name": "Mi ritrovo, mi ritrovo, mi trovo...",
+   "category": "interview",
+   "source_title": "Pronto, Raffaella? 1984-85-Raffaella Carra' intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "Mi ritrovo, mi ritrovo, mi trovo... come l'altra volta, tutto identico. Ci canterà Buongiorno Bambina, dandovi alcuni consigli che però tiene anche lui in considerazione. Giusto? Eccolo qua. Eros Ramazzotti.",
+   "topics": [
+    "Mi ritrovo, mi ritrovo, mi trovo...",
+    "ritrovo",
+    "trovo",
+    "altra",
+    "volta",
+    "identico",
+    "canterà",
+    "buongiorno",
+    "bambina",
+    "dandovi",
+    "alcuni",
+    "consigli",
+    "tiene",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "ritrovo",
+    "trovo",
+    "altra",
+    "volta",
+    "identico",
+    "canterà",
+    "buongiorno",
+    "bambina",
+    "dandovi",
+    "alcuni",
+    "consigli",
+    "tiene",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "00:33",
+   "end": "00:43",
+   "name": "Ecco, e come andate?",
+   "category": "hook",
+   "source_title": "Pronto, Raffaella? 1984-85-Raffaella Carra' intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "Ecco, e come andate? Si vince, si vince? No, a vince non diciamo quasi mai. Bene, mi fa piacere. Perché incontriamo squadre fortissime, però ce n'avevamo più.",
+   "topics": [
+    "Ecco, e come andate?",
+    "andate",
+    "vince",
+    "diciamo",
+    "quasi",
+    "bene",
+    "piacere",
+    "incontriamo",
+    "squadre",
+    "fortissime",
+    "avevamo",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "andate",
+    "vince",
+    "diciamo",
+    "quasi",
+    "bene",
+    "piacere",
+    "incontriamo",
+    "squadre",
+    "fortissime",
+    "avevamo",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "02:51",
+   "end": "03:01",
+   "name": "Io direi, l'importante è rimanere se stesso, porgere al pubblico quello che si ha dentro.",
+   "category": "hook",
+   "source_title": "Pronto, Raffaella? 1984-85-Raffaella Carra' intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "Io direi, l'importante è rimanere se stesso, porgere al pubblico quello che si ha dentro. Guarda, o sei emozionato, o sei usanto, perché sei di una dolcezza, ma non ti capisci.",
+   "topics": [
+    "Io direi, l'importante è rimanere se stesso, porgere al pubblico quello che si ha dentro.",
+    "importante",
+    "rimanere",
+    "stesso",
+    "porgere",
+    "pubblico",
+    "dentro",
+    "guarda",
+    "emozionato",
+    "usanto",
+    "dolcezza",
+    "capisci",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "importante",
+    "rimanere",
+    "stesso",
+    "porgere",
+    "pubblico",
+    "dentro",
+    "guarda",
+    "emozionato",
+    "usanto",
+    "dolcezza",
+    "capisci",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "00:19",
+   "end": "00:29",
+   "name": "Una maggio mio personale, questo.",
+   "category": "micro",
+   "source_title": "Pronto, Raffaella? 1984-85-Raffaella Carra' intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "Una maggio mio personale, questo. Una maggio tuo personale, grazie, grazie, lo appoggio qua. Buongiorno, come stai? Scusa. E' bene? Bene, sì. E questo pallone?",
+   "topics": [
+    "Una maggio mio personale, questo.",
+    "maggio",
+    "personale",
+    "grazie",
+    "appoggio",
+    "buongiorno",
+    "stai",
+    "scusa",
+    "bene",
+    "pallone",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "maggio",
+    "personale",
+    "grazie",
+    "appoggio",
+    "buongiorno",
+    "stai",
+    "scusa",
+    "bene",
+    "pallone",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "01:55",
+   "end": "02:05",
+   "name": "Ah, ogni domenica?",
+   "category": "micro",
+   "source_title": "Pronto, Raffaella? 1984-85-Raffaella Carra' intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "Ah, ogni domenica? Sì. Sono praticamente un campionato... Una cosa più importante per noi è che lo facciamo in beneficenza per gli altri, per chi ha bisogno. Certo.",
+   "topics": [
+    "Ah, ogni domenica?",
+    "domenica",
+    "praticamente",
+    "campionato",
+    "importante",
+    "facciamo",
+    "beneficenza",
+    "altri",
+    "bisogno",
+    "certo",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "domenica",
+    "praticamente",
+    "campionato",
+    "importante",
+    "facciamo",
+    "beneficenza",
+    "altri",
+    "bisogno",
+    "certo",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  }
+ ]
+}

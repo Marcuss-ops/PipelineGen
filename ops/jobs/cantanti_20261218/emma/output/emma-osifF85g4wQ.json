@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=osifF85g4wQ",
+ "title": "Emma e Alessandra Amoroso: ecco chi è il vero \"Pezzo di cuore\" | Interviste RDS",
+ "channel": "RDS 100% Grandi Successi",
+ "subject": "Emma",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:07",
+   "end": "00:21",
+   "topic": "[Risate] comunque non ho capito perché troppo girone girone l'idea di questo duetto parte da me per aprire il",
+   "vector_description": "risate comunque capito troppo girone idea duetto parte aprire ottimista canzone ultimata emma",
+   "summary": "[Risate] comunque non ho capito perché troppo girone girone l'idea di questo duetto parte da me per aprire il 2021 un po più ottimista la canzone è stata ultimata mi sono resa conto che era perfetta per"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:26",
+   "end": "00:39",
+   "topic": "subito molto presente e accettato dal primo istante ho deciso di farlo adesso perché perché adesso li avevo se",
+   "vector_description": "subito molto presente accettato primo istante deciso farlo adesso avevo sentito momento emma",
+   "summary": "subito molto presente e accettato dal primo istante ho deciso di farlo adesso perché perché adesso li avevo sentito che era il momento giusto era un momento dettato veramente da da una volontà personale"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:36",
+   "end": "01:50",
+   "topic": "il piacere di cantare con lei di guardarci negli occhi e di essere per quei tre minuti e mezzo la stessa cosa",
+   "vector_description": "piacere cantare guardarci occhi quei minuti mezzo stessa energia amore verità sincerità emma",
+   "summary": "il piacere di cantare con lei di guardarci negli occhi e di essere per quei tre minuti e mezzo la stessa cosa energia amore verità sincerità voglia di"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:54",
+   "end": "03:07",
+   "topic": "portiamo molte cose dal salento una passata di pomodoro che prima era mia madre frisell pasta fatta in casa il",
+   "vector_description": "portiamo molte cose salento passata pomodoro madre frisell pasta fatta casa caffè emma",
+   "summary": "portiamo molte cose dal salento una passata di pomodoro che prima era mia madre frisell pasta fatta in casa il caffè come si può dire che sono tutte brutte parole prendiamo in dialetto salentino è sempre"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:07",
+   "end": "03:20",
+   "topic": "quello sempre ma però no tanto parliamo spesso dialetto reggiano con stai ci si becca voce esultare è stata io",
+   "vector_description": "tanto parliamo spesso dialetto reggiano stai becca voce esultare pezzati pure faccio emma",
+   "summary": "quello sempre ma però no tanto parliamo spesso dialetto reggiano con stai ci si becca voce esultare è stata io sono più pezzati pure faccio amoroso di cognome"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:54",
+   "end": "02:03",
+   "topic": "che non è che non è scontata speriamo possa dare tutte le vibrazioni positive che ha dato noi veramente che po",
+   "vector_description": "scontata speriamo possa dare vibrazioni positive dato veramente carezza cuore emma",
+   "summary": "che non è che non è scontata speriamo possa dare tutte le vibrazioni positive che ha dato noi veramente che possa fare una carezza il cuore perché"
+  },
+  {
+   "hook_id": 2,
+   "start": "02:19",
+   "end": "02:28",
+   "topic": "me vederci tutti e due lì in quello studio da dove è partito tutto è stato un momento di grande emozione per t",
+   "vector_description": "vederci studio partito momento grande emozione soprattutto madonna tremavano emma",
+   "summary": "me vederci tutti e due lì in quello studio da dove è partito tutto è stato un momento di grande emozione per tutti soprattutto per lei madonna ci tremavano"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:07",
+   "end": "02:17",
+   "topic": "quando l'abbiamo presentato da amici per la prima volta è stato secondo me un grande momento per tutti penso a",
+   "vector_description": "abbiamo presentato amici volta secondo grande momento penso realtà emma",
+   "summary": "quando l'abbiamo presentato da amici per la prima volta è stato secondo me un grande momento per tutti penso anche per lei che poi in realtà ci"
+  },
+  {
+   "micro_id": 2,
+   "start": "02:33",
+   "end": "02:40",
+   "topic": "ognuno cercava conforto nell'altra niente avevamo gli occhi del terrore perché poi lo studio del pomeridiano d",
+   "vector_description": "ognuno cercava conforto nell altra niente avevamo occhi terrore studio pomeridiano emma",
+   "summary": "ognuno cercava conforto nell'altra niente avevamo gli occhi del terrore perché poi lo studio del pomeridiano di"
+  }
+ ]
+}

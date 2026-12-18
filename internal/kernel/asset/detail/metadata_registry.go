@@ -84,6 +84,8 @@ var allowedMetadataKeys = []MetadataKeySpec{
 	{Key: "provider.normalization_mode", Owner: "cmd/admin/internal/drive/", Type: "string", Doc: "Records how a derived stock asset was produced (\"derived\") without modifying the original Drive file."},
 	{Key: "provider.normalization_profile", Owner: "cmd/admin/internal/drive/", Type: "string", Doc: "Names the assembly-ready profile applied to a derived normalized stock copy."},
 	{Key: "provider.normalized_sha256", Owner: "cmd/admin/internal/drive/", Type: "string", Doc: "SHA-256 of the derived normalized stock copy before Drive upload."},
+	{Key: "provider.no_speech", Owner: "internal/capabilities/assets/texttracks/", Type: "bool", Doc: "Declares that the asset has no spoken audio (NO_SPEECH); on-demand subtitle translation is skipped and fails typed."},
+	{Key: "provider.speech_present", Owner: "internal/capabilities/assets/texttracks/", Type: "bool", Doc: "Explicit speech presence declaration; false (or 0) marks the asset NO_SPEECH."},
 	{Key: "provider.size_stale", Owner: "internal/app/modules/script/", Type: "string", Doc: "Marks the saved asset size as stale (\"true\" or \"1\") after an in-place Drive replacement, so the catalogue-first resolver re-reads the measured size."},
 	{Key: "provider.source_asset_id", Owner: "cmd/admin/internal/drive/", Type: "string", Doc: "Catalog asset ID of the original Drive file from which a derived stock copy was normalized."},
 	{Key: "provider.source_drive_file_id", Owner: "cmd/admin/internal/drive/", Type: "string", Doc: "Drive file ID of the original untouched file from which a derived stock copy was normalized."},

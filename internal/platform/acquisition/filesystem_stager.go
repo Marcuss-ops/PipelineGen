@@ -87,6 +87,12 @@ type FilesystemStager struct {
 	stagingRoot string
 	fetch       FetchFn
 	log         *zap.Logger
+	// minFreeBytes is the free-space floor required before a fetch starts
+	// (ticket #142 staging disk budget). 0 keeps DefaultStagingMinFreeBytes.
+	minFreeBytes int64
+	// freeSpaceFn measures free bytes at the staging root; a test seam with
+	// the production syscallStatfs default.
+	freeSpaceFn func(path string) (int64, error)
 
 	mu    sync.Mutex
 	byTok map[string]appacq.PrepareContext // cache: CleanupToken → in-memory PrepareContext
@@ -99,6 +105,11 @@ type FilesystemStager struct {
 	prepareLocks   map[string]*prepareLockEntry
 }
 
+// DefaultStagingMinFreeBytes is the safety floor on the staging filesystem
+// (1 GiB, matching artifact staging). A fetch refuses to start below it so a
+// near-full disk fails typed instead of filling to ENOSPC mid-download.
+const DefaultStagingMinFreeBytes int64 = 1 << 30
+
 // Options bundles construction-time configuration for FilesystemStager.
 // StagingRoot is REQUIRED (where files live); Fetch is REQUIRED (how
 // bytes arrive); Log is optional (zap.NewNop default).
@@ -106,6 +117,10 @@ type Options struct {
 	StagingRoot string
 	Fetch       FetchFn
 	Log         *zap.Logger
+	// MinFreeBytes is the free-space floor (bytes) that must remain on the
+	// staging filesystem before a new download starts. 0 keeps the default
+	// DefaultStagingMinFreeBytes; negative disables the check.
+	MinFreeBytes int64
 }
 
 // NewFilesystemStager constructs the canonical FS-backed SourceStager.
@@ -136,10 +151,16 @@ func NewFilesystemStager(opts Options) (*FilesystemStager, error) {
 	if opts.Log == nil {
 		opts.Log = zap.NewNop()
 	}
+	minFree := opts.MinFreeBytes
+	if minFree == 0 {
+		minFree = DefaultStagingMinFreeBytes
+	}
 	return &FilesystemStager{
 		stagingRoot:  opts.StagingRoot,
 		fetch:        opts.Fetch,
 		log:          opts.Log,
+		minFreeBytes: minFree,
+		freeSpaceFn:  syscallStatfs,
 		byTok:        make(map[string]appacq.PrepareContext),
 		prepareLocks: make(map[string]*prepareLockEntry),
 	}, nil

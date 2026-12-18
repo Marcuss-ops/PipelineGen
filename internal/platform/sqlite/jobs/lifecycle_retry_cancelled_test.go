@@ -13,6 +13,7 @@ package jobs
 
 import (
 	"context"
+	"fmt"
 	"sync"
 	"testing"
 	"time"
@@ -141,4 +142,92 @@ func TestRequeueDueRetries_ConcurrentSweepersAreSilentNoOps(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, job.StatusQueued, j.Status)
 	require.Nil(t, j.DeferredUntil)
+}
+
+// One slot release must not wake every parked job and recreate a retry storm.
+func TestRequeueDeferredLongformOnePerRelease(t *testing.T) {
+	store, db := setupLifecycleTestDB(t)
+	ctx := context.Background()
+	for _, row := range []struct{ id, kind, status, reason string }{
+		{"a", "script.generate", "RETRY_WAIT", "script longform lane busy: wait"},
+		{"b", "script.generate", "RETRY_WAIT", "script longform lane busy: wait"},
+		{"c", "script.generate", "CANCELLED", "script longform lane busy"},
+		{"d", "script.generate", "RUNNING", "script longform lane busy"},
+		{"e", "script.generate", "RETRY_WAIT", "remote unavailable"},
+		{"f", "other", "RETRY_WAIT", "script longform lane busy"},
+	} {
+		_, err := db.ExecContext(ctx, `INSERT INTO jobs (id,type,payload_json,status,created_at,updated_at,revision,max_retries,retry_count,progress,error,correlation_id,deferred_until)
+   VALUES (?,?,'{}',?,'2026-12-18T00:00:00Z','2026-12-18T00:00:00Z',1,3,0,0,?,?,'2099-01-01T00:00:00Z')`, row.id, row.kind, row.status, row.reason, row.id)
+		require.NoError(t, err)
+	}
+	n, err := store.RequeueDeferredLongform(ctx, "")
+	require.NoError(t, err)
+	require.Equal(t, 1, n)
+	var status string
+	require.NoError(t, db.QueryRow(`SELECT status FROM jobs WHERE id='a'`).Scan(&status))
+	require.Equal(t, "QUEUED", status)
+	require.NoError(t, db.QueryRow(`SELECT status FROM jobs WHERE id='b'`).Scan(&status))
+	require.Equal(t, "RETRY_WAIT", status)
+	n, err = store.RequeueDeferredLongform(ctx, "")
+	require.NoError(t, err)
+	require.Equal(t, 1, n)
+	n, err = store.RequeueDeferredLongform(ctx, "")
+	require.NoError(t, err)
+	require.Zero(t, n)
+	for _, id := range []string{"c", "d", "e", "f"} {
+		var revision int
+		require.NoError(t, db.QueryRow(`SELECT revision FROM jobs WHERE id=?`, id).Scan(&revision))
+		require.Equal(t, 1, revision, "ineligible job %s changed", id)
+	}
+}
+
+// Concurrent slot releases must consume distinct oldest deferred jobs exactly
+// once. This verifies the single-statement selection/update under real SQLite
+// writer contention rather than only sequential calls.
+func TestRequeueDeferredLongformConcurrentReleasesAreDistinct(t *testing.T) {
+	store, db := setupLifecycleTestDB(t)
+	ctx := context.Background()
+	const releases = 12
+	for i := 0; i < releases; i++ {
+		id := fmt.Sprintf("deferred-%02d", i)
+		created := time.Date(2026, 12, 18, 0, i, 0, 0, time.UTC).Format(time.RFC3339)
+		_, err := db.ExecContext(ctx, `INSERT INTO jobs (id,type,payload_json,status,created_at,updated_at,revision,max_retries,retry_count,progress,error,correlation_id,deferred_until)
+   VALUES (?, 'script.generate', '{}', 'RETRY_WAIT', ?, ?, 1, 3, 0, 0, 'script longform lane busy: wait', ?, '2099-01-01T00:00:00Z')`, id, created, created, id)
+		require.NoError(t, err)
+	}
+
+	start := make(chan struct{})
+	var wg sync.WaitGroup
+	counts := make(chan int, releases)
+	errs := make(chan error, releases)
+	for i := 0; i < releases; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			<-start
+			n, err := store.RequeueDeferredLongform(ctx, "")
+			counts <- n
+			if err != nil {
+				errs <- err
+			}
+		}()
+	}
+	close(start)
+	wg.Wait()
+	close(counts)
+	close(errs)
+	for err := range errs {
+		require.NoError(t, err)
+	}
+	total := 0
+	for n := range counts {
+		total += n
+	}
+	require.Equal(t, releases, total, "each slot release should wake one distinct job")
+
+	var queued, maxRevision int
+	require.NoError(t, db.QueryRow(`SELECT COUNT(*) FROM jobs WHERE status='QUEUED' AND error=''`).Scan(&queued))
+	require.Equal(t, releases, queued)
+	require.NoError(t, db.QueryRow(`SELECT MAX(revision) FROM jobs WHERE type='script.generate'`).Scan(&maxRevision))
+	require.Equal(t, 2, maxRevision)
 }

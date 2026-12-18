@@ -1,0 +1,46 @@
+{
+ "vasco_rossi": {
+  "query": "Vasco Rossi intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Vasco Rossi",
+  "channel": "Netflix Italia",
+  "channels": [
+   "Netflix Italia",
+   "Franco Tempesta",
+   "Pikio Viola",
+   "Radio Italia - Solo musica Italiana",
+   "Gab"
+  ],
+  "folder_id": "16sXz8kIGM7OXdSIg37xmFTz0o-a9mRu8",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=eLKwAEIm7iA",
+   "https://www.youtube.com/watch?v=S37VWwDZXW0",
+   "https://www.youtube.com/watch?v=r_B4A7gi1fk",
+   "https://www.youtube.com/watch?v=YZAHjUZLde0",
+   "https://www.youtube.com/watch?v=Y1vxe2YSdGw"
+  ],
+  "titles": [
+   "La stessa intervista a VASCO 34 anni dopo | Netflix Italia",
+   "Vasco magico ed esemplare in un'intervista.. del 1985",
+   "Vasco Rossi  spiega  \"Vivere senza te\"  INTERVISTA STORICA 1989 con il solito Red Ronnie",
+   "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "Vasco Rossi - Intervista 1987"
+  ],
+  "durations": [
+   484,
+   253,
+   282,
+   1874,
+   227
+  ],
+  "upload_dates": [
+   "20231004",
+   "20120324",
+   "20240730",
+   "20221017",
+   "20260124"
+  ]
+ }
+}

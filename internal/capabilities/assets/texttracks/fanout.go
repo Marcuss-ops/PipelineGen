@@ -247,11 +247,17 @@ func (f *MaterializeFanOut) EnqueueMaterializeOne(
 		}
 	}
 
+	targets := f.effectiveTargets(sourceLanguage)
+	// An explicit source-only subset means no translation. Sending an empty
+	// override would ask the materializer to expand to every enabled language.
+	if len(f.targetLanguages) > 0 && len(targets) == 0 {
+		return nil
+	}
 	payload := MaterializeJobPayload{
 		AssetID:         assetID,
 		SourceLanguage:  sourceLanguage,
 		SourceTextHash:  sourceTextHash,
-		TargetLanguages: f.effectiveTargets(sourceLanguage),
+		TargetLanguages: targets,
 		TextKinds:       make([]string, 0, len(kinds)),
 	}
 	for _, k := range kinds {
@@ -340,6 +346,9 @@ func (f *MaterializeFanOut) EnqueueMaterializeBatch(
 	for _, language := range order {
 		group := groups[language]
 		targets := f.effectiveTargets(group[0].SourceLanguage)
+		if len(f.targetLanguages) > 0 && len(targets) == 0 {
+			continue
+		}
 		for i, chunk := range splitMaterializeItems(group, materializeBatchChunks) {
 			if err := f.enqueueMaterializeChunk(ctx, sourceID, i, chunk, targets); err != nil {
 				return err

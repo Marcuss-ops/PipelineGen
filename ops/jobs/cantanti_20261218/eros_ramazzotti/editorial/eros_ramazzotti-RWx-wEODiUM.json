@@ -1,0 +1,104 @@
+{
+ "group": "eros_ramazzotti",
+ "video_url": "https://www.youtube.com/watch?v=RWx-wEODiUM",
+ "title": "Eros Ramazzotti - Intervista + Terra promessa (Un milione al secondo 1984)",
+ "channel": "EmaP",
+ "celebrity": "Eros Ramazzotti",
+ "editorial_topics": [
+  "Eros Ramazzotti"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Eros Ramazzotti"
+ ],
+ "folder_id": "1QwOu-zDiBG2TEKGawP6SlWlAb1QboxBy",
+ "subfolder_name": "20261218-clips-RWx-wEODiUM",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:23",
+   "end": "00:37",
+   "topic": "Devete sapere che lui ha un dubbio molto profondo, amletico, perché sei un'atleta vero, tu sei un calciatore b",
+   "vector_description": "devete sapere dubbio molto profondo amletico atleta vero calciatore bravissimo addirittura continuare eros ramazzotti",
+   "summary": "Devete sapere che lui ha un dubbio molto profondo, amletico, perché sei un'atleta vero, tu sei un calciatore bravissimo, mi hanno detto. E addirittura c'è anche il dubbio, se continuare a cantare o fare il calciatore?",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:44",
+   "end": "00:56",
+   "topic": "Abbiamo fatto due partite, io ho fatto due partite per adesso.",
+   "vector_description": "abbiamo partite adesso quante volte segnato volta emozionato giova isabella vuoi dire eros ramazzotti",
+   "summary": "Abbiamo fatto due partite, io ho fatto due partite per adesso. E quante volte hai segnato? Una volta. Una volta. Sei sempre emozionato, però questo in... Giova, adesso c'è Isabella. Che c'è, Isabella, cosa vuoi dire?",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:40",
+   "end": "01:53",
+   "topic": "Ti vesto io, perché qui...",
+   "vector_description": "vesto canzone sarremo sapete altra erosi riguarda padre nonno fatti cantanti professionisti eros ramazzotti",
+   "summary": "Ti vesto io, perché qui... Ti vesto io, eh. Allora, la canzone di Sarremo, sapete un'altra cosa? Erosi, che ti riguarda, c'è che tuo padre e tuo nonno hanno fatti cantanti professionisti. No, però amavano molto la musica leggera.",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:55",
+   "end": "02:09",
+   "topic": "Tu nonno, no, ha saltato tuo padre.",
+   "vector_description": "nonno saltato padre ascoltiamo canzone ovviamente sarremo molto bella primi posti gratidissima eros ramazzotti",
+   "summary": "Tu nonno, no, ha saltato tuo padre. Allora, ascoltiamo la canzone, ovviamente, di Sarremo, che è molto bella, che è i primi posti, che è gratidissima. Tutti piace, non solo ai giovani, i tuoi covitani, ma anche i grandi. Questo è il vero successo. Terra promessa, Eros Ramazzotti.",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "05:49",
+   "end": "05:55",
+   "topic": "Io mi avrò questa canzone anche, siamo sicuri, non resterà isolata.",
+   "vector_description": "avrò canzone sicuri resterà isolata tappa grande successo eros ramazzotti",
+   "summary": "Io mi avrò questa canzone anche, siamo sicuri, non resterà isolata. Questa è la prima tappa di un grande successo.",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:01",
+   "end": "00:07",
+   "topic": "I vincitore assarremo nella categoria nuove proposte Eros Ramazzotti.",
+   "vector_description": "vincitore assarremo categoria nuove proposte eros ramazzotti eros ramazzotti",
+   "summary": "I vincitore assarremo nella categoria nuove proposte Eros Ramazzotti.",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "01:14",
+   "end": "01:22",
+   "topic": "Eros, guarda qua, chiede.",
+   "vector_description": "eros guarda chiede tanti dicono invece grasso magro strano bisogna vedere muscoletto eros ramazzotti",
+   "summary": "Eros, guarda qua, chiede. No, perché tanti dicono che invece grasso e magro e strano, qui bisogna fa vedere il muscoletto.",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:10",
+   "end": "01:14",
+   "topic": "No, devo fare una fotografia ad ogni ospite.",
+   "vector_description": "devo fotografia ospite piace eros ammazzato innanzitutto eros ramazzotti",
+   "summary": "No, devo fare una fotografia ad ogni ospite. Ti piace, Eros, sono ammazzato, innanzitutto, ti piace.",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:25",
+   "end": "01:35",
+   "topic": "No, almeno così.",
+   "vector_description": "almeno così vediamo eros ramazzotti",
+   "summary": "No, almeno così. Questo è per te. Vediamo dopo, eh?",
+   "speakers": []
+  }
+ ]
+}

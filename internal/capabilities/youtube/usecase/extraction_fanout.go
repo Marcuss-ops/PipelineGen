@@ -73,6 +73,15 @@ func (s *ExtractionService) extractFanOut(
 		missingIndexes = append(missingIndexes, i)
 	}
 	blocks := sectionBlocksForSegmentIndexes(segments, missingIndexes)
+	if s.log != nil {
+		s.log.Info("youtube section staging plan",
+			zap.String("video_id", videoID),
+			zap.Int("segments", len(segments)),
+			zap.Int("cache_hits", cacheHits),
+			zap.Int("segments_to_stage", len(missingIndexes)),
+			zap.Int("blocks", len(blocks)),
+			zap.Int("merge_gap_tolerance_seconds", sectionBlockGapToleranceSec))
+	}
 	segmentReady := make([]chan stagedBlockOutcome, len(segments))
 	covered := make([]bool, len(segments))
 	for i := range segmentReady {

@@ -14,6 +14,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/app/knobs"
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/prewarmmanifest"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 	kernelrenderqueue "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/renderqueue"
@@ -220,6 +221,8 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	var resolveMS, prepareMS int64
 	var payloadBuiltAt time.Time
 	var prewarmRuntimeAssets []kerneljob.RuntimeAssetV1
+	var prewarmManifestAccepted int64
+	var pmanifest prewarmmanifest.Manifest
 	tracer, _ := a.segments.(finalJobSegmentHandoffTracer)
 	var handoffScope uint64
 	handoffTiming := func() *scriptgen.RemoteFinalJobTiming {
@@ -242,6 +245,8 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 			}
 		}
 		a.attachPrewarmMetrics(runID, prewarmRuntimeAssets, timing)
+		timing.PrewarmManifestAssets = int64(len(pmanifest))
+		timing.PrewarmManifestAccepted = prewarmManifestAccepted
 		return timing
 	}
 	a.beginHandoffCache(runID)
@@ -310,6 +315,42 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 		return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("serialize typed final-job envelope: %w", err)
 	}
 	keepFinalJobEnvelopes(runID, pre, finalize)
+
+	// Selective prewarm manifest (ticket #134): extract only the finalized
+	// scene fragments and push them to the pinned worker BEFORE PREPARE so
+	// they warm the render cache while the transport serializes the payload.
+	pmanifest = prewarmmanifest.Build(envelope.Finalize.RuntimeAssets, "")
+	if len(pmanifest) > 0 {
+		batches := pmanifest.ToPrewarmItems("req-"+strings.ReplaceAll(runID, "-", ""), workerID, 500)
+		for bi, batch := range batches {
+			items := make([]remotejob.AssetPrewarmItem, 0, len(batch))
+			for _, m := range batch {
+				items = append(items, remotejob.AssetPrewarmItem{
+					SHA256:       m.SHA256,
+					SizeBytes:    m.SizeBytes,
+					Kind:         m.Kind,
+					MIMEType:     m.MIMEType,
+					DriveFileID:  m.DriveFileID,
+					SourceURI:    m.SourceURI,
+					CertifyVideo: m.CertifyVideo,
+				})
+			}
+			if len(items) == 0 {
+				continue
+			}
+			receipt, err := a.client.PrewarmAssets(ctx, remotejob.AssetPrewarmRequest{
+				RequestID: fmt.Sprintf("%d-%s", bi+1, runID)[:128],
+				WorkerID:  workerID,
+				Assets:    items,
+			})
+			if err != nil {
+				log.Printf("final_job prewarm batch %d/%d failed: %v", bi+1, len(batches), err)
+			} else if receipt.OK {
+				log.Printf("final_job prewarm_manifest_batch accepted=%d total=%d", receipt.QueuedAssets, len(items))
+			}
+		}
+	}
+
 	// final_job=true on the local script request triggers this Master handoff.
 	// PREPARE carries the scene plan; FINALIZE attaches runtime assets and
 	// overlays so the Master refreshes prefetch before the worker starts. The id

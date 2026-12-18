@@ -1,0 +1,46 @@
+{
+ "jovanotti": {
+  "query": "Jovanotti intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Jovanotti",
+  "channel": "Rai",
+  "channels": [
+   "Rai",
+   "paoloruffini",
+   "IHHHC",
+   "SpettacoloEU",
+   "Tuttoitalia"
+  ],
+  "folder_id": "1MyPIgyeaPkn3u-aG5vjKqbxUD-wnbgOq",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=9iBRkY6E1xc",
+   "https://www.youtube.com/watch?v=WzlCBIii-wc",
+   "https://www.youtube.com/watch?v=DhMVFzZ2yas",
+   "https://www.youtube.com/watch?v=f14XGnwVcc8",
+   "https://www.youtube.com/watch?v=krPnYRn-GwY"
+  ],
+  "titles": [
+   "Intervista a Lorenzo Jovanotti - Che tempo che fa 03/12/2017",
+   "Paolo Ruffini - Scalo 76 - Intervista a Jovanotti",
+   "Jovanotti Intervista  ^1993",
+   "Jovanotti intervista: «Il dolore non insegna niente, l’amore insegna tutto»  - Lorenzo - RoFF21",
+   "Intervista a Jovanotti 2008 (www.tuttoitalia.ch)"
+  ],
+  "durations": [
+   672,
+   252,
+   1548,
+   172,
+   608
+  ],
+  "upload_dates": [
+   "20171204",
+   "20110510",
+   "20170131",
+   "20261017",
+   "20080515"
+  ]
+ }
+}

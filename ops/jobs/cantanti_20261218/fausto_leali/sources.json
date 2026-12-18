@@ -1,0 +1,46 @@
+{
+ "fausto_leali": {
+  "query": "Fausto Leali intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Fausto Leali",
+  "channel": "Simona Ventura Official",
+  "channels": [
+   "Simona Ventura Official",
+   "Rai",
+   "teleradiorte",
+   "simona poggiali",
+   "tiziano minichiello"
+  ],
+  "folder_id": "1O83iJJLriUcV1LH0xDcOUuYnF4ZbSTKM",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=6I3gmZENCE4",
+   "https://www.youtube.com/watch?v=SuNjw_IAbp0",
+   "https://www.youtube.com/watch?v=nz14Dek79TU",
+   "https://www.youtube.com/watch?v=pkeEWnla18A",
+   "https://www.youtube.com/watch?v=qw7BzTl6tb8"
+  ],
+  "titles": [
+   "Simona Ventura intervista Fausto Leali",
+   "\"L'intervista vip\" - Fausto Leali  - Citofonare Rai2 07/11/2021",
+   "Intervista a Fausto LEALI",
+   "Fausto Leali intervista e medley",
+   "Intervista FAUSTO LEALI estratta da \"Questione di Lucio\" Pt. 1 - Documentario su Lucio Battisti"
+  ],
+  "durations": [
+   1148,
+   1693,
+   579,
+   870,
+   203
+  ],
+  "upload_dates": [
+   "20210731",
+   "20211107",
+   "20120909",
+   "20131226",
+   "20200412"
+  ]
+ }
+}

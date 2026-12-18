@@ -1,0 +1,46 @@
+{
+ "gianni_morandi": {
+  "query": "Gianni Morandi intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Gianni Morandi",
+  "channel": "NOVE",
+  "channels": [
+   "NOVE",
+   "Gianni Morandi",
+   "Rai",
+   "ONSTAGE Magazine",
+   "Gialappa's Band"
+  ],
+  "folder_id": "1C7-SCcI40hJbAeQSB7eW-Y7R4gz_Uvoh",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=0h0wqADApiU",
+   "https://www.youtube.com/watch?v=7fnxkfQB3aE",
+   "https://www.youtube.com/watch?v=VNX2ZP4nZJg",
+   "https://www.youtube.com/watch?v=h7LoGR_QLuA",
+   "https://www.youtube.com/watch?v=THDMbEvjs6U"
+  ],
+  "titles": [
+   "L'intervista a Gianni Morandi | Che tempo che fa",
+   "GIANNI MORANDI - INTERVISTA",
+   "Intervista a Tredici Pietro e Gianni Morandi (Quarta Serata) - Radio2 a Sanremo 2026",
+   "Onstage intervista Gianni Morandi",
+   "Mago Forest intervista Gianni Morandi"
+  ],
+  "durations": [
+   821,
+   328,
+   362,
+   366,
+   330
+  ],
+  "upload_dates": [
+   "20241216",
+   "20141008",
+   "20260227",
+   "20171116",
+   "20260820"
+  ]
+ }
+}

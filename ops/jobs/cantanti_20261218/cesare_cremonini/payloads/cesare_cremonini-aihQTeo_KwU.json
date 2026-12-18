@@ -1,0 +1,405 @@
+{
+ "url": "https://www.youtube.com/watch?v=aihQTeo_KwU",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1fMJyaGqriUy50criYa2kAq0jmW_8lVtM",
+  "subfolder_name": "20261218-clips-aihQTeo_KwU",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:11",
+   "end": "00:24",
+   "name": "Ciao Cario, come stai?",
+   "category": "interview",
+   "source_title": "cesare cremonini - intervista (invasioni barbariche) 1-2",
+   "source_channel": "Vincy8484",
+   "summary": "Ciao Cario, come stai? Bene, ciao! Finalmente, Cesare Cremonini alle invasioni barbariche, erano anni! Che bello! Erano anni che ti invitavamo, e adesso ti avviamo!",
+   "topics": [
+    "Ciao Cario, come stai?",
+    "ciao",
+    "cario",
+    "stai",
+    "bene",
+    "finalmente",
+    "cesare",
+    "cremonini",
+    "invasioni",
+    "barbariche",
+    "anni",
+    "bello",
+    "invitavamo"
+   ],
+   "tags": [
+    "ciao",
+    "cario",
+    "stai",
+    "bene",
+    "finalmente",
+    "cesare",
+    "cremonini",
+    "invasioni",
+    "barbariche",
+    "anni",
+    "bello",
+    "invitavamo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "00:38",
+   "end": "00:52",
+   "name": "Ascolta, a proposito di Bolognese, Luccio Dalla ha dichiarato l'unico che salvo tra il counterattore di oggi è",
+   "category": "interview",
+   "source_title": "cesare cremonini - intervista (invasioni barbariche) 1-2",
+   "source_channel": "Vincy8484",
+   "summary": "Ascolta, a proposito di Bolognese, Luccio Dalla ha dichiarato l'unico che salvo tra il counterattore di oggi è Cesare Cremonini, la sua musica mi intriga Grazie Luccio, grazie mille, è un'ora e un'ora e un'ora e un'ora e un'ora e un'ora!",
+   "topics": [
+    "Ascolta, a proposito di Bolognese, Luccio Dalla ha dichiarato l'unico che salvo tra il counterattore di oggi è",
+    "ascolta",
+    "proposito",
+    "bolognese",
+    "luccio",
+    "dichiarato",
+    "unico",
+    "salvo",
+    "counterattore",
+    "oggi",
+    "cesare",
+    "cremonini",
+    "musica"
+   ],
+   "tags": [
+    "ascolta",
+    "proposito",
+    "bolognese",
+    "luccio",
+    "dichiarato",
+    "unico",
+    "salvo",
+    "counterattore",
+    "oggi",
+    "cesare",
+    "cremonini",
+    "musica"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "00:52",
+   "end": "01:06",
+   "name": "Coi di Bolognese c'è Gianni Morandi, come lo vedi a condurre Sanremo?",
+   "category": "interview",
+   "source_title": "cesare cremonini - intervista (invasioni barbariche) 1-2",
+   "source_channel": "Vincy8484",
+   "summary": "Coi di Bolognese c'è Gianni Morandi, come lo vedi a condurre Sanremo? Benissimo, secondo me sarà un grande Sanremo, io non ci sarò però secondo me sarà un grande Sanremo perché io ho avuto il primo successo della mia carriera a 18 anni in 99 con 50 special",
+   "topics": [
+    "Coi di Bolognese c'è Gianni Morandi, come lo vedi a condurre Sanremo?",
+    "bolognese",
+    "gianni",
+    "morandi",
+    "vedi",
+    "condurre",
+    "sanremo",
+    "benissimo",
+    "secondo",
+    "sarà",
+    "grande",
+    "sarò",
+    "avuto",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "bolognese",
+    "gianni",
+    "morandi",
+    "vedi",
+    "condurre",
+    "sanremo",
+    "benissimo",
+    "secondo",
+    "sarà",
+    "grande",
+    "sarò",
+    "avuto",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "04:23",
+   "end": "04:36",
+   "name": "Allora, la tua biografia è stra conosciuta, però un richiamino è dovuto Dici a Satane il primo disco, 18 il su",
+   "category": "interview",
+   "source_title": "cesare cremonini - intervista (invasioni barbariche) 1-2",
+   "source_channel": "Vincy8484",
+   "summary": "Allora, la tua biografia è stra conosciuta, però un richiamino è dovuto Dici a Satane il primo disco, 18 il successo con Il Lugra Pop, con più di milione e mezzo di copie A 19 è un tour da Superstar, internazionale",
+   "topics": [
+    "Allora, la tua biografia è stra conosciuta, però un richiamino è dovuto Dici a Satane il primo disco, 18 il su",
+    "biografia",
+    "stra",
+    "conosciuta",
+    "richiamino",
+    "dovuto",
+    "dici",
+    "satane",
+    "primo",
+    "disco",
+    "successo",
+    "lugra",
+    "milione",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "biografia",
+    "stra",
+    "conosciuta",
+    "richiamino",
+    "dovuto",
+    "dici",
+    "satane",
+    "primo",
+    "disco",
+    "successo",
+    "lugra",
+    "milione",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "07:39",
+   "end": "07:52",
+   "name": "Ma ieri ho visto i film di Woody Allen che alla fine, perché non l'avevesse visto Alla fine da ragione a chi s",
+   "category": "interview",
+   "source_title": "cesare cremonini - intervista (invasioni barbariche) 1-2",
+   "source_channel": "Vincy8484",
+   "summary": "Ma ieri ho visto i film di Woody Allen che alla fine, perché non l'avevesse visto Alla fine da ragione a chi si lude delle cose nella vita Alla fine, la moglie di mai buongiorno, ma grissima E quindi tuo padre non prova a dirti no cesare non mangiare che ne so",
+   "topics": [
+    "Ma ieri ho visto i film di Woody Allen che alla fine, perché non l'avevesse visto Alla fine da ragione a chi s",
+    "ieri",
+    "visto",
+    "film",
+    "woody",
+    "allen",
+    "fine",
+    "avevesse",
+    "ragione",
+    "lude",
+    "cose",
+    "vita",
+    "moglie",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "ieri",
+    "visto",
+    "film",
+    "woody",
+    "allen",
+    "fine",
+    "avevesse",
+    "ragione",
+    "lude",
+    "cose",
+    "vita",
+    "moglie",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "00:24",
+   "end": "00:34",
+   "name": "Ma più felice di me non c'è nessuno, perché tu sei di Ferrara e sei emigliana come me, quando vengo a Milano n",
+   "category": "hook",
+   "source_title": "cesare cremonini - intervista (invasioni barbariche) 1-2",
+   "source_channel": "Vincy8484",
+   "summary": "Ma più felice di me non c'è nessuno, perché tu sei di Ferrara e sei emigliana come me, quando vengo a Milano non incontro mai nessuno di emigliano, e la tua figlia, la Sobima, si chiama Emiglia, per cui...",
+   "topics": [
+    "Ma più felice di me non c'è nessuno, perché tu sei di Ferrara e sei emigliana come me, quando vengo a Milano n",
+    "felice",
+    "nessuno",
+    "ferrara",
+    "emigliana",
+    "vengo",
+    "milano",
+    "incontro",
+    "emigliano",
+    "figlia",
+    "sobima",
+    "chiama",
+    "emiglia",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "felice",
+    "nessuno",
+    "ferrara",
+    "emigliana",
+    "vengo",
+    "milano",
+    "incontro",
+    "emigliano",
+    "figlia",
+    "sobima",
+    "chiama",
+    "emiglia",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "09:15",
+   "end": "09:24",
+   "name": "Io sono anni che faccio questo programma Intervistato tante persone, non sei mai mosso da Ferrara Per nessuno,",
+   "category": "hook",
+   "source_title": "cesare cremonini - intervista (invasioni barbariche) 1-2",
+   "source_channel": "Vincy8484",
+   "summary": "Io sono anni che faccio questo programma Intervistato tante persone, non sei mai mosso da Ferrara Per nessuno, quando ha saputo che venivi tu",
+   "topics": [
+    "Io sono anni che faccio questo programma Intervistato tante persone, non sei mai mosso da Ferrara Per nessuno,",
+    "anni",
+    "faccio",
+    "programma",
+    "intervistato",
+    "tante",
+    "persone",
+    "mosso",
+    "ferrara",
+    "nessuno",
+    "saputo",
+    "venivi",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "anni",
+    "faccio",
+    "programma",
+    "intervistato",
+    "tante",
+    "persone",
+    "mosso",
+    "ferrara",
+    "nessuno",
+    "saputo",
+    "venivi",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "00:02",
+   "end": "00:11",
+   "name": "Signori e signore, Cesare Cremonini, e viva!",
+   "category": "micro",
+   "source_title": "cesare cremonini - intervista (invasioni barbariche) 1-2",
+   "source_channel": "Vincy8484",
+   "summary": "Signori e signore, Cesare Cremonini, e viva!",
+   "topics": [
+    "Signori e signore, Cesare Cremonini, e viva!",
+    "signori",
+    "signore",
+    "cesare",
+    "cremonini",
+    "viva"
+   ],
+   "tags": [
+    "signori",
+    "signore",
+    "cesare",
+    "cremonini",
+    "viva"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "07:30",
+   "end": "07:39",
+   "name": "Sempre, ah Per tutta la vita non ingrassa Se sicuro, non è che vi torna Qualche medico domani scriveranno lett",
+   "category": "micro",
+   "source_title": "cesare cremonini - intervista (invasioni barbariche) 1-2",
+   "source_channel": "Vincy8484",
+   "summary": "Sempre, ah Per tutta la vita non ingrassa Se sicuro, non è che vi torna Qualche medico domani scriveranno lettre di protesta contro il gnoante che rivolgini C'era la moglie di mai buongiorno, ma grissima",
+   "topics": [
+    "Sempre, ah Per tutta la vita non ingrassa Se sicuro, non è che vi torna Qualche medico domani scriveranno lett",
+    "tutta",
+    "vita",
+    "ingrassa",
+    "sicuro",
+    "torna",
+    "qualche",
+    "medico",
+    "domani",
+    "scriveranno",
+    "lettre",
+    "protesta",
+    "contro",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "tutta",
+    "vita",
+    "ingrassa",
+    "sicuro",
+    "torna",
+    "qualche",
+    "medico",
+    "domani",
+    "scriveranno",
+    "lettre",
+    "protesta",
+    "contro",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  }
+ ]
+}

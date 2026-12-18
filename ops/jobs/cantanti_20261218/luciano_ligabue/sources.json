@@ -1,0 +1,46 @@
+{
+ "luciano_ligabue": {
+  "query": "Luciano Ligabue intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Luciano Ligabue",
+  "channel": "Spettakolo!",
+  "channels": [
+   "Spettakolo!",
+   "Rockol",
+   "Humanoid",
+   "NOVE",
+   "IrisBlu Irisblu"
+  ],
+  "folder_id": "1cwjeY0z7a7TRjlLps29J7nRrIkc-W5IA",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=MKtOh3IAQyg",
+   "https://www.youtube.com/watch?v=yH9LX0hYUzs",
+   "https://www.youtube.com/watch?v=3fAp0q6ZLys",
+   "https://www.youtube.com/watch?v=tusAWr47jSU",
+   "https://www.youtube.com/watch?v=N-zHC1yvPfk"
+  ],
+  "titles": [
+   "Speciale \"Made In Italy\": intervista a Luciano Ligabue (prima parte)",
+   "Ligabue: l'intervista",
+   "Ligabue - Intervista a \"il senso della vita\" - parte 1",
+   "L'intervista a Luciano Ligabue | Che tempo che fa",
+   "Ligabue-Campovolo-2.011-Intervista a Luciano-mpg.mpg"
+  ],
+  "durations": [
+   579,
+   273,
+   643,
+   1209,
+   318
+  ],
+  "upload_dates": [
+   "20161117",
+   "20090312",
+   "20190216",
+   "20250414",
+   "20110717"
+  ]
+ }
+}

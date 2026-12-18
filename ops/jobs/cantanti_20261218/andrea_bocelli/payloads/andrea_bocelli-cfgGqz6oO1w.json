@@ -1,0 +1,413 @@
+{
+ "url": "https://www.youtube.com/watch?v=cfgGqz6oO1w",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1fseLfzCm1yE-gkMvGivf4ZWvtEs_cxEZ",
+  "subfolder_name": "20261218-clips-cfgGqz6oO1w",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:49",
+   "end": "00:59",
+   "name": "sue attività poco tempo fa, con Andrea anche in altre occasioni e anche qui a Radio Italia solo musica italian",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A ANDREA, MATTEO E VIRGINIA BOCELLI (21/11/2022)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "sue attività poco tempo fa, con Andrea anche in altre occasioni e anche qui a Radio Italia solo musica italiana, però questa volta insieme per questo album bellissimo, Family Christmas.",
+   "topics": [
+    "sue attività poco tempo fa, con Andrea anche in altre occasioni e anche qui a Radio Italia solo musica italian",
+    "attività",
+    "poco",
+    "tempo",
+    "andrea",
+    "altre",
+    "occasioni",
+    "radio",
+    "italia",
+    "solo",
+    "musica",
+    "italiana",
+    "volta",
+    "bocelli"
+   ],
+   "tags": [
+    "attività",
+    "poco",
+    "tempo",
+    "andrea",
+    "altre",
+    "occasioni",
+    "radio",
+    "italia",
+    "solo",
+    "musica",
+    "italiana",
+    "volta",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "05:15",
+   "end": "05:28",
+   "name": "perché la famiglia, insomma, è un valore importante per ciascuno di noi.",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A ANDREA, MATTEO E VIRGINIA BOCELLI (21/11/2022)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "perché la famiglia, insomma, è un valore importante per ciascuno di noi. A meno, per me lo è stato, lo è e lo sarà sempre. Andrea Matteo Virginia Boccelli era l'Italia Sono Musica Italiana,",
+   "topics": [
+    "perché la famiglia, insomma, è un valore importante per ciascuno di noi.",
+    "famiglia",
+    "insomma",
+    "valore",
+    "importante",
+    "ciascuno",
+    "meno",
+    "sarà",
+    "andrea",
+    "matteo",
+    "virginia",
+    "boccelli",
+    "italia",
+    "bocelli"
+   ],
+   "tags": [
+    "famiglia",
+    "insomma",
+    "valore",
+    "importante",
+    "ciascuno",
+    "meno",
+    "sarà",
+    "andrea",
+    "matteo",
+    "virginia",
+    "boccelli",
+    "italia",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "07:48",
+   "end": "08:02",
+   "name": "Perci scarico da 90, capito?",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A ANDREA, MATTEO E VIRGINIA BOCELLI (21/11/2022)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "Perci scarico da 90, capito? Davanti all'uomo più potente del mondo è bellissima. Allora, prima di tornare su questo album molto bello e prima di ascoltarci un altro brano, io volevo anche dire che Matteo continua a lavorare ormai a una carriera, diciamo,",
+   "topics": [
+    "Perci scarico da 90, capito?",
+    "perci",
+    "scarico",
+    "capito",
+    "davanti",
+    "uomo",
+    "potente",
+    "mondo",
+    "bellissima",
+    "tornare",
+    "album",
+    "molto",
+    "bello",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "perci",
+    "scarico",
+    "capito",
+    "davanti",
+    "uomo",
+    "potente",
+    "mondo",
+    "bellissima",
+    "tornare",
+    "album",
+    "molto",
+    "bello",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "09:42",
+   "end": "09:55",
+   "name": "Matteo e Virginia, vocelli, prima accennavi a questa canzone.",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A ANDREA, MATTEO E VIRGINIA BOCELLI (21/11/2022)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "Matteo e Virginia, vocelli, prima accennavi a questa canzone. Buon Natale, Andrea, ce la vuoi raccontare? Sì, questa è una canzone che ho scelto io, l'ho voluta veramente inserire in questo album,",
+   "topics": [
+    "Matteo e Virginia, vocelli, prima accennavi a questa canzone.",
+    "matteo",
+    "virginia",
+    "vocelli",
+    "accennavi",
+    "canzone",
+    "buon",
+    "natale",
+    "andrea",
+    "vuoi",
+    "raccontare",
+    "scelto",
+    "voluta",
+    "bocelli"
+   ],
+   "tags": [
+    "matteo",
+    "virginia",
+    "vocelli",
+    "accennavi",
+    "canzone",
+    "buon",
+    "natale",
+    "andrea",
+    "vuoi",
+    "raccontare",
+    "scelto",
+    "voluta",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "11:19",
+   "end": "11:31",
+   "name": "Ma consigli di babbo a Virginia e Matteo, perché tu ormai hai una super carriera alle spalle.",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A ANDREA, MATTEO E VIRGINIA BOCELLI (21/11/2022)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "Ma consigli di babbo a Virginia e Matteo, perché tu ormai hai una super carriera alle spalle. Però mi metto nei panni di un papà che, insomma, vede i figli intraprendere più o meno la stessa carriera.",
+   "topics": [
+    "Ma consigli di babbo a Virginia e Matteo, perché tu ormai hai una super carriera alle spalle.",
+    "consigli",
+    "babbo",
+    "virginia",
+    "matteo",
+    "ormai",
+    "super",
+    "carriera",
+    "spalle",
+    "metto",
+    "panni",
+    "papà",
+    "insomma",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "consigli",
+    "babbo",
+    "virginia",
+    "matteo",
+    "ormai",
+    "super",
+    "carriera",
+    "spalle",
+    "metto",
+    "panni",
+    "papà",
+    "insomma",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "07:01",
+   "end": "07:10",
+   "name": "Sì, all'inizio prima di andare al Sifalco.",
+   "category": "hook",
+   "source_title": "Radio Italia: INTERVISTA A ANDREA, MATTEO E VIRGINIA BOCELLI (21/11/2022)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "Sì, all'inizio prima di andare al Sifalco. Devo raccontare una cosa. E' molto paura, però dopo, quando ho finito, ero più calmo.",
+   "topics": [
+    "Sì, all'inizio prima di andare al Sifalco.",
+    "inizio",
+    "andare",
+    "sifalco",
+    "devo",
+    "raccontare",
+    "molto",
+    "paura",
+    "finito",
+    "calmo",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "inizio",
+    "andare",
+    "sifalco",
+    "devo",
+    "raccontare",
+    "molto",
+    "paura",
+    "finito",
+    "calmo",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "13:00",
+   "end": "13:10",
+   "name": "Grazie.",
+   "category": "hook",
+   "source_title": "Radio Italia: INTERVISTA A ANDREA, MATTEO E VIRGINIA BOCELLI (21/11/2022)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "Grazie. Grazie ad Andrea, Matteo, Riuscini e Bocelli per essere state qui Radio Italia solo musica italiana. Grazie mille.",
+   "topics": [
+    "Grazie.",
+    "grazie",
+    "andrea",
+    "matteo",
+    "riuscini",
+    "bocelli",
+    "radio",
+    "italia",
+    "solo",
+    "musica",
+    "italiana",
+    "mille"
+   ],
+   "tags": [
+    "grazie",
+    "andrea",
+    "matteo",
+    "riuscini",
+    "bocelli",
+    "radio",
+    "italia",
+    "solo",
+    "musica",
+    "italiana",
+    "mille"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "05:45",
+   "end": "05:55",
+   "name": "Adodio Virginia ancora vicina, però sicuramente ci sarà stata una canzone su tutte, due, via.",
+   "category": "micro",
+   "source_title": "Radio Italia: INTERVISTA A ANDREA, MATTEO E VIRGINIA BOCELLI (21/11/2022)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "Adodio Virginia ancora vicina, però sicuramente ci sarà stata una canzone su tutte, due, via. Io ho fatto un'album di canzoni di Natale tanti anni fa,",
+   "topics": [
+    "Adodio Virginia ancora vicina, però sicuramente ci sarà stata una canzone su tutte, due, via.",
+    "adodio",
+    "virginia",
+    "vicina",
+    "sicuramente",
+    "sarà",
+    "canzone",
+    "album",
+    "canzoni",
+    "natale",
+    "tanti",
+    "anni",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "adodio",
+    "virginia",
+    "vicina",
+    "sicuramente",
+    "sarà",
+    "canzone",
+    "album",
+    "canzoni",
+    "natale",
+    "tanti",
+    "anni",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "08:15",
+   "end": "08:25",
+   "name": "ma via via quando trovo tempo, continuo a scrivere nuove canzoni.",
+   "category": "micro",
+   "source_title": "Radio Italia: INTERVISTA A ANDREA, MATTEO E VIRGINIA BOCELLI (21/11/2022)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "ma via via quando trovo tempo, continuo a scrivere nuove canzoni. E da gennaio invece saremo completamente con la testa sul mio primissimo album,",
+   "topics": [
+    "ma via via quando trovo tempo, continuo a scrivere nuove canzoni.",
+    "trovo",
+    "tempo",
+    "continuo",
+    "scrivere",
+    "nuove",
+    "canzoni",
+    "gennaio",
+    "invece",
+    "saremo",
+    "completamente",
+    "testa",
+    "primissimo",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "trovo",
+    "tempo",
+    "continuo",
+    "scrivere",
+    "nuove",
+    "canzoni",
+    "gennaio",
+    "invece",
+    "saremo",
+    "completamente",
+    "testa",
+    "primissimo",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  }
+ ]
+}

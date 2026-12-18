@@ -1,0 +1,46 @@
+{
+ "loredana_berte": {
+  "query": "Loredana Bertè intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Loredana Bertè",
+  "channel": "NOVE",
+  "channels": [
+   "NOVE",
+   "MrAlessandrogatta",
+   "L'anticonformista",
+   "itatini",
+   "Bertelandia2"
+  ],
+  "folder_id": "1J8HicMjp5nOqSgX753Ey7-r306lNZt3T",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=NbU0iOjVctE",
+   "https://www.youtube.com/watch?v=Uhp1R8wi_y8",
+   "https://www.youtube.com/watch?v=ZRYkAicCS2Q",
+   "https://www.youtube.com/watch?v=emf2-5Nlk3I",
+   "https://www.youtube.com/watch?v=srFSTqNMJy4"
+  ],
+  "titles": [
+   "L'intervista a Loredana Bertè | Che tempo che fa",
+   "LOREDANA BERTè INTERVISTA",
+   "🔴 Intervista a Loredana Bertè a \"La Versiliana\" (19.08.2026)",
+   "Loredana Berté - Intervista TSI 1979",
+   "Loredana Bertè - Intervista VICTOR VICTORIA 2009"
+  ],
+  "durations": [
+   1707,
+   332,
+   1486,
+   400,
+   2078
+  ],
+  "upload_dates": [
+   "20251201",
+   "20101114",
+   "20260819",
+   "20111203",
+   "20201212"
+  ]
+ }
+}

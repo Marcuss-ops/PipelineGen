@@ -584,3 +584,32 @@ func safeIndex(s []string, i int) string {
 	}
 	return s[i]
 }
+
+func TestFanOutSourceOnlySubsetDoesNotExpandToAllLanguages(t *testing.T) {
+	stub := &stubEnqueuer{}
+	f := NewMaterializeFanOut(stub, nil)
+	f.SetTargetLanguages([]string{" it ", "IT"})
+	if err := f.EnqueueMaterializeOne(context.Background(), "clip-it", "it", "hash-it", []detail.TextTrackKind{detail.TextTrackTranscript}); err != nil {
+		t.Fatal(err)
+	}
+	if stub.calls != 0 {
+		t.Fatalf("source-only ingest enqueued %d translation jobs", stub.calls)
+	}
+	// Mixed batches must still translate foreign-language sources into the
+	// explicit target while leaving already-Italian sources untouched.
+	items := []detail.MaterializeItem{
+		{AssetID: "it-1", SourceLanguage: "it", SourceTextHash: "h1"},
+		{AssetID: "it-2", SourceLanguage: "it", SourceTextHash: "h2"},
+		{AssetID: "en-1", SourceLanguage: "en", SourceTextHash: "h3"},
+	}
+	if err := f.EnqueueMaterializeBatch(context.Background(), "source", items); err != nil {
+		t.Fatal(err)
+	}
+	if stub.calls != 1 {
+		t.Fatalf("mixed ingest enqueued %d jobs, want 1", stub.calls)
+	}
+	ps := stub.last().Payload.(MaterializeJobPayload)
+	if ps.AssetID != "en-1" || strings.Join(ps.TargetLanguages, ",") != "it" {
+		t.Fatalf("unexpected translation: %+v", ps)
+	}
+}

@@ -1,0 +1,104 @@
+{
+ "group": "eros_ramazzotti",
+ "video_url": "https://www.youtube.com/watch?v=kKW3UdjIbuQ",
+ "title": "Pronto, Raffaella? 1984-85-Raffaella Carra' intervista Eros Ramazzotti",
+ "channel": "GOGGI-CARRA'",
+ "celebrity": "Eros Ramazzotti",
+ "editorial_topics": [
+  "Eros Ramazzotti"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Eros Ramazzotti"
+ ],
+ "folder_id": "1QwOu-zDiBG2TEKGawP6SlWlAb1QboxBy",
+ "subfolder_name": "20261218-clips-kKW3UdjIbuQ",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:00",
+   "end": "00:08",
+   "topic": "E adesso facciamo un po' di musica con un ragazzo molto simpatico e molto bravo, Eros Ramazzotti!",
+   "vector_description": "adesso facciamo musica ragazzo molto simpatico bravo eros ramazzotti eccolo eros ramazzotti",
+   "summary": "E adesso facciamo un po' di musica con un ragazzo molto simpatico e molto bravo, Eros Ramazzotti! Eccolo qua!",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "02:08",
+   "end": "02:22",
+   "topic": "subito dopo la tua vittoria a Sanremo, nel girone dei debuttanti, dei giovani, nel Sanremo 84, esattamente.",
+   "vector_description": "subito vittoria sanremo girone debuttanti giovani esattamente adesso cambiata vita eros ramazzotti",
+   "summary": "subito dopo la tua vittoria a Sanremo, nel girone dei debuttanti, dei giovani, nel Sanremo 84, esattamente. Adesso, è cambiata la tua vita da allora?",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "02:33",
+   "end": "02:46",
+   "topic": "Non è cambiato il carattro?",
+   "vector_description": "cambiato carattro vedo maturo calmo emozionadissimo stesso emozionato anno senti adesso sanremo eros ramazzotti",
+   "summary": "Non è cambiato il carattro? Ti vedo un po' più maturo, un po' più calmo, un po' più... No, sono emozionadissimo lo stesso anche. Sì, è emozionato anche dopo un anno. Senti, adesso a Sanremo, ti presenterai nel girone dei big, nel 85, no?",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "03:35",
+   "end": "03:49",
+   "topic": "E poi porgi agli altri.",
+   "vector_description": "porgi agli altri adesso faccio cantare canzone telegiornale chiacchieremo altro sacco ammiratrici eros ramazzotti",
+   "summary": "E poi porgi agli altri. Allora, adesso io ti faccio cantare la canzone e dopo il telegiornale chiacchieremo un altro po' perché hai un sacco di ammiratrici che volevano che tu venissi al programma. E oggi abbiamo qui Eros Ramazzotti, che passo dall'altra parte e ci cantrà...",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "03:49",
+   "end": "04:02",
+   "topic": "Mi ritrovo, mi ritrovo, mi trovo...",
+   "vector_description": "ritrovo trovo altra volta identico canterà buongiorno bambina dandovi alcuni consigli tiene eros ramazzotti",
+   "summary": "Mi ritrovo, mi ritrovo, mi trovo... come l'altra volta, tutto identico. Ci canterà Buongiorno Bambina, dandovi alcuni consigli che però tiene anche lui in considerazione. Giusto? Eccolo qua. Eros Ramazzotti.",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:33",
+   "end": "00:43",
+   "topic": "Ecco, e come andate?",
+   "vector_description": "andate vince diciamo quasi bene piacere incontriamo squadre fortissime avevamo eros ramazzotti",
+   "summary": "Ecco, e come andate? Si vince, si vince? No, a vince non diciamo quasi mai. Bene, mi fa piacere. Perché incontriamo squadre fortissime, però ce n'avevamo più.",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "02:51",
+   "end": "03:01",
+   "topic": "Io direi, l'importante è rimanere se stesso, porgere al pubblico quello che si ha dentro.",
+   "vector_description": "importante rimanere stesso porgere pubblico dentro guarda emozionato usanto dolcezza capisci eros ramazzotti",
+   "summary": "Io direi, l'importante è rimanere se stesso, porgere al pubblico quello che si ha dentro. Guarda, o sei emozionato, o sei usanto, perché sei di una dolcezza, ma non ti capisci.",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:19",
+   "end": "00:29",
+   "topic": "Una maggio mio personale, questo.",
+   "vector_description": "maggio personale grazie appoggio buongiorno stai scusa bene pallone eros ramazzotti",
+   "summary": "Una maggio mio personale, questo. Una maggio tuo personale, grazie, grazie, lo appoggio qua. Buongiorno, come stai? Scusa. E' bene? Bene, sì. E questo pallone?",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:55",
+   "end": "02:05",
+   "topic": "Ah, ogni domenica?",
+   "vector_description": "domenica praticamente campionato importante facciamo beneficenza altri bisogno certo eros ramazzotti",
+   "summary": "Ah, ogni domenica? Sì. Sono praticamente un campionato... Una cosa più importante per noi è che lo facciamo in beneficenza per gli altri, per chi ha bisogno. Certo.",
+   "speakers": []
+  }
+ ]
+}

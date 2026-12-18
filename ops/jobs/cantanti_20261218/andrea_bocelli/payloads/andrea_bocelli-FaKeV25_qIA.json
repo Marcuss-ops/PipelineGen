@@ -1,0 +1,405 @@
+{
+ "url": "https://www.youtube.com/watch?v=FaKeV25_qIA",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1fseLfzCm1yE-gkMvGivf4ZWvtEs_cxEZ",
+  "subfolder_name": "20261218-clips-FaKeV25_qIA",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:15",
+   "end": "01:27",
+   "name": "Senti, ma hai degli avversari di lezione?",
+   "category": "interview",
+   "source_title": "Intervista ad Andrea Bocelli (Serata Finale) - Radio2 a Sanremo 2026",
+   "source_channel": "Rai",
+   "summary": "Senti, ma hai degli avversari di lezione? No, allora, io avevo cominciato a giocare quando ero bambino e ho giocato fino a vent'anni, poi ho smesso perché abitando in campagna non c'era mai nessuno che giocava.",
+   "topics": [
+    "Senti, ma hai degli avversari di lezione?",
+    "senti",
+    "degli",
+    "avversari",
+    "lezione",
+    "avevo",
+    "cominciato",
+    "giocare",
+    "bambino",
+    "giocato",
+    "fino",
+    "vent",
+    "anni",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "senti",
+    "degli",
+    "avversari",
+    "lezione",
+    "avevo",
+    "cominciato",
+    "giocare",
+    "bambino",
+    "giocato",
+    "fino",
+    "vent",
+    "anni",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "02:17",
+   "end": "02:28",
+   "name": "Beh, veramente a volte si assiste, beh anche a Laura Pausini è successo proprio su questo stesso parco.",
+   "category": "interview",
+   "source_title": "Intervista ad Andrea Bocelli (Serata Finale) - Radio2 a Sanremo 2026",
+   "source_channel": "Rai",
+   "summary": "Beh, veramente a volte si assiste, beh anche a Laura Pausini è successo proprio su questo stesso parco. Qualche volta saremo è stato l'inizio di una grande storia, no?",
+   "topics": [
+    "Beh, veramente a volte si assiste, beh anche a Laura Pausini è successo proprio su questo stesso parco.",
+    "veramente",
+    "volte",
+    "assiste",
+    "laura",
+    "pausini",
+    "successo",
+    "proprio",
+    "stesso",
+    "parco",
+    "qualche",
+    "volta",
+    "saremo",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "veramente",
+    "volte",
+    "assiste",
+    "laura",
+    "pausini",
+    "successo",
+    "proprio",
+    "stesso",
+    "parco",
+    "qualche",
+    "volta",
+    "saremo",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "03:19",
+   "end": "03:33",
+   "name": "Avrei una domanda per te, Andrea, ma che veramente mi incuriosisce.",
+   "category": "interview",
+   "source_title": "Intervista ad Andrea Bocelli (Serata Finale) - Radio2 a Sanremo 2026",
+   "source_channel": "Rai",
+   "summary": "Avrei una domanda per te, Andrea, ma che veramente mi incuriosisce. Allora, con una vita come la tua, con una carriera così incredibile, si può ancora, c'è ancora qualcosa, un sogno che tu hai per la musica, per la tua musica?",
+   "topics": [
+    "Avrei una domanda per te, Andrea, ma che veramente mi incuriosisce.",
+    "avrei",
+    "domanda",
+    "andrea",
+    "veramente",
+    "incuriosisce",
+    "vita",
+    "carriera",
+    "così",
+    "incredibile",
+    "qualcosa",
+    "sogno",
+    "musica",
+    "bocelli"
+   ],
+   "tags": [
+    "avrei",
+    "domanda",
+    "andrea",
+    "veramente",
+    "incuriosisce",
+    "vita",
+    "carriera",
+    "così",
+    "incredibile",
+    "qualcosa",
+    "sogno",
+    "musica",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "03:51",
+   "end": "04:03",
+   "name": "Bravo.",
+   "category": "interview",
+   "source_title": "Intervista ad Andrea Bocelli (Serata Finale) - Radio2 a Sanremo 2026",
+   "source_channel": "Rai",
+   "summary": "Bravo. Perché è un mondo un po' diverso per i figli che lasciamo, insomma. Perché io penso che, veramente, ho sempre insegnato a loro in primis che ogni litigio è un incidente intellettuale, no?",
+   "topics": [
+    "Bravo.",
+    "bravo",
+    "mondo",
+    "diverso",
+    "figli",
+    "lasciamo",
+    "insomma",
+    "penso",
+    "veramente",
+    "insegnato",
+    "primis",
+    "litigio",
+    "incidente",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "bravo",
+    "mondo",
+    "diverso",
+    "figli",
+    "lasciamo",
+    "insomma",
+    "penso",
+    "veramente",
+    "insegnato",
+    "primis",
+    "litigio",
+    "incidente",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "05:23",
+   "end": "05:36",
+   "name": "Che vuol dire orgoglio.",
+   "category": "interview",
+   "source_title": "Intervista ad Andrea Bocelli (Serata Finale) - Radio2 a Sanremo 2026",
+   "source_channel": "Rai",
+   "summary": "Che vuol dire orgoglio. Dall'orgoglio nascono tutti i problemi più... tutte le catastrofi più peggiori che si vivono in questo mondo. Andrea, grazie per il suo lavoro. Quando noi mettiamo l'io al posto di Dio diventa un problema.",
+   "topics": [
+    "Che vuol dire orgoglio.",
+    "vuol",
+    "dire",
+    "orgoglio",
+    "dall",
+    "nascono",
+    "problemi",
+    "catastrofi",
+    "peggiori",
+    "vivono",
+    "mondo",
+    "andrea",
+    "grazie",
+    "bocelli"
+   ],
+   "tags": [
+    "vuol",
+    "dire",
+    "orgoglio",
+    "dall",
+    "nascono",
+    "problemi",
+    "catastrofi",
+    "peggiori",
+    "vivono",
+    "mondo",
+    "andrea",
+    "grazie",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "02:58",
+   "end": "03:06",
+   "name": "Io so che tu parli molto francese.",
+   "category": "hook",
+   "source_title": "Intervista ad Andrea Bocelli (Serata Finale) - Radio2 a Sanremo 2026",
+   "source_channel": "Rai",
+   "summary": "Io so che tu parli molto francese. Io parlo in francese, sì. Ma non ne ricordo più di molti mots perché non ho mai l'opportunità di parlare, no?",
+   "topics": [
+    "Io so che tu parli molto francese.",
+    "parli",
+    "molto",
+    "francese",
+    "parlo",
+    "ricordo",
+    "molti",
+    "mots",
+    "opportunità",
+    "parlare",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "parli",
+    "molto",
+    "francese",
+    "parlo",
+    "ricordo",
+    "molti",
+    "mots",
+    "opportunità",
+    "parlare",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "05:06",
+   "end": "05:15",
+   "name": "E che dovessimo trasmettere ai nostri figli questo mondo...",
+   "category": "hook",
+   "source_title": "Intervista ad Andrea Bocelli (Serata Finale) - Radio2 a Sanremo 2026",
+   "source_channel": "Rai",
+   "summary": "E che dovessimo trasmettere ai nostri figli questo mondo... Vabbè, però giusto... Guarda, d'altra parte è inconcepibile che all'inizio del terzo millennio ancora si facciano delle guerre, no?",
+   "topics": [
+    "E che dovessimo trasmettere ai nostri figli questo mondo...",
+    "dovessimo",
+    "trasmettere",
+    "nostri",
+    "figli",
+    "mondo",
+    "vabbè",
+    "giusto",
+    "guarda",
+    "altra",
+    "parte",
+    "inconcepibile",
+    "inizio",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "dovessimo",
+    "trasmettere",
+    "nostri",
+    "figli",
+    "mondo",
+    "vabbè",
+    "giusto",
+    "guarda",
+    "altra",
+    "parte",
+    "inconcepibile",
+    "inizio",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "03:33",
+   "end": "03:42",
+   "name": "No, io a delà della fame di musica che non passa mai, perché la musica è una cosa che se ce l'hai dentro non t",
+   "category": "micro",
+   "source_title": "Intervista ad Andrea Bocelli (Serata Finale) - Radio2 a Sanremo 2026",
+   "source_channel": "Rai",
+   "summary": "No, io a delà della fame di musica che non passa mai, perché la musica è una cosa che se ce l'hai dentro non ti abbandona mai.",
+   "topics": [
+    "No, io a delà della fame di musica che non passa mai, perché la musica è una cosa che se ce l'hai dentro non t",
+    "delà",
+    "fame",
+    "musica",
+    "passa",
+    "dentro",
+    "abbandona",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "delà",
+    "fame",
+    "musica",
+    "passa",
+    "dentro",
+    "abbandona",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  },
+  {
+   "start": "04:52",
+   "end": "04:58",
+   "name": "No, no, poi tra l'altro non è solo oggi, no?",
+   "category": "micro",
+   "source_title": "Intervista ad Andrea Bocelli (Serata Finale) - Radio2 a Sanremo 2026",
+   "source_channel": "Rai",
+   "summary": "No, no, poi tra l'altro non è solo oggi, no? È tutto un periodo che sta vivendo il mondo ormai da mesi che sono terribili.",
+   "topics": [
+    "No, no, poi tra l'altro non è solo oggi, no?",
+    "altro",
+    "solo",
+    "oggi",
+    "periodo",
+    "vivendo",
+    "mondo",
+    "ormai",
+    "mesi",
+    "terribili",
+    "andrea",
+    "bocelli"
+   ],
+   "tags": [
+    "altro",
+    "solo",
+    "oggi",
+    "periodo",
+    "vivendo",
+    "mondo",
+    "ormai",
+    "mesi",
+    "terribili",
+    "andrea",
+    "bocelli"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Andrea Bocelli"
+   ]
+  }
+ ]
+}

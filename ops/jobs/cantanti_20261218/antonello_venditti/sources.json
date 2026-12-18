@@ -1,0 +1,46 @@
+{
+ "antonello_venditti": {
+  "query": "Antonello Venditti intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Antonello Venditti",
+  "channel": "NOVE",
+  "channels": [
+   "NOVE",
+   "RSI Musica",
+   "VHS memories",
+   "Rai",
+   "SpettacoloEU"
+  ],
+  "folder_id": "1qHRdyo9VbedZxNS6EXOq5m3x6e8IEHeQ",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=0pTDmz6D8Xc",
+   "https://www.youtube.com/watch?v=rsld417ijKI",
+   "https://www.youtube.com/watch?v=5f0GWQCnVow",
+   "https://www.youtube.com/watch?v=dimq-8cDemg",
+   "https://www.youtube.com/watch?v=dny4SM3My6Q"
+  ],
+  "titles": [
+   "Che Tempo Che fa | L'intervista ad Antonello Venditti",
+   "Antonello Venditti - Il vero amore è l'amicizia - intervista | RSI Musica",
+   "Fabrizio De Andrè, intervista di Gianni Minà con Antonello Venditti (1982)",
+   "Intervista a Francesco De Gregori e Antonello Venditti - Lui è peggio di me - 11/02/2021",
+   "Antonello Venditti intervista: «Notte prima degli esami fu bomba inesplosa, Caracalla l'ho rivoluta»"
+  ],
+  "durations": [
+   1092,
+   970,
+   394,
+   1040,
+   307
+  ],
+  "upload_dates": [
+   "20240513",
+   "20230623",
+   "20251024",
+   "20210212",
+   "20250618"
+  ]
+ }
+}

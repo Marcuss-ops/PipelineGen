@@ -49,10 +49,32 @@ func (r *MaintenanceRepositorySQLite) ApplyRetention(ctx context.Context, plan s
 }
 
 // WALCheckpoint executes a SQLite WAL checkpoint in the given mode.
-// The caller is responsible for validating mode (PASSIVE, FULL, RESTART, TRUNCATE).
+// Incomplete checkpoints are errors even when SQLite returns no SQL error.
 func (r *MaintenanceRepositorySQLite) WALCheckpoint(ctx context.Context, mode string) error {
-	_, err := r.db.ExecContext(ctx, fmt.Sprintf("PRAGMA wal_checkpoint(%s)", mode))
-	return err
+	switch mode {
+	case "PASSIVE", "FULL", "RESTART", "TRUNCATE":
+	default:
+		return fmt.Errorf("invalid WAL checkpoint mode %q", mode)
+	}
+	var busy, logFrames, checkpointed int
+	if err := r.db.QueryRowContext(ctx, fmt.Sprintf("PRAGMA wal_checkpoint(%s)", mode)).Scan(&busy, &logFrames, &checkpointed); err != nil {
+		return err
+	}
+	// PASSIVE may return busy=0 while a reader still pins uncheckpointed frames.
+	if busy != 0 || checkpointed < logFrames {
+		return &CheckpointIncompleteError{Mode: mode, Busy: busy, LogFrames: logFrames, Checkpointed: checkpointed}
+	}
+	return nil
+}
+
+// CheckpointIncompleteError retains SQLite's checkpoint result for diagnosis.
+type CheckpointIncompleteError struct {
+	Mode                          string
+	Busy, LogFrames, Checkpointed int
+}
+
+func (e *CheckpointIncompleteError) Error() string {
+	return fmt.Sprintf("WAL checkpoint %s incomplete: busy=%d log=%d checkpointed=%d", e.Mode, e.Busy, e.LogFrames, e.Checkpointed)
 }
 
 // ErrIncrementalVacuumUnsupported signals that the database was not created

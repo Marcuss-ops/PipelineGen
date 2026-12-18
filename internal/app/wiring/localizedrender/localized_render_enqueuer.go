@@ -35,6 +35,7 @@ import (
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/localization"
 	scriptgeneration "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/subtitlegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/drive"
@@ -224,6 +225,15 @@ func (a *localizedRenderEnqueuerAdapter) EnqueueLocalizedRender(ctx context.Cont
 		return err
 	}
 	clipID := built.identity.clipID
+	if built.subtitleCertificate != nil {
+		track, cues, trackErr := a.tracks.FindReady(ctx, built.identity.assetID, string(built.identity.targetLang), detail.TextTrackTranscript)
+		if trackErr != nil {
+			return fmt.Errorf("localized render: re-read subtitle track for certificate %q/%q: %w", built.identity.assetID, built.identity.targetLang, trackErr)
+		}
+		if verifyErr := subtitlegate.Verify(*built.subtitleCertificate, built.subtitleWindow, track, cues); verifyErr != nil {
+			return fmt.Errorf("localized render: scene %q subtitle window certificate refused: %w", in.SceneID, verifyErr)
+		}
+	}
 	res, err := a.svc.Localize(ctx, a.localizeInput(in, built))
 	if err != nil {
 		return fmt.Errorf("localized render: scene %q lang %q: %w", in.SceneID, built.identity.targetLang, err)
@@ -379,15 +389,23 @@ func metricsMapFromJSON(raw string) map[string]float64 {
 // renderer only draws cues inside it, so a track whose cues all lie outside the
 // window cannot caption this render even though the track itself is valid.
 func (a *localizedRenderEnqueuerAdapter) resolveExistingSubtitleLanguage(ctx context.Context, assetID, requested string, windowMS int64) (string, error) {
+	return a.resolveExistingSubtitleLanguageWindow(ctx, assetID, requested, 0, windowMS)
+}
+
+// resolveExistingSubtitleLanguageWindow applies the cue-window rule to the
+// EFFECTIVE source window [startMS,endMS): a non-zero source_in must not be
+// silently treated as zero (ticket #137). endMS <= startMS keeps the unbounded
+// legacy verdict.
+func (a *localizedRenderEnqueuerAdapter) resolveExistingSubtitleLanguageWindow(ctx context.Context, assetID, requested string, startMS, endMS int64) (string, error) {
 	track, cues, err := a.tracks.FindReady(ctx, assetID, requested, detail.TextTrackTranscript)
 	if err != nil {
 		return "", fmt.Errorf("localized render: find source subtitles for %q: %w", assetID, err)
 	}
 	inWindow := func(candidateCues []detail.TimedCue) bool {
-		if windowMS <= 0 {
+		if endMS <= startMS {
 			return true
 		}
-		return detail.UsableCuesWithinWindow(candidateCues, 0, windowMS)
+		return detail.UsableCuesWithinWindow(candidateCues, startMS, endMS)
 	}
 	var windowMiss []string
 	requestedUsable := track != nil && len(cues) > 0 && !invalidSubtitleText(track.TextContent, cues) && reliableSubtitleSource(track) && inWindow(cues)
@@ -496,7 +514,7 @@ func (a *localizedRenderEnqueuerAdapter) resolveExistingSubtitleLanguage(ctx con
 		// The track and its text are valid; only the window has no cue. The ASS
 		// compile would drop every cue and fail with "no cues remain inside clip
 		// duration" after the whole scene prefix had already been paid for.
-		return "", fmt.Errorf("localized render: SOURCE_SUBTITLES_OUT_OF_WINDOW: track(s) %s have no cue inside the %d ms render window for %q; move the clip window onto the speech or regenerate the transcript for this cut", strings.Join(windowMiss, ", "), windowMS, assetID)
+		return "", fmt.Errorf("localized render: SOURCE_SUBTITLES_OUT_OF_WINDOW: track(s) %s have no cue inside the %d ms render window [%d,%d) ms for %q; move the clip window onto the speech or regenerate the transcript for this cut", strings.Join(windowMiss, ", "), endMS-startMS, startMS, endMS, assetID)
 	}
 	if len(sourceLanguages) > 0 {
 		return "", fmt.Errorf("localized render: original subtitle track for %q has no usable timed cues", assetID)

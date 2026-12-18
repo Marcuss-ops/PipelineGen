@@ -1,0 +1,359 @@
+{
+ "url": "https://www.youtube.com/watch?v=v0Eib-IuYOU",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1jmZAkyNH78JnbUbpxVOVtgFor9LpkByc",
+  "subfolder_name": "20261218-clips-v0Eib-IuYOU",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:24",
+   "end": "00:33",
+   "name": "ciao ciao io dovrebbe soltanto parte delle domande però se ho sbagliato tempo momento tutta un'altra volta non",
+   "category": "interview",
+   "source_title": "- Adriano Celentano -  Intervista verissimo 2019",
+   "source_channel": "Blasko Silver",
+   "summary": "ciao ciao io dovrebbe soltanto parte delle domande però se ho sbagliato tempo momento tutta un'altra volta non ho fatto bene vi dirò adesso adriano",
+   "topics": [
+    "ciao ciao io dovrebbe soltanto parte delle domande però se ho sbagliato tempo momento tutta un'altra volta non",
+    "ciao",
+    "dovrebbe",
+    "soltanto",
+    "parte",
+    "domande",
+    "sbagliato",
+    "tempo",
+    "momento",
+    "tutta",
+    "altra",
+    "volta",
+    "bene",
+    "adriano",
+    "celentano"
+   ],
+   "tags": [
+    "ciao",
+    "dovrebbe",
+    "soltanto",
+    "parte",
+    "domande",
+    "sbagliato",
+    "tempo",
+    "momento",
+    "tutta",
+    "altra",
+    "volta",
+    "bene",
+    "adriano",
+    "celentano"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Adriano Celentano"
+   ]
+  },
+  {
+   "start": "02:28",
+   "end": "02:42",
+   "name": "ci sei il comico comincia da noi asse [Musica] non viene 2 punto che non è facile ma il pubblico secondo tempo",
+   "category": "interview",
+   "source_title": "- Adriano Celentano -  Intervista verissimo 2019",
+   "source_channel": "Blasko Silver",
+   "summary": "ci sei il comico comincia da noi asse [Musica] non viene 2 punto che non è facile ma il pubblico secondo tempo",
+   "topics": [
+    "ci sei il comico comincia da noi asse [Musica] non viene 2 punto che non è facile ma il pubblico secondo tempo",
+    "comico",
+    "comincia",
+    "asse",
+    "musica",
+    "punto",
+    "facile",
+    "pubblico",
+    "secondo",
+    "tempo",
+    "adriano",
+    "celentano"
+   ],
+   "tags": [
+    "comico",
+    "comincia",
+    "asse",
+    "musica",
+    "punto",
+    "facile",
+    "pubblico",
+    "secondo",
+    "tempo",
+    "adriano",
+    "celentano"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Adriano Celentano"
+   ]
+  },
+  {
+   "start": "02:55",
+   "end": "03:08",
+   "name": "[Musica] [Musica] mi dicevi se pubblico ha capito aria io credo che il pubblico a mera più adrian che adriano",
+   "category": "interview",
+   "source_title": "- Adriano Celentano -  Intervista verissimo 2019",
+   "source_channel": "Blasko Silver",
+   "summary": "[Musica] [Musica] mi dicevi se pubblico ha capito aria io credo che il pubblico a mera più adrian che adriano per cui fino a quando",
+   "topics": [
+    "[Musica] [Musica] mi dicevi se pubblico ha capito aria io credo che il pubblico a mera più adrian che adriano",
+    "musica",
+    "dicevi",
+    "pubblico",
+    "capito",
+    "aria",
+    "credo",
+    "mera",
+    "adrian",
+    "adriano",
+    "fino",
+    "celentano"
+   ],
+   "tags": [
+    "musica",
+    "dicevi",
+    "pubblico",
+    "capito",
+    "aria",
+    "credo",
+    "mera",
+    "adrian",
+    "adriano",
+    "fino",
+    "celentano"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Adriano Celentano"
+   ]
+  },
+  {
+   "start": "03:22",
+   "end": "03:34",
+   "name": "contempo si vede anche [Musica] [Musica] quindi il pubblico preferisce adrian ad adriano",
+   "category": "interview",
+   "source_title": "- Adriano Celentano -  Intervista verissimo 2019",
+   "source_channel": "Blasko Silver",
+   "summary": "contempo si vede anche [Musica] [Musica] quindi il pubblico preferisce adrian ad adriano",
+   "topics": [
+    "contempo si vede anche [Musica] [Musica] quindi il pubblico preferisce adrian ad adriano",
+    "contempo",
+    "vede",
+    "musica",
+    "pubblico",
+    "preferisce",
+    "adrian",
+    "adriano",
+    "celentano"
+   ],
+   "tags": [
+    "contempo",
+    "vede",
+    "musica",
+    "pubblico",
+    "preferisce",
+    "adrian",
+    "adriano",
+    "celentano"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Adriano Celentano"
+   ]
+  },
+  {
+   "start": "03:51",
+   "end": "04:00",
+   "name": "[Musica] però sei un mito per la gente hai un successo che dura da più di 50 anni",
+   "category": "interview",
+   "source_title": "- Adriano Celentano -  Intervista verissimo 2019",
+   "source_channel": "Blasko Silver",
+   "summary": "[Musica] però sei un mito per la gente hai un successo che dura da più di 50 anni",
+   "topics": [
+    "[Musica] però sei un mito per la gente hai un successo che dura da più di 50 anni",
+    "musica",
+    "mito",
+    "gente",
+    "successo",
+    "dura",
+    "anni",
+    "adriano",
+    "celentano"
+   ],
+   "tags": [
+    "musica",
+    "mito",
+    "gente",
+    "successo",
+    "dura",
+    "anni",
+    "adriano",
+    "celentano"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Adriano Celentano"
+   ]
+  },
+  {
+   "start": "03:38",
+   "end": "03:48",
+   "name": "[Musica] lo amerà di più io vorrei essere come adriano adriano [Musica] [Musica] purtroppo c'è ancora molta st",
+   "category": "hook",
+   "source_title": "- Adriano Celentano -  Intervista verissimo 2019",
+   "source_channel": "Blasko Silver",
+   "summary": "[Musica] lo amerà di più io vorrei essere come adriano adriano [Musica] [Musica] purtroppo c'è ancora molta strada da fare",
+   "topics": [
+    "[Musica] lo amerà di più io vorrei essere come adriano adriano [Musica] [Musica] purtroppo c'è ancora molta st",
+    "musica",
+    "amerà",
+    "vorrei",
+    "adriano",
+    "purtroppo",
+    "molta",
+    "strada",
+    "celentano"
+   ],
+   "tags": [
+    "musica",
+    "amerà",
+    "vorrei",
+    "adriano",
+    "purtroppo",
+    "molta",
+    "strada",
+    "celentano"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Adriano Celentano"
+   ]
+  },
+  {
+   "start": "04:33",
+   "end": "04:43",
+   "name": "a volte magari dico non so una scemata in televisione io penso che sia una scemata il pubblico invece è conten",
+   "category": "hook",
+   "source_title": "- Adriano Celentano -  Intervista verissimo 2019",
+   "source_channel": "Blasko Silver",
+   "summary": "a volte magari dico non so una scemata in televisione io penso che sia una scemata il pubblico invece è contento e naturalmente sono contento della madre",
+   "topics": [
+    "a volte magari dico non so una scemata in televisione io penso che sia una scemata il pubblico invece è conten",
+    "volte",
+    "magari",
+    "dico",
+    "scemata",
+    "televisione",
+    "penso",
+    "pubblico",
+    "invece",
+    "contento",
+    "naturalmente",
+    "madre",
+    "adriano",
+    "celentano"
+   ],
+   "tags": [
+    "volte",
+    "magari",
+    "dico",
+    "scemata",
+    "televisione",
+    "penso",
+    "pubblico",
+    "invece",
+    "contento",
+    "naturalmente",
+    "madre",
+    "adriano",
+    "celentano"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Adriano Celentano"
+   ]
+  },
+  {
+   "start": "02:42",
+   "end": "02:51",
+   "name": "[Musica] [Musica] hp secondo me sì adrian cioè seconda il pubblico finanziato ha capito quello che",
+   "category": "micro",
+   "source_title": "- Adriano Celentano -  Intervista verissimo 2019",
+   "source_channel": "Blasko Silver",
+   "summary": "[Musica] [Musica] hp secondo me sì adrian cioè seconda il pubblico finanziato ha capito quello che",
+   "topics": [
+    "[Musica] [Musica] hp secondo me sì adrian cioè seconda il pubblico finanziato ha capito quello che",
+    "musica",
+    "secondo",
+    "adrian",
+    "seconda",
+    "pubblico",
+    "finanziato",
+    "capito",
+    "adriano",
+    "celentano"
+   ],
+   "tags": [
+    "musica",
+    "secondo",
+    "adrian",
+    "seconda",
+    "pubblico",
+    "finanziato",
+    "capito",
+    "adriano",
+    "celentano"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Adriano Celentano"
+   ]
+  },
+  {
+   "start": "04:58",
+   "end": "05:08",
+   "name": "sì ci hanno ripensato in quell'occasione sì perché pensavo che il pubblico",
+   "category": "micro",
+   "source_title": "- Adriano Celentano -  Intervista verissimo 2019",
+   "source_channel": "Blasko Silver",
+   "summary": "sì ci hanno ripensato in quell'occasione sì perché pensavo che il pubblico",
+   "topics": [
+    "sì ci hanno ripensato in quell'occasione sì perché pensavo che il pubblico",
+    "ripensato",
+    "quell",
+    "occasione",
+    "pensavo",
+    "pubblico",
+    "adriano",
+    "celentano"
+   ],
+   "tags": [
+    "ripensato",
+    "quell",
+    "occasione",
+    "pensavo",
+    "pubblico",
+    "adriano",
+    "celentano"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Adriano Celentano"
+   ]
+  }
+ ]
+}

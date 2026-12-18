@@ -1,0 +1,92 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=wqsUAewUeVE",
+ "title": "Il 16 enne che ha perso la vita a Milano; il suo Prof. \" non era un bravo ragazzo, si può dire ? \"",
+ "channel": "Dario orgoglio Italiano",
+ "subject": "Milano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:16",
+   "topic": "16enne morto in un parco a Milano per mano di un ventunenne",
+   "vector_description": "16enne morto parco milano mano ventunenne buon pomeriggio credo maggior parte avrà sedicenne professore",
+   "summary": "Buon pomeriggio, buon pomeriggio a voi. Allora, io credo che la maggior parte di voi avrà appreso di questa tragica notizia, questo giovanissimo ragazzo di 16 anni che in un parco a Milano alle 11:00 di sera ha perso la vita per mano"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:16",
+   "end": "01:29",
+   "topic": "La lettera del professor Buonomo: è lecito dire che non era un bravo ragazzo?",
+   "vector_description": "lettera professor buonomo lecito dire bravo ragazzo professore biagio invece pone domanda milano sedicenne",
+   "summary": "suo professore, Biagio Buonomo, che invece pone una domanda. È lecito però dire in questa circostanza che non si trattava di un bravo ragazzo? Perché è"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:53",
+   "end": "02:05",
+   "topic": "In fondo ha ragione il professore: dire le cose come stanno",
+   "vector_description": "fondo ragione professore dire cose stanno credo invece abbia giusto doveroso guardare milano sedicenne",
+   "summary": "E io credo che invece in fondo abbia ragione questo professore. Io credo che sia giusto e doveroso dire le cose come stanno, anche per guardare alle eventuali responsabilità, no? Perché"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:17",
+   "end": "02:30",
+   "topic": "Riccardo Argentin non era un bravo ragazzo, frequentava lo spaccio",
+   "vector_description": "riccardo argentin bravo ragazzo frequentava spaccio argint ambiente insomma gestiva soldi cercato milano sedicenne professore",
+   "summary": "Argint, Argint, non era un bravo ragazzo. Frequentava un ambiente, insomma, che era quello dello spaccio, no? Gestiva soldi, ha cercato anche quella sera,"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:02",
+   "end": "03:15",
+   "topic": "Com'è possibile non conoscere i contatti del proprio figlio?",
+   "vector_description": "possibile conoscere contatti proprio figlio giustamente conosco voglio dire venire conoscenza insomma milano sedicenne professore",
+   "summary": "giustamente dice \"Io non li conosco\". Però, voglio dire, com'è possibile non venire a conoscenza dei contatti del proprio figlio, il fatto che, insomma, questo gestisca del denaro, che ha certe"
+  },
+  {
+   "clip_id": 6,
+   "start": "04:48",
+   "end": "05:02",
+   "topic": "Il buonismo non porta da nessuna parte, deve essere di monito",
+   "vector_description": "buonismo porta nessuna parte deve monito queste cose devono generale genitori ripeto milano sedicenne professore",
+   "summary": "parte, perché queste cose devono essere anche di monito in generale per i genitori, no? E ripeto, in conclusione, certo, professore, che si può dire, anzi si deve dire che ahimè Riccardo Argenti non"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:29",
+   "end": "01:43",
+   "topic": "Siamo abituati a dipingere solo le parti positive quando ci sono tragedie",
+   "vector_description": "abituati dipingere solo parti positive tragedie trattava bravo ragazzo punto sempre queste milano sedicenne professore",
+   "summary": "trattava di un bravo ragazzo? Perché è questo il punto, no? Noi siamo abituati a dipingere sempre, quando ci sono queste tragedie, il colui che, in questo caso così"
+  },
+  {
+   "hook_id": 2,
+   "start": "05:02",
+   "end": "05:15",
+   "topic": "Certo che non meritava quella fine, ma è corso incontro a questa fine",
+   "vector_description": "certo meritava quella fine corso incontro deve dire ahimè riccardo argenti bravo milano sedicenne professore",
+   "summary": "deve dire che ahimè Riccardo Argenti non era un bravo ragazzo. Resta ovvio che non meritava la fine che ha fatto, però in qualche modo lui è corso incontro a questa a questa fine, no?"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "03:48",
+   "end": "04:01",
+   "topic": "In tantissime famiglie non c'è cura dei propri figli, totale disinteresse",
+   "vector_description": "tantissime famiglie cura propri figli totale disinteresse vediamo assolutamente spesso questi giovani milano sedicenne professore",
+   "summary": "vediamo in tantissime famiglie, dove assolutamente assolutamente non c'è cura dei propri figli, c'è spesso anche un totale disinteresse. Questi giovani non vengono guidati. Questi giovani non neanche più eh"
+  },
+  {
+   "micro_id": 2,
+   "start": "04:26",
+   "end": "04:37",
+   "topic": "Probabilmente non è successo e si è arrivati a questo drammatico epilogo",
+   "vector_description": "probabilmente successo arrivati drammatico epilogo arrivasse purtroppo conclusione resta nell esaminare milano sedicenne professore",
+   "summary": "che si arrivasse purtroppo a questo drammatico epilogo. In conclusione, resta il fatto che anche nell'esaminare"
+  }
+ ]
+}

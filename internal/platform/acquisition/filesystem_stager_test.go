@@ -532,3 +532,48 @@ func TestFilesystemStager_Prepare_InvalidRequest_DoesNotCallFetch(t *testing.T) 
 // The integration surface intentionally stays lightweight (no yt-dlp,
 // no HTTP) so the test runs in milliseconds on CI without infrastructure.
 // Real yt-dlp integration testing is a §12-4.2 forward-pointer.
+
+// TestFilesystemStager_Prepare_StagingBudgetInsufficient_FailsClosed pins the
+// ticket #142 disk-budget gate: below the free-space floor the fetch never
+// starts and the caller gets a typed PrepareFailed error.
+func TestFilesystemStager_Prepare_StagingBudgetInsufficient_FailsClosed(t *testing.T) {
+	fetchCalled := false
+	stager, err := NewFilesystemStager(Options{
+		StagingRoot:  t.TempDir(),
+		MinFreeBytes: 10 << 30,
+		Fetch: func(context.Context, appacq.PrepareRequest, string, func(FetchResult)) error {
+			fetchCalled = true
+			return nil
+		},
+	})
+	require.NoError(t, err)
+	stager.freeSpaceFn = func(string) (int64, error) { return 1 << 20, nil } // 1 MiB free
+
+	req := appacq.PrepareRequest{
+		Source:         appacq.SourceRef{URL: "https://www.youtube.com/watch?v=abc123", DownloadSection: "*00:00:00-00:00:30"},
+		IdempotencyKey: "budget-test",
+	}
+	_, prepErr := stager.Prepare(context.Background(), req)
+	require.Error(t, prepErr)
+	assert.True(t, errors.Is(prepErr, appacq.ErrAcquisitionPrepareFailed), "want typed PrepareFailed, got %v", prepErr)
+	assert.Contains(t, prepErr.Error(), "staging disk budget insufficient")
+	assert.False(t, fetchCalled, "fetch must not start under an insufficient staging budget")
+}
+
+// TestFilesystemStager_Prepare_CacheHitIgnoresBudgetFloor pins the other half:
+// reusing an already staged artifact needs no free space.
+func TestFilesystemStager_Prepare_CacheHitIgnoresBudgetFloor(t *testing.T) {
+	stager, err := NewFilesystemStager(Options{StagingRoot: t.TempDir(), Fetch: fileFetchFn(t)})
+	require.NoError(t, err)
+	req := appacq.PrepareRequest{
+		Source:         appacq.SourceRef{URL: "https://www.youtube.com/watch?v=cachehit", DownloadSection: "*00:00:00-00:00:30"},
+		IdempotencyKey: "budget-cache",
+	}
+	first, err := stager.Prepare(context.Background(), req)
+	require.NoError(t, err)
+
+	stager.freeSpaceFn = func(string) (int64, error) { return 0, nil }
+	second, err := stager.Prepare(context.Background(), req)
+	require.NoError(t, err, "a cache hit must not be blocked by the disk floor")
+	require.Equal(t, first.SHA256, second.SHA256)
+}

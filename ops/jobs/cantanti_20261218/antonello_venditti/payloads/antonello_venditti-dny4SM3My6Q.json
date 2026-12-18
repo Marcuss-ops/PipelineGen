@@ -1,0 +1,405 @@
+{
+ "url": "https://www.youtube.com/watch?v=dny4SM3My6Q",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1qHRdyo9VbedZxNS6EXOq5m3x6e8IEHeQ",
+  "subfolder_name": "20261218-clips-dny4SM3My6Q",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:04",
+   "end": "00:17",
+   "name": "[Musica] Antonello Benditti, quando hai scritto notte prima degli esami, c'avevi pensato che potesse diventare",
+   "category": "interview",
+   "source_title": "Antonello Venditti intervista: «Notte prima degli esami fu bomba inesplosa, Caracalla l'ho rivoluta»",
+   "source_channel": "SpettacoloEU",
+   "summary": "[Musica] Antonello Benditti, quando hai scritto notte prima degli esami, c'avevi pensato che potesse diventare, insomma, la colonna sonora per generazioni intere, poi in un momento così importante come gli esami di maturità? E inoltre, secondo te, qual è il segreto e la forza",
+   "topics": [
+    "[Musica] Antonello Benditti, quando hai scritto notte prima degli esami, c'avevi pensato che potesse diventare",
+    "musica",
+    "antonello",
+    "benditti",
+    "scritto",
+    "notte",
+    "degli",
+    "esami",
+    "avevi",
+    "pensato",
+    "potesse",
+    "diventare",
+    "insomma",
+    "venditti"
+   ],
+   "tags": [
+    "musica",
+    "antonello",
+    "benditti",
+    "scritto",
+    "notte",
+    "degli",
+    "esami",
+    "avevi",
+    "pensato",
+    "potesse",
+    "diventare",
+    "insomma",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "01:20",
+   "end": "01:33",
+   "name": "questo questa cioè questo questa palpitazione, questo sa di vita di futuro.",
+   "category": "interview",
+   "source_title": "Antonello Venditti intervista: «Notte prima degli esami fu bomba inesplosa, Caracalla l'ho rivoluta»",
+   "source_channel": "SpettacoloEU",
+   "summary": "questo questa cioè questo questa palpitazione, questo sa di vita di futuro. Parte da Caracalla, dalla tua Roma, questo tour dei 40 anni di notte prima degli esami, una canzone iconica",
+   "topics": [
+    "questo questa cioè questo questa palpitazione, questo sa di vita di futuro.",
+    "palpitazione",
+    "vita",
+    "futuro",
+    "parte",
+    "caracalla",
+    "roma",
+    "tour",
+    "anni",
+    "notte",
+    "degli",
+    "esami",
+    "canzone",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "palpitazione",
+    "vita",
+    "futuro",
+    "parte",
+    "caracalla",
+    "roma",
+    "tour",
+    "anni",
+    "notte",
+    "degli",
+    "esami",
+    "canzone",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "02:37",
+   "end": "02:50",
+   "name": "perché perché è una canzone contro il femminicidio, in realtà, eh, di una parola se non vuoi più, sì o no?",
+   "category": "interview",
+   "source_title": "Antonello Venditti intervista: «Notte prima degli esami fu bomba inesplosa, Caracalla l'ho rivoluta»",
+   "source_channel": "SpettacoloEU",
+   "summary": "perché perché è una canzone contro il femminicidio, in realtà, eh, di una parola se non vuoi più, sì o no? La il proprio il confine tra il bene e il male",
+   "topics": [
+    "perché perché è una canzone contro il femminicidio, in realtà, eh, di una parola se non vuoi più, sì o no?",
+    "canzone",
+    "contro",
+    "femminicidio",
+    "realtà",
+    "parola",
+    "vuoi",
+    "proprio",
+    "confine",
+    "bene",
+    "male",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "canzone",
+    "contro",
+    "femminicidio",
+    "realtà",
+    "parola",
+    "vuoi",
+    "proprio",
+    "confine",
+    "bene",
+    "male",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "04:18",
+   "end": "04:31",
+   "name": "onestamente onestamente quando vedo le foto, sì, le foto sono una cosa, ma poi aver vissuto il momento di quel",
+   "category": "interview",
+   "source_title": "Antonello Venditti intervista: «Notte prima degli esami fu bomba inesplosa, Caracalla l'ho rivoluta»",
+   "source_channel": "SpettacoloEU",
+   "summary": "onestamente onestamente quando vedo le foto, sì, le foto sono una cosa, ma poi aver vissuto il momento di quella foto è un'altra cosa. Quindi poi ho scritto una canzone, mai nessun",
+   "topics": [
+    "onestamente onestamente quando vedo le foto, sì, le foto sono una cosa, ma poi aver vissuto il momento di quel",
+    "onestamente",
+    "vedo",
+    "foto",
+    "aver",
+    "vissuto",
+    "momento",
+    "altra",
+    "scritto",
+    "canzone",
+    "nessun",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "onestamente",
+    "vedo",
+    "foto",
+    "aver",
+    "vissuto",
+    "momento",
+    "altra",
+    "scritto",
+    "canzone",
+    "nessun",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "04:55",
+   "end": "05:08",
+   "name": "sono contrario veramente a tutto, cioè e poi non me la bevo.",
+   "category": "interview",
+   "source_title": "Antonello Venditti intervista: «Notte prima degli esami fu bomba inesplosa, Caracalla l'ho rivoluta»",
+   "source_channel": "SpettacoloEU",
+   "summary": "sono contrario veramente a tutto, cioè e poi non me la bevo. Ecco. E allora grazie, complimenti e in bocca al lupo per questo nuovo tour. [Musica]",
+   "topics": [
+    "sono contrario veramente a tutto, cioè e poi non me la bevo.",
+    "contrario",
+    "veramente",
+    "bevo",
+    "grazie",
+    "complimenti",
+    "bocca",
+    "lupo",
+    "nuovo",
+    "tour",
+    "musica",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "contrario",
+    "veramente",
+    "bevo",
+    "grazie",
+    "complimenti",
+    "bocca",
+    "lupo",
+    "nuovo",
+    "tour",
+    "musica",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "02:29",
+   "end": "02:37",
+   "name": "parola.",
+   "category": "hook",
+   "source_title": "Antonello Venditti intervista: «Notte prima degli esami fu bomba inesplosa, Caracalla l'ho rivoluta»",
+   "source_channel": "SpettacoloEU",
+   "summary": "parola. come l'hai legato a tutti gli altri brani di questo album? Beh, di una parola è una canzone importantissima",
+   "topics": [
+    "parola.",
+    "parola",
+    "legato",
+    "altri",
+    "brani",
+    "album",
+    "canzone",
+    "importantissima",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "parola",
+    "legato",
+    "altri",
+    "brani",
+    "album",
+    "canzone",
+    "importantissima",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "02:57",
+   "end": "03:07",
+   "name": "vuoi.",
+   "category": "hook",
+   "source_title": "Antonello Venditti intervista: «Notte prima degli esami fu bomba inesplosa, Caracalla l'ho rivoluta»",
+   "source_channel": "SpettacoloEU",
+   "summary": "vuoi. Ecco, questo tour dei 40 anni di notte prima degli esami eh ha un repertorio pieno di significati personali e pubblici. Ma c'è un momento",
+   "topics": [
+    "vuoi.",
+    "vuoi",
+    "tour",
+    "anni",
+    "notte",
+    "degli",
+    "esami",
+    "repertorio",
+    "pieno",
+    "significati",
+    "personali",
+    "pubblici",
+    "momento",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "vuoi",
+    "tour",
+    "anni",
+    "notte",
+    "degli",
+    "esami",
+    "repertorio",
+    "pieno",
+    "significati",
+    "personali",
+    "pubblici",
+    "momento",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "00:28",
+   "end": "00:37",
+   "name": "ha avuto troppo successo ci vorrebbe un amico.",
+   "category": "micro",
+   "source_title": "Antonello Venditti intervista: «Notte prima degli esami fu bomba inesplosa, Caracalla l'ho rivoluta»",
+   "source_channel": "SpettacoloEU",
+   "summary": "ha avuto troppo successo ci vorrebbe un amico. Poi notte prima degli esami è stata messa lì ed era un niente una",
+   "topics": [
+    "ha avuto troppo successo ci vorrebbe un amico.",
+    "avuto",
+    "troppo",
+    "successo",
+    "vorrebbe",
+    "amico",
+    "notte",
+    "degli",
+    "esami",
+    "messa",
+    "niente",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "avuto",
+    "troppo",
+    "successo",
+    "vorrebbe",
+    "amico",
+    "notte",
+    "degli",
+    "esami",
+    "messa",
+    "niente",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "03:50",
+   "end": "04:00",
+   "name": "che pensi che sia riuscita davvero a cogliere l'essenza di quel momento per te importante?",
+   "category": "micro",
+   "source_title": "Antonello Venditti intervista: «Notte prima degli esami fu bomba inesplosa, Caracalla l'ho rivoluta»",
+   "source_channel": "SpettacoloEU",
+   "summary": "che pensi che sia riuscita davvero a cogliere l'essenza di quel momento per te importante? Ma è difficilissimo. In realtà io preferisco il ricordo, il",
+   "topics": [
+    "che pensi che sia riuscita davvero a cogliere l'essenza di quel momento per te importante?",
+    "pensi",
+    "riuscita",
+    "davvero",
+    "cogliere",
+    "essenza",
+    "quel",
+    "momento",
+    "importante",
+    "difficilissimo",
+    "realtà",
+    "preferisco",
+    "ricordo",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "pensi",
+    "riuscita",
+    "davvero",
+    "cogliere",
+    "essenza",
+    "quel",
+    "momento",
+    "importante",
+    "difficilissimo",
+    "realtà",
+    "preferisco",
+    "ricordo",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  }
+ ]
+}

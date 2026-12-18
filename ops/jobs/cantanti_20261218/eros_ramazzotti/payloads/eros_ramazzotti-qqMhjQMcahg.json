@@ -1,0 +1,381 @@
+{
+ "url": "https://www.youtube.com/watch?v=qqMhjQMcahg",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1QwOu-zDiBG2TEKGawP6SlWlAb1QboxBy",
+  "subfolder_name": "20261218-clips-qqMhjQMcahg",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:42",
+   "end": "00:54",
+   "name": "ero e al quadrato nuova tua raccolta di vecchi successi eccetera Sì c'è un po' di tutto Ecco che cosa provi a",
+   "category": "interview",
+   "source_title": "Miss Italia 2007- Loretta Goggi ospita e intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "ero e al quadrato nuova tua raccolta di vecchi successi eccetera Sì c'è un po' di tutto Ecco che cosa provi a ricantare canzoni che fanno parte del tuo",
+   "topics": [
+    "ero e al quadrato nuova tua raccolta di vecchi successi eccetera Sì c'è un po' di tutto Ecco che cosa provi a",
+    "quadrato",
+    "nuova",
+    "raccolta",
+    "vecchi",
+    "successi",
+    "eccetera",
+    "provi",
+    "ricantare",
+    "canzoni",
+    "fanno",
+    "parte",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "quadrato",
+    "nuova",
+    "raccolta",
+    "vecchi",
+    "successi",
+    "eccetera",
+    "provi",
+    "ricantare",
+    "canzoni",
+    "fanno",
+    "parte",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "00:54",
+   "end": "01:06",
+   "name": "repertorio di un tempo che si assapora ricant andle riarrangiando scopro che che sono passati tanti anni ma ti",
+   "category": "interview",
+   "source_title": "Miss Italia 2007- Loretta Goggi ospita e intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "repertorio di un tempo che si assapora ricant andle riarrangiando scopro che che sono passati tanti anni ma ti piacciono ancora Sì sì mi piacciono mi piaci Vedi che quando una canzone è",
+   "topics": [
+    "repertorio di un tempo che si assapora ricant andle riarrangiando scopro che che sono passati tanti anni ma ti",
+    "repertorio",
+    "tempo",
+    "assapora",
+    "ricant",
+    "andle",
+    "riarrangiando",
+    "scopro",
+    "passati",
+    "tanti",
+    "anni",
+    "piacciono",
+    "piaci",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "repertorio",
+    "tempo",
+    "assapora",
+    "ricant",
+    "andle",
+    "riarrangiando",
+    "scopro",
+    "passati",
+    "tanti",
+    "anni",
+    "piacciono",
+    "piaci",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "01:12",
+   "end": "01:24",
+   "name": "canto perché mi piace mi piace ancora E mi piacerà ancora finché ce la faccio vado Ah ah oh ma che stai scherz",
+   "category": "interview",
+   "source_title": "Miss Italia 2007- Loretta Goggi ospita e intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "canto perché mi piace mi piace ancora E mi piacerà ancora finché ce la faccio vado Ah ah oh ma che stai scherzando no a cantare è difficile Meno male senti so che hai fatto adesso un duetto con Ricky",
+   "topics": [
+    "canto perché mi piace mi piace ancora E mi piacerà ancora finché ce la faccio vado Ah ah oh ma che stai scherz",
+    "canto",
+    "piace",
+    "piacerà",
+    "finché",
+    "faccio",
+    "vado",
+    "stai",
+    "scherzando",
+    "cantare",
+    "difficile",
+    "meno",
+    "male",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "canto",
+    "piace",
+    "piacerà",
+    "finché",
+    "faccio",
+    "vado",
+    "stai",
+    "scherzando",
+    "cantare",
+    "difficile",
+    "meno",
+    "male",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "02:27",
+   "end": "02:39",
+   "name": "quelle che magari sono rimaste ma anche a quelle che siano un futuro ma la vita la vita va avanti eh anche que",
+   "category": "interview",
+   "source_title": "Miss Italia 2007- Loretta Goggi ospita e intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "quelle che magari sono rimaste ma anche a quelle che siano un futuro ma la vita la vita va avanti eh anche quelle che sono eliminate sai Quanta strada c'è da fare e si può fare bene quante volte tu sei stato eliminato",
+   "topics": [
+    "quelle che magari sono rimaste ma anche a quelle che siano un futuro ma la vita la vita va avanti eh anche que",
+    "quelle",
+    "magari",
+    "rimaste",
+    "siano",
+    "futuro",
+    "vita",
+    "avanti",
+    "eliminate",
+    "quanta",
+    "strada",
+    "bene",
+    "quante",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "quelle",
+    "magari",
+    "rimaste",
+    "siano",
+    "futuro",
+    "vita",
+    "avanti",
+    "eliminate",
+    "quanta",
+    "strada",
+    "bene",
+    "quante",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "03:12",
+   "end": "03:26",
+   "name": "demonizzazione bim ti è piaciuto Beh il disco è un po' è un po' sotto questa for guard ma non è Sanremo Scusi",
+   "category": "interview",
+   "source_title": "Miss Italia 2007- Loretta Goggi ospita e intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "demonizzazione bim ti è piaciuto Beh il disco è un po' è un po' sotto questa for guard ma non è Sanremo Scusi eh si metto a fare si mette a fare il presidente non posso lasciarlo sono mio B Allora Mettetevi seduti tutti e due Eros",
+   "topics": [
+    "demonizzazione bim ti è piaciuto Beh il disco è un po' è un po' sotto questa for guard ma non è Sanremo Scusi",
+    "demonizzazione",
+    "piaciuto",
+    "disco",
+    "sotto",
+    "guard",
+    "sanremo",
+    "scusi",
+    "metto",
+    "mette",
+    "presidente",
+    "posso",
+    "lasciarlo",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "demonizzazione",
+    "piaciuto",
+    "disco",
+    "sotto",
+    "guard",
+    "sanremo",
+    "scusi",
+    "metto",
+    "mette",
+    "presidente",
+    "posso",
+    "lasciarlo",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "01:57",
+   "end": "02:07",
+   "name": "no parliamo a fine a fine io son romanista e Gianni è juventino e momenti ci ammazziamo perché un golate fare",
+   "category": "hook",
+   "source_title": "Miss Italia 2007- Loretta Goggi ospita e intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "no parliamo a fine a fine io son romanista e Gianni è juventino e momenti ci ammazziamo perché un golate fare",
+   "topics": [
+    "no parliamo a fine a fine io son romanista e Gianni è juventino e momenti ci ammazziamo perché un golate fare",
+    "parliamo",
+    "fine",
+    "romanista",
+    "gianni",
+    "juventino",
+    "momenti",
+    "ammazziamo",
+    "golate",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "parliamo",
+    "fine",
+    "romanista",
+    "gianni",
+    "juventino",
+    "momenti",
+    "ammazziamo",
+    "golate",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "03:26",
+   "end": "03:33",
+   "name": "Ramazotti am Miss Italia 2007 Grazie Eros Grazie i",
+   "category": "hook",
+   "source_title": "Miss Italia 2007- Loretta Goggi ospita e intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "Ramazotti am Miss Italia 2007 Grazie Eros Grazie i",
+   "topics": [
+    "Ramazotti am Miss Italia 2007 Grazie Eros Grazie i",
+    "ramazotti",
+    "miss",
+    "italia",
+    "grazie",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "ramazotti",
+    "miss",
+    "italia",
+    "grazie",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "00:37",
+   "end": "00:42",
+   "name": "Eros bello come stai Non mi St invidiate un pochetto invidiate un pochetto Eh allora",
+   "category": "micro",
+   "source_title": "Miss Italia 2007- Loretta Goggi ospita e intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "Eros bello come stai Non mi St invidiate un pochetto invidiate un pochetto Eh allora",
+   "topics": [
+    "Eros bello come stai Non mi St invidiate un pochetto invidiate un pochetto Eh allora",
+    "eros",
+    "bello",
+    "stai",
+    "invidiate",
+    "pochetto",
+    "ramazzotti"
+   ],
+   "tags": [
+    "eros",
+    "bello",
+    "stai",
+    "invidiate",
+    "pochetto",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "02:42",
+   "end": "02:50",
+   "name": "sempre lui ma ma lasciamolo guardiamolo vieni qua vieni qua un secondo un minuto ma certo Ma figurati",
+   "category": "micro",
+   "source_title": "Miss Italia 2007- Loretta Goggi ospita e intervista Eros Ramazzotti",
+   "source_channel": "GOGGI-CARRA'",
+   "summary": "sempre lui ma ma lasciamolo guardiamolo vieni qua vieni qua un secondo un minuto ma certo Ma figurati",
+   "topics": [
+    "sempre lui ma ma lasciamolo guardiamolo vieni qua vieni qua un secondo un minuto ma certo Ma figurati",
+    "lasciamolo",
+    "guardiamolo",
+    "vieni",
+    "secondo",
+    "minuto",
+    "certo",
+    "figurati",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "lasciamolo",
+    "guardiamolo",
+    "vieni",
+    "secondo",
+    "minuto",
+    "certo",
+    "figurati",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  }
+ ]
+}

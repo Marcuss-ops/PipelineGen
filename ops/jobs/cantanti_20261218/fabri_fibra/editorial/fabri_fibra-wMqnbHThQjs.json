@@ -1,0 +1,104 @@
+{
+ "group": "fabri_fibra",
+ "video_url": "https://www.youtube.com/watch?v=wMqnbHThQjs",
+ "title": "Intervista a Radio Deejay con Fabri Fibra e Rose Villain 19/2/2024",
+ "channel": "Alessio Ugolini SW",
+ "celebrity": "Fabri Fibra",
+ "editorial_topics": [
+  "Fabri Fibra"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Fabri Fibra"
+ ],
+ "folder_id": "1ivuHOvWFydo2lwsi8f32U5Z8J3qCUgYa",
+ "subfolder_name": "20261218-clips-wMqnbHThQjs",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:56",
+   "end": "01:09",
+   "topic": "pensando a te era un po' la canzone che sembrava quasi segnare una tua svolta neomelodica poi che cosa è succe",
+   "vector_description": "pensando canzone sembrava quasi segnare svolta neomelodica successo tornato indietro realtà parte fabri fibra",
+   "summary": "pensando a te era un po' la canzone che sembrava quasi segnare una tua svolta neomelodica poi che cosa è successo sei tornato indietro o Eh che no no non è in realtà non si sa mai cioè a parte che",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "02:21",
+   "end": "02:35",
+   "topic": "Allora come recitava una tua canzone che ti viene rinfacciato anche dai vicini di casa tu una volta dicesti no",
+   "vector_description": "recitava canzone rinfacciato vicini casa volta dicesti farò talent vita bella parte fabri fibra",
+   "summary": "Allora come recitava una tua canzone che ti viene rinfacciato anche dai vicini di casa tu una volta dicesti non farò mai un un talent ma nella vita la cosa bella è che a parte le battute non si può mai sapere Quindi è inutile fare proclami e dire",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "06:37",
+   "end": "06:50",
+   "topic": "la prima versione perché conoscevo un ragazzo che bazzicava a Bologna che bazzicava sì che andava a casa di De",
+   "vector_description": "versione conoscevo ragazzo bazzicava bologna andava casa deda lasciò demo comunque abbiamo fabri fibra",
+   "summary": "la prima versione perché conoscevo un ragazzo che bazzicava a Bologna che bazzicava sì che andava a casa di Deda e gli lasciò il demo comunque abbiamo messo una canzone di Fabri non possiamo non mettere la canzone di rose Questa è la canzone che hai cantato a Sanremo",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "07:15",
+   "end": "07:28",
+   "topic": "ho iniziato a scrivere canzoni su Riff Rock suonando sulla chitarra però reppo Quindi Quindi tu suoni uno stru",
+   "vector_description": "iniziato scrivere canzoni riff rock suonando chitarra reppo suoni strumento male realtà fabri fibra",
+   "summary": "ho iniziato a scrivere canzoni su Riff Rock suonando sulla chitarra però reppo Quindi Quindi tu suoni uno strumento Sì un po' tutti un po' male in realtà però ho fatto il conservatorio Quindi un pochino tutto un'infarinatura su tutto",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "09:13",
+   "end": "09:25",
+   "topic": "mi interessa cosa dice il pubblico Cioè a me piace molto stare in studio scrivere scrivere e quando c'è un mom",
+   "vector_description": "interessa pubblico piace molto stare studio scrivere momento scontato scrivi lega così fabri fibra",
+   "summary": "mi interessa cosa dice il pubblico Cioè a me piace molto stare in studio scrivere scrivere e quando c'è un momento che non è scontato che quello che scrivi si lega così bene alla base che diventa una",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "03:25",
+   "end": "03:35",
+   "topic": "febbraio il 5 il 6 e il 7 quindi il lunedì prossimo mai dai fetentone e poi la finale da solo allora i tre giu",
+   "vector_description": "febbraio lunedì prossimo fetentone finale solo giudici presente fabri fibra fabri fibra",
+   "summary": "febbraio il 5 il 6 e il 7 quindi il lunedì prossimo mai dai fetentone e poi la finale da solo allora i tre giudici sono il qui presente Fabri Fibra la qui",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "06:21",
+   "end": "06:30",
+   "topic": "Bellissima bellissima quando tu ascoltavi quella canzone già reavi Fabri Sì Rappo stavo facendo il mio primo d",
+   "vector_description": "bellissima ascoltavi canzone reavi fabri rappo stavo facendo primo demo fabri fibra",
+   "summary": "Bellissima bellissima quando tu ascoltavi quella canzone già reavi Fabri Sì Rappo stavo facendo il mio primo demo",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "10:42",
+   "end": "10:52",
+   "topic": "loro sono lì a mantenere questa è un po' New York no tutto è successo stanno lì e sono incazzati perché dicono",
+   "vector_description": "mantenere york successo stanno incazzati dicono abbiamo fabri fibra",
+   "summary": "loro sono lì a mantenere questa è un po' New York no tutto è successo stanno lì e sono incazzati perché dicono noi qua abbiamo sempre",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "11:39",
+   "end": "11:47",
+   "topic": "da Fabri figo esat esatto Eh e poi niente Stavo aspettando tra l'altro è arrivato appena dopo Sanremo mi han",
+   "vector_description": "fabri figo esat esatto niente stavo aspettando altro arrivato appena sanremo fabri fibra",
+   "summary": "da Fabri figo esat esatto Eh e poi niente Stavo aspettando tra l'altro è arrivato appena dopo Sanremo mi han",
+   "speakers": []
+  }
+ ]
+}

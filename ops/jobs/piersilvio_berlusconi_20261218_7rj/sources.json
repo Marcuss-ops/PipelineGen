@@ -1,0 +1,35 @@
+{
+ "piersilvio": {
+  "celebrity": "Pier Silvio Berlusconi",
+  "channel": "Corriere della Sera",
+  "channels": [
+   "Corriere della Sera"
+  ],
+  "folder_id": "14k1X5EIYQJzJf93wENO5hKjC8eiqunTD",
+  "path": "Clips/Saggezza/Pier Silvio Berlusconi",
+  "copyright": true,
+  "max_clip": 14,
+  "expected_language": "it",
+  "urls": [
+   "https://www.youtube.com/watch?v=7rj-ejBdgzQ"
+  ],
+  "titles": [
+   "Intervista Pier Silvio Berlusconi"
+  ],
+  "durations": [
+   153
+  ],
+  "appearances": [
+   "Pier Silvio Berlusconi",
+   "Silvia Toffanin",
+   "Maria De Filippi",
+   "Urbano Cairo"
+  ],
+  "editorial_topics": [
+   "Pier Silvio Berlusconi",
+   "Mediaset",
+   "MFE",
+   "intervista"
+  ]
+ }
+}

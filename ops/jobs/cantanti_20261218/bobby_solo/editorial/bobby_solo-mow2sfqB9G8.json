@@ -1,0 +1,104 @@
+{
+ "group": "bobby_solo",
+ "video_url": "https://www.youtube.com/watch?v=mow2sfqB9G8",
+ "title": "Bobby Solo - Intervista + Straniero (Un milione al secondo 1983)",
+ "channel": "EmaP",
+ "celebrity": "Bobby Solo",
+ "editorial_topics": [
+  "Bobby Solo"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Bobby Solo"
+ ],
+ "folder_id": "1knjrFBilAQb2yj0JjW-rMiGR-NCrHgq2",
+ "subfolder_name": "20261218-clips-mow2sfqB9G8",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:31",
+   "end": "00:45",
+   "topic": "Allora.",
+   "vector_description": "senti roberto satti arte bobby solo parte ormai categoria cantanti cosiddetti intramontabili bobby solo",
+   "summary": "Allora. Senti, Roberto Satti, in arte Bobby Solo, tu fai parte ormai della categoria di cantanti cosiddetti intramontabili, diciamo la verità. Eh, insomma, grazie al pubblico che ci vuole bene e mi vuole bene e mi dà una",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "01:04",
+   "end": "01:17",
+   "topic": "contratto.",
+   "vector_description": "contratto ringrazio prova fiducia momento discografico pochettino crisi forse tante bisogna affidarsi bobby solo",
+   "summary": "contratto. la EMI e la ringrazio perché è una prova di fiducia e anche perché il momento discografico è un pochettino in crisi, come forse tante bisogna affidarsi ai purosangue, come te. Non lo so, speriamo. Che canzone ci dedichi stasera?",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:17",
+   "end": "01:24",
+   "topic": "una canzone nuova che ho composto io e si chiama Straniero fra le stelle, abbreviativo Straniero.",
+   "vector_description": "canzone nuova composto chiama straniero stelle abbreviativo bobby solo bobby solo",
+   "summary": "una canzone nuova che ho composto io e si chiama Straniero fra le stelle, abbreviativo Straniero. Straniero, Bobby Solo.",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "05:06",
+   "end": "05:19",
+   "topic": "Detto così sembrava contro di me.",
+   "vector_description": "così sembrava contro merita successo solo bobby ospiti compri disco grazie famiglia bobby solo",
+   "summary": "Detto così sembrava contro di me. Si merita il successo non solo Bobby Solo ma tutti gli ospiti compri il suo disco. Grazie. Compri il suo disco perché Bobby Solo ha famiglia.",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "05:21",
+   "end": "05:33",
+   "topic": "A questo punto facciamo un caloroso applauso a Bobby Solo.",
+   "vector_description": "punto facciamo caloroso applauso bobby solo ciao straniero grande successo dell estate bobby solo",
+   "summary": "A questo punto facciamo un caloroso applauso a Bobby Solo. Ciao straniero, grande successo, successo dell'estate, straniero. Adesso c'è il super premio ancora per Daniele Zanatta. Abbiamo visite.",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:15",
+   "end": "00:25",
+   "topic": "Dunque, hai visto che brava che è stata?",
+   "vector_description": "dunque visto brava voglio anch complimenti veramente caspita personaggio rock tante cose bobby solo",
+   "summary": "Dunque, hai visto che brava che è stata? Eh, voglio fare anch'io i miei complimenti, è stata veramente brava, caspita. caspita. un personaggio del rock. E io non so se lei sa tante cose pure sulla mia vita come su questi grandissimi complessi,",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "04:55",
+   "end": "05:04",
+   "topic": "Ciao Roberto.",
+   "vector_description": "ciao roberto sudata successo bisogna meritarselo sudore fronte merita bobby solo",
+   "summary": "Ciao Roberto. Eh? Eh? Che sudata. Che sudata. Eh beh, il successo bisogna meritarselo anche col sudore della fronte. Lui, lui sì che se lo merita. Ah io no?",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:54",
+   "end": "01:04",
+   "topic": "ci sono stati momenti sì, momenti no, adesso è un periodo e tocchiamo legno tutto quanto, sì, subito.",
+   "vector_description": "momenti adesso periodo tocchiamo legno quanto subito momento positivo continua casa discografica bobby solo",
+   "summary": "ci sono stati momenti sì, momenti no, adesso è un periodo e tocchiamo legno tutto quanto, sì, subito. Che questo momento positivo continua, la tua casa discografica ti ha rinnovato il contratto.",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "03:08",
+   "end": "03:17",
+   "topic": "E così vivo così più ci penso e più non trovo il perché.",
+   "vector_description": "così vivo penso trovo bobby solo",
+   "summary": "E così vivo così più ci penso e più non trovo il perché.",
+   "speakers": []
+  }
+ ]
+}

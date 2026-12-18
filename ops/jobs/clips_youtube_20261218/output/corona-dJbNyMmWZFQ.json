@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=dJbNyMmWZFQ",
+ "title": "L’AVV. CHIESA: “300 MILIONI DI €, SI AVETE SENTITO BENE, QUESTA É LA RICHIESTA A FABRIZIO CORONA”",
+ "channel": "AGENZIA ITALIA NEWS",
+ "subject": "Fabrizio Corona",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:28",
+   "end": "00:39",
+   "topic": "Già 160 milioni per una diffamazione da Mediaset lasciano perplessi",
+   "vector_description": "milioni diffamazione mediaset lasciano perplessi insomma meglio infatti arrivato altro ieri atto fabrizio corona 300",
+   "summary": "per diffamazione, ok? Già questo, insomma, 160 milioni per una diffamazione lasciano un po' perplessi, ma c'è chi ha fatto di meglio. Infatti è arrivato l'altro ieri un atto di citazione di Raul Bova, il noto attore,"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:51",
+   "end": "01:04",
+   "topic": "Atto di citazione di Raul Bova: chiede 300 milioni di euro",
+   "vector_description": "atto citazione raul bova chiede milioni euro relazione extraconiugale medesimo dicevo davanti fabrizio corona 300",
+   "summary": "relazione extraconiugale di Raul Bova medesimo. medesimo. E un atto di citazione, dicevo, davanti al tribunale di Milano per diffamazione, di nuovo, per violazione della privacy, eccetera. E Raul Bova, come ho detto, ha fatto di meglio, perché chiede 300 milioni di euro."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:04",
+   "end": "01:18",
+   "topic": "Non 300.000 euro, 300 milioni: ho riletto l'atto più di una volta",
+   "vector_description": "euro milioni riletto atto volta sbagliato zeri qualcosa faccio veramente fatica capire fabrizio corona 300",
+   "summary": "milioni di euro. Non 300.000 euro, eh, 300 milioni di euro, che io ho riletto l'atto più di una volta e ho detto ho sbagliato gli zeri, c'è qualcosa che non va. Allora io faccio veramente fatica a capire, cioè 300 milioni di euro è una somma che"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:47",
+   "end": "02:00",
+   "topic": "300 milioni per una diffamazione è veramente fuori dal mondo",
+   "vector_description": "milioni diffamazione veramente fuori mondo gravissima secondo sembra facciano gara spara grossa fabrizio corona 300",
+   "summary": "diffamazione gravissima. 300 milioni, secondo me, è veramente fuori dal mondo. Mi sembra come che facciano un po' a gara a chi la spara più grossa, non so come dire. Oppure l'ultima, l'altra cosa che mi può venire in mente è che, siccome quando"
+  },
+  {
+   "clip_id": 5,
+   "start": "02:42",
+   "end": "02:56",
+   "topic": "Un milione e mezzo per una vita e 300 milioni a Raul Bova",
+   "vector_description": "milione mezzo vita milioni raul bova povero cristo alza mattina andare lavorare fabrizio corona 300",
+   "summary": "povero Cristo che si alza la mattina per andare a lavorare a €1500 al mese, magari con due figli, se gli va bene alla famiglia, siccome è morto sul lavoro, gli danno forse un milione o un milione e mezzo. Un milione e mezzo per una vita e 300 milioni a Raul Bova."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:58",
+   "end": "02:09",
+   "topic": "Quando difendi succedono cose strane: il sole sorge all'incontrario",
+   "vector_description": "difendi succedono cose strane sole sorge incontrario venire mente siccome acqua risale fabrizio corona 300 milioni",
+   "summary": "venire in mente è che, siccome quando difendi succedono cose strane, ve l'ho già detto, l'acqua risale invece che andare al mare, il sole sorge all'incontrario e tramonta ad est, perché con Fabrizio è così. A meno che"
+  },
+  {
+   "hook_id": 2,
+   "start": "02:20",
+   "end": "02:34",
+   "topic": "Fabrizio non si intimidisce con uno squadrone di marescialli",
+   "vector_description": "fabrizio intimidisce squadrone marescialli stare zitto danno impressione intimidatoria problema neanche mandi corona 300 milioni",
+   "summary": "stare zitto. Hanno un po' una danno un'impressione intimidatoria. Il problema è che Fabrizio non si intimidisce neanche se gli mandi uno squadrone di marescialli, figurati se si intimidisce per una richiesta di Raul Bova."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:26",
+   "end": "01:37",
+   "topic": "300 milioni non te li riconoscono nemmeno in America",
+   "vector_description": "milioni riconoscono nemmeno america lavoro dovesse campare fino anni euro diffamazione roba fabrizio corona 300",
+   "summary": "per il suo lavoro, nemmeno se dovesse campare fino a 120 anni. 300 milioni di euro per una diffamazione è una roba che non ti riconoscono nemmeno in America, figuriamoci in Italia. Io credo di avere fatto 500 diffamazioni nella mia carriera e il"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:15",
+   "end": "00:28",
+   "topic": "160 milioni per diffamazione, non per avere rapinato qualcuno",
+   "vector_description": "milioni diffamazione rapinato qualcuno euro mediaset famiglia berlusconi intentato fabrizio dentro massacrato corona 300",
+   "summary": "di euro che Mediaset e la famiglia Berlusconi ha intentato a Fabrizio per diffamazione, non per avere rapinato qualcuno dentro a Mediaset o per avere massacrato di botte qualcun altro, no, per diffamazione, ok?"
+  }
+ ]
+}

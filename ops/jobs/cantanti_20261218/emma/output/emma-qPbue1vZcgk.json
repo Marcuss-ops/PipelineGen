@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=qPbue1vZcgk",
+ "title": "I momenti top delle interviste di Emma Stone | MTV Celeb",
+ "channel": "MTV Italia",
+ "subject": "Emma",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:19",
+   "end": "00:32",
+   "topic": ">> How do you know I'm not an alien?",
+   "vector_description": "know alien coming with believe aliens thank emma noticed when taylor swift",
+   "summary": ">> How do you know I'm not an alien? >> So, yes, I'm coming out with it. I believe in aliens. Thank you, Emma. I don't know if you noticed, but when you when you won, Taylor Swift gave you a"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:32",
+   "end": "00:44",
+   "topic": "huge applause.",
+   "vector_description": "huge applause know what your thoughts cheering right emma",
+   "summary": "huge applause. You know, what are your thoughts on on on her cheering your uh your win? >> What an Am I right?"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:28",
+   "end": "01:33",
+   "topic": ">> You've spoken out a lot about anxiety.",
+   "vector_description": "spoken about anxiety important that people just speak their emotions feel comfortable emma",
+   "summary": ">> You've spoken out a lot about anxiety. Why is it important that people just speak out about their emotions and feel comfortable doing that?"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:40",
+   "end": "02:50",
+   "topic": ">> It's like a life goal to zipline over some type of rainforest.",
+   "vector_description": "like life goal zipline over some type rainforest terms gwen amazing character emma",
+   "summary": ">> It's like a life goal to zipline over some type of rainforest. >> In terms of Gwen, she's an amazing character. What about playing a superhero yourself?"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:20",
+   "end": "03:26",
+   "topic": ">> Awesome.",
+   "vector_description": "awesome what kind work hope doing emma",
+   "summary": ">> Awesome. >> What kind of work do you hope to be doing?"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:10",
+   "topic": "How do you know I'm not an alien?",
+   "vector_description": "know alien like life goal zipline over some type rainforest just went emma",
+   "summary": "How do you know I'm not an alien? >> It's like a life goal to zipline over some type of rainforest. I just went to Paris and gorged myself completely."
+  },
+  {
+   "hook_id": 2,
+   "start": "00:10",
+   "end": "00:19",
+   "topic": "Paris and gorged myself completely.",
+   "vector_description": "paris gorged myself completely easy shave hair that easiest thing just take emma",
+   "summary": "Paris and gorged myself completely. >> Was it easy for me to shave my hair? That's the easiest thing. You just take the razor."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "03:11",
+   "end": "03:20",
+   "topic": ">> Um, I'm receiving exciting new face.",
+   "vector_description": "receiving exciting face pretty cool know nice told have that emma",
+   "summary": ">> Um, I'm receiving exciting new face. So, uh, it's pretty it's pretty cool. You know, it's nice to be told you have an exciting face that is new."
+  },
+  {
+   "micro_id": 2,
+   "start": "03:26",
+   "end": "03:36",
+   "topic": "doing?",
+   "vector_description": "doing well first hope working then secondly really love producing comedy know emma",
+   "summary": "doing? Ooh, I well, first off, I hope to be working, but then secondly, uh I I'd really love to be producing and and uh comedy. I I love comedy, but you know,"
+  }
+ ]
+}

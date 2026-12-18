@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=fZGMSt31ScU",
+ "title": "📌 FOGGIA - Il cantautore Biagio ANTONACCI ospite dell'Università, ascoltiamo la sua intervista.",
+ "channel": "SipoMedia",
+ "subject": "Biagio Antonacci",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:53",
+   "end": "01:07",
+   "topic": "ricordato come tale.",
+   "vector_description": "ricordato tale concerto lucera vuol dire dare senso oggi musica ormai grandi biagio antonacci",
+   "summary": "ricordato come tale. E fare fare un concerto per me a Lucera vuol dire dare senso a quello che oggi ha senso far musica per me. Io oggi ormai non ho più grandi, cioè penso di aver fatto tanto e cerco sempre adesso di fare cose che"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:20",
+   "end": "01:30",
+   "topic": "sfide.",
+   "vector_description": "sfide oggi università foggia tanti giovani fuori stanno insomma aspettando senti dire biagio antonacci",
+   "summary": "sfide. >> Oggi sei qui all'Università di Foggia, ci sono tanti giovani fuori che ti stanno insomma aspettando. Da cosa ti senti di dire? >> Sì. Beh, dovete credere a che il fatto della comunicazione sia la prima cosa. È inevitabile non comunicare."
+  },
+  {
+   "clip_id": 3,
+   "start": "02:48",
+   "end": "03:01",
+   "topic": "vogliono la voce distorta e quindi che benvenga l'autotune si è usato per una mentalità che educa la musica al",
+   "vector_description": "vogliono voce distorta benvenga autotune usato mentalità educa musica piacere manca tanto biagio antonacci",
+   "summary": "vogliono la voce distorta e quindi che benvenga l'autotune si è usato per una mentalità che educa la musica al piacere di chi la fa. >> Ti manca tanto la tua Puglia quando sei su a Milano? Beh, mi manca perché perché"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:30",
+   "end": "03:42",
+   "topic": "velocità, di successo.",
+   "vector_description": "velocità successo devono tenere tempi scoraggiarsi sensazione possa finire biagio antonacci",
+   "summary": "velocità, di successo. Devono essere, devono tenere i tempi, avere i tempi, non scoraggiarsi come ho fatto io, mai, non avere mai la sensazione che possa finire tutto,"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:46",
+   "end": "04:00",
+   "topic": "la prima nascita, come dicevo con Conti anni fa a Sanremo, quando andai ospite, deve essere la prima cosa che",
+   "vector_description": "nascita dicevo conti anni sanremo andai ospite deve devono pensare speranza ultima biagio antonacci",
+   "summary": "la prima nascita, come dicevo con Conti anni fa a Sanremo, quando andai ospite, deve essere la prima cosa che a cui devono pensare, la speranza, non l'ultima. Quindi la speranza non deve morire mai e quindi sperare di fare musica è essere coraggiosi e vivere di"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "02:19",
+   "end": "02:29",
+   "topic": "ragazzi devono credere che il futuro esiste, che non è solamente dentro questo maledetto telefono che noi gest",
+   "vector_description": "ragazzi devono credere futuro esiste solamente dentro maledetto telefono gestiamo fosse parente biagio antonacci",
+   "summary": "ragazzi devono credere che il futuro esiste, che non è solamente dentro questo maledetto telefono che noi gestiamo sempre come se fosse un parente migliore. migliore. >> Ed è la musica che ascoltano oggi i"
+  },
+  {
+   "hook_id": 2,
+   "start": "03:17",
+   "end": "03:23",
+   "topic": ">> Un'ultima battuta, anche qui tra i ragazzi dell'Università di Foggia ci sono molti che sognano di fare musi",
+   "vector_description": "ultima battuta ragazzi dell università foggia molti sognano musica devono biagio antonacci",
+   "summary": ">> Un'ultima battuta, anche qui tra i ragazzi dell'Università di Foggia ci sono molti che sognano di fare musica. Cosa devono fare?"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:35",
+   "end": "01:44",
+   "topic": "L'uomo non può non pensare.",
+   "vector_description": "uomo pensare riuscisse comunicherebbe inevitabilmente pensa bene male comunicazione inevitabile biagio antonacci",
+   "summary": "L'uomo non può non pensare. Se riuscisse a non pensare non comunicherebbe, ma l'uomo inevitabilmente pensa sia nel bene che nel male. Quindi la comunicazione è inevitabile per il"
+  },
+  {
+   "micro_id": 2,
+   "start": "02:39",
+   "end": "02:48",
+   "topic": "come un modo.",
+   "vector_description": "modo suono musica cambiata cambia voce chiaro andiamo studio gasiamo sentiamo pulita biagio antonacci",
+   "summary": "come un modo. È un suono, la musica è cambiata, cambia la musica, cambia anche il suono della voce. È chiaro che quando andiamo in studio noi ci gasiamo quando sentiamo la voce pulita, i ragazzi"
+  }
+ ]
+}

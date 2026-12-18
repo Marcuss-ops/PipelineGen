@@ -1,0 +1,46 @@
+{
+ "mino_reitano": {
+  "query": "Mino Reitano intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Mino Reitano",
+  "channel": "domenico bellantoni",
+  "channels": [
+   "domenico bellantoni",
+   "domenico bellantoni",
+   "EmaP",
+   "carmelo galimi",
+   "domenico bellantoni"
+  ],
+  "folder_id": "1PL379fzpFvO9b4yWohcr87VFVa62Jf3P",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=jrNz8UUJ3S0",
+   "https://www.youtube.com/watch?v=dvM9NOx4a8E",
+   "https://www.youtube.com/watch?v=MvKqCJRyNU0",
+   "https://www.youtube.com/watch?v=S_DihkSm2ls",
+   "https://www.youtube.com/watch?v=J8gDiBIa-6g"
+  ],
+  "titles": [
+   "mino reitano ammalato con tanta fede durante un intervista.",
+   "mino reitano in una delle ultime interviste.",
+   "Mino Reitano - Intervista + Innamorarsi è stato facile (Superclassifica Show 1983)",
+   "MINO REITANO -  A RADIO ITALIA INTERVISTA E CANTA",
+   "mino reitano il fans vincenzo billitteri intervistato da video calabria nella sua abitazione 7"
+  ],
+  "durations": [
+   432,
+   186,
+   384,
+   1353,
+   367
+  ],
+  "upload_dates": [
+   "20090914",
+   "20090918",
+   "20240119",
+   "20160705",
+   "20090917"
+  ]
+ }
+}

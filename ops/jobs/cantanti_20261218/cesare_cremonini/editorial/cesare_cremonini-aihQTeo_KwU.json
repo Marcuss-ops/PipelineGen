@@ -1,0 +1,104 @@
+{
+ "group": "cesare_cremonini",
+ "video_url": "https://www.youtube.com/watch?v=aihQTeo_KwU",
+ "title": "cesare cremonini - intervista (invasioni barbariche) 1-2",
+ "channel": "Vincy8484",
+ "celebrity": "Cesare Cremonini",
+ "editorial_topics": [
+  "Cesare Cremonini"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Cesare Cremonini"
+ ],
+ "folder_id": "1fMJyaGqriUy50criYa2kAq0jmW_8lVtM",
+ "subfolder_name": "20261218-clips-aihQTeo_KwU",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:11",
+   "end": "00:24",
+   "topic": "Ciao Cario, come stai?",
+   "vector_description": "ciao cario stai bene finalmente cesare cremonini invasioni barbariche anni bello invitavamo cesare cremonini",
+   "summary": "Ciao Cario, come stai? Bene, ciao! Finalmente, Cesare Cremonini alle invasioni barbariche, erano anni! Che bello! Erano anni che ti invitavamo, e adesso ti avviamo!",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:38",
+   "end": "00:52",
+   "topic": "Ascolta, a proposito di Bolognese, Luccio Dalla ha dichiarato l'unico che salvo tra il counterattore di oggi è",
+   "vector_description": "ascolta proposito bolognese luccio dichiarato unico salvo counterattore oggi cesare cremonini musica cesare cremonini",
+   "summary": "Ascolta, a proposito di Bolognese, Luccio Dalla ha dichiarato l'unico che salvo tra il counterattore di oggi è Cesare Cremonini, la sua musica mi intriga Grazie Luccio, grazie mille, è un'ora e un'ora e un'ora e un'ora e un'ora e un'ora!",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:52",
+   "end": "01:06",
+   "topic": "Coi di Bolognese c'è Gianni Morandi, come lo vedi a condurre Sanremo?",
+   "vector_description": "bolognese gianni morandi vedi condurre sanremo benissimo secondo sarà grande sarò avuto cesare cremonini",
+   "summary": "Coi di Bolognese c'è Gianni Morandi, come lo vedi a condurre Sanremo? Benissimo, secondo me sarà un grande Sanremo, io non ci sarò però secondo me sarà un grande Sanremo perché io ho avuto il primo successo della mia carriera a 18 anni in 99 con 50 special",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "04:23",
+   "end": "04:36",
+   "topic": "Allora, la tua biografia è stra conosciuta, però un richiamino è dovuto Dici a Satane il primo disco, 18 il su",
+   "vector_description": "biografia stra conosciuta richiamino dovuto dici satane primo disco successo lugra milione cesare cremonini",
+   "summary": "Allora, la tua biografia è stra conosciuta, però un richiamino è dovuto Dici a Satane il primo disco, 18 il successo con Il Lugra Pop, con più di milione e mezzo di copie A 19 è un tour da Superstar, internazionale",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "07:39",
+   "end": "07:52",
+   "topic": "Ma ieri ho visto i film di Woody Allen che alla fine, perché non l'avevesse visto Alla fine da ragione a chi s",
+   "vector_description": "ieri visto film woody allen fine avevesse ragione lude cose vita moglie cesare cremonini",
+   "summary": "Ma ieri ho visto i film di Woody Allen che alla fine, perché non l'avevesse visto Alla fine da ragione a chi si lude delle cose nella vita Alla fine, la moglie di mai buongiorno, ma grissima E quindi tuo padre non prova a dirti no cesare non mangiare che ne so",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:24",
+   "end": "00:34",
+   "topic": "Ma più felice di me non c'è nessuno, perché tu sei di Ferrara e sei emigliana come me, quando vengo a Milano n",
+   "vector_description": "felice nessuno ferrara emigliana vengo milano incontro emigliano figlia sobima chiama emiglia cesare cremonini",
+   "summary": "Ma più felice di me non c'è nessuno, perché tu sei di Ferrara e sei emigliana come me, quando vengo a Milano non incontro mai nessuno di emigliano, e la tua figlia, la Sobima, si chiama Emiglia, per cui...",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "09:15",
+   "end": "09:24",
+   "topic": "Io sono anni che faccio questo programma Intervistato tante persone, non sei mai mosso da Ferrara Per nessuno,",
+   "vector_description": "anni faccio programma intervistato tante persone mosso ferrara nessuno saputo venivi cesare cremonini",
+   "summary": "Io sono anni che faccio questo programma Intervistato tante persone, non sei mai mosso da Ferrara Per nessuno, quando ha saputo che venivi tu",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:02",
+   "end": "00:11",
+   "topic": "Signori e signore, Cesare Cremonini, e viva!",
+   "vector_description": "signori signore cesare cremonini viva cesare cremonini",
+   "summary": "Signori e signore, Cesare Cremonini, e viva!",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "07:30",
+   "end": "07:39",
+   "topic": "Sempre, ah Per tutta la vita non ingrassa Se sicuro, non è che vi torna Qualche medico domani scriveranno lett",
+   "vector_description": "tutta vita ingrassa sicuro torna qualche medico domani scriveranno lettre protesta contro cesare cremonini",
+   "summary": "Sempre, ah Per tutta la vita non ingrassa Se sicuro, non è che vi torna Qualche medico domani scriveranno lettre di protesta contro il gnoante che rivolgini C'era la moglie di mai buongiorno, ma grissima",
+   "speakers": []
+  }
+ ]
+}

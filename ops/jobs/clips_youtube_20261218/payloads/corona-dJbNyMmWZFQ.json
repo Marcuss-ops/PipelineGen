@@ -1,0 +1,469 @@
+{
+ "url": "https://www.youtube.com/watch?v=dJbNyMmWZFQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1gX6xCCIiFnpUrpqOZl9na2NAdod3M144",
+  "subfolder_name": "20261218-clips-dJbNyMmWZFQ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:28",
+   "end": "00:39",
+   "name": "Già 160 milioni per una diffamazione da Mediaset lasciano perplessi",
+   "category": "interview",
+   "source_title": "L’AVV. CHIESA: “300 MILIONI DI €, SI AVETE SENTITO BENE, QUESTA É LA RICHIESTA A FABRIZIO CORONA”",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "per diffamazione, ok? Già questo, insomma, 160 milioni per una diffamazione lasciano un po' perplessi, ma c'è chi ha fatto di meglio. Infatti è arrivato l'altro ieri un atto di citazione di Raul Bova, il noto attore,",
+   "topics": [
+    "Già 160 milioni per una diffamazione da Mediaset lasciano perplessi",
+    "milioni",
+    "diffamazione",
+    "mediaset",
+    "lasciano",
+    "perplessi",
+    "insomma",
+    "meglio",
+    "infatti",
+    "arrivato",
+    "altro",
+    "ieri",
+    "atto",
+    "fabrizio",
+    "corona",
+    "300"
+   ],
+   "tags": [
+    "milioni",
+    "diffamazione",
+    "mediaset",
+    "lasciano",
+    "perplessi",
+    "insomma",
+    "meglio",
+    "infatti",
+    "arrivato",
+    "altro",
+    "ieri",
+    "atto",
+    "fabrizio",
+    "corona",
+    "300"
+   ],
+   "speakers": [
+    "Avv. Chiesa"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona"
+   ]
+  },
+  {
+   "start": "00:51",
+   "end": "01:04",
+   "name": "Atto di citazione di Raul Bova: chiede 300 milioni di euro",
+   "category": "interview",
+   "source_title": "L’AVV. CHIESA: “300 MILIONI DI €, SI AVETE SENTITO BENE, QUESTA É LA RICHIESTA A FABRIZIO CORONA”",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "relazione extraconiugale di Raul Bova medesimo. medesimo. E un atto di citazione, dicevo, davanti al tribunale di Milano per diffamazione, di nuovo, per violazione della privacy, eccetera. E Raul Bova, come ho detto, ha fatto di meglio, perché chiede 300 milioni di euro.",
+   "topics": [
+    "Atto di citazione di Raul Bova: chiede 300 milioni di euro",
+    "atto",
+    "citazione",
+    "raul",
+    "bova",
+    "chiede",
+    "milioni",
+    "euro",
+    "relazione",
+    "extraconiugale",
+    "medesimo",
+    "dicevo",
+    "davanti",
+    "fabrizio",
+    "corona",
+    "300"
+   ],
+   "tags": [
+    "atto",
+    "citazione",
+    "raul",
+    "bova",
+    "chiede",
+    "milioni",
+    "euro",
+    "relazione",
+    "extraconiugale",
+    "medesimo",
+    "dicevo",
+    "davanti",
+    "fabrizio",
+    "corona",
+    "300"
+   ],
+   "speakers": [
+    "Avv. Chiesa"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona"
+   ]
+  },
+  {
+   "start": "01:04",
+   "end": "01:18",
+   "name": "Non 300.000 euro, 300 milioni: ho riletto l'atto più di una volta",
+   "category": "interview",
+   "source_title": "L’AVV. CHIESA: “300 MILIONI DI €, SI AVETE SENTITO BENE, QUESTA É LA RICHIESTA A FABRIZIO CORONA”",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "milioni di euro. Non 300.000 euro, eh, 300 milioni di euro, che io ho riletto l'atto più di una volta e ho detto ho sbagliato gli zeri, c'è qualcosa che non va. Allora io faccio veramente fatica a capire, cioè 300 milioni di euro è una somma che",
+   "topics": [
+    "Non 300.000 euro, 300 milioni: ho riletto l'atto più di una volta",
+    "euro",
+    "milioni",
+    "riletto",
+    "atto",
+    "volta",
+    "sbagliato",
+    "zeri",
+    "qualcosa",
+    "faccio",
+    "veramente",
+    "fatica",
+    "capire",
+    "fabrizio",
+    "corona",
+    "300"
+   ],
+   "tags": [
+    "euro",
+    "milioni",
+    "riletto",
+    "atto",
+    "volta",
+    "sbagliato",
+    "zeri",
+    "qualcosa",
+    "faccio",
+    "veramente",
+    "fatica",
+    "capire",
+    "fabrizio",
+    "corona",
+    "300"
+   ],
+   "speakers": [
+    "Avv. Chiesa"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona"
+   ]
+  },
+  {
+   "start": "01:47",
+   "end": "02:00",
+   "name": "300 milioni per una diffamazione è veramente fuori dal mondo",
+   "category": "interview",
+   "source_title": "L’AVV. CHIESA: “300 MILIONI DI €, SI AVETE SENTITO BENE, QUESTA É LA RICHIESTA A FABRIZIO CORONA”",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "diffamazione gravissima. 300 milioni, secondo me, è veramente fuori dal mondo. Mi sembra come che facciano un po' a gara a chi la spara più grossa, non so come dire. Oppure l'ultima, l'altra cosa che mi può venire in mente è che, siccome quando",
+   "topics": [
+    "300 milioni per una diffamazione è veramente fuori dal mondo",
+    "milioni",
+    "diffamazione",
+    "veramente",
+    "fuori",
+    "mondo",
+    "gravissima",
+    "secondo",
+    "sembra",
+    "facciano",
+    "gara",
+    "spara",
+    "grossa",
+    "fabrizio",
+    "corona",
+    "300"
+   ],
+   "tags": [
+    "milioni",
+    "diffamazione",
+    "veramente",
+    "fuori",
+    "mondo",
+    "gravissima",
+    "secondo",
+    "sembra",
+    "facciano",
+    "gara",
+    "spara",
+    "grossa",
+    "fabrizio",
+    "corona",
+    "300"
+   ],
+   "speakers": [
+    "Avv. Chiesa"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona"
+   ]
+  },
+  {
+   "start": "02:42",
+   "end": "02:56",
+   "name": "Un milione e mezzo per una vita e 300 milioni a Raul Bova",
+   "category": "interview",
+   "source_title": "L’AVV. CHIESA: “300 MILIONI DI €, SI AVETE SENTITO BENE, QUESTA É LA RICHIESTA A FABRIZIO CORONA”",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "povero Cristo che si alza la mattina per andare a lavorare a €1500 al mese, magari con due figli, se gli va bene alla famiglia, siccome è morto sul lavoro, gli danno forse un milione o un milione e mezzo. Un milione e mezzo per una vita e 300 milioni a Raul Bova.",
+   "topics": [
+    "Un milione e mezzo per una vita e 300 milioni a Raul Bova",
+    "milione",
+    "mezzo",
+    "vita",
+    "milioni",
+    "raul",
+    "bova",
+    "povero",
+    "cristo",
+    "alza",
+    "mattina",
+    "andare",
+    "lavorare",
+    "fabrizio",
+    "corona",
+    "300"
+   ],
+   "tags": [
+    "milione",
+    "mezzo",
+    "vita",
+    "milioni",
+    "raul",
+    "bova",
+    "povero",
+    "cristo",
+    "alza",
+    "mattina",
+    "andare",
+    "lavorare",
+    "fabrizio",
+    "corona",
+    "300"
+   ],
+   "speakers": [
+    "Avv. Chiesa"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona"
+   ]
+  },
+  {
+   "start": "01:58",
+   "end": "02:09",
+   "name": "Quando difendi succedono cose strane: il sole sorge all'incontrario",
+   "category": "hook",
+   "source_title": "L’AVV. CHIESA: “300 MILIONI DI €, SI AVETE SENTITO BENE, QUESTA É LA RICHIESTA A FABRIZIO CORONA”",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "venire in mente è che, siccome quando difendi succedono cose strane, ve l'ho già detto, l'acqua risale invece che andare al mare, il sole sorge all'incontrario e tramonta ad est, perché con Fabrizio è così. A meno che",
+   "topics": [
+    "Quando difendi succedono cose strane: il sole sorge all'incontrario",
+    "difendi",
+    "succedono",
+    "cose",
+    "strane",
+    "sole",
+    "sorge",
+    "incontrario",
+    "venire",
+    "mente",
+    "siccome",
+    "acqua",
+    "risale",
+    "fabrizio",
+    "corona",
+    "300",
+    "milioni"
+   ],
+   "tags": [
+    "difendi",
+    "succedono",
+    "cose",
+    "strane",
+    "sole",
+    "sorge",
+    "incontrario",
+    "venire",
+    "mente",
+    "siccome",
+    "acqua",
+    "risale",
+    "fabrizio",
+    "corona",
+    "300",
+    "milioni"
+   ],
+   "speakers": [
+    "Avv. Chiesa"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona"
+   ]
+  },
+  {
+   "start": "02:20",
+   "end": "02:34",
+   "name": "Fabrizio non si intimidisce con uno squadrone di marescialli",
+   "category": "hook",
+   "source_title": "L’AVV. CHIESA: “300 MILIONI DI €, SI AVETE SENTITO BENE, QUESTA É LA RICHIESTA A FABRIZIO CORONA”",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "stare zitto. Hanno un po' una danno un'impressione intimidatoria. Il problema è che Fabrizio non si intimidisce neanche se gli mandi uno squadrone di marescialli, figurati se si intimidisce per una richiesta di Raul Bova.",
+   "topics": [
+    "Fabrizio non si intimidisce con uno squadrone di marescialli",
+    "fabrizio",
+    "intimidisce",
+    "squadrone",
+    "marescialli",
+    "stare",
+    "zitto",
+    "danno",
+    "impressione",
+    "intimidatoria",
+    "problema",
+    "neanche",
+    "mandi",
+    "corona",
+    "300",
+    "milioni"
+   ],
+   "tags": [
+    "fabrizio",
+    "intimidisce",
+    "squadrone",
+    "marescialli",
+    "stare",
+    "zitto",
+    "danno",
+    "impressione",
+    "intimidatoria",
+    "problema",
+    "neanche",
+    "mandi",
+    "corona",
+    "300",
+    "milioni"
+   ],
+   "speakers": [
+    "Avv. Chiesa"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona"
+   ]
+  },
+  {
+   "start": "01:26",
+   "end": "01:37",
+   "name": "300 milioni non te li riconoscono nemmeno in America",
+   "category": "micro",
+   "source_title": "L’AVV. CHIESA: “300 MILIONI DI €, SI AVETE SENTITO BENE, QUESTA É LA RICHIESTA A FABRIZIO CORONA”",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "per il suo lavoro, nemmeno se dovesse campare fino a 120 anni. 300 milioni di euro per una diffamazione è una roba che non ti riconoscono nemmeno in America, figuriamoci in Italia. Io credo di avere fatto 500 diffamazioni nella mia carriera e il",
+   "topics": [
+    "300 milioni non te li riconoscono nemmeno in America",
+    "milioni",
+    "riconoscono",
+    "nemmeno",
+    "america",
+    "lavoro",
+    "dovesse",
+    "campare",
+    "fino",
+    "anni",
+    "euro",
+    "diffamazione",
+    "roba",
+    "fabrizio",
+    "corona",
+    "300"
+   ],
+   "tags": [
+    "milioni",
+    "riconoscono",
+    "nemmeno",
+    "america",
+    "lavoro",
+    "dovesse",
+    "campare",
+    "fino",
+    "anni",
+    "euro",
+    "diffamazione",
+    "roba",
+    "fabrizio",
+    "corona",
+    "300"
+   ],
+   "speakers": [
+    "Avv. Chiesa"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona"
+   ]
+  },
+  {
+   "start": "00:15",
+   "end": "00:28",
+   "name": "160 milioni per diffamazione, non per avere rapinato qualcuno",
+   "category": "micro",
+   "source_title": "L’AVV. CHIESA: “300 MILIONI DI €, SI AVETE SENTITO BENE, QUESTA É LA RICHIESTA A FABRIZIO CORONA”",
+   "source_channel": "AGENZIA ITALIA NEWS",
+   "summary": "di euro che Mediaset e la famiglia Berlusconi ha intentato a Fabrizio per diffamazione, non per avere rapinato qualcuno dentro a Mediaset o per avere massacrato di botte qualcun altro, no, per diffamazione, ok?",
+   "topics": [
+    "160 milioni per diffamazione, non per avere rapinato qualcuno",
+    "milioni",
+    "diffamazione",
+    "rapinato",
+    "qualcuno",
+    "euro",
+    "mediaset",
+    "famiglia",
+    "berlusconi",
+    "intentato",
+    "fabrizio",
+    "dentro",
+    "massacrato",
+    "corona",
+    "300"
+   ],
+   "tags": [
+    "milioni",
+    "diffamazione",
+    "rapinato",
+    "qualcuno",
+    "euro",
+    "mediaset",
+    "famiglia",
+    "berlusconi",
+    "intentato",
+    "fabrizio",
+    "dentro",
+    "massacrato",
+    "corona",
+    "300"
+   ],
+   "speakers": [
+    "Avv. Chiesa"
+   ],
+   "mentioned_people": [
+    "Fabrizio Corona"
+   ]
+  }
+ ]
+}

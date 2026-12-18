@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=2SAu7XHNhyo",
+ "title": "Adriano Celentano intervistato da Servizio Pubblico dopo San Remo 2012",
+ "channel": "indignata1987",
+ "subject": "Adriano Celentano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:23",
+   "end": "01:37",
+   "topic": "monologo Ma allora non hai capito niente Non hai capito il senso dell'attacco dell'attacco Io non cambierei un",
+   "vector_description": "monologo capito niente senso dell attacco cambierei virgola festival adriano chiesto adriano celentano",
+   "summary": "monologo Ma allora non hai capito niente Non hai capito il senso dell'attacco dell'attacco Io non cambierei una virgola di ciò che ho detto al festival Adriano tu hai chiesto e"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:58",
+   "end": "02:11",
+   "topic": "doppietta doppietta non facile da da superare senti Quindi secondo te il festival è stato un successo per la R",
+   "vector_description": "doppietta facile superare senti secondo festival successo dirigenti direttore adriano celentano",
+   "summary": "doppietta doppietta non facile da da superare senti Quindi secondo te il festival è stato un successo per la RAI e perché allora i dirigenti della RAI come il direttore"
+  },
+  {
+   "clip_id": 3,
+   "start": "04:20",
+   "end": "04:34",
+   "topic": "siccome io pago le tasse cioè pago le tasse Siccome io pago il canone pretendo che Celentano faccia a Sanremo",
+   "vector_description": "siccome pago tasse canone pretendo celentano faccia sanremo chiamato festival adriano celentano",
+   "summary": "siccome io pago le tasse cioè pago le tasse Siccome io pago il canone pretendo che Celentano faccia a Sanremo quello per cui è è stato chiamato a fare Ma cos'è un festival delle"
+  },
+  {
+   "clip_id": 4,
+   "start": "06:02",
+   "end": "06:15",
+   "topic": "di di persone però non si sa mai Magari diceva una cosa intelligente Adriano nelle alte sfere del Vaticano ti",
+   "vector_description": "persone magari diceva intelligente adriano alte sfere vaticano attaccano paradiso degli ignoranti adriano celentano",
+   "summary": "di di persone però non si sa mai Magari diceva una cosa intelligente Adriano nelle alte sfere del Vaticano ti attaccano perché il paradiso del re degli ignoranti"
+  },
+  {
+   "clip_id": 5,
+   "start": "08:42",
+   "end": "08:55",
+   "topic": "sì sì però non è un problema perché il successo è bello Certo è gratificante ma non",
+   "vector_description": "problema successo bello certo gratificante adriano celentano",
+   "summary": "sì sì però non è un problema perché il successo è bello Certo è gratificante ma non"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "05:02",
+   "end": "05:11",
+   "topic": "cui io farei la beneficenza coi soldi dei dei contribuenti e qui Io vorrei sapere",
+   "vector_description": "farei beneficenza soldi contribuenti vorrei sapere adriano celentano",
+   "summary": "cui io farei la beneficenza coi soldi dei dei contribuenti e qui Io vorrei sapere"
+  },
+  {
+   "hook_id": 2,
+   "start": "06:56",
+   "end": "07:05",
+   "topic": "Canzoni nelle critiche che ti hanno rivolto un po' tutti pesa Secondo te questo clima generale non è il moment",
+   "vector_description": "canzoni critiche rivolto pesa secondo clima generale momento scontro salviamo adriano celentano",
+   "summary": "Canzoni nelle critiche che ti hanno rivolto un po' tutti pesa Secondo te questo clima generale non è il momento dello scontro Salviamo"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:53",
+   "end": "03:03",
+   "topic": "dentro Mica male per bloccare la mia partecipazione al festival dicendo addirittura che sono un cretino neanch",
+   "vector_description": "dentro mica male bloccare partecipazione festival dicendo addirittura cretino neanche talento adriano celentano",
+   "summary": "dentro Mica male per bloccare la mia partecipazione al festival dicendo addirittura che sono un cretino neanche più di talento e"
+  },
+  {
+   "micro_id": 2,
+   "start": "05:38",
+   "end": "05:47",
+   "topic": "restano per cui i soldi che la Rai mi dovrà dare non sono dei contribuenti sono sono miei miei come lo sarebbe",
+   "vector_description": "restano soldi dovrà dare contribuenti sarebbero quelli falegname aggiust asse tavolo adriano celentano",
+   "summary": "restano per cui i soldi che la Rai mi dovrà dare non sono dei contribuenti sono sono miei miei come lo sarebbero quelli di un falegname se aggiust asse un tavolo a"
+  }
+ ]
+}

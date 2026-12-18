@@ -1,0 +1,249 @@
+{
+ "ok": false,
+ "jobs_total": 1,
+ "jobs_ok": 0,
+ "segments_total": 0,
+ "issues": [
+  "yara-TAs-BQqK75s: status FAILED",
+  "yara-TAs-BQqK75s: delivery non terminale",
+  "yara-TAs-BQqK75s: drive.uploaded=None != 17",
+  "yara-TAs-BQqK75s: index.indexed=None != 17",
+  "yara-TAs-BQqK75s: result.items assente: identità dei segmenti non verificabile",
+  "subfolder 20261218-clips-TAs-BQqK75s: drive_folder_id non disponibile"
+ ],
+ "jobs": {
+  "yara-TAs-BQqK75s": {
+   "job_id": "job_1797582522945565273_61abd8b3",
+   "video_id": "TAs-BQqK75s",
+   "expected": 17,
+   "folder_id": "15J1xk98gV9EG8jc4J--3km-zaYFhnd7r",
+   "subfolder_name": "20261218-clips-TAs-BQqK75s",
+   "status": "FAILED",
+   "drive_uploaded": null,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": null,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": false,
+   "drive_folder_id": null,
+   "drive_folder_path": null
+  }
+ },
+ "folders": {
+  "15J1xk98gV9EG8jc4J--3km-zaYFhnd7r|20261218-clips-TAs-BQqK75s": {
+   "folder_id": "15J1xk98gV9EG8jc4J--3km-zaYFhnd7r",
+   "subfolder_name": "20261218-clips-TAs-BQqK75s",
+   "drive_folder_id": "",
+   "expected": 17,
+   "inventory_scope": "full_folder",
+   "jobs": [
+    "yara-TAs-BQqK75s"
+   ],
+   "expected_keys": 17
+  }
+ },
+ "inventory": {
+  "TAs-BQqK75s": {
+   "expected": 17,
+   "matched": 17,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  }
+ },
+ "segments": [
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    34,
+    48
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    165,
+    179
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    275,
+    288
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    687,
+    701
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    735,
+    749
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    1024,
+    1036
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    1040,
+    1053
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    1435,
+    1449
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    1469,
+    1483
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    1929,
+    1941
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    2170,
+    2184
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    2251,
+    2265
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    2373,
+    2384
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    671,
+    685
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    1911,
+    1923
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    507,
+    521
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  },
+  {
+   "job": "yara-TAs-BQqK75s",
+   "video_id": "TAs-BQqK75s",
+   "key": [
+    "TAs-BQqK75s",
+    1241,
+    1255
+   ],
+   "outcome": "unverifiable",
+   "cause": "result.items assente nel report del job"
+  }
+ ],
+ "copyright": [],
+ "copyright_indeterminate": [],
+ "inventory_scope": "full_folder"
+}

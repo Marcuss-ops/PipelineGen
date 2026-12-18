@@ -74,6 +74,7 @@ import (
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/diskbudget"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/rustexec"
 	topicsourcecache "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/topicsourcecache"
 
@@ -191,6 +192,30 @@ func buildScriptUseCases(
 		cfg.Jobs.ScriptLongformMinScenes,
 		cfg.Jobs.ScriptLongformRetrySeconds,
 	)
+	// Shared mount admission gate (#136): heavy longform jobs reserve bytes on
+	// the data mount before starting so a near-full disk defers new work
+	// instead of hitting ENOSPC mid-render. Disable only in an authorized
+	// emergency rollback (config flag), never delete the gate in code.
+	if cfg.Jobs.DiskAdmissionEnabled {
+		gate, gateErr := diskbudget.New(diskbudget.Config{
+			Path:              cfg.Storage.DataDir,
+			WarningPercent:    float64(cfg.Jobs.DiskAdmissionWarningPercent),
+			StopPercent:       float64(cfg.Jobs.DiskAdmissionStopPercent),
+			HysteresisPercent: float64(cfg.Jobs.DiskAdmissionHysteresisPercent),
+			ReserveBytes:      int64(cfg.Jobs.DiskAdmissionReserveMB) << 20,
+			ReservationTTL:    time.Duration(cfg.Jobs.DiskAdmissionTTLSeconds) * time.Second,
+		}, diskbudget.Options{})
+		if gateErr != nil {
+			log.Warn("wireScriptFlow: disk admission gate disabled — invalid config", zap.Error(gateErr))
+		} else {
+			genJobHandler.SetDiskAdmissionGate(newDiskAdmissionAdapter(gate), int64(cfg.Jobs.DiskAdmissionEstimateMB)<<20)
+			log.Info("wireScriptFlow: shared disk admission gate wired",
+				zap.String("path", cfg.Storage.DataDir),
+				zap.Int("stop_percent", cfg.Jobs.DiskAdmissionStopPercent),
+				zap.Int("reserve_mb", cfg.Jobs.DiskAdmissionReserveMB),
+				zap.Int("estimate_mb", cfg.Jobs.DiskAdmissionEstimateMB))
+		}
+	}
 	// Wake a longform job parked on the lane-busy deferral the moment the
 	// running longform releases its slot (no waiting for the retry cadence).
 	if root != nil && root.Jobs != nil && root.Jobs.Repo != nil {

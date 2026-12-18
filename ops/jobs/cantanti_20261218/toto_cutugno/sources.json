@@ -1,0 +1,46 @@
+{
+ "toto_cutugno": {
+  "query": "Toto Cutugno intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Toto Cutugno",
+  "channel": "TeatroeMusicaNews Massimiliano Beneggi",
+  "channels": [
+   "TeatroeMusicaNews Massimiliano Beneggi",
+   "Olga Rybakova",
+   "EmaP",
+   "firdus kochbekyan",
+   "Rai"
+  ],
+  "folder_id": "1CeXh-Vi9HjQWpy42bljGDDKmIKwfB87G",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=1Thiv91IgIE",
+   "https://www.youtube.com/watch?v=nHN-n7eqpLg",
+   "https://www.youtube.com/watch?v=T7Ku6y4wkRM",
+   "https://www.youtube.com/watch?v=f4m_cEANHUs",
+   "https://www.youtube.com/watch?v=ZjVwhCYQwKM"
+  ],
+  "titles": [
+   "SPECIALE 80 ANNI TOTO CUTUGNO/ Intervista a Margherita Graczyk",
+   "Toto Cutugno: intervista a Domenica in, 14/11/2010",
+   "Toto Cutugno - Intervista + Serenata (Un milione al secondo 1984)",
+   "Intervista Toto Cotugno, Sanremo 1992",
+   "L'intervista a Niko Cutugno - Domenica In 05/05/2024"
+  ],
+  "durations": [
+   385,
+   862,
+   515,
+   141,
+   1094
+  ],
+  "upload_dates": [
+   "20230707",
+   "20101114",
+   "20230508",
+   "20210311",
+   "20240507"
+  ]
+ }
+}

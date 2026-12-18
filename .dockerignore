@@ -25,6 +25,19 @@ deliverables
 /.venv-argos
 /.venv-phrase-impact
 /.venv-whisper
+/.venv
+/ops
+/repairspeakers
+/wait-result.json
+
+# Operator credentials and local authentication state are never build inputs.
+.env
+.env.*
+!**/.env.example
+**/token.json
+**/credentials.json
+**/*cookies*.txt
+secrets
 /.pytest_cache
 /.cache
 /rust

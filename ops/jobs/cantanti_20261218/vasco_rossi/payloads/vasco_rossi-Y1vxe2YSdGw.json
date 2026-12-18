@@ -1,0 +1,361 @@
+{
+ "url": "https://www.youtube.com/watch?v=Y1vxe2YSdGw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "16sXz8kIGM7OXdSIg37xmFTz0o-a9mRu8",
+  "subfolder_name": "20261218-clips-Y1vxe2YSdGw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:01",
+   "end": "00:14",
+   "name": "[musica] >> Nome e cognome.",
+   "category": "interview",
+   "source_title": "Vasco Rossi - Intervista 1987",
+   "source_channel": "Gab",
+   "summary": "[musica] >> Nome e cognome. >> Vasco Rossi. >> Data e luogo di nascita. >> 7 febbraio del lontano 52. >> Luogo?",
+   "topics": [
+    "[musica] >> Nome e cognome.",
+    "musica",
+    "nome",
+    "cognome",
+    "vasco",
+    "rossi",
+    "data",
+    "luogo",
+    "nascita",
+    "febbraio",
+    "lontano"
+   ],
+   "tags": [
+    "musica",
+    "nome",
+    "cognome",
+    "vasco",
+    "rossi",
+    "data",
+    "luogo",
+    "nascita",
+    "febbraio",
+    "lontano"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "00:19",
+   "end": "00:31",
+   "name": ">> Segno zodiacale?",
+   "category": "interview",
+   "source_title": "Vasco Rossi - Intervista 1987",
+   "source_channel": "Gab",
+   "summary": ">> Segno zodiacale? >> Acquario. >> Piatto preferito? >> Il erba erba riso. >> [musica] >> Primo disco acquistato?",
+   "topics": [
+    ">> Segno zodiacale?",
+    "segno",
+    "zodiacale",
+    "acquario",
+    "piatto",
+    "preferito",
+    "erba",
+    "riso",
+    "musica",
+    "primo",
+    "disco",
+    "acquistato",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "segno",
+    "zodiacale",
+    "acquario",
+    "piatto",
+    "preferito",
+    "erba",
+    "riso",
+    "musica",
+    "primo",
+    "disco",
+    "acquistato",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "01:44",
+   "end": "01:55",
+   "name": ">> I soldi.",
+   "category": "interview",
+   "source_title": "Vasco Rossi - Intervista 1987",
+   "source_channel": "Gab",
+   "summary": ">> I soldi. >> Importante averne. >> Scrittore preferito? >> Al momento Elvis, un americano.",
+   "topics": [
+    ">> I soldi.",
+    "soldi",
+    "importante",
+    "averne",
+    "scrittore",
+    "preferito",
+    "momento",
+    "elvis",
+    "americano",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "soldi",
+    "importante",
+    "averne",
+    "scrittore",
+    "preferito",
+    "momento",
+    "elvis",
+    "americano",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "02:29",
+   "end": "02:42",
+   "name": ">> Bruce Springsteen.",
+   "category": "interview",
+   "source_title": "Vasco Rossi - Intervista 1987",
+   "source_channel": "Gab",
+   "summary": ">> Bruce Springsteen. >> Grande rocker. >> Vasco Rossi. >> Grande rocker. >> Le donne. >> Grande genere. >> L'amore. >> Io amo.",
+   "topics": [
+    ">> Bruce Springsteen.",
+    "bruce",
+    "springsteen",
+    "grande",
+    "rocker",
+    "vasco",
+    "rossi",
+    "donne",
+    "genere",
+    "amore"
+   ],
+   "tags": [
+    "bruce",
+    "springsteen",
+    "grande",
+    "rocker",
+    "vasco",
+    "rossi",
+    "donne",
+    "genere",
+    "amore"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "03:24",
+   "end": "03:37",
+   "name": "Si vede che è dura.",
+   "category": "interview",
+   "source_title": "Vasco Rossi - Intervista 1987",
+   "source_channel": "Gab",
+   "summary": "Si vede che è dura. >> La realtà. >> Il concerto. [musica] >> Concerto è il momento migliore che ho nella vita, sono i momenti più belli. [musica] Quando non faccio concerti non so più chi sono. >> E per finire questa intervista.",
+   "topics": [
+    "Si vede che è dura.",
+    "vede",
+    "dura",
+    "realtà",
+    "concerto",
+    "musica",
+    "momento",
+    "migliore",
+    "vita",
+    "momenti",
+    "belli",
+    "faccio",
+    "concerti",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "vede",
+    "dura",
+    "realtà",
+    "concerto",
+    "musica",
+    "momento",
+    "migliore",
+    "vita",
+    "momenti",
+    "belli",
+    "faccio",
+    "concerti",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "00:45",
+   "end": "00:54",
+   "name": ">> Eh al momento io sempre vado >> [musica] >> al momento direi The Who e i Rolling Stones.",
+   "category": "hook",
+   "source_title": "Vasco Rossi - Intervista 1987",
+   "source_channel": "Gab",
+   "summary": ">> Eh al momento io sempre vado >> [musica] >> al momento direi The Who e i Rolling Stones. >> Uomo politico preferito?",
+   "topics": [
+    ">> Eh al momento io sempre vado >> [musica] >> al momento direi The Who e i Rolling Stones.",
+    "momento",
+    "vado",
+    "musica",
+    "rolling",
+    "stones",
+    "uomo",
+    "politico",
+    "preferito",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "momento",
+    "vado",
+    "musica",
+    "rolling",
+    "stones",
+    "uomo",
+    "politico",
+    "preferito",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "02:05",
+   "end": "02:13",
+   "name": ">> Ah, beh, in questo momento Dwayne Johnson.",
+   "category": "hook",
+   "source_title": "Vasco Rossi - Intervista 1987",
+   "source_channel": "Gab",
+   "summary": ">> Ah, beh, in questo momento Dwayne Johnson. Johnson. >> Film preferito? >> [musica] >> Film preferito?",
+   "topics": [
+    ">> Ah, beh, in questo momento Dwayne Johnson.",
+    "momento",
+    "dwayne",
+    "johnson",
+    "film",
+    "preferito",
+    "musica",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "momento",
+    "dwayne",
+    "johnson",
+    "film",
+    "preferito",
+    "musica",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "00:35",
+   "end": "00:45",
+   "name": "Humble.",
+   "category": "micro",
+   "source_title": "Vasco Rossi - Intervista 1987",
+   "source_channel": "Gab",
+   "summary": "Humble. >> [musica] >> Cantante preferito? >> Ah credo Mick Jagger. >> Gruppo preferito?",
+   "topics": [
+    "Humble.",
+    "humble",
+    "musica",
+    "cantante",
+    "preferito",
+    "credo",
+    "mick",
+    "jagger",
+    "gruppo",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "humble",
+    "musica",
+    "cantante",
+    "preferito",
+    "credo",
+    "mick",
+    "jagger",
+    "gruppo",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "01:09",
+   "end": "01:18",
+   "name": ">> [musica] >> Mh Ideale difficile, eh.",
+   "category": "micro",
+   "source_title": "Vasco Rossi - Intervista 1987",
+   "source_channel": "Gab",
+   "summary": ">> [musica] >> Mh Ideale difficile, eh. È difficile perché dovrai fare tutto,",
+   "topics": [
+    ">> [musica] >> Mh Ideale difficile, eh.",
+    "musica",
+    "ideale",
+    "difficile",
+    "dovrai",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "musica",
+    "ideale",
+    "difficile",
+    "dovrai",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  }
+ ]
+}

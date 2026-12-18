@@ -134,3 +134,22 @@ func TestStagedCutMode_MidFileSegmentNeverCopies(t *testing.T) {
 		})
 	}
 }
+
+// TestResolveSegmentCutModePolicy_CopyFirstCanaryFlag pins the rollback lever:
+// with copy-first disabled every segment renders once even when the staged
+// source would be copy-eligible, and the target/copyright decision is unchanged.
+func TestResolveSegmentCutModePolicy_CopyFirstCanaryFlag(t *testing.T) {
+	facts := canonicalStagedFacts()
+	target := mediaexec.VideoProfile{}.WithDefaults()
+	cmd := youtubetypes.ProcessSegmentCommand{
+		PreDownloadedPath:      "/tmp/staged.mp4",
+		PreDownloadedOffsetSec: 0,
+		SourceFacts:            &facts,
+	}
+	if got := resolveSegmentCutModePolicy(cmd, target, 0, 30, true, true); got != mediaexec.CutModeCopy {
+		t.Fatalf("copy-first enabled = %q, want %q", got, mediaexec.CutModeCopy)
+	}
+	if got := resolveSegmentCutModePolicy(cmd, target, 0, 30, true, false); got != mediaexec.CutModeNormalize {
+		t.Fatalf("copy-first disabled = %q, want %q", got, mediaexec.CutModeNormalize)
+	}
+}

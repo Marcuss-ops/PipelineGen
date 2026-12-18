@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=tUz7qNZAL3E",
+ "title": "Alvin e Ambra intervistano Fabri Fibra (\"Cornetto Free Music Festival\" 2006)",
+ "channel": "frAMOn",
+ "subject": "Fabri Fibra",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:10",
+   "end": "00:23",
+   "topic": "bentornati corretto proprio xiv festival a roma piazza san giovanni atmosfera caldissima in tutti sedicenti si",
+   "vector_description": "bentornati corretto proprio festival roma piazza giovanni atmosfera caldissima sedicenti ormai praticamente fabri fibra",
+   "summary": "bentornati corretto proprio xiv festival a roma piazza san giovanni atmosfera caldissima in tutti sedicenti si è ormai la piazza è praticamente pienissima si vede guardalà e sono tutti pronti perché noi abbiamo invece di andare avanti con la musica gratis ma"
+  },
+  {
+   "clip_id": 2,
+   "start": "02:09",
+   "end": "02:22",
+   "topic": "classifica grazie a loro grazie alla gente che mi supporta da dieci anni grazie alla gente che mi segue chi mi",
+   "vector_description": "classifica grazie gente supporta dieci anni segue seguito internet oggi tirato mani fabri fibra",
+   "summary": "classifica grazie a loro grazie alla gente che mi supporta da dieci anni grazie alla gente che mi segue chi mi ha seguito su internet e che oggi ha tirato sulle mani per me grazie raga e bene che ci sia quest'anno che il riconoscimento da parte del pubblico appunto perché"
+  },
+  {
+   "clip_id": 3,
+   "start": "03:04",
+   "end": "03:17",
+   "topic": "stiamo facendo bene questa musica al momento non c'è nessuno che sto facendo niente di meglio della musica ita",
+   "vector_description": "stiamo facendo bene musica momento nessuno niente meglio italiana qualcosa vorresti parlare fabri fibra",
+   "summary": "stiamo facendo bene questa musica al momento non c'è nessuno che sto facendo niente di meglio della musica italiana c'è ancora qualcosa di cui vorresti parlare ancora non ha avuto l'opportunità nella tua musica voglio ringraziare tutte le persone che hanno collaborato nel mio disco nesly"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:33",
+   "end": "03:45",
+   "topic": "sapere che la mia musica è in classifica e per dieci anni facendola pensavo di essere un pazzo adesso che in c",
+   "vector_description": "sapere musica classifica dieci anni facendola pensavo pazzo adesso rendo conto probabilmente fabri fibra",
+   "summary": "sapere che la mia musica è in classifica e per dieci anni facendola pensavo di essere un pazzo adesso che in classifica mi rendo conto che probabilmente non lo sono certo ma c'è qualcosa come fa lei difficile convivere visto che tu vieni"
+  },
+  {
+   "clip_id": 5,
+   "start": "05:36",
+   "end": "05:48",
+   "topic": "fibra di traffico allora ti sei visto un po illimitato ma questo ma dovrebbe esserci esserci state le parole g",
+   "vector_description": "fibra traffico visto illimitato dovrebbe esserci parole giuste punto ringraziamo volta fabri fabri fibra",
+   "summary": "fibra di traffico allora ti sei visto un po illimitato ma questo ma dovrebbe esserci esserci state le parole giuste a questo punto ringraziamo ancora una volta fabri fibra"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "02:42",
+   "end": "02:50",
+   "topic": "quello con cui convivo tutti i giorni esatto ma non è che mi faccio uno schema preciso dico adesso faccio il t",
+   "vector_description": "convivo giorni esatto faccio schema preciso dico adesso testo fabri fibra",
+   "summary": "quello con cui convivo tutti i giorni esatto ma non è che mi faccio uno schema preciso dico adesso faccio il testo che"
+  },
+  {
+   "hook_id": 2,
+   "start": "04:53",
+   "end": "05:03",
+   "topic": "giorno di fantasticare non ho mai fatto grandi successi che in generale guardando gli altri mi sembravano così",
+   "vector_description": "giorno fantasticare grandi successi generale guardando altri sembravano così lontani chiedendomi casa fabri fibra",
+   "summary": "giorno di fantasticare non ho mai fatto grandi successi che in generale guardando gli altri mi sembravano così lontani chiedendomi se a casa loro"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:05",
+   "end": "01:15",
+   "topic": "persone parlano come me specie dopo una certa ora specie fuori dagli uffici questo è quello che io faccio facc",
+   "vector_description": "persone parlano specie certa fuori dagli uffici faccio musica trasmetto fabri fibra",
+   "summary": "persone parlano come me specie dopo una certa ora specie fuori dagli uffici questo è quello che io faccio faccio musica e lo trasmetto sto"
+  },
+  {
+   "micro_id": 2,
+   "start": "04:45",
+   "end": "04:53",
+   "topic": "insieme io mangiavo lucertola aperte da ragazzino andavo a casa e vomitavo in mezzo al giardino non ho mai sme",
+   "vector_description": "insieme mangiavo lucertola aperte ragazzino andavo casa vomitavo mezzo giardino smesso fabri fibra",
+   "summary": "insieme io mangiavo lucertola aperte da ragazzino andavo a casa e vomitavo in mezzo al giardino non ho mai smesso un"
+  }
+ ]
+}

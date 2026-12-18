@@ -1,0 +1,46 @@
+{
+ "gue": {
+  "query": "Guè intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Guè",
+  "channel": "Giova's Industry",
+  "channels": [
+   "Giova's Industry",
+   "esse",
+   "DHIT - Dancehall Italia Magazine",
+   "Rai",
+   "TOP DJ"
+  ],
+  "folder_id": "1tDKwtscUmZADweSDTNr34q7rK2FJwpHH",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=aDCT7QF290M",
+   "https://www.youtube.com/watch?v=D_X4fFevQck",
+   "https://www.youtube.com/watch?v=tgKPJVHmQ48",
+   "https://www.youtube.com/watch?v=uSv0Ngt4G1Y",
+   "https://www.youtube.com/watch?v=7gmIh5nOArE"
+  ],
+  "titles": [
+   "Intervista a Guè Pequeno - Primo artista italiano ad entrare in Def Jam - 2015",
+   "Basement Cafè: Intervista a Gue Pequeno e Paola Zukar | Prima parte",
+   "GUÈ e Dero: Dancehall e Rap Italiano senza filtri | Intervista completa",
+   "L'intervista a Guè - Stasera c'è Cattelan su Raidue 31/01/2023",
+   "TOP DJ 2016 - I giudici: intervista a GUÈ PEQUENO"
+  ],
+  "durations": [
+   658,
+   1569,
+   337,
+   615,
+   206
+  ],
+  "upload_dates": [
+   "20170527",
+   "20181031",
+   "20260716",
+   "20230201",
+   "20160606"
+  ]
+ }
+}

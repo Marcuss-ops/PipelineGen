@@ -1,0 +1,407 @@
+{
+ "url": "https://www.youtube.com/watch?v=j6lJi1VVSos",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1knjrFBilAQb2yj0JjW-rMiGR-NCrHgq2",
+  "subfolder_name": "20261218-clips-j6lJi1VVSos",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:14",
+   "end": "00:28",
+   "name": "Ti diamo avanti bene, dai.",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Bobby Solo",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Ti diamo avanti bene, dai. Ma non è successo niente, sono felicissima di averti qui alle terrazze. Grazie di cuore, siamo felici di stare con te. Ascolta, tu ti chiami Roberto Sati. Esatto. Però ti fai chiamare da sempre Bobi solo, perché?",
+   "topics": [
+    "Ti diamo avanti bene, dai.",
+    "diamo",
+    "avanti",
+    "bene",
+    "successo",
+    "niente",
+    "felicissima",
+    "averti",
+    "terrazze",
+    "grazie",
+    "cuore",
+    "felici",
+    "stare",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "diamo",
+    "avanti",
+    "bene",
+    "successo",
+    "niente",
+    "felicissima",
+    "averti",
+    "terrazze",
+    "grazie",
+    "cuore",
+    "felici",
+    "stare",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "04:08",
+   "end": "04:22",
+   "name": "Io non do consigli, perché non li ho mai accettati quando ero giovane.",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Bobby Solo",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Io non do consigli, perché non li ho mai accettati quando ero giovane. Io ho detestato i consigli. Ho sempre amato sbagliare da solo, perché così non mi posso altro che prenderla come stesso. Però potrei dire ai giovani,",
+   "topics": [
+    "Io non do consigli, perché non li ho mai accettati quando ero giovane.",
+    "consigli",
+    "accettati",
+    "giovane",
+    "detestato",
+    "amato",
+    "sbagliare",
+    "solo",
+    "così",
+    "posso",
+    "altro",
+    "prenderla",
+    "stesso",
+    "bobby"
+   ],
+   "tags": [
+    "consigli",
+    "accettati",
+    "giovane",
+    "detestato",
+    "amato",
+    "sbagliare",
+    "solo",
+    "così",
+    "posso",
+    "altro",
+    "prenderla",
+    "stesso",
+    "bobby"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "06:09",
+   "end": "06:23",
+   "name": "Chi piacciono i rap?",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Bobby Solo",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Chi piacciono i rap? Ma io mi hanno chiesto... Quando è nato il mio bambino, Ryan, otto anni fa, l'ultimo della cucciolata, poi sono chiuso per cassa integrazione nella mia fabbrica. Ma mamma mia, quanti figli hai? Cinque. Eh, però bravo!",
+   "topics": [
+    "Chi piacciono i rap?",
+    "piacciono",
+    "chiesto",
+    "nato",
+    "bambino",
+    "ryan",
+    "otto",
+    "anni",
+    "ultimo",
+    "cucciolata",
+    "chiuso",
+    "cassa",
+    "integrazione",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "piacciono",
+    "chiesto",
+    "nato",
+    "bambino",
+    "ryan",
+    "otto",
+    "anni",
+    "ultimo",
+    "cucciolata",
+    "chiuso",
+    "cassa",
+    "integrazione",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "06:46",
+   "end": "06:59",
+   "name": "però non è che ha avuto successo, sta nuova lacrima.",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Bobby Solo",
+   "source_channel": "Simona Ventura Official",
+   "summary": "però non è che ha avuto successo, sta nuova lacrima. Cosa è che non ti piace... Ora non ho vista poca gente. Cosa è che non ti piace del mondo della musica di oggi? Ma non c'è nulla che mi dispiaccia, perché è quello che spiego sempre ai giornalisti.",
+   "topics": [
+    "però non è che ha avuto successo, sta nuova lacrima.",
+    "avuto",
+    "successo",
+    "nuova",
+    "lacrima",
+    "piace",
+    "vista",
+    "poca",
+    "gente",
+    "mondo",
+    "musica",
+    "oggi",
+    "nulla",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "avuto",
+    "successo",
+    "nuova",
+    "lacrima",
+    "piace",
+    "vista",
+    "poca",
+    "gente",
+    "mondo",
+    "musica",
+    "oggi",
+    "nulla",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "08:05",
+   "end": "08:19",
+   "name": "oggi questa musica di oggi, rap e trap, è la colonna sonora di questo momento.",
+   "category": "interview",
+   "source_title": "Simona Ventura intervista Bobby Solo",
+   "source_channel": "Simona Ventura Official",
+   "summary": "oggi questa musica di oggi, rap e trap, è la colonna sonora di questo momento. Quindi non è brutto o bello. È contemporaneo. È contemporaneo. Ma tu come vai a essere sempre contemporaneo?",
+   "topics": [
+    "oggi questa musica di oggi, rap e trap, è la colonna sonora di questo momento.",
+    "oggi",
+    "musica",
+    "trap",
+    "colonna",
+    "sonora",
+    "momento",
+    "brutto",
+    "bello",
+    "contemporaneo",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "oggi",
+    "musica",
+    "trap",
+    "colonna",
+    "sonora",
+    "momento",
+    "brutto",
+    "bello",
+    "contemporaneo",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "10:13",
+   "end": "10:23",
+   "name": "Giovani, chiamate Bobby Solo e facciamo la lacrima.",
+   "category": "hook",
+   "source_title": "Simona Ventura intervista Bobby Solo",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Giovani, chiamate Bobby Solo e facciamo la lacrima. Ragga Muffin, please. Allora sfidiamo DJ Shablo, sempre lui, naturalmente.",
+   "topics": [
+    "Giovani, chiamate Bobby Solo e facciamo la lacrima.",
+    "giovani",
+    "chiamate",
+    "bobby",
+    "solo",
+    "facciamo",
+    "lacrima",
+    "ragga",
+    "muffin",
+    "please",
+    "sfidiamo",
+    "shablo",
+    "naturalmente"
+   ],
+   "tags": [
+    "giovani",
+    "chiamate",
+    "bobby",
+    "solo",
+    "facciamo",
+    "lacrima",
+    "ragga",
+    "muffin",
+    "please",
+    "sfidiamo",
+    "shablo",
+    "naturalmente"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "10:23",
+   "end": "10:33",
+   "name": "Che non so dove sia, ma adesso liutarti.",
+   "category": "hook",
+   "source_title": "Simona Ventura intervista Bobby Solo",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Che non so dove sia, ma adesso liutarti. Siamo perché qui presente Bobby Solo vuole fare in Regga Muffin una lacrima sul viso. Assolutamente. Ci puoi aiutare Shablo?",
+   "topics": [
+    "Che non so dove sia, ma adesso liutarti.",
+    "adesso",
+    "liutarti",
+    "presente",
+    "bobby",
+    "solo",
+    "vuole",
+    "regga",
+    "muffin",
+    "lacrima",
+    "viso",
+    "assolutamente",
+    "puoi"
+   ],
+   "tags": [
+    "adesso",
+    "liutarti",
+    "presente",
+    "bobby",
+    "solo",
+    "vuole",
+    "regga",
+    "muffin",
+    "lacrima",
+    "viso",
+    "assolutamente",
+    "puoi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "03:18",
+   "end": "03:25",
+   "name": "sono solo suonare la chitarra e il basso, cantare e comporre.",
+   "category": "micro",
+   "source_title": "Simona Ventura intervista Bobby Solo",
+   "source_channel": "Simona Ventura Official",
+   "summary": "sono solo suonare la chitarra e il basso, cantare e comporre. Mia moglie, che è molto più giovane di me,",
+   "topics": [
+    "sono solo suonare la chitarra e il basso, cantare e comporre.",
+    "solo",
+    "suonare",
+    "chitarra",
+    "basso",
+    "cantare",
+    "comporre",
+    "moglie",
+    "molto",
+    "giovane",
+    "bobby"
+   ],
+   "tags": [
+    "solo",
+    "suonare",
+    "chitarra",
+    "basso",
+    "cantare",
+    "comporre",
+    "moglie",
+    "molto",
+    "giovane",
+    "bobby"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  },
+  {
+   "start": "04:36",
+   "end": "04:46",
+   "name": "Quindi, direi, trovatevi un lavoro sicuro come emergenza e poi fate la musica che volete.",
+   "category": "micro",
+   "source_title": "Simona Ventura intervista Bobby Solo",
+   "source_channel": "Simona Ventura Official",
+   "summary": "Quindi, direi, trovatevi un lavoro sicuro come emergenza e poi fate la musica che volete. Ah beh, certo. Il famoso piano B, che non fa mai male.",
+   "topics": [
+    "Quindi, direi, trovatevi un lavoro sicuro come emergenza e poi fate la musica che volete.",
+    "trovatevi",
+    "lavoro",
+    "sicuro",
+    "emergenza",
+    "fate",
+    "musica",
+    "volete",
+    "certo",
+    "famoso",
+    "piano",
+    "male",
+    "bobby",
+    "solo"
+   ],
+   "tags": [
+    "trovatevi",
+    "lavoro",
+    "sicuro",
+    "emergenza",
+    "fate",
+    "musica",
+    "volete",
+    "certo",
+    "famoso",
+    "piano",
+    "male",
+    "bobby",
+    "solo"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Bobby Solo"
+   ]
+  }
+ ]
+}

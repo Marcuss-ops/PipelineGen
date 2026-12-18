@@ -1,0 +1,46 @@
+{
+ "emma": {
+  "query": "Emma intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Emma",
+  "channel": "MTV Italia",
+  "channels": [
+   "MTV Italia",
+   "RDS 100% Grandi Successi",
+   "Radio Norba",
+   "Dario Moccia",
+   "Radio Italia - Solo musica Italiana"
+  ],
+  "folder_id": "1V7tot1GV_BzBrM3yhOKeRM0-KEZnzWMO",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=qPbue1vZcgk",
+   "https://www.youtube.com/watch?v=osifF85g4wQ",
+   "https://www.youtube.com/watch?v=qWq3ChNka6M",
+   "https://www.youtube.com/watch?v=hr8wRIXofCY",
+   "https://www.youtube.com/watch?v=tRqUA5CgROw"
+  ],
+  "titles": [
+   "I momenti top delle interviste di Emma Stone | MTV Celeb",
+   "Emma e Alessandra Amoroso: ecco chi è il vero \"Pezzo di cuore\" | Interviste RDS",
+   "Casa Battiti - intervista a Emma",
+   "EMMA: la SINCERITÀ è il vero successo | Intervista con Dario Moccia",
+   "Emma Marrone - Intervista 2013 con Radio Italia - parte 4"
+  ],
+  "durations": [
+   231,
+   214,
+   307,
+   1959,
+   125
+  ],
+  "upload_dates": [
+   "20251106",
+   "20210203",
+   "20260721",
+   "20241114",
+   "20130417"
+  ]
+ }
+}

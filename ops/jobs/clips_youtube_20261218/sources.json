@@ -1,0 +1,161 @@
+{
+ "yara": {
+  "celebrity": "Yara Gambirasio",
+  "channel": "Canale 122 - Fatti di Nera",
+  "folder_id": "15J1xk98gV9EG8jc4J--3km-zaYFhnd7r",
+  "path": "Clips/Crime/Yara Gambirasio",
+  "copyright": true,
+  "max_clip": 14,
+  "expected_language": "it",
+  "urls": [
+   "https://www.youtube.com/watch?v=TAs-BQqK75s"
+  ],
+  "titles": [
+   "Yara Gambirasio, le ultime CLAMOROSE novità sul dna di Bossetti"
+  ],
+  "channels": [
+   "Canale 122 - Fatti di Nera"
+  ],
+  "durations": [
+   2386
+  ],
+  "uploads": [
+   "20261207"
+  ],
+  "appearances": [],
+  "editorial_topics": [
+   "Yara Gambirasio",
+   "Bossetti",
+   "DNA"
+  ]
+ },
+ "barbieri": {
+  "celebrity": "Andrea Ruscica e Maria Sole Barbieri",
+  "channel": "Sette Vite, il podcast di Hoara Borselli",
+  "folder_id": "1zZR5lQPuqZ7-GceZmA_j0n1e3PC1it21",
+  "path": "Clips/Saggezza/Andrea Ruscica e Maria Sole Barbieri",
+  "copyright": true,
+  "max_clip": 14,
+  "expected_language": "it",
+  "urls": [
+   "https://www.youtube.com/watch?v=WdAJsGf8fOg",
+   "https://www.youtube.com/watch?v=wvZDvSjDNrg"
+  ],
+  "titles": [
+   "DOPO IL TERRORE - Rapinata in casa e insultata sui social: la verità di Maria Sole Barbieri.",
+   "Rapina in villa a Milano: cosa non torna nel racconto di Maria Sole Barbieri"
+  ],
+  "channels": [
+   "Sette Vite, il podcast di Hoara Borselli",
+   "Il Commissario Spina"
+  ],
+  "durations": [
+   1700,
+   612
+  ],
+  "uploads": [
+   "20261217",
+   "20261216"
+  ],
+  "appearances": [
+   "Maria Sole Barbieri",
+   "Andrea Ruscica"
+  ],
+  "editorial_topics": [
+   "Rapina in villa a Milano",
+   "Maria Sole Barbieri"
+  ]
+ },
+ "corona": {
+  "celebrity": "Fabrizio Corona",
+  "channel": "AGENZIA ITALIA NEWS",
+  "folder_id": "1gX6xCCIiFnpUrpqOZl9na2NAdod3M144",
+  "path": "Clips/Saggezza/Fabrizio Corona",
+  "copyright": true,
+  "max_clip": 14,
+  "expected_language": "it",
+  "urls": [
+   "https://www.youtube.com/watch?v=dJbNyMmWZFQ"
+  ],
+  "titles": [
+   "L’AVV. CHIESA: “300 MILIONI DI €, SI AVETE SENTITO BENE, QUESTA É LA RICHIESTA A FABRIZIO CORONA”"
+  ],
+  "channels": [
+   "AGENZIA ITALIA NEWS"
+  ],
+  "durations": [
+   178
+  ],
+  "uploads": [
+   "20261213"
+  ],
+  "appearances": [
+   "Fabrizio Corona"
+  ],
+  "editorial_topics": [
+   "Fabrizio Corona",
+   "300 milioni"
+  ]
+ },
+ "garlasco": {
+  "celebrity": "Garlasco",
+  "channel": "Il Commissario Spina",
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "path": "Clips/Saggezza/Garlasco",
+  "copyright": true,
+  "max_clip": 14,
+  "expected_language": "it",
+  "urls": [
+   "https://www.youtube.com/watch?v=72jOi7zcPkc"
+  ],
+  "titles": [
+   "Garlasco: ci raccontano una favola, ma le impronte dicono altro"
+  ],
+  "channels": [
+   "Il Commissario Spina"
+  ],
+  "durations": [
+   524
+  ],
+  "uploads": [
+   "20261201"
+  ],
+  "appearances": [],
+  "editorial_topics": [
+   "Garlasco",
+   "Garofano",
+   "Sempio",
+   "Chiara Poggi"
+  ]
+ },
+ "milano": {
+  "celebrity": "Milano",
+  "channel": "Dario orgoglio Italiano",
+  "folder_id": "1yowrPFmp16rdc2I6l0Kj10Q8C5qgQ56o",
+  "path": "Clips/Saggezza/Milano",
+  "copyright": true,
+  "max_clip": 14,
+  "expected_language": "it",
+  "urls": [
+   "https://www.youtube.com/watch?v=wqsUAewUeVE"
+  ],
+  "titles": [
+   "Il 16 enne che ha perso la vita a Milano; il suo Prof. \" non era un bravo ragazzo, si può dire ? \""
+  ],
+  "channels": [
+   "Dario orgoglio Italiano"
+  ],
+  "durations": [
+   335
+  ],
+  "uploads": [
+   "20261215"
+  ],
+  "appearances": [],
+  "editorial_topics": [
+   "Milano",
+   "sedicenne",
+   "professore"
+  ]
+ }
+}

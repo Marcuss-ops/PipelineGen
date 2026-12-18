@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=qWq3ChNka6M",
+ "title": "Casa Battiti - intervista a Emma",
+ "channel": "Radio Norba",
+ "subject": "Emma",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:12",
+   "end": "00:25",
+   "topic": "gustando fino alla fine, perché insomma questi sono i primi ascolti e ed è sempre bello ascoltare una canzone",
+   "vector_description": "gustando fino fine insomma questi primi ascolti bello ascoltare canzone inizio vedere emma",
+   "summary": "gustando fino alla fine, perché insomma questi sono i primi ascolti e ed è sempre bello ascoltare una canzone all'inizio e poi vedere man mano che cosa ti lascia. È bella anche la dicotomia utilizzata, no? Cioè il senso"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:59",
+   "end": "01:12",
+   "topic": "di tutto con serenità, anche con quel pizzico di malinconia.",
+   "vector_description": "serenità quel pizzico malinconia arriva strofa fabri devastante molto contenta canzone chiamato emma",
+   "summary": "di tutto con serenità, anche con quel pizzico di malinconia. E poi quando arriva la strofa di Fabri mi è devastante, quindi sono molto contenta di questa canzone. >> Hai chiamato tu lui, Emma? Cioè com'è nata questa collaborazione?"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:58",
+   "end": "02:11",
+   "topic": ">> Quindi mai con la FOMO tu.",
+   "vector_description": "fomo ormai problema lavoro vivo meglio bene stessa malinconica piace canzoni emma",
+   "summary": ">> Quindi mai con la FOMO tu. Sai la FOMO, la FOMO, ormai tutti con la FOMO. >> È un problema per il mio lavoro, ma io io sto vivo meglio e vivo bene con me stessa senza FOMO. >> Malinconica, ecco. >> Mi piace non mi piace a me piace fare le canzoni."
+  },
+  {
+   "clip_id": 4,
+   "start": "03:20",
+   "end": "03:34",
+   "topic": "Eh.",
+   "vector_description": "vedo stai cucinando buono ragà tanta roba posso dire grandissimo vorrei sembrare emma",
+   "summary": "Eh. >> Eh, non vedo l'ora. >> Cosa stai cucinando di buono? >> Ragà, tanta roba, posso dire un grandissimo grandissimo Vorrei sembrare presuntuosa, però la verità, è un grandissimo show, ci saranno tanti ospiti, dei momenti musicali proprio altissimi,"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:52",
+   "end": "04:06",
+   "topic": "Milano.",
+   "vector_description": "milano perfetto bello bellissimo emma ultima stiamo facendo artisti parli canzone battito",
+   "summary": "Milano. >> Perfetto, bello, bellissimo. >> Allora, Emma, ultima cosa, lo stiamo lo stiamo facendo con tutti gli artisti, ci parli di una canzone, il tuo battito dell'estate, quella canzone o di quest'anno, comunque, della tua vita che ti fa pensare >> dell'esta degli stati tue."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:12",
+   "end": "03:20",
+   "topic": ">> Tour, visto che abbiamo parlato di città, da Roma che ormai è casa tua, cioè c'è poco da fare.",
+   "vector_description": "tour visto abbiamo parlato città roma ormai casa poco luglio parte emma",
+   "summary": ">> Tour, visto che abbiamo parlato di città, da Roma che ormai è casa tua, cioè c'è poco da fare. Il 2 luglio si parte con questo tour. Eh."
+  },
+  {
+   "hook_id": 2,
+   "start": "04:08",
+   "end": "04:17",
+   "topic": ">> Una canzone?",
+   "vector_description": "canzone riporta momenti belli vissuto lenti anzi soprattutto forse stare bene emma",
+   "summary": ">> Una canzone? >> Sì, una canzone che ti riporta a momenti belli che hai vissuto, anche lenti, eh, anzi, soprattutto forse lenti, che ti hanno fatto stare bene."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:04",
+   "end": "00:12",
+   "topic": "[musica] >> Ed Emma ha di nuovo fatto centro, meravigliosa questa antidroga con Fabri Fibra.",
+   "vector_description": "musica emma nuovo centro meravigliosa antidroga fabri fibra grazie mille stiamo",
+   "summary": "[musica] >> Ed Emma ha di nuovo fatto centro, meravigliosa questa antidroga con Fabri Fibra. >> Grazie, grazie mille. Ce la stiamo"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:38",
+   "end": "01:47",
+   "topic": "perché ecco, adesso parliamo per massimi sistemi, no?",
+   "vector_description": "adesso parliamo massimi sistemi estate vorrebbe allegri pronti invece odio tipo emma",
+   "summary": "perché ecco, adesso parliamo per massimi sistemi, no? L'estate ci vorrebbe sempre allegri, pronti, invece io odio l'estate, tipo, no?"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=wWeyNhOIDP8",
+ "title": "Che tempo che fa | L'intervista a Claudio Baglioni",
+ "channel": "NOVE",
+ "subject": "Claudio Baglioni",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "05:41",
+   "end": "05:55",
+   "topic": "Un successo improvviso con le canzoni.",
+   "vector_description": "successo improvviso canzoni ricordi quel momento preciso doveri ricordo tornato casa discografica claudio baglioni",
+   "summary": "Un successo improvviso con le canzoni. Te lo ricordi quel momento preciso in cui... Sì. Doveri? Allora, me lo ricordo perché ero tornato alla RCA, la mia casa discografica, a Roma,"
+  },
+  {
+   "clip_id": 2,
+   "start": "06:15",
+   "end": "06:29",
+   "topic": "Cioè, cosa hai cantato?",
+   "vector_description": "cantato spada cuore bello brano modugno fece cantare presentarlo sanremo andò claudio baglioni",
+   "summary": "Cioè, cosa hai cantato? La spada nel cuore. Bello. Era una spada nel cuore. Ho cantato un brano di Modugno, che poi Modugno lo fece cantare a me per presentarlo a Sanremo, e poi andò lui a Sanremo. E questo è lui, eh?"
+  },
+  {
+   "clip_id": 3,
+   "start": "07:03",
+   "end": "07:13",
+   "topic": "Però io non riuscivo veramente a ottenere successo.",
+   "vector_description": "riuscivo veramente ottenere successo malgrado madre dicesse claudio canta studiare rovinano occhi claudio baglioni",
+   "summary": "Però io non riuscivo veramente a ottenere successo. Malgrado mia madre mi dicesse, Claudio, canta perché a studiare ti si rovinano gli occhi."
+  },
+  {
+   "clip_id": 4,
+   "start": "07:39",
+   "end": "07:49",
+   "topic": "Claudio, non sai cosa è successo?",
+   "vector_description": "claudio successo intanto uscito disco secondo classifica feci finta niente così claudio baglioni",
+   "summary": "Claudio, non sai cosa è successo? Intanto era uscito il disco, sei secondo in classifica. E io feci finta di niente, così. Ah, sì?"
+  },
+  {
+   "clip_id": 5,
+   "start": "11:53",
+   "end": "12:07",
+   "topic": "Perché mi è andata tutto sommato bene, perché in una carriera di 55 anni, dal primo disco, non sto dicendo tra",
+   "vector_description": "andata sommato bene carriera anni primo disco dicendo altro cominciato anno prossimo claudio baglioni",
+   "summary": "Perché mi è andata tutto sommato bene, perché in una carriera di 55 anni, dal primo disco, non sto dicendo tra l'altro, da quando ho cominciato, perché l'anno prossimo saranno 60. 60, sì. Ero molto piccolo quando ho cominciato."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:20",
+   "end": "03:28",
+   "topic": "Ma d'altronde sai cosa c'è?",
+   "vector_description": "altronde lunga carriera purtroppo fine ripete stesse cose facendole peggio claudio baglioni",
+   "summary": "Ma d'altronde sai cosa c'è? Chi ha una lunga carriera, purtroppo, poi alla fine ripete sempre le stesse cose facendole peggio."
+  },
+  {
+   "hook_id": 2,
+   "start": "11:28",
+   "end": "11:37",
+   "topic": "Hai detto anche che se oggi andassi tu con la tua musica in una cassa discografica, non ti prenderebbe.",
+   "vector_description": "oggi andassi musica cassa discografica prenderebbe sicuro dici claudio baglioni",
+   "summary": "Hai detto anche che se oggi andassi tu con la tua musica in una cassa discografica, non ti prenderebbe. Sono sicuro. Ma perché dici questo?"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:44",
+   "end": "00:54",
+   "topic": "Dunque, insomma, il palcoscenico poi ha davvero la tua macchina del tempo e vabbè, le immagini del tour a tutt",
+   "vector_description": "dunque insomma palcoscenico davvero macchina tempo vabbè immagini tour cuore nell arena claudio baglioni",
+   "summary": "Dunque, insomma, il palcoscenico poi ha davvero la tua macchina del tempo e vabbè, le immagini del tour a tutto cuore nell'arena sono pazzesche."
+  },
+  {
+   "micro_id": 2,
+   "start": "09:17",
+   "end": "09:27",
+   "topic": "E io tutto il pomeriggio studiavo al pianoforte questa canzone.",
+   "vector_description": "pomeriggio studiavo pianoforte canzone arrivarono degli ospiti misero tavolo suonavo fossi piano claudio baglioni",
+   "summary": "E io tutto il pomeriggio studiavo al pianoforte questa canzone. Arrivarono degli ospiti, si misero al tavolo e io suonavo come se fossi in un piano bar. Piano bar?"
+  }
+ ]
+}

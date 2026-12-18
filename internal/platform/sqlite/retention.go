@@ -111,8 +111,10 @@ type RetentionResult struct {
 	Vacuumed bool  `json:"vacuumed"`
 	// CheckpointBusy reports that wal_checkpoint(TRUNCATE) could not
 	// complete because the runtime kept a read transaction open.
-	CheckpointBusy bool  `json:"checkpoint_busy"`
-	DurationMs     int64 `json:"duration_ms"`
+	CheckpointBusy      bool  `json:"checkpoint_busy"`
+	CheckpointLogFrames int   `json:"checkpoint_log_frames"`
+	CheckpointedFrames  int   `json:"checkpointed_frames"`
+	DurationMs          int64 `json:"duration_ms"`
 }
 
 // ApplyRetentionPlan executes plan against db.
@@ -190,21 +192,25 @@ func ApplyRetentionPlan(ctx context.Context, db *sql.DB, plan RetentionPlan, dry
 	}
 
 	if !dryRun {
-		busy, err := checkpointWALWithRetry(ctx, db)
+		ck, err := checkpointWALWithRetry(ctx, db)
 		if err != nil {
 			return nil, fmt.Errorf("retention: checkpoint %s: %w", plan.Name, err)
 		}
-		result.CheckpointBusy = busy
+		result.CheckpointBusy = ck.Busy != 0
+		result.CheckpointLogFrames = ck.LogFrames
+		result.CheckpointedFrames = ck.Checkpointed
 		// VACUUM only pays for itself when the deletes freed pages.
 		if vacuum && deletedTotal > 0 {
 			if _, err := execRetentionWithRetry(ctx, db, "VACUUM"); err != nil {
 				return nil, fmt.Errorf("retention: vacuum %s: %w", plan.Name, err)
 			}
-			busy, err = checkpointWALWithRetry(ctx, db)
+			ck, err = checkpointWALWithRetry(ctx, db)
 			if err != nil {
 				return nil, fmt.Errorf("retention: post-vacuum checkpoint %s: %w", plan.Name, err)
 			}
-			result.CheckpointBusy = busy
+			result.CheckpointBusy = ck.Busy != 0
+			result.CheckpointLogFrames = ck.LogFrames
+			result.CheckpointedFrames = ck.Checkpointed
 			result.Vacuumed = true
 		}
 	}
@@ -309,38 +315,52 @@ func isRetentionBusy(err error) bool {
 	return IsBusy(err)
 }
 
-// checkpointWAL truncates the WAL and reports whether SQLite refused
-// because another connection held a read transaction (busy != 0).
-func checkpointWAL(ctx context.Context, db *sql.DB) (bool, error) {
-	var busy, logFrames, checkpointed int
-	err := db.QueryRowContext(ctx, "PRAGMA wal_checkpoint(TRUNCATE)").Scan(&busy, &logFrames, &checkpointed)
-	return busy != 0, err
+// checkpointOutcome is SQLite's wal_checkpoint triple: busy flag plus
+// log/checkpointed frame counts. A PASSIVE checkpoint can report busy=0 while
+// a reader still pins frames, so callers must inspect the frame delta too.
+type checkpointOutcome struct {
+	Busy         int
+	LogFrames    int
+	Checkpointed int
 }
+
+// checkpointWAL truncates the WAL and returns SQLite's full checkpoint
+// triple; a non-zero Busy or Checkpointed < LogFrames means the WAL was not
+// fully truncated and must not be reported as completed.
+func checkpointWAL(ctx context.Context, db *sql.DB) (checkpointOutcome, error) {
+	var out checkpointOutcome
+	err := db.QueryRowContext(ctx, "PRAGMA wal_checkpoint(TRUNCATE)").Scan(&out.Busy, &out.LogFrames, &out.Checkpointed)
+	return out, err
+}
+
+// retentionCheckpointRetryDelay is a variable so unit tests can exercise the
+// busy path without waiting the production ~60s budget.
+var retentionCheckpointRetryDelay = 3 * time.Second
 
 // checkpointWALWithRetry gives the runtime's short-lived readers time to
 // release the DB; a busy checkpoint right after VACUUM is common on a
 // live service. Budget: ~60s.
-func checkpointWALWithRetry(ctx context.Context, db *sql.DB) (bool, error) {
-	const dismissDelay = 3 * time.Second
-	for attempt := 0; attempt < 20; attempt++ {
-		busy, err := checkpointWAL(ctx, db)
+func checkpointWALWithRetry(ctx context.Context, db *sql.DB) (checkpointOutcome, error) {
+	const maxAttempts = 20
+	for attempt := 0; attempt < maxAttempts; attempt++ {
+		out, err := checkpointWAL(ctx, db)
 		if err != nil {
-			return false, err
+			return out, err
 		}
-		if !busy {
-			return false, nil
+		if out.Busy == 0 && (out.LogFrames == 0 || out.Checkpointed >= out.LogFrames) {
+			return out, nil
 		}
-		// The 20th busy result is final; do not sleep before reporting it.
-		if attempt == 19 {
-			break
+		// The final attempt reports the pinned triple instead of sleeping.
+		if attempt == maxAttempts-1 {
+			return out, nil
 		}
 		select {
 		case <-ctx.Done():
-			return false, ctx.Err()
-		case <-time.After(dismissDelay):
+			return out, ctx.Err()
+		case <-time.After(retentionCheckpointRetryDelay):
 		}
 	}
-	return true, nil
+	return checkpointOutcome{}, nil
 }
 
 // sqliteFootprint is the on-disk footprint of a SQLite database,

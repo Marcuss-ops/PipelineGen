@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=GRiZIcmQfYg",
+ "title": "Claudio Baglioni - intervista inedita (Radio AUT 1982)",
+ "channel": "Videoteca Michele Patucca",
+ "subject": "Claudio Baglioni",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:11",
+   "end": "00:25",
+   "topic": ">> Ma sì, è una tournée piuttosto lunga e forse più ancora di quante tu ne abbia fatte in con tutta la tua car",
+   "vector_description": "tournée piuttosto lunga forse quante abbia fatte tutta carriera baglioni infatti volevo claudio baglioni",
+   "summary": ">> Ma sì, è una tournée piuttosto lunga e forse più ancora di quante tu ne abbia fatte in con tutta la tua carriera, quindi Baglioni. >> Infatti io non volevo dirlo perché oltretutto mi impressiona molto, cioè io non ho mai cantato, ecco, per tutto questo tempo,"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:29",
+   "end": "00:42",
+   "topic": "questo mestiere, questa attività di cantante.",
+   "vector_description": "mestiere attività cantante comunque oltre discorso tournée scusami tocca seconda puntata libro claudio baglioni",
+   "summary": "questo mestiere, questa attività di cantante. cantante. >> Comunque oltre al discorso tournée c'è e qui scusami ma mi tocca fare la seconda puntata del libro cuore. >> Mh. >> C'è un discorso molto importante che è quello della nascita di Giovanni, no?"
+  },
+  {
+   "clip_id": 3,
+   "start": "03:25",
+   "end": "03:39",
+   "topic": "che sia la la cosa più importante.",
+   "vector_description": "importante credo addirittura basilare soprattutto ambiente nostro musica leggera normalmente sottovalutata mentre claudio baglioni",
+   "summary": "che sia la la cosa più importante. >> Credo che sia addirittura basilare, soprattutto in un ambiente come il nostro, in cui la musica leggera è normalmente sottovalutata, mentre secondo me è veramente la cronaca, la cronaca della vita di tutti i giorni."
+  },
+  {
+   "clip_id": 4,
+   "start": "09:07",
+   "end": "09:20",
+   "topic": "mai mai visti, insomma, e questo è il sud d'Italia come come si suol dire.",
+   "vector_description": "visti insomma italia suol dire maxi tournée oddio parola ricorda cappotti venire claudio baglioni",
+   "summary": "mai mai visti, insomma, e questo è il sud d'Italia come come si suol dire. Maxi tournée. Oddio, poi la parola maxi mi mi ricorda i cappotti che fa venire un caldo d'estate. Ho paura di queste cose che si chiamano"
+  },
+  {
+   "clip_id": 5,
+   "start": "10:18",
+   "end": "10:32",
+   "topic": "ecco.",
+   "vector_description": "discorso scusami interrompo musicale basta voglia suonare riprendere alcune canzoni forse suonate claudio baglioni",
+   "summary": "ecco. >> Il discorso, scusami, se ti interrompo, il discorso è musicale, beh, basta, il discorso discorso >> È voglia di suonare, voglia di riprendere alcune canzoni e forse mai suonate dal vivo, reinterpretarle con un con il suono di di di dei dei dei dei nostri giorni, con i nostri passi, con"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:02",
+   "end": "00:11",
+   "topic": "L'argomento della nostra conversazione oggi è Claudio Baglioni.",
+   "vector_description": "argomento nostra conversazione oggi claudio baglioni studio partenza maxi tournée diciamo anticipiamo claudio baglioni",
+   "summary": "L'argomento della nostra conversazione oggi è Claudio Baglioni. Claudio Baglioni che è qui con noi in studio in partenza per questa maxi tournée. Diciamo Diciamo anticipiamo che sono una quarantina di date, forse."
+  },
+  {
+   "hook_id": 2,
+   "start": "11:04",
+   "end": "11:12",
+   "topic": ">> E con Notti, direi, di congedarvi.",
+   "vector_description": "notti congedarvi appunto congedano beppe cavarana claudio maioli claudio baglioni",
+   "summary": ">> E con Notti, direi, di congedarvi. Con Notti, appunto, si congedano Beppe Cavarana e Claudio Maioli. Olé."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "05:43",
+   "end": "05:52",
+   "topic": "un'anima.",
+   "vector_description": "anima vabbè parte scherzi forse proprio esprime volte problematiche toccano vicino vogliamo claudio baglioni",
+   "summary": "un'anima. No, no, vabbè, a parte gli scherzi, forse proprio perché esprime anche, a volte, delle delle problematiche che ci toccano da vicino e che non vogliamo mai guardare, insomma. Ma sì,"
+  },
+  {
+   "micro_id": 2,
+   "start": "09:48",
+   "end": "09:57",
+   "topic": "Ma perché?",
+   "vector_description": "sera diversa riuscito cose fotocopia andata bene stasera prossima uguale claudio baglioni",
+   "summary": "Ma perché? Perché? Perché poi ogni sera è diversa, cioè io non sono mai riuscito a fare le cose a fotocopia, no? È andata bene stasera, la prossima è uguale, ma anche perché ci"
+  }
+ ]
+}

@@ -1,0 +1,411 @@
+{
+ "url": "https://www.youtube.com/watch?v=vCcvVU3nLyY",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1fMJyaGqriUy50criYa2kAq0jmW_8lVtM",
+  "subfolder_name": "20261218-clips-vCcvVU3nLyY",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:00",
+   "end": "00:08",
+   "name": "Un grandissimo talento, una grandissima persona, l'avete visto nell'anteprima, non mi somiglia per niente, è q",
+   "category": "interview",
+   "source_title": "E poi c'è Cattelan #EPCC - Intervista a Cesare Cremonini",
+   "source_channel": "Sky",
+   "summary": "Un grandissimo talento, una grandissima persona, l'avete visto nell'anteprima, non mi somiglia per niente, è qui con noi Cesare Cremonini!",
+   "topics": [
+    "Un grandissimo talento, una grandissima persona, l'avete visto nell'anteprima, non mi somiglia per niente, è q",
+    "grandissimo",
+    "talento",
+    "grandissima",
+    "persona",
+    "avete",
+    "visto",
+    "nell",
+    "anteprima",
+    "somiglia",
+    "niente",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "grandissimo",
+    "talento",
+    "grandissima",
+    "persona",
+    "avete",
+    "visto",
+    "nell",
+    "anteprima",
+    "somiglia",
+    "niente",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "00:46",
+   "end": "00:58",
+   "name": "Non è passato tanto tempo dall'ultima volta che ci siamo visti, ma credo che in questo periodo ti siano fischi",
+   "category": "interview",
+   "source_title": "E poi c'è Cattelan #EPCC - Intervista a Cesare Cremonini",
+   "source_channel": "Sky",
+   "summary": "Non è passato tanto tempo dall'ultima volta che ci siamo visti, ma credo che in questo periodo ti siano fischiate le orecchie, perché Grey Goose è la canzone preferita di mia figlia, il che mi ha creato dei piccoli problemi. Quanto anni ha la tua figlia?",
+   "topics": [
+    "Non è passato tanto tempo dall'ultima volta che ci siamo visti, ma credo che in questo periodo ti siano fischi",
+    "passato",
+    "tanto",
+    "tempo",
+    "dall",
+    "ultima",
+    "volta",
+    "visti",
+    "credo",
+    "periodo",
+    "siano",
+    "fischiate",
+    "orecchie",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "passato",
+    "tanto",
+    "tempo",
+    "dall",
+    "ultima",
+    "volta",
+    "visti",
+    "credo",
+    "periodo",
+    "siano",
+    "fischiate",
+    "orecchie",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "03:14",
+   "end": "03:24",
+   "name": "Anagraficamente non eravamo, quindi eravamo anche molto molesti.",
+   "category": "interview",
+   "source_title": "E poi c'è Cattelan #EPCC - Intervista a Cesare Cremonini",
+   "source_channel": "Sky",
+   "summary": "Anagraficamente non eravamo, quindi eravamo anche molto molesti. Eravate i tanti Luna Pop, perché eravate tanti e avete distrutto lo studio. Io provavo a farvi delle domande, tipo... Farete un tour, come sta andando il disco?",
+   "topics": [
+    "Anagraficamente non eravamo, quindi eravamo anche molto molesti.",
+    "anagraficamente",
+    "eravamo",
+    "molto",
+    "molesti",
+    "eravate",
+    "tanti",
+    "luna",
+    "avete",
+    "distrutto",
+    "studio",
+    "provavo",
+    "farvi",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "anagraficamente",
+    "eravamo",
+    "molto",
+    "molesti",
+    "eravate",
+    "tanti",
+    "luna",
+    "avete",
+    "distrutto",
+    "studio",
+    "provavo",
+    "farvi",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "05:01",
+   "end": "05:14",
+   "name": "Mai lavato, però neanche mai sporcato.",
+   "category": "interview",
+   "source_title": "E poi c'è Cattelan #EPCC - Intervista a Cesare Cremonini",
+   "source_channel": "Sky",
+   "summary": "Mai lavato, però neanche mai sporcato. Devo dire la verità, lo tengo come un cimeglio. Grazie. Il maglione di Cesare Cremonini utilizzato nel video Padre e Madre. Padre e Madre, sì, io andai a una trasmissione in cui c'era Ale e glielo regalai. Momento dal libro cuore, ragazzi, grazie.",
+   "topics": [
+    "Mai lavato, però neanche mai sporcato.",
+    "lavato",
+    "neanche",
+    "sporcato",
+    "devo",
+    "dire",
+    "verità",
+    "tengo",
+    "cimeglio",
+    "grazie",
+    "maglione",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "lavato",
+    "neanche",
+    "sporcato",
+    "devo",
+    "dire",
+    "verità",
+    "tengo",
+    "cimeglio",
+    "grazie",
+    "maglione",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "07:18",
+   "end": "07:32",
+   "name": "Rappresenta un po' l'inizio della carriera, da lì è partito tutto.",
+   "category": "interview",
+   "source_title": "E poi c'è Cattelan #EPCC - Intervista a Cesare Cremonini",
+   "source_channel": "Sky",
+   "summary": "Rappresenta un po' l'inizio della carriera, da lì è partito tutto. Prima canzone, scritta a 16 anni. Ti ricordi? Sì, sì, io mi ricordo sempre dove ho scritto... Cioè, non ricordo dove abita mia madre come indirizzo, ma so dove ho scritto tutte le canzoni della mia carriera.",
+   "topics": [
+    "Rappresenta un po' l'inizio della carriera, da lì è partito tutto.",
+    "rappresenta",
+    "inizio",
+    "carriera",
+    "partito",
+    "canzone",
+    "scritta",
+    "anni",
+    "ricordi",
+    "ricordo",
+    "scritto",
+    "abita",
+    "madre",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "rappresenta",
+    "inizio",
+    "carriera",
+    "partito",
+    "canzone",
+    "scritta",
+    "anni",
+    "ricordi",
+    "ricordo",
+    "scritto",
+    "abita",
+    "madre",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "06:52",
+   "end": "06:59",
+   "name": "Perché le mette o le mangia?",
+   "category": "hook",
+   "source_title": "E poi c'è Cattelan #EPCC - Intervista a Cesare Cremonini",
+   "source_channel": "Sky",
+   "summary": "Perché le mette o le mangia? No, le mangia, le mangia. Il veterinario una volta l'ho parlato in fin di vita, il mio cane. Stavo rivolendo, cosa è successo?",
+   "topics": [
+    "Perché le mette o le mangia?",
+    "mette",
+    "mangia",
+    "veterinario",
+    "volta",
+    "parlato",
+    "vita",
+    "cane",
+    "stavo",
+    "rivolendo",
+    "successo",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "mette",
+    "mangia",
+    "veterinario",
+    "volta",
+    "parlato",
+    "vita",
+    "cane",
+    "stavo",
+    "rivolendo",
+    "successo",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "09:09",
+   "end": "09:17",
+   "name": "La storia finisce a breve.",
+   "category": "hook",
+   "source_title": "E poi c'è Cattelan #EPCC - Intervista a Cesare Cremonini",
+   "source_channel": "Sky",
+   "summary": "La storia finisce a breve. Mia madre è convinta di avermi messo la schiena e la testa a posto, se ne va, e io dico, non c'è la chitarra, sai che c'è?",
+   "topics": [
+    "La storia finisce a breve.",
+    "storia",
+    "finisce",
+    "breve",
+    "madre",
+    "convinta",
+    "avermi",
+    "messo",
+    "schiena",
+    "testa",
+    "posto",
+    "dico",
+    "chitarra",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "storia",
+    "finisce",
+    "breve",
+    "madre",
+    "convinta",
+    "avermi",
+    "messo",
+    "schiena",
+    "testa",
+    "posto",
+    "dico",
+    "chitarra",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "04:14",
+   "end": "04:23",
+   "name": "E mi ricordo che tornai terrorizzato e mi diceva, oddio, il mio produttore cosa dirà?",
+   "category": "micro",
+   "source_title": "E poi c'è Cattelan #EPCC - Intervista a Cesare Cremonini",
+   "source_channel": "Sky",
+   "summary": "E mi ricordo che tornai terrorizzato e mi diceva, oddio, il mio produttore cosa dirà? E lui era qui, bravo, bravo, bravo, è fantastico!",
+   "topics": [
+    "E mi ricordo che tornai terrorizzato e mi diceva, oddio, il mio produttore cosa dirà?",
+    "ricordo",
+    "tornai",
+    "terrorizzato",
+    "diceva",
+    "oddio",
+    "produttore",
+    "dirà",
+    "bravo",
+    "fantastico",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "ricordo",
+    "tornai",
+    "terrorizzato",
+    "diceva",
+    "oddio",
+    "produttore",
+    "dirà",
+    "bravo",
+    "fantastico",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "04:45",
+   "end": "04:54",
+   "name": "Perché ho imparato le lezioni.",
+   "category": "micro",
+   "source_title": "E poi c'è Cattelan #EPCC - Intervista a Cesare Cremonini",
+   "source_channel": "Sky",
+   "summary": "Perché ho imparato le lezioni. Finalmente l'uomo maturo che sta uscendo da Cesare Cremonini. No, la testimonianza poi del fatto che dopo questo primo disastroso incontro si può dire è nata un'amicizia",
+   "topics": [
+    "Perché ho imparato le lezioni.",
+    "imparato",
+    "lezioni",
+    "finalmente",
+    "uomo",
+    "maturo",
+    "uscendo",
+    "cesare",
+    "cremonini",
+    "testimonianza",
+    "primo",
+    "disastroso",
+    "incontro"
+   ],
+   "tags": [
+    "imparato",
+    "lezioni",
+    "finalmente",
+    "uomo",
+    "maturo",
+    "uscendo",
+    "cesare",
+    "cremonini",
+    "testimonianza",
+    "primo",
+    "disastroso",
+    "incontro"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  }
+ ]
+}

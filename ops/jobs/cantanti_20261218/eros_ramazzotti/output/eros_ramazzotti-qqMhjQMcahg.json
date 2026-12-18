@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=qqMhjQMcahg",
+ "title": "Miss Italia 2007- Loretta Goggi ospita e intervista Eros Ramazzotti",
+ "channel": "GOGGI-CARRA'",
+ "subject": "Eros Ramazzotti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:42",
+   "end": "00:54",
+   "topic": "ero e al quadrato nuova tua raccolta di vecchi successi eccetera Sì c'è un po' di tutto Ecco che cosa provi a",
+   "vector_description": "quadrato nuova raccolta vecchi successi eccetera provi ricantare canzoni fanno parte eros ramazzotti",
+   "summary": "ero e al quadrato nuova tua raccolta di vecchi successi eccetera Sì c'è un po' di tutto Ecco che cosa provi a ricantare canzoni che fanno parte del tuo"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:54",
+   "end": "01:06",
+   "topic": "repertorio di un tempo che si assapora ricant andle riarrangiando scopro che che sono passati tanti anni ma ti",
+   "vector_description": "repertorio tempo assapora ricant andle riarrangiando scopro passati tanti anni piacciono piaci eros ramazzotti",
+   "summary": "repertorio di un tempo che si assapora ricant andle riarrangiando scopro che che sono passati tanti anni ma ti piacciono ancora Sì sì mi piacciono mi piaci Vedi che quando una canzone è"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:12",
+   "end": "01:24",
+   "topic": "canto perché mi piace mi piace ancora E mi piacerà ancora finché ce la faccio vado Ah ah oh ma che stai scherz",
+   "vector_description": "canto piace piacerà finché faccio vado stai scherzando cantare difficile meno male eros ramazzotti",
+   "summary": "canto perché mi piace mi piace ancora E mi piacerà ancora finché ce la faccio vado Ah ah oh ma che stai scherzando no a cantare è difficile Meno male senti so che hai fatto adesso un duetto con Ricky"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:27",
+   "end": "02:39",
+   "topic": "quelle che magari sono rimaste ma anche a quelle che siano un futuro ma la vita la vita va avanti eh anche que",
+   "vector_description": "quelle magari rimaste siano futuro vita avanti eliminate quanta strada bene quante eros ramazzotti",
+   "summary": "quelle che magari sono rimaste ma anche a quelle che siano un futuro ma la vita la vita va avanti eh anche quelle che sono eliminate sai Quanta strada c'è da fare e si può fare bene quante volte tu sei stato eliminato"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:12",
+   "end": "03:26",
+   "topic": "demonizzazione bim ti è piaciuto Beh il disco è un po' è un po' sotto questa for guard ma non è Sanremo Scusi",
+   "vector_description": "demonizzazione piaciuto disco sotto guard sanremo scusi metto mette presidente posso lasciarlo eros ramazzotti",
+   "summary": "demonizzazione bim ti è piaciuto Beh il disco è un po' è un po' sotto questa for guard ma non è Sanremo Scusi eh si metto a fare si mette a fare il presidente non posso lasciarlo sono mio B Allora Mettetevi seduti tutti e due Eros"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:57",
+   "end": "02:07",
+   "topic": "no parliamo a fine a fine io son romanista e Gianni è juventino e momenti ci ammazziamo perché un golate fare",
+   "vector_description": "parliamo fine romanista gianni juventino momenti ammazziamo golate eros ramazzotti",
+   "summary": "no parliamo a fine a fine io son romanista e Gianni è juventino e momenti ci ammazziamo perché un golate fare"
+  },
+  {
+   "hook_id": 2,
+   "start": "03:26",
+   "end": "03:33",
+   "topic": "Ramazotti am Miss Italia 2007 Grazie Eros Grazie i",
+   "vector_description": "ramazotti miss italia grazie eros eros ramazzotti",
+   "summary": "Ramazotti am Miss Italia 2007 Grazie Eros Grazie i"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:37",
+   "end": "00:42",
+   "topic": "Eros bello come stai Non mi St invidiate un pochetto invidiate un pochetto Eh allora",
+   "vector_description": "eros bello stai invidiate pochetto eros ramazzotti",
+   "summary": "Eros bello come stai Non mi St invidiate un pochetto invidiate un pochetto Eh allora"
+  },
+  {
+   "micro_id": 2,
+   "start": "02:42",
+   "end": "02:50",
+   "topic": "sempre lui ma ma lasciamolo guardiamolo vieni qua vieni qua un secondo un minuto ma certo Ma figurati",
+   "vector_description": "lasciamolo guardiamolo vieni secondo minuto certo figurati eros ramazzotti",
+   "summary": "sempre lui ma ma lasciamolo guardiamolo vieni qua vieni qua un secondo un minuto ma certo Ma figurati"
+  }
+ ]
+}

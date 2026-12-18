@@ -1,0 +1,46 @@
+{
+ "ricchi_e_poveri": {
+  "query": "Ricchi e Poveri intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Ricchi e Poveri",
+  "channel": "Rai",
+  "channels": [
+   "Rai",
+   "EmaP",
+   "TeleDiamanteTV",
+   "giuliano ravera",
+   "TG2000"
+  ],
+  "folder_id": "1n7hWUT0mjXBXgchew4HFy9aqMCCzboJh",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=98QyksqE9Lk",
+   "https://www.youtube.com/watch?v=oPkBXGeFyU4",
+   "https://www.youtube.com/watch?v=-FdcT_TkRpc",
+   "https://www.youtube.com/watch?v=ePTTVNWkeTc",
+   "https://www.youtube.com/watch?v=dezn3Wrudwo"
+  ],
+  "titles": [
+   "L'intervista ai Ricchi e Poveri - Stasera c'è Cattelan su Raidue 02/02/2023",
+   "Ricchi e Poveri - Intervista + Mamma Maria (Un milione al secondo 1983)",
+   "TD Story: Intervista ai Ricchi e Poveri (Maierà Cs-1996)",
+   "Intervista a Franco Gatti Ricchi e Poveri giugno 2016",
+   "Ricchi e poveri, intervista per il primo album “ReuniOn” dopo il ritorno di Marina Occhiena"
+  ],
+  "durations": [
+   607,
+   321,
+   544,
+   159,
+   153
+  ],
+  "upload_dates": [
+   "20230203",
+   "20230420",
+   "20170210",
+   "20260516",
+   "20210223"
+  ]
+ }
+}

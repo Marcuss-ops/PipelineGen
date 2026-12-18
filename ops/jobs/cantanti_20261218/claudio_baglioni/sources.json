@@ -1,0 +1,46 @@
+{
+ "claudio_baglioni": {
+  "query": "Claudio Baglioni intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Claudio Baglioni",
+  "channel": "NOVE",
+  "channels": [
+   "NOVE",
+   "Claudio Baglioni Rarities & Moments",
+   "XtraCult",
+   "JoeMartini47",
+   "Videoteca Michele Patucca"
+  ],
+  "folder_id": "1Tp6ib0M2WUJ-PvBHk6hlahGzAE0liXJJ",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=wWeyNhOIDP8",
+   "https://www.youtube.com/watch?v=HbP6EOl6Yuw",
+   "https://www.youtube.com/watch?v=QF8LVFdgoiw",
+   "https://www.youtube.com/watch?v=PWE3pRYeykU",
+   "https://www.youtube.com/watch?v=GRiZIcmQfYg"
+  ],
+  "titles": [
+   "Che tempo che fa | L'intervista a Claudio Baglioni",
+   "Claudio Baglioni - intervista a \"BIG: La via del cuore, la via della ragione\" del 22/04/2010",
+   "Claudio Baglioni, Che notte è questa! - Intervista",
+   "Lucio Dalla e Claudio Baglioni. Intervista a Taratata di Enrico Silvestrin",
+   "Claudio Baglioni - intervista inedita (Radio AUT 1982)"
+  ],
+  "durations": [
+   765,
+   2094,
+   164,
+   541,
+   671
+  ],
+  "upload_dates": [
+   "20231211",
+   "20250705",
+   "20261009",
+   "20130228",
+   "20260805"
+  ]
+ }
+}

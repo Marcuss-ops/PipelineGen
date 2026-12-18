@@ -1,0 +1,46 @@
+{
+ "giorgia": {
+  "query": "Giorgia intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Giorgia",
+  "channel": "Rai",
+  "channels": [
+   "Rai",
+   "Nicola Bucci",
+   "Albertoᴾ - ladrodivento1",
+   "Albertoᴾ - ladrodivento1",
+   "NOVE"
+  ],
+  "folder_id": "1td5x4VKSD0wzBcQ1rfzz1JuU9a25Wq6M",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=odYz_el_zQI",
+   "https://www.youtube.com/watch?v=y3LctN5tlg4",
+   "https://www.youtube.com/watch?v=k5WNtQyRKxg",
+   "https://www.youtube.com/watch?v=WpjmsD3jbUQ",
+   "https://www.youtube.com/watch?v=VfVADGoRYUg"
+  ],
+  "titles": [
+   "Intervista a Giorgia - Stasera c'è Cattelan su RaiDue 26/10/2022",
+   "Giorgia - X Factor - Imusicfan - Intervista con i Giudici - 08 Settembre 2026",
+   "Giorgia - Intervista Ladra Di Vento (2003)",
+   "Giorgia - Intervista [2001]",
+   "L'intervista a Giorgia dopo Sanremo | Che tempo che fa"
+  ],
+  "durations": [
+   899,
+   304,
+   965,
+   1062,
+   1005
+  ],
+  "upload_dates": [
+   "20221027",
+   "20260908",
+   "20260321",
+   "20160801",
+   "20250224"
+  ]
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "group": "biagio_antonacci",
+ "video_url": "https://www.youtube.com/watch?v=dJixdIxtXPs",
+ "title": "Biagio Antonacci a Pompei intervistato da Federico Vacalebre",
+ "channel": "Il Mattino",
+ "celebrity": "Biagio Antonacci",
+ "editorial_topics": [
+  "Biagio Antonacci"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Biagio Antonacci"
+ ],
+ "folder_id": "1cki3pRGrDKy64m4AYb4NnmU1FMx4yUQz",
+ "subfolder_name": "20261218-clips-dJixdIxtXPs",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:07",
+   "end": "01:20",
+   "topic": "non attraverso la letteratura, no, o la cultura.",
+   "vector_description": "attraverso letteratura cultura conosco pompei pink floyd venuti pensa quanto importante musica biagio antonacci",
+   "summary": "non attraverso la letteratura, no, o la cultura. Io conosco Pompei perché i Pink Floyd sono venuti, pensa quanto è importante la musica nei siti, no? E questo tour comunque rappresenta questo passaggio mio, no?",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "01:20",
+   "end": "01:33",
+   "topic": "Portare la musica, a parte Pompei che non ha bisogno di presentazione, ma in altri posti meno popolari che div",
+   "vector_description": "portare musica parte pompei bisogno presentazione altri posti meno popolari diventano curiosità biagio antonacci",
+   "summary": "Portare la musica, a parte Pompei che non ha bisogno di presentazione, ma in altri posti meno popolari che diventano curiosità perché viene ascoltare un artista. artista. >> Assolutamente. In in concerto canti",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:55",
+   "end": "02:07",
+   "topic": "Ho la fortuna di avere un dei figli che che che che ascoltano musica nuova e quindi mi ritrovo ad essere stato",
+   "vector_description": "fortuna figli ascoltano musica nuova ritrovo padre insegnato classico oggi biagio antonacci",
+   "summary": "Ho la fortuna di avere un dei figli che che che che ascoltano musica nuova e quindi mi ritrovo ad essere stato un padre che ha insegnato a loro il classico, ma mi ritrovo oggi di ad essere un padre che",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "02:49",
+   "end": "03:02",
+   "topic": "Perché se tu metti un groove elettronico su una chitarra acustica e se hai una voce che sa >> Certo.",
+   "vector_description": "metti groove elettronico chitarra acustica voce certo rappresentare rendere credibile fortuna voci biagio antonacci",
+   "summary": "Perché se tu metti un groove elettronico su una chitarra acustica e se hai una voce che sa >> Certo. >> rappresentare, no? Sa rendere credibile, perché con la la fortuna delle voci certe voci hanno la credibilità.",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "03:21",
+   "end": "03:35",
+   "topic": "Cioè, capisci?",
+   "vector_description": "capisci vengo generazione difesa voce caso addirittura parlo canto riconosce dicono biagio biagio antonacci",
+   "summary": "Cioè, capisci? Questo io vengo da quella generazione, dalla difesa della voce. Nel mio caso addirittura io parlo come canto, a me mi si riconosce, mi dicono \"Ma tu sei Biagio?\". E dico \"Sì\". Eh si sente dalla voce. Questa è una cosa per me incredibile.",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:11",
+   "topic": "Ehm, in un giorno di di pausa dei 10 concerti al Teatro Grande parte da Pompei la corsa di questo cavallo Biag",
+   "vector_description": "giorno pausa concerti teatro grande parte pompei corsa cavallo biagio antonacci mustang biagio antonacci",
+   "summary": "Ehm, in un giorno di di pausa dei 10 concerti al Teatro Grande parte da Pompei la corsa di questo cavallo Biagio Antonacci, di questo Mustang.",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "00:32",
+   "end": "00:38",
+   "topic": "Ehm, e mi salvava tanto perché sono cresciuto in un quartiere molto difficile.",
+   "vector_description": "salvava tanto cresciuto quartiere molto difficile periferia milano biagio antonacci",
+   "summary": "Ehm, e mi salvava tanto perché sono cresciuto in un quartiere molto difficile. La periferia di Milano.",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:19",
+   "end": "00:27",
+   "topic": "Ehm, perché ero sempre fertile di curiosità, mi dicevano \"Tu sei troppo troppo troppo acceso\".",
+   "vector_description": "fertile curiosità dicevano troppo acceso biagio antonacci",
+   "summary": "Ehm, perché ero sempre fertile di curiosità, mi dicevano \"Tu sei troppo troppo troppo acceso\".",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "02:41",
+   "end": "02:49",
+   "topic": ">> Forse elettronico.",
+   "vector_description": "forse elettronico infatti acustico compatibilissimi biagio antonacci",
+   "summary": ">> Forse elettronico. Infatti eh però sia acustico che elettronico non sono sono sono compatibilissimi, no?",
+   "speakers": []
+  }
+ ]
+}

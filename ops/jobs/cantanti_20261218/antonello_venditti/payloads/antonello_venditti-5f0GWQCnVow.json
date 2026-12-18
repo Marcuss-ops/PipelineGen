@@ -1,0 +1,407 @@
+{
+ "url": "https://www.youtube.com/watch?v=5f0GWQCnVow",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1qHRdyo9VbedZxNS6EXOq5m3x6e8IEHeQ",
+  "subfolder_name": "20261218-clips-5f0GWQCnVow",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "02:05",
+   "end": "02:17",
+   "name": "E invece adesso penso che sia diventato un problema grosso perché ormai abbiamo nelle orecchie dalla mattina a",
+   "category": "interview",
+   "source_title": "Fabrizio De Andrè, intervista di Gianni Minà con Antonello Venditti (1982)",
+   "source_channel": "VHS memories",
+   "summary": "E invece adesso penso che sia diventato un problema grosso perché ormai abbiamo nelle orecchie dalla mattina alla sera della musica pop americana, della musica pop inglese, insomma, credo che anche per un motivo",
+   "topics": [
+    "E invece adesso penso che sia diventato un problema grosso perché ormai abbiamo nelle orecchie dalla mattina a",
+    "invece",
+    "adesso",
+    "penso",
+    "diventato",
+    "problema",
+    "grosso",
+    "ormai",
+    "abbiamo",
+    "orecchie",
+    "mattina",
+    "sera",
+    "musica",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "invece",
+    "adesso",
+    "penso",
+    "diventato",
+    "problema",
+    "grosso",
+    "ormai",
+    "abbiamo",
+    "orecchie",
+    "mattina",
+    "sera",
+    "musica",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "02:33",
+   "end": "02:47",
+   "name": "Antonello Venditti, ciao.",
+   "category": "interview",
+   "source_title": "Fabrizio De Andrè, intervista di Gianni Minà con Antonello Venditti (1982)",
+   "source_channel": "VHS memories",
+   "summary": "Antonello Venditti, ciao. >> Che è uno dei più grossi esponenti della canzone italiana. Beh, dico fino a quando noi non riusciamo. >> Grazie, Fabrizio. >> Ma che Grazie. Ci conosciamo da una vita, ci stimiamo da una vita. A parte",
+   "topics": [
+    "Antonello Venditti, ciao.",
+    "antonello",
+    "venditti",
+    "ciao",
+    "grossi",
+    "esponenti",
+    "canzone",
+    "italiana",
+    "dico",
+    "fino",
+    "riusciamo",
+    "grazie",
+    "fabrizio"
+   ],
+   "tags": [
+    "antonello",
+    "venditti",
+    "ciao",
+    "grossi",
+    "esponenti",
+    "canzone",
+    "italiana",
+    "dico",
+    "fino",
+    "riusciamo",
+    "grazie",
+    "fabrizio"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "02:48",
+   "end": "03:02",
+   "name": "in macchina avevi detto che il non allenar la moda al cielo era un cesso di un disco.",
+   "category": "interview",
+   "source_title": "Fabrizio De Andrè, intervista di Gianni Minà con Antonello Venditti (1982)",
+   "source_channel": "VHS memories",
+   "summary": "in macchina avevi detto che il non allenar la moda al cielo era un cesso di un disco. È vero. >> Sì, io infatti faccio delle glafforose, sono noto notissimo. Però c'è da dire una cosa importante che noi siamo diventati amici dopo quanti anni?",
+   "topics": [
+    "in macchina avevi detto che il non allenar la moda al cielo era un cesso di un disco.",
+    "macchina",
+    "avevi",
+    "allenar",
+    "moda",
+    "cielo",
+    "cesso",
+    "disco",
+    "vero",
+    "infatti",
+    "faccio",
+    "glafforose",
+    "noto",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "macchina",
+    "avevi",
+    "allenar",
+    "moda",
+    "cielo",
+    "cesso",
+    "disco",
+    "vero",
+    "infatti",
+    "faccio",
+    "glafforose",
+    "noto",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "04:17",
+   "end": "04:31",
+   "name": "alla fine, >> no?",
+   "category": "interview",
+   "source_title": "Fabrizio De Andrè, intervista di Gianni Minà con Antonello Venditti (1982)",
+   "source_channel": "VHS memories",
+   "summary": "alla fine, >> no? Lo è sempre stata. >> In quel momento magari ci arrivava qualcosa, qualcosa, >> ripeto, dalle amlire che in qualche maniera erano ancora avevano ancora il sentore della lira, siamo passati al dollaro proprio vero e proprio. Ecco, quindi ormai siamo completamente",
+   "topics": [
+    "alla fine, >> no?",
+    "fine",
+    "quel",
+    "momento",
+    "magari",
+    "arrivava",
+    "qualcosa",
+    "ripeto",
+    "amlire",
+    "qualche",
+    "maniera",
+    "sentore",
+    "lira",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "fine",
+    "quel",
+    "momento",
+    "magari",
+    "arrivava",
+    "qualcosa",
+    "ripeto",
+    "amlire",
+    "qualche",
+    "maniera",
+    "sentore",
+    "lira",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "05:21",
+   "end": "05:34",
+   "name": "ascoltassi e magari alla fine mi dai un parere, anche se non ci sono più.",
+   "category": "interview",
+   "source_title": "Fabrizio De Andrè, intervista di Gianni Minà con Antonello Venditti (1982)",
+   "source_channel": "VHS memories",
+   "summary": "ascoltassi e magari alla fine mi dai un parere, anche se non ci sono più. Io dico va bene, >> va bene. Volevo chiederti un'ultima cosa. È un modo di continuare il tuo discorso o una voglia anche sua di esprimersi come è successo a te nella tua generazione?",
+   "topics": [
+    "ascoltassi e magari alla fine mi dai un parere, anche se non ci sono più.",
+    "ascoltassi",
+    "magari",
+    "fine",
+    "parere",
+    "dico",
+    "bene",
+    "volevo",
+    "chiederti",
+    "ultima",
+    "modo",
+    "continuare",
+    "discorso",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "ascoltassi",
+    "magari",
+    "fine",
+    "parere",
+    "dico",
+    "bene",
+    "volevo",
+    "chiederti",
+    "ultima",
+    "modo",
+    "continuare",
+    "discorso",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "04:46",
+   "end": "04:55",
+   "name": ">> Va bene.",
+   "category": "hook",
+   "source_title": "Fabrizio De Andrè, intervista di Gianni Minà con Antonello Venditti (1982)",
+   "source_channel": "VHS memories",
+   "summary": ">> Va bene. Voglio solo chiederti voglio solo chiederti una cosa. Eh, c'è tuo figlio che si sta imponendo con un gruppo mi pare che si chiama Tempi duri.",
+   "topics": [
+    ">> Va bene.",
+    "bene",
+    "voglio",
+    "solo",
+    "chiederti",
+    "figlio",
+    "imponendo",
+    "gruppo",
+    "pare",
+    "chiama",
+    "tempi",
+    "duri",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "bene",
+    "voglio",
+    "solo",
+    "chiederti",
+    "figlio",
+    "imponendo",
+    "gruppo",
+    "pare",
+    "chiama",
+    "tempi",
+    "duri",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "06:13",
+   "end": "06:22",
+   "name": ">> È abbastanza vero.",
+   "category": "hook",
+   "source_title": "Fabrizio De Andrè, intervista di Gianni Minà con Antonello Venditti (1982)",
+   "source_channel": "VHS memories",
+   "summary": ">> È abbastanza vero. Io ti ringrazio, ti saluto e saluto Antonello, con cui spero di incontrarmi molto presto perché abbiamo da fare diversi discorsi in >> presto. Sì. E non prendervi più a schiaffi. Ciao.",
+   "topics": [
+    ">> È abbastanza vero.",
+    "abbastanza",
+    "vero",
+    "ringrazio",
+    "saluto",
+    "antonello",
+    "spero",
+    "incontrarmi",
+    "molto",
+    "presto",
+    "abbiamo",
+    "diversi",
+    "discorsi",
+    "venditti"
+   ],
+   "tags": [
+    "abbastanza",
+    "vero",
+    "ringrazio",
+    "saluto",
+    "antonello",
+    "spero",
+    "incontrarmi",
+    "molto",
+    "presto",
+    "abbiamo",
+    "diversi",
+    "discorsi",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "04:57",
+   "end": "05:06",
+   "name": "duri.",
+   "category": "micro",
+   "source_title": "Fabrizio De Andrè, intervista di Gianni Minà con Antonello Venditti (1982)",
+   "source_channel": "VHS memories",
+   "summary": "duri. Ecco, mio figlio è uno dei tempi duri. >> Eh, ecco, >> il fatto che si chiami De Andre non lui stesso ti salterebbe addosso in questo momento perché non vuole assolutamente",
+   "topics": [
+    "duri.",
+    "duri",
+    "figlio",
+    "tempi",
+    "chiami",
+    "andre",
+    "stesso",
+    "salterebbe",
+    "addosso",
+    "momento",
+    "vuole",
+    "assolutamente",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "duri",
+    "figlio",
+    "tempi",
+    "chiami",
+    "andre",
+    "stesso",
+    "salterebbe",
+    "addosso",
+    "momento",
+    "vuole",
+    "assolutamente",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  },
+  {
+   "start": "05:34",
+   "end": "05:40",
+   "name": ">> No, è un modo di fare la chioccia >> perché uno, hai capito?",
+   "category": "micro",
+   "source_title": "Fabrizio De Andrè, intervista di Gianni Minà con Antonello Venditti (1982)",
+   "source_channel": "VHS memories",
+   "summary": ">> No, è un modo di fare la chioccia >> perché uno, hai capito? Perché uno prima nasce, capito?",
+   "topics": [
+    ">> No, è un modo di fare la chioccia >> perché uno, hai capito?",
+    "modo",
+    "chioccia",
+    "capito",
+    "nasce",
+    "antonello",
+    "venditti"
+   ],
+   "tags": [
+    "modo",
+    "chioccia",
+    "capito",
+    "nasce",
+    "antonello",
+    "venditti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Antonello Venditti"
+   ]
+  }
+ ]
+}

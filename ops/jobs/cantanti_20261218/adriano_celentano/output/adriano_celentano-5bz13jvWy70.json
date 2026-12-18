@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=5bz13jvWy70",
+ "title": "Celentano intervista  1992",
+ "channel": "firdus kochbekyan",
+ "subject": "Adriano Celentano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:39",
+   "end": "01:53",
+   "topic": "no è solo un fatto di egoismo è diverso adriano celentano sta male hanno scritto tutti i giornali e invece noi",
+   "vector_description": "solo egoismo diverso adriano celentano male scritto giornali invece vediamo tilt perfetta adriano celentano",
+   "summary": "no è solo un fatto di egoismo è diverso adriano celentano sta male hanno scritto tutti i giornali e invece noi lo vediamo sul set di tilt in perfetta forma non si"
+  },
+  {
+   "clip_id": 2,
+   "start": "03:01",
+   "end": "03:15",
+   "topic": "anche quelli di famiglia man detto chiede ad adriano come sta se in fin di vita o no no posso assicurare posso",
+   "vector_description": "quelli famiglia chiede adriano vita posso assicurare fans abbastanza bene soltanto adriano celentano",
+   "summary": "anche quelli di famiglia man detto chiede ad adriano come sta se in fin di vita o no no posso assicurare posso assicurare i fans che non sto abbastanza bene soltanto un"
+  },
+  {
+   "clip_id": 3,
+   "start": "04:42",
+   "end": "04:56",
+   "topic": "adriano celentano fa notizia nov raffredore no questo qui non è un raffreddore è una tonsillite dove si forma",
+   "vector_description": "adriano celentano notizia raffredore raffreddore tonsillite forma riano stai morendo secondo test adriano celentano",
+   "summary": "adriano celentano fa notizia nov raffredore no questo qui non è un raffreddore è una tonsillite dove si forma a riano stai morendo no secondo test tutto sei stressato secondo me dice"
+  },
+  {
+   "clip_id": 4,
+   "start": "04:56",
+   "end": "05:09",
+   "topic": "sì sì sì dicci la verità perché è uscita questa notizia lo so ma io te l'ho spiegato se vuoi te lo dico ancora",
+   "vector_description": "dicci verità uscita notizia spiegato vuoi dico abbiamo capito divertiti vero quanti adriano celentano",
+   "summary": "sì sì sì dicci la verità perché è uscita questa notizia lo so ma io te l'ho spiegato se vuoi te lo dico ancora no abbiamo capito siamo divertiti è vero tutti quanti i tuoi collaboratori nel film sono"
+  },
+  {
+   "clip_id": 5,
+   "start": "06:31",
+   "end": "06:43",
+   "topic": "questo mica del mondo in italia non è il mondo non so che sarà adriano la cassaforte dove sta perché se poi no",
+   "vector_description": "mica mondo italia sarà adriano cassaforte fine cominciato aprirla produttore regista film adriano celentano",
+   "summary": "questo mica del mondo in italia non è il mondo non so che sarà adriano la cassaforte dove sta perché se poi non ce l'ha la cassaforte a por fine lui ha cominciato aprirla che il produttore il regista del film ha"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:58",
+   "end": "02:08",
+   "topic": "hanno sbagliato gli altri gli altri allora ma un raffreddore di celentano può mettere in crisi la produzione d",
+   "vector_description": "sbagliato altri raffreddore celentano mettere crisi produzione film comunità adriano celentano",
+   "summary": "hanno sbagliato gli altri gli altri allora ma un raffreddore di celentano può mettere in crisi la produzione di un film può mettere in crisi una comunità"
+  },
+  {
+   "hook_id": 2,
+   "start": "05:57",
+   "end": "06:07",
+   "topic": "degli scienziati è lui che invece viene dalla strada e che cura le piante con la musica parla con le piante e",
+   "vector_description": "degli scienziati invece strada cura piante musica parla dico altro crea profilo adriano celentano",
+   "summary": "degli scienziati è lui che invece viene dalla strada e che cura le piante con la musica parla con le piante e non ti dico altro si crea un profilo un conflitto"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:19",
+   "end": "02:28",
+   "topic": "come facciamo ci sarebbe da fare se hai due ore di tempo te lo spiego adriano due ore il mio non c'è allora ci",
+   "vector_description": "facciamo sarebbe tempo spiego adriano rivediamo adriano celentano",
+   "summary": "come facciamo ci sarebbe da fare se hai due ore di tempo te lo spiego adriano due ore il mio non c'è allora ci rivediamo si no"
+  },
+  {
+   "micro_id": 2,
+   "start": "03:32",
+   "end": "03:42",
+   "topic": "fotografo infatti quando sono nato l'ha trovato 30 fotografi e quindi questo fatto credo che abbia fatto così",
+   "vector_description": "fotografo infatti nato trovato fotografi credo abbia così voce cominciato girare dire adriano celentano",
+   "summary": "fotografo infatti quando sono nato l'ha trovato 30 fotografi e quindi questo fatto credo che abbia fatto così la voce ha cominciato a girare dire"
+  }
+ ]
+}

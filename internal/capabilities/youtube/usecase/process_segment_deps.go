@@ -175,6 +175,11 @@ type ProcessSegmentMediaDeps struct {
 	// (jobs.youtube_clip_delivery_mode) so it can be rolled back with
 	// config + restart, without a rebuild.
 	DeferDriveDelivery bool
+	// DisableCopyFirst forces CutModeNormalize for every segment (rollback
+	// lever for the copy-first cut, jobs.youtube_cut_copy_first=false). The
+	// canonical CutModeResolver remains the sole owner of the decision; this
+	// flag only removes the copy branch.
+	DisableCopyFirst bool
 	// Stager is the canonical acquisition.SourceStager port. Optional.
 	// nil → Step 4 falls through to the per-segment yt-dlp path.
 	Stager acquisition.SourceStager

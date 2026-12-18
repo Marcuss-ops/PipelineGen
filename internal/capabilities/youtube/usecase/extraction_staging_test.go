@@ -614,3 +614,53 @@ func TestSegmentSourcesFromStaged_BlockRelativeOffsetsUnchanged(t *testing.T) {
 		}
 	}
 }
+
+// TestSectionBlocksForSegments_ElevenMixedWindowsDeterministic pins the
+// ticket #142 fixture shape: 11 scattered, overlapping and disjoint windows
+// (plus one invalid window that must be skipped) yield a deterministic,
+// gap-bounded plan covering every valid segment exactly once.
+func TestSectionBlocksForSegments_ElevenMixedWindowsDeterministic(t *testing.T) {
+	segments := []youtubetypes.Segment{
+		{Start: "00:00:10", End: "00:00:20"},
+		{Start: "00:00:15", End: "00:00:25"}, // overlaps #0
+		{Start: "00:00:35", End: "00:00:45"}, // 10s gap: merges (<=15s)
+		{Start: "00:01:00", End: "00:01:30"},
+		{Start: "00:01:30", End: "00:01:40"},   // touching #3
+		{Start: "00:02:30", End: "00:02:45"},   // disjoint
+		{Start: "00:03:00", End: "00:03:20"},   // 15s gap: merges (<=15s)
+		{Start: "not-a-time", End: "00:03:30"}, // invalid: skipped
+		{Start: "00:04:00", End: "00:04:10"},
+		{Start: "00:04:09", End: "00:04:20"}, // overlaps #8 by 1s
+		{Start: "00:06:00", End: "00:06:30"}, // disjoint far
+	}
+	first := sectionBlocksForSegments(segments)
+	second := sectionBlocksForSegments(segments)
+	if !reflect.DeepEqual(first, second) {
+		t.Fatalf("planning must be deterministic: %+v != %+v", first, second)
+	}
+
+	seen := map[int]int{}
+	for i := 1; i < len(first); i++ {
+		if first[i].StartSec-first[i-1].EndSec <= sectionBlockGapToleranceSec {
+			t.Fatalf("blocks %d and %d could still be merged (gap %.1fs)", i-1, i, first[i].StartSec-first[i-1].EndSec)
+		}
+	}
+	for _, block := range first {
+		for _, idx := range block.SegmentIndexes {
+			seen[idx]++
+		}
+	}
+	for _, idx := range []int{0, 1, 2, 3, 4, 5, 6, 8, 9, 10} {
+		if seen[idx] != 1 {
+			t.Fatalf("segment %d covered %d times, want exactly once", idx, seen[idx])
+		}
+	}
+	if _, ok := seen[7]; ok {
+		t.Fatal("invalid window must not be staged")
+	}
+	// Expected blocks: [0..4] (the 15s gaps at 45-60 and 25-35 merge),
+	// [5..6], [8..9], [10].
+	if len(first) != 4 {
+		t.Fatalf("blocks = %d, want 4: %+v", len(first), first)
+	}
+}

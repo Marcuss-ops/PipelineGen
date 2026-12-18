@@ -1,0 +1,404 @@
+{
+ "vasco_rossi": {
+  "artist": "Vasco Rossi",
+  "folder_name": "Vasco Rossi",
+  "folder_id": "16sXz8kIGM7OXdSIg37xmFTz0o-a9mRu8",
+  "reused": false
+ },
+ "luciano_ligabue": {
+  "artist": "Luciano Ligabue",
+  "folder_name": "Luciano Ligabue",
+  "folder_id": "1cwjeY0z7a7TRjlLps29J7nRrIkc-W5IA",
+  "reused": false
+ },
+ "renato_zero": {
+  "artist": "Renato Zero",
+  "folder_name": "Renato Zero",
+  "folder_id": "17CNF1_qGIuP3coc2C3KY9qlqylAySPeW",
+  "reused": false
+ },
+ "adriano_celentano": {
+  "artist": "Adriano Celentano",
+  "folder_name": "Adriano Celentano",
+  "folder_id": "1jmZAkyNH78JnbUbpxVOVtgFor9LpkByc",
+  "reused": false
+ },
+ "gianna_nannini": {
+  "artist": "Gianna Nannini",
+  "folder_name": "Gianna Nannini",
+  "folder_id": "1V2zDqEP5TSpwpXCmF28o8ENyz5pxR28K",
+  "reused": false
+ },
+ "claudio_baglioni": {
+  "artist": "Claudio Baglioni",
+  "folder_name": "Claudio Baglioni",
+  "folder_id": "1Tp6ib0M2WUJ-PvBHk6hlahGzAE0liXJJ",
+  "reused": false
+ },
+ "antonello_venditti": {
+  "artist": "Antonello Venditti",
+  "folder_name": "Antonello Venditti",
+  "folder_id": "1qHRdyo9VbedZxNS6EXOq5m3x6e8IEHeQ",
+  "reused": false
+ },
+ "mina": {
+  "artist": "Mina",
+  "folder_name": "Mina",
+  "folder_id": "1pMMW6giM4-6xfhH5MN5WHdb6VNeRg6bU",
+  "reused": false
+ },
+ "laura_pausini": {
+  "artist": "Laura Pausini",
+  "folder_name": "Laura Pausini",
+  "folder_id": "1LwZCvDsaBD3Kkf3RZlvecmPR850jfQFH",
+  "reused": false
+ },
+ "eros_ramazzotti": {
+  "artist": "Eros Ramazzotti",
+  "folder_name": "Eros Ramazzotti",
+  "folder_id": "1QwOu-zDiBG2TEKGawP6SlWlAb1QboxBy",
+  "reused": false
+ },
+ "andrea_bocelli": {
+  "artist": "Andrea Bocelli",
+  "folder_name": "Andrea Bocelli",
+  "folder_id": "1fseLfzCm1yE-gkMvGivf4ZWvtEs_cxEZ",
+  "reused": false
+ },
+ "giorgia": {
+  "artist": "Giorgia",
+  "folder_name": "Giorgia",
+  "folder_id": "1td5x4VKSD0wzBcQ1rfzz1JuU9a25Wq6M",
+  "reused": false
+ },
+ "tiziano_ferro": {
+  "artist": "Tiziano Ferro",
+  "folder_name": "Tiziano Ferro",
+  "folder_id": "1SPLt_Hp1QrqL-Cag5DCLPEvovdGESzST",
+  "reused": false
+ },
+ "marco_mengoni": {
+  "artist": "Marco Mengoni",
+  "folder_name": "Marco Mengoni",
+  "folder_id": "1cPWGwSH7HwXEVvTnf-zc0dviX5MkhrUe",
+  "reused": false
+ },
+ "cesare_cremonini": {
+  "artist": "Cesare Cremonini",
+  "folder_name": "Cesare Cremonini",
+  "folder_id": "1fMJyaGqriUy50criYa2kAq0jmW_8lVtM",
+  "reused": false
+ },
+ "jovanotti": {
+  "artist": "Jovanotti",
+  "folder_name": "Jovanotti",
+  "folder_id": "1MyPIgyeaPkn3u-aG5vjKqbxUD-wnbgOq",
+  "reused": false
+ },
+ "biagio_antonacci": {
+  "artist": "Biagio Antonacci",
+  "folder_name": "Biagio Antonacci",
+  "folder_id": "1cki3pRGrDKy64m4AYb4NnmU1FMx4yUQz",
+  "reused": false
+ },
+ "negramaro": {
+  "artist": "Negramaro",
+  "folder_name": "Negramaro",
+  "folder_id": "1ArrX5RTXDe9KV7wO3IK6wulHUO1P1f8x",
+  "reused": false
+ },
+ "max_pezzali": {
+  "artist": "Max Pezzali",
+  "folder_name": "Max Pezzali",
+  "folder_id": "1xK58TA9RYVnszGRrWogVywiv8WENUx2G",
+  "reused": false
+ },
+ "marracash": {
+  "artist": "Marracash",
+  "folder_name": "Marracash",
+  "folder_id": "1yzxMSnNGCR8NO2nazLm7b8CyflUTZGy1",
+  "reused": false
+ },
+ "gue": {
+  "artist": "Guè",
+  "folder_name": "Guè Pequeno",
+  "folder_id": "1tDKwtscUmZADweSDTNr34q7rK2FJwpHH",
+  "reused": false
+ },
+ "fabri_fibra": {
+  "artist": "Fabri Fibra",
+  "folder_name": "Fabri Fibra",
+  "folder_id": "1ivuHOvWFydo2lwsi8f32U5Z8J3qCUgYa",
+  "reused": false
+ },
+ "emma": {
+  "artist": "Emma",
+  "folder_name": "Emma Marrone",
+  "folder_id": "1V7tot1GV_BzBrM3yhOKeRM0-KEZnzWMO",
+  "reused": false
+ },
+ "elodie": {
+  "artist": "Elodie",
+  "folder_name": "Elodie",
+  "folder_id": "1Ip4psA55ovOwhL87QZbOWqJMhZtGEm5G",
+  "reused": false
+ },
+ "fiorella_mannoia": {
+  "artist": "Fiorella Mannoia",
+  "folder_name": "Fiorella Mannoia",
+  "folder_id": "1Tg8f5SeTli6gnl3IT1fg4geJZhfgjQoz",
+  "reused": false
+ },
+ "al_bano_romina_power": {
+  "artist": "Al Bano & Romina Power",
+  "folder_name": "Albano Romina Power",
+  "folder_id": "1KkkEadIJALzQkyf0jOQKLyh5Bo_1Ebjh",
+  "reused": true
+ },
+ "toto_cutugno": {
+  "artist": "Toto Cutugno",
+  "folder_name": "Toto Cutugno",
+  "folder_id": "1CeXh-Vi9HjQWpy42bljGDDKmIKwfB87G",
+  "reused": false
+ },
+ "massimo_ranieri": {
+  "artist": "Massimo Ranieri",
+  "folder_name": "Massimo Ranieri",
+  "folder_id": "12BYm7AQ1qJkQcmO5e0_9Sz_iB0EKDDeO",
+  "reused": false
+ },
+ "gianni_morandi": {
+  "artist": "Gianni Morandi",
+  "folder_name": "Gianni Morandi",
+  "folder_id": "1C7-SCcI40hJbAeQSB7eW-Y7R4gz_Uvoh",
+  "reused": false
+ },
+ "ricchi_e_poveri": {
+  "artist": "Ricchi e Poveri",
+  "folder_name": "Ricchi e Poveri",
+  "folder_id": "1n7hWUT0mjXBXgchew4HFy9aqMCCzboJh",
+  "reused": false
+ },
+ "fausto_leali": {
+  "artist": "Fausto Leali",
+  "folder_name": "Fausto Leali",
+  "folder_id": "1O83iJJLriUcV1LH0xDcOUuYnF4ZbSTKM",
+  "reused": false
+ },
+ "orietta_berti": {
+  "artist": "Orietta Berti",
+  "folder_name": "Orietta Berti",
+  "folder_id": "1oLqmA1pwswVjkhnsr_bJXwOVQD0w7iVs",
+  "reused": false
+ },
+ "iva_zanicchi": {
+  "artist": "Iva Zanicchi",
+  "folder_name": "Iva Zanicchi",
+  "folder_id": "1nQd2gtBvClMx82UgLANZmDkzm2At_KDQ",
+  "reused": false
+ },
+ "nicola_di_bari": {
+  "artist": "Nicola Di Bari",
+  "folder_name": "Nicola Di Bari",
+  "folder_id": "1E8MVDBUCt2RtmrdZzFnvceOe1fnrZ0BP",
+  "reused": false
+ },
+ "mino_reitano": {
+  "artist": "Mino Reitano",
+  "folder_name": "Mino Reitano",
+  "folder_id": "1PL379fzpFvO9b4yWohcr87VFVa62Jf3P",
+  "reused": false
+ },
+ "bobby_solo": {
+  "artist": "Bobby Solo",
+  "folder_name": "Bobby Solo",
+  "folder_id": "1knjrFBilAQb2yj0JjW-rMiGR-NCrHgq2",
+  "reused": false
+ },
+ "little_tony": {
+  "artist": "Little Tony",
+  "folder_name": "Little Tony",
+  "folder_id": "1aLdKHvrZ_4F4DrZftQU5_oD2IV9xOQNU",
+  "reused": false
+ },
+ "ornella_vanoni": {
+  "artist": "Ornella Vanoni",
+  "folder_name": "Ornella Vanoni",
+  "folder_id": "1p8lhcj3vaxv8kelO17ll9KP6sG4GsEYb",
+  "reused": false
+ },
+ "patty_pravo": {
+  "artist": "Patty Pravo",
+  "folder_name": "Patty Pravo",
+  "folder_id": "19KY1IdMvNGlCXqPTwpTsFxyJdjbQsICl",
+  "reused": false
+ },
+ "mia_martini": {
+  "artist": "Mia Martini",
+  "folder_name": "Mia Martini",
+  "folder_id": "1ZL2nib-_lPIM-J9_c9BmMqyX2GeusPUs",
+  "reused": false
+ },
+ "loredana_berte": {
+  "artist": "Loredana Bertè",
+  "folder_name": "Loredana Bertè",
+  "folder_id": "1J8HicMjp5nOqSgX753Ey7-r306lNZt3T",
+  "reused": false
+ },
+ "raffaella_carra": {
+  "artist": "Raffaella Carrà",
+  "folder_name": "Raffaella Carrà",
+  "folder_id": "1Vh01YuoNQBrHn_c3y_n_ooYs24fWn406",
+  "reused": false
+ },
+ "milva": {
+  "artist": "Milva",
+  "folder_name": "Milva",
+  "folder_id": "1KwCGP4bYjHY2gg0a_Ti0vuSBvxddjMN0",
+  "reused": false
+ },
+ "rita_pavone": {
+  "artist": "Rita Pavone",
+  "folder_name": "Rita Pavone",
+  "folder_id": "1VJx818UXpM7tVTC1BQpq-2xRPt7nF8dr",
+  "reused": false
+ },
+ "marcella_bella": {
+  "artist": "Marcella Bella",
+  "folder_name": "Marcella Bella",
+  "folder_id": "15VLmAlI2-KgppbyzvQkGV5Yp450XqRij",
+  "reused": false
+ },
+ "anna_oxa": {
+  "artist": "Anna Oxa",
+  "folder_name": "Anna Oxa",
+  "folder_id": "1l4acrfLzUZ82CZJeq8zfTmuDUqcgb8vf",
+  "reused": false
+ },
+ "fabrizio_de_andre": {
+  "artist": "Fabrizio De André",
+  "folder_name": "Fabrizio De André",
+  "folder_id": "12r-ZwB1v_tENnug7w7UzyqJ5caUatAsK",
+  "reused": false
+ },
+ "lucio_battisti": {
+  "artist": "Lucio Battisti",
+  "folder_name": "Lucio Battisti",
+  "folder_id": "1fMNHVGWZ7tUGLmqwGuM7JDqxIhiXACQV",
+  "reused": false
+ },
+ "lucio_dalla": {
+  "artist": "Lucio Dalla",
+  "folder_name": "Lucio Dalla",
+  "folder_id": "1gGANOFIMdsoI76uwg2wqnSoiPPSs_Apr",
+  "reused": false
+ },
+ "franco_battiato": {
+  "artist": "Franco Battiato",
+  "folder_name": "Franco Battiato",
+  "folder_id": "19E0fghN-vZKoI4p_ZAQbs6inlIlh-CB6",
+  "reused": false
+ },
+ "francesco_de_gregori": {
+  "artist": "Francesco De Gregori",
+  "folder_name": "Francesco De Gregori",
+  "folder_id": "15cdD7krV-5rnZKYmATt-wtZ38XeEOHlx",
+  "reused": false
+ },
+ "giorgio_gaber": {
+  "artist": "Giorgio Gaber",
+  "folder_name": "Giorgio Gaber",
+  "folder_id": "1PTFyzwHdq9w8101q_sylpaJR5RFk8aiU",
+  "reused": false
+ },
+ "paolo_conte": {
+  "artist": "Paolo Conte",
+  "folder_name": "Paolo Conte",
+  "folder_id": "1L6BJd4BrDFcwB15Rf0iB00HF8r0v0y-h",
+  "reused": false
+ },
+ "gino_paoli": {
+  "artist": "Gino Paoli",
+  "folder_name": "Gino Paoli",
+  "folder_id": "1yaTvh3iOo95ALf3v-E6VkoS39GmYhX2E",
+  "reused": false
+ },
+ "luigi_tenco": {
+  "artist": "Luigi Tenco",
+  "folder_name": "Luigi Tenco",
+  "folder_id": "1fCeMCN2uVLXwn3AaKi82AsduvZmNppRB",
+  "reused": false
+ },
+ "umberto_bindi": {
+  "artist": "Umberto Bindi",
+  "folder_name": "Umberto Bindi",
+  "folder_id": "1HJ1B9AeZ8tlEdFaoYjVdcVnPa0NT0K2a",
+  "reused": false
+ },
+ "bruno_lauzi": {
+  "artist": "Bruno Lauzi",
+  "folder_name": "Bruno Lauzi",
+  "folder_id": "15N9veBFObldbqnVjVfZn16TH4xZyZG3e",
+  "reused": false
+ },
+ "pino_daniele": {
+  "artist": "Pino Daniele",
+  "folder_name": "Pino Daniele",
+  "folder_id": "1-qE3jcuVqjtYaKHq9XEcffj6r3tTRCau",
+  "reused": false
+ },
+ "rino_gaetano": {
+  "artist": "Rino Gaetano",
+  "folder_name": "Rino Gaetano",
+  "folder_id": "1wXNa1MdG5hzpZhXtyf5PcCZ2szq-T3ix",
+  "reused": false
+ },
+ "ivan_graziani": {
+  "artist": "Ivan Graziani",
+  "folder_name": "Ivan Graziani",
+  "folder_id": "1zJeMnsXBrSBVMXcJrYXFeuN4ooTxBCms",
+  "reused": false
+ },
+ "riccardo_cocciante": {
+  "artist": "Riccardo Cocciante",
+  "folder_name": "Riccardo Cocciante",
+  "folder_id": "161byPRjNd0S2_pEMFGTxYXfP6vSHILbC",
+  "reused": false
+ },
+ "umberto_tozzi": {
+  "artist": "Umberto Tozzi",
+  "folder_name": "Umberto Tozzi",
+  "folder_id": "1lu7OJlFTSviq4iullaGGtLK15xC8ahO5",
+  "reused": false
+ },
+ "zucchero": {
+  "artist": "Zucchero",
+  "folder_name": "Zucchero",
+  "folder_id": "1yLQCrnvAFYB36V2He4ItA-7J1LBDuHvW",
+  "reused": false
+ },
+ "edoardo_bennato": {
+  "artist": "Edoardo Bennato",
+  "folder_name": "Edoardo Bennato",
+  "folder_id": "1PvYbwvIOm1a73GPjv8YWAyHN1CaURnDC",
+  "reused": false
+ },
+ "raf": {
+  "artist": "Raf",
+  "folder_name": "Raf",
+  "folder_id": "18eOnX4rsi3K6NUGzQ4wROHuljQ3FzpTh",
+  "reused": false
+ },
+ "pooh": {
+  "artist": "Pooh",
+  "folder_name": "Pooh",
+  "folder_id": "1BSj4r5p7MbDf1ma-D9mdoIRalUrSFKXM",
+  "reused": false
+ },
+ "matia_bazar": {
+  "artist": "Matia Bazar",
+  "folder_name": "Matia Bazar",
+  "folder_id": "1bCiqgIi5tdmkfE6wYsvaGxZhtIvvFK-f",
+  "reused": false
+ }
+}

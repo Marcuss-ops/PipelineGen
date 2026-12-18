@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=eLKwAEIm7iA",
+ "title": "La stessa intervista a VASCO 34 anni dopo | Netflix Italia",
+ "channel": "Netflix Italia",
+ "subject": "Vasco Rossi",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:12",
+   "end": "00:22",
+   "topic": "Ciao, sono Vasco Rossi e sono qui per rifare un'intervista che ho fatto 34 anni fa.",
+   "vector_description": "ciao vasco rossi rifare intervista anni vediamo successo cambiato vasco rossi",
+   "summary": "Ciao, sono Vasco Rossi e sono qui per rifare un'intervista che ho fatto 34 anni fa. Quindi vediamo un po' che cosa è successo e che cosa è cambiato."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:56",
+   "end": "01:07",
+   "topic": "nel senso che non è che faccio una vita spericolata, dico, voglio una vita spericolata.",
+   "vector_description": "senso faccio vita spericolata dico voglio canzone capisci quelli andato cominciato dire vasco rossi",
+   "summary": "nel senso che non è che faccio una vita spericolata, dico, voglio una vita spericolata. Della canzone, capisci? Per cui quelli che hanno anche andato dopo, hanno cominciato a dire, allora sei uno spericolato. Le canzoni sono come dei film."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:41",
+   "end": "01:55",
+   "topic": "No, dal mio pubblico non è mai stata travisata, è stata capita perfettamente, è sempre stata travisata dai gio",
+   "vector_description": "pubblico travisata capita perfettamente giornali giornalisti canto stessa intensità vita spericolata volevo vasco rossi",
+   "summary": "No, dal mio pubblico non è mai stata travisata, è stata capita perfettamente, è sempre stata travisata dai giornali e dai giornalisti. Quindi io la canto sempre con la stessa intensità e la vita spericolata. La volevo e ce l'ho avuta."
+  },
+  {
+   "clip_id": 4,
+   "start": "04:51",
+   "end": "05:02",
+   "topic": "fine, e quando arriva alla fine per me è un miracolo, perché è nata una canzone nuova, quindi non scrivo canzo",
+   "vector_description": "fine arriva miracolo nata canzone nuova scrivo canzoni piacere comunicare capito vasco rossi",
+   "summary": "fine, e quando arriva alla fine per me è un miracolo, perché è nata una canzone nuova, quindi non scrivo canzoni per... con piacere, ecco, scrivo canzoni per comunicare, capito?"
+  },
+  {
+   "clip_id": 5,
+   "start": "07:33",
+   "end": "07:44",
+   "topic": "veramente straordinaria, insomma, quindi sono proprio soddisfatto delle mie canzoni, sono orgoglioso e fiero,",
+   "vector_description": "veramente straordinaria insomma proprio soddisfatto canzoni orgoglioso fiero molto meno persona dire vasco rossi",
+   "summary": "veramente straordinaria, insomma, quindi sono proprio soddisfatto delle mie canzoni, sono orgoglioso e fiero, molto meno della persona, ecco, per dire la verità, però insomma, della"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:00",
+   "end": "00:08",
+   "topic": "Direi che nella mia vita c'è tutto dispericolato, perché io vivo tutto intensamente.",
+   "vector_description": "vita dispericolato vivo intensamente piace frequentare limiti capito vasco rossi",
+   "summary": "Direi che nella mia vita c'è tutto dispericolato, perché io vivo tutto intensamente. Mi piace frequentare i limiti, capito?"
+  },
+  {
+   "hook_id": 2,
+   "start": "06:48",
+   "end": "06:57",
+   "topic": "Poi però arriva anche la celebrità, che all'inizio è divertente, moltissimo, per i primi anni, anche decenni s",
+   "vector_description": "arriva celebrità inizio divertente moltissimo primi anni decenni vuoi giostra capito vasco rossi",
+   "summary": "Poi però arriva anche la celebrità, che all'inizio è divertente, moltissimo, per i primi anni, anche decenni se vuoi, però dopo un po' è come una giostra, capito?"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:42",
+   "end": "00:51",
+   "topic": "La vita spericolata, no, io la canto sempre, cioè, sai, io voglio, la vita spericolata è nata così, voglio una",
+   "vector_description": "vita spericolata canto voglio nata così capito degli film vasco rossi",
+   "summary": "La vita spericolata, no, io la canto sempre, cioè, sai, io voglio, la vita spericolata è nata così, voglio una vita spericolata, voglio una vita, capito, come quella degli film."
+  },
+  {
+   "micro_id": 2,
+   "start": "07:27",
+   "end": "07:33",
+   "topic": "Beh, direi decisamente sì, Vasco Rossi è soddisfatto di Vasco Rossi, perché ho fatto un'avventura",
+   "vector_description": "decisamente vasco rossi soddisfatto avventura vasco rossi",
+   "summary": "Beh, direi decisamente sì, Vasco Rossi è soddisfatto di Vasco Rossi, perché ho fatto un'avventura"
+  }
+ ]
+}

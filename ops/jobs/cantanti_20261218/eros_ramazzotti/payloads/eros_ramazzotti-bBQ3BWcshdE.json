@@ -1,0 +1,347 @@
+{
+ "url": "https://www.youtube.com/watch?v=bBQ3BWcshdE",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1QwOu-zDiBG2TEKGawP6SlWlAb1QboxBy",
+  "subfolder_name": "20261218-clips-bBQ3BWcshdE",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:07",
+   "end": "00:18",
+   "name": "una storia importante legata, appunto, non tanto alla canzone quanto a alla mia carriera, i miei 40 anni di ca",
+   "category": "interview",
+   "source_title": "Eros Ramazzotti, Una storia importante intervista: «Compagni di viaggio hanno scelto brani duetti»",
+   "source_channel": "SpettacoloEU",
+   "summary": "una storia importante legata, appunto, non tanto alla canzone quanto a alla mia carriera, i miei 40 anni di carriera che sono una storia importante. E allora da lì è nato il fatto di prendere delle",
+   "topics": [
+    "una storia importante legata, appunto, non tanto alla canzone quanto a alla mia carriera, i miei 40 anni di ca",
+    "storia",
+    "importante",
+    "legata",
+    "appunto",
+    "tanto",
+    "canzone",
+    "quanto",
+    "carriera",
+    "anni",
+    "nato",
+    "prendere",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "storia",
+    "importante",
+    "legata",
+    "appunto",
+    "tanto",
+    "canzone",
+    "quanto",
+    "carriera",
+    "anni",
+    "nato",
+    "prendere",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "00:51",
+   "end": "01:05",
+   "name": "di fare un disco di duetti, dei vecchi di vecchi brani, brani del passato, ma loro hanno scelto le canzoni tip",
+   "category": "interview",
+   "source_title": "Eros Ramazzotti, Una storia importante intervista: «Compagni di viaggio hanno scelto brani duetti»",
+   "source_channel": "SpettacoloEU",
+   "summary": "di fare un disco di duetti, dei vecchi di vecchi brani, brani del passato, ma loro hanno scelto le canzoni tipo Karine Leon, che è questo artista",
+   "topics": [
+    "di fare un disco di duetti, dei vecchi di vecchi brani, brani del passato, ma loro hanno scelto le canzoni tip",
+    "disco",
+    "duetti",
+    "vecchi",
+    "brani",
+    "passato",
+    "scelto",
+    "canzoni",
+    "tipo",
+    "karine",
+    "leon",
+    "artista",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "disco",
+    "duetti",
+    "vecchi",
+    "brani",
+    "passato",
+    "scelto",
+    "canzoni",
+    "tipo",
+    "karine",
+    "leon",
+    "artista",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "01:15",
+   "end": "01:27",
+   "name": "quanto amore sei.",
+   "category": "interview",
+   "source_title": "Eros Ramazzotti, Una storia importante intervista: «Compagni di viaggio hanno scelto brani duetti»",
+   "source_channel": "SpettacoloEU",
+   "summary": "quanto amore sei. È nato tutto così molto spontaneamente e molto e molto normalmente.",
+   "topics": [
+    "quanto amore sei.",
+    "quanto",
+    "amore",
+    "nato",
+    "così",
+    "molto",
+    "spontaneamente",
+    "normalmente",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "quanto",
+    "amore",
+    "nato",
+    "così",
+    "molto",
+    "spontaneamente",
+    "normalmente",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "01:29",
+   "end": "01:40",
+   "name": "Beh, la mia prima figlia che mi ha reso anche nonno, per cui è un'emozione particolare.",
+   "category": "interview",
+   "source_title": "Eros Ramazzotti, Una storia importante intervista: «Compagni di viaggio hanno scelto brani duetti»",
+   "source_channel": "SpettacoloEU",
+   "summary": "Beh, la mia prima figlia che mi ha reso anche nonno, per cui è un'emozione particolare.",
+   "topics": [
+    "Beh, la mia prima figlia che mi ha reso anche nonno, per cui è un'emozione particolare.",
+    "figlia",
+    "reso",
+    "nonno",
+    "emozione",
+    "particolare",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "figlia",
+    "reso",
+    "nonno",
+    "emozione",
+    "particolare",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "01:42",
+   "end": "01:54",
+   "name": "Ma per me, io penso anche per tanti altri [musica] artisti che hanno che hanno tanta esperienza alle spalle, i",
+   "category": "interview",
+   "source_title": "Eros Ramazzotti, Una storia importante intervista: «Compagni di viaggio hanno scelto brani duetti»",
+   "source_channel": "SpettacoloEU",
+   "summary": "Ma per me, io penso anche per tanti altri [musica] artisti che hanno che hanno tanta esperienza alle spalle, il palco sia la cosa fondamentale. Cioè, tutto il resto è importante, ma il live",
+   "topics": [
+    "Ma per me, io penso anche per tanti altri [musica] artisti che hanno che hanno tanta esperienza alle spalle, i",
+    "penso",
+    "tanti",
+    "altri",
+    "musica",
+    "artisti",
+    "tanta",
+    "esperienza",
+    "spalle",
+    "palco",
+    "fondamentale",
+    "resto",
+    "importante",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "penso",
+    "tanti",
+    "altri",
+    "musica",
+    "artisti",
+    "tanta",
+    "esperienza",
+    "spalle",
+    "palco",
+    "fondamentale",
+    "resto",
+    "importante",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "00:18",
+   "end": "00:25",
+   "name": "canzoni del passato, degli inediti, fare dei duetti con artisti",
+   "category": "hook",
+   "source_title": "Eros Ramazzotti, Una storia importante intervista: «Compagni di viaggio hanno scelto brani duetti»",
+   "source_channel": "SpettacoloEU",
+   "summary": "canzoni del passato, degli inediti, fare dei duetti con artisti",
+   "topics": [
+    "canzoni del passato, degli inediti, fare dei duetti con artisti",
+    "canzoni",
+    "passato",
+    "degli",
+    "inediti",
+    "duetti",
+    "artisti",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "canzoni",
+    "passato",
+    "degli",
+    "inediti",
+    "duetti",
+    "artisti",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "00:28",
+   "end": "00:37",
+   "name": "fuori questo inizio di progetto.",
+   "category": "hook",
+   "source_title": "Eros Ramazzotti, Una storia importante intervista: «Compagni di viaggio hanno scelto brani duetti»",
+   "source_channel": "SpettacoloEU",
+   "summary": "fuori questo inizio di progetto.",
+   "topics": [
+    "fuori questo inizio di progetto.",
+    "fuori",
+    "inizio",
+    "progetto",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "fuori",
+    "inizio",
+    "progetto",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "00:40",
+   "end": "00:45",
+   "name": "Ma i miei compagni di viaggio sarebbero tantissimi, in questo caso, ehm,",
+   "category": "micro",
+   "source_title": "Eros Ramazzotti, Una storia importante intervista: «Compagni di viaggio hanno scelto brani duetti»",
+   "source_channel": "SpettacoloEU",
+   "summary": "Ma i miei compagni di viaggio sarebbero tantissimi, in questo caso, ehm,",
+   "topics": [
+    "Ma i miei compagni di viaggio sarebbero tantissimi, in questo caso, ehm,",
+    "compagni",
+    "viaggio",
+    "sarebbero",
+    "tantissimi",
+    "caso",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "compagni",
+    "viaggio",
+    "sarebbero",
+    "tantissimi",
+    "caso",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  },
+  {
+   "start": "00:45",
+   "end": "00:51",
+   "name": "hanno scelto loro i brani, per cui niente, è partito tutto da un'idea mia",
+   "category": "micro",
+   "source_title": "Eros Ramazzotti, Una storia importante intervista: «Compagni di viaggio hanno scelto brani duetti»",
+   "source_channel": "SpettacoloEU",
+   "summary": "hanno scelto loro i brani, per cui niente, è partito tutto da un'idea mia",
+   "topics": [
+    "hanno scelto loro i brani, per cui niente, è partito tutto da un'idea mia",
+    "scelto",
+    "brani",
+    "niente",
+    "partito",
+    "idea",
+    "eros",
+    "ramazzotti"
+   ],
+   "tags": [
+    "scelto",
+    "brani",
+    "niente",
+    "partito",
+    "idea",
+    "eros",
+    "ramazzotti"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Eros Ramazzotti"
+   ]
+  }
+ ]
+}

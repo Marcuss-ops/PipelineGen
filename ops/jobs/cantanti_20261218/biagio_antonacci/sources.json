@@ -1,0 +1,46 @@
+{
+ "biagio_antonacci": {
+  "query": "Biagio Antonacci intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Biagio Antonacci",
+  "channel": "SipoMedia",
+  "channels": [
+   "SipoMedia",
+   "cicciapausi LP",
+   "Radio Italia - Solo musica Italiana",
+   "Università di Foggia",
+   "Il Mattino"
+  ],
+  "folder_id": "1cki3pRGrDKy64m4AYb4NnmU1FMx4yUQz",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=fZGMSt31ScU",
+   "https://www.youtube.com/watch?v=LgmKrIpXhYI",
+   "https://www.youtube.com/watch?v=hR_5IMFXnoY",
+   "https://www.youtube.com/watch?v=fHzbrhjqe4A",
+   "https://www.youtube.com/watch?v=dJixdIxtXPs"
+  ],
+  "titles": [
+   "📌 FOGGIA - Il cantautore Biagio ANTONACCI ospite dell'Università, ascoltiamo la sua intervista.",
+   "Laura Pausini e Biagio Antonacci - Intervista a Radio Monte Carlo",
+   "INTERVISTA A BIAGIO ANTONACCI (16/04/2024)",
+   "L'intervista a Biagio Antonacci",
+   "Biagio Antonacci a Pompei intervistato da Federico Vacalebre"
+  ],
+  "durations": [
+   262,
+   933,
+   1724,
+   233,
+   217
+  ],
+  "upload_dates": [
+   "20260306",
+   "20190402",
+   "20240416",
+   "20260306",
+   "20260924"
+  ]
+ }
+}

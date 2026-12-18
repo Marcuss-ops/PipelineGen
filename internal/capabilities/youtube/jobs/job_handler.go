@@ -12,7 +12,7 @@ import (
 
 	jobtools "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs"
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
-	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
+	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 
 	"go.uber.org/zap"
 )
@@ -31,6 +31,20 @@ type YouTubeExtractor interface {
 type DeliveryAwaiter interface {
 	AwaitDelivery(ctx context.Context, assetIDs []string, driveRequired bool, timeout time.Duration) (*youtubetypes.DeliverySummary, error)
 }
+
+// DeferredDeliveryReporter is the optional capability probe for the deferred
+// Drive delivery mode (jobs.youtube_clip_delivery_mode=deferred). When the
+// extractor reports deferred delivery, the job handler must NOT hold the
+// extraction worker slot on the delivery barrier: it takes one non-blocking
+// snapshot and hands the attempt back as a job deferral while the durable
+// outbox finishes the upload (ticket #135).
+type DeferredDeliveryReporter interface {
+	DeferredDriveDelivery() bool
+}
+
+// deferredDeliveryWaitTimeout makes AwaitDelivery return after ONE snapshot
+// instead of polling. The loop treats timeout <= 0 as "no wait".
+const deferredDeliveryWaitTimeout = time.Duration(0)
 
 // JobHandler wraps the usecase.Service to satisfy the job-system
 // handler signature (func(ctx, *job.Job, *JobTools) (map[string]any, error)).
@@ -64,7 +78,7 @@ func NewJobHandler(svc YouTubeExtractor, log *zap.Logger) *JobHandler {
 // made the broker mark the job SUCCEEDED and the failed segments were never
 // re-driven; the typed retryable error keeps the job retryable while the
 // result map still carries partial_success/processed/failed for diagnostics.
-func (h *JobHandler) HandleJob(ctx context.Context, job *job.Job, tools *jobtools.JobTools) (map[string]any, error) {
+func (h *JobHandler) HandleJob(ctx context.Context, job *kerneljob.Job, tools *jobtools.JobTools) (map[string]any, error) {
 	h.log.Info("handling youtube_clip.extract job",
 		zap.String("job_id", job.ID),
 	)
@@ -214,6 +228,12 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *job.Job, tools *jobtool
 	// registered clip has its Drive file and a terminal index state. The
 	// barrier is skipped only when explicitly disabled (timeout <= 0), which
 	// keeps unit fixtures and local-only probes fast.
+	//
+	// Deferred delivery (ticket #135): when the extractor commits a durable
+	// outbox intent instead of uploading, the worker slot must be released
+	// right after the commit. The barrier then takes ONE snapshot; a still-
+	// pending delivery returns a typed job deferral (non-terminal, no retry
+	// budget spent, no worker lease held) instead of polling for minutes.
 	if awaiter, ok := h.svc.(DeliveryAwaiter); ok {
 		if timeout := clipsDeliveryTimeout(); timeout > 0 {
 			ids := make([]string, 0, len(resp.Items))
@@ -223,7 +243,12 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *job.Job, tools *jobtool
 				}
 			}
 			driveRequired := !req.LocalOnly && !req.Probe && (req.Register == nil || *req.Register)
-			summary, barrierErr := awaiter.AwaitDelivery(ctx, ids, driveRequired, timeout)
+			deferred := deferredDriveDelivery(h.svc)
+			waitTimeout := timeout
+			if deferred {
+				waitTimeout = deferredDeliveryWaitTimeout
+			}
+			summary, barrierErr := awaiter.AwaitDelivery(ctx, ids, driveRequired, waitTimeout)
 			if barrierErr != nil {
 				result := h.buildResultMap(resp, "YouTube clip extraction finished but delivery verification failed")
 				result["failure_class"] = "delivery_verification_failed"
@@ -236,6 +261,13 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *job.Job, tools *jobtool
 				return result, fmt.Errorf("delivery_failed: drive_failed=%d index_failed=%d", summary.Drive.Failed, summary.Index.Failed)
 			}
 			if summary != nil && !summary.Terminal {
+				if deferred {
+					result["failure_class"] = "delivery_pending"
+					result["delivery_deferred"] = true
+					return result, fmt.Errorf("delivery_pending: drive_pending=%d index_pending=%d: %w",
+						summary.Drive.Pending, summary.Index.Pending,
+						kerneljob.DeferredAfter(clipsDeliveryDeferralDelay(), "waiting for clip delivery outbox"))
+				}
 				result["failure_class"] = "delivery_timeout"
 				return result, fmt.Errorf("delivery_timeout: drive_pending=%d index_pending=%d", summary.Drive.Pending, summary.Index.Pending)
 			}
@@ -316,6 +348,29 @@ func classifiedFailureError(classifyErr error, failureClass string, resp *youtub
 // FailureCode prefix from ProcessYouTubeSegmentUseCase, e.g.
 // `writer_failed: writer rejected locale-not-ready: ...`). It is the
 // human-readable fallback if structured failure serialization ever fails.
+// deferredDriveDelivery reports whether the extractor commits durable
+// delivery intents instead of uploading synchronously.
+func deferredDriveDelivery(svc YouTubeExtractor) bool {
+	reporter, ok := svc.(DeferredDeliveryReporter)
+	return ok && reporter.DeferredDriveDelivery()
+}
+
+// clipsDeliveryDeferralDelay is how long a deferred-delivery job stays away
+// before taking the next non-blocking delivery snapshot. 30s keeps the
+// extraction slot free without waking the handler every few seconds while the
+// outbox uploads; env override in seconds, invalid/non-positive -> default.
+func clipsDeliveryDeferralDelay() time.Duration {
+	raw := strings.TrimSpace(os.Getenv("VELOX_CLIPS_DELIVERY_DEFER_SECONDS"))
+	if raw == "" {
+		return 30 * time.Second
+	}
+	seconds, err := strconv.Atoi(raw)
+	if err != nil || seconds <= 0 {
+		return 30 * time.Second
+	}
+	return time.Duration(seconds) * time.Second
+}
+
 // clipsDeliveryTimeout reads the barrier deadline. 0 disables the barrier
 // explicitly; the default is the 15 minutes declared by ticket 21.
 func clipsDeliveryTimeout() time.Duration {

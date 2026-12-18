@@ -1,0 +1,218 @@
+{
+ "status": "FAILED",
+ "elapsed_s": 390.6,
+ "exit_code": 1,
+ "done": [
+  {
+   "name": "corona-dJbNyMmWZFQ",
+   "job_id": "job_1797579636828490893_38af0cdd",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-72jOi7zcPkc",
+   "job_id": "job_1797579638836974144_33266129",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "barbieri-wvZDvSjDNrg",
+   "job_id": "job_1797579634813656699_53f88843",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "barbieri-WdAJsGf8fOg",
+   "job_id": "job_1797579632780335580_7178dce1",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 16,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 16,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "milano-wqsUAewUeVE",
+   "job_id": "job_1797579640846086145_aacf5580",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "yara-TAs-BQqK75s",
+   "job_id": "job_1797579642857094882_0223857b",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  }
+ ],
+ "pending": [],
+ "jobs": {
+  "barbieri-WdAJsGf8fOg": {
+   "name": "barbieri-WdAJsGf8fOg",
+   "job_id": "job_1797579632780335580_7178dce1",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 16,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 16,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "barbieri-wvZDvSjDNrg": {
+   "name": "barbieri-wvZDvSjDNrg",
+   "job_id": "job_1797579634813656699_53f88843",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "corona-dJbNyMmWZFQ": {
+   "name": "corona-dJbNyMmWZFQ",
+   "job_id": "job_1797579636828490893_38af0cdd",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-72jOi7zcPkc": {
+   "name": "garlasco-72jOi7zcPkc",
+   "job_id": "job_1797579638836974144_33266129",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "milano-wqsUAewUeVE": {
+   "name": "milano-wqsUAewUeVE",
+   "job_id": "job_1797579640846086145_aacf5580",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "yara-TAs-BQqK75s": {
+   "name": "yara-TAs-BQqK75s",
+   "job_id": "job_1797579642857094882_0223857b",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  }
+ }
+}

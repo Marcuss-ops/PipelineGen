@@ -65,3 +65,85 @@ func TestCLipsDeliveryTimeout_DefaultAndDisable(t *testing.T) {
 	t.Setenv("VELOX_CLIPS_DELIVERY_TIMEOUT", "0")
 	require.Equal(t, time.Duration(0), clipsDeliveryTimeout())
 }
+
+// deferredExtractor implements the deferred-delivery capability probe and
+// records the barrier timeout the handler asked for.
+type deferredExtractor struct {
+	barrierExtractor
+	deferred    bool
+	lastTimeout time.Duration
+}
+
+func (d *deferredExtractor) DeferredDriveDelivery() bool { return d.deferred }
+
+func (d *deferredExtractor) AwaitDelivery(ctx context.Context, ids []string, driveRequired bool, timeout time.Duration) (*youtubetypes.DeliverySummary, error) {
+	d.lastTimeout = timeout
+	return d.summary, nil
+}
+
+// Deferred mode must not hold the extraction worker on the barrier: the
+// handler takes one snapshot (timeout 0) and returns a non-terminal job
+// deferral while the outbox finishes the upload (ticket #135).
+func TestHandleJob_DeferredDeliveryReturnsNonTerminalDeferral(t *testing.T) {
+	t.Setenv("VELOX_CLIPS_DELIVERY_TIMEOUT", "900")
+	t.Setenv("VELOX_CLIPS_DELIVERY_DEFER_SECONDS", "30")
+	svc := &deferredExtractor{
+		deferred: true,
+		barrierExtractor: barrierExtractor{summary: &youtubetypes.DeliverySummary{
+			Drive:    youtubetypes.DriveDeliveryCounts{Pending: 1, Required: true},
+			Index:    youtubetypes.IndexDeliveryCounts{Indexed: 1, Required: true},
+			Terminal: false,
+		}},
+	}
+	h := NewJobHandler(svc, zap.NewNop())
+	payload, _ := json.Marshal(map[string]any{"url": "https://www.youtube.com/watch?v=abc12345678"})
+
+	res, err := h.HandleJob(context.Background(), &job.Job{ID: "job-delivery-pending", Payload: payload}, &jobtools.JobTools{})
+	require.Error(t, err)
+	require.Equal(t, time.Duration(0), svc.lastTimeout, "deferred mode must not poll the barrier")
+	require.Equal(t, "delivery_pending", res["failure_class"])
+	require.Equal(t, true, res["delivery_deferred"])
+	deferral, ok := job.AsDeferral(err)
+	require.True(t, ok, "pending deferred delivery must be a typed deferral, got %v", err)
+	require.Equal(t, 30*time.Second, deferral.Delay)
+}
+
+// Once the outbox completes the delivery, the same deferred job returns
+// success (terminal) and never defers again.
+func TestHandleJob_DeferredDeliveryTerminalSuccess(t *testing.T) {
+	t.Setenv("VELOX_CLIPS_DELIVERY_TIMEOUT", "900")
+	svc := &deferredExtractor{
+		deferred: true,
+		barrierExtractor: barrierExtractor{summary: &youtubetypes.DeliverySummary{
+			Drive:    youtubetypes.DriveDeliveryCounts{Uploaded: 1, Required: true},
+			Index:    youtubetypes.IndexDeliveryCounts{Indexed: 1, Required: true},
+			Terminal: true,
+		}},
+	}
+	h := NewJobHandler(svc, zap.NewNop())
+	payload, _ := json.Marshal(map[string]any{"url": "https://www.youtube.com/watch?v=abc12345678"})
+
+	res, err := h.HandleJob(context.Background(), &job.Job{ID: "job-delivery-done", Payload: payload}, &jobtools.JobTools{})
+	require.NoError(t, err)
+	require.Contains(t, res, "delivery")
+	require.NotContains(t, res, "delivery_deferred")
+}
+
+// Sync mode keeps the historical polling barrier (opt-in wait path).
+func TestHandleJob_SyncModeStillPollsDeliveryBarrier(t *testing.T) {
+	t.Setenv("VELOX_CLIPS_DELIVERY_TIMEOUT", "900")
+	svc := &deferredExtractor{
+		deferred: false,
+		barrierExtractor: barrierExtractor{summary: &youtubetypes.DeliverySummary{
+			Drive:    youtubetypes.DriveDeliveryCounts{Uploaded: 1, Required: true},
+			Index:    youtubetypes.IndexDeliveryCounts{Indexed: 1, Required: true},
+			Terminal: true,
+		}},
+	}
+	h := NewJobHandler(svc, zap.NewNop())
+	payload, _ := json.Marshal(map[string]any{"url": "https://www.youtube.com/watch?v=abc12345678"})
+
+	_, err := h.HandleJob(context.Background(), &job.Job{ID: "job-delivery-sync", Payload: payload}, &jobtools.JobTools{})
+	require.NoError(t, err)
+	require.Equal(t, 900*time.Second, svc.lastTimeout)
+}

@@ -1,0 +1,46 @@
+{
+ "ornella_vanoni": {
+  "query": "Ornella Vanoni intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Ornella Vanoni",
+  "channel": "La7",
+  "channels": [
+   "La7",
+   "NOVE",
+   "Cantanti Italiane",
+   "Rai",
+   "Ornella Vanoni Archivio"
+  ],
+  "folder_id": "1p8lhcj3vaxv8kelO17ll9KP6sG4GsEYb",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=-rWDTR8JaT8",
+   "https://www.youtube.com/watch?v=02svOndoFt4",
+   "https://www.youtube.com/watch?v=lDp6JbqjzB0",
+   "https://www.youtube.com/watch?v=V8jNETs-W2Y",
+   "https://www.youtube.com/watch?v=949xbJv1bX4"
+  ],
+  "titles": [
+   "Le Invasioni Barbariche - L'intervista a Ornella Vanoni",
+   "Che tempo che fa | L'intervista integrale a Ornella Vanoni e Mara Maionchi",
+   "Ornella Vanoni intervistata da Maurizio Costanzo",
+   "Intervista a Ornella Vanoni - Domenica In 31/01/2021",
+   "Ornella Vanoni intervistata da Alain Elkann"
+  ],
+  "durations": [
+   1700,
+   1352,
+   2104,
+   2025,
+   2283
+  ],
+  "upload_dates": [
+   "20140313",
+   "20240129",
+   "20230225",
+   "20210201",
+   "20260101"
+  ]
+ }
+}

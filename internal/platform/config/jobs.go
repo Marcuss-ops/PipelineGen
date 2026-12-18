@@ -110,9 +110,15 @@ type JobsConfig struct {
 	// (`deferred`). Deferred removes the Drive round-trips from the per-clip
 	// critical path; see NormalizeYouTubeClipDeliveryMode.
 	YouTubeClipDeliveryMode string `yaml:"youtube_clip_delivery_mode" env:"VELOX_YOUTUBE_CLIP_DELIVERY_MODE" default:"sync"`
-	AutoCleanupHours        int    `yaml:"auto_cleanup_hours" default:"24"`
-	CatalogSyncInterval     string `yaml:"catalog_sync_interval" env:"VELOX_CATALOG_SYNC_INTERVAL" default:"6h"`
-	YouTubeExtractTimeout   int    `yaml:"youtube_extract_timeout_seconds" env:"VELOX_YOUTUBE_EXTRACT_TIMEOUT" default:"1200"`
+	// YoutubeCutCopyFirst gates the copy-first YouTube cut decision (ticket
+	// #139). True (default) lets the canonical CutModeResolver stream-copy a
+	// segment whose staged source is already canonical and keyframe-aligned;
+	// false forces the certified x264 render for every segment, the documented
+	// rollback lever without a rebuild.
+	YoutubeCutCopyFirst   bool   `yaml:"youtube_cut_copy_first" env:"VELOX_YOUTUBE_CUT_COPY_FIRST" default:"true"`
+	AutoCleanupHours      int    `yaml:"auto_cleanup_hours" default:"24"`
+	CatalogSyncInterval   string `yaml:"catalog_sync_interval" env:"VELOX_CATALOG_SYNC_INTERVAL" default:"6h"`
+	YouTubeExtractTimeout int    `yaml:"youtube_extract_timeout_seconds" env:"VELOX_YOUTUBE_EXTRACT_TIMEOUT" default:"1200"`
 	// YoutubeMaxSegmentDurationSeconds caps the per-clip duration the
 	// YouTube segment pipeline accepts (SegmentPolicy.MaxDuration). The
 	// canonical default is 60s (DefaultSegmentPolicy); production may
@@ -139,6 +145,16 @@ type JobsConfig struct {
 	// matching the pgvector-stale-cleaner cadence in pre-Wave 22 docs).
 	// Accepts a duration string ("30m", "12h", "1h"); empty falls back to 12h.
 	RetentionInterval string `yaml:"retention_interval" env:"VELOX_RETENTION_INTERVAL" default:"12h"`
+	// Disk admission gate (#136): shared mount-capacity reservation for heavy
+	// jobs. Stop threshold and hysteresis are percentages; the reserve is
+	// headroom kept free in addition to the per-job estimate.
+	DiskAdmissionEnabled           bool `yaml:"disk_admission_enabled" env:"VELOX_DISK_ADMISSION_ENABLED" default:"true"`
+	DiskAdmissionWarningPercent    int  `yaml:"disk_admission_warning_percent" env:"VELOX_DISK_ADMISSION_WARNING_PERCENT" default:"80"`
+	DiskAdmissionStopPercent       int  `yaml:"disk_admission_stop_percent" env:"VELOX_DISK_ADMISSION_STOP_PERCENT" default:"90"`
+	DiskAdmissionHysteresisPercent int  `yaml:"disk_admission_hysteresis_percent" env:"VELOX_DISK_ADMISSION_HYSTERESIS_PERCENT" default:"5"`
+	DiskAdmissionReserveMB         int  `yaml:"disk_admission_reserve_mb" env:"VELOX_DISK_ADMISSION_RESERVE_MB" default:"512"`
+	DiskAdmissionTTLSeconds        int  `yaml:"disk_admission_ttl_seconds" env:"VELOX_DISK_ADMISSION_TTL_SECONDS" default:"1800"`
+	DiskAdmissionEstimateMB        int  `yaml:"disk_admission_estimate_mb" env:"VELOX_DISK_ADMISSION_ESTIMATE_MB" default:"1024"`
 	// PR-Polling / ADR-0002 §D6.5 (June 2026): exponential-backoff
 	// knobs for the server-side Worker poll loop. Three new fields
 	// (all forwarded into Worker.BackoffConfig at composition time):

@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=5f0GWQCnVow",
+ "title": "Fabrizio De Andrè, intervista di Gianni Minà con Antonello Venditti (1982)",
+ "channel": "VHS memories",
+ "subject": "Antonello Venditti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "02:05",
+   "end": "02:17",
+   "topic": "E invece adesso penso che sia diventato un problema grosso perché ormai abbiamo nelle orecchie dalla mattina a",
+   "vector_description": "invece adesso penso diventato problema grosso ormai abbiamo orecchie mattina sera musica antonello venditti",
+   "summary": "E invece adesso penso che sia diventato un problema grosso perché ormai abbiamo nelle orecchie dalla mattina alla sera della musica pop americana, della musica pop inglese, insomma, credo che anche per un motivo"
+  },
+  {
+   "clip_id": 2,
+   "start": "02:33",
+   "end": "02:47",
+   "topic": "Antonello Venditti, ciao.",
+   "vector_description": "antonello venditti ciao grossi esponenti canzone italiana dico fino riusciamo grazie fabrizio antonello venditti",
+   "summary": "Antonello Venditti, ciao. >> Che è uno dei più grossi esponenti della canzone italiana. Beh, dico fino a quando noi non riusciamo. >> Grazie, Fabrizio. >> Ma che Grazie. Ci conosciamo da una vita, ci stimiamo da una vita. A parte"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:48",
+   "end": "03:02",
+   "topic": "in macchina avevi detto che il non allenar la moda al cielo era un cesso di un disco.",
+   "vector_description": "macchina avevi allenar moda cielo cesso disco vero infatti faccio glafforose noto antonello venditti",
+   "summary": "in macchina avevi detto che il non allenar la moda al cielo era un cesso di un disco. È vero. >> Sì, io infatti faccio delle glafforose, sono noto notissimo. Però c'è da dire una cosa importante che noi siamo diventati amici dopo quanti anni?"
+  },
+  {
+   "clip_id": 4,
+   "start": "04:17",
+   "end": "04:31",
+   "topic": "alla fine, >> no?",
+   "vector_description": "fine quel momento magari arrivava qualcosa ripeto amlire qualche maniera sentore lira antonello venditti",
+   "summary": "alla fine, >> no? Lo è sempre stata. >> In quel momento magari ci arrivava qualcosa, qualcosa, >> ripeto, dalle amlire che in qualche maniera erano ancora avevano ancora il sentore della lira, siamo passati al dollaro proprio vero e proprio. Ecco, quindi ormai siamo completamente"
+  },
+  {
+   "clip_id": 5,
+   "start": "05:21",
+   "end": "05:34",
+   "topic": "ascoltassi e magari alla fine mi dai un parere, anche se non ci sono più.",
+   "vector_description": "ascoltassi magari fine parere dico bene volevo chiederti ultima modo continuare discorso antonello venditti",
+   "summary": "ascoltassi e magari alla fine mi dai un parere, anche se non ci sono più. Io dico va bene, >> va bene. Volevo chiederti un'ultima cosa. È un modo di continuare il tuo discorso o una voglia anche sua di esprimersi come è successo a te nella tua generazione?"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "04:46",
+   "end": "04:55",
+   "topic": ">> Va bene.",
+   "vector_description": "bene voglio solo chiederti figlio imponendo gruppo pare chiama tempi duri antonello venditti",
+   "summary": ">> Va bene. Voglio solo chiederti voglio solo chiederti una cosa. Eh, c'è tuo figlio che si sta imponendo con un gruppo mi pare che si chiama Tempi duri."
+  },
+  {
+   "hook_id": 2,
+   "start": "06:13",
+   "end": "06:22",
+   "topic": ">> È abbastanza vero.",
+   "vector_description": "abbastanza vero ringrazio saluto antonello spero incontrarmi molto presto abbiamo diversi discorsi antonello venditti",
+   "summary": ">> È abbastanza vero. Io ti ringrazio, ti saluto e saluto Antonello, con cui spero di incontrarmi molto presto perché abbiamo da fare diversi discorsi in >> presto. Sì. E non prendervi più a schiaffi. Ciao."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "04:57",
+   "end": "05:06",
+   "topic": "duri.",
+   "vector_description": "duri figlio tempi chiami andre stesso salterebbe addosso momento vuole assolutamente antonello venditti",
+   "summary": "duri. Ecco, mio figlio è uno dei tempi duri. >> Eh, ecco, >> il fatto che si chiami De Andre non lui stesso ti salterebbe addosso in questo momento perché non vuole assolutamente"
+  },
+  {
+   "micro_id": 2,
+   "start": "05:34",
+   "end": "05:40",
+   "topic": ">> No, è un modo di fare la chioccia >> perché uno, hai capito?",
+   "vector_description": "modo chioccia capito nasce antonello venditti",
+   "summary": ">> No, è un modo di fare la chioccia >> perché uno, hai capito? Perché uno prima nasce, capito?"
+  }
+ ]
+}

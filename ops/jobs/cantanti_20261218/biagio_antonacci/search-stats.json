@@ -1,0 +1,13 @@
+{
+ "known_manifest": 0,
+ "known_catalog": 0,
+ "catalog_errors": 0,
+ "rejected": [
+  {
+   "id": "cUlyd6uwXcI",
+   "reason": "metadata: cUlyd6uwXcI: yt-dlp e fallback API falliti (yt-dlp --skip-download --no-warnings: ERROR: [youtube] cUlyd6uwXcI: Accedi per confermare di non essere un bot; API fallback failed: HTTPError: HTTP Error 500: Internal Server Error)"
+  }
+ ],
+ "candidates": 40,
+ "returned": 5
+}

@@ -1,0 +1,104 @@
+{
+ "group": "vasco_rossi",
+ "video_url": "https://www.youtube.com/watch?v=r_B4A7gi1fk",
+ "title": "Vasco Rossi  spiega  \"Vivere senza te\"  INTERVISTA STORICA 1989 con il solito Red Ronnie",
+ "channel": "Pikio Viola",
+ "celebrity": "Vasco Rossi",
+ "editorial_topics": [
+  "Vasco Rossi"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Vasco Rossi"
+ ],
+ "folder_id": "16sXz8kIGM7OXdSIg37xmFTz0o-a9mRu8",
+ "subfolder_name": "20261218-clips-r_B4A7gi1fk",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:01",
+   "end": "00:12",
+   "topic": "Ci sono praticamente tre personaggi, no?",
+   "vector_description": "praticamente personaggi secondo bene vasco rossi",
+   "summary": "Ci sono praticamente tre personaggi, no? Che cosa c'è secondo te? Che so, non va bene cos'è. Com'è?",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "01:14",
+   "end": "01:28",
+   "topic": "E via!",
+   "vector_description": "proprio roccia fermato perfetto perso vasco rossi",
+   "summary": "E via! Proprio tu che sei una roccia, che sai quando ho fermato ti. Perfetto. E proprio tu, dì, ma come mai hai perso?",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "02:19",
+   "end": "02:33",
+   "topic": "Poi ti svegli alle otto.",
+   "vector_description": "svegli otto libidina concetto secondo trasgressione bello tradisci parecchio amore vasco rossi",
+   "summary": "Poi ti svegli alle otto. Ma non, è una libidina. Questo concetto secondo me è anche della trasgressione bello. Ma tradisci anche parecchio in amore, tu?",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "02:51",
+   "end": "03:04",
+   "topic": "La sorpresa è proprio te.",
+   "vector_description": "sorpresa proprio scesa compromessi solamente sole vasco rossi",
+   "summary": "La sorpresa è proprio te. Quella che non è mai scesa a compromessi. Sei solamente sole ancora quella.",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "03:37",
+   "end": "03:44",
+   "topic": "Non è neanche una libidina.",
+   "vector_description": "neanche libidina peggio abitudine ormai diventati singoli vasco rossi",
+   "summary": "Non è neanche una libidina. È ancora peggio, è un'abitudine ormai. Siamo diventati tutti singoli.",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:20",
+   "end": "00:29",
+   "topic": "Ma quello che per lui è tranquillo.",
+   "vector_description": "tranquillo dire vuoi nessuno vasco rossi",
+   "summary": "Ma quello che per lui è tranquillo. Che cosa fai quando c'è più di un? Che non mi dire che non vuoi nessuno.",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "01:36",
+   "end": "01:46",
+   "topic": "Se ti fai prendere, ti gira sopra un dito e tu.",
+   "vector_description": "prendere gira sopra dito conviene vasco rossi",
+   "summary": "Se ti fai prendere, ti gira sopra un dito e tu. Oh. Quello che non conviene. Cioè?",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:00",
+   "end": "02:07",
+   "topic": "Che è divertente tradirsi, capisci?",
+   "vector_description": "divertente tradirsi capisci mattina devi alzare nove vasco rossi",
+   "summary": "Che è divertente tradirsi, capisci? E' divertente. E' alla mattina, che ti devi alzare alle nove.",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "02:41",
+   "end": "02:48",
+   "topic": "Senti, quello che adesso invece è lei.",
+   "vector_description": "senti adesso invece capito potevamo sposarci chissà ognuno vasco rossi",
+   "summary": "Senti, quello che adesso invece è lei. Quella che, capito, potevamo sposarci, chissà. Quella che ognuno ce n'ha una, capito?",
+   "speakers": []
+  }
+ ]
+}

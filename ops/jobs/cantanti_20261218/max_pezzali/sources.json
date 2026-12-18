@@ -1,0 +1,46 @@
+{
+ "max_pezzali": {
+  "query": "Max Pezzali intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Max Pezzali",
+  "channel": "NOVE",
+  "channels": [
+   "NOVE",
+   "La musica secondo Max Pezzali (883 Collection)",
+   "GoldenEagle",
+   "Radio m2o",
+   "Rai"
+  ],
+  "folder_id": "1xK58TA9RYVnszGRrWogVywiv8WENUx2G",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=CPnnHj2JPxM",
+   "https://www.youtube.com/watch?v=q_ZAQf6KfTQ",
+   "https://www.youtube.com/watch?v=rxgwUEmpLk4",
+   "https://www.youtube.com/watch?v=ERP4p5W7jIo",
+   "https://www.youtube.com/watch?v=pVM5Ls9KSKI"
+  ],
+  "titles": [
+   "L'intervista a Max Pezzali | Che tempo che fa",
+   "Intervista a Max Pezzali (883): 13 Ottobre 1997 (RO) RDS",
+   "883 Max Pezzali e Mauro Repetto - Intervista al Maurizio Costanzo Show (1993)",
+   "MAX PEZZALI  • l'intervista di Albertino su m2o",
+   "L'intervista a Mauro Repetto - Stasera c'è Cattelan su Rai2 del 03/10/2023"
+  ],
+  "durations": [
+   899,
+   1138,
+   267,
+   1167,
+   844
+  ],
+  "upload_dates": [
+   "20250120",
+   "20170114",
+   "20261027",
+   "20240424",
+   "20231004"
+  ]
+ }
+}

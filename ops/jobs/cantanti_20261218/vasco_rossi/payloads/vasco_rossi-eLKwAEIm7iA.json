@@ -1,0 +1,387 @@
+{
+ "url": "https://www.youtube.com/watch?v=eLKwAEIm7iA",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "16sXz8kIGM7OXdSIg37xmFTz0o-a9mRu8",
+  "subfolder_name": "20261218-clips-eLKwAEIm7iA",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:12",
+   "end": "00:22",
+   "name": "Ciao, sono Vasco Rossi e sono qui per rifare un'intervista che ho fatto 34 anni fa.",
+   "category": "interview",
+   "source_title": "La stessa intervista a VASCO 34 anni dopo | Netflix Italia",
+   "source_channel": "Netflix Italia",
+   "summary": "Ciao, sono Vasco Rossi e sono qui per rifare un'intervista che ho fatto 34 anni fa. Quindi vediamo un po' che cosa è successo e che cosa è cambiato.",
+   "topics": [
+    "Ciao, sono Vasco Rossi e sono qui per rifare un'intervista che ho fatto 34 anni fa.",
+    "ciao",
+    "vasco",
+    "rossi",
+    "rifare",
+    "intervista",
+    "anni",
+    "vediamo",
+    "successo",
+    "cambiato"
+   ],
+   "tags": [
+    "ciao",
+    "vasco",
+    "rossi",
+    "rifare",
+    "intervista",
+    "anni",
+    "vediamo",
+    "successo",
+    "cambiato"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "00:56",
+   "end": "01:07",
+   "name": "nel senso che non è che faccio una vita spericolata, dico, voglio una vita spericolata.",
+   "category": "interview",
+   "source_title": "La stessa intervista a VASCO 34 anni dopo | Netflix Italia",
+   "source_channel": "Netflix Italia",
+   "summary": "nel senso che non è che faccio una vita spericolata, dico, voglio una vita spericolata. Della canzone, capisci? Per cui quelli che hanno anche andato dopo, hanno cominciato a dire, allora sei uno spericolato. Le canzoni sono come dei film.",
+   "topics": [
+    "nel senso che non è che faccio una vita spericolata, dico, voglio una vita spericolata.",
+    "senso",
+    "faccio",
+    "vita",
+    "spericolata",
+    "dico",
+    "voglio",
+    "canzone",
+    "capisci",
+    "quelli",
+    "andato",
+    "cominciato",
+    "dire",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "senso",
+    "faccio",
+    "vita",
+    "spericolata",
+    "dico",
+    "voglio",
+    "canzone",
+    "capisci",
+    "quelli",
+    "andato",
+    "cominciato",
+    "dire",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "01:41",
+   "end": "01:55",
+   "name": "No, dal mio pubblico non è mai stata travisata, è stata capita perfettamente, è sempre stata travisata dai gio",
+   "category": "interview",
+   "source_title": "La stessa intervista a VASCO 34 anni dopo | Netflix Italia",
+   "source_channel": "Netflix Italia",
+   "summary": "No, dal mio pubblico non è mai stata travisata, è stata capita perfettamente, è sempre stata travisata dai giornali e dai giornalisti. Quindi io la canto sempre con la stessa intensità e la vita spericolata. La volevo e ce l'ho avuta.",
+   "topics": [
+    "No, dal mio pubblico non è mai stata travisata, è stata capita perfettamente, è sempre stata travisata dai gio",
+    "pubblico",
+    "travisata",
+    "capita",
+    "perfettamente",
+    "giornali",
+    "giornalisti",
+    "canto",
+    "stessa",
+    "intensità",
+    "vita",
+    "spericolata",
+    "volevo",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "pubblico",
+    "travisata",
+    "capita",
+    "perfettamente",
+    "giornali",
+    "giornalisti",
+    "canto",
+    "stessa",
+    "intensità",
+    "vita",
+    "spericolata",
+    "volevo",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "04:51",
+   "end": "05:02",
+   "name": "fine, e quando arriva alla fine per me è un miracolo, perché è nata una canzone nuova, quindi non scrivo canzo",
+   "category": "interview",
+   "source_title": "La stessa intervista a VASCO 34 anni dopo | Netflix Italia",
+   "source_channel": "Netflix Italia",
+   "summary": "fine, e quando arriva alla fine per me è un miracolo, perché è nata una canzone nuova, quindi non scrivo canzoni per... con piacere, ecco, scrivo canzoni per comunicare, capito?",
+   "topics": [
+    "fine, e quando arriva alla fine per me è un miracolo, perché è nata una canzone nuova, quindi non scrivo canzo",
+    "fine",
+    "arriva",
+    "miracolo",
+    "nata",
+    "canzone",
+    "nuova",
+    "scrivo",
+    "canzoni",
+    "piacere",
+    "comunicare",
+    "capito",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "fine",
+    "arriva",
+    "miracolo",
+    "nata",
+    "canzone",
+    "nuova",
+    "scrivo",
+    "canzoni",
+    "piacere",
+    "comunicare",
+    "capito",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "07:33",
+   "end": "07:44",
+   "name": "veramente straordinaria, insomma, quindi sono proprio soddisfatto delle mie canzoni, sono orgoglioso e fiero,",
+   "category": "interview",
+   "source_title": "La stessa intervista a VASCO 34 anni dopo | Netflix Italia",
+   "source_channel": "Netflix Italia",
+   "summary": "veramente straordinaria, insomma, quindi sono proprio soddisfatto delle mie canzoni, sono orgoglioso e fiero, molto meno della persona, ecco, per dire la verità, però insomma, della",
+   "topics": [
+    "veramente straordinaria, insomma, quindi sono proprio soddisfatto delle mie canzoni, sono orgoglioso e fiero,",
+    "veramente",
+    "straordinaria",
+    "insomma",
+    "proprio",
+    "soddisfatto",
+    "canzoni",
+    "orgoglioso",
+    "fiero",
+    "molto",
+    "meno",
+    "persona",
+    "dire",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "veramente",
+    "straordinaria",
+    "insomma",
+    "proprio",
+    "soddisfatto",
+    "canzoni",
+    "orgoglioso",
+    "fiero",
+    "molto",
+    "meno",
+    "persona",
+    "dire",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "00:00",
+   "end": "00:08",
+   "name": "Direi che nella mia vita c'è tutto dispericolato, perché io vivo tutto intensamente.",
+   "category": "hook",
+   "source_title": "La stessa intervista a VASCO 34 anni dopo | Netflix Italia",
+   "source_channel": "Netflix Italia",
+   "summary": "Direi che nella mia vita c'è tutto dispericolato, perché io vivo tutto intensamente. Mi piace frequentare i limiti, capito?",
+   "topics": [
+    "Direi che nella mia vita c'è tutto dispericolato, perché io vivo tutto intensamente.",
+    "vita",
+    "dispericolato",
+    "vivo",
+    "intensamente",
+    "piace",
+    "frequentare",
+    "limiti",
+    "capito",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "vita",
+    "dispericolato",
+    "vivo",
+    "intensamente",
+    "piace",
+    "frequentare",
+    "limiti",
+    "capito",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "06:48",
+   "end": "06:57",
+   "name": "Poi però arriva anche la celebrità, che all'inizio è divertente, moltissimo, per i primi anni, anche decenni s",
+   "category": "hook",
+   "source_title": "La stessa intervista a VASCO 34 anni dopo | Netflix Italia",
+   "source_channel": "Netflix Italia",
+   "summary": "Poi però arriva anche la celebrità, che all'inizio è divertente, moltissimo, per i primi anni, anche decenni se vuoi, però dopo un po' è come una giostra, capito?",
+   "topics": [
+    "Poi però arriva anche la celebrità, che all'inizio è divertente, moltissimo, per i primi anni, anche decenni s",
+    "arriva",
+    "celebrità",
+    "inizio",
+    "divertente",
+    "moltissimo",
+    "primi",
+    "anni",
+    "decenni",
+    "vuoi",
+    "giostra",
+    "capito",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "arriva",
+    "celebrità",
+    "inizio",
+    "divertente",
+    "moltissimo",
+    "primi",
+    "anni",
+    "decenni",
+    "vuoi",
+    "giostra",
+    "capito",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "00:42",
+   "end": "00:51",
+   "name": "La vita spericolata, no, io la canto sempre, cioè, sai, io voglio, la vita spericolata è nata così, voglio una",
+   "category": "micro",
+   "source_title": "La stessa intervista a VASCO 34 anni dopo | Netflix Italia",
+   "source_channel": "Netflix Italia",
+   "summary": "La vita spericolata, no, io la canto sempre, cioè, sai, io voglio, la vita spericolata è nata così, voglio una vita spericolata, voglio una vita, capito, come quella degli film.",
+   "topics": [
+    "La vita spericolata, no, io la canto sempre, cioè, sai, io voglio, la vita spericolata è nata così, voglio una",
+    "vita",
+    "spericolata",
+    "canto",
+    "voglio",
+    "nata",
+    "così",
+    "capito",
+    "degli",
+    "film",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "vita",
+    "spericolata",
+    "canto",
+    "voglio",
+    "nata",
+    "così",
+    "capito",
+    "degli",
+    "film",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "07:27",
+   "end": "07:33",
+   "name": "Beh, direi decisamente sì, Vasco Rossi è soddisfatto di Vasco Rossi, perché ho fatto un'avventura",
+   "category": "micro",
+   "source_title": "La stessa intervista a VASCO 34 anni dopo | Netflix Italia",
+   "source_channel": "Netflix Italia",
+   "summary": "Beh, direi decisamente sì, Vasco Rossi è soddisfatto di Vasco Rossi, perché ho fatto un'avventura",
+   "topics": [
+    "Beh, direi decisamente sì, Vasco Rossi è soddisfatto di Vasco Rossi, perché ho fatto un'avventura",
+    "decisamente",
+    "vasco",
+    "rossi",
+    "soddisfatto",
+    "avventura"
+   ],
+   "tags": [
+    "decisamente",
+    "vasco",
+    "rossi",
+    "soddisfatto",
+    "avventura"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  }
+ ]
+}

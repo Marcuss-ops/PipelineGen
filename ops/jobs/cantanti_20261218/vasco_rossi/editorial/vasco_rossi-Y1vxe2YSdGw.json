@@ -1,0 +1,104 @@
+{
+ "group": "vasco_rossi",
+ "video_url": "https://www.youtube.com/watch?v=Y1vxe2YSdGw",
+ "title": "Vasco Rossi - Intervista 1987",
+ "channel": "Gab",
+ "celebrity": "Vasco Rossi",
+ "editorial_topics": [
+  "Vasco Rossi"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Vasco Rossi"
+ ],
+ "folder_id": "16sXz8kIGM7OXdSIg37xmFTz0o-a9mRu8",
+ "subfolder_name": "20261218-clips-Y1vxe2YSdGw",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:01",
+   "end": "00:14",
+   "topic": "[musica] >> Nome e cognome.",
+   "vector_description": "musica nome cognome vasco rossi data luogo nascita febbraio lontano vasco rossi",
+   "summary": "[musica] >> Nome e cognome. >> Vasco Rossi. >> Data e luogo di nascita. >> 7 febbraio del lontano 52. >> Luogo?",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:19",
+   "end": "00:31",
+   "topic": ">> Segno zodiacale?",
+   "vector_description": "segno zodiacale acquario piatto preferito erba riso musica primo disco acquistato vasco rossi",
+   "summary": ">> Segno zodiacale? >> Acquario. >> Piatto preferito? >> Il erba erba riso. >> [musica] >> Primo disco acquistato?",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:44",
+   "end": "01:55",
+   "topic": ">> I soldi.",
+   "vector_description": "soldi importante averne scrittore preferito momento elvis americano vasco rossi",
+   "summary": ">> I soldi. >> Importante averne. >> Scrittore preferito? >> Al momento Elvis, un americano.",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "02:29",
+   "end": "02:42",
+   "topic": ">> Bruce Springsteen.",
+   "vector_description": "bruce springsteen grande rocker vasco rossi donne genere amore vasco rossi",
+   "summary": ">> Bruce Springsteen. >> Grande rocker. >> Vasco Rossi. >> Grande rocker. >> Le donne. >> Grande genere. >> L'amore. >> Io amo.",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "03:24",
+   "end": "03:37",
+   "topic": "Si vede che è dura.",
+   "vector_description": "vede dura realtà concerto musica momento migliore vita momenti belli faccio concerti vasco rossi",
+   "summary": "Si vede che è dura. >> La realtà. >> Il concerto. [musica] >> Concerto è il momento migliore che ho nella vita, sono i momenti più belli. [musica] Quando non faccio concerti non so più chi sono. >> E per finire questa intervista.",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:45",
+   "end": "00:54",
+   "topic": ">> Eh al momento io sempre vado >> [musica] >> al momento direi The Who e i Rolling Stones.",
+   "vector_description": "momento vado musica rolling stones uomo politico preferito vasco rossi",
+   "summary": ">> Eh al momento io sempre vado >> [musica] >> al momento direi The Who e i Rolling Stones. >> Uomo politico preferito?",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "02:05",
+   "end": "02:13",
+   "topic": ">> Ah, beh, in questo momento Dwayne Johnson.",
+   "vector_description": "momento dwayne johnson film preferito musica vasco rossi",
+   "summary": ">> Ah, beh, in questo momento Dwayne Johnson. Johnson. >> Film preferito? >> [musica] >> Film preferito?",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:35",
+   "end": "00:45",
+   "topic": "Humble.",
+   "vector_description": "humble musica cantante preferito credo mick jagger gruppo vasco rossi",
+   "summary": "Humble. >> [musica] >> Cantante preferito? >> Ah credo Mick Jagger. >> Gruppo preferito?",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:09",
+   "end": "01:18",
+   "topic": ">> [musica] >> Mh Ideale difficile, eh.",
+   "vector_description": "musica ideale difficile dovrai vasco rossi",
+   "summary": ">> [musica] >> Mh Ideale difficile, eh. È difficile perché dovrai fare tutto,",
+   "speakers": []
+  }
+ ]
+}

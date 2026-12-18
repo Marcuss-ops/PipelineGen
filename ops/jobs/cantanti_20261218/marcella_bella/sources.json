@@ -1,0 +1,46 @@
+{
+ "marcella_bella": {
+  "query": "Marcella Bella intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Marcella Bella",
+  "channel": "Rai",
+  "channels": [
+   "Rai",
+   "vitutt",
+   "EmaP",
+   "Musica musica musica Musica",
+   "EmaP"
+  ],
+  "folder_id": "15VLmAlI2-KgppbyzvQkGV5Yp450XqRij",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=pk5gBVXrCUQ",
+   "https://www.youtube.com/watch?v=bza0FrJfWWA",
+   "https://www.youtube.com/watch?v=-88kYbPEIjo",
+   "https://www.youtube.com/watch?v=5LIJg7TH1kY",
+   "https://www.youtube.com/watch?v=-69B7x7SDgY"
+  ],
+  "titles": [
+   "L'intervista a Marcella Bella - Domenica In 02/03/2025",
+   "Diego dalla Palma intervista Marcella Bella ''Ho vissuto dei momenti terrificanti ...uno Tsu",
+   "Marcella - Intervista + Nell'aria (Superclassifica Show 1983)",
+   "Marcella Bella - Intervista + L'avvenire (Personaggi in fiera 1975)",
+   "Marcella - Intervista + Nell'aria (Un milione al secondo 1983)"
+  ],
+  "durations": [
+   925,
+   793,
+   422,
+   479,
+   410
+  ],
+  "upload_dates": [
+   "20250304",
+   "20210830",
+   "20240117",
+   "20230914",
+   "20230422"
+  ]
+ }
+}

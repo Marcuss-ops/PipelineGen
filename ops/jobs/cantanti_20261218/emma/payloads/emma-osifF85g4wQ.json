@@ -1,0 +1,397 @@
+{
+ "url": "https://www.youtube.com/watch?v=osifF85g4wQ",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1V7tot1GV_BzBrM3yhOKeRM0-KEZnzWMO",
+  "subfolder_name": "20261218-clips-osifF85g4wQ",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:07",
+   "end": "00:21",
+   "name": "[Risate] comunque non ho capito perché troppo girone girone l'idea di questo duetto parte da me per aprire il",
+   "category": "interview",
+   "source_title": "Emma e Alessandra Amoroso: ecco chi è il vero \"Pezzo di cuore\" | Interviste RDS",
+   "source_channel": "RDS 100% Grandi Successi",
+   "summary": "[Risate] comunque non ho capito perché troppo girone girone l'idea di questo duetto parte da me per aprire il 2021 un po più ottimista la canzone è stata ultimata mi sono resa conto che era perfetta per",
+   "topics": [
+    "[Risate] comunque non ho capito perché troppo girone girone l'idea di questo duetto parte da me per aprire il",
+    "risate",
+    "comunque",
+    "capito",
+    "troppo",
+    "girone",
+    "idea",
+    "duetto",
+    "parte",
+    "aprire",
+    "ottimista",
+    "canzone",
+    "ultimata",
+    "emma"
+   ],
+   "tags": [
+    "risate",
+    "comunque",
+    "capito",
+    "troppo",
+    "girone",
+    "idea",
+    "duetto",
+    "parte",
+    "aprire",
+    "ottimista",
+    "canzone",
+    "ultimata",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "00:26",
+   "end": "00:39",
+   "name": "subito molto presente e accettato dal primo istante ho deciso di farlo adesso perché perché adesso li avevo se",
+   "category": "interview",
+   "source_title": "Emma e Alessandra Amoroso: ecco chi è il vero \"Pezzo di cuore\" | Interviste RDS",
+   "source_channel": "RDS 100% Grandi Successi",
+   "summary": "subito molto presente e accettato dal primo istante ho deciso di farlo adesso perché perché adesso li avevo sentito che era il momento giusto era un momento dettato veramente da da una volontà personale",
+   "topics": [
+    "subito molto presente e accettato dal primo istante ho deciso di farlo adesso perché perché adesso li avevo se",
+    "subito",
+    "molto",
+    "presente",
+    "accettato",
+    "primo",
+    "istante",
+    "deciso",
+    "farlo",
+    "adesso",
+    "avevo",
+    "sentito",
+    "momento",
+    "emma"
+   ],
+   "tags": [
+    "subito",
+    "molto",
+    "presente",
+    "accettato",
+    "primo",
+    "istante",
+    "deciso",
+    "farlo",
+    "adesso",
+    "avevo",
+    "sentito",
+    "momento",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "01:36",
+   "end": "01:50",
+   "name": "il piacere di cantare con lei di guardarci negli occhi e di essere per quei tre minuti e mezzo la stessa cosa",
+   "category": "interview",
+   "source_title": "Emma e Alessandra Amoroso: ecco chi è il vero \"Pezzo di cuore\" | Interviste RDS",
+   "source_channel": "RDS 100% Grandi Successi",
+   "summary": "il piacere di cantare con lei di guardarci negli occhi e di essere per quei tre minuti e mezzo la stessa cosa energia amore verità sincerità voglia di",
+   "topics": [
+    "il piacere di cantare con lei di guardarci negli occhi e di essere per quei tre minuti e mezzo la stessa cosa",
+    "piacere",
+    "cantare",
+    "guardarci",
+    "occhi",
+    "quei",
+    "minuti",
+    "mezzo",
+    "stessa",
+    "energia",
+    "amore",
+    "verità",
+    "sincerità",
+    "emma"
+   ],
+   "tags": [
+    "piacere",
+    "cantare",
+    "guardarci",
+    "occhi",
+    "quei",
+    "minuti",
+    "mezzo",
+    "stessa",
+    "energia",
+    "amore",
+    "verità",
+    "sincerità",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "02:54",
+   "end": "03:07",
+   "name": "portiamo molte cose dal salento una passata di pomodoro che prima era mia madre frisell pasta fatta in casa il",
+   "category": "interview",
+   "source_title": "Emma e Alessandra Amoroso: ecco chi è il vero \"Pezzo di cuore\" | Interviste RDS",
+   "source_channel": "RDS 100% Grandi Successi",
+   "summary": "portiamo molte cose dal salento una passata di pomodoro che prima era mia madre frisell pasta fatta in casa il caffè come si può dire che sono tutte brutte parole prendiamo in dialetto salentino è sempre",
+   "topics": [
+    "portiamo molte cose dal salento una passata di pomodoro che prima era mia madre frisell pasta fatta in casa il",
+    "portiamo",
+    "molte",
+    "cose",
+    "salento",
+    "passata",
+    "pomodoro",
+    "madre",
+    "frisell",
+    "pasta",
+    "fatta",
+    "casa",
+    "caffè",
+    "emma"
+   ],
+   "tags": [
+    "portiamo",
+    "molte",
+    "cose",
+    "salento",
+    "passata",
+    "pomodoro",
+    "madre",
+    "frisell",
+    "pasta",
+    "fatta",
+    "casa",
+    "caffè",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "03:07",
+   "end": "03:20",
+   "name": "quello sempre ma però no tanto parliamo spesso dialetto reggiano con stai ci si becca voce esultare è stata io",
+   "category": "interview",
+   "source_title": "Emma e Alessandra Amoroso: ecco chi è il vero \"Pezzo di cuore\" | Interviste RDS",
+   "source_channel": "RDS 100% Grandi Successi",
+   "summary": "quello sempre ma però no tanto parliamo spesso dialetto reggiano con stai ci si becca voce esultare è stata io sono più pezzati pure faccio amoroso di cognome",
+   "topics": [
+    "quello sempre ma però no tanto parliamo spesso dialetto reggiano con stai ci si becca voce esultare è stata io",
+    "tanto",
+    "parliamo",
+    "spesso",
+    "dialetto",
+    "reggiano",
+    "stai",
+    "becca",
+    "voce",
+    "esultare",
+    "pezzati",
+    "pure",
+    "faccio",
+    "emma"
+   ],
+   "tags": [
+    "tanto",
+    "parliamo",
+    "spesso",
+    "dialetto",
+    "reggiano",
+    "stai",
+    "becca",
+    "voce",
+    "esultare",
+    "pezzati",
+    "pure",
+    "faccio",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "01:54",
+   "end": "02:03",
+   "name": "che non è che non è scontata speriamo possa dare tutte le vibrazioni positive che ha dato noi veramente che po",
+   "category": "hook",
+   "source_title": "Emma e Alessandra Amoroso: ecco chi è il vero \"Pezzo di cuore\" | Interviste RDS",
+   "source_channel": "RDS 100% Grandi Successi",
+   "summary": "che non è che non è scontata speriamo possa dare tutte le vibrazioni positive che ha dato noi veramente che possa fare una carezza il cuore perché",
+   "topics": [
+    "che non è che non è scontata speriamo possa dare tutte le vibrazioni positive che ha dato noi veramente che po",
+    "scontata",
+    "speriamo",
+    "possa",
+    "dare",
+    "vibrazioni",
+    "positive",
+    "dato",
+    "veramente",
+    "carezza",
+    "cuore",
+    "emma"
+   ],
+   "tags": [
+    "scontata",
+    "speriamo",
+    "possa",
+    "dare",
+    "vibrazioni",
+    "positive",
+    "dato",
+    "veramente",
+    "carezza",
+    "cuore",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "02:19",
+   "end": "02:28",
+   "name": "me vederci tutti e due lì in quello studio da dove è partito tutto è stato un momento di grande emozione per t",
+   "category": "hook",
+   "source_title": "Emma e Alessandra Amoroso: ecco chi è il vero \"Pezzo di cuore\" | Interviste RDS",
+   "source_channel": "RDS 100% Grandi Successi",
+   "summary": "me vederci tutti e due lì in quello studio da dove è partito tutto è stato un momento di grande emozione per tutti soprattutto per lei madonna ci tremavano",
+   "topics": [
+    "me vederci tutti e due lì in quello studio da dove è partito tutto è stato un momento di grande emozione per t",
+    "vederci",
+    "studio",
+    "partito",
+    "momento",
+    "grande",
+    "emozione",
+    "soprattutto",
+    "madonna",
+    "tremavano",
+    "emma"
+   ],
+   "tags": [
+    "vederci",
+    "studio",
+    "partito",
+    "momento",
+    "grande",
+    "emozione",
+    "soprattutto",
+    "madonna",
+    "tremavano",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "02:07",
+   "end": "02:17",
+   "name": "quando l'abbiamo presentato da amici per la prima volta è stato secondo me un grande momento per tutti penso a",
+   "category": "micro",
+   "source_title": "Emma e Alessandra Amoroso: ecco chi è il vero \"Pezzo di cuore\" | Interviste RDS",
+   "source_channel": "RDS 100% Grandi Successi",
+   "summary": "quando l'abbiamo presentato da amici per la prima volta è stato secondo me un grande momento per tutti penso anche per lei che poi in realtà ci",
+   "topics": [
+    "quando l'abbiamo presentato da amici per la prima volta è stato secondo me un grande momento per tutti penso a",
+    "abbiamo",
+    "presentato",
+    "amici",
+    "volta",
+    "secondo",
+    "grande",
+    "momento",
+    "penso",
+    "realtà",
+    "emma"
+   ],
+   "tags": [
+    "abbiamo",
+    "presentato",
+    "amici",
+    "volta",
+    "secondo",
+    "grande",
+    "momento",
+    "penso",
+    "realtà",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  },
+  {
+   "start": "02:33",
+   "end": "02:40",
+   "name": "ognuno cercava conforto nell'altra niente avevamo gli occhi del terrore perché poi lo studio del pomeridiano d",
+   "category": "micro",
+   "source_title": "Emma e Alessandra Amoroso: ecco chi è il vero \"Pezzo di cuore\" | Interviste RDS",
+   "source_channel": "RDS 100% Grandi Successi",
+   "summary": "ognuno cercava conforto nell'altra niente avevamo gli occhi del terrore perché poi lo studio del pomeridiano di",
+   "topics": [
+    "ognuno cercava conforto nell'altra niente avevamo gli occhi del terrore perché poi lo studio del pomeridiano d",
+    "ognuno",
+    "cercava",
+    "conforto",
+    "nell",
+    "altra",
+    "niente",
+    "avevamo",
+    "occhi",
+    "terrore",
+    "studio",
+    "pomeridiano",
+    "emma"
+   ],
+   "tags": [
+    "ognuno",
+    "cercava",
+    "conforto",
+    "nell",
+    "altra",
+    "niente",
+    "avevamo",
+    "occhi",
+    "terrore",
+    "studio",
+    "pomeridiano",
+    "emma"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Emma"
+   ]
+  }
+ ]
+}

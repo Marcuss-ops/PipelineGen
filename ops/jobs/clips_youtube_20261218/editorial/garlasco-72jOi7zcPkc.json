@@ -1,0 +1,156 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=72jOi7zcPkc",
+ "title": "Garlasco: ci raccontano una favola, ma le impronte dicono altro",
+ "channel": "Il Commissario Spina",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "Garlasco",
+  "Garofano",
+  "Sempio",
+  "Chiara Poggi"
+ ],
+ "speakers": [],
+ "mentioned_people": [],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261218-clips-72jOi7zcPkc",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:14",
+   "topic": "Garlasco e la revisione di Stasi: vuoi credere che tutto sia già deciso?",
+   "vector_description": "garlasco revisione stasi vuoi credere tutto deciso veramente finito dubbio leggo ovunque garofano sempio chiara poggi",
+   "summary": "Garlasco e la revisione di Stasi. Ma vuoi veramente credere che tutto sia già finito e deciso? Il dubbio mi viene perché leggo ovunque come se la revisione fosse di fatto già ottenuta. C'è qualcosa che non so? Leggo addirittura che i giornali si occupano",
+   "speakers": [
+    "Il Commissario Spina"
+   ]
+  },
+  {
+   "clip_id": 2,
+   "start": "00:26",
+   "end": "00:39",
+   "topic": "L'ammissibilità a marzo 2027, dopo l'udienza preliminare per Sempio",
+   "vector_description": "ammissibilità marzo dopo udienza preliminare sempio addirittura deve decidere processare andrea sempi garlasco garofano chiara poggi",
+   "summary": "per marzo 2027, addirittura dopo l'udienza preliminare che deve decidere se processare o no Andrea Sempi per lo stesso reato per cui per lo stesso reato per cui fino a marzo del 2027 almeno c'è Stasi condannato. Ti dicono che le due",
+   "speakers": [
+    "Il Commissario Spina"
+   ]
+  },
+  {
+   "clip_id": 3,
+   "start": "00:50",
+   "end": "01:02",
+   "topic": "Stanno litigando con le agende: un corto circuito giudiziario",
+   "vector_description": "stanno litigando agende corto circuito giudiziario sanno problema senza precedenti avallato sospinto garlasco garofano sempio chiara poggi",
+   "summary": "lo sanno. Il problema è che stanno litigando con le agende. Questo è un corto circuito giudiziario senza precedenti avallato e sospinto e offuscato anche da una stampa che",
+   "speakers": [
+    "Il Commissario Spina"
+   ]
+  },
+  {
+   "clip_id": 4,
+   "start": "01:10",
+   "end": "01:23",
+   "topic": "La stampa traduce le parole della procuratrice Nanni a proprio piacimento",
+   "vector_description": "stampa traduce parole procuratrice nanni proprio piacimento virgolettando espressioni generale dottoressa attribuendole garlasco garofano sempio chiara poggi",
+   "summary": "virgolettando, le espressioni della procuratrice generale dottoressa Nanni a proprio piacimento attribuendole frasi sull'innocenza di Stasi e sul gravissimo errore giudiziario. Il Corriere ieri così ha fatto e anche il TG1. Almeno il",
+   "speakers": [
+    "Il Commissario Spina"
+   ]
+  },
+  {
+   "clip_id": 5,
+   "start": "02:19",
+   "end": "02:33",
+   "topic": "Stasi ha diritto a una giustizia seria e a una stampa seria",
+   "vector_description": "stasi diritto giustizia seria stampa permetto dire revisione chiaro finora tutti cittadini garlasco garofano sempio chiara poggi",
+   "summary": "Stasi? Io con questo non mi permetto di dire che Stasi non ha diritto alla revisione, sia chiaro finora, ma Stasi, come tutti i cittadini italiani, hanno diritto di avere una giustizia seria e soprattutto una stampa seria che segua un processo in modo serio. E mi vengono",
+   "speakers": [
+    "Il Commissario Spina"
+   ]
+  },
+  {
+   "clip_id": 6,
+   "start": "03:11",
+   "end": "03:24",
+   "topic": "L'impronta sul pigiama di Chiara Poggi è di una donna",
+   "vector_description": "impronta pigiama chiara poggi donna campo sempre ripeto ancora famosa stesso civardi garlasco garofano sempio",
+   "summary": "campo, perché ho sempre detto e lo ripeto ancora qua che la famosa impronta sul pigiama di Chiara Poggi, che lo stesso PM Civardi attribuisce all'assassino, è di una donna. E dov'è la persona di genere femminile indagata",
+   "speakers": [
+    "Il Commissario Spina"
+   ]
+  },
+  {
+   "clip_id": 7,
+   "start": "04:20",
+   "end": "04:33",
+   "topic": "La dottoressa Nanni: cinque nuovi elementi da controllare",
+   "vector_description": "dottoressa nanni cinque nuovi elementi controllare mostro pezzetto divulgato comunicato riteniamo base garlasco garofano sempio chiara poggi",
+   "summary": "mostro un pezzetto. &gt;&gt; È stato divulgato un comunicato, noi riteniamo che in base a dei nuovi elementi elementi o comunque a elementi che non sono stati",
+   "speakers": [
+    "Il Commissario Spina"
+   ]
+  },
+  {
+   "clip_id": 8,
+   "start": "05:40",
+   "end": "05:54",
+   "topic": "La difesa di Stasi ha acquisito la testimonianza del perito Testi",
+   "vector_description": "difesa stasi acquisito testimonianza perito testi nanni analizzata capire veramente oggi altra garlasco garofano sempio chiara poggi",
+   "summary": "Nanni va analizzata per capire veramente cosa ha detto e cosa non ha detto. Oggi c'è un'altra novità. La difesa di Stasi avrebbe acquisito la testimonianza da parte del perito Testi a proposito della sua perizia, Testi considerata un caposaldo della sentenza contro Stasi. È",
+   "speakers": [
+    "Il Commissario Spina"
+   ]
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "03:34",
+   "end": "03:48",
+   "topic": "Come si fa a gioire per un risultato che non è per niente definitivo?",
+   "vector_description": "gioire risultato niente definitivo compiuto dell istanza revisione presentata procura generale favore garlasco garofano sempio chiara poggi",
+   "summary": "compiuto? Come si fa quindi a gioire per un risultato che non è per niente definitivo dell'istanza di revisione presentata dalla Procura Generale a favore di Stasi, quando poi c'è la evidenza che l'accertamento dei fatti si",
+   "speakers": [
+    "Il Commissario Spina"
+   ]
+  },
+  {
+   "hook_id": 2,
+   "start": "04:54",
+   "end": "05:07",
+   "topic": "Secondo noi è necessario il giudizio di revisione",
+   "vector_description": "secondo necessario giudizio revisione richiesta facciamo competente autorità giudiziaria corte appello brescia garlasco garofano sempio chiara poggi",
+   "summary": "il giudizio di revisione ed è questa la richiesta che facciamo alla competente autorità giudiziaria che è la Corte d'Appello di Brescia. &gt;&gt; E quindi c'è bisogno di un giudizio, di un processo vero e proprio che accerterà",
+   "speakers": [
+    "Il Commissario Spina"
+   ]
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "07:57",
+   "end": "08:09",
+   "topic": "Ho la sensazione che ci stiano prendendo per il culo anche questa volta",
+   "vector_description": "sensazione stiano prendendo culo volta svolto disposizione soprattutto misura modo raccontata vicenda garlasco garofano sempio chiara poggi",
+   "summary": "svolto a disposizione. Ho la sensazione che ci stiano prendendo per il culo anche questa volta, soprattutto nella misura in cui e nel modo in cui viene raccontata questa vicenda giudiziaria. Non mi convince affatto. Vedo sempre",
+   "speakers": [
+    "Il Commissario Spina"
+   ]
+  },
+  {
+   "micro_id": 2,
+   "start": "08:19",
+   "end": "08:33",
+   "topic": "I professionisti seri invitano alla calma e alla riflessione",
+   "vector_description": "professionisti seri invitano calma riflessione bene analisi attenzione addirittura mettono virgolettati attribuendo garlasco garofano sempio chiara poggi",
+   "summary": "non va bene. I professionisti seri invitano alla calma, alla riflessione, all'analisi, all'attenzione. Non addirittura non mettono virgolettati attribuendo frasi a istituzioni che quelle frasi non potrebbero neanche produrle. E quindi ricordati che nulla è mai come sembra,",
+   "speakers": [
+    "Il Commissario Spina"
+   ]
+  }
+ ]
+}

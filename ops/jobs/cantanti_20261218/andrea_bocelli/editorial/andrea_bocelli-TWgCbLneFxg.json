@@ -1,0 +1,158 @@
+{
+ "group": "andrea_bocelli",
+ "video_url": "https://www.youtube.com/watch?v=TWgCbLneFxg",
+ "title": "L'intervista ad Andrea Bocelli | Che tempo che fa",
+ "channel": "NOVE",
+ "celebrity": "Andrea Bocelli",
+ "editorial_topics": [
+  "Andrea Bocelli"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Andrea Bocelli"
+ ],
+ "folder_id": "1fseLfzCm1yE-gkMvGivf4ZWvtEs_cxEZ",
+ "subfolder_name": "20261218-clips-TWgCbLneFxg",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:26",
+   "end": "00:40",
+   "topic": "Questo è il trentesimo anno di carriera, trent'anni incredibili di un successo planetario.",
+   "vector_description": "trentesimo anno carriera trent anni incredibili successo planetario vuoi dire paura piaceva andrea bocelli",
+   "summary": "Questo è il trentesimo anno di carriera, trent'anni incredibili di un successo planetario. Vuoi dire planetario fa paura. Mi piaceva più tre. Quello è ragione.",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:40",
+   "end": "00:51",
+   "topic": "Avrei preferito tre.",
+   "vector_description": "avrei preferito ragione stai trent anni successo tipo davvero riesce pochi immaginato andrea bocelli",
+   "summary": "Avrei preferito tre. Quello è ragione. Però stai, trent'anni di un successo di questo tipo è una cosa che davvero riesce a pochi, no? Ma tu non te l'hai mai immaginato?",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "02:58",
+   "end": "03:11",
+   "topic": "Quello che mi tocca fare è quando esce un disco nuovo, no?",
+   "vector_description": "tocca esce disco nuovo dicevamo detti rubo espressione tiziano terzani lavorato piace andrea bocelli",
+   "summary": "Quello che mi tocca fare è quando esce un disco nuovo, no? Eh. E sai, dicevamo prima, ci siamo detti, io di fatto rubo questa espressione a Tiziano Terzani, non ho mai lavorato di fatto perché ho sempre fatto quello che mi piace fare, no?",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "07:39",
+   "end": "07:51",
+   "topic": "Ti ha dato del parmigiano per farti passare la febbre?",
+   "vector_description": "dato parmigiano farti passare febbre dava volta stai male mangia sentito successo andrea bocelli",
+   "summary": "Ti ha dato del parmigiano per farti passare la febbre? No, quella... Lo dava a tutti, ogni volta che stai male mangia... ma io non si è mai sentito. No, questo è successo dopo, una volta che, non so se vuoi che te lo racconti, ma... Dimmi, dimmi.",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "09:29",
+   "end": "09:43",
+   "topic": "E sono fortunatissimo perché altrimenti magari avrei bevuto come tutti e come tanti fanno, con grave danno del",
+   "vector_description": "fortunatissimo altrimenti magari avrei bevuto tanti fanno grave danno voce così successo andrea bocelli",
+   "summary": "E sono fortunatissimo perché altrimenti magari avrei bevuto come tutti e come tanti fanno, con grave danno della mia voce. E così è successo per il fumo. Quando ero sempre in collegio fumavano tutti e io non potevo mica rimanere indietro, no?",
+   "speakers": []
+  },
+  {
+   "clip_id": 6,
+   "start": "12:30",
+   "end": "12:44",
+   "topic": "Cantare in quel modo con una canzone così.",
+   "vector_description": "cantare quel modo canzone così abbiamo trovato compromesso voluto cantassi quell impostazione andrea bocelli",
+   "summary": "Cantare in quel modo con una canzone così. E abbiamo trovato un compromesso, però lui ha voluto che la cantassi con quell'impostazione. E alla fine ha avuto ragione lui. Vedi? A giudicare dalle visualizzazioni. Vedi Andrea come è...",
+   "speakers": []
+  },
+  {
+   "clip_id": 7,
+   "start": "13:35",
+   "end": "13:48",
+   "topic": "Andrea, però bisogna avere fiducia nell'umanità, anche se è difficile in questo periodo, però...",
+   "vector_description": "andrea bisogna fiducia nell umanità difficile periodo senti preferisci cantare lirica passione andrea bocelli",
+   "summary": "Andrea, però bisogna avere fiducia nell'umanità, anche se è difficile in questo periodo, però... Senti, ma tu preferisci cantare pop o lirica? La mia passione è sempre stata per l'opera, di questo non ho mai fatto mistero.",
+   "speakers": []
+  },
+  {
+   "clip_id": 8,
+   "start": "14:45",
+   "end": "14:58",
+   "topic": "Ma soprattutto sul palco c'erano i tuoi figli anche?",
+   "vector_description": "soprattutto palco tuoi figli sfruttatore bene sfruttamento lavoro minorile parte virginia altri andrea bocelli",
+   "summary": "Ma soprattutto sul palco c'erano i tuoi figli anche? Eh sì, tutti e tre. Sono uno sfruttatore. Tutti e tre, va bene. Sfruttamento di lavoro, no, minorile no, perché a parte Virginia e altri mai...",
+   "speakers": []
+  },
+  {
+   "clip_id": 9,
+   "start": "15:28",
+   "end": "15:42",
+   "topic": "La cosa nacque un giorno, durante la pandemia, quando io feci quel concerto al Reggio di Parma, che poi andò,",
+   "vector_description": "nacque giorno durante pandemia feci quel concerto reggio parma andò insomma online andrea bocelli",
+   "summary": "La cosa nacque un giorno, durante la pandemia, quando io feci quel concerto al Reggio di Parma, che poi andò, insomma, online, no, dovevo cantare Alleluia, che ha tutte quelle parti in inglese che non finiscono mai, no?",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "10:20",
+   "end": "10:30",
+   "topic": "Ho detto ma voi siete mati, mai più fumati in tutta la vita.",
+   "vector_description": "mati fumati tutta vita vedi molto fortunato virtuoso scritto dovessi cantante cantanti andrea bocelli",
+   "summary": "Ho detto ma voi siete mati, mai più fumati in tutta la vita. Quindi vedi sono stato molto fortunato, non virtuoso, perché era già scritto che dovessi fare il cantante, i cantanti non...",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "16:03",
+   "end": "16:12",
+   "topic": "questo è un momento prestigiosissimo, è diventato anche un personaggio di Topolino, perché è diventato Andrea",
+   "vector_description": "momento prestigiosissimo diventato personaggio topolino andrea vocelli andrea bocelli",
+   "summary": "questo è un momento prestigiosissimo, è diventato anche un personaggio di Topolino, perché è diventato Andrea Vocelli.",
+   "speakers": []
+  },
+  {
+   "hook_id": 3,
+   "start": "16:54",
+   "end": "17:03",
+   "topic": "insomma, sappiate che Andrea c'è, ecco, e quindi potete...",
+   "vector_description": "insomma sappiate andrea potete penso solo volo tocca avuto paura dell aereo andrea bocelli",
+   "summary": "insomma, sappiate che Andrea c'è, ecco, e quindi potete... Penso solo alle ore di volo che mi tocca fare. Io ho sempre avuto paura dell'aereo, penso.",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:12",
+   "end": "02:21",
+   "topic": "Pensate.",
+   "vector_description": "pensate vabbè insomma storia iniziata sanremo giovani peraltro avevi andrea bocelli",
+   "summary": "Pensate. No, vabbè, insomma una storia iniziata nel 94 a Sanremo Giovani peraltro. Anche se tu avevi già 30...",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "06:04",
+   "end": "06:13",
+   "topic": "Sì, è un bel posto, però insomma non è neanche tanto facile da raggiungere, no?",
+   "vector_description": "posto insomma neanche tanto facile raggiungere epocale andrea bocelli",
+   "summary": "Sì, è un bel posto, però insomma non è neanche tanto facile da raggiungere, no? Beh però insomma è stata una cosa epocale eh?",
+   "speakers": []
+  },
+  {
+   "micro_id": 3,
+   "start": "07:52",
+   "end": "08:00",
+   "topic": "Una volta mi ha invitato, sono andato a Modena a casa sua e sono arrivato in questa stanza, c'era un tavolo ap",
+   "vector_description": "volta invitato andato modena casa arrivato stanza tavolo apparecchiato salatini dolci andrea bocelli",
+   "summary": "Una volta mi ha invitato, sono andato a Modena a casa sua e sono arrivato in questa stanza, c'era un tavolo apparecchiato con tutti i salatini dolci, c'era di tutto, no?",
+   "speakers": []
+  }
+ ]
+}

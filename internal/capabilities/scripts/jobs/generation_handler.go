@@ -58,6 +58,34 @@ type GenerateJobHandler struct {
 	longformLane       *LongformLane
 	longformMinScenes  int
 	longformRetryAfter int
+	// diskGate is the optional shared mount-capacity admission gate (#136).
+	diskGate          DiskAdmissionGate
+	diskEstimateBytes int64
+}
+
+// DiskReservation is the minimal lease contract the handler needs: releasing
+// once returns the reserved bytes/inodes to the shared mount ledger.
+type DiskReservation interface {
+	Release()
+}
+
+// DiskAdmissionGate is the narrow port implemented by the shared
+// internal/platform/diskbudget gate. Keeping it in the jobs package avoids a
+// capability→platform import while still making the gate mandatory whenever
+// it is wired.
+type DiskAdmissionGate interface {
+	Acquire(owner string, estimateBytes int64) (DiskReservation, error)
+}
+
+// SetDiskAdmissionGate installs the shared disk/inode admission gate for
+// heavy longform jobs. estimateBytes is the conservative peak estimate for
+// one 90-scene job; <=0 disables the gate check.
+func (h *GenerateJobHandler) SetDiskAdmissionGate(gate DiskAdmissionGate, estimateBytes int64) {
+	if h == nil {
+		return
+	}
+	h.diskGate = gate
+	h.diskEstimateBytes = estimateBytes
 }
 
 // SetLongformLane wires the process-wide heavy-job semaphore. maxConcurrent
@@ -113,10 +141,13 @@ func NewGenerateJobHandler(
 // (nil, nil) when the job is not longform or the lane is disabled, and
 // (nil, deferral) when another longform holds the slot.
 func (h *GenerateJobHandler) acquireLongformLane(env *domainScript.GenerationEnvelopeV2) (func(), error) {
-	if h == nil || h.longformLane == nil || !IsLongformEnvelope(env, h.longformMinScenes) {
+	if h == nil || !IsLongformEnvelope(env, h.longformMinScenes) {
 		return nil, nil
 	}
-	if !h.longformLane.TryAcquire() {
+	if h.longformLane == nil && (h.diskGate == nil || h.diskEstimateBytes <= 0) {
+		return nil, nil
+	}
+	if h.longformLane != nil && !h.longformLane.TryAcquire() {
 		if h.log != nil {
 			h.log.Debug("script_longform_deferred",
 				zap.Int("lane_capacity", h.longformLane.Capacity()),
@@ -125,7 +156,38 @@ func (h *GenerateJobHandler) acquireLongformLane(env *domainScript.GenerationEnv
 		return nil, job.DeferredAfter(longformRetryDelay(h.longformRetryAfter),
 			"script longform lane busy: retry when the running longform finishes")
 	}
-	return h.longformLane.Release, nil
+	var diskLease DiskReservation
+	if h.diskGate != nil && h.diskEstimateBytes > 0 {
+		owner := fmt.Sprintf("script.generate:%s:%d", "longform", time.Now().UnixNano())
+		lease, err := h.diskGate.Acquire(owner, h.diskEstimateBytes)
+		if err != nil {
+			if h.longformLane != nil {
+				h.longformLane.Release()
+			}
+			reason := err.Error()
+			retryAfter := longformRetryDelay(h.longformRetryAfter)
+			// Typed disk denial carries its own retry-after when available.
+			if retry, ok := err.(interface{ RetryDelay() time.Duration }); ok && retry.RetryDelay() > 0 {
+				retryAfter = retry.RetryDelay()
+			}
+			if h.log != nil {
+				h.log.Warn("script_longform_deferred",
+					zap.String("reason", "disk admission denied"),
+					zap.String("detail", reason))
+			}
+			return nil, job.DeferredAfter(retryAfter, "script longform disk admission denied: "+reason)
+		}
+		diskLease = lease
+	}
+	release := func() {
+		if diskLease != nil {
+			diskLease.Release()
+		}
+		if h.longformLane != nil {
+			h.longformLane.Release()
+		}
+	}
+	return release, nil
 }
 
 func (h *GenerateJobHandler) SetArtifactTempRoot(root string) {

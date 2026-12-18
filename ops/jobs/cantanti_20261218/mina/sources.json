@@ -1,0 +1,46 @@
+{
+ "mina": {
+  "query": "Mina intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Mina",
+  "channel": "88sidann",
+  "channels": [
+   "88sidann",
+   "firdus kochbekyan",
+   "SpettacoloEU",
+   "MEMORYHOME",
+   "N&N Dub Stuff"
+  ],
+  "folder_id": "1pMMW6giM4-6xfhH5MN5WHdb6VNeRg6bU",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=hRXkL70o5VE",
+   "https://www.youtube.com/watch?v=EzJuvstvu4g",
+   "https://www.youtube.com/watch?v=s7xfmJVQR1M",
+   "https://www.youtube.com/watch?v=vLK3IInf35Y",
+   "https://www.youtube.com/watch?v=q0VMb8_V5kE"
+  ],
+  "titles": [
+   "Carmelo Bene ospite di Gianni Minà a Blitz (1982) + Intervista su Pinocchio (1981)",
+   "Gianni Mina intervista Adriano Celentano 1980  (completo)",
+   "Ludovica Nasti, intervista Mina Settembre 3",
+   "Gianni Mina' intervista un cattivissimo Muhammad Ali' - 1975",
+   "Intervista Doppia: Mina e Tsuyu - My Hero Academia - N&N"
+  ],
+  "durations": [
+   1272,
+   682,
+   430,
+   186,
+   699
+  ],
+  "upload_dates": [
+   "20220531",
+   "20191112",
+   "20250112",
+   "20211029",
+   "20230326"
+  ]
+ }
+}

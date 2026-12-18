@@ -1,0 +1,132 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=0pTDmz6D8Xc",
+ "title": "Che Tempo Che fa | L'intervista ad Antonello Venditti",
+ "channel": "NOVE",
+ "subject": "Antonello Venditti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:18",
+   "end": "01:31",
+   "topic": "Sì?",
+   "vector_description": "cantare sarei cantante discorso portato scrittura diciamolo stiamo parlando nessuno vorrei musica antonello venditti",
+   "summary": "Sì? ...ha da cantare. Che sei tu. Sarei io. Ah, il cantante ha da cantare. Il discorso è questo, no? Mi ha portato alla scrittura di questo... Però diciamolo, perché stiamo parlando di una cosa che nessuno... Eh sì, io vorrei la musica leggera..."
+  },
+  {
+   "clip_id": 2,
+   "start": "01:59",
+   "end": "02:09",
+   "topic": "Ma la musica non ha una legge, non ha niente.",
+   "vector_description": "musica legge niente affidata multinazionali sanremo talent scritto vera propria antonello venditti",
+   "summary": "Ma la musica non ha una legge, non ha niente. È affidata o alle multinazionali o a Sanremo. O a Talent o a Sanremo. E tu hai scritto una vera e propria legge?"
+  },
+  {
+   "clip_id": 3,
+   "start": "04:20",
+   "end": "04:34",
+   "topic": "Ma lì ci sono canzoni interessantissime, perché io tre canzoni di questo album non le ho mai cantate dal vivo,",
+   "vector_description": "canzoni interessantissime album cantate vivo ottimista ricordate nasce piedi antonello venditti",
+   "summary": "Ma lì ci sono canzoni interessantissime, perché io tre canzoni di questo album non le ho mai cantate dal vivo, che sono L'Ottimista. Vi ricordate L'Ottimista nasce in piedi?"
+  },
+  {
+   "clip_id": 4,
+   "start": "06:49",
+   "end": "06:58",
+   "topic": "Certo.",
+   "vector_description": "certo stadio stavi dovevi dimostrare pioveva prendevamo pioggia gregori veniva partite antonello venditti",
+   "summary": "Certo. Come allo stadio. Stavi allo stadio, quindi dovevi dimostrare... Certo. Quindi se pioveva, prendevamo la pioggia. Ma anche De Gregori veniva o viene alle partite?"
+  },
+  {
+   "clip_id": 5,
+   "start": "10:48",
+   "end": "10:58",
+   "topic": "Ma ormai è passato...",
+   "vector_description": "ormai passato facciamo vedere gregori checo zalone posso entro niente espulso vita antonello venditti",
+   "summary": "Ma ormai è passato... Ma non fai... Facciamo vedere un po' di... Ormai De Gregori sta con Checo Zalone. Io non posso... Cioè non c'entro più niente, sono stato espulso dalla sua vita di nuovo. Ma lo dici con amarezza?"
+  },
+  {
+   "clip_id": 6,
+   "start": "13:55",
+   "end": "14:09",
+   "topic": "E qui ha detto, la faccia come voglio.",
+   "vector_description": "faccia voglio incazzavo fine fatta canzone invece parte altro belle canzoni mondo antonello venditti",
+   "summary": "E qui ha detto, la faccia come voglio. E io mi incazzavo. Ma perché non fa? Alla fine l'ho fatta. Questa canzone, invece, parte da un altro, è una delle più belle canzoni del mondo."
+  },
+  {
+   "clip_id": 7,
+   "start": "14:31",
+   "end": "14:44",
+   "topic": "Quindi ho riscritto il testo e ho fatto un arrangiamento che una canzone più vendittiana di questa non c'è.",
+   "vector_description": "riscritto testo arrangiamento canzone vendittiana eccolo fondamentale volta vita antonello venditti",
+   "summary": "Quindi ho riscritto il testo e ho fatto un arrangiamento che una canzone più vendittiana di questa non c'è. Eccolo qua. E poi c'è una cosa fondamentale, cioè che per la prima volta in vita mia"
+  },
+  {
+   "clip_id": 8,
+   "start": "15:10",
+   "end": "15:23",
+   "topic": "No, adesso diciamo...",
+   "vector_description": "adesso diciamo cantare notte degli esami possono assolutamente sapere sennò ormai alcune antonello venditti",
+   "summary": "No, adesso diciamo... Si può cantare Notte Prima degli Esami? Si può fare. Loro la possono cantare? Assolutamente. No, per sapere. Sennò, perché ormai ci sono alcune canzoni che non hanno più autore, appartengono alle persone, alla gente."
+  },
+  {
+   "clip_id": 9,
+   "start": "17:44",
+   "end": "17:58",
+   "topic": "È un modo per tenersi stretti i 18 anni, 20 anni, insomma, quello che...",
+   "vector_description": "modo tenersi stretti anni insomma luogo vita madre professoressa latina greve momento antonello venditti",
+   "summary": "È un modo per tenersi stretti i 18 anni, 20 anni, insomma, quello che... Sì, ma anche perché era il luogo della mia vita, c'era mia madre, che era professoressa di Latina e Greve, quindi... E poi è il momento della vita in cui si può costruire il futuro, dove tutto può ancora succedere, no?"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:55",
+   "end": "04:04",
+   "topic": "Senti, l'album Cuore, nel 1984, fu, diciamo, un disco intimo, diciamo, molto più intimo, per esempio, rispetto",
+   "vector_description": "senti album cuore diciamo disco intimo molto esempio rispetto sottosegno pesci antonello venditti",
+   "summary": "Senti, l'album Cuore, nel 1984, fu, diciamo, un disco intimo, diciamo, molto più intimo, per esempio, rispetto al Sottosegno dei Pesci, no?"
+  },
+  {
+   "hook_id": 2,
+   "start": "08:21",
+   "end": "08:28",
+   "topic": "Tra parentesi, adesso, mentre io sto facendo questa bellissima intervista, la Roma sta giocando.",
+   "vector_description": "parentesi adesso mentre facendo bellissima intervista roma giocando vuoi sapere antonello venditti",
+   "summary": "Tra parentesi, adesso, mentre io sto facendo questa bellissima intervista, la Roma sta giocando. Vuoi sapere?"
+  },
+  {
+   "hook_id": 3,
+   "start": "12:11",
+   "end": "12:18",
+   "topic": "Perché deve avere tutto.",
+   "vector_description": "deve somma degli errori perfezione fosse genuano perdonato antonello venditti",
+   "summary": "Perché deve avere tutto. E' la somma degli errori che fa la perfezione. E quindi il fatto che fosse genuano va perdonato. Lui?"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:18",
+   "end": "00:27",
+   "topic": "No, no, dopo, anche mai.",
+   "vector_description": "anni dall uscita dell album cuore guarda abbiamo antonello venditti",
+   "summary": "No, no, dopo, anche mai. No, no, come no, questa è... Oh, 40 anni dall'uscita dell'album Cuore, guarda qua che cosa abbiamo."
+  },
+  {
+   "micro_id": 2,
+   "start": "04:08",
+   "end": "04:17",
+   "topic": "Conteneva ci vorrebbe un amico.",
+   "vector_description": "conteneva vorrebbe amico esatto faccio anni notte esame diventa canzone iconica himno antonello venditti",
+   "summary": "Conteneva ci vorrebbe un amico. Esatto, cioè, quindi, io non è che faccio i 40 anni di notte prima di esame che diventa la canzone iconica. È un himno, poi lo cantiamo tutti, eh?"
+  },
+  {
+   "micro_id": 3,
+   "start": "10:05",
+   "end": "10:15",
+   "topic": "Ero andato a fare il provino per la Rai.",
+   "vector_description": "andato provino siccome verrò roma successo quarant anni vedere colosseo antonello venditti",
+   "summary": "Ero andato a fare il provino per la Rai. Prima ha detto, siccome non verrò mai più a Roma, poi è successo, eh. Quarant'anni dopo, ma è successo. Sono andato a vedere il Colosseo."
+  }
+ ]
+}

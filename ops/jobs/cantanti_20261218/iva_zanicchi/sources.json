@@ -1,0 +1,46 @@
+{
+ "iva_zanicchi": {
+  "query": "Iva Zanicchi intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Iva Zanicchi",
+  "channel": "NOVE",
+  "channels": [
+   "NOVE",
+   "Rai",
+   "Rai",
+   "Rai",
+   "EmaP"
+  ],
+  "folder_id": "1nQd2gtBvClMx82UgLANZmDkzm2At_KDQ",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=s4QrcU7cpds",
+   "https://www.youtube.com/watch?v=VTRfFUa_etk",
+   "https://www.youtube.com/watch?v=BK0K69xGe9s",
+   "https://www.youtube.com/watch?v=tj8Zjxl5YPE",
+   "https://www.youtube.com/watch?v=prRn1ihaigk"
+  ],
+  "titles": [
+   "L'intervista a Iva Zanicchi | Che tempo che fa",
+   "I giovani del pubblico intervistano Iva Zanicchi - Domenica In 01/11/2026",
+   "Intervista a Iva Zanicchi - Io e te 22/07/2020",
+   "\"L'intervista vip\" - Iva Zanicchi - Citofonare Rai2 20/02/2022",
+   "Iva Zanicchi - Intervista + Ti Amo (Premiatissima 1984)"
+  ],
+  "durations": [
+   506,
+   323,
+   1916,
+   1829,
+   516
+  ],
+  "upload_dates": [
+   "20251117",
+   "20261103",
+   "20200722",
+   "20220220",
+   "20261206"
+  ]
+ }
+}

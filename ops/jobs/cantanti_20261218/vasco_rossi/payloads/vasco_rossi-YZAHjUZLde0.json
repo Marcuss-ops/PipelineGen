@@ -1,0 +1,641 @@
+{
+ "url": "https://www.youtube.com/watch?v=YZAHjUZLde0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "16sXz8kIGM7OXdSIg37xmFTz0o-a9mRu8",
+  "subfolder_name": "20261218-clips-YZAHjUZLde0",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "08:00",
+   "end": "08:14",
+   "name": "estremismo che c'è capisci nei Toni violenti che vengono usati sempre capito dai politici Insomma sento questa",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "estremismo che c'è capisci nei Toni violenti che vengono usati sempre capito dai politici Insomma sento questa valanga di ignoranza della quale io ho scritto una canzone che sarà nel prossimo album che sia cristianesimo",
+   "topics": [
+    "estremismo che c'è capisci nei Toni violenti che vengono usati sempre capito dai politici Insomma sento questa",
+    "estremismo",
+    "capisci",
+    "toni",
+    "violenti",
+    "usati",
+    "capito",
+    "politici",
+    "insomma",
+    "sento",
+    "valanga",
+    "ignoranza",
+    "scritto",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "estremismo",
+    "capisci",
+    "toni",
+    "violenti",
+    "usati",
+    "capito",
+    "politici",
+    "insomma",
+    "sento",
+    "valanga",
+    "ignoranza",
+    "scritto",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "11:48",
+   "end": "12:01",
+   "name": "non è che risolve il problema della solitudine La solitudine non si riesce mai a diventare uno si rimane sempr",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "non è che risolve il problema della solitudine La solitudine non si riesce mai a diventare uno si rimane sempre due e questo è una realtà anche questa che insomma io da giovane invece sognavo",
+   "topics": [
+    "non è che risolve il problema della solitudine La solitudine non si riesce mai a diventare uno si rimane sempr",
+    "risolve",
+    "problema",
+    "solitudine",
+    "riesce",
+    "diventare",
+    "rimane",
+    "realtà",
+    "insomma",
+    "giovane",
+    "invece",
+    "sognavo",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "risolve",
+    "problema",
+    "solitudine",
+    "riesce",
+    "diventare",
+    "rimane",
+    "realtà",
+    "insomma",
+    "giovane",
+    "invece",
+    "sognavo",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "13:54",
+   "end": "14:08",
+   "name": "dentro le mie canzoni insomma siamo tutti Vasco Rossi Siamo tutti insieme sicuramente parliamo un po' dell'alb",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "dentro le mie canzoni insomma siamo tutti Vasco Rossi Siamo tutti insieme sicuramente parliamo un po' dell'album del tuo nuovo album che uscirà il 12 11",
+   "topics": [
+    "dentro le mie canzoni insomma siamo tutti Vasco Rossi Siamo tutti insieme sicuramente parliamo un po' dell'alb",
+    "dentro",
+    "canzoni",
+    "insomma",
+    "vasco",
+    "rossi",
+    "insieme",
+    "sicuramente",
+    "parliamo",
+    "dell",
+    "album",
+    "nuovo",
+    "uscirà"
+   ],
+   "tags": [
+    "dentro",
+    "canzoni",
+    "insomma",
+    "vasco",
+    "rossi",
+    "insieme",
+    "sicuramente",
+    "parliamo",
+    "dell",
+    "album",
+    "nuovo",
+    "uscirà"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "14:45",
+   "end": "14:58",
+   "name": "la cosa comunque è una cosa importante l'album Ecco l'album è praticamente il Diciamo che la conclusione di un",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "la cosa comunque è una cosa importante l'album Ecco l'album è praticamente il Diciamo che la conclusione di un discorso cominciato con la verità",
+   "topics": [
+    "la cosa comunque è una cosa importante l'album Ecco l'album è praticamente il Diciamo che la conclusione di un",
+    "comunque",
+    "importante",
+    "album",
+    "praticamente",
+    "diciamo",
+    "conclusione",
+    "discorso",
+    "cominciato",
+    "verità",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "comunque",
+    "importante",
+    "album",
+    "praticamente",
+    "diciamo",
+    "conclusione",
+    "discorso",
+    "cominciato",
+    "verità",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "16:56",
+   "end": "17:09",
+   "name": "capisci quando mai è stato buttato via una canzone d'amore non si butta vero che sono l'amore e infatti il gio",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "capisci quando mai è stato buttato via una canzone d'amore non si butta vero che sono l'amore e infatti il gioco proprio lì della canzone Il fatto che in effetti una storia e alla fine Insomma",
+   "topics": [
+    "capisci quando mai è stato buttato via una canzone d'amore non si butta vero che sono l'amore e infatti il gio",
+    "capisci",
+    "buttato",
+    "canzone",
+    "amore",
+    "butta",
+    "vero",
+    "infatti",
+    "gioco",
+    "proprio",
+    "effetti",
+    "storia",
+    "fine",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "capisci",
+    "buttato",
+    "canzone",
+    "amore",
+    "butta",
+    "vero",
+    "infatti",
+    "gioco",
+    "proprio",
+    "effetti",
+    "storia",
+    "fine",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "21:29",
+   "end": "21:41",
+   "name": "cerchi di soddisfare le sue aspettative capito perché per avere il suo amore Capisci quindi comincia a cercare",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "cerchi di soddisfare le sue aspettative capito perché per avere il suo amore Capisci quindi comincia a cercare di soddisfare le aspettative della madre del padre della famiglia degli amici del",
+   "topics": [
+    "cerchi di soddisfare le sue aspettative capito perché per avere il suo amore Capisci quindi comincia a cercare",
+    "cerchi",
+    "soddisfare",
+    "aspettative",
+    "capito",
+    "amore",
+    "capisci",
+    "comincia",
+    "cercare",
+    "madre",
+    "padre",
+    "famiglia",
+    "degli",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "cerchi",
+    "soddisfare",
+    "aspettative",
+    "capito",
+    "amore",
+    "capisci",
+    "comincia",
+    "cercare",
+    "madre",
+    "padre",
+    "famiglia",
+    "degli",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "22:57",
+   "end": "23:10",
+   "name": "la nazionale italiana di calcio eh Esatto contro è una partita importantissima contro la Svizzera Eh noi sarem",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "la nazionale italiana di calcio eh Esatto contro è una partita importantissima contro la Svizzera Eh noi saremo lì perché siamo radio ufficiale della nazionale italiana di calcio allora quel giorno allo stadio suoneremo La tua canzone va bene Ehi",
+   "topics": [
+    "la nazionale italiana di calcio eh Esatto contro è una partita importantissima contro la Svizzera Eh noi sarem",
+    "nazionale",
+    "italiana",
+    "calcio",
+    "esatto",
+    "contro",
+    "partita",
+    "importantissima",
+    "svizzera",
+    "saremo",
+    "radio",
+    "ufficiale",
+    "quel",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "nazionale",
+    "italiana",
+    "calcio",
+    "esatto",
+    "contro",
+    "partita",
+    "importantissima",
+    "svizzera",
+    "saremo",
+    "radio",
+    "ufficiale",
+    "quel",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "29:17",
+   "end": "29:29",
+   "name": "quindi avevo paura di portare lei non è che dopo abbiamo detto c'hai paura mi dicono dicono come sempre perché",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "quindi avevo paura di portare lei non è che dopo abbiamo detto c'hai paura mi dicono dicono come sempre perché hai paura ma che paura Io ho mai avuto paura di",
+   "topics": [
+    "quindi avevo paura di portare lei non è che dopo abbiamo detto c'hai paura mi dicono dicono come sempre perché",
+    "avevo",
+    "paura",
+    "portare",
+    "abbiamo",
+    "dicono",
+    "avuto",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "avevo",
+    "paura",
+    "portare",
+    "abbiamo",
+    "dicono",
+    "avuto",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "30:28",
+   "end": "30:41",
+   "name": "e poi possibilità di parlare direttamente È fondamentale capito questo Bene ragazzi ti lasciamo andare grazie",
+   "category": "interview",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "e poi possibilità di parlare direttamente È fondamentale capito questo Bene ragazzi ti lasciamo andare grazie grazie Vasco Rossi Allora ricordiamo l'album che uscirà il 12 novembre e poi il tour",
+   "topics": [
+    "e poi possibilità di parlare direttamente È fondamentale capito questo Bene ragazzi ti lasciamo andare grazie",
+    "possibilità",
+    "parlare",
+    "direttamente",
+    "fondamentale",
+    "capito",
+    "bene",
+    "ragazzi",
+    "lasciamo",
+    "andare",
+    "grazie",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "possibilità",
+    "parlare",
+    "direttamente",
+    "fondamentale",
+    "capito",
+    "bene",
+    "ragazzi",
+    "lasciamo",
+    "andare",
+    "grazie",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "15:03",
+   "end": "15:13",
+   "name": "comuni della verità Cos'è questo Qual è la verità ormai quello si capisce più niente quindi tutti hanno la ver",
+   "category": "hook",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "comuni della verità Cos'è questo Qual è la verità ormai quello si capisce più niente quindi tutti hanno la verità in tasca si confonde l'opinione con la",
+   "topics": [
+    "comuni della verità Cos'è questo Qual è la verità ormai quello si capisce più niente quindi tutti hanno la ver",
+    "comuni",
+    "verità",
+    "qual",
+    "ormai",
+    "capisce",
+    "niente",
+    "tasca",
+    "confonde",
+    "opinione",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "comuni",
+    "verità",
+    "qual",
+    "ormai",
+    "capisce",
+    "niente",
+    "tasca",
+    "confonde",
+    "opinione",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "16:36",
+   "end": "16:45",
+   "name": "è onirico poi Ecco Poi è arrivato il primo pezzo del singolo una canzone d'amore buttata via che probabilmente",
+   "category": "hook",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "è onirico poi Ecco Poi è arrivato il primo pezzo del singolo una canzone d'amore buttata via che probabilmente",
+   "topics": [
+    "è onirico poi Ecco Poi è arrivato il primo pezzo del singolo una canzone d'amore buttata via che probabilmente",
+    "onirico",
+    "arrivato",
+    "primo",
+    "pezzo",
+    "singolo",
+    "canzone",
+    "amore",
+    "buttata",
+    "probabilmente",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "onirico",
+    "arrivato",
+    "primo",
+    "pezzo",
+    "singolo",
+    "canzone",
+    "amore",
+    "buttata",
+    "probabilmente",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "22:06",
+   "end": "22:16",
+   "name": "senso perché qualcuno ti ama se nessuno ti ama la tua vita non ha senso perché la vita non ha senso è quello q",
+   "category": "hook",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "senso perché qualcuno ti ama se nessuno ti ama la tua vita non ha senso perché la vita non ha senso è quello quindi L'amore è",
+   "topics": [
+    "senso perché qualcuno ti ama se nessuno ti ama la tua vita non ha senso perché la vita non ha senso è quello q",
+    "senso",
+    "qualcuno",
+    "nessuno",
+    "vita",
+    "amore",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "senso",
+    "qualcuno",
+    "nessuno",
+    "vita",
+    "amore",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "07:27",
+   "end": "07:36",
+   "name": "ieri l'altro giorno con i giornali e a un certo punto io cioè in una canzone dove parlo del fatto che sento ul",
+   "category": "micro",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "ieri l'altro giorno con i giornali e a un certo punto io cioè in una canzone dove parlo del fatto che sento ultimamente il prossimo disco Tra",
+   "topics": [
+    "ieri l'altro giorno con i giornali e a un certo punto io cioè in una canzone dove parlo del fatto che sento ul",
+    "ieri",
+    "altro",
+    "giorno",
+    "giornali",
+    "certo",
+    "punto",
+    "canzone",
+    "parlo",
+    "sento",
+    "ultimamente",
+    "prossimo",
+    "disco",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "ieri",
+    "altro",
+    "giorno",
+    "giornali",
+    "certo",
+    "punto",
+    "canzone",
+    "parlo",
+    "sento",
+    "ultimamente",
+    "prossimo",
+    "disco",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "13:24",
+   "end": "13:34",
+   "name": "perché in realtà sono come voi quando io non canto e non mi esprimo con le canzoni quindi do voce a queste cos",
+   "category": "micro",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "perché in realtà sono come voi quando io non canto e non mi esprimo con le canzoni quindi do voce a queste cose che abbiamo dentro ecco io sono proprio mi",
+   "topics": [
+    "perché in realtà sono come voi quando io non canto e non mi esprimo con le canzoni quindi do voce a queste cos",
+    "realtà",
+    "canto",
+    "esprimo",
+    "canzoni",
+    "voce",
+    "queste",
+    "cose",
+    "abbiamo",
+    "dentro",
+    "proprio",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "realtà",
+    "canto",
+    "esprimo",
+    "canzoni",
+    "voce",
+    "queste",
+    "cose",
+    "abbiamo",
+    "dentro",
+    "proprio",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "22:16",
+   "end": "22:25",
+   "name": "la cosa più anche questo L'amore è la cosa più importante perché quello che dà senso tutto per esempio io che",
+   "category": "micro",
+   "source_title": "Radio Italia: INTERVISTA A VASCO ROSSI (15/10/2021)",
+   "source_channel": "Radio Italia - Solo musica Italiana",
+   "summary": "la cosa più anche questo L'amore è la cosa più importante perché quello che dà senso tutto per esempio io che ho scritto Voglio trovare un senso questa",
+   "topics": [
+    "la cosa più anche questo L'amore è la cosa più importante perché quello che dà senso tutto per esempio io che",
+    "amore",
+    "importante",
+    "senso",
+    "esempio",
+    "scritto",
+    "voglio",
+    "trovare",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "amore",
+    "importante",
+    "senso",
+    "esempio",
+    "scritto",
+    "voglio",
+    "trovare",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  }
+ ]
+}

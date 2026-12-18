@@ -1,0 +1,46 @@
+{
+ "rita_pavone": {
+  "query": "Rita Pavone intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Rita Pavone",
+  "channel": "LA VOCE DELLO SPETTACOLO",
+  "channels": [
+   "LA VOCE DELLO SPETTACOLO",
+   "nunval",
+   "ClassiCult",
+   "Silvia Arosio",
+   "Emanuele Di Luca"
+  ],
+  "folder_id": "1VJx818UXpM7tVTC1BQpq-2xRPt7nF8dr",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=PPY4Hi0fAgc",
+   "https://www.youtube.com/watch?v=S3wt--BSEc4",
+   "https://www.youtube.com/watch?v=9r5CIHWw5z0",
+   "https://www.youtube.com/watch?v=Jv_65iTnnFk",
+   "https://www.youtube.com/watch?v=fZA8nm4SzzI"
+  ],
+  "titles": [
+   "\"LO SPECIALE\" LA VOCE DELLO SPETTACOLO - INTERVISTA A RITA PAVONE \"ORA O MAI PIU' \" RAIUNO",
+   "RITA PAVONE E TEDDY RENO intervista",
+   "Intervista a Rita Pavone - prima giornata della XXIII edizione de Il Libro Possibile",
+   "Rita Pavone: intervista per Riflettori su Magazine",
+   "GUARDA LA LUNA #5 - Intervista a Rita Pavone"
+  ],
+  "durations": [
+   200,
+   853,
+   160,
+   1881,
+   1476
+  ],
+  "upload_dates": [
+   "20250301",
+   "20260212",
+   "20250710",
+   "20210824",
+   "20200618"
+  ]
+ }
+}

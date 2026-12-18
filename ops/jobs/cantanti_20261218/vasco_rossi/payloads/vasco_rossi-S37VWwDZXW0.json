@@ -1,0 +1,383 @@
+{
+ "url": "https://www.youtube.com/watch?v=S37VWwDZXW0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "16sXz8kIGM7OXdSIg37xmFTz0o-a9mRu8",
+  "subfolder_name": "20261218-clips-S37VWwDZXW0",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "01:49",
+   "end": "02:03",
+   "name": "Tu cosa ti aspetti dalla vita?",
+   "category": "interview",
+   "source_title": "Vasco magico ed esemplare in un'intervista.. del 1985",
+   "source_channel": "Franco Tempesta",
+   "summary": "Tu cosa ti aspetti dalla vita? Tanti soldi e soprattutto di star bene, di star tranquillo. tranquillo. Il successo cos'è per te? Ma per il momento un grosso casino.",
+   "topics": [
+    "Tu cosa ti aspetti dalla vita?",
+    "aspetti",
+    "vita",
+    "tanti",
+    "soldi",
+    "soprattutto",
+    "star",
+    "bene",
+    "tranquillo",
+    "successo",
+    "momento",
+    "grosso",
+    "casino",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "aspetti",
+    "vita",
+    "tanti",
+    "soldi",
+    "soprattutto",
+    "star",
+    "bene",
+    "tranquillo",
+    "successo",
+    "momento",
+    "grosso",
+    "casino",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "02:03",
+   "end": "02:15",
+   "name": "È un po' una complicazione della vita.",
+   "category": "interview",
+   "source_title": "Vasco magico ed esemplare in un'intervista.. del 1985",
+   "source_channel": "Franco Tempesta",
+   "summary": "È un po' una complicazione della vita. Però è quello che volevo, cioè e quindi va bene. Senti, sei primo in classifica sempre, non toppi mai, perché piaci tanto?",
+   "topics": [
+    "È un po' una complicazione della vita.",
+    "complicazione",
+    "vita",
+    "volevo",
+    "bene",
+    "senti",
+    "primo",
+    "classifica",
+    "toppi",
+    "piaci",
+    "tanto",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "complicazione",
+    "vita",
+    "volevo",
+    "bene",
+    "senti",
+    "primo",
+    "classifica",
+    "toppi",
+    "piaci",
+    "tanto",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "02:28",
+   "end": "02:41",
+   "name": "E ne ho un sacco di domande, certo.",
+   "category": "interview",
+   "source_title": "Vasco magico ed esemplare in un'intervista.. del 1985",
+   "source_channel": "Franco Tempesta",
+   "summary": "E ne ho un sacco di domande, certo. Beh, abbiamo qui Vasco Rossi, come minimo ti ti teniamo almeno 10 minuti qui a chiacchierare con noi. Sei sempre sotto stress, sempre una vita spericolata, come dici tu. Che cosa o chi ti dà forza?",
+   "topics": [
+    "E ne ho un sacco di domande, certo.",
+    "sacco",
+    "domande",
+    "certo",
+    "abbiamo",
+    "vasco",
+    "rossi",
+    "minimo",
+    "teniamo",
+    "almeno",
+    "minuti",
+    "chiacchierare",
+    "sotto"
+   ],
+   "tags": [
+    "sacco",
+    "domande",
+    "certo",
+    "abbiamo",
+    "vasco",
+    "rossi",
+    "minimo",
+    "teniamo",
+    "almeno",
+    "minuti",
+    "chiacchierare",
+    "sotto"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "02:42",
+   "end": "02:55",
+   "name": "Mhm.",
+   "category": "interview",
+   "source_title": "Vasco magico ed esemplare in un'intervista.. del 1985",
+   "source_channel": "Franco Tempesta",
+   "summary": "Mhm. Ma molto il fatto della il fatto delle della passione, capito? Io le canzoni le faccio perché mi vengono e cantare davanti alla gente è un è un piacere enorme. enorme. È difficile il rapporto con il pubblico?",
+   "topics": [
+    "Mhm.",
+    "molto",
+    "passione",
+    "capito",
+    "canzoni",
+    "faccio",
+    "cantare",
+    "davanti",
+    "gente",
+    "piacere",
+    "enorme",
+    "difficile",
+    "rapporto",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "molto",
+    "passione",
+    "capito",
+    "canzoni",
+    "faccio",
+    "cantare",
+    "davanti",
+    "gente",
+    "piacere",
+    "enorme",
+    "difficile",
+    "rapporto",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "03:41",
+   "end": "03:55",
+   "name": "Senti, io sono una grossa vaschista, pensando alla tua musica mi viene in mente un Vasco Rossi duro, spietato,",
+   "category": "interview",
+   "source_title": "Vasco magico ed esemplare in un'intervista.. del 1985",
+   "source_channel": "Franco Tempesta",
+   "summary": "Senti, io sono una grossa vaschista, pensando alla tua musica mi viene in mente un Vasco Rossi duro, spietato, ironico, Portatemi Dio, Ti taglio la gola, così l'ultimo album, e un Vasco Rossi dolcissimo, invece, che parla anche d'amore, come una canzone per te,",
+   "topics": [
+    "Senti, io sono una grossa vaschista, pensando alla tua musica mi viene in mente un Vasco Rossi duro, spietato,",
+    "senti",
+    "grossa",
+    "vaschista",
+    "pensando",
+    "musica",
+    "mente",
+    "vasco",
+    "rossi",
+    "duro",
+    "spietato",
+    "ironico",
+    "portatemi"
+   ],
+   "tags": [
+    "senti",
+    "grossa",
+    "vaschista",
+    "pensando",
+    "musica",
+    "mente",
+    "vasco",
+    "rossi",
+    "duro",
+    "spietato",
+    "ironico",
+    "portatemi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "01:26",
+   "end": "01:36",
+   "name": "Quando hai deciso di così di cantare, di diventare cantautore, di entrare nel mondo della musica?",
+   "category": "hook",
+   "source_title": "Vasco magico ed esemplare in un'intervista.. del 1985",
+   "source_channel": "Franco Tempesta",
+   "summary": "Quando hai deciso di così di cantare, di diventare cantautore, di entrare nel mondo della musica? Ma io le canzoni ho cominciato a farle a 20 anni per scherzo, le facevo per me.",
+   "topics": [
+    "Quando hai deciso di così di cantare, di diventare cantautore, di entrare nel mondo della musica?",
+    "deciso",
+    "così",
+    "cantare",
+    "diventare",
+    "cantautore",
+    "entrare",
+    "mondo",
+    "musica",
+    "canzoni",
+    "cominciato",
+    "farle",
+    "anni",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "deciso",
+    "così",
+    "cantare",
+    "diventare",
+    "cantautore",
+    "entrare",
+    "mondo",
+    "musica",
+    "canzoni",
+    "cominciato",
+    "farle",
+    "anni",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "03:11",
+   "end": "03:19",
+   "name": "Nel rapporto proprio diretto tutte le sere con il pubblico.",
+   "category": "hook",
+   "source_title": "Vasco magico ed esemplare in un'intervista.. del 1985",
+   "source_channel": "Franco Tempesta",
+   "summary": "Nel rapporto proprio diretto tutte le sere con il pubblico. Come nasce una tua canzone? Cosa ti ispira?",
+   "topics": [
+    "Nel rapporto proprio diretto tutte le sere con il pubblico.",
+    "rapporto",
+    "proprio",
+    "diretto",
+    "sere",
+    "pubblico",
+    "nasce",
+    "canzone",
+    "ispira",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "rapporto",
+    "proprio",
+    "diretto",
+    "sere",
+    "pubblico",
+    "nasce",
+    "canzone",
+    "ispira",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "00:21",
+   "end": "00:31",
+   "name": "Senti una cosa, cosa ti fa paura?",
+   "category": "micro",
+   "source_title": "Vasco magico ed esemplare in un'intervista.. del 1985",
+   "source_channel": "Franco Tempesta",
+   "summary": "Senti una cosa, cosa ti fa paura? Mi fa paura Mi fa paura la solitudine un po'. po'. E cosa cambieresti nel mondo tu?",
+   "topics": [
+    "Senti una cosa, cosa ti fa paura?",
+    "senti",
+    "paura",
+    "solitudine",
+    "cambieresti",
+    "mondo",
+    "vasco",
+    "rossi"
+   ],
+   "tags": [
+    "senti",
+    "paura",
+    "solitudine",
+    "cambieresti",
+    "mondo",
+    "vasco",
+    "rossi"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  },
+  {
+   "start": "03:56",
+   "end": "04:03",
+   "name": "Chi è il vero Vasco Rossi?",
+   "category": "micro",
+   "source_title": "Vasco magico ed esemplare in un'intervista.. del 1985",
+   "source_channel": "Franco Tempesta",
+   "summary": "Chi è il vero Vasco Rossi? Beh, tutti e due, cioè, io non sono sono a volte incazzato e a volte, capito, no?",
+   "topics": [
+    "Chi è il vero Vasco Rossi?",
+    "vero",
+    "vasco",
+    "rossi",
+    "volte",
+    "incazzato",
+    "capito"
+   ],
+   "tags": [
+    "vero",
+    "vasco",
+    "rossi",
+    "volte",
+    "incazzato",
+    "capito"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Vasco Rossi"
+   ]
+  }
+ ]
+}

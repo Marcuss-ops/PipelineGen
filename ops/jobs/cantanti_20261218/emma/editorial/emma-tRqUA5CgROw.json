@@ -1,0 +1,104 @@
+{
+ "group": "emma",
+ "video_url": "https://www.youtube.com/watch?v=tRqUA5CgROw",
+ "title": "Emma Marrone - Intervista 2013 con Radio Italia - parte 4",
+ "channel": "Radio Italia - Solo musica Italiana",
+ "celebrity": "Emma",
+ "editorial_topics": [
+  "Emma"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Emma"
+ ],
+ "folder_id": "1V7tot1GV_BzBrM3yhOKeRM0-KEZnzWMO",
+ "subfolder_name": "20261218-clips-tRqUA5CgROw",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:00",
+   "end": "00:13",
+   "topic": "È un disco molto intelligente, un sacco di autori, ma davvero tanti e anche diversi tra loro perché poi arriva",
+   "vector_description": "disco molto intelligente sacco autori davvero tanti diversi arriva cantare insomma mondo emma",
+   "summary": "È un disco molto intelligente, un sacco di autori, ma davvero tanti e anche diversi tra loro perché poi arriva a cantare in uno, due, tre, insomma anche un mondo musicale che forse non avevi mai nemmeno sfiorato nella vita",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:50",
+   "end": "01:01",
+   "topic": "Tanti regali, ma regali positivi, perché sono tutte cose che poi mi stanno tornando indietro come dare la poss",
+   "vector_description": "tanti regali positivi cose stanno tornando indietro dare possibilità appunto nascà cantare emma",
+   "summary": "Tanti regali, ma regali positivi, perché sono tutte cose che poi mi stanno tornando indietro come dare la possibilità appunto a Nascà di cantare schiena, di prendere la sua canzone",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:20",
+   "end": "01:30",
+   "topic": "Questo è stato bello di quest'album, che è uno scambio di, di, di emozioni, uno scambio di idee e un dare per",
+   "vector_description": "bello quest album scambio emozioni idee dare ricevere ridare emma",
+   "summary": "Questo è stato bello di quest'album, che è uno scambio di, di, di emozioni, uno scambio di idee e un dare per ricevere per poi ridare ancora",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:30",
+   "end": "01:42",
+   "topic": "Come dovrebbe essere, di solito, nella vita in generale, dare per ricevere per poi ridare ancora Energia che s",
+   "vector_description": "dovrebbe solito vita generale dare ricevere ridare energia scambia successo oggi posso emma",
+   "summary": "Come dovrebbe essere, di solito, nella vita in generale, dare per ricevere per poi ridare ancora Energia che si scambia, un po' quello che è successo oggi Eh, ma cosa posso dirti?",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "01:42",
+   "end": "01:52",
+   "topic": "Grazie, e ci vediamo prestissimo Grazie, grazie a tutti E tra poco io vi salgo in diventa, in radio, vi aspett",
+   "vector_description": "grazie vediamo prestissimo poco salgo diventa radio aspetto ciao emma",
+   "summary": "Grazie, e ci vediamo prestissimo Grazie, grazie a tutti E tra poco io vi salgo in diventa, in radio, vi aspetto, ciao!",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:13",
+   "end": "00:23",
+   "topic": "e poi c'è Nascà, questo nuovo talento, intimidito che addirittura ha visto dare insomma della sua canzone il t",
+   "vector_description": "nascà nuovo talento intimidito addirittura visto dare insomma canzone titolo alma emma",
+   "summary": "e poi c'è Nascà, questo nuovo talento, intimidito che addirittura ha visto dare insomma della sua canzone il titolo al tuo alma",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "00:43",
+   "end": "00:50",
+   "topic": "Esatto E quindi tu farai quello che vuoi, immagino che la voglia di regalarlo ad un'altra persona sia fortissi",
+   "vector_description": "esatto farai vuoi immagino voglia regalarlo altra persona fortissimo emma",
+   "summary": "Esatto E quindi tu farai quello che vuoi, immagino che la voglia di regalarlo ad un'altra persona sia fortissimo",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:36",
+   "end": "00:43",
+   "topic": "Perché io immagino, eh, ma visto che tu l'hai provata la gioia di qualcuno che ti guardava negli occhi e dicev",
+   "vector_description": "immagino visto provata gioia qualcuno guardava occhi diceva abbiamo scelto emma",
+   "summary": "Perché io immagino, eh, ma visto che tu l'hai provata la gioia di qualcuno che ti guardava negli occhi e diceva, sì, sei tu, ti abbiamo scelto",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:15",
+   "end": "01:20",
+   "topic": "È l'uniquità di ele magro e poi Niccolò agli altri e poi l'Estando Coraina, perché vado a dimenticarsi di qual",
+   "vector_description": "uniquità magro niccolò agli altri estando coraina vado dimenticarsi qualcuno emma",
+   "summary": "È l'uniquità di ele magro e poi Niccolò agli altri e poi l'Estando Coraina, perché vado a dimenticarsi di qualcuno",
+   "speakers": []
+  }
+ ]
+}

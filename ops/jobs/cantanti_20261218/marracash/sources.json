@@ -1,0 +1,46 @@
+{
+ "marracash": {
+  "query": "Marracash intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Marracash",
+  "channel": "Sky",
+  "channels": [
+   "Sky",
+   "Outpump",
+   "Fanpage.it",
+   "TRX Radio",
+   "MayB 2Late?"
+  ],
+  "folder_id": "1yzxMSnNGCR8NO2nazLm7b8CyflUTZGy1",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=Ct9N4NFU_6Y",
+   "https://www.youtube.com/watch?v=7YYQQKx-MPQ",
+   "https://www.youtube.com/watch?v=6XlFBbBAlkE",
+   "https://www.youtube.com/watch?v=xg7foILb1Pc",
+   "https://www.youtube.com/watch?v=HeTK5jg9W_M"
+  ],
+  "titles": [
+   "E poi c'è Cattelan #EPCC - Intervista a Marracash",
+   "La mia ambizione è fare quello che voglio - Intervista a Marracash",
+   "Intervista a Marracash: \"Dopo una crisi, canto un maschio diverso dal racconto tossico del rap\"",
+   "Noi, Loro, Gli Altri. L'intervista. | TRX Incontra Marracash",
+   "Marracash racconta il disco \"E' FINITA LA PACE\" - Intervista Radio Deejay"
+  ],
+  "durations": [
+   195,
+   868,
+   483,
+   2005,
+   895
+  ],
+  "upload_dates": [
+   "20150219",
+   "20250617",
+   "20250428",
+   "20211206",
+   "20241219"
+  ]
+ }
+}

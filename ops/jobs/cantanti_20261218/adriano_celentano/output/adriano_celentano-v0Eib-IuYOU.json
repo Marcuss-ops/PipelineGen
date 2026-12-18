@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=v0Eib-IuYOU",
+ "title": "- Adriano Celentano -  Intervista verissimo 2019",
+ "channel": "Blasko Silver",
+ "subject": "Adriano Celentano",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:24",
+   "end": "00:33",
+   "topic": "ciao ciao io dovrebbe soltanto parte delle domande però se ho sbagliato tempo momento tutta un'altra volta non",
+   "vector_description": "ciao dovrebbe soltanto parte domande sbagliato tempo momento tutta altra volta bene adriano celentano",
+   "summary": "ciao ciao io dovrebbe soltanto parte delle domande però se ho sbagliato tempo momento tutta un'altra volta non ho fatto bene vi dirò adesso adriano"
+  },
+  {
+   "clip_id": 2,
+   "start": "02:28",
+   "end": "02:42",
+   "topic": "ci sei il comico comincia da noi asse [Musica] non viene 2 punto che non è facile ma il pubblico secondo tempo",
+   "vector_description": "comico comincia asse musica punto facile pubblico secondo tempo adriano celentano",
+   "summary": "ci sei il comico comincia da noi asse [Musica] non viene 2 punto che non è facile ma il pubblico secondo tempo"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:55",
+   "end": "03:08",
+   "topic": "[Musica] [Musica] mi dicevi se pubblico ha capito aria io credo che il pubblico a mera più adrian che adriano",
+   "vector_description": "musica dicevi pubblico capito aria credo mera adrian adriano fino adriano celentano",
+   "summary": "[Musica] [Musica] mi dicevi se pubblico ha capito aria io credo che il pubblico a mera più adrian che adriano per cui fino a quando"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:22",
+   "end": "03:34",
+   "topic": "contempo si vede anche [Musica] [Musica] quindi il pubblico preferisce adrian ad adriano",
+   "vector_description": "contempo vede musica pubblico preferisce adrian adriano adriano celentano",
+   "summary": "contempo si vede anche [Musica] [Musica] quindi il pubblico preferisce adrian ad adriano"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:51",
+   "end": "04:00",
+   "topic": "[Musica] però sei un mito per la gente hai un successo che dura da più di 50 anni",
+   "vector_description": "musica mito gente successo dura anni adriano celentano",
+   "summary": "[Musica] però sei un mito per la gente hai un successo che dura da più di 50 anni"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:38",
+   "end": "03:48",
+   "topic": "[Musica] lo amerà di più io vorrei essere come adriano adriano [Musica] [Musica] purtroppo c'è ancora molta st",
+   "vector_description": "musica amerà vorrei adriano purtroppo molta strada adriano celentano",
+   "summary": "[Musica] lo amerà di più io vorrei essere come adriano adriano [Musica] [Musica] purtroppo c'è ancora molta strada da fare"
+  },
+  {
+   "hook_id": 2,
+   "start": "04:33",
+   "end": "04:43",
+   "topic": "a volte magari dico non so una scemata in televisione io penso che sia una scemata il pubblico invece è conten",
+   "vector_description": "volte magari dico scemata televisione penso pubblico invece contento naturalmente madre adriano celentano",
+   "summary": "a volte magari dico non so una scemata in televisione io penso che sia una scemata il pubblico invece è contento e naturalmente sono contento della madre"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:42",
+   "end": "02:51",
+   "topic": "[Musica] [Musica] hp secondo me sì adrian cioè seconda il pubblico finanziato ha capito quello che",
+   "vector_description": "musica secondo adrian seconda pubblico finanziato capito adriano celentano",
+   "summary": "[Musica] [Musica] hp secondo me sì adrian cioè seconda il pubblico finanziato ha capito quello che"
+  },
+  {
+   "micro_id": 2,
+   "start": "04:58",
+   "end": "05:08",
+   "topic": "sì ci hanno ripensato in quell'occasione sì perché pensavo che il pubblico",
+   "vector_description": "ripensato quell occasione pensavo pubblico adriano celentano",
+   "summary": "sì ci hanno ripensato in quell'occasione sì perché pensavo che il pubblico"
+  }
+ ]
+}

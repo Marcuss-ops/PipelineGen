@@ -1,0 +1,46 @@
+{
+ "laura_pausini": {
+  "query": "Laura Pausini intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Laura Pausini",
+  "channel": "Sky",
+  "channels": [
+   "Sky",
+   "dade",
+   "cicciapausi LP",
+   "NOVE",
+   "Olimpiapausiniana"
+  ],
+  "folder_id": "1LwZCvDsaBD3Kkf3RZlvecmPR850jfQFH",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=BLGYxkro21E",
+   "https://www.youtube.com/watch?v=4-oQPc2yXs4",
+   "https://www.youtube.com/watch?v=m50sTvQ4OA4",
+   "https://www.youtube.com/watch?v=a-wqc9MXXIg",
+   "https://www.youtube.com/watch?v=KP9EYVwR7c4"
+  ],
+  "titles": [
+   "E POI C'È CATTELAN #EPCC –‬‬ Intervista a Laura Pausini",
+   "Intervista Esclusiva di Laura Pausini del 13 Novembre",
+   "[2025] Laura Pausini intervista esclusiva a SayWaaad?",
+   "L'intervista a Laura Pausini | Che Tempo che Fa",
+   "Laura Pausini  intervista Paolo Bonolis 2007."
+  ],
+  "durations": [
+   270,
+   300,
+   2196,
+   876,
+   1307
+  ],
+  "upload_dates": [
+   "20160607",
+   "20131113",
+   "20251010",
+   "20241111",
+   "20190919"
+  ]
+ }
+}

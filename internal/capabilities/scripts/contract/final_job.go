@@ -125,6 +125,10 @@ type RemoteFinalJobTiming struct {
 	PrewarmWastedAssets     int64 `json:"prewarm_wasted_assets,omitempty"`
 	PrewarmWastedBytes      int64 `json:"prewarm_wasted_bytes,omitempty"`
 	PrewarmSHAMismatchCount int64 `json:"prewarm_sha_mismatch_count,omitempty"`
+	// Selective prewarm manifest (ticket 134): assets extracted from the
+	// finalized plan and pushed to the pinned worker BEFORE PREPARE.
+	PrewarmManifestAssets    int64 `json:"prewarm_manifest_assets,omitempty"`
+	PrewarmManifestAccepted  int64 `json:"prewarm_manifest_accepted,omitempty"`
 	// PayloadMS is the local payload build, measured from the start of the
 	// handoff until the PREPARE body exists. It contains HandoffResolveMS.
 	PayloadMS int64 `json:"payload_ms,omitempty"`

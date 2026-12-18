@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=bBQ3BWcshdE",
+ "title": "Eros Ramazzotti, Una storia importante intervista: «Compagni di viaggio hanno scelto brani duetti»",
+ "channel": "SpettacoloEU",
+ "subject": "Eros Ramazzotti",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:07",
+   "end": "00:18",
+   "topic": "una storia importante legata, appunto, non tanto alla canzone quanto a alla mia carriera, i miei 40 anni di ca",
+   "vector_description": "storia importante legata appunto tanto canzone quanto carriera anni nato prendere eros ramazzotti",
+   "summary": "una storia importante legata, appunto, non tanto alla canzone quanto a alla mia carriera, i miei 40 anni di carriera che sono una storia importante. E allora da lì è nato il fatto di prendere delle"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:51",
+   "end": "01:05",
+   "topic": "di fare un disco di duetti, dei vecchi di vecchi brani, brani del passato, ma loro hanno scelto le canzoni tip",
+   "vector_description": "disco duetti vecchi brani passato scelto canzoni tipo karine leon artista eros ramazzotti",
+   "summary": "di fare un disco di duetti, dei vecchi di vecchi brani, brani del passato, ma loro hanno scelto le canzoni tipo Karine Leon, che è questo artista"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:15",
+   "end": "01:27",
+   "topic": "quanto amore sei.",
+   "vector_description": "quanto amore nato così molto spontaneamente normalmente eros ramazzotti",
+   "summary": "quanto amore sei. È nato tutto così molto spontaneamente e molto e molto normalmente."
+  },
+  {
+   "clip_id": 4,
+   "start": "01:29",
+   "end": "01:40",
+   "topic": "Beh, la mia prima figlia che mi ha reso anche nonno, per cui è un'emozione particolare.",
+   "vector_description": "figlia reso nonno emozione particolare eros ramazzotti",
+   "summary": "Beh, la mia prima figlia che mi ha reso anche nonno, per cui è un'emozione particolare."
+  },
+  {
+   "clip_id": 5,
+   "start": "01:42",
+   "end": "01:54",
+   "topic": "Ma per me, io penso anche per tanti altri [musica] artisti che hanno che hanno tanta esperienza alle spalle, i",
+   "vector_description": "penso tanti altri musica artisti tanta esperienza spalle palco fondamentale resto importante eros ramazzotti",
+   "summary": "Ma per me, io penso anche per tanti altri [musica] artisti che hanno che hanno tanta esperienza alle spalle, il palco sia la cosa fondamentale. Cioè, tutto il resto è importante, ma il live"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:18",
+   "end": "00:25",
+   "topic": "canzoni del passato, degli inediti, fare dei duetti con artisti",
+   "vector_description": "canzoni passato degli inediti duetti artisti eros ramazzotti",
+   "summary": "canzoni del passato, degli inediti, fare dei duetti con artisti"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:28",
+   "end": "00:37",
+   "topic": "fuori questo inizio di progetto.",
+   "vector_description": "fuori inizio progetto eros ramazzotti",
+   "summary": "fuori questo inizio di progetto."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:40",
+   "end": "00:45",
+   "topic": "Ma i miei compagni di viaggio sarebbero tantissimi, in questo caso, ehm,",
+   "vector_description": "compagni viaggio sarebbero tantissimi caso eros ramazzotti",
+   "summary": "Ma i miei compagni di viaggio sarebbero tantissimi, in questo caso, ehm,"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:45",
+   "end": "00:51",
+   "topic": "hanno scelto loro i brani, per cui niente, è partito tutto da un'idea mia",
+   "vector_description": "scelto brani niente partito idea eros ramazzotti",
+   "summary": "hanno scelto loro i brani, per cui niente, è partito tutto da un'idea mia"
+  }
+ ]
+}

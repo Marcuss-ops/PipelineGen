@@ -168,3 +168,20 @@ func (e *ErrInvalidMaterializeRequest) Is(target error) bool {
 	var t *ErrInvalidMaterializeRequest
 	return errors.As(target, &t)
 }
+
+// ErrNoSpeech is the terminal sentinel for an asset whose metadata declares
+// NO_SPEECH (no spoken audio). Translation is not applicable and no
+// translation job or provider call may be performed for it (ticket #143).
+type ErrNoSpeech struct {
+	AssetID        string
+	TargetLanguage string
+}
+
+func (e *ErrNoSpeech) Error() string {
+	return fmt.Sprintf("texttracks: asset %s declares NO_SPEECH (target=%s); translation not applicable", e.AssetID, e.TargetLanguage)
+}
+
+func (e *ErrNoSpeech) Is(target error) bool {
+	var t *ErrNoSpeech
+	return errors.As(target, &t)
+}

@@ -164,6 +164,7 @@ func postgresClipToExtractItem(a *asset.Asset) *youtubetypes.ExtractItem {
 		DownloadLink:    a.DownloadLink(),
 		DriveFolderID:   a.FolderID(),
 		DriveFolderPath: a.FolderPath(),
+		DeliveryStatus:  a.DeliveryStatus(),
 		Status:          "skipped",
 	}
 	if a.Duration > 0 {

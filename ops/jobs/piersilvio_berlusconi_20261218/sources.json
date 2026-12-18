@@ -1,0 +1,51 @@
+{
+ "piersilvio": {
+  "celebrity": "Pier Silvio Berlusconi",
+  "channel": "Tgcom24",
+  "channels": [
+   "Tgcom24",
+   "Corriere della Sera",
+   "Mediaset Infinity",
+   "Mediaset Infinity",
+   "Mediaset Infinity"
+  ],
+  "folder_id": "14k1X5EIYQJzJf93wENO5hKjC8eiqunTD",
+  "path": "Clips/Saggezza/Pier Silvio Berlusconi",
+  "copyright": true,
+  "max_clip": 14,
+  "expected_language": "it",
+  "urls": [
+   "https://www.youtube.com/watch?v=-OQ0dR49_S0",
+   "https://www.youtube.com/watch?v=7rj-ejBdgzQ",
+   "https://www.youtube.com/watch?v=2hQ76lItZTs",
+   "https://www.youtube.com/watch?v=mur_zdOzDWY",
+   "https://www.youtube.com/watch?v=9kH7gpoJhmc"
+  ],
+  "titles": [
+   "L'intervista di fine anno a Pier Silvio Berlusconi",
+   "Intervista Pier Silvio Berlusconi",
+   "MFE-MediaForEurope, l’intervista di Pier Silvio Berlusconi",
+   "Pier Silvio Berlusconi: \"Siamo più avanti di tutti i broadcaster in Europa\"",
+   "Pier Silvio Berlusconi: “È l’inizio di una nuova Mediaset”"
+  ],
+  "durations": [
+   577,
+   153,
+   187,
+   298,
+   194
+  ],
+  "appearances": [
+   "Pier Silvio Berlusconi",
+   "Silvia Toffanin",
+   "Maria De Filippi",
+   "Urbano Cairo"
+  ],
+  "editorial_topics": [
+   "Pier Silvio Berlusconi",
+   "Mediaset",
+   "MFE",
+   "intervista"
+  ]
+ }
+}

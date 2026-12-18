@@ -4,7 +4,7 @@
 #
 # Multi-stage build with three runtime targets:
 #   1) builder         — shared Go compiler (golang:1.26.12-bookworm, CGO enabled).
-#   2) server-runtime  — HTTP server only (ca-certificates + curl).
+#   2) server-runtime  — HTTP server and startup media-toolchain probes.
 #   3) worker-runtime  — background job executor (ffmpeg + yt-dlp + Python/Whisper).
 #   4) admin-runtime   — one-shot admin CLI (sqlite3 + jq + python3).
 #
@@ -12,8 +12,7 @@
 # deployment scripts that reference `--target runtime` continue to work.
 #
 # Each target copies only its own binary. No target contains the other
-# binaries, and the server target does not carry media tools it will
-# never use.
+# binaries. The server also verifies ffmpeg/ffprobe before opening a listener.
 
 # ─── builder ─────────────────────────────────────────────────────
 FROM --platform=$BUILDPLATFORM golang:1.26.12-bookworm AS builder
@@ -108,6 +107,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       ca-certificates \
       curl \
+      ffmpeg \
       libicu72 \
       python3 \
  && rm -rf /var/lib/apt/lists/*

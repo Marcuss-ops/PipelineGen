@@ -151,3 +151,56 @@ func TestLongformDeferralDelay(t *testing.T) {
 		t.Fatal("a busy lane must not request an immediate re-dispatch loop")
 	}
 }
+
+type stubDiskReservation struct{ released int }
+
+func (r *stubDiskReservation) Release() { r.released++ }
+
+type stubDiskGate struct {
+	lease *stubDiskReservation
+	err   error
+	calls int
+	bytes int64
+}
+
+func (g *stubDiskGate) Acquire(owner string, estimateBytes int64) (DiskReservation, error) {
+	g.calls++
+	g.bytes = estimateBytes
+	if g.err != nil {
+		return nil, g.err
+	}
+	return g.lease, nil
+}
+
+type stubDiskError struct{ retry time.Duration }
+
+func (e *stubDiskError) Error() string             { return "disk full" }
+func (e *stubDiskError) RetryDelay() time.Duration { return e.retry }
+
+func TestLongformDiskAdmissionDeniedDefersAndFreeLaneSlot(t *testing.T) {
+	h := handlerWithLane(1)
+	gate := &stubDiskGate{err: &stubDiskError{retry: 45 * time.Second}}
+	h.SetDiskAdmissionGate(gate, 1024)
+	release, deferred := h.acquireLongformLane(longformEnvelope(90, 3000))
+	if deferred == nil || release != nil {
+		t.Fatalf("release set=%t deferred=%v, want typed deferral when disk denied", release != nil, deferred)
+	}
+	if gate.calls != 1 || gate.bytes != 1024 {
+		t.Fatalf("gate calls=%d bytes=%d, want 1/1024", gate.calls, gate.bytes)
+	}
+	def, ok := job.AsDeferral(deferred)
+	if !ok || def == nil || def.Delay != 45*time.Second {
+		t.Fatalf("deferral = %#v, want retry delay 45s from disk gate", def)
+	}
+	// The lane slot must have been released when the disk gate refused.
+	gate.err = nil
+	gate.lease = &stubDiskReservation{}
+	release2, deferred2 := h.acquireLongformLane(longformEnvelope(90, 3000))
+	if deferred2 != nil || release2 == nil {
+		t.Fatalf("second acquire deferred=%v release set=%t, want admitted after disk recovery", deferred2, release2 != nil)
+	}
+	release2()
+	if gate.lease.released != 1 {
+		t.Fatalf("disk lease releases = %d, want 1", gate.lease.released)
+	}
+}

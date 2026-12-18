@@ -1,0 +1,409 @@
+{
+ "url": "https://www.youtube.com/watch?v=7nyjU0dR8nM",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1fMJyaGqriUy50criYa2kAq0jmW_8lVtM",
+  "subfolder_name": "20261218-clips-7nyjU0dR8nM",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:59",
+   "end": "01:12",
+   "name": "l'altro e la ricerca di contatto è molto importante ma a volte mi sembra che ci stiamo tutti un po' nascondend",
+   "category": "interview",
+   "source_title": "Cesare Cremonini, le interviste di Rockol: i suoi \"Possibili scenari\"",
+   "source_channel": "Rockol",
+   "summary": "l'altro e la ricerca di contatto è molto importante ma a volte mi sembra che ci stiamo tutti un po' nascondendo e questo disco contiene al suo interno alcune canzoni che urlano quasi gridano il bisogno",
+   "topics": [
+    "l'altro e la ricerca di contatto è molto importante ma a volte mi sembra che ci stiamo tutti un po' nascondend",
+    "altro",
+    "ricerca",
+    "contatto",
+    "molto",
+    "importante",
+    "volte",
+    "sembra",
+    "stiamo",
+    "nascondendo",
+    "disco",
+    "contiene",
+    "interno",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "altro",
+    "ricerca",
+    "contatto",
+    "molto",
+    "importante",
+    "volte",
+    "sembra",
+    "stiamo",
+    "nascondendo",
+    "disco",
+    "contiene",
+    "interno",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "02:56",
+   "end": "03:05",
+   "name": "vita magari o forse per un lungo periodo quindi per me la parola canzone oggi rappresenta una possibilità di r",
+   "category": "interview",
+   "source_title": "Cesare Cremonini, le interviste di Rockol: i suoi \"Possibili scenari\"",
+   "source_channel": "Rockol",
+   "summary": "vita magari o forse per un lungo periodo quindi per me la parola canzone oggi rappresenta una possibilità di riconquistare la fiducia del pubblico e l'atteggiamento che ho portato in",
+   "topics": [
+    "vita magari o forse per un lungo periodo quindi per me la parola canzone oggi rappresenta una possibilità di r",
+    "vita",
+    "magari",
+    "forse",
+    "lungo",
+    "periodo",
+    "parola",
+    "canzone",
+    "oggi",
+    "rappresenta",
+    "possibilità",
+    "riconquistare",
+    "fiducia",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "vita",
+    "magari",
+    "forse",
+    "lungo",
+    "periodo",
+    "parola",
+    "canzone",
+    "oggi",
+    "rappresenta",
+    "possibilità",
+    "riconquistare",
+    "fiducia",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "03:18",
+   "end": "03:29",
+   "name": "che si è fatta poco per volta come sempre purtroppo per me come sempre la verità che fare un album ti impone s",
+   "category": "interview",
+   "source_title": "Cesare Cremonini, le interviste di Rockol: i suoi \"Possibili scenari\"",
+   "source_channel": "Rockol",
+   "summary": "che si è fatta poco per volta come sempre purtroppo per me come sempre la verità che fare un album ti impone soprattutto se lavori con un produttore molto esigente come io valter",
+   "topics": [
+    "che si è fatta poco per volta come sempre purtroppo per me come sempre la verità che fare un album ti impone s",
+    "fatta",
+    "poco",
+    "volta",
+    "purtroppo",
+    "verità",
+    "album",
+    "impone",
+    "soprattutto",
+    "lavori",
+    "produttore",
+    "molto",
+    "esigente",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "fatta",
+    "poco",
+    "volta",
+    "purtroppo",
+    "verità",
+    "album",
+    "impone",
+    "soprattutto",
+    "lavori",
+    "produttore",
+    "molto",
+    "esigente",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "03:41",
+   "end": "03:51",
+   "name": "fine mi sono ritrovato piuttosto distante però più in alto ed è da lì che mi sono dovuto tuffare quindi è quel",
+   "category": "interview",
+   "source_title": "Cesare Cremonini, le interviste di Rockol: i suoi \"Possibili scenari\"",
+   "source_channel": "Rockol",
+   "summary": "fine mi sono ritrovato piuttosto distante però più in alto ed è da lì che mi sono dovuto tuffare quindi è quello anche un po la paura di quando lavori così tanto a un album che ti accorgi che poi a",
+   "topics": [
+    "fine mi sono ritrovato piuttosto distante però più in alto ed è da lì che mi sono dovuto tuffare quindi è quel",
+    "fine",
+    "ritrovato",
+    "piuttosto",
+    "distante",
+    "alto",
+    "dovuto",
+    "tuffare",
+    "paura",
+    "lavori",
+    "così",
+    "tanto",
+    "album",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "fine",
+    "ritrovato",
+    "piuttosto",
+    "distante",
+    "alto",
+    "dovuto",
+    "tuffare",
+    "paura",
+    "lavori",
+    "così",
+    "tanto",
+    "album",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "04:03",
+   "end": "04:17",
+   "name": "prossima estate saranno gli stadi che tipo di approccio verso queste canzoni su quel tipo di palco ma dunque i",
+   "category": "interview",
+   "source_title": "Cesare Cremonini, le interviste di Rockol: i suoi \"Possibili scenari\"",
+   "source_channel": "Rockol",
+   "summary": "prossima estate saranno gli stadi che tipo di approccio verso queste canzoni su quel tipo di palco ma dunque il disco l'album si compone secondo me scivola verso gli anni 60 quindi verso una",
+   "topics": [
+    "prossima estate saranno gli stadi che tipo di approccio verso queste canzoni su quel tipo di palco ma dunque i",
+    "prossima",
+    "estate",
+    "saranno",
+    "stadi",
+    "tipo",
+    "approccio",
+    "verso",
+    "queste",
+    "canzoni",
+    "quel",
+    "palco",
+    "dunque",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "prossima",
+    "estate",
+    "saranno",
+    "stadi",
+    "tipo",
+    "approccio",
+    "verso",
+    "queste",
+    "canzoni",
+    "quel",
+    "palco",
+    "dunque",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "01:52",
+   "end": "02:00",
+   "name": "dialogare di musica nello scrivere che davide petrella ed è stato un grande sogno costruire questo",
+   "category": "hook",
+   "source_title": "Cesare Cremonini, le interviste di Rockol: i suoi \"Possibili scenari\"",
+   "source_channel": "Rockol",
+   "summary": "dialogare di musica nello scrivere che davide petrella ed è stato un grande sogno costruire questo",
+   "topics": [
+    "dialogare di musica nello scrivere che davide petrella ed è stato un grande sogno costruire questo",
+    "dialogare",
+    "musica",
+    "scrivere",
+    "davide",
+    "petrella",
+    "grande",
+    "sogno",
+    "costruire",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "dialogare",
+    "musica",
+    "scrivere",
+    "davide",
+    "petrella",
+    "grande",
+    "sogno",
+    "costruire",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "05:13",
+   "end": "05:20",
+   "name": "me entrare negli stadi vuol dire poter fare oggi e in futuro canzoni che possono essere cantate",
+   "category": "hook",
+   "source_title": "Cesare Cremonini, le interviste di Rockol: i suoi \"Possibili scenari\"",
+   "source_channel": "Rockol",
+   "summary": "me entrare negli stadi vuol dire poter fare oggi e in futuro canzoni che possono essere cantate",
+   "topics": [
+    "me entrare negli stadi vuol dire poter fare oggi e in futuro canzoni che possono essere cantate",
+    "entrare",
+    "stadi",
+    "vuol",
+    "dire",
+    "poter",
+    "oggi",
+    "futuro",
+    "canzoni",
+    "possono",
+    "cantate",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "entrare",
+    "stadi",
+    "vuol",
+    "dire",
+    "poter",
+    "oggi",
+    "futuro",
+    "canzoni",
+    "possono",
+    "cantate",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "01:18",
+   "end": "01:25",
+   "name": "musicalmente un disco molto denso con tanti riferimenti diversi rielaborate attraverso la",
+   "category": "micro",
+   "source_title": "Cesare Cremonini, le interviste di Rockol: i suoi \"Possibili scenari\"",
+   "source_channel": "Rockol",
+   "summary": "musicalmente un disco molto denso con tanti riferimenti diversi rielaborate attraverso la",
+   "topics": [
+    "musicalmente un disco molto denso con tanti riferimenti diversi rielaborate attraverso la",
+    "musicalmente",
+    "disco",
+    "molto",
+    "denso",
+    "tanti",
+    "riferimenti",
+    "diversi",
+    "rielaborate",
+    "attraverso",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "musicalmente",
+    "disco",
+    "molto",
+    "denso",
+    "tanti",
+    "riferimenti",
+    "diversi",
+    "rielaborate",
+    "attraverso",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  },
+  {
+   "start": "02:35",
+   "end": "02:42",
+   "name": "ascoltare le canzoni la musica sono tantissimi ma sembra quasi che noi stiamo boccando a cucchiaini",
+   "category": "micro",
+   "source_title": "Cesare Cremonini, le interviste di Rockol: i suoi \"Possibili scenari\"",
+   "source_channel": "Rockol",
+   "summary": "ascoltare le canzoni la musica sono tantissimi ma sembra quasi che noi stiamo boccando a cucchiaini",
+   "topics": [
+    "ascoltare le canzoni la musica sono tantissimi ma sembra quasi che noi stiamo boccando a cucchiaini",
+    "ascoltare",
+    "canzoni",
+    "musica",
+    "tantissimi",
+    "sembra",
+    "quasi",
+    "stiamo",
+    "boccando",
+    "cucchiaini",
+    "cesare",
+    "cremonini"
+   ],
+   "tags": [
+    "ascoltare",
+    "canzoni",
+    "musica",
+    "tantissimi",
+    "sembra",
+    "quasi",
+    "stiamo",
+    "boccando",
+    "cucchiaini",
+    "cesare",
+    "cremonini"
+   ],
+   "speakers": [],
+   "mentioned_people": [
+    "Cesare Cremonini"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=j6lJi1VVSos",
+ "title": "Simona Ventura intervista Bobby Solo",
+ "channel": "Simona Ventura Official",
+ "subject": "Bobby Solo",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:14",
+   "end": "00:28",
+   "topic": "Ti diamo avanti bene, dai.",
+   "vector_description": "diamo avanti bene successo niente felicissima averti terrazze grazie cuore felici stare bobby solo",
+   "summary": "Ti diamo avanti bene, dai. Ma non è successo niente, sono felicissima di averti qui alle terrazze. Grazie di cuore, siamo felici di stare con te. Ascolta, tu ti chiami Roberto Sati. Esatto. Però ti fai chiamare da sempre Bobi solo, perché?"
+  },
+  {
+   "clip_id": 2,
+   "start": "04:08",
+   "end": "04:22",
+   "topic": "Io non do consigli, perché non li ho mai accettati quando ero giovane.",
+   "vector_description": "consigli accettati giovane detestato amato sbagliare solo così posso altro prenderla stesso bobby solo",
+   "summary": "Io non do consigli, perché non li ho mai accettati quando ero giovane. Io ho detestato i consigli. Ho sempre amato sbagliare da solo, perché così non mi posso altro che prenderla come stesso. Però potrei dire ai giovani,"
+  },
+  {
+   "clip_id": 3,
+   "start": "06:09",
+   "end": "06:23",
+   "topic": "Chi piacciono i rap?",
+   "vector_description": "piacciono chiesto nato bambino ryan otto anni ultimo cucciolata chiuso cassa integrazione bobby solo",
+   "summary": "Chi piacciono i rap? Ma io mi hanno chiesto... Quando è nato il mio bambino, Ryan, otto anni fa, l'ultimo della cucciolata, poi sono chiuso per cassa integrazione nella mia fabbrica. Ma mamma mia, quanti figli hai? Cinque. Eh, però bravo!"
+  },
+  {
+   "clip_id": 4,
+   "start": "06:46",
+   "end": "06:59",
+   "topic": "però non è che ha avuto successo, sta nuova lacrima.",
+   "vector_description": "avuto successo nuova lacrima piace vista poca gente mondo musica oggi nulla bobby solo",
+   "summary": "però non è che ha avuto successo, sta nuova lacrima. Cosa è che non ti piace... Ora non ho vista poca gente. Cosa è che non ti piace del mondo della musica di oggi? Ma non c'è nulla che mi dispiaccia, perché è quello che spiego sempre ai giornalisti."
+  },
+  {
+   "clip_id": 5,
+   "start": "08:05",
+   "end": "08:19",
+   "topic": "oggi questa musica di oggi, rap e trap, è la colonna sonora di questo momento.",
+   "vector_description": "oggi musica trap colonna sonora momento brutto bello contemporaneo bobby solo",
+   "summary": "oggi questa musica di oggi, rap e trap, è la colonna sonora di questo momento. Quindi non è brutto o bello. È contemporaneo. È contemporaneo. Ma tu come vai a essere sempre contemporaneo?"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "10:13",
+   "end": "10:23",
+   "topic": "Giovani, chiamate Bobby Solo e facciamo la lacrima.",
+   "vector_description": "giovani chiamate bobby solo facciamo lacrima ragga muffin please sfidiamo shablo naturalmente bobby solo",
+   "summary": "Giovani, chiamate Bobby Solo e facciamo la lacrima. Ragga Muffin, please. Allora sfidiamo DJ Shablo, sempre lui, naturalmente."
+  },
+  {
+   "hook_id": 2,
+   "start": "10:23",
+   "end": "10:33",
+   "topic": "Che non so dove sia, ma adesso liutarti.",
+   "vector_description": "adesso liutarti presente bobby solo vuole regga muffin lacrima viso assolutamente puoi bobby solo",
+   "summary": "Che non so dove sia, ma adesso liutarti. Siamo perché qui presente Bobby Solo vuole fare in Regga Muffin una lacrima sul viso. Assolutamente. Ci puoi aiutare Shablo?"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "03:18",
+   "end": "03:25",
+   "topic": "sono solo suonare la chitarra e il basso, cantare e comporre.",
+   "vector_description": "solo suonare chitarra basso cantare comporre moglie molto giovane bobby solo",
+   "summary": "sono solo suonare la chitarra e il basso, cantare e comporre. Mia moglie, che è molto più giovane di me,"
+  },
+  {
+   "micro_id": 2,
+   "start": "04:36",
+   "end": "04:46",
+   "topic": "Quindi, direi, trovatevi un lavoro sicuro come emergenza e poi fate la musica che volete.",
+   "vector_description": "trovatevi lavoro sicuro emergenza fate musica volete certo famoso piano male bobby solo",
+   "summary": "Quindi, direi, trovatevi un lavoro sicuro come emergenza e poi fate la musica che volete. Ah beh, certo. Il famoso piano B, che non fa mai male."
+  }
+ ]
+}
