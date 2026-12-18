@@ -227,6 +227,11 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, renderCtx context.
 			measuredScene.DurationUS = measuredMS * 1000
 			maxDurationMS = timeline.SceneRenderWindowMS(&measuredScene)
 		}
+		// Never let GOP-boundary rounding push the render window past the
+		// physical source clip duration (e.g. 45000ms rounded up to 46000ms).
+		if clipDurationMS > 0 && maxDurationMS > clipDurationMS {
+			maxDurationMS = clipDurationMS
+		}
 		sourceInMS, sourceOutMS, placementIndex := int64(0), int64(0), 0
 		if len(units) > 0 {
 			sourceInMS, sourceOutMS, _ = renderunits.LocalizedRenderUnitWindowForNarration(units[0], maxDurationMS)
