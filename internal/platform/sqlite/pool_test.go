@@ -12,6 +12,7 @@ import (
 	"net/url"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -197,4 +198,92 @@ func TestWalPragmas_PreservesAllThreePragmas(t *testing.T) {
 		"busy_timeout pragma MUST appear exactly once")
 	assert.Equal(t, 1, strings.Count(unescapedOut, "_pragma=synchronous(NORMAL)"),
 		"synchronous pragma MUST appear exactly once")
+}
+
+// Ticket #136: a long-lived reader must not stop the writer (that is what WAL
+// is for), and concurrent writers must serialize on the single writer pool
+// rather than produce SQLITE_BUSY. A checkpoint that cannot truncate while a
+// reader still holds its snapshot is reported, not waited on forever.
+func TestLongReaderDoesNotBlockWriterAndCheckpointReportsBusy(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	pool, err := NewDualPool(ctx, filepath.Join(t.TempDir(), "long-reader.db"), 2)
+	require.NoError(t, err)
+	defer func() { _ = pool.Close() }()
+
+	_, err = pool.Writer.ExecContext(ctx, `CREATE TABLE probe (id INTEGER PRIMARY KEY, value TEXT)`)
+	require.NoError(t, err)
+	_, err = pool.Writer.ExecContext(ctx, `INSERT INTO probe (value) VALUES ('before')`)
+	require.NoError(t, err)
+
+	readTx, err := pool.Reader.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
+	require.NoError(t, err)
+	defer func() { _ = readTx.Rollback() }()
+	var seen int
+	require.NoError(t, readTx.QueryRowContext(ctx, `SELECT count(*) FROM probe`).Scan(&seen))
+	require.Equal(t, 1, seen)
+
+	// The writer proceeds while the reader's snapshot is open.
+	writeDone := make(chan error, 1)
+	go func() {
+		_, err := pool.Writer.ExecContext(ctx, `INSERT INTO probe (value) VALUES ('during')`)
+		writeDone <- err
+	}()
+	select {
+	case err := <-writeDone:
+		require.NoError(t, err)
+	case <-ctx.Done():
+		t.Fatal("writer blocked behind a long-lived reader")
+	}
+
+	// Keep the bounded checkpoint assertion short instead of waiting the full
+	// 5s busy_timeout the canonical pool installs.
+	_, err = pool.Writer.ExecContext(ctx, `PRAGMA busy_timeout=100`)
+	require.NoError(t, err)
+	var busy, logged, checkpointed int
+	checkpointCtx, checkpointCancel := context.WithTimeout(ctx, time.Second)
+	defer checkpointCancel()
+	row := pool.Writer.QueryRowContext(checkpointCtx, `PRAGMA wal_checkpoint(TRUNCATE)`)
+	err = row.Scan(&busy, &logged, &checkpointed)
+	if err != nil {
+		// A driver may surface the bounded deadline instead of the busy row;
+		// either way the checkpoint never blocks past the timeout.
+		require.ErrorIs(t, err, context.DeadlineExceeded)
+	} else {
+		require.Equal(t, 1, busy, "TRUNCATE must report the pinned reader instead of claiming success")
+	}
+
+	require.NoError(t, readTx.Commit())
+	require.NoError(t, pool.Writer.QueryRowContext(ctx, `PRAGMA wal_checkpoint(TRUNCATE)`).Scan(&busy, &logged, &checkpointed))
+	require.Equal(t, 0, busy, "checkpoint must truncate once the reader releases its snapshot")
+}
+
+func TestConcurrentWritersSerializeOnSingleWriterPool(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	pool, err := NewDualPool(ctx, filepath.Join(t.TempDir(), "concurrent-writers.db"), 2)
+	require.NoError(t, err)
+	defer func() { _ = pool.Close() }()
+	_, err = pool.Writer.ExecContext(ctx, `CREATE TABLE probe (id INTEGER)`)
+	require.NoError(t, err)
+
+	const writers = 12
+	var wg sync.WaitGroup
+	errorsCh := make(chan error, writers)
+	for i := 0; i < writers; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			_, err := pool.Writer.ExecContext(ctx, `INSERT INTO probe (id) VALUES (1)`)
+			errorsCh <- err
+		}()
+	}
+	wg.Wait()
+	close(errorsCh)
+	for err := range errorsCh {
+		require.NoError(t, err)
+	}
+	var count int
+	require.NoError(t, pool.Writer.QueryRowContext(ctx, `SELECT count(*) FROM probe`).Scan(&count))
+	require.Equal(t, writers, count)
 }

@@ -23,7 +23,9 @@ func TestRefreshClaimAgingSkipsUntilCachedBoundary(t *testing.T) {
 	seedClaimQueuedJob(t, db, "aged", "clip.render", 4, `{}`)
 	if _, err := db.ExecContext(ctx,
 		`UPDATE jobs SET created_at = ?, claim_next_age_millis = 0 WHERE id = ?`,
-		timeutil.FormatRFC3339(now.Add(-2*time.Hour)), "aged"); err != nil {
+		// One minute past the two-hour boundary: a bare -2h can land on the
+		// truncate/format boundary and flake between 1 and 2 aged hours.
+		timeutil.FormatRFC3339(now.Add(-2*time.Hour-time.Minute)), "aged"); err != nil {
 		t.Fatal(err)
 	}
 
