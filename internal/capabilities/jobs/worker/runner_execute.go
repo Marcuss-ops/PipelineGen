@@ -11,6 +11,7 @@ import (
 
 	// kerneljob is aliased because runLease binds the local variable
 	// `job := lease.Job`; using the bare package name would shadow it.
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
@@ -174,7 +175,7 @@ func (r *Runner) runLease(parent context.Context, lease *jobs.Lease) (retErr err
 		return preCompleteErr
 	}
 
-	if completeErr := r.completeLease(jobCtx, lease, tools, attempt, resultJSON, uploaded); completeErr != nil {
+	if completeErr := r.completeLease(jobCtx, lease, tools, attempt, attemptToken, resultJSON, uploaded); completeErr != nil {
 		attempt.terminalErr = completeErr
 		return completeErr
 	}
@@ -440,7 +441,10 @@ func (r *Runner) dispatchAndUpload(jobCtx context.Context, lease *jobs.Lease, to
 // CompleteWithArtifacts and record the publication spine as
 // post_writer_finalize (mirrors the legacy Worker's RecordStage) so the finalize
 // wall time stays attributed instead of surfacing as unattributed time.
-func (r *Runner) completeLease(jobCtx context.Context, lease *jobs.Lease, tools *Tools, attempt *leaseAttempt, resultJSON json.RawMessage, uploaded *kerneljob.RemoteArtifactManifest) error {
+func (r *Runner) completeLease(jobCtx context.Context, lease *jobs.Lease, tools *Tools, attempt *leaseAttempt, attemptToken int64, resultJSON json.RawMessage, uploaded *kerneljob.RemoteArtifactManifest) error {
+	if err := r.authorizeTerminalCommit(lease.Job.ID, attemptToken, resultJSON); err != nil {
+		return err
+	}
 	if r.registry.ProducesArtifacts(lease.Job.Type) {
 		var publishedJSON json.RawMessage
 		if uploaded != nil {
@@ -462,4 +466,19 @@ func (r *Runner) completeLease(jobCtx context.Context, lease *jobs.Lease, tools 
 		return nil
 	}
 	return tools.Complete(jobCtx, resultJSON)
+}
+
+// authorizeTerminalCommit binds the monotonic attempt token to the bytes about
+// to be published. A newer owner's accepted commit permanently fences an older
+// owner; an identical (token, digest) replay remains idempotent. Without a
+// gate, no terminal write is attempted (legacy fixtures).
+func (r *Runner) authorizeTerminalCommit(jobID string, token int64, payload []byte) error {
+	if r == nil || r.commitGate == nil {
+		return nil
+	}
+	sha := digest.SHA256Bytes(payload)
+	if !r.commitGate.Accept(jobID, token, sha) {
+		return fmt.Errorf("%w: job %s attempt token %d commit %s", shutdown.ErrFenced, jobID, token, sha)
+	}
+	return nil
 }

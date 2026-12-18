@@ -83,9 +83,18 @@ type Runner struct {
 	// while drained no new lease is claimed, in-flight leases keep renewing
 	// until the grace context is cancelled, and every attempt advances a
 	// monotonic fencing token. Nil keeps the legacy un-instrumented loop.
-	drain   *shutdown.DrainMode
-	tracker *shutdown.DrainTracker
-	fence   *shutdown.Fence
+	drain      *shutdown.DrainMode
+	tracker    *shutdown.DrainTracker
+	fence      *shutdown.Fence
+	commitGate fencedCommitGate
+}
+
+// fencedCommitGate is the terminal-write half of the lease fence. The durable
+// authority remains the job row's revision/lease transition; this gate ensures
+// that once a newer attempt has committed a manifest, an older in-process owner
+// cannot publish its own terminal result afterwards (ticket #138).
+type fencedCommitGate interface {
+	Accept(key string, token int64, sha string) bool
 }
 
 // NewRunner constructs a Runner with the default renewal cadence
@@ -120,6 +129,15 @@ func (r *Runner) WithDrain(mode *shutdown.DrainMode, tracker *shutdown.DrainTrac
 func (r *Runner) WithFence(f *shutdown.Fence) *Runner {
 	if f != nil {
 		r.fence = f
+	}
+	return r
+}
+
+// WithFencedCommitter attaches a monotonic terminal-commit gate. Nil keeps the
+// legacy un-gated path for fixtures; production wiring always sets one.
+func (r *Runner) WithFencedCommitter(c fencedCommitGate) *Runner {
+	if r != nil {
+		r.commitGate = c
 	}
 	return r
 }

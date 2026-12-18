@@ -424,7 +424,9 @@ func Run(ctx context.Context, cfgPath string) error {
 	}()
 	go HeartbeatLoop(runCtx, broker, identity.WorkerID, session.SessionID, log)
 
-	runner := worker.NewRunner(broker, comp.Registry, comp.Workspace, assetClient, log, identity.WorkerID, session.SessionID, comp.Caps.JobTypes).WithDrain(drain, tracker)
+	runner := worker.NewRunner(broker, comp.Registry, comp.Workspace, assetClient, log, identity.WorkerID, session.SessionID, comp.Caps.JobTypes).
+		WithDrain(drain, tracker).
+		WithFencedCommitter(shutdown.NewFencedCommitter())
 	// Canonical observability: durable run lifecycle is written to the
 	// dedicated observability DB; Prometheus remains a projection.
 	var recorder kernobs.Recorder
