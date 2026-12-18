@@ -109,6 +109,7 @@ var commandRegistry = map[string]commandHandler{
 	"performance-backfill":           maintenance.RunPerformanceBackfill,
 	"performance-cold-warm":          maintenance.RunPerformanceColdWarmReport,
 	"performance-report":             maintenance.RunPerformanceReport,
+	"failure-denominators":           maintenance.RunFailureDenominators,
 	"reachability-graph":             audit.RunReachabilityGraph,
 	"reconcile-drive-identities":     drive.RunReconcileDriveIdentities,
 	"reconcile-orphaned-runs":        maintenance.RunReconcileOrphanedRuns,

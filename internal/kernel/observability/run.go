@@ -107,7 +107,7 @@ func (o *RunObserver) StartRun(ctx context.Context, info RunInfo) *Run {
 	if id == "" {
 		id = NewRunID()
 	}
-	run := &Run{ctx: ctx, rec: rec, collector: collector, now: now, started: started, children: make(map[string]RunReport), report: RunReport{RunID: id, JobID: info.JobID, JobType: info.JobType, AttemptID: info.AttemptID, LeaseID: info.LeaseID, ParentRunID: info.ParentRunID, ParentJobID: info.ParentJobID, WorkerID: info.WorkerID, LeaseExpiresAt: info.LeaseExpiresAt, Status: StatusRunning, CreatedAt: created, StartedAt: started, QueueWaitMs: nonNegative(info.QueueWaitMs)}}
+	run := &Run{ctx: ctx, rec: rec, collector: collector, now: now, started: started, children: make(map[string]RunReport), report: RunReport{SchemaVersion: RunReportSchemaVersion, RunID: id, JobID: info.JobID, JobType: info.JobType, AttemptID: info.AttemptID, LeaseID: info.LeaseID, ParentRunID: info.ParentRunID, ParentJobID: info.ParentJobID, WorkerID: info.WorkerID, LeaseExpiresAt: info.LeaseExpiresAt, Status: StatusRunning, CreatedAt: created, StartedAt: started, QueueWaitMs: nonNegative(info.QueueWaitMs)}}
 	run.startReport()
 	return run
 }

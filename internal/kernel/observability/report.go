@@ -2,8 +2,14 @@ package observability
 
 import (
 	"encoding/json"
+	"errors"
 	"time"
 )
+
+// RunReportSchemaVersion is the wire/storage version of RunReport. Additive
+// changes require a new version; readers keep accepting version 0 (the
+// pre-versioned representation) as version 1 so old reports stay comparable.
+const RunReportSchemaVersion = 1
 
 const (
 	StatusRunning   = "RUNNING"
@@ -91,6 +97,9 @@ func DeriveBatchReport(reports []RunReport, configuredSlots int) BatchReport {
 }
 
 type RunReport struct {
+	// SchemaVersion versions the stage/breakdown label vocabulary and envelope.
+	// Always emitted on marshal; missing in old rows decodes as version 1.
+	SchemaVersion         int       `json:"schema_version"`
 	RunID                 string    `json:"run_id"`
 	JobID                 string    `json:"job_id"`
 	JobType               string    `json:"job_type"`
@@ -311,6 +320,34 @@ type PipelineKPIs struct {
 }
 
 func (r *RunReport) JSON() ([]byte, error) { return json.Marshal(r) }
+
+// MarshalJSON applies the current schema version when callers construct the
+// report with the zero value for convenience.
+func (r RunReport) MarshalJSON() ([]byte, error) {
+	type alias RunReport
+	if r.SchemaVersion == 0 {
+		r.SchemaVersion = RunReportSchemaVersion
+	}
+	return json.Marshal(alias(r))
+}
+
+// UnmarshalJSON rejects unknown future versions but accepts version 0 as the
+// pre-versioned representation for backward compatibility.
+func (r *RunReport) UnmarshalJSON(data []byte) error {
+	type alias RunReport
+	var decoded alias
+	if err := json.Unmarshal(data, &decoded); err != nil {
+		return err
+	}
+	if decoded.SchemaVersion == 0 {
+		decoded.SchemaVersion = RunReportSchemaVersion
+	}
+	if decoded.SchemaVersion != RunReportSchemaVersion {
+		return errors.New("observability: unsupported RunReport schema version")
+	}
+	*r = RunReport(decoded)
+	return nil
+}
 
 // JSON returns the versioned resource envelope as canonical JSON.
 func (r *RunResourceReport) JSON() ([]byte, error) {

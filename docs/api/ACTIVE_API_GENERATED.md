@@ -17,6 +17,7 @@
 
 | Method | Path | Description |
 |--------|------|-------------|
+| GET | `/api/admin/performance/failure-denominators` | Read bounded failure denominators and measured compute costs |
 | POST | `/api/admin/research/cache/invalidate` | ⚠️ MISSING DESCRIPTION |
 
 ## /api/capabilities
@@ -73,6 +74,7 @@
 | GET | `/api/jobs/:id/events` | Get job event stream |
 | GET | `/api/jobs/:id/full` | Get full job details |
 | GET | `/api/jobs/:id/stages` | Get the per-stage status projection of a job |
+| GET | `/api/jobs/:id/status` | ⚠️ MISSING DESCRIPTION |
 | GET | `/api/jobs/scheduled` | List jobs waiting for their scheduled start time |
 | GET | `/api/jobs/stats` | Get job statistics |
 | PATCH | `/api/jobs/:id/stages/:stage` | Report a pipeline stage status/progress for a job |

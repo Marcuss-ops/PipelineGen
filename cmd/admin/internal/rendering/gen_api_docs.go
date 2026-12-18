@@ -210,6 +210,7 @@ var routeDescriptions = map[string]string{
 	"GET /health":  "Unified health check (?deep=true for component checks)",
 	"GET /ready":   "Readiness probe",
 	"GET /metrics": "Prometheus metrics endpoint",
+	"GET /api/admin/performance/failure-denominators": "Read bounded failure denominators and measured compute costs",
 
 	// ── Root ──────────────────────────────────────────────────
 	"GET /": "API root (redirects or 404)",
