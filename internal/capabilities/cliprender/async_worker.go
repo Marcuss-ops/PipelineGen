@@ -205,6 +205,7 @@ func (w *Worker) preparePlan(ctx context.Context, req *RenderRequest, runID stri
 			Mode: req.Subtitles.Mode, StyleID: req.Subtitles.StyleID, Style: req.Subtitles.Style,
 			Cues:           prepared.Transcript.Cues,
 			ClipDurationMS: prepared.Source.DurationMS, SourceSHA256: prepared.Source.SHA256, OutputDir: runDir,
+			CanvasWidth: req.Output.Width, CanvasHeight: req.Output.Height,
 		})
 		kernobs.RecordStage(ctx, kernobs.StageInfo{Stage: StageClipSubtitles}, subtitleCompileStart, time.Now(), err)
 		if err != nil {

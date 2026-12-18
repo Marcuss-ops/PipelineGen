@@ -120,48 +120,56 @@ func TestMapClipPlanToOverlayPlan_WidthOnlyStrokeSurvives(t *testing.T) {
 	}
 }
 
-// TestMapClipPlanToOverlayPlan_DeclaredShadowIsVisible pins that a shadow block
-// carrying only a colour still reaches the worker with a readable offset.
-func TestMapClipPlanToOverlayPlan_DeclaredShadowIsVisible(t *testing.T) {
+// TestMapClipPlanToOverlayPlan_ShadowIsCarriedVerbatim pins CR-07: the
+// Producer resolves the style once and the mapper transports every shadow
+// value as-is, including explicit zeros (no re-defaulting).
+func TestMapClipPlanToOverlayPlan_ShadowIsCarriedVerbatim(t *testing.T) {
 	plan := mapperPlan(t, &scriptpkg.VideoVisualStyleSpec{
 		Font: "Poppins", Color: "#FFFFFF", FontSizePX: 58, Position: "bottom_center",
-		Shadow: &scriptpkg.VideoShadowSpec{Color: "#000000"},
+		Shadow: &scriptpkg.VideoShadowSpec{Color: "#000000", Opacity: 0, BlurPX: 0, OffsetX: 0, OffsetY: 0},
 	})
 	raw, err := MapClipPlanToOverlayPlan(plan)
 	if err != nil {
 		t.Fatalf("map plan: %v", err)
 	}
 	s := decodeOverlaySubtitlesStyle(t, raw)
-	if s.Shadow == nil || s.Shadow.Opacity <= 0 ||
-		(s.Shadow.BlurPX <= 0 && s.Shadow.OffsetX == 0 && s.Shadow.OffsetY == 0) {
-		t.Fatalf("declared shadow is invisible on the wire: %+v", s.Shadow)
+	if s.Shadow == nil {
+		t.Fatal("declared shadow block disappeared on the wire")
+	}
+	if s.Shadow.Opacity != 0 || s.Shadow.BlurPX != 0 || s.Shadow.OffsetX != 0 || s.Shadow.OffsetY != 0 {
+		t.Fatalf("explicit zero shadow values were re-defaulted: %+v", s.Shadow)
+	}
+
+	// A shadow with explicit non-zero values travels unchanged too.
+	full := &scriptpkg.VideoShadowSpec{Color: "#000000", Opacity: 0.6, BlurPX: 6, OffsetX: 2, OffsetY: 3}
+	plan = mapperPlan(t, &scriptpkg.VideoVisualStyleSpec{
+		Font: "Poppins", Color: "#FFFFFF", FontSizePX: 58, Position: "bottom_center",
+		Shadow: full,
+	})
+	raw, err = MapClipPlanToOverlayPlan(plan)
+	if err != nil {
+		t.Fatalf("map plan: %v", err)
+	}
+	s = decodeOverlaySubtitlesStyle(t, raw)
+	if s.Shadow == nil || s.Shadow.Opacity != 0.6 || s.Shadow.BlurPX != 6 || s.Shadow.OffsetX != 2 || s.Shadow.OffsetY != 3 {
+		t.Fatalf("shadow values drifted: %+v", s.Shadow)
 	}
 }
 
-// TestMapClipPlanToOverlayPlan_ShadowDerivedStrokeFallback locks the legacy
-// behaviour: a style that declares only a shadow still yields the derived
-// default contour so subtitle text never renders without an edge.
-func TestMapClipPlanToOverlayPlan_ShadowDerivedStrokeFallback(t *testing.T) {
+// TestMapClipPlanToOverlayPlan_ExplicitZeroStrokeStaysZero pins that an
+// explicit 0px stroke is not replaced by a derived keyline.
+func TestMapClipPlanToOverlayPlan_ExplicitZeroStrokeStaysZero(t *testing.T) {
 	plan := mapperPlan(t, &scriptpkg.VideoVisualStyleSpec{
 		Font: "Poppins", Color: "#FFFFFF", FontSizePX: 58, Position: "bottom_center",
-		Shadow: &scriptpkg.VideoShadowSpec{Color: "#000000", Opacity: 1, BlurPX: 2, OffsetX: 1, OffsetY: 1},
+		Stroke: &scriptpkg.VideoStrokeSpec{Color: "#000000", Width: 0},
 	})
 	raw, err := MapClipPlanToOverlayPlan(plan)
 	if err != nil {
 		t.Fatalf("map plan: %v", err)
 	}
 	s := decodeOverlaySubtitlesStyle(t, raw)
-	if s.Stroke == nil {
-		t.Fatal("shadow-only style must still derive a stroke")
-	}
-	if s.Stroke.Color != "#000000" || s.Stroke.Width <= 0 {
-		t.Fatalf("unexpected derived stroke: %+v", s.Stroke)
-	}
-	// The derived keyline scales with the em (~4.5%, capped at 3px). The
-	// historical fixed 5px at 58px merged adjacent glyph contours into a
-	// black smear on 40-rune caption lines.
-	if s.Stroke.Width >= 5 {
-		t.Fatalf("derived keyline is too heavy for a %gpx font: %+v", s.FontSizePX, s.Stroke)
+	if s.Stroke == nil || s.Stroke.Width != 0 {
+		t.Fatalf("explicit zero stroke was replaced: %+v", s.Stroke)
 	}
 }
 

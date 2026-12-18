@@ -12,6 +12,7 @@ import (
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 func testCues() []detail.TimedCue {
@@ -68,19 +69,23 @@ func TestCompileASSContent_PoppinsPresetStrongerShadow(t *testing.T) {
 	if !strings.Contains(content, "Style: matt-damon-benchmark-v1-poppins,Poppins,58,") {
 		t.Fatalf("expected Poppins style row, got:\n%s", content)
 	}
-	if !strings.Contains(content, ",1,0,0,0,100,100,0,0,1,4.0,6,") {
-		t.Fatalf("expected Poppins outline 4.0 + shadow 6 in the style row, got:\n%s", content)
+	// CR-07: every preset now shares the canonical stroke (3px black) and
+	// shadow (3px offset, 60% opacity -> &H66000000 BackColour).
+	if !strings.Contains(content, "&H00000000,&H66000000,1,0,0,0,100,100,0,0,1,3.0,3,") {
+		t.Fatalf("expected canonical stroke 3.0 + shadow 3 + 60%% backcolour in the style row, got:\n%s", content)
 	}
 }
 
-func TestResolveFontPreset_PoppinsHasStrongerShadowThanMontserrat(t *testing.T) {
+func TestResolveFontPreset_SharesCanonicalStrokeAndShadow(t *testing.T) {
 	poppins := ResolveFontPreset("matt-damon-benchmark-v1-poppins")
-	if poppins.FontName != "Poppins" || poppins.Shadow <= 3 {
-		t.Fatalf("poppins preset = %+v; want FontName Poppins with shadow > 3", poppins)
+	if poppins.FontName != "Poppins" {
+		t.Fatalf("poppins preset = %+v; want FontName Poppins", poppins)
 	}
-	montserrat := ResolveFontPreset("shorts-v1")
-	if montserrat.FontName != "Montserrat" || montserrat.Shadow >= poppins.Shadow {
-		t.Fatalf("montserrat fallback = %+v; want default shadow strictly smaller than poppins", montserrat)
+	for _, id := range []string{"shorts-v1", "poppins", "oswald", "impact", "anton", "bebas", "roboto", "subs-young", "subs-young-pop", "subs-young-clean"} {
+		preset := ResolveFontPreset(id)
+		if preset.Outline != 3.0 || preset.Shadow != 3 {
+			t.Errorf("preset %q = %+v; want canonical outline 3.0 and shadow 3", id, preset)
+		}
 	}
 }
 
@@ -91,13 +96,13 @@ func TestResolveFontPreset_YoungFamilyIsDistinct(t *testing.T) {
 	}
 
 	pop := ResolveFontPreset("subs-young-pop")
-	if pop.FontName != "Poppins" || pop.FontSize <= base.FontSize || pop.Shadow <= base.Shadow {
-		t.Errorf("subs-young-pop = %+v; want a bolder/larger Poppins variant than %+v", pop, base)
+	if pop.FontName != "Poppins" || pop.FontSize <= base.FontSize || pop.MarginV <= base.MarginV {
+		t.Errorf("subs-young-pop = %+v; want a larger Poppins variant with a lower margin than %+v", pop, base)
 	}
 
 	clean := ResolveFontPreset("subs-young-clean")
-	if clean.FontName != "Montserrat" || clean.Shadow >= base.Shadow {
-		t.Errorf("subs-young-clean = %+v; want the lighter Montserrat variant", clean)
+	if clean.FontName != "Montserrat" || clean.FontSize >= base.FontSize {
+		t.Errorf("subs-young-clean = %+v; want the smaller Montserrat variant", clean)
 	}
 
 	// Centring is an alignment axis owned by CompileASSContent, not a
@@ -124,9 +129,9 @@ func TestCompileASSContent_YoungVariantsDifferAndCenterAligns(t *testing.T) {
 	if !strings.Contains(base, "Style: subs-young,Poppins,54,") {
 		t.Fatalf("expected the young style row, got:\n%s", base)
 	}
-	// Bold, outline 4.0, shadow 5, alignment 2 (bottom-center), safe-area
-	// marginV 96 for two lines at 1080p.
-	if !strings.Contains(base, ",1,4.0,5,2,10,10,96,1") {
+	// Bold, canonical outline 3.0 + shadow 3, alignment 2 (bottom-center),
+	// safe-area marginV 96 for two lines at 1080p.
+	if !strings.Contains(base, ",1,3.0,3,2,10,10,96,1") {
 		t.Fatalf("expected bottom-center safe-area alignment for the base young preset, got:\n%s", base)
 	}
 
@@ -135,7 +140,7 @@ func TestCompileASSContent_YoungVariantsDifferAndCenterAligns(t *testing.T) {
 		t.Fatalf("CompileASSContent(subs-young-center): %v", err)
 	}
 	// Alignment 5 (true screen center) is derived from the "center" token.
-	if !strings.Contains(center, ",1,4.0,5,5,10,10,96,1") {
+	if !strings.Contains(center, ",1,3.0,3,5,10,10,96,1") {
 		t.Fatalf("expected centered alignment for subs-young-center, got:\n%s", center)
 	}
 
@@ -226,5 +231,39 @@ func TestShortFormPolicy_MaxLinesIsCapped(t *testing.T) {
 	p := ShortFormPolicy{MaxLines: 5}.withDefaults()
 	if p.MaxLines != MaxShortFormLines {
 		t.Fatalf("MaxLines = %d, want hard cap %d", p.MaxLines, MaxShortFormLines)
+	}
+}
+
+func TestCompileASSContent_ExplicitZeroStrokeAndShadowStayZero(t *testing.T) {
+	style := &scriptpkg.VideoVisualStyleSpec{
+		Font:       "Montserrat",
+		FontSizePX: 58,
+		Stroke:     &scriptpkg.VideoStrokeSpec{Color: "#000000", Width: 0},
+		Shadow:     &scriptpkg.VideoShadowSpec{Color: "#000000", Opacity: 0, BlurPX: 0, OffsetX: 0, OffsetY: 0},
+	}
+	content, err := CompileASSContentWithStyleAndCanvas(testCues(), "shorts-v1", style, DefaultSubtitleCanvas())
+	if err != nil {
+		t.Fatalf("CompileASSContentWithStyleAndCanvas: %v", err)
+	}
+	// CR-07: explicit zeros are a caller decision, never re-defaulted to the
+	// preset stroke 3.0 / shadow 3 / 60% alpha (&H66).
+	if !strings.Contains(content, "&H00000000,&HFF000000,1,0,0,0,100,100,0,0,1,0.0,0,") {
+		t.Fatalf("expected explicit zero stroke/shadow and alpha FF BackColour, got:\n%s", content)
+	}
+}
+
+func TestCompileASSContent_CustomShadowOpacityEncodesAlpha(t *testing.T) {
+	style := &scriptpkg.VideoVisualStyleSpec{
+		Font:       "Montserrat",
+		FontSizePX: 58,
+		Stroke:     &scriptpkg.VideoStrokeSpec{Color: "#000000", Width: 3},
+		Shadow:     &scriptpkg.VideoShadowSpec{Color: "#000000", Opacity: 1, BlurPX: 6, OffsetX: 2, OffsetY: 3},
+	}
+	content, err := CompileASSContentWithStyleAndCanvas(testCues(), "shorts-v1", style, DefaultSubtitleCanvas())
+	if err != nil {
+		t.Fatalf("CompileASSContentWithStyleAndCanvas: %v", err)
+	}
+	if !strings.Contains(content, "&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,3.0,3,") {
+		t.Fatalf("expected opacity 1.0 -> alpha 00 BackColour, got:\n%s", content)
 	}
 }

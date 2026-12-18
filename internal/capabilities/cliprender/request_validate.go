@@ -34,7 +34,7 @@ func (r *RenderRequest) Validate() error {
 	if err := validateOutputSpec(r.Output); err != nil {
 		return err
 	}
-	if err := validateAudioSpec(r.Audio); err != nil {
+	if err := validateAudioSpec(r.Audio, r.LightLeak); err != nil {
 		return err
 	}
 	if err := validateDestinationSpec(r.Destination); err != nil {
@@ -265,13 +265,16 @@ func validateOutputSpec(output *OutputSpec) error {
 	return nil
 }
 
-func validateAudioSpec(audio *AudioSpec) error {
+func validateAudioSpec(audio *AudioSpec, leak *LightLeakSpec) error {
 	if len(audio.SoundEffects) > MaxClipSoundEffects {
 		return fmt.Errorf("%w: audio.sound_effects supports at most %d cues (got %d)", ErrInvalidRequest, MaxClipSoundEffects, len(audio.SoundEffects))
 	}
 	for i, se := range audio.SoundEffects {
 		if err := validateSoundEffectSpec(i, se); err != nil {
 			return err
+		}
+		if strings.TrimSpace(se.Anchor) == SoundEffectAnchorLightLeakStart && leak == nil {
+			return fmt.Errorf("%w: audio.sound_effects[%d].anchor=%q requires light_leak", ErrInvalidRequest, i, SoundEffectAnchorLightLeakStart)
 		}
 	}
 	switch audio.Mode {

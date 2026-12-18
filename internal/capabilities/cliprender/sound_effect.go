@@ -14,6 +14,7 @@ import (
 	"encoding/binary"
 	"fmt"
 	"math"
+	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
@@ -78,5 +79,44 @@ func validateSoundEffectSpec(i int, se SoundEffectSpec) error {
 	if se.GainDB < MinSoundEffectGainDB || se.GainDB > MaxSoundEffectGainDB {
 		return fmt.Errorf("%w: audio.sound_effects[%d].gain_db must be within [%.0f,0] (got %.2f)", ErrInvalidRequest, i, MinSoundEffectGainDB, se.GainDB)
 	}
+	switch strings.TrimSpace(se.Anchor) {
+	case "", SoundEffectAnchorClipStart, SoundEffectAnchorLightLeakStart:
+	default:
+		return fmt.Errorf("%w: audio.sound_effects[%d].anchor must be %q or %q (got %q)", ErrInvalidRequest, i, SoundEffectAnchorClipStart, SoundEffectAnchorLightLeakStart, se.Anchor)
+	}
 	return nil
+}
+
+// SoundEffectStartMS resolves a cue's timeline start from its anchor. A cue
+// with no explicit anchor and at_ms == 0 on a clip that declares a light leak
+// follows the light leak start (automatic sync with the transition). AtMS is
+// always an offset from the resolved anchor origin.
+func SoundEffectStartMS(spec SoundEffectSpec, durationMS int64, leak *LightLeakSpec) (int64, error) {
+	anchor := strings.TrimSpace(spec.Anchor)
+	if anchor == "" {
+		if leak != nil && spec.AtMS == 0 {
+			anchor = SoundEffectAnchorLightLeakStart
+		} else {
+			anchor = SoundEffectAnchorClipStart
+		}
+	}
+	switch anchor {
+	case SoundEffectAnchorClipStart:
+		return spec.AtMS, nil
+	case SoundEffectAnchorLightLeakStart:
+		if leak == nil {
+			return 0, fmt.Errorf("audio.sound_effects anchor %q requires a declared light_leak", SoundEffectAnchorLightLeakStart)
+		}
+		resolved := *leak
+		resolved.Normalize()
+		if resolved.DurationMS <= 0 {
+			return 0, fmt.Errorf("light_leak.duration_ms must be positive to anchor a sound effect")
+		}
+		if resolved.DurationMS > durationMS {
+			return 0, fmt.Errorf("light_leak.duration_ms %d exceeds clip duration %d", resolved.DurationMS, durationMS)
+		}
+		return durationMS - resolved.DurationMS + spec.AtMS, nil
+	default:
+		return 0, fmt.Errorf("unsupported sound effect anchor %q", anchor)
+	}
 }

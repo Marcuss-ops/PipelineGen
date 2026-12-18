@@ -306,7 +306,20 @@ type SoundEffectSpec struct {
 	DurationMS int64 `json:"duration_ms,omitempty"`
 	// GainDB is the cue gain relative to full scale, in [-60,0]. Zero is unity.
 	GainDB float64 `json:"gain_db,omitempty"`
+	// Anchor selects the timeline origin AtMS is measured from:
+	//   - "" / "clip_start": the clip timeline start (historical behaviour);
+	//   - "light_leak_start": the first frame of the clip-tail light leak.
+	// When a clip declares a light leak and the cue has no explicit anchor and
+	// at_ms == 0, the cue anchors automatically to the light leak start so the
+	// foley lands on the transition instead of being buried at the clip head.
+	Anchor string `json:"anchor,omitempty"`
 }
+
+// Sound effect timeline anchors.
+const (
+	SoundEffectAnchorClipStart      = "clip_start"
+	SoundEffectAnchorLightLeakStart = "light_leak_start"
+)
 
 // DestinationSpec routes the validated artifacts on Drive.
 type DestinationSpec struct {

@@ -52,10 +52,14 @@ func (w *Worker) resolveSoundEffects(ctx context.Context, req *RenderRequest, du
 		if cueMS > MaxSoundEffectMS {
 			cueMS = MaxSoundEffectMS
 		}
-		if spec.AtMS < 0 || spec.AtMS+cueMS > durationMS {
-			return nil, fmt.Errorf("clip.render: sound effect %d window %d..%d exceeds clip duration %d", i, spec.AtMS, spec.AtMS+cueMS, durationMS)
+		startMS, err := SoundEffectStartMS(spec, durationMS, req.LightLeak)
+		if err != nil {
+			return nil, fmt.Errorf("clip.render: sound effect %d: %w", i, err)
 		}
-		cues = append(cues, ResolvedSoundEffect{Asset: asset, StartMS: spec.AtMS, DurationMS: cueMS, GainDB: spec.GainDB})
+		if startMS < 0 || startMS+cueMS > durationMS {
+			return nil, fmt.Errorf("clip.render: sound effect %d window %d..%d exceeds clip duration %d", i, startMS, startMS+cueMS, durationMS)
+		}
+		cues = append(cues, ResolvedSoundEffect{Asset: asset, StartMS: startMS, DurationMS: cueMS, GainDB: spec.GainDB})
 	}
 	return cues, nil
 }
@@ -98,12 +102,28 @@ func mixSoundEffectsAudioOnly(ctx context.Context, sourcePath string, durationMS
 	if strings.TrimSpace(sourcePath) == "" || durationMS <= 0 || len(cues) == 0 {
 		return errors.New("clip.render: sound effect mix requires source and duration")
 	}
+	hasAudio, err := sourceHasAudioStream(ctx, sourcePath)
+	if err != nil {
+		return fmt.Errorf("clip.render: probe source audio stream: %w", err)
+	}
 	args := []string{"-hide_banner", "-loglevel", "error", "-y", "-i", sourcePath}
 	for _, cue := range cues {
 		args = append(args, "-i", cue.Asset.LocalPath)
 	}
 
-	filters := []string{"[0:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[base]"}
+	durSec := strconv.FormatFloat(float64(durationMS)/1000, 'f', 3, 64)
+	var base string
+	if hasAudio {
+		// A source whose audio ends before the video used to truncate any SFX
+		// placed near the tail (amix duration=first ended at the short stream).
+		// Pad and trim the base to the exact clip duration first.
+		base = fmt.Sprintf("[0:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad=whole_dur=%s,atrim=0:%s,asetpts=N/SR/TB[base]", durSec, durSec)
+	} else {
+		// A silent/audio-less source used to fail the mix on [0:a]. Synthesize
+		// a silent stereo bed of the clip duration so the cues still land.
+		base = fmt.Sprintf("anullsrc=r=48000:cl=stereo,atrim=0:%s,asetpts=N/SR/TB[base]", durSec)
+	}
+	filters := []string{base}
 	mixInputs := "[base]"
 	for i, cue := range cues {
 		delay := cue.StartMS
@@ -115,14 +135,14 @@ func mixSoundEffectsAudioOnly(ctx context.Context, sourcePath string, durationMS
 			i+1, float64(cue.DurationMS)/1000, cue.GainDB, delay, delay, i))
 		mixInputs += fmt.Sprintf("[s%d]", i)
 	}
-	filters = append(filters, fmt.Sprintf("%samix=inputs=%d:duration=first:normalize=0,alimiter=limit=0.95[a]", mixInputs, len(cues)+1))
+	filters = append(filters, fmt.Sprintf("%samix=inputs=%d:duration=longest:normalize=0,atrim=0:%s,asetpts=N/SR/TB,alimiter=limit=0.95[a]", mixInputs, len(cues)+1, durSec))
 
 	args = append(args,
 		"-filter_complex", strings.Join(filters, ";"),
 		"-vn",
 		"-map", "[a]",
 		"-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-		"-t", strconv.FormatFloat(float64(durationMS)/1000, 'f', 3, 64),
+		"-t", durSec,
 		"-movflags", "+faststart",
 		outPath,
 	)
@@ -136,6 +156,19 @@ func mixSoundEffectsAudioOnly(ctx context.Context, sourcePath string, durationMS
 		return fmt.Errorf("clip.render: mixed source missing at %s", outPath)
 	}
 	return nil
+}
+
+// sourceHasAudioStream reports whether the source carries a decodable audio
+// stream. A video-only or muted source is valid input for the SFX mix: the
+// mix synthesizes a silent bed instead of failing on [0:a].
+func sourceHasAudioStream(ctx context.Context, path string) (bool, error) {
+	cmd := exec.CommandContext(ctx, ffprobePath(), "-v", "error", "-select_streams", "a:0",
+		"-show_entries", "stream=index", "-of", "csv=p=0", path)
+	out, err := cmd.Output()
+	if err != nil {
+		return false, err
+	}
+	return strings.TrimSpace(string(out)) != "", nil
 }
 
 // probeDurationMS reads the source duration when the asset registry carries no

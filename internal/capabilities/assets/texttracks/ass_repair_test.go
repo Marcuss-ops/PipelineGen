@@ -119,8 +119,8 @@ func TestRepairASSContentSynthesizesStyleWithBlackOutline(t *testing.T) {
 	if !strings.Contains(text, "Style: subs-young,Poppins,54,") {
 		t.Fatalf("synthesized style row missing:\n%s", text)
 	}
-	if !strings.Contains(text, "&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,4.0,") {
-		t.Fatalf("synthesized style lost the black outline:\n%s", text)
+	if !strings.Contains(text, "&H00000000,&H66000000,1,0,0,0,100,100,0,0,1,3.0,3,") {
+		t.Fatalf("synthesized style lost the black outline / canonical shadow:\n%s", text)
 	}
 	if !strings.Contains(text, "Prima riga") {
 		t.Fatalf("dialogue text was lost:\n%s", text)

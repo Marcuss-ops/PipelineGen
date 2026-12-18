@@ -20,24 +20,23 @@ import scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 // registry must move the request default with it.
 func defaultSubtitleTextStyle() *scriptpkg.VideoVisualStyleSpec {
 	preset := scriptpkg.ASSFontPresetFor(scriptpkg.DefaultASSSubtitlePresetID)
-	return defaultOverlayTextStyle(float64(preset.FontSize), 3, 6)
+	return defaultOverlayTextStyle(float64(preset.FontSize), scriptpkg.SubtitleDefaultStrokeWidth, scriptpkg.SubtitleDefaultShadowBlurPX)
 }
 
 func defaultOverlayTextStyle(fontSize, strokeWidth, shadowBlur float64) *scriptpkg.VideoVisualStyleSpec {
+	stroke := scriptpkg.DefaultSubtitleStroke()
+	if strokeWidth > 0 {
+		stroke.Width = strokeWidth
+	}
+	shadow := scriptpkg.DefaultSubtitleShadow()
+	if shadowBlur > 0 {
+		shadow.BlurPX = shadowBlur
+	}
 	return &scriptpkg.VideoVisualStyleSpec{
 		Font:       "Montserrat",
 		FontSizePX: fontSize,
 		Color:      "#FFFFFF",
-		Stroke: &scriptpkg.VideoStrokeSpec{
-			Color: "#000000",
-			Width: strokeWidth,
-		},
-		Shadow: &scriptpkg.VideoShadowSpec{
-			Color:   "#000000",
-			Opacity: 0.95,
-			BlurPX:  shadowBlur,
-			OffsetX: 2,
-			OffsetY: 3,
-		},
+		Stroke:     stroke,
+		Shadow:     shadow,
 	}
 }

@@ -75,7 +75,13 @@ func TestResolveFontAssetUsesConfiguredRootAndCachesDescriptor(t *testing.T) {
 	if err := os.MkdirAll(fontDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	payload := []byte("fake-montserrat-font-bytes")
+	// Copy the REAL Montserrat file: the registry pins its SHA-256, so a
+	// synthetic payload would (correctly) fail the digest check.
+	src, err := os.ReadFile(filepath.Join("..", "..", "..", "assets", "fonts", "Montserrat-Bold.ttf"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	payload := src
 	localPath := filepath.Join(fontDir, "Montserrat-Bold.ttf")
 	if err := os.WriteFile(localPath, payload, 0o644); err != nil {
 		t.Fatal(err)

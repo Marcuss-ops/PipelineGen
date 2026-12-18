@@ -137,8 +137,11 @@ func TestNormalize_DefaultOverlayReadability(t *testing.T) {
 	if req.Subtitles.Style == nil || req.Subtitles.Style.Stroke == nil || req.Subtitles.Style.Shadow == nil {
 		t.Fatalf("subtitles must receive readable default style: %+v", req.Subtitles.Style)
 	}
-	if req.Subtitles.Style.Shadow.Opacity != 0.95 || req.Subtitles.Style.Shadow.OffsetY != 3 {
-		t.Fatalf("subtitle shadow defaults = %+v", req.Subtitles.Style.Shadow)
+	if req.Subtitles.Style.Shadow.Opacity != 0.60 || req.Subtitles.Style.Shadow.OffsetY != 3 || req.Subtitles.Style.Shadow.BlurPX != 6 {
+		t.Fatalf("subtitle shadow defaults = %+v, want canonical 60%% / 6px / offset 2,3", req.Subtitles.Style.Shadow)
+	}
+	if req.Subtitles.Style.Stroke == nil || req.Subtitles.Style.Stroke.Width != 3 {
+		t.Fatalf("subtitle stroke defaults = %+v, want 3px black", req.Subtitles.Style.Stroke)
 	}
 }
 

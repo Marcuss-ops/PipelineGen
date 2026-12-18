@@ -68,20 +68,18 @@ func overlayPlanAssets(plan cliprender.ClipRenderPlanV1) ([]assetRef, error) {
 			Hash:        plan.Subtitles.SHA256,
 			LogicalPath: hashAddressedPath(plan.Subtitles.SHA256, "subtitles.ass"),
 		})
-		// A burn-in subtitle plan must ship a materialised font. RenderingGen
-		// resolves the subtitle glyphs from the first .ttf/.otf in the job's
-		// asset list; previously only Poppins was added here, while the
-		// production default style is Montserrat, causing the worker to fail
-		// after compilation with "requires a materialized font".
+		// A burn-in subtitle plan must ship the EXACT font the mapper emitted
+		// in font_ref. The old Poppins/Montserrat-only loader left every other
+		// requested family (Inter, Oswald, Impact, ...) unmaterialized, so the
+		// worker failed after compilation with "requires a materialized font".
 		if plan.Subtitles.Mode == cliprender.SubtitlesModeBurn {
-			fontLoader := watermarkFontAsset
-			if plan.Subtitles.Style != nil &&
-				strings.Contains(strings.ToLower(strings.TrimSpace(plan.Subtitles.Style.Font)), "poppins") {
-				fontLoader = poppinsFontAsset
+			fontID, fontErr := fontAssetID(plan.Subtitles.Style)
+			if fontErr != nil {
+				return nil, fmt.Errorf("clip plan mapper: subtitle font: %w", fontErr)
 			}
-			font, err := fontLoader()
+			font, err := ResolveFontAsset(fontID)
 			if err != nil {
-				return nil, fmt.Errorf("clip plan mapper: subtitle font: %w", err)
+				return nil, fmt.Errorf("clip plan mapper: subtitle font %q: %w", fontID, err)
 			}
 			refs = append(refs, font)
 		}

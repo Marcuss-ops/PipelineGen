@@ -72,35 +72,97 @@ const (
 	SubtitleFontAssetMontserrat SubtitleFontAsset = "font-montserrat-bold"
 	// SubtitleFontAssetPoppins mirrors renderinggen.FontPoppinsBold.
 	SubtitleFontAssetPoppins SubtitleFontAsset = "font-poppins-bold"
+	// The remaining shipped faces each carry their OWN file: no family is
+	// projected onto another face any more.
+	SubtitleFontAssetDejaVuSans            SubtitleFontAsset = "font-dejavu-sans"
+	SubtitleFontAssetInter                 SubtitleFontAsset = "font-inter"
+	SubtitleFontAssetInterBold             SubtitleFontAsset = "font-inter-bold"
+	SubtitleFontAssetManrope               SubtitleFontAsset = "font-manrope"
+	SubtitleFontAssetDMSans                SubtitleFontAsset = "font-dm-sans"
+	SubtitleFontAssetInstrumentSans        SubtitleFontAsset = "font-instrument-sans"
+	SubtitleFontAssetPlusJakartaSans       SubtitleFontAsset = "font-plus-jakarta-sans"
+	SubtitleFontAssetSora                  SubtitleFontAsset = "font-sora"
+	SubtitleFontAssetSpaceGrotesk          SubtitleFontAsset = "font-space-grotesk"
+	SubtitleFontAssetOutfit                SubtitleFontAsset = "font-outfit"
+	SubtitleFontAssetUrbanist              SubtitleFontAsset = "font-urbanist"
+	SubtitleFontAssetBricolageGrotesque    SubtitleFontAsset = "font-bricolage-grotesque"
+	SubtitleFontAssetOswald                SubtitleFontAsset = "font-oswald"
+	SubtitleFontAssetAbrilFatface          SubtitleFontAsset = "font-abril-fatface"
+	SubtitleFontAssetPlayfairDisplayItalic SubtitleFontAsset = "font-playfair-display-italic"
+	SubtitleFontAssetGoogleSans            SubtitleFontAsset = "font-google-sans"
+	SubtitleFontAssetChangaOne             SubtitleFontAsset = "font-changa-one"
+	SubtitleFontAssetDMSerifDisplay        SubtitleFontAsset = "font-dm-serif-display"
+	SubtitleFontAssetDMSerifDisplayItalic  SubtitleFontAsset = "font-dm-serif-display-italic"
+	SubtitleFontAssetImpact                SubtitleFontAsset = "font-impact"
+	SubtitleFontAssetAnton                 SubtitleFontAsset = "font-anton"
+	SubtitleFontAssetBebasNeue             SubtitleFontAsset = "font-bebas-neue"
+	SubtitleFontAssetRobotoBold            SubtitleFontAsset = "font-roboto-bold"
+	SubtitleFontAssetSFProDisplay          SubtitleFontAsset = "font-sf-pro-display"
 )
 
+// subtitleFontAssetByFamily maps a normalized family label to the real asset
+// file the renderer burns. It mirrors renderinggen.fontAssetByFamily and the
+// fontface registry, pinned by the cross-package parity test.
+var subtitleFontAssetByFamily = map[string]SubtitleFontAsset{
+	"montserrat":              SubtitleFontAssetMontserrat,
+	"montserrat bold":         SubtitleFontAssetMontserrat,
+	"montserrat_bold":         SubtitleFontAssetMontserrat,
+	"poppins":                 SubtitleFontAssetPoppins,
+	"poppins bold":            SubtitleFontAssetPoppins,
+	"poppins_bold":            SubtitleFontAssetPoppins,
+	"dejavu sans":             SubtitleFontAssetDejaVuSans,
+	"inter":                   SubtitleFontAssetInter,
+	"inter bold":              SubtitleFontAssetInterBold,
+	"manrope":                 SubtitleFontAssetManrope,
+	"dm sans":                 SubtitleFontAssetDMSans,
+	"dmsans":                  SubtitleFontAssetDMSans,
+	"instrument sans":         SubtitleFontAssetInstrumentSans,
+	"plus jakarta sans":       SubtitleFontAssetPlusJakartaSans,
+	"jakarta":                 SubtitleFontAssetPlusJakartaSans,
+	"sora":                    SubtitleFontAssetSora,
+	"space grotesk":           SubtitleFontAssetSpaceGrotesk,
+	"outfit":                  SubtitleFontAssetOutfit,
+	"urbanist":                SubtitleFontAssetUrbanist,
+	"bricolage grotesque":     SubtitleFontAssetBricolageGrotesque,
+	"oswald":                  SubtitleFontAssetOswald,
+	"oswald bold":             SubtitleFontAssetOswald,
+	"abril fatface":           SubtitleFontAssetAbrilFatface,
+	"playfair display":        SubtitleFontAssetPlayfairDisplayItalic,
+	"playfair display italic": SubtitleFontAssetPlayfairDisplayItalic,
+	"google sans":             SubtitleFontAssetGoogleSans,
+	"changa one":              SubtitleFontAssetChangaOne,
+	"dm serif display":        SubtitleFontAssetDMSerifDisplay,
+	"dm serif display italic": SubtitleFontAssetDMSerifDisplayItalic,
+	"impact":                  SubtitleFontAssetImpact,
+	"anton":                   SubtitleFontAssetAnton,
+	"bebas":                   SubtitleFontAssetBebasNeue,
+	"bebas neue":              SubtitleFontAssetBebasNeue,
+	"roboto":                  SubtitleFontAssetRobotoBold,
+	"roboto bold":             SubtitleFontAssetRobotoBold,
+	"sf pro display":          SubtitleFontAssetSFProDisplay,
+}
+
 // SubtitleFontAssetForStyle projects a subtitle style onto the font asset the
-// clip-render plan will burn for it. It mirrors the projection owned by
-// internal/platform/renderinggen (clip_plan_mapper.go::fontAssetID): a style
-// whose font names Poppins burns Poppins-Bold.ttf, EVERY other font burns
-// Montserrat-Bold.ttf. The mirror is deliberate — the coverage decision must be
-// about the file that is rasterized — and the two sides are pinned together by
-// renderinggen's font-asset test, so neither rule can drift alone.
-//
-// This projection is the GLYPH-COVERAGE guard, not the payload vocabulary: the
-// renderer now burns Inter, Manrope and the other bundled families from their
-// own files, but only Montserrat and Poppins have declared script coverage.
-// BurnableSubtitleFontFamilies below is the authoritative list the submit gate
-// and the renderer share, so a value accepted here is a value the renderer can
-// actually resolve.
+// clip-render plan will burn for it. An empty or unknown style falls back to
+// the canonical default (Montserrat) only when no family was requested; an
+// unknown non-empty family is rejected earlier by the submit gate.
 func SubtitleFontAssetForStyle(style *VideoVisualStyleSpec) SubtitleFontAsset {
-	if style != nil && strings.Contains(strings.ToLower(strings.TrimSpace(style.Font)), "poppins") {
+	if style == nil || strings.TrimSpace(style.Font) == "" {
+		return SubtitleFontAssetMontserrat
+	}
+	if asset, ok := subtitleFontAssetByFamily[normalizeSubtitleFontFamily(style.Font)]; ok {
+		return asset
+	}
+	if strings.Contains(strings.ToLower(style.Font), "poppins") {
 		return SubtitleFontAssetPoppins
 	}
 	return SubtitleFontAssetMontserrat
 }
 
 // BurnableSubtitleFontFamilies is every family the clip renderer can resolve to
-// a shipped font file. It mirrors renderinggen.fontAssetByFamily (pinned by the
-// cross-package parity test) and is the closed vocabulary the submit gate uses.
-// The legacy preset aliases (Impact, Anton, Bebas, Roboto) stay listed because
-// the renderer deliberately projects them onto Montserrat instead of refusing a
-// historical payload.
+// a shipped font file. It is the closed vocabulary the submit gate uses.
+// Legacy preset names (Impact, Anton, Bebas, Roboto) now resolve to their REAL
+// bundled faces instead of being projected onto Montserrat.
 var BurnableSubtitleFontFamilies = []string{
 	"abril fatface",
 	"anton",
@@ -130,6 +192,7 @@ var BurnableSubtitleFontFamilies = []string{
 	"poppins",
 	"poppins bold",
 	"roboto",
+	"roboto bold",
 	"sf pro display",
 	"sora",
 	"space grotesk",
@@ -175,28 +238,41 @@ func normalizeSubtitleFontFamily(font string) string {
 }
 
 // subtitleFontScriptCoverage declares, per burnable font ASSET, the scripts its
-// glyphs cover. Because the projection above is TOTAL (every font name resolves
-// to one of these two shipped files), every style has a declared answer: there
-// is no "unknown font" left for this guard to guess about. The previous shape
-// keyed coverage by family name and treated anything absent as covered, which
-// silently certified Impact/Anton/Bebas/Roboto styles for Cyrillic on the
-// strength of a label no renderer burns — and would have kept them certified if
-// one of those families ever became the effective font.
-//
-// The declaration is verified against the real .ttf cmap tables by
-// subtitle_font_coverage_test.go, which parses the shipped assets: swapping a
-// font file cannot leave this table (and the renderer) disagreeing.
+// glyphs cover. Verified against the real .ttf/.otf cmap tables by
+// subtitle_font_coverage_test.go.
 var subtitleFontScriptCoverage = map[SubtitleFontAsset]map[FontScript]bool{
-	SubtitleFontAssetMontserrat: {ScriptLatin: true, ScriptCyrillic: true},
-	SubtitleFontAssetPoppins:    {ScriptLatin: true},
+	SubtitleFontAssetMontserrat:            {ScriptLatin: true, ScriptCyrillic: true},
+	SubtitleFontAssetPoppins:               {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetDejaVuSans:            {ScriptLatin: true, ScriptCyrillic: true},
+	SubtitleFontAssetInter:                 {ScriptLatin: true, ScriptCyrillic: true},
+	SubtitleFontAssetInterBold:             {ScriptLatin: true, ScriptCyrillic: true},
+	SubtitleFontAssetManrope:               {ScriptLatin: true, ScriptCyrillic: true},
+	SubtitleFontAssetDMSans:                {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetInstrumentSans:        {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetPlusJakartaSans:       {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetSora:                  {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetSpaceGrotesk:          {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetOutfit:                {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetUrbanist:              {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetBricolageGrotesque:    {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetOswald:                {ScriptLatin: true, ScriptCyrillic: true},
+	SubtitleFontAssetAbrilFatface:          {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetPlayfairDisplayItalic: {ScriptLatin: true, ScriptCyrillic: true},
+	SubtitleFontAssetGoogleSans:            {ScriptLatin: true, ScriptCyrillic: true},
+	SubtitleFontAssetChangaOne:             {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetDMSerifDisplay:        {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetDMSerifDisplayItalic:  {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetImpact:                {ScriptLatin: true, ScriptCyrillic: true},
+	SubtitleFontAssetAnton:                 {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetBebasNeue:             {ScriptLatin: true, ScriptCyrillic: false},
+	SubtitleFontAssetRobotoBold:            {ScriptLatin: true, ScriptCyrillic: true},
+	SubtitleFontAssetSFProDisplay:          {ScriptLatin: true, ScriptCyrillic: true},
 }
 
 // subtitleFontsByScript is the preference order used to replace a font that
-// cannot render the target script. The canonical clip font (Montserrat) leads
-// because it is the deployment default and the one shipped asset guaranteed to
-// carry Cyrillic glyphs.
+// cannot render the target script.
 var subtitleFontsByScript = map[FontScript][]string{
-	ScriptCyrillic: {"Montserrat", "Poppins"},
+	ScriptCyrillic: {"Montserrat", "Roboto", "Inter", "DejaVu Sans", "Impact"},
 	ScriptLatin:    {"Montserrat", "Poppins"},
 }
 
@@ -215,23 +291,15 @@ func LanguageFontScript(language string) FontScript {
 }
 
 // FontCoversScript reports whether the file a font name projects to can render
-// a script. The second result stays in the signature because a coverage gap
-// must still fail closed rather than invent coverage; with the total projection
-// in place it is true for every input the render path can produce, and the
-// false branch is reached only if a style ever projects outside the shipped
-// assets (the test below pins that unreachable-by-construction property).
+// a script.
 func FontCoversScript(font string, script FontScript) (covers bool, known bool) {
-	scripts, ok := subtitleFontScriptCoverage[SubtitleFontAssetForStyle(&VideoVisualStyleSpec{Font: font})]
+	asset := SubtitleFontAssetForStyle(&VideoVisualStyleSpec{Font: font})
+	scripts, ok := subtitleFontScriptCoverage[asset]
 	if !ok {
 		return false, false
 	}
 	return scripts[script], true
 }
-
-// FontCoversLanguage reports whether a font renders the script of a language.
-// The question is answered through the projected asset, so the guard swaps
-// exactly the fonts proven unable to burn the language, and never swaps one on
-// a guess about a family label.
 
 // SubtitleStyleHash is the canonical ASS style id for a subtitle style: the
 // base hash plus the effective font slug. A style with no font keeps the bare

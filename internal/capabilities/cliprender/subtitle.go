@@ -42,6 +42,10 @@ type SubtitleCompileInput struct {
 	ClipDurationMS int64
 	SourceSHA256   string
 	OutputDir      string
+	// CanvasWidth/CanvasHeight are the output canvas dimensions (default
+	// 1920x1080) used to measure the real subtitle box width in pixels.
+	CanvasWidth  int
+	CanvasHeight int
 }
 
 // SubtitleArtifact is the resolved ASS artifact referenced by the plan.

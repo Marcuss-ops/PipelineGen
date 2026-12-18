@@ -66,14 +66,27 @@ func TestFontAssetIDRejectsUnknownFamily(t *testing.T) {
 	}
 }
 
-// TestFontAssetIDKeepsLegacyPresetAliases pins the deliberate exception:
-// subtitle presets whose file is not bundled keep their historical Montserrat
-// projection instead of turning into a render failure.
-func TestFontAssetIDKeepsLegacyPresetAliases(t *testing.T) {
-	for _, family := range []string{"Impact", "Anton", "Bebas Neue", "Roboto"} {
+// TestFontAssetIDResolvesLegacyPresetFacesToRealFiles pins ticket #147: the
+// four legacy presets no longer collapse onto Montserrat. Each family maps to
+// its own shipped face file.
+func TestFontAssetIDResolvesLegacyPresetFacesToRealFiles(t *testing.T) {
+	want := map[string]string{
+		"Impact":     FontImpact,
+		"Anton":      FontAnton,
+		"Bebas Neue": FontBebasNeue,
+		"Roboto":     FontRobotoBold,
+	}
+	for family, wantID := range want {
 		got, err := fontAssetID(&scriptpkg.VideoVisualStyleSpec{Font: family})
-		if err != nil || got != FontMontserratBold {
-			t.Fatalf("legacy font %q resolves to %q (err=%v), want %q", family, got, err, FontMontserratBold)
+		if err != nil || got != wantID {
+			t.Fatalf("legacy font %q resolves to %q (err=%v), want %q", family, got, err, wantID)
+		}
+		ref, err := ResolveFontAsset(got)
+		if err != nil {
+			t.Fatalf("resolve %s: %v", got, err)
+		}
+		if len(ref.Hash) != 64 || ref.LocalPath == "" {
+			t.Fatalf("%s is not a certified real file: %+v", got, ref)
 		}
 	}
 }

@@ -194,9 +194,11 @@ func assTimestampMs(t *testing.T, raw string) int64 {
 // that validation + hashing happen on the same read.
 func TestSubtitleCompiler_FindCurrentHitsOnlyWhenTheCueRevisionMatches(t *testing.T) {
 	in := subtitleTestInput(t, cliprender.SubtitlesModeBurn)
-	canonical := mapClipRenderCues(mapTimedCues(texttracks.NormalizeShortFormCues(mapClipRenderCues(trimClipRenderCues(in.Cues, in.ClipDurationMS)), texttracks.DefaultShortFormPolicy())))
-	identity := texttracks.ComputeSubtitleArtifactIdentity(in.Language, in.StyleID, canonical, texttracks.DefaultSubtitleCanvas(), nil)
-	content, err := texttracks.CompileASSContentWithStyle(canonical, in.StyleID, nil)
+	canvas := texttracks.DefaultSubtitleCanvas()
+	policy := cliprenderSubtitleLayout(in.StyleID, in.Style, canvas).Policy()
+	canonical := mapClipRenderCues(mapTimedCues(texttracks.NormalizeShortFormCues(mapClipRenderCues(trimClipRenderCues(in.Cues, in.ClipDurationMS)), policy)))
+	identity := texttracks.ComputeSubtitleArtifactIdentity(in.Language, in.StyleID, canonical, canvas, in.Style)
+	content, err := texttracks.CompileASSContentWithStyleAndCanvas(canonical, in.StyleID, in.Style, canvas)
 	if err != nil {
 		t.Fatalf("CompileASSContentWithStyle: %v", err)
 	}
@@ -213,7 +215,8 @@ func TestSubtitleCompiler_FindCurrentHitsOnlyWhenTheCueRevisionMatches(t *testin
 		AssetID: "asset-123", LanguageCode: "en", Format: detail.SubtitleFormatASS,
 		Status: detail.SubtitleStatusReady, StyleVersion: in.StyleID,
 		CuesHash: identity.CuesHash, ContentSHA256: sha,
-		LocalPath: path, DriveFileID: "drive-ass", DriveURL: "https://drive.example/ass",
+		GeneratorVersion: identity.CompilerVersion,
+		LocalPath:        path, DriveFileID: "drive-ass", DriveURL: "https://drive.example/ass",
 	}})
 
 	out, err := compiler.Compile(context.Background(), in)

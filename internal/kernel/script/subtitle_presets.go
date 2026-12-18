@@ -38,6 +38,32 @@ import (
 	"strings"
 )
 
+// Canonical subtitle stroke/shadow defaults (1080p output). They are the ONE
+// owner of these numbers for the Producer: presets, clip.render Normalize and
+// the ASS sidecar all project them, and RenderingGen receives them resolved.
+const (
+	SubtitleDefaultStrokeColor   = "#000000"
+	SubtitleDefaultStrokeWidth   = 3.0
+	SubtitleDefaultShadowColor   = "#000000"
+	SubtitleDefaultShadowOpacity = 0.60
+	SubtitleDefaultShadowBlurPX  = 6.0
+	SubtitleDefaultShadowOffsetX = 2.0
+	SubtitleDefaultShadowOffsetY = 3.0
+)
+
+// DefaultSubtitleStroke returns a fresh copy of the canonical stroke.
+func DefaultSubtitleStroke() *VideoStrokeSpec {
+	return &VideoStrokeSpec{Color: SubtitleDefaultStrokeColor, Width: SubtitleDefaultStrokeWidth}
+}
+
+// DefaultSubtitleShadow returns a fresh copy of the canonical drop shadow.
+func DefaultSubtitleShadow() *VideoShadowSpec {
+	return &VideoShadowSpec{
+		Color: SubtitleDefaultShadowColor, Opacity: SubtitleDefaultShadowOpacity,
+		BlurPX: SubtitleDefaultShadowBlurPX, OffsetX: SubtitleDefaultShadowOffsetX, OffsetY: SubtitleDefaultShadowOffsetY,
+	}
+}
+
 // SubtitlePreset is one named typography. Fields are the union of what the
 // generation plan and the ASS compiler need; a projection reads only its own
 // fields, so adding a preset never requires touching either renderer.
@@ -83,39 +109,39 @@ type SubtitlePreset struct {
 var subtitlePresetRegistry = []SubtitlePreset{
 	{
 		ID: "montserrat", Font: "Montserrat", SizePX: 54, ASSSizePX: 58,
-		Bold: 1, Outline: 4.0, ASSShadow: 3, MarginV: 36,
+		Bold: 1, Outline: 3.0, ASSShadow: 3, MarginV: 36,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 	{
 		ID: "poppins", Font: "Poppins", SizePX: 54, ASSSizePX: 58,
-		Bold: 1, Outline: 4.0, ASSShadow: 6, MarginV: 36,
+		Bold: 1, Outline: 3.0, ASSShadow: 3, MarginV: 36,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 	{
 		ID: "oswald", Font: "Oswald", SizePX: 54, ASSSizePX: 58,
-		Bold: 1, Outline: 4.0, ASSShadow: 3, MarginV: 36,
+		Bold: 1, Outline: 3.0, ASSShadow: 3, MarginV: 36,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 	{
 		ID: "impact", Font: "Impact", SizePX: 58, ASSSizePX: 62,
-		Bold: 0, Outline: 4.0, ASSShadow: 3, MarginV: 36,
+		Bold: 0, Outline: 3.0, ASSShadow: 3, MarginV: 36,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 	{
 		ID: "anton", Font: "Anton", SizePX: 56, ASSSizePX: 60,
-		Bold: 0, Outline: 4.0, ASSShadow: 3, MarginV: 36,
+		Bold: 0, Outline: 3.0, ASSShadow: 3, MarginV: 36,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 	{
 		ID: "bebas", Aliases: []string{"bebas_neue", "bebas neue"}, Font: "Bebas Neue",
 		SizePX: 60, ASSSizePX: 64,
-		Bold: 0, Outline: 4.0, ASSShadow: 3, MarginV: 36,
+		Bold: 0, Outline: 3.0, ASSShadow: 3, MarginV: 36,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 	{
 		ID: "roboto", Aliases: []string{"roboto_bold"}, Font: "Roboto",
 		SizePX: 52, ASSSizePX: 56,
-		Bold: 1, Outline: 3.5, ASSShadow: 3, MarginV: 36,
+		Bold: 1, Outline: 3.0, ASSShadow: 3, MarginV: 36,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 	// "Young" family — short-form typography aimed at the younger-audience
@@ -123,23 +149,23 @@ var subtitlePresetRegistry = []SubtitlePreset{
 	// lower margin so two lines stay inside the 1080p safe area.
 	{
 		ID: "subs-young", Font: "Poppins", SizePX: 54, ASSSizePX: 54,
-		Bold: 1, Outline: 4.0, ASSShadow: 5, MarginV: 96,
+		Bold: 1, Outline: 3.0, ASSShadow: 3, MarginV: 96,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 	{
 		ID: "subs-young-pop", Font: "Poppins", SizePX: 58, ASSSizePX: 58,
-		Bold: 1, Outline: 5.0, ASSShadow: 7, MarginV: 108,
+		Bold: 1, Outline: 3.0, ASSShadow: 3, MarginV: 108,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 	{
 		ID: "subs-young-clean", Font: "Montserrat", SizePX: 52, ASSSizePX: 52,
-		Bold: 1, Outline: 3.0, ASSShadow: 2, MarginV: 96,
+		Bold: 1, Outline: 3.0, ASSShadow: 3, MarginV: 96,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 	{
 		// Centring is a plan/ASS alignment axis, not a different size.
 		ID: "subs-young-center", Font: "Poppins", SizePX: 54, ASSSizePX: 54,
-		Bold: 1, Outline: 4.0, ASSShadow: 5, MarginV: 96,
+		Bold: 1, Outline: 3.0, ASSShadow: 3, MarginV: 96,
 		Color: "#FFFFFF", Position: "middle_center",
 	},
 	// Historical ids that must keep resolving. Their typography is the
@@ -150,18 +176,18 @@ var subtitlePresetRegistry = []SubtitlePreset{
 		// 58 preserves the historical burned-caption size; the text-layer
 		// projection deliberately matches it so burn and sidecar agree.
 		SizePX: 58, ASSSizePX: 58,
-		Bold: 1, Outline: 4.0, ASSShadow: 3, MarginV: 36,
+		Bold: 1, Outline: 3.0, ASSShadow: 3, MarginV: 36,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 	{
 		ID: "shorts-v2", Font: "Poppins", SizePX: 54, ASSSizePX: 58,
-		Bold: 1, Outline: 4.0, ASSShadow: 6, MarginV: 36,
+		Bold: 1, Outline: 3.0, ASSShadow: 3, MarginV: 36,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 	{
 		ID: "matt-damon-benchmark-v1-poppins", Font: "Poppins",
 		SizePX: 54, ASSSizePX: 58,
-		Bold: 1, Outline: 4.0, ASSShadow: 6, MarginV: 36,
+		Bold: 1, Outline: 3.0, ASSShadow: 3, MarginV: 36,
 		Color: "#FFFFFF", Position: "bottom_center",
 	},
 }
@@ -252,6 +278,11 @@ func presetStyle(preset SubtitlePreset) VideoVisualStyleSpec {
 	if preset.Shadow != nil {
 		shadow := *preset.Shadow
 		style.Shadow = &shadow
+	} else {
+		// Every subtitle preset carries the canonical drop shadow (black,
+		// 60% opacity, 6px blur, 2/3 offset) so the style sent to RenderingGen
+		// is complete and the worker never re-defaults it.
+		style.Shadow = DefaultSubtitleShadow()
 	}
 	if preset.Background != nil {
 		background := *preset.Background

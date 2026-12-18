@@ -2,6 +2,16 @@
 
 **Aggiornato:** 2026-12-17
 
+**Aggiornamento del 2026-12-18 — wave ClipRender (sottotitoli, font, SFX, GPU):**
+[cliprender-subtitles-20261218/00-INDEX.md](cliprender-subtitles-20261218/00-INDEX.md)
+— CR-05/#150 (segmentazione a pixel reali, max 2 righe, bottom-center, cache
+v3), CR-06/RenderingGen #7 (gate pre-NVENC), CR-07/#151 (contratto unico
+stroke 3px + shadow 60%), #147 (registry font con SHA-256 e glifi, fine
+sostituzioni silenziose), #148 (SFX sincronizzati col light leak, padding
+audio corto, sorgenti mute), RenderingGen #6 (certificazione GPU combinata,
+bloccata da Vulkan `VK_ERROR_INCOMPATIBLE_DRIVER -9`). Dettaglio problemi e
+fix per filo e per segno nel 00-INDEX della wave.
+
 **Aggiornamento del 2026-12-17 10:45Z — batch Garlasco ricerca YouTube:**
 [garlasco-youtube-new-20261217/00-INDEX.md](garlasco-youtube-new-20261217/00-INDEX.md)
 — 10 video nuovi dalla ricerca YouTube `garlasco` (82 segmenti <=14 s,

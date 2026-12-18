@@ -78,40 +78,27 @@ func marshalStyle(in *scriptpkg.VideoVisualStyleSpec) *styleBlock {
 	// caption keeps its stroke whether or not it carries a plate.
 	if in.Stroke != nil {
 		strokeColor := strings.TrimSpace(in.Stroke.Color)
-		if strokeColor == "" && in.Shadow != nil {
-			strokeColor = strings.TrimSpace(in.Shadow.Color)
-		}
 		if strokeColor == "" {
 			strokeColor = defaultStrokeColor
 		}
 		width := in.Stroke.Width
-		if width <= 0 {
-			width = derivedKeylineWidth(in)
+		if width < 0 {
+			width = 0
 		}
 		out.Stroke = &strokeBlock{Color: strokeColor, Width: width}
-	} else if in.Shadow != nil && strings.TrimSpace(in.Shadow.Color) != "" {
-		out.Stroke = &strokeBlock{Color: in.Shadow.Color, Width: derivedKeylineWidth(in)}
 	}
 	if in.Shadow != nil {
-		shadow := &shadowBlock{
+		// The Producer resolves the style ONCE (preset/default or explicit
+		// caller values). The mapper transports every value verbatim,
+		// including explicit zeros (0 opacity = no shadow, 0 offset = none):
+		// re-defaulting here was the divergence ticket CR-07 removes.
+		out.Shadow = &shadowBlock{
 			Color:   in.Shadow.Color,
 			Opacity: in.Shadow.Opacity,
 			BlurPX:  in.Shadow.BlurPX,
 			OffsetX: in.Shadow.OffsetX,
 			OffsetY: in.Shadow.OffsetY,
 		}
-		// A shadow block carrying only a colour used to emit an invisible
-		// shadow. Give it a small readable offset so a declared shadow is a
-		// visible shadow on both plate and plate-free captions.
-		if strings.TrimSpace(shadow.Color) != "" {
-			if shadow.Opacity <= 0 {
-				shadow.Opacity = defaultShadowOpacity
-			}
-			if shadow.BlurPX <= 0 && shadow.OffsetX == 0 && shadow.OffsetY == 0 {
-				shadow.OffsetY = defaultShadowOffsetYPX
-			}
-		}
-		out.Shadow = shadow
 	}
 	if in.TransitionIn != nil {
 		out.TransitionIn = &transitionBlock{
@@ -574,15 +561,15 @@ var fontAssetByFamily = map[string]string{
 	"dejavu sans":             FontDejaVuSans,
 	"oswald":                  FontOswald,
 	"abril fatface":           FontAbrilFatface,
-	// Legacy subtitle presets name faces whose .ttf is not bundled. The mapper
-	// has always rendered them with Montserrat; keep that projection explicit
-	// so a genuinely unknown family is rejected instead of silently matching
-	// the fallback.
-	"impact":     FontMontserratBold,
-	"anton":      FontMontserratBold,
-	"bebas":      FontMontserratBold,
-	"bebas neue": FontMontserratBold,
-	"roboto":     FontMontserratBold,
+	// Legacy subtitle presets now resolve to their REAL shipped faces. A
+	// family whose file is not bundled is rejected by fontAssetID instead of
+	// silently burning Montserrat under the requested name.
+	"impact":      FontImpact,
+	"anton":       FontAnton,
+	"bebas":       FontBebasNeue,
+	"bebas neue":  FontBebasNeue,
+	"roboto":      FontRobotoBold,
+	"roboto bold": FontRobotoBold,
 }
 
 // normalizeFontFamilyName folds the separators payloads use for the same face

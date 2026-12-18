@@ -34,8 +34,32 @@ func TestSubtitleFontCoverageMatchesShippedFontFiles(t *testing.T) {
 	// label: the declared coverage must describe the glyphs that are actually
 	// rasterized.
 	assets := map[SubtitleFontAsset]string{
-		SubtitleFontAssetMontserrat: "Montserrat-Bold.ttf",
-		SubtitleFontAssetPoppins:    "Poppins-Bold.ttf",
+		SubtitleFontAssetMontserrat:            "Montserrat-Bold.ttf",
+		SubtitleFontAssetPoppins:               "Poppins-Bold.ttf",
+		SubtitleFontAssetDejaVuSans:            "DejaVuSans.ttf",
+		SubtitleFontAssetInter:                 "Inter.ttf",
+		SubtitleFontAssetInterBold:             "Inter-Bold.ttf",
+		SubtitleFontAssetManrope:               "Manrope.ttf",
+		SubtitleFontAssetDMSans:                "DM-Sans.ttf",
+		SubtitleFontAssetInstrumentSans:        "Instrument-Sans.ttf",
+		SubtitleFontAssetPlusJakartaSans:       "Plus-Jakarta-Sans.ttf",
+		SubtitleFontAssetSora:                  "Sora.ttf",
+		SubtitleFontAssetSpaceGrotesk:          "Space-Grotesk.ttf",
+		SubtitleFontAssetOutfit:                "Outfit.ttf",
+		SubtitleFontAssetUrbanist:              "Urbanist.ttf",
+		SubtitleFontAssetBricolageGrotesque:    "Bricolage-Grotesque.ttf",
+		SubtitleFontAssetOswald:                "Oswald.ttf",
+		SubtitleFontAssetAbrilFatface:          "AbrilFatface-Regular.ttf",
+		SubtitleFontAssetPlayfairDisplayItalic: "PlayfairDisplay-Italic.ttf",
+		SubtitleFontAssetGoogleSans:            "Google-Sans.ttf",
+		SubtitleFontAssetChangaOne:             "Changa-One.ttf",
+		SubtitleFontAssetDMSerifDisplay:        "DM-Serif-Display.ttf",
+		SubtitleFontAssetDMSerifDisplayItalic:  "DM-Serif-Display-Italic.ttf",
+		SubtitleFontAssetImpact:                "Impact.ttf",
+		SubtitleFontAssetAnton:                 "Anton-Regular.ttf",
+		SubtitleFontAssetBebasNeue:             "BebasNeue-Regular.ttf",
+		SubtitleFontAssetRobotoBold:            "Roboto-Bold.ttf",
+		SubtitleFontAssetSFProDisplay:          "SF-Pro-Display-Regular.otf",
 	}
 	for declared, file := range assets {
 		data, err := os.ReadFile(fontAssetPath(t, file))
@@ -86,10 +110,8 @@ func TestSubtitleFontProjectionIsTotalAndDeclared(t *testing.T) {
 		}
 	}
 
-	// The two projections that decide the live defect, spelled out: Poppins is
-	// the only name that burns the Poppins file (no Cyrillic), and every other
-	// name — including the families whose .ttf is not shipped — burns
-	// Montserrat (Cyrillic covered).
+	// Each requested family now burns its OWN shipped file (ticket #147):
+	// a name no longer collapses onto Montserrat.
 	tests := []struct {
 		font      string
 		asset     SubtitleFontAsset
@@ -99,10 +121,12 @@ func TestSubtitleFontProjectionIsTotalAndDeclared(t *testing.T) {
 		{font: "Poppins", asset: SubtitleFontAssetPoppins, cyrillic: false, alsoLatin: true},
 		{font: "poppins_extra", asset: SubtitleFontAssetPoppins, cyrillic: false, alsoLatin: true},
 		{font: "Montserrat", asset: SubtitleFontAssetMontserrat, cyrillic: true, alsoLatin: true},
-		{font: "Impact", asset: SubtitleFontAssetMontserrat, cyrillic: true, alsoLatin: true},
-		{font: "Anton", asset: SubtitleFontAssetMontserrat, cyrillic: true, alsoLatin: true},
-		{font: "Bebas Neue", asset: SubtitleFontAssetMontserrat, cyrillic: true, alsoLatin: true},
-		{font: "Roboto", asset: SubtitleFontAssetMontserrat, cyrillic: true, alsoLatin: true},
+		{font: "Impact", asset: SubtitleFontAssetImpact, cyrillic: true, alsoLatin: true},
+		{font: "Anton", asset: SubtitleFontAssetAnton, cyrillic: false, alsoLatin: true},
+		{font: "Bebas Neue", asset: SubtitleFontAssetBebasNeue, cyrillic: false, alsoLatin: true},
+		{font: "Roboto", asset: SubtitleFontAssetRobotoBold, cyrillic: true, alsoLatin: true},
+		{font: "Inter", asset: SubtitleFontAssetInter, cyrillic: true, alsoLatin: true},
+		{font: "Oswald", asset: SubtitleFontAssetOswald, cyrillic: true, alsoLatin: true},
 	}
 	for _, tc := range tests {
 		style := &VideoVisualStyleSpec{Font: tc.font}
@@ -142,12 +166,12 @@ func TestEnsureSubtitleFontForLanguage(t *testing.T) {
 		{"latin target keeps poppins", "Poppins", "it", "Poppins", false},
 		{"latin-region target keeps poppins", "Poppins", "pt-BR", "Poppins", false},
 		{"latin target keeps montserrat", "Montserrat", "de", "Montserrat", false},
-		// These families name no shipped .ttf, but they project onto the shipped
-		// Montserrat asset (the render plan's rule), so the Cyrillic run is
-		// certified by the file that actually burns — the font field is kept as
-		// the caller asked, the glyphs come from Montserrat.
-		{"unshipped family projected to montserrat is left alone", "Impact", "ru", "Impact", false},
-		{"unshipped family projected to montserrat is left alone (roboto)", "Roboto", "ru", "Roboto", false},
+		// Impact and Roboto ship real Cyrillic-capable files now, so they are
+		// left alone for Russian; Anton (Latin-only) must be swapped to a
+		// covering face instead of burning tofu boxes.
+		{"impact covers cyrillic", "Impact", "ru", "Impact", false},
+		{"roboto covers cyrillic", "Roboto", "ru", "Roboto", false},
+		{"anton is swapped for cyrillic", "Anton", "ru", "Montserrat", true},
 	}
 	for _, tc := range tests {
 		tc := tc

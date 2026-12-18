@@ -66,6 +66,10 @@ type ShortFormPolicy struct {
 	// MaxGapMergeMs is the largest silence a caption is extended across, so
 	// captions do not blink on/off between adjacent segments.
 	MaxGapMergeMs int64
+	// Layout, when non-nil, replaces the fixed character count with the real
+	// pixel width of the burned font inside the subtitle box. ClipRender always
+	// sets it; the character budget stays as the fallback for long-form lanes.
+	Layout *SubtitleLayout
 }
 
 // DefaultShortFormPolicy is the canonical short-form contract used by
@@ -83,6 +87,22 @@ func DefaultShortFormPolicy() ShortFormPolicy {
 	}
 }
 
+// wrapLines wraps text under this policy: measured pixels when a Layout is
+// present, the legacy character count otherwise.
+func (p ShortFormPolicy) wrapLines(text string) ([]string, bool) {
+	if p.Layout != nil {
+		return p.Layout.Wrap(text)
+	}
+	wrapped := wrapASSText(text, p.MaxCharsPerLine)
+	lines := strings.Split(wrapped, `\N`)
+	return lines, len(lines) > p.MaxLines
+}
+
+func (p ShortFormPolicy) fits(text string) bool {
+	lines, overflow := p.wrapLines(text)
+	return !overflow && len(lines) <= p.MaxLines
+}
+
 // readingMs is the time this text needs to be read, floored at MinCueMs.
 func (p ShortFormPolicy) readingMs(chars int) int64 {
 	need := int64(float64(chars)*1000.0/p.MaxCPS + 0.5)
@@ -95,9 +115,21 @@ func (p ShortFormPolicy) readingMs(chars int) int64 {
 // needsSplit reports whether a caption asks for more dwell time than its text
 // needs. A single line is never split: it reads in one glance and must stay
 // for as long as it is spoken.
+// maxSingleLineDwellMs is the longest a one-line caption may hold before the
+// reading-rate rule splits it anyway. A short phrase keeps its utterance, but
+// a long one-line sentence held for four seconds is split so it tracks speech.
+const maxSingleLineDwellMs int64 = 3000
+
 func (p ShortFormPolicy) needsSplit(text string, durationMs int64) bool {
+	lines, _ := p.wrapLines(text)
 	chars := utf8.RuneCountInString(text)
-	if chars <= p.MaxCharsPerLine {
+	if p.Layout == nil {
+		if len(lines) <= 1 || chars <= p.MaxCharsPerLine {
+			return false
+		}
+		return durationMs > p.readingMs(chars)
+	}
+	if len(lines) <= 1 && durationMs <= maxSingleLineDwellMs {
 		return false
 	}
 	return durationMs > p.readingMs(chars)
@@ -287,8 +319,8 @@ func anyPieceNeedsSplit(pieces []string, total int, window int64, p ShortFormPol
 }
 
 // chunkText groups words into captions that wrap to at most MaxLines lines.
-// Line counting reuses wrapASSText so the ASS output and this budget can
-// never disagree.
+// With a pixel Layout the candidate is measured with the real font; the
+// legacy character budget stays as the fallback.
 func chunkText(text string, p ShortFormPolicy) []string {
 	words := strings.Fields(text)
 	if len(words) == 0 {
@@ -302,7 +334,15 @@ func chunkText(text string, p ShortFormPolicy) []string {
 		if line != "" {
 			candidate = line + " " + word
 		}
-		if line != "" && (utf8.RuneCountInString(candidate) > maxChars || wrappedLines(candidate, p.MaxCharsPerLine) > p.MaxLines) {
+		tooWide := false
+		if line != "" {
+			if p.Layout != nil {
+				tooWide = !p.fits(candidate)
+			} else {
+				tooWide = utf8.RuneCountInString(candidate) > maxChars || wrappedLines(candidate, p.MaxCharsPerLine) > p.MaxLines
+			}
+		}
+		if tooWide {
 			pieces = append(pieces, line)
 			line = word
 			continue
@@ -391,11 +431,17 @@ func mergeCaption(a, b detail.TimedCue, p ShortFormPolicy) (detail.TimedCue, boo
 	} else if strings.TrimSpace(b.Text) != "" {
 		text = text + " " + b.Text
 	}
-	if utf8.RuneCountInString(text) > p.MaxCharsPerCue() {
-		return detail.TimedCue{}, false
-	}
-	if wrappedLines(text, p.MaxCharsPerLine) > p.MaxLines {
-		return detail.TimedCue{}, false
+	if p.Layout != nil {
+		if !p.fits(text) {
+			return detail.TimedCue{}, false
+		}
+	} else {
+		if utf8.RuneCountInString(text) > p.MaxCharsPerCue() {
+			return detail.TimedCue{}, false
+		}
+		if wrappedLines(text, p.MaxCharsPerLine) > p.MaxLines {
+			return detail.TimedCue{}, false
+		}
 	}
 	return detail.TimedCue{StartMs: a.StartMs, EndMs: b.EndMs, Text: text}, true
 }

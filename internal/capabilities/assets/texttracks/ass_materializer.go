@@ -105,11 +105,32 @@ func CompileASSContent(cues []detail.TimedCue, styleID string) (string, error) {
 // documented in docs/operations/subtitles.md instead of being silently
 // dropped.
 func CompileASSContentWithStyle(cues []detail.TimedCue, styleID string, style *scriptpkg.VideoVisualStyleSpec) (string, error) {
+	return CompileASSContentWithStyleAndCanvas(cues, styleID, style, DefaultSubtitleCanvas())
+}
+
+// CompileASSContentWithStyleAndCanvas is the single compiler: it budgets lines
+// against the REAL font pixels inside the canvas safe-area box, splits any
+// overflowing cue into consecutive cues (never dropping or cutting words), and
+// rejects text that still cannot fit.
+func CompileASSContentWithStyleAndCanvas(cues []detail.TimedCue, styleID string, style *scriptpkg.VideoVisualStyleSpec, canvas SubtitleCanvas) (string, error) {
 	if len(cues) == 0 {
 		return "", fmt.Errorf("ass_materializer: timed_cues is empty")
 	}
 	if styleID == "" {
 		styleID = "vidrush-default"
+	}
+	layout := resolveSubtitleLayout(styleID, style, canvas)
+	policy := layout.Policy()
+	expanded := make([]detail.TimedCue, 0, len(cues))
+	for _, c := range cues {
+		if strings.TrimSpace(c.Text) == "" {
+			continue
+		}
+		pieces := splitCue(c, policy)
+		if len(pieces) == 0 {
+			pieces = []detail.TimedCue{c}
+		}
+		expanded = append(expanded, pieces...)
 	}
 	var sb strings.Builder
 	writeASSHeaderBlock(&sb)
@@ -118,7 +139,7 @@ func CompileASSContentWithStyle(cues []detail.TimedCue, styleID string, style *s
 	sb.WriteString("Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
 
 	var lastEndMs int64
-	for _, c := range cues {
+	for _, c := range expanded {
 		startMs, endMs := normalizeASSWindow(c.StartMs, c.EndMs)
 		// Source tracks can contain overlapping cue windows. ASS validation is
 		// intentionally strict, so serialize the windows at centisecond
@@ -137,15 +158,40 @@ func CompileASSContentWithStyle(cues []detail.TimedCue, styleID string, style *s
 		// Transcript sidecars store HTML entities (for example `&gt;` for a
 		// speaker marker). ASS is plain text, so decode them before writing.
 		text = html.UnescapeString(text)
-		// Keep every rendered subtitle line within the short-form readability
-		// contract. ASS uses \\N for an explicit line break; the fixed style
-		// alignment/margin below keeps all lines anchored consistently.
-		text = wrapASSTextBounded(text, assWrapChars, MaxShortFormLines)
-		fmt.Fprintf(&sb, "Dialogue: 0,%s,%s,%s,,0,0,0,,%s\n", startStr, endStr, styleID, text)
+		lines, overflow := layout.Wrap(text)
+		if overflow || len(lines) == 0 || len(lines) > MaxShortFormLines {
+			return "", fmt.Errorf("ass_materializer: cue %q cannot fit %d lines inside %.0fpx at %s %.0fpx without cutting a word",
+				text, MaxShortFormLines, layout.BoxWidthPX(), layout.FontFamily, layout.FontSizePX)
+		}
+		rendered := strings.Join(lines, `\N`)
+		fmt.Fprintf(&sb, "Dialogue: 0,%s,%s,%s,,0,0,0,,%s\n", startStr, endStr, styleID, rendered)
 		lastEndMs = endMs
 	}
 
 	return sb.String(), nil
+}
+
+// resolveSubtitleLayout projects the resolved style onto the pixel budget.
+func resolveSubtitleLayout(styleID string, style *scriptpkg.VideoVisualStyleSpec, canvas SubtitleCanvas) SubtitleLayout {
+	preset := ResolveFontPreset(styleID)
+	layout := DefaultSubtitleLayout()
+	layout.CanvasWidth = canvas.Width
+	layout.CanvasHeight = canvas.Height
+	layout.FontFamily = preset.FontName
+	layout.FontSizePX = float64(preset.FontSize)
+	if style != nil {
+		if family := strings.TrimSpace(style.Font); family != "" {
+			layout.FontFamily = family
+		}
+		size := style.FontSizePX
+		if size <= 0 {
+			size = style.Size
+		}
+		if size > 0 {
+			layout.FontSizePX = size
+		}
+	}
+	return layout.normalized()
 }
 
 // writeASSHeaderBlock writes the canonical [Script Info] section. One owner:
@@ -190,6 +236,8 @@ func writeASSStyleBlockWithStyle(sb *strings.Builder, styleID string, style *scr
 	outlineColor := "&H00000000"
 	position := ""
 
+	shadowAlpha := assShadowAlphaOctet(scriptpkg.SubtitleDefaultShadowOpacity)
+	shadowColorHex := scriptpkg.SubtitleDefaultShadowColor
 	if style != nil {
 		if family := strings.TrimSpace(style.Font); family != "" {
 			fontName = family
@@ -210,7 +258,9 @@ func writeASSStyleBlockWithStyle(sb *strings.Builder, styleID string, style *scr
 			if converted, ok := assColor(style.Stroke.Color); ok {
 				outlineColor = converted
 			}
-			if style.Stroke.Width > 0 {
+			// An explicit stroke width is honoured verbatim, including 0
+			// (no contour). It is never replaced by the preset outline.
+			if style.Stroke.Width >= 0 {
 				outline = style.Stroke.Width
 			}
 		} else if style.Shadow != nil {
@@ -219,13 +269,26 @@ func writeASSStyleBlockWithStyle(sb *strings.Builder, styleID string, style *scr
 			}
 		}
 		if style.Shadow != nil {
-			if offset := int(style.Shadow.OffsetY + 0.5); offset > 0 {
-				shadow = offset
+			// Same for the shadow offset: an explicit 0 has no drop shadow.
+			if style.Shadow.OffsetY >= 0 {
+				shadow = int(style.Shadow.OffsetY + 0.5)
+			}
+			if style.Shadow.Color != "" {
+				shadowColorHex = style.Shadow.Color
+			}
+			if style.Shadow.Opacity >= 0 {
+				shadowAlpha = assShadowAlphaOctet(style.Shadow.Opacity)
 			}
 		}
 		if style.Position != "" {
 			position = style.Position
 		}
+	}
+	backColour := "&H00000000"
+	if converted, ok := assColor(shadowColorHex); ok {
+		// ASS colour is &HAABBGGRR: the alpha octet is transparency (FF =
+		// fully transparent), so opacity 0.60 maps to alpha 0x66.
+		backColour = "&H" + shadowAlpha + converted[len("&H00"):]
 	}
 
 	sb.WriteString("[V4+ Styles]\n")
@@ -239,8 +302,21 @@ func writeASSStyleBlockWithStyle(sb *strings.Builder, styleID string, style *scr
 	} else if strings.Contains(strings.ToLower(strings.TrimSpace(styleID)), "center") {
 		alignment = 5
 	}
-	fmt.Fprintf(sb, "Style: %s,%s,%d,%s,&H000000FF,%s,&H00000000,%d,0,0,0,100,100,0,0,1,%.1f,%d,%d,10,10,%d,1\n\n",
-		styleID, fontName, fontSize, primary, outlineColor, bold, outline, shadow, alignment, marginV)
+	fmt.Fprintf(sb, "Style: %s,%s,%d,%s,&H000000FF,%s,%s,%d,0,0,0,100,100,0,0,1,%.1f,%d,%d,10,10,%d,1\n\n",
+		styleID, fontName, fontSize, primary, outlineColor, backColour, bold, outline, shadow, alignment, marginV)
+}
+
+// assShadowAlphaOctet converts a shadow opacity (0..1) into ASS's alpha
+// octet (00 = opaque, FF = transparent).
+func assShadowAlphaOctet(opacity float64) string {
+	if opacity < 0 {
+		opacity = 0
+	}
+	if opacity > 1 {
+		opacity = 1
+	}
+	alpha := int((1-opacity)*255 + 0.5)
+	return fmt.Sprintf("%02X", alpha)
 }
 
 // assColor converts a #RRGGBB color into ASS's &HAABBGGRR spelling. Invalid
@@ -485,6 +561,10 @@ func scanASS(content []byte) (assSectionReport, error) {
 			text := parts[9]
 			if strings.TrimSpace(text) == "" {
 				return report, fmt.Errorf("empty Dialogue text at line %d", lineNum)
+			}
+			rendered := strings.ReplaceAll(text, `\n`, `\N`)
+			if lines := strings.Count(rendered, `\N`) + 1; lines > MaxShortFormLines {
+				return report, fmt.Errorf("Dialogue at line %d renders %d lines (max %d)", lineNum, lines, MaxShortFormLines)
 			}
 			startMs, err := parseASSTime(startStr)
 			if err != nil {

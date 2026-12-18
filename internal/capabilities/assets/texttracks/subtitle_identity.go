@@ -23,7 +23,7 @@ import (
 // ASSCompilerVersion is part of the artifact identity: a compiler change that
 // can alter the bytes must invalidate every cache layer, including the durable
 // registry, without a migration.
-const ASSCompilerVersion = "ass-compiler-v2"
+const ASSCompilerVersion = "ass-compiler-v3"
 
 // maxASSArtifactBytes bounds the single-read helper. An ASS document is a few
 // kilobytes; a larger file is not an artifact this compiler produced.

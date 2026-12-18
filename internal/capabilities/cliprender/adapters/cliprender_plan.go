@@ -10,10 +10,12 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/texttracks"
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/pkg/cacheutil"
 )
 
@@ -68,12 +70,21 @@ func (c *ClipRenderSubtitleCompiler) Compile(ctx context.Context, in cliprender.
 	// chunks of 1-2s, Whisper segments up to 7.5s). Burned captions are
 	// normalized to the short-form reading contract BEFORE the ASS is compiled
 	// so the artifact and the burned Chronon layers share one cue timeline.
-	cues = mapTimedCues(texttracks.NormalizeShortFormCues(mapClipRenderCues(cues), texttracks.DefaultShortFormPolicy()))
+	// The contract is measured in REAL font pixels inside the canvas safe-area
+	// box: a fixed character count overflowed on wide faces and produced
+	// four-line walls.
+	canvas := texttracks.SubtitleCanvas{Width: in.CanvasWidth, Height: in.CanvasHeight}
+	if canvas.Width <= 0 || canvas.Height <= 0 {
+		canvas = texttracks.DefaultSubtitleCanvas()
+	}
+	layout := cliprenderSubtitleLayout(in.StyleID, in.Style, canvas)
+	policy := layout.Policy()
+	cues = mapTimedCues(texttracks.NormalizeShortFormCues(mapClipRenderCues(cues), policy))
 	if len(cues) == 0 {
 		return nil, fmt.Errorf("%w: no cues remain inside clip duration for asset %q", cliprender.ErrSubtitleCompileUnavailable, in.AssetID)
 	}
 	canonicalCues := mapClipRenderCues(cues)
-	identity := texttracks.ComputeSubtitleArtifactIdentity(in.Language, in.StyleID, canonicalCues, texttracks.DefaultSubtitleCanvas(), in.Style)
+	identity := texttracks.ComputeSubtitleArtifactIdentity(in.Language, in.StyleID, canonicalCues, canvas, in.Style)
 
 	// The DB current-row fast path is only trustworthy when the request has no
 	// explicit visual style: the row is keyed by StyleVersion (the preset id),
@@ -93,6 +104,7 @@ func (c *ClipRenderSubtitleCompiler) Compile(ctx context.Context, in cliprender.
 		if current != nil && current.Status == detail.SubtitleStatusReady &&
 			current.StyleVersion == in.StyleID && current.CuesHash != "" &&
 			current.CuesHash == identity.CuesHash &&
+			current.GeneratorVersion == identity.CompilerVersion &&
 			current.LocalPath != "" && current.DriveFileID != "" {
 			// One read: validate and hash the same buffer (no TOCTOU between
 			// ValidateASSFile and SHA256File, no second disk read).
@@ -110,7 +122,7 @@ func (c *ClipRenderSubtitleCompiler) Compile(ctx context.Context, in cliprender.
 		content = cached.(string)
 		contentCacheHit = true
 	} else {
-		generated, err := texttracks.CompileASSContentWithStyle(canonicalCues, in.StyleID, in.Style)
+		generated, err := texttracks.CompileASSContentWithStyleAndCanvas(canonicalCues, in.StyleID, in.Style, canvas)
 		if err != nil {
 			return nil, fmt.Errorf("%w: compile ASS content: %v", cliprender.ErrSubtitleCompileUnavailable, err)
 		}
@@ -195,4 +207,29 @@ func trimClipRenderCues(in []cliprender.Cue, durationMS int64) []cliprender.Cue 
 		}
 	}
 	return out
+}
+
+// cliprenderSubtitleLayout resolves the font and size used to budget caption
+// lines in real pixels. It mirrors the ASS preset projection so the measured
+// box and the burned glyphs describe the same typography.
+func cliprenderSubtitleLayout(styleID string, style *scriptpkg.VideoVisualStyleSpec, canvas texttracks.SubtitleCanvas) texttracks.SubtitleLayout {
+	preset := scriptpkg.ASSFontPresetFor(styleID)
+	layout := texttracks.DefaultSubtitleLayout()
+	layout.CanvasWidth = canvas.Width
+	layout.CanvasHeight = canvas.Height
+	layout.FontFamily = preset.FontName
+	layout.FontSizePX = float64(preset.FontSize)
+	if style != nil {
+		if family := strings.TrimSpace(style.Font); family != "" {
+			layout.FontFamily = family
+		}
+		size := style.FontSizePX
+		if size <= 0 {
+			size = style.Size
+		}
+		if size > 0 {
+			layout.FontSizePX = size
+		}
+	}
+	return layout
 }
