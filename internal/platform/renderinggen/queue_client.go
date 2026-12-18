@@ -17,6 +17,7 @@ import (
 // Client adapts the queue's public client to renderqueue.RenderQueueClient.
 type Client struct {
 	q        *queueclient.Client
+	baseURL  string
 	prefetch *AssetPrefetcher
 }
 
@@ -46,7 +47,7 @@ func (c *Client) SetAssetPrefetcher(prefetch *AssetPrefetcher) {
 
 // New creates a queue client for the given RenderingGen queue endpoint.
 func New(baseURL string) *Client {
-	return &Client{q: queueclient.New(baseURL)}
+	return &Client{q: queueclient.New(baseURL), baseURL: baseURL}
 }
 
 // Capabilities returns the union of features advertised by currently live

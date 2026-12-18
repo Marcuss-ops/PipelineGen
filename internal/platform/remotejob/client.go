@@ -272,6 +272,14 @@ func (e *HTTPStatusError) Error() string {
 // Cancel asks the Master to stop a job that is still active. 200/202/204 mean
 // the cancellation was accepted; 409 means the job already finished, which is
 // the race the local-cancel reconciler resolves by polling again.
+//
+// The canonical wire is POST /api/v1/jobs/:id/cancel — the Master's M2M
+// surface mounts exactly that route (scope jobs.cancel, ownership-checked).
+// The historical DELETE on the job resource has NO route there, so every
+// cancel bounced off 404 while the Master marked nothing: the propagation gap
+// VeloxEditiingg #46 records. DELETE remains only as a bounded cross-release
+// fallback for a Master older than the route, removed once every Master
+// serves POST cancel (owner: VeloxEditiingg #46).
 func (c *Client) Cancel(ctx context.Context, jobID string) error {
 	if err := c.ready(); err != nil {
 		return err
@@ -280,7 +288,32 @@ func (c *Client) Cancel(ctx context.Context, jobID string) error {
 	if id == "" {
 		return fmt.Errorf("remote cancel requires a job id")
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodDelete, c.BaseURL+"/api/v1/jobs/"+url.PathEscape(id), nil)
+	if err := c.cancelOnce(ctx, id, http.MethodPost, "/api/v1/jobs/"+url.PathEscape(id)+"/cancel"); err != nil {
+		var statusErr *HTTPStatusError
+		if !errors.As(err, &statusErr) {
+			return err
+		}
+		if statusErr.StatusCode == http.StatusNotFound || statusErr.StatusCode == http.StatusMethodNotAllowed {
+			// The Master predates the M2M cancel route: fall back to the
+			// historical DELETE, whose 404 still means "job not found".
+			fbErr := c.cancelOnce(ctx, id, http.MethodDelete, "/api/v1/jobs/"+url.PathEscape(id))
+			var fb *HTTPStatusError
+			if errors.As(fbErr, &fb) && fb.StatusCode == http.StatusNotFound {
+				return fmt.Errorf("cancel remote job %s: job not found: %s", id, fb.Body)
+			}
+			return fbErr
+		}
+		if statusErr.StatusCode == http.StatusConflict {
+			return fmt.Errorf("cancel remote job %s: %w: %s", id, ErrJobNotCancellable, statusErr.Body)
+		}
+		return fmt.Errorf("cancel remote job %s: HTTP %d: %s", id, statusErr.StatusCode, statusErr.Body)
+	}
+	return nil
+}
+
+// cancelOnce performs one cancel request and classifies the answer.
+func (c *Client) cancelOnce(ctx context.Context, id, method, path string) error {
+	req, err := http.NewRequestWithContext(ctx, method, c.BaseURL+path, nil)
 	if err != nil {
 		return err
 	}
@@ -295,12 +328,11 @@ func (c *Client) Cancel(ctx context.Context, jobID string) error {
 	switch resp.StatusCode {
 	case http.StatusOK, http.StatusAccepted, http.StatusNoContent:
 		return nil
-	case http.StatusConflict:
-		return fmt.Errorf("cancel remote job %s: %w: %s", id, ErrJobNotCancellable, detail)
-	case http.StatusNotFound:
-		return fmt.Errorf("cancel remote job %s: job not found: %s", id, detail)
 	default:
-		return fmt.Errorf("cancel remote job %s: HTTP %d: %s", id, resp.StatusCode, detail)
+		// Typed so Cancel can map the conflict to ErrJobNotCancellable, decide
+		// the legacy-DELETE fallback from machine data, and keep every other
+		// status inspectable instead of buried in prose.
+		return &HTTPStatusError{StatusCode: resp.StatusCode, Body: detail, RetryAfter: parseRetryAfter(resp.Header.Get("Retry-After"))}
 	}
 }
 
@@ -566,12 +598,20 @@ func (c *Client) pollWithWait(ctx context.Context, jobID string, awaitDelivery b
 		path += "?wait=" + url.QueryEscape(wait.Round(time.Second).String())
 	}
 	var state jobEnvelope
+	var statusErr *HTTPStatusError
 	if err := c.request(ctx, http.MethodGet, path, nil, &state, http.StatusOK); err != nil {
 		if wait > 0 {
-			var statusErr *HTTPStatusError
 			if errors.As(err, &statusErr) && longPollRefused(statusErr.StatusCode) {
 				return Result{JobID: jobID}, errRemoteLongPollUnsupported
 			}
+		}
+		// A 404 is the Master saying this identity no longer exists. It must be
+		// typed, not buried in prose: a consumer retrying the same id would poll
+		// a missing job forever, and one treating it as transient would rotate
+		// identities on a Master hiccup. The JobGoneError makes the answer
+		// mechanical (VeloxEditiingg #47, step 4).
+		if errors.As(err, &statusErr) && statusErr.StatusCode == http.StatusNotFound {
+			return Result{JobID: jobID}, &JobGoneError{JobID: jobID, Cause: err}
 		}
 		return Result{JobID: jobID}, fmt.Errorf("poll remote job %s: %w", jobID, err)
 	}

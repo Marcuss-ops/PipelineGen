@@ -38,6 +38,33 @@ func TestWindow243Vs244FramesRejectedWithDelta(t *testing.T) {
 	}
 }
 
+func TestFrameMismatchViolationCarriesFullTuple(t *testing.T) {
+	// VeloxEditiingg #47 step 3: the mismatch report must carry artifact
+	// identity, frame_count, source_in/out, timebase and the requested frame
+	// range, so the refusal is reproducible without re-probing the artifact.
+	c := cert("clip-tuple", FPS{24, 1}, 243, []int64{0}, true)
+	plan := Plan{Revision: "rev-tuple", Placements: []Placement{ {
+		SceneID: "scene-9", ClipID: "clip-tuple", SourceInMS: 125, SourceOutMS: 10292, Resolved: true,
+	}}}
+	rep := Gate2(plan, map[string]MediaCertificate{"clip-tuple": c})
+	if rep.Valid || len(rep.Violations) != 1 {
+		t.Fatalf("report = %+v, want exactly one violation", rep)
+	}
+	v := rep.Violations[0]
+	if v.SourceSHA256 != "sha-clip-tuple" {
+		t.Fatalf("violation artifact identity = %q, want the certified SHA-256", v.SourceSHA256)
+	}
+	if v.FPSNum != 24 || v.FPSDen != 1 {
+		t.Fatalf("violation timebase = %d/%d, want the certified rational fps", v.FPSNum, v.FPSDen)
+	}
+	if v.SourceInMS != 125 || v.SourceOutMS <= v.SourceInMS {
+		t.Fatalf("violation window = [%d,%d), want the measured half-open source window", v.SourceInMS, v.SourceOutMS)
+	}
+	if v.RequestedFrames <= 0 || v.CertifiedFrames != 243 {
+		t.Fatalf("violation frames = %d/%d, want requested vs certified frame counts", v.RequestedFrames, v.CertifiedFrames)
+	}
+}
+
 func TestWindow256Vs257FramesRejected(t *testing.T) {
 	// 25 fps source: 256 frames = 10240ms, request 257 frames = 10280ms.
 	c := cert("clip-b", FPS{25, 1}, 256, []int64{0}, true)

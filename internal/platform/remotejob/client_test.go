@@ -692,3 +692,42 @@ func TestBoundPollGapCapsTheStartedWait(t *testing.T) {
 		t.Fatalf("a faster configured interval was widened to %v", got)
 	}
 }
+
+// TestPollClassifiesMissingJobAsGone pins the VeloxEditiingg #47 fixture:
+// polling a 404 identity must yield the typed JobGoneError — terminal for that
+// id, distinct from a stale lease and from a transient Master failure — so no
+// consumer can bury the answer in prose parsing.
+func TestPollClassifiesMissingJobAsGone(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		http.Error(w, "job not found", http.StatusNotFound)
+	}))
+	defer server.Close()
+	client := New(server.URL, "test-token")
+	client.PollInterval = time.Millisecond
+
+	_, err := client.Poll(context.Background(), "reaped-job")
+	var gone *JobGoneError
+	if !errors.As(err, &gone) || gone.JobID != "reaped-job" {
+		t.Fatalf("poll 404 error = %v, want JobGoneError naming the identity", err)
+	}
+	if !errors.Is(err, ErrRemoteJobGone) {
+		t.Fatalf("poll 404 must unwrap to ErrRemoteJobGone: %v", err)
+	}
+	if errors.Is(err, ErrRemoteTransient) {
+		t.Fatalf("a missing job must never classify as transient: %v", err)
+	}
+	if errors.Is(err, ErrRemotePending) {
+		t.Fatalf("a missing job must never classify as pending: %v", err)
+	}
+
+	// A 5xx on the same endpoint stays transient: the job may still exist.
+	flaky := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		http.Error(w, "overloaded", http.StatusServiceUnavailable)
+	}))
+	defer flaky.Close()
+	transient := New(flaky.URL, "test-token")
+	transient.PollInterval = time.Millisecond
+	if _, err := transient.Poll(context.Background(), "master-job-1"); !errors.Is(err, ErrRemoteTransient) {
+		t.Fatalf("poll 503 error = %v, want ErrRemoteTransient", err)
+	}
+}

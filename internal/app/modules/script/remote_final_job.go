@@ -19,6 +19,7 @@ import (
 	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 	kernelrenderqueue "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/renderqueue"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/remotejob"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/renderinggen"
 )
 
 func (a *RemoteFinalJobAdapter) SubmitFinalJob(ctx context.Context, runID string, req scriptgen.GenerateRequest, result *scriptgen.GenerateResult) (scriptgen.RemoteFinalJobResult, error) {
@@ -82,6 +83,31 @@ func (a *RemoteFinalJobAdapter) materializeFinalReceipt(ctx context.Context, req
 // CheckFinalJobCapabilities is called from the initial media-preflight stage,
 // before any scene generation or rendering. The Master must advertise the
 // runtime features a stock-bearing final-job request needs.
+// readRendererInventory reads the live worker inventory. When the source
+// supports the versioned contract it is preferred, so revisions, freshness and
+// codecs arrive next to the capability list; otherwise the legacy capability
+// list is read and its failure classified into the same typed inventory
+// errors, so both paths surface machine-readable codes.
+func (a *RemoteFinalJobAdapter) readRendererInventory(ctx context.Context) ([]string, error) {
+	if typed, ok := a.rendererCapabilities.(interface {
+		Inventory(context.Context) (renderinggen.InventoryDocument, error)
+	}); ok {
+		doc, err := typed.Inventory(ctx)
+		if err != nil {
+			return nil, err
+		}
+		if doc.Capabilities == nil {
+			doc.Capabilities = []string{}
+		}
+		return doc.Capabilities, nil
+	}
+	available, err := a.rendererCapabilities.Capabilities(ctx)
+	if err != nil {
+		return nil, renderinggen.ClassifyInventoryError(err)
+	}
+	return available, nil
+}
+
 func (a *RemoteFinalJobAdapter) CheckFinalJobCapabilities(ctx context.Context, req scriptgen.GenerateRequest) error {
 	needsStock := len(req.StockBindings) > 0 || strings.EqualFold(strings.TrimSpace(string(req.MediaMode)), "stock_only") || strings.EqualFold(strings.TrimSpace(string(req.MediaMode)), "mixed")
 	effectCapabilities := requiredImageEffectCapabilities(req)
@@ -111,12 +137,17 @@ func (a *RemoteFinalJobAdapter) CheckFinalJobCapabilities(ctx context.Context, r
 			}
 			return fmt.Errorf("UNSUPPORTED_GPU_EFFECT: live RenderingGen capability source is not configured")
 		}
-		available, err := a.rendererCapabilities.Capabilities(ctx)
-		if err != nil {
+		available, invErr := a.readRendererInventory(ctx)
+		if invErr != nil {
+			// The wrapped error is a *renderinggen.InventoryError whose code
+			// (INVENTORY_TIMEOUT/UNREACHABLE/HTTP_*) classifies the read
+			// failure from machine data, so a retrying consumer can tell a
+			// transient inventory fault from a deterministic capability
+			// verdict without parsing prose (VeloxEditiingg #47, step 2).
 			if requiresGPULane {
-				return fmt.Errorf("EXECUTION_POLICY_INCOMPATIBLE: read live RenderingGen capabilities: %w", err)
+				return fmt.Errorf("EXECUTION_POLICY_INCOMPATIBLE: read live RenderingGen capabilities: %w", invErr)
 			}
-			return fmt.Errorf("UNSUPPORTED_GPU_EFFECT: read live RenderingGen capabilities: %w", err)
+			return fmt.Errorf("UNSUPPORTED_GPU_EFFECT: read live RenderingGen capabilities: %w", invErr)
 		}
 		availableSet := make(map[string]struct{}, len(available))
 		for _, capability := range available {

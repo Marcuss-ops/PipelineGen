@@ -124,6 +124,31 @@ func (e *CapabilityUnavailableError) Unwrap() error { return ErrRemoteCapability
 // IsRetryable makes the canonical retry classifier keep the run terminal.
 func (e *CapabilityUnavailableError) IsRetryable() bool { return false }
 
+// ErrRemoteJobGone classifies a poll/status answer of 404: the polled identity
+// no longer exists on the Master (drained, reaped or never durable). It is
+// deterministic for that identity — retrying the same id can only reproduce
+// the 404 — and distinct from a stale lease, where the job still exists and a
+// reconciliation may recover it (VeloxEditiingg #47, step 4).
+var ErrRemoteJobGone = errors.New("remote job is gone (404)")
+
+// JobGoneError carries the missing identity to the consumer. Retry classifiers
+// must treat it as terminal for the polled id, never as a transient fault.
+type JobGoneError struct {
+	JobID string
+	Cause error
+}
+
+func (e *JobGoneError) Error() string {
+	return fmt.Sprintf("remote job %s: %v", e.JobID, ErrRemoteJobGone)
+}
+
+func (e *JobGoneError) Unwrap() []error {
+	if e.Cause == nil {
+		return []error{ErrRemoteJobGone}
+	}
+	return []error{ErrRemoteJobGone, e.Cause}
+}
+
 // InvalidPlanError carries the Master code that proved the rejection.
 type InvalidPlanError struct {
 	JobID  string

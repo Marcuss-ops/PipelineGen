@@ -130,10 +130,18 @@ type Violation struct {
 	RequestedFrames int64  `json:"requested_frames,omitempty"`
 	CertifiedFrames int64  `json:"certified_frames,omitempty"`
 	DeltaFrames     int64  `json:"delta_frames,omitempty"`
-	Message         string `json:"message"`
-	Remediation     string `json:"remediation"`
-	Retryable       bool   `json:"retryable"`
-	HTTPStatus      int    `json:"http_status"`
+	// SourceSHA256 is the certified artifact identity the mismatch was measured
+	// against, and FPSNum/FPSDen the certified rational timebase. They complete
+	// the mismatch tuple VeloxEditiingg #47 asks the preflight to report:
+	// artifact identity, frame_count, source_in/out, timebase and the requested
+	// frame range, so the Master's refusal is reproducible without re-probing.
+	SourceSHA256 string `json:"source_sha256,omitempty"`
+	FPSNum       int64  `json:"fps_num,omitempty"`
+	FPSDen       int64  `json:"fps_den,omitempty"`
+	Message      string `json:"message"`
+	Remediation  string `json:"remediation"`
+	Retryable    bool   `json:"retryable"`
+	HTTPStatus   int    `json:"http_status"`
 }
 
 func (v Violation) Error() string {
@@ -268,16 +276,16 @@ func compile(gate string, plan Plan, certs map[string]MediaCertificate, requireR
 		endFrame := cert.FPS.FrameAtMS(sourceOutMS)
 		requestedFrames := endFrame - startFrame
 		if requestedFrames <= 0 {
-			r.Violations = append(r.Violations, deterministicViolation(
-				"invalid_interval", p.SceneID, p.ClipID, p.SourceInMS, sourceOutMS, requestedFrames, cert.FrameCount, 0,
+			r.Violations = append(r.Violations, deterministicViolationCert(
+				cert, "invalid_interval", p.SceneID, p.ClipID, p.SourceInMS, sourceOutMS, requestedFrames, cert.FrameCount, 0,
 				fmt.Sprintf("window [%d,%d] ms maps to zero frames at %d/%d fps", p.SourceInMS, sourceOutMS, cert.FPS.Num, cert.FPS.Den),
 				"widen the window or fix the certified fps"))
 			continue
 		}
 		if endFrame > cert.FrameCount {
 			delta := endFrame - cert.FrameCount
-			r.Violations = append(r.Violations, deterministicViolation(
-				"window_past_source", p.SceneID, p.ClipID, p.SourceInMS, sourceOutMS, requestedFrames, cert.FrameCount, delta,
+			r.Violations = append(r.Violations, deterministicViolationCert(
+				cert, "window_past_source", p.SceneID, p.ClipID, p.SourceInMS, sourceOutMS, requestedFrames, cert.FrameCount, delta,
 				fmt.Sprintf("window [%d,%d] ms needs frames [%d,%d) = %d frames but certified source has %d frames (%d missing)",
 					p.SourceInMS, sourceOutMS, startFrame, endFrame, requestedFrames, cert.FrameCount, delta),
 				"choose an authorized editorial action: split the scene, replace the clip, or move the window inside the certified frames"))
@@ -285,14 +293,14 @@ func compile(gate string, plan Plan, certs map[string]MediaCertificate, requireR
 		}
 		if p.CopyLane {
 			if !cert.ClosedGOP {
-				r.Violations = append(r.Violations, deterministicViolation(
-					"copy_lane_open_gop", p.SceneID, p.ClipID, p.SourceInMS, sourceOutMS, requestedFrames, cert.FrameCount, 0,
+				r.Violations = append(r.Violations, deterministicViolationCert(
+					cert, "copy_lane_open_gop", p.SceneID, p.ClipID, p.SourceInMS, sourceOutMS, requestedFrames, cert.FrameCount, 0,
 					"copy-lane placement requires a certified closed-GOP source",
 					"render this placement through the canonical encode lane or choose a certified copy-compatible source"))
 			}
 			if !containsFrame(cert.Keyframes, startFrame) {
-				r.Violations = append(r.Violations, deterministicViolation(
-					"copy_lane_start_not_keyframe", p.SceneID, p.ClipID, p.SourceInMS, sourceOutMS, requestedFrames, cert.FrameCount, 0,
+				r.Violations = append(r.Violations, deterministicViolationCert(
+					cert, "copy_lane_start_not_keyframe", p.SceneID, p.ClipID, p.SourceInMS, sourceOutMS, requestedFrames, cert.FrameCount, 0,
 					fmt.Sprintf("copy-lane start frame %d is not a certified keyframe", startFrame),
 					"align the window start to a certified keyframe or use the encode lane"))
 			}
@@ -352,6 +360,18 @@ func deterministicViolation(code, scene, clip string, inMS, outMS, reqFrames, ce
 		Message: message, Remediation: remediation,
 		Retryable: false, HTTPStatus: 422,
 	}
+}
+
+// deterministicViolationCert reports a refusal measured against a specific
+// certified source: it fills the artifact identity and rational timebase next
+// to the frame tuple, so the violation alone proves which artifact, which
+// frames and which timebase disagreed (VeloxEditiingg #47, step 3).
+func deterministicViolationCert(cert MediaCertificate, code, scene, clip string, inMS, outMS, reqFrames, certFrames, delta int64, message, remediation string) Violation {
+	v := deterministicViolation(code, scene, clip, inMS, outMS, reqFrames, certFrames, delta, message, remediation)
+	v.SourceSHA256 = cert.SHA256
+	v.FPSNum = cert.FPS.Num
+	v.FPSDen = cert.FPS.Den
+	return v
 }
 
 func containsFrame(frames []int64, target int64) bool {
