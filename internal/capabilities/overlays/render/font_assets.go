@@ -1,7 +1,7 @@
 package render
 
 import (
-	"github.com/Marcuss-ops/PipelineGen/internal/platform/fontface"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/fontface"
 )
 
 // Canonical font assets the queue producer stages into the render payload.

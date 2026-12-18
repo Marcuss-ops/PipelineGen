@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/Marcuss-ops/PipelineGen/internal/platform/fontface"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/fontface"
 )
 
 // ── the preset font must render the language it burns ────────────────

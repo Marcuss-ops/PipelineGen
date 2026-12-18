@@ -209,6 +209,23 @@ var mediaIdentityNoLocationExemptStructs = map[string]map[string]bool{
 	"internal/platform/remotejob/client_prewarm.go": {
 		"AssetPrewarmItem": true,
 	},
+	// The CAS prewarm manifest item: identity (SHA-256) plus the provider
+	// locator the remote push needs, mirroring AssetPrewarmItem upstream.
+	"internal/capabilities/scripts/prewarmmanifest/prewarmmanifest.go": {
+		"Asset": true,
+	},
+	// Narrow read-only catalog projection consumed by the preflight gate:
+	// it carries the certified content address next to the reachability
+	// facts (local path / Drive link) the operator-facing reason needs.
+	"internal/capabilities/script/handler_preflight.go": {
+		"AssetPreflightFact": true,
+	},
+	// Materialized font runtime value: the face's pinned digest is verified
+	// against the file just read and handed to the renderer for this render
+	// only (short-lived runtime value, never persisted).
+	"internal/kernel/fontface/fontface.go": {
+		"Resolved": true,
+	},
 }
 
 // mediaIdentityNoLocationStructRe matches a struct type declaration opener.

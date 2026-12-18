@@ -20,7 +20,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/texttracks"
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
-	"github.com/Marcuss-ops/PipelineGen/internal/platform/fontface"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/fontface"
 )
 
 func fontfaceMeasure(text, family string, size float64) (float64, bool) {

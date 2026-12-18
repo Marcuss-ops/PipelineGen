@@ -12,8 +12,8 @@ package texttracks
 import (
 	"strings"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/fontface"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
-	"github.com/Marcuss-ops/PipelineGen/internal/platform/fontface"
 )
 
 // SubtitleSideMarginPX mirrors RenderingGen's SubtitleSideMarginPX: the

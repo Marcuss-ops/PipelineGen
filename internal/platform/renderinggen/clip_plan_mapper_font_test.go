@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/fontface"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
-	"github.com/Marcuss-ops/PipelineGen/internal/platform/fontface"
 )
 
 // TestMapClipPlanToOverlayPlan_CarriesSubtitleFontRef pins the typography
