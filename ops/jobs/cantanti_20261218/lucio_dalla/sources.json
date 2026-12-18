@@ -1,0 +1,46 @@
+{
+ "lucio_dalla": {
+  "query": "Lucio Dalla intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Lucio Dalla",
+  "channel": "CHANSONS & CANZONI JUKE-BOX (Quasi tutto 2)",
+  "channels": [
+   "CHANSONS & CANZONI JUKE-BOX (Quasi tutto 2)",
+   "Serj",
+   "Videoteca Michele Patucca",
+   "Serj",
+   "Rai"
+  ],
+  "folder_id": "1gGANOFIMdsoI76uwg2wqnSoiPPSs_Apr",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=ZnSE0f06MO4",
+   "https://www.youtube.com/watch?v=BAov01vqTwQ",
+   "https://www.youtube.com/watch?v=vitMmqDqXAQ",
+   "https://www.youtube.com/watch?v=K_tD9PicvbY",
+   "https://www.youtube.com/watch?v=uZfDDpLiOhg"
+  ],
+  "titles": [
+   "Lucio Dalla - Bellissima intervista di Tutta la vita - 1987",
+   "Lucio Dalla, intervista Rai Radio 1 (1979)",
+   "Lucio Dalla - Intervista inedita | Radio AUT (1979)",
+   "Lucio Dalla, intervista @ Stereonotte, Rai Radio 2 (1996)",
+   "Il Marzullo di Crozza intervista Lucio Dalla"
+  ],
+  "durations": [
+   222,
+   397,
+   1382,
+   1700,
+   122
+  ],
+  "upload_dates": [
+   "20260904",
+   "20240120",
+   "20260805",
+   "20220428",
+   "20250330"
+  ]
+ }
+}

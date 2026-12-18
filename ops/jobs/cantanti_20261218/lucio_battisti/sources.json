@@ -1,0 +1,46 @@
+{
+ "lucio_battisti": {
+  "query": "Lucio Battisti intervista",
+  "sort": "relevance",
+  "lang": "it",
+  "celebrity": "Lucio Battisti",
+  "channel": "Vinyl",
+  "channels": [
+   "Vinyl",
+   "Vinyl",
+   "Remastered HDF",
+   "Mr. Beani",
+   "Arcangelo Miranda"
+  ],
+  "folder_id": "1fMNHVGWZ7tUGLmqwGuM7JDqxIhiXACQV",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=h6aRPRUckZI",
+   "https://www.youtube.com/watch?v=UtPlU0-oEPc",
+   "https://www.youtube.com/watch?v=JmmeDqUK5mQ",
+   "https://www.youtube.com/watch?v=cg5R7az8QfU",
+   "https://www.youtube.com/watch?v=fDk3qthwFEA"
+  ],
+  "titles": [
+   "LUCIO BATTISTI | ULTIMA INTERVISTA",
+   "LUCIO BATTISTI | ULTIMA INTERVISTA - PARTE 8 (IL RAPPORTO CON MOGOL)",
+   "Lucio Battisti 1969 a Speciale per voi per la prima volta a colori !",
+   "Lucio Battisti e Mogol - Per Voi Giovani (Intervista Completa di Paolo Giaccio) - 18 Dicembre 1971",
+   "La più magica intervista su LUCIO BATTISTI"
+  ],
+  "durations": [
+   1042,
+   188,
+   206,
+   4506,
+   2776
+  ],
+  "upload_dates": [
+   "20201225",
+   "20260721",
+   "20220109",
+   "20230110",
+   "20180506"
+  ]
+ }
+}
