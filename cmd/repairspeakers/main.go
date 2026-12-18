@@ -15,6 +15,7 @@ import (
 	_ "github.com/jackc/pgx/v5/stdlib"
 
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
+	"github.com/Marcuss-ops/PipelineGen/pkg/atomicwrite"
 )
 
 type mapRow struct {
@@ -167,11 +168,7 @@ func writeAtomic(path string, v any) error {
 	if err != nil {
 		return err
 	}
-	tmp := path + ".tmp"
-	if err := os.WriteFile(tmp, append(data, '\n'), 0o644); err != nil {
-		return err
-	}
-	return os.Rename(tmp, path)
+	return atomicwrite.WriteFile(path, append(data, '\n'), 0o644)
 }
 
 func fatal(err error) { fmt.Fprintln(os.Stderr, "repairspeakers:", err); os.Exit(1) }
